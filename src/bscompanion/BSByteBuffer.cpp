@@ -84,7 +84,6 @@ BSByteBuffer::~BSByteBuffer()
 }
 
 // @f4 0x141b0a730
-namespace ns_BSByteBuffer_Write {
 uint64_t BSByteBuffer_HandleExpansion(uint64_t, uint64_t);
 
 uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
@@ -98,7 +97,6 @@ uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
     *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + aSize);
     return callResult2;
 }
-}   // namespace ns_BSByteBuffer_Write
 
 // @f4 0x141b0a790
 void BSByteBuffer_Clear(void* self)
@@ -107,14 +105,12 @@ void BSByteBuffer_Clear(void* self)
 }
 
 // @f4 0x141b0a7a0
-namespace ns_BSByteBuffer_CopyDataTo {
 uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1)));
 }
-}   // namespace ns_BSByteBuffer_CopyDataTo
 
 // @f4 0x141b0a880
 namespace ns_BSByteBuffer_ExpandBy {
@@ -197,7 +193,6 @@ void std_Func_class_dtor_uchar_uint64(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_dtor_uchar_uint64
 
 // @f4 0x141b0a9a0
-namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor {
 struct ObjectStub
 {
     void *unk00;
@@ -223,7 +218,6 @@ void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_i
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor
 
 // @f4 0x141b0a9f0
 // Invokes the stored callable with the two values.

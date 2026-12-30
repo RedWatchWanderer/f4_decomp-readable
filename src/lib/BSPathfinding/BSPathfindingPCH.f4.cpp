@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142b3fdb0
-namespace ns_init_std_num_put_id_wchar_t_BSPathfindingPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
 {
@@ -27,4 +26,3 @@ void init_std_num_put_id_wchar_t_BSPathfindingPCH()
 {
     new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_BSPathfindingPCH

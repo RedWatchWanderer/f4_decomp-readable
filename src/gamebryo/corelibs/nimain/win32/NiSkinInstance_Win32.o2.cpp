@@ -5,7 +5,6 @@
 #include "NiObject.h"
 
 // @f4 0x141bda520
-namespace ns_NiSkinInstance_dtor {
 extern "C" char NiSkinInstance_vftable[];
 extern "C" char NiRefObject_vftable[];
 extern "C" long NiRefObject_ms_uiObjects;
@@ -85,4 +84,3 @@ void NiSkinInstance_dtor(Skin* self) {
     self->vftable = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
-}   // namespace ns_NiSkinInstance_dtor

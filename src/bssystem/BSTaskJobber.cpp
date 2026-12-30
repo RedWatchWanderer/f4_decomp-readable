@@ -528,7 +528,6 @@ void BSTaskJobber_Reset(State* self)
 }   // namespace ns_BSTaskJobber_Reset
 
 // @f4 0x141b612f0
-namespace ns_BSTaskJobber_JobFn {
 struct Node {
     void* vtable;
     Node* next;
@@ -545,7 +544,6 @@ extern "C" void BSTaskJobber_JobFn(Node* self)
         node = next;
     } while (node != nullptr);
 }
-}   // namespace ns_BSTaskJobber_JobFn
 
 // @f4 0x141b61340
 namespace ns_BSTaskJobber_lambda_224d95ed_operator_call {

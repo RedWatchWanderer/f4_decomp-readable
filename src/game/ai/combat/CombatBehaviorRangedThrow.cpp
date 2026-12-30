@@ -37,7 +37,6 @@
 #include "types/CombatBehaviorThread.h"
 
 // @f4 0x1408996f0
-namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -51,10 +50,8 @@ PairB220* CombatBehaviorRangedThrow_lambda_3763db3e_ctor(PairB220* self, void* f
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_ctor
 
 // @f4 0x140899710
-namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -77,10 +74,8 @@ bool HolderStub::CombatBehaviorRangedThrow_lambda_3763db3e_operator_call(void **
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_operator_call
 
 // @f4 0x140899750
-namespace ns_CombatBehaviorRangedThrow_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatBehaviorRangedThrow_lambda_3917b636_ctor(const Handle32& other);
@@ -94,7 +89,6 @@ Handle32& Handle32::CombatBehaviorRangedThrow_lambda_3917b636_ctor(const Handle3
     value = other.value;
     return *this;
 }
-}   // namespace ns_CombatBehaviorRangedThrow_lambda_3917b636_ctor
 
 // @f4 0x140899760
 namespace ns_CombatBehaviorRangedThrow_lambda_3917b636_operator_call {
@@ -1706,12 +1700,10 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextTh
 }
 
 // @f4 0x14089b8b0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextThrow_Enter()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Enter
 
 // @f4 0x14089b8c0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextThrow {
@@ -2506,12 +2498,10 @@ extern "C" void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_S
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_SaveGame
 
 // @f4 0x14089c3d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_SaveGame
 
 // @f4 0x14089c3e0
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow {
@@ -2628,14 +2618,12 @@ bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Validate
 
 // @f4 0x14089c510
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate(void*, void* value)
 {
     CombatBehaviorAction_Validate(value);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate
 
 // @f4 0x142a71a70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow {
@@ -2668,7 +2656,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comba
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow
 
 // @f4 0x142a71aa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedThrow {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2676,7 +2663,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedThrow
 
 // @f4 0x142a71ab0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow {
@@ -2848,7 +2834,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedThrow()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedThrow
 
 // @f4 0x142bc5590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2863,7 +2848,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow
 
 // @f4 0x142bc55f0
 // Same code as 0x140043a30 (matched). Original name unknown.

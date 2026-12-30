@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1428af4c0
-namespace ns_Umbra_ReceiverMaskCuller_init {
 void UmbraMatrix4x4Transpose(float (*matrix)[4]);
 
 namespace Umbra
@@ -268,4 +267,3 @@ void ReceiverMaskCuller::init(const Vector3& viewVector, const Matrix4x4& depthM
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_ReceiverMaskCuller_init

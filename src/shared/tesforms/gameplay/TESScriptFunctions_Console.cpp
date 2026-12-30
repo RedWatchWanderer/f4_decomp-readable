@@ -115,22 +115,18 @@ bool TESScriptFunctions_Console_lambda_4b841932_operator_call(void* unused, Reco
 }   // namespace ns_TESScriptFunctions_Console_lambda_4b841932_operator_call
 
 // @f4 0x140517a90
-namespace ns_Script_ToggleHeapTrackingFunction {
 // Always true (a trivial override).
 bool Script_ToggleHeapTrackingFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHeapTrackingFunction
 
 // @f4 0x140517aa0
-namespace ns_Script_TogglePoolTrackingFunction {
 // Always true (a trivial override).
 bool Script_TogglePoolTrackingFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePoolTrackingFunction
 
 // @f4 0x140517ab0
 namespace ns_Script_RumbleManager {
@@ -175,40 +171,32 @@ bool Script::RumbleManager(const SCRIPT_PARAMETER* apParameters, const char* apC
 }   // namespace ns_Script_RumbleManager
 
 // @f4 0x140517b70
-namespace ns_Script_InstallMemoryTracker {
 // Always true (a trivial override).
 bool Script_InstallMemoryTracker()
 {
     return true;
 }
-}   // namespace ns_Script_InstallMemoryTracker
 
 // @f4 0x140517b80
-namespace ns_Script_UninstallMemoryTracker {
 // Always true (a trivial override).
 bool Script_UninstallMemoryTracker()
 {
     return true;
 }
-}   // namespace ns_Script_UninstallMemoryTracker
 
 // @f4 0x140517b90
-namespace ns_Script_CheckMemory {
 // Always true (a trivial override).
 bool Script_CheckMemory()
 {
     return true;
 }
-}   // namespace ns_Script_CheckMemory
 
 // @f4 0x140517ba0
-namespace ns_Script_SetStackDepth {
 // Always true (a trivial override).
 bool Script_SetStackDepth()
 {
     return true;
 }
-}   // namespace ns_Script_SetStackDepth
 
 // @f4 0x140517bb0
 namespace ns_Script_PlayerSpellBook {
@@ -288,13 +276,11 @@ bool Script_ToggleConversationStatsFunction(const SCRIPT_PARAMETER* parameters, 
 }   // namespace ns_Script_ToggleConversationStatsFunction
 
 // @f4 0x140517cc0
-namespace ns_Script_ToggleFullHelp {
 // Always true (a trivial override).
 bool Script_ToggleFullHelp()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleFullHelp
 
 // @f4 0x140517cd0
 namespace ns_Script_ToggleCombatStatsFunction {
@@ -379,16 +365,13 @@ bool Script_ToggleImmortalModeFunction(const SCRIPT_PARAMETER* parameters, const
 }   // namespace ns_Script_ToggleImmortalModeFunction
 
 // @f4 0x140517e20
-namespace ns_Script_ToggleCollisionGeometryFunction {
 // Always true (a trivial override).
 bool Script_ToggleCollisionGeometryFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleCollisionGeometryFunction
 
 // @f4 0x140517e30
-namespace ns_Script_ToggleCharControllerShapeFunction {
 class ActorMode
 {
 public:
@@ -418,34 +401,27 @@ bool ToggleActorMode(void* context, void* arguments, TESObjectREFR* ref)
     }
     return true;
 }
-}   // namespace ns_Script_ToggleCharControllerShapeFunction
 
 // @f4 0x140517ec0
-namespace ns_Script_ToggleMaterialGeometryFunction {
 // Always true (a trivial override).
 bool Script_ToggleMaterialGeometryFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMaterialGeometryFunction
 
 // @f4 0x140517ed0
-namespace ns_Script_ToggleStairsGeometryFunction {
 // Always true (a trivial override).
 bool Script_ToggleStairsGeometryFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleStairsGeometryFunction
 
 // @f4 0x140517ee0
-namespace ns_Script_ToggleHiResHeightfieldGeometryFunction {
 // Always true (a trivial override).
 bool Script_ToggleHiResHeightfieldGeometryFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHiResHeightfieldGeometryFunction
 
 // @f4 0x140517ef0
 namespace ns_Script_SaveWorldFunction {
@@ -580,13 +556,11 @@ uint8_t Script_ToggleMenusFunction()
 }   // namespace ns_Script_ToggleMenusFunction
 
 // @f4 0x140518080
-namespace ns_Script_ToggleSafeZoneFunction {
 // Always true (a trivial override).
 bool Script_ToggleSafeZoneFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleSafeZoneFunction
 
 // @f4 0x140518090
 namespace ns_Script_ToggleSkyFunction {
@@ -784,52 +758,41 @@ bool Script::ToggleWireframeFunction(SCRIPT_PARAMETER*, const char*, TESObjectRE
 }   // namespace ns_Script_ToggleWireframeFunction
 
 // @f4 0x140518280
-namespace ns_Script_ToggleDebugTextFunction {
 // Always true (a trivial override).
 bool Script_ToggleDebugTextFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleDebugTextFunction
 
 // @f4 0x140518290
-namespace ns_Script_ToggleEventLogFunction {
 // Always true (a trivial override).
 bool Script_ToggleEventLogFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleEventLogFunction
 
 // @f4 0x1405182a0
-namespace ns_Script_SetDebugTextFunction {
 // Always true (a trivial override).
 bool Script_SetDebugTextFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetDebugTextFunction
 
 // @f4 0x1405182b0
-namespace ns_Script_GetDebugTextFunction {
 // Always true (a trivial override).
 bool Script_GetDebugTextFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetDebugTextFunction
 
 // @f4 0x1405182c0
-namespace ns_Script_RunMemoryPass {
 // Always true (a trivial override).
 bool Script_RunMemoryPass()
 {
     return true;
 }
-}   // namespace ns_Script_RunMemoryPass
 
 // @f4 0x1405182d0
-namespace ns_Script_ToggleLiteBriteFunction {
 extern uint8_t BSShaderManager_St_bLiteBrite;
 
 uint8_t Script_ToggleLiteBriteFunction()
@@ -838,25 +801,20 @@ uint8_t Script_ToggleLiteBriteFunction()
     BSShaderManager_St_bLiteBrite = static_cast<uint8_t>(value1 == 0);
     return 1;
 }
-}   // namespace ns_Script_ToggleLiteBriteFunction
 
 // @f4 0x1405182f0
-namespace ns_Script_ShowScenegraphFunction {
 // Always true (a trivial override).
 bool Script_ShowScenegraphFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowScenegraphFunction
 
 // @f4 0x140518300
-namespace ns_Script_ShowFullScenegraphFunction {
 // Always true (a trivial override).
 bool Script_ShowFullScenegraphFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowFullScenegraphFunction
 
 // @f4 0x140518310
 namespace ns_Script_ToggleLODLandFunction {
@@ -2158,40 +2116,32 @@ bool Cmd_ViewGBuffer_Execute(void* params, void* data, void* subject, void* cont
 }   // namespace ns_Script_ViewGBuffer
 
 // @f4 0x14051afd0
-namespace ns_Script_ToggleCombinedWeapon {
 // Always true (a trivial override).
 bool Script_ToggleCombinedWeapon()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleCombinedWeapon
 
 // @f4 0x14051afe0
-namespace ns_Script_ToggleMeshCombinerGPU {
 // Always true (a trivial override).
 bool Script_ToggleMeshCombinerGPU()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMeshCombinerGPU
 
 // @f4 0x14051aff0
-namespace ns_Script_ToggleWeaponCombination {
 // Always true (a trivial override).
 bool Script_ToggleWeaponCombination()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleWeaponCombination
 
 // @f4 0x14051b000
-namespace ns_Script_ToggleWeaponCombinationBounds {
 // Always true (a trivial override).
 bool Script_ToggleWeaponCombinationBounds()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleWeaponCombinationBounds
 
 // @f4 0x14051b010
 namespace ns_Script_SetThreadsMeshCombiner {
@@ -2233,22 +2183,18 @@ bool Cmd_SetThreadsNumMeshCombiner_Execute(const SCRIPT_PARAMETER* parameters, c
 }   // namespace ns_Script_SetThreadsMeshCombiner
 
 // @f4 0x14051b0b0
-namespace ns_Script_CombineObject {
 // Always true (a trivial override).
 bool Script_CombineObject()
 {
     return true;
 }
-}   // namespace ns_Script_CombineObject
 
 // @f4 0x14051b0c0
-namespace ns_Script_ToggleHandsCulled {
 // Always true (a trivial override).
 bool Script_ToggleHandsCulled()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHandsCulled
 
 // @f4 0x14051b0d0
 namespace ns_Script_ToggleBokeh {
@@ -3051,22 +2997,18 @@ bool Script_SetLODObjectDistanceFunction(const void* apParameters, const char* a
 }   // namespace ns_Script_SetLODObjectDistanceFunction
 
 // @f4 0x14051c3e0
-namespace ns_Script_ToggleNavMeshFunction {
 // Always true (a trivial override).
 bool Script_ToggleNavMeshFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleNavMeshFunction
 
 // @f4 0x14051c3f0
-namespace ns_Script_TogglePathlinesFunction {
 // Always true (a trivial override).
 bool Script_TogglePathlinesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePathlinesFunction
 
 // @f4 0x14051c400
 namespace ns_Script_PathToRefFunction {
@@ -3107,13 +3049,11 @@ bool Cmd_PathToRef_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }   // namespace ns_Script_PathToRefFunction
 
 // @f4 0x14051c4b0
-namespace ns_Script_StartAIControlledRobotTest {
 // Always true (a trivial override).
 bool Script_StartAIControlledRobotTest()
 {
     return true;
 }
-}   // namespace ns_Script_StartAIControlledRobotTest
 
 // @f4 0x14051c4c0
 namespace ns_Script_SetFaceTargetFunction {
@@ -4009,22 +3949,18 @@ bool Script::IsLastRefFunction(const SCRIPT_PARAMETER*, const char*, TESObjectRE
 }   // namespace ns_Script_IsLastRefFunction
 
 // @f4 0x14051d140
-namespace ns_Script_SetLightingPassesFunction {
 // Always true (a trivial override).
 bool Script_SetLightingPassesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetLightingPassesFunction
 
 // @f4 0x14051d150
-namespace ns_Script_ToggleGrassUpdateFunction {
 // Always true (a trivial override).
 bool Script_ToggleGrassUpdateFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleGrassUpdateFunction
 
 // @f4 0x14051d160
 namespace ns_Script_SetFogDepthFunction {
@@ -4140,13 +4076,11 @@ bool Script_SetFogDepthFunction(const ScriptParameter* parameters, const uint8_t
 }   // namespace ns_Script_SetFogDepthFunction
 
 // @f4 0x14051d3a0
-namespace ns_Script_ToggleShadowVolumesFunction {
 // Always true (a trivial override).
 bool Script_ToggleShadowVolumesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleShadowVolumesFunction
 
 // @f4 0x14051d3b0
 namespace ns_Script_SetForceWetness {
@@ -4234,22 +4168,18 @@ bool Cmd_SetRainLevel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 }   // namespace ns_Script_SetWorldRainLevel
 
 // @f4 0x14051d4f0
-namespace ns_Script_SetImageSpaceGlowParamFunction {
 // Always true (a trivial override).
 bool Script_SetImageSpaceGlowParamFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetImageSpaceGlowParamFunction
 
 // @f4 0x14051da70
-namespace ns_Script_HairTint {
 // Always true (a trivial override).
 bool Script_HairTint()
 {
     return true;
 }
-}   // namespace ns_Script_HairTint
 
 // @f4 0x14051da80
 namespace ns_Script_ToggleAiDetection {
@@ -5103,31 +5033,25 @@ bool Cmd_ToggleEmotions_Execute()
 }   // namespace ns_Script_ToggleEmotionsFunction
 
 // @f4 0x14051e740
-namespace ns_Script_TestCode {
 // Always true (a trivial override).
 bool Script_TestCode()
 {
     return true;
 }
-}   // namespace ns_Script_TestCode
 
 // @f4 0x14051e750
-namespace ns_Script_TestDegradeFunction {
 // Always true (a trivial override).
 bool Script_TestDegradeFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TestDegradeFunction
 
 // @f4 0x14051e760
-namespace ns_Script_PrintAILists {
 // Always true (a trivial override).
 bool Script_PrintAILists()
 {
     return true;
 }
-}   // namespace ns_Script_PrintAILists
 
 // @f4 0x14051e770
 namespace ns_Script_PrintNPCDialog {
@@ -5351,13 +5275,11 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace ns_Script_CenterOnWorldFunction
 
 // @f4 0x14051eb60
-namespace ns_Script_ShowRenderPasses {
 // Always true (a trivial override).
 bool Script_ShowRenderPasses()
 {
     return true;
 }
-}   // namespace ns_Script_ShowRenderPasses
 
 // @f4 0x14051eb70
 namespace ns_Script_FreezeRendererAccumulation {
@@ -5466,40 +5388,32 @@ bool Cmd_OutputMemStats_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 }   // namespace ns_Script_OutputMemStatsFullWalk
 
 // @f4 0x14051f5d0
-namespace ns_Script_SetMemCheckPoint {
 // Always true (a trivial override).
 bool Script_SetMemCheckPoint()
 {
     return true;
 }
-}   // namespace ns_Script_SetMemCheckPoint
 
 // @f4 0x14051f5e0
-namespace ns_Script_GetMemCheckPoint {
 // Always true (a trivial override).
 bool Script_GetMemCheckPoint()
 {
     return true;
 }
-}   // namespace ns_Script_GetMemCheckPoint
 
 // @f4 0x14051f5f0
-namespace ns_Script_IncMemCheckPoint {
 // Always true (a trivial override).
 bool Script_IncMemCheckPoint()
 {
     return true;
 }
-}   // namespace ns_Script_IncMemCheckPoint
 
 // @f4 0x14051f600
-namespace ns_Script_OutputAllocations {
 // Always true (a trivial override).
 bool Script_OutputAllocations()
 {
     return true;
 }
-}   // namespace ns_Script_OutputAllocations
 
 // @f4 0x14051f610
 namespace ns_Script_RunCompaction {
@@ -5541,22 +5455,18 @@ bool Script_ToggleAnimatorCam(void* context, void* const& item)
 }   // namespace ns_Script_ToggleAnimatorCam
 
 // @f4 0x14051f6a0
-namespace ns_Script_SetSubgraphToDebug {
 // Always true (a trivial override).
 bool Script_SetSubgraphToDebug()
 {
     return true;
 }
-}   // namespace ns_Script_SetSubgraphToDebug
 
 // @f4 0x14051f6b0
-namespace ns_Script_HavokVDBCapture {
 // Always true (a trivial override).
 bool Script_HavokVDBCapture()
 {
     return true;
 }
-}   // namespace ns_Script_HavokVDBCapture
 
 // @f4 0x14051f6c0
 namespace ns_Script_PlaySyncAnim {
@@ -5715,31 +5625,25 @@ bool Script_PlaySyncAnim(const void* params, const char* scriptName,
 }   // namespace ns_Script_PlaySyncAnim
 
 // @f4 0x14051f9d0
-namespace ns_Script_AddWatchAddress {
 // Always true (a trivial override).
 bool Script_AddWatchAddress()
 {
     return true;
 }
-}   // namespace ns_Script_AddWatchAddress
 
 // @f4 0x14051f9e0
-namespace ns_Script_RemoveWatchAddress {
 // Always true (a trivial override).
 bool Script_RemoveWatchAddress()
 {
     return true;
 }
-}   // namespace ns_Script_RemoveWatchAddress
 
 // @f4 0x14051f9f0
-namespace ns_Script_OutputTextureUseMap {
 // Always true (a trivial override).
 bool Script_OutputTextureUseMap()
 {
     return true;
 }
-}   // namespace ns_Script_OutputTextureUseMap
 
 // @f4 0x14051fa00
 namespace ns_Script_OutputArchiveProfile {
@@ -5815,7 +5719,6 @@ bool Script_Screenshot()
 }   // namespace ns_Script_Screenshot
 
 // @f4 0x14051fb80
-namespace ns_Script_SaveIniFiles {
 template <class T>
 struct SettingTAccess : SettingT<T> {
     static T* Get() {
@@ -5847,28 +5750,22 @@ bool Script_SaveIniFiles() {
         SettingTAccess<INIPrefSettingCollection>::Get()->pSettingFile);
     return true;
 }
-}   // namespace ns_Script_SaveIniFiles
 
 // @f4 0x14051fc50
-namespace ns_Script_DPageSnapshot {
 // Always true (a trivial override).
 bool Script_DPageSnapshot()
 {
     return true;
 }
-}   // namespace ns_Script_DPageSnapshot
 
 // @f4 0x14051fc60
-namespace ns_Script_OutputFixedStringTable {
 // Always true (a trivial override).
 bool Script_OutputFixedStringTable()
 {
     return true;
 }
-}   // namespace ns_Script_OutputFixedStringTable
 
 // @f4 0x14051fc70
-namespace ns_Script_RevertWorld {
 extern void* pSaveLoadGame;
 
 void BGSSaveLoadGame_RevertCurrentChanges(void*, int, int);
@@ -5878,7 +5775,6 @@ bool Script_RevertWorld()
     BGSSaveLoadGame_RevertCurrentChanges(pSaveLoadGame, 0, 0);
     return true;
 }
-}   // namespace ns_Script_RevertWorld
 
 // @f4 0x14051fca0
 namespace ns_Script_ToggleDetectionStats {
@@ -6122,13 +6018,11 @@ uint8_t Script_SetTargetDOF()
 }   // namespace ns_Script_SetTargetDOF
 
 // @f4 0x1405200b0
-namespace ns_Script_ToggleFullScreenMotionBlur {
 // Always true (a trivial override).
 bool Script_ToggleFullScreenMotionBlur()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleFullScreenMotionBlur
 
 // @f4 0x1405200c0
 namespace ns_Script_SetTrilinearThreshold {
@@ -6352,7 +6246,6 @@ bool Script::SetVelFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
 }   // namespace ns_Script_SetVelFunction
 
 // @f4 0x1405204a0
-namespace ns_Script_ToggleRefractionDebug {
 extern bool BSShaderAccumulator_bShowRefractionDebugTexture; // a debug toggle
 
 // Reasoned: a console command that flips the toggle.
@@ -6361,7 +6254,6 @@ bool Script_ToggleRefractionDebug()
     BSShaderAccumulator_bShowRefractionDebugTexture = !BSShaderAccumulator_bShowRefractionDebugTexture;
     return true;
 }
-}   // namespace ns_Script_ToggleRefractionDebug
 
 // @f4 0x1405204c0
 namespace ns_Script_ToggleCombatAI {
@@ -6566,31 +6458,25 @@ bool Script_ToggleFXCam(void* pArgs, void* pStream, void* pOut0, void* pOut1,
 }   // namespace ns_Script_ToggleFXCam
 
 // @f4 0x1405207b0
-namespace ns_Script_ToggleMapCamera {
 // Always true (a trivial override).
 bool Script_ToggleMapCamera()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMapCamera
 
 // @f4 0x1405207c0
-namespace ns_Script_TogglePathingInfoFunction {
 // Always true (a trivial override).
 bool Script_TogglePathingInfoFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePathingInfoFunction
 
 // @f4 0x1405207d0
-namespace ns_Script_ToggleNavmeshInfos {
 // Always true (a trivial override).
 bool Script_ToggleNavmeshInfos()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleNavmeshInfos
 
 // @f4 0x1405207e0
 namespace ns_Script_SetFreeCameraSpeedMult {
@@ -6669,13 +6555,11 @@ bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* a
 }
 
 // @f4 0x140520930
-namespace ns_Script_ToggleMultibound {
 // Always true (a trivial override).
 bool Script_ToggleMultibound()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMultibound
 
 // @f4 0x140520cb0
 namespace ns_Script_SetGlobalRadialBlur {
@@ -6747,16 +6631,13 @@ bool Cmd_SetGlobalRadialBlur_Execute(const SCRIPT_PARAMETER* parameters, const c
 }   // namespace ns_Script_SetGlobalRadialBlur
 
 // @f4 0x140520e10
-namespace ns_Script_ToggleBoundVisGeometry {
 // Always true (a trivial override).
 bool Script_ToggleBoundVisGeometry()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleBoundVisGeometry
 
 // @f4 0x140520e20
-namespace ns_Script_ToggleEOFImageSpace {
 extern bool ImageSpaceManager_bEOFEnabled; // a debug toggle
 
 // Reasoned: a console command that flips the toggle.
@@ -6765,16 +6646,13 @@ bool Script_ToggleEOFImageSpace()
     ImageSpaceManager_bEOFEnabled = !ImageSpaceManager_bEOFEnabled;
     return true;
 }
-}   // namespace ns_Script_ToggleEOFImageSpace
 
 // @f4 0x1405211e0
-namespace ns_Script_ExportPerfTrackingData {
 // Always true (a trivial override).
 bool Script_ExportPerfTrackingData()
 {
     return true;
 }
-}   // namespace ns_Script_ExportPerfTrackingData
 
 // @f4 0x140521410
 namespace ns_Script_GetActorValueInfoFunction {
@@ -7818,13 +7696,11 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace ns_Script_PlayExplosionFunction
 
 // @f4 0x140522600
-namespace ns_Script_ShowAnimFunction {
 // Always true (a trivial override).
 bool Script_ShowAnimFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowAnimFunction
 
 // @f4 0x140522610
 namespace ns_Script_Show1stPersonFunction {
@@ -8298,22 +8174,18 @@ bool Script_SetDisplayPlayerID(uint8_t *apParameters,char *apCompiledParams,uint
 }   // namespace ns_Script_SetDisplayPlayerID
 
 // @f4 0x140522e70
-namespace ns_Script_ExportBetaComment {
 // Always true (a trivial override).
 bool Script_ExportBetaComment()
 {
     return true;
 }
-}   // namespace ns_Script_ExportBetaComment
 
 // @f4 0x140522e80
-namespace ns_Script_ExportGameComment {
 // Always true (a trivial override).
 bool Script_ExportGameComment()
 {
     return true;
 }
-}   // namespace ns_Script_ExportGameComment
 
 // @f4 0x140522e90
 namespace ns_Script_ToggleCellNode {
@@ -8686,58 +8558,46 @@ bool Cmd_ReloadFXP_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }   // namespace ns_Script_ReloadFXP
 
 // @f4 0x1405245b0
-namespace ns_Script_DumpSoundMap {
 // Always true (a trivial override).
 bool Script_DumpSoundMap()
 {
     return true;
 }
-}   // namespace ns_Script_DumpSoundMap
 
 // @f4 0x1405245c0
-namespace ns_Script_IgnoreRenderPass {
 // Always true (a trivial override).
 bool Script_IgnoreRenderPass()
 {
     return true;
 }
-}   // namespace ns_Script_IgnoreRenderPass
 
 // @f4 0x1405247b0
-namespace ns_Script_StartTrackPlayerPath {
 // Always true (a trivial override).
 bool Script_StartTrackPlayerPath()
 {
     return true;
 }
-}   // namespace ns_Script_StartTrackPlayerPath
 
 // @f4 0x1405247c0
-namespace ns_Script_StopTrackPlayerPath {
 // Always true (a trivial override).
 bool Script_StopTrackPlayerPath()
 {
     return true;
 }
-}   // namespace ns_Script_StopTrackPlayerPath
 
 // @f4 0x1405247d0
-namespace ns_Script_CheckPlayerPath {
 // Always true (a trivial override).
 bool Script_CheckPlayerPath()
 {
     return true;
 }
-}   // namespace ns_Script_CheckPlayerPath
 
 // @f4 0x1405247e0
-namespace ns_Script_TestAllCellsFunction {
 // Always true (a trivial override).
 bool Script_TestAllCellsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TestAllCellsFunction
 
 // @f4 0x1405247f0
 namespace ns_Script_RenderTestCellFunction {
@@ -9290,31 +9150,25 @@ bool Cmd_PrintHDRParam_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace ns_Script_PrintHDRParamFunction
 
 // @f4 0x140524d40
-namespace ns_Script_ToggleHDRDebugFunction {
 // Always true (a trivial override).
 bool Script_ToggleHDRDebugFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHDRDebugFunction
 
 // @f4 0x140524d50
-namespace ns_Script_ShowRefPositionFunction {
 // Always true (a trivial override).
 bool Script_ShowRefPositionFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowRefPositionFunction
 
 // @f4 0x140524d60
-namespace ns_Script_ShowPivotFunction {
 // Always true (a trivial override).
 bool Script_ShowPivotFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowPivotFunction
 
 // @f4 0x140524d70
 namespace ns_Script_ForceEnablePlayerControls {
@@ -9901,22 +9755,18 @@ uint8_t Script_ReloadCurrentWeather(void)
 }   // namespace ns_Script_ReloadCurrentWeather
 
 // @f4 0x1405256f0
-namespace ns_Script_TestSeenData {
 // Always true (a trivial override).
 bool Script_TestSeenData()
 {
     return true;
 }
-}   // namespace ns_Script_TestSeenData
 
 // @f4 0x140525700
-namespace ns_Script_TestLocalMap {
 // Always true (a trivial override).
 bool Script_TestLocalMap()
 {
     return true;
 }
-}   // namespace ns_Script_TestLocalMap
 
 // @f4 0x140525710
 namespace ns_Script_SetInChargenFunction {
@@ -10468,31 +10318,25 @@ uint8_t Script_ToggleWaterRadius()
 }   // namespace ns_Script_ToggleWaterRadius
 
 // @f4 0x140525850
-namespace ns_Script_ModifyWaterShader {
 // Always true (a trivial override).
 bool Script_ModifyWaterShader()
 {
     return true;
 }
-}   // namespace ns_Script_ModifyWaterShader
 
 // @f4 0x140525860
-namespace ns_Script_ModifyWaterColor {
 // Always true (a trivial override).
 bool Script_ModifyWaterColor()
 {
     return true;
 }
-}   // namespace ns_Script_ModifyWaterColor
 
 // @f4 0x140525870
-namespace ns_Script_ShowWhoDetectsPlayer {
 // Always true (a trivial override).
 bool Script_ShowWhoDetectsPlayer()
 {
     return true;
 }
-}   // namespace ns_Script_ShowWhoDetectsPlayer
 
 // @f4 0x140525880
 namespace ns_Script_RunCellTest {
@@ -10713,22 +10557,18 @@ bool Script_ToggleFogOfWar()
 }   // namespace ns_Script_ToggleFogOfWar
 
 // @f4 0x140525ab0
-namespace ns_Script_OutputLocalMapPictures {
 // Always true (a trivial override).
 bool Script_OutputLocalMapPictures()
 {
     return true;
 }
-}   // namespace ns_Script_OutputLocalMapPictures
 
 // @f4 0x140525ac0
-namespace ns_Script_SetGamma {
 // Always true (a trivial override).
 bool Script_SetGamma()
 {
     return true;
 }
-}   // namespace ns_Script_SetGamma
 
 // @f4 0x140525ad0
 namespace ns_Script_WasteMemory {
@@ -10753,7 +10593,6 @@ bool Script_WasteMemory(const ScriptParameter* parameters, const uint8_t* byteco
 }   // namespace ns_Script_WasteMemory
 
 // @f4 0x140525b30
-namespace ns_Script_ClearAdaptedLight {
 // src: reasoned name
 
 void ImageSpaceEffectHDR_ClearAdaptedLight();
@@ -10763,34 +10602,27 @@ bool Script_ClearAdaptedLight()
     ImageSpaceEffectHDR_ClearAdaptedLight();
     return 1;
 }
-}   // namespace ns_Script_ClearAdaptedLight
 
 // @f4 0x140525b50
-namespace ns_Script_ToggleCastShadows {
 // Always true (a trivial override).
 bool Script_ToggleCastShadows()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleCastShadows
 
 // @f4 0x140525b60
-namespace ns_Script_SetHUDGlowConstants {
 // Always true (a trivial override).
 bool Script_SetHUDGlowConstants()
 {
     return true;
 }
-}   // namespace ns_Script_SetHUDGlowConstants
 
 // @f4 0x140525b70
-namespace ns_Script_SetTreeMipmapBias {
 // Always true (a trivial override).
 bool Script_SetTreeMipmapBias()
 {
     return true;
 }
-}   // namespace ns_Script_SetTreeMipmapBias
 
 // @f4 0x140525b80
 namespace ns_Script_ForceCloseFile {
@@ -10972,22 +10804,18 @@ bool Script::ToggleCombatDebugFunction(const SCRIPT_PARAMETER* apParameters, con
 }   // namespace ns_Script_ToggleCombatDebugFunction
 
 // @f4 0x140526260
-namespace ns_Script_ResetPerformanceTimers {
 // Always true (a trivial override).
 bool Script_ResetPerformanceTimers()
 {
     return true;
 }
-}   // namespace ns_Script_ResetPerformanceTimers
 
 // @f4 0x140526270
-namespace ns_Script_ToggleDecalDebug {
 // Always true (a trivial override).
 bool Script_ToggleDecalDebug()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleDecalDebug
 
 // @f4 0x140526280
 namespace ns_Script_ToggleDecalRendering {
@@ -11065,16 +10893,13 @@ bool Script_SetImageSpaceModifiersEnable(void* a, void* b, void* c, void* d, voi
 }   // namespace ns_Script_SetImageSpaceModifiersEnable
 
 // @f4 0x140526370
-namespace ns_Script_TogglePrimitivesFunction {
 // Always true (a trivial override).
 bool Script_TogglePrimitivesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePrimitivesFunction
 
 // @f4 0x140526380
-namespace ns_Script_ClearScreenBlood {
 // src: reasoned name
 
 void ScreenSplatter_Clear();
@@ -11084,7 +10909,6 @@ bool Script_ClearScreenBlood()
     ScreenSplatter_Clear();
     return 1;
 }
-}   // namespace ns_Script_ClearScreenBlood
 
 // @f4 0x1405263a0
 namespace ns_Script_ResetDialogueFlags {
@@ -11234,13 +11058,11 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
 }   // namespace ns_Script_SetRaceFunction
 
 // @f4 0x1405265b0
-namespace ns_Script_ToggleActorMover {
 // Always true (a trivial override).
 bool Script_ToggleActorMover()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleActorMover
 
 // @f4 0x1405265c0
 namespace ns_Script_EnableRumbleFunction {
@@ -11294,40 +11116,32 @@ bool Script_ToggleDepthBiasFunction(const SCRIPT_PARAMETER* parameters, const ch
 }   // namespace ns_Script_ToggleDepthBiasFunction
 
 // @f4 0x140526680
-namespace ns_Script_ToggleSPURenderBatchFunction {
 // Always true (a trivial override).
 bool Script_ToggleSPURenderBatchFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleSPURenderBatchFunction
 
 // @f4 0x140526690
-namespace ns_Script_ToggleSPUTransformUpdateFunction {
 // Always true (a trivial override).
 bool Script_ToggleSPUTransformUpdateFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleSPUTransformUpdateFunction
 
 // @f4 0x1405266a0
-namespace ns_Script_ToggleSPUCullingFunction {
 // Always true (a trivial override).
 bool Script_ToggleSPUCullingFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleSPUCullingFunction
 
 // @f4 0x1405266b0
-namespace ns_Script_ForceRSXCrashFunction {
 // Always true (a trivial override).
 bool Script_ForceRSXCrashFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ForceRSXCrashFunction
 
 // @f4 0x1405269a0
 namespace ns_Script_SetEmitterParticleMax {
@@ -11452,22 +11266,18 @@ bool Cmd_SetTaskThreadUpdateSleep_Execute(const SCRIPT_PARAMETER* parameters, co
 }   // namespace ns_Script_SetTaskThreadUpdateSleepFunction
 
 // @f4 0x140526b80
-namespace ns_Script_CreateSaveDataFunction {
 // Always true (a trivial override).
 bool Script_CreateSaveDataFunction()
 {
     return true;
 }
-}   // namespace ns_Script_CreateSaveDataFunction
 
 // @f4 0x140526b90
-namespace ns_Script_CreateGameDataFunction {
 // Always true (a trivial override).
 bool Script_CreateGameDataFunction()
 {
     return true;
 }
-}   // namespace ns_Script_CreateGameDataFunction
 
 // @f4 0x140526ba0
 namespace ns_Script_LoadFlashMovie {
@@ -11674,13 +11484,11 @@ process:
 }   // namespace ns_Script_RunConsoleBatch
 
 // @f4 0x140527020
-namespace ns_Script_TestHandleManagerWarnAndKillSDM {
 // Always true (a trivial override).
 bool Script_TestHandleManagerWarnAndKillSDM()
 {
     return true;
 }
-}   // namespace ns_Script_TestHandleManagerWarnAndKillSDM
 
 // @f4 0x140527030
 namespace ns_Script_SetTreeTrunkFlexibility {
@@ -12507,94 +12315,74 @@ bool Script_RegisterPrefix(void* context, void* source, void* data, void* tag,
 }   // namespace ns_Script_RegisterPrefix
 
 // @f4 0x1405278d0
-namespace ns_Script_DisplayGraphVariable {
 // Always false (a trivial override).
 bool Script_DisplayGraphVariable()
 {
     return false;
 }
-}   // namespace ns_Script_DisplayGraphVariable
 
 // @f4 0x1405278e0
-namespace ns_Script_ToggleGUIOverlay {
 // Always true (a trivial override).
 bool Script_ToggleGUIOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleGUIOverlay
 
 // @f4 0x1405278f0
-namespace ns_Script_ToggleCellInfo {
 // Always true (a trivial override).
 bool Script_ToggleCellInfo()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleCellInfo
 
 // @f4 0x140527900
-namespace ns_Script_ToggleTextures {
 // Always true (a trivial override).
 bool Script_ToggleTextures()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleTextures
 
 // @f4 0x140527910
-namespace ns_Script_ToggleActorsOverlay {
 // Always true (a trivial override).
 bool Script_ToggleActorsOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleActorsOverlay
 
 // @f4 0x140527920
-namespace ns_Script_ToggleQuestOverlay {
 // Always true (a trivial override).
 bool Script_ToggleQuestOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleQuestOverlay
 
 // @f4 0x140527930
-namespace ns_Script_ToggleParticlesOverlay {
 // Always true (a trivial override).
 bool Script_ToggleParticlesOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleParticlesOverlay
 
 // @f4 0x140527940
-namespace ns_Script_ToggleTiming {
 // Always true (a trivial override).
 bool Script_ToggleTiming()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleTiming
 
 // @f4 0x140527950
-namespace ns_Script_TogglePolygons {
 // Always true (a trivial override).
 bool Script_TogglePolygons()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePolygons
 
 // @f4 0x140527960
-namespace ns_Script_ToggleMemory {
 // Always true (a trivial override).
 bool Script_ToggleMemory()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMemory
 
 // @f4 0x140527970
 namespace ns_Script_FileStreamerStats {
@@ -12651,67 +12439,53 @@ bool Script_AllocateGraphicMemory()
 }   // namespace ns_Script_AllocateGraphicMemory
 
 // @f4 0x140527a50
-namespace ns_Script_ToggleWarningsOverlay {
 // Always true (a trivial override).
 bool Script_ToggleWarningsOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleWarningsOverlay
 
 // @f4 0x140527a60
-namespace ns_Script_ToggleControlsOverlay {
 // Always true (a trivial override).
 bool Script_ToggleControlsOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleControlsOverlay
 
 // @f4 0x140527a70
-namespace ns_Script_ModifyGUIOverlay {
 // Always true (a trivial override).
 bool Script_ModifyGUIOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ModifyGUIOverlay
 
 // @f4 0x140527a80
-namespace ns_Script_AddCustomOverlay {
 // Always true (a trivial override).
 bool Script_AddCustomOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_AddCustomOverlay
 
 // @f4 0x140527a90
-namespace ns_Script_SetCustomOverlayForm {
 // Always true (a trivial override).
 bool Script_SetCustomOverlayForm()
 {
     return true;
 }
-}   // namespace ns_Script_SetCustomOverlayForm
 
 // @f4 0x140527aa0
-namespace ns_Script_CloseCustomOverlay {
 // Always true (a trivial override).
 bool Script_CloseCustomOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_CloseCustomOverlay
 
 // @f4 0x140527ab0
-namespace ns_Script_SetActionCompleteConsoleFunction {
 // Always true (a trivial override).
 bool Script_SetActionCompleteConsoleFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetActionCompleteConsoleFunction
 
 // @f4 0x140527ac0
 namespace ns_Script_SetConsoleScopeQuestConsoleFunction {
@@ -12882,31 +12656,25 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
 }   // namespace ns_Script_GetDistanceFromActorsPath
 
 // @f4 0x140527e60
-namespace ns_Script_ClearConsole {
 // Always true (a trivial override).
 bool Script_ClearConsole()
 {
     return true;
 }
-}   // namespace ns_Script_ClearConsole
 
 // @f4 0x140527e70
-namespace ns_Script_ToggleMarkers {
 // Always true (a trivial override).
 bool Script_ToggleMarkers()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleMarkers
 
 // @f4 0x140527e80
-namespace ns_Script_KillAllProjectilesFunction {
 // Always true (a trivial override).
 bool Script_KillAllProjectilesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_KillAllProjectilesFunction
 
 // @f4 0x140527e90
 namespace ns_Script_PlayTerrainEffect {
@@ -13130,31 +12898,25 @@ bool Cmd_SetQuestAliasLogging_Execute(const SCRIPT_PARAMETER* parameters, const 
 }   // namespace ns_Script_SetQuestAliasLogging
 
 // @f4 0x140528200
-namespace ns_Script_ShowNodes {
 // Always true (a trivial override).
 bool Script_ShowNodes()
 {
     return true;
 }
-}   // namespace ns_Script_ShowNodes
 
 // @f4 0x140528210
-namespace ns_Script_ShowBones {
 // Always true (a trivial override).
 bool Script_ShowBones()
 {
     return true;
 }
-}   // namespace ns_Script_ShowBones
 
 // @f4 0x140529080
-namespace ns_Script_SaveHavokSnapshot {
 // Always false (a trivial override).
 bool Script_SaveHavokSnapshot()
 {
     return false;
 }
-}   // namespace ns_Script_SaveHavokSnapshot
 
 // @f4 0x140529090
 namespace ns_Script_SetNPCWeight {
@@ -13246,40 +13008,32 @@ bool Script::SetNPCWeight(const SCRIPT_PARAMETER *apParameters, const char *apCo
 }   // namespace ns_Script_SetNPCWeight
 
 // @f4 0x140529230
-namespace ns_Script_ShowClosestLocationForSphere {
 // Always false (a trivial override).
 bool Script_ShowClosestLocationForSphere()
 {
     return false;
 }
-}   // namespace ns_Script_ShowClosestLocationForSphere
 
 // @f4 0x140529240
-namespace ns_Script_PrintShaderMacros {
 // Always false (a trivial override).
 bool Script_PrintShaderMacros()
 {
     return false;
 }
-}   // namespace ns_Script_PrintShaderMacros
 
 // @f4 0x140529250
-namespace ns_Script_ToggleAudioOverlay {
 // Always true (a trivial override).
 bool Script_ToggleAudioOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleAudioOverlay
 
 // @f4 0x140529260
-namespace ns_Script_TogglePapyrusLog {
 // Always true (a trivial override).
 bool Script_TogglePapyrusLog()
 {
     return true;
 }
-}   // namespace ns_Script_TogglePapyrusLog
 
 // @f4 0x140529270
 namespace ns_Script_DumpPapyrusStacks {
@@ -13296,7 +13050,6 @@ bool Script_DumpPapyrusStacks(void* context, void* const& item)
 }   // namespace ns_Script_DumpPapyrusStacks
 
 // @f4 0x140529290
-namespace ns_Script_DumpPapyrusTimers {
 extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
 void GameScript_TimerEventHandler_DumpTimerInfoToLog(void* manager, void* const& item);
@@ -13307,10 +13060,8 @@ bool Script_DumpPapyrusTimers(void* context, void* const& item)
     GameScript_TimerEventHandler_DumpTimerInfoToLog(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, item);
     return true;
 }
-}   // namespace ns_Script_DumpPapyrusTimers
 
 // @f4 0x1405292b0
-namespace ns_Script_DumpPapyrusLOSEvents {
 extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 
 void GameScript_LOSEventHandler_DumpLOSInfoToLog(void* manager, void* const& item);
@@ -13321,10 +13072,8 @@ bool Script_DumpPapyrusLOSEvents(void* context, void* const& item)
     GameScript_LOSEventHandler_DumpLOSInfoToLog(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, item);
     return true;
 }
-}   // namespace ns_Script_DumpPapyrusLOSEvents
 
 // @f4 0x1405292d0
-namespace ns_Script_DumpPapyrusDistanceEvents {
 extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 void GameScript_DistanceEventHandler_DumpDistanceInfoToLog(void* manager, void* const& item);
@@ -13335,7 +13084,6 @@ bool Script_DumpPapyrusDistanceEvents(void* context, void* const& item)
     GameScript_DistanceEventHandler_DumpDistanceInfoToLog(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, item);
     return true;
 }
-}   // namespace ns_Script_DumpPapyrusDistanceEvents
 
 // @f4 0x1405292f0
 namespace ns_Script_DumpPapyrusPersistenceInfo {
@@ -13574,49 +13322,39 @@ bool Cmd_DumpPapyrusEventRegistrations_Execute(const SCRIPT_PARAMETER* parameter
 }   // namespace ns_Script_DumpPapyrusEventRegistrations
 
 // @f4 0x140529690
-namespace ns_Script_ToggleContextOverlay {
 // Always true (a trivial override).
 bool Script_ToggleContextOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleContextOverlay
 
 // @f4 0x1405296c0
-namespace ns_Script_CreateGrassAt {
 // Always true (a trivial override).
 bool Script_CreateGrassAt()
 {
     return true;
 }
-}   // namespace ns_Script_CreateGrassAt
 
 // @f4 0x1405296d0
-namespace ns_Script_SetWarning {
 // Always true (a trivial override).
 bool Script_SetWarning()
 {
     return true;
 }
-}   // namespace ns_Script_SetWarning
 
 // @f4 0x1405296e0
-namespace ns_Script_TestFadeNodes {
 // Always true (a trivial override).
 bool Script_TestFadeNodes()
 {
     return true;
 }
-}   // namespace ns_Script_TestFadeNodes
 
 // @f4 0x1405296f0
-namespace ns_Script_SoundCatMod {
 // Always false (a trivial override).
 bool Script_SoundCatMod()
 {
     return false;
 }
-}   // namespace ns_Script_SoundCatMod
 
 // @f4 0x140529700
 namespace ns_Script_ShowLowMaxHeights {
@@ -13792,49 +13530,39 @@ bool Cmd_PrintQuestSceneInfo_Execute(const SCRIPT_PARAMETER* parameters, const c
 }   // namespace ns_Script_PrintQuestSceneInfoFunction
 
 // @f4 0x1405299c0
-namespace ns_Script_IsInvulnerableFunction {
 // Always true (a trivial override).
 bool Script_IsInvulnerableFunction()
 {
     return true;
 }
-}   // namespace ns_Script_IsInvulnerableFunction
 
 // @f4 0x1405299d0
-namespace ns_Script_ToggleHUDOverlay {
 // Always true (a trivial override).
 bool Script_ToggleHUDOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHUDOverlay
 
 // @f4 0x1405299e0
-namespace ns_Script_SetHUDOverlayMode {
 // Always true (a trivial override).
 bool Script_SetHUDOverlayMode()
 {
     return true;
 }
-}   // namespace ns_Script_SetHUDOverlayMode
 
 // @f4 0x1405299f0
-namespace ns_Script_ToggleWeaponOverlay {
 // Always true (a trivial override).
 bool Script_ToggleWeaponOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleWeaponOverlay
 
 // @f4 0x140529a00
-namespace ns_Script_ToggleAnimationOverlay {
 // Always true (a trivial override).
 bool Script_ToggleAnimationOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleAnimationOverlay
 
 // @f4 0x140529a10
 namespace ns_Script_ChangeAnimationArchetype {
@@ -15393,13 +15121,11 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }   // namespace ns_Script_RemoveModFunction
 
 // @f4 0x14052a960
-namespace ns_Script_SpawnTemplatedObjectFunction {
 // Always true (a trivial override).
 bool Script_SpawnTemplatedObjectFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SpawnTemplatedObjectFunction
 
 // @f4 0x14052a970
 namespace ns_Script_SetOutfit {
@@ -15941,13 +15667,11 @@ bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* a
 }   // namespace ns_Script_PreloadExterior
 
 // @f4 0x14052b140
-namespace ns_Script_TestPathFunction {
 // Always true (a trivial override).
 bool Script_TestPathFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TestPathFunction
 
 // @f4 0x14052b150
 namespace ns_Script_ToggleMTRFunction {
@@ -16338,49 +16062,39 @@ bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* parameters, const ch
 }   // namespace ns_Script_GetHelloorGreeting
 
 // @f4 0x14052bb40
-namespace ns_Script_RefreshFunction {
 // Always true (a trivial override).
 bool Script_RefreshFunction()
 {
     return true;
 }
-}   // namespace ns_Script_RefreshFunction
 
 // @f4 0x14052bb50
-namespace ns_Script_TestLoadingMenuFunction {
 // Always true (a trivial override).
 bool Script_TestLoadingMenuFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TestLoadingMenuFunction
 
 // @f4 0x14052bb60
-namespace ns_Script_RecalcInstanceDataFunction {
 // Always true (a trivial override).
 bool Script_RecalcInstanceDataFunction()
 {
     return true;
 }
-}   // namespace ns_Script_RecalcInstanceDataFunction
 
 // @f4 0x14052bb70
-namespace ns_Script_SetPyConsoleFunction {
 // Always true (a trivial override).
 bool Script_SetPyConsoleFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetPyConsoleFunction
 
 // @f4 0x14052bb80
-namespace ns_Script_SetLuaConsoleFunction {
 // Always true (a trivial override).
 bool Script_SetLuaConsoleFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetLuaConsoleFunction
 
 // @f4 0x14052bb90
 namespace ns_Script_DismemberActor {
@@ -16410,13 +16124,11 @@ bool Cmd_DismemberActor_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 }   // namespace ns_Script_DismemberActor
 
 // @f4 0x14052bc60
-namespace ns_Script_ToggleReferencePose {
 // Always true (a trivial override).
 bool Script_ToggleReferencePose()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleReferencePose
 
 // @f4 0x14052bc70
 namespace ns_Script_PlayEventCamera {
@@ -16487,40 +16199,32 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 auiArg0, unsign
 }   // namespace ns_Script_HasSharedPowerGridFunction
 
 // @f4 0x14052bda0
-namespace ns_Script_SetPersistLocFunction {
 // Always true (a trivial override).
 bool Script_SetPersistLocFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetPersistLocFunction
 
 // @f4 0x14052bdb0
-namespace ns_Script_SetLocRefTypeFunction {
 // Always true (a trivial override).
 bool Script_SetLocRefTypeFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SetLocRefTypeFunction
 
 // @f4 0x14052bdc0
-namespace ns_Script_ShowLocDataFunction {
 // Always true (a trivial override).
 bool Script_ShowLocDataFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowLocDataFunction
 
 // @f4 0x14052bdd0
-namespace ns_Script_ReserveLocFunction {
 // Always true (a trivial override).
 bool Script_ReserveLocFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ReserveLocFunction
 
 // @f4 0x14052bde0
 namespace ns_Script_UpdateAwakeSound {
@@ -16730,31 +16434,25 @@ bool Script::PauseSceneFunction(const SCRIPT_PARAMETER* apParameters, const char
 }   // namespace ns_Script_PauseSceneFunction
 
 // @f4 0x14052c580
-namespace ns_Script_CombineLoadedObjectsFunction {
 // Always true (a trivial override).
 bool Script_CombineLoadedObjectsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_CombineLoadedObjectsFunction
 
 // @f4 0x14052c590
-namespace ns_Script_ShowCombinedObjectsFunction {
 // Always true (a trivial override).
 bool Script_ShowCombinedObjectsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowCombinedObjectsFunction
 
 // @f4 0x14052c5a0
-namespace ns_Script_ShowMeshLODFunction {
 // Always true (a trivial override).
 bool Script_ShowMeshLODFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowMeshLODFunction
 
 // @f4 0x14052c5b0
 namespace ns_Script_ForceKillSound {
@@ -17036,22 +16734,18 @@ bool Script_ForcePersistentFunction(const ScriptParameter* parameters, const uin
 }   // namespace ns_Script_ForcePersistentFunction
 
 // @f4 0x14052c950
-namespace ns_Script_ChangeStanceFunction {
 // Always false (a trivial override).
 bool Script_ChangeStanceFunction()
 {
     return false;
 }
-}   // namespace ns_Script_ChangeStanceFunction
 
 // @f4 0x14052c960
-namespace ns_Script_AuditionSoundDescriptor {
 // Always true (a trivial override).
 bool Script_AuditionSoundDescriptor()
 {
     return true;
 }
-}   // namespace ns_Script_AuditionSoundDescriptor
 
 // @f4 0x14052c970
 namespace ns_Script_PushSoundCategorySnapshot {
@@ -17129,22 +16823,18 @@ bool Cmd_RemoveSoundCategorySnapshot_Execute(const SCRIPT_PARAMETER* parameters,
 }   // namespace ns_Script_RemoveSoundCategorySnapshot
 
 // @f4 0x14052caa0
-namespace ns_Script_BuildAnimationDataFunction {
 // Always false (a trivial override).
 bool Script_BuildAnimationDataFunction()
 {
     return false;
 }
-}   // namespace ns_Script_BuildAnimationDataFunction
 
 // @f4 0x14052cab0
-namespace ns_Script_CaptureNextFrameGPU {
 // Always true (a trivial override).
 bool Script_CaptureNextFrameGPU()
 {
     return true;
 }
-}   // namespace ns_Script_CaptureNextFrameGPU
 
 // @f4 0x14052cac0
 namespace ns_Script_TogglePreCulling {
@@ -17489,22 +17179,18 @@ bool Cmd_SetForceSpeechChallengeAlwaysFail_Execute(const SCRIPT_PARAMETER* param
 }   // namespace ns_Script_SetForceSpeechChallengeFailFunction
 
 // @f4 0x14052cfd0
-namespace ns_Script_RunMaterialsAnalysis {
 // Always true (a trivial override).
 bool Script_RunMaterialsAnalysis()
 {
     return true;
 }
-}   // namespace ns_Script_RunMaterialsAnalysis
 
 // @f4 0x14052cfe0
-namespace ns_Script_CaptureMessages {
 // Always true (a trivial override).
 bool Script_CaptureMessages()
 {
     return true;
 }
-}   // namespace ns_Script_CaptureMessages
 
 // @f4 0x14052cff0
 namespace ns_Script_ToggleDynamicObjectQueryManagerFunction {
@@ -17606,13 +17292,11 @@ uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t a
 }   // namespace ns_Script_CalculateWorkshopBudgetFunction
 
 // @f4 0x14052d150
-namespace ns_Script_ToggleLookAtDebugFunction {
 // Always true (a trivial override).
 bool Script_ToggleLookAtDebugFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleLookAtDebugFunction
 
 // @f4 0x14052d160
 namespace ns_Script_ToggleMTAFunction {
@@ -17958,7 +17642,6 @@ bool Cmd_StoreInWorkshop_Execute(const SCRIPT_PARAMETER* parameters, const char*
 }   // namespace ns_Script_StoreInWorkshopFunction
 
 // @f4 0x14052d590
-namespace ns_Script_ExportInstanceNamingRulesFunction {
 // src: reasoned name
 
 void BGSInstanceNamingRules_Export();
@@ -17968,16 +17651,13 @@ bool Script_ExportInstanceNamingRulesFunction()
     BGSInstanceNamingRules_Export();
     return 1;
 }
-}   // namespace ns_Script_ExportInstanceNamingRulesFunction
 
 // @f4 0x14052d5b0
-namespace ns_Script_GetOrbisModInfoFunction {
 // Always true (a trivial override).
 bool Script_GetOrbisModInfoFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetOrbisModInfoFunction
 
 // @f4 0x14052d5c0
 namespace ns_Script_SetConsoleOutputFileFunction {
@@ -18020,10 +17700,8 @@ bool Script_SetConsoleOutputFileFunction(const ScriptParameters* parameters, con
 }   // namespace ns_Script_SetConsoleOutputFileFunction
 
 // @f4 0x14052d6a0
-namespace ns_Script_ForceFileCacheFunction {
 // Always true (a trivial override).
 bool Script_ForceFileCacheFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ForceFileCacheFunction

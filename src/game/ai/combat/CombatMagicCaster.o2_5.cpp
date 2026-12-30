@@ -9,7 +9,6 @@
 #include "shared/CombatObjectBase.h"
 
 // @f4 0x141083500
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive(void)
@@ -17,10 +16,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141083510
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterParalyze(void)
@@ -28,10 +25,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x141083520
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterReanimate();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterReanimate(void)
@@ -39,10 +34,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterReanimate();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x141083530
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterRestore {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterRestore(void)
@@ -50,10 +43,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141083540
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterScript {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterScript(void)
@@ -61,10 +52,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x141083550
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterStagger {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterStagger(void)
@@ -72,10 +61,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x141083560
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterSummon {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterSummon(void)
@@ -83,10 +70,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141083570
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void)
@@ -94,10 +79,8 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x141083580
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterWard {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterWard(void)
@@ -105,7 +88,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141083590
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster {
@@ -138,16 +120,13 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Ent
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2
 
 // @f4 0x1410835d0
-namespace ns_BSTScatterTableKernel_HashToIndex_CombatMagicEffectData {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_CombatMagicEffectData
 
 // @f4 0x1410835e0
-namespace ns_BSTScatterTableKernel_InitializeTable_CombatMagicEffectData {
 struct ArrayObject
 {
     int32_t unk0;
@@ -169,15 +148,12 @@ void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* ob
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_CombatMagicEffectData
 
 // @f4 0x141083600
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData
 
 // @f4 0x141083610
 namespace ns_CombatState_QAnticipatedThreatArray {
@@ -296,20 +272,16 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatM
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager
 
 // @f4 0x1410836a0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatMagicEffectData {
 void* BSTScatterTableDefaultKVStorage_QKey_CombatMagicEffectData(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatMagicEffectData
 
 // @f4 0x1410836b0
-namespace ns_BSTScatterTableEntry_QKey_CombatMagicEffectData {
 void* BSTScatterTableEntry_QKey_CombatMagicEffectData(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatMagicEffectData
 
 // @f4 0x1410836c0
 namespace ns_CombatMagicItemData_QMagic {
@@ -1501,53 +1473,41 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141083f70
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterScript {
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>,
 // virtual function slot 15. Default no-op behavior.
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterScript()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x141083f80
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterStagger {
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterStagger()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x141083f90
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterSummon {
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterSummon()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141083fa0
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x141083fb0
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterWard {
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterWard()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141083fc0
-namespace ns_CombatMagicCaster_Unequip {
 // Does nothing (an empty override or callback).
 void CombatMagicCaster_Unequip()
 {
 }
-}   // namespace ns_CombatMagicCaster_Unequip
 
 // @f4 0x142ab94a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster {
@@ -1570,7 +1530,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster
 
 // @f4 0x142ab94d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMagicCaster {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1578,7 +1537,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMagicCaster
 
 // @f4 0x142ab94e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster {
@@ -1636,7 +1594,6 @@ void init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster
 
 // @f4 0x142ab9530
-namespace ns_init_CombatMagicEffectDataArray {
 struct Setting;
 class TESFileArray;
 struct ActorValueInfo {
@@ -1964,7 +1921,6 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[26].end = GetEffectScoreScript;
 
 }
-}   // namespace ns_init_CombatMagicEffectDataArray
 
 // @f4 0x142ab9d80
 namespace ns_init_DEG_120_CombatMagicCaster {

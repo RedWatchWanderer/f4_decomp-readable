@@ -870,11 +870,9 @@ SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNo
 SettingT<INISettingCollection> fDefaultTimeAheadToCalculateGoalS("fDefaultTimeAheadToCalculateGoal:Pathfinding", 2.0f);
 
 // @f4 0x142bba3c0
-namespace ns_atexit_fDistanceToStopMultiplierToBuildNewPathS {
 // src: PC_PDB_2019 0x142a5b2c0: fDistanceToStopMultiplierToBuildNewPathS. One definition, two functions: its dynamic initializer 0x142a5b2c0 and its atexit
 // destructor 0x142bba3c0.
 SettingT<INISettingCollection> fDistanceToStopMultiplierToBuildNewPathS("fDistanceToStopMultiplierToBuildNewPath:Pathfinding", 1.2f);
-}   // namespace ns_atexit_fDistanceToStopMultiplierToBuildNewPathS
 
 // @f4 0x142bba400
 // src: PC_PDB_2019 0x142a5b330: fFollowingCompanionFailsAtDistanceRatio. One definition, two functions: its dynamic initializer 0x142a5b330 and its atexit
@@ -894,11 +892,9 @@ SettingT<INISettingCollection> fFollowingCompanionPreferredWarpDistance("fFollow
 SettingT<INISettingCollection> fMaxSpeedPercentageReachedToMakeNewPathS("fMaxSpeedPercentageReachedToMakeNewPath:Pathfinding", 0.1f);
 
 // @f4 0x142bba4c0
-namespace ns_atexit_fMaxTimeToStartMovingS {
 // src: PC_PDB_2019 0x142a5b4c0: fMaxTimeToStartMovingS. One definition, two functions: its dynamic initializer 0x142a5b4c0 and its atexit
 // destructor 0x142bba4c0.
 SettingT<INISettingCollection> fMaxTimeToStartMovingS("fMaxTimeToStartMoving:Pathfinding", 1.0f);
-}   // namespace ns_atexit_fMaxTimeToStartMovingS
 
 // @f4 0x142bba500
 // src: PC_PDB_2019 0x142a5b530: fMinTimeToStartMovingS. One definition, two functions: its dynamic initializer 0x142a5b530 and its atexit
@@ -918,11 +914,9 @@ SettingT<INISettingCollection> fPathDistanceOnNewPathToCheckSpeedS("fDistanceToC
 SettingT<INISettingCollection> fPercentageOfRadiusToStartPathingIntoRequestS("fPercentageOfRadiusToStartPathingIntoRequest:Pathfinding", 0.8f);
 
 // @f4 0x142bba5c0
-namespace ns_atexit_fPrecentageMinRadiusToGetFollowersToS {
 // src: PC_PDB_2019 0x142a5b680: fPrecentageMinRadiusToGetFollowersToS. One definition, two functions: its dynamic initializer 0x142a5b680 and its atexit
 // destructor 0x142bba5c0.
 SettingT<INISettingCollection> fPrecentageMinRadiusToGetFollowersToS("fPrecentageMinRadiusToGetFollowersTo:Pathfinding", 0.9f);
-}   // namespace ns_atexit_fPrecentageMinRadiusToGetFollowersToS
 
 // @f4 0x142bba600
 // src: PC_PDB_2019 0x142a5bb00: uFollowingCompanionFailsBeforeWarpAttempt. One definition, two functions: its dynamic initializer 0x142a5bb00 and its atexit

@@ -11619,7 +11619,6 @@ void BSScript_UnlinkedTypes_FunctionDebugInfo_Swap(Object* apArg1, Object2* apAr
 }   // namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_Swap
 
 // @f4 0x142730330
-namespace ns_BSScript_UnlinkedTypes_StructOrderInfo_Swap {
 // BSScript_UnlinkedTypes_StructOrderInfo_Swap: 198 bytes.
 // Swap two engine records that own two pointer-sized handles plus several scalar fields.
 
@@ -11666,7 +11665,6 @@ void BSScript_UnlinkedTypes_StructOrderInfo_Swap(SwapRecord* first, SwapRecord* 
     swapValue(second->field18, first->field18);
     swapValue(second->field20, first->field20);
 }
-}   // namespace ns_BSScript_UnlinkedTypes_StructOrderInfo_Swap
 
 // @f4 0x142730630
 namespace ns_BSScript_CompiledScriptLoader_VersionOlderThan {

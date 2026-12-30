@@ -6,7 +6,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14006cfe0
-namespace ns_EffectItem_Compare {
 // Effect item data: magnitude, area and duration. // src: PDB 1.10.155
 struct EffectItemDataFields
 {
@@ -82,10 +81,8 @@ bool EffectItem_Compare(EffectItemFields* thisItem, const EffectItemFields* othe
 different:
 	return true;
 }
-}   // namespace ns_EffectItem_Compare
 
 // @f4 0x14006df40
-namespace ns_EffectItemReplaceTagsFunc_operator_call {
 template<class Char, int Limit, class Policy> class BSStringT {
 public:
     Char *pString;
@@ -164,4 +161,3 @@ const char *EffectItemReplaceTagsFunc::operator()(const char *apTag, const char 
     return result.pString ? result.pString : "";
 }
 }
-}   // namespace ns_EffectItemReplaceTagsFunc_operator_call

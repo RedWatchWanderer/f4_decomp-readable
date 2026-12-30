@@ -8,7 +8,6 @@
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbPhysicsUtils_applyHardKeyFrame {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define g_vectorfConstants g_vectorfConstants_2
@@ -81,7 +80,6 @@ void hkbPhysicsUtils::applyHardKeyFrame(hkbPhysicsInterface *physicsInterface,
     physicsInterface->setAngularVelocity(rigidBody, angularVelocity);
   }
 }
-}   // namespace ns_hkbPhysicsUtils_applyHardKeyFrame
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

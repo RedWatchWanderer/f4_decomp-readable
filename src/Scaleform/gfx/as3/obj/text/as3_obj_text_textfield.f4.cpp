@@ -10686,7 +10686,6 @@ void MovieObject::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet
 
 // @f4 0x1423b39d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet {
 struct UnkValueA;
 struct UnkValueB;
 
@@ -11022,7 +11021,6 @@ void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSe
     node->SetA(converterA->Scaleform_Render_Text_TextFormat_Merge(source));
     node->SetB(converterB->Scaleform_Render_Text_ParagraphFormat_Merge(extra));
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet
 
 // @f4 0x1423b3bd0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts {

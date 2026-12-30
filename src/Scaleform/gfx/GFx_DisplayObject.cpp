@@ -318,7 +318,6 @@ Transform* Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(Transform* t
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor
 
 // @f4 0x1421e3e20
-namespace ns_Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor {
 struct TransformState
 {
     void* unk00;
@@ -343,7 +342,6 @@ TransformState* Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor(TransformState* 
     self->values[10] = 1.0f;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor
 
 // @f4 0x1421e3eb0
 namespace ns_Scaleform_GFx_CharacterHandle_dtor {
@@ -6412,7 +6410,6 @@ void Scaleform::GFx::DisplayObject::OnEventLoad()
 }   // namespace ns_Scaleform_GFx_DisplayObject_OnEventLoad
 
 // @f4 0x1421e7a50
-namespace ns_Scaleform_GFx_DisplayObjectBase_OnEventLoad {
 struct FlagsObject
 {
     uint8_t unk00[0x6a];
@@ -6423,10 +6420,8 @@ void Scaleform_GFx_DisplayObjectBase_OnEventLoad(FlagsObject* object)
 {
     object->flags |= 0x2000;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_OnEventLoad
 
 // @f4 0x1421e7a60
-namespace ns_Scaleform_GFx_DisplayObject_OnEventUnload {
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_OnEventUnload(void);
 
@@ -6445,7 +6440,6 @@ void Scaleform_GFx_DisplayObject_OnEventUnload(int64_t self)
                      ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x50)))((uint64_t)(self + (uint64_t)value1 * 4));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObject_OnEventUnload
 
 // @f4 0x1421e7ab0
 namespace ns_Scaleform_GFx_DisplayObjectBase_OnEventUnload {
@@ -6647,7 +6641,6 @@ bool Scaleform_GFx_DisplayObjectBase_OnUnloading()
 }
 
 // @f4 0x1421e7d20
-namespace ns_Scaleform_GFx_DisplayObject_ResetClipDepth {
 struct ChildList;
 struct Group;
 struct Child;
@@ -6696,7 +6689,6 @@ void Scaleform_GFx_DisplayObject_ResetClipDepth(Child* child)
     }
     child->pending = 0;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObject_ResetClipDepth
 
 // @f4 0x1421e7de0
 namespace ns_Scaleform_GFx_CharacterHandle_ResetName {

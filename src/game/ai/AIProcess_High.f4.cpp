@@ -9171,7 +9171,6 @@ void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessDat
 }   // namespace ns_MiddleHighUtil_ClearReservation
 
 // @f4 0x140e61890
-namespace ns_LoadGame_AvoidArea {
 
 
 struct LoadGame_AvoidArea_Scratch;
@@ -9217,7 +9216,6 @@ void LoadGame_AvoidArea_Object::LoadGame_AvoidArea(LoadGame_AvoidArea_Stream* st
     BGSLoadGameBuffer_LoadFormID(stream, &id);
     reference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));
 }
-}   // namespace ns_LoadGame_AvoidArea
 
 // @f4 0x140e619c0
 namespace ns_SaveGame_DetectionEvent {
@@ -11169,11 +11167,9 @@ SettingT<INISettingCollection> fActivateDoorFailedTimer("fActivateDoorFailedTime
 SettingT<INISettingCollection> fDeathForceCleared("fDeathForceCleared:Combat", 1.0f);
 
 // @f4 0x142bdf730
-namespace ns_atexit_fINIDetectDoorsForPathingTime {
 // src: PC_PDB_2019 0x142aa8470: fINIDetectDoorsForPathingTime. One definition, two functions: its dynamic initializer 0x142aa8470 and its atexit
 // destructor 0x142bdf730.
 SettingT<INISettingCollection> fINIDetectDoorsForPathingTime("fINIDetectDoorsForPathingTime:Pathing", 0.5f);
-}   // namespace ns_atexit_fINIDetectDoorsForPathingTime
 
 // @f4 0x142bdf770
 // src: PC_PDB_2019 0x142aa8520: fMotionFeedbackMinAngleDelta. One definition, two functions: its dynamic initializer 0x142aa8520 and its atexit
@@ -11181,11 +11177,9 @@ SettingT<INISettingCollection> fINIDetectDoorsForPathingTime("fINIDetectDoorsFor
 SettingT<INISettingCollection> fMotionFeedbackMinAngleDelta("fMotionFeedbackMinAngleDelta:Animation", 20.0f);
 
 // @f4 0x142bdf7b0
-namespace ns_atexit_fMotionFeedbackMinSpeed {
 // src: PC_PDB_2019 0x142aa8590: fMotionFeedbackMinSpeed. One definition, two functions: its dynamic initializer 0x142aa8590 and its atexit
 // destructor 0x142bdf7b0.
 SettingT<INISettingCollection> fMotionFeedbackMinSpeed("fMotionFeedbackMinSpeed:Animation", 5.0f);
-}   // namespace ns_atexit_fMotionFeedbackMinSpeed
 
 // @f4 0x142bdf7f0
 // src: PC_PDB_2019 0x142aa8600: fMotionFeedbackMinSpeedDelta. One definition, two functions: its dynamic initializer 0x142aa8600 and its atexit
@@ -11193,11 +11187,9 @@ SettingT<INISettingCollection> fMotionFeedbackMinSpeed("fMotionFeedbackMinSpeed:
 SettingT<INISettingCollection> fMotionFeedbackMinSpeedDelta("fMotionFeedbackMinSpeedDelta:Animation", 25.0f);
 
 // @f4 0x142bdf830
-namespace ns_atexit_fMotionFeedbackMinTime {
 // src: PC_PDB_2019 0x142aa8670: fMotionFeedbackMinTime. One definition, two functions: its dynamic initializer 0x142aa8670 and its atexit
 // destructor 0x142bdf830.
 SettingT<INISettingCollection> fMotionFeedbackMinTime("fMotionFeedbackMinTime:Animation", 0.5f);
-}   // namespace ns_atexit_fMotionFeedbackMinTime
 
 // @f4 0x142bdf910
 // src: PC_PDB_2019 0x142aa87a0: iFlightLandingSearchMaxAttempts. One definition, two functions: its dynamic initializer 0x142aa87a0 and its atexit

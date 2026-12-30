@@ -217,7 +217,6 @@ VATSCamera::BaseCamera::BaseCamera()
 }   // namespace ns_VATSCamera_BaseCamera_ctor
 
 // @f4 0x14083dfc0
-namespace ns_VATSCamera_BaseCamera_dtor {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedAt90 {
 public:
@@ -241,7 +240,6 @@ void VATSCamera_BaseCamera_dtor(HolderAt90* holder)
         held->DeleteThis();
     }
 }
-}   // namespace ns_VATSCamera_BaseCamera_dtor
 
 // @f4 0x14083dff0
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -358,7 +356,6 @@ Camera::~Camera() throw()
 }   // namespace ns_VATSCamera_Camera_dtor
 
 // @f4 0x14083e140
-namespace ns_VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState {
 // src: reasoned name. An object with a void* field at +0xb0.
 struct FieldHolder_ptr_b0 {
     char unk00[0xb0];
@@ -370,7 +367,6 @@ void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_
 {
     return holder->field;
 }
-}   // namespace ns_VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState
 
 // @f4 0x14083e150
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState {

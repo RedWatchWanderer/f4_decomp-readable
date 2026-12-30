@@ -10,7 +10,6 @@
 #include "types/TESEscortPackageData.h"
 
 // @f4 0x140f53660
-namespace ns_EscortActorPackageData_GetNumEscortedActorsOfType {
 class Actor;
 class TESBoundObject;
 class TESObjectREFR;
@@ -118,4 +117,3 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, TESBou
     }
     return count;
 }
-}   // namespace ns_EscortActorPackageData_GetNumEscortedActorsOfType

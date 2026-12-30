@@ -3,7 +3,6 @@
 #include <type_traits>
 
 // @f4 0x14260b1f0
-namespace ns_bnet_EventLog_CollectErrorRequest_ctor {
 extern const char str_error[];          // "error"
 extern const char str_product_id[];          // "product_id"
 extern const char str_application_json[];          // "application/json"
@@ -184,4 +183,3 @@ void RestartStorage(StringStorage<Char>& storage)
 }
 }
 }
-}   // namespace ns_bnet_EventLog_CollectErrorRequest_ctor

@@ -6,7 +6,6 @@
 #include <stdlib.h>
 
 // @f4 0x1428dfbb0
-namespace ns_BSWaterShaderVertexConstants_GetString {
 // Returns the name of a water shader vertex constant by index.  src: a string in the executable (the default case
 // names the function)
 
@@ -36,7 +35,6 @@ namespace BSWaterShaderVertexConstants
 		}
 	}
 }
-}   // namespace ns_BSWaterShaderVertexConstants_GetString
 
 // @f4 0x1428dfc40
 int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
@@ -216,7 +214,6 @@ char const* BSWaterShaderSamplers_GetString(unsigned int x)
 }
 
 // @f4 0x1428dff70
-namespace ns_BSWaterShaderMacros_Get {
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -341,7 +338,6 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     macros[count].definition = 0;
     return macros;
 }
-}   // namespace ns_BSWaterShaderMacros_Get
 
 // @f4 0x1428e01c0
 // Returns argument 1 unchanged.

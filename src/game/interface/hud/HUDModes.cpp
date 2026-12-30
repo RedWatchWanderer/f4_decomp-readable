@@ -11,7 +11,6 @@
 #include "shared/StringHandle.h"
 
 // @f4 0x140a4ede0
-namespace ns_ContainsHUDMode {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -28,7 +27,6 @@ bool ContainsHUDMode(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_ContainsHUDMode
 
 // @f4 0x140a4ee40
 namespace ns_GetTopMode {

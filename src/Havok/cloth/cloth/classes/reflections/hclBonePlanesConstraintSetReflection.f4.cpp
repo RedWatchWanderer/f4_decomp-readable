@@ -5,7 +5,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141df5b30
-namespace ns_finishLoadedObjecthclBonePlanesConstraintSet {
 // finishLoadedObjecthclBonePlanesConstraintSet: finishes a loaded hclBonePlanesConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -20,4 +19,3 @@ void finishLoadedObjecthclBonePlanesConstraintSet(void* a_object, uint32_t a_fla
 {
     ::new (a_object) hclBonePlanesConstraintSet(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclBonePlanesConstraintSet

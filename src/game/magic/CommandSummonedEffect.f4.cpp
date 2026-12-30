@@ -12,7 +12,6 @@
 #include "shared/EffectSetting.h"
 
 // @f4 0x140c58b80
-namespace ns_CheckCommandSummonedTarget {
 
 
 
@@ -123,4 +122,3 @@ bool CheckCommandSummonedTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 }
 
 }
-}   // namespace ns_CheckCommandSummonedTarget

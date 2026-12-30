@@ -86,7 +86,6 @@ int PathingRequest_GetClassType()
 }   // namespace ns_PathingRequest_GetClassType
 
 // @f4 0x14077b680
-namespace ns_PathingRequest_Write {
 void BSPathingRequest_Write();
 
 void PathingRequest_Write(void)
@@ -94,10 +93,8 @@ void PathingRequest_Write(void)
     BSPathingRequest_Write();
     return;
 }
-}   // namespace ns_PathingRequest_Write
 
 // @f4 0x14077b690
-namespace ns_PathingRequest_Read {
 void BSPathingRequest_Read();
 
 void PathingRequest_Read(void)
@@ -105,7 +102,6 @@ void PathingRequest_Read(void)
     BSPathingRequest_Read();
     return;
 }
-}   // namespace ns_PathingRequest_Read
 
 // @f4 0x14077b6a0
 namespace ns_AutoRegisterCreator_ctor_PathingRequest {
@@ -455,7 +451,6 @@ Result1* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
 
 // @f4 0x14077ba60
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -466,7 +461,6 @@ void BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy(void*, BSPathingR
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a65a80

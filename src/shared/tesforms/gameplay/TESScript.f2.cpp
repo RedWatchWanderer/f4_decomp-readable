@@ -6,7 +6,6 @@
 #include "types/SCRIPT_EFFECT_DATA.h"
 
 // @f4 0x1404e10e0
-namespace ns_ScriptLocals_SaveGame {
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -155,4 +154,3 @@ void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     const bool actionFlag = GetActionFlag(0, 0x1000);
     apSaveGameBuffer->Write(actionFlag);
 }
-}   // namespace ns_ScriptLocals_SaveGame

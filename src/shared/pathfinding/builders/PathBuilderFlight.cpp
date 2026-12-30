@@ -89,7 +89,6 @@ int PathBuilderFlight_lambda_214aefa3_operator_call(Target** slot)
 }   // namespace ns_PathBuilderFlight_lambda_214aefa3_operator_call
 
 // @f4 0x1407a1010
-namespace ns_PathBuilderFlight_GetMaximumHeightAtLocation {
 extern "C" void* BSPathingLocation_GetCell(void* self);
 
 struct Cls {
@@ -122,7 +121,6 @@ extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* ar
     }
     return result;
 }
-}   // namespace ns_PathBuilderFlight_GetMaximumHeightAtLocation
 
 // @f4 0x1407a13b0
 namespace ns_PathBuilderFlight_SmoothPositions {
@@ -650,7 +648,6 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<NiPoint
 }   // namespace ns_BSTArray_ConstructItems_BSPathingAvoidNode_PathBuilderFlight
 
 // @f4 0x1407a27b0
-namespace ns_BSTArray_ForEach_lambda_1db7676f {
 class Visitor
 {
 public:
@@ -681,7 +678,6 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_1db7676f
 
 // @f4 0x1407a2830
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFly {
@@ -1037,7 +1033,6 @@ NiPoint3ScrapArray* NiPoint3ScrapArray::BSScrapArray(uint32_t count)
 }   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight
 
 // @f4 0x1407a2d90
-namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight_2 {
 void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
 void* BSScrapArray_NiPoint3_ctor_uint(void* apThis)
@@ -1045,7 +1040,6 @@ void* BSScrapArray_NiPoint3_ctor_uint(void* apThis)
 	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight_2
 
 // @f4 0x1407a2dc0
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_ctor {
@@ -2211,7 +2205,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBu
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight
 
 // @f4 0x142a66960
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PathBuilderFlight {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2219,7 +2212,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PathBuilderFlight
 
 // @f4 0x142a66970
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {
@@ -2315,7 +2307,6 @@ void init_DEG_90_PathBuilderFlight()
 }   // namespace ns_init_DEG_90_PathBuilderFlight
 
 // @f4 0x142a66a30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight {
 extern unsigned char EmptyIdentifierSC_PathBuilderFlight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2323,7 +2314,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathBuilderFlight, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight
 
 // @f4 0x142a66a40
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath {
@@ -2541,7 +2531,6 @@ void init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight
 
 // @f4 0x142bbe660
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2556,7 +2545,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight
 
 // @f4 0x142bbe6c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {

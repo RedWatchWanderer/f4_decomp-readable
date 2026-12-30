@@ -93,7 +93,6 @@ void hclConstraintSet_getTransformSetUsage(hclConstraintSet* object)
 }
 
 // @f4 0x141f78350
-namespace ns_hkEnum_hclConstraintSetType_unsigned_int_ctor {
 struct Self141f78350 {
     int value;
 };
@@ -104,4 +103,3 @@ Self141f78350* hkEnum_hclConstraintSetType_unsigned_int_ctor(Self141f78350* self
     self->value = value;
     return self;
 }
-}   // namespace ns_hkEnum_hclConstraintSetType_unsigned_int_ctor

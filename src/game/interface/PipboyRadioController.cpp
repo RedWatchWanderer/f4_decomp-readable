@@ -49,7 +49,6 @@ bool PipboyRadioController_lambda_4b841932_operator_call(void* context, Entry** 
 }   // namespace ns_PipboyRadioController_lambda_4b841932_operator_call
 
 // @f4 0x140c3f2b0
-namespace ns_PipboyRadioController_ctor {
 struct Object
 {
     Object* PipboyRadioController_ctor();
@@ -63,7 +62,6 @@ Object* Object::PipboyRadioController_ctor()
     value = 0x7f7fffff;
     return this;
 }
-}   // namespace ns_PipboyRadioController_ctor
 
 // @f4 0x140c3f550
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -191,7 +189,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }
 
 // @f4 0x142a92b10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyRadioController {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -204,7 +201,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyRadioController
 
 // @f4 0x142a92b60
 void atexit_atonexit(void (*)());
@@ -257,7 +253,6 @@ void init_DEG_1_PipboyRadioController()
 }
 
 // @f4 0x142a92bd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioController {
 extern unsigned char EmptyIdentifierSC_PipboyRadioController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -265,7 +260,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyRadioController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioController
 
 // @f4 0x142a92be0
 extern float fHk2BSScaleSC_PipboyRadioController;
@@ -392,11 +386,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyRadioControlle
 }
 
 // @f4 0x142bd4090
-namespace ns_atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strRadioTuneVar;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar() { BSFixedString_dtor(&strRadioTuneVar); }
-}   // namespace ns_atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar

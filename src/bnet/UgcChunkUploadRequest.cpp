@@ -5,7 +5,6 @@
 #include <xutility>
 
 // @f4 0x142698750
-namespace ns_bnet_UgcChunkUploadRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,10 +30,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcChunkUploadRequest_dtor
 
 // @f4 0x142698830
-namespace ns_bnet_UgcChunkUploadRequest_ApplyResponse {
 namespace bnet {
 
 struct HttpResponse {
@@ -116,7 +113,6 @@ bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::bnet_UgcChunkUploadRe
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(result, slot);
     return result;
 }
-}   // namespace ns_bnet_UgcChunkUploadRequest_ApplyResponse
 
 // @f4 0x142698950
 namespace ns_bnet_UgcChunkUploadRequest_GetBody {

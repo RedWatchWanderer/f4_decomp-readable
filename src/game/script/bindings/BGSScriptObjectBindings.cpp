@@ -6402,7 +6402,6 @@ void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper
 
 // @f4 0x1413e3180
-namespace ns_BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable {
 void BSScript_Variable_AsVar(void*, void*);
 
 void* BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable(void* apArg1, void* apArg2)
@@ -6410,7 +6409,6 @@ void* BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable(void* apArg1, vo
     BSScript_Variable_AsVar(apArg2, apArg1);
     return apArg1;
 }
-}   // namespace ns_BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable
 
 // @f4 0x1413e31a0
 namespace ns_BSScript_Object_GetBoundToCObject {
@@ -9415,7 +9413,6 @@ void init_DEG_1_BGSScriptObjectBindings()
 }   // namespace ns_init_DEG_1_BGSScriptObjectBindings
 
 // @f4 0x142ad96c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScriptObjectBindings {
 extern unsigned char EmptyIdentifierSC_BGSScriptObjectBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9423,7 +9420,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSScriptObjectBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSScriptObjectBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScriptObjectBindings
 
 // @f4 0x142ad96d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScriptObjectBindings {

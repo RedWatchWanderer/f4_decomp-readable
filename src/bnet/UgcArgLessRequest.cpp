@@ -5,7 +5,6 @@
 #include "shared/Input.h"
 
 // @f4 0x1426249a0
-namespace ns_bnet_UgcArgLessRequest_ctor {
 extern unsigned char str_application_json[];
 extern unsigned char bnet_UgcArgLessRequest_vftable[];
 extern unsigned char str_content_id[];
@@ -36,10 +35,8 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 arg4, int ar
     bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)str_content_id, value2);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
-}   // namespace ns_bnet_UgcArgLessRequest_ctor
 
 // @f4 0x142624a70
-namespace ns_bnet_UgcArgLessRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -65,10 +62,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcArgLessRequest_dtor
 
 // @f4 0x142624b50
-namespace ns_bnet_UgcArgLessRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -110,4 +105,3 @@ void* bnet_UgcArgLessRequest_ApplyResponse(Owner* owner, void* output, Input* in
     }
     return output;
 }
-}   // namespace ns_bnet_UgcArgLessRequest_ApplyResponse

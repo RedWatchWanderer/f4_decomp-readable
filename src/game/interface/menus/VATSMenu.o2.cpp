@@ -31,7 +31,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMe
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu
 
 // @f4 0x142a8c5e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -39,10 +38,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSMenu
 
 // @f4 0x142a8c5f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATSMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -55,7 +52,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATSMenu
 
 // @f4 0x142a8c640
 void atexit_atonexit(void (*)());
@@ -174,7 +170,6 @@ void init_DEG_1_VATSMenu()
 }   // namespace ns_init_DEG_1_VATSMenu
 
 // @f4 0x142a8c710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu {
 extern unsigned char EmptyIdentifierSC_VATSMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -182,7 +177,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu
 
 // @f4 0x142a8c720
 extern unsigned char VATSMenuPrivate_PotentialTargets[];
@@ -200,7 +194,6 @@ void init_VATSMenuPrivate_PotentialTargets()
 }
 
 // @f4 0x142a8c750
-namespace ns_init_VATSMenuPrivate_VATSMenuFactory {
 extern unsigned char VATSMenuPrivate_VATSMenuName[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -217,7 +210,6 @@ void init_VATSMenuPrivate_VATSMenuFactory()
     }
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, VATSMenuPrivate_StaticUpdate);
 }
-}   // namespace ns_init_VATSMenuPrivate_VATSMenuFactory
 
 // @f4 0x142a8c7a0
 namespace ns_init_bVATSMovementEvents {
@@ -328,7 +320,6 @@ void init_bhkConvert_vHk2BSScaleSC_VATSMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSMenu
 
 // @f4 0x142bd11c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -343,7 +334,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu
 
 // @f4 0x142bd1220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu {

@@ -93,7 +93,6 @@ void DestroyMovementPathManagerAgent(MovementPathManagerAgent* agent)
 }   // namespace ns_MovementPathManagerAgent_dtor
 
 // @f4 0x1424feec0
-namespace ns_MovementPathManagerAgent_GetPathManagerAgentType {
 struct Virtual2
 {
 	virtual void F0();
@@ -104,10 +103,8 @@ void MovementPathManagerAgent_GetPathManagerAgentType(char* apThis)
 {
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
-}   // namespace ns_MovementPathManagerAgent_GetPathManagerAgentType
 
 // @f4 0x1424feee0
-namespace ns_MovementPathManagerAgent_GetPipelineStageInterface {
 extern "C" {
     extern const void* IMovementPathManagerAgent_StageString;
 }
@@ -128,7 +125,6 @@ extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject
     }
     return nullptr;
 }
-}   // namespace ns_MovementPathManagerAgent_GetPipelineStageInterface
 
 // @f4 0x1424fef00
 namespace ns_MovementPathManagerArbiter_ctor {
@@ -468,13 +464,11 @@ bool MovementPathManagerArbiter_GetArbiterSaveType(const MovementPathManagerArbi
 }   // namespace ns_MovementPathManagerArbiter_GetArbiterSaveType
 
 // @f4 0x1424ff260
-namespace ns_MovementPathManagerArbiter_QClassArbiterSaveType {
 // Always true (a trivial override).
 bool MovementPathManagerArbiter_QClassArbiterSaveType()
 {
     return true;
 }
-}   // namespace ns_MovementPathManagerArbiter_QClassArbiterSaveType
 
 // @f4 0x1424ff270
 namespace ns_MovementPathManagerArbiter_Activate {
@@ -834,7 +828,6 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
 }   // namespace ns_MovementPathManagerArbiter_SetRequestRestrictions
 
 // @f4 0x1424ffb30
-namespace ns_MovementPathManagerArbiter_ForcePathFailure {
 // Reasoned: the record that holds this part at 0x18.
 struct MovementPathManagerArbiter_ForcePathFailure_Outer
 {
@@ -852,7 +845,6 @@ void MovementPathManagerArbiter_ForcePathFailure_Inner::MovementPathManagerArbit
 {
     reinterpret_cast<MovementPathManagerArbiter_ForcePathFailure_Outer*>(reinterpret_cast<char*>(this) - 0x18)->MovementPathManagerArbiter_ClearPath(true);
 }
-}   // namespace ns_MovementPathManagerArbiter_ForcePathFailure
 
 // @f4 0x1424ffcc0
 namespace ns_MovementPathManagerArbiter_GetCurrentRequest {
@@ -1179,7 +1171,6 @@ uint32_t MovementPathManagerArbiter_IsRequestBuilding(Object* object, void* cons
 }   // namespace ns_MovementPathManagerArbiter_IsRequestBuilding
 
 // @f4 0x1424fffa0
-namespace ns_MovementPathManagerArbiter_GetCurrentPathingState {
 struct Record
 {
     int unk00;
@@ -1198,7 +1189,6 @@ int MovementPathManagerArbiter_GetCurrentPathingState(const Record* record)
 {
     return record->unk28;
 }
-}   // namespace ns_MovementPathManagerArbiter_GetCurrentPathingState
 
 // @f4 0x1424fffb0
 namespace ns_MovementPathManagerArbiter_GetRequestState {
@@ -1456,7 +1446,6 @@ bool MovementPathManagerArbiter_IsPathingComplete(MovementPathManagerArbiter* ob
 }   // namespace ns_MovementPathManagerArbiter_IsPathingComplete
 
 // @f4 0x142500230
-namespace ns_MovementPathManagerArbiter_IsPathing {
 
 // src: reasoned
 struct AutoReadLock {
@@ -1487,7 +1476,6 @@ bool ArbiterView::MovementPathManagerArbiter_IsPathing() const {
     }
     return result;
 }
-}   // namespace ns_MovementPathManagerArbiter_IsPathing
 
 // @f4 0x142500290
 namespace ns_MovementPathManagerArbiter_IsPathValid {
@@ -2173,7 +2161,6 @@ void IStaticAvoidNodeManager_dtor(Object* apThis)
 }   // namespace ns_IStaticAvoidNodeManager_dtor
 
 // @f4 0x1425010b0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath {
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2181,10 +2168,8 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath
 
 // @f4 0x1425010d0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared {
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2192,7 +2177,6 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared
 
 // @f4 0x1425010f0
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* src)
@@ -2204,7 +2188,6 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 }
 
 // @f4 0x142501110
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed {
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2212,10 +2195,8 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed
 
 // @f4 0x142501130
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath {
 struct Counted {
     void* vtable;
     volatile long refCount;
@@ -2230,10 +2211,8 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     }
     return target;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath
 
 // @f4 0x142501150
-namespace ns_BSTArray_ConstructItems_IMovementPathManagerAgent {
 // Copies the value into `count` consecutive pointer slots of the storage, beginning at slot `start`.
 void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
 {
@@ -2248,7 +2227,6 @@ void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t
         } while (--left);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_IMovementPathManagerAgent
 
 // @f4 0x142501180
 namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor {
@@ -3415,7 +3393,6 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementAr
 
 // @f4 0x1425020f0
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
@@ -3426,16 +3403,13 @@ void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x142502110
-namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142502120
 namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
@@ -3768,7 +3742,6 @@ void atexit_IMovementSetGoal_TypeString() { BSFixedString_dtor(&IMovementSetGoal
 }   // namespace ns_atexit_IMovementSetGoal_TypeString
 
 // @f4 0x142c02770
-namespace ns_atexit_autoRegisterPathManagerArbiter {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementArbiter_vftable;
@@ -3778,7 +3751,6 @@ void atexit_autoRegisterPathManagerArbiter()
 {
     autoRegisterPathManagerArbiter = &IBSTCreator_MovementArbiter_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathManagerArbiter
 
 // @f4 0x142c02780
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker {

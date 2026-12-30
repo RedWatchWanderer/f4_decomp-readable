@@ -107,7 +107,6 @@ void BGSMovableStatic_Destructor(BGSMovableStatic* object)
 }   // namespace ns_BGSMovableStatic_dtor
 
 // @f4 0x1402f0d80
-namespace ns_BGSMovableStatic_InitializeData {
 // BGSMovableStatic_InitializeData: clears the pointer at +0x118.
 // src: reasoned (name unknown)
 struct Object {
@@ -155,10 +154,8 @@ void Object::BGSMovableStatic_InitializeData()
 {
     value = 0;
 }
-}   // namespace ns_BGSMovableStatic_InitializeData
 
 // @f4 0x1402f1160
-namespace ns_BGSMovableStatic_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -181,7 +178,6 @@ void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
         TESForm_SetInitialized(self, 1);
     }
 }
-}   // namespace ns_BGSMovableStatic_InitItemImpl
 
 // @f4 0x1402f11c0
 namespace ns_GetComponentsBGSMovableStatic {
@@ -529,7 +525,6 @@ bool TESObjectSTAT_GetPlayable(const BGSMovableStatic*)
 }
 
 // @f4 0x1402f1510
-namespace ns_TESObjectSTAT_IsHeadingMarker {
 // Reasoned: whether flag bit 2 (at 0x10) is set or the type (0x14) is 0x34.
 struct TESObjectSTAT_IsHeadingMarker_Object
 {
@@ -547,28 +542,22 @@ bool TESObjectSTAT_IsHeadingMarker_Object::TESObjectSTAT_IsHeadingMarker() const
         return true;
     return false;
 }
-}   // namespace ns_TESObjectSTAT_IsHeadingMarker
 
 // @f4 0x1402f1530
-namespace ns_TESObjectSTAT_IsHeadtrackMarker {
 uint8_t TESObjectSTAT_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
-}   // namespace ns_TESObjectSTAT_IsHeadtrackMarker
 
 // @f4 0x1402f1540
-namespace ns_BGSMovableStatic_SetLoopingSound {
 struct Obj {
     char m_pad_0x0[0x118];
     void* m_value;
 };
 
 void BGSMovableStatic_SetLoopingSound(Obj* self, void* v) { self->m_value = v; }
-}   // namespace ns_BGSMovableStatic_SetLoopingSound
 
 // @f4 0x1429c17f0
-namespace ns_init_BGSMovableStaticRegister {
 extern unsigned char BGSMovableStaticRegister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsBGSMovableStatic();
@@ -577,7 +566,6 @@ void init_BGSMovableStaticRegister()
 {
     RegisterComponentAccessFunction_ctor(BGSMovableStaticRegister, 0x26, GetComponentsBGSMovableStatic);
 }
-}   // namespace ns_init_BGSMovableStaticRegister
 
 // @f4 0x1429c1810
 namespace ns_init_ExplodableCar_DO {

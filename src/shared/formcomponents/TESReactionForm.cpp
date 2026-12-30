@@ -14,7 +14,6 @@
 #include "TESForm.h"
 
 // @f4 0x140165180
-namespace ns_GROUP_REACTION_LoadFrom {
 struct ByteStream {
     uint64_t unk00;
     uint64_t unk08;
@@ -51,7 +50,6 @@ void GROUP_REACTION_LoadFrom(Record* out, ByteStream* stream)
     ReadQuad(&out->last, stream);
     out->head = head.value;
 }
-}   // namespace ns_GROUP_REACTION_LoadFrom
 
 // @f4 0x140165250
 namespace ns_TESReactionForm_ctor {
@@ -106,7 +104,6 @@ void TESReactionForm_dtor(Object* apThis)
 }   // namespace ns_TESReactionForm_dtor
 
 // @f4 0x1401652c0
-namespace ns_TESReactionForm_InitializeDataComponent {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -117,7 +114,6 @@ struct UnkObject {
 void TESReactionForm_InitializeDataComponent(UnkObject* self) {
     self->unk18 = 14;
 }
-}   // namespace ns_TESReactionForm_InitializeDataComponent
 
 // @f4 0x1401652d0
 namespace ns_TESReactionForm_ClearDataComponent {

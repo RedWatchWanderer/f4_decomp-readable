@@ -1652,7 +1652,6 @@ void CombatBehaviorContextChargingMovement_AddProblematicFlipThrowTarget(Tracked
 }   // namespace ns_CombatBehaviorContextChargingMovement_AddProblematicFlipThrowTarget
 
 // @f4 0x140848700
-namespace ns_CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic {
 // src: reasoned name. A set at +0x58 of its owner keyed by 32-bit ids.
 class IdSet {
 public:
@@ -1674,7 +1673,6 @@ void IdSetOwner::CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblema
     uint32_t copy = id;
     ids.CombatProblematicTargets_QContains(&copy);
 }
-}   // namespace ns_CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic
 
 // @f4 0x140849160
 namespace ns_CombatBehaviorSideswipe_ProcessEvent {
@@ -4837,7 +4835,6 @@ void Form::CombatChargingSearchData_LoadGame(Buffer* b){b->BGSLoadGameBuffer_Loa
 }   // namespace ns_CombatChargingSearchData_LoadGame
 
 // @f4 0x140851d20
-namespace ns_CombatPathingGoalPolicyCharge_Setup {
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_Setup(void* self);
 extern "C" float CombatPath_GetNormalizedSpeed(int value);
 
@@ -4851,7 +4848,6 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
     float result = CombatPath_GetNormalizedSpeed(5);
     *reinterpret_cast<float*>(target + 0x90) = result;
 }
-}   // namespace ns_CombatPathingGoalPolicyCharge_Setup
 
 // @f4 0x140851d70
 namespace ns_CombatPathingGoalPolicyCharge_SaveGame {
@@ -6716,7 +6712,6 @@ void* CombatBehaviorTree_AddValueNode_int(void* apThis)
 }
 
 // @f4 0x140854d80
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(void* apThis)
@@ -6724,10 +6719,8 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc1_CombatBehaviorCo
 	CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement
 
 // @f4 0x140854da0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextChargingMovement_bool {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextChargingMovement_bool(void* apThis)
@@ -6735,7 +6728,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextChargingMovement_bool
 	CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextChargingMovement_bool
 
 // @f4 0x140854dc0
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc {
@@ -11110,7 +11102,6 @@ Object* CombatBehaviorTree_ExecuteFunction_CombatBehaviorContextChargingMovement
 }   // namespace ns_CombatBehaviorTree_ExecuteFunction_float
 
 // @f4 0x140858d60
-namespace ns_CombatBehaviorTree_ExecuteFunction_CombatBehaviorMemberFunc {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11153,7 +11144,6 @@ void* Src::CreateClone()
     }
     return NULL;
 }
-}   // namespace ns_CombatBehaviorTree_ExecuteFunction_CombatBehaviorMemberFunc
 
 // @f4 0x140858df0
 namespace ns_Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor {
@@ -11841,7 +11831,6 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_38c8ef60(const EntryVi
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_38c8ef60
 
 // @f4 0x1408594a0
-namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement {
 struct TableEntry
 {
 	uint32_t key;
@@ -11882,7 +11871,6 @@ bool BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement(TableHeader* tab
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement
 
 // @f4 0x1408595d0
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -12869,7 +12857,6 @@ extern "C" bool IsInArray_BSFastNavmeshEdgeHandle(Container* self, const Element
 }   // namespace ns_IsInArray_BSFastNavmeshEdgeHandle
 
 // @f4 0x14085a810
-namespace ns_BSTScatterTableBase_KillTable_CombatObjectBase_512 {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_CombatObjectBase_512(void* self, VisitFn fn, bool resetCount)
@@ -12897,7 +12884,6 @@ void BSTScatterTableBase_KillTable_CombatObjectBase_512(void* self, VisitFn fn, 
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_CombatObjectBase_512
 
 // @f4 0x14085a8a0
 namespace ns_BSTScatterTableBase_KillTable_BSTTuple_uchar {
@@ -13690,7 +13676,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_Comb
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement
 
 // @f4 0x14085b4c0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_CombatBehaviorChargingMovement {
 extern "C" {
 void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -13720,7 +13705,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_CombatBehaviorChargingMovement
 
 // @f4 0x14085b560
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement {
@@ -13749,7 +13733,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBeh
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement
 
 // @f4 0x14085b5f0
-namespace ns_SortedInsert_uint_bool {
 class SortedArray;
 struct ArrayEntry;
 
@@ -13763,7 +13746,6 @@ int32_t SortedInsert_uint_bool(SortedArray* entries, const ArrayEntry& entry)
         BSTArray_Insert_bool(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_uint_bool
 
 // @f4 0x14085b630
 namespace ns_CombatBehaviorStack_StoreData_CombatBehaviorThread_ObjectPtr {
@@ -18064,7 +18046,6 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14085edc0
-namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
 
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object);
@@ -18076,7 +18057,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(Vtabl
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }
-}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge
 
 // @f4 0x14085edf0
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw {
@@ -18094,7 +18074,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw(Vta
 }   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw
 
 // @f4 0x14085ee50
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
 
 void CombatPathBuilderOpen_ctor(VtableObject* object);
@@ -18106,10 +18085,8 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObje
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
     return object;
 }
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw
 
 // @f4 0x14085ee80
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
 
 void CombatPathBuilderStandard_ctor(VtableObject* object);
@@ -18121,7 +18098,6 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge
 
 // @f4 0x14085ef10
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement {

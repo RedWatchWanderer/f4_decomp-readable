@@ -268,7 +268,6 @@ Object* Scaleform_Render_TreeText_NodeData_ctor_2(Object* apThis)
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_2
 
 // @f4 0x1423f1aa0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText {
 extern "C" {
     void Scaleform_Render_StateData_destroyBag_NotEmpty(void* param);
     void Scaleform_Render_ContextImpl_EntryData_dtor(void* param);
@@ -281,7 +280,6 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText(void* para
     }
     Scaleform_Render_ContextImpl_EntryData_dtor(param);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText
 
 // @f4 0x1423f1ae0
 namespace ns_Scaleform_Render_TreeText_NodeData_dtor {
@@ -530,7 +528,6 @@ ObjectContainer* ObjectContainer::Scaleform_Render_TreeText_NodeData_scalar_dele
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor
 
 // @f4 0x1423f1de0
-namespace ns_Scaleform_Render_TreeText_ClearFilters {
 extern "C" void Scaleform_Render_TreeText_Filter_InitByDefaultValues(void* self);
 extern "C" void Scaleform_Render_TreeText_SetFilters(void* self, void* ptr, uint32_t flag);
 
@@ -541,7 +538,6 @@ extern "C" void Scaleform_Render_TreeText_ClearFilters(void* self)
     Scaleform_Render_TreeText_Filter_InitByDefaultValues(local);
     Scaleform_Render_TreeText_SetFilters(self, local, 1);
 }
-}   // namespace ns_Scaleform_Render_TreeText_ClearFilters
 
 // @f4 0x1423f1e80
 extern uint32_t Scaleform_Render_ContextImpl_ConstructCopyCalls;
@@ -712,7 +708,6 @@ uint32_t* Scaleform_Render_TreeText_GetBorderColor(void* block, uint32_t* result
 }   // namespace ns_Scaleform_Render_TreeText_GetBorderColor
 
 // @f4 0x1423f20f0
-namespace ns_Scaleform_Render_TextLayout_GetBounds {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -730,7 +725,6 @@ struct UnkObject {
 void* Scaleform_Render_TextLayout_GetBounds(UnkObject* self) {
     return &self->unk50;
 }
-}   // namespace ns_Scaleform_Render_TextLayout_GetBounds
 
 // @f4 0x1423f2100
 namespace ns_Scaleform_Render_TreeText_GetBounds {
@@ -826,10 +820,8 @@ void* Scaleform_Render_TreeText_GetDocView(uintptr_t address) {
 }   // namespace ns_Scaleform_Render_TreeText_GetDocView
 
 // @f4 0x1423f21d0
-namespace ns_Scaleform_Render_Text_DocView_GetFilters {
 struct Obj { char m_pad[1]; };
 Obj* Scaleform_Render_Text_DocView_GetFilters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
-}   // namespace ns_Scaleform_Render_Text_DocView_GetFilters
 
 // @f4 0x1423f21e0
 namespace ns_Scaleform_Render_TreeText_GetFilters {
@@ -1367,7 +1359,6 @@ uint8_t Scaleform_Render_TreeText_IsMultiline(uint64_t self)
 }
 
 // @f4 0x1423f2a30
-namespace ns_Scaleform_Render_TreeText_IsWordWrap {
 uint8_t Scaleform_Render_TreeText_IsWordWrap(uint64_t self)
 
 {
@@ -1393,7 +1384,6 @@ uint8_t Scaleform_Render_TreeText_IsWordWrap(uint64_t self)
   return 0;
 
 }
-}   // namespace ns_Scaleform_Render_TreeText_IsWordWrap
 
 // @f4 0x1423f2a90
 extern "C" void* Scaleform_Render_ContextImpl_Entry_getWritableData(void* self, uint32_t flags);

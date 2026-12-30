@@ -100,54 +100,42 @@ uint64_t MagicItem_ctor(uint64_t self)
 }   // namespace ns_MagicItem_ctor
 
 // @f4 0x140077730
-namespace ns_MagicItem_InitializeData {
 extern "C" void TESForm_InitializeData(void* self);
 // src: PC_PDB_2019 0x140077730
 void MagicItem_InitializeData(void* self) { TESForm_InitializeData(self); }
-}   // namespace ns_MagicItem_InitializeData
 
 // @f4 0x140077820
-namespace ns_MagicItem_SetCastingType {
 // Does nothing (an empty override or callback).
 void MagicItem_SetCastingType()
 {
 }
-}   // namespace ns_MagicItem_SetCastingType
 
 // @f4 0x140077830
-namespace ns_MagicItem_SetDelivery {
 // Does nothing (an empty override or callback).
 void MagicItem_SetDelivery()
 {
 }
-}   // namespace ns_MagicItem_SetDelivery
 
 // @f4 0x140077840
-namespace ns_MagicItem_IsValidDelivery {
 // Always true (a trivial override).
 bool MagicItem_IsValidDelivery()
 {
     return true;
 }
-}   // namespace ns_MagicItem_IsValidDelivery
 
 // @f4 0x140077850
-namespace ns_MagicItem_GetFixedCastDuration {
 // Returns zero.
 float MagicItem_GetFixedCastDuration()
 {
     return 0.0f;
 }
-}   // namespace ns_MagicItem_GetFixedCastDuration
 
 // @f4 0x140077860
-namespace ns_MagicItem_GetRange {
 // Returns zero.
 float MagicItem_GetRange()
 {
     return 0.0f;
 }
-}   // namespace ns_MagicItem_GetRange
 
 // @f4 0x140077870
 namespace ns_MagicItem_CanBeTrap {
@@ -218,27 +206,22 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
 }   // namespace ns_MagicItem_CanBeTrap
 
 // @f4 0x140077930
-namespace ns_MagicItem_IsSelfTargetedOnly {
 bool MagicItem_IsSelfTargetedOnly(void* self)
 {
     void** vt = *(void***)self;
     int r = ((int(*)(void*))vt[0x358 / 8])(self);
     return r == 0;
 }
-}   // namespace ns_MagicItem_IsSelfTargetedOnly
 
 // @f4 0x140077950
-namespace ns_MagicItem_IsTouchTargetedOnly {
 bool MagicItem_IsTouchTargetedOnly(void* self)
 {
     void** vt = *(void***)self;
     int r = ((int(*)(void*))vt[0x358 / 8])(self);
     return r == 1;
 }
-}   // namespace ns_MagicItem_IsTouchTargetedOnly
 
 // @f4 0x140077970
-namespace ns_MagicItem_CanCastUnderwater {
 // MagicItem_CanCastUnderwater: 40 bytes.
 // Asks the object through vtable slot 107 and reports whether the
 // answer falls outside the 2..4 range. The class is not in the shared
@@ -266,10 +249,8 @@ bool MagicItem_CanCastUnderwater(VTablePredicateObject* object)
     }
     return outside;
 }
-}   // namespace ns_MagicItem_CanCastUnderwater
 
 // @f4 0x1400779a0
-namespace ns_MagicItem_IsPermanent {
 class MagicItem_IsPermanent_Object
 {
 public:
@@ -386,52 +367,41 @@ bool MagicItem_IsPermanent(MagicItem_IsPermanent_Object* object)
         return true;
     return false;
 }
-}   // namespace ns_MagicItem_IsPermanent
 
 // @f4 0x1400779d0
-namespace ns_MagicItem_IgnoreResistance {
 // Always false (a trivial override).
 bool MagicItem_IgnoreResistance()
 {
     return false;
 }
-}   // namespace ns_MagicItem_IgnoreResistance
 
 // @f4 0x1400779e0
-namespace ns_MagicItem_IgnoreLOS {
 // Always false (a trivial override).
 bool MagicItem_IgnoreLOS()
 {
     return false;
 }
-}   // namespace ns_MagicItem_IgnoreLOS
 
 // @f4 0x1400779f0
-namespace ns_MagicItem_IsFood {
 // Always false (a trivial override).
 bool MagicItem_IsFood()
 {
     return false;
 }
-}   // namespace ns_MagicItem_IsFood
 
 // @f4 0x140077a00
-namespace ns_MagicItem_GetNoAbsorb {
 // Always false (a trivial override).
 bool MagicItem_GetNoAbsorb()
 {
     return false;
 }
-}   // namespace ns_MagicItem_GetNoAbsorb
 
 // @f4 0x140077a10
-namespace ns_MagicItem_GetNoDualCastModifications {
 // Always false (a trivial override).
 bool MagicItem_GetNoDualCastModifications()
 {
     return false;
 }
-}   // namespace ns_MagicItem_GetNoDualCastModifications
 
 // @f4 0x140077a20
 namespace ns_MagicItem_Load {
@@ -1016,7 +986,6 @@ void MagicItem::InitItemImpl()
 }   // namespace ns_MagicItem_InitItemImpl
 
 // @f4 0x140077fe0
-namespace ns_MagicItem_GetMagicItemByNumericID {
 struct I {
     virtual bool f0();
     virtual bool f1();
@@ -1085,7 +1054,6 @@ void* MagicItem_GetMagicItemByNumericID()
 done:
     return nullptr;
 }
-}   // namespace ns_MagicItem_GetMagicItemByNumericID
 
 // @f4 0x140078040
 namespace ns_MagicItem_GetAVEffect {
@@ -1374,24 +1342,19 @@ void MagicItem::Preload()
 }   // namespace ns_MagicItem_Preload
 
 // @f4 0x140078300
-namespace ns_MagicItem_IsLoaded {
 uint8_t MagicItem_IsLoaded(void* self) {
     void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     if (p) return *(int*)((char*)p + 0x34) == 5;
     return 0;
 }
-}   // namespace ns_MagicItem_IsLoaded
 
 // @f4 0x140078320
-namespace ns_MagicItem_IsLoading {
 bool MagicItem_IsLoading(void* self) {
     void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
-}   // namespace ns_MagicItem_IsLoading
 
 // @f4 0x140078340
-namespace ns_MagicItem_Unload {
 struct InterlockedWord4Atc0 {
     uint8_t precedingFields[192];
     volatile long value;
@@ -1441,7 +1404,6 @@ void MagicItem_Unload(ObservedLayout1* typed1)
         }
     }
 }
-}   // namespace ns_MagicItem_Unload
 
 // @f4 0x1400783c0
 namespace ns_MagicItem_ForAllPreloadables {
@@ -1570,13 +1532,11 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, ModelVisitor *visitor) {
 }   // namespace ns_MagicItem_ForAllPreloadables
 
 // @f4 0x140078670
-namespace ns_MagicItem_GetSkillUsageData {
 // Always false (a trivial override).
 bool MagicItem_GetSkillUsageData()
 {
     return false;
 }
-}   // namespace ns_MagicItem_GetSkillUsageData
 
 // @f4 0x140078680
 namespace ns_MagicItem_AddEffect {
@@ -1660,7 +1620,6 @@ void OwnerObj::MagicItem_AddEffect(void* item) {
 }   // namespace ns_MagicItem_AddEffect
 
 // @f4 0x140078870
-namespace ns_MagicItem_IsDisabled {
 bool MagicItem_IsDisabled(void* self) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1672,7 +1631,6 @@ bool MagicItem_IsDisabled(void* self) {
     }
     return false;
 }
-}   // namespace ns_MagicItem_IsDisabled
 
 // @f4 0x1400788b0
 namespace ns_MagicItem_HasEffect_EffectItem {
@@ -1811,7 +1769,6 @@ bool Owner::MagicItem_HasEffect_EffectSetting(Obj* self) {
 }   // namespace ns_MagicItem_HasEffect_EffectSetting
 
 // @f4 0x1400789e0
-namespace ns_MagicItem_HasEffect_EffectFlag {
 bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1825,10 +1782,8 @@ bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
     }
     return false;
 }
-}   // namespace ns_MagicItem_HasEffect_EffectFlag
 
 // @f4 0x140078a30
-namespace ns_MagicItem_HasEffect_EffectArchetypes {
 bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1840,7 +1795,6 @@ bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
     }
     return false;
 }
-}   // namespace ns_MagicItem_HasEffect_EffectArchetypes
 
 // @f4 0x140078a80
 namespace ns_MagicItem_HasScript {
@@ -2298,15 +2252,12 @@ float MagicItem::GetCost(Actor* apActor) const
 }   // namespace ns_MagicItem_GetCost
 
 // @f4 0x140078ee0
-namespace ns_MagicItem_AdjustCost {
 // Does nothing (an empty override or callback).
 void MagicItem_AdjustCost()
 {
 }
-}   // namespace ns_MagicItem_AdjustCost
 
 // @f4 0x140079000
-namespace ns_MagicItem_GetUsageMonitorEffect {
 extern "C" void* EffectSettingCollection_GetUsageMonitorEffectSetting();
 
 // src: reasoned name from the lookup by entry identity.
@@ -2329,7 +2280,6 @@ void* FindEntryForCurrentIdentity(void* owner)
 
     return 0;
 }
-}   // namespace ns_MagicItem_GetUsageMonitorEffect
 
 // @f4 0x140079130
 namespace ns_MagicItem_HasKeyword {
@@ -2445,13 +2395,11 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
 }   // namespace ns_MagicItem_HasKeyword
 
 // @f4 0x1400793a0
-namespace ns_MagicItem_IsTwoHanded {
 // Always false (a trivial override).
 bool MagicItem_IsTwoHanded()
 {
     return false;
 }
-}   // namespace ns_MagicItem_IsTwoHanded
 
 // @f4 0x1400793b0
 namespace ns_MagicItem_Traverse {
@@ -2568,22 +2516,18 @@ bool MagicItem::ShouldAdjustEffects() const
 }   // namespace ns_MagicItem_ShouldAdjustEffects
 
 // @f4 0x1400794e0
-namespace ns_MagicItem_LoadChunkDataPostProcess {
 // Does nothing (an empty override or callback).
 void MagicItem_LoadChunkDataPostProcess()
 {
 }
-}   // namespace ns_MagicItem_LoadChunkDataPostProcess
 
 // @f4 0x1400794f0
-namespace ns_MagicItem_lambda_28e68d2a_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_MagicItem_lambda_28e68d2a_ctor
 
 // @f4 0x140079500
 namespace ns_MagicItem_lambda_28e68d2a_operator_call {
@@ -3496,7 +3440,6 @@ CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(Count
 }   // namespace ns_BSTSmartPointer_operator_assign_QueuedFile
 
 // @f4 0x14007a4f0
-namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -3525,7 +3468,6 @@ RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerS
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils
 
 // @f4 0x14007a5e0
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils {
@@ -3611,14 +3553,12 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollect
 }   // namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils
 
 // @f4 0x14007a6e0
-namespace ns_GetCostliestEffectFunctor_operator_call {
 extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
 int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* dest)
 {
     MagicItem_CheckItemCost(dest, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
     return true;
 }
-}   // namespace ns_GetCostliestEffectFunctor_operator_call
 
 // @f4 0x14007a710
 namespace ns_LargestAreaFunctor_operator_call {
@@ -3669,7 +3609,6 @@ uint32_t LongestDurationFunctor::operator()(const Effect* effect)
 }   // namespace ns_LongestDurationFunctor_operator_call
 
 // @f4 0x14007a770
-namespace ns_MagicItemFindFunctor_operator_call {
 struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
 int MagicItemFindFunctor_operator_call(S* self)
 {
@@ -3681,7 +3620,6 @@ int MagicItemFindFunctor_operator_call(S* self)
     ++self->f10;
     return true;
 }
-}   // namespace ns_MagicItemFindFunctor_operator_call
 
 // @f4 0x14007a800
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils {
@@ -4183,7 +4121,6 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 }   // namespace ns_TESModelDB_TESQueuedHandles_scalar_deleting_dtor
 
 // @f4 0x14007aea0
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -4203,7 +4140,6 @@ uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_Add(PointerArray* array, void
     }
     return index;
 }
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Add
 
 // @f4 0x14007af00
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_AddUninitialized {
@@ -4273,7 +4209,6 @@ void BSQueuedResourceCollection_DoForceLoad_BSModelDB_2(Object* object)
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2
 
 // @f4 0x14007b1a0
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2 {
 struct UnkTarget
 {
     unsigned int unk00;
@@ -4352,7 +4287,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2(UnkSlotList* lis
     }
     return list->count;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2
 
 // @f4 0x14007b240
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2 {
@@ -4392,7 +4326,6 @@ void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(char* self)
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2
 
 // @f4 0x14007b2a0
-namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_2 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -4426,16 +4359,12 @@ void ResourceEntry::BSQueuedResourceCollection_GenerateKey()
              + 0x2000000000000LL
              + (long long)(unsigned short)c1;
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_2
 
 // @f4 0x14007b2f0
-namespace ns_MagicItem_GetAssociatedSkill {
 // Returns zero.
 int MagicItem_GetAssociatedSkill() { return 0; }
-}   // namespace ns_MagicItem_GetAssociatedSkill
 
 // @f4 0x14007b300
-namespace ns_MagicItem_GetCostOverride {
 struct VirtualObject;
 
 // Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
@@ -4453,7 +4382,6 @@ uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 {
     return *object->vtbl->GetValuePtr(object);
 }
-}   // namespace ns_MagicItem_GetCostOverride
 
 // @f4 0x14007b3e0
 namespace ns_EffectSetting_IsSummonCreatureEffect {
@@ -4484,7 +4412,6 @@ bool FindEqualsFunctor::MatchCondition(__int64 value)
 }   // namespace ns_FindEqualsFunctor_MatchCondition
 
 // @f4 0x14007b410
-namespace ns_FindNonExcludedDeliveryFunctor_MatchCondition {
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
     if (!other) goto false_ret;
     void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
@@ -4496,7 +4423,6 @@ bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
 false_ret:
     return false;
 }
-}   // namespace ns_FindNonExcludedDeliveryFunctor_MatchCondition
 
 // @f4 0x14007b440
 namespace ns_MagicItemFindKeywordFunctor_MatchCondition {
@@ -4547,7 +4473,6 @@ void EffectItemPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem
 
 // @f4 0x14007b4b0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode {
 class QueuedModelResourceCollection
 {
 public:
@@ -4557,10 +4482,8 @@ public:
 void QueuedModelResourceCollection::BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode
 
 // @f4 0x14007b4c0
-namespace ns_LargestAreaFunctor_QArea {
 // An object holding an integer value at offset 8.
 struct ValueHolder
 {
@@ -4574,7 +4497,6 @@ int LargestAreaFunctor_QArea(const ValueHolder* object)
 {
     return object->value;
 }
-}   // namespace ns_LargestAreaFunctor_QArea
 
 // @f4 0x14007b4d0
 namespace ns_BSTSmallArrayHeapAllocator_48_QBuffer {
@@ -4622,7 +4544,6 @@ int MagicItem_Data_QCostOverride(Owner* self)
 }   // namespace ns_MagicItem_Data_QCostOverride
 
 // @f4 0x14007b510
-namespace ns_GetCostliestEffectFunctor_QCostliestItem {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4632,16 +4553,13 @@ struct UnkObject {
 void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_GetCostliestEffectFunctor_QCostliestItem
 
 // @f4 0x14007b520
-namespace ns_PreloadCountVisitor_QCount {
 // Returns the 32-bit value stored after the first pointer in the object.
 int PreloadCountVisitor_QCount(int* object)
 {
     return object[2];
 }
-}   // namespace ns_PreloadCountVisitor_QCount
 
 // @f4 0x14007b530
 namespace ns_LongestDurationFunctor_QDuration {
@@ -4691,12 +4609,10 @@ void* Object::MagicItem_QEffect(uint32_t a_index)
 }   // namespace ns_MagicItem_QEffect
 
 // @f4 0x14007b550
-namespace ns_MagicItemFindFunctor_QFound {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
     return fields[2] < 0xffffffff;
 }
-}   // namespace ns_MagicItemFindFunctor_QFound
 
 // @f4 0x14007b560
 namespace ns_MagicItemFindFunctor_QFoundIndex {
@@ -4758,7 +4674,6 @@ void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(CountedObject* a_object)
 }   // namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release
 
 // @f4 0x14007b5b0
-namespace ns_BSTSmartPointerGamebryoRefCount_Release {
 struct B5Obj {
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     int refcount;
@@ -4770,7 +4685,6 @@ void BSTSmartPointerGamebryoRefCount_Release(B5Obj* self)
     if (self && _InterlockedDecrement((long*)&self->refcount) == 0)
         self->release(1);
 }
-}   // namespace ns_BSTSmartPointerGamebryoRefCount_Release
 
 // @f4 0x14007b5d0
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast {
@@ -4909,7 +4823,6 @@ uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *form) {
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon
 
 // @f4 0x1429a43f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem {
 extern unsigned char EmptyIdentifierSC_MagicItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4917,4 +4830,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem

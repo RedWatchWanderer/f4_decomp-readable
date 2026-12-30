@@ -793,11 +793,9 @@ SettingT<INISettingCollection> sFontConfigFile("sFontConfigFile:Fonts", "Interfa
 SettingT<INISettingCollection> bFileUncacheOnMenuOpen("bFileUncacheOnMenuOpen:Interface", false);
 
 // @f4 0x142c01260
-namespace ns_atexit_fDebugFontSize {
 // src: PC_PDB_2019 0x142b155a0: fDebugFontSize. One definition, two functions: its dynamic initializer 0x142b155a0 and its atexit
 // destructor 0x142c01260.
 SettingT<INISettingCollection> fDebugFontSize("fDebugFontSize:Interface", 13.0f);
-}   // namespace ns_atexit_fDebugFontSize
 
 // @f4 0x142c01420
 namespace ns_atexit_sDebugTextFont {

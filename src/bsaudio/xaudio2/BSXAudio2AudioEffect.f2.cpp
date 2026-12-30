@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141b04da0
-namespace ns_BSOverdrive_XAPO_Process {
 struct ProcessBuffer {
   float *samples;
   unsigned flags;
@@ -43,4 +42,3 @@ void BSOverdrive_XAPO::Process(unsigned inputs, const ProcessBuffer *input,
     current = y * outputGain;
   }
 }
-}   // namespace ns_BSOverdrive_XAPO_Process

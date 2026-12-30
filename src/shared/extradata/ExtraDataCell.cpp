@@ -328,7 +328,6 @@ bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& other)
 }   // namespace ns_ExtraCellImageSpace_CompareImpl
 
 // @f4 0x14007f3a0
-namespace ns_ExtraCellWaterType_ctor {
 extern void* const ExtraCellWaterType_vftable[];
 
 // src: RTTI
@@ -348,7 +347,6 @@ ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
     self->pWater = 0;
     return self;
 }
-}   // namespace ns_ExtraCellWaterType_ctor
 
 // @f4 0x14007f3d0
 namespace ns_ExtraCellWaterType_CompareImpl {
@@ -507,7 +505,6 @@ bool ExtraCellGodRays::CompareImpl(const BSExtraData& other) const
 }
 
 // @f4 0x14007f500
-namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell {
 struct RefObject
 {
     void* m_vtable;
@@ -521,7 +518,6 @@ RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefOb
         _InterlockedIncrement(&object->m_refCount);
     return slot;
 }
-}   // namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell
 
 // @f4 0x14007f520
 void* NiPointer_CellHfCollision_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
@@ -1186,7 +1182,6 @@ BSExtraData* ExtraRegionList_scalar_deleting_dtor(BSExtraData* object, unsigned 
 #pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
 
 // @f4 0x14007fac0
-namespace ns_ExtraSeenData_scalar_deleting_dtor {
 extern "C" {
     extern void* ExtraSeenData_vftable;
     extern void* BSExtraData_vftable;
@@ -1213,7 +1208,6 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
     }
     return self;
 }
-}   // namespace ns_ExtraSeenData_scalar_deleting_dtor
 
 // @f4 0x1429a5e40
 extern float fHk2BSScaleSC_ExtraDataCell;

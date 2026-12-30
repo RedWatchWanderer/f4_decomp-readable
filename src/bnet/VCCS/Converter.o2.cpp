@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x1426d8290
-namespace ns_bnet_VCCS_Converter_ConvertAssociatedMedia {
 struct CallContext {
     const char* name;
     void* object;
@@ -75,4 +74,3 @@ void bnet_VCCS_Converter_ConvertAssociatedMedia(void* object, MediaResult* resul
         return;
     }
 }
-}   // namespace ns_bnet_VCCS_Converter_ConvertAssociatedMedia

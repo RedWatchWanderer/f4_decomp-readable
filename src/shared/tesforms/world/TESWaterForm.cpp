@@ -26,7 +26,6 @@
 #include "types/TESImageSpace.h"
 
 // @f4 0x1404883f0
-namespace ns_TESWaterForm_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,10 +39,8 @@ PairB220* TESWaterForm_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_TESWaterForm_lambda_3763db3e_ctor
 
 // @f4 0x140488410
-namespace ns_TESWaterForm_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -66,7 +63,6 @@ bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESWaterForm_lambda_3763db3e_operator_call
 
 // @f4 0x140488450
 namespace ns_WaterShaderData_ctor {
@@ -188,7 +184,6 @@ void WaterShaderData::Initialize()
 }   // namespace ns_WaterShaderData_Initialize
 
 // @f4 0x1404885d0
-namespace ns_WaterShaderData_LoadFrom {
 struct WaterVisualData {
     float depthAmount;
     uint32_t shallowColor;
@@ -380,7 +375,6 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
             reader.Read(water->screenSpaceReflections);
     }
 }
-}   // namespace ns_WaterShaderData_LoadFrom
 
 // @f4 0x140489cd0
 namespace ns_TESWaterForm_dtor {
@@ -1150,12 +1144,10 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 }   // namespace ns_TESWaterForm_InitItemImpl
 
 // @f4 0x14048a6c0
-namespace ns_TESWaterForm_GetDangerous {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskByteAt99By1(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[153]) & 0x1;
 }
-}   // namespace ns_TESWaterForm_GetDangerous
 
 // @f4 0x14048a6e0
 // src: REASONED sets or clears one field bit according to the requested state.
@@ -1168,7 +1160,6 @@ void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x14048a700
-namespace ns_TESWaterForm_GetSoundDirectional {
 // An object with packed flags at +0x99.  src: reasoned name
 struct Flags {
     char unknown000[0x99];
@@ -1182,10 +1173,8 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 {
     return (bits >> 2) & 1;
 }
-}   // namespace ns_TESWaterForm_GetSoundDirectional
 
 // @f4 0x14048a720
-namespace ns_TESWaterForm_SetSoundDirectional {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1194,10 +1183,8 @@ void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
         fields[153] &= ~0x4;
     }
 }
-}   // namespace ns_TESWaterForm_SetSoundDirectional
 
 // @f4 0x14048a740
-namespace ns_TESWaterForm_GetNoiseTextureNameLength {
 int BSFixedString_QLength(uint8_t* object);
 
 int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
@@ -1213,10 +1200,8 @@ int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
     }
     return 0;
 }
-}   // namespace ns_TESWaterForm_GetNoiseTextureNameLength
 
 // @f4 0x14048a780
-namespace ns_TESWaterForm_GetNoiseTextureName {
 #ifdef __clang__
 // Texture requests consume the string address, not a 32-bit string ID.
 const char* BSFixedString_QString(uint8_t*)
@@ -1241,7 +1226,6 @@ int TESWaterForm_GetNoiseTextureName(uint8_t* object, uint32_t index)
     }
     return 0;
 }
-}   // namespace ns_TESWaterForm_GetNoiseTextureName
 
 // @f4 0x14048a7c0
 namespace ns_TESWaterForm_SetNoiseTextureName {
@@ -1556,7 +1540,6 @@ extern "C" void TESWaterForm_TryReleaseWaterMaterial(Target* self)
 }   // namespace ns_TESWaterForm_TryReleaseWaterMaterial
 
 // @f4 0x14048b110
-namespace ns_TESWaterForm_Activate {
 struct ResultObject;
 
 struct SourceObject
@@ -1713,7 +1696,6 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
     result->unknown010(owner->unknown1c0, 0, 0, real_3f800000, true, 0.0f, NULL);
     return true;
 }
-}   // namespace ns_TESWaterForm_Activate
 
 // @f4 0x14048b1a0
 namespace ns_TESWaterForm_lambda_b9636a3d_operator_call {
@@ -2227,14 +2209,11 @@ OBJECT_TYPE GetTESWaterFormFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x14048ba00
-namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer {
 // BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer: the difference of two 32-bit words at the head of a block,
 // the second sitting 0x10 bytes ahead of the first.
 int BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer(uint32_t* block) { return block[4] - block[0]; }
-}   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer
 
 // @f4 0x14048ba10
-namespace ns_NiColorA_Linearize {
 float powf_2(float, float);
 
 extern float real_400ccccd;
@@ -2257,7 +2236,6 @@ uint64_t NiColorA_Linearize(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value12;
     return arg2;
 }
-}   // namespace ns_NiColorA_Linearize
 
 // @f4 0x1429ce830
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm {
@@ -2347,7 +2325,6 @@ void InitINISetting_iWaterNoiseResolution_Water()
 }
 
 // @f4 0x1429ce900
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm {
 extern unsigned char EmptyIdentifierSC_TESWaterForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2355,7 +2332,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWaterForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm
 
 // @f4 0x1429ce910
 namespace ns_init_sWaterTypeFactory {
@@ -2374,7 +2350,6 @@ void init_sWaterTypeFactory()
 }   // namespace ns_init_sWaterTypeFactory
 
 // @f4 0x142b6abf0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2389,7 +2364,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm
 
 // @f4 0x142b6ac50
 // Same code as 0x140043a30 (matched). Original name unknown.

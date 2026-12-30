@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141cff680
-namespace ns_BSNonUniformScaleExtraData_IsEqual {
 // src: modding community (Gamebryo NiRTTI)
 struct ScaleExtraDataRTTI {
     const char* name;
@@ -48,4 +47,3 @@ bool IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtraDataView* o
     }
     return equal && scaleData && scaleData->scale == data->scale;
 }
-}   // namespace ns_BSNonUniformScaleExtraData_IsEqual

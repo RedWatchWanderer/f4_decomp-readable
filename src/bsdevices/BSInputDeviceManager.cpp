@@ -130,7 +130,6 @@ void BSInputDeviceManager::PollInputDevices(float timeDelta)
 }
 
 // @f4 0x141b2bea0
-namespace ns_BSInputDeviceManager_GetButtonNameFromID {
 extern "C" bool BSInputDevice_GetButtonNameFromID(void* self, uint32_t index, void* arg);
 
 extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t index, uint32_t arg, void* ptr)
@@ -143,10 +142,8 @@ extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t ind
     }
     return false;
 }
-}   // namespace ns_BSInputDeviceManager_GetButtonNameFromID
 
 // @f4 0x141b2bee0
-namespace ns_BSInputDeviceManager_GetButtonIDFromName {
 int BSInputDevice_GetButtonIDFromName(void* slot, void* value);
 
 // src: reasoned layout: slots from +8
@@ -164,10 +161,8 @@ int BSInputDeviceManager_GetButtonIDFromName(const Table* table, int i, void* va
     }
     return -1;
 }
-}   // namespace ns_BSInputDeviceManager_GetButtonIDFromName
 
 // @f4 0x141b2bf00
-namespace ns_BSInputDeviceManager_GetKeyCodeFromID {
 extern "C" bool BSInputDevice_GetKeyCodeFromID(void* self, uint32_t index, void* arg);
 
 extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index, uint32_t arg, void* ptr)
@@ -180,7 +175,6 @@ extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index,
     }
     return false;
 }
-}   // namespace ns_BSInputDeviceManager_GetKeyCodeFromID
 
 // @f4 0x141b2bf40
 namespace ns_BSInputDeviceManager_QUsingGamepad {
@@ -328,7 +322,6 @@ void* BSInputDeviceManager_QMouse(UnkObject* self) {
 }   // namespace ns_BSInputDeviceManager_QMouse
 
 // @f4 0x141b2c020
-namespace ns_BSInputDeviceManager_ClearInputState {
 class Device {
 public:
     virtual void Slot00();
@@ -354,7 +347,6 @@ void BSInputDeviceManager_ClearInputState(Manager* manager)
         }
     }
 }
-}   // namespace ns_BSInputDeviceManager_ClearInputState
 
 // @f4 0x141b2c060
 namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange {

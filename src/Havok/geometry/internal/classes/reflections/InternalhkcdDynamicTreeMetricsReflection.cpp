@@ -41,25 +41,19 @@ void finishLoadedObjecthkcdDynamicTreeAnisotropicMetric()
 }
 
 // @f4 0x141a97600
-namespace ns_cleanupLoadedObjecthkcdDynamicTreeAnisotropicMetric {
 void cleanupLoadedObjecthkcdDynamicTreeAnisotropicMetric()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeAnisotropicMetric
 
 // @f4 0x141a97610
-namespace ns_finishLoadedObjecthkcdDynamicTreeBalanceMetric {
 void finishLoadedObjecthkcdDynamicTreeBalanceMetric()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeBalanceMetric
 
 // @f4 0x141a97620
-namespace ns_cleanupLoadedObjecthkcdDynamicTreeBalanceMetric {
 void cleanupLoadedObjecthkcdDynamicTreeBalanceMetric()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeBalanceMetric
 
 // @f4 0x141a97630
 namespace ns_finishLoadedObjecthkcdDynamicTreeCentroidMetric {
@@ -85,7 +79,6 @@ void hkBaseObject::cleanupLoadedObjecthkcdDynamicTreeCentroidMetric() {}
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCentroidMetric
 
 // @f4 0x141a97650
-namespace ns_hkcdDynamicTree_BalanceMetric_ctor {
 // src: PC_PDB_2019 0x141a97650
 struct hkcdDynamicTree_BalanceMetric_ctor
 {
@@ -95,10 +88,8 @@ struct hkcdDynamicTree_BalanceMetric_ctor
 hkcdDynamicTree_BalanceMetric_ctor::hkcdDynamicTree_BalanceMetric_ctor()
 {
 }
-}   // namespace ns_hkcdDynamicTree_BalanceMetric_ctor
 
 // @f4 0x141a97660
-namespace ns_hkcdDynamicTree_CentroidMetric_ctor {
 // src: PC_PDB_2019 0x141a97660  hkcdDynamicTree::CentroidMetric::CentroidMetric(hkFinishLoadedObjectFlag f)
 struct hkcdDynamicTree_CentroidMetric_ctor
 {
@@ -108,7 +99,6 @@ struct hkcdDynamicTree_CentroidMetric_ctor
 hkcdDynamicTree_CentroidMetric_ctor::hkcdDynamicTree_CentroidMetric_ctor()
 {
 }
-}   // namespace ns_hkcdDynamicTree_CentroidMetric_ctor
 
 // @f4 0x141a97670
 // src: PC_PDB_2019 0x141a97670  static void* hkcdDynamicTree::CentroidMetric::operator new(unsigned __int64 n, void* p)
@@ -118,22 +108,18 @@ void* hkcdDynamicTree_AnisotropicMetric_operator_new(unsigned __int64 size, void
 }
 
 // @f4 0x141a97680
-namespace ns_hkcdDynamicTree_BalanceMetric_operator_new {
 // src: PC_PDB_2019 0x141a97680  static void* hkcdDynamicTree::BalanceMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_BalanceMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_BalanceMetric_operator_new
 
 // @f4 0x141a97690
-namespace ns_hkcdDynamicTree_CentroidMetric_operator_new {
 // src: PC_PDB_2019 0x141a97690  static void* hkcdDynamicTree::CentroidMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_CentroidMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_CentroidMetric_operator_new
 
 // @f4 0x142ae97d0
 namespace ns_init_hkcdDynamicTreeAnisotropicMetricClass {

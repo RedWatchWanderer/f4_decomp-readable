@@ -65,14 +65,12 @@ Object* hkbnpSerializedRagdollInterface_ctor(Object* apArg1, void* apArg2)
 }   // namespace ns_hkbnpSerializedRagdollInterface_ctor
 
 // @f4 0x141734af0
-namespace ns_hkbnpSerializedRagdollInterface_isInWorld {
 // A predicate with no reason to refuse.
 // src: PC_PDB_2019 0x141734af0
 extern "C" bool hkbnpSerializedRagdollInterface_isInWorld()
 {
     return false;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_isInWorld
 
 // @f4 0x141734b00
 namespace ns_hkbnpSerializedRagdollInterface_clone {
@@ -98,12 +96,10 @@ extern "C" void hkbnpSerializedRagdollInterface_scaleBy()
 }
 
 // @f4 0x141734b20
-namespace ns_hkbnpSerializedRagdollInterface_getRigidBodyOfBone {
 int hkbnpSerializedRagdollInterface_getRigidBodyOfBone()
 {
     return 0;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_getRigidBodyOfBone
 
 // @f4 0x141734b30
 // Returns a null result for this interface slot.
@@ -113,7 +109,6 @@ int hkbnpSerializedRagdollInterface_getConstraintOfBone()
 }
 
 // @f4 0x141734b40
-namespace ns_hkbnpSerializedRagdollInterface_updateConstraints {
 // src: PC_PDB_2019 0x141734b40
 class hkbBaseObject {
 public:
@@ -121,7 +116,6 @@ public:
 };
 
 void hkbBaseObject::hkbnpSerializedRagdollInterface_updateConstraints() {}
-}   // namespace ns_hkbnpSerializedRagdollInterface_updateConstraints
 
 // @f4 0x141734c70
 namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
@@ -213,13 +207,11 @@ void hkbnpSerializedRagdollInterface::setRigidBodyDisabled(hkReferencedObject*, 
 }   // namespace ns_hkbnpSerializedRagdollInterface_setRigidBodyDisabled
 
 // @f4 0x141734cd0
-namespace ns_hkbnpSerializedRagdollInterface_isRigidBodyDisabled {
 // src: PC_PDB_2019 0x141734cd0
 extern "C" bool hkbnpSerializedRagdollInterface_isRigidBodyDisabled()
 {
     return false;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_isRigidBodyDisabled
 
 // @f4 0x141734ce0
 namespace ns_hkbnpSerializedRagdollInterface_addRagdollToWorld {
@@ -261,14 +253,12 @@ bool hkbnpSerializedRagdollInterface::isAnyRigidBodyDisabled() const
 }   // namespace ns_hkbnpSerializedRagdollInterface_isAnyRigidBodyDisabled
 
 // @f4 0x141734d10
-namespace ns_hkbnpSerializedRagdollInterface_isBoneDisabled {
 // A predicate that has no reason to answer true.
 // src: PC_PDB_2019 0x141734d10
 extern "C" bool hkbnpSerializedRagdollInterface_isBoneDisabled()
 {
     return false;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_isBoneDisabled
 
 // @f4 0x141734d20
 namespace ns_hkbnpSerializedRagdollInterface_getDisabledRigidBodySize {
@@ -1042,7 +1032,6 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_short_BSTSc
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator
 
 // @f4 0x141735b20
-namespace ns_BSTScatterTableKernel_GetOccupied_short {
 // addr: 0x141735b20
 // src: reasoned first-occupied-slot scan over a slot range
 
@@ -1064,15 +1053,12 @@ const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* a, const Slot* e
     while (true) { bool c = i.p < i.e && i.p->pValue == 0; if (!c) break; i.p++; }
     return i.p;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_short
 
 // @f4 0x141735b40
-namespace ns_BSTScatterTableKernel_HashToEntry_short {
 int64_t BSTScatterTableKernel_HashToEntry_short(int64_t self,int64_t apTable,uint32_t auiHashValue)
 {
   return (uint64_t)(*(int *)(self + 4) - 1U & auiHashValue) * 0x10 + apTable;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_short
 
 // @f4 0x141735b60
 namespace ns_BSTScatterTableKernel_InitializeTable_short {
@@ -1377,7 +1363,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
 }   // namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableHeapAllocator
 
 // @f4 0x141735e90
-namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableHeapAllocator {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 bool __fastcall BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(void* self, void* entries, uint32_t hash, const void* key, const void* val, void* functor);
@@ -1404,7 +1389,6 @@ bool ScatterBaseNode::SetAtImpl(const uint16_t* key, const void* val) {
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableHeapAllocator
 
 // @f4 0x142ae13d0
 namespace ns_init_hkbnpRagdollScaledSkeletonClass_sInstance {

@@ -10,7 +10,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_collideAndSolveSingleCollidable_hclCapsuleShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclCollideAndSolveTaskCpu
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -260,7 +259,6 @@ void _collideAndSolveSingleCollidable<hclCapsuleShape, hclPinchedContactHandlerC
             contactHandler.handleContact(*pCollidable, index, contact, normal, separation);
     }
 }
-}   // namespace ns_collideAndSolveSingleCollidable_hclCapsuleShape
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

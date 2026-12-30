@@ -34,7 +34,6 @@
 #include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140f588e0
-namespace ns_SpectatorPackage_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -48,10 +47,8 @@ PairB220* SpectatorPackage_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_SpectatorPackage_lambda_3763db3e_ctor
 
 // @f4 0x140f58900
-namespace ns_SpectatorPackage_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -74,17 +71,14 @@ bool HolderStub::SpectatorPackage_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_SpectatorPackage_lambda_3763db3e_operator_call
 
 // @f4 0x140f58940
-namespace ns_SpectatorPackage_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpectatorPackage_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_SpectatorPackage_lambda_3917b636_ctor
 
 // @f4 0x140f58950
 namespace ns_SpectatorPackage_lambda_3917b636_operator_call {
@@ -1066,7 +1060,6 @@ void SpectatorPackage::Copy(TESForm* apCopy)
 }   // namespace ns_SpectatorPackage_Copy
 
 // @f4 0x140f59470
-namespace ns_SpectatorPackage_IsComplete {
 struct SpectatorPackage_IsComplete_Struct
 {
     uint8_t unk00[0xdc];
@@ -1087,10 +1080,8 @@ extern "C" bool SpectatorPackage_IsComplete(SpectatorPackage_IsComplete_Struct* 
 
     return true;
 }
-}   // namespace ns_SpectatorPackage_IsComplete
 
 // @f4 0x140f59d60
-namespace ns_SpectatorPackage_IsActorWithinThreatArea {
 class TESObjectREFR;
 
 struct PositionedObject
@@ -1117,7 +1108,6 @@ bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjec
     float distanceSq = TESObjectREFR_GetDistanceSqFromPoint(refr, point);
     return radius * radius * real_40800000 > distanceSq;
 }
-}   // namespace ns_SpectatorPackage_IsActorWithinThreatArea
 
 // @f4 0x140f59fe0
 namespace ns_SpectatorPackage_AddThreatFromObject {
@@ -1455,7 +1445,6 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
 }   // namespace ns_SpectatorPackage_CreateThreatArray
 
 // @f4 0x140f5a570
-namespace ns_SpectatorPackage_GetEventCenter {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[56];
@@ -1463,10 +1452,8 @@ uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
     dest[2] = src[58];
     return dest;
 }
-}   // namespace ns_SpectatorPackage_GetEventCenter
 
 // @f4 0x140f5a5a0
-namespace ns_SpectatorPackage_GetEventRadius {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0;
     float value;
@@ -1477,7 +1464,6 @@ float SpectatorPackage_GetEventRadius(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_SpectatorPackage_GetEventRadius
 
 // @f4 0x140f5a5b0
 namespace ns_SpectatorPackage_SaveGame {
@@ -1904,7 +1890,6 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_dtor(void* apArg1)
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140f5b3d0
-namespace ns_SpectatorThreatInfo_operator_assign {
 struct SpectatorThreatInfo_operator_assign_RefObject {
     virtual void Unknown00();
     virtual void Destroy();
@@ -1959,7 +1944,6 @@ SpectatorThreatInfo_operator_assign_Record* SpectatorThreatInfo_operator_assign(
     }
     return record;
 }
-}   // namespace ns_SpectatorThreatInfo_operator_assign
 
 // @f4 0x140f5b490
 namespace ns_SpectatorPackage_scalar_deleting_dtor {
@@ -2464,7 +2448,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Specta
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage
 
 // @f4 0x142ab2290
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpectatorPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2472,7 +2455,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpectatorPackage
 
 // @f4 0x142ab22a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpectatorPackage {
@@ -2562,7 +2544,6 @@ void init_DEG_1_SpectatorPackage()
 }   // namespace ns_init_DEG_1_SpectatorPackage
 
 // @f4 0x142ab2340
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpectatorPackage {
 extern unsigned char EmptyIdentifierSC_SpectatorPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2570,7 +2551,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpectatorPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpectatorPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpectatorPackage
 
 // @f4 0x142ab23b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SpectatorPackage {

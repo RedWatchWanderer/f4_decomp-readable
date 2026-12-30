@@ -839,7 +839,6 @@ void ClosestPointsOnNavLines(const NavPoint3& a, const NavPoint3& b, const NavPo
 }   // namespace ns_BSNavmeshMath_ClosestPointsBetweenLines
 
 // @f4 0x1424c6c40
-namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2 {
 struct NavPoint2 {
     float x, y;
 
@@ -894,7 +893,6 @@ bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& a, const NavPoin
     }
     return false;
 }
-}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2
 
 // @f4 0x1424c70c0
 bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmentEnd,float *aLineStart,float *aLineEnd)
@@ -1011,7 +1009,6 @@ bool BSNavmeshMath::LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, 
 }   // namespace ns_BSNavmeshMath_LineSegmentToLine2DIntersection_float
 
 // @f4 0x1424c77c0
-namespace ns_BSNavmeshMath_Find2DIntersectionStable {
 struct Point{float x,y,z;Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& b){x=b.x;y=b.y;z=b.z;return *this;}Point operator-(const Point& b)const{Point p(x-b.x,y-b.y,z-b.z);return p;}Point operator+(const Point& b)const{Point p(x+b.x,y+b.y,z+b.z);return p;}Point operator*(float t)const{Point p(x*t,y*t,z*t);return p;}};
 bool BSNavmeshMath_Find2DIntersectionStable(const Point& a,const Point& b,const Point& start,const Point& end,Point& output){
  float fa1=(a.x-end.x)*(b.y-end.y)-(a.y-end.y)*(b.x-end.x);
@@ -1020,7 +1017,6 @@ bool BSNavmeshMath_Find2DIntersectionStable(const Point& a,const Point& b,const 
  float fa4=(start.x-b.x)*(end.y-b.y)-(start.y-b.y)*(end.x-b.x);
  if(fa1*fa2<=0&&fa3*fa4<=0&&fa1!=0&&fa4!=0){float t=fa3/(fa3-fa4);output=(b-a)*t+a;return true;}return false;
 }
-}   // namespace ns_BSNavmeshMath_Find2DIntersectionStable
 
 // @f4 0x1424c7980
 namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint3 {
@@ -1356,7 +1352,6 @@ bool BSNavmeshMath_IsSphereContained(
 }   // namespace ns_BSNavmeshMath_IsSphereContained
 
 // @f4 0x1424c8830
-namespace ns_BSNavmeshMath_CircleLineIntersection {
 struct PlanePoint {
   float x, y;
   PlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
@@ -1471,7 +1466,6 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
   }
   return found;
 }
-}   // namespace ns_BSNavmeshMath_CircleLineIntersection
 
 // @f4 0x1424c8ce0
 namespace ns_BSNavmeshMath_ComputeTangentPoints {

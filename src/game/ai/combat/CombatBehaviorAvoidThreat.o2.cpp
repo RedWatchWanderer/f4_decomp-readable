@@ -244,7 +244,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImm
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector
 
 // @f4 0x1410f1430
-namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent {
 struct Ptr {
     unsigned __int64 m_base;
     char m_pad_0x8[0x118];
@@ -253,7 +252,6 @@ struct Ptr {
 
 extern "C" void CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(unsigned __int64, Ptr*);
 void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* p) { CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(p->m_off + p->m_base, p); }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent
 
 // @f4 0x1410f1440
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update {
@@ -557,11 +555,9 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1670
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f1680
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
@@ -686,7 +682,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate(Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate
 
 // @f4 0x1410f1700
-namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -704,7 +699,6 @@ void* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin(Source* self, 
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin
 
 // @f4 0x1410f1720
 extern "C" uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -844,7 +838,6 @@ void init_DEG_1_CombatBehaviorAvoidThreat()
 }
 
 // @f4 0x142abcb60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAvoidThreat {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorAvoidThreat[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -852,7 +845,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAvoidThreat()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorAvoidThreat, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcb70
 namespace ns_init_autoRegisterCombatPathingGoalPolicyAvoidThreat {
@@ -1041,7 +1033,6 @@ void* atexit_autoRegisterCombatPathingGoalPolicyAvoidThreat()
 }   // namespace ns_atexit_autoRegisterCombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x142bebbe0
-namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)
 struct GlobalArray {
     BSTArrayHeapAllocator heap;
@@ -1065,7 +1056,6 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat()
     BSTArrayBase_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat.base);
     BSTArrayHeapAllocator_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat.heap);
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat
 
 // @f4 0x142bebc40
 // Same code as 0x142a62da0 (matched). Original name unknown.

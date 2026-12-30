@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x14200a0c0
-namespace ns_BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform {
 template <class T> struct MyArray
 {
     T* data;
@@ -44,4 +43,3 @@ void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const MySkeleto
         } while (parent > -1);
     }
 }
-}   // namespace ns_BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform

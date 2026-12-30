@@ -83,13 +83,11 @@ void* hkbComputeRotationToTargetModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_dtor
 
 // @f4 0x141de15e0
-namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de15e0  static void* hkbComputeRotationToTargetModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbComputeRotationToTargetModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new
 
 // @f4 0x141de15f0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -136,7 +134,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afaf10
-namespace ns_init_hkbComputeRotationToTargetModifierInternalStateClass {
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass[];
@@ -147,7 +144,6 @@ void init_hkbComputeRotationToTargetModifierInternalStateClass()
 {
     hkClass_ctor(hkbComputeRotationToTargetModifierInternalStateClass, "hkbComputeRotationToTargetModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbComputeRotationToTargetModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbComputeRotationToTargetModifierInternalStateClass
 
 // @f4 0x142afaf80
 namespace ns_init_hkbComputeRotationToTargetModifierInternalStateTypeInfo {

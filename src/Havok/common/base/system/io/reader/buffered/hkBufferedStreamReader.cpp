@@ -679,7 +679,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkSeekableStreamReader_scalar_deleting_dtor
 
 // @f4 0x14174a0d0
-namespace ns_hkSeekableStreamReader_isSeekTellSupported {
 // src: PC_PDB_2019 0x14174a0d0  virtual hkSeekableStreamReader* hkSeekableStreamReader::isSeekTellSupported()
 struct hkSeekableStreamReader_isSeekTellSupported
 {
@@ -689,4 +688,3 @@ struct hkSeekableStreamReader_isSeekTellSupported
 hkSeekableStreamReader_isSeekTellSupported::hkSeekableStreamReader_isSeekTellSupported()
 {
 }
-}   // namespace ns_hkSeekableStreamReader_isSeekTellSupported

@@ -1190,7 +1190,6 @@ void LightEffect_dtor(Object* apThis)
 }   // namespace ns_LightEffect_dtor
 
 // @f4 0x140c625b0
-namespace ns_AttachLightHitEffectVisitor_operator_call {
 // src: PC_PDB_2019 0x140c625b0
 
 namespace BSContainer {
@@ -1297,7 +1296,6 @@ BSContainer::ForEachResult AttachLightHitEffectVisitor::operator()(ReferenceEffe
     return result;
 }
 }
-}   // namespace ns_AttachLightHitEffectVisitor_operator_call
 
 // @f4 0x140c62630
 namespace ns_AttachLightHitEffectVisitor_scalar_deleting_dtor {
@@ -1337,7 +1335,6 @@ void* ScalarDeletingDestructor(AttachLightHitEffectVisitor* object, unsigned int
 }   // namespace ns_AttachLightHitEffectVisitor_scalar_deleting_dtor
 
 // @f4 0x140c62680
-namespace ns_LightEffect_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1365,7 +1362,6 @@ void* LightEffect_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_LightEffect_scalar_deleting_dtor
 
 // @f4 0x142a96730
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect {
@@ -1454,7 +1450,6 @@ void init_DEG_1_LightEffect()
 }   // namespace ns_init_DEG_1_LightEffect
 
 // @f4 0x142a967e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect {
 extern unsigned char EmptyIdentifierSC_LightEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1462,7 +1457,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LightEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect
 
 // @f4 0x142a967f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LightEffect {
@@ -1550,7 +1544,6 @@ void init_bhkConvert_vHk2BSScaleSC_LightEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LightEffect
 
 // @f4 0x142bd5350
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1565,7 +1558,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect
 
 // @f4 0x142bd53b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {

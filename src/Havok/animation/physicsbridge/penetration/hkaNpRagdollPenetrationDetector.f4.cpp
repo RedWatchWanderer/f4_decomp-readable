@@ -4,7 +4,6 @@
 #include "shared/hkaNpRagdollRaycastInterface.h"
 
 // @f4 0x141e19e50
-namespace ns_hkaNpRagdollPenetrationDetector_ctor {
 class hkaBone;
 class hkaSkeleton:public hkReferencedObject {
 public:
@@ -29,4 +28,3 @@ hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector(const Setup& se
     m_boneStates.setSize(m_numBones,static_cast<BonePenetrationStatus>(1));
     m_ragdollIsOut=false;
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_ctor

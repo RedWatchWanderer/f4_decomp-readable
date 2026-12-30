@@ -50,7 +50,6 @@
 #include "types/hkpConstraintAtom.h"
 
 // @f4 0x1414dc4b0
-namespace ns_hknpPhysicsSystemData_findBodyByName {
 struct Item {
     uint64_t unk00;
     uint64_t unk08;
@@ -111,7 +110,6 @@ int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* res
     *result = 0x7fffffff;
     return result;
 }
-}   // namespace ns_hknpPhysicsSystemData_findBodyByName
 
 // @f4 0x1414dc7b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

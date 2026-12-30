@@ -183,7 +183,6 @@ hknpConvexPolytopeShape::hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) 
 }   // namespace ns_hknpConvexPolytopeShape_ctor
 
 // @f4 0x141655410
-namespace ns_hknpConvexPolytopeShape_calcSize {
 struct Layout
 {
     uint8_t unk00[0x30];
@@ -213,7 +212,6 @@ uint32_t hknpConvexPolytopeShape_calcSize(Layout* layout)
 
     return (result + 0xf) & 0xfffffff0;
 }
-}   // namespace ns_hknpConvexPolytopeShape_calcSize
 
 // @f4 0x141655490
 namespace ns_hknpConvexPolytopeShape_getFaceVertices {
@@ -1127,7 +1125,6 @@ namespace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1416580c0
-namespace ns_hkcdDistancePointConvex_hkcdPointConvexApprox {
 struct Data16 {
     __m128 unk00;
 };
@@ -1151,7 +1148,6 @@ void hkcdDistancePointConvex_hkcdPointConvexApprox(void* first, void* second, vo
     locals.data.unk00 = g_vectorfConstants_33_m128_f32_0.unk00;
     hkcdDistancePointConvex_hkcdPointConvex(first, second, third, &locals.data, 1, fourth, fifth, sixth, &locals.output);
 }
-}   // namespace ns_hkcdDistancePointConvex_hkcdPointConvexApprox
 
 // @f4 0x141658170
 namespace ns_hkRefPtr_hknpShapeMassProperties_setAndDontIncrementRefCount {

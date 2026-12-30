@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x142622c70
-namespace ns_bnet_UgcPagedContentListResult_dtor {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
     void* next;                      // 0x00
@@ -22,4 +21,3 @@ void bnet_UgcPagedContentListResult_dtor(OwnerSlot58A* self)
         self->next = NULL;
     }
 }
-}   // namespace ns_bnet_UgcPagedContentListResult_dtor

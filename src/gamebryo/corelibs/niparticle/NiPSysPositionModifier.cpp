@@ -150,7 +150,6 @@ void* Create_NiPSysPositionModifier()
 }   // namespace ns_NiPSysPositionModifier_CreateObject
 
 // @f4 0x141c76f30
-namespace ns_NiPSysPositionModifier_Update {
 
 struct MotionSample
 {
@@ -200,7 +199,6 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
     }
     return true;
 }
-}   // namespace ns_NiPSysPositionModifier_Update
 
 // @f4 0x141c77000
 extern const char NiPSysPositionModifier_vftable[];

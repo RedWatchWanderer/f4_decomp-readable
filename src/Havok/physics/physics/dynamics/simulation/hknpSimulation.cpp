@@ -8,7 +8,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1418f9610
-namespace ns_hknpSimulation_checkConsistencyOfCacheGrids {
 class hknpWorld;
 class hknpCollisionCacheStream;
 
@@ -35,7 +34,6 @@ void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFl
                                                    bool allowUnusedData)
 {
 }
-}   // namespace ns_hknpSimulation_checkConsistencyOfCacheGrids
 
 // @f4 0x1418f9620
 void hknpSimulation_checkConsistencyOfCacheStream()

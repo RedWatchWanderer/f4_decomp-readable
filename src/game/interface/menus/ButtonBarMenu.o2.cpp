@@ -208,7 +208,6 @@ void BSTArray_dtor_ButtonHintDataWithClone(void* apArg1)
 }   // namespace ns_BSTArray_dtor_ButtonHintDataWithClone
 
 // @f4 0x140b074c0
-namespace ns_BSTEventSink_SaveLoadMessageStringEvent_dtor {
 // Object whose vtable is installed here (src: RTTI BSTEventSink<SaveLoadMessageStringEvent>).
 struct BSTEventSink_SaveLoadMessageStringEvent {
     const void* const* vtable;
@@ -222,7 +221,6 @@ void ConstructBSTEventSink_SaveLoadMessageStringEvent(BSTEventSink_SaveLoadMessa
 {
     object->vtable = BSTEventSink_SaveLoadMessageStringEvent_vftable;
 }
-}   // namespace ns_BSTEventSink_SaveLoadMessageStringEvent_dtor
 
 // @f4 0x140b074d0
 namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_dtor {
@@ -718,7 +716,6 @@ PartSetOwner* PartSetOwner::std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWi
 }   // namespace ns_std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone
 
 // @f4 0x140b07e60
-namespace ns_ButtonBarMenu_scalar_deleting_dtor {
 extern "C" void ButtonBarMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -738,7 +735,6 @@ void *ObjectStub::ButtonBarMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_ButtonBarMenu_scalar_deleting_dtor
 
 // @f4 0x140b07ea0
 namespace ns_ButtonHintDataVector_scalar_deleting_dtor {
@@ -855,7 +851,6 @@ uint32_t Std_unique_ptrButtonHintDataWithCloneArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_ButtonHintDataWithClone
 
 // @f4 0x140b08060
-namespace ns_BSTFunction_ButtonHintDataWithClone_CallFlashFunction {
 struct VirtualTable
 {
     void* unk00;
@@ -873,10 +868,8 @@ void BSTFunction_ButtonHintDataWithClone_CallFlashFunction(void* self)
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
     func(static_cast<char*>(vtable->unk30) + vtable->unk28);
 }
-}   // namespace ns_BSTFunction_ButtonHintDataWithClone_CallFlashFunction
 
 // @f4 0x140b08070
-namespace ns_IMenu_CheckFlags {
 // The object whose mask word sits at 0x58.
 struct UnkMaskHolder
 {
@@ -900,7 +893,6 @@ bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t mask)
 {
     return (holder->unk058 & mask) > 0;
 }
-}   // namespace ns_IMenu_CheckFlags
 
 // @f4 0x140b08080
 namespace ns_BSTArray_Clear_ButtonBarMenuUpdateEvent {
@@ -1395,7 +1387,6 @@ void IMenu_PreDisplay(ButtonBarMenu* object)
 }   // namespace ns_IMenu_PreDisplay
 
 // @f4 0x140b08ae0
-namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent {
 void BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived();
 
 int BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent()
@@ -1403,7 +1394,6 @@ int BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent()
     BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent
 
 // @f4 0x140b08af0
 namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent {
@@ -1935,7 +1925,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Button
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu
 
 // @f4 0x142a82b70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ButtonBarMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1943,7 +1932,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ButtonBarMenu
 
 // @f4 0x142a82b80
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1982,7 +1970,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu
 
 // @f4 0x142a82bf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu {
 extern unsigned char EmptyIdentifierSC_ButtonBarMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1990,7 +1977,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ButtonBarMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu
 
 // @f4 0x142a82c00
 // src: reasoned

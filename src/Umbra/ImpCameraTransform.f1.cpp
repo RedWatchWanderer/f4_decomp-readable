@@ -4,7 +4,6 @@
 #include <stddef.h>
 
 // @f4 0x1429017a0
-namespace ns_Umbra_ImpCameraTransform_update {
 namespace Umbra
 {
     // src: modding community, Umbra matrix and camera transform types.
@@ -103,4 +102,3 @@ void Umbra::ImpCameraTransform::update()
         cameraPosition = position;
     }
 }
-}   // namespace ns_Umbra_ImpCameraTransform_update

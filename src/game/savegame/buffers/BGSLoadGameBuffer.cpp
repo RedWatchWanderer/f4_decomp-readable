@@ -164,7 +164,6 @@ void BGSLoadGameBuffer_GetVersion()
 }
 
 // @f4 0x140d06bc0
-namespace ns_BGSLoadGameBuffer_LoadFormID {
 struct Bytes3_BGSLoadGameBuffer_LoadFormID { uint8_t a, b, c; };
 
 uint32_t BGSNumericIDIndex_GetNumericID(Bytes3_BGSLoadGameBuffer_LoadFormID* v);
@@ -190,7 +189,6 @@ bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t*
     *out = r;
     return (v.a || v.b || v.c) && r == 0;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadFormID
 
 // @f4 0x140d06d40
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString {
@@ -286,7 +284,6 @@ unsigned int BGSLoadGameBuffer::LoadVariableSizedValue()
 }   // namespace ns_BGSLoadGameBuffer_LoadVariableSizedValue
 
 // @f4 0x140d06e20
-namespace ns_BGSLoadGameBuffer_LoadDataEndian {
 // Copies the next bytes of the save data into the caller's storage and moves the read position past them; the
 // element size is not used here.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -310,7 +307,6 @@ void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t si
     memcpy(data, buffer + position, size);
     position += size;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadDataEndian
 
 // @f4 0x140d06e60
 namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3 {
@@ -463,7 +459,6 @@ void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
 }   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3
 
 // @f4 0x140d07000
-namespace ns_BGSLoadGameBuffer_LoadDataFromBuffer {
 // An output stream over a fixed buffer.  src: reasoned name
 struct ByteStream {
     uint8_t m_pad00[8];         // 0x00
@@ -479,7 +474,6 @@ void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, u
     memcpy(destination, self->m_pBase + self->m_uOffset, size);
     self->m_uOffset += size;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadDataFromBuffer
 
 // @f4 0x140d07050
 namespace ns_BGSLoadGameBuffer_scalar_deleting_dtor {

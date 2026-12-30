@@ -32,11 +32,9 @@ void* hkClassEnum_Item_staticClass()
 void cleanupLoadedObjecthkClassEnumItem(void* p) {}
 
 // @f4 0x1419357b0
-namespace ns_cleanupLoadedObjecthkClassEnum {
 void cleanupLoadedObjecthkClassEnum()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkClassEnum
 
 // @f4 0x142ae3240
 extern uint64_t hkClassEnumFlagValuesEnum;

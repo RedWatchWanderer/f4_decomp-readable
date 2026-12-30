@@ -3,7 +3,6 @@
 #include <windows.h>
 
 // @f4 0x1421c6310
-namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_AddProperty {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Net/AS3_Obj_Net_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1421c6310
@@ -1096,4 +1095,3 @@ void ASSharedObjectLoader::AddProperty(const String &name,
     }
 }
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_AddProperty

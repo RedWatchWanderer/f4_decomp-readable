@@ -350,7 +350,6 @@ void Collection::Accept(Visitor* visitor, uint32_t flags)
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem
 
 // @f4 0x14241e910
-namespace ns_Scaleform_HeapPT_Bookkeeper_VisitSegments {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -365,7 +364,6 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
   Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0x83));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitSegments
 
 // @f4 0x14241e9a0
 namespace ns_Scaleform_HeapPT_Bookkeeper_allocSegment {

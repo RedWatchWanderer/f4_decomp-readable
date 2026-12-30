@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f79da0
-namespace ns_hclBendLinkConstraintSetMx_solveBatches {
 // MATCH
 
 
@@ -188,7 +187,6 @@ void hclBendLinkConstraintSetMx::_solveBatches<hclMxBatchReaderCpu<hclBendLinkCo
         mStream->setEnd(reinterpret_cast<char*>(h + 1));
     }
 }
-}   // namespace ns_hclBendLinkConstraintSetMx_solveBatches
 
 // @f4 0x141f7a800
 namespace ns_hkLocalArray_hkMxVectorf_4_ctor {

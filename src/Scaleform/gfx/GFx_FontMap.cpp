@@ -2234,7 +2234,6 @@ bool Scaleform::GFx::FontMap::GetFontMapping(MapEntry* pentry, const char* pfont
 }   // namespace ns_Scaleform_GFx_FontMap_GetFontMapping
 
 // @f4 0x1422e54a0
-namespace ns_Scaleform_StringHashLH_Set_GFx {
 struct StackObj20
 {
     void* m0; // +0x0
@@ -2250,4 +2249,3 @@ void Scaleform_StringHashLH_Set_GFx(void* apArg1, void* apArg2, void* apArg3)
     tmp.m0 = apArg2;
     Scaleform_HashSetBase_Set_FontMap(apArg1, apArg1, &tmp);
 }
-}   // namespace ns_Scaleform_StringHashLH_Set_GFx

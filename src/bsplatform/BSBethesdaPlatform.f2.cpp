@@ -6,7 +6,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x142576940
-namespace ns_BSPlatform_BSBethesdaPlatform_GetRequestProgress {
 extern float real_42c80000;
 
 
@@ -167,4 +166,3 @@ float BSBethesdaPlatform::GetRequestProgress(unsigned __int64 auiRequestId) cons
 }
 
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetRequestProgress

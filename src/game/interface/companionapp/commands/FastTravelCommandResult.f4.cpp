@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409f8d30
-namespace ns_FastTravelCommandResult_ctor {
 // src: PC_PDB_2019 0x1409f8d30
 // FastTravelCommandResult::FastTravelCommandResult(unsigned int, bool, bool, const BSStringT<char,-1,...>&)
 // (Game/Interface/CompanionApp/Commands/FastTravelCommandResult.cpp).
@@ -61,4 +60,3 @@ FastTravelCommandResult::FastTravelCommandResult(unsigned int auiCommandId, bool
       FailureMessage(arFailureMessage)
 {
 }
-}   // namespace ns_FastTravelCommandResult_ctor

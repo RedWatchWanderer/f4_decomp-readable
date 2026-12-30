@@ -341,7 +341,6 @@ void hkbCharacter_activateInternal(Object* source, void* argument)
 }   // namespace ns_hkbCharacter_activateInternal
 
 // @f4 0x14198d1a0
-namespace ns_hkbCharacter_deactivateInternal {
 class hkbContext;
 class hkbEvent;
 class hkbGeneratorOutput;
@@ -391,10 +390,8 @@ void hkbCharacter::deactivateInternal(const hkbContext *context)
         hkbLuaBase::callLua(&options, false, 0);
     }
 }
-}   // namespace ns_hkbCharacter_deactivateInternal
 
 // @f4 0x14198d250
-namespace ns_hkbCharacter_hasScriptConditional {
 struct Element {
     uint8_t unk00[0x28];
     void* unk28;
@@ -433,7 +430,6 @@ bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
     }
     return false;
 }
-}   // namespace ns_hkbCharacter_hasScriptConditional
 
 // @f4 0x14198d2d0
 void hkStringPtr_ctor(void*);

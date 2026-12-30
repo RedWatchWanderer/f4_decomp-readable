@@ -499,7 +499,6 @@ void hknpProjectileGun_stepGun(hknpProjectileGun* object, float delta, hknpWorld
 }   // namespace ns_hknpProjectileGun_stepGun
 
 // @f4 0x141f8cc70
-namespace ns_hknpProjectileGun_fireGun {
 typedef void (*Callback0V)(void);
 
 void hknpProjectileGun_fireGun(int64_t *self)
@@ -511,7 +510,6 @@ void hknpProjectileGun_fireGun(int64_t *self)
   }
   return;
 }
-}   // namespace ns_hknpProjectileGun_fireGun
 
 // @f4 0x141f8cc90
 void hknpProjectileGun_clearProjectiles();
@@ -849,7 +847,6 @@ void StepGroup::hknpProjectileGun_updateProjectiles(float deltaTime)
 }   // namespace ns_hknpProjectileGun_updateProjectiles
 
 // @f4 0x141f8cfa0
-namespace ns_hknpProjectileGun_clearHitProjectiles {
 // Clears bit 1 of the flags (+0x10) of every operator in the object's list (+0x50, count at +0x58).
 void hknpProjectileGun_clearHitProjectiles(const char* object)
 {
@@ -859,7 +856,6 @@ void hknpProjectileGun_clearHitProjectiles(const char* object)
         item[0x10] &= ~2;
     }
 }
-}   // namespace ns_hknpProjectileGun_clearHitProjectiles
 
 // @f4 0x141f8cfd0
 // Returns the first operator in the object's list (+0x50, count at +0x58) that is not disabled (bit 0 of +0x10), or null.
@@ -1340,12 +1336,10 @@ void Object::hkSignal2_MemberSlot_call_hknpProjectileGun()
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpProjectileGun
 
 // @f4 0x141f8d5c0
-namespace ns_hkArrayBase_hknpGunProjectile_clear {
 // src: REASONED sets the field to the observed constant.
 void hkArrayBase_hknpGunProjectile_clear(uint32_t* fields) {
     fields[2] = 0x0;
 }
-}   // namespace ns_hkArrayBase_hknpGunProjectile_clear
 
 // @f4 0x141f8d5d0
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate {
@@ -1384,17 +1378,13 @@ int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
 }
 
 // @f4 0x141f8d6d0
-namespace ns_hknpProjectileGun_onGunFired {
 // Empty stub: returns immediately without touching any state.
 void hknpProjectileGun_onGunFired() {
 }
-}   // namespace ns_hknpProjectileGun_onGunFired
 
 // @f4 0x141f8d6e0
-namespace ns_hknpGunProjectile_onHit {
 struct Obj { char pad[16]; unsigned char f; void hknpGunProjectile_onHit(void*, const void*); };
 void Obj::hknpGunProjectile_onHit(void*, const void*) { f |= 2; }
-}   // namespace ns_hknpGunProjectile_onHit
 
 // @f4 0x141f8d6f0
 // Empty stub: returns immediately without touching any state.
@@ -1402,13 +1392,11 @@ void hknpGunProjectile_onUpdate() {
 }
 
 // @f4 0x141f8d700
-namespace ns_hkFlags_hknpGunProjectile_Flags_unsigned_char_orWith {
 // Sets the given bits in a flags byte.
 void hkFlags_hknpGunProjectile_Flags_unsigned_char_orWith(unsigned char *flags, unsigned char bits)
 {
     *flags |= bits;
 }
-}   // namespace ns_hkFlags_hknpGunProjectile_Flags_unsigned_char_orWith
 
 // @f4 0x141f8d710
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_pushBack {

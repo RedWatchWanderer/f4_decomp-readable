@@ -335,7 +335,6 @@ void* NiTexture_GetTotalSize(const Object* object)
 }   // namespace ns_NiTexture_GetTotalSize
 
 // @f4 0x141ba5350
-namespace ns_NiTexture_GetFormatString {
 struct Renderer {
     virtual void v00();
     virtual void v08();
@@ -414,7 +413,6 @@ const char* LocalFn(const void* tex) {
     }
     return ppixelFormatNamesA[idx];
 }
-}   // namespace ns_NiTexture_GetFormatString
 
 // @f4 0x141ba54a0
 namespace ns_NiTexture_GetDimensions {

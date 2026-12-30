@@ -69,7 +69,6 @@ void BSTArray<BonePair, BSTArrayHeapAllocator>::ConstructItems<BSFlattenedBoneRe
 }   // namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bd60
-namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter {
 struct ArrayAllocatorStorage
 {
 	void BSTArrayHeapAllocator_ctor();  // construct
@@ -113,10 +112,8 @@ void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(
 	for (uint32_t i = 0; i < a_count; ++i, ++entry)
 		new (entry) ListEntry();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284c530
-namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize {
 
 
 
@@ -176,4 +173,3 @@ void NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::SetSize(
     }
     NiTNewInterface<NiPointer<NiNode> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize

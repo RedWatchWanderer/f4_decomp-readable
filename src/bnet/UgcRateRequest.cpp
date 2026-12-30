@@ -5,7 +5,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263e080
-namespace ns_bnet_UgcRateRequest_ctor {
 extern const char* bnet_UgcRateRequest_ENDPOINT;
 
 struct RequestBase {
@@ -55,10 +54,8 @@ UgcRateRequest::UgcRateRequest(const char* url, void* session, const char* conte
 }
 
 }
-}   // namespace ns_bnet_UgcRateRequest_ctor
 
 // @f4 0x14263e170
-namespace ns_bnet_UgcRateRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -84,10 +81,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcRateRequest_dtor
 
 // @f4 0x14263e250
-namespace ns_bnet_UgcRateRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -129,4 +124,3 @@ void* bnet_UgcRateRequest_ApplyResponse(Owner* owner, void* output, Input* input
     }
     return output;
 }
-}   // namespace ns_bnet_UgcRateRequest_ApplyResponse

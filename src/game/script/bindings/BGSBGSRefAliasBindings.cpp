@@ -17,7 +17,6 @@
 #include "fields/BGSRefAlias.h"
 
 // @f4 0x1413b18d0
-namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,10 +30,8 @@ PairB220* BGSBGSRefAliasBindings_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413b18f0
-namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -51,10 +48,8 @@ bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** o
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413b1930
-namespace ns_BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -74,10 +69,8 @@ int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, Closable21e
     }
     return 1;
 }
-}   // namespace ns_BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call
 
 // @f4 0x1413b1960
-namespace ns_BGSBGSRefAliasBindings_lambda_c7d8e5cc_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -97,7 +90,6 @@ int BGSBGSRefAliasBindings_lambda_c7d8e5cc_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSBGSRefAliasBindings_lambda_c7d8e5cc_helper_func_cdecl
 
 // @f4 0x1413b1990
 namespace ns_GameScript_mem_ReferenceAlias_ApplyToRef {
@@ -268,7 +260,6 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
 }   // namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo
 
 // @f4 0x1413b1d50
-namespace ns_GameScript_BindBGSRefAliasTypeToScript {
 // src: STRING "ReferenceAlias" (the script object type name it passes); reasoned name. It forwards the type id 0xA1 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSRefAliasTypeToScript(void** owner)
@@ -277,7 +268,6 @@ void GameScript_BindBGSRefAliasTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA1, "ReferenceAlias");
 }
-}   // namespace ns_GameScript_BindBGSRefAliasTypeToScript
 
 // @f4 0x1413b1d70
 namespace ns_GameScript_BindBGSRefAliasToScript {
@@ -1170,7 +1160,6 @@ bool BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub(Attached12e
 }   // namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub
 
 // @f4 0x1413b2cb0
-namespace ns_BSScript_SelfTraits_BGSRefAlias_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSRefAlias_IsValid();
@@ -1182,7 +1171,6 @@ bool NiObject::BSScript_SelfTraits_BGSRefAlias_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSRefAlias_IsValid
 
 // @f4 0x1413b2cc0
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch {
@@ -1384,7 +1372,6 @@ bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* self)
 }   // namespace ns_BSScript_TypeTraits_BGSRefAlias_TypeMatches
 
 // @f4 0x142ad7a10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefAliasBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSRefAliasBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1392,7 +1379,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefAliasBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSRefAliasBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefAliasBindings
 
 // @f4 0x142ad7a20
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings {
@@ -1488,7 +1474,6 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSRefAliasBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSRefAliasBindings
 
 // @f4 0x142bf8dc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSRefAliasBindings {
 struct HandleRecord {
     virtual void onUnused() = 0;
     virtual void onBatchBoundary() = 0;
@@ -1518,7 +1503,6 @@ void ReleaseAllHandleRecords()
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSRefAliasBindings
 
 // @f4 0x142bf8e40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings {

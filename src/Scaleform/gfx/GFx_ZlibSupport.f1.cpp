@@ -3,7 +3,6 @@
 #include "types/z_stream_s.h"
 
 // @f4 0x1422e56d0
-namespace ns_Scaleform_GFx_ZlibSupport_InflateWrapper {
 // src: PC_PDB_2019 0x1422e56d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts)
 
@@ -126,4 +125,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_ZlibSupport_InflateWrapper

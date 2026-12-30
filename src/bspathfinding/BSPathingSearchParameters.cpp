@@ -8,7 +8,6 @@
 #include "Setting.h"
 
 // @f4 0x142562420
-namespace ns_BSPathingSearchParameters_ctor {
 // The two floats and the word below come from shared game data; the trailing
 // word is a fixed discriminator value of eight.
 extern float fDefaultPreferredFactorC_uValue_str;
@@ -29,7 +28,6 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
     record->discriminator = 8;
     return record;
 }
-}   // namespace ns_BSPathingSearchParameters_ctor
 
 // @f4 0x142562460
 namespace ns_BSPathingSearchParameters_Write {

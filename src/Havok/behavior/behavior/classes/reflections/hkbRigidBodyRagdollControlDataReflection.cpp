@@ -43,7 +43,6 @@ void cleanupLoadedObjecthkbRigidBodyRagdollControlData() {
 }
 
 // @f4 0x141de96e0
-namespace ns_hkbKeyFrameControlData_ctor {
 struct Obj
 {
     void* hkbKeyFrameControlData_ctor();
@@ -53,7 +52,6 @@ void* Obj::hkbKeyFrameControlData_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbKeyFrameControlData_ctor
 
 // @f4 0x141de96f0
 namespace ns_hkbRigidBodyRagdollControlData_ctor {

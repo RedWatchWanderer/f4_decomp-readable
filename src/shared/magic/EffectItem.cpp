@@ -371,7 +371,6 @@ bool EffectItem::Load(PluginFile* file)
 }   // namespace ns_EffectItem_Load
 
 // @f4 0x14006cfc0
-namespace ns_EffectItem_InitItem {
 extern "C" void TESCondition_InitItem(void* a, void* b);
 
 struct B {
@@ -389,7 +388,6 @@ void EffectItem_InitItem(char* self, B* apForm)
     if (p)
         TESCondition_InitItem(p, apForm);
 }
-}   // namespace ns_EffectItem_InitItem
 
 // @f4 0x14006d0a0
 namespace ns_EffectItem_SaveGame {
@@ -728,7 +726,6 @@ void* GetLightBaseForm(const void* reference)
 }   // namespace ns_EffectItem_GetScript
 
 // @f4 0x14006d3b0
-namespace ns_EffectItem_GetCost {
 extern "C" {
 float ActorValueOwner_GetClampedActorValue(void* values, void* source);
 float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t index);
@@ -749,7 +746,6 @@ float GetAdjustedNonnegativeAmount(const void* context, void* target)
 
     return amount > 0.0f ? amount : 0.0f;
 }
-}   // namespace ns_EffectItem_GetCost
 
 // @f4 0x14006d420
 namespace ns_EffectItem_SetConditions {
@@ -1346,7 +1342,6 @@ void HeapBlockPointer::EffectItemReplaceTagsFunc_dtor()
 }   // namespace ns_EffectItemReplaceTagsFunc_dtor
 
 // @f4 0x14006e150
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign {
 extern "C" {
 bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -1398,7 +1393,6 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     }
     return *this;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign
 
 // @f4 0x14006e420
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QLength {
@@ -1462,7 +1456,6 @@ float EffectItem_QRawCost(Self* self) { return self->value; }
 }   // namespace ns_EffectItem_QRawCost
 
 // @f4 0x14006e480
-namespace ns_ActorValueInfo_QType {
 struct C {
     long long unk00;
     long long unk08;
@@ -1517,7 +1510,6 @@ unsigned int ActorValueInfo_QType(C* self)
 {
     return self->unk170;
 }
-}   // namespace ns_ActorValueInfo_QType
 
 // @f4 0x14006e490
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_SPrintF {
@@ -1670,7 +1662,6 @@ void init_bhkConvert_vHk2BSScaleSC_EffectItem()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_EffectItem
 
 // @f4 0x142b52b70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EffectItem {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -1700,4 +1691,3 @@ void ReleaseObjectHandleTable()
         }
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EffectItem

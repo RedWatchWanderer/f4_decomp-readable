@@ -2366,7 +2366,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D
 
 // @f4 0x141fdd1c0
-namespace ns_hkcdConvexCellsTreeImpl_vectorLess {
 struct hkIntVectorData
 {
     __m128i values;     // three integer coordinates
@@ -2381,4 +2380,3 @@ unsigned int hkcdConvexCellsTreeImpl_vectorLess(const hkIntVectorData& left, con
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
 }
-}   // namespace ns_hkcdConvexCellsTreeImpl_vectorLess

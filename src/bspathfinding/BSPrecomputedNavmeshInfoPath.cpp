@@ -1727,12 +1727,10 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize(const Object* o
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x142517890
-namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QKey
 
 // @f4 0x1425178a0
 namespace ns_BSTScatterTableEntry_QKey_BSNavmeshInfo_uint {

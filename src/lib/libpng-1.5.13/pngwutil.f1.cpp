@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14247ecd0
-namespace ns_png_write_chunk_header {
 struct Stream
 {
     void png_reset_crc() throw();
@@ -36,10 +35,8 @@ void png_write_chunk_header(Stream* s, uint32_t a, uint32_t b)
     s->png_calculate_crc(buf + 4, 4);
     s->state = 0x42;
 }
-}   // namespace ns_png_write_chunk_header
 
 // @f4 0x14247ef60
-namespace ns_png_zlib_claim {
 // The deflate stream the game passes to zlib's deflateInit2_/deflateEnd.  The
 // stream size the game records is 0x58 (z_stream on Win64).
 struct ZStream {
@@ -142,4 +139,3 @@ void png_zlib_claim(DeflateCompressor* compressor, int mode) {
     }
     compressor->state |= 4;
 }
-}   // namespace ns_png_zlib_claim

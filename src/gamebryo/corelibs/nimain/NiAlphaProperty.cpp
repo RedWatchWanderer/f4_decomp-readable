@@ -190,7 +190,6 @@ void NiAlphaProperty_RegisterStreamables(void)
 }
 
 // @f4 0x141bab110
-namespace ns_NiAlphaProperty_SaveBinary {
 class SaveStream
 {
 public:
@@ -231,7 +230,6 @@ void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
     context->stream->WriteField(&record->flags, sizeof(record->flags));
     context->stream->WriteField(&record->category, sizeof(record->category));
 }
-}   // namespace ns_NiAlphaProperty_SaveBinary
 
 // @f4 0x141bab180
 namespace ns_NiAlphaProperty_IsEqual {
@@ -450,7 +448,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(Stream* apThis, void*
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty
 
 // @f4 0x141bab400
-namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiProperty {
 
 // src: RTTI (class key)
 
@@ -500,7 +497,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiProperty>>(NiBinaryStream& stream, 
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiProperty>);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiProperty
 
 // @f4 0x141bab420
 namespace ns_NiStreamLoadBinary_unsigned_char_NiStream {

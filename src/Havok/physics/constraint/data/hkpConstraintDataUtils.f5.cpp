@@ -6,7 +6,6 @@
 #include "types/hkpAngLimitConstraintAtom.h"
 
 // @f4 0x1417bfe30
-namespace ns_hkpConstraintDataUtils_loosenConstraintLimits {
 // src: PC_PDB_2019 0x1417bfe30
 
 class hkpConstraintData : public hkReferencedObject {
@@ -127,4 +126,3 @@ hkResult loosenConstraintLimits(hkpConstraintData* data, const hkTransformf& bod
     return HK_SUCCESS;
 }
 }
-}   // namespace ns_hkpConstraintDataUtils_loosenConstraintLimits

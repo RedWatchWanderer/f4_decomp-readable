@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a845e0
-namespace ns_hkVector2Util_edgesIntersect {
 namespace hkVector2Util
 {
     // src: PC_PDB_2019 0x141a845e0
@@ -23,10 +22,8 @@ namespace hkVector2Util
         return t > 0.0f && u > 0.0f && t < denominator && u < denominator;
     }
 }
-}   // namespace ns_hkVector2Util_edgesIntersect
 
 // @f4 0x141a85bb0
-namespace ns_hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess {
 // src: rebuilt from the listing and PDB; algorithm from Havok 2014 SDK Common/Base/Algorithm/Sort/hkSort.inl:91-139 (quickSortRecursive)
 struct IndexedLess
 {
@@ -65,4 +62,3 @@ begin:
     if (d < i) { hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess(pArr, d, i, cmpLess); }
     if (j < h) { d = j; goto begin; }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess

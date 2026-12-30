@@ -8,7 +8,6 @@
 #include "NiAVObject.h"
 
 // @f4 0x1401636d0
-namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -75,10 +74,8 @@ inline EventSourceSingleton::EventSourceSingleton() {
 BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor
 
 // @f4 0x140163e80
-namespace ns_NiSwitchNode_GetActiveChild {
 
 // src: Gamebryo (NiTArray: base pointer at 0x8, its size at 0x12)
 template <class T>
@@ -122,4 +119,3 @@ NiAVObject* NiSwitchNode::GetActiveChild() const
 {
     return m_iIndex >= 0 && m_iIndex < m_kChildren.GetSize() ? m_kChildren.GetAt(m_iIndex) : NiPointer<NiAVObject>();
 }
-}   // namespace ns_NiSwitchNode_GetActiveChild

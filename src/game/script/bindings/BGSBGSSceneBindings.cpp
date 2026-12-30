@@ -15,7 +15,6 @@
 #include "types/QueuedPromoteQuestTask.h"
 
 // @f4 0x1413b5900
-namespace ns_BGSBGSSceneBindings_lambda_df608cef_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -32,10 +31,8 @@ int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSBGSSceneBindings_lambda_df608cef_operator_call
 
 // @f4 0x1413b5930
-namespace ns_BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -55,7 +52,6 @@ int BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl
 
 // @f4 0x1413b5960
 namespace ns_GameScript_mem_Scene_ForceStart {
@@ -189,7 +185,6 @@ void GameScript_mem_Scene_Stop(void*, void*, Arg2* apArg2)
 }   // namespace ns_GameScript_mem_Scene_Stop
 
 // @f4 0x1413b5a70
-namespace ns_GameScript_BindBGSSceneTypeToScript {
 // src: STRING "Scene" (the script object type name it passes); reasoned name. It forwards the type id 0x7E and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSSceneTypeToScript(void** owner)
@@ -198,7 +193,6 @@ void GameScript_BindBGSSceneTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x7E, "Scene");
 }
-}   // namespace ns_GameScript_BindBGSSceneTypeToScript
 
 // @f4 0x1413b5a90
 namespace ns_GameScript_BindBGSSceneToScript {
@@ -455,14 +449,12 @@ unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
 // @f4 0x1413b5fe0
-namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete {
 void BGSScene_GetSceneActionComplete(void*, unsigned);
 
 void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* object, unsigned value)
 {
     BGSScene_GetSceneActionComplete(object, value);
 }
-}   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete
 
 // @f4 0x1413b6000
 namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying {
@@ -1397,7 +1389,6 @@ bool BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub(Attached12ed* s
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub
 
 // @f4 0x1413b6fc0
-namespace ns_BSScript_SelfTraits_BGSScene_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSScene_IsValid();
@@ -1409,7 +1400,6 @@ bool NiObject::BSScript_SelfTraits_BGSScene_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSScene_IsValid
 
 // @f4 0x1413b6fd0
 namespace ns_BSScript_NativeFunction0_BGSScene_TESQuest_MarshallAndDispatch {
@@ -1807,7 +1797,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_BGSScene_TypeMatches
 
 // @f4 0x142ad7e50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSceneBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSSceneBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1815,7 +1804,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSceneBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSSceneBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSceneBindings
 
 // @f4 0x142ad7e60
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings {

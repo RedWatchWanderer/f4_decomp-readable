@@ -221,7 +221,6 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_2
 
 // @f4 0x141f71b30
-namespace ns_BSPassByTargetTriggerModifier_dtor {
 class Shared
 {
 public:
@@ -272,7 +271,6 @@ void BSPassByTargetTriggerModifier_dtor(Holder* self)
 	self->shared = 0;
 	hkbNode_dtor(self);
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_dtor
 
 // @f4 0x141f71b90
 namespace ns_BSPassByTargetTriggerModifier_operator_new {

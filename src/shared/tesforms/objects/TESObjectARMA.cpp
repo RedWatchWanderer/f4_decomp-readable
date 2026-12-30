@@ -33,7 +33,6 @@
 #include "types/TESRaceForm.h"
 
 // @f4 0x14032dd10
-namespace ns_TESObjectARMA_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -47,10 +46,8 @@ PairB220* TESObjectARMA_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_TESObjectARMA_lambda_3763db3e_ctor
 
 // @f4 0x14032dd30
-namespace ns_TESObjectARMA_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,17 +70,14 @@ bool HolderStub::TESObjectARMA_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESObjectARMA_lambda_3763db3e_operator_call
 
 // @f4 0x14032dd70
-namespace ns_TESObjectARMA_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectARMA_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectARMA_lambda_3917b636_ctor
 
 // @f4 0x14032dd80
 namespace ns_TESObjectARMA_lambda_3917b636_operator_call {
@@ -1474,7 +1468,6 @@ void* Owner::TESObjectARMA_GetTextureCount(int index)
 }   // namespace ns_TESObjectARMA_GetTextureCount
 
 // @f4 0x14032f930
-namespace ns_TESObjectARMA_lambda_5bbfc2ca_ctor {
 struct Object;
 struct Arg2;
 
@@ -1495,10 +1488,8 @@ Object* TESObjectARMA_lambda_5bbfc2ca_ctor(Object* apThis, unsigned __int64 auiA
 	apThis->u8 = apArg2->u0;
 	return apThis;
 }
-}   // namespace ns_TESObjectARMA_lambda_5bbfc2ca_ctor
 
 // @f4 0x14032f950
-namespace ns_TESObjectARMA_lambda_5bbfc2ca_operator_call {
 // TESNPC::GetChargenModelName  // src: PDB 1.10.155
 void TESNPC_GetChargenModelName(char* nameBuffer, unsigned int bufferSize, char* modelName, bool useDefault);
 
@@ -1511,7 +1502,6 @@ char* TESObjectARMA_lambda_5bbfc2ca_operator_call(char** capture)
         TESNPC_GetChargenModelName(nameBuffer, 0x104u, capture[1], false);
     return capture[0];
 }
-}   // namespace ns_TESObjectARMA_lambda_5bbfc2ca_operator_call
 
 // @f4 0x14032f9a0
 namespace ns_TESObjectARMA_lambda_23ff41c2_operator_call {
@@ -1923,7 +1913,6 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectARMA_scalar_deleting_dtor
 
 // @f4 0x1403303d0
-namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1943,7 +1932,6 @@ uint32_t BSTArray_TESRace_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, 
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Add
 
 // @f4 0x140330430
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized {
@@ -2127,7 +2115,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjec
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType
 
 // @f4 0x140330640
-namespace ns_BSTScatterTableKernel_HashToEntry_NiPoint3 {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -2144,19 +2131,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* sel
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_NiPoint3
 
 // @f4 0x140330660
-namespace ns_BSTScatterTableKernel_HashToIndex_NiPoint3 {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_NiPoint3
 
 // @f4 0x140330670
-namespace ns_BSTScatterTableKernel_InitializeTable_NiPoint3 {
 struct Entry20
 {
 	void* pA;
@@ -2172,7 +2155,6 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apEnt
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_NiPoint3
 
 // @f4 0x140330690
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems {
@@ -2249,7 +2231,6 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1403307f0
-namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2263,7 +2244,6 @@ void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140330860
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
@@ -2374,7 +2354,6 @@ void init_DEG_1_TESObjectARMA()
 }   // namespace ns_init_DEG_1_TESObjectARMA
 
 // @f4 0x1429c4f40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMA {
 extern unsigned char EmptyIdentifierSC_TESObjectARMA[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2382,7 +2361,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMA()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectARMA, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMA
 
 // @f4 0x1429c5010
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA {
@@ -2430,7 +2408,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectARMA()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectARMA
 
 // @f4 0x1429c5090
-namespace ns_init_sArmorAddOnFactory {
 extern void* sArmorAddOnFactory;
 extern void* ConcreteObjectFormFactory_TESObjectARMA_105_57_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2443,7 +2420,6 @@ void init_sArmorAddOnFactory()
 	sArmorAddOnFactory = ConcreteObjectFormFactory_TESObjectARMA_105_57_1_vftable;
 	atexit_atonexit(atexit_sArmorAddOnFactory);
 }
-}   // namespace ns_init_sArmorAddOnFactory
 
 // @f4 0x1429c50c0
 extern "C" float fBS2HkScaleSC_TESObjectARMA;
@@ -2478,7 +2454,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectARMA()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectARMA
 
 // @f4 0x142b64930
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMA {
 
 // one slot of a table of 0x200000 handle entries (16 bytes each)
 struct HandleTableEntry {
@@ -2499,4 +2474,3 @@ void ReleaseHandleTableEntries()
             entry->object->DecRefCount();
     } while (--count >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMA

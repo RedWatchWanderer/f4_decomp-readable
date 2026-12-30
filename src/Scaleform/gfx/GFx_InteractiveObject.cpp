@@ -375,7 +375,6 @@ void InteractiveObject::AddToOptimizedPlayList()
 }   // namespace ns_Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList
 
 // @f4 0x1422040a0
-namespace ns_Scaleform_GFx_InteractiveObject_AddToPlayList {
 struct Node
 {
     char m_pad0[0x98];
@@ -429,7 +428,6 @@ void Scaleform_GFx_InteractiveObject_AddToPlayList(Thing* self)
     }
     holder->m_head = self;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_AddToPlayList
 
 // @f4 0x1422040f0
 // src: REASONED 0x1422040f0
@@ -445,7 +443,6 @@ void Scaleform_GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag(
 }
 
 // @f4 0x142204100
-namespace ns_Scaleform_GFx_InteractiveObject_CloneInternalData {
 struct Item
 {
     virtual void unk00();
@@ -500,7 +497,6 @@ void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Other* othe
         item->unk70(other);
     }
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_CloneInternalData
 
 // @f4 0x142204150
 namespace ns_Scaleform_GFx_InteractiveObject_CopyPhysicalProperties {
@@ -1228,7 +1224,6 @@ bool InteractiveObject::IsFocusAllowed(MovieImpl* proot, unsigned int controller
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed
 
 // @f4 0x142204750
-namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_2 {
 struct MaskNode
 {
     uint8_t unk00[0x38];
@@ -1262,7 +1257,6 @@ bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* bas
 
     return (mask & (1u << bit)) != 0;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_2
 
 // @f4 0x1422047b0
 namespace ns_Scaleform_GFx_InteractiveObject_IsFocusEnabled {
@@ -1333,7 +1327,6 @@ bool InteractiveObject::IsFocusEnabled(FocusMovedType fmt) const
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusEnabled
 
 // @f4 0x1422047f0
-namespace ns_Scaleform_GFx_InteractiveObject_IsFocusRectEnabled {
 // src: reasoned name unknown; kept as the placeholder (Scaleform::GFx::InteractiveObject::IsFocusRectEnabled).
 // An explicit focus-rect setting (both flag bits set = enabled) wins; otherwise the answer comes from the parent
 // interactive object, and is true at the top.
@@ -1371,7 +1364,6 @@ bool LocalInteractiveObject::Scaleform_GFx_InteractiveObject_IsFocusRectEnabled(
         return parent->CallIsFocusRectEnabled();
     return true;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusRectEnabled
 
 // @f4 0x142204880
 namespace ns_Scaleform_GFx_InteractiveObject_IsInPlayList {
@@ -1492,7 +1484,6 @@ bool Scaleform_GFx_InteractiveObject_IsTabable(const Scaleform::GFx::Interactive
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsTabable
 
 // @f4 0x1422048f0
-namespace ns_Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember {
 struct Source
 {
     uint8_t unk000[0xB8];
@@ -1519,7 +1510,6 @@ bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Tar
     }
     return false;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember
 
 // @f4 0x142204920
 namespace ns_Scaleform_GFx_InteractiveObject_MoveNameHandle {
@@ -1761,7 +1751,6 @@ void InteractiveObject::RemoveDisplayObject()
 }   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject
 
 // @f4 0x142204ae0
-namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList {
 // src: reasoned 0x142204ae0
 struct Root_x { char pad[0x2f70]; void* playListHead; char pad2[0x2f80 - 0x2f78]; unsigned int flagsA; unsigned int flagsB; };
 struct Parent_x { char pad[0x10]; Root_x* root; };
@@ -1798,7 +1787,6 @@ void Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList(IObj_x* self)
         self->pPlayPrev = 0;
     }
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList
 
 // @f4 0x142204b80
 // src: PC_PDB_2019 0x142204b80 (declaration types; members are read and written at byte offsets)
@@ -1950,7 +1938,6 @@ void Scaleform_GFx_InteractiveObject_SetNextUnloaded(Object* object, uint64_t va
 }   // namespace ns_Scaleform_GFx_InteractiveObject_SetNextUnloaded
 
 // @f4 0x142b1b040
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_InteractiveObject {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1966,4 +1953,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_InteractiveObject()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_InteractiveObject

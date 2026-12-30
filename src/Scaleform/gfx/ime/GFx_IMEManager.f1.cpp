@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1422e3430
-namespace ns_Scaleform_GFx_IMEManagerBase_GetMetrics {
 // src: Scaleform GFx 4.3.28, Src/GFx/IME/GFx_IMEManager.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1422e3430
@@ -596,4 +595,3 @@ void IMEManagerBase::GetMetrics(RectF* pviewRect, RectF* pcursorRect, int cursor
 	}
 }
 }}
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetMetrics

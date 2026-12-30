@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x140374f70
-namespace ns_BGSLargeRefData_IsLargeRef {
 // src: PC_PDB_2019 0x140374f70
 
 extern SettingT<GameSettingCollection> fLargeRefMinSize;
@@ -93,4 +92,3 @@ bool BGSLargeRefData::IsLargeRef(TESObjectREFR* apRef)
     }
     return bLargeRef;
 }
-}   // namespace ns_BGSLargeRefData_IsLargeRef

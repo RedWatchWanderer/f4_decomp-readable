@@ -2200,7 +2200,6 @@ unsigned ArrayPartitionRecursive(BSTArray<LocationEntry, BSScrapArrayAllocator>&
 }   // namespace ns_ArrayPartitionRecursive_BGSWorldLocation
 
 // @f4 0x1410336a0
-namespace ns_CombatUtilities_CalculateDistance_Actor_NiPoint3 {
 class SquaredLengthSource;
 
 // src: reasoned layout from this function: the owner (the source first)
@@ -2215,7 +2214,6 @@ float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner
 {
     return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
 }
-}   // namespace ns_CombatUtilities_CalculateDistance_Actor_NiPoint3
 
 // @f4 0x141034950
 namespace ns_Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int {

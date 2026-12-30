@@ -1842,7 +1842,6 @@ int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** obj
 }   // namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call
 
 // @f4 0x1409c6f00
-namespace ns_PassengerInteraction_lambda_e152ac11_operator_call {
 struct Obj {
     long refCount;
     virtual void Destroy(int flag);
@@ -1887,7 +1886,6 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
     }
     return result;
 }
-}   // namespace ns_PassengerInteraction_lambda_e152ac11_operator_call
 
 // @f4 0x1409c6fb0
 namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call {
@@ -2789,7 +2787,6 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(Reference*
 }   // namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0
 
 // @f4 0x1409c7810
-namespace ns_BSTScatterTableBase_KillTable_RefrInteraction {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool resetCount)
@@ -2817,7 +2814,6 @@ void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool 
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_RefrInteraction
 
 // @f4 0x1409c78a0
 namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction {
@@ -3328,7 +3324,6 @@ Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 }   // namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create
 
 // @f4 0x1409c81e0
-namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* object) const;
@@ -3338,15 +3333,12 @@ void ObjectDeleter::BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destr
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy
 
 // @f4 0x1409c8200
-namespace ns_BSTScatterTableKernel_DestructEntry_RefrInteraction {
 void BSTScatterTableKernel_DestructEntry_RefrInteraction(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_RefrInteraction
 
 // @f4 0x1409c8210
 namespace ns_BSTScatterTableKernel_GetNewEntry_RefrInteraction {
@@ -3491,7 +3483,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_RefrInteraction
 
 // @f4 0x1409c8440
-namespace ns_BSTFactoryManager_RegisterFactory_RefrInteraction {
 class EntryKey;
 class EntryValue;
 
@@ -3516,7 +3507,6 @@ bool EntryTableOwner::BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey
     table.BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(key, &value);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_RefrInteraction
 
 // @f4 0x1409c8460
 namespace ns_BSTScatterTableBase_Rehash_RefrInteraction {
@@ -3660,7 +3650,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Passen
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction
 
 // @f4 0x142a73df0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PassengerInteraction {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3668,10 +3657,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PassengerInteraction
 
 // @f4 0x142a73e00
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PassengerInteraction {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3684,7 +3671,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PassengerInteraction
 
 // @f4 0x142a73e50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction {
@@ -3752,7 +3738,6 @@ void init_DEG_1_PassengerInteraction()
 }   // namespace ns_init_DEG_1_PassengerInteraction
 
 // @f4 0x142a73ed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PassengerInteraction {
 extern unsigned char EmptyIdentifierSC_PassengerInteraction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3760,7 +3745,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PassengerInteraction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PassengerInteraction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PassengerInteraction
 
 // @f4 0x142a73ee0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction {
@@ -3819,7 +3803,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PassengerInteraction()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PassengerInteraction
 
 // @f4 0x142a73f80
-namespace ns_init_registerPassengerInteraction {
 struct BSTScatterTable {
     uint8_t pad[0xd8];
     void* entries;
@@ -3866,7 +3849,6 @@ int InitCreator() {
     }
     return atexit(atexit_registerPassengerInteraction);
 }
-}   // namespace ns_init_registerPassengerInteraction
 
 // @f4 0x142a74040
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PassengerInteraction {
@@ -3899,7 +3881,6 @@ void init_bhkConvert_vHk2BSScaleSC_PassengerInteraction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PassengerInteraction
 
 // @f4 0x142bc6270
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3914,7 +3895,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction
 
 // @f4 0x142bc62d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction {

@@ -6,7 +6,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141d75ac0
-namespace ns_StepHelper_lambda_e182d59b {
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -142,4 +141,3 @@ void StepHelper_lambda_e182d59b(
         arGraph.m_dependenciesSize = 0;
     } while (!done);
 }
-}   // namespace ns_StepHelper_lambda_e182d59b

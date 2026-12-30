@@ -244,7 +244,6 @@ void hknpVehicleDefaultTransmission::updateCurrentGear(float deltaTime, hknpVehi
 }   // namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear
 
 // @f4 0x141f96ed0
-namespace ns_hknpVehicleDefaultTransmission_getCurrentRatio {
 struct Param
 {
     uint8_t unk00[0x11];
@@ -275,10 +274,8 @@ float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, P
     int index = param->index;
     return data->table[index] * data->scale;
 }
-}   // namespace ns_hknpVehicleDefaultTransmission_getCurrentRatio
 
 // @f4 0x141f96f00
-namespace ns_hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission {
 struct Object;
 
 struct Object
@@ -295,4 +292,3 @@ Object* hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission(Object* apAr
     apArg1->m0 = hknpVehicleTransmission_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission

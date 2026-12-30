@@ -240,7 +240,6 @@ float ClampedPercentLambda::operator()() const
 }   // namespace ns_HUDTargetHealthModel_lambda_41816e3c_operator_call
 
 // @f4 0x140adfe90
-namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValueIfDifferent {
 // BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent
 // src: PC_PDB_2019 0x140adfe90
 // Original unit: Game/Interface/HUD/HUDTargetHealthModel.cpp (HUDTargetHealthModel.obj)
@@ -310,10 +309,8 @@ bool BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent(const HUDEnemyH
     }
     return bDifferent;
 }
-}   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValueIfDifferent
 
 // @f4 0x140adff50
-namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_SetValueIfDifferent {
 struct Data_adff50 {
     uint64_t q00;
     float f08;
@@ -362,4 +359,3 @@ bool Obj::TargetFunc(const Data_adff50* rhs) {
     }
     return diff;
 }
-}   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_SetValueIfDifferent

@@ -22,7 +22,6 @@
 
 // @f4 0x1402003e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_SplineUtils_GetClosestConnectionType {
 // src: PC_PDB_2019 0x1402003e0
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
@@ -263,5 +262,4 @@ bool SplineUtils::GetClosestConnectionType(TESObjectREFR* apRef, const NiPoint3&
     }
     return found;
 }
-}   // namespace ns_SplineUtils_GetClosestConnectionType
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

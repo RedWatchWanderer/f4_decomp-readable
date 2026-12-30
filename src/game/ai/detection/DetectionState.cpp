@@ -91,7 +91,6 @@ void DetectionState_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _Interl
 }   // namespace ns_DetectionState_dtor
 
 // @f4 0x140f61f30
-namespace ns_DetectionState_SetDetectionData {
 // The default value the game stores into the entry's float slots when it refreshes them.
 extern float AITimer_fTimer;
 
@@ -163,7 +162,6 @@ void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned 
     ab360LOS.value = AITimer_fTimer;
     self->v48 = ab360LOS.bits;
 }
-}   // namespace ns_DetectionState_SetDetectionData
 
 // @f4 0x140f62040
 namespace ns_DetectionState_Clear {
@@ -224,7 +222,6 @@ void DetectionState_Clear(Object* apArg1)
 }   // namespace ns_DetectionState_Clear
 
 // @f4 0x140f62120
-namespace ns_DetectionState_Copy {
 struct Params {
 	uint8_t unk00[0x10];
 	uint32_t unk10;
@@ -270,7 +267,6 @@ void DetectionState_Copy(Params* dest, const Params* source)
 	dest->unk30 = source->unk30;
 	dest->unk48 = source->unk48;
 }
-}   // namespace ns_DetectionState_Copy
 
 // @f4 0x140f621f0
 namespace ns_DetectionState_SaveGame {

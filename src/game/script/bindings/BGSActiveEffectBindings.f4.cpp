@@ -7,7 +7,6 @@
 #include "shared/VarType.h"
 
 // @f4 0x141385390
-namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings {
 struct _141385390_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -150,10 +149,8 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
     }
     return out;
 }
-}   // namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings
 
 // @f4 0x141385760
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_57 {
 class BSFixedString {
 public:
     const char* data;
@@ -257,7 +254,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_57(Handler* handler, const 
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_57
 
 // @f4 0x141385c20
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting {

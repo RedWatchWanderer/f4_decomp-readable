@@ -3,7 +3,6 @@
 #include "hkbContext.h"
 
 // @f4 0x141f72790
-namespace ns_BSRandomAlarmModifier_isValid {
 struct Object;
 
 struct Object
@@ -46,7 +45,6 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 	}
 	return 1;
 }
-}   // namespace ns_BSRandomAlarmModifier_isValid
 
 // @f4 0x141f72820
 class BSRandomAlarmModifier;

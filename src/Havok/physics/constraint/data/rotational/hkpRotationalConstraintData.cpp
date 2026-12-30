@@ -78,7 +78,6 @@ void hkpRotationalConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpRotationalConstraintData_getConstraintInfo
 
 // @f4 0x141f77750
-namespace ns_hkpRotationalConstraintData_getRuntimeInfo {
 
 class hkpConstraintData {
 public:
@@ -109,7 +108,6 @@ void hkpRotationalConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
         infoOut.m_sizeOfExternalRuntime = 0;
     }
 }
-}   // namespace ns_hkpRotationalConstraintData_getRuntimeInfo
 
 // @f4 0x141f77770
 namespace ns_hkpRotationalConstraintData_Atoms_ctor {
@@ -132,7 +130,6 @@ Object* hkpRotationalConstraintData_Atoms_ctor(Object* apArg1)
 }   // namespace ns_hkpRotationalConstraintData_Atoms_ctor
 
 // @f4 0x141f77790
-namespace ns_hkpRotationalConstraintData_Atoms_getAtoms {
 struct Obj
 {
     void* hkpRotationalConstraintData_Atoms_getAtoms();
@@ -142,7 +139,6 @@ void* Obj::hkpRotationalConstraintData_Atoms_getAtoms()
 {
     return this;
 }
-}   // namespace ns_hkpRotationalConstraintData_Atoms_getAtoms
 
 // @f4 0x141f777a0
 // hkpRotationalConstraintData::Atoms occupies 128 bytes: a

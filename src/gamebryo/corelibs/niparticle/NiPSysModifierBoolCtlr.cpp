@@ -10,7 +10,6 @@
 #include "types/NiPSysModifierBoolCtlr.h"
 
 // @f4 0x141c80810
-namespace ns_NiPSysModifierBoolCtlr_CopyMembers {
 void NiPSysModifierCtlr_CopyMembers();
 
 void NiPSysModifierBoolCtlr_CopyMembers(void)
@@ -18,7 +17,6 @@ void NiPSysModifierBoolCtlr_CopyMembers(void)
     NiPSysModifierCtlr_CopyMembers();
     return;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_CopyMembers
 
 // @f4 0x141c80820
 namespace ns_NiPSysModifierBoolCtlr_LoadBinary {
@@ -56,7 +54,6 @@ void NiPSysModifierBoolCtlr_RegisterStreamables(void)
 }
 
 // @f4 0x141c80920
-namespace ns_NiPSysModifierBoolCtlr_SaveBinary {
 void NiPSysModifierCtlr_SaveBinary();
 
 void NiPSysModifierBoolCtlr_SaveBinary(void)
@@ -64,7 +61,6 @@ void NiPSysModifierBoolCtlr_SaveBinary(void)
     NiPSysModifierCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_SaveBinary
 
 // @f4 0x141c80930
 void NiPSysModifierCtlr_IsEqual();
@@ -76,7 +72,6 @@ void NiPSysModifierBoolCtlr_IsEqual(void)
 }
 
 // @f4 0x141c80940
-namespace ns_NiPSysModifierBoolCtlr_Update {
 // src: RTTI (NiPSysModifierActiveCtlr, virtual function slot 42)
 extern float NiInterpController_INVALID_TIME;
 
@@ -117,7 +112,6 @@ void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, void* arg)
         reinterpret_cast<void(*)(void*, unsigned int)>(vt2[0x210 / 8])(self, local);
     }
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_Update
 
 // @f4 0x141c809d0
 namespace ns_NiPSysModifierBoolCtlr_CreatePoseInterpolator {

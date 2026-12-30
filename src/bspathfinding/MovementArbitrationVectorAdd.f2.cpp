@@ -5,7 +5,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x14256a320
-namespace ns_MovementArbitrationVectorAdd_Arbitrate {
 
 // src: PDB 1.10.155
 struct __declspec(align(16)) MovementVector
@@ -107,4 +106,3 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
     aRetValue->fSpeed = sqrtf(z * z + horizontal);
     return true;
 }
-}   // namespace ns_MovementArbitrationVectorAdd_Arbitrate

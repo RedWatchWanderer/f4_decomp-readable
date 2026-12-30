@@ -92,7 +92,6 @@ uint32_t PathingDoor::GetType()
 }   // namespace ns_PathingDoor_GetType
 
 // @f4 0x140777aa0
-namespace ns_PathingDoor_GetNumericID {
 // An object with a 32-bit field at 0x10; the words below it are not read here.
 struct Word10Holder
 {
@@ -106,7 +105,6 @@ uint32_t PathingDoor_GetNumericID(Word10Holder* target)
 {
     return target->word10;
 }
-}   // namespace ns_PathingDoor_GetNumericID
 
 // @f4 0x140777ab0
 namespace ns_PathingDoor_Write {
@@ -191,7 +189,6 @@ void PathingDoor_Read(Object* object, Source* source)
 }   // namespace ns_PathingDoor_Read
 
 // @f4 0x140777b10
-namespace ns_PathingDoor_FixupNumericID {
 struct PathingDoor_FixupNumericID_Data;
 
 class PathingDoor_FixupNumericID_Visitor
@@ -214,7 +211,6 @@ void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_Fi
 {
     visitor->Visit(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
-}   // namespace ns_PathingDoor_FixupNumericID
 
 // @f4 0x140778020
 namespace ns_PathingDoor_GetOtherSideDoorLoc {
@@ -1140,7 +1136,6 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& item)
 }   // namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl
 
 // @f4 0x140778c90
-namespace ns_BSTSmartPointer_operator_assign_PathingDoor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1158,10 +1153,8 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 		pOld->Dtor(1);
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingDoor
 
 // @f4 0x140778cd0
-namespace ns_BSTScatterTableBase_KillTable_BSPathingDoor {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool resetCount)
@@ -1189,7 +1182,6 @@ void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPathingDoor
 
 // @f4 0x140778d60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor {
@@ -1662,12 +1654,10 @@ void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* p
 #pragma pop_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407796a0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingDoor {
 void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingDoor
 
 // @f4 0x1407796b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingDoor {
@@ -1943,7 +1933,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 
 // @f4 0x142a65630
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingDoor {
 extern unsigned char EmptyIdentifierSC_PathingDoor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1951,7 +1940,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingDoor()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingDoor, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingDoor
 
 // @f4 0x142a65640
 namespace ns_init_ExpensivePathingDoorDO_SC {
@@ -2029,7 +2017,6 @@ void init_registerPathingDoor()
 }   // namespace ns_init_registerPathingDoor
 
 // @f4 0x142bbe070
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingDoor {
 // Object whose low 10 bits of the word at 0x08 count references.
 class HandleObject
 {
@@ -2062,7 +2049,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
             object->DeleteThis();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingDoor
 
 // @f4 0x142bbe100
 namespace ns_atexit_ExpensivePathingDoorDO_SC {
@@ -2075,7 +2061,6 @@ void atexit_ExpensivePathingDoorDO_SC() { BGSDefaultObject_dtor(&ExpensivePathin
 }   // namespace ns_atexit_ExpensivePathingDoorDO_SC
 
 // @f4 0x142bbe110
-namespace ns_atexit_fExpensiveDoorCost {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
@@ -2120,7 +2105,6 @@ void DestroyINISetting_fExpensiveDoorCost_Pathfinding()
 {
     fExpensiveDoorCost.~SettingT();
 }
-}   // namespace ns_atexit_fExpensiveDoorCost
 
 // @f4 0x142bbe150
 // Same code as 0x142a62da0 (matched). Original name unknown.

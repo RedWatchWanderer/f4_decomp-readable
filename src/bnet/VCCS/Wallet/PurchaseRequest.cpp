@@ -81,7 +81,6 @@ LocalC::LocalC(__int64 value, __int64 arg2, int value2, __int64 value3, __int64 
 }   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor_char
 
 // @f4 0x1426861f0
-namespace ns_bnet_VCCS_Wallet_PurchaseRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -107,4 +106,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_dtor

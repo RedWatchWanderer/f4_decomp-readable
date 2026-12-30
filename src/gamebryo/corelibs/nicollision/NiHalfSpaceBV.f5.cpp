@@ -12,7 +12,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 // src: PC_PDB_2019 NiHalfSpaceBV, NiCapsuleBV, NiSphereBV
@@ -214,7 +213,6 @@ bool NiHalfSpaceBV::HalfSpaceCapsuleFindIntersect(float fTime,
         return false;
     }
 }
-}   // namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

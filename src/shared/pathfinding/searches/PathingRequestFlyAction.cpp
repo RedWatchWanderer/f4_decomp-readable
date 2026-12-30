@@ -16,7 +16,6 @@
 #include "shared/BSPathingRequest.h"
 
 // @f4 0x140792ff0
-namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* PathingRequestFlyAction_lambda_3763db3e_ctor(PairB220* self, void* fir
     self->second = second;
     return self;
 }
-}   // namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor
 
 // @f4 0x140793010
-namespace ns_PathingRequestFlyAction_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,7 +53,6 @@ bool HolderStub::PathingRequestFlyAction_lambda_3763db3e_operator_call(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_PathingRequestFlyAction_lambda_3763db3e_operator_call
 
 // @f4 0x140793050
 namespace ns_PathingRequestFlyAction_ctor {
@@ -103,7 +99,6 @@ PathingRequestFlyAction::PathingRequestFlyAction() throw()
 }   // namespace ns_PathingRequestFlyAction_ctor
 
 // @f4 0x1407930e0
-namespace ns_PathingRequestFlyAction_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -161,10 +156,8 @@ Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 	apThis->u194 = apArg1->u194;
 	return apThis;
 }
-}   // namespace ns_PathingRequestFlyAction_ctor_2
 
 // @f4 0x1407931a0
-namespace ns_PathingRequestFlyAction_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -177,10 +170,8 @@ void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlyAction_operator_assign
 
 // @f4 0x1407931d0
-namespace ns_PathingRequestFlyAction_CopyTo {
 uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
@@ -207,7 +198,6 @@ uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t
     *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
     return PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
-}   // namespace ns_PathingRequestFlyAction_CopyTo
 
 // @f4 0x140793260
 namespace ns_PathingRequestFlyAction_GetType {
@@ -866,7 +856,6 @@ PathingRequestFlyAction* BSTDerivedCreator<PathingRequestFlyAction, BSPathingReq
 
 // @f4 0x140793c40
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -877,7 +866,6 @@ void BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy(void*, B
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140793c60
@@ -917,7 +905,6 @@ Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)((char*)self + 0x
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction {
 extern unsigned char EmptyIdentifierSC_PathingRequestFlyAction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -925,7 +912,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestFlyAction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction
 
 // @f4 0x142a66260
 namespace ns_init_autoRegisterPathingRequestFlyAction {

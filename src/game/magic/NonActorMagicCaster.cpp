@@ -264,7 +264,6 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
 }   // namespace ns_NonActorMagicCaster_CastSpellImmediate
 
 // @f4 0x140c774c0
-namespace ns_NonActorMagicCaster_GetCasterAsActor {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
 
 typedef void (*FUN_VTABLE_RELEASE)(void*);
@@ -291,10 +290,8 @@ extern "C" void* NonActorMagicCaster_GetCasterAsActor(void* self)
     }
     return result;
 }
-}   // namespace ns_NonActorMagicCaster_GetCasterAsActor
 
 // @f4 0x140c77510
-namespace ns_NonActorMagicCaster_GetCasterObjectReference {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -318,10 +315,8 @@ void NonActorMagicCaster_GetCasterObjectReference(__int64 self)
     ((vc0*)((__int64)(self)))->s12();
     return;
 }
-}   // namespace ns_NonActorMagicCaster_GetCasterObjectReference
 
 // @f4 0x140c77520
-namespace ns_NonActorMagicCaster_SaveGame {
 class NonActorCasterSaveBuffer;
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
@@ -381,7 +376,6 @@ void NonActorMagicCaster_SaveGame(NonActorMagicCasterSaveView* caster, NonActorC
     BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
     ReleaseNonActorCasterReference(reference);
 }
-}   // namespace ns_NonActorMagicCaster_SaveGame
 
 // @f4 0x140c775b0
 namespace ns_NonActorMagicCaster_LoadGame {
@@ -430,7 +424,6 @@ void NonActorMagicCaster_LoadGame(char* self, char* apLoadGameBuffer)
 }   // namespace ns_NonActorMagicCaster_LoadGame
 
 // @f4 0x140c77680
-namespace ns_NonActorMagicCaster_GetMagicNode {
 // addr: 0x140c77680
 // src: PC_PDB_2019 0x140c77680
 // src: public symbol name, PC_PDB_2019 0x140c77680
@@ -497,7 +490,6 @@ LocalNiNode* LocalNonActorMagicCaster::NonActorMagicCaster_GetMagicNode()
     }
     return 0;
 }
-}   // namespace ns_NonActorMagicCaster_GetMagicNode
 
 // @f4 0x140c776f0
 namespace ns_NonActorMagicCaster_Manager_ctor {
@@ -544,7 +536,6 @@ Manager::Manager()
 }   // namespace ns_NonActorMagicCaster_Manager_ctor
 
 // @f4 0x140c77ad0
-namespace ns_NonActorMagicCaster_GetCasterStatsObject {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -561,7 +552,6 @@ struct UnkObject {
 void* NonActorMagicCaster_GetCasterStatsObject(UnkObject* self) {
     return self->unk48;
 }
-}   // namespace ns_NonActorMagicCaster_GetCasterStatsObject
 
 // @f4 0x140c77ae0
 namespace ns_NonActorMagicCaster_FinishCastImpl {
@@ -579,7 +569,6 @@ void NonActorMagicCaster_FinishCastImpl(char* self)
 }   // namespace ns_NonActorMagicCaster_FinishCastImpl
 
 // @f4 0x140c77b10
-namespace ns_SpellRequiresUpdate {
 struct Vtbl {
     uint8_t unk00[0x348];
     int (__fastcall* fn348)(void* self);
@@ -600,7 +589,6 @@ extern "C" bool SpellRequiresUpdate(Obj* self)
     }
     return false;
 }
-}   // namespace ns_SpellRequiresUpdate
 
 // @f4 0x140c77d50
 namespace ns_NonActorMagicCaster_lambda_05b114fb_operator_call {
@@ -820,14 +808,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicCaster()
 }
 
 // @f4 0x142a974a0
-namespace ns_init_ListDataLock {
 extern int ListDataLock_uiLockCount;
 
 void init_ListDataLock()
 {
     ListDataLock_uiLockCount = 0;
 }
-}   // namespace ns_init_ListDataLock
 
 // @f4 0x142a974b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster {

@@ -60,7 +60,6 @@ void BSMeshLODTriShape_LoadBinary(Object* object, Source* source)
 }   // namespace ns_BSMeshLODTriShape_LoadBinary
 
 // @f4 0x1428bcfb0
-namespace ns_BSMeshLODTriShape_LinkObject {
 void BSTriShape_LinkObject();
 
 void BSMeshLODTriShape_LinkObject(void)
@@ -68,7 +67,6 @@ void BSMeshLODTriShape_LinkObject(void)
     BSTriShape_LinkObject();
     return;
 }
-}   // namespace ns_BSMeshLODTriShape_LinkObject
 
 // @f4 0x1428bcfc0
 void BSTriShape_RegisterStreamables();
@@ -80,7 +78,6 @@ void BSMeshLODTriShape_RegisterStreamables(void)
 }
 
 // @f4 0x1428bcfd0
-namespace ns_BSMeshLODTriShape_SaveBinary {
 struct SaveStream
 {
     virtual void Open();
@@ -123,10 +120,8 @@ void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* context)
     BSTriShape_SaveBinary(record, context);
     context->stream->WriteField(&record->position, sizeof(record->position));
 }
-}   // namespace ns_BSMeshLODTriShape_SaveBinary
 
 // @f4 0x1428bd020
-namespace ns_BSMeshLODTriShape_IsEqual {
 void BSTriShape_IsEqual();
 
 void BSMeshLODTriShape_IsEqual(void)
@@ -134,7 +129,6 @@ void BSMeshLODTriShape_IsEqual(void)
     BSTriShape_IsEqual();
     return;
 }
-}   // namespace ns_BSMeshLODTriShape_IsEqual
 
 // @f4 0x1428bd030
 namespace ns_BSMeshLODTriShape_CreateObject {
@@ -347,7 +341,6 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }   // namespace ns_BSMeshLODTriShape_GetNumPrimitivesAtLodMode
 
 // @f4 0x1428bd3d0
-namespace ns_CreateNS_BSMeshLODTriShape_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSMeshLODTriShape_CreateObject();
 
@@ -356,7 +349,6 @@ void CreateNS_BSMeshLODTriShape_Create(void)
     BSMeshLODTriShape_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSMeshLODTriShape_Create
 
 // @f4 0x1428bd3f0
 extern unsigned char MemoryManager_Instance_cbuffer[];

@@ -3,7 +3,6 @@
 #include <windows.h>
 
 // @f4 0x1421b9a30
-namespace ns_Scaleform_SwitchFormatter_Parse {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1421b9a30
@@ -228,4 +227,3 @@ void SwitchFormatter::Parse(const StringDataPtr& str)
     } while (!tmpStr.IsEmpty());
 }
 }
-}   // namespace ns_Scaleform_SwitchFormatter_Parse

@@ -3263,7 +3263,6 @@ const char* GetDeferredDeleterHkbBehaviorGraphName()
 }   // namespace ns_CleanupQueue_GetName_BehaviorGraphQueuePolicy
 
 // @f4 0x14171a350
-namespace ns_BSTScatterTableKernel_GetNewEntry_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 // BSTScatterTableEntry<hkbBehaviorGraph*, hkbBehaviorGraph*>: one slot of the hash table.
 struct HkbBehaviorGraphHkbBehaviorGraphEntry {
     void* key;
@@ -3298,7 +3297,6 @@ HkbBehaviorGraphHkbBehaviorGraphEntry* HkbBehaviorGraphHkbBehaviorGraphEntryKern
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
 // @f4 0x14171a3b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper {
@@ -3972,12 +3970,10 @@ int CleanupQueue_QueueSize_BehaviorGraphQueuePolicy()
 }
 
 // @f4 0x14171b2f0
-namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_QueueSize {
 int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_QueueSize()
 {
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_QueueSize
 
 // @f4 0x14171b300
 namespace ns_BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator {

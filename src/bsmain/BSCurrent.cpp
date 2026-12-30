@@ -38,7 +38,6 @@ void Velocities::SetWAsFloat(__m128& arDest, float afFloat)
 }   // namespace ns_BSCurrent_Velocities_SetWAsFloat
 
 // @f4 0x141ca8e50
-namespace ns_BSCurrent_Point_ctor {
 extern "C" {
     extern __m128 x1y1z1w0C;
 }
@@ -60,7 +59,6 @@ extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_cto
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v2);
     return self;
 }
-}   // namespace ns_BSCurrent_Point_ctor
 
 // @f4 0x141ca8e80
 namespace ns_BSCurrent_Point_Finalize {

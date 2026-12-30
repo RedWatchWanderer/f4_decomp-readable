@@ -14,7 +14,6 @@
 #include "types/NiColorData.h"
 
 // @f4 0x14039a040
-namespace ns_TESImageSpaceModifier_ClearCachedModifiers {
 extern "C" {
 extern void* TESImageSpaceModifier_pGetHit;
 extern void* TESImageSpaceModifier_pConcussion;
@@ -34,7 +33,6 @@ void TESImageSpaceModifier_ClearCachedModifiers()
     ImageSpaceManager_SetBaseData(ImageSpaceManager_pInstance, &ImageSpaceManager_kInitBaseData);
 }
 }
-}   // namespace ns_TESImageSpaceModifier_ClearCachedModifiers
 
 // @f4 0x14039a210
 namespace ns_TESImageSpaceModifier_dtor {
@@ -155,7 +153,6 @@ TESImageSpaceModifier::~TESImageSpaceModifier() {
 }   // namespace ns_TESImageSpaceModifier_dtor
 
 // @f4 0x14039abc0
-namespace ns_TESImageSpaceModifier_IsExpired {
 // Reasoned: whether the limit (0x24) is active (0x20) and the value exceeds it.
 struct TESImageSpaceModifier_IsExpired_Limit
 {
@@ -171,10 +168,8 @@ bool TESImageSpaceModifier_IsExpired_Limit::TESImageSpaceModifier_IsExpired(floa
 {
     return active ? value > limit : false;
 }
-}   // namespace ns_TESImageSpaceModifier_IsExpired
 
 // @f4 0x14039b240
-namespace ns_TESImageSpaceModifier_InitializeData {
 struct Float2
 {
     float x;
@@ -212,7 +207,6 @@ void TESImageSpaceModifier_InitializeData(Self* self)
     self->b101 = 0;
     self->pair = half;
 }
-}   // namespace ns_TESImageSpaceModifier_InitializeData
 
 // @f4 0x14039b2b0
 namespace ns_TESImageSpaceModifier_ClearData {
@@ -313,7 +307,6 @@ void TESImageSpaceModifier::ClearData() {
 }   // namespace ns_TESImageSpaceModifier_ClearData
 
 // @f4 0x14039b510
-namespace ns_TESImageSpaceModifier_SetupDefaultInterpolators {
 struct ObjectSlots
 {
     void* vtable;
@@ -352,10 +345,8 @@ void TESImageSpaceModifier_SetupDefaultInterpolators(ObjectSlots* object)
     object->direction.z = 0.0f;
     object->direction.x = 0.0f;
 }
-}   // namespace ns_TESImageSpaceModifier_SetupDefaultInterpolators
 
 // @f4 0x14039b5b0
-namespace ns_TESImageSpaceModifier_MakeDefaultGetHit {
 // src: reasoned — invokes the virtual initialization hook and marks the object
 // ready.
 void InitializeAndMarkObjectReady(void *object) {
@@ -364,7 +355,6 @@ void InitializeAndMarkObjectReady(void *object) {
   methods[7](object);
   *(static_cast<uint8_t *>(object) + 0x20) = 1;
 }
-}   // namespace ns_TESImageSpaceModifier_MakeDefaultGetHit
 
 // @f4 0x14039b5d0
 namespace ns_TESImageSpaceModifier_GetConcussion {
@@ -391,7 +381,6 @@ void* TESImageSpaceModifier_GetConcussion()
 }   // namespace ns_TESImageSpaceModifier_GetConcussion
 
 // @f4 0x14039b610
-namespace ns_TESImageSpaceModifier_GetPowerArmorHudRain {
 extern "C" {
     extern void* TESImageSpaceModifier_pPowerArmorHudRain;
     extern void* PowerArmorHudRainEffect_pForm;
@@ -409,7 +398,6 @@ void* TESImageSpaceModifier_GetPowerArmorHudRain()
     TESImageSpaceModifier_pPowerArmorHudRain = result;
     return result;
 }
-}   // namespace ns_TESImageSpaceModifier_GetPowerArmorHudRain
 
 // @f4 0x14039b630
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -438,7 +426,6 @@ uint64_t TESImageSpaceModifier_GetDialogueIMod()
 }
 
 // @f4 0x14039b690
-namespace ns_TESImageSpaceModifier_GetInspectIMod {
 extern "C" void* InterfaceStrings_QPowerArmorModMenu(void* self);
 extern "C" bool operator_eq_char_BSFixedString(void* self, void* arg);
 extern "C" void* InspectImageSpace_DO_pForm;
@@ -454,7 +441,6 @@ extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
     }
     return result;
 }
-}   // namespace ns_TESImageSpaceModifier_GetInspectIMod
 
 // @f4 0x14039bb40
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_ctor {
@@ -510,7 +496,6 @@ NiColorData::NiColorData() throw()
 }   // namespace ns_NiColorData_ctor
 
 // @f4 0x14039bc40
-namespace ns_NiFloatData_ctor {
 extern void* NiFloatData_vftable[];
 struct BaseData {
  void* vtable; long references;
@@ -525,7 +510,6 @@ Data* Data::NiFloatData_ctor() {
  NiObject_ctor(); vtable=NiFloatData_vftable;
  count=0; keys=0; type=0; typeByte=0; return this;
 }
-}   // namespace ns_NiFloatData_ctor
 
 // @f4 0x14039bcb0
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_dtor {
@@ -929,7 +913,6 @@ TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<EN
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_Create
 
 // @f4 0x14039c230
-namespace ns_TESImageSpaceModifier_GetFormEditorID {
 extern "C" {
     extern uint64_t str_empty;
 }
@@ -949,7 +932,6 @@ uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
 
     return rax;
 }
-}   // namespace ns_TESImageSpaceModifier_GetFormEditorID
 
 // @f4 0x14039c250
 class IFormFactory;
@@ -1036,7 +1018,6 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 }   // namespace ns_NiFloatData_GetRTTI
 
 // @f4 0x14039c2c0
-namespace ns_NiFloatKey_GetValue {
 struct Self14039c2c0 {
     int f000;
     float value;
@@ -1047,7 +1028,6 @@ float NiFloatKey_GetValue(Self14039c2c0* self)
 {
     return self->value;
 }
-}   // namespace ns_NiFloatKey_GetValue
 
 // @f4 0x14039c2d0
 namespace ns_ImageSpaceManager_QInitBaseData {
@@ -1062,7 +1042,6 @@ void* ImageSpaceManager_QInitBaseData()
 }   // namespace ns_ImageSpaceManager_QInitBaseData
 
 // @f4 0x14039c2e0
-namespace ns_NiPointer_NiColorInterpolator_Release {
 // NiPointer_NiColorInterpolator_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1086,10 +1065,8 @@ void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* a_
         a_object->Unk01();
     }
 }
-}   // namespace ns_NiPointer_NiColorInterpolator_Release
 
 // @f4 0x14039c300
-namespace ns_NiPointer_NiFloatInterpolator_Release {
 // NiPointer_NiFloatInterpolator_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1113,7 +1090,6 @@ void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* a_
         a_object->Unk01();
     }
 }
-}   // namespace ns_NiPointer_NiFloatInterpolator_Release
 
 // @f4 0x14039c320
 namespace ns_TESImageSpaceModifier_SetFormEditorID {

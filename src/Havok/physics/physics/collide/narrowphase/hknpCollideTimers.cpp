@@ -605,7 +605,6 @@ void hknpCompositeCompositeTimers_exportTimers(Object* apArg1, Object2* apArg2)
 
 // @f4 0x1419d2420
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpCollideTimers_clear {
 #define g_vectorfConstants g_vectorfConstants_2
 #undef g_vectorfConstants
 
@@ -639,7 +638,6 @@ void hknpCollideTimers::clear(bool enabled)
         hkString::memSet4(this, 1, sizeof(*this) / sizeof(hkUint32));
     m_enabled = enabled;
 }
-}   // namespace ns_hknpCollideTimers_clear
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1419d24c0

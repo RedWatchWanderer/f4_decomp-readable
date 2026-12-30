@@ -121,7 +121,6 @@ TESObjectMISC_ClearData();TESObjectMISC_dtor(this);}
 }   // namespace ns_TESKey_dtor
 
 // @f4 0x14031b330
-namespace ns_TESKey_GetDefaultKeyword {
 // TESKey_GetDefaultKeyword: the pointer at +0x770 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -372,7 +371,6 @@ void* TESKey_GetDefaultKeyword()
 {
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
-}   // namespace ns_TESKey_GetDefaultKeyword
 
 // @f4 0x14031b350
 namespace ns_ConcreteFormFactory_TESKey_47_ctor {
@@ -618,12 +616,10 @@ OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x14031b680
-namespace ns_TESObjectMISC_LoadImpl {
 // Does nothing (an empty override or callback).
 void TESObjectMISC_LoadImpl()
 {
 }
-}   // namespace ns_TESObjectMISC_LoadImpl
 
 // @f4 0x14031b690
 class TESObjectMISC;
@@ -634,7 +630,6 @@ extern "C" void TESObjectMISC_SaveImpl(TESObjectMISC*)
 }
 
 // @f4 0x1429c3e00
-namespace ns_init_sKeyFactory {
 extern void* sKeyFactory;
 extern void* ConcreteObjectFormFactory_TESKey_47_19_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -647,4 +642,3 @@ void init_sKeyFactory()
 	sKeyFactory = ConcreteObjectFormFactory_TESKey_47_19_1_vftable;
 	atexit_atonexit(atexit_sKeyFactory);
 }
-}   // namespace ns_init_sKeyFactory

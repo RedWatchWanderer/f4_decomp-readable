@@ -11,7 +11,6 @@
 
 // @f4 0x141f51bc0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbPinBonesGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -90,5 +89,4 @@ hkbPinBonesGenerator::hkbPinBonesGenerator(const hkbPinBonesGenerator& pinBoneGe
             m_boneIndices.setAndDontIncrementRefCount(new hkbBoneIndexArray(*pinBoneGen.m_boneIndices));
     }
 }
-}   // namespace ns_hkbPinBonesGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

@@ -103,7 +103,6 @@ int BGSPackageData_lambda_83efdad9_operator_call(Target** slot)
 }   // namespace ns_BGSPackageData_lambda_83efdad9_operator_call
 
 // @f4 0x1406a94d0
-namespace ns_BGSPackageDataValidationContext_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -117,7 +116,6 @@ PairB220* BGSPackageDataValidationContext_ctor(PairB220* self, void* first, void
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSPackageDataValidationContext_ctor
 
 // @f4 0x1406a94f0
 namespace ns_BGSPackageDataBool_GetDescription {
@@ -1028,7 +1026,6 @@ bool Owner::BGSPackageDataLocation_IsRefAtLocation(void* a, void* b)
 }   // namespace ns_BGSPackageDataLocation_IsRefAtLocation
 
 // @f4 0x1406a9e30
-namespace ns_BGSPackageDataLocation_QIsCurrLoc {
 extern "C" {
     uint32_t PackageLocation_GetLocType(void* param);
 }
@@ -1042,7 +1039,6 @@ bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation_QIsCurrLoc_Param* 
     uint32_t result = PackageLocation_GetLocType(self->target);
     return (result == 2);
 }
-}   // namespace ns_BGSPackageDataLocation_QIsCurrLoc
 
 // @f4 0x1406a9e50
 namespace ns_BGSPackageDataLocation_SaveGame {
@@ -1407,7 +1403,6 @@ void BGSPackageDataLocationWrapper::RemapInterruptData()
 }   // namespace ns_BGSPackageDataLocationWrapper_RemapInterruptData
 
 // @f4 0x1406aa130
-namespace ns_BGSPackageDataLocationWrapper_SaveGame {
 class PinnedArrayAllocator;
 void BGSAIWorldLocation_SaveLocation(PinnedArrayAllocator* allocator);
 
@@ -1425,7 +1420,6 @@ void PinnedArrayAllocatorFunctor::BGSPackageDataLocationWrapper_SaveGame()
 {
     BGSAIWorldLocation_SaveLocation(allocator);
 }
-}   // namespace ns_BGSPackageDataLocationWrapper_SaveGame
 
 // @f4 0x1406aa140
 namespace ns_BGSPackageDataLocationWrapper_LoadGame {
@@ -1540,7 +1534,6 @@ int BGSPackageDataLocationWrapper_GetAsPackageLocation(const BGSPackageDataLocat
 }   // namespace ns_BGSPackageDataLocationWrapper_GetAsPackageLocation
 
 // @f4 0x1406aa200
-namespace ns_BGSPackageDataLocationWrapper_IsRefAtLocation {
 class BGSPackageDataLocationWrapper_IsRefAtLocation_Handler
 {
 public:
@@ -1566,7 +1559,6 @@ bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocation
         return handler->Handle(value);
     return false;
 }
-}   // namespace ns_BGSPackageDataLocationWrapper_IsRefAtLocation
 
 // @f4 0x1406aa220
 namespace ns_BGSPackageDataLocationWrapper_QTypeS {
@@ -2704,7 +2696,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_IPackageData(void* apArg1, void* apAr
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData
 
 // @f4 0x1406ab400
-namespace ns_BSTScatterTableEntry_ctor_IPackageData {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -2723,7 +2714,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const voi
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_IPackageData
 
 // @f4 0x1406ab450
 namespace ns_BGSPackageDataBool_ctor {
@@ -5154,20 +5144,16 @@ void BSTScatterTableKernel_ConstructEntry_IPackageData(ChainTarget* target, void
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData
 
 // @f4 0x1406ad290
-namespace ns_BGSNamedPackageData_IAITarget_Copy {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IAITarget_Copy()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IAITarget_Copy
 
 // @f4 0x1406ad2a0
-namespace ns_BGSNamedPackageData_IPackageData_Copy {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageData_Copy()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IPackageData_Copy
 
 // @f4 0x1406ad2b0
 // Does nothing (an empty override or callback).
@@ -5692,7 +5678,6 @@ void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSF
 
 // @f4 0x1406ad8f0
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5703,12 +5688,10 @@ void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageDa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad910
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5719,12 +5702,10 @@ void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageD
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad930
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5735,12 +5716,10 @@ void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageDat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad950
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5751,12 +5730,10 @@ void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPacka
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad970
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5767,12 +5744,10 @@ void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad990
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5783,12 +5758,10 @@ void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackage
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad9b0
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -5799,7 +5772,6 @@ void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad9d0
@@ -5826,16 +5798,12 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* self)
 }   // namespace ns_BGSAIWorldLocationFactory_DestroySafe
 
 // @f4 0x1406ada20
-namespace ns_IAIWorldLocationHandle_GetAsPackageLocation {
 // Returns zero.
 int IAIWorldLocationHandle_GetAsPackageLocation() { return 0; }
-}   // namespace ns_IAIWorldLocationHandle_GetAsPackageLocation
 
 // @f4 0x1406ada30
-namespace ns_IAITarget_GetIterInterface {
 // Returns zero.
 int IAITarget_GetIterInterface() { return 0; }
-}   // namespace ns_IAITarget_GetIterInterface
 
 // @f4 0x1406ada40
 namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData {
@@ -5876,28 +5844,22 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IPackageData(ScatterTable24* t
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData
 
 // @f4 0x1406adac0
-namespace ns_BGSNamedPackageData_IAITarget_InitItem {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IAITarget_InitItem()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IAITarget_InitItem
 
 // @f4 0x1406adad0
-namespace ns_BGSNamedPackageData_IPackageData_InitItem {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageData_InitItem()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IPackageData_InitItem
 
 // @f4 0x1406adae0
-namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem
 
 // @f4 0x1406adaf0
 namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageData {
@@ -5961,7 +5923,6 @@ void IPackageData::InitLoadGame()
 }   // namespace ns_IPackageData_InitLoadGame
 
 // @f4 0x1406adb20
-namespace ns_BSTScatterTableKernel_InitializeTable_IPackageData {
 struct ArrayObject
 {
     int32_t unk0;
@@ -5983,7 +5944,6 @@ void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void**
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_IPackageData
 
 // @f4 0x1406adb40
 namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_int {
@@ -6372,7 +6332,6 @@ Handle Object::BGSPackageDataBasicTemplate_QData_IAITarget()
 }   // namespace ns_BGSPackageDataBasicTemplate_QData_IAITarget
 
 // @f4 0x1406adfb0
-namespace ns_BGSPackageDataPointerTemplate_QData {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -6383,7 +6342,6 @@ struct UnkObject {
 void* BGSPackageDataPointerTemplate_QData(UnkObject* self) {
     return self->unk18;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_QData
 
 // @f4 0x1406adfc0
 namespace ns_IPackageData_QIsCurrLoc {
@@ -6757,12 +6715,10 @@ bool BGSPackageDataBasicTemplate_Validate_IAITarget(const ReferencePackageData*)
 }   // namespace ns_BGSPackageDataBasicTemplate_Validate_IAITarget
 
 // @f4 0x1406ae380
-namespace ns_BGSPackageDataBasicTemplate_Validate_int {
 bool BGSPackageDataBasicTemplate_Validate_int(const void* /*packageData*/)
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Validate_int
 
 // @f4 0x1406ae390
 namespace ns_BGSPackageDataBasicTemplate_Validate_float {
@@ -6806,13 +6762,11 @@ bool BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTarg
 }   // namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageData
 
 // @f4 0x1406ae3b0
-namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle {
 // Always true (a trivial override).
 bool BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle()
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle
 
 // @f4 0x142a560a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData {
@@ -6835,14 +6789,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPac
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
 // @f4 0x142a560d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData
 
 // @f4 0x142a560e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData {
@@ -6941,7 +6893,6 @@ void init_DEG_1_BGSPackageData()
 }   // namespace ns_init_DEG_1_BGSPackageData
 
 // @f4 0x142a561a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData {
 extern unsigned char EmptyIdentifierSC_BGSPackageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6949,7 +6900,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData
 
 // @f4 0x142a561b0
 namespace ns_init_autoRegBGSPackageDataBool {

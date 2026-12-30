@@ -15,7 +15,6 @@
 #include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x140f8f910
-namespace ns_AnimationStreamLoadGame_dtor {
 // src: RTTI
 class IAnimationStreamRead
 {
@@ -31,7 +30,6 @@ void IAnimationStreamRead::AnimationStreamLoadGame_dtor()
 {
     this->IAnimationStreamRead::IAnimationStreamRead();
 }
-}   // namespace ns_AnimationStreamLoadGame_dtor
 
 // @f4 0x140f8f930
 namespace ns_AnimationStreamLoadGame_DoGetVersion {
@@ -228,7 +226,6 @@ bool AnimationStreamLoadGame_ReadImpl_BSResource(Loader* self, BSResource::ID* o
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_BSResource
 
 // @f4 0x140f8fb90
-namespace ns_AnimationStreamLoadGame_ReadImpl_hkVector4f {
 extern "C" {
     void BGSLoadGameBuffer_LoadDataEndian(void* param_rcx, void* param_rdx, uint32_t param_r8, uint32_t param_r9);
 }
@@ -242,7 +239,6 @@ int8_t AnimationStreamLoadGame_ReadImpl_hkVector4f(void* self, void* arVector, v
 
     return 1;
 }
-}   // namespace ns_AnimationStreamLoadGame_ReadImpl_hkVector4f
 
 // @f4 0x140f8fbc0
 extern "C" {
@@ -347,7 +343,6 @@ void IAnimationStreamWrite::AnimationStreamSaveGame_dtor()
 }   // namespace ns_AnimationStreamSaveGame_dtor
 
 // @f4 0x140f8fcb0
-namespace ns_AnimationStreamSaveGame_WriteImpl_char {
 extern "C" {
     void BGSSaveGameBuffer_SaveString(void* param_rcx, void* param_rdx, uint32_t param_r8);
 }
@@ -361,7 +356,6 @@ uint8_t AnimationStreamSaveGame_WriteImpl_char(void* self, void* apString)
 
     return 1;
 }
-}   // namespace ns_AnimationStreamSaveGame_WriteImpl_char
 
 // @f4 0x140f8fcd0
 namespace ns_AnimationStreamSaveGame_WriteImpl_uint64 {
@@ -749,7 +743,6 @@ bool AnimationStreamSaveGame::WriteImpl(const AnimationTransform& transform)
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_hkQsTransformf
 
 // @f4 0x140f90120
-namespace ns_AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier {
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -776,7 +769,6 @@ uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint
     reinterpret_cast<DispatchInterface_14*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
-}   // namespace ns_AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier
 
 // @f4 0x140f90170
 namespace ns_BGSSaveGameBuffer_SaveData_hkQuaternionf {

@@ -205,7 +205,6 @@ void hkbBehaviorGraph::setData(hkbBehaviorGraphData* data)
 }   // namespace ns_hkbBehaviorGraph_setData
 
 // @f4 0x14173ccc0
-namespace ns_hkbBehaviorGraph_getNumAttributes {
 struct SubObj {
     uint8_t pad00[0x18];
     uint32_t value;
@@ -223,10 +222,8 @@ uint32_t hkbBehaviorGraph_getNumAttributes(MainObj* self) {
     }
     return sub->value;
 }
-}   // namespace ns_hkbBehaviorGraph_getNumAttributes
 
 // @f4 0x14173cce0
-namespace ns_hkbBehaviorGraph_getNumVariables {
 class Holder
 {
 public:
@@ -246,7 +243,6 @@ uint32_t hkbBehaviorGraph_getNumVariables(const Holder* object)
         return 0;
     return object->entry->value;
 }
-}   // namespace ns_hkbBehaviorGraph_getNumVariables
 
 // @f4 0x14173cd00
 namespace ns_hkbBehaviorGraph_getNumCharacterProperties {
@@ -1534,7 +1530,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141747590
-namespace ns_hkBitFieldBase_countOnes {
 
 template <typename S> class hkBitFieldBase
 {
@@ -1578,7 +1573,6 @@ int hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAlloca
     }
     return count;
 }
-}   // namespace ns_hkBitFieldBase_countOnes
 
 // @f4 0x141747640
 namespace ns_hkbNode_createAndAccessNodeInfo {

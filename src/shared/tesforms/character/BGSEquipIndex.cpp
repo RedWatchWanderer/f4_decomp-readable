@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1402abb20
-namespace ns_BGSEquipIndex_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 struct Buffer {
@@ -25,7 +24,6 @@ extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, Buffer* buffer)
     *reinterpret_cast<uint32_t*>(data + size) = val;
     buffer->size = newSize;
 }
-}   // namespace ns_BGSEquipIndex_SaveGame
 
 // @f4 0x1402abb70
 class BGSLoadGameBuffer;

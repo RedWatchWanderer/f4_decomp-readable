@@ -220,7 +220,6 @@ void hknpFirstPersonGun_dtor(hknpFirstPersonGun* gun)
 }   // namespace ns_hknpFirstPersonGun_dtor
 
 // @f4 0x141f8bc00
-namespace ns_hknpFirstPersonGun_quitGun {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -241,7 +240,6 @@ void hknpFirstPersonGun_quitGun(__int64 self)
     ((vc0*)((__int64)(self)))->s9();
     return;
 }
-}   // namespace ns_hknpFirstPersonGun_quitGun
 
 // @f4 0x141f8bc10
 namespace ns_hknpFirstPersonGun_getName {
@@ -455,7 +453,6 @@ void hknpFirstPersonGun_fireGun() {
 }
 
 // @f4 0x141f8c360
-namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity {
 struct Object;
 
 struct Object
@@ -469,7 +466,6 @@ int hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity(Object* apArg1)
 {
     return apArg1->mc & 0x3fffffff;
 }
-}   // namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity
 
 // @f4 0x141f8c370
 // Empty stub: returns immediately without touching any state.

@@ -5,7 +5,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409fbb40
-namespace ns_ToggleRadioStationCommand_DoExecute {
 struct BSFixedString {
   const char *text;
 };
@@ -150,4 +149,3 @@ const PipboyCommandResult *ToggleRadioStationCommand::DoExecute() {
     }
     return new PipboyCommandResult(uiCommandId, true, false);
 }
-}   // namespace ns_ToggleRadioStationCommand_DoExecute

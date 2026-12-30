@@ -155,7 +155,6 @@ uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject(PointerArray*
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject
 
 // @f4 0x140513f20
-namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed {
 class TestTarget;
 
 // src: reasoned name. One 0x58-byte entry; the walk only looks at its first field.
@@ -201,7 +200,6 @@ uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_la
     }
     return result;
 }
-}   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed
 
 // @f4 0x140513fb0
 namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_93f22c74 {
@@ -1124,7 +1122,6 @@ void BGSListForm_ForEachInList_AddToRemoveAFunctor(const FormList* list, FormCol
 }   // namespace ns_BGSListForm_ForEachInList_AddToRemoveAFunctor
 
 // @f4 0x140514cc0
-namespace ns_BGSBodyPartData_ForEachPart_lambda_96553d88 {
 class SlotHandler;
 
 // src: reasoned name. One filled slot: its owner key at +0x100 and a flag byte at +0x114.
@@ -1160,7 +1157,6 @@ void SlotOwner::BGSBodyPartData_ForEachPart_lambda_96553d88(void* owner, SlotHan
         }
     }
 }
-}   // namespace ns_BGSBodyPartData_ForEachPart_lambda_96553d88
 
 // @f4 0x140514e50
 namespace ns_ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject {
@@ -2824,7 +2820,6 @@ TESImageSpaceModifier* TESImageSpaceModifier_GetGetHit()
 }   // namespace ns_TESImageSpaceModifier_GetGetHit
 
 // @f4 0x140516d70
-namespace ns_SettingCollectionList_Setting_GetPtr {
 // src: reasoned name. An entry found by its name, which it keeps at +0x10.
 struct NamedEntry {
     char unk00[0x10];
@@ -2861,7 +2856,6 @@ NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* na
     }
     return found;
 }
-}   // namespace ns_SettingCollectionList_Setting_GetPtr
 
 // @f4 0x140516e20
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve {
@@ -2923,7 +2917,6 @@ void* ActorValue_QIGNORE_CRIPPLED_LIMBS()
 }   // namespace ns_ActorValue_QIGNORE_CRIPPLED_LIMBS
 
 // @f4 0x140517060
-namespace ns_bhkCharacterController_QIsFlying {
 extern "C" {
     uint32_t hknpCharacterContext_getState(void* param);
 }
@@ -2937,7 +2930,6 @@ bool bhkCharacterController_QIsFlying(bhkCharacterController_QIsFlying_Param* se
     uint32_t result = hknpCharacterContext_getState(target);
     return (result == 4);
 }
-}   // namespace ns_bhkCharacterController_QIsFlying
 
 // @f4 0x140517150
 
@@ -3099,27 +3091,22 @@ void Lambdafad6a62dFuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fad6a62d
 
 // @f4 0x1405174b0
-namespace ns_std_Func_impl_Do_call_lambda_fad6a62d {
 void BSFixedString_operator_shl(void*, const char*);
 
 void std_Func_impl_Do_call_lambda_fad6a62d(void* apArg1, void* apArg2)
 {
     BSFixedString_operator_shl(apArg2, "console");
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_fad6a62d
 
 // @f4 0x1405174c0
-namespace ns_std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions {
 // Returns the object itself.
 void* std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions
 
 // @f4 0x1405174d0
 // Returns the object itself.
 void* std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions_2(void* self) { return self; }
 
 // @f4 0x1405174e0
-namespace ns_std_Func_impl_Get_lambda_fad6a62d {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -3128,7 +3115,6 @@ struct UnkObject {
 void* std_Func_impl_Get_lambda_fad6a62d(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_lambda_fad6a62d
 
 // @f4 0x1405174f0
 namespace ns_std_Func_class_Local_TESScriptFunctions {
@@ -3203,7 +3189,6 @@ Lambdafad6a62dFuncImpl* Lambdafad6a62dFuncImpl::_Move(void* where)
 }   // namespace ns_std_Func_impl_Move_lambda_fad6a62d
 
 // @f4 0x140517580
-namespace ns_std_Func_impl_Target_type_lambda_fad6a62d {
 extern void* lambda_fad6a62d_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f0e80.
@@ -3211,7 +3196,6 @@ void* std_Func_impl_Target_type_lambda_fad6a62d()
 {
     return &lambda_fad6a62d_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_fad6a62d
 
 // @f4 0x140517590
 namespace ns_std_Func_class_Tidy_TESScriptFunctions {
@@ -3339,7 +3323,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions
 
 // @f4 0x1429d19d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptFunctions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3347,7 +3330,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptFunctions
 
 // @f4 0x1429d19e0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -3525,7 +3507,6 @@ void init_DEG_45_TESScriptFunctions()
 }   // namespace ns_init_DEG_45_TESScriptFunctions
 
 // @f4 0x1429d1b60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptFunctions {
 extern unsigned char EmptyIdentifierSC_TESScriptFunctions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3533,7 +3514,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptFunctions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptFunctions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptFunctions
 
 // @f4 0x1429d1b70
 extern unsigned char ScriptUtil_LastCreatedReferenceArray[];

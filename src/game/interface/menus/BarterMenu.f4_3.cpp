@@ -6,7 +6,6 @@
 
 // @f4 0x140affb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer
@@ -212,5 +211,4 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 }
 
 template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_43a0c523f7231f874fb6efc64b264a3c>(const lambda_43a0c523f7231f874fb6efc64b264a3c& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

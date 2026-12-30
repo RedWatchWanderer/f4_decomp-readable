@@ -5,7 +5,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141cfda20
-namespace ns_BSPSysSubTexModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -90,4 +89,3 @@ NiObject* BSPSysSubTexModifier::CreateClone(NiCloningProcess& kCloning)
     clone->fFrameCountFudge = fFrameCountFudge;
     return clone;
 }
-}   // namespace ns_BSPSysSubTexModifier_CreateClone

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142695fc0
-namespace ns_bnet_Status_BuildUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -75,4 +74,3 @@ Url BuildUrl(ProductId productId)
 }
 }
 }
-}   // namespace ns_bnet_Status_BuildUrl

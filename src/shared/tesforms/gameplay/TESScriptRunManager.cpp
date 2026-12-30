@@ -874,7 +874,6 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* script) {
 }   // namespace ns_ScriptRunManager_Endian
 
 // @f4 0x140557b60
-namespace ns_TESScriptRunManager_lambda_5d2862b5_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -894,10 +893,8 @@ int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* t
     }
     return 1;
 }
-}   // namespace ns_TESScriptRunManager_lambda_5d2862b5_operator_call
 
 // @f4 0x140557b90
-namespace ns_TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -917,7 +914,6 @@ int TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl
 
 // @f4 0x140557bd0
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1100,7 +1096,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunMana
 }
 
 // @f4 0x1429d2410
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager {
 extern unsigned char EmptyIdentifierSC_TESScriptRunManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1108,7 +1103,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptRunManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager
 
 // @f4 0x142b6cb70
 // Same code as 0x140043a30 (matched). Original name unknown.

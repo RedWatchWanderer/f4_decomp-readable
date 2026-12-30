@@ -4706,7 +4706,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC(int64_t self,ui
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC
 
 // @f4 0x142221890
-namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Class_ForEachChild_GC(void);
 
@@ -4721,7 +4720,6 @@ void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(int64_t
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC
 
 // @f4 0x1422218e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC {
@@ -5662,7 +5660,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_GetEventClass(Object* 
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_GetEventClass
 
 // @f4 0x142221f80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass {
 struct Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass_struct368
 {
     uint8_t unknown000[0x368];
@@ -5685,7 +5682,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventCla
 {
     return object->field28->field80->field368;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass
 
 // @f4 0x142221fa0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_GetEventClass {
@@ -5807,12 +5803,10 @@ int BGSActionData::Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_G
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_GetEventClass
 
 // @f4 0x142222020
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventName {
 const char* Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventName()
 {
     return "Event";
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventName
 
 // @f4 0x142222030
 const char* Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventName()
@@ -5821,12 +5815,10 @@ const char* Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventName()
 }
 
 // @f4 0x142222040
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventName {
 const char* Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventName()
 {
     return "TimerEvent";
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventName
 
 // @f4 0x142222050
 namespace ns_Scaleform_HashNode_GetHash_fl_events {
@@ -6315,12 +6307,10 @@ template class SPtr<Instances::fl_events::AccelerometerEvent>;
 }   // namespace ns_Scaleform_Pickable_GetPtr_TouchEvent
 
 // @f4 0x1422221c0
-namespace ns_Scaleform_Pickable_GetPtr_TransformGestureEvent {
 __int64 Scaleform_Pickable_GetPtr_TransformGestureEvent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Pickable_GetPtr_TransformGestureEvent
 
 // @f4 0x1422221d0
 namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_AccelerometerEvent {
@@ -6472,12 +6462,10 @@ template class SPtr<Instances::fl_display::InteractiveObject>;
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_fl_display
 
 // @f4 0x142222210
-namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_KeyboardEvent {
 __int64 Scaleform_GFx_AS3_SPtr_GetPtr_KeyboardEvent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_KeyboardEvent
 
 // @f4 0x142222220
 __int64 Scaleform_GFx_AS3_SPtr_GetPtr_MouseEvent(const __int64* value)
@@ -6486,12 +6474,10 @@ __int64 Scaleform_GFx_AS3_SPtr_GetPtr_MouseEvent(const __int64* value)
 }
 
 // @f4 0x142222230
-namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_StatusEvent {
 __int64 Scaleform_GFx_AS3_SPtr_GetPtr_StatusEvent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_StatusEvent
 
 // @f4 0x142222240
 namespace ns_Scaleform_GFx_AS3_SPtr_GetRawPtr {
@@ -6615,24 +6601,20 @@ void* Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_display(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_display
 
 // @f4 0x142222290
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetTypeInfo {
 extern unsigned char Scaleform_GFx_AS3_fl_events_EventTI[];
 
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_GetTypeInfo()
 {
     return Scaleform_GFx_AS3_fl_events_EventTI;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetTypeInfo
 
 // @f4 0x1422222a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_GetTypeInfo {
 extern unsigned char Scaleform_GFx_AS3_fl_display_InteractiveObjectTI[];
 
 void* Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_GetTypeInfo()
 {
     return Scaleform_GFx_AS3_fl_display_InteractiveObjectTI;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_GetTypeInfo
 
 // @f4 0x1422222b0
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_events(const __int64* value)
@@ -6641,12 +6623,10 @@ __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_events(const __int64* value)
 }
 
 // @f4 0x1422222c0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_display {
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_display(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_display
 
 // @f4 0x1422222d0
 namespace ns_Scaleform_GFx_AS3_Object_GetVMSafe {
@@ -14461,13 +14441,11 @@ void TouchEvent::isRelatedObjectInaccessibleGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleGet
 
 // @f4 0x142227f10
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleSet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleSet
 
 // @f4 0x142227f20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet {
@@ -15453,7 +15431,6 @@ void TouchEvent::pressureGet(double& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_pressureGet
 
 // @f4 0x142228520
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_pressureSet {
 struct Transform
 {
     uint8_t unk00[0xa0];
@@ -15464,7 +15441,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_pressureSet(Transform* sel
 {
     self->value = value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_pressureSet
 
 // @f4 0x142228530
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_preventDefault {

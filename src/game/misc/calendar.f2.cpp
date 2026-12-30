@@ -304,7 +304,6 @@ void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BS
 }   // namespace ns_Calendar_GetTimeDateStringForValue
 
 // @f4 0x140d1e520
-namespace ns_Calendar_SetRawDaysPassed {
 struct Src {
     char pad[0x30];
     float value;
@@ -322,7 +321,6 @@ void Obj::Calendar_SetRawDaysPassed()
 {
     result = floorf(src->value);
 }
-}   // namespace ns_Calendar_SetRawDaysPassed
 
 // @f4 0x140d1e7c0
 extern __int64 pGSTimeSpan_0_pStart;

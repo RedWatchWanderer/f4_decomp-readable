@@ -100,7 +100,6 @@ bool BSScript::ZeroFunctionArguments(BSScrapArray<Variable>& args)
 }   // namespace ns_BSScript_ZeroFunctionArguments
 
 // @f4 0x1426fcf30
-namespace ns_BSScript_IClientVM_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -111,7 +110,6 @@ void BSScript_IClientVM_dtor(void* self)
 {
     *(void**)self = BSScript_IClientVM_vftable;
 }
-}   // namespace ns_BSScript_IClientVM_dtor
 
 // @f4 0x1426fcf50
 namespace ns_BSScript_IStackCallbackSaveInterface_dtor {
@@ -128,7 +126,6 @@ void BSScript_IStackCallbackSaveInterface_dtor(void* self)
 }   // namespace ns_BSScript_IStackCallbackSaveInterface_dtor
 
 // @f4 0x1426fcf70
-namespace ns_BSScript_ISavePatcherInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -139,7 +136,6 @@ void BSScript_ISavePatcherInterface_dtor(void* self)
 {
     *(void**)self = BSScript_ISavePatcherInterface_vftable;
 }
-}   // namespace ns_BSScript_ISavePatcherInterface_dtor
 
 // @f4 0x1426fcf90
 namespace ns_BSScript_ITypeLinkedCallback_dtor {
@@ -156,7 +152,6 @@ void BSScript_ITypeLinkedCallback_dtor(void* self)
 }   // namespace ns_BSScript_ITypeLinkedCallback_dtor
 
 // @f4 0x1426fcfb0
-namespace ns_BSScript_IVMSaveLoadInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -167,7 +162,6 @@ void BSScript_IVMSaveLoadInterface_dtor(void* self)
 {
     *(void**)self = BSScript_IVMSaveLoadInterface_vftable;
 }
-}   // namespace ns_BSScript_IVMSaveLoadInterface_dtor
 
 // @f4 0x1426fcfd0
 namespace ns_BSScript_IVMDebugInterface_dtor {
@@ -184,7 +178,6 @@ void BSScript_IVMDebugInterface_dtor(void* self)
 }   // namespace ns_BSScript_IVMDebugInterface_dtor
 
 // @f4 0x1426fcff0
-namespace ns_BSScript_IVirtualMachine_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -195,7 +188,6 @@ void BSScript_IVirtualMachine_dtor(void* self)
 {
     *(void**)self = BSScript_IVirtualMachine_vftable;
 }
-}   // namespace ns_BSScript_IVirtualMachine_dtor
 
 // @f4 0x1426fd1b0
 extern "C" {

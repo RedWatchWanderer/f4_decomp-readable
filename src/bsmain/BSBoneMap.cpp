@@ -25,7 +25,6 @@ extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTS
 }   // namespace ns_BSBoneMap_CreateClone
 
 // @f4 0x141cdd4f0
-namespace ns_BSBoneMap_LoadBinary {
 void NiExtraData_LoadBinary();
 
 void BSBoneMap_LoadBinary(void)
@@ -33,7 +32,6 @@ void BSBoneMap_LoadBinary(void)
     NiExtraData_LoadBinary();
     return;
 }
-}   // namespace ns_BSBoneMap_LoadBinary
 
 // @f4 0x141cdd500
 void NiExtraData_LinkObject();
@@ -45,7 +43,6 @@ void BSBoneMap_LinkObject(void)
 }
 
 // @f4 0x141cdd510
-namespace ns_BSBoneMap_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSBoneMap_RegisterStreamables(void)
@@ -53,7 +50,6 @@ void BSBoneMap_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSBoneMap_RegisterStreamables
 
 // @f4 0x141cdd520
 void NiExtraData_SaveBinary();

@@ -13,7 +13,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141883f70
-namespace ns_AnimationSpeedInformationUtils_SetupGraphForSpeedInformation {
 struct StackObj30
 {
     void* m0; // +0x0
@@ -59,7 +58,6 @@ void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, 
     hkbContext_dtor(tmp4);
     hkbCharacter_dtor(tmp);
 }
-}   // namespace ns_AnimationSpeedInformationUtils_SetupGraphForSpeedInformation
 
 // @f4 0x141884030
 namespace ns_AnimationSpeedInformationUtils_CleanUpSubgraphFromSpeedInformation {
@@ -197,7 +195,6 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl(ManagedObj
 }
 
 // @f4 0x141884220
-namespace ns_StateMachineSpeedInformationInitializationFunctor_operator_call {
 bool AnimationSpeedInformation_GetContourForStateMachine(uint8_t *, uint8_t *, uint8_t *);
 void BShkbUtils_CreateBehaviorPrependedName(uint8_t *, uint8_t *, uint8_t *);
 bool BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
@@ -242,7 +239,6 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
     }
     return v2;
 }
-}   // namespace ns_StateMachineSpeedInformationInitializationFunctor_operator_call
 
 // @f4 0x141884310
 namespace ns_StateMachineSpeedInformationInitializationFunctor_scalar_deleting_dtor {
@@ -320,7 +316,6 @@ void init_DEG_1_AnimationSpeedInformationUtils()
 }
 
 // @f4 0x142ae1fa0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils {
 extern unsigned char EmptyIdentifierSC_AnimationSpeedInformationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -328,7 +323,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSpeedInformationUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils
 
 // @f4 0x142ae1fb0
 extern float DEG_15_AnimationSpeedInformationUtils;

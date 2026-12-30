@@ -10,7 +10,6 @@
 #include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1412452b0
-namespace ns_FreeCameraState_dtor {
 // src: RTTI
 class BSInputEventUser
 {
@@ -26,7 +25,6 @@ void BSInputEventUser::FreeCameraState_dtor()
 {
     this->BSInputEventUser::BSInputEventUser();
 }
-}   // namespace ns_FreeCameraState_dtor
 
 // @f4 0x1412452d0
 namespace ns_FreeCameraState_Begin {
@@ -130,14 +128,12 @@ void FreeCameraState::GetRotation(void* rotation)
 }   // namespace ns_FreeCameraState_GetRotation
 
 // @f4 0x1412455a0
-namespace ns_FreeCameraState_GetTranslation {
 // src: REASONED copies the observed fields in order.
 void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[10];
     dest[1] = src[11];
     dest[2] = src[12];
 }
-}   // namespace ns_FreeCameraState_GetTranslation
 
 // @f4 0x1412455c0
 namespace ns_FreeCameraState_SetRotation {

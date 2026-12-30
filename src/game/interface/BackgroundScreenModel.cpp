@@ -242,7 +242,6 @@ void BackgroundScreenModel_Hide(PendingFlagOwner* owner)
 }   // namespace ns_BackgroundScreenModel_Hide
 
 // @f4 0x1409e5be0
-namespace ns_BackgroundScreenModel_SetAttachedArtObject {
 struct Refd {
     void** vtable;
     uint32_t refCount;
@@ -363,7 +362,6 @@ void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
             ((void (*)(Refd*))p->vtable[1])(p);
     }
 }
-}   // namespace ns_BackgroundScreenModel_SetAttachedArtObject
 
 // @f4 0x142a75500
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];

@@ -21,7 +21,6 @@ TwoPointers* Umbra_Vector4_ctor(TwoPointers* ptr)
 }
 
 // @f4 0x1428fbd60
-namespace ns_Umbra_Vector4_operator_mul_assign {
 struct Vector4
 {
     float x;
@@ -40,10 +39,8 @@ Vector4& Vector4::Umbra_Vector4_operator_mul_assign(float factor)
     w *= factor;
     return *this;
 }
-}   // namespace ns_Umbra_Vector4_operator_mul_assign
 
 // @f4 0x14291b160
-namespace ns_Umbra_Vector4_normalize {
 struct Object;
 
 struct Object
@@ -70,4 +67,3 @@ Object* Umbra_Vector4_normalize(Object* apThis, double afArg1)
 	}
 	return apThis;
 }
-}   // namespace ns_Umbra_Vector4_normalize

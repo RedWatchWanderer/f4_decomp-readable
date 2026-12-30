@@ -42,7 +42,6 @@ void* hkThreadLocalBlockStreamAllocator_blockAlloc(ObjectPool* pool)
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc
 
 // @f4 0x141764e00
-namespace ns_hkThreadLocalBlockStreamAllocator_blockFree {
 struct CallbackOwner {
     virtual void unk00();
     virtual void unk08();
@@ -71,7 +70,6 @@ void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
     owner->unk28(&batch->items[remaining], 6);
     batch->count = remaining;
 }
-}   // namespace ns_hkThreadLocalBlockStreamAllocator_blockFree
 
 // @f4 0x141764e60
 

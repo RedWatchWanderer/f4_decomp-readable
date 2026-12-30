@@ -6,7 +6,6 @@
 
 // @f4 0x14186f9c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdStaticMeshTreeBase_commitFilterChanges {
 // src: layouts from the PDB facts (PC_PDB_2019 via Geiger-1 hklayout 0x1415e9160); the member bodies are written from the game listing and the PDB inline/line records (hkcdstaticmeshtree.inl:627-643, .h:146-188). No SDK source exists for hkcdStaticMeshTree.
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
@@ -219,5 +218,4 @@ bool hkcdStaticMeshTreeBase::commitFilterChanges(hkArray<unsigned int,hkContaine
     return hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(*this, master);
 }
 
-}   // namespace ns_hkcdStaticMeshTreeBase_commitFilterChanges
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

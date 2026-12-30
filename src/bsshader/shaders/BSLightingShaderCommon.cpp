@@ -182,7 +182,6 @@ unsigned int BSLightingShaderPixelConstants::GetSize(unsigned int auiIndex, unsi
 }   // namespace ns_BSLightingShaderPixelConstants_GetSize
 
 // @f4 0x1428bd7f0
-namespace ns_BSLightingShaderMacros_Get {
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -348,7 +347,6 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     end.definition = 0;
     return macros;
 }
-}   // namespace ns_BSLightingShaderMacros_Get
 
 // @f4 0x1428bda90
 uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t value)

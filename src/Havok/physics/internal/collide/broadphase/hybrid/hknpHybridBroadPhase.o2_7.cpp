@@ -135,7 +135,6 @@ void hknpHybridBroadPhase_updateNonVolatileTree(void* apArg1, void* apArg2, int 
 }   // namespace ns_hknpHybridBroadPhase_updateNonVolatileTree
 
 // @f4 0x14178e8a0
-namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpHybridBroadPhase {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 class hkcdVertex : public hkVector4f {};
@@ -512,4 +511,3 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 } // namespace hknpClosestPointFuncs
 } // namespace anon
-}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpHybridBroadPhase

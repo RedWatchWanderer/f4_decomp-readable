@@ -268,7 +268,6 @@ void hkCriticalSection_dtor(void)
 }
 
 // @f4 0x1414b2a30
-namespace ns_hknpThreadSafetyCheck_State_operator_assign {
 struct Object;
 struct Object2;
 
@@ -288,10 +287,8 @@ Object2* hknpThreadSafetyCheck_State_operator_assign(Object2* apArg1, Object* ap
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_hknpThreadSafetyCheck_State_operator_assign
 
 // @f4 0x1414b2a40
-namespace ns_BSHavokErrorStuff_BSHavokErrorIsTrue {
 namespace BSHavokErrorStuff {
 bool BSHavokErrorIsTrue();
 
@@ -301,7 +298,6 @@ bool BSHavokErrorIsTrue()
     return true;
 }
 }
-}   // namespace ns_BSHavokErrorStuff_BSHavokErrorIsTrue
 
 // @f4 0x1414b2a50
 extern void (*imp_EnterCriticalSection)(void);

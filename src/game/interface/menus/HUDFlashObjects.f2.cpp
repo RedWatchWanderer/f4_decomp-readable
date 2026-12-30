@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140b349b0
-namespace ns_FlashLocationText_UpdateDisplayObject {
 typedef uint64_t (*Callback0R)(void);
 extern uint8_t str_empty_11[];
 extern float appTimer_fRealTimeDelta;
@@ -31,4 +30,3 @@ void FlashLocationText_UpdateDisplayObject(int64_t *self)
   HUDComponentBase_UpdateDisplayObject((uint64_t)(self));
   return;
 }
-}   // namespace ns_FlashLocationText_UpdateDisplayObject

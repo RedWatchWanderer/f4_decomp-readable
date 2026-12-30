@@ -524,7 +524,6 @@ void BSiStateTaggingStateListener_onExitImplementation(uint64_t self, uint64_t a
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
 
 // @f4 0x14171ca50
-namespace ns_IiStateTaggingListenerSingleton_dtor {
 struct LocalC {
     char* vptr;               // 0x00
 };
@@ -536,7 +535,6 @@ void IiStateTaggingListenerSingleton_dtor(LocalC* self)
 {
     self->vptr = &IiStateTaggingListenerSingleton_vftable;
 }
-}   // namespace ns_IiStateTaggingListenerSingleton_dtor
 
 // @f4 0x14171ca60
 namespace ns_hkbBehaviorGraph_accessSyncInfo_1 {
@@ -1293,7 +1291,6 @@ void IiStateTaggingListenerSingleton_OnStateListenerExit(void* object, void* dat
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit
 
 // @f4 0x14171d330
-namespace ns_hkArrayBase_hkbNodeChildInfo_reserve {
 struct HashTable
 {
     int unk00;
@@ -1320,7 +1317,6 @@ HashSlot* hkArrayBase_hkbNodeChildInfo_reserve(HashTable* table, HashSlot* slot,
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbNodeChildInfo_reserve
 
 // @f4 0x14171d410
 namespace ns_hkbGenerator_accessSyncInfo {

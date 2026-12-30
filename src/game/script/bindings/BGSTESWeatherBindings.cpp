@@ -79,7 +79,6 @@ int GameScript_mem_Weather_GetClassification(void* apArg1, void* apArg2, Object*
 }   // namespace ns_GameScript_mem_Weather_GetClassification
 
 // @f4 0x14144f9d0
-namespace ns_GameScript_BindTESWeatherTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -89,7 +88,6 @@ void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 {
     holder->sink->Report(57, "Weather");
 }
-}   // namespace ns_GameScript_BindTESWeatherTypeToScript
 
 // @f4 0x14144f9f0
 namespace ns_GameScript_BindTESWeatherToScript {
@@ -1637,12 +1635,10 @@ bool BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub(Atta
 }   // namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub
 
 // @f4 0x141451230
-namespace ns_BSScript_NativeFunction0_TESWeather_int_HasStub {
 bool BSScript_NativeFunction0_TESWeather_int_HasStub(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x50) != nullptr;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESWeather_int_HasStub
 
 // @f4 0x141451240
 namespace ns_BSScript_NativeFunction1_HasStub_TESWeather {
@@ -1690,7 +1686,6 @@ bool BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub(Attached12ed* se
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub
 
 // @f4 0x141451270
-namespace ns_BSScript_SelfTraits_TESWeather_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESWeather_IsValid();
@@ -1702,7 +1697,6 @@ bool NiObject::BSScript_SelfTraits_TESWeather_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESWeather_IsValid
 
 // @f4 0x141451280
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSTESWeatherBindings {
@@ -2229,7 +2223,6 @@ bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* variable)
 }   // namespace ns_BSScript_TypeTraits_TESWeather_TypeMatches
 
 // @f4 0x142add350
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESWeatherBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESWeatherBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2237,7 +2230,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESWeatherBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESWeatherBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESWeatherBindings
 
 // @f4 0x142add360
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings {

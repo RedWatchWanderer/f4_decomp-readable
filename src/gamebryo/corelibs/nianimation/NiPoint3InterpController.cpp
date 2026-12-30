@@ -371,7 +371,6 @@ Controller* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* u
 }   // namespace ns_NiPoint3InterpController_CreateBlendInterpolator
 
 // @f4 0x141c56350
-namespace ns_NiPoint3InterpController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPoint3InterpController_vftable[];
 
@@ -390,10 +389,8 @@ CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
     vftable = NiPoint3InterpController_vftable;
     return this;
 }
-}   // namespace ns_NiPoint3InterpController_ctor
 
 // @f4 0x141c56380
-namespace ns_NiPoint3InterpController_InterpolatorIsCorrectType {
 // NiPoint3InterpController_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -460,7 +457,6 @@ void Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
     a_object->Unk31();
 }
-}   // namespace ns_NiPoint3InterpController_InterpolatorIsCorrectType
 
 // @f4 0x141c56390
 namespace ns_NiPoint3InterpController_scalar_deleting_dtor {

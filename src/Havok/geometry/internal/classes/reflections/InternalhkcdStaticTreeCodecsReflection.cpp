@@ -46,7 +46,6 @@ void* hkcdStaticTree_CodecRaw_staticClass()
 }
 
 // @f4 0x141a976f0
-namespace ns_cleanupLoadedObjecthkcdStaticTreeCodec3Axis {
 class hkBaseObject {
 public:
     virtual void cleanupLoadedObjecthkcdStaticTreeCodec3Axis5();
@@ -54,7 +53,6 @@ public:
 
 // src: PC_PDB_2019 0x141a976f0
 void hkBaseObject::cleanupLoadedObjecthkcdStaticTreeCodec3Axis5() {}
-}   // namespace ns_cleanupLoadedObjecthkcdStaticTreeCodec3Axis
 
 // @f4 0x141a97700
 // Empty stub: returns immediately without touching any state.

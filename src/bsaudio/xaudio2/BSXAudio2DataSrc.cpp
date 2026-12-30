@@ -1593,7 +1593,6 @@ void BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call(void* a, void* b, Block* blo
 }   // namespace ns_BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call
 
 // @f4 0x141af7a50
-namespace ns_BSCRC32_CRC_BSXAudio2DataSrc {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1605,7 +1604,6 @@ uint32_t BSCRC32_CRC_BSXAudio2DataSrc(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSXAudio2DataSrc
 
 // @f4 0x141af7a70
 namespace ns_BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType {
@@ -3549,12 +3547,10 @@ void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator(
 }   // namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator
 
 // @f4 0x141af9890
-namespace ns_BSTArray_DestructItems_BSXAudio2StreamEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSXAudio2StreamEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSXAudio2StreamEvent
 
 // @f4 0x141af98a0
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems {

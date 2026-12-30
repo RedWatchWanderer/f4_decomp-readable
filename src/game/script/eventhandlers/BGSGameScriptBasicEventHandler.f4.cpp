@@ -5528,7 +5528,6 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSKeyword_BGSGameScriptBasicEventHandler
 
 // @f4 0x141464ee0
-namespace ns_TESObjectCELL_ForEachReference_lambda_cf63525a {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(void* context, void* item);
 
@@ -5570,7 +5569,6 @@ int TESObjectCELL_ForEachReference_lambda_cf63525a(LockedContainer* container, v
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_lambda_cf63525a
 
 // @f4 0x141467c50
 namespace ns_GameScript_SingleSimpleArgument_bool_operator_call {

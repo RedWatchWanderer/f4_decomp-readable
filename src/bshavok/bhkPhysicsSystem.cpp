@@ -275,7 +275,6 @@ bool bhkPhysicsSystem::CreateInstance(bhkWorld& arWorld, const hkTransformf& arI
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141d83c60
-namespace ns_bhkPhysicsSystem_ReleaseInstance {
 
 // An object holding an hkRefPtr<T> at +0x18.  src: reasoned
 struct HavokReferenceOwner {
@@ -294,10 +293,8 @@ bool HavokReferenceOwner::ReleaseReference()
     object = 0;
     return had;
 }
-}   // namespace ns_bhkPhysicsSystem_ReleaseInstance
 
 // @f4 0x141d83ce0
-namespace ns_bhkPhysicsSystem_HasInstanceInWorld {
 struct CollisionShape;
 struct ShapeOwner
 {
@@ -323,7 +320,6 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* body)
 {
     return owner && owner->shape == body->shape;
 }
-}   // namespace ns_bhkPhysicsSystem_HasInstanceInWorld
 
 // @f4 0x141d83d00
 // src: REASONED compares an unsigned field with the requested or fixed value.
@@ -403,7 +399,6 @@ bool bhkPhysicsSystem::ContainsBodyId(hknpBodyId id) const
 }   // namespace ns_bhkPhysicsSystem_ContainsBodyId
 
 // @f4 0x141d83d90
-namespace ns_bhkPhysicsSystem_accessWorld {
 // Private stand-in for bhkPhysicsSystem_accessWorld (Q5 debt): a linked node with the next
 // pointer at 0x18.
 struct LinkNode {
@@ -417,10 +412,8 @@ LinkNode* bhkPhysicsSystem_accessWorld(LinkNode* self)
     LinkNode* o = self->next;
     return o ? o->next : NULL;
 }
-}   // namespace ns_bhkPhysicsSystem_accessWorld
 
 // @f4 0x141d83db0
-namespace ns_bhkPhysicsSystem_accessBhkWorld {
 // Returns the pointer at +0x6D0 of the object's owner's owner (both at +0x18), or null when either is missing.
 void* bhkPhysicsSystem_accessBhkWorld(const char* object)
 {
@@ -433,7 +426,6 @@ void* bhkPhysicsSystem_accessBhkWorld(const char* object)
     }
     return 0;
 }
-}   // namespace ns_bhkPhysicsSystem_accessBhkWorld
 
 // @f4 0x141d83de0
 namespace ns_bhkPhysicsSystem_getWorld {
@@ -446,7 +438,6 @@ void* bhkPhysicsSystem_getWorld(Obj* self) { return self->m_value ? *(void**)(se
 }   // namespace ns_bhkPhysicsSystem_getWorld
 
 // @f4 0x141d83e00
-namespace ns_bhkPhysicsSystem_getBhkWorld {
 // Returns the pointer at +0x6D0 of the owner of the object's owner (each at +0x18), or null without them.
 void* bhkPhysicsSystem_getBhkWorld(const char* object)
 {
@@ -459,7 +450,6 @@ void* bhkPhysicsSystem_getBhkWorld(const char* object)
     }
     return 0;
 }
-}   // namespace ns_bhkPhysicsSystem_getBhkWorld
 
 // @f4 0x141d83e30
 namespace ns_bhkPhysicsSystem_AddToWorld {
@@ -511,7 +501,6 @@ bool bhkPhysicsSystem::AddToWorld()
 }   // namespace ns_bhkPhysicsSystem_AddToWorld
 
 // @f4 0x141d83e90
-namespace ns_bhkPhysicsSystem_RemoveFromWorld {
 // src: PC_PDB_2019 0x141d83e90 (declaration types; members are read and written at byte offsets)
 
 void bhkWorld_RemovePhysicsSystem(uint8_t*, uint8_t*);
@@ -537,7 +526,6 @@ bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
         return false;
     }
 }
-}   // namespace ns_bhkPhysicsSystem_RemoveFromWorld
 
 // @f4 0x141d83ed0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -618,7 +606,6 @@ bool bhkPhysicsSystem::ChangeWorld(bhkWorld& arWorld, const hkTransformf& arInit
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141d83fb0
-namespace ns_bhkPhysicsSystem_GetBodyCinfo {
 struct Inner
 {
     uint8_t pad0[0x40];
@@ -637,7 +624,6 @@ uint8_t* Outer::bhkPhysicsSystem_GetBodyCinfo(int32_t index)
     Inner* inner = this->inner;
     return inner->items + (int64_t)index * 3 * 32;
 }
-}   // namespace ns_bhkPhysicsSystem_GetBodyCinfo
 
 // @f4 0x141d83fd0
 namespace ns_bhkPhysicsSystem_GetMotionCinfo {
@@ -725,14 +711,12 @@ int bhkPhysicsSystem_GetNumMotionCinfo(Obj* self) { return self->m_value ? *(int
 }   // namespace ns_bhkPhysicsSystem_GetNumMotionCinfo
 
 // @f4 0x141d84ef0
-namespace ns_bhkPhysicsSystem_AccessSystemData {
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 {
     return *(void* *)&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
 }
-}   // namespace ns_bhkPhysicsSystem_AccessSystemData
 
 // @f4 0x141d84f00
 namespace ns_bhkPhysicsSystem_CreateInstanceImpl {
@@ -936,7 +920,6 @@ bhkRagdollSystem::bhkRagdollSystem(hknpRagdollData& arSystemData)
 }   // namespace ns_bhkRagdollSystem_ctor_hknpRagdollData
 
 // @f4 0x141d85da0
-namespace ns_bhkRagdollSystem_GetSkeleton {
 // Returns the pointer at +0x40 of the object's primary owner (+0x18) or else the one at +0x78 of its secondary owner
 // (+0x10); null without either.
 void* bhkRagdollSystem_GetSkeleton(const char* object)
@@ -951,7 +934,6 @@ void* bhkRagdollSystem_GetSkeleton(const char* object)
     }
     return 0;
 }
-}   // namespace ns_bhkRagdollSystem_GetSkeleton
 
 // @f4 0x141d85dd0
 void** hkaPose_accessUnsyncedPoseModelSpace(void* source);
@@ -970,7 +952,6 @@ bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
 }
 
 // @f4 0x141d85e10
-namespace ns_bhkRagdollSystem_CreateUniqueSystem {
 void bhkPhysicsSystem_CreateUniqueSystem();
 
 void bhkRagdollSystem_CreateUniqueSystem(void)
@@ -978,10 +959,8 @@ void bhkRagdollSystem_CreateUniqueSystem(void)
     bhkPhysicsSystem_CreateUniqueSystem();
     return;
 }
-}   // namespace ns_bhkRagdollSystem_CreateUniqueSystem
 
 // @f4 0x141d85e20
-namespace ns_bhkRagdollSystem_RemoveSubSystemFromWorld {
 void bhkPhysicsSystem_RemoveSubSystemFromWorld();
 
 void bhkRagdollSystem_RemoveSubSystemFromWorld(void)
@@ -989,7 +968,6 @@ void bhkRagdollSystem_RemoveSubSystemFromWorld(void)
     bhkPhysicsSystem_RemoveSubSystemFromWorld();
     return;
 }
-}   // namespace ns_bhkRagdollSystem_RemoveSubSystemFromWorld
 
 // @f4 0x141d85e30
 namespace ns_bhkRagdollSystem_CreateInstanceImpl {
@@ -1003,7 +981,6 @@ void bhkRagdollSystem_CreateInstanceImpl(Obj* self, unsigned __int64 a) { bhkWor
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260
-namespace ns_CreateNS_bhkPhysicsSystem_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bhkPhysicsSystem_CreateObject();
 
@@ -1012,7 +989,6 @@ void CreateNS_bhkPhysicsSystem_Create(void)
     bhkPhysicsSystem_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_bhkPhysicsSystem_Create
 
 // @f4 0x141d87270
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -1055,7 +1031,6 @@ extern "C" uint32_t Find_hknpMaterialId(Find_hknpMaterialId_Struct* self, const 
 }   // namespace ns_Find_hknpMaterialId
 
 // @f4 0x141d87360
-namespace ns_Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId {
 uint32_t Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId(uint8_t* arr, const uint16_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -1068,7 +1043,6 @@ uint32_t Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId(uint8_t* arr, 
     }
     return idx;
 }
-}   // namespace ns_Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId
 
 // @f4 0x141d873b0
 namespace ns_Find_hknpMotionId {
@@ -1094,7 +1068,6 @@ int Find_hknpMotionId(const Arr* self, const uint32_t* key, uint32_t start)
 }   // namespace ns_Find_hknpMotionId
 
 // @f4 0x141d87400
-namespace ns_Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId {
 uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(uint8_t* arr, const uint32_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -1107,7 +1080,6 @@ uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(uint8_t* arr, cons
     }
     return idx;
 }
-}   // namespace ns_Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId
 
 // @f4 0x141d87450
 namespace ns_Find_hknpMotionPropertiesId {
@@ -1140,7 +1112,6 @@ extern "C" uint32_t Find_hknpMotionPropertiesId(Find_hknpMaterialId_Struct* self
 }   // namespace ns_Find_hknpMotionPropertiesId
 
 // @f4 0x141d874a0
-namespace ns_Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesId {
 uint32_t Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesId(uint8_t* arr, const uint16_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -1153,7 +1124,6 @@ uint32_t Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesI
     }
     return idx;
 }
-}   // namespace ns_Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesId
 
 // @f4 0x141d87590
 namespace ns_hkArrayUtil_destruct_hknpShapeScalingUtil_ShapePair {
@@ -1927,7 +1897,6 @@ void hknpShapeScalingUtil_ShapePair_operator_delete(void* p)
 }   // namespace ns_hknpShapeScalingUtil_ShapePair_operator_delete
 
 // @f4 0x141d88070
-namespace ns_hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem {
 void hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -1951,10 +1920,8 @@ void hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem(SharedObject**
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem
 
 // @f4 0x141d88100
-namespace ns_hkRefPtr_hknpPhysicsSystem_operator_assign {
 class AtomicPair {
 public:
     virtual ~AtomicPair();
@@ -2005,7 +1972,6 @@ void hkRefPtr_hknpPhysicsSystem_operator_assign(AtomicPair** slot, AtomicPair* n
 
     *slot = next;
 }
-}   // namespace ns_hkRefPtr_hknpPhysicsSystem_operator_assign
 
 // @f4 0x141d88190
 namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem {
@@ -2381,7 +2347,6 @@ const NiRTTI* bhkRagdollSystem::GetRTTI() const
 }   // namespace ns_bhkRagdollSystem_GetRTTI
 
 // @f4 0x141d886b0
-namespace ns_bhkWorld_Getbhk {
 // Returns the pointer at offset 0x6D0 of the object, or null without an object.
 void* bhkWorld_Getbhk(const char* object)
 {
@@ -2390,7 +2355,6 @@ void* bhkWorld_Getbhk(const char* object)
     }
     return 0;
 }
-}   // namespace ns_bhkWorld_Getbhk
 
 // @f4 0x141d886c0
 namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve {

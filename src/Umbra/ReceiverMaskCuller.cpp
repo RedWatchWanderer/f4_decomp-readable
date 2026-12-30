@@ -326,7 +326,6 @@ void* Umbra_ReceiverMaskCuller_getWorldToLightClip(void* self) {
 }
 
 // @f4 0x1428b2480
-namespace ns_Umbra_ReceiverMaskCuller_isAABBVisible_SIMD {
 struct ScreenDepth {
   __m128 view[4];
   __m128 columns[4];
@@ -390,4 +389,3 @@ bool Umbra_ReceiverMaskCuller_isAABBVisible_SIMD(const ScreenDepth &buffer, cons
         return true;
   return false;
 }
-}   // namespace ns_Umbra_ReceiverMaskCuller_isAABBVisible_SIMD

@@ -97,7 +97,6 @@ namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_ctor
 
 // @f4 0x14276e2a0
-namespace ns_BSScript_Internal_CodeTasklet_SaveTasklet {
 // Writes the object's byte field (+0x28) to a stream: straight into the stream's buffer when it is buffered,
 // otherwise through the stream's virtual write. Returns true on success. Real name unknown.
 
@@ -149,7 +148,6 @@ bool ByteFieldOwner::BSScript_Internal_CodeTasklet_SaveTasklet(Stream& stream)
     uint8_t v = value;
     return stream.Write(v) == 0;
 }
-}   // namespace ns_BSScript_Internal_CodeTasklet_SaveTasklet
 
 // @f4 0x14276e320
 namespace ns_BSScript_Internal_CodeTasklet_LoadTasklet {

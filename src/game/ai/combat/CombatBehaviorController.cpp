@@ -1513,7 +1513,6 @@ void* CombatBehaviorController_GetCurrentCombatBlackboard()
 }   // namespace ns_CombatBehaviorController_GetCurrentCombatBlackboard
 
 // @f4 0x1410c0d60
-namespace ns_CombatBehaviorController_GetCurrentAttackerProcess {
 struct UnkStruct {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
@@ -1621,7 +1620,6 @@ extern "C" uint64_t CombatBehaviorController_GetCurrentAttackerProcess()
     UnkStruct* ptr = CombatBehaviorController_GetCurrentAttacker();
     return ptr->unk300;
 }
-}   // namespace ns_CombatBehaviorController_GetCurrentAttackerProcess
 
 // @f4 0x1410c0d90
 namespace ns_CombatBehaviorController_lambda_48cbd7fd_operator_call {
@@ -2185,7 +2183,6 @@ void BSTScatterTableBase_ForEachImpl_CombatBehaviorResource(RefArray* self, void
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource
 
 // @f4 0x1410c1410
-namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController {
 struct ScatterLookupEntry {
     uintptr_t key;
     void* value;
@@ -2225,7 +2222,6 @@ bool FindScatterValue(const ScatterLookupTable* table, const ScatterLookupEntry*
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController
 
 // @f4 0x1410c1480
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController_2 {
@@ -3024,7 +3020,6 @@ void BSTScatterTableBase_dtor_CombatBehaviorResource(EntryTable* table)
 }   // namespace ns_BSTScatterTableBase_dtor_CombatBehaviorResource
 
 // @f4 0x1410c2170
-namespace ns_NiPointer_CombatBehaviorResource_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3058,7 +3053,6 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatBehaviorResource_operator_assign
 
 // @f4 0x1410c2250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
@@ -3653,7 +3647,6 @@ void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource()
 }
 
 // @f4 0x1410c2be0
-namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
     int unk00;
@@ -3664,7 +3657,6 @@ int BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_QAllocSize(const Unknown
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x1410c2bf0
 namespace ns_CombatBehaviorThread_QChildThread {
@@ -3764,12 +3756,10 @@ void* CombatBehaviorResource_QID(UnkObject* self) {
 }   // namespace ns_CombatBehaviorResource_QID
 
 // @f4 0x1410c2c40
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey
 
 // @f4 0x1410c2c50
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource {
@@ -3780,12 +3770,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource
 
 // @f4 0x1410c2c60
-namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorThread {
 void* BSTScatterTableEntry_QKey_CombatBehaviorThread(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorThread
 
 // @f4 0x1410c2c70
 namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorResource {
@@ -3796,11 +3784,9 @@ void* BSTScatterTableEntry_QKey_CombatBehaviorResource(void* value)
 }   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorResource
 
 // @f4 0x1410c2c80
-namespace ns_CombatBehaviorThread_QPreviousNode {
 // CombatBehaviorThread_QPreviousNode: qword getter at far offset 0x140.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatBehaviorThread_QPreviousNode(void* self) { return *(long long*)((char*)self + 0x140); }
-}   // namespace ns_CombatBehaviorThread_QPreviousNode
 
 // @f4 0x1410c2c90
 namespace ns_BSTHashMapBase_QSize_CombatBehaviorResource {
@@ -3859,7 +3845,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorResource
 
 // @f4 0x1410c2cd0
-namespace ns_CombatBehaviorThread_QThreadID {
 struct C {
     long long unk00;
     long long unk08;
@@ -3914,7 +3899,6 @@ unsigned int CombatBehaviorThread_QThreadID(C* self)
 {
     return self->unk154;
 }
-}   // namespace ns_CombatBehaviorThread_QThreadID
 
 // @f4 0x1410c2ce0
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
@@ -4469,7 +4453,6 @@ void init_DEG_1_CombatBehaviorController()
 }
 
 // @f4 0x142abba60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4477,7 +4460,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController
 
 // @f4 0x142abba70
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorController {

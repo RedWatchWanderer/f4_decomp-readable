@@ -37,7 +37,6 @@ bool IsBitSet(const uint8_t* bits, uint32_t index)
 }
 
 // @f4 0x1407fded0
-namespace ns_BGSLOSUtilities_CalculateCellIndex {
 struct Object;
 
 struct Object
@@ -59,7 +58,6 @@ unsigned short BGSLOSUtilities_CalculateCellIndex(Object* apThis)
 	}
 	return 0xffff;
 }
-}   // namespace ns_BGSLOSUtilities_CalculateCellIndex
 
 // @f4 0x1407fdf00
 namespace ns_BGSLOSUtilities_GetFullLOSData {

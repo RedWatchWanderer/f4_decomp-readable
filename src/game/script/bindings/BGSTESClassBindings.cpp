@@ -8,7 +8,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413e8f60
-namespace ns_GameScript_BindTESClassTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +17,6 @@ void GameScript_BindTESClassTypeToScript(Holder* holder)
 {
     holder->sink->Report(13, "Class");
 }
-}   // namespace ns_GameScript_BindTESClassTypeToScript
 
 // @f4 0x142ada090
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESClassBindings {

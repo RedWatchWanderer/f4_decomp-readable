@@ -473,7 +473,6 @@ bool AutoRegisterPathBuilderFactory<PathingRequest, PathBuilderPathingRequest>::
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest
 
 // @f4 0x14079a1e0
-namespace ns_PathBuilderPathingRequest_BuildPath {
 // A navigation request object: vtable at +0, intrusive count at +8.
 struct NavTarget {
     virtual ~NavTarget() {}
@@ -524,7 +523,6 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
     BSPathBuilder_dtor(&builder);
     return ok;
 }
-}   // namespace ns_PathBuilderPathingRequest_BuildPath
 
 // @f4 0x14079a250
 namespace ns_PathBuilderRotatePath_BuildPath {

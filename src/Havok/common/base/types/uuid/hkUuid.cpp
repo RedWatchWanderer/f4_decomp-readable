@@ -517,7 +517,6 @@ void hkUuidPseudoRandomGenerator_operator_delete(GameObject* object, uint64_t in
 }
 
 // @f4 0x142b14e00
-namespace ns_init_hkSingletonRegisterhkUuidPseudoRandomGenerator {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkUuidPseudoRandomGenerator_m_next;
@@ -529,7 +528,6 @@ void init_hkSingletonRegisterhkUuidPseudoRandomGenerator() {
     hkSingletonRegisterhkUuidPseudoRandomGenerator_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkUuidPseudoRandomGenerator;
 }
-}   // namespace ns_init_hkSingletonRegisterhkUuidPseudoRandomGenerator
 
 // @f4 0x142b14e20
 

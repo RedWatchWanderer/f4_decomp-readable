@@ -7,7 +7,6 @@
 #include <vector>
 
 // @f4 0x142638a70
-namespace ns_bnet_UgcNotification_dtor {
 struct Block {
     void* data;
     void* end;
@@ -47,10 +46,8 @@ void bnet_UgcNotification_dtor(void* object)
     Release(&holder->blockB);
     Release(&holder->blockA);
 }
-}   // namespace ns_bnet_UgcNotification_dtor
 
 // @f4 0x1426aa010
-namespace ns_bnet_UgcNotification_ctor {
 // src: reasoned string layout and field names
 template <size_t Capacity>
 class NotificationString
@@ -144,7 +141,6 @@ UgcNotification::UgcNotification(UgcNotification&& other)
 {
 }
 }
-}   // namespace ns_bnet_UgcNotification_ctor
 
 // @f4 0x1426b0690
 // Returns its argument unchanged.
@@ -166,7 +162,6 @@ Obj* bnet_UgcNotification_GetRefPubished(Obj* self) { return (Obj*)((char*)self 
 }   // namespace ns_bnet_UgcNotification_GetRefPubished
 
 // @f4 0x1426b0920
-namespace ns_bnet_UgcNotification_GetRefText {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -180,10 +175,8 @@ struct UnkObject {
 void* bnet_UgcNotification_GetRefText(UnkObject* self) {
     return &self->unk30;
 }
-}   // namespace ns_bnet_UgcNotification_GetRefText
 
 // @f4 0x1426b0970
-namespace ns_bnet_UgcNotification_GetRefUrl {
 // bnet_UgcNotification_GetRefUrl: returns the address of the sub-object at offset 0x68.
 // src: reasoned name from the field-address-return shape.
 struct Self {
@@ -195,4 +188,3 @@ struct Self {
 void* bnet_UgcNotification_GetRefUrl(Self* self) {
     return &self->value68;
 }
-}   // namespace ns_bnet_UgcNotification_GetRefUrl

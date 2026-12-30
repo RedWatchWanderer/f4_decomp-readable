@@ -10,7 +10,6 @@
 #include <new>
 
 // @f4 0x1408a00c0
-namespace ns_CombatController_AddAimController {
 struct CombatAimController;
 
 // Stand-in for the owning object: only the members this function touches, at their real offsets.
@@ -47,7 +46,6 @@ void CombatController_AddAimController(OwnerStub* self, CombatAimController* ite
         }
     }
 }
-}   // namespace ns_CombatController_AddAimController
 
 // @f4 0x1408a5b50
 namespace ns_CombatEventSource_NotifyInternal_CombatActorHitEvent {

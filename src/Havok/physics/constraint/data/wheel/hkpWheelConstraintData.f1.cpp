@@ -19,7 +19,6 @@
 #pragma push_macro("hkSse_sinCoeff0")
 #pragma push_macro("hkSse_sinCoeff1")
 #pragma push_macro("hkSse_sinCoeff2")
-namespace ns_hkpWheelConstraintData_setSteeringAngle {
 // src: The sine coefficients and range-reduction tables used by hkMath::quadSin.
 #define hkSse_sinCoeff0 hkMath_hkSse_sinCoeff0
 #define hkSse_sinCoeff1 hkMath_hkSse_sinCoeff1
@@ -131,7 +130,6 @@ void hkpWheelConstraintData::setSteeringAngle(float angle)
     axle.addMul(hkSimdFloat32::fromFloat(sinAlpha), tangent);
     rotation.getColumn<2>().setCross(axle, m_initialSteeringAxisInB);
 }
-}   // namespace ns_hkpWheelConstraintData_setSteeringAngle
 #pragma pop_macro("hkSse_DP1")
 #pragma pop_macro("hkSse_DP2")
 #pragma pop_macro("hkSse_DP3")

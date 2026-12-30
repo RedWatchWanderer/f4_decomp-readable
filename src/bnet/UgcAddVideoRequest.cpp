@@ -6,7 +6,6 @@
 #include "shared/Input.h"
 
 // @f4 0x142628ef0
-namespace ns_bnet_UgcAddVideoRequest_ctor {
 struct Headers { char pad[1]; };
 
 namespace bnet {
@@ -45,10 +44,8 @@ UgcAddVideoRequest::UgcAddVideoRequest(void* url, void* p, void* contentId, void
     bnet_impl_JsonBuilder_ObjectEnd(&headers);
 }
 }
-}   // namespace ns_bnet_UgcAddVideoRequest_ctor
 
 // @f4 0x142628fe0
-namespace ns_bnet_UgcAddVideoRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -74,10 +71,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcAddVideoRequest_dtor
 
 // @f4 0x1426290c0
-namespace ns_bnet_UgcAddVideoRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -119,4 +114,3 @@ void* bnet_UgcAddVideoRequest_ApplyResponse(Owner* owner, void* output, Input* i
     }
     return output;
 }
-}   // namespace ns_bnet_UgcAddVideoRequest_ApplyResponse

@@ -385,7 +385,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 }   // namespace ns_bnet_Entitlements_SearchRequest_scalar_deleting_dtor
 
 // @f4 0x1426cbe20
-namespace ns_bnet_Entitlements_ConvertPlatformId {
 extern const char str_empty[]; // ""
 
 // The request: its name and arguments.
@@ -409,7 +408,6 @@ void bnet_Entitlements_ConvertPlatformId(void* a, void* b, void** out, void* d)
     request.d = d;
     bnet_ConversionUtil_ConvertIntegerT_operator_call(&request, str_empty, b, NULL);
 }
-}   // namespace ns_bnet_Entitlements_ConvertPlatformId
 
 // @f4 0x1426cc240
 void bnet_EntitlementsType_StatusStringToEnum(void* result, void* a, void* b, void* c, uint32_t d);

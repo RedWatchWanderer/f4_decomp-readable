@@ -25,7 +25,6 @@
 // @f4 0x141e155b0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterStateJumping_Update {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterStateJumping
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
@@ -391,6 +390,5 @@ void bhkCharacterStateJumping::Update(bhkCharacterController& arInput)
     arInput.ClearFlag(CC_SUPPORT);
     arInput.GetCurrentState()->Update(arInput);
 }
-}   // namespace ns_bhkCharacterStateJumping_Update
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

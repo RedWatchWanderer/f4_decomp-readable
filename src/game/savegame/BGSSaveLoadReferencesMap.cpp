@@ -16,7 +16,6 @@
 #include "shared/ScatterEntry.h"
 
 // @f4 0x140cfc8e0
-namespace ns_BGSCellNumericIDArrayMap_dtor {
 extern "C" {
     void BGSCellNumericIDArrayMap_Clear(void* param);
     void BSTScatterTableBase_dtor_uint_BSTArray(void* param2);
@@ -26,7 +25,6 @@ void BGSCellNumericIDArrayMap_dtor(void* param) {
     BGSCellNumericIDArrayMap_Clear(param);
     BSTScatterTableBase_dtor_uint_BSTArray((uint8_t*)param + 8);
 }
-}   // namespace ns_BGSCellNumericIDArrayMap_dtor
 
 // @f4 0x140cfc910
 namespace ns_BGSCellNumericIDArrayMap_Clear {
@@ -1757,12 +1755,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfeb90
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray {
 void* BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray
 
 // @f4 0x140cfeba0
 void* BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap(void* value)
@@ -1771,20 +1767,16 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap(void* value)
 }
 
 // @f4 0x140cfebb0
-namespace ns_BSTScatterTableEntry_QKey_uint_BSTArray {
 void* BSTScatterTableEntry_QKey_uint_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BSTArray
 
 // @f4 0x140cfebc0
-namespace ns_BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap {
 void* BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfebd0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BSTArray {

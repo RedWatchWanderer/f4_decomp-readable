@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ed3c80
-namespace ns_hkpSpringDamperConstraintMotor_clone {
 extern "C" {
     extern unsigned long hkMemoryRouter_s_memoryRouter;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -67,7 +66,6 @@ hkpConstraintMotor* hkpSpringDamperConstraintMotor_clone(const hkpSpringDamperCo
 {
     return new hkpSpringDamperConstraintMotor(*self);
 }
-}   // namespace ns_hkpSpringDamperConstraintMotor_clone
 
 // @f4 0x141ed3d50
 namespace ns_hkpSpringDamperConstraintMotor_operator_new {

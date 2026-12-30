@@ -10,7 +10,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x1424835a0
-namespace ns_png_do_write_transformations {
 // Forward declarations of callees
 void __fastcall png_warning(void* png_ptr, const char* message);
 void __fastcall png_do_invert(void* row_info, char* row_buf);
@@ -94,7 +93,6 @@ void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_in
         }
     }
 }
-}   // namespace ns_png_do_write_transformations
 
 // @f4 0x142483730
 namespace ns_Movie_PlaybackSettings_Create {
@@ -661,7 +659,6 @@ void MoviePlayer_Stop(MoviePlayer* player)
 }   // namespace ns_MoviePlayer_Stop
 
 // @f4 0x142484220
-namespace ns_MoviePlayer_ClearPreloaded {
 class DispatchInterface_1a {
 public:
 
@@ -679,7 +676,6 @@ void MoviePlayer_ClearPreloaded(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
     return;
 }
-}   // namespace ns_MoviePlayer_ClearPreloaded
 
 // @f4 0x142484260
 namespace ns_MoviePlayer_Pause {
@@ -714,7 +710,6 @@ void MoviePlayer_Pause(BinkMovieOwner* self)
 }   // namespace ns_MoviePlayer_Pause
 
 // @f4 0x142484530
-namespace ns_MoviePlayer_StopSequence {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -731,10 +726,8 @@ struct UnkObject {
 void MoviePlayer_StopSequence(UnkObject* self) {
     self->unk41 = 1;
 }
-}   // namespace ns_MoviePlayer_StopSequence
 
 // @f4 0x142484540
-namespace ns_MoviePlayer_WaitForSequenceToBegin {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
 struct MoviePlayer_WaitForSequenceToBegin_Struct {
@@ -754,7 +747,6 @@ extern "C" void MoviePlayer_WaitForSequenceToBegin(MoviePlayer_WaitForSequenceTo
         Sleep(1);
     }
 }
-}   // namespace ns_MoviePlayer_WaitForSequenceToBegin
 
 // @f4 0x142484580
 namespace ns_MoviePlayer_CalculateScale {

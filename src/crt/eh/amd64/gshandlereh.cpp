@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142937714
-namespace ns_GSHandlerCheck_EH {
 struct EXCEPTION_RECORD_142937714
 {
     uint32_t ExceptionCode;
@@ -58,4 +57,3 @@ extern "C" EXCEPTION_DISPOSITION_142937714 __GSHandlerCheck_EH(EXCEPTION_RECORD_
     }
     return Disposition;
 }
-}   // namespace ns_GSHandlerCheck_EH

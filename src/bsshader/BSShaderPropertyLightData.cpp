@@ -9,7 +9,6 @@
 #include "NiBound.h"
 
 // @f4 0x1428b0b80
-namespace ns_Umbra_QueryState_ctor_caller {
 namespace Umbra_QueryState_ctor {
 struct BufferContext {
     BufferContext(void* data, uint64_t size, void* context);
@@ -24,10 +23,8 @@ void* Umbra_QueryState_ctor_caller(void* basePtr, uint64_t size, uint64_t unused
     uint64_t remaining = base - dataEnd + size;
     return new ((void*)aligned) Umbra_QueryState_ctor::BufferContext((void*)dataEnd, remaining, context);
 }
-}   // namespace ns_Umbra_QueryState_ctor_caller
 
 // @f4 0x1428b9750
-namespace ns_BSShaderPropertyLightData_IsAttachedToLight {
 struct PointerList {
     uint64_t unk00;
     uint64_t unk08;
@@ -48,10 +45,8 @@ bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* value,
     *outIndex = index;
     return index != ~0u;
 }
-}   // namespace ns_BSShaderPropertyLightData_IsAttachedToLight
 
 // @f4 0x1428b97b0
-namespace ns_BSShaderPropertyLightData_AreLightsSorted {
 class Track;
 float BSLight_GetLuminanceToBound(Track* track, void* time);
 
@@ -81,7 +76,6 @@ bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
     }
     return decreasing;
 }
-}   // namespace ns_BSShaderPropertyLightData_AreLightsSorted
 
 // @f4 0x1428b9840
 namespace ns_BSShaderPropertyLightData_RemoveFromLights {
@@ -129,7 +123,6 @@ void BSShaderPropertyLightData_RemoveFromLights(Target* self, void* arg)
 }   // namespace ns_BSShaderPropertyLightData_RemoveFromLights
 
 // @f4 0x1428b98e0
-namespace ns_BSShaderPropertyLightData_GetTotaledLuminanceAtPoint {
 extern "C" float BSLight_GetLuminanceAtPoint(void* a, void* b, void* c);
 
 struct Cls {
@@ -148,7 +141,6 @@ extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self,
     }
     return sum;
 }
-}   // namespace ns_BSShaderPropertyLightData_GetTotaledLuminanceAtPoint
 
 // @f4 0x1428b9960
 namespace ns_BSShaderPropertyLightData_AttachLight {
@@ -258,7 +250,6 @@ void Stand::BSShaderPropertyLightData_RemoveLight(Item* item)
 }   // namespace ns_BSShaderPropertyLightData_RemoveLight
 
 // @f4 0x1428b9b90
-namespace ns_BSShaderPropertyLightData_GetNumberofLights {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -270,10 +261,8 @@ struct UnkObject {
 int BSShaderPropertyLightData_GetNumberofLights(UnkObject* self) {
     return self->unk20;
 }
-}   // namespace ns_BSShaderPropertyLightData_GetNumberofLights
 
 // @f4 0x1428b9ba0
-namespace ns_BSShaderPropertyLightData_GetNumberofActiveLights {
 struct Owner {
     char pad00[0x108];
     uint8_t flags;  // 108
@@ -309,24 +298,19 @@ uint32_t BSShaderPropertyLightData_GetNumberofActiveLights(List* list)
     }
     return result;
 }
-}   // namespace ns_BSShaderPropertyLightData_GetNumberofActiveLights
 
 // @f4 0x1428b9bf0
-namespace ns_BSShaderPropertyLightData_GetNumberofShadowLights {
 int BSShaderPropertyLightData_GetNumberofShadowLights()
 {
     return 0;
 }
-}   // namespace ns_BSShaderPropertyLightData_GetNumberofShadowLights
 
 // @f4 0x1428b9c00
-namespace ns_BSShaderPropertyLightData_FenceAllLights {
 struct Obj {
     int m_value;
 };
 
 void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->m_value = 0; }
-}   // namespace ns_BSShaderPropertyLightData_FenceAllLights
 
 // @f4 0x1428b9c10
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {

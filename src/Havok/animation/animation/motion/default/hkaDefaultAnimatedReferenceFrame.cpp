@@ -61,7 +61,6 @@ void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransfo
 }
 
 // @f4 0x141f9f2b0
-namespace ns_hkaDefaultAnimatedReferenceFrame_getDuration {
 struct Record
 {
     unsigned __int64 unk00;
@@ -78,7 +77,6 @@ float hkaDefaultAnimatedReferenceFrame_getDuration(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkaDefaultAnimatedReferenceFrame_getDuration
 
 // @f4 0x141f9f2c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

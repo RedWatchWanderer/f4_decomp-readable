@@ -121,13 +121,11 @@ BSAttachTechniques::BSAttachTechnique::~BSAttachTechnique()
 }   // namespace ns_BSAttachTechniques_BSAttachTechnique_dtor
 
 // @f4 0x141cc0b10
-namespace ns_BSAttachTechniques_BSAttachTechnique_Detach {
 // Always true (a trivial override).
 bool BSAttachTechniques_BSAttachTechnique_Detach()
 {
     return true;
 }
-}   // namespace ns_BSAttachTechniques_BSAttachTechnique_Detach
 
 // @f4 0x141cc0b20
 class BGSHavokGeometryAttach;
@@ -469,7 +467,6 @@ BSAttachTechniques::BSAttachTechnique* BSAttachTechniques::GetTechnique(BSFixedS
 }   // namespace ns_BSAttachTechniques_GetTechnique
 
 // @f4 0x141cc0d50
-namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques {
 bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -495,7 +492,6 @@ bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode*
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques
 
 // @f4 0x141cc0dc0
 namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques {
@@ -624,7 +620,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques(void* apArg1, void
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques
 
 // @f4 0x141cc0ff0
-namespace ns_BSTScatterTableEntry_ctor_BSAttachTechniques {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -643,7 +638,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t a, con
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSAttachTechniques
 
 // @f4 0x141cc1040
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques {
@@ -763,7 +757,6 @@ bool BSTScatterTableBase_GetAtImpl_BSAttachTechniques(HashTable *table, const vo
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques
 
 // @f4 0x141cc1220
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAttachTechniques {
 // BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*>: one slot of the hash table.
 struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry {
     void* key;
@@ -798,7 +791,6 @@ BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTec
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAttachTechniques
 
 // @f4 0x141cc12f0
 namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques {

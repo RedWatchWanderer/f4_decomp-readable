@@ -8,7 +8,6 @@
 
 // @f4 0x140766a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_ObstacleTaskData_SortOperationsFunction {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 
@@ -165,5 +164,4 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
     }
     return iRetVal;
 }
-}   // namespace ns_ObstacleTaskData_SortOperationsFunction
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

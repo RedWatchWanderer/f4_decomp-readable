@@ -3,7 +3,6 @@
 #include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a21260
-namespace ns_HUDCompassMarkerBase_UpdateCompassMarkerDisplay {
 extern "C" float __cdecl fmodf(float, float);
 
 namespace Scaleform {
@@ -99,4 +98,3 @@ void HUDCompassMarkerBase::UpdateCompassMarkerDisplay(
   if (bVisible)
     BSGFxDisplayObjectScopedUpdate_SetX(&displayInfo, fY);
 }
-}   // namespace ns_HUDCompassMarkerBase_UpdateCompassMarkerDisplay

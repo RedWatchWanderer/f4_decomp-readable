@@ -611,7 +611,6 @@ uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& item)
 }   // namespace ns_BSTArray_Add_BShkbHkxDB_48
 
 // @f4 0x1414ab6b0
-namespace ns_BSTObjectArena_Add_BSAnimationDBData {
 struct TargetObject
 {
     uint8_t unknown000[0x38];
@@ -637,7 +636,6 @@ uint32_t BSTObjectArena_Add_BSAnimationDBData(TargetObject* object, SourceObject
         result->unknown000 = source->unknown000;
     return object->unknown038 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSAnimationDBData
 
 // @f4 0x1414ab720
 namespace ns_BSTArray_AddUninitialized_BShkbHkxDB_48 {
@@ -1086,7 +1084,6 @@ void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool releaseBlock)
 }   // namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData
 
 // @f4 0x1414abbf0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationDBData {
 // Fills a freshly allocated entry when there is one: copies the name from a_name, the value a_value points to and
 // the link a_next.
 
@@ -1112,7 +1109,6 @@ void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* a_entry,
 		a_entry->next = a_next;
 	}
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationDBData
 
 // @f4 0x1414abc40
 class BSFixedString;

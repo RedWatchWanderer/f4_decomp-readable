@@ -10,7 +10,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141a7f0b0
-namespace ns_hkbLineDockingTarget_ctor {
 struct Object;
 
 struct Object
@@ -50,14 +49,12 @@ Object* hkbLineDockingTarget_ctor(Object* apArg1)
     apArg1->m70 = g_vectorfConstants_3_m128_f32_0;
     return apArg1;
 }
-}   // namespace ns_hkbLineDockingTarget_ctor
 
 // @f4 0x141a7f110
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbLineDockingTarget_getDockedTransform {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -102,7 +99,6 @@ void hkbLineDockingTarget::getDockedTransform(const hkQsTransformf &undockedTran
         dockedTransform = undockedTransform;
     }
 }
-}   // namespace ns_hkbLineDockingTarget_getDockedTransform
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

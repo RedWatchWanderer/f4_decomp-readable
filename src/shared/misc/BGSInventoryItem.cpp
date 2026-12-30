@@ -24,7 +24,6 @@
 #include "types/ExtraDataList.h"
 
 // @f4 0x1401a5530
-namespace ns_BGSInventoryItem_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -38,10 +37,8 @@ PairB220* BGSInventoryItem_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSInventoryItem_lambda_3763db3e_ctor
 
 // @f4 0x1401a5550
-namespace ns_BGSInventoryItem_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -64,17 +61,14 @@ bool HolderStub::BGSInventoryItem_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSInventoryItem_lambda_3763db3e_operator_call
 
 // @f4 0x1401a5590
-namespace ns_BGSInventoryItem_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSInventoryItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSInventoryItem_lambda_3917b636_ctor
 
 // @f4 0x1401a55a0
 namespace ns_BGSInventoryItem_lambda_3917b636_operator_call {
@@ -509,7 +503,6 @@ bool BGSInventoryItem::Stack::HasKeyword(const BGSKeyword* keyword, const BGSKey
 }   // namespace ns_BGSInventoryItem_Stack_HasKeyword
 
 // @f4 0x1401a5a00
-namespace ns_BGSInventoryItem_Stack_SaveGame {
 extern "C" void ExtraDataList_SaveGame(void* self, void* writer);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
@@ -549,7 +542,6 @@ extern "C" void BGSInventoryItem_Stack_SaveGame(Node_1401a5a00* self, Writer_140
         self = self->next;
     } while (self != nullptr);
 }
-}   // namespace ns_BGSInventoryItem_Stack_SaveGame
 
 // @f4 0x1401a5aa0
 namespace ns_BGSInventoryItem_Stack_LoadGame {
@@ -886,7 +878,6 @@ TransferredStateEntry::TransferredStateEntry(TransferredStateEntry &&source)
 }   // namespace ns_BGSInventoryItem_ctor_2
 
 // @f4 0x1401a5f50
-namespace ns_BGSInventoryItem_dtor {
 struct RefCountedObject_1401a5f50 {
     void* vtable;
     volatile long refCount;
@@ -911,7 +902,6 @@ extern "C" void BGSInventoryItem_dtor(void** obj_ptr_container)
         }
     }
 }
-}   // namespace ns_BGSInventoryItem_dtor
 
 // @f4 0x1401a6070
 namespace ns_BGSInventoryItem_operator_assign {
@@ -1999,7 +1989,6 @@ void BGSInventoryItem_FinishLoadGame(void)
 }   // namespace ns_BGSInventoryItem_FinishLoadGame
 
 // @f4 0x1401a6b10
-namespace ns_BGSInventoryItem_IsEquipped_BIPED_OBJECT {
 struct SlotForm
 {
     char pad00[0x1a];
@@ -2107,10 +2096,8 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
     }
     return result;
 }
-}   // namespace ns_BGSInventoryItem_IsEquipped_BIPED_OBJECT
 
 // @f4 0x1401a6c20
-namespace ns_BGSInventoryItem_IsEquipped_uint {
 struct InventoryFlaggedStack {
   uint8_t unknown00[0x10];
   InventoryFlaggedStack *next;
@@ -2127,7 +2114,6 @@ bool HasIndexedStackActivity(const void *owner, uint32_t index) {
   }
   return node && (node->flags & 7) != 0;
 }
-}   // namespace ns_BGSInventoryItem_IsEquipped_uint
 
 // @f4 0x1401a6c60
 namespace ns_BGSInventoryItem_GetEquippedCount {
@@ -2320,7 +2306,6 @@ uint8_t List::BGSInventoryItem_HasExtra(uint32_t id)
 }   // namespace ns_BGSInventoryItem_HasExtra
 
 // @f4 0x1401a6e50
-namespace ns_BGSInventoryItem_GetExtraDataAt {
 inline const uint8_t *FindIndexedStackNode(const void *owner, uint32_t index) {
   const uint8_t *node = *reinterpret_cast<const uint8_t *const *>(
       static_cast<const uint8_t *>(owner) + 8);
@@ -2334,7 +2319,6 @@ void *GetIndexedStackNodeValue(const void *owner, uint32_t index) {
   const uint8_t *node = FindIndexedStackNode(owner, index);
   return node ? *reinterpret_cast<void *const *>(node + 0x18) : 0;
 }
-}   // namespace ns_BGSInventoryItem_GetExtraDataAt
 
 // @f4 0x1401a6e90
 namespace ns_BGSInventoryItem_SetEquipStateLocked {
@@ -3397,7 +3381,6 @@ bool List::BGSInventoryItem_IsAnyStackFlagged(uint32_t bit) const
 }   // namespace ns_BGSInventoryItem_IsAnyStackFlagged
 
 // @f4 0x1401a7c40
-namespace ns_BGSInventoryItem_GetStackCount {
 struct BGSInventoryItem_GetStackCount_Base {
     uint64_t unk00;
     void* unk08;
@@ -3421,10 +3404,8 @@ extern "C" uint32_t BGSInventoryItem_GetStackCount(BGSInventoryItem_GetStackCoun
     }
     return count;
 }
-}   // namespace ns_BGSInventoryItem_GetStackCount
 
 // @f4 0x1401a7c70
-namespace ns_BGSInventoryItem_GetStackAt {
 struct BGSInventoryItem_GetStackAt_Node
 {
     uint8_t             unk00[0x10];
@@ -3447,7 +3428,6 @@ BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt_List::BGSInventory
         node = node->next;
     return node;
 }
-}   // namespace ns_BGSInventoryItem_GetStackAt
 
 // @f4 0x1401a7ca0
 namespace ns_BGSInventoryItem_MergeStacks {
@@ -3587,7 +3567,6 @@ bool BGSInventoryItem_CheckStackIDFunctor_CompareData_Counter::BGSInventoryItem_
 }   // namespace ns_BGSInventoryItem_CheckStackIDFunctor_CompareData
 
 // @f4 0x1401a7fa0
-namespace ns_BGSInventoryItem_CheckExtraDataFunctor_CompareData {
 struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
 {
     uint8_t unk00[0x18];
@@ -3607,7 +3586,6 @@ bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem
 {
     return key == other->key;
 }
-}   // namespace ns_BGSInventoryItem_CheckExtraDataFunctor_CompareData
 
 // @f4 0x1401a7fc0
 namespace ns_BGSInventoryItem_CompareExtraDataFunctor_CompareData {
@@ -3799,7 +3777,6 @@ void BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl(void*, void*, Arg2* a
 }   // namespace ns_BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl
 
 // @f4 0x1401a8130
-namespace ns_BGSInventoryItem_SetFlagFunctor_WriteDataImpl {
 struct BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target
 {
     uint8_t  unk00[0x24];
@@ -3824,7 +3801,6 @@ void BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Setter::BGSInventoryItem_SetF
     else
         target->flags &= ~(uint16_t)(1 << b);
 }
-}   // namespace ns_BGSInventoryItem_SetFlagFunctor_WriteDataImpl
 
 // @f4 0x1401a8160
 namespace ns_BGSInventoryItem_SetHealthFunctor_WriteDataImpl {
@@ -3864,7 +3840,6 @@ void SetTimeLeftFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoun
 }   // namespace ns_BGSInventoryItem_SetHealthFunctor_WriteDataImpl
 
 // @f4 0x1401a8180
-namespace ns_BGSInventoryItem_ModCountFunctor_WriteDataImpl {
 struct BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other
 {
     uint8_t unk00[0x20];
@@ -3894,7 +3869,6 @@ void BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object::BGSInventoryItem_Mod
         other->amount = total;
     }
 }
-}   // namespace ns_BGSInventoryItem_ModCountFunctor_WriteDataImpl
 
 // @f4 0x1401a84b0
 namespace ns_BGSInventoryItem_FindAndWriteStackData {
@@ -5670,7 +5644,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSInventoryItem(con
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem
 
 // @f4 0x1401a9f70
-namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -5691,7 +5664,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* ot
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem_2
 
 // @f4 0x1401aa170
 namespace ns_GetItemOwnershipFunctor_operator_call {
@@ -5979,7 +5951,6 @@ void BSTArray_DestructItems_BGSInventoryItemEvent()
 }   // namespace ns_BSTArray_DestructItems_BGSInventoryItemEvent
 
 // @f4 0x1401aa4d0
-namespace ns_BGSInventoryItem_Stack_GetFlags {
 // An object with a 16-bit set of flags at +0x24.
 struct FlagHolder_1401aa4d0
 {
@@ -5998,10 +5969,8 @@ unsigned short FlagHolder_1401aa4d0::BGSInventoryItem_Stack_GetFlags(unsigned sh
 {
 	return m_flags & a_mask;
 }
-}   // namespace ns_BGSInventoryItem_Stack_GetFlags
 
 // @f4 0x1401aa4e0
-namespace ns_BGSInventoryEquipSlots_GetSlotCount {
 extern "C" uint32_t BGSInventoryEquipSlots_GetSlotCount(uint32_t* self)
 {
     uint32_t val = *self;
@@ -6017,10 +5986,8 @@ extern "C" uint32_t BGSInventoryEquipSlots_GetSlotCount(uint32_t* self)
 
     return rax;
 }
-}   // namespace ns_BGSInventoryEquipSlots_GetSlotCount
 
 // @f4 0x1401aa500
-namespace ns_BGSInventoryItem_HasMultipleStacks {
 struct BGSInventoryItem_HasMultipleStacks_Data
 {
     uint8_t unk00[0x10];
@@ -6040,7 +6007,6 @@ bool BGSInventoryItem_HasMultipleStacks_Owner::BGSInventoryItem_HasMultipleStack
 {
     return data->object != NULL;
 }
-}   // namespace ns_BGSInventoryItem_HasMultipleStacks
 
 // @f4 0x1401aa510
 namespace ns_BGSInventoryItem_Stack_InsertStack {
@@ -6645,7 +6611,6 @@ void SetPoisonFunctor::SetPoisonFunctor_WriteDataImpl(TESBoundObject&, Inventory
 }   // namespace ns_SetPoisonFunctor_WriteDataImpl
 
 // @f4 0x1401aaf40
-namespace ns_BSTArray_begin_BGSInventoryItemEvent {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner_1401aaf40 {
     void* unk00;       // +0x00
@@ -6662,7 +6627,6 @@ void* BSTArray_begin_BGSInventoryItemEvent(Owner_1401aaf40* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_begin_BGSInventoryItemEvent
 
 // @f4 0x1401aaf90
 extern "C" uint64_t* BSTArray_end_BGSInventoryItemEvent(SourceStruct* self, uint64_t* dest) {
@@ -6680,10 +6644,8 @@ extern "C" uint64_t* BSTArray_end_BGSInventoryItemEvent(SourceStruct* self, uint
 }
 
 // @f4 0x1401aafc0
-namespace ns_std_numeric_limits_unsigned_int_max {
 // Returns -1 (all bits set).
 int std_numeric_limits_unsigned_int_max() { return -1; }
-}   // namespace ns_std_numeric_limits_unsigned_int_max
 
 // @f4 0x1429aef40
 namespace ns_init_BGSInventoryItem_InventoryCS {
@@ -6722,7 +6684,6 @@ void init_DEG_1_BGSInventoryItem()
 }
 
 // @f4 0x1429aeff0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryItem {
 extern unsigned char EmptyIdentifierSC_BGSInventoryItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6730,7 +6691,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSInventoryItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryItem
 
 // @f4 0x1429af000
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInventoryItem {

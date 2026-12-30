@@ -1463,7 +1463,6 @@ void* Scaleform_GFx_Sprite_GetCharacterDef(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_Sprite_GetCharacterDef
 
 // @f4 0x14226bf90
-namespace ns_Scaleform_GFx_Sprite_GetCurrentFrame {
 // Scaleform_GFx_Sprite_GetCurrentFrame: virtual unsigned int Scaleform::GFx::Sprite::GetCurrentFrame() const
 // src: PC_PDB_2019 0x14226bf90
 struct SpriteStub {
@@ -1510,7 +1509,6 @@ unsigned int Scaleform_GFx_Sprite_GetCurrentFrame(const SpriteStub* self)
 {
     return self->CurrentFrame;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_GetCurrentFrame
 
 // @f4 0x14226bfa0
 namespace ns_Scaleform_GFx_Sprite_GetDrawingContext {
@@ -1898,7 +1896,6 @@ void* Scaleform_GFx_Sprite_GetMovieHeap(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_Sprite_GetMovieHeap
 
 // @f4 0x14226c2a0
-namespace ns_Scaleform_List_GetNext_GFx_Sprite {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1918,7 +1915,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetNext_GFx_Sprit
 {
     return form;
 }
-}   // namespace ns_Scaleform_List_GetNext_GFx_Sprite
 
 // @f4 0x14226c2b0
 namespace ns_Scaleform_GFx_Sprite_GetPlayState {
@@ -3266,7 +3262,6 @@ bool Scaleform_GFx_Sprite_GotoLabeledFrame(Object* apArg1, void* apArg2, int apA
 }   // namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame
 
 // @f4 0x14226c9d0
-namespace ns_Scaleform_GFx_Sprite_HasLooped {
 struct UnkObject {
     uint8_t unk00[0x138];
     uint8_t flags;
@@ -3276,7 +3271,6 @@ uint32_t Scaleform_GFx_Sprite_HasLooped(const UnkObject* obj)
 {
     return (obj->flags >> 1) & 1;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_HasLooped
 
 // @f4 0x14226c9e0
 namespace ns_Scaleform_GFx_Sprite_IncrementFrameAndCheckForLoop {
@@ -4989,7 +4983,6 @@ bool Sprite::OnMouseEvent(const EventId& id)
 }   // namespace ns_Scaleform_GFx_Sprite_OnMouseEvent
 
 // @f4 0x14226d2f0
-namespace ns_Scaleform_GFx_Sprite_OnUnloading {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayList_UnloadAll(uint64_t, uint64_t);
 
@@ -5006,7 +4999,6 @@ void Scaleform_GFx_Sprite_OnUnloading(int64_t self)
                      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(unloadAll));
   return;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_OnUnloading
 
 // @f4 0x14226d430
 namespace ns_Scaleform_GFx_Sprite_PropagateNoAdvanceGlobalFlag {
@@ -6020,7 +6012,6 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
 }
 
 // @f4 0x14226db20
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetSpriteFlag {
 struct FlagsObject
 {
     uint8_t unk00[0x6a];
@@ -6031,7 +6022,6 @@ void Scaleform_GFx_DisplayObjectBase_SetSpriteFlag(FlagsObject* object)
 {
     object->flags |= 0x400;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetSpriteFlag
 
 // @f4 0x14226db30
 namespace ns_Scaleform_GFx_Sprite_SetUpdateFrame {
@@ -6290,7 +6280,6 @@ void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_GFx
 
 // @f4 0x142b21290
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Sprite {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -6306,4 +6295,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Sprite()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Sprite

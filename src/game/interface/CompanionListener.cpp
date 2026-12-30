@@ -577,7 +577,6 @@ int32_t Find_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* array, v
 }   // namespace ns_Find_CompanionMenuEnabled_ArrayEqualFunctor
 
 // @f4 0x140a00530
-namespace ns_Find_BSTEventSink_CompanionMenuEnabled {
 struct ListEntry;
 
 struct EntryList
@@ -606,7 +605,6 @@ int32_t EntryList::Find_BSTEventSink_CompanionMenuEnabled(ListEntry* const& entr
     }
     return foundIndex;
 }
-}   // namespace ns_Find_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a00580
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled {
@@ -1344,7 +1342,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent
 
 // @f4 0x140a011b0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled {
 void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1358,7 +1355,6 @@ void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a01280
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {
@@ -1454,7 +1450,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Compan
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener
 
 // @f4 0x142a77580
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CompanionListener {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1462,10 +1457,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CompanionListener
 
 // @f4 0x142a77590
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CompanionListener {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1478,7 +1471,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CompanionListener
 
 // @f4 0x142a775e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {
@@ -1568,7 +1560,6 @@ void init_DEG_1_CompanionListener()
 }
 
 // @f4 0x142a77680
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener {
 extern unsigned char EmptyIdentifierSC_CompanionListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1576,7 +1567,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CompanionListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener
 
 // @f4 0x142a77690
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CompanionListener {
@@ -1666,7 +1656,6 @@ void init_bhkConvert_vHk2BSScaleSC_CompanionListener()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CompanionListener
 
 // @f4 0x142bc7a30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1681,7 +1670,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener
 
 // @f4 0x142bc7a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {

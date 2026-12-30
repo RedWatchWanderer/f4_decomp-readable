@@ -87,7 +87,6 @@ hkUint32 hkTaskScheduler::getNextTask()
 }   // namespace ns_hkTaskScheduler_getNextTask
 
 // @f4 0x1418e5950
-namespace ns_hkTaskScheduler_activateTask {
 struct EntryTable {
     void** entries;
 };
@@ -97,7 +96,6 @@ void hkTaskScheduler_activateTask(EntryTable* table, uint16_t index, void* value
     uint64_t scaled = (uint64_t)index * 3;
     table->entries[scaled] = value;
 }
-}   // namespace ns_hkTaskScheduler_activateTask
 
 // @f4 0x1418e5ae0
 namespace ns_hkTaskScheduler_calculateTaskDepths {
@@ -1180,7 +1178,6 @@ void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
 }
 
 // @f4 0x1418e7240
-namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap {
 void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1197,10 +1194,8 @@ void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(uint64_t *se
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap
 
 // @f4 0x1418e7270
-namespace ns_hkRefPtr_hkTask_val {
 // src: PC_PDB_2019 0x1418e7270  hkTask* hkRefPtr<hkTask>::val() const
 struct hkRefPtr_hkTask_val
 {
@@ -1212,10 +1207,8 @@ void* hkRefPtr_hkTask_val::getPtr() const
 {
     return ptr;
 }
-}   // namespace ns_hkRefPtr_hkTask_val
 
 // @f4 0x1418e7280
-namespace ns_hkLocalArray_hkTaskScheduler_TaskDepth_wasReallocated {
 struct Object;
 struct Object2;
 
@@ -1237,4 +1230,3 @@ Object2* hkLocalArray_hkTaskScheduler_TaskDepth_wasReallocated(Object* apArg1, O
     apArg2->m0 = (apArg1->m10 != apArg1->m0);
     return apArg2;
 }
-}   // namespace ns_hkLocalArray_hkTaskScheduler_TaskDepth_wasReallocated

@@ -1815,7 +1815,6 @@ long _CopyImage(const void* pPixels, size_t size, const TexMetadata& metadata, u
 }   // namespace ns_DirectX_CopyImage
 
 // @f4 0x141d3ad20
-namespace ns_DirectX_CopyImageInPlace {
 struct ResourceEntry {
     uint64_t field_00;
     uint64_t count;
@@ -1867,7 +1866,6 @@ int32_t DirectX_CopyImageInPlace(uint32_t options, ResourceSet* set)
     }
     return 0;
 }
-}   // namespace ns_DirectX_CopyImageInPlace
 
 // @f4 0x141d3aed0
 class MemoryManager;
@@ -1917,7 +1915,6 @@ void std_unique_ptr_void_handle_closer_dtor(void* const* ownedHandle)
 }
 
 // @f4 0x141d3af70
-namespace ns_std_unique_ptr_operator_index {
 struct Element {
     char data[0x30];
 };
@@ -1931,7 +1928,6 @@ Element* std_unique_ptr_operator_index(const Array* array, unsigned long long i)
 {
     return &array->elements[i];
 }
-}   // namespace ns_std_unique_ptr_operator_index
 
 // @f4 0x141d3af80
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar {

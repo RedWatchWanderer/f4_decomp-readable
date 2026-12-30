@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1420101a0
-namespace ns_hclBufferLayout_checkLayoutValidity {
 extern const char str_empty_2[], str_s_vector_size_doesn_t_match_it_s_vector[], str_s_vector_size_should_be_zero_as_it_s_not[],
     str_bytes_does_this_match_it_s_vector_conver[];
 extern int hkError_messageWarning(int, const char *, const char *, int);
@@ -95,4 +94,3 @@ void hclBufferLayout::checkLayoutValidity() {
     }
   }
 }
-}   // namespace ns_hclBufferLayout_checkLayoutValidity

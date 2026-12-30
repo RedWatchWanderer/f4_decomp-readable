@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c70770
-namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysEmitterDeclinationVarCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateObject

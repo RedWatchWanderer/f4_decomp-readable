@@ -3954,7 +3954,6 @@ Block* bnet_impl_Memory_New_bnet_impl_Vector_bnet_Entitlements_Item()
 }   // namespace ns_bnet_impl_Memory_New_bnet_impl_Vector_bnet_Entitlements_Item
 
 // @f4 0x14266ff30
-namespace ns_bnet_impl_Memory_PlacementNew_Entitlements_Item {
 namespace bnet_Entitlements_Item_ctor
 {
     struct Entitlement
@@ -3967,7 +3966,6 @@ bnet_Entitlements_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_Entitlem
 {
     return ::new (ptr) bnet_Entitlements_Item_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_Entitlements_Item
 
 // @f4 0x14267d920
 namespace ns_bnet_impl_Memory_PlacementNew_FixedString_128_1_2 {

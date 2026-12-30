@@ -4,7 +4,6 @@
 
 // @f4 0x14266eb20
 #pragma push_macro("resumeFlowObserverTable")
-namespace ns_bnet_SessionResumeFlow_ctor {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 namespace bnet {
@@ -148,5 +147,4 @@ SessionResumeFlow::SessionResumeFlow(
         Fail(0x1000000000001ULL);
 }
 }
-}   // namespace ns_bnet_SessionResumeFlow_ctor
 #pragma pop_macro("resumeFlowObserverTable")

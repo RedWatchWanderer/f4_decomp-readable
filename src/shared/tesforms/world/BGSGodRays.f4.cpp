@@ -6,7 +6,6 @@
 #include "shared/SaveSource.h"
 
 // @f4 0x140373fc0
-namespace ns_TESFile_GetChunkDataStructStream_BGSGodRays_GodRaysData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -50,7 +49,6 @@ bool TESFile_GetChunkDataStructStream_BGSGodRays_GodRaysData(SaveSource* a_sourc
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_BGSGodRays_GodRaysData
 
 // @f4 0x140374070
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_ctor {

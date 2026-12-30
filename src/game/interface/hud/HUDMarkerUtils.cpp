@@ -294,7 +294,6 @@ LocalForEachResult LocalCalculateCompassMarkersFunctor::CalculateCompassMarkersF
 }   // namespace ns_CalculateCompassMarkersFunctor_operator_call
 
 // @f4 0x140a3c910
-namespace ns_CalculateCompassMarkersFunctor_ClearParamList {
 struct Page
 {
     char data[0xa80];
@@ -367,7 +366,6 @@ void CalculateCompassMarkersFunctor::ClearParamList()
     HUDMarkerDataA.first = 0;
     HUDMarkerDataA.cursor = 0;
 }
-}   // namespace ns_CalculateCompassMarkersFunctor_ClearParamList
 
 // @f4 0x140a3c9d0
 namespace ns_HUDMarkerUtils_lambda_ac010ba8_operator_call {
@@ -1259,7 +1257,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }
 
 // @f4 0x142a7a930
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerUtils {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1272,7 +1269,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerUtils
 
 // @f4 0x142a7a980
 void atexit_atonexit(void* object);
@@ -1325,7 +1321,6 @@ void init_DEG_1_HUDMarkerUtils()
 }
 
 // @f4 0x142a7a9f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils {
 extern unsigned char EmptyIdentifierSC_HUDMarkerUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1333,7 +1328,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMarkerUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils
 
 // @f4 0x142a7aa00
 extern float fHk2BSScaleSC_HUDMarkerUtils;

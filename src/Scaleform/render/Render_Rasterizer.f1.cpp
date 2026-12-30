@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142451cd0
-namespace ns_Scaleform_Alg_QuickSortSliced_Rasterizer {
 namespace Scaleform {
 namespace Alg {
 struct Cell;
@@ -113,4 +112,3 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Rasterizer

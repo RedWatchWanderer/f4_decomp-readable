@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14201eb70
-namespace ns_hkaQuantizedQuaternion_unpackQuaternions48 {
 
 extern const __m128 SMALLEST_MIN;   // src: PC_PDB_2019 SMALLEST_MIN, -sqrt(1/2)
 extern const __m128 SMALLEST_RNG_INV;   // src: PC_PDB_2019 SMALLEST_RNG_INV, sqrt(2)/32766
@@ -176,4 +175,3 @@ void hkaQuantizedQuaternion::unpackQuaternions48(hkVector4f& dst0, hkVector4f& d
     dst2.m_quad = _mm_shuffle_ps(xy23.m_quad, zw23.m_quad, 0x88);
     dst3.m_quad = _mm_shuffle_ps(xy23.m_quad, zw23.m_quad, 0xDD);
 }
-}   // namespace ns_hkaQuantizedQuaternion_unpackQuaternions48

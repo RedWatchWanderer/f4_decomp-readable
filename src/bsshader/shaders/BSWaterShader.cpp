@@ -1160,9 +1160,7 @@ void BSWaterShader::GeometrySetupConstantWorld(BSGraphics::ConstantGroup* apPerG
 }
 
 // @f4 0x14288eb90
-namespace ns_BSWaterShader_GetTechniqueCount {
 int BSWaterShader_GetTechniqueCount(void* self) { return 106496; }
-}   // namespace ns_BSWaterShader_GetTechniqueCount
 
 // @f4 0x14288eba0
 // Copies the tracked counter into this cell and returns the cell.

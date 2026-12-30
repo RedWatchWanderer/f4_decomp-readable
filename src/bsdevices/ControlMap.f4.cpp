@@ -1044,7 +1044,6 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141b2a920
-namespace ns_BSTArray_ConstructItems_UserEventMapping {
 
 struct NamedSetting {
     BSFixedString name;
@@ -1066,4 +1065,3 @@ void BSTArray_ConstructItems_ControlMap(NamedSettingArray* array, uint32_t index
         new (slot) NamedSetting(value);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_UserEventMapping

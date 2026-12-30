@@ -461,7 +461,6 @@ AnimationSpeedInformationTypes_GraphSpeedInputResponse AnimationSpeedContour::Ge
 }   // namespace ns_AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
 
 // @f4 0x1416eba90
-namespace ns_AnimationSpeedContour_AreDirectionsCloseEnoughToUseAsBin {
 void AreDirectionsCloseEnough(float a_first, float a_second);
 
 // Callback: drops its first argument and hands the two floats on to AreDirectionsCloseEnough.
@@ -469,10 +468,8 @@ void AnimationSpeedContour_AreDirectionsCloseEnoughToUseAsBin(void* a_unused, fl
 {
 	AreDirectionsCloseEnough(a_first, a_second);
 }
-}   // namespace ns_AnimationSpeedContour_AreDirectionsCloseEnoughToUseAsBin
 
 // @f4 0x1416ebab0
-namespace ns_AnimationSpeedInformation_ctor {
 extern char BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
 
 void* AnimationSpeedInformation_ctor(void* rcx)
@@ -483,7 +480,6 @@ void* AnimationSpeedInformation_ctor(void* rcx)
     *(uint64_t *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTable = 0;
     return rcx;
 }
-}   // namespace ns_AnimationSpeedInformation_ctor
 
 // @f4 0x1416ebae0
 namespace ns_AnimationSpeedInformation_dtor {
@@ -539,7 +535,6 @@ bool AnimationSpeedInformation_GetContourForStateMachine(Container* container, v
 }   // namespace ns_AnimationSpeedInformation_GetContourForStateMachine
 
 // @f4 0x1416ebde0
-namespace ns_SaveLoadBinaryHelpers_LoadFixedString {
 void LoadStringHelper_BSFixedString();
 
 void SaveLoadBinaryHelpers_LoadFixedString(void)
@@ -547,7 +542,6 @@ void SaveLoadBinaryHelpers_LoadFixedString(void)
     LoadStringHelper_BSFixedString();
     return;
 }
-}   // namespace ns_SaveLoadBinaryHelpers_LoadFixedString
 
 // @f4 0x1416ebdf0
 void LoadStringHelper_BSStaticStringT_260();
@@ -559,7 +553,6 @@ void SaveLoadBinaryHelpers_LoadStringA(void)
 }
 
 // @f4 0x1416ec560
-namespace ns_BSScrapArray_ctor_AnimationSpeedInformationTypes {
 void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(void* apThis);
 
 void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis)
@@ -567,7 +560,6 @@ void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis)
 	BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_ctor_AnimationSpeedInformationTypes
 
 // @f4 0x1416ec580
 namespace ns_BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
@@ -1035,7 +1027,6 @@ int BSTObjectArena_ForEach_AnimationSpeedInformationTypes(Context* context, Stat
 }   // namespace ns_BSTObjectArena_ForEach_AnimationSpeedInformationTypes
 
 // @f4 0x1416ecb80
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -1071,7 +1062,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCr
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation
 
 // @f4 0x1416ecbf0
 namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation {
@@ -2049,7 +2039,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AnimationSpeedInform
 }   // namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation
 
 // @f4 0x1416edb20
-namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -2070,7 +2059,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefO
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation_2
 
 // @f4 0x1416edc40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContour {
@@ -2254,7 +2242,6 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::BSTArray_Add_BSTTuple_floa
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
 // @f4 0x1416ede70
-namespace ns_BSTArray_Add_AnimationSpeedContour {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -2279,7 +2266,6 @@ uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** value
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_AnimationSpeedContour
 
 // @f4 0x1416edee0
 namespace ns_BSTArray_AddUninitialized_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
@@ -2543,7 +2529,6 @@ void BSTScatterTableKernel_DestructEntry_AnimationSpeedContour(void** apThis)
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_AnimationSpeedContour
 
 // @f4 0x1416ee220
-namespace ns_BSTArray_DestructItems_AnimationSpeedContour {
 class NiRefObject
 {
 public:
@@ -2574,7 +2559,6 @@ void BSTArray_DestructItems_AnimationSpeedContour(RefObjectPtrArray* a_array, ui
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_AnimationSpeedContour
 
 // @f4 0x1416ee280
 namespace ns_BSTHashMapBase_GetAt_AnimationSpeedContour {
@@ -2791,7 +2775,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_AnimationSpeedContour
 
 // @f4 0x1416ee530
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2826,7 +2809,6 @@ BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCoun
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1416ee610
 namespace ns_BSTArray_InitialReserve_float_AnimationSpeedInformationTypes_RequestedSpeed {
@@ -3185,7 +3167,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC
 
 // @f4 0x142bfc780
-namespace ns_atexit_fSameBinAdjustmentFactorS {
 class Setting;
 
 // src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
@@ -3211,7 +3192,6 @@ void DestroyINISetting_fSameBinAdjustment_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSameBinAdjustmentFactorS));
 	Setting_dtor(&fSameBinAdjustmentFactorS);
 }
-}   // namespace ns_atexit_fSameBinAdjustmentFactorS
 
 // @f4 0x142bfc7c0
 namespace ns_atexit_BSTSingletonImplicit_instance_AnimationSpeedContour {

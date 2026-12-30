@@ -185,7 +185,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaInterleavedUncompressedAnimation_scalar_deleting_dtor
 
 // @f4 0x142b14120
-namespace ns_init_hkaInterleavedUncompressedAnimationClass {
 extern unsigned char hkaInterleavedUncompressedAnimationClass_Members[];
 extern unsigned char hkaAnimationClass[];
 extern unsigned char hkaInterleavedUncompressedAnimationClass[];
@@ -196,7 +195,6 @@ void init_hkaInterleavedUncompressedAnimationClass()
 {
     hkClass_ctor(hkaInterleavedUncompressedAnimationClass, "hkaInterleavedUncompressedAnimation", hkaAnimationClass, 88, 0, 0, 0, 0, hkaInterleavedUncompressedAnimationClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaInterleavedUncompressedAnimationClass
 
 // @f4 0x142b14190
 namespace ns_init_hkaInterleavedUncompressedAnimationTypeInfo {

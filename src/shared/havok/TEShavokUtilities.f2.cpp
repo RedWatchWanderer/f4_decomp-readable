@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14063bb20
-namespace ns_TESHavokUtilities_ScaleGameplayImpulseForce {
 // src: PC_PDB_2019 0x14063bb20
 // TESHavokUtilities::ScaleGameplayImpulseForce
 
@@ -52,7 +51,6 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned i
 
     return fGameplayImpulseScale_uValue_str * fFactor * afBaseForce;
 }
-}   // namespace ns_TESHavokUtilities_ScaleGameplayImpulseForce
 
 // @f4 0x14063bd50
 extern float fPhysicsDamage1Mass_uValue_str;

@@ -66,12 +66,10 @@ void TaggedEntry::TESFullName_InitializeDataComponent() {
 }   // namespace ns_TESFullName_InitializeDataComponent
 
 // @f4 0x140159770
-namespace ns_TESFullName_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESFullName_ClearDataComponent()
 {
 }
-}   // namespace ns_TESFullName_ClearDataComponent
 
 // @f4 0x140159780
 namespace ns_TESFullName_CopyComponent {
@@ -118,7 +116,6 @@ void TESFullName::CopyComponent(BaseFormComponent* source)
 }   // namespace ns_TESFullName_CopyComponent
 
 // @f4 0x140159810
-namespace ns_TESFullName_CompareComponent {
 // addr: 0x140159810
 // src: RTTI (TESFullName : BaseFormComponent)
 
@@ -158,10 +155,8 @@ bool TESFullName_CompareComponent(LocalTESFullName* self, void* other)
     }
     return different;
 }
-}   // namespace ns_TESFullName_CompareComponent
 
 // @f4 0x140159870
-namespace ns_TESFullName_LoadFullNameChunk {
 // Stand-in for the owner: only the field at offset 8 is handed on.
 struct RecordOwner
 {
@@ -181,7 +176,6 @@ void TESFullName_LoadFullNameChunk(RecordOwner* owner, void* arg)
     if (owner != 0 && TESFile_GetTESChunk(arg) == 0x4C4C5546)
         BGSLocalizedString_LoadChunk(&owner->unk08, arg);
 }
-}   // namespace ns_TESFullName_LoadFullNameChunk
 
 // @f4 0x1401598c0
 namespace ns_TESFullName_GetFullNameLength_TESForm {
@@ -1088,10 +1082,8 @@ void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString()
 void* BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_QKey(void* self) { return self; }
 
 // @f4 0x14015a7d0
-namespace ns_BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString
 
 // @f4 0x14015a7e0
 extern uint32_t BSTScatterTableKernel_deadbeef_TESForm_BGSLocalizedString;

@@ -32,7 +32,6 @@ void bnet_CallbackSequence_dtor(void)
 }
 
 // @f4 0x1426624e0
-namespace ns_bnet_CallbackSequence_IsCallbackReady {
 class StreamSource
 {
 public:
@@ -80,4 +79,3 @@ bool StreamReader::bnet_CallbackSequence_IsCallbackReady()
     }
     return false;
 }
-}   // namespace ns_bnet_CallbackSequence_IsCallbackReady

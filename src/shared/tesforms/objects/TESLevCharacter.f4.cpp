@@ -81,7 +81,6 @@ template void ConcreteFormFactory<TESLevCharacter, 46>::ConcreteObjectFormFactor
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_dtor
 
 // @f4 0x14031c4a0
-namespace ns_TESLeveledList_AllocateNewLeveledListArray {
 // src: the import's mangled name
 class MemoryManager
 {
@@ -137,7 +136,6 @@ void TESLeveledList_AllocateNewLeveledListArray_Table::TESLeveledList_AllocateNe
         slotCount = count;
     }
 }
-}   // namespace ns_TESLeveledList_AllocateNewLeveledListArray
 
 // @f4 0x142b641a0
 namespace ns_atexit_sLeveledCharacterFactory {

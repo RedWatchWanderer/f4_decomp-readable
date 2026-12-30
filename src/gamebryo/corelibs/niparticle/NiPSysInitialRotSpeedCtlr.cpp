@@ -205,7 +205,6 @@ DispatchObject* NiPSysInitialRotSpeedCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c748e0
-namespace ns_NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysRotationModifier_ms_RTTI[];
 
 struct RTTI {
@@ -258,7 +257,6 @@ bool NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     }
     return false;
 }
-}   // namespace ns_NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c74980
 namespace ns_NiPSysInitialRotSpeedCtlr_GetTargetFloatValue {

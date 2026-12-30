@@ -16,7 +16,6 @@
 #include "types/triInfo.h"
 
 // @f4 0x14182f830
-namespace ns_hkMath_quadAsin_hkGeometryUtils {
 // src: hkMath_quadAsin_hkGeometryUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -71,7 +70,6 @@ extern "C" __m128 hkMath_quadAsin_hkGeometryUtils(const __m128* apIn)
 
     return _mm_xor_ps(vResult, vSign);
 }
-}   // namespace ns_hkMath_quadAsin_hkGeometryUtils
 
 // @f4 0x14182f9b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -556,7 +554,6 @@ hkGeometryUtils::Node::Node(unsigned int vertexIndex)
 }   // namespace ns_hkGeometryUtils_Node_ctor_uint
 
 // @f4 0x1418348f0
-namespace ns_hkGeometryUtils_Node_Triangle_ctor {
 struct SortTriple
 {
     uint32_t unk00;
@@ -598,7 +595,6 @@ SortTriple* hkGeometryUtils_Node_Triangle_ctor(SortTriple* state, uint32_t a, ui
 
     return state;
 }
-}   // namespace ns_hkGeometryUtils_Node_Triangle_ctor
 
 // @f4 0x141834940
 namespace ns_hkGeometryUtils_Node_Edge_ctor_uint {
@@ -1035,7 +1031,6 @@ bool hkGeometryUtils_Node_checkForNonManifoldGeometry(Container* container)
 }   // namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry
 
 // @f4 0x1418351b0
-namespace ns_hkGeometryUtils_Node_warnAboutInconsistentWinding {
 extern uint8_t str_empty_2[];
 extern uint8_t str_empty_14[];
 extern uint8_t str_and[];
@@ -1071,7 +1066,6 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
   }
   return;
 }
-}   // namespace ns_hkGeometryUtils_Node_warnAboutInconsistentWinding
 
 // @f4 0x1418352c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1515,7 +1509,6 @@ void hkArrayUtil_destruct_hkGeometryUtils_Node(Table* table, int count)
 }   // namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node
 
 // @f4 0x141835b30
-namespace ns_hkAlgorithm_quickSort_weldVerticesVirtualNs {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -1531,7 +1524,6 @@ void hkAlgorithm_quickSort_weldVerticesVirtualNs(void* apData, int count, BSSort
     if (count > 1)
         hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs(apData, 0, count - 1, less);
 }
-}   // namespace ns_hkAlgorithm_quickSort_weldVerticesVirtualNs
 
 // @f4 0x141835b50
 namespace ns_hkAlgorithm_quickSort_triInfo_sortByIndex {
@@ -3518,7 +3510,6 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* ar
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141837dd0
-namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap {
 void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3535,10 +3526,8 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,ui
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap
 
 // @f4 0x141837e00
-namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_swap {
 void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3555,4 +3544,3 @@ void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_swap

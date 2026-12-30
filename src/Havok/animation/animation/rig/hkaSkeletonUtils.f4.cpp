@@ -383,7 +383,6 @@ void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransfo
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141887fa0
-namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_ctor {
 // hkBitField.h (Havok 2014.1)
 struct hkBitFieldValue
 {
@@ -438,7 +437,6 @@ hkBitFieldBase< hkBitFieldInplaceStorage<8> >::hkBitFieldBase(int numBits, hkBit
 {
 	assignAll(initialValue);
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_ctor
 
 // @f4 0x1418884c0
 namespace ns_hkLocalArray_hkBool_dtor {

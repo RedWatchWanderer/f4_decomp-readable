@@ -6,7 +6,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x142011350
-namespace ns_hclVolumeConstraintMx_calculateSinglesFramePosition {
 // void hclVolumeConstraintMx::_calculateSinglesFramePosition(hkTransformf& instanceTransform, hkVector4f const* positionsIn) const
 // src: PC_PDB_2019 0x142011350
 struct LocalHkVector4f
@@ -49,7 +48,6 @@ void hclVolumeConstraint::hclVolumeConstraintMx_calculateSinglesFramePosition(Lo
     }
     instanceTransform.m_translation.m_quad = _mm_add_ps(instanceTransform.m_translation.m_quad, pos);
 }
-}   // namespace ns_hclVolumeConstraintMx_calculateSinglesFramePosition
 
 // @f4 0x142011510
 

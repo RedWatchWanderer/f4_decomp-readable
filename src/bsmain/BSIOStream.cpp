@@ -327,7 +327,6 @@ unsigned int BSIOStreamTraits::Write(const void* apSource, unsigned int auiBytes
 }   // namespace ns_BSIOStreamTraits_Write
 
 // @f4 0x141cc5ae0
-namespace ns_BSIOStreamTraits_Seek {
 // The interface the stored object exposes; the tenth slot is queried.
 struct Object
 {
@@ -362,7 +361,6 @@ extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode
     self->found = 0;
     return (int32_t)out;
 }
-}   // namespace ns_BSIOStreamTraits_Seek
 
 // @f4 0x141cc60c0
 namespace ns_BSOStream_dtor {
@@ -563,7 +561,6 @@ template TOStream<BSIOStreamTraits>::TOStream(const BSIOStreamTraits& aRhs);
 }   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_ctor
 
 // @f4 0x141cc6250
-namespace ns_BSIOStreamTraits_ctor {
 // Stand-in for the string member at +0x10 (copied by the callee).
 struct FixedStrHandle {
     void* handle;
@@ -603,7 +600,6 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
     BSFixedString_ctor_2(&dst->name, &src->name);
     return dst;
 }
-}   // namespace ns_BSIOStreamTraits_ctor
 
 // @f4 0x141cc6320
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor {
@@ -659,7 +655,6 @@ void BSTIOStream_TOStream_BSIOStreamTraits_dtor(BSTIOStream::TOStream<BSIOStream
 }   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor
 
 // @f4 0x141cc6390
-namespace ns_BSIOStreamTraits_dtor {
 // Destructor of the engine fixed string type (src: RTTI).
 void BSFixedString_dtor(void *self);
 
@@ -702,7 +697,6 @@ void BSIOStreamTraits_dtor(RefCountedHolder *self)
         obj->Release(1);
     }
 }
-}   // namespace ns_BSIOStreamTraits_dtor
 
 // @f4 0x141cc63f0
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_scalar_deleting_dtor {

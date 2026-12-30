@@ -4,7 +4,6 @@
 #include <float.h>
 
 // @f4 0x141ce5c60
-namespace ns_BSTextureArray_Texture_SetLODLevel {
 // Reasoned: sets a value (stored as float) and marks the set dirty (0x58) when it changes.
 struct BSTextureArray_Texture_SetLODLevel_Values
 {
@@ -25,4 +24,3 @@ void BSTextureArray_Texture_SetLODLevel_Values::BSTextureArray_Texture_SetLODLev
         dirty = true;
     }
 }
-}   // namespace ns_BSTextureArray_Texture_SetLODLevel

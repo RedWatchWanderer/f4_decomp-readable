@@ -507,7 +507,6 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 }
 
 // @f4 0x141c43cd0
-namespace ns_NiQuaternionInterpolator_GuaranteeTimeRange {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -521,7 +520,6 @@ void UpdateOptionalData(Record* record, float first, float second)
     if (record->data)
         NiRotData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
 }
-}   // namespace ns_NiQuaternionInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c43db0
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -578,7 +576,6 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
 }
 
 // @f4 0x141c43e70
-namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -612,7 +609,6 @@ RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCe
 
     return self;
 }
-}   // namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2
 
 // @f4 0x141c43ed0
 namespace ns_NiQuaternionInterpolator_scalar_deleting_dtor {

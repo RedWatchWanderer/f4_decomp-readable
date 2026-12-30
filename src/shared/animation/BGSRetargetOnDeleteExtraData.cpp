@@ -32,25 +32,20 @@ BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDel
 }   // namespace ns_BGSRetargetOnDeleteExtraData_ctor
 
 // @f4 0x140037270
-namespace ns_BGSRetargetOnDeleteExtraData_IsStreamable {
 // Always false (a trivial override).
 bool BGSRetargetOnDeleteExtraData_IsStreamable()
 {
     return false;
 }
-}   // namespace ns_BGSRetargetOnDeleteExtraData_IsStreamable
 
 // @f4 0x140037280
-namespace ns_BGSRetargetOnDeleteExtraData_IsCloneable {
 // Always false (a trivial override).
 bool BGSRetargetOnDeleteExtraData_IsCloneable()
 {
     return false;
 }
-}   // namespace ns_BGSRetargetOnDeleteExtraData_IsCloneable
 
 // @f4 0x140037290
-namespace ns_BGSRetargetOnDeleteExtraData_SkipRetarget {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -62,17 +57,14 @@ struct UnkObject {
 void BGSRetargetOnDeleteExtraData_SkipRetarget(UnkObject* self) {
     self->unk1C = 0;
 }
-}   // namespace ns_BGSRetargetOnDeleteExtraData_SkipRetarget
 
 // @f4 0x1400372a0
-namespace ns_BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor {
 // Copies one 32-bit value into another and hands back the destination.
 uint32_t* BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor(uint32_t* destination, const uint32_t* source)
 {
     *destination = *source;
     return destination;
 }
-}   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor
 
 // @f4 0x1400372b0
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call {
@@ -198,7 +190,6 @@ void* BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData_scalar_deleting
 }   // namespace ns_BGSRetargetOnDeleteExtraData_scalar_deleting_dtor
 
 // @f4 0x140037540
-namespace ns_NiExtraData_GetRTTI {
 extern uint8_t NiExtraData_ms_RTTI[];
 
 // Returns the address of a static object.
@@ -206,10 +197,8 @@ void* NiExtraData_GetRTTI()
 {
     return NiExtraData_ms_RTTI;
 }
-}   // namespace ns_NiExtraData_GetRTTI
 
 // @f4 0x140037550
-namespace ns_NiObject_IsBhkBlendCollisionObject {
 // Default for slot 22 of the NiObject vtable (shared by many Ni classes that do not override it):
 // returns a null result.
 // Real name unknown: the slot's name is not confirmed, so the address name is kept.
@@ -217,10 +206,8 @@ void* NiObject_IsBhkBlendCollisionObject()
 {
     return 0;
 }
-}   // namespace ns_NiObject_IsBhkBlendCollisionObject
 
 // @f4 0x140037560
-namespace ns_NiObject_IsBhkLimitedHingeConstraint {
 // Default for slot 24 of the NiObject vtable (shared by many Ni classes that do not override it):
 // returns a null result.
 // Real name unknown: the slot's name is not confirmed, so the address name is kept.
@@ -228,7 +215,6 @@ void* NiObject_IsBhkLimitedHingeConstraint()
 {
     return 0;
 }
-}   // namespace ns_NiObject_IsBhkLimitedHingeConstraint
 
 // @f4 0x140037570
 namespace ns_NiObject_IsBhkNiCollisionObject {
@@ -259,22 +245,16 @@ int ReturnZero()
 }   // namespace ns_NiObject_IsDynamicTriShape
 
 // @f4 0x1400375a0
-namespace ns_NiObject_IsFadeNode {
 // Reports no inherited value for the retarget-on-delete extra data.
 int NiObject_IsFadeNode() { return 0; }
-}   // namespace ns_NiObject_IsFadeNode
 
 // @f4 0x1400375b0
-namespace ns_NiObject_IsGeometry {
 // Returns zero.
 int NiObject_IsGeometry() { return 0; }
-}   // namespace ns_NiObject_IsGeometry
 
 // @f4 0x1400375c0
-namespace ns_NiObject_IsLight {
 // Returns zero.
 int NiObject_IsLight() { return 0; }
-}   // namespace ns_NiObject_IsLight
 
 // @f4 0x1400375d0
 namespace ns_NiObject_IsLinesGeom {
@@ -382,56 +362,41 @@ uint32_t NiObject_IsParticleSystem(BGSRetargetOnDeleteExtraData* extraData)
 }   // namespace ns_NiObject_IsParticleSystem
 
 // @f4 0x140037650
-namespace ns_NiObject_IsParticlesGeom {
 // Returns zero.
 int NiObject_IsParticlesGeom() { return 0; }
-}   // namespace ns_NiObject_IsParticlesGeom
 
 // @f4 0x140037660
-namespace ns_NiObject_IsSegmentedTriShape {
 // Returns zero.
 int NiObject_IsSegmentedTriShape() { return 0; }
-}   // namespace ns_NiObject_IsSegmentedTriShape
 
 // @f4 0x140037670
-namespace ns_NiObject_IsSubIndexTriShape {
 // Returns zero.
 int NiObject_IsSubIndexTriShape() { return 0; }
-}   // namespace ns_NiObject_IsSubIndexTriShape
 
 // @f4 0x140037680
-namespace ns_NiObject_IsSwitchNode {
 // Returns zero.
 int NiObject_IsSwitchNode() { return 0; }
-}   // namespace ns_NiObject_IsSwitchNode
 
 // @f4 0x140037690
 // Returns zero.
 int NiObject_IsTriShape() { return 0; }
 
 // @f4 0x1400376a0
-namespace ns_NiObject_IsTriStrips {
 // Returns zero.
 int NiObject_IsTriStrips() { return 0; }
-}   // namespace ns_NiObject_IsTriStrips
 
 // @f4 0x1400376b0
-namespace ns_NiObject_IsbhkNPCollisionObject {
 // Returns zero.
 int NiObject_IsbhkNPCollisionObject() { return 0; }
-}   // namespace ns_NiObject_IsbhkNPCollisionObject
 
 // @f4 0x1400376c0
-namespace ns_NiExtraData_KeepForExport {
 // Always false (a trivial override).
 bool NiExtraData_KeepForExport()
 {
     return false;
 }
-}   // namespace ns_NiExtraData_KeepForExport
 
 // @f4 0x1400376d0
-namespace ns_NiExtraData_KeepForExporterOnly {
 class NiExtraData;
 
 // src: RTTI and CommonLibF4 declaration order, NiExtraData::KeepForExporterOnly, slot 0x29.
@@ -439,7 +404,6 @@ extern "C" bool NiExtraData_KeepForExporterOnly(const NiExtraData*)
 {
     return false;
 }
-}   // namespace ns_NiExtraData_KeepForExporterOnly
 
 // @f4 0x1429a2290
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRetargetOnDeleteExtraData {
@@ -502,7 +466,6 @@ void init_BGSRetargetOnDeleteExtraData_RetargetExtraName()
 }
 
 // @f4 0x1429a2310
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRetargetOnDeleteExtraData {
 extern unsigned char EmptyIdentifierSC_BGSRetargetOnDeleteExtraData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -510,7 +473,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRetargetOnDeleteExtraData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSRetargetOnDeleteExtraData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRetargetOnDeleteExtraData
 
 // @f4 0x142b52510
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRetargetOnDeleteExtraData {

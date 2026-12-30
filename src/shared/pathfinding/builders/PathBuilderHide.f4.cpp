@@ -281,7 +281,6 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
 }   // namespace ns_PathBuilderHide_BuildHidePath
 
 // @f4 0x1407a4e60
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide {
 struct HeapManager {
     uint32_t field_00;
 };
@@ -349,4 +348,3 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handle
     }
     return handled;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide

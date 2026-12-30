@@ -373,7 +373,6 @@ void GenerateHUDMessage(
 }   // namespace ns_GenerateHUDMessage_uint
 
 // @f4 0x140ae3520
-namespace ns_UIMessageQueue_AddMessage_HUDData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -430,4 +429,3 @@ void UIMessageQueue_AddMessage_HUDData(Container* self, void* source, int count,
     else if (object)
         delete object;
 }
-}   // namespace ns_UIMessageQueue_AddMessage_HUDData

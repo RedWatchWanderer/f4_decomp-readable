@@ -2153,18 +2153,14 @@ SettingT<INISettingCollection> uPlayerControlScheme("uPlayerControlScheme:Contro
 }   // namespace ns_init_uPlayerControlScheme
 
 // @f4 0x142be58e0
-namespace ns_atexit_FirstToThirdPersonAngularScalarSC {
 // src: PC_PDB_2019 0x142ab0310: FirstToThirdPersonAngularScalarSC. One definition, two functions: its dynamic initializer 0x142ab0310 and its atexit
 // destructor 0x142be58e0.
 SettingT<INISettingCollection> FirstToThirdPersonAngularScalarSC("fFirstToThirdPersonAngularScalar:Controls", 4.0f);
-}   // namespace ns_atexit_FirstToThirdPersonAngularScalarSC
 
 // @f4 0x142be5930
-namespace ns_atexit_MaxAngleToConsiderFullInputSC {
 // src: PC_PDB_2019 0x142ab03a0: MaxAngleToConsiderFullInputSC. One definition, two functions: its dynamic initializer 0x142ab03a0 and its atexit
 // destructor 0x142be5930.
 SettingT<INISettingCollection> MaxAngleToConsiderFullInputSC("fMaxAngleToConsiderFullInput:Controls", 60.0f);
-}   // namespace ns_atexit_MaxAngleToConsiderFullInputSC
 
 // @f4 0x142be5a20
 // src: PC_PDB_2019 0x142ab0470: bForceFirstPersonLerpGraph_G. One definition, two functions: its dynamic initializer 0x142ab0470 and its atexit
@@ -2186,11 +2182,9 @@ SettingT<INIPrefSettingCollection> bInvertYValues_G("bInvertYValues:Controls", f
 }   // namespace ns_atexit_bInvertYValues_G
 
 // @f4 0x142be5bd0
-namespace ns_atexit_fAlternateFurnitureExitDelayS {
 // src: PC_PDB_2019 0x142ab0590: fAlternateFurnitureExitDelayS. One definition, two functions: its dynamic initializer 0x142ab0590 and its atexit
 // destructor 0x142be5bd0.
 SettingT<INISettingCollection> fAlternateFurnitureExitDelayS("fAlternateFurnitureExitDelay:Controls", 0.4f);
-}   // namespace ns_atexit_fAlternateFurnitureExitDelayS
 
 // @f4 0x142be5c10
 namespace ns_atexit_fAttackQueueThresholdSec {
@@ -2200,25 +2194,19 @@ SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSe
 }   // namespace ns_atexit_fAttackQueueThresholdSec
 
 // @f4 0x142be5c50
-namespace ns_atexit_fDualCastChordTime {
 // src: PC_PDB_2019 0x142ab0690: fDualCastChordTime. One definition, two functions: its dynamic initializer 0x142ab0690 and its atexit
 // destructor 0x142be5c50.
 SettingT<INISettingCollection> fDualCastChordTime("fDualCastChordTime:Controls", 0.05f);
-}   // namespace ns_atexit_fDualCastChordTime
 
 // @f4 0x142be5c90
-namespace ns_atexit_fEnterWorkshopDelay {
 // src: PC_PDB_2019 0x142ab0700: fEnterWorkshopDelay. One definition, two functions: its dynamic initializer 0x142ab0700 and its atexit
 // destructor 0x142be5c90.
 SettingT<INISettingCollection> fEnterWorkshopDelay("fEnterWorkshopDelay:Controls", 1.5f);
-}   // namespace ns_atexit_fEnterWorkshopDelay
 
 // @f4 0x142be5d50
-namespace ns_atexit_fGamepadLookAccelPitchMult {
 // src: PC_PDB_2019 0x142ab0860: fGamepadLookAccelPitchMult. One definition, two functions: its dynamic initializer 0x142ab0860 and its atexit
 // destructor 0x142be5d50.
 SettingT<INISettingCollection> fGamepadLookAccelPitchMult("fGamepadLookAccelPitchMult:Controls", 3.0f);
-}   // namespace ns_atexit_fGamepadLookAccelPitchMult
 
 // @f4 0x142be5d90
 // src: PC_PDB_2019 0x142ab08d0: fGamepadLookAccelSec. One definition, two functions: its dynamic initializer 0x142ab08d0 and its atexit
@@ -2226,32 +2214,24 @@ SettingT<INISettingCollection> fGamepadLookAccelPitchMult("fGamepadLookAccelPitc
 SettingT<INISettingCollection> fGamepadLookAccelSec("fGamepadLookAccelSec:Controls", 1.1f);
 
 // @f4 0x142be5dd0
-namespace ns_atexit_fGamepadLookAccelYawMult {
 // src: PC_PDB_2019 0x142ab0940: fGamepadLookAccelYawMult. One definition, two functions: its dynamic initializer 0x142ab0940 and its atexit
 // destructor 0x142be5dd0.
 SettingT<INISettingCollection> fGamepadLookAccelYawMult("fGamepadLookAccelYawMult:Controls", 3.0f);
-}   // namespace ns_atexit_fGamepadLookAccelYawMult
 
 // @f4 0x142be5e10
-namespace ns_atexit_fGamepadLookMaxRotationSpring {
 // src: PC_PDB_2019 0x142ab09b0: fGamepadLookMaxRotationSpring. One definition, two functions: its dynamic initializer 0x142ab09b0 and its atexit
 // destructor 0x142be5e10.
 SettingT<INISettingCollection> fGamepadLookMaxRotationSpring("fGamepadLookMaxRotationSpring:Controls", 20.0f);
-}   // namespace ns_atexit_fGamepadLookMaxRotationSpring
 
 // @f4 0x142be5e50
-namespace ns_atexit_fGamepadLookMultExponent {
 // src: PC_PDB_2019 0x142ab0a20: fGamepadLookMultExponent. One definition, two functions: its dynamic initializer 0x142ab0a20 and its atexit
 // destructor 0x142be5e50.
 SettingT<INISettingCollection> fGamepadLookMultExponent("fGamepadLookMultExponent:Controls", 0.0f);
-}   // namespace ns_atexit_fGamepadLookMultExponent
 
 // @f4 0x142be5e90
-namespace ns_atexit_fHorseHeadingMovementMult_G {
 // src: PC_PDB_2019 0x142ab0a90: fHorseHeadingMovementMult_G. One definition, two functions: its dynamic initializer 0x142ab0a90 and its atexit
 // destructor 0x142be5e90.
 SettingT<INISettingCollection> fHorseHeadingMovementMult_G("fHorseHeadingMovementMult:Controls", 0.75f);
-}   // namespace ns_atexit_fHorseHeadingMovementMult_G
 
 // @f4 0x142be5ed0
 namespace ns_atexit_fInitialPowerAttackDelay_G {
@@ -2261,18 +2241,14 @@ SettingT<INISettingCollection> fInitialPowerAttackDelay_G("fInitialPowerAttackDe
 }   // namespace ns_atexit_fInitialPowerAttackDelay_G
 
 // @f4 0x142be5f10
-namespace ns_atexit_fInitialPowerBashDelay_G {
 // src: PC_PDB_2019 0x142ab0b70: fInitialPowerBashDelay_G. One definition, two functions: its dynamic initializer 0x142ab0b70 and its atexit
 // destructor 0x142be5f10.
 SettingT<INISettingCollection> fInitialPowerBashDelay_G("fInitialPowerBashDelay:Controls", 0.3f);
-}   // namespace ns_atexit_fInitialPowerBashDelay_G
 
 // @f4 0x142be5f50
-namespace ns_atexit_fLookCurveSensitivityThreshold_G {
 // src: PC_PDB_2019 0x142ab0be0: fLookCurveSensitivityThreshold_G. One definition, two functions: its dynamic initializer 0x142ab0be0 and its atexit
 // destructor 0x142be5f50.
 SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensitivityThreshold:Controls", 0.1f);
-}   // namespace ns_atexit_fLookCurveSensitivityThreshold_G
 
 // @f4 0x142be5f90
 // src: PC_PDB_2019 0x142ab0c50: fLookGraphCoefficient1. One definition, two functions: its dynamic initializer 0x142ab0c50 and its atexit
@@ -2280,53 +2256,39 @@ SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensi
 SettingT<INISettingCollection> fLookGraphCoefficient1("fLookGraphCoefficient1:Controls", 0.115141f);
 
 // @f4 0x142be5fd0
-namespace ns_atexit_fLookGraphCoefficient2 {
 // src: PC_PDB_2019 0x142ab0cc0: fLookGraphCoefficient2. One definition, two functions: its dynamic initializer 0x142ab0cc0 and its atexit
 // destructor 0x142be5fd0.
 SettingT<INISettingCollection> fLookGraphCoefficient2("fLookGraphCoefficient2:Controls", -0.382666f);
-}   // namespace ns_atexit_fLookGraphCoefficient2
 
 // @f4 0x142be6010
-namespace ns_atexit_fLookGraphCoefficient3 {
 // src: PC_PDB_2019 0x142ab0d30: fLookGraphCoefficient3. One definition, two functions: its dynamic initializer 0x142ab0d30 and its atexit
 // destructor 0x142be6010.
 SettingT<INISettingCollection> fLookGraphCoefficient3("fLookGraphCoefficient3:Controls", 2.02865f);
-}   // namespace ns_atexit_fLookGraphCoefficient3
 
 // @f4 0x142be6050
-namespace ns_atexit_fLookGraphCoefficient4 {
 // src: PC_PDB_2019 0x142ab0da0: fLookGraphCoefficient4. One definition, two functions: its dynamic initializer 0x142ab0da0 and its atexit
 // destructor 0x142be6050.
 SettingT<INISettingCollection> fLookGraphCoefficient4("fLookGraphCoefficient4:Controls", -0.754499f);
-}   // namespace ns_atexit_fLookGraphCoefficient4
 
 // @f4 0x142be6090
-namespace ns_atexit_fLookSnapToAxisStrength_G {
 // src: PC_PDB_2019 0x142ab0e10: fLookSnapToAxisStrength_G. One definition, two functions: its dynamic initializer 0x142ab0e10 and its atexit
 // destructor 0x142be6090.
 SettingT<INISettingCollection> fLookSnapToAxisStrength_G("fLookSnapToAxisStrength:Controls", 0.15f);
-}   // namespace ns_atexit_fLookSnapToAxisStrength_G
 
 // @f4 0x142be60d0
-namespace ns_atexit_fMouseHeadingNormalizeMax {
 // src: PC_PDB_2019 0x142ab0ec0: fMouseHeadingNormalizeMax. One definition, two functions: its dynamic initializer 0x142ab0ec0 and its atexit
 // destructor 0x142be60d0.
 SettingT<INISettingCollection> fMouseHeadingNormalizeMax("fMouseHeadingNormalizeMax:Controls", 20.0f);
-}   // namespace ns_atexit_fMouseHeadingNormalizeMax
 
 // @f4 0x142be6110
-namespace ns_atexit_fMouseHeadingSensitivityDefault {
 // src: PC_PDB_2019 0x142ab0f30: fMouseHeadingSensitivityDefault. One definition, two functions: its dynamic initializer 0x142ab0f30 and its atexit
 // destructor 0x142be6110.
 SettingT<INISettingCollection> fMouseHeadingSensitivityDefault("fMouseHeadingSensitivityDefault:Controls", 0.03f);
-}   // namespace ns_atexit_fMouseHeadingSensitivityDefault
 
 // @f4 0x142be6190
-namespace ns_atexit_fMouseHeadingXScale {
 // src: PC_PDB_2019 0x142ab1010: fMouseHeadingXScale. One definition, two functions: its dynamic initializer 0x142ab1010 and its atexit
 // destructor 0x142be6190.
 SettingT<INISettingCollection> fMouseHeadingXScale("fMouseHeadingXScale:Controls", 0.021f);
-}   // namespace ns_atexit_fMouseHeadingXScale
 
 // @f4 0x142be61d0
 // src: PC_PDB_2019 0x142ab1080: fMouseHeadingYScale. One definition, two functions: its dynamic initializer 0x142ab1080 and its atexit
@@ -2334,32 +2296,24 @@ SettingT<INISettingCollection> fMouseHeadingXScale("fMouseHeadingXScale:Controls
 SettingT<INISettingCollection> fMouseHeadingYScale("fMouseHeadingYScale:Controls", 0.021f);
 
 // @f4 0x142be6210
-namespace ns_atexit_fMovementAxisDeadzone_G {
 // src: PC_PDB_2019 0x142ab10f0: fMovementAxisDeadzone_G. One definition, two functions: its dynamic initializer 0x142ab10f0 and its atexit
 // destructor 0x142be6210.
 SettingT<INISettingCollection> fMovementAxisDeadzone_G("fMovementAxisDeadzone:Controls", 0.0f);
-}   // namespace ns_atexit_fMovementAxisDeadzone_G
 
 // @f4 0x142be6250
-namespace ns_atexit_fPowerArmorExitDelay {
 // src: PC_PDB_2019 0x142ab1160: fPowerArmorExitDelay. One definition, two functions: its dynamic initializer 0x142ab1160 and its atexit
 // destructor 0x142be6250.
 SettingT<INISettingCollection> fPowerArmorExitDelay("fPowerArmorExitDelay:Controls", 0.4f);
-}   // namespace ns_atexit_fPowerArmorExitDelay
 
 // @f4 0x142be6290
-namespace ns_atexit_fReloadReadyDelay {
 // src: PC_PDB_2019 0x142ab11d0: fReloadReadyDelay. One definition, two functions: its dynamic initializer 0x142ab11d0 and its atexit
 // destructor 0x142be6290.
 SettingT<INISettingCollection> fReloadReadyDelay("fReloadReadyDelay:Controls", 0.4f);
-}   // namespace ns_atexit_fReloadReadyDelay
 
 // @f4 0x142be62d0
-namespace ns_atexit_fReverseDirThreshold_G {
 // src: PC_PDB_2019 0x142ab1240: fReverseDirThreshold_G. One definition, two functions: its dynamic initializer 0x142ab1240 and its atexit
 // destructor 0x142be62d0.
 SettingT<INISettingCollection> fReverseDirThreshold_G("fReverseDirThreshold:Controls", 0.3f);
-}   // namespace ns_atexit_fReverseDirThreshold_G
 
 // @f4 0x142be6310
 namespace ns_atexit_fSubsequentPowerAttackDelay_G {
@@ -2369,18 +2323,14 @@ SettingT<INISettingCollection> fSubsequentPowerAttackDelay_G("fSubsequentPowerAt
 }   // namespace ns_atexit_fSubsequentPowerAttackDelay_G
 
 // @f4 0x142be6350
-namespace ns_atexit_fSubsequentPowerBashDelay_G {
 // src: PC_PDB_2019 0x142ab1360: fSubsequentPowerBashDelay_G. One definition, two functions: its dynamic initializer 0x142ab1360 and its atexit
 // destructor 0x142be6350.
 SettingT<INISettingCollection> fSubsequentPowerBashDelay_G("fSubsequentPowerBashDelay:Controls", 2.0f);
-}   // namespace ns_atexit_fSubsequentPowerBashDelay_G
 
 // @f4 0x142be6390
-namespace ns_atexit_fThrowDelay_G {
 // src: PC_PDB_2019 0x142ab13d0: fThrowDelay_G. One definition, two functions: its dynamic initializer 0x142ab13d0 and its atexit
 // destructor 0x142be6390.
 SettingT<INISettingCollection> fThrowDelay_G("fThrowDelay:Controls", 0.3f);
-}   // namespace ns_atexit_fThrowDelay_G
 
 // @f4 0x142be63d0
 // src: PC_PDB_2019 0x142ab1440: fTogglePOVDelay. One definition, two functions: its dynamic initializer 0x142ab1440 and its atexit
@@ -2388,25 +2338,19 @@ SettingT<INISettingCollection> fThrowDelay_G("fThrowDelay:Controls", 0.3f);
 SettingT<INISettingCollection> fTogglePOVDelay("fTogglePOVDelay:Controls", 0.0f);
 
 // @f4 0x142be6410
-namespace ns_atexit_fTriggerLatchEngagePercent {
 // src: PC_PDB_2019 0x142ab14b0: fTriggerLatchEngagePercent. One definition, two functions: its dynamic initializer 0x142ab14b0 and its atexit
 // destructor 0x142be6410.
 SettingT<INISettingCollection> fTriggerLatchEngagePercent("fTriggerLatchEngagePercent:Controls", 0.33f);
-}   // namespace ns_atexit_fTriggerLatchEngagePercent
 
 // @f4 0x142be6450
-namespace ns_atexit_fTriggerLatchReleasePercent {
 // src: PC_PDB_2019 0x142ab1520: fTriggerLatchReleasePercent. One definition, two functions: its dynamic initializer 0x142ab1520 and its atexit
 // destructor 0x142be6450.
 SettingT<INISettingCollection> fTriggerLatchReleasePercent("fTriggerLatchReleasePercent:Controls", 0.15f);
-}   // namespace ns_atexit_fTriggerLatchReleasePercent
 
 // @f4 0x142be6490
-namespace ns_atexit_fZKeyDelay {
 // src: PC_PDB_2019 0x142ab1590: fZKeyDelay. One definition, two functions: its dynamic initializer 0x142ab1590 and its atexit
 // destructor 0x142be6490.
 SettingT<INISettingCollection> fZKeyDelay("fZKeyDelay:Controls", 0.2f);
-}   // namespace ns_atexit_fZKeyDelay
 
 // @f4 0x142be64f0
 namespace ns_atexit_uPlayerControlScheme {

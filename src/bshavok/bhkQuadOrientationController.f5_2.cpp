@@ -14,7 +14,6 @@
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkQuadOrientationController_FindSupportPoint {
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -462,7 +461,6 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 	}
 	return bResult;
 }
-}   // namespace ns_bhkQuadOrientationController_FindSupportPoint
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -61,7 +61,6 @@ int BGSAudio_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
 }   // namespace ns_BGSAudio_lambda_b4f61d57_operator_call
 
 // @f4 0x14082f100
-namespace ns_BGSAudio_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -89,7 +88,6 @@ uint32_t BGSAudio_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void*
     }
     return 1;
 }
-}   // namespace ns_BGSAudio_lambda_8070c6ed_operator_call
 
 // @f4 0x14082f140
 namespace ns_BGSAudio_InitSDM {
@@ -901,7 +899,6 @@ void BGSAudio_SetESMDataReady(char v)
 }   // namespace ns_BGSAudio_SetESMDataReady
 
 // @f4 0x14082fa60
-namespace ns_BGSAudio_QDefaultSpeedOfSound {
 extern float fSpeedOfSoundDefault_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -909,7 +906,6 @@ float BGSAudio_QDefaultSpeedOfSound()
 {
     return fSpeedOfSoundDefault_uValue_str;
 }
-}   // namespace ns_BGSAudio_QDefaultSpeedOfSound
 
 // @f4 0x14082fa70
 namespace ns_BGSAudio_QRadioFuzzyRange {
@@ -931,7 +927,6 @@ uint32_t BGSAudio_QRadioStaticAttackTimeMS()
 }
 
 // @f4 0x14082fa90
-namespace ns_BGSAudio_QPipboyRadioMinFrequency {
 extern float fPipboyRadioMinFrequency_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -939,7 +934,6 @@ float BGSAudio_QPipboyRadioMinFrequency()
 {
     return fPipboyRadioMinFrequency_uValue_str;
 }
-}   // namespace ns_BGSAudio_QPipboyRadioMinFrequency
 
 // @f4 0x14082faa0
 namespace ns_BGSAudio_QPipboyRadioMaxFrequency {

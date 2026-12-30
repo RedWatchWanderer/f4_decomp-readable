@@ -4,7 +4,6 @@
 #include "shared/MemberValue.h"
 
 // @f4 0x140b84d60
-namespace ns_PipboyLogMenu_UpdateData {
 // Rebuilds the Pipboy "GeneralStatsList" Scaleform array: one object per
 // stat category (text, statArray) holding one object per shown stat
 // (text, value).
@@ -228,4 +227,3 @@ void StatsPage::PipboyLogMenu_UpdateData()
             Scaleform_GFx_Movie_Release(movie);
     }
 }
-}   // namespace ns_PipboyLogMenu_UpdateData

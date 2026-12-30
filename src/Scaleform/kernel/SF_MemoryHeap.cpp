@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x14210e7e0
-namespace ns_Scaleform_MemoryHeap_ctor {
 // Scaleform::MemoryHeap's virtual function table.
 extern const void* const Scaleform_MemoryHeap_vftable[];
 
@@ -104,7 +103,6 @@ MemoryHeap::MemoryHeap()
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_MemoryHeap_ctor
 
 // @f4 0x14210e890
 void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
@@ -123,7 +121,6 @@ void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a
 }
 
 // @f4 0x14210ea10
-namespace ns_Scaleform_MemoryHeap_UltimateCheck {
 class Type;
 
 class Type
@@ -169,4 +166,3 @@ void Scaleform_MemoryHeap_UltimateCheck()
 {
 	Scaleform_Memory_pGlobalHeap->V30();
 }
-}   // namespace ns_Scaleform_MemoryHeap_UltimateCheck

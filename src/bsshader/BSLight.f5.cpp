@@ -12,7 +12,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSLight_FrustumFrustumIntersection {
 // BSLight::FrustumFrustumIntersection
 // src: PC_PDB_2019 0x14285da50
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -283,7 +282,6 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
 
     return false;
 }
-}   // namespace ns_BSLight_FrustumFrustumIntersection
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

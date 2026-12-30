@@ -14,7 +14,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSShaderParticleGeometryData_UpdateShaderGeometry {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -96,13 +95,11 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry *apGeometry,
         property->ClearRenderPasses();
     emitter->fDensity = afDensity < 40.0f ? afDensity : 40.0f;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_UpdateShaderGeometry
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140390a60
-namespace ns_BSParticleShaderCubeEmitter_SetDensity {
 extern "C" {
     extern float real_42200000;
 }
@@ -123,4 +120,3 @@ extern "C" void BSParticleShaderCubeEmitter_SetDensity(TargetStruct* self, float
 
     self->value = threshold;
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_SetDensity

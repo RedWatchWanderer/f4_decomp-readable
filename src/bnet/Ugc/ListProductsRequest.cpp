@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x1426358a0
-namespace ns_bnet_Ugc_ListProductsRequest_ctor {
 struct Request;
 
 void bnet_BaseHttpRequest_AddBNETKey(Request* request);
@@ -46,10 +45,8 @@ ListProductsRequest::ListProductsRequest(void* client, void* callback)
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
 }
-}   // namespace ns_bnet_Ugc_ListProductsRequest_ctor
 
 // @f4 0x142635a30
-namespace ns_bnet_Ugc_ListProductsRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -75,4 +72,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Ugc_ListProductsRequest_dtor

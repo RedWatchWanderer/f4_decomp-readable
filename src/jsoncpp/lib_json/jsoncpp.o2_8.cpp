@@ -4,7 +4,6 @@
 #include <deque>
 
 // @f4 0x1414954a0
-namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp {
 struct TreeNode
 {
     TreeNode* left;
@@ -89,7 +88,6 @@ TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIter
         std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(first++);
     return first;
 }
-}   // namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp
 
 // @f4 0x1414955a0
 namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2 {

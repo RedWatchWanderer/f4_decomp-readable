@@ -301,7 +301,6 @@ void ButtonHintData_SetButtonVisible(char* self, uint8_t abVisible)
 }   // namespace ns_ButtonHintData_SetButtonVisible
 
 // @f4 0x140b05130
-namespace ns_ButtonHintData_SetButtonFlashing {
 // ButtonHintData_SetButtonFlashing: sets the button-flashing state and forwards it to the movie's
 // "ButtonFlashing" property.
 
@@ -319,7 +318,6 @@ void FlashingWidget::ButtonHintData_SetButtonFlashing(bool a_flashing)
     flashing = a_flashing;
     BSGFxObject_SetMemberBool("ButtonFlashing", a_flashing);
 }
-}   // namespace ns_ButtonHintData_SetButtonFlashing
 
 // @f4 0x140b05390
 namespace ns_ButtonHintDataWithClone_onAnnounceDataChange {
@@ -902,7 +900,6 @@ void ButtonBarMenu::HideButtons(const ButtonHintBar& arSourceButtonBar) {
 }   // namespace ns_ButtonBarMenu_HideButtons
 
 // @f4 0x140b05ff0
-namespace ns_ButtonBarMenu_ShouldHandleEvent {
 struct A2
 {
     uint8_t  m_auGap00[8];
@@ -925,7 +922,6 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
         && (IMenu_ShouldHandleEvent(self, apEvent)
             || (apEvent->m_uField8 == 1 && apEvent->m_uField10 == 1));
 }
-}   // namespace ns_ButtonBarMenu_ShouldHandleEvent
 
 // @f4 0x140b06030
 namespace ns_ButtonBarMenu_ProcessMessage {
@@ -1347,7 +1343,6 @@ void HintFunctionArray::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithC
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value
 
 // @f4 0x140b068b0
-namespace ns_Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1362,7 +1357,6 @@ int32_t Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, 
     }
     return index;
 }
-}   // namespace ns_Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x140b06900
 namespace ns_Find_BSTEventSink_ButtonBarMenuUpdateEvent {

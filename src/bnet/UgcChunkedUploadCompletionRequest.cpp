@@ -7,7 +7,6 @@
 #include "shared/Input.h"
 
 // @f4 0x142697730
-namespace ns_bnet_UgcChunkedUploadCompletionRequest_ctor {
 extern void* bnet_UgcChunkedUploadCompletionRequest_ENDPOINT;
 extern void bnet_BaseHttpRequest_AddBNETKey(void* req);
 extern void bnet_BaseHttpRequest_AddFingerprint(void* req);
@@ -60,10 +59,8 @@ UgcChunkedUploadCompletionRequest::UgcChunkedUploadCompletionRequest(
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_UgcChunkedUploadCompletionRequest_ctor
 
 // @f4 0x142697820
-namespace ns_bnet_UgcChunkedUploadCompletionRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -89,10 +86,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcChunkedUploadCompletionRequest_dtor
 
 // @f4 0x142697900
-namespace ns_bnet_UgcChunkedUploadCompletionRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -134,4 +129,3 @@ void* bnet_UgcChunkedUploadCompletionRequest_ApplyResponse(Owner* owner, void* o
     }
     return output;
 }
-}   // namespace ns_bnet_UgcChunkedUploadCompletionRequest_ApplyResponse

@@ -12,7 +12,6 @@
 #include "shared/NiRefObj.h"
 
 // @f4 0x140c5bf80
-namespace ns_DispelEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,10 +25,8 @@ PairB220* DispelEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_DispelEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c5bfa0
-namespace ns_DispelEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,17 +49,14 @@ bool HolderStub::DispelEffect_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_DispelEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c5bfe0
-namespace ns_DispelEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* DispelEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_DispelEffect_lambda_3917b636_ctor
 
 // @f4 0x140c5bff0
 namespace ns_DispelEffect_lambda_3917b636_operator_call {
@@ -526,7 +520,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dispel
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect
 
 // @f4 0x142a95a30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DispelEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -534,7 +527,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DispelEffect
 
 // @f4 0x142a95a40
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect();
@@ -592,7 +584,6 @@ void init_DEG_1_DispelEffect()
 }
 
 // @f4 0x142a95ab0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DispelEffect {
 extern unsigned char EmptyIdentifierSC_DispelEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -600,7 +591,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DispelEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DispelEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DispelEffect
 
 // @f4 0x142a95ac0
 namespace ns_init_dispelRegistrar {
@@ -688,7 +678,6 @@ void init_bhkConvert_vHk2BSScaleSC_DispelEffect()
 }
 
 // @f4 0x142bd4f60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -703,7 +692,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect
 
 // @f4 0x142bd4fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect {

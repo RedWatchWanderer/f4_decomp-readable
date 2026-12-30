@@ -1398,7 +1398,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakVa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakValueModifierEffect
 
 // @f4 0x142a97a10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PeakValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1406,7 +1405,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PeakValueModifierEffect
 
 // @f4 0x142a97a20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect {
@@ -1443,7 +1441,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffec
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect
 
 // @f4 0x142a97a50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PeakValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_PeakValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1451,7 +1448,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PeakValueModifierEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PeakValueModifierEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PeakValueModifierEffect
 
 // @f4 0x142a97a60
 namespace ns_init_peakValueRegistrar {

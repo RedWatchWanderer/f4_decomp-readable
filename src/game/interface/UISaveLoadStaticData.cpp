@@ -16,7 +16,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x1412bdac0
-namespace ns_UISaveLoadStaticData_lambda_3917b636_operator_call {
 extern "C" {
 void BSResource_Streamer_RescheduleEntry_NiNode(void* a, void* b, uint32_t c);
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -32,7 +31,6 @@ bool UISaveLoadStaticData_lambda_3917b636_operator_call(void* self, void** arg)
     }
     return false;
 }
-}   // namespace ns_UISaveLoadStaticData_lambda_3917b636_operator_call
 
 // @f4 0x1412bdb10
 namespace ns_UISaveLoadStaticData_lambda_4b841932_operator_call {
@@ -210,7 +208,6 @@ void UISaveLoadStaticData_FinishLoadGame(void* apArg1)
 }   // namespace ns_UISaveLoadStaticData_FinishLoadGame
 
 // @f4 0x1412bdce0
-namespace ns_UISaveLoadStaticData_lambda_f5313769_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -230,10 +227,8 @@ int UISaveLoadStaticData_lambda_f5313769_operator_call(void* self, Closable21e* 
     }
     return 1;
 }
-}   // namespace ns_UISaveLoadStaticData_lambda_f5313769_operator_call
 
 // @f4 0x1412bdd10
-namespace ns_UISaveLoadStaticData_lambda_f5313769_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -253,7 +248,6 @@ int UISaveLoadStaticData_lambda_f5313769_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_UISaveLoadStaticData_lambda_f5313769_helper_func_cdecl
 
 // @f4 0x1412bdd50
 namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call {
@@ -538,7 +532,6 @@ void init_DEG_1_UISaveLoadStaticData()
 }   // namespace ns_init_DEG_1_UISaveLoadStaticData
 
 // @f4 0x142ad15a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadStaticData {
 extern unsigned char EmptyIdentifierSC_UISaveLoadStaticData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -546,7 +539,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadStaticData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UISaveLoadStaticData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadStaticData
 
 // @f4 0x142ad15b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_UISaveLoadStaticData {
@@ -624,7 +616,6 @@ void init_bhkConvert_vHk2BSScaleSC_UISaveLoadStaticData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_UISaveLoadStaticData
 
 // @f4 0x142bf6930
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadStaticData {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -643,4 +634,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadStaticData

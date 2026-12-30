@@ -486,7 +486,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }
 
 // @f4 0x142a75dd0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DropItemCommand {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -499,7 +498,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DropItemCommand
 
 // @f4 0x142a75e20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand {
@@ -556,7 +554,6 @@ void init_DEG_1_DropItemCommand()
 }   // namespace ns_init_DEG_1_DropItemCommand
 
 // @f4 0x142a75e90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand {
 extern unsigned char EmptyIdentifierSC_DropItemCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -564,7 +561,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DropItemCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand
 
 // @f4 0x142a75ea0
 extern float fHk2BSScaleSC_DropItemCommand;
@@ -638,7 +634,6 @@ void init_bhkConvert_vHk2BSScaleSC_DropItemCommand()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DropItemCommand
 
 // @f4 0x142bc7280
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -653,7 +648,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand
 
 // @f4 0x142bc72e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand {

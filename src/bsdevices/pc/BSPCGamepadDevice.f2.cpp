@@ -5,7 +5,6 @@
 #include "types/BSInputEventQueue.h"
 
 // @f4 0x141b32580
-namespace ns_BSPCGamepadDevice_Poll {
 struct __declspec(align(8)) GamepadState {
     unsigned packet;
     unsigned short buttons;
@@ -79,4 +78,3 @@ void BSPCGamepadDevice::Poll(float afPollDelta)
         handler->methods->disconnect(handler);
     }
 }
-}   // namespace ns_BSPCGamepadDevice_Poll

@@ -6,12 +6,10 @@
 #include "havok_base.h"
 
 // @f4 0x1417f1070
-namespace ns_hkMath_max2_int_int_hkXmlTagfileWriter {
 int hkMath_max2_int_int_hkXmlTagfileWriter(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkXmlTagfileWriter
 
 // @f4 0x1417f1c40
 namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter {

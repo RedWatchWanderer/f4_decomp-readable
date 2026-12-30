@@ -7,7 +7,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x1418e1ea0
-namespace ns_hkRefVariant_ctor_hkVariant {
 struct Object {
     uint64_t unk00;
     uint16_t refCount;
@@ -39,7 +38,6 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
     self->object = incoming;
     return self;
 }
-}   // namespace ns_hkRefVariant_ctor_hkVariant
 
 // @f4 0x1418e1ef0
 namespace ns_hkRefVariant_ctor_hkClass {

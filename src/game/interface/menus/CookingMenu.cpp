@@ -158,13 +158,11 @@ void CookingMenu::AdvanceMovie(float seconds, uint64_t currentTime) {
 }   // namespace ns_CookingMenu_AdvanceMovie
 
 // @f4 0x140b10db0
-namespace ns_CookingMenu_AttachModToPreview {
 extern void ExamineMenu_AttachModToPreview(void* context, unsigned int value);
 void CookingMenu_AttachModToPreview(void* context)
 {
     ExamineMenu_AttachModToPreview(context, 0);
 }
-}   // namespace ns_CookingMenu_AttachModToPreview
 
 // @f4 0x140b11000
 namespace ns_CookingMenu_BuildPossibleModList {
@@ -363,7 +361,6 @@ void CookingMenu_RevertToInventoryItem(CookingMenuView* menu)
 }   // namespace ns_CookingMenu_RevertToInventoryItem
 
 // @f4 0x140b11310
-namespace ns_CookingMenu_SwitchMod {
 void ExamineMenu_SwitchMod(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -372,7 +369,6 @@ void CookingMenu_SwitchMod(char* self)
     *reinterpret_cast<uint8_t*>((self + 0x829)) = 0x1;
     ExamineMenu_SwitchMod(self);
 }
-}   // namespace ns_CookingMenu_SwitchMod
 
 // @f4 0x140b11a30
 namespace ns_CookingMenu_FindValidRecipesAndCategories {
@@ -733,7 +729,6 @@ void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arObj1, char* arObj2)
 }   // namespace ns_CookingMenu_lambda_49c371bf_helper_func_cdecl
 
 // @f4 0x140b11e50
-namespace ns_CookingMenu_lambda_67c4a64c_operator_call {
 struct NameSource;
 const char* TESFullName_GetFullName_TESForm(NameSource* source);
 
@@ -760,10 +755,8 @@ int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const
         result = _stricmp(nameA, nameB);
     return result;
 }
-}   // namespace ns_CookingMenu_lambda_67c4a64c_operator_call
 
 // @f4 0x140b11ec0
-namespace ns_CookingMenu_lambda_67c4a64c_helper_func_cdecl {
 
 
 struct CookingMenuEntry
@@ -779,10 +772,8 @@ int CookingMenu_lambda_67c4a64c_helper_func_cdecl(const CookingMenuEntry* apObj1
 	const char* pName2 = apObj2 ? TESFullName::GetFullName(apObj2->pForm) : 0;
 	return (pName1 && pName2) ? _stricmp(pName1, pName2) : 0;
 }
-}   // namespace ns_CookingMenu_lambda_67c4a64c_helper_func_cdecl
 
 // @f4 0x140b11f50
-namespace ns_CookingMenu_lambda_c5bc5cb9_operator_call {
 void AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -800,7 +791,6 @@ uint32_t CookingMenu_lambda_c5bc5cb9_operator_call(char* self, char* apKeyword)
     AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator((value2 + 0x440), &out1);
     return 1;
 }
-}   // namespace ns_CookingMenu_lambda_c5bc5cb9_operator_call
 
 // @f4 0x140b12070
 namespace ns_CookingMenu_lambda_139aa64f_operator_call {
@@ -1474,7 +1464,6 @@ void BSTArray<ModChoice>::ConstructItems<const ModChoice&>(unsigned aiStartIndex
 }   // namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ModChoiceData
 
 // @f4 0x140b13360
-namespace ns_Find_TutorialEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1489,7 +1478,6 @@ int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const
     }
     return index;
 }
-}   // namespace ns_Find_TutorialEvent_ArrayEqualFunctor
 
 // @f4 0x140b133b0
 namespace ns_Find_BSTEventSink_TutorialEvent {
@@ -1616,7 +1604,6 @@ int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* self)
 }   // namespace ns_BSTArray_ForEach_lambda_a56343be
 
 // @f4 0x140b13530
-namespace ns_BSTArray_ForEach_lambda_df302c8a {
 struct Element
 {
     uint8_t unknown000[0x38];
@@ -1651,7 +1638,6 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_df302c8a(Visitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_df302c8a
 
 // @f4 0x140b135c0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2dae0f16 {
@@ -1997,7 +1983,6 @@ void BGSConstructibleObjectPtrArray::BSTArray_BGSConstructibleObject_BSTArrayHea
 }   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140b13f30
-namespace ns_CookingMenu_scalar_deleting_dtor {
 extern "C" void CookingMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -2017,7 +2002,6 @@ void *ObjectStub::CookingMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_CookingMenu_scalar_deleting_dtor
 
 // @f4 0x140b13f70
 namespace ns_WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor {
@@ -2571,15 +2555,12 @@ void* WorkbenchMenuBase_QWorkbenchRef(Obj* self) { return self->m_value; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840
-namespace ns_ExamineMenu_QueueItemHighlight {
 // src: REASONED sets the field to the observed constant.
 void SetByteAt558To1(uint8_t* fields) {
     fields[1368] = 0x1;
 }
-}   // namespace ns_ExamineMenu_QueueItemHighlight
 
 // @f4 0x140b14850
-namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2593,7 +2574,6 @@ void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast(void* 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140b148e0
 namespace ns_ExamineMenu_ShouldInitToFirstMod {
@@ -2606,7 +2586,6 @@ bool ExamineMenu_ShouldInitToFirstMod(const CookingMenu*)
 }   // namespace ns_ExamineMenu_ShouldInitToFirstMod
 
 // @f4 0x140b148f0
-namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Swap {
 // name: copy of 0x1401e1040 (name_review): distinct name
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
@@ -2620,7 +2599,6 @@ void SwapPointerArraySlots(void* container, uint32_t indexA, uint32_t indexB)
     *slotA = b;
     *slotB = a;
 }
-}   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Swap
 
 // @f4 0x140b14910
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap {
@@ -2711,7 +2689,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cookin
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu
 
 // @f4 0x142a83390
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CookingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2719,10 +2696,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CookingMenu
 
 // @f4 0x142a833a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CookingMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2735,7 +2710,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CookingMenu
 
 // @f4 0x142a833f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu {
@@ -2814,7 +2788,6 @@ void init_DEG_1_CookingMenu()
 }   // namespace ns_init_DEG_1_CookingMenu
 
 // @f4 0x142a83480
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CookingMenu {
 extern unsigned char EmptyIdentifierSC_CookingMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2822,7 +2795,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CookingMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CookingMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CookingMenu
 
 // @f4 0x142a83490
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CookingMenu {
@@ -2921,7 +2893,6 @@ void init_bhkConvert_vHk2BSScaleSC_CookingMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CookingMenu
 
 // @f4 0x142bcbe60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2936,7 +2907,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu
 
 // @f4 0x142bcbec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu {

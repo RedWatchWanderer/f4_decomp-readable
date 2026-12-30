@@ -4,7 +4,6 @@
 #include "shared/Handler.h"
 
 // @f4 0x1407a6c60
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine {
 
 struct HeapManager {
     uint32_t field_00;
@@ -75,4 +74,3 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Han
 }
 
 
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine

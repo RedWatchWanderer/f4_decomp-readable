@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f66700
-namespace ns_BSDistTriggerModifier_ctor_2 {
 // BSDistTriggerModifier copy constructor (src: RTTI vtable names stored). Copies the
 // target position, distances and the trigger event.
 
@@ -113,4 +112,3 @@ BSDistTriggerModifier::BSDistTriggerModifier(const BSDistTriggerModifier& o)
     }
     flags.Or(1);
 }
-}   // namespace ns_BSDistTriggerModifier_ctor_2

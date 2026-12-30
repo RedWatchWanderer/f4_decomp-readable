@@ -14,7 +14,6 @@ extern "C"
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_bhkCharacterStateInAir_Update {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -288,7 +287,6 @@ void bhkCharacterStateInAir::Update(bhkCharacterController& arInput)
     }
     arInput.UpdateFalling();
 }
-}   // namespace ns_bhkCharacterStateInAir_Update
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

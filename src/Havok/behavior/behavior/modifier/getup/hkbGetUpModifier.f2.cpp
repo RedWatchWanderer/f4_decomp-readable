@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141ede320
-namespace ns_hkbGetUpModifier_isValid {
 extern "C" {
 const void* hkbVariableBindingSet_findBindingByMemberPath(const void*, const char*);
 void* hkStringPtr_operator_assign_char(void*, const char*);
@@ -57,4 +56,3 @@ extern "C" bool hkbGetUpModifier_isValid(const GetUpMod* self, const void* chara
     }
     return true;
 }
-}   // namespace ns_hkbGetUpModifier_isValid

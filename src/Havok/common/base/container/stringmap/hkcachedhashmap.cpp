@@ -140,7 +140,6 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>& hkCachedHashMa
 }   // namespace ns_hkCachedHashMap_operator_assign_hkContainerHeapAllocator
 
 // @f4 0x1417c8a70
-namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear {
 struct Element
 {
     uint64_t field;
@@ -166,7 +165,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(Owner*
     }
     owner->usedCount = 0;
 }
-}   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear
 
 // @f4 0x1417c8ab0
 int hkString_strCmp(void* a, void* b);
@@ -956,7 +954,6 @@ template void hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy
 
 // @f4 0x1417c92d0
-namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve {
 struct Table
 {
     char unk00[0xc];
@@ -975,7 +972,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve(Tabl
     if (capacity > table->count + 1)
         return hkCachedHashMap_resizeTable(table, capacity);
 }
-}   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve
 
 // @f4 0x1417c9300
 namespace ns_hkCachedHashMap_resizeTable_hkContainerHeapAllocator {

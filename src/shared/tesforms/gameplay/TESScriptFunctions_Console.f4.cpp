@@ -4910,7 +4910,6 @@ void ProcessLists::ForHighProcessArray<ClearDetectionStatesFunctor>(ClearDetecti
 }   // namespace ns_ProcessLists_ForHighProcessArray_ClearDetectionStatesFunctor
 
 // @f4 0x140549340
-namespace ns_std_basic_stringstream_char_std_char_traits_char_std_allocator_char_ctor {
 // The console script code built a string stream from the C++ library's templates. The library's own layout
 // is declared here the way the executable uses it.
 
@@ -5076,7 +5075,6 @@ namespace std
 
 // src: PC_PDB_2019 0x140549340
 template std::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::basic_stringstream(int _Mode);
-}   // namespace ns_std_basic_stringstream_char_std_char_traits_char_std_allocator_char_ctor
 
 // @f4 0x140549970
 namespace ns_SetPapyrusVarFunctor_ctor_BSTSmartPointer {
@@ -5730,7 +5728,6 @@ template bool BSTArray<BSFixedString, BSScrapArrayAllocator>::InitialSetup(unsig
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x140552ed0
-namespace ns_std_Func_impl_Do_call_lambda_3265f8f8 {
 extern __declspec(thread) uint32_t etMemContextS;
 extern void BSTArray_CopyTo_TESScriptFunctions_Console(uint64_t, uint64_t);
 
@@ -5746,4 +5743,3 @@ bool std_Func_impl_Do_call_lambda_3265f8f8(int64_t self, uint64_t _V0)
   BSTArray_CopyTo_TESScriptFunctions_Console(*(uint64_t *)(self + 8), _V0);
   return 1;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_3265f8f8

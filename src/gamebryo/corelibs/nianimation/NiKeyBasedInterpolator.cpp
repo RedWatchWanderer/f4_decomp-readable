@@ -191,7 +191,6 @@ uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t channel) const
 }   // namespace ns_NiKeyBasedInterpolator_GetAllocatedSize
 
 // @f4 0x141c2caa0
-namespace ns_NiKeyBasedInterpolator_GetKeyAt {
 // The address of one key: the channel's key array (slot 0x40) plus the index times the channel's key size (slot
 // 0x41, read first).
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -277,7 +276,6 @@ uint8_t* KeyOwner::NiKeyBasedInterpolator_GetKeyAt(uint32_t index, uint16_t chan
     const uint8_t keySize = unknown208(channel);
     return unknown200(channel) + index * keySize;
 }
-}   // namespace ns_NiKeyBasedInterpolator_GetKeyAt
 
 // @f4 0x141c2cb00
 namespace ns_NiKeyBasedInterpolator_FillDerivedValues {
@@ -368,7 +366,6 @@ int Obj::NiKeyBasedInterpolator_FillDerivedValues(uint16_t k)
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues
 
 // @f4 0x141c2cbc0
-namespace ns_NiKeyBasedInterpolator_GetAnim {
 struct Iface {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
     virtual uint32_t Get1e8(uint16_t id);
@@ -385,7 +382,6 @@ uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* a, uint32_t* b, u
     *c = self->Get208(id);
     return self->Get200(id);
 }
-}   // namespace ns_NiKeyBasedInterpolator_GetAnim
 
 // @f4 0x141c2cc50
 namespace ns_NiKeyBasedInterpolator_ctor {
@@ -410,7 +406,6 @@ CombatInventoryItem* CombatInventoryItem::NiKeyBasedInterpolator_ctor()
 }   // namespace ns_NiKeyBasedInterpolator_ctor
 
 // @f4 0x141c2cc80
-namespace ns_NiKeyBasedInterpolator_GetChannelTimeRange {
 // Vertex data provider: per-channel count, format, data and stride.
 class VertexSource
 {
@@ -518,7 +513,6 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
         }
     }
 }
-}   // namespace ns_NiKeyBasedInterpolator_GetChannelTimeRange
 
 // @f4 0x141c2cef0
 namespace ns_NiKeyBasedInterpolator_scalar_deleting_dtor {

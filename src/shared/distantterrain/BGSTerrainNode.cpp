@@ -240,7 +240,6 @@ void BGSTerrainNode::StartFade(NodeState aeFadeState)
 }   // namespace ns_BGSTerrainNode_StartFade
 
 // @f4 0x1407c5bc0
-namespace ns_BGSTerrainNode_StartFadeRecurse {
 // rewrite: sign (insights R1780)
 
 // src: PC_PDB_2019 0x1407c5bc0 (declaration types; members are read and written at byte offsets)
@@ -262,7 +261,6 @@ void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
         v0 = (v0 + 1);
     } while (((int32_t)v0 < 4));
 }
-}   // namespace ns_BGSTerrainNode_StartFadeRecurse
 
 // @f4 0x1407c5c20
 namespace ns_BGSTerrainNode_UpdateFade {
@@ -392,7 +390,6 @@ void BGSTerrainNode::UpdateFade()
 }   // namespace ns_BGSTerrainNode_UpdateFade
 
 // @f4 0x1407c5f20
-namespace ns_BGSTerrainNode_UnloadDataRecurse {
 // rewrite: sign (insights R1780)
 
 // src: PC_PDB_2019 0x1407c5f20 (declaration types; members are read and written at byte offsets)
@@ -424,7 +421,6 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
         v0 = (v0 + 1);
     } while (((int32_t)v0 < 4));
 }
-}   // namespace ns_BGSTerrainNode_UnloadDataRecurse
 
 // @f4 0x1407c5fa0
 namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange {
@@ -694,7 +690,6 @@ BGSDistantTreeBlock* BGSTerrainNode::GetTreeBlockForPoint(const NiPoint3& aPoint
 }   // namespace ns_BGSTerrainNode_GetTreeBlockForPoint
 
 // @f4 0x1407c62c0
-namespace ns_BGSTerrainNode_GetNodeForPoint {
 struct Point2
 {
     float x;
@@ -742,10 +737,8 @@ TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, ui
     }
     return found;
 }
-}   // namespace ns_BGSTerrainNode_GetNodeForPoint
 
 // @f4 0x1407c6860
-namespace ns_BGSTerrainNode_DistToSquareSq {
 
 float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPoint2 const& aPt)
 {
@@ -774,7 +767,6 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
 
     return dy * dy + dx * dx;
 }
-}   // namespace ns_BGSTerrainNode_DistToSquareSq
 
 // @f4 0x1407c6900
 namespace ns_BGSTerrainNode_SetMapMode {
@@ -1496,7 +1488,6 @@ void InitGlobals()
 }
 
 // @f4 0x1407c7110
-namespace ns_BGSTerrainNode_CreateChildren {
 struct Cell {
     uint64_t unk00;
     uint64_t unk08;
@@ -1552,7 +1543,6 @@ void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
     if (cell + 1)
         BGSTerrainNode_ctor(cell + 1, self->unk00, self, lowEnd, highEnd, half);
 }
-}   // namespace ns_BGSTerrainNode_CreateChildren
 
 // @f4 0x1407c72f0
 namespace ns_BGSTerrainNode_ShouldSplitObjects {
@@ -1890,7 +1880,6 @@ bool BGSTerrainNode_lambda_0db21b38_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x1407c7a80
-namespace ns_BSResource_EntryBucketQueue_Process_lambda_43a7d6e3 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct QueueNode {
@@ -1961,7 +1950,6 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
         BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
     }
 }
-}   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_43a7d6e3
 
 // @f4 0x1407c7ef0
 namespace ns_BGSTerrainManager_AddFadeNode {

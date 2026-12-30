@@ -30,7 +30,6 @@
 #include "types/PlayerControls.h"
 
 // @f4 0x140b7a790
-namespace ns_MultiActivateMenu_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -44,10 +43,8 @@ PairB220* MultiActivateMenu_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_MultiActivateMenu_lambda_3763db3e_ctor
 
 // @f4 0x140b7a7b0
-namespace ns_MultiActivateMenu_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -70,17 +67,14 @@ bool HolderStub::MultiActivateMenu_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_MultiActivateMenu_lambda_3763db3e_operator_call
 
 // @f4 0x140b7a7f0
-namespace ns_MultiActivateMenu_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MultiActivateMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_MultiActivateMenu_lambda_3917b636_ctor
 
 // @f4 0x140b7a800
 namespace ns_MultiActivateMenu_lambda_3917b636_operator_call {
@@ -483,7 +477,6 @@ UI_MESSAGE_RESULTS MultiActivateMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_MultiActivateMenu_ProcessMessage
 
 // @f4 0x140b7ba10
-namespace ns_MultiActivateMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
@@ -491,7 +484,6 @@ void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "registerObjects", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonRelease", 1);
 }
-}   // namespace ns_MultiActivateMenu_MapCodeObjectFunctions
 
 // @f4 0x140b7ba50
 namespace ns_MultiActivateMenu_Call {
@@ -1891,7 +1883,6 @@ void *ObjectStub::MultiActivateMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_MultiActivateMenu_scalar_deleting_dtor
 
 // @f4 0x140b7d2e0
-namespace ns_BSTArray_Add_MultiActivateManager {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
 extern void BSTArray_ConstructItems_MultiActivateManager(void* arr, uint32_t idx, uint32_t count, void* src);
@@ -1912,7 +1903,6 @@ uint32_t BSTArray_Add_MultiActivateManager(void* rcx, void* rdx) {
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_MultiActivateManager
 
 // @f4 0x140b7d360
 namespace ns_BSTArray_AddUninitialized_MultiActivateManager {
@@ -1960,7 +1950,6 @@ uint32_t BSTSmartPointerIMultiActivateUserBSTSmartPointerIntrusiveRefCountArray:
 }   // namespace ns_BSTArray_AddUninitialized_IMultiActivateUser
 
 // @f4 0x140b7d4b0
-namespace ns_BSTArray_Clear_IMultiActivateUser {
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -1992,7 +1981,6 @@ void BSTArray_Clear_IMultiActivateUser(RefCountedArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_IMultiActivateUser
 
 // @f4 0x140b7d590
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ClearValue {
@@ -2505,7 +2493,6 @@ void MultiActivateManager_ButtonInfoArraySmall128::SetAllocSize(uint32_t newSize
 }   // namespace ns_BSTArray_SetAllocSize_MultiActivateManager
 
 // @f4 0x140b7df60
-namespace ns_BSTArray_SetSize_MultiActivateManager {
 namespace bst_ss {
 
 struct SmallAlloc {
@@ -2567,7 +2554,6 @@ extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_MultiActivateManager
 
 // @f4 0x140b7e050
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue {
@@ -2943,7 +2929,6 @@ void* BSTArray_begin_BSTSmartPointer(Owner* self, void** dst)
 }   // namespace ns_BSTArray_begin_BSTSmartPointer
 
 // @f4 0x140b7e4c0
-namespace ns_BSTArray_end_MultiActivateUseRolloverEvent {
 extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -2957,10 +2942,8 @@ extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* se
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_MultiActivateUseRolloverEvent
 
 // @f4 0x140b7e4f0
-namespace ns_BSTArray_end_MultiActivateMenu {
 // Resolves an element pointer from a small-array handle: writes the address
 // of the indexed 32-byte element to the output slot and returns that slot.
 // src: reasoned name from the small-array layout and stride
@@ -3001,7 +2984,6 @@ Element** BSTArray_end_MultiActivateMenu(ElementArray* array, Element** out)
     *out = base + array->index;
     return out;
 }
-}   // namespace ns_BSTArray_end_MultiActivateMenu
 
 // @f4 0x140b7e540
 namespace ns_BSTArray_end_MultiActivateMenu_2 {
@@ -3070,7 +3052,6 @@ void init_DEG_1_MultiActivateMenu()
 }   // namespace ns_init_DEG_1_MultiActivateMenu
 
 // @f4 0x142a86790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu {
 extern unsigned char EmptyIdentifierSC_MultiActivateMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3078,7 +3059,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MultiActivateMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu
 
 // @f4 0x142a867a0
 extern float fHk2BSScaleSC_MultiActivateMenu;
@@ -3173,7 +3153,6 @@ void init_bhkConvert_vHk2BSScaleSC_MultiActivateMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MultiActivateMenu
 
 // @f4 0x142bce350
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MultiActivateMenu {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -3192,4 +3171,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mul
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MultiActivateMenu

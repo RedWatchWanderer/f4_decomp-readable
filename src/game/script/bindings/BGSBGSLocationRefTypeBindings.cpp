@@ -8,7 +8,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413aeef0
-namespace ns_GameScript_BindBGSLocationRefTypeTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +17,6 @@ void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* holder)
 {
     holder->sink->Report(5, "LocationRefType");
 }
-}   // namespace ns_GameScript_BindBGSLocationRefTypeTypeToScript
 
 // @f4 0x142ad7010
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings {

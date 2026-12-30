@@ -7,7 +7,6 @@
 #include "types/hknpShapeTagCodec.h"
 
 // @f4 0x1416582c0
-namespace ns_hknpCollisionQueryContext_ctor {
 void* hknpTriangleShape_createEmptyTriangleShape(float value);
 
 struct FunctionState
@@ -28,7 +27,6 @@ FunctionState* hknpCollisionQueryContext_ctor(FunctionState* self)
     self->unk18 = hknpTriangleShape_createEmptyTriangleShape(0.0f);
     return self;
 }
-}   // namespace ns_hknpCollisionQueryContext_ctor
 
 // @f4 0x141658300
 namespace ns_hknpCollisionQueryContext_initializeFromWorld {

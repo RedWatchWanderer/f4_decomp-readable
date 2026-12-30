@@ -89,7 +89,6 @@ void NiFloatData_RegisterStreamables(void)
 }
 
 // @f4 0x141c1d340
-namespace ns_NiFloatData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -155,10 +154,8 @@ void SaveBinary(NiFloatDataSaveView* data, PairStream& stream)
         NiAnimationKey_ms_saves[data->keyType](stream, data->keys, data->numKeys);
     }
 }
-}   // namespace ns_NiFloatData_SaveBinary
 
 // @f4 0x141c1d3f0
-namespace ns_NiFloatData_IsEqual {
 // src: modding community (Gamebryo NiAnimationKey: keys of one type compared through a per-type function)
 struct NiFloatDataKey;
 typedef bool (*NiFloatDataKeyEqual)(const NiFloatDataKey& key, const NiFloatDataKey& other);
@@ -202,7 +199,6 @@ bool IsEqual(NiFloatDataView* data, NiFloatDataView* other)
     }
     return true;
 }
-}   // namespace ns_NiFloatData_IsEqual
 
 // @f4 0x141c1d5a0
 class NiFloatData;
@@ -281,7 +277,6 @@ void NiFloatData_SetAnim(LumRecord* record, uint64_t value, uint32_t index, uint
 }   // namespace ns_NiFloatData_SetAnim
 
 // @f4 0x141c1d690
-namespace ns_NiFloatData_GuaranteeKeysAtStartAndEnd {
 // A released-entry queue: a count, a slot word and a flags word.
 struct ReleaseQueue
 {
@@ -308,7 +303,6 @@ void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float first, fl
         queue->slot = slot;
     }
 }
-}   // namespace ns_NiFloatData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c1d6e0
 namespace ns_NiFloatData_GetSequenceData {
@@ -447,7 +441,6 @@ void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(Stream* apThis, void* apValue
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d840
-namespace ns_NiBinaryStreamSaveEnum_NiAnimationKey_KeyType {
 struct PositionTrackingStream141c1d840 {
     typedef size_t (*Transfer)(PositionTrackingStream141c1d840*, void*, size_t);
 
@@ -461,7 +454,6 @@ void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* stream, void*
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d860
 namespace ns_NiStreamLoadEnum_NiAnimationKey_KeyType {

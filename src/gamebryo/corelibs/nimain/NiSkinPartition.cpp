@@ -713,7 +713,6 @@ bool NiSkinPartition::GetLevelActive(unsigned int mode, unsigned int level)
 }   // namespace ns_NiSkinPartition_GetLevelActive
 
 // @f4 0x141bcbc90
-namespace ns_NiSkinPartition_BoneSet_Contains {
 struct SortedIndexArray {
     const uint16_t* entries;
     uint32_t capacity;
@@ -736,7 +735,6 @@ bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& 
     }
     return true;
 }
-}   // namespace ns_NiSkinPartition_BoneSet_Contains
 
 // @f4 0x141bcbd30
 namespace ns_NiSkinPartition_BoneSet_MergedSize {
@@ -989,7 +987,6 @@ int NiSkinPartition_BoneSet_CompareBones(Object* apArg1, Object2* apArg2)
 }   // namespace ns_NiSkinPartition_BoneSet_CompareBones
 
 // @f4 0x141bcc150
-namespace ns_NiSkinPartition_VertexInteractions_Unitize {
 struct WeightEntry {
     uint8_t unk00[4];
     float weight;
@@ -1013,7 +1010,6 @@ void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
     for (uint32_t j = 0; j < list->count; ++j)
         list->entries[j].weight *= scale;
 }
-}   // namespace ns_NiSkinPartition_VertexInteractions_Unitize
 
 // @f4 0x141bcc3b0
 namespace ns_NiSkinPartition_TriangleSet_AddTriangles {
@@ -1289,7 +1285,6 @@ uint32_t NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_GetSize(const O
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_GetSize
 
 // @f4 0x141bcc710
-namespace ns_NiTSet_GetSize_NiSkinPartition {
 struct UnknownRecord
 {
     int unk00;
@@ -1301,10 +1296,8 @@ int NiTSet_GetSize_NiSkinPartition(const UnknownRecord* record)
 {
     return record->unk0c;
 }
-}   // namespace ns_NiTSet_GetSize_NiSkinPartition
 
 // @f4 0x141bcc720
-namespace ns_NiTSet_OrderedRemoveAt {
 struct PtrArray
 {
     void** data;
@@ -1325,10 +1318,8 @@ void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t index)
     }
     --array->size;
 }
-}   // namespace ns_NiTSet_OrderedRemoveAt
 
 // @f4 0x141bcc760
-namespace ns_NiSkinPartition_Partition_QGlobalVB {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1348,7 +1339,6 @@ struct UnkObject {
 unsigned int NiSkinPartition_Partition_QGlobalVB(UnkObject* self) {
     return self->unk53;
 }
-}   // namespace ns_NiSkinPartition_Partition_QGlobalVB
 
 // @f4 0x141bcc770
 namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc {

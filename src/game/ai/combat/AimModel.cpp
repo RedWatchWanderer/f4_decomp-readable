@@ -69,7 +69,6 @@ bool AimModel_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_AimModel_lambda_4b841932_operator_call
 
 // @f4 0x140842150
-namespace ns_AimModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -93,10 +92,8 @@ int AimModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_AimModel_lambda_b4f61d57_operator_call
 
 // @f4 0x1408421b0
-namespace ns_AimModel_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -124,7 +121,6 @@ uint32_t AimModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void*
     }
     return 1;
 }
-}   // namespace ns_AimModel_lambda_8070c6ed_operator_call
 
 // @f4 0x1408421f0
 namespace ns_AimModel_Component_dtor {
@@ -144,23 +140,18 @@ AimModel::Component::~Component()
 }   // namespace ns_AimModel_Component_dtor
 
 // @f4 0x140842210
-namespace ns_AimModel_Component_Update {
 // Does nothing (an empty override or callback).
 void AimModel_Component_Update()
 {
 }
-}   // namespace ns_AimModel_Component_Update
 
 // @f4 0x140842220
-namespace ns_AimModel_Component_ApplyAimAdjust {
 // Does nothing (an empty override or callback).
 void AimModel_Component_ApplyAimAdjust()
 {
 }
-}   // namespace ns_AimModel_Component_ApplyAimAdjust
 
 // @f4 0x140842230
-namespace ns_AimModel_ctor {
 struct Object;
 
 #pragma pack(push, 1)
@@ -207,15 +198,12 @@ Object* AimModel_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 	apThis->u98 = 0;
 	return apThis;
 }
-}   // namespace ns_AimModel_ctor
 
 // @f4 0x1408422e0
-namespace ns_AimModel_dtor {
 // Does nothing (an empty override or callback).
 void AimModel_dtor()
 {
 }
-}   // namespace ns_AimModel_dtor
 
 // @f4 0x1408429a0
 namespace ns_AimModel_ApplyShotRecoil {
@@ -430,7 +418,6 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum)
 }   // namespace ns_AimModel_GetFireConeRadiusExtents
 
 // @f4 0x140842f40
-namespace ns_AimModel_GetFireConeRadius {
 struct Blend
 {
     float AimModel_GetFireConeRadius();
@@ -448,7 +435,6 @@ float Blend::AimModel_GetFireConeRadius()
     AimModel_GetFireConeRadiusExtents(&to, &from);
     return (to - from) * amount + from;
 }
-}   // namespace ns_AimModel_GetFireConeRadius
 
 // @f4 0x140843130
 namespace ns_AimModel_lambda_6bae4bf4_operator_call {
@@ -1122,7 +1108,6 @@ void AllocatorArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor
 
 // @f4 0x140843b20
-namespace ns_AimModel_Component_scalar_deleting_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1149,7 +1134,6 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
     }
     return this;
 }
-}   // namespace ns_AimModel_Component_scalar_deleting_dtor
 
 // @f4 0x140843b70
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized {
@@ -1252,7 +1236,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimMod
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel
 
 // @f4 0x142a70340
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1260,7 +1243,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModel
 
 // @f4 0x142a70350
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
@@ -1334,7 +1316,6 @@ void init_DEG_1_AimModel()
 }   // namespace ns_init_DEG_1_AimModel
 
 // @f4 0x142a703d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModel {
 extern unsigned char EmptyIdentifierSC_AimModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1342,7 +1323,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AimModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModel
 
 // @f4 0x142a70910
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModel {

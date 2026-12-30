@@ -2719,7 +2719,6 @@ bool Scaleform_GFx_LoadProcess_BeginSWFLoading(Object* object, void* passthrough
 }   // namespace ns_Scaleform_GFx_LoadProcess_BeginSWFLoading
 
 // @f4 0x142202520
-namespace ns_Scaleform_GFx_LoadStates_BuildURL {
 struct Inner {
     virtual void unk00();
     virtual void unk08(void* a, void* b);
@@ -2747,7 +2746,6 @@ void Scaleform_GFx_LoadStates_BuildURL(Holder* holder, void* a, void* b)
         inner->unk08(a, b);
     }
 }
-}   // namespace ns_Scaleform_GFx_LoadStates_BuildURL
 
 // @f4 0x142202550
 namespace ns_Scaleform_GFx_LoadProcess_CleanupFrameTags {
@@ -3492,7 +3490,6 @@ void LoadProcess::CommitFrameTags() {
 }   // namespace ns_Scaleform_GFx_LoadProcess_CommitFrameTags
 
 // @f4 0x142202c90
-namespace ns_Scaleform_Render_WrapperImageSource_CreateCompatibleImage {
 struct ChildObject
 {
     virtual void unk00();
@@ -3528,7 +3525,6 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
     }
     return Scaleform_Render_ImageSource_CreateCompatibleImage(object, arg);
 }
-}   // namespace ns_Scaleform_Render_WrapperImageSource_CreateCompatibleImage
 
 // @f4 0x142202ce0
 extern uint64_t Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass(uint64_t);
@@ -4549,7 +4545,6 @@ TimelineDef::Frame LoadProcess::TagArrayToFrame(Array<ExecuteTag*, 2, ArrayConst
 }   // namespace ns_Scaleform_GFx_LoadProcess_TagArrayToFrame
 
 // @f4 0x142b1aff0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoadProcess {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4565,7 +4560,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoadProcess()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoadProcess
 
 // @f4 0x142b1b030
 void atexit_Scaleform_GFx_static_inst();

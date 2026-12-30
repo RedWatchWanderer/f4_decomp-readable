@@ -111,7 +111,6 @@ Handle::Handle(Source* apSource)
 }   // namespace ns_bnet_AsyncOperationProxy_ctor_Observable
 
 // @f4 0x1425adae0
-namespace ns_bnet_AsyncOperationProxy_ctor_2 {
 struct Ptr
 {
     Ptr() throw() : p(0) {}
@@ -131,7 +130,6 @@ struct Obj_bnet_AsyncOperationProxy_ctor_2
 Obj_bnet_AsyncOperationProxy_ctor_2::Obj_bnet_AsyncOperationProxy_ctor_2() throw() : c(-1)
 {
 }
-}   // namespace ns_bnet_AsyncOperationProxy_ctor_2
 
 // @f4 0x1425adbc0
 namespace ns_bnet_AsyncOperationProxy_operator_assign {
@@ -255,7 +253,6 @@ float CallbackHolder::bnet_AsyncOperationProxy_GetProgress()
 }   // namespace ns_bnet_AsyncOperationProxy_GetProgress
 
 // @f4 0x1425adf80
-namespace ns_bnet_AsyncOperationProxy_GetTerminationState {
 struct LockState
 {
     uint32_t m_state;
@@ -310,4 +307,3 @@ uint64_t AsyncOperationProxy::GetTerminationState()
         return 0x1000000000006ULL;
     return *bnet_impl_Observer_GetTerminationState();
 }
-}   // namespace ns_bnet_AsyncOperationProxy_GetTerminationState

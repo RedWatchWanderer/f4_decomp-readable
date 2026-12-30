@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428a55a0
-namespace ns_Umbra_PackedAABB_unpack {
 extern const __m128 Umbra_g_intScale;
 
 namespace Umbra
@@ -49,4 +48,3 @@ void Umbra::PackedAABB::unpack(const AABB& bounds, Vector3& lower, Vector3& uppe
     lower.z = interpolate(bounds.lower.z, bounds.upper.z, lo[2]);
     upper.z = interpolate(bounds.lower.z, bounds.upper.z, hi[2]);
 }
-}   // namespace ns_Umbra_PackedAABB_unpack

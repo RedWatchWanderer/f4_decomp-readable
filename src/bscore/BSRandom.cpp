@@ -366,7 +366,6 @@ uint32_t std_Rng_from_urng_Get_all_bits(Context* context)
 }   // namespace ns_std_Rng_from_urng_Get_all_bits
 
 // @f4 0x141b134c0
-namespace ns_std_Rng_from_urng_Get_bits {
 // src: PC_PDB_2019 0x141b134c0
 //
 // The uniform-range adapter around a Mersenne twister engine: draw the next
@@ -388,7 +387,6 @@ unsigned int std_Rng_from_urng_Get_bits(RngFromUrng* self)
             return value;
     }
 }
-}   // namespace ns_std_Rng_from_urng_Get_bits
 
 // @f4 0x141b136e0
 namespace ns_std_mersenne_twister_engine_max {
@@ -400,12 +398,10 @@ int32_t std_mersenne_twister_engine_max()
 }   // namespace ns_std_mersenne_twister_engine_max
 
 // @f4 0x141b136f0
-namespace ns_std_mersenne_twister_engine_min {
 int std_mersenne_twister_engine_min()
 {
     return 0;
 }
-}   // namespace ns_std_mersenne_twister_engine_min
 
 // @f4 0x141b13700
 namespace ns_std_mersenne_twister_seed {
@@ -433,7 +429,6 @@ void std_mersenne_twister_seed(DataBlock* block, uint32_t seed, uint32_t multipl
 }   // namespace ns_std_mersenne_twister_seed
 
 // @f4 0x141b13750
-namespace ns_std_mersenne_twister_engine_seed {
 struct std_mersenne_twister_engine_seed_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -457,7 +452,6 @@ extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_see
     } while (--n);
     self->unk00 = 0x270;
 }
-}   // namespace ns_std_mersenne_twister_engine_seed
 
 // @f4 0x142aecd40
 namespace ns_init_Float2PIDist {

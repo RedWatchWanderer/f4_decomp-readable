@@ -8,7 +8,6 @@
 #include "types/BGSAction.h"
 
 // @f4 0x140d1b490
-namespace ns_BGSImpactManager_ApplyActorKnockEffect {
 // BGSImpactManager::ApplyActorKnockEffect
 
 class HitData;
@@ -86,7 +85,6 @@ void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arS
 	BGSAction* pAction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pStaggerAction;
 	apActor->Stagger(CombatFormulas::CalcStagger(0, pTarget, (int)fStagger), pAction, 0);
 }
-}   // namespace ns_BGSImpactManager_ApplyActorKnockEffect
 
 // @f4 0x140d1bd20
 // The object whose position is being tested.

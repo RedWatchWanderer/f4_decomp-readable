@@ -11,7 +11,6 @@
 // @f4 0x140ec5440
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PlayerCharacter_lambda_419f76bc_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -145,6 +144,5 @@ void lambda_419f76bc90a632146dd129c2b9430481::operator()(TESObjectCELL* apInt) c
         }
     }
 }
-}   // namespace ns_PlayerCharacter_lambda_419f76bc_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

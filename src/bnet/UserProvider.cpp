@@ -14,7 +14,6 @@
 #include <new>
 
 // @f4 0x142616e70
-namespace ns_bnet_UserProvider_dtor {
 struct RefCounted
 {
     virtual void unknown000();
@@ -38,10 +37,8 @@ void bnet_UserProvider_dtor(Holder* holder)
             object->unknown008();
     }
 }
-}   // namespace ns_bnet_UserProvider_dtor
 
 // @f4 0x14264ab40
-namespace ns_bnet_UserProvider_Release {
 struct CountedObject
 {
     virtual void unknown000();
@@ -67,10 +64,8 @@ void bnet_UserProvider_Release(RefHolder* holder)
     holder->previous = NULL;
     holder->object = NULL;
 }
-}   // namespace ns_bnet_UserProvider_Release
 
 // @f4 0x14264bf70
-namespace ns_bnet_UserProvider_ctor_InternalUser {
 struct Object;
 struct Localm18;
 class Type2_8;
@@ -160,7 +155,6 @@ Object* bnet_UserProvider_ctor_InternalUser(Object* apThis, unsigned __int64 aui
 	}
 	return apThis;
 }
-}   // namespace ns_bnet_UserProvider_ctor_InternalUser
 
 // @f4 0x14264c010
 void bnet_GetWeakUser(void* apThis);

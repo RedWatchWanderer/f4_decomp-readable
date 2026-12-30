@@ -700,7 +700,6 @@ bool MemoryManager_GetCompactingStoreMemoryStats(const Owner* owner, void** resu
 }   // namespace ns_MemoryManager_GetCompactingStoreMemoryStats
 
 // @f4 0x141b0e700
-namespace ns_MemoryManager_QPoolExists {
 // An object with an optional array at +0x430.  src: reasoned name
 struct Holder {
     char pad00[0x430];  // +0x000
@@ -719,7 +718,6 @@ bool IsValidIndex(Holder* self, uint32_t index)
 
     return false;
 }
-}   // namespace ns_MemoryManager_QPoolExists
 
 // @f4 0x141b0e7a0
 namespace ns_MemoryManager_GetPoolContextInfo {
@@ -820,12 +818,10 @@ int MemoryManager_OutputDebugInfo() { return 0; }
 }   // namespace ns_MemoryManager_OutputDebugInfo
 
 // @f4 0x141b0e8f0
-namespace ns_MemoryManager_GetMemoryInThreadStacks {
 int MemoryManager_GetMemoryInThreadStacks()
 {
     return 0;
 }
-}   // namespace ns_MemoryManager_GetMemoryInThreadStacks
 
 // @f4 0x141b0e900
 namespace ns_MemoryManager_SetReallocOnCrossPageBoundary {
@@ -840,7 +836,6 @@ void MemoryManager_SetReallocOnCrossPageBoundary(uint64_t abReallocOnCrossPageBo
 }   // namespace ns_MemoryManager_SetReallocOnCrossPageBoundary
 
 // @f4 0x141b0e930
-namespace ns_MemoryManager_EnableFailedAlloc {
 extern __declspec(thread) bool ThreadLocalSettings_bEnableFailedAllocST;
 
 // src: reasoned; sets the thread-local flag and returns its previous value. Name unknown.
@@ -850,7 +845,6 @@ bool MemoryManager_EnableFailedAlloc(bool value)
     ThreadLocalSettings_bEnableFailedAllocST = value;
     return previous;
 }
-}   // namespace ns_MemoryManager_EnableFailedAlloc
 
 // @f4 0x141b0e960
 namespace ns_MemoryManager_GetHeapByIndex {
@@ -1260,7 +1254,6 @@ void MemoryManager_UpdateInitState(void* object, volatile long* state)
 }   // namespace ns_MemoryManager_UpdateInitState
 
 // @f4 0x141b0f500
-namespace ns_IMemoryManagerFile_dtor {
 // The destructor of IMemoryManagerFile: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -1272,7 +1265,6 @@ public:
 IMemoryManagerFile::~IMemoryManagerFile()
 {
 }
-}   // namespace ns_IMemoryManagerFile_dtor
 
 // @f4 0x141b0f520
 namespace ns_IMemoryManagerFileFactory_dtor {
@@ -1339,13 +1331,11 @@ int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap(volatile int64_t* 
 }   // namespace ns_BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap
 
 // @f4 0x141b0f5c0
-namespace ns_BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType {
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
-}   // namespace ns_BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType
 
 // @f4 0x141b0f5d0
 namespace ns_BSTArray_ConstructItems_MemoryManagement {
@@ -1367,7 +1357,6 @@ void BSTArray_ConstructItems_MemoryManagement(BSTArrayHeapAllocator* block, uint
 }   // namespace ns_BSTArray_ConstructItems_MemoryManagement
 
 // @f4 0x141b0f600
-namespace ns_Find_MemoryManagement_PMPEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1382,7 +1371,6 @@ int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* array,
     }
     return index;
 }
-}   // namespace ns_Find_MemoryManagement_PMPEvent_ArrayEqualFunctor
 
 // @f4 0x141b0f650
 namespace ns_Find_BSTEventSink_MemoryManagement_PMPEvent {
@@ -1529,7 +1517,6 @@ LockedLists141B0F7A0::LockedLists141B0F7A0() : flag(false)
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_ctor
 
 // @f4 0x141b0f820
-namespace ns_MemoryManagement_PMPEvent_ctor {
 struct Self {
     int value;
 };
@@ -1540,7 +1527,6 @@ Self* MemoryManagement_PMPEvent_ctor(Self* self, int value)
     self->value = value;
     return self;
 }
-}   // namespace ns_MemoryManagement_PMPEvent_ctor
 
 // @f4 0x141b0f830
 namespace ns_MemoryManagement_PMPEventSource_ctor {
@@ -1756,7 +1742,6 @@ void BSTEventSinkMemoryManagement_PMPEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_MemoryManagement
 
 // @f4 0x141b0fb30
-namespace ns_IMemoryStore_DeallocateAlign {
 class Allocator {
 public:
     virtual void Slot00();
@@ -1773,7 +1758,6 @@ void IMemoryStore_DeallocateAlign(Allocator* allocator, void* unused1, void* unu
     allocator->Slot05(pointer);
     *pointer = 0;
 }
-}   // namespace ns_IMemoryStore_DeallocateAlign
 
 // @f4 0x141b0fb60
 namespace ns_BSTArray_MoveItems_MemoryManagement {

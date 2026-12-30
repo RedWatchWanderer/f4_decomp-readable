@@ -184,7 +184,6 @@ void* Scaleform_Log_GetGlobalLog()
 }
 
 // @f4 0x1421afac0
-namespace ns_Scaleform_LogMessageId_GetMessageType {
 struct Object;
 
 struct Object
@@ -197,7 +196,6 @@ int Scaleform_LogMessageId_GetMessageType(Object* apArg1)
 {
     return apArg1->m0 & 0xf0000;
 }
-}   // namespace ns_Scaleform_LogMessageId_GetMessageType
 
 // @f4 0x1421afad0
 namespace ns_Scaleform_Log_LogMessageById {

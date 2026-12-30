@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x142655e30
-namespace ns_bnet_AddFingerprintRequest_ctor {
 extern const char str_application_json[];                 // "application/json"
 extern unsigned __int64 bnet_ENDPOINT_3;
 extern void (__cdecl *bnet_impl_detail_ToValue_ctor_helper)(void* pBuffer);
@@ -69,4 +68,3 @@ AddFingerprintRequest::AddFingerprintRequest(void* arg2, void* user, void* callb
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddContentType(this, str_application_json);
 }
-}   // namespace ns_bnet_AddFingerprintRequest_ctor

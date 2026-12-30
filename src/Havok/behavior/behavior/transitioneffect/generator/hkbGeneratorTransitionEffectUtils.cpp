@@ -5,7 +5,6 @@
 #include <windows.h>
 
 // @f4 0x1419bec40
-namespace ns_hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration {
 struct Layout
 {
     char pad00[0xc0];
@@ -31,10 +30,8 @@ void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(Layou
         *outSecond = layout->second;
     }
 }
-}   // namespace ns_hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration
 
 // @f4 0x1419bec90
-namespace ns_hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState {
 // src: PC_PDB_2019 0x1419bec90  hkEnum<hkbGeneratorTransitionEffect::ChildState,signed char>::operator hkbGeneratorTransitionEffect::ChildState() const
 struct hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState
 {
@@ -46,4 +43,3 @@ int hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState::get() const
 {
     return value;
 }
-}   // namespace ns_hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState

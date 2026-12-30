@@ -8,7 +8,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c62270
-namespace ns_NiPSysCylinderEmitter_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -35,7 +34,6 @@ void NiPSysCylinderEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u7c2 = apThis->u7c;
 	apArg1->u7c = u7c2;
 }
-}   // namespace ns_NiPSysCylinderEmitter_CopyMembers
 
 // @f4 0x141c622b0
 namespace ns_NiPSysCylinderEmitter_LoadBinary {
@@ -105,7 +103,6 @@ void NiPSysCylinderEmitter_RegisterStreamables(void)
 }
 
 // @f4 0x141c62340
-namespace ns_NiPSysCylinderEmitter_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -173,7 +170,6 @@ void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
     PairSaveBinary(stream, object->value78);
     PairSaveBinary(stream, object->value7C);
 }
-}   // namespace ns_NiPSysCylinderEmitter_SaveBinary
 
 // @f4 0x141c624b0
 namespace ns_NiPSysCylinderEmitter_ctor_char {
@@ -319,7 +315,6 @@ float NiPSysEmitter_QRadiusMultiplier()
 }
 
 // @f4 0x141c628b0
-namespace ns_NiPSysVolumeEmitter_SetEmitterObj {
 struct C {
     long long unk00;
     long long unk08;
@@ -342,7 +337,6 @@ void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* value)
 {
     self->unk70 = value;
 }
-}   // namespace ns_NiPSysVolumeEmitter_SetEmitterObj
 
 // @f4 0x142af2720
 struct TypeRegistration;

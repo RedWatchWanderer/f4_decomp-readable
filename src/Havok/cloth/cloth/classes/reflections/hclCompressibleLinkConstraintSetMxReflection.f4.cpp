@@ -5,7 +5,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141dfa7a0
-namespace ns_finishLoadedObjecthclCompressibleLinkConstraintSetMx {
 // finishLoadedObjecthclCompressibleLinkConstraintSetMx: finishes a loaded hclCompressibleLinkConstraintSetMx in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -20,4 +19,3 @@ void finishLoadedObjecthclCompressibleLinkConstraintSetMx(void* a_object, uint32
 {
     ::new (a_object) hclCompressibleLinkConstraintSetMx(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclCompressibleLinkConstraintSetMx

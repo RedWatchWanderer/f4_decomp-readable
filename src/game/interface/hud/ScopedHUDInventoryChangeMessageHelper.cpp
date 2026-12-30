@@ -108,7 +108,6 @@ Object* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(Object* apThis, unsig
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
 
 // @f4 0x140ae1230
-namespace ns_HUDInventoryChangeMessageEvent_MatchesDisplayName {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x8];
@@ -120,7 +119,6 @@ bool HUDInventoryChangeMessageEvent_MatchesDisplayName(const Record* record, con
 {
     return record->key == other->key;
 }
-}   // namespace ns_HUDInventoryChangeMessageEvent_MatchesDisplayName
 
 // @f4 0x140ae1250
 namespace ns_ScopedHUDInventoryChangeMessageHelper_ctor {

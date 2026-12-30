@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x142011020
-namespace ns_hclVolumeConstraint_calculateFramePosition {
 // void hclVolumeConstraint::_calculateFramePosition(hkTransformf& instanceTransform, hkVector4f const* positionsIn) const
 // src: PC_PDB_2019 0x142011020
 struct LocalHkVector4f
@@ -47,4 +46,3 @@ void LocalHclVolumeConstraint::hclVolumeConstraint_calculateFramePosition(LocalH
     }
     instanceTransform.m_translation.m_quad = pos;
 }
-}   // namespace ns_hclVolumeConstraint_calculateFramePosition

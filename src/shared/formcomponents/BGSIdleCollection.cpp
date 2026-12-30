@@ -139,7 +139,6 @@ void BGSIdleCollection::Unk10()
 }   // namespace ns_BGSIdleCollection_InitializeDataComponent
 
 // @f4 0x140140520
-namespace ns_BGSIdleCollection_GetPickType {
 struct Object
 {
     bool BGSIdleCollection_GetPickType() const;
@@ -153,10 +152,8 @@ bool Object::BGSIdleCollection_GetPickType() const
 {
     return (flags & 1) != 0;
 }
-}   // namespace ns_BGSIdleCollection_GetPickType
 
 // @f4 0x140140530
-namespace ns_BGSIdleCollection_SetPickType {
 // Object whose two selectable state bits live in the byte at offset 8.
 // Bits 0 and 1 are cleared first, then bit 0 is set for state 1.
 struct StateFlags {
@@ -176,7 +173,6 @@ void BGSIdleCollection_SetPickType(StateFlags* self, int state) {
         break;
     }
 }
-}   // namespace ns_BGSIdleCollection_SetPickType
 
 // @f4 0x1401408a0
 namespace ns_BGSIdleCollection_HasIdleForActor {
@@ -458,7 +454,6 @@ bool BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl(ManagedObject* const& o
 }
 
 // @f4 0x140140dd0
-namespace ns_BGSIdleCollection_scalar_deleting_dtor {
 // ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -488,7 +483,6 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
     }
 }
-}   // namespace ns_BGSIdleCollection_scalar_deleting_dtor
 
 // @f4 0x140140e40
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection {
@@ -561,14 +555,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdl
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection
 
 // @f4 0x1429aaba0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSIdleCollection {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSIdleCollection(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSIdleCollection
 
 // @f4 0x1429aabb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection {

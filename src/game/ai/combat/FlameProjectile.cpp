@@ -49,7 +49,6 @@ bool FlameProjectile_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_FlameProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fb6e00
-namespace ns_FlameProjectile_ctor {
 // addr: 0x140fb6e00
 // src: public symbol name, PC_PDB_2019 0x140fb6e00
 // FlameProjectile::FlameProjectile()
@@ -98,7 +97,6 @@ LocalFlameProjectile* FlameProjectile_ctor(LocalFlameProjectile* self)
     self->fConeAngle = 0.0f;
     return self;
 }
-}   // namespace ns_FlameProjectile_ctor
 
 // @f4 0x140fb6e90
 namespace ns_FlameProjectile_ctor_ProjectileLaunchData {
@@ -177,7 +175,6 @@ bool FlameProjectile_IsFlameProjectile(const FlameProjectile*)
 }   // namespace ns_FlameProjectile_IsFlameProjectile
 
 // @f4 0x140fb80c0
-namespace ns_FlameProjectile_Handle3DLoaded {
 // Reasoned: sets mode 8 in the flags at 0x260 (clearing bits 0, 1, 4 and 5).
 struct FlameProjectile_Handle3DLoaded_Object
 {
@@ -191,7 +188,6 @@ void FlameProjectile_Handle3DLoaded_Object::FlameProjectile_Handle3DLoaded()
 {
     flags = (flags & ~(uint64_t)0x33) | 8;
 }
-}   // namespace ns_FlameProjectile_Handle3DLoaded
 
 // @f4 0x140fb80e0
 namespace ns_FlameProjectile_ShouldUseDesiredTarget {
@@ -270,7 +266,6 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectileView* projectile)
 }   // namespace ns_FlameProjectile_ShouldUseDesiredTarget
 
 // @f4 0x140fb8180
-namespace ns_FlameProjectile_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct FlameProjectileSaveBuffer {
     void* vtable;
@@ -310,7 +305,6 @@ void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjecti
     FlameProjectileWrite(buffer, projectile->unk270);
     FlameProjectileWrite(buffer, projectile->unk274);
 }
-}   // namespace ns_FlameProjectile_SaveGame
 
 // @f4 0x140fb8210
 namespace ns_FlameProjectile_LoadGame {
@@ -353,7 +347,6 @@ void FlameProjectile::LoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_FlameProjectile_LoadGame
 
 // @f4 0x140fb8270
-namespace ns_FlameProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void FlameProjectile_InitLoadGame(void)
@@ -361,10 +354,8 @@ void FlameProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_FlameProjectile_InitLoadGame
 
 // @f4 0x140fb8280
-namespace ns_FlameProjectile_FinishLoadGame {
 void Projectile_FinishLoadGame();
 
 void FlameProjectile_FinishLoadGame(void)
@@ -372,7 +363,6 @@ void FlameProjectile_FinishLoadGame(void)
     Projectile_FinishLoadGame();
     return;
 }
-}   // namespace ns_FlameProjectile_FinishLoadGame
 
 // @f4 0x140fb8290
 namespace ns_FlameProjectile_Revert {
@@ -726,7 +716,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameP
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile
 
 // @f4 0x142ab5030
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FlameProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -734,7 +723,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FlameProjectile
 
 // @f4 0x142ab5040
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile {
@@ -813,7 +801,6 @@ void init_DEG_1_FlameProjectile()
 }   // namespace ns_init_DEG_1_FlameProjectile
 
 // @f4 0x142ab50d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile {
 extern unsigned char EmptyIdentifierSC_FlameProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -821,7 +808,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FlameProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile
 
 // @f4 0x142ab50e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FlameProjectile {
@@ -899,7 +885,6 @@ void init_bhkConvert_vHk2BSScaleSC_FlameProjectile()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FlameProjectile
 
 // @f4 0x142be8730
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -914,7 +899,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile
 
 // @f4 0x142be8790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile {

@@ -582,7 +582,6 @@ Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPath
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
 // @f4 0x141228230
-namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -605,7 +604,6 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
 // @f4 0x1412282a0
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
@@ -1126,7 +1124,6 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestF
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
 // @f4 0x141228b30
-namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestHover[];
@@ -1149,7 +1146,6 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestH
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
 // @f4 0x141228ba0
 extern "C" {
@@ -1494,7 +1490,6 @@ Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Com
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
 // @f4 0x1412290b0
-namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -1517,7 +1512,6 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_Comba
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
 // @f4 0x141229120
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
@@ -1702,7 +1696,6 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal_Co
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141229430
-namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestOrbit[];
@@ -1725,7 +1718,6 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestOrbit_Combat
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
 // @f4 0x1412294a0
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestRotatePath {
@@ -1994,7 +1986,6 @@ FlightPathRequest* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
 // @f4 0x1412298d0
-namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -2017,7 +2008,6 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDe
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
 // @f4 0x141229940
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
@@ -2250,7 +2240,6 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPath
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
 // @f4 0x141229d30
-namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestStandard[];
@@ -2273,7 +2262,6 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPath
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
 // @f4 0x141229da0
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
@@ -4946,12 +4934,10 @@ __int64 GetPtr_PathingRequestFlyHover(const __int64* value)
 }   // namespace ns_GetPtr_PathingRequestFlyHover
 
 // @f4 0x14122aec0
-namespace ns_GetPtr_PathingRequestFlyLand {
 __int64 GetPtr_PathingRequestFlyLand(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_GetPtr_PathingRequestFlyLand
 
 // @f4 0x14122aed0
 namespace ns_GetPtr_PathingRequestFlyOrbit {

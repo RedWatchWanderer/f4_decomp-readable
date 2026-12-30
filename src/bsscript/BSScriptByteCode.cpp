@@ -987,7 +987,6 @@ void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void* sel
 }
 
 // @f4 0x14278a5f0
-namespace ns_BSScript_ByteCode_PackedInstructionStream_GetChecksum {
 struct BitArrayView
 {
     uint32_t bitCount;
@@ -1010,7 +1009,6 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
     }
     return 0;
 }
-}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetChecksum
 
 // @f4 0x14278a640
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint {

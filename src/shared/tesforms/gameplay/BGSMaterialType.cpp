@@ -614,7 +614,6 @@ void BGSMaterialType::InitItemImpl()
 }   // namespace ns_BGSMaterialType_InitItemImpl
 
 // @f4 0x1404b3520
-namespace ns_BGSMaterialType_ClearData {
 class BGSMaterialType_ClearData_Interface
 {
 public:
@@ -636,10 +635,8 @@ void BGSMaterialType_ClearData_Owner::BGSMaterialType_ClearData()
 {
     part.Run();
 }
-}   // namespace ns_BGSMaterialType_ClearData
 
 // @f4 0x1404b3540
-namespace ns_BGSMaterialType_IsDescendant {
 struct Node
 {
     uint8_t unknown000[0x50];
@@ -660,7 +657,6 @@ bool BGSMaterialType_IsDescendant(Node* first, Node* last)
     }
     return found;
 }
-}   // namespace ns_BGSMaterialType_IsDescendant
 
 // @f4 0x1404b3570
 namespace ns_BGSMaterialType_GetModelForBreakableFX {
@@ -1630,7 +1626,6 @@ unsigned ConcreteObjectFormFactory<BGSMaterialType, 102, 75, 6>::GetObjectType()
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectType
 
 // @f4 0x1404b42a0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialType {
 // 0x18-stride element.
 struct Elem150 {
     uint64_t a;
@@ -1649,10 +1644,8 @@ void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* self, void* tabl
     Elem150* t = (Elem150*)table;
     return &t[(self->f04 - 1) & key];
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialType
 
 // @f4 0x1404b42c0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialType_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1663,19 +1656,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rc
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialType_2
 
 // @f4 0x1404b42e0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator
 
 // @f4 0x1404b42f0
-namespace ns_BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType {
 struct ArrayObject
 {
     int32_t unk0;
@@ -1697,7 +1686,6 @@ void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType
 
 // @f4 0x1404b4310
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType()
@@ -1705,7 +1693,6 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType()
 }
 
 // @f4 0x1404b4320
-namespace ns_BGSMaterialType_QIsStairs {
 struct Record
 {
     unsigned int unk00;
@@ -1745,19 +1732,14 @@ unsigned int BGSMaterialType_QIsStairs(const Record* record)
 {
     return record->unk7c & 0x1u;
 }
-}   // namespace ns_BGSMaterialType_QIsStairs
 
 // @f4 0x1404b4330
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QKey
 
 // @f4 0x1404b4340
-namespace ns_BSTScatterTableEntry_QKey_uint_BGSMaterialType {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSMaterialType(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSMaterialType
 
 // @f4 0x1404b4350
 namespace ns_BGSMaterialType_QMaterialColor {
@@ -1785,7 +1767,6 @@ void* BGSMaterialType_QMaterialColor(UnkObject* self) {
 }   // namespace ns_BGSMaterialType_QMaterialColor
 
 // @f4 0x1404b4360
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSMaterialType {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSMaterialType[];
@@ -1794,7 +1775,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSMaterialType()
 {
     return BSTScatterTableKernel_deadbeef_uint_BGSMaterialType;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSMaterialType
 
 // @f4 0x1404b4370
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QValue {

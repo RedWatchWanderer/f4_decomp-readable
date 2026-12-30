@@ -6,7 +6,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x140410140
-namespace ns_TESObjectREFR_IsCrimeToActivate {
 class TESForm
 {
 public:
@@ -369,4 +368,3 @@ bool TESObjectREFR::IsCrimeToActivate()
 
     return bRes;
 }
-}   // namespace ns_TESObjectREFR_IsCrimeToActivate

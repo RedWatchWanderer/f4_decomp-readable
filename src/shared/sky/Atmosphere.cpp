@@ -11,7 +11,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x140644750
-namespace ns_Atmosphere_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -25,10 +24,8 @@ PairB220* Atmosphere_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_Atmosphere_lambda_3763db3e_ctor
 
 // @f4 0x140644770
-namespace ns_Atmosphere_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,17 +48,14 @@ bool HolderStub::Atmosphere_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_Atmosphere_lambda_3763db3e_operator_call
 
 // @f4 0x1406447b0
-namespace ns_Atmosphere_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Atmosphere_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_Atmosphere_lambda_3917b636_ctor
 
 // @f4 0x1406447c0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -457,7 +451,6 @@ bool Atmosphere_lambda_e1dd500f_helper_func_cdecl(void* const& item)
 }   // namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl
 
 // @f4 0x140645460
-namespace ns_NiPointer_BSFogProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -491,7 +484,6 @@ RefCell42a* NiPointer_BSFogProperty_operator_assign(RefCell42a* self, RefCounted
 
     return self;
 }
-}   // namespace ns_NiPointer_BSFogProperty_operator_assign
 
 // @f4 0x140645570
 // Engine globals for the heap hooks and the shared heap state.
@@ -546,14 +538,12 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmos
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere
 
 // @f4 0x1429da0a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Atmosphere {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Atmosphere(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Atmosphere
 
 // @f4 0x1429da0b0
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere;
@@ -621,7 +611,6 @@ void init_DEG_1_Atmosphere()
 }
 
 // @f4 0x1429da140
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere {
 extern unsigned char EmptyIdentifierSC_Atmosphere[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -629,7 +618,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Atmosphere, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere
 
 // @f4 0x1429da150
 extern float fHk2BSScaleSC_Atmosphere;

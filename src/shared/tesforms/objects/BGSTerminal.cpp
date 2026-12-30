@@ -20,7 +20,6 @@
 #include "Actor.h"
 
 // @f4 0x140306cf0
-namespace ns_BGSTerminal_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,10 +33,8 @@ PairB220* BGSTerminal_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSTerminal_lambda_3763db3e_ctor
 
 // @f4 0x140306d10
-namespace ns_BGSTerminal_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -60,17 +57,14 @@ bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSTerminal_lambda_3763db3e_operator_call
 
 // @f4 0x140306d50
-namespace ns_BGSTerminal_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTerminal_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTerminal_lambda_3917b636_ctor
 
 // @f4 0x140306d60
 namespace ns_BGSTerminal_lambda_3917b636_operator_call {
@@ -109,7 +103,6 @@ bool BGSTerminal_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_BGSTerminal_lambda_4b841932_operator_call
 
 // @f4 0x140306e20
-namespace ns_BGSTerminal_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -133,7 +126,6 @@ int BGSTerminal_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_BGSTerminal_lambda_b4f61d57_operator_call
 
 // @f4 0x140306e80
 namespace ns_BGSTerminal_lambda_8070c6ed_operator_call {
@@ -239,7 +231,6 @@ void BGSTerminal_MenuItem_dtor(Object* apThis)
 }   // namespace ns_BGSTerminal_MenuItem_dtor
 
 // @f4 0x1403070c0
-namespace ns_BGSTerminal_MenuItem_GetResultType {
 struct FlagsHolder
 {
     uint8_t unk00[0x22];
@@ -259,7 +250,6 @@ int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
         return 5;
     return -1;
 }
-}   // namespace ns_BGSTerminal_MenuItem_GetResultType
 
 // @f4 0x140307100
 namespace ns_BGSTerminal_MenuItem_ClearExistingResult {
@@ -1065,14 +1055,11 @@ bool BGSTerminal_IsTerminalRefInUse(Object* reference)
 }   // namespace ns_BGSTerminal_IsTerminalRefInUse
 
 // @f4 0x140308600
-namespace ns_BGSTerminal_SaveGame {
 extern "C" void TESObjectACTI_SaveGame(void* self, void* buffer);
 // src: PC_PDB_2019 0x140308600
 void BGSTerminal_SaveGame(void* self, void* buffer) { TESObjectACTI_SaveGame(self, buffer); }
-}   // namespace ns_BGSTerminal_SaveGame
 
 // @f4 0x140308610
-namespace ns_BGSTerminal_LoadGame {
 void TESObjectACTI_LoadGame();
 
 void BGSTerminal_LoadGame(void)
@@ -1080,10 +1067,8 @@ void BGSTerminal_LoadGame(void)
     TESObjectACTI_LoadGame();
     return;
 }
-}   // namespace ns_BGSTerminal_LoadGame
 
 // @f4 0x140308620
-namespace ns_BGSTerminal_Revert {
 void TESForm_Revert();
 
 void BGSTerminal_Revert(void)
@@ -1091,12 +1076,9 @@ void BGSTerminal_Revert(void)
     TESForm_Revert();
     return;
 }
-}   // namespace ns_BGSTerminal_Revert
 
 // @f4 0x140308630
-namespace ns_BGSTerminal_lambda_73e30e54_ctor {
 void* BGSTerminal_lambda_73e30e54_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSTerminal_lambda_73e30e54_ctor
 
 // @f4 0x140308640
 namespace ns_BGSTerminal_lambda_73e30e54_operator_call {
@@ -2406,7 +2388,6 @@ const char* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Get
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormName
 
 // @f4 0x140309860
-namespace ns_BGSTerminal_MenuItem_GetHolotape {
 // Reasoned: the object at 0x10 when flag 0x20 of the byte at 0x22 is set, else NULL.
 struct BGSTerminal_MenuItem_GetHolotape_Object
 {
@@ -2424,10 +2405,8 @@ void* BGSTerminal_MenuItem_GetHolotape_Object::BGSTerminal_MenuItem_GetHolotape(
         return object;
     return NULL;
 }
-}   // namespace ns_BGSTerminal_MenuItem_GetHolotape
 
 // @f4 0x140309870
-namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast {
 struct BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry
 {
     uint8_t data[0x10];
@@ -2447,10 +2426,8 @@ BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast
 
 // @f4 0x140309880
-namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast {
 struct BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry
 {
     uint8_t data[0x28];
@@ -2470,7 +2447,6 @@ BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGST
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast
 
 // @f4 0x1403098a0
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectCategory {
@@ -2485,7 +2461,6 @@ OBJECT_CATEGORY_TYPE GetBGSTerminalFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectCategory
 
 // @f4 0x1403098b0
-namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2494,7 +2469,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectName
 
 // @f4 0x1403098c0
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectType {
@@ -2516,7 +2490,6 @@ unsigned ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::GetObjectType() con
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectType
 
 // @f4 0x1403098d0
-namespace ns_BGSTerminal_MenuItem_GetSubMenu {
 // Reasoned: the object at 0x10 when flag 4 of the byte at 0x22 is set, else NULL.
 struct BGSTerminal_MenuItem_GetSubMenu_Object
 {
@@ -2534,10 +2507,8 @@ void* BGSTerminal_MenuItem_GetSubMenu_Object::BGSTerminal_MenuItem_GetSubMenu() 
         return object;
     return NULL;
 }
-}   // namespace ns_BGSTerminal_MenuItem_GetSubMenu
 
 // @f4 0x1403098e0
-namespace ns_BGSTerminal_MenuItem_IsFlagSet {
 // Reasoned: tests one bit of the flag byte at 0x22.
 struct BGSTerminal_MenuItem_IsFlagSet_Object
 {
@@ -2551,10 +2522,8 @@ bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint3
 {
     return (flags & (1 << bit)) ? true : false;
 }
-}   // namespace ns_BGSTerminal_MenuItem_IsFlagSet
 
 // @f4 0x140309900
-namespace ns_REFR_LOCK_IsLocked {
 // Object this getter reads; only the flags byte at 0x10 is known.
 struct UnkObj309900 {
     uint64_t unk00;
@@ -2566,10 +2535,8 @@ struct UnkObj309900 {
 int REFR_LOCK_IsLocked(UnkObj309900* obj) {
     return obj->unk10 & 1;
 }
-}   // namespace ns_REFR_LOCK_IsLocked
 
 // @f4 0x140309910
-namespace ns_ActorState_QInteractingState {
 // An object with packed flags at +0xc.  src: reasoned name
 struct Flags {
     char unknown000[0xc];
@@ -2583,10 +2550,8 @@ uint32_t Flags::ActorState_QInteractingState() const
 {
     return (bits >> 18) & 3;
 }
-}   // namespace ns_ActorState_QInteractingState
 
 // @f4 0x140309920
-namespace ns_REFR_LOCK_QLeveled {
 // Reasoned: bit 2 of the signed flag byte at 0x10.
 struct REFR_LOCK_QLeveled_Object
 {
@@ -2600,7 +2565,6 @@ int32_t REFR_LOCK_QLeveled_Object::REFR_LOCK_QLeveled() const
 {
     return ((uint32_t)flags & 4) >> 2;
 }
-}   // namespace ns_REFR_LOCK_QLeveled
 
 // @f4 0x140309930
 namespace ns_BGSTerminal_MenuItem_QResultIsHolotape {
@@ -2731,17 +2695,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
 }
 
 // @f4 0x1429c2b10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal
 
 // @f4 0x1429c2b20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSTerminal {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2754,7 +2715,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSTerminal
 
 // @f4 0x1429c2b70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal {
@@ -2820,7 +2780,6 @@ void init_DEG_1_BGSTerminal()
 }   // namespace ns_init_DEG_1_BGSTerminal
 
 // @f4 0x1429c2bf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerminal {
 extern unsigned char EmptyIdentifierSC_BGSTerminal[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2828,7 +2787,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerminal()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTerminal, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerminal
 
 // @f4 0x1429c2c00
 namespace ns_init_TERMregister {
@@ -2947,7 +2905,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerminal()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTerminal
 
 // @f4 0x142b63800
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2962,7 +2919,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal
 
 // @f4 0x142b63860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal {

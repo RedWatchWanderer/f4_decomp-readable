@@ -263,7 +263,6 @@ void MoveTarget::CombatAimController_SetAim(const NiPoint3& target) {
 }   // namespace ns_CombatAimController_SetAim
 
 // @f4 0x140fef510
-namespace ns_CombatAimController_ClearAim {
 // Clears the low bit of the flag word at +0x34.
 
 class FlagWordHolder
@@ -291,7 +290,6 @@ void FlagWordHolder::CombatAimController_ClearAim()
 {
     flags &= 0xfffffffe;
 }
-}   // namespace ns_CombatAimController_ClearAim
 
 // @f4 0x140fef520
 namespace ns_CombatAimController_CalculatePriority {
@@ -2299,7 +2297,6 @@ void TrackedEntry::CombatProjectileAimController_StartFiring()
 }   // namespace ns_CombatProjectileAimController_StartFiring
 
 // @f4 0x140ff2e70
-namespace ns_CombatProjectileAimController_StopFiring {
 // Clears the flag word at +0x34.
 // src: reasoned name
 
@@ -2316,10 +2313,8 @@ void FlagWordOwner::Apply()
 {
     m_flags &= 0xffffffbf;
 }
-}   // namespace ns_CombatProjectileAimController_StopFiring
 
 // @f4 0x140ff2ff0
-namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_ActorStance_NiPoint2 {
 extern void ActorUtils_ApplyActorRotation(uint64_t, uint64_t);
 extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2334,7 +2329,6 @@ uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64
   arFireLocation[2] = arActorLocation[2] + arFireLocation[2];
   return calculateFireLocationOffset;
 }
-}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_ActorStance_NiPoint2
 
 // @f4 0x140ff3070
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -3565,7 +3559,6 @@ int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 }   // namespace ns_CombatAimController_lambda_c801f881_operator_call
 
 // @f4 0x140ff5f50
-namespace ns_GetWorldLocation {
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
 
 struct Out {
@@ -3589,7 +3582,6 @@ extern "C" bool GetWorldLocation(void* self, Out* out)
     out->unk08 = v;
     return true;
 }
-}   // namespace ns_GetWorldLocation
 
 // @f4 0x140ff5fa0
 namespace ns_CombatAimController_lambda_ae9ef768_operator_call {
@@ -3827,7 +3819,6 @@ uint32_t CombatAimController_lambda_82c0bc82_operator_call(Functor* self, Form**
 }   // namespace ns_CombatAimController_lambda_82c0bc82_operator_call
 
 // @f4 0x140ff6450
-namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3 {
 extern "C" {
     float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param1, void* param2);
 }
@@ -3844,7 +3835,6 @@ void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, v
     self->unk_field_0 = result_xmm0;
     return self;
 }
-}   // namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3
 
 // @f4 0x140ff6480
 namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr {
@@ -7651,20 +7641,16 @@ void CombatAimController_ClearCombatController(Self* self)
 }   // namespace ns_CombatAimController_ClearCombatController
 
 // @f4 0x140ff8b90
-namespace ns_BSTArray_ConstructDefaultItems_CombatProjectileDebugData {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatProjectileDebugData()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatProjectileDebugData
 
 // @f4 0x140ff8ba0
-namespace ns_BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3 {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3
 
 // @f4 0x140ff8bb0
 namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create {
@@ -8364,20 +8350,16 @@ void Destroy(BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatTrackTargetAimController
 
 // @f4 0x140ff8fb0
-namespace ns_BSTArray_DestructItems_CombatProjectileDebugData {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatProjectileDebugData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_CombatProjectileDebugData
 
 // @f4 0x140ff8fc0
-namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140ff8fd0
 namespace ns_CombatAimController_GetAttacker {
@@ -8656,7 +8638,6 @@ Arg1* CombatAimController_QEquipIndex(Object* apThis, Arg1* apArg1)
 }   // namespace ns_CombatAimController_QEquipIndex
 
 // @f4 0x140ff9290
-namespace ns_CombatAimController_QFlags {
 struct FlagHolder
 {
     uint32_t unk00;
@@ -8676,7 +8657,6 @@ bool FlagHolder::CombatAimController_QFlags(uint32_t mask) const
 {
     return (flags & mask) == mask;
 }
-}   // namespace ns_CombatAimController_QFlags
 
 // @f4 0x140ff92a0
 namespace ns_CombatState_QTargetInvestigated {
@@ -8695,7 +8675,6 @@ unsigned int CombatState_QTargetInvestigated(UnkObject* self) {
 }   // namespace ns_CombatState_QTargetInvestigated
 
 // @f4 0x140ff92b0
-namespace ns_CombatState_QTargetLOSLocation {
 struct UnknownRecord
 {
     int unk00;
@@ -8715,7 +8694,6 @@ int CombatState_QTargetLOSLocation(const UnknownRecord* record)
 {
     return record->unk2c;
 }
-}   // namespace ns_CombatState_QTargetLOSLocation
 
 // @f4 0x140ff92c0
 namespace ns_CombatState_QTargetLastSeenLocation {
@@ -8909,7 +8887,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comba
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController
 
 // @f4 0x142ab73b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAimController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8917,7 +8894,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAimController
 
 // @f4 0x142ab73c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {
@@ -8999,7 +8975,6 @@ void init_DEG_360_CombatAimController()
 }   // namespace ns_init_DEG_360_CombatAimController
 
 // @f4 0x142ab7460
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController {
 extern unsigned char EmptyIdentifierSC_CombatAimController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9007,7 +8982,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAimController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController
 
 // @f4 0x142ab7470
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAimController {
@@ -9209,7 +9183,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAimController()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAimController
 
 // @f4 0x142be9ce0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -9224,7 +9197,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController
 
 // @f4 0x142be9d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {

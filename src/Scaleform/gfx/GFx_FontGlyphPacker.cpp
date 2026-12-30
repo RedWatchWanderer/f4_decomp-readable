@@ -8,7 +8,6 @@
 #include "shared/MemoryHeap.h"
 
 // @f4 0x14239e310
-namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage {
 // An object that counts its references through its second and third virtual functions.
 class RefCountedInterface {
 public:
@@ -36,7 +35,6 @@ InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operato
     object = source.object;
     return *this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage
 
 // @f4 0x14239e350
 extern "C" {
@@ -1212,7 +1210,6 @@ void* DestroyAndMaybeFreeObject(void* object, unsigned int flags)
 }   // namespace ns_Scaleform_GFx_FontGlyphPacker_scalar_deleting_dtor
 
 // @f4 0x14239f220
-namespace ns_Scaleform_Hash_Add_FontGlyphPacker {
 struct Input {
   uint64_t value;
   uint64_t extraData;
@@ -1236,7 +1233,6 @@ void Scaleform_Hash_Add_FontGlyphPacker(void *object, Input *input, void *data) 
   hash ^= input->value;
   Scaleform_HashSetBase_add_FontGlyphPacker(object, object, &local, hash);
 }
-}   // namespace ns_Scaleform_Hash_Add_FontGlyphPacker
 
 // @f4 0x14239f260
 namespace ns_Scaleform_Render_RectPacker_AddRect {
@@ -2354,7 +2350,6 @@ template void ArrayDataBase<GFx::FontGlyphPacker::GlyphInfo, AllocatorGH<GFx::Fo
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_FontGlyphPacker
 
 // @f4 0x1423a0350
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
 {
@@ -2376,7 +2371,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker(GrowBuffer* buffe
     }
     buffer->size = count;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker
 
 // @f4 0x1423a0430
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uint {

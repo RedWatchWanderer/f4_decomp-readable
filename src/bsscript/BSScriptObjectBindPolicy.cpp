@@ -175,7 +175,6 @@ void std_vector_Reserve_JsonBuilder(std::vector<void*>* vec, unsigned __int64 co
 }
 
 // @f4 0x1426765d0
-namespace ns_std_vector_Xlen_JsonBuilder {
 // std_vector_Xlen_JsonBuilder: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -183,7 +182,6 @@ void std_vector_Xlen_JsonBuilder()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_JsonBuilder
 
 // @f4 0x142676870
 namespace ns_std_vector_push_back_JsonBuilder {
@@ -275,7 +273,6 @@ uint64_t* std_Copy_impl_wchar_t_wchar_t(uint64_t* sourceBegin, uint64_t* sourceE
 }
 
 // @f4 0x14267d9d0
-namespace ns_std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag {
 extern void* (*imp_memmove)(void* dest, const void* src, size_t n);
 
 uint64_t* std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag(uint64_t* first, uint64_t* last, uint64_t* dest)
@@ -284,7 +281,6 @@ uint64_t* std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag(uint64_t* first,
     imp_memmove(dest, first, count * sizeof(uint64_t));
     return dest + count;
 }
-}   // namespace ns_std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag
 
 // @f4 0x14267dab0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t {
@@ -838,13 +834,11 @@ void std_vector_Destroy_BasicSubString()
 }
 
 // @f4 0x142683660
-namespace ns_std_Vector_alloc_Getal_HttpHeader {
 // Returns its second argument unchanged.
 void* std_Vector_alloc_Getal_HttpHeader(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_HttpHeader
 
 // @f4 0x142683670
 namespace ns_std_vector_Grow_to_BasicSubString {
@@ -1033,7 +1027,6 @@ void std_vector_Tidy_HttpHeader_BasicSubString(Object* apArg1)
 }   // namespace ns_std_vector_Tidy_HttpHeader_BasicSubString
 
 // @f4 0x142683850
-namespace ns_std_vector_Xlen_HttpHeader_BasicSubString {
 // std_vector_Xlen_HttpHeader_BasicSubString: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1041,7 +1034,6 @@ void std_vector_Xlen_HttpHeader_BasicSubString()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_HttpHeader_BasicSubString
 
 // @f4 0x142683bd0
 namespace ns_std_vector_push_back_HttpHeader_BasicSubString {
@@ -1109,7 +1101,6 @@ void std_vector_reserve_HttpHeader(Vector* vector, size_t count)
 }   // namespace ns_std_vector_reserve_HttpHeader_BasicSubString
 
 // @f4 0x142684a50
-namespace ns_hmac_memory {
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t hmac_memory_data;
@@ -1164,7 +1155,6 @@ uint32_t hmac_memory(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int64
     }
     return (uint32_t)(v2);
 }
-}   // namespace ns_hmac_memory
 
 // @f4 0x142687330
 namespace ns_std_Destroy_range_bnet_FixedString {
@@ -2298,7 +2288,6 @@ void std_vector_char_bnet_impl_StdAllocator_char_Xlen()
 }
 
 // @f4 0x14268a040
-namespace ns_std_vector_Xlen_32_0 {
 // std_vector_Xlen_32_0: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -2306,7 +2295,6 @@ void std_vector_Xlen_32_0()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_32_0
 
 // @f4 0x14268a1c0
 namespace ns_std_vector_clear_32_0 {
@@ -3529,7 +3517,6 @@ void DestroySlotRangeOfStride4BD8(SlotStorage4BD8* begin, SlotStorage4BD8* end) 
 }   // namespace ns_std_Destroy_range_VCCS_Catalog_Item_Nonscalar_ptr_iterator_tag
 
 // @f4 0x14268dea0
-namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia {
 struct Arg;
 
 struct Obj_bnet_VCCS_AssociatedMedia_ctor
@@ -3542,7 +3529,6 @@ void std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia(void* alloc, void* unused,
 {
     new (dest) Obj_bnet_VCCS_AssociatedMedia_ctor(arg);
 }
-}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia
 
 // @f4 0x14268dee0
 namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog {
@@ -4959,7 +4945,6 @@ void Vec::std_vector_Tidy_Catalog_Item() {
 }   // namespace ns_std_vector_Tidy_Catalog_Item
 
 // @f4 0x142691f30
-namespace ns_std_vector_Xlen_AssociatedMedia {
 // std_vector_Xlen_AssociatedMedia: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -4967,7 +4952,6 @@ void std_vector_Xlen_AssociatedMedia()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_AssociatedMedia
 
 // @f4 0x142691f50
 // std_vector_Xlen_LocalizationData: a std::vector growth check that failed: throws length_error("vector<T> too long").
@@ -4979,7 +4963,6 @@ void std_vector_Xlen_LocalizationData()
 }
 
 // @f4 0x142691f70
-namespace ns_std_vector_Xlen_Catalog_Item {
 // std_vector_Xlen_Catalog_Item: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -4987,7 +4970,6 @@ void std_vector_Xlen_Catalog_Item()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Catalog_Item
 
 // @f4 0x142691f90
 // std_vector_Xlen_Fulfillment: a std::vector growth check that failed: throws length_error("vector<T> too long").
@@ -4999,7 +4981,6 @@ void std_vector_Xlen_Fulfillment()
 }
 
 // @f4 0x142691fb0
-namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen {
 // std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -5007,7 +4988,6 @@ void std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen
 
 // @f4 0x142692520
 namespace ns_std_vector_push_back_Catalog_Item {
@@ -5465,13 +5445,11 @@ void Vec::std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Ti
 }   // namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Tidy
 
 // @f4 0x1426947b0
-namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Xlen {
 // Reports that a vector would grow beyond its maximum size.
 void std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Xlen
 
 // @f4 0x142694840
 namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_back {
@@ -6437,7 +6415,6 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_2(Vector* vector,
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_2
 
 // @f4 0x142698b70
-namespace ns_Sha256_Final {
 struct SHA256State {
     unsigned digest[8];
     unsigned __int64 byteCount;
@@ -6481,10 +6458,8 @@ void Sha256_Final(SHA256State &state, unsigned char *output) {
     }
     state.reset();
 }
-}   // namespace ns_Sha256_Final
 
 // @f4 0x142698d90
-namespace ns_Sha256_Init {
 // Initialise a SHA-256 context: the eight IV words, then clear the bit counter.
 // src: reasoned name (the constants are the FIPS 180-2 SHA-256 initial hash values)
 
@@ -6505,10 +6480,8 @@ void Sha256_Init(Sha256Ctx* self)
     self->state[7] = 0x5be0cd19;
     self->bitCount = 0;
 }
-}   // namespace ns_Sha256_Init
 
 // @f4 0x142699d70
-namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk {
 struct std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_Element {
     uint8_t base[0x10];
     void* buffer;
@@ -6531,7 +6504,6 @@ void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk(std_D
         }
     }
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk
 
 // @f4 0x142699dd0
 namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_Nonscalar_ptr_iterator_tag {
@@ -7362,7 +7334,6 @@ void TrackedEntryVector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_Cd
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy
 
 // @f4 0x14269c1b0
-namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Xlen {
 // std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -7370,7 +7341,6 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Xlen
 
 // @f4 0x14269c350
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear {
@@ -8304,7 +8274,6 @@ void Allocator::std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, cons
 }   // namespace ns_std_Alloc_construct_Fn_MediaLink
 
 // @f4 0x1426a3250
-namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price_2 {
 // std_Alloc_construct_Fn_bnet_VCCS_Price_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x14268f600.
 struct _bnet_VCCS_Price_ctor
@@ -8318,7 +8287,6 @@ void std_Alloc_construct_Fn_bnet_VCCS_Price_2(void* unused, void* unused2, _bnet
 {
     new (dest) _bnet_VCCS_Price_ctor(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price_2
 
 // @f4 0x1426a3290
 namespace ns_std_Alloc_construct_Fn_UgcAuthor {
@@ -12628,7 +12596,6 @@ void std_allocator_traits_construct_bnet_MediaImageFile(void* self, T* dst, void
 }   // namespace ns_std_allocator_traits_construct_bnet_MediaImageFile
 
 // @f4 0x1426a7350
-namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile_2 {
 // std_Wrap_alloc_construct_bnet_MediaImageFile_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x1426a9840.
 struct _bnet_MediaImageFile_ctor
@@ -12642,7 +12609,6 @@ void std_Wrap_alloc_construct_bnet_MediaImageFile_2(void* unused, _bnet_MediaIma
 {
     new (dest) _bnet_MediaImageFile_ctor(*src);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile_2
 
 // @f4 0x1426a7380
 namespace ns_std_allocator_traits_construct_bnet_MediaImageFile_2 {

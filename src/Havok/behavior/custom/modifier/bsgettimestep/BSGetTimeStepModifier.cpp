@@ -106,7 +106,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSGetTimeStepModifier_cloneNode
 
 // @f4 0x141f67ba0
-namespace ns_BSGetTimeStepModifier_update {
 // BSGetTimeStepModifier: 6 bytes, virtual function slot 8.
 // src: RTTI (type descriptor and vtable for this class)
 
@@ -144,7 +143,6 @@ void BSGetTimeStepModifier::update(float a, float b)
 {
     m_timeStep = b;
 }
-}   // namespace ns_BSGetTimeStepModifier_update
 
 // @f4 0x141f67bb0
 namespace ns_BSGetTimeStepModifier_ctor_2 {

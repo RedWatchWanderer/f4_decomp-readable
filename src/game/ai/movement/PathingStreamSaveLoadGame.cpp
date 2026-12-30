@@ -91,7 +91,6 @@ int PathingStreamLoadGame_GetStaticDataVersionNumber(const PathingStreamLoadGame
 }   // namespace ns_PathingStreamLoadGame_GetStaticDataVersionNumber
 
 // @f4 0x140f3faf0
-namespace ns_PathingStreamLoadGame_GetDynamicDataVersionNumber {
 class PathingStreamLoadGame_GetDynamicDataVersionNumber_Check
 {
 public:
@@ -112,7 +111,6 @@ uint32_t PathingStreamLoadGame_GetDynamicDataVersionNumber_Owner::PathingStreamL
 {
     return check->Passes();
 }
-}   // namespace ns_PathingStreamLoadGame_GetDynamicDataVersionNumber
 
 // @f4 0x140f3fb10
 namespace ns_PathingStreamLoadGame_DoRead_bool {
@@ -760,7 +758,6 @@ bool Cls::PathingStreamSaveGame_DoWrite_float(float v)
 }   // namespace ns_PathingStreamSaveGame_DoWrite_float
 
 // @f4 0x140f40240
-namespace ns_PathingStreamSaveGame_DoWriteNumericID {
 void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -770,10 +767,8 @@ uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
     BGSSaveGameBuffer_SaveFormID(v1, arRetID, 0);
     return 1;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWriteNumericID
 
 // @f4 0x140f40260
-namespace ns_PathingStreamSaveGame_DoWrite_BSFixedString {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
@@ -784,7 +779,6 @@ uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arTe
     BGSSaveGameBuffer_SaveString(value2, callResult1, 0);
     return 1;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWrite_BSFixedString
 
 // @f4 0x140f40290
 // The thread-local pathing object at .tls offset 0x8d8.  src: reasoned name
@@ -1070,7 +1064,6 @@ void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t inde
 }   // namespace ns_BSTArray_ConstructItems_BSPathingSolution
 
 // @f4 0x140f40890
-namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame {
 struct TableEntry
 {
 	uint32_t key;
@@ -1111,10 +1104,8 @@ bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, T
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame
 
 // @f4 0x140f40900
-namespace ns_BSTScatterTableBase_KillTable_BSPathingSolution {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, bool resetCount)
@@ -1142,7 +1133,6 @@ void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, boo
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPathingSolution
 
 // @f4 0x140f40a60
 namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2 {
@@ -1172,7 +1162,6 @@ VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& other)
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2
 
 // @f4 0x140f40b00
-namespace ns_BSTTuple_ctor_IMovementPlayIdleResult {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1193,7 +1182,6 @@ uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, 
     reinterpret_cast<DispatchInterface_21*>(value5)->Invoke();
     return self;
 }
-}   // namespace ns_BSTTuple_ctor_IMovementPlayIdleResult
 
 // @f4 0x140f40bc0
 namespace ns_BSTScatterTableBase_dtor_BSPathingSolution {
@@ -1349,7 +1337,6 @@ void* BSPathingStreamWrite::PathingStreamSaveGame_scalar_deleting_dtor(unsigned 
 }   // namespace ns_PathingStreamSaveGame_scalar_deleting_dtor
 
 // @f4 0x140f40e80
-namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire {
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
@@ -1364,7 +1351,6 @@ Self* BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire(Self* obj
     }
     return object;
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire
 
 // @f4 0x140f40ea0
 namespace ns_BSTArray_AddUninitialized_BSPathingRequest {
@@ -2269,7 +2255,6 @@ void ValueTable::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const v
 }   // namespace ns_BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult
 
 // @f4 0x140f41d60
-namespace ns_BSTPathingFactoryManager_Write_BSPathingRequest {
 // BSTPathingFactoryManager_Write_BSPathingRequest: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
 // virtual at +0x20, then the object itself (its virtual at +0x18); for no object only a 0 is written. Always returns
 // true. The stream and the object are private stand-ins with their virtuals named by offset.
@@ -2307,7 +2292,6 @@ bool BSTPathingFactoryManager_Write_BSPathingRequest(SaveStream& stream, SavedOb
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingRequest
 
 // @f4 0x140f41dc0
 namespace ns_BSTPathingFactoryManager_Write_BSPathingSolution {

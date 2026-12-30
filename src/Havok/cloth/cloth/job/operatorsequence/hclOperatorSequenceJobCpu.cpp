@@ -136,7 +136,6 @@ hclOperatorSequenceJob::hclOperatorSequenceJob(const hclOperatorExecutionData& s
 }   // namespace ns_hclOperatorSequenceJob_ctor
 
 // @f4 0x141e206a0
-namespace ns_hclClothRunTimeSequence_Entry_ctor {
 struct Cls {
     void* unk00;
     uint32_t unk08;
@@ -168,7 +167,6 @@ extern "C" Cls* hclClothRunTimeSequence_Entry_ctor(Cls* self, Obj* obj)
     }
     return self;
 }
-}   // namespace ns_hclClothRunTimeSequence_Entry_ctor
 
 // @f4 0x141e20720
 namespace ns_hclClothRunTimeSequence_operator_new {

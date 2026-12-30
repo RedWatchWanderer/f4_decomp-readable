@@ -61,7 +61,6 @@ void BSPositionData_LinkObject(void)
 }
 
 // @f4 0x141baa2c0
-namespace ns_BSPositionData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSPositionData_RegisterStreamables(void)
@@ -69,7 +68,6 @@ void BSPositionData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPositionData_RegisterStreamables
 
 // @f4 0x141baa2d0
 namespace ns_BSPositionData_SaveBinary {

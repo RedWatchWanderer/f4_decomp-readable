@@ -5,7 +5,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x142606550
-namespace ns_bnet_EntitlementsType_StatusStringToEnum {
 int bnet_impl_StringUtil_AsciiCaseCompare(const char* str, const char* ref);
 
 extern const char str_A[];
@@ -55,4 +54,3 @@ void* bnet_EntitlementsType_StatusStringToEnum(void* self, const char* ref)
     match->matched = 0;
     return match;
 }
-}   // namespace ns_bnet_EntitlementsType_StatusStringToEnum

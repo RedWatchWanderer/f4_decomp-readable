@@ -51,7 +51,6 @@
 #include "types/CombatBehaviorMovementIdle.h"
 
 // @f4 0x14118b020
-namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -65,10 +64,8 @@ PairB220* CombatBehaviorRangedMovement_lambda_3763db3e_ctor(PairB220* self, void
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_ctor
 
 // @f4 0x14118b040
-namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -91,17 +88,14 @@ bool HolderStub::CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(void
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_operator_call
 
 // @f4 0x14118b080
-namespace ns_CombatBehaviorRangedMovement_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorRangedMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorRangedMovement_lambda_3917b636_ctor
 
 // @f4 0x14118b090
 namespace ns_CombatBehaviorRangedMovement_lambda_3917b636_operator_call {
@@ -1658,7 +1652,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_ActorState(v
 }   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_ActorState
 
 // @f4 0x1411909a0
-namespace ns_CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2 {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* apThis);
 
 void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
@@ -1666,7 +1659,6 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2
 
 // @f4 0x1411909c0
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState {
@@ -2135,7 +2127,6 @@ RecordHandle LocalRecordBuffer::CombatBehaviorStack_Allocate_CombatBehaviorMaint
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMaintainOptimalRange
 
 // @f4 0x141190f50
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorStrafe {
 struct Elem8 { uint64_t unk00_64; };
 
 struct Iter {
@@ -2166,7 +2157,6 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
     }
     return it;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorStrafe
 
 // @f4 0x141190fa0
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
@@ -3270,7 +3260,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority(PopStac
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority
 
 // @f4 0x141191e70
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextRangedMovement {
 struct StackEntry
 {
 	uint8_t  unk00[0x18];
@@ -3299,7 +3288,6 @@ void RecordStack::CombatBehaviorStack_Deallocate_CombatBehaviorContextRangedMove
 	reinterpret_cast<StackRecord*>(data + (offset - size))->CombatBehaviorContextRangedMovement_dtor();
 	offset -= (size + 3) & ~3u;
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextRangedMovement
 
 // @f4 0x141191eb0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMaintainOptimalRange {
@@ -3373,7 +3361,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorStrafe(PopStack8* stack)
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe
 
 // @f4 0x141191f10
-namespace ns_Find_lambda_3e86c160 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3386,7 +3373,6 @@ uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_lambda_3e86c160
 
 // @f4 0x141191f60
 namespace ns_Find_lambda_900d899a {
@@ -5847,28 +5833,22 @@ void BSTSmallArrayHeapAllocator_80_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate
 
 // @f4 0x141193ff0
-namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextRangedMovement {
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextRangedMovement()
 {
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextRangedMovement
 
 // @f4 0x141194000
-namespace ns_BSTArray_DestructItems_NiPoint3_80 {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_NiPoint3_80()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_NiPoint3_80
 
 // @f4 0x141194010
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_DestructItems
 
 // @f4 0x141194020
 namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorCrouch {
@@ -6628,7 +6608,6 @@ void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCrouch(uint64_t context
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCrouch
 
 // @f4 0x141194730
-namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 // Virtual slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<
 // CombatBehaviorMovementIdle, CombatBehaviorCheckRangedTarget>>, the composite
 // that waits at an idle position and then checks a ranged target. The slot has
@@ -6653,7 +6632,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorComposite_MovementIdle_Check
 {
     object->field_0C -= 0x10;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
 // @f4 0x141194740
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit {
@@ -6801,7 +6779,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::Exi
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority
 
 // @f4 0x141194800
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class RefCountedStackObject {
 public:
@@ -6839,7 +6816,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(vo
     reinterpret_cast<ObjectStackEntry*>(stack->data + (stack->top - 0x20))->~ObjectStackEntry();
     stack->top -= 0x20;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit
 
 // @f4 0x141194840
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit {
@@ -7467,13 +7443,11 @@ void CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTar
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTarget
 
 // @f4 0x141195110
-namespace ns_ActorState_IsDrawingWeapon {
 // Selector of the "Wait To Draw Weapon" node: the weapon state is 1 or 2 (the weapon is not drawn yet).
 bool ActorState_IsDrawingWeapon(const ActorState* actorState)
 {
     return actorState->nWeaponState == 1 || actorState->nWeaponState == 2;
 }
-}   // namespace ns_ActorState_IsDrawingWeapon
 
 // @f4 0x141195130
 namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch {
@@ -7487,7 +7461,6 @@ void CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch(NiObject* object, voi
 }   // namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch
 
 // @f4 0x141195160
-namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern "C" {
     void CombatBehaviorIdle_LoadGame(void* param);
     void AITimer_LoadGame(void* param1, void* param2);
@@ -7497,7 +7470,6 @@ void CombatBehaviorComposite_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorC
     CombatBehaviorIdle_LoadGame(param);
     AITimer_LoadGame((uint8_t*)param + 8, apLoadGameBuffer);
 }
-}   // namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
 // @f4 0x1411952a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCrouch {
@@ -7901,7 +7873,6 @@ SingletonArray* GetSingletonArray()
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement
 
 // @f4 0x1411958c0
-namespace ns_BSTSmallArrayHeapAllocator_80_Reallocate {
 // Forwards to BSTSmallArrayHeapAllocatorCore_Reallocate with the fixed size 0x50 as the last argument.
 
 void* BSTSmallArrayHeapAllocatorCore_Reallocate(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, uint32_t a_arg5, uint32_t a_arg6,
@@ -7911,7 +7882,6 @@ void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* a_arg2, void*
 {
 	return BSTSmallArrayHeapAllocatorCore_Reallocate(a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, 0x50);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_80_Reallocate
 
 // @f4 0x1411958f0
 namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch {
@@ -7936,7 +7906,6 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch(CombatBehaviorTimers*
 }   // namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch
 
 // @f4 0x141195920
-namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern "C" {
     void CombatBehaviorIdle_SaveGame(void* param);
     void AITimer_SaveGame(void* param1, void* param2);
@@ -7946,7 +7915,6 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorC
     CombatBehaviorIdle_SaveGame(param);
     AITimer_SaveGame((uint8_t*)param + 8, apSaveGameBuffer);
 }
-}   // namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
 // @f4 0x141195960
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement {
@@ -8088,7 +8056,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_SaveGame(void* a
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_SaveGame
 
 // @f4 0x141195a80
-namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePriority {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
@@ -8139,7 +8106,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePrior
 {
     CombatBehaviorChangeResourcePriority_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePriority
 
 // @f4 0x141195aa0
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange {
@@ -8895,7 +8861,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement
 
 // @f4 0x142abf090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedMovement {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8903,7 +8868,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedMovement
 
 // @f4 0x142abf0a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement {
@@ -9061,7 +9025,6 @@ void init_DEG_90_CombatBehaviorRangedMovement()
 }   // namespace ns_init_DEG_90_CombatBehaviorRangedMovement
 
 // @f4 0x142abf260
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedMovement {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9069,7 +9032,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedMovement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedMovement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedMovement
 
 // @f4 0x142abf270
 namespace ns_init_MaintainOptimalRangeRestrictionTimer {
@@ -9282,7 +9244,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement
 
 // @f4 0x142becf70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -9297,7 +9258,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement
 
 // @f4 0x142becfd0
 // Same code as 0x140043a30 (matched). Original name unknown.

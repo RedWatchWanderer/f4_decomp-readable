@@ -7,7 +7,6 @@
 #include "types/BSStreamParserData.h"
 
 // @f4 0x142977150
-namespace ns_BSResourceStreamParser_dtor {
 struct Object
 {
 	void** pVtable;
@@ -26,7 +25,6 @@ void BSResourceStreamParser_dtor(Object* apThis)
 	BSStreamParserData_dtor(&apThis->pVtable30);
 	BSResourceNiBinaryStream_dtor(apThis);
 }
-}   // namespace ns_BSResourceStreamParser_dtor
 
 // @f4 0x142977190
 namespace ns_BSResourceStreamParser_Begin {

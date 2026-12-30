@@ -10953,7 +10953,6 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
 }   // namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2
 
 // @f4 0x1402bd210
-namespace ns_NiPointer_bhkNPCollisionObject_operator_assign_BSDismember {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -10969,7 +10968,6 @@ OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef**
     }
     return destination;
 }
-}   // namespace ns_NiPointer_bhkNPCollisionObject_operator_assign_BSDismember
 
 // @f4 0x1402bd270
 namespace ns_BSDismember_BoneMapEntry_operator_assign {
@@ -13540,13 +13538,11 @@ const BSTScatterTableEntry_REFR_FinalizeDism* BSTScatterTableKernel_REFR_Finaliz
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSDismember_2
 
 // @f4 0x1402bf2d0
-namespace ns_BSTScatterTableKernel_HashToIndex_FinalizeDismembermentData {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_FinalizeDismembermentData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_FinalizeDismembermentData
 
 // @f4 0x1402bf2e0
 namespace ns_BSTArray_InitialReserve_BSDismember {

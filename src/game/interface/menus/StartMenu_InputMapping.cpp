@@ -531,7 +531,6 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSe
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x140bc02a0
-namespace ns_ControlsRemappedEvent_ctor {
 struct OptionalByte
 {
 	unsigned char m_value;  // 00
@@ -546,7 +545,6 @@ OptionalByte* OptionalByte::ControlsRemappedEvent_ctor(unsigned char a_value)
 	m_set = true;
 	return this;
 }
-}   // namespace ns_ControlsRemappedEvent_ctor
 
 // @f4 0x140bc02b0
 namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor {
@@ -603,36 +601,28 @@ Object* nsStartMenu_InputMapping_RemapHandler_ctor(Object* apThis)
 }   // namespace ns_nsStartMenu_InputMapping_RemapHandler_ctor
 
 // @f4 0x140bc0300
-namespace ns_BSTArrayConstIterator_BSTEventSink_ControlsRemappedEvent_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_BSTEventSink_ControlsRemappedEvent_dtor()
 {
 }
-}   // namespace ns_BSTArrayConstIterator_BSTEventSink_ControlsRemappedEvent_dtor
 
 // @f4 0x140bc0310
-namespace ns_BSTArrayConstIterator_ControlMap_UserEventMapping_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_ControlMap_UserEventMapping_dtor()
 {
 }
-}   // namespace ns_BSTArrayConstIterator_ControlMap_UserEventMapping_dtor
 
 // @f4 0x140bc0320
-namespace ns_BSTArrayIterator_BSTEventSink_ControlsRemappedEvent_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_BSTEventSink_ControlsRemappedEvent_dtor()
 {
 }
-}   // namespace ns_BSTArrayIterator_BSTEventSink_ControlsRemappedEvent_dtor
 
 // @f4 0x140bc0330
-namespace ns_BSTArrayIterator_ControlMap_UserEventMapping_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_ControlMap_UserEventMapping_dtor()
 {
 }
-}   // namespace ns_BSTArrayIterator_ControlMap_UserEventMapping_dtor
 
 // @f4 0x140bc0340
 namespace ns_ControlsRemappedEvent_dtor {
@@ -1118,7 +1108,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping
 
 // @f4 0x142a8aef0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenu_InputMapping {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1126,7 +1115,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenu_InputMapping
 
 // @f4 0x142a8af00
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1176,7 +1164,6 @@ void init_nsStartMenu_InputMapping_CurrentMappingsA()
 }   // namespace ns_init_nsStartMenu_InputMapping_CurrentMappingsA
 
 // @f4 0x142a8af80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping {
 extern uint8_t EmptyIdentifierSC_StartMenu_InputMapping[];
 extern void* SubgraphIdentifier_ctor_uint64(void* object, void* value);
 
@@ -1185,7 +1172,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping()
 {
     SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenu_InputMapping, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping
 
 // @f4 0x142a8af90
 namespace ns_init_nsStartMenu_InputMapping_RemappingHandler_G {

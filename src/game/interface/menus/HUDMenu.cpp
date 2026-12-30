@@ -102,7 +102,6 @@ bool HUDMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_HUDMenu_lambda_4b841932_operator_call
 
 // @f4 0x141278420
-namespace ns_HUDMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -126,7 +125,6 @@ int HUDMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_HUDMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x141278480
 namespace ns_HUDMenu_lambda_8070c6ed_operator_call {
@@ -694,7 +692,6 @@ bool HUDMenu_2790b0::OnHUDMessage(const HUDData& arHUDData)
 }   // namespace ns_HUDMenu_OnHUDMessage
 
 // @f4 0x141279230
-namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
 {
@@ -704,10 +701,8 @@ uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
     (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (self + 0x118), self);
     return 0;
 }
-}   // namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent
 
 // @f4 0x1412792f0
-namespace ns_HUDMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void HUDMenu_MapCodeObjectFunctions(void* apArg1)
@@ -715,7 +710,6 @@ void HUDMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "GetButtonFromUserEvent", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 1);
 }
-}   // namespace ns_HUDMenu_MapCodeObjectFunctions
 
 // @f4 0x1412796d0
 namespace ns_HUDMenu_UpdateHUDOpacity {
@@ -1047,7 +1041,6 @@ void HUDMenu::SetHUDColor()
 }   // namespace ns_HUDMenu_SetHUDColor
 
 // @f4 0x141279980
-namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent {
 struct Arg1;
 
 struct Arg1
@@ -1083,7 +1076,6 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* apArg1)
 	}
 	return 0;
 }
-}   // namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent
 
 // @f4 0x141279c60
 namespace ns_PowerArmorHUDMenu_dtor {
@@ -1116,7 +1108,6 @@ void PowerArmorHUDMenu_dtor(char* self)
 }   // namespace ns_PowerArmorHUDMenu_dtor
 
 // @f4 0x141279d10
-namespace ns_PowerArmorHUDMenu_AdvanceMovie {
 extern "C" void IMenu_AdvanceMovie(void* self, float time, uint64_t flags);
 
 struct PowerArmorHUDMenu_AdvanceMovie_Sub {
@@ -1136,10 +1127,8 @@ extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Se
     reinterpret_cast<VFunc>(vtable[4])(sub);
     IMenu_AdvanceMovie(self, time, flags);
 }
-}   // namespace ns_PowerArmorHUDMenu_AdvanceMovie
 
 // @f4 0x141279d60
-namespace ns_PowerArmorHUDMenu_ProcessEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
 {
@@ -1149,7 +1138,6 @@ uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
     (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, v2);
     return 0;
 }
-}   // namespace ns_PowerArmorHUDMenu_ProcessEvent
 
 // @f4 0x141279d80
 namespace ns_PreloadPowerArmor_RegisterSink {
@@ -1975,7 +1963,6 @@ Obj* PowerArmorGeometry_GetPipboyPAGeometry(Obj* self) { return (Obj*)((char*)se
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80
-namespace ns_PowerArmorGeometry_ProcessEvent_PreloadPowerArmor {
 void PowerArmorGeometry_RequestPowerArmorGeometry(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1984,7 +1971,6 @@ uint32_t PowerArmorGeometry_ProcessEvent(char* self)
     PowerArmorGeometry_RequestPowerArmorGeometry((self - 0x18));
     return 0;
 }
-}   // namespace ns_PowerArmorGeometry_ProcessEvent_PreloadPowerArmor
 
 // @f4 0x14127aca0
 namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor {
@@ -2345,7 +2331,6 @@ void PowerArmorGeometry::Update(float aDeltaTime)
 }   // namespace ns_PowerArmorGeometry_Update
 
 // @f4 0x14127bf80
-namespace ns_PowerArmorGeometry_SetLight {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -2372,7 +2357,6 @@ void PowerArmorGeometry_SetLight(FlagOwner* self, bool value)
     }
     BSTEventSource_PowerArmorLightData_Notify((char*)registry + 0x10, &item);
 }
-}   // namespace ns_PowerArmorGeometry_SetLight
 
 // @f4 0x14127bfe0
 namespace ns_PowerArmorGeometry_GetRenderer {
@@ -2714,7 +2698,6 @@ extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
 }   // namespace ns_HUDLocationText_ctor
 
 // @f4 0x14127cab0
-namespace ns_ExplosiveIndicators_ctor {
 extern "C" void FlashExplosiveIndicators_ctor(void* self);
 extern "C" void BSTValueEventSink_ExplosiveIndicatorResultEvent_ctor(void* self);
 extern "C" void* ExplosiveIndicators_vftable_BSGFxDisplayObject;
@@ -2729,7 +2712,6 @@ extern "C" void* ExplosiveIndicators_ctor(void* self)
     BSTValueEventSink_ExplosiveIndicatorResultEvent_ctor(p + 0x110);
     return self;
 }
-}   // namespace ns_ExplosiveIndicators_ctor
 
 // @f4 0x14127caf0
 namespace ns_ExplosiveIndicators_UpdateDisplayObject {
@@ -7725,7 +7707,6 @@ RecordArray* BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_ct
 }   // namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281c50
-namespace ns_BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7738,10 +7719,8 @@ void* BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_ctor(v
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281c70
-namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7754,7 +7733,6 @@ void* BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_ctor(void*
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281c90
 extern "C" {
@@ -7771,7 +7749,6 @@ void* BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor(void
 }
 
 // @f4 0x141281cb0
-namespace ns_BSTArray_ctor_PipboyLightEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7784,7 +7761,6 @@ void* BSTArray_ctor_PipboyLightEvent(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_PipboyLightEvent
 
 // @f4 0x141281cd0
 namespace ns_BSTArray_ctor_HUDComponentBase {
@@ -9345,7 +9321,6 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign
 
 // @f4 0x1412838d0
-namespace ns_std_unique_ptr_operator_assign_HUDComponentBase {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -9371,7 +9346,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_HUDComponentBase
 
 // @f4 0x141283cf0
 namespace ns_BSTEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor {
@@ -10853,31 +10827,24 @@ void BSTArray_DestructItems_PreloadPowerArmor()
 }   // namespace ns_BSTArray_DestructItems_PreloadPowerArmor
 
 // @f4 0x141285120
-namespace ns_BSTArray_DestructItems_PowerArmorLightData {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PowerArmorLightData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_PowerArmorLightData
 
 // @f4 0x141285130
-namespace ns_BSTArray_DestructItems_RequestHUDModesEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_RequestHUDModesEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_RequestHUDModesEvent
 
 // @f4 0x141285140
-namespace ns_BSTArray_DestructItems_PipboyLightEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PipboyLightEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_PipboyLightEvent
 
 // @f4 0x141285150
-namespace ns_BSTArray_DestructItems_HUDComponentBase {
 struct Element
 {
     virtual ~Element();
@@ -10911,7 +10878,6 @@ void BSTArray_DestructItems_HUDComponentBase(ElementStorage* storage, uint32_t f
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_HUDComponentBase
 
 // @f4 0x141285230
 struct Singleton;
@@ -12825,7 +12791,6 @@ void LockedSetting::BSTValueEventSink_PipboyLightEvent_OnEventReceived(const Opt
 }   // namespace ns_BSTValueEventSink_PipboyLightEvent_OnEventReceived
 
 // @f4 0x141287580
-namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_ProcessEvent {
 void BSTValueEventSink_CurrentRadiationSourceCount_OnEventReceived();
 
 int BSTValueEventSink_CurrentRadiationSourceCount_ProcessEvent()
@@ -12833,10 +12798,8 @@ int BSTValueEventSink_CurrentRadiationSourceCount_ProcessEvent()
     BSTValueEventSink_CurrentRadiationSourceCount_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_ProcessEvent
 
 // @f4 0x141287590
-namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent {
 struct RequestQueue;
 struct Request;
 
@@ -12847,10 +12810,8 @@ uint32_t BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent(Reque
     BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(queue, request);
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent
 
 // @f4 0x1412875a0
-namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_ProcessEvent {
 void BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived();
 
 int BSTValueEventSink_ExplosiveIndicatorResultEvent_ProcessEvent()
@@ -12858,7 +12819,6 @@ int BSTValueEventSink_ExplosiveIndicatorResultEvent_ProcessEvent()
     BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_ProcessEvent
 
 // @f4 0x1412875b0
 namespace ns_BSTValueEventSink_PipboyLightEvent_ProcessEvent {
@@ -13864,7 +13824,6 @@ void BSTArray_RemoveFast_RequestHUDModesEvent(void* storage, uint32_t first, uin
 }   // namespace ns_BSTArray_RemoveFast_RequestHUDModesEvent
 
 // @f4 0x141288900
-namespace ns_BSTArray_RemoveFast_PipboyLightEvent {
 void BSTArray_RemoveFast_PipboyLightEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -13878,7 +13837,6 @@ void BSTArray_RemoveFast_PipboyLightEvent(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PipboyLightEvent
 
 // @f4 0x141288960
 namespace ns_BSTEventSource_CurrentRadiationSourceCount_UnregisterSink {
@@ -14682,7 +14640,6 @@ void BSTEventSource_PipboyLightEvent_UnregisterSink(EventSinkLists* source, void
 }   // namespace ns_BSTEventSource_PipboyLightEvent_UnregisterSink
 
 // @f4 0x141289aa0
-namespace ns_std_unique_ptr_reset_HUDComponentBase {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -14697,7 +14654,6 @@ void std_unique_ptr_reset_HUDComponentBase(Deletable** apThis, Deletable* apObje
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_HUDComponentBase
 
 // @f4 0x142ac8c80
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu {
@@ -14720,7 +14676,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMen
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu
 
 // @f4 0x142ac8cb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -14728,10 +14683,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMenu
 
 // @f4 0x142ac8cc0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -14744,7 +14697,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMenu
 
 // @f4 0x142ac8d10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
@@ -14816,7 +14768,6 @@ void init_DEG_1_HUDMenu()
 }   // namespace ns_init_DEG_1_HUDMenu
 
 // @f4 0x142ac8d90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu {
 extern unsigned char EmptyIdentifierSC_HUDMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -14824,7 +14775,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu
 
 // @f4 0x142ac8da0
 namespace ns_init_HealthMeterFunc {

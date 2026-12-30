@@ -195,7 +195,6 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage* message)
 }   // namespace ns_SitWaitMenu_ProcessMessage
 
 // @f4 0x1412b0080
-namespace ns_SitWaitMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "StartWaiting" and 0.  src: STRING "StartWaiting"
@@ -203,7 +202,6 @@ void CallStartWaiting(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "StartWaiting", 0);
 }
-}   // namespace ns_SitWaitMenu_MapCodeObjectFunctions
 
 // @f4 0x1412b00a0
 namespace ns_SitWaitMenu_Call {
@@ -743,7 +741,6 @@ void init_DEG_1_SitWaitMenu()
 }   // namespace ns_init_DEG_1_SitWaitMenu
 
 // @f4 0x142aceb40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu {
 extern unsigned char EmptyIdentifierSC_SitWaitMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -751,7 +748,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SitWaitMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu
 
 // @f4 0x142aceb50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu {
@@ -844,7 +840,6 @@ void init_bhkConvert_vHk2BSScaleSC_SitWaitMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SitWaitMenu
 
 // @f4 0x142bf52c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SitWaitMenu {
 // src: RTTI BSHandleRefObject (reference count in the low 10 bits)
 class BSHandleRefObject {
 public:
@@ -875,4 +870,3 @@ void DestroyHandleTable()
         }
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SitWaitMenu

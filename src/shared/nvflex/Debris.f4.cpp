@@ -237,7 +237,6 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
 }   // namespace ns_NVFlex_LoadDebris
 
 // @f4 0x140260a70
-namespace ns_std_basic_ofstream_char_std_char_traits_char_ctor {
 extern "C" int std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
 
 namespace std {
@@ -341,4 +340,3 @@ basic_ofstream<C, T>::basic_ofstream(const char *filename, int mode, int prot)
 
 template std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(
     const char *, int, int);
-}   // namespace ns_std_basic_ofstream_char_std_char_traits_char_ctor

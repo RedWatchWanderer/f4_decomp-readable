@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1407cb3a0
-namespace ns_BGSTerrainVisibilityData_Load {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
@@ -52,4 +51,3 @@ void BGSTerrainVisibilityData::Load(TESFile* file) {
         }
     }
 }
-}   // namespace ns_BGSTerrainVisibilityData_Load

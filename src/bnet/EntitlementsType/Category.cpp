@@ -13,7 +13,6 @@
 #include "shared/TextBuffer.h"
 
 // @f4 0x142672e40
-namespace ns_bnet_EntitlementsType_Category_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -34,7 +33,6 @@ void bnet_EntitlementsType_Category_dtor(Object* apArg1)
         apArg1->field4 = nullptr;
     }
 }
-}   // namespace ns_bnet_EntitlementsType_Category_dtor
 
 // @f4 0x142673530
 namespace ns_bnet_EntitlementsType_Category_operator_assign {

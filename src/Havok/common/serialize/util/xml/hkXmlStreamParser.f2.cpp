@@ -16,7 +16,6 @@
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
 #pragma push_macro("HK_REAL_MIN")
-namespace ns_hkXmlStreamParser_parseReal {
 // src: Havok 2013.2 Source/Common/Serialize/Util/Xml/hkXmlStreamParser.cpp:464, hkXmlStreamParser.h:18, Common/Serialize/Util/Xml/hkFloatParseUtil.h:15, Common/Base/Container/SubString/hkSubString.h:18, Common/Base/Types/hkBaseDefs.h:61, Common/Base/Math/Functions/hkMathFuncs.h:19-36
 // src: PC_PDB_2019 0x141942860
 
@@ -118,7 +117,6 @@ hkResult __cdecl hkXmlStreamParser::parseReal(const hkSubString& subString, hkRe
 
     return hkFloatParseUtil::parseFloat(subString, valueOut);
 }
-}   // namespace ns_hkXmlStreamParser_parseReal
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_ENDIAN_BIG")

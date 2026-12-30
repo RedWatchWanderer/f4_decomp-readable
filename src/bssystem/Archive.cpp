@@ -431,7 +431,6 @@ void ArchiveManager::CloseAll() {
 }   // namespace ns_ArchiveManager_CloseAll
 
 // @f4 0x141b5b380
-namespace ns_ArchiveManager_FindFile {
 void* ArchiveManager_GetArchiveForFile(void* object, void* key);
 
 // src: reasoned; true when ArchiveManager_GetArchiveForFile finds something. Name unknown.
@@ -439,7 +438,6 @@ bool ArchiveManager_FindFile(void* object, void* key)
 {
     return ArchiveManager_GetArchiveForFile(object, key) != 0;
 }
-}   // namespace ns_ArchiveManager_FindFile
 
 // @f4 0x141b5b3a0
 namespace ns_ArchiveManager_GetFileByFileEntry {
@@ -2689,7 +2687,6 @@ bool CompressedArchiveFile_Exist(Obj* self) { return self->m_value != 0; }
 }   // namespace ns_CompressedArchiveFile_Exist
 
 // @f4 0x141b5f1e0
-namespace ns_CompressedArchiveFile_RdNoSwap {
 extern "C" {
     struct VTable {
         void* unk_0x00;
@@ -2707,7 +2704,6 @@ void CompressedArchiveFile_RdNoSwap(void* self) {
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += result;
 }
-}   // namespace ns_CompressedArchiveFile_RdNoSwap
 
 // @f4 0x141b5f3f0
 namespace ns_CompressedArchiveFile_StandardReadF {
@@ -3043,7 +3039,6 @@ uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Obj
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive
 
 // @f4 0x141b5f840
-namespace ns_Find_Archive {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3058,7 +3053,6 @@ int32_t Find_Archive(BSTPointerArray* array, void* const* key, uint32_t startInd
     }
     return index;
 }
-}   // namespace ns_Find_Archive
 
 // @f4 0x141b5f890
 namespace ns_Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive {
@@ -3133,7 +3127,6 @@ void* BSTArray_BSHash_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b5fa20
-namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3146,7 +3139,6 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b5fad0
 namespace ns_BSArchive_ctor {
@@ -3840,7 +3832,6 @@ bool Archive_QRetainDirectoryStringTable(const char* self) {
 }   // namespace ns_Archive_QRetainDirectoryStringTable
 
 // @f4 0x141b606c0
-namespace ns_ArchiveManager_QRetainDirectoryStringTable {
 // mov eax, dword ptr [rip -> ArchiveManager_iRetainDirectoryStringTable]. // src: reasoned name
 
 extern "C" { extern int ArchiveManager_iRetainDirectoryStringTable; }
@@ -3849,7 +3840,6 @@ int ArchiveManager_QRetainDirectoryStringTable(void)
 {
     return ArchiveManager_iRetainDirectoryStringTable;
 }
-}   // namespace ns_ArchiveManager_QRetainDirectoryStringTable
 
 // @f4 0x141b606d0
 namespace ns_BSArchive_QRetainFileNameOffsets {
@@ -3931,7 +3921,6 @@ bool Archive::QRetainFilenameStringTable()
 }   // namespace ns_Archive_QRetainFilenameStringTable
 
 // @f4 0x141b60740
-namespace ns_ArchiveManager_QRetainFilenameStringTable {
 // mov eax, dword ptr [rip -> ArchiveManager_iRetainFilenameStringTable]. // src: reasoned name
 
 extern "C" { extern int ArchiveManager_iRetainFilenameStringTable; }
@@ -3940,7 +3929,6 @@ int ArchiveManager_QRetainFilenameStringTable(void)
 {
     return ArchiveManager_iRetainFilenameStringTable;
 }
-}   // namespace ns_ArchiveManager_QRetainFilenameStringTable
 
 // @f4 0x141b60750
 namespace ns_BSArchive_QRetainStringsDuringStartup {
@@ -4098,7 +4086,6 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin(Source* self, void*
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin
 
 // @f4 0x141b60ae0
-namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -4112,7 +4099,6 @@ extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(Source
 
     return dest;
 }
-}   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end
 
 // @f4 0x142aee360
 namespace ns_init_ArchiveManager_spLastArchive {

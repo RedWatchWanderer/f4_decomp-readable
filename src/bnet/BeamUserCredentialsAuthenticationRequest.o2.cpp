@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c3160
-namespace ns_bnet_BeamUserCredentialsAuthenticationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,4 +30,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_BeamUserCredentialsAuthenticationRequest_dtor

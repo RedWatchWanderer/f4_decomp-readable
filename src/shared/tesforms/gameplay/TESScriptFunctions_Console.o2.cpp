@@ -82,13 +82,11 @@
 #include "types/NiCamera.h"
 
 // @f4 0x14052d6b0
-namespace ns_Script_DumpNiUpdatesFunction {
 // Always true (a trivial override).
 bool Script_DumpNiUpdatesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_DumpNiUpdatesFunction
 
 // @f4 0x14052d6c0
 namespace ns_Script_PrecomputedLOSGenerationFunction {
@@ -588,22 +586,18 @@ bool Script_IsolateRenderingFunction(void*, void*, SceneReference* reference)
 }   // namespace ns_Script_IsolateRenderingFunction
 
 // @f4 0x14052e150
-namespace ns_Script_ToggleWaterCurrentGeometryFunction {
 // Always true (a trivial override).
 bool Script_ToggleWaterCurrentGeometryFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleWaterCurrentGeometryFunction
 
 // @f4 0x14052e160
-namespace ns_Script_ExportInventoryItemInfoFunction {
 // Always true (a trivial override).
 bool Script_ExportInventoryItemInfoFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ExportInventoryItemInfoFunction
 
 // @f4 0x14052e260
 namespace ns_Script_StopPapyrusScriptProfile {
@@ -1090,34 +1084,27 @@ bool Script_ReloadPapyrusScript(void* manager, const char* name, void* listener,
 }   // namespace ns_Script_ReloadPapyrusScript
 
 // @f4 0x14052eb60
-namespace ns_Script_ToggleCollisionMesh {
 // Always true (a trivial override).
 bool Script_ToggleCollisionMesh()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleCollisionMesh
 
 // @f4 0x14052eb70
-namespace ns_Script_ToggleHavokStepOverlay {
 // Always true (a trivial override).
 bool Script_ToggleHavokStepOverlay()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleHavokStepOverlay
 
 // @f4 0x14052eb80
-namespace ns_Script_ClearAchievement {
 // Always true (a trivial override).
 bool Script_ClearAchievement()
 {
     return true;
 }
-}   // namespace ns_Script_ClearAchievement
 
 // @f4 0x14052eb90
-namespace ns_Script_ForceGameReset {
 struct Script_ForceGameReset_State
 {
     uint8_t unk00[0x25];
@@ -1135,7 +1122,6 @@ bool Script_ForceGameReset()
     state->second = true;
     return true;
 }
-}   // namespace ns_Script_ForceGameReset
 
 // @f4 0x14052ebb0
 namespace ns_Script_ForceCloseFiles {
@@ -1292,40 +1278,32 @@ bool Script::GenerateBendableSpline(SCRIPT_PARAMETER const* apParameters, char c
 }   // namespace ns_Script_GenerateBendableSpline
 
 // @f4 0x14052f060
-namespace ns_Script_PushCameraFunction {
 // Always true (a trivial override).
 bool Script_PushCameraFunction()
 {
     return true;
 }
-}   // namespace ns_Script_PushCameraFunction
 
 // @f4 0x14052f070
-namespace ns_Script_MoveToEditorCameraFunction {
 // Always true (a trivial override).
 bool Script_MoveToEditorCameraFunction()
 {
     return true;
 }
-}   // namespace ns_Script_MoveToEditorCameraFunction
 
 // @f4 0x14052f080
-namespace ns_Script_MoveToEditorSelectionFunction {
 // Always true (a trivial override).
 bool Script_MoveToEditorSelectionFunction()
 {
     return true;
 }
-}   // namespace ns_Script_MoveToEditorSelectionFunction
 
 // @f4 0x14052f090
-namespace ns_Script_DumpConditionFunctions {
 // Always true (a trivial override).
 bool Script_DumpConditionFunctions()
 {
     return true;
 }
-}   // namespace ns_Script_DumpConditionFunctions
 
 // @f4 0x14052f590
 namespace ns_Script_ForceDetectFunction {
@@ -1508,40 +1486,32 @@ bool Cmd_RefreshGlobalTexture_Execute(const SCRIPT_PARAMETER* parameters, const 
 }   // namespace ns_Script_RefreshGlobalTextureFunction
 
 // @f4 0x14052f840
-namespace ns_Script_ToggleRainOcclusion {
 // Always true (a trivial override).
 bool Script_ToggleRainOcclusion()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleRainOcclusion
 
 // @f4 0x14052f850
-namespace ns_Script_SetGpuMemoryPriority {
 // Always true (a trivial override).
 bool Script_SetGpuMemoryPriority()
 {
     return true;
 }
-}   // namespace ns_Script_SetGpuMemoryPriority
 
 // @f4 0x14052f860
-namespace ns_Script_ToggleRainSplashes {
 // Always true (a trivial override).
 bool Script_ToggleRainSplashes()
 {
     return true;
 }
-}   // namespace ns_Script_ToggleRainSplashes
 
 // @f4 0x14052f870
-namespace ns_Script_CaptureMessage {
 // Always true (a trivial override).
 bool Script_CaptureMessage()
 {
     return true;
 }
-}   // namespace ns_Script_CaptureMessage
 
 // @f4 0x14052f880
 namespace ns_Script_ToggleTrijuice {
@@ -1606,187 +1576,147 @@ bool Cmd_SetPresentThreshold_Execute(const SCRIPT_PARAMETER* parameters, const c
 }   // namespace ns_Script_SetPresentThreshold
 
 // @f4 0x14052f950
-namespace ns_Script_SetPresentInterval {
 // Always false (a trivial override).
 bool Script_SetPresentInterval()
 {
     return false;
 }
-}   // namespace ns_Script_SetPresentInterval
 
 // @f4 0x14052f960
-namespace ns_Script_BNetLoginFunction {
 // Script_BNetLoginFunction: clears the 32-bit result given as the seventh argument and reports success.  src: reasoned name (placeholder kept)
 bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void* f, uint32_t* result)
 {
     *result = 0;
     return true;
 }
-}   // namespace ns_Script_BNetLoginFunction
 
 // @f4 0x14052f980
-namespace ns_Script_BNetLoginSSOFunction {
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
 bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* result)
 {
     *result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_BNetLoginSSOFunction
 
 // @f4 0x14052f9a0
-namespace ns_Script_BNetLogoutFunction {
 // Always true (a trivial override).
 bool Script_BNetLogoutFunction()
 {
     return true;
 }
-}   // namespace ns_Script_BNetLogoutFunction
 
 // @f4 0x14052f9b0
-namespace ns_Script_IsLoggedInFunction {
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
 bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* result)
 {
     *result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_IsLoggedInFunction
 
 // @f4 0x14052f9d0
-namespace ns_Script_BNetCreateAccountFunction {
 // Always true (a trivial override).
 bool Script_BNetCreateAccountFunction()
 {
     return true;
 }
-}   // namespace ns_Script_BNetCreateAccountFunction
 
 // @f4 0x14052f9e0
-namespace ns_Script_BNetLinkAccountFunction {
 // Always true (a trivial override).
 bool Script_BNetLinkAccountFunction()
 {
     return true;
 }
-}   // namespace ns_Script_BNetLinkAccountFunction
 
 // @f4 0x14052f9f0
-namespace ns_Script_BNetUnlinkAccountFunction {
 // Always true (a trivial override).
 bool Script_BNetUnlinkAccountFunction()
 {
     return true;
 }
-}   // namespace ns_Script_BNetUnlinkAccountFunction
 
 // @f4 0x14052fa00
-namespace ns_Script_RequestOTPFunction {
 // Always true (a trivial override).
 bool Script_RequestOTPFunction()
 {
     return true;
 }
-}   // namespace ns_Script_RequestOTPFunction
 
 // @f4 0x14052fa10
-namespace ns_Script_VerifyOTPFunction {
 // Always true (a trivial override).
 bool Script_VerifyOTPFunction()
 {
     return true;
 }
-}   // namespace ns_Script_VerifyOTPFunction
 
 // @f4 0x14052fa20
-namespace ns_Script_GetLegalDocsFunction {
 // Always true (a trivial override).
 bool Script_GetLegalDocsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetLegalDocsFunction
 
 // @f4 0x14052fa30
-namespace ns_Script_AcceptLegalDocFunction {
 // Always true (a trivial override).
 bool Script_AcceptLegalDocFunction()
 {
     return true;
 }
-}   // namespace ns_Script_AcceptLegalDocFunction
 
 // @f4 0x14052fa40
-namespace ns_Script_SubscribeUGCFunction {
 // Always true (a trivial override).
 bool Script_SubscribeUGCFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SubscribeUGCFunction
 
 // @f4 0x14052fa50
-namespace ns_Script_UnsubscribeUGCFunction {
 // Always true (a trivial override).
 bool Script_UnsubscribeUGCFunction()
 {
     return true;
 }
-}   // namespace ns_Script_UnsubscribeUGCFunction
 
 // @f4 0x14052fa60
-namespace ns_Script_GetSubscribedListFunction {
 // Always true (a trivial override).
 bool Script_GetSubscribedListFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetSubscribedListFunction
 
 // @f4 0x14052fa70
-namespace ns_Script_FollowUGCFunction {
 // Always true (a trivial override).
 bool Script_FollowUGCFunction()
 {
     return true;
 }
-}   // namespace ns_Script_FollowUGCFunction
 
 // @f4 0x14052fa80
-namespace ns_Script_UnfollowUGCFunction {
 // Always true (a trivial override).
 bool Script_UnfollowUGCFunction()
 {
     return true;
 }
-}   // namespace ns_Script_UnfollowUGCFunction
 
 // @f4 0x14052fa90
-namespace ns_Script_GetFollowedListFunction {
 // Always true (a trivial override).
 bool Script_GetFollowedListFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetFollowedListFunction
 
 // @f4 0x14052faa0
-namespace ns_Script_GetUGCDetailsFunction {
 // Always true (a trivial override).
 bool Script_GetUGCDetailsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetUGCDetailsFunction
 
 // @f4 0x14052fab0
-namespace ns_Script_DownloadUGCFunction {
 // Always true (a trivial override).
 bool Script_DownloadUGCFunction()
 {
     return true;
 }
-}   // namespace ns_Script_DownloadUGCFunction
 
 // @f4 0x140530b70
 namespace ns_Script_UpdateFlexSettings {
@@ -2170,13 +2100,11 @@ bool Script_UpdateFlexSettings(void* params, void* scriptData, void* subject, vo
 }   // namespace ns_Script_UpdateFlexSettings
 
 // @f4 0x140532570
-namespace ns_Script_ExportWorkshopPowerGrid {
 // Always false (a trivial override).
 bool Script_ExportWorkshopPowerGrid()
 {
     return false;
 }
-}   // namespace ns_Script_ExportWorkshopPowerGrid
 
 // @f4 0x140532580
 namespace ns_Script_EnterWorkshopMode {
@@ -2260,7 +2188,6 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* parameters, const cha
 }   // namespace ns_Script_ToggleVBlankOptim
 
 // @f4 0x1405326c0
-namespace ns_Script_ProcessValidDismemberments {
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
@@ -2275,7 +2202,6 @@ bool EnableOptionalActorState(void *context, void *argument, void *reference) {
   }
   return true;
 }
-}   // namespace ns_Script_ProcessValidDismemberments
 
 // @f4 0x1405326f0
 namespace ns_Script_ToggleSegmentVisibility {
@@ -2425,16 +2351,13 @@ bool Script_CallStackTraceDepth(void* a_paramInfo, void* a_scriptData, void* a_t
 }   // namespace ns_Script_CallStackTraceDepth
 
 // @f4 0x140532930
-namespace ns_Script_MatlockCapture {
 // Always true (a trivial override).
 bool Script_MatlockCapture()
 {
     return true;
 }
-}   // namespace ns_Script_MatlockCapture
 
 // @f4 0x140532940
-namespace ns_TESScriptFunctions_Console_lambda_b12aabf0_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -2454,10 +2377,8 @@ int TESScriptFunctions_Console_lambda_b12aabf0_operator_call(void* self, Closabl
     }
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_Console_lambda_b12aabf0_operator_call
 
 // @f4 0x140532970
-namespace ns_TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl {
 // An object with an update hook at slot 6.
 class Updatable
 {
@@ -2478,7 +2399,6 @@ int TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl(Updatable* obje
         object->Update();
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl
 
 // @f4 0x1405329e0
 namespace ns_TESScriptFunctions_Console_lambda_9c234c63_operator_call {
@@ -3339,7 +3259,6 @@ uint8_t GetFunctionFromPapyrusObject(SmartPtrHolder* apObjType, const String& as
 }   // namespace ns_GetFunctionFromPapyrusObject
 
 // @f4 0x140533380
-namespace ns_GetOldVariableValue {
 // addr: 0x140533380
 // src: public symbol PC_PDB_2019 0x140533380
 // GetOldVariableValue(asName, abWantRef, apScript, apScriptLocals, arValue)
@@ -3371,7 +3290,6 @@ bool GetOldVariableValue(const char* asName, bool abWantRef, LocalScript* apScri
     }
     return bResult;
 }
-}   // namespace ns_GetOldVariableValue
 
 // @f4 0x140533420
 namespace ns_CalculateFormFromString {
@@ -4605,7 +4523,6 @@ void SetDebugData(int value)
 #pragma push_macro("VPAD1")
 #pragma push_macro("VPAD20")
 #pragma push_macro("VPAD5")
-namespace ns_TESScriptFunctions_Console_lambda_a5f6bec2_operator_call {
 #define VPAD1(n) virtual void vp##n()
 #define VPAD5(n) VPAD1(n##_0); VPAD1(n##_1); VPAD1(n##_2); VPAD1(n##_3); VPAD1(n##_4)
 #define VPAD20(n) VPAD5(n##a); VPAD5(n##b); VPAD5(n##c); VPAD5(n##d)
@@ -4635,7 +4552,6 @@ uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
     }
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_Console_lambda_a5f6bec2_operator_call
 #pragma pop_macro("VPAD1")
 #pragma pop_macro("VPAD20")
 #pragma pop_macro("VPAD5")
@@ -4735,7 +4651,6 @@ unsigned int TESScriptFunctions_Console_lambda_f6eafd25_operator_call(Object* ap
 }   // namespace ns_TESScriptFunctions_Console_lambda_f6eafd25_operator_call
 
 // @f4 0x140535660
-namespace ns_StartQuestsFunctor {
 uint64_t BGSStoryTeller_BeginStartUpQuest(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -4750,7 +4665,6 @@ uint32_t StartQuestsFunctor(uint64_t apForm)
     BGSStoryTeller_BeginStartUpQuest(value2, apForm);
     return 1;
 }
-}   // namespace ns_StartQuestsFunctor
 
 // @f4 0x140535690
 namespace ns_CompleteAllQuestStagesFunctor {
@@ -4848,7 +4762,6 @@ namespace
 }   // namespace ns_CompleteAllQuestStagesFunctor
 
 // @f4 0x140535770
-namespace ns_TESScriptFunctions_Console_lambda_d9673309_operator_call {
 extern "C" {
     void TESQuestStage_SetDone(void* param_rcx, void* param_rdx, uint8_t param_r8);
 }
@@ -4862,7 +4775,6 @@ int32_t TESScriptFunctions_Console_lambda_d9673309_operator_call(void* self, voi
 
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_Console_lambda_d9673309_operator_call
 
 // @f4 0x1405357b0
 namespace ns_TESScriptFunctions_Console_lambda_6a8ffa4d_operator_call {
@@ -4891,7 +4803,6 @@ int TopicClearSayOncesFunctor(void* apArg1)
 }   // namespace ns_TopicClearSayOncesFunctor
 
 // @f4 0x140535810
-namespace ns_ClearSayOnceFlagFunctor {
 // src: reasoned name. A node with a BSTArray of child nodes at +0x50.
 class TreeNode {
 public:
@@ -4921,7 +4832,6 @@ uint32_t TreeNode::ClearSayOnceFlagFunctor(TreeNode* node)
     }
     return 1;
 }
-}   // namespace ns_ClearSayOnceFlagFunctor
 
 // @f4 0x140535860
 namespace ns_Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate {
@@ -4977,7 +4887,6 @@ void Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate(void* context, Re
 }   // namespace ns_Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate
 
 // @f4 0x1405358c0
-namespace ns_Script_ModifyFaceGen_ReplaceHeadTask_ctor {
 uint64_t BSFaceGenPendingHeadData_ctor(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, uint32_t, uint64_t);
 
 extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
@@ -4991,7 +4900,6 @@ uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
     return self;
 }
-}   // namespace ns_Script_ModifyFaceGen_ReplaceHeadTask_ctor
 
 // @f4 0x140535910
 namespace ns_Script_ModifyFaceGen_ReplaceHeadTask_PostProcess {
@@ -6066,13 +5974,11 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(Object
 }   // namespace ns_TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl
 
 // @f4 0x140536450
-namespace ns_ConvertFloat {
 // Reasoned: parses a float.
 float ConvertFloat(const char* text)
 {
     return (float)atof(text);
 }
-}   // namespace ns_ConvertFloat
 
 // @f4 0x140536490
 namespace ns_TESScriptFunctions_Console_lambda_bef55f28_operator_call {
@@ -8766,7 +8672,6 @@ SetPapyrusVarFuncImpl* std_Func_impl_ctor_TESScriptFunctions_Console(SetPapyrusV
 }   // namespace ns_std_Func_impl_ctor_TESScriptFunctions_Console
 
 // @f4 0x14053b340
-namespace ns_BSTThreadScrapFunction_ctor_SetPapyrusVarFunctor {
 void BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(void* apThis);
 
 void* BSTThreadScrapFunction_ctor_SetPapyrusVarFunctor(void* apThis)
@@ -8774,7 +8679,6 @@ void* BSTThreadScrapFunction_ctor_SetPapyrusVarFunctor(void* apThis)
 	BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_ctor_SetPapyrusVarFunctor
 
 // @f4 0x14053b360
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_ctor_TESScriptFunctions_Console {
@@ -11096,7 +11000,6 @@ uint32_t HolderArray::BSTArray_ForEach_lambda_9b8cb102()
 }   // namespace ns_BSTArray_ForEach_lambda_9b8cb102
 
 // @f4 0x14053ec00
-namespace ns_BSTArray_ForEach_lambda_b72aea2c {
 int TESScriptFunctions_Console_lambda_b72aea2c_operator_call( void* target, uint32_t* item );
 
 struct UInt32ArrayOwner // src: reasoned
@@ -11141,7 +11044,6 @@ int UInt32ArrayOwner::BSTArray_ForEach_lambda_b72aea2c( void* target ) const
     }
     return status;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_b72aea2c
 
 // @f4 0x14053ec70
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_bc844540 {
@@ -14329,7 +14231,6 @@ void Table::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Cal
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140541140
-namespace ns_NiBinaryStreamSave_unsigned_int {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -14376,7 +14277,6 @@ void NiBinaryStreamSave<uint32_t>(NiBinaryStream& stream, uint32_t* values, uint
     uint32_t elementSize = sizeof(uint32_t);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_unsigned_int
 
 // @f4 0x140541170
 namespace ns_NiStreamSaveBinary_unsigned_int_TESScriptFunctions_Console {
@@ -15433,7 +15333,6 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(SlotTable* tab
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48
 
 // @f4 0x140545ad0
-namespace ns_QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator {
 class SortCompare;
 
 // src: reasoned name. An array sorted in place with a quicksort over index ranges.
@@ -15465,10 +15364,8 @@ void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(S
         }
     }
 }
-}   // namespace ns_QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator
 
 // @f4 0x140545b50
-namespace ns_QuickSort_BSPointerHandle_TESObjectREFR {
 class ScrapSortCompare;
 
 // src: reasoned name. An array sorted in place with a quicksort over index ranges.
@@ -15501,10 +15398,8 @@ void SortedScrapArray::QuickSort_BSPointerHandle_TESObjectREFR(ScrapSortCompare&
         }
     }
 }
-}   // namespace ns_QuickSort_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140545bd0
-namespace ns_QuickSort_BSFixedString_int {
 class ScrapListCompare;
 
 // src: reasoned name. An array sorted in place with a quicksort over index ranges.
@@ -15537,7 +15432,6 @@ void SortedScrapList::QuickSort_BSFixedString_int(ScrapListCompare& compare)
         }
     }
 }
-}   // namespace ns_QuickSort_BSFixedString_int
 
 // @f4 0x140545c50
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
@@ -16023,7 +15917,6 @@ void LockedEntryMap::BSFaceGenModelMap_VisitMap_OutputFaceGenModelsToFile(MapVis
 }   // namespace ns_BSFaceGenModelMap_VisitMap_OutputFaceGenModelsToFile
 
 // @f4 0x140546480
-namespace ns_TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo {
 // src: reasoned name. A node with a BSTArray of child pointers at +0x50.
 class ChildList {
 public:
@@ -16053,7 +15946,6 @@ uint32_t ChildList::TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TES
     } while (result == 1);
     return result;
 }
-}   // namespace ns_TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo
 
 // @f4 0x1405464d0
 namespace ns_std_Allocate_Interface3D {
@@ -17411,7 +17303,6 @@ void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis)
 }   // namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor
 
 // @f4 0x140548870
-namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_TESScriptFunctions_Console {
 struct LockedRefObject;
 
 void BSScript_Object_IncRef(LockedRefObject* object);  // takes a reference (spin-locked count at +0x28)
@@ -17430,7 +17321,6 @@ LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* object)
     if (object)
         BSScript_Object_IncRef(object);
 }
-}   // namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_TESScriptFunctions_Console
 
 // @f4 0x140549120
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Callable_obj_TESScriptFunctions_Console {
@@ -17485,7 +17375,6 @@ RefStringPair* RefStringPair::std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Calla
 }   // namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Callable_obj_TESScriptFunctions_Console_2
 
 // @f4 0x140549440
-namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_TESScriptFunctions_Console {
 void std_Func_class_Resetm_BSContainer(void* apThis);
 
 void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_TESScriptFunctions_Console(void* apThis)
@@ -17493,10 +17382,8 @@ void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_TESScrip
 	std_Func_class_Resetm_BSContainer(apThis);
 	return apThis;
 }
-}   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_TESScriptFunctions_Console
 
 // @f4 0x140549550
-namespace ns_BSStream_ctor {
 extern const void* const BSStream_vftable[];
 extern uint8_t* NiStream_ctor(uint8_t*);
 
@@ -17508,7 +17395,6 @@ uint8_t* InitializeBSStream(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0x6f8) = 0;
     return fields;
 }
-}   // namespace ns_BSStream_ctor
 
 // @f4 0x1405495a0
 namespace ns_ConsoleData_ctor {
@@ -17539,7 +17425,6 @@ Object* ConsoleData_ctor(Object* apThis)
 }   // namespace ns_ConsoleData_ctor
 
 // @f4 0x1405496b0
-namespace ns_ForceReloadLoadingTask_ctor {
 extern "C" void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(void* self, void* a, uint32_t b);
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* self);
 extern "C" void* ForceReloadLoadingTask_vftable_QueuedFile;
@@ -17566,7 +17451,6 @@ extern "C" ForceReloadLoadingTask* ForceReloadLoadingTask_ctor(ForceReloadLoadin
     }
     return self;
 }
-}   // namespace ns_ForceReloadLoadingTask_ctor
 
 // @f4 0x140549720
 namespace ns_IUIMessageData_ctor {
@@ -17605,7 +17489,6 @@ Object* OutputFaceGenModelsToFile_ctor(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_OutputFaceGenModelsToFile_ctor
 
 // @f4 0x1405497e0
-namespace ns_OutputInfoStream_ctor {
 // Constructs the NiBinaryStream base.  src: reasoned name
 extern "C" void* NiBinaryStream_ctor(void* stream);
 
@@ -17636,7 +17519,6 @@ void* OutputInfoStream_Init(OutputInfoStream* self, void* path)
     self->field220 = 0;
     return self;
 }
-}   // namespace ns_OutputInfoStream_ctor
 
 // @f4 0x1405498a0
 namespace ns_BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console {

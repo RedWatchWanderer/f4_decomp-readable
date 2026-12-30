@@ -85,7 +85,6 @@ int NiRotKey_CreateFromStream()
 }   // namespace ns_NiRotKey_CreateFromStream
 
 // @f4 0x141c2dd30
-namespace ns_NiRotKey_LoadBinary {
 // The two halves of the object updated here.  src: reasoned name
 struct UpdateState {
     uint32_t m_uiField0;        // 0x00
@@ -101,7 +100,6 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
     NiAnimationKey_LoadBinary(state, argument);
     NiQuaternion_LoadBinary((char*)state + 4, argument);
 }
-}   // namespace ns_NiRotKey_LoadBinary
 
 // @f4 0x141c2dd70
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -111,7 +109,6 @@ void NiRotKey_SaveToStream()
 }
 
 // @f4 0x141c2dd80
-namespace ns_NiRotKey_SaveBinary {
 struct Arg1;
 
 struct Member4_Arg1
@@ -133,7 +130,6 @@ void NiRotKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiAnimationKey_SaveBinary();
 	NiQuaternion_SaveBinary(&apArg1->k4, auiArg0);
 }
-}   // namespace ns_NiRotKey_SaveBinary
 
 // @f4 0x141c2ddc0
 // src: PC_PDB_2019 0x141c2ddc0

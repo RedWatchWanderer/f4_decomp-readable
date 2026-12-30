@@ -3232,7 +3232,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor(void* apArg1, void* a
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_IHandlerFunctor_Actor
 
 // @f4 0x140f789b0
-namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -3251,7 +3250,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor(
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor
 
 // @f4 0x140f7c0a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActionActivateDoneHandler {

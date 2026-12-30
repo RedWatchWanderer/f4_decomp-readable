@@ -369,7 +369,6 @@ __m128 acos(float r)
 }   // namespace ns_hkMath_acos_hkbHandIkDriver
 
 // @f4 0x14187a640
-namespace ns_hkbHandIkDriver_ctor {
 // src: PC_PDB_2019 0x14187a640
 struct Rec {
     void* volatile vptr;
@@ -393,7 +392,6 @@ Rec* hkbHandIkDriver_ctor(Rec* self)
     self->isSetUp = 0;
     return self;
 }
-}   // namespace ns_hkbHandIkDriver_ctor
 
 // @f4 0x14187b600
 namespace ns_hkbHandIkDriver_reset {
@@ -1341,7 +1339,6 @@ template class hkArrayBase<hkbHandIkDriver::InternalHandData>;
 }   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clearAndDeallocate
 
 // @f4 0x14187d2d0
-namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_reserve {
 struct HashTable
 {
     int unk00;
@@ -1368,7 +1365,6 @@ HashSlot* hkArrayBase_hkbHandIkDriver_InternalHandData_reserve(HashTable* table,
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_reserve
 
 // @f4 0x14187d430
 namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clear {

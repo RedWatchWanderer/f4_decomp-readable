@@ -12,7 +12,6 @@
 #include "types/hkMallocAllocator.h"
 
 // @f4 0x1417fb100
-namespace ns_hkMallocAllocator_blockAlloc {
 struct Object {
     uint32_t unk00;
     uint32_t unk04;
@@ -30,7 +29,6 @@ void* hkMallocAllocator_blockAlloc(Object* allocator, int32_t size)
 
     return _aligned_malloc(size, allocator->size);
 }
-}   // namespace ns_hkMallocAllocator_blockAlloc
 
 // @f4 0x1417fb130
 namespace ns_hkMallocAllocator_blockFree {
@@ -87,7 +85,6 @@ int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
 }
 
 // @f4 0x1417fb180
-namespace ns_hkMallocAllocator_resetPeakMemoryStatistics {
 struct Record
 {
     unsigned int unk00;
@@ -100,7 +97,6 @@ void hkMallocAllocator_resetPeakMemoryStatistics(Record* record)
 {
     record->unk10 = record->unk0c;
 }
-}   // namespace ns_hkMallocAllocator_resetPeakMemoryStatistics
 
 // @f4 0x1417fb190
 namespace ns_hkMallocAllocator_ctor {

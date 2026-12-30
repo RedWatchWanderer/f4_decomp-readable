@@ -16,7 +16,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140c4cfc0
-namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* AccumulatingValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, v
     self->second = second;
     return self;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c4cfe0
-namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,17 +53,14 @@ bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(v
 
     return *this->slot == 0;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c4d020
-namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_ctor
 
 // @f4 0x140c4d030
 namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call {
@@ -102,7 +96,6 @@ bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c4d240
-namespace ns_AccumulatingValueModifierEffect_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct AccumulatingEffectSaveBuffer {
     void* vtable;
@@ -144,10 +137,8 @@ void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect
     AccumulatingEffectWrite(buffer, effect->unkAC);
     AccumulatingEffectWrite(buffer, effect->unkB0);
 }
-}   // namespace ns_AccumulatingValueModifierEffect_SaveGame
 
 // @f4 0x140c4d300
-namespace ns_AccumulatingValueModifierEffect_LoadGame {
 class AccumulatingSaveBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
 
@@ -190,7 +181,6 @@ void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectVie
     BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkAC, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkB0, 4, 4);
 }
-}   // namespace ns_AccumulatingValueModifierEffect_LoadGame
 
 // @f4 0x140c4d370
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
@@ -1112,7 +1102,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Accumu
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect
 
 // @f4 0x142a94110
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AccumulatingValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1120,7 +1109,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AccumulatingValueModifierEffect
 
 // @f4 0x142a94120
 void atexit_atonexit(void (*)());
@@ -1175,7 +1163,6 @@ void init_DEG_1_AccumulatingValueModifierEffect()
 }
 
 // @f4 0x142a94190
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_AccumulatingValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1183,10 +1170,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AccumulatingValueModifierEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect
 
 // @f4 0x142a941a0
-namespace ns_init_accumulatorRegistrar {
 extern unsigned char accumulatorRegistrar[];
 
 void AccumulatingValueModifierEffect_Instantiate();
@@ -1197,7 +1182,6 @@ void init_accumulatorRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(accumulatorRegistrar, 32, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_accumulatorRegistrar
 
 // @f4 0x142a941d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect {
@@ -1271,7 +1255,6 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 }
 
 // @f4 0x142bd4710
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1286,7 +1269,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect {

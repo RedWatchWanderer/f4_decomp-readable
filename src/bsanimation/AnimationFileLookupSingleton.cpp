@@ -2146,12 +2146,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Animati
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416eada0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier {
 void* BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier
 
 // @f4 0x1416eadb0
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray {
@@ -2565,7 +2563,6 @@ void init_EmptyAS()
 }   // namespace ns_init_EmptyAS
 
 // @f4 0x142ae0cc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton {
 struct StaticObject;
 extern StaticObject EmptyIdentifierSC_AnimationFileLookupSingleton;
 
@@ -2576,7 +2573,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton()
 {
     SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_AnimationFileLookupSingleton, NULL);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton
 
 // @f4 0x142ae0cd0
 namespace ns_init_ProjectFileInfoRootPathSC {

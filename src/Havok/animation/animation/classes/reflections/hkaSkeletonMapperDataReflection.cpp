@@ -12,11 +12,9 @@ void cleanupLoadedObjecthkaSkeletonMapperDataPartitionMappingRange(void*) {}
 }   // namespace ns_cleanupLoadedObjecthkaSkeletonMapperDataSimpleMapping
 
 // @f4 0x1419b3ea0
-namespace ns_cleanupLoadedObjecthkaSkeletonMapperDataChainMapping {
 void cleanupLoadedObjecthkaSkeletonMapperDataChainMapping()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkaSkeletonMapperDataChainMapping
 
 // @f4 0x1419b3eb0
 namespace ns_cleanupLoadedObjecthkaSkeletonMapperDataPartitionMappingRange {
@@ -48,13 +46,11 @@ void cleanupLoadedObjecthkaSkeletonMapperData(void)
 }   // namespace ns_cleanupLoadedObjecthkaSkeletonMapperData
 
 // @f4 0x1419b3ef0
-namespace ns_hkaSkeletonMapperData_operator_new {
 // src: PC_PDB_2019 0x1419b3ef0  static void* hkaSkeletonMapperData::operator new(unsigned __int64, void* p)
 void* hkaSkeletonMapperData_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkaSkeletonMapperData_operator_new
 
 // @f4 0x1419b3f00
 namespace ns_hkaSkeletonMapperData_operator_delete {
@@ -128,7 +124,6 @@ void init_hkaSkeletonMapperDataClass()
 }
 
 // @f4 0x142ae4e60
-namespace ns_init_hkaSkeletonMapperDataClass_Members {
 extern uint64_t hkaSkeletonMapperDataMappingTypeEnum;
 extern uint64_t hkaSkeletonMapperDataClass_Members_10_m_enum;
 
@@ -136,7 +131,6 @@ void init_hkaSkeletonMapperDataClass_Members()
 {
     hkaSkeletonMapperDataClass_Members_10_m_enum = hkaSkeletonMapperDataMappingTypeEnum;
 }
-}   // namespace ns_init_hkaSkeletonMapperDataClass_Members
 
 // @f4 0x142ae4e70
 namespace ns_init_hkaSkeletonMapperDataPartitionMappingRangeClass {

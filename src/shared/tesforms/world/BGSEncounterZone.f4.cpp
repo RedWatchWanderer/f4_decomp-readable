@@ -69,7 +69,6 @@ void BGSEncounterZone::CreateNoZone()
 }   // namespace ns_BGSEncounterZone_CreateNoZone
 
 // @f4 0x1403733c0
-namespace ns_TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA {
 struct ScrapBuffer
 {
     void* data;
@@ -214,7 +213,6 @@ bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, 
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA
 
 // @f4 0x1403735d0
 namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_ctor {

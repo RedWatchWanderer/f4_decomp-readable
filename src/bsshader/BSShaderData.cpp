@@ -5068,7 +5068,6 @@ void BSEffectShaderProperty_SetEnvmapTextureFilename(Obj* self) { BSFixedString_
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0
-namespace ns_BSEffectShaderProperty_SetFalloffData {
 uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
@@ -5082,7 +5081,6 @@ uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffD
     *reinterpret_cast<uint32_t*>(value2 + 0x44) = value8;
     return value8;
 }
-}   // namespace ns_BSEffectShaderProperty_SetFalloffData
 
 // @f4 0x1427ca0e0
 namespace ns_BSLightingShaderProperty_SetFresnelPower {

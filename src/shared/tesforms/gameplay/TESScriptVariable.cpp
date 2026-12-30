@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x140558150
-namespace ns_ScriptVariable_ctor_TESScriptVariable {
 struct Object
 {
 	unsigned __int64 u0;
@@ -22,10 +21,8 @@ Object* ScriptVariable_ctor_TESScriptVariable(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_ScriptVariable_ctor_TESScriptVariable
 
 // @f4 0x140558170
-namespace ns_ScriptVariable_ctor_TESScriptVariable_2 {
 struct DestString {
     char* data;
     unsigned int length;
@@ -70,7 +67,6 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&dest->text, name, 0);
     return dest;
 }
-}   // namespace ns_ScriptVariable_ctor_TESScriptVariable_2
 
 // @f4 0x140558220
 uint32_t TESFile_GetTESChunk(void*);
@@ -104,7 +100,6 @@ bool CompareNullableTextEqual(const char* const* lhs, const char* const* rhs)
 }
 
 // @f4 0x1405582e0
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable {
 struct FixedString {
     const char* data;
 
@@ -123,4 +118,3 @@ bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(c
         result = left->data != 0;
     return result != 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable

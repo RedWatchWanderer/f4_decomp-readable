@@ -196,7 +196,6 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 }   // namespace ns_TES_IsCellInLoadedArea
 
 // @f4 0x1400f73a0
-namespace ns_TES_IsCellLoaded {
 struct Item
 {
     uint8_t pad00[0x44];
@@ -229,7 +228,6 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
     }
     return result;
 }
-}   // namespace ns_TES_IsCellLoaded
 
 // @f4 0x1400f73d0
 namespace ns_TES_MoveInteriorCellToBufferPosition {
@@ -1081,7 +1079,6 @@ struct Ref { virtual void slot0();virtual void DeleteThis();long count; }; struc
 }   // namespace ns_NiPointer_LoadedAreaBound_dtor
 
 // @f4 0x140106720
-namespace ns_NiPointer_NiDirectionalLight_dtor {
 // Release a reference and delete the object when its count reaches zero.
 struct RefObject271 {
     virtual void Slot00();
@@ -1100,7 +1097,6 @@ void Pointer271::NiPointer_NiDirectionalLight_dtor()
     if (object && !InterlockedDecrement(&object->refCount))
         object->DeleteThis();
 }
-}   // namespace ns_NiPointer_NiDirectionalLight_dtor
 
 // @f4 0x140106740
 namespace ns_NiPointer_NiTexture_dtor {
@@ -1370,7 +1366,6 @@ RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_LoadedAreaBound_operator_assign
 
 // @f4 0x140106aa0
-namespace ns_NiPointer_NiAVObject_operator_assign_TES {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1386,7 +1381,6 @@ OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, Owne
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiAVObject_operator_assign_TES
 
 // @f4 0x140106ae0
 namespace ns_NiPointer_NiTexture_operator_assign_TES {

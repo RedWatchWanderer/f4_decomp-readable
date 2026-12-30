@@ -5,7 +5,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x140c3e6e0
-namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -72,4 +71,3 @@ inline EventSourceSingleton::EventSourceSingleton() {
 BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor

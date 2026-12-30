@@ -585,7 +585,6 @@ hkPackfileSectionHeader::hkPackfileSectionHeader()
 }   // namespace ns_hkPackfileSectionHeader_ctor
 
 // @f4 0x1417e1610
-namespace ns_hkSubStreamWriter_ctor {
 struct StreamWriter {
     void* vtable;
     uint32_t status;
@@ -606,7 +605,6 @@ StreamWriter* hkSubStreamWriter_ctor(StreamWriter* writer, void* stream)
     writer->result = ((uint32_t(__fastcall*)(void*))vtable[9])(stream);
     return writer;
 }
-}   // namespace ns_hkSubStreamWriter_ctor
 
 // @f4 0x1417e1650
 namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_dtor {
@@ -2182,7 +2180,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1417e2590
-namespace ns_hkSubStreamWriter_seek {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 uint64_t hkSubStreamWriter_seek(int64_t argument1,uint64_t argument2,uint64_t argument3,int argument4)
@@ -2193,7 +2190,6 @@ uint64_t hkSubStreamWriter_seek(int64_t argument1,uint64_t argument2,uint64_t ar
   ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x40)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(argument3));
   return argument2;
 }
-}   // namespace ns_hkSubStreamWriter_seek
 
 // @f4 0x1417e25c0
 namespace ns_hkSubStreamWriter_seekTellSupported {

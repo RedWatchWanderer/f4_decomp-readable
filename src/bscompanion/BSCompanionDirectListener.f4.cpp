@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x141b0cb00
-namespace ns_BSCompanionDirectListener_ctor {
 class BSFixedString
 {
 public:
@@ -27,4 +26,3 @@ void* ConstructCompanionDirectListener(void* listener)
         iSocketAcceptTimeoutMs_uValue_str, iSocketSendTimeoutMs_uValue_str, iSocketReceiveTimeoutMs_uValue_str);
     return listener;
 }
-}   // namespace ns_BSCompanionDirectListener_ctor

@@ -17,7 +17,6 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140cacea0
-namespace ns_BGSChargenUtils_ConvertTriangleCoordToWeight {
 struct TrianglePoint {
     float x, y;
     TrianglePoint(float x, float y) : x(x), y(y) {}
@@ -104,7 +103,6 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
            weights.b >= -0.0001f && weights.b <= 1.0001f &&
            weights.c >= -0.0001f && weights.c <= 1.0001f;
 }
-}   // namespace ns_BGSChargenUtils_ConvertTriangleCoordToWeight
 
 // @f4 0x140cad1b0
 namespace ns_BGSChargenUtils_ConvertWeightToTriangleCoord {
@@ -153,7 +151,6 @@ bool BGSChargenUtils::ConvertWeightToTriangleCoord(NiPoint2& arkOutCoords, const
 }   // namespace ns_BGSChargenUtils_ConvertWeightToTriangleCoord
 
 // @f4 0x140cad300
-namespace ns_BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord {
 typedef uint64_t code_t(...);
 
 float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
@@ -173,7 +170,6 @@ float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
   }
   return f1;
 }
-}   // namespace ns_BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord
 
 // @f4 0x140cae6b0
 namespace ns_BGSChargenUtils_SetFacialBoneRegionSliderValue {

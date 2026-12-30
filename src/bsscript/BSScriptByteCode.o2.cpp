@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 // @f4 0x1427898e0
-namespace ns_BSScript_ByteCode_Argument_WriteToStorage {
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
 struct StreamBuffer {
@@ -155,4 +154,3 @@ bool Argument::WriteToStorage(
 }
 } // namespace ByteCode
 } // namespace BSScript
-}   // namespace ns_BSScript_ByteCode_Argument_WriteToStorage

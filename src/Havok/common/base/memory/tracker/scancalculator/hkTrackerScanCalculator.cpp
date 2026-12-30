@@ -9,7 +9,6 @@
 #include "types/hkTrackerLayoutBlock.h"
 
 // @f4 0x141ac0e80
-namespace ns_hkTrackerScanCalculator_createSnapshot {
 struct Manager
 {
     virtual void unk00() = 0;
@@ -35,7 +34,6 @@ uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot
         (*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton))->unk38();
     return result;
 }
-}   // namespace ns_hkTrackerScanCalculator_createSnapshot
 
 // @f4 0x141ac1490
 namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkTrackerScanCalculator {

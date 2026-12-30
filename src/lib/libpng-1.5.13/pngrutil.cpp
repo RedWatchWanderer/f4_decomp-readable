@@ -113,7 +113,6 @@ void png_check_chunk_name(void* context, uint32_t chunkType)
 }
 
 // @f4 0x14247a8f0
-namespace ns_png_read_filter_row_up {
 typedef unsigned char png_byte;
 typedef png_byte* png_bytep;
 typedef const png_byte* png_const_bytep;
@@ -143,10 +142,8 @@ extern "C" void png_read_filter_row_up(png_row_infop row_info, png_bytep row, pn
         rp++;
     }
 }
-}   // namespace ns_png_read_filter_row_up
 
 // @f4 0x14247aba0
-namespace ns_png_read_filter_row {
 extern uint8_t png_read_filter_row_data;
 extern uint8_t png_read_filter_row_up_2;
 extern uint8_t png_read_filter_row_data_2;
@@ -183,7 +180,6 @@ void png_read_filter_row(Handler* self, void* arg2, void* arg3, void* arg4, int 
         ((HandlerFn)handlers[slot - 1])(arg2, arg3, arg4);
     }
 }
-}   // namespace ns_png_read_filter_row
 
 // @f4 0x14247b570
 namespace ns_png_handle_IEND {

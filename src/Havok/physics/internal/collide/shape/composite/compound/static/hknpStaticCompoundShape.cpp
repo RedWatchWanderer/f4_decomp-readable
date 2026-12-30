@@ -51744,7 +51744,6 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc) {
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicStoragePtr_SAHTask
 
 // @f4 0x1415714d0
-namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage6_Slot {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -51759,7 +51758,6 @@ void Buffer::hkArrayBase_clearAndDeallocate_Slot(MemoryInterface& memory) {
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage6_Slot
 
 // @f4 0x141571520
 namespace ns_hkArrayBase_unsigned_int64_clearAndDeallocate {
@@ -52502,7 +52500,6 @@ void hkcdStaticTree_Tree_LeafIndexCollector_append(Container* object, void* owne
 }   // namespace ns_hkcdStaticTree_Tree_LeafIndexCollector_append
 
 // @f4 0x141571f70
-namespace ns_hknpCompoundShapeInternalsKeyMask_calcSize {
 struct Obj
 {
     int hknpCompoundShapeInternalsKeyMask_calcSize();
@@ -52512,7 +52509,6 @@ int Obj::hknpCompoundShapeInternalsKeyMask_calcSize()
 {
     return 0x30;
 }
-}   // namespace ns_hknpCompoundShapeInternalsKeyMask_calcSize
 
 // @f4 0x141571f80
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_clear {
@@ -54043,7 +54039,6 @@ Entry* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpStaticCompoundShape
 }   // namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstance_hknpStaticCompoundShapeInternals
 
 // @f4 0x141572f10
-namespace ns_hknpCompoundShapeInternals_Accessor_1_getInstanceMask {
 // src: reasoned layout: a pointer array at +0x10
 struct List {
     void* unk00;    // 00
@@ -54065,18 +54060,14 @@ void* hknpCompoundShapeInternals_Accessor_1_getInstanceMask(const Owner* owner, 
     }
     return 0;
 }
-}   // namespace ns_hknpCompoundShapeInternals_Accessor_1_getInstanceMask
 
 // @f4 0x141572f30
-namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpStaticCompoundShapeInternals {
 int hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpStaticCompoundShapeInternals()
 {
     return 0;
 }
-}   // namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpStaticCompoundShapeInternals
 
 // @f4 0x141572f40
-namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_hknpStaticCompoundShape {
 struct Entry6 {
     uint8_t bytes[6];
 };
@@ -54089,7 +54080,6 @@ struct Holder {
 Entry6* hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_hknpStaticCompoundShape(Holder* holder, int index) {
     return holder->entries + index;
 }
-}   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_hknpStaticCompoundShape
 
 // @f4 0x141572f50
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_bool {
@@ -54510,7 +54500,6 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpSt
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpStaticCompoundShapeInternals
 
 // @f4 0x141573180
-namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_include {
 // src: reasoned; an axis-aligned box as two SSE vectors (min, max)
 struct Box {
     __m128 minimum;  // 00
@@ -54525,10 +54514,8 @@ void hkcdDynamicTree_CodecRaw_unsigned_int64_include(Box* box, const Box* other)
     box->minimum = _mm_min_ps(lo, other->minimum);
     box->maximum = _mm_max_ps(hi, other->maximum);
 }
-}   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_include
 
 // @f4 0x1415731a0
-namespace ns_hkcdDynamicTree_Tree_SAHTask_init_DynamicStoragePtr {
 struct SlotStore
 {
     long long unk00;
@@ -54542,10 +54529,8 @@ void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags
     self->payload = payload;
     self->flags = flags;
 }
-}   // namespace ns_hkcdDynamicTree_Tree_SAHTask_init_DynamicStoragePtr
 
 // @f4 0x1415731b0
-namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals {
 uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
@@ -54560,7 +54545,6 @@ uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCo
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
     return value7;
 }
-}   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals
 
 // @f4 0x1415731e0
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray {
@@ -54950,7 +54934,6 @@ void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t quer
 }
 
 // @f4 0x141573440
-namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals {
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
 
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
@@ -54980,7 +54963,6 @@ void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInte
   return;
 
 }
-}   // namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals
 
 // @f4 0x141573480
 namespace ns_hknpCompoundShapeInternals_ShapeCast_1_initialize {
@@ -55083,7 +55065,6 @@ void hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpStaticCompoundShapeIn
 }   // namespace ns_hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpStaticCompoundShapeInternals
 
 // @f4 0x141573540
-namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext {
 struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out
 {
     __m128   first;  // 0x00
@@ -55112,7 +55093,6 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Ob
     out->count = 0;
     out->owner = o;
 }
-}   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext
 
 // @f4 0x141573560
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalIndex {
@@ -56561,7 +56541,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141577660
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH {
 // hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH: runs the request against the target; reports success (1) when it produced a
 // result, otherwise, when option bit 1 is set, resets the state, and reports failure (0).
 
@@ -56596,7 +56575,6 @@ RequestResult RequestRunner::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage
     result.value = 0;
     return result;
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH
 
 // @f4 0x1415776f0
 namespace ns_hkcdDynamicTree_DynamicStorage_releaseAll_CodecRawUlong {
@@ -56879,14 +56857,12 @@ void hkcdStaticTree_Filtering_1_set(uint32_t* bits, int index, uint32_t value)
 }
 
 // @f4 0x141577b70
-namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb {
 void hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb(__m128 *destination, const __m128 *source) {
   __m128 first = source[0];
   destination[0] = first;
   __m128 second = source[1];
   destination[1] = second;
 }
-}   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb
 
 // @f4 0x141577b80
 // src: reasoned; bitwise AND of two 128-bit values into *result. Name unknown.
@@ -56896,16 +56872,13 @@ void hkIntVector_setAnd(__m128i* result, const __m128i* a, const __m128i* b)
 }
 
 // @f4 0x141577b90
-namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setChild {
 // src: reasoned - assigns an indexed 64-bit slot after five leading slots.
 void SetIndexedSlot(unsigned __int64* values, int index, unsigned __int64 value)
 {
     values[static_cast<__int64>(index) + 5] = value;
 }
-}   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setChild
 
 // @f4 0x141577ba0
-namespace ns_hkIntVector_setCombineHead8To16 {
 // Reasoned: interleaves the low bytes of two 128-bit values.
 struct hkIntVector_setCombineHead8To16_Vector
 {
@@ -56917,10 +56890,8 @@ void hkIntVector_setCombineHead8To16_Vector::hkIntVector_setCombineHead8To16(con
 {
     value = _mm_unpacklo_epi8(b.value, a.value);
 }
-}   // namespace ns_hkIntVector_setCombineHead8To16
 
 // @f4 0x141577bb0
-namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot {
 // The array descriptor holds a fixed 32-byte header, an element count and a
 // pointer to the element storage.
 struct ArrayView {
@@ -56946,7 +56917,6 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot(Array
     dst->header0 = src->header0;
     dst->header1 = src->header1;
 }
-}   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot
 
 // @f4 0x141577be0
 namespace ns_hkcdStaticTree_Codec3Axis6_setData {

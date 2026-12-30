@@ -897,13 +897,11 @@ size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint
 }
 
 // @f4 0x142933320
-namespace ns_std_vector_char_std_allocator_char_Inside {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
 bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_char_std_allocator_char_Inside
 
 // @f4 0x142933340
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter {
@@ -1555,7 +1553,6 @@ Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_eras
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase
 
 // @f4 0x142934130
-namespace ns_std_vector_char_std_allocator_char_push_back_FanFgFile {
 // std_vector_char_std_allocator_char_push_back_FanFgFile: appends a byte to a vector of chars, growing it by one when full. Handles a value
 // that lives inside the vector itself by re-reading it from its index after growing.
 
@@ -1590,7 +1587,6 @@ void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const ch
         ++last;
     }
 }
-}   // namespace ns_std_vector_char_std_allocator_char_push_back_FanFgFile
 
 // @f4 0x1429341c0
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize {

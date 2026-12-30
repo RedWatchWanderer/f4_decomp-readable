@@ -16,7 +16,6 @@ void cleanupLoadedObjecthknpMotionCinfo()
 }
 
 // @f4 0x141a6a730
-namespace ns_hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141a6a730
 struct hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag
 {
@@ -26,7 +25,6 @@ struct hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag
 hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag::hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a6a740
 // src: PC_PDB_2019 0x141a6a740  static void* hknpMotionCinfo::operator new(unsigned __int64, void* p)

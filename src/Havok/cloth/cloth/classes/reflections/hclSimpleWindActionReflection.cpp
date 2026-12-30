@@ -50,7 +50,6 @@ void* getVtablehclSimpleWindAction()
 }   // namespace ns_getVtablehclSimpleWindAction
 
 // @f4 0x141e01150
-namespace ns_hclAction_ctor_hkFinishLoadedObjectFlag {
 extern const char hclAction_vftable[];
 
 DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -58,7 +57,6 @@ DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
     self->dispatch = hclAction_vftable;
     return self;
 }
-}   // namespace ns_hclAction_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e01160
 extern const char hclSimpleWindAction_vftable[];
@@ -70,12 +68,10 @@ DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject
 }
 
 // @f4 0x141e01170
-namespace ns_hclSimpleWindAction_operator_new_hclSimpleWindActionReflection {
 void* hclSimpleWindAction_operator_new_hclSimpleWindActionReflection(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclSimpleWindAction_operator_new_hclSimpleWindActionReflection
 
 // @f4 0x141e01180
 namespace ns_hclAction_operator_delete {
@@ -150,7 +146,6 @@ void* DeletehclSimpleWindAction(void* object, uint32_t flags) {
 }   // namespace ns_hclSimpleWindAction_scalar_deleting_dtor
 
 // @f4 0x142b0e4f0
-namespace ns_init_hclSimpleWindActionClass {
 extern unsigned char hclSimpleWindAction_Members[];
 extern unsigned char hclActionClass[];
 extern unsigned char hclSimpleWindActionClass[];
@@ -161,7 +156,6 @@ void init_hclSimpleWindActionClass()
 {
     hkClass_ctor(hclSimpleWindActionClass, "hclSimpleWindAction", hclActionClass, 80, 0, 0, 0, 0, hclSimpleWindAction_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSimpleWindActionClass
 
 // @f4 0x142b0e560
 namespace ns_init_hclSimpleWindActionTypeInfo {

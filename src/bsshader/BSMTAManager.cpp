@@ -1293,7 +1293,6 @@ void BSMTAManager_CalculateBoneMatricesTask_Execute(void* apArg1)
 }
 
 // @f4 0x142861ab0
-namespace ns_BSMTAManager_RegisterBatchRendererPassTask_Execute {
 void BSBatchRenderer_RegisterPass(void* first, void* second);
 
 struct Pair {
@@ -1308,7 +1307,6 @@ void Pair::BSMTAManager_RegisterBatchRendererPassTask_Execute()
 {
     BSBatchRenderer_RegisterPass(first, second);
 }
-}   // namespace ns_BSMTAManager_RegisterBatchRendererPassTask_Execute
 
 // @f4 0x142861ac0
 namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute {

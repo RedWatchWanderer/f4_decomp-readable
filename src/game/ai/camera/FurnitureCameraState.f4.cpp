@@ -8,7 +8,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x141246100
-namespace ns_FurnitureCameraState_Begin {
 class Actor;
 
 enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
@@ -121,7 +120,6 @@ void FurnitureCameraState::Begin()
     fCurrentPitch = fTargetPitch;
     fCurrentYaw = fTargetYaw = targetYaw;
 }
-}   // namespace ns_FurnitureCameraState_Begin
 
 // @f4 0x142beedb0
 // src: PC_PDB_2019 0x142ac39e0: fFurnitureCameraAngle_G. One definition, two functions: its dynamic initializer 0x142ac39e0 and its atexit

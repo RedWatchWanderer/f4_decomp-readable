@@ -6,7 +6,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x142512240
-namespace ns_EditorNavMeshBounds_ComputeVertCollapseBoundsAreaDelta {
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -116,4 +115,3 @@ float EditorNavMeshBounds::ComputeVertCollapseBoundsAreaDelta(const EditorNavMes
     }
     return fArea;
 }
-}   // namespace ns_EditorNavMeshBounds_ComputeVertCollapseBoundsAreaDelta

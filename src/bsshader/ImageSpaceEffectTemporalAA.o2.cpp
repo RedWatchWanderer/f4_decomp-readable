@@ -32,7 +32,6 @@ Object* ImageSpaceEffectTemporalAA_ctor(Object* apThis)
 }   // namespace ns_ImageSpaceEffectTemporalAA_ctor
 
 // @f4 0x142873630
-namespace ns_ImageSpaceEffectTemporalAA_dtor {
 
 template <class T>
 struct EffectPassArray {
@@ -101,7 +100,6 @@ ImageSpaceEffectTemporalAA::~ImageSpaceEffectTemporalAA() {
     }
     ImageSpaceEffect_dtor(this);
 }
-}   // namespace ns_ImageSpaceEffectTemporalAA_dtor
 
 // @f4 0x142873880
 namespace ns_ImageSpaceEffectTemporalAA_Setup {

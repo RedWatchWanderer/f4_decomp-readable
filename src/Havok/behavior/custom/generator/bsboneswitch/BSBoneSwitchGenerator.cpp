@@ -171,7 +171,6 @@ void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& visitor)
 }   // namespace ns_BSBoneSwitchGenerator_collectBindables
 
 // @f4 0x141f5e8e0
-namespace ns_BSBoneSwitchGenerator_activate {
 struct Local8;
 class Object;
 struct Arg1;
@@ -216,7 +215,6 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 	apThis->V13(apArg1->u0, &kLocal8);
 	hkStringPtr_dtor(&kLocal8);
 }
-}   // namespace ns_BSBoneSwitchGenerator_activate
 
 // @f4 0x141f5e930
 class BSBoneSwitchGenerator;
@@ -336,7 +334,6 @@ void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
 }   // namespace ns_BSBoneSwitchGenerator_cloneNode
 
 // @f4 0x141f5ed60
-namespace ns_BSBoneSwitchGenerator_generate {
 struct Arg2;
 
 struct Arg2
@@ -352,7 +349,6 @@ void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apArg
 	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
 	BSBoneSwitchGeneratorUtils_generateInternal(auiArg0, apArg2, auiArg3);
 }
-}   // namespace ns_BSBoneSwitchGenerator_generate
 
 // @f4 0x141f5edb0
 class BSBoneSwitchGenerator;

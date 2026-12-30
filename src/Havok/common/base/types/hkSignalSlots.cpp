@@ -6,7 +6,6 @@
 #include <windows.h>
 
 // @f4 0x1416a5250
-namespace ns_hkSignal_unsubscribeAll {
 struct TaggedLink
 {
     uintptr_t full;
@@ -55,7 +54,6 @@ void hkSignal_unsubscribeAll(Container* obj, uintptr_t key)
         node = next;
     }
 }
-}   // namespace ns_hkSignal_unsubscribeAll
 
 // @f4 0x1416a52e0
 namespace ns_hkSignal_unsubscribeInternal {
@@ -123,7 +121,6 @@ hkBool hkSignal::unsubscribeInternal(void* object, const void* method, int lengt
 }   // namespace ns_hkSignal_unsubscribeInternal
 
 // @f4 0x1416a53b0
-namespace ns_hkSignal_find {
 struct TaggedNode;
 
 struct NodeVTable {
@@ -154,7 +151,6 @@ TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t f
     }
     return nullptr;
 }
-}   // namespace ns_hkSignal_find
 
 // @f4 0x1416a5430
 extern uint8_t str_empty_7[];

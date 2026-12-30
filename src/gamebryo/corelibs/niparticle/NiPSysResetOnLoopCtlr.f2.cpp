@@ -7,7 +7,6 @@
 #include <cmath>
 
 // @f4 0x141c77e40
-namespace ns_NiPSysResetOnLoopCtlr_Update {
 // The sentinel value marking an unset timer.  src: reasoned name
 extern "C" float real_ff7fffff;
 
@@ -51,7 +50,6 @@ void NiPSysResetOnLoopCtlr_Update(Controller* self, float* time)
 
     self->previous = self->current;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_Update
 
 // @f4 0x142af3c00
 extern "C" float real_3f758559;

@@ -291,7 +291,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_scalar_deleting_dtor
 
 // @f4 0x1418fd240
-namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -325,7 +324,6 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve
 
 // @f4 0x1418fd290
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve {

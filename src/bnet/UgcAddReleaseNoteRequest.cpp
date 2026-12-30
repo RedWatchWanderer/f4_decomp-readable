@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x14263e490
-namespace ns_bnet_UgcAddReleaseNoteRequest_ctor {
 // bnet::UgcAddReleaseNoteRequest constructor: sets up the "add release note" UGC
 // request and serialises content_id, note and platform into the JSON body.
 // src: RTTI (vftable ??_7UgcAddReleaseNoteRequest@bnet@@6B@)
@@ -73,10 +72,8 @@ bnet::UgcAddReleaseNoteRequest::UgcAddReleaseNoteRequest(const void* session, vo
     bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, str_platform, bnet::PlatformEnumToString(platform));
     bnet_impl_JsonBuilder_ObjectEnd(m_jsonWriter);
 }
-}   // namespace ns_bnet_UgcAddReleaseNoteRequest_ctor
 
 // @f4 0x14263e640
-namespace ns_bnet_UgcAddReleaseNoteRequest_dtor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 struct Member {
@@ -104,4 +101,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcAddReleaseNoteRequest_dtor

@@ -27,7 +27,6 @@
 #include "types/CustomActorPackageData.h"
 
 // @f4 0x1406e6e70
-namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -41,10 +40,8 @@ PairB220* BGSProcedureKeepAnEyeOn_lambda_3763db3e_ctor(PairB220* self, void* fir
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_ctor
 
 // @f4 0x1406e6e90
-namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -67,17 +64,14 @@ bool HolderStub::BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call
 
 // @f4 0x1406e6ed0
-namespace ns_BGSProcedureKeepAnEyeOn_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureKeepAnEyeOn_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureKeepAnEyeOn_lambda_3917b636_ctor
 
 // @f4 0x1406e6ee0
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_3917b636_operator_call {
@@ -1078,7 +1072,6 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuf
 }   // namespace ns_BGSProcedureKeepAnEyeOnExecState_LoadGame
 
 // @f4 0x1406e78a0
-namespace ns_BGSProcedureKeepAnEyeOnExecState_InitLoadGame {
 struct BGSProcedureDialogueActivateExecState_InitLoadGame_Sub {
     void* vtable;
 };
@@ -1102,7 +1095,6 @@ extern "C" void BGSProcedureKeepAnEyeOnExecState_InitLoadGame(BGSProcedureDialog
         reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, arg);
     }
 }
-}   // namespace ns_BGSProcedureKeepAnEyeOnExecState_InitLoadGame
 
 // @f4 0x1406e7900
 struct Target;
@@ -2133,7 +2125,6 @@ void init_DEG_1_BGSProcedureKeepAnEyeOn()
 }
 
 // @f4 0x142a5d220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureKeepAnEyeOn {
 extern unsigned char EmptyIdentifierSC_BGSProcedureKeepAnEyeOn[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2141,7 +2132,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureKeepAnEyeOn()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureKeepAnEyeOn, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureKeepAnEyeOn
 
 // @f4 0x142a5d230
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureKeepAnEyeOn {

@@ -14,7 +14,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140c842d0
-namespace ns_StaggerEffect_Start {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -171,4 +170,3 @@ void StaggerEffect::Start()
             0);
     }
 }
-}   // namespace ns_StaggerEffect_Start

@@ -24,7 +24,6 @@
 #include "shared/HandleTarget.h"
 
 // @f4 0x1406e0c10
-namespace ns_BGSProcedureForceGreet_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -38,10 +37,8 @@ PairB220* BGSProcedureForceGreet_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureForceGreet_lambda_3763db3e_ctor
 
 // @f4 0x1406e0c30
-namespace ns_BGSProcedureForceGreet_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -64,17 +61,14 @@ bool HolderStub::BGSProcedureForceGreet_lambda_3763db3e_operator_call(void **ite
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureForceGreet_lambda_3763db3e_operator_call
 
 // @f4 0x1406e0c70
-namespace ns_BGSProcedureForceGreet_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureForceGreet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureForceGreet_lambda_3917b636_ctor
 
 // @f4 0x1406e0c80
 namespace ns_BGSProcedureForceGreet_lambda_3917b636_operator_call {
@@ -1275,7 +1269,6 @@ void* BGSProcedureForceGreet::BGSProcedureForceGreet_scalar_deleting_dtor(unsign
 
 // @f4 0x1406e1990
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1286,7 +1279,6 @@ void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedu
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e19b0
@@ -1315,7 +1307,6 @@ bool BGSProcedureForceGreet::IsForceGreet()
 }   // namespace ns_BGSProcedureForceGreet_IsForceGreet
 
 // @f4 0x1406e19e0
-namespace ns_BGSPackageDataTopic_QData {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1325,7 +1316,6 @@ struct UnkObject {
 void* BGSPackageDataTopic_QData(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_BGSPackageDataTopic_QData
 
 // @f4 0x1406e19f0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes {
@@ -1338,7 +1328,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes(
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes
 
 // @f4 0x1406e1a10
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamTypes {
 extern "C" {
     extern void* kProcedureForceGreetParamTypes_0_pTypeCheck[];
 }
@@ -1347,7 +1336,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamT
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureForceGreetParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamTypes
 
 // @f4 0x1406e1a30
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes {
@@ -1414,7 +1402,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_QTypeS()
 }
 
 // @f4 0x1406e1a70
-namespace ns_MenuTopicManager_SetForceCameraRotation {
 // An object with a byte field at 0x5a; the words below it are not read here.
 struct FlagSetter
 {
@@ -1438,7 +1425,6 @@ void MenuTopicManager_SetForceCameraRotation(FlagSetter* target, uint8_t value)
 {
     target->value = value;
 }
-}   // namespace ns_MenuTopicManager_SetForceCameraRotation
 
 // @f4 0x142a5bbc0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureForceGreet {
@@ -1469,14 +1455,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureForceGreet
 
 // @f4 0x142a5bbf0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureForceGreet {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureForceGreet(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureForceGreet
 
 // @f4 0x142a5bc00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureForceGreet {
@@ -1728,7 +1712,6 @@ void init_DEG_1_BGSProcedureForceGreet()
 }   // namespace ns_init_DEG_1_BGSProcedureForceGreet
 
 // @f4 0x142a5be40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureForceGreet {
 extern unsigned char EmptyIdentifierSC_BGSProcedureForceGreet[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1736,7 +1719,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureForceGreet()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureForceGreet, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureForceGreet
 
 // @f4 0x142a5be50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureForceGreet {

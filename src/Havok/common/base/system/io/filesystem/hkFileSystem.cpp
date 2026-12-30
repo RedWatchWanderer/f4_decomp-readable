@@ -9,7 +9,6 @@
 #include "shared/hkRefObj.h"
 
 // @f4 0x1416de480
-namespace ns_hkFileSystem_Entry_getName {
 struct PathHolder
 {
     uint64_t unk00;
@@ -33,7 +32,6 @@ const char* hkFileSystem_Entry_getName(PathHolder* holder)
     }
     return (const char*)((uintptr_t)holder->path & ~(uintptr_t)1);
 }
-}   // namespace ns_hkFileSystem_Entry_getName
 
 // @f4 0x1416de4f0
 namespace ns_hkFileSystem_Entry_setAll {
@@ -70,7 +68,6 @@ void hkFileSystem::Entry::setAll(hkFileSystem* fs, const char* fullPath, hkFlags
 }   // namespace ns_hkFileSystem_Entry_setAll
 
 // @f4 0x1416de540
-namespace ns_hkFileSystem_Entry_openReader {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
@@ -78,10 +75,8 @@ uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,ui
   ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x20)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument2), (uint64_t)(argument1[1] & 0xfffffffffffffffe), (uint64_t)(argument3));
   return argument2;
 }
-}   // namespace ns_hkFileSystem_Entry_openReader
 
 // @f4 0x1416de570
-namespace ns_hkFileSystem_Entry_openWriter {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
@@ -89,7 +84,6 @@ uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,ui
   ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x28)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument2), (uint64_t)(argument1[1] & 0xfffffffffffffffe), (uint64_t)(argument3));
   return argument2;
 }
-}   // namespace ns_hkFileSystem_Entry_openWriter
 
 // @f4 0x1416de6a0
 namespace ns_hkFileSystem_Iterator_advance {
@@ -245,7 +239,6 @@ void* hkFileSystem_Entry_ctor(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hkFileSystem_Entry_ctor
 
 // @f4 0x1416debf0
-namespace ns_hkFileSystem_Entry_ctor_2 {
 struct Container
 {
     void* unk00;
@@ -266,7 +259,6 @@ Container* hkFileSystem_Entry_ctor_2(Container* self)
     self->unk20 = 0;
     return self;
 }
-}   // namespace ns_hkFileSystem_Entry_ctor_2
 
 // @f4 0x1416dec40
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_dtor {
@@ -548,7 +540,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign
 
 // @f4 0x1416def10
-namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew {
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -559,7 +550,6 @@ void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRef
     }
     self->m_pntr = e.m_pntr;
 }
-}   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew
 
 // @f4 0x1416defa0
 namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack {

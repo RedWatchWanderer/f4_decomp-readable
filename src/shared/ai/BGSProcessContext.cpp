@@ -11,7 +11,6 @@
 #include "shared/IAIWorldLocation.h"
 
 // @f4 0x140716ca0
-namespace ns_BGSProcessContext_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -25,10 +24,8 @@ PairB220* BGSProcessContext_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcessContext_lambda_3763db3e_ctor
 
 // @f4 0x140716cc0
-namespace ns_BGSProcessContext_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,17 +48,14 @@ bool HolderStub::BGSProcessContext_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcessContext_lambda_3763db3e_operator_call
 
 // @f4 0x140716d00
-namespace ns_BGSProcessContext_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcessContext_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcessContext_lambda_3917b636_ctor
 
 // @f4 0x140716d10
 namespace ns_BGSProcessContext_lambda_3917b636_operator_call {
@@ -269,7 +263,6 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialLocation
 
 // @f4 0x140716f70
-namespace ns_BGSVisitProceduresInitActorLocation_SetInitialTarget {
 struct Record
 {
     unsigned __int64 field00, field08;
@@ -288,7 +281,6 @@ void AssignNonnullObject(Record* record, void* object)
         record->assigned = 1;
     }
 }
-}   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialTarget
 
 // @f4 0x140716f90
 namespace ns_BGSVisitProceduresInitActorLocation_SetInitialRef {
@@ -334,7 +326,6 @@ extern "C" void BGSVisitProceduresInitActorLocation_SetInitialRef(HandleOwner* s
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialRef
 
 // @f4 0x140716ff0
-namespace ns_BGSVisitProceduresInitActorAnimPose_Visit {
 class Arg1;
 
 class Arg1
@@ -359,7 +350,6 @@ void BGSVisitProceduresInitActorAnimPose_Visit(void*, Arg1* apArg1, unsigned __i
 {
 	apArg1->V11(auiArg2);
 }
-}   // namespace ns_BGSVisitProceduresInitActorAnimPose_Visit
 
 // @f4 0x140717010
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_ctor {
@@ -420,7 +410,6 @@ void BGSVisitProceduresCheckGuardWarnTarget_Visit(Object* object, Interface* ind
 }   // namespace ns_BGSVisitProceduresCheckGuardWarnTarget_Visit
 
 // @f4 0x140717070
-namespace ns_BGSProcessParams_ctor {
 struct Actor; // src: PDB 1.10.155
 struct TESQuest; // src: PDB 1.10.155
 struct BGSPackageDataList; // src: PDB 1.10.155
@@ -484,10 +473,8 @@ BGSProcessParams::BGSProcessParams(
   bEvaluateConditions = abEvaluateConditions;
   bLoadIntoFurniture = abLoadIntoFurniture;
 }
-}   // namespace ns_BGSProcessParams_ctor
 
 // @f4 0x1407170e0
-namespace ns_BGSProcessContext_SetNodeSucceeded {
 struct OwnerState
 {
     char reserved[0x30];
@@ -511,10 +498,8 @@ void StateFlags_SetBoth(StateFlags* state)
     if (state->notifyOwner)
         state->owner->dirty = true;
 }
-}   // namespace ns_BGSProcessContext_SetNodeSucceeded
 
 // @f4 0x140717100
-namespace ns_BGSProcessContext_SetNodeFailed {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -524,10 +509,8 @@ struct UnkObject {
 void BGSProcessContext_SetNodeFailed(UnkObject* self) {
     self->unk10 = 1;
 }
-}   // namespace ns_BGSProcessContext_SetNodeFailed
 
 // @f4 0x140717110
-namespace ns_BGSVisitProceduresGetSandboxExecState_Visit {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -567,7 +550,6 @@ uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apP
     *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
     return value3;
 }
-}   // namespace ns_BGSVisitProceduresGetSandboxExecState_Visit
 
 // @f4 0x140717160
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -806,7 +788,6 @@ void init_DEG_1_BGSProcessContext()
 }   // namespace ns_init_DEG_1_BGSProcessContext
 
 // @f4 0x142a625e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext {
 extern unsigned char EmptyIdentifierSC_BGSProcessContext[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -814,7 +795,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcessContext, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext
 
 // @f4 0x142a625f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcessContext {

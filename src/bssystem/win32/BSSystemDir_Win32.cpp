@@ -112,7 +112,6 @@ uint32_t FindContext::BSSystemDir_DoOpen(const char* name)
 }   // namespace ns_BSSystemDir_DoOpen
 
 // @f4 0x141b56ce0
-namespace ns_BSSystemDir_DoClose {
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
 struct Finder {
@@ -130,7 +129,6 @@ int BSSystemDir_DoClose(Finder* finder)
     }
     return finder->result;
 }
-}   // namespace ns_BSSystemDir_DoClose
 
 // @f4 0x141b56d10
 namespace f4m_141b56d10 {

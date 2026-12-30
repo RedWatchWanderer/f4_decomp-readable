@@ -1967,7 +1967,6 @@ void SetPlayerHasTakenStackFunctor::SetPlayerHasTakenStackFunctor_WriteDataImpl(
 }   // namespace ns_SetPlayerHasTakenStackFunctor_WriteDataImpl
 
 // @f4 0x1401a5490
-namespace ns_BSTArray_begin_InventoryInterface {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner_1401a5490 {
     void* unk00;       // +0x00
@@ -1984,7 +1983,6 @@ void* BSTArray_begin_InventoryInterface(Owner_1401a5490* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_begin_InventoryInterface
 
 // @f4 0x1401a54b0
 namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin {

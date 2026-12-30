@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1425e03b0
-namespace ns_bnet_UgcChunkUploadResult_dtor {
 struct Mutex
 {
 	void bnet_impl_Mutex_lock();  // lock
@@ -73,7 +72,6 @@ void Node::bnet_UgcChunkUploadResult_dtor()
 		bnet_impl_detail_ToValue_ctor_helper(l);
 	}
 }
-}   // namespace ns_bnet_UgcChunkUploadResult_dtor
 
 // @f4 0x1425e0430
 namespace ns_bnet_UgcChunkUploadResult_UploadNextChunk {

@@ -6,7 +6,6 @@
 
 // @f4 0x141946c30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdWingedEdge_findVisibleTriangles {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdWingedEdge::findVisibleTriangles (0x141946c30, 334 bytes). Inline this text into the source; keep the shared include.
 //
@@ -212,5 +211,4 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::findVisibleTriangles(hkcdWinged
 	m_numFreeTriangle = m_numFreeTriangle + 1;
 	return status;
 }
-}   // namespace ns_hkcdWingedEdge_findVisibleTriangles
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

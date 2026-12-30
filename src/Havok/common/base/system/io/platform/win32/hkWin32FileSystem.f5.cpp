@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416dd640
-namespace ns_s_entryFromFindData {
 // src: PC_PDB_2019 (hkUtf8::Utf8FromWide: a temporary UTF-8 copy of a wide string)
 namespace hkUtf8
 {
@@ -67,4 +66,3 @@ void s_entryFromFindData(hkFileSystem::Entry& e, hkFileSystem* fs, const char* t
         s_convertWindowsFiletimeToUnixTime(f.ftLastWriteTime.dwHighDateTime, f.ftLastWriteTime.dwLowDateTime),
         s_combineHiLoDwords(f.nFileSizeHigh, f.nFileSizeLow));
 }
-}   // namespace ns_s_entryFromFindData

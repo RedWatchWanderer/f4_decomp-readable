@@ -139,7 +139,6 @@ void cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void)
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo
 
 // @f4 0x141def7f0
-namespace ns_finishLoadedObjecthkVariableTweakingHelper {
 void hkVariableTweakingHelper_ctor(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelper(void* object)
@@ -147,7 +146,6 @@ void finishLoadedObjecthkVariableTweakingHelper(void* object)
     if (object != 0)
         hkVariableTweakingHelper_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkVariableTweakingHelper
 
 // @f4 0x141def810
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelper {

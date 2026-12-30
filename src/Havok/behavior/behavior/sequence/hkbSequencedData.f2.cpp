@@ -5,7 +5,6 @@
 #include "types/hkbEventQueue.h"
 
 // @f4 0x141a79390
-namespace ns_hkbIntVariableSequencedData_update {
 class hkbSequence;
 
 struct hkbSymbolIdMap {
@@ -90,4 +89,3 @@ void hkbIntVariableSequencedData::update(hkbSequence *sequence, const hkbContext
   if (index != -1)
     context.getRootBehavior()->m_variableValueSet->m_words[index] = value;
 }
-}   // namespace ns_hkbIntVariableSequencedData_update

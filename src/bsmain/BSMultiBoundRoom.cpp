@@ -334,7 +334,6 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
 }
 
 // @f4 0x141caae90
-namespace ns_BSMultiBoundRoom_RemoveOccluder {
 struct KeyedListNode168 {
     KeyedListNode168* next;  // +0x00
     uint64_t unk08;          // +0x08
@@ -377,7 +376,6 @@ void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t key) {
         }
     }
 }
-}   // namespace ns_BSMultiBoundRoom_RemoveOccluder
 
 // @f4 0x141caaef0
 namespace ns_BSMultiBoundRoom_QPointWithin {
@@ -1275,14 +1273,12 @@ void NiTPointerListBase_NewItem_BSOcclusionShape(Object* apArg1)
 }   // namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape
 
 // @f4 0x141cab6c0
-namespace ns_BSCullingProcess_QCompoundFrustum {
 struct Obj {
     char m_pad_0x0[0x188];
     void* m_value;
 };
 
 void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->m_value; }
-}   // namespace ns_BSCullingProcess_QCompoundFrustum
 
 // @f4 0x141cab6d0
 namespace ns_NiTPointerListBase_Remove_BSOcclusionShape {

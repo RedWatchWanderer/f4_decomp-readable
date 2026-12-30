@@ -17,7 +17,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTree_rayCast_hknpCompressedMeshShapeInternals_RayCastQuery_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE 1
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION 1
@@ -1558,7 +1557,6 @@ struct hkcdSimdTree : public hkBaseObject
 
 // src: PC_PDB_2019 0x1415bd100
 template void hkcdSimdTree::rayCast<hknpCompressedMeshShapeInternals::RayCastQuery<1> >(const hkcdRay&, hknpCompressedMeshShapeInternals::RayCastQuery<1>&, bool, hkUint32) const;
-}   // namespace ns_hkcdSimdTree_rayCast_hknpCompressedMeshShapeInternals_RayCastQuery_1
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

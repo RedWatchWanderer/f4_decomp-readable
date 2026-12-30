@@ -368,14 +368,12 @@ void HandleMap::reserve(hkMemoryAllocator& alloc, int numElements) {
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve
 
 // @f4 0x1417f3bb0
-namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize {
 struct hkDataClass_MemberInfo {
  void* m_name; void* field08; void* field10; void* field18;
  hkDataClass_MemberInfo():m_name(0),field08(0),field10(0),field18(0){}
 };
 // src: PC_PDB_2019 0x1417f3bb0
 void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>* self,int size){self->setSize(size);}
-}   // namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize
 
 // @f4 0x1417f3c80
 namespace ns_hkMap_tryInsert_int_HandleOps {
@@ -471,7 +469,6 @@ int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert
 
 // @f4 0x1417f3d60
-namespace ns_Context_writeArray {
 struct Node
 {
     uint32_t tag;
@@ -560,4 +557,3 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
         }
     }
 }
-}   // namespace ns_Context_writeArray

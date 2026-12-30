@@ -718,7 +718,6 @@ uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** fo
 }   // namespace ns_DetectionManager_lambda_f114b8ba_operator_call
 
 // @f4 0x140f60f50
-namespace ns_Find_DetectionManager {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
@@ -731,7 +730,6 @@ int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_DetectionManager
 
 // @f4 0x140f60fa0
 namespace ns_Find_NiPointer_ActorKnowledge_BSTArray {
@@ -975,7 +973,6 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
 }
 
 // @f4 0x140f61320
-namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -991,7 +988,6 @@ OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager
 
 // @f4 0x140f613b0
 namespace ns_NiPointer_DetectionState_scalar_deleting_dtor {
@@ -2039,7 +2035,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Detect
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager
 
 // @f4 0x142ab28f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectionManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2047,7 +2042,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectionManager
 
 // @f4 0x142ab2900
 void atexit_atonexit(void (*)());
@@ -2113,7 +2107,6 @@ void init_DEG_1_DetectionManager()
 }   // namespace ns_init_DEG_1_DetectionManager
 
 // @f4 0x142ab2980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager {
 extern unsigned char EmptyIdentifierSC_DetectionManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2121,7 +2114,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DetectionManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager
 
 // @f4 0x142ab2990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectionManager {
@@ -2208,7 +2200,6 @@ void init_bhkConvert_vHk2BSScaleSC_DetectionManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectionManager
 
 // @f4 0x142be6da0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2223,7 +2214,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager
 
 // @f4 0x142be6e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager {

@@ -108,7 +108,6 @@ void hkbEventsFromRangeModifierInternalState_dtor(LocalObject* buffer)
 }   // namespace ns_hkbEventsFromRangeModifierInternalState_dtor
 
 // @f4 0x141de32f0
-namespace ns_hkbEventsFromRangeModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,7 +121,6 @@ void hkbEventsFromRangeModifierInternalState_operator_delete(GameObject* object,
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbEventsFromRangeModifierInternalState_operator_delete
 
 // @f4 0x142afbf60
 extern unsigned char hkbEventsFromRangeModifierInternalStateClass_Members[];

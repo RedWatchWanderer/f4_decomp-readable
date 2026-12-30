@@ -4421,7 +4421,6 @@ char* AliasAddPackagesToListFunc_ctor(char* self, char* arListA, char* arCurrent
 }   // namespace ns_AliasAddPackagesToListFunc_ctor
 
 // @f4 0x140de1c00
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem {
 struct PointerAtStart {
   void *pointer;
 };
@@ -4430,7 +4429,6 @@ void *BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem(
   object->pointer = value;
   return object;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem
 
 // @f4 0x140de1c10
 namespace ns_ActorUtils_ArmorRatingVisitor_ctor {
@@ -4904,7 +4902,6 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
 // @f4 0x140de24b0
-namespace ns_InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR {
 void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -4916,7 +4913,6 @@ char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, c
     InventoryInterface_Handle_ConstructHandle(self, &out1);
     return self;
 }
-}   // namespace ns_InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140de2540
 namespace ns_IdleMovementData_ctor_Actor {
@@ -6940,7 +6936,6 @@ void SmallArray::BSTSmallArray_SpellItem_1_dtor()
 }   // namespace ns_BSTSmallArray_SpellItem_1_dtor
 
 // @f4 0x140de46a0
-namespace ns_BSTSmartPointer_dtor_IMovementPlayIdleResult {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
@@ -6955,7 +6950,6 @@ void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
         return;
     }
 }
-}   // namespace ns_BSTSmartPointer_dtor_IMovementPlayIdleResult
 
 // @f4 0x140de4720
 namespace ns_BSTTuple_dtor_BSPathingSolution {
@@ -7680,7 +7674,6 @@ void OffsetCallback::ActorMovementMessageMap_MessageHandlerWrapper_operator_call
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToMultiple
 
 // @f4 0x140de5a70
-namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunctor {
 struct UnkTyped
 {
     void* type;  // 00
@@ -7708,7 +7701,6 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunc
     }
     return result;
 }
-}   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunctor
 
 // @f4 0x140de5ad0
 namespace ns_AddPackagesToListFunc_operator_call {
@@ -8968,7 +8960,6 @@ unsigned int __fastcall FindObjRefIDFunctor::FindObjRefIDFunctor_operator_call_E
 }   // namespace ns_FindObjRefIDFunctor_operator_call_ExtraDataList
 
 // @f4 0x140de6310
-namespace ns_FinishLoadGameMagicCasterVisitor_operator_call {
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -9007,7 +8998,6 @@ bool FinishLoadGameMagicCasterVisitor_operator_call(void *holder, VirtualObject 
   }
   return true;
 }
-}   // namespace ns_FinishLoadGameMagicCasterVisitor_operator_call
 
 // @f4 0x140de6340
 namespace ns_FlagRestartMagicShaderForActorFunctor_operator_call {
@@ -11597,7 +11587,6 @@ uint32_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor(Pointer
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor
 
 // @f4 0x140de8b30
-namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add {
 char* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -11617,7 +11606,6 @@ uint32_t BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add(char* se
     uint32_t value6 = value5 - 1;
     return value6;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140de8b90
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_AddUninitialized {
@@ -12315,7 +12303,6 @@ void BSTEventSinkMurderCrime_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140de9450
-namespace ns_BSTArray_Clear_PerkValueChangedEvent {
 struct EntryArray
 {
     void* entries;
@@ -12335,7 +12322,6 @@ void BSTArray_Clear_PerkValueEvents(EntryArray* array, bool releaseStorage)
         array->count = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_PerkValueChangedEvent
 
 // @f4 0x140de9480
 namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate {
@@ -13433,12 +13419,10 @@ void BSTArray_DestructItems_ActorItemEquipped()
 }   // namespace ns_BSTArray_DestructItems_ActorItemEquipped
 
 // @f4 0x140dea3f0
-namespace ns_BSTArray_DestructItems_ActorKill {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ActorKill()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_ActorKill
 
 // @f4 0x140dea400
 namespace ns_BSTArray_DestructItems_AssaultCrime {
@@ -13465,12 +13449,10 @@ void BSTArray_DestructItems_DisarmedEvent()
 }   // namespace ns_BSTArray_DestructItems_DisarmedEvent
 
 // @f4 0x140dea430
-namespace ns_BSTArray_DestructItems_FactionRankChange {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_FactionRankChange()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_FactionRankChange
 
 // @f4 0x140dea440
 namespace ns_BSTArray_DestructItems_GrandTheftHorse {
@@ -13497,12 +13479,10 @@ void BSTArray_DestructItems_bhkCharacterMoveFinishEvent()
 }   // namespace ns_BSTArray_DestructItems_bhkCharacterMoveFinishEvent
 
 // @f4 0x140dea470
-namespace ns_BSTArray_DestructItems_bhkCharacterStateChangeEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_bhkCharacterStateChangeEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_bhkCharacterStateChangeEvent
 
 // @f4 0x140dea480
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems {
@@ -13808,7 +13788,6 @@ float Actor_GetAcrobatics()
 }   // namespace ns_Actor_GetAcrobatics
 
 // @f4 0x140dea8e0
-namespace ns_Actor_GetActionSoundValue {
 struct C {
     long long unk00;
     long long unk08;
@@ -13936,7 +13915,6 @@ unsigned int Actor_GetActionSoundValue(C* self)
 {
     return self->unk39c;
 }
-}   // namespace ns_Actor_GetActionSoundValue
 
 // @f4 0x140dea8f0
 namespace ns_Actor_GetActorLevel {
@@ -14001,7 +13979,6 @@ void* DialogueResponse_GetAnimArchTypeKeyword(UnkObject* self) {
 }   // namespace ns_DialogueResponse_GetAnimArchTypeKeyword
 
 // @f4 0x140dea940
-namespace ns_ActorUtils_ArmorRatingVisitor_GetArmorCount {
 struct UnknownRecord
 {
     int unk00;
@@ -14024,7 +14001,6 @@ int ActorUtils_ArmorRatingVisitor_GetArmorCount(const UnknownRecord* record)
 {
     return record->unk38;
 }
-}   // namespace ns_ActorUtils_ArmorRatingVisitor_GetArmorCount
 
 // @f4 0x140dea950
 namespace ns_BSTArray_GetAt_BSPointerHandle {

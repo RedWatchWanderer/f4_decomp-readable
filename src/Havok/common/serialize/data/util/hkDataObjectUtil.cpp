@@ -2481,7 +2481,6 @@ template hkDataObject_Handle hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
 }   // namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417de350
-namespace ns_hkMapBase_hasKey_hkDataObject_Handle_hkMapOperations {
 struct QueryContext
 {
     uint64_t unk00;
@@ -2498,7 +2497,6 @@ bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, 
     *output = value <= context->limit;
     return output;
 }
-}   // namespace ns_hkMapBase_hasKey_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417de3f0
 namespace ns_hkMapBase_init_hkDataObjectUtil {

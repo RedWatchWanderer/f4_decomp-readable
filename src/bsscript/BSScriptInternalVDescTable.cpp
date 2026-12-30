@@ -10,14 +10,12 @@
 #include "MemoryManager.h"
 
 // @f4 0x142793f90
-namespace ns_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable {
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable
 
 // @f4 0x1427940a0
 namespace ns_BSScript_Internal_VDescTable_dtor {
@@ -361,7 +359,6 @@ void* BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor(void* apArg1, un
 }   // namespace ns_BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor
 
 // @f4 0x1427946e0
-namespace ns_BSScript_Internal_HashToSlot {
 void* BSFixedString_QString(void* name);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, void* text, uint32_t mode, uint32_t seed);
 
@@ -372,7 +369,6 @@ uint32_t BSScript_Internal_HashToSlot(void* name, uint32_t mask)
     BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(name), 2, 0);
     return hash & mask;
 }
-}   // namespace ns_BSScript_Internal_HashToSlot
 
 // @f4 0x142b492e0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable {

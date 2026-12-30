@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e1a9b0
-namespace ns_hknpFixedClosestHitCollector_addHit {
 struct hknpCollisionResult {
     struct BodyInfo {
         hkUint32 m_bodyId;
@@ -80,4 +79,3 @@ void hknpCollector::addHit(const hknpCollisionResult& hit) {
     m_maxHitIdx = m_hits.getSize() - 1;
     m_earlyOut.setAll(m_hits[m_maxHitIdx].m_fraction);
 }
-}   // namespace ns_hknpFixedClosestHitCollector_addHit

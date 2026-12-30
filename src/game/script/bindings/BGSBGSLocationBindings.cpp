@@ -2678,7 +2678,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 }
 
 // @f4 0x1413ae060
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_bool {
 // BSTScatterTableEntry<BGSLocation*, bool>: one slot of the hash table.
 struct BGSLocationBoolEntry {
     void* key;
@@ -2713,7 +2712,6 @@ BGSLocationBoolEntry* BGSLocationBoolEntryKernel::GetNewEntry(BGSLocationBoolEnt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_bool
 
 // @f4 0x1413ae0c0
 namespace ns_BSScript_NativeFunction0_BGSLocation_void_HasStub {
@@ -2918,7 +2916,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSLocation_bool(unsigned int* ri
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool
 
 // @f4 0x1413ae1c0
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSLocation_bool {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2940,7 +2937,6 @@ void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, vo
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSLocation_bool
 
 // @f4 0x1413ae1e0
 namespace ns_BSScript_SelfTraits_BGSLocation_IsValid {
@@ -3765,14 +3761,12 @@ void* BSTScatterTableEntry_QKey_BGSLocation_bool(void* value)
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSLocation_bool
 
 // @f4 0x1413ae960
-namespace ns_BGSLocation_QLocationEverCleared {
 // movzx eax, byte ptr [rcx + 0x135]. // src: reasoned name
 
 unsigned char BGSLocation_QLocationEverCleared(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BGSLocation *)self)->bEverCleared;
 }
-}   // namespace ns_BGSLocation_QLocationEverCleared
 
 // @f4 0x1413ae970
 namespace ns_BSTHashMapBase_QSize_BGSLocation {

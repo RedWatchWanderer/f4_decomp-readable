@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x14265ea50
-namespace ns_bnet_RecoverPasswordRequest_ctor {
 namespace bnet_HttpRequest_ctor_bnet_std {
 
 struct JsonWriter {
@@ -55,10 +54,8 @@ RecoverPasswordRequest::RecoverPasswordRequest(
 }
 
 }  // namespace bnet
-}   // namespace ns_bnet_RecoverPasswordRequest_ctor
 
 // @f4 0x14265ebb0
-namespace ns_bnet_RecoverPasswordRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -84,10 +81,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_RecoverPasswordRequest_dtor
 
 // @f4 0x14265ed70
-namespace ns_bnet_RecoverPasswordRequest_ApplyResponse {
 // src: RTTI (bnet::RecoverPasswordRequest, virtual function slot 3)
 
 struct bnet_RecoverPasswordResult {
@@ -147,4 +142,3 @@ bnet_RecoverPasswordResult* bnet_RecoverPasswordRequest_ApplyResponse(bnet_Recov
 
     return result;
 }
-}   // namespace ns_bnet_RecoverPasswordRequest_ApplyResponse

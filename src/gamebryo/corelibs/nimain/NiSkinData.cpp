@@ -22,7 +22,6 @@
 #include "NiMatrix3.h"
 
 // @f4 0x141bccb10
-namespace ns_NiSkinData_LinkObject {
 void NiObject_LinkObject();
 
 void NiSkinData_LinkObject(void)
@@ -30,7 +29,6 @@ void NiSkinData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiSkinData_LinkObject
 
 // @f4 0x141bccb20
 unsigned char NiObject_RegisterStreamables();
@@ -921,7 +919,6 @@ const NiRTTI* NiSkinData::GetRTTI() const
 }   // namespace ns_NiSkinData_GetRTTI
 
 // @f4 0x141bcda90
-namespace ns_NiMessageBox {
 typedef uint64_t (*HelperCallback141bcda90_e)();
 
 extern uint64_t NiMessageBox_ms_pfnMessageBox;
@@ -935,7 +932,6 @@ uint64_t NiMessageBox()
         return reinterpret_cast<HelperCallback141bcda90_e>(value1)();
     }
 }
-}   // namespace ns_NiMessageBox
 
 // @f4 0x142aefc40
 struct TypeRegistration;

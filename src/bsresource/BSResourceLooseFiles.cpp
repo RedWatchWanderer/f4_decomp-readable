@@ -488,7 +488,6 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
 }   // namespace ns_BSResource_LooseFileLocation_DoTraversePrefix
 
 // @f4 0x141b847f0
-namespace ns_BSResource_LooseFileLocation_DoGetInfo_Location {
 int BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(void* object, void* a, void* b, void* c);
 
 // src: reasoned; stores the object in *result when BSResource_LooseFileLocation_DoGetInfo_LocationTraverser succeeds (returns 0). Name unknown.
@@ -498,7 +497,6 @@ void BSResource_LooseFileLocation_DoGetInfo_Location(void* object, void* a, void
         *result = object;
     }
 }
-}   // namespace ns_BSResource_LooseFileLocation_DoGetInfo_Location
 
 // @f4 0x141b84820
 namespace ns_BSResource_LooseFileLocation_DoDelete {
@@ -574,7 +572,6 @@ void BSResource_LooseFileLocation_DoGetName(Object* apArg1)
 }   // namespace ns_BSResource_LooseFileLocation_DoGetName
 
 // @f4 0x141b84910
-namespace ns_BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize {
 struct UnknownRecord
 {
     int unk00;
@@ -589,7 +586,6 @@ int BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize(const UnknownRecord
 {
     return record->unk18;
 }
-}   // namespace ns_BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize
 
 // @f4 0x141b84920
 // Does nothing (an empty override or callback).
@@ -776,7 +772,6 @@ int BSResource_LooseFileAsyncChild_DoOpen(LooseFileAsyncChild* self)
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoOpen
 
 // @f4 0x141b84b30
-namespace ns_BSResource_LooseFileAsyncChild_DoClose {
 struct AsyncTarget {
     virtual void slot00();
     virtual void slot08();
@@ -796,7 +791,6 @@ void BSResource_LooseFileAsyncChild_DoClose(char* self)
     } while (_InterlockedCompareExchange(&target->flags, expected & ~0xe, expected) != expected);
     target->slot10();
 }
-}   // namespace ns_BSResource_LooseFileAsyncChild_DoClose
 
 // @f4 0x141b84b60
 namespace ns_BSResource_LooseFileAsyncChild_DoClone {
@@ -927,7 +921,6 @@ int32_t RangeAllocator::BSResource_LooseFileAsyncChild_DoStartPacketAlignedBuffe
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoStartPacketAlignedBufferedRead
 
 // @f4 0x141b84c70
-namespace ns_BSResource_LooseFileAsyncChild_DoStartWrite {
 // Completion functor whose OVERLAPPED block the file write fills in.  src: RTTI (LooseFileAsyncBase::FunctorType)
 struct AsyncFunctor {
     const void* const* vtable;   // 0x00
@@ -1013,7 +1006,6 @@ uint32_t AsyncChild::BSResource_LooseFileAsyncChild_DoStartWrite(const void* buf
     }
     return 3;
 }
-}   // namespace ns_BSResource_LooseFileAsyncChild_DoStartWrite
 
 // @f4 0x141b84ce0
 namespace ns_BSResource_LooseFileAsyncChild_DoTruncate {
@@ -2060,17 +2052,14 @@ LooseFileAsyncStream::~LooseFileAsyncStream()
 }   // namespace ns_BSResource_LooseFileAsyncStream_dtor
 
 // @f4 0x141b85950
-namespace ns_BSResource_LooseFileAsyncBase_FunctorType_operator_call {
 // mov qword ptr [rcx + 0x30], r8. // src: reasoned name
 
 void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a2, void* a3, void* a4)
 {
     *(void**)((char*)self + 0x30) = a3;
 }
-}   // namespace ns_BSResource_LooseFileAsyncBase_FunctorType_operator_call
 
 // @f4 0x141b85960
-namespace ns_BSResource_LocationTraverser_operator_call {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2083,7 +2072,6 @@ void BSResource_LocationTraverser_operator_call(__int64 a0)
     ((vc0*)((__int64)(a0)))->s1();
     return;
 }
-}   // namespace ns_BSResource_LocationTraverser_operator_call
 
 // @f4 0x141b85970
 namespace ns_BSResource_StreamBuffer_scalar_deleting_dtor {
@@ -3236,7 +3224,6 @@ uint32_t Stream::BSResource_LooseFileAsyncStream_DoStartRead(void* buffer, uint6
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoStartRead
 
 // @f4 0x141b867f0
-namespace ns_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead {
 struct Part28_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead { void* a; void* b; };
 struct Part38_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead { void* a; };
 
@@ -3263,7 +3250,6 @@ uint32_t Holder_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead::BSResou
         result = 0;
     return result;
 }
-}   // namespace ns_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead
 
 // @f4 0x141b86870
 namespace ns_BSResource_LooseFileAsyncStream_DoStartWrite {
@@ -3365,7 +3351,6 @@ void BSResource_LooseFileAsyncStream_DoWait(Object* apArg1)
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoWait
 
 // @f4 0x141b86930
-namespace ns_BSResource_LooseFileStream_DoWaitTags {
 extern "C" bool BSSystemFileStreamer_QEnabled(void* self);
 extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* self, uint32_t a, bool b, void* c);
 
@@ -3377,7 +3362,6 @@ extern "C" uint32_t BSResource_LooseFileStream_DoWaitTags(void* self, void* a, u
     }
     return 8;
 }
-}   // namespace ns_BSResource_LooseFileStream_DoWaitTags
 
 // @f4 0x141b86990
 namespace ns_BSResource_LooseFileStream_DoWrite {
@@ -4154,7 +4138,6 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_ReadAt
 
 // @f4 0x141b87910
-namespace ns_BSSystemFile_SetEndOfFile {
 extern "C" {
 
     int32_t BSSystemFile_DoSetEndOfFile();
@@ -4169,7 +4152,6 @@ void BSSystemFile_SetEndOfFile(int32_t* out_val) {
 
     out_val[0] |= result;
 }
-}   // namespace ns_BSSystemFile_SetEndOfFile
 
 // @f4 0x141b87930
 namespace ns_BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead {
@@ -4427,7 +4409,6 @@ void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const c
 }
 
 // @f4 0x141b87b70
-namespace ns_BSSystemFile_Truncate {
 extern "C" {
 
     int32_t BSSystemFile_DoTruncate();
@@ -4442,7 +4423,6 @@ void BSSystemFile_Truncate(int32_t* out_val) {
 
     out_val[0] |= result;
 }
-}   // namespace ns_BSSystemFile_Truncate
 
 // @f4 0x141b87b90
 namespace ns_BSResource_LooseFileAsyncBase_Truncate {
@@ -4522,7 +4502,6 @@ BSResource::ErrorCode BSResource::LooseFileDetail::LooseFileAsyncBase::Truncate(
 }   // namespace ns_BSResource_LooseFileAsyncBase_Truncate
 
 // @f4 0x141b87c20
-namespace ns_BSResource_LooseFileAsyncBase_FunctorType_Wait {
 uint64_t BSSystemFileAsyncFunctor_Wait(uint64_t, uint32_t);
 
 uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t auiTransferred, uint64_t abBlock)
@@ -4536,7 +4515,6 @@ uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t 
     *reinterpret_cast<uint64_t*>(auiTransferred) = 0;
     return callResult1;
 }
-}   // namespace ns_BSResource_LooseFileAsyncBase_FunctorType_Wait
 
 // @f4 0x141b87c70
 namespace ns_BSResource_LooseFileAsyncBase_WaitOperation {

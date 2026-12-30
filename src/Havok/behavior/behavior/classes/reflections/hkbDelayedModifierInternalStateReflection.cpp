@@ -83,7 +83,6 @@ void* hkbDelayedModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbDelayedModifierInternalState_dtor
 
 // @f4 0x141de1920
-namespace ns_hkbDelayedModifierInternalState_operator_new_hkbDelayedModifierInternalStateReflectio {
 class hkbDelayedModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +92,6 @@ void * hkbDelayedModifierInternalState::operator new(unsigned __int64, void * ar
 {
     return arg1;
 }
-}   // namespace ns_hkbDelayedModifierInternalState_operator_new_hkbDelayedModifierInternalStateReflectio
 
 // @f4 0x141de1930
 namespace ns_hkbDelayedModifierInternalState_operator_delete {

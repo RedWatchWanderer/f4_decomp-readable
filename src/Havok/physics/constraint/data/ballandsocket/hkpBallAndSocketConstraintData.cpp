@@ -15,7 +15,6 @@
 #include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192d3b0
-namespace ns_hkpBallAndSocketConstraintData_setInBodySpace {
 struct Transform
 {
     uint8_t unk00[0x30];
@@ -28,7 +27,6 @@ void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128
     self->field30 = *a;
     self->field40 = *b;
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_setInBodySpace
 
 // @f4 0x14192d3d0
 namespace ns_hkpBallAndSocketConstraintData_setInWorldSpace {
@@ -259,7 +257,6 @@ Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* ap
 }   // namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x14192d5a0
-namespace ns_hkpBallAndSocketConstraintData_setInertiaStabilizationFactor {
 extern float real_3f800000;
 
 struct Out { int value; };
@@ -276,7 +273,6 @@ Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, 
     self->value = clampval(out, val, 0.0f, real_3f800000);
     return out;
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_setInertiaStabilizationFactor
 
 // @f4 0x14192d620
 #pragma push_macro("HK_FORCE_INLINE")

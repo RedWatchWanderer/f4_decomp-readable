@@ -272,9 +272,7 @@ void* CreatureSounds_QAwakeTag()
 }   // namespace ns_CreatureSounds_QAwakeTag
 
 // @f4 0x1405a1b50
-namespace ns_CreatureSounds_lambda_4031924e_ctor {
 void* CreatureSounds_lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_CreatureSounds_lambda_4031924e_ctor
 
 // @f4 0x1405a1b60
 class TESFile;

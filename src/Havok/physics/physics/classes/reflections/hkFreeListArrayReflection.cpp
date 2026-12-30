@@ -12,14 +12,11 @@
 #include "havok_base.h"
 
 // @f4 0x141994850
-namespace ns_finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations {
 void finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations()
 {
 }
-}   // namespace ns_finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations
 
 // @f4 0x141994860
-namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations {
 // src: PC_PDB_2019 0x141994860
 
 // The container's scalar deleting destructor releases a reflection-loaded object.
@@ -29,14 +26,11 @@ void cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFr
 {
     hkFreeListArray_scalar_deleting_dtor_hknpMaterial(p, 0);
 }
-}   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations
 
 // @f4 0x141994870
-namespace ns_finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree {
 void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree()
 {
 }
-}   // namespace ns_finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree
 
 // @f4 0x141994880
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre {
@@ -80,7 +74,6 @@ void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpSh
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant
 
 // @f4 0x141994910
-namespace ns_hkArray_ctor_hkFreeListArrayElement {
 // src: PC_PDB_2019 0x141994910  hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkFreeListArrayElement
 {
@@ -90,10 +83,8 @@ struct hkArray_ctor_hkFreeListArrayElement
 hkArray_ctor_hkFreeListArrayElement::hkArray_ctor_hkFreeListArrayElement()
 {
 }
-}   // namespace ns_hkArray_ctor_hkFreeListArrayElement
 
 // @f4 0x141994920
-namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor {
 // src: PC_PDB_2019 0x141994920  hkArrayBase<hkFreeListArrayElement<hknpMaterial> >::hkArrayBase<hkFreeListArrayElement<hknpMaterial> >(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor
 {
@@ -103,10 +94,8 @@ struct hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor
 hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor::hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor
 
 // @f4 0x141994930
-namespace ns_hkFreeListArray_ctor {
 // src: PC_PDB_2019 0x141994930
 struct hkFreeListArray_ctor
 {
@@ -116,25 +105,20 @@ struct hkFreeListArray_ctor
 hkFreeListArray_ctor::hkFreeListArray_ctor()
 {
 }
-}   // namespace ns_hkFreeListArray_ctor
 
 // @f4 0x141994940
-namespace ns_hkFreeListArray_operator_new_hknpShapeInstance {
 // src: PC_PDB_2019 0x141994940  static void* hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpShapeInstance(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hknpShapeInstance
 
 // @f4 0x141994950
-namespace ns_hkFreeListArray_operator_new_hknpMaterial {
 // src: PC_PDB_2019 0x141994950  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpMaterial(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hknpMaterial
 
 // @f4 0x141994960
 // src: PC_PDB_2019 0x141994960  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)

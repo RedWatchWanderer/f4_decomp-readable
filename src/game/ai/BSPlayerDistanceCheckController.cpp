@@ -13,17 +13,14 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x140e91230
-namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_ctor {
 TwoPointers* BSPlayerDistanceCheckController_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_ctor
 
 // @f4 0x140e91250
-namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -46,10 +43,8 @@ bool HolderStub::BSPlayerDistanceCheckController_lambda_3763db3e_operator_call(v
 
     return *this->slot == 0;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_operator_call
 
 // @f4 0x140e91290
-namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_ctor {
 struct Pair { int value; };
 
 Pair* BSPlayerDistanceCheckController_lambda_3917b636_ctor(Pair* self, Pair* other)
@@ -57,7 +52,6 @@ Pair* BSPlayerDistanceCheckController_lambda_3917b636_ctor(Pair* self, Pair* oth
     self->value = other->value;
     return self;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_ctor
 
 // @f4 0x140e912a0
 namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_operator_call {
@@ -187,7 +181,6 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
 }
 
 // @f4 0x140e914d0
-namespace ns_BSPlayerDistanceCheckController_SetCheckDistance {
 struct TargetStruct
 {
     uint8_t unk00[0x48];
@@ -203,7 +196,6 @@ extern "C" void BSPlayerDistanceCheckController_SetCheckDistance(TargetStruct* s
     }
     self->unk48[r8] = val;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_SetCheckDistance
 
 // @f4 0x140e914f0
 namespace ns_BSPlayerDistanceCheckController_GetCallback {
@@ -553,7 +545,6 @@ void init_DEG_1_BSPlayerDistanceCheckController()
 }   // namespace ns_init_DEG_1_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9560
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController {
 extern unsigned char EmptyIdentifierSC_BSPlayerDistanceCheckController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -561,7 +552,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSPlayerDistanceCheckController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9570
 extern float fHk2BSScaleSC_BSPlayerDistanceCheckController;

@@ -11,7 +11,6 @@
 #include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x1416b2ae0
-namespace ns_hknpStreamContactJacobianUtil_getProjVelDiff {
 
 
 struct hkPackedUnitVector3 {
@@ -66,4 +65,3 @@ void hknpStreamContactJacobianUtil::getProjVelDiff(const hknpStreamContactJacobi
         ja += 2;
     }
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getProjVelDiff

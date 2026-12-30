@@ -13,7 +13,6 @@
 // @f4 0x140f01e40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PlayerRegionState_DetermineRegionStateFromLocation {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -210,6 +209,5 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
             arTargetData.BorderRegions.Add(region);
     }
 }
-}   // namespace ns_PlayerRegionState_DetermineRegionStateFromLocation
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

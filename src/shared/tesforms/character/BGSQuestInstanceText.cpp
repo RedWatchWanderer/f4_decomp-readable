@@ -438,7 +438,6 @@ void ValueList_BGSQuestInstanceText_AddGlobal::BGSQuestInstanceText_AddGlobal(Va
 }   // namespace ns_BGSQuestInstanceText_AddGlobal
 
 // @f4 0x140575170
-namespace ns_BGSQuestInstanceText_GetFullNameFormIDForRef {
 __int64 TESObjectREFR_IsLeveledCreature();
 __int64 ExtraDataList_GetLevCreaOriginalBase(__int64);
 __int64 ExtraDataList_GetLevCreaTemplate(__int64, int);
@@ -468,10 +467,8 @@ unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
     }
     return p != 0 ? *(uint32_t*)(p + 0x14) : 0;
 }
-}   // namespace ns_BGSQuestInstanceText_GetFullNameFormIDForRef
 
 // @f4 0x1405752e0
-namespace ns_BGSQuestInstanceText_UpdateValueForGlobal {
 struct Entry {
     void* key;
     uint32_t value;
@@ -499,7 +496,6 @@ bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
     }
     return found;
 }
-}   // namespace ns_BGSQuestInstanceText_UpdateValueForGlobal
 
 // @f4 0x140575330
 class TESQuest;
@@ -577,7 +573,6 @@ void SetRecordValueAndFlags(Record* record, unsigned short value, unsigned char 
 }   // namespace ns_BGSQuestInstanceText_SetJournalText
 
 // @f4 0x1405753d0
-namespace ns_BGSQuestInstanceText_GetJournalText {
 struct SaveBuffer;
 struct SaveContext;
 
@@ -600,7 +595,6 @@ void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer*
         BGSQuestInstanceText_ParseString(context, buffer, record->recordId);
     }
 }
-}   // namespace ns_BGSQuestInstanceText_GetJournalText
 
 // @f4 0x140575430
 namespace ns_BGSQuestInstanceText_ParseString {
@@ -657,7 +651,6 @@ void Owner::BGSQuestInstanceText_ParseString(void* source, uint32_t arg) throw()
 }   // namespace ns_BGSQuestInstanceText_ParseString
 
 // @f4 0x1405754f0
-namespace ns_BGSQuestInstanceText_lambda_41165f27_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -677,10 +670,8 @@ int BGSQuestInstanceText_lambda_41165f27_operator_call(void* self, Closable21e* 
     }
     return 1;
 }
-}   // namespace ns_BGSQuestInstanceText_lambda_41165f27_operator_call
 
 // @f4 0x140575520
-namespace ns_BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -700,7 +691,6 @@ int BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl
 
 // @f4 0x140575560
 namespace ns_BGSQuestInstanceText_lambda_dc89395f_operator_call {
@@ -1314,7 +1304,6 @@ uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
 
 // @f4 0x1405765d0
-namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1334,7 +1323,6 @@ uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(Poin
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140576630
 namespace ns_BSTArray_AddUninitialized_GlobalValueData {
@@ -1664,14 +1652,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQue
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText
 
 // @f4 0x1429d4230
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText
 
 // @f4 0x1429d4240
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText;
@@ -1892,7 +1878,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText
 
 // @f4 0x142b6d7b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1907,7 +1892,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText
 
 // @f4 0x142b6d810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {

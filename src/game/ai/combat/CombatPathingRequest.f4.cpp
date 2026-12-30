@@ -768,7 +768,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard
 
 // @f4 0x1411f1020
-namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_e9f2ec19 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1411f1020
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -814,7 +813,6 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
 }
 
 template BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode<Lambda>(Lambda&);
-}   // namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_e9f2ec19
 
 // @f4 0x1411f2280
 namespace ns_CombatPathingRequestMultiGoal_ctor {
@@ -1252,7 +1250,6 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingR
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard
 
 // @f4 0x1411f47a0
-namespace ns_BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal {
 struct Base_BSPathingLocation_ctor
 {
     Base_BSPathingLocation_ctor();
@@ -1284,7 +1281,6 @@ void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeighted
     for (uint32_t i = 0; i < count; ++i, ++record)
         new (record) Record();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal
 
 // @f4 0x1411f47f0
 namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create {

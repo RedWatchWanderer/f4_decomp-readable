@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14266d5e0
-namespace ns_bnet_GameAccountExternalLinkFlow_ctor {
 // Adapted from the verified sibling 0x14266c650 (GameAccountExternalAuthenticationFlow ctor).
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
@@ -172,4 +171,3 @@ GameAccountExternalLinkFlow::GameAccountExternalLinkFlow(
     }
 }
 }
-}   // namespace ns_bnet_GameAccountExternalLinkFlow_ctor

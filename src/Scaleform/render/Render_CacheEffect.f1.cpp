@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1424504e0
-namespace ns_Scaleform_Render_FilterEffect_UpdateMatrix {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1424504e0
@@ -535,4 +534,3 @@ bool FilterEffect::UpdateMatrix(const Matrix2F& boundsMatrix, const Matrix2F& ne
     return !willCache;
 }
 }}
-}   // namespace ns_Scaleform_Render_FilterEffect_UpdateMatrix

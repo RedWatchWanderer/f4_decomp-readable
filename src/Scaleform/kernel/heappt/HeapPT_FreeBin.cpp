@@ -406,7 +406,6 @@ uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask
 }
 
 // @f4 0x1422f2570
-namespace ns_Scaleform_HeapPT_FreeBin_GetBytes {
 struct BitField {
     uint64_t unk00;
     uint64_t unk08;
@@ -423,10 +422,8 @@ uint64_t Scaleform_HeapPT_FreeBin_GetBytes(BitField* field, uint64_t shift)
         value = field->extra;
     return value << shift;
 }
-}   // namespace ns_Scaleform_HeapPT_FreeBin_GetBytes
 
 // @f4 0x1422f2590
-namespace ns_Scaleform_HeapPT_FreeBin_GetSize {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Node
@@ -445,7 +442,6 @@ uint64_t Scaleform_HeapPT_FreeBin_GetSize(const void* node)
         return size;
     return bin->unknown020;
 }
-}   // namespace ns_Scaleform_HeapPT_FreeBin_GetSize
 
 // @f4 0x1422f25a0
 namespace ns_Scaleform_Alg_LowerBit {

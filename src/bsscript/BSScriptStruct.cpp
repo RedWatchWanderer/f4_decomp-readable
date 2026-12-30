@@ -343,7 +343,6 @@ void BSScript_Struct_DestructVariables(uint64_t self)
 }   // namespace ns_BSScript_Struct_DestructVariables
 
 // @f4 0x14271c670
-namespace ns_BSScript_Struct_ClearCircularRefsToSelf {
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
 uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
@@ -367,7 +366,6 @@ uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
         }
     }
 }
-}   // namespace ns_BSScript_Struct_ClearCircularRefsToSelf
 
 // @f4 0x14271c6c0
 namespace ns_BSScript_Struct_ClearRefVariables {
@@ -760,14 +758,12 @@ void std_Func_impl_Do_call_lambda_7f4e4e03(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_7f4e4e03
 
 // @f4 0x14271d0d0
-namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct {
 struct Obj;
 
 Obj* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct(Obj* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct
 
 // @f4 0x14271d0e0
 namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2 {
@@ -779,7 +775,6 @@ void* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2(void* object)
 }   // namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2
 
 // @f4 0x14271d0f0
-namespace ns_std_Func_impl_Get_lambda_7f4e4e03 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -788,7 +783,6 @@ struct UnkObject {
 void* std_Func_impl_Get_lambda_7f4e4e03(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_lambda_7f4e4e03
 
 // @f4 0x14271d100
 namespace ns_std_Func_impl_Move_lambda_7f4e4e03 {
@@ -982,7 +976,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStruct()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStruct
 
 // @f4 0x142b48890
-namespace ns_init_BSScript_uiTerminatorLenC {
 extern unsigned __int64 uiEllipsisLenC;
 extern unsigned __int64 uiTerminatorLenC;
 
@@ -991,7 +984,6 @@ void init_BSScript_uiTerminatorLenC()
 	unsigned __int64 v0 = uiEllipsisLenC + 2;
 	uiTerminatorLenC = v0;
 }
-}   // namespace ns_init_BSScript_uiTerminatorLenC
 
 // @f4 0x142c078e0
 // Same code as 0x142a62da0 (matched). Original name unknown.

@@ -91,7 +91,6 @@ void NiPSysEmitterCtlrData_RegisterStreamables(void)
 }
 
 // @f4 0x141c6fc60
-namespace ns_NiPSysEmitterCtlrData_SaveBinary {
 struct InputStream
 {
     virtual void Close();
@@ -168,7 +167,6 @@ void NiPSysEmitterCtlrData_SaveBinary(SerializedRecord* record, Archive* archive
         }
     }
 }
-}   // namespace ns_NiPSysEmitterCtlrData_SaveBinary
 
 // @f4 0x141c6fd80
 namespace ns_NiPSysEmitterCtlrData_IsEqual {
@@ -228,7 +226,6 @@ bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtl
 }   // namespace ns_NiPSysEmitterCtlrData_IsEqual
 
 // @f4 0x141c6ffb0
-namespace ns_NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd {
 // One dynamic array: element count followed by its heap block.
 struct Array {
     BSTArrayBase base;
@@ -256,7 +253,6 @@ void NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd(Owner* obj, float f1, floa
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(5, obj->b.alloc.capacity, &item, &obj->b.base.size, f1, f2);
     }
 }
-}   // namespace ns_NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c70050
 namespace ns_NiPSysEmitterCtlrData_ctor {

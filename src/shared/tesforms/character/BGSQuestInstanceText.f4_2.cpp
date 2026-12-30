@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x140574810
-namespace ns_BGSQuestInstanceText_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -35,4 +34,3 @@ struct ArrayPair {
 ArrayPair::~ArrayPair()
 {
 }
-}   // namespace ns_BGSQuestInstanceText_dtor

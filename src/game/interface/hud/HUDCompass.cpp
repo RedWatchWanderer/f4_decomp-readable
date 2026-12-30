@@ -77,7 +77,6 @@ bool HUDCompass_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_HUDCompass_lambda_4b841932_operator_call
 
 // @f4 0x140a1bcf0
-namespace ns_HUDCompassBase_UpdateDisplayObject {
 void HUDCompassBase_ProcessCompassMarkerFunctor(void*);
 void HUDComponentBase_UpdateDisplayObject(void*);
 
@@ -86,7 +85,6 @@ void HUDCompassBase_UpdateDisplayObject(void* apArg1)
     HUDCompassBase_ProcessCompassMarkerFunctor(apArg1);
     HUDComponentBase_UpdateDisplayObject(apArg1);
 }
-}   // namespace ns_HUDCompassBase_UpdateDisplayObject
 
 // @f4 0x140a1bd20
 namespace ns_HUDCompassBase_SetColor {
@@ -187,7 +185,6 @@ void Owner::HUDCompassBase_UpdateCompassDirection()
 }   // namespace ns_HUDCompassBase_UpdateCompassDirection
 
 // @f4 0x140a1cad0
-namespace ns_HUDCompass_CanBeVisible {
 // addr: 0x140a1cad0
 // src: public symbol name, PC_PDB_2019 0x140a1cad0
 // HUDCompass::CanBeVisible; the base visibility test is HUDComponentBase::Impl_IsVisible.
@@ -242,7 +239,6 @@ bool LocalHUDCompass::HUDCompass_CanBeVisible()
     return HUDComponentBase_CanBeVisible(this) && bShowCompass_uValue_str && !IsHiddenByLongSubtitle(this)
         && (!testWhetherSitWaitIsVisible || !IsSitWaitMenuVisible());
 }
-}   // namespace ns_HUDCompass_CanBeVisible
 
 // @f4 0x140a1cba0
 namespace ns_HUDCompass_SetColor {
@@ -266,7 +262,6 @@ void HUDCompass_SetColor(Record* record)
 }   // namespace ns_HUDCompass_SetColor
 
 // @f4 0x140a1cbe0
-namespace ns_HUDCompass_UpdateHUDMode {
 struct CompassMarkerList {
     BSTArrayHeapAllocator entries;
     BSTArrayBase count;
@@ -299,10 +294,8 @@ void HUDCompass_UpdateHUDMode(CompassView* compass, CompassMarkerList* markers)
 
     compass->hasCurrentMarker = found != missing;
 }
-}   // namespace ns_HUDCompass_UpdateHUDMode
 
 // @f4 0x140a1cc50
-namespace ns_PowerArmorHUDCompass_ctor {
 extern uint8_t PowerArmorHUDCompass_vftable_BSGFxDisplayObject[];
 extern uint8_t PowerArmorHUDCompass_vftable_BSTEventSink[];
 uint64_t nsHUDModes_QPowerArmorGeometryModesA();
@@ -329,7 +322,6 @@ uint64_t * PowerArmorHUDCompass_ctor(uint64_t *self,uint64_t arFlashObject,uint6
   BSGFxDisplayObjectScopedUpdate_dtor((uint64_t)(value2));
   return self;
 }
-}   // namespace ns_PowerArmorHUDCompass_ctor
 
 // @f4 0x140a1cd10
 namespace ns_HUDCompass_lambda_212e8c87_operator_call {
@@ -934,7 +926,6 @@ int32_t Find_BSTEventSink_ShowingLongSubtitleEvent(const PointerArray* array, vo
 }   // namespace ns_Find_BSTEventSink_ShowingLongSubtitleEvent
 
 // @f4 0x140a1da00
-namespace ns_Find_HUDModeType {
 struct HandleArray
 {
     uint64_t* entries;
@@ -957,7 +948,6 @@ int32_t HandleArray::Find_HUDModeType(const uint64_t* value, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_HUDModeType
 
 // @f4 0x140a1da50
 namespace ns_Find_HUDModeType_BSTArrayHeapAllocator_HUDModeType {
@@ -994,7 +984,6 @@ int32_t PointerArray::Find_HUDModeType_BSTArrayHeapAllocator_HUDModeType(void* c
 }   // namespace ns_Find_HUDModeType_BSTArrayHeapAllocator_HUDModeType
 
 // @f4 0x140a1daa0
-namespace ns_nsFlashCompass_FindFirstMatchAndRemove {
 // src: reasoned name. What the walk is given: two values and where to record a find.
 struct FindContext {
     void* first;   // 00
@@ -1012,7 +1001,6 @@ bool nsFlashCompass_FindFirstMatchAndRemove(void* owner, void* first, void* seco
     BSTArray_ConditionalRemove_HUDCompassMarker(owner, &context, true);
     return found;
 }
-}   // namespace ns_nsFlashCompass_FindFirstMatchAndRemove
 
 // @f4 0x140a1dae0
 struct LazyStatic;
@@ -1457,7 +1445,6 @@ LockedLists140A1E1F0::LockedLists140A1E1F0() : flag(false)
 }   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_ctor
 
 // @f4 0x140a1e260
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -1485,7 +1472,6 @@ void* BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ctor(void* apArg1
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ctor
 
 // @f4 0x140a1e380
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_ctor {
@@ -3149,7 +3135,6 @@ bool BSTValueEventSink_ShowingLongSubtitleEvent_HasValueAndValueIs(ValueEventSin
 }   // namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_HasValueAndValueIs
 
 // @f4 0x140a1fee0
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve {
 extern "C" {
 void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 }
@@ -3161,7 +3146,6 @@ void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve(BSScrapArray
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
     BSTArrayBase_InitialReserve((char*)self + 0x18, &functor, count, 8);
 }
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140a1ff20
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDCompass {
@@ -3355,7 +3339,6 @@ void BSTArray_MoveItems_BSTEventSink_ShowingLongSubtitleEvent(PointerArray* arra
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingLongSubtitleEvent
 
 // @f4 0x140a20110
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems {
 // src: reasoned name. A scrap-heap array, seen as its allocator and base parts.
 struct ScrapArrayParts {
     BSScrapArrayAllocator allocator;  // 00
@@ -3368,7 +3351,6 @@ void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems(ScrapArrayParts* 
 {
     array->base.MoveItems(array->allocator.data, destIndex, srcIndex, count, 8);
 }
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x140a20140
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingLongSubtitleEvent_Notify {
@@ -3823,7 +3805,6 @@ template BSTArrayIterator<HUDCompassMarker*> BSTArray<HUDCompassMarker*, BSScrap
 }   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveAt
 
 // @f4 0x140a20970
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3837,7 +3818,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent(void* sto
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent
 
 // @f4 0x140a209d0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent {
@@ -3898,7 +3878,6 @@ MarkerIterator MarkerArray::RemoveFast(MarkerIterator aWhere)
 }   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140a20ac0
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_uint {
 struct BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_Array {
     void* unknown0;
     BSTArrayHeapAllocator allocator;
@@ -3919,7 +3898,6 @@ void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_Array::BSTArray_
     base.MoveItems(allocator.data, index, size - moved, moved, 8);
     base.size -= count;
 }
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_uint
 
 // @f4 0x140a20b20
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_RemoveHeadPage {
@@ -4177,7 +4155,6 @@ BufferRange* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin(File*
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin
 
 // @f4 0x140a20f30
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_begin {
 // src: reasoned name. A block of a chunked queue: 0xa80 bytes of items, then the link to the next block.
 struct QueueBlockA80 {
     char items[0xa80];    // 000
@@ -4230,7 +4207,6 @@ QueuePositionA80 ChunkedQueueA80Reader::BSTObjectArena_HUDMarkerData_BSTObjectAr
     return writePosition == readPosition ? QueuePositionA80(ReadStart(), 0)
                                          : QueuePositionA80(first ? writePosition : 0, first);
 }
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_begin
 
 // @f4 0x142a787e0
 namespace ns_init_HUDCompassBase_CompassViewAngle_SC {
@@ -4265,7 +4241,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompass
 
 // @f4 0x142a78830
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompass {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -4273,7 +4248,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompass
 
 // @f4 0x142a78840
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -4400,7 +4374,6 @@ void init_DEG_90_HUDCompass()
 }   // namespace ns_init_DEG_90_HUDCompass
 
 // @f4 0x142a78980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass {
 extern unsigned char EmptyIdentifierSC_HUDCompass[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4408,7 +4381,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCompass, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass
 
 // @f4 0x142a78990
 
@@ -4506,7 +4478,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCompass()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCompass
 
 // @f4 0x142bc8190
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompass {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4521,7 +4492,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompass
 
 // @f4 0x142bc81f0
 // Same code as 0x140043a30 (matched). Original name unknown.

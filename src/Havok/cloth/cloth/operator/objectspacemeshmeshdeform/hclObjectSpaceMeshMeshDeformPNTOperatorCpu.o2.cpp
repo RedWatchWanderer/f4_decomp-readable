@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141eb95c0
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_hclObjectSpaceMeshMeshDeformPNTOperatorC {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNTOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -46,7 +45,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x20) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNT)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_hclObjectSpaceMeshMeshDeformPNTOperatorC
 
 // @f4 0x141eb9630
 namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor {
@@ -128,7 +126,6 @@ void* hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* a
 }
 
 // @f4 0x141eb9720
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage {
 struct UsageCollector;
 // Register the read usage of a buffer, and its usage by component.
 void hclBufferUsageTracker_flagTrianglesRead(UsageCollector* collector, uint32_t buffer);
@@ -157,10 +154,8 @@ void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(
     hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 1);
     hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 2);
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage
 
 // @f4 0x141eb97b0
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
 struct ProfileEntry
@@ -304,4 +299,3 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
 
     context->Push(str_Et);
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu

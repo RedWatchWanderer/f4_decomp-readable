@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1415737e0
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalInsert_hkAabb {
 // Source: disassembly of 0x1415737e0 + library pdb_class (Tree<DynamicStoragePtr>, DynamicStoragePtr, DefaultDynamicStorage, DynamicStorage<0,AnisotropicMetric,CodecRawUlong>, CodecRaw<unsigned __int64>, CodecRawUlong, AnisotropicMetric) + shared hkPlanarPrelude.h (hkAabb, hkVector4, hkArray)
 
 namespace hkcdDynamicTree
@@ -139,4 +138,3 @@ namespace hkcdDynamicTree
 		}
 	}
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalInsert_hkAabb

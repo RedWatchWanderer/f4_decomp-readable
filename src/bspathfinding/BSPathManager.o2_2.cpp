@@ -536,7 +536,6 @@ uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* source)
 }   // namespace ns_BSTObjectArena_Add_PathingTaskData
 
 // @f4 0x1424aa900
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add {
 struct LockFreeQueue {
     void* items[0x200];
     volatile long readHead;
@@ -620,7 +619,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0
         } while (items[tail & 0x1ff]);
     }
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add
 
 // @f4 0x1424aa9d0
 namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_AddUninitialized {
@@ -744,7 +742,6 @@ void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uin
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData
 
 // @f4 0x1424aab70
-namespace ns_PathManagerServer_AttachTask {
 struct Item
 {
     long refCount;
@@ -792,7 +789,6 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
     }
     return acquired;
 }
-}   // namespace ns_PathManagerServer_AttachTask
 
 // @f4 0x1424aac00
 inline Cursor EmptyCursor(Container* container)

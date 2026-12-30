@@ -8,7 +8,6 @@
 #include "types/hkParserBuffer.h"
 
 // @f4 0x141941f30
-namespace ns_hkXmlStreamParser_ctor {
 
 
 class hkXmlLexAnalyzer : public hkReferencedObject {
@@ -68,4 +67,3 @@ private:
 hkXmlStreamParser::hkXmlStreamParser(hkStreamReader* reader) : m_lex(reader), m_token(TOKEN_ERROR)
 {
 }
-}   // namespace ns_hkXmlStreamParser_ctor

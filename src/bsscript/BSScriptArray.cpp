@@ -68,7 +68,6 @@ void BSScript_Array_dtor(ArrayOwner* self)
 }   // namespace ns_BSScript_Array_dtor
 
 // @f4 0x142718290
-namespace ns_BSScript_Array_PreSave {
 class SaveVisitor {
 public:
     virtual void v00();
@@ -171,7 +170,6 @@ void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
         child.BSScript_Variable_PreSave(visitor);
     }
 }
-}   // namespace ns_BSScript_Array_PreSave
 
 // @f4 0x142718340
 namespace ns_BSScript_Array_SaveArray {
@@ -237,13 +235,11 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 value, __int64 value2, __int64
 }   // namespace ns_BSScript_Array_SaveArray
 
 // @f4 0x142718440
-namespace ns_BSScript_Array_SaveEmptyArray {
 // Always true (a trivial override).
 bool BSScript_Array_SaveEmptyArray()
 {
     return true;
 }
-}   // namespace ns_BSScript_Array_SaveEmptyArray
 
 // @f4 0x142718790
 namespace ns_BSScript_Array_ClearRefVariables {
@@ -1031,7 +1027,6 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6
 
 // @f4 0x1427195d0
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1054,7 +1049,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb
 
 // @f4 0x1427196b0
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddUninitialized {
@@ -1460,13 +1454,11 @@ void std_Func_impl_Do_call_lambda_2f5407eb(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_2f5407eb
 
 // @f4 0x142719a60
-namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray {
 // Returns the object it is handed unchanged.
 void* std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray
 
 // @f4 0x142719a70
 struct Holder;
@@ -1477,7 +1469,6 @@ Holder* std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2(Holder* self)
 }
 
 // @f4 0x142719a80
-namespace ns_std_Func_impl_Get_lambda_2f5407eb {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -1486,7 +1477,6 @@ struct UnkObject {
 void* std_Func_impl_Get_lambda_2f5407eb(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_lambda_2f5407eb
 
 // @f4 0x142719a90
 namespace ns_std_Func_impl_Move_lambda_2f5407eb {
@@ -1541,7 +1531,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5407eb_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_2f5407eb
 
 // @f4 0x142719b10
-namespace ns_std_Func_impl_Target_type_lambda_2f5407eb {
 // src: reasoned name
 
 extern unsigned char lambda_2f5407eb_RTTI_Type_Descriptor[];
@@ -1550,7 +1539,6 @@ void* std_Func_impl_Target_type_lambda_2f5407eb()
 {
     return lambda_2f5407eb_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_2f5407eb
 
 // @f4 0x142719b20
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb {

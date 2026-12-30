@@ -8,7 +8,6 @@
 #include "shared/Vector3.h"
 
 // @f4 0x141baac60
-namespace ns_NiPlane_ctor {
 // src: PC_PDB_2019 0x141baac60
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -32,16 +31,12 @@ Point* Point::init()
     w = 0;
     return this;
 }
-}   // namespace ns_NiPlane_ctor
 
 // @f4 0x141baaca0
-namespace ns_NiPlane_ctor_float {
 struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
 Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
-}   // namespace ns_NiPlane_ctor_float
 
 // @f4 0x141baacc0
-namespace ns_NiPlane_ctor_NiPoint3 {
 struct Vec4
 {
     float x;
@@ -58,7 +53,6 @@ Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
     result->w = a->x * b->x + a->y * b->y + a->z * b->z;
     return result;
 }
-}   // namespace ns_NiPlane_ctor_NiPoint3
 
 // @f4 0x141baae50
 namespace ns_NiPlane_LoadBinary {

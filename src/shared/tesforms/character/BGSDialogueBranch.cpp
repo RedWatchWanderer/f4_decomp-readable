@@ -104,7 +104,6 @@ void BGSDialogueBranch::InitializeData()
 }   // namespace ns_BGSDialogueBranch_InitializeData
 
 // @f4 0x1405602a0
-namespace ns_BGSDialogueBranch_ClearData {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -123,7 +122,6 @@ void BGSDialogueBranch_ClearData(__int64 self)
     ((vc0*)((__int64)(self)))->s7();
     return;
 }
-}   // namespace ns_BGSDialogueBranch_ClearData
 
 // @f4 0x1405602b0
 namespace ns_BGSDialogueBranch_Load {
@@ -661,7 +659,6 @@ void BGSDialogueBranch::CreateGroupData(FORM* header, FORM_GROUP* group)
 }   // namespace ns_BGSDialogueBranch_CreateGroupData
 
 // @f4 0x1405607a0
-namespace ns_BGSDialogueBranch_GetContainsDialogueOfSubtype {
 struct IndexedEntry {
     uint8_t unk00[0x32];
     uint16_t index; // 32
@@ -697,7 +694,6 @@ bool IndexedEntryOwner::HasEntryWithIndex(uint32_t index)
     }
     return found;
 }
-}   // namespace ns_BGSDialogueBranch_GetContainsDialogueOfSubtype
 
 // @f4 0x140560810
 namespace ns_BGSDialogueBranch_SetQuest {
@@ -756,7 +752,6 @@ void BGSDialogueBranch_SetStartingTopic(UnkObject* self, void* value) {
 }   // namespace ns_BGSDialogueBranch_SetStartingTopic
 
 // @f4 0x140560880
-namespace ns_BGSDialogueBranch_lambda_782ae04c_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -776,10 +771,8 @@ int BGSDialogueBranch_lambda_782ae04c_operator_call(void* self, Closable21e* tar
     }
     return 1;
 }
-}   // namespace ns_BGSDialogueBranch_lambda_782ae04c_operator_call
 
 // @f4 0x1405608b0
-namespace ns_BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -799,7 +792,6 @@ int BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl
 
 // @f4 0x1405608f0
 namespace ns_BGSDialogueBranch_lambda_45003154_operator_call {
@@ -1035,14 +1027,12 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSDialogueBranch, kDLBR>*)
 }   // namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_GetFormID
 
 // @f4 0x140560bc0
-namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_GetFormName {
 struct ObjectWithPointer8 {
   void *unk00;
   void *pointer8;
 };
 
 void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *object) { return object->pointer8; }
-}   // namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_GetFormName
 
 // @f4 0x140560bd0
 namespace ns_BGSDialogueBranch_QQuest {
@@ -1061,7 +1051,6 @@ void* BGSDialogueBranch_QQuest(UnkObject* self) {
 }   // namespace ns_BGSDialogueBranch_QQuest
 
 // @f4 0x140560be0
-namespace ns_BGSDialogueBranch_QType {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1070,10 +1059,8 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BGSDialogueBranch_QType(Owner* p) { return p->value; }
-}   // namespace ns_BGSDialogueBranch_QType
 
 // @f4 0x1429d2d00
-namespace ns_init_sDialogBranchFactory {
 extern unsigned char sDialogBranchFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());
@@ -1084,4 +1071,3 @@ void init_sDialogBranchFactory()
     IFormFactory_RegisterFormFactory(0x77, sDialogBranchFactory);
     atexit_atonexit(atexit_sDialogBranchFactory);
 }
-}   // namespace ns_init_sDialogBranchFactory

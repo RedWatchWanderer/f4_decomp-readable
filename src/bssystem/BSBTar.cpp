@@ -431,7 +431,6 @@ namespace
 }   // namespace ns_PassesBlacklist
 
 // @f4 0x141b625a0
-namespace ns_Find_BSFixedString_BSScrapArrayAllocator {
 int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -445,10 +444,8 @@ int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_
     }
     return idx;
 }
-}   // namespace ns_Find_BSFixedString_BSScrapArrayAllocator
 
 // @f4 0x141b625f0
-namespace ns_Find_BSFixedString_BSScrapArrayAllocator_BSFixedString {
 struct ListedObject;
 
 // Pointer array (heap block at 0x08, count at 0x18).
@@ -474,7 +471,6 @@ uint32_t ObjectArray::Find_BSFixedString_BSScrapArrayAllocator_BSFixedString(Lis
     }
     return index;
 }
-}   // namespace ns_Find_BSFixedString_BSScrapArrayAllocator_BSFixedString
 
 // @f4 0x141b62690
 namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSBTar {

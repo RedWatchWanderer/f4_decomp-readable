@@ -60,7 +60,6 @@ Obj::Obj(int e) { f = (unsigned char)e; }
 }   // namespace ns_hkEnum_hkbTransitionEffect_EventMode_signed_char_ctor
 
 // @f4 0x1418e2810
-namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418e2810  hkRefPtr<hkbProjectStringData>::hkRefPtr<hkbProjectStringData>(hkFinishLoadedObjectFlag)
 struct hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag
 {
@@ -70,7 +69,6 @@ struct hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag
 hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag::hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418e2820
 namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkbProjectData {

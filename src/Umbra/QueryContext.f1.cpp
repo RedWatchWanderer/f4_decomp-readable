@@ -329,7 +329,6 @@ void QueryContext::findMultipleCells(const QueryPoint *points, QueryCell *locati
 }   // namespace ns_Umbra_QueryContext_findMultipleCells
 
 // @f4 0x142905950
-namespace ns_Umbra_QueryContext_visualizeCell {
 extern "C" void CellVisualizer_ctor(void* buffer, void* source, void* arg, uint32_t value);
 extern "C" void CellVisualizer_execute(void* buffer) throw();
 
@@ -397,7 +396,6 @@ void Umbra_QueryContext_visualizeCell(SourceObject* self, Arg* arg, uint32_t val
         vtable->render(renderer, arg, field, &color);
     }
 }
-}   // namespace ns_Umbra_QueryContext_visualizeCell
 
 // @f4 0x142905a00
 namespace ns_Umbra_QueryContext_visualizeFrustum {

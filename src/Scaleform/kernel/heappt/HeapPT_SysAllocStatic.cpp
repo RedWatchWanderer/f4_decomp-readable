@@ -308,7 +308,6 @@ int BGSActionData::Scaleform_SysAllocPaged_GetBase() {
 }   // namespace ns_Scaleform_SysAllocPaged_GetBase
 
 // @f4 0x14203ad20
-namespace ns_Scaleform_SysAllocStatic_GetBase {
 struct Slot
 {
     uint64_t unk00;
@@ -358,7 +357,6 @@ uint64_t Scaleform_SysAllocStatic_GetBase(Container* container)
     }
     return result;
 }
-}   // namespace ns_Scaleform_SysAllocStatic_GetBase
 
 // @f4 0x14203ad60
 namespace ns_Scaleform_SysAllocPaged_GetFootprint {
@@ -458,7 +456,6 @@ int Scaleform_SysAllocStatic_GetInfo(Object* apArg1, Object3* apArg2)
 }   // namespace ns_Scaleform_SysAllocStatic_GetInfo
 
 // @f4 0x14203adb0
-namespace ns_Scaleform_HeapPT_AllocLite_GetMinSize {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -478,7 +475,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HeapPT_AllocLite_GetMi
 {
     return form;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_GetMinSize
 
 // @f4 0x14203adc0
 namespace ns_Scaleform_SysAllocPaged_GetSize {

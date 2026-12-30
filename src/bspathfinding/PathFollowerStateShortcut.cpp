@@ -36,7 +36,6 @@ extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowe
 }   // namespace ns_PathFollowerStateShortcut_ctor
 
 // @f4 0x142569840
-namespace ns_PathFollowerStateShortcut_SaveGame {
 class SaveDataStream
 {
 public:
@@ -69,10 +68,8 @@ void SavedStateRecord::Save(SaveDataStream* stream) const
     stream->WriteUInt32(valueB);
     stream->WriteBool(flag);
 }
-}   // namespace ns_PathFollowerStateShortcut_SaveGame
 
 // @f4 0x142569890
-namespace ns_PathFollowerStateShortcut_LoadGame {
 struct Target {
     uint8_t unk00[0x1c];
     uint32_t unk1c;
@@ -89,10 +86,8 @@ extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* reader)
     vtable = *reinterpret_cast<void***>(reader);
     reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[10])(reader, &self->unk24);
 }
-}   // namespace ns_PathFollowerStateShortcut_LoadGame
 
 // @f4 0x1425698e0
-namespace ns_PathFollowerStateShortcut_UpdateCanShortcut {
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
   __m128 load() const { return _mm_load_ps(&x); }
@@ -211,7 +206,6 @@ bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &stat
 finished:
   return valid;
 }
-}   // namespace ns_PathFollowerStateShortcut_UpdateCanShortcut
 
 // @f4 0x142569df0
 namespace ns_PathFollowerStateShortcut_CheckTraceResults {

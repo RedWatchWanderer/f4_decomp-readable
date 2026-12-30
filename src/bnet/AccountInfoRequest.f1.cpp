@@ -3,7 +3,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142660a40
-namespace ns_bnet_AccountInfoRequest_ApplyResponse {
 struct BNetResponseData;
 
 namespace bnet {
@@ -129,4 +128,3 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     this->result.ptr->statusCode = errCode;
     return static_cast<bnet::UniquePtr<bnet::BaseCallback>&&>(this->result);
 }
-}   // namespace ns_bnet_AccountInfoRequest_ApplyResponse

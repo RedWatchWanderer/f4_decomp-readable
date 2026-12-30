@@ -29,7 +29,6 @@ extern "C" uint8_t* bnet_Gateway_ctor_char(uint8_t* self, void* arg)
 }   // namespace ns_bnet_Gateway_ctor_char
 
 // @f4 0x1425ad180
-namespace ns_bnet_Gateway_ctor_Environment {
 // Stand-in for a byte-valued flag object; include/ does not define it yet.
 struct OwnedFlagBlock {
     uint8_t value;
@@ -40,7 +39,6 @@ OwnedFlagBlock* bnet_Gateway_ctor_Environment(OwnedFlagBlock* self, uint8_t valu
     self->value = value;
     return self;
 }
-}   // namespace ns_bnet_Gateway_ctor_Environment
 
 // @f4 0x1425ad190
 extern uint64_t bnet_NAMES[];
@@ -75,7 +73,6 @@ const char* bnet::Gateway::Name() const {
 }   // namespace ns_bnet_Gateway_Name
 
 // @f4 0x1425ad250
-namespace ns_bnet_Gateway_NotificationUrl {
 extern uint64_t bnet_NOTIFICATION_URLs[];
 
 uint64_t bnet_Gateway_NotificationUrl(uint8_t* value)
@@ -84,7 +81,6 @@ uint64_t bnet_Gateway_NotificationUrl(uint8_t* value)
     uint8_t* selected = *value <= 8 ? value : &fallback;
     return bnet_NOTIFICATION_URLs[*selected];
 }
-}   // namespace ns_bnet_Gateway_NotificationUrl
 
 // @f4 0x1425ad270
 extern uint64_t bnet_URLs[];

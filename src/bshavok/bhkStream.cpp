@@ -375,7 +375,6 @@ int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 }   // namespace ns_bhkStream_SaveBinary_hknpShape
 
 // @f4 0x141dba100
-namespace ns_bhkStream_SaveBinary_hkQsTransformf {
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -511,7 +510,6 @@ uint64_t bhkStream_SaveBinary_hkQsTransformf(uint64_t arStream, uint64_t arTrans
     *reinterpret_cast<uint64_t*>(value37 + 0x8) = (*reinterpret_cast<const uint64_t*>(value37 + 0x8) + callResult10);
     return callResult10;
 }
-}   // namespace ns_bhkStream_SaveBinary_hkQsTransformf
 
 // @f4 0x141dba260
 namespace ns_bhkStream_LoadBinary_hkQsTransformf {
@@ -602,7 +600,6 @@ void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& stream, hkVector4f* values, 
 }   // namespace ns_NiBinaryStreamSave_hkVector4f
 
 // @f4 0x141dbac20
-namespace ns_NiStreamSaveBinary_hkVector4f {
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -615,7 +612,6 @@ void NiStreamSaveBinary_hkVector4f(Object* object, void* context)
     uint64_t value = vo->unknown030(context, 16);
     vo->total += value;
 }
-}   // namespace ns_NiStreamSaveBinary_hkVector4f
 
 // @f4 0x141dbac50
 namespace ns_hkObjectResource_stealContents_hkRootLevelContainer {

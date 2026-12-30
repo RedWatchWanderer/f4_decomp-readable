@@ -409,7 +409,6 @@ void PathingSaveRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolic
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b6b90
-namespace ns_CombatPathT_SaveGame_CombatBehaviorSearch {
 extern "C" {
 void CombatSharedPathT_CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyInvestigateLocation(void* p, void* arg);
@@ -448,10 +447,8 @@ void CombatPathT_SaveGame_CombatBehaviorSearch(uint8_t* self, void* arg)
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatBehaviorSearch
 
 // @f4 0x1411b6c70
-namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 extern "C" {
 void CombatSharedPathT_CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(void* p, void* arg);
@@ -488,7 +485,6 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalP
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b6d40
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
@@ -594,7 +590,6 @@ void Path::CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathin
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411b6e10
-namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyInvestigateLocation(void* p, void* arg);
@@ -633,10 +628,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
 
 // @f4 0x1411b6ef0
-namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(void* p, void* arg);
@@ -673,10 +666,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicySearch(uint8_
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b6fc0
-namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(void* p, void* arg);
@@ -713,10 +704,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicySearchWander(
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411b7090
-namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyInvestigateLocation(void* p, void* arg);
@@ -755,10 +744,8 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
 
 // @f4 0x1411b7160
-namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(void* p, void* arg);
@@ -795,10 +782,8 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicySearch_Combat
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b7230
-namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(void* p, void* arg);
@@ -835,10 +820,8 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicySearchWander_
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411b7300
-namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyInvestigateLocation(void* p, void* arg);
@@ -877,10 +860,8 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalP
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
 
 // @f4 0x1411b73d0
-namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(void* p, void* arg);
@@ -917,10 +898,8 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicySearch_CombatPathDestinationNon
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b74a0
-namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearchWander(void* p, void* arg);
@@ -957,7 +936,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicySearchWander_CombatPathDestinat
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411b7570
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyInvestigateLocation {
@@ -2564,7 +2542,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
 }   // namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard
 
 // @f4 0x1411b8c20
-namespace ns_CombatPathingGoalPolicyInvestigateLocation_SetData {
 struct CombatPathingGoalPolicyInvestigateLocation_SetData_Ref {
     void* vtable;
     long refCount;
@@ -2598,7 +2575,6 @@ extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(CombatPathing
     }
     self->unk38 = value;
 }
-}   // namespace ns_CombatPathingGoalPolicyInvestigateLocation_SetData
 
 // @f4 0x1411b8d40
 namespace ns_CombatBehaviorSearchAction_SetSearchPriority {
@@ -2653,7 +2629,6 @@ void CombatBehaviorSearchAction::SetSearchPriority(unsigned int auiPriority)
 }   // namespace ns_CombatBehaviorSearchAction_SetSearchPriority
 
 // @f4 0x1411b8db0
-namespace ns_CombatNavmeshSearchNode_SetUserData {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2666,7 +2641,6 @@ struct UnkObject {
 void CombatNavmeshSearchNode_SetUserData(UnkObject* self, uint16_t value) {
     self->unk24 = value;
 }
-}   // namespace ns_CombatNavmeshSearchNode_SetUserData
 
 // @f4 0x1411b8dc0
 uint64_t CombatCoverSearch_SetRequest(uint64_t, uint64_t);
@@ -2878,12 +2852,10 @@ void CombatPathRequest_SetupRequest_CombatPathingGoalPolicyInvestigateLocation()
 }
 
 // @f4 0x1411b8ee0
-namespace ns_CombatPathRequest_SetupRequest_CombatPathingGoalPolicySearch {
 // Does nothing (an empty override or callback).
 void CombatPathRequest_SetupRequest_CombatPathingGoalPolicySearch()
 {
 }
-}   // namespace ns_CombatPathRequest_SetupRequest_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b8ef0
 // Does nothing (an empty override or callback).
@@ -2892,12 +2864,10 @@ void CombatPathRequest_SetupRequest_CombatPathingGoalPolicySearchWander()
 }
 
 // @f4 0x1411b8f00
-namespace ns_CombatPathT_SetupRequest_CombatBehaviorSearch {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatBehaviorSearch()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatBehaviorSearch
 
 // @f4 0x1411b8f10
 // Does nothing (an empty override or callback).
@@ -2906,12 +2876,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 }
 
 // @f4 0x1411b8f20
-namespace ns_CombatPathT_SetupRequest_CombatBehaviorSearch_2 {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatBehaviorSearch_2()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatBehaviorSearch_2
 
 // @f4 0x1411b8f30
 // Does nothing (an empty override or callback).
@@ -2920,12 +2888,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatBehaviorSearch(
 }
 
 // @f4 0x1411b8f40
-namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b8f50
 // Does nothing (an empty override or callback).
@@ -2934,12 +2900,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }
 
 // @f4 0x1411b8f60
-namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
 
 // @f4 0x1411b8f70
 // Does nothing (an empty override or callback).
@@ -2948,12 +2912,10 @@ void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }
 
 // @f4 0x1411b8f80
-namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411b8f90
 // Does nothing (an empty override or callback).
@@ -2962,12 +2924,10 @@ void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 }
 
 // @f4 0x1411b8fa0
-namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
 
 // @f4 0x1411b8fb0
 // Does nothing (an empty override or callback).
@@ -4428,7 +4388,6 @@ void init_DEG_360_CombatBehaviorSearch()
 }
 
 // @f4 0x142abf630
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorSearch {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorSearch[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4436,7 +4395,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorSearch()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorSearch, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorSearch
 
 // @f4 0x142abf640
 namespace ns_init_SearchTree {
@@ -4628,7 +4586,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorSearch()
 }
 
 // @f4 0x142abf8e0
-namespace ns_init_registerCombatSearchLockData {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint32_t value, uint32_t seed);
 }
@@ -4684,7 +4641,6 @@ int InitCombatSearchLockDataCreator() {
     }
     return atexit(atexit_registerCombatSearchLockData);
 }
-}   // namespace ns_init_registerCombatSearchLockData
 
 // @f4 0x142abf9f0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorSearch {
@@ -4867,7 +4823,6 @@ void atexit_autoRegisterCombatPathingRequestSearchWander()
 }   // namespace ns_atexit_autoRegisterCombatPathingRequestSearchWander
 
 // @f4 0x142bed2b0
-namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextSearch {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)
 struct GlobalArray {
     BSTArrayHeapAllocator heap;
@@ -4891,7 +4846,6 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextSearch()
     BSTArrayBase_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextSearch.base);
     BSTArrayHeapAllocator_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextSearch.heap);
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextSearch
 
 // @f4 0x142bed310
 namespace ns_atexit_registerCombatSearchLockData {

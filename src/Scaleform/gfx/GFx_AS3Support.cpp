@@ -1192,7 +1192,6 @@ void Scaleform_GFx_AS3Support_DoInitActionLoader() {
 }
 
 // @f4 0x1422eecf0
-namespace ns_Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1205,10 +1204,8 @@ void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
     ((vc0*)((__int64)(self)))->s1();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority
 
 // @f4 0x1422eed00
-namespace ns_Scaleform_GFx_LoadProcess_GetASInitActionTagsNum {
 struct SettingHolder {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408;
     uint32_t value;   // +0x410
@@ -1218,7 +1215,6 @@ uint32_t Scaleform_GFx_LoadProcess_GetASInitActionTagsNum(SettingHolder* holder)
 {
     return holder->value;
 }
-}   // namespace ns_Scaleform_GFx_LoadProcess_GetASInitActionTagsNum
 
 // @f4 0x1422eed10
 char Scaleform_GFx_AS3Support_GetAVMVersion()
@@ -1277,7 +1273,6 @@ void Scaleform_GFx_AS3_DoAbc_Trace() {
 }
 
 // @f4 0x142b24420
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_AS3Support {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1293,4 +1288,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_AS3Support()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_AS3Support

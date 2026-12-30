@@ -10,7 +10,6 @@
 #include "types/hknpCollisionQuery.h"
 
 // @f4 0x1414e7230
-namespace ns_hknpHeightFieldShape_getClosestPointsToHeightfieldImpl {
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
 class hknpShapeKeyMask;
@@ -115,4 +114,3 @@ void hknpHeightFieldShape::getClosestPointsToHeightfieldImpl(hknpCollisionQueryC
         }
     }
 }
-}   // namespace ns_hknpHeightFieldShape_getClosestPointsToHeightfieldImpl

@@ -86,7 +86,6 @@ int MovementMessageFreezeDirection_GetClassType()
 }   // namespace ns_MovementMessageFreezeDirection_GetClassType
 
 // @f4 0x1424f6000
-namespace ns_MovementMessageFreezeDirection_Write {
 struct Target
 {
     virtual void v0();
@@ -108,10 +107,8 @@ struct MovementMessageFreezeDirection_Write_
 };
 
 void Use(MovementMessageFreezeDirection_Write_* m, Target* t) { m->MovementMessageFreezeDirection_Write(t); }
-}   // namespace ns_MovementMessageFreezeDirection_Write
 
 // @f4 0x1424f6040
-namespace ns_MovementMessageFreezeDirection_Read {
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -139,7 +136,6 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
     const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(self + 0x14);
     return callResult671;
 }
-}   // namespace ns_MovementMessageFreezeDirection_Read
 
 // @f4 0x1424f60a0
 namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection {

@@ -4,7 +4,6 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14078cde0
-namespace ns_NavMeshSearchMultipleGoals_dtor {
 // src: PC_PDB_2019 0x14078cde0
 // NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals() (Shared/Pathfinding/Searches/NavMeshSearchMultipleGoals.cpp):
 // frees the goal node keys, then the navmesh search part.
@@ -86,4 +85,3 @@ public:
 NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals()
 {
 }
-}   // namespace ns_NavMeshSearchMultipleGoals_dtor

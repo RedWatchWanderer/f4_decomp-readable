@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14220a4d0
-namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateScale9GridExists {
 // src: PC_PDB_2019 0x14220a4d0
 // Scaleform::GFx::DisplayObjContainer::PropagateScale9GridExists
 
@@ -60,10 +59,8 @@ void DisplayObjContainer::PropagateScale9GridExists() {
 }
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateScale9GridExists
 
 // @f4 0x14220a9d0
-namespace ns_Scaleform_GFx_DisplayObjContainer_SetScale9Grid {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);
@@ -98,4 +95,3 @@ void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(int64_t *self,float *rect)
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjContainer_SetScale9Grid

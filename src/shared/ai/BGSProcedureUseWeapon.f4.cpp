@@ -497,7 +497,6 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0
 
 // @f4 0x140713ae0
-namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -554,4 +553,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Create()
 {
     return new BGSProcedureUseWeapon();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Create

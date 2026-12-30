@@ -10,7 +10,6 @@
 // @f4 0x140ff4960
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatProjectileAimController_CalculateFireLocation_NiPoint2 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -127,6 +126,5 @@ void CombatProjectileAimController::CalculateFireLocation(
         arFireLocation.z = arActorLocation.z + arFireLocation.z;
     }
 }
-}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_NiPoint2
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

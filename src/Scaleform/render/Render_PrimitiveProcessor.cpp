@@ -199,7 +199,6 @@ Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* self)
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MeshContent_ctor
 
 // @f4 0x14243af60
-namespace ns_Scaleform_Render_Primitive_EmitToHAL {
 extern "C" {
 void* Scaleform_Render_Primitive_emitToHAL(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
 }
@@ -221,7 +220,6 @@ extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* context
     return Scaleform_Render_Primitive_emitToHAL((char*)owner - 0x10, context, (char*)node + 0x48,
                          (char*)node + 0x108, node->vtable);
 }
-}   // namespace ns_Scaleform_Render_Primitive_EmitToHAL
 
 // @f4 0x14243afe0
 namespace ns_Scaleform_Render_MeshCache_GetHashPrimitive {

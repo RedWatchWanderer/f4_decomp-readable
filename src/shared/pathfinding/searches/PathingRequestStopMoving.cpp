@@ -367,7 +367,6 @@ void* PathingRequestStopMoving_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140799080
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -378,7 +377,6 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407990a0

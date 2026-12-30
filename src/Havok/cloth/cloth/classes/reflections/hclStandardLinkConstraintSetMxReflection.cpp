@@ -4,12 +4,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e02560
-namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMxBatch {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStandardLinkConstraintSetMxBatch()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMxBatch
 
 // @f4 0x141e02570
 // Does nothing (an empty override or callback).
@@ -383,7 +381,6 @@ void init_hclStandardLinkConstraintSetMxClass()
 }
 
 // @f4 0x142b0ee70
-namespace ns_init_hclStandardLinkConstraintSetMxSingleClass {
 extern "C" {
     extern char hclStandardLinkConstraintSetMxSingleClass;
     extern char hclStandardLinkConstraintSetMx_SingleClass_Members;
@@ -400,7 +397,6 @@ void init_hclStandardLinkConstraintSetMxSingleClass()
     hkClass_ctor(&hclStandardLinkConstraintSetMxSingleClass, "hclStandardLinkConstraintSetMxSingle", 0, 0x10,
                   0ULL, 0U, 0ULL, 0U, &hclStandardLinkConstraintSetMx_SingleClass_Members, 5U, 0ULL, 0ULL, 0U, 0U);
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetMxSingleClass
 
 // @f4 0x142b0eed0
 extern const char* hclStandardLinkConstraintSetMxTypeInfo;

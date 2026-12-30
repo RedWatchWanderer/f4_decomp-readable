@@ -592,18 +592,14 @@ SettingT<INISettingCollection> bImageSpace("bImageSpaceEffects:Display", true);
 SettingT<INISettingCollection> fMipBias("fMipBias:Display", 0.0f);
 
 // @f4 0x142c08ce0
-namespace ns_atexit_fTessFactorMaxDistanceScale {
 // src: PC_PDB_2019 0x142b4b0e0: fTessFactorMaxDistanceScale. One definition, two functions: its dynamic initializer 0x142b4b0e0 and its atexit
 // destructor 0x142c08ce0.
 SettingT<INIPrefSettingCollection> fTessFactorMaxDistanceScale("fTessFactorMaxDistanceScale:Display", 500.0f);
-}   // namespace ns_atexit_fTessFactorMaxDistanceScale
 
 // @f4 0x142c08d20
-namespace ns_atexit_fTessFactorMinDistanceScale {
 // src: PC_PDB_2019 0x142b4b150: fTessFactorMinDistanceScale. One definition, two functions: its dynamic initializer 0x142b4b150 and its atexit
 // destructor 0x142c08d20.
 SettingT<INIPrefSettingCollection> fTessFactorMinDistanceScale("fTessFactorMaxDistanceScale:Display", 100.0f);
-}   // namespace ns_atexit_fTessFactorMinDistanceScale
 
 // @f4 0x142c08da0
 namespace ns_atexit_sAntiAliasing {

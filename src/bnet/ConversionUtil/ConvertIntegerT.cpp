@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1426de910
-namespace ns_bnet_ConversionUtil_ConvertIntegerT_operator_call {
 union Status {
     struct { uint32_t code; uint32_t sub; };
     uint64_t raw;
@@ -33,4 +32,3 @@ bool bnet_ConversionUtil_ConvertIntegerT_operator_call(Json* self, const char* k
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertIntegerT_operator_call

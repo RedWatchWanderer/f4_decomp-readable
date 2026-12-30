@@ -15,12 +15,10 @@
 #include "havok_base.h"
 
 // @f4 0x141915fe0
-namespace ns_hkMath_prefetch128_hknpHybridAabbTree {
 void hkMath_prefetch128_hknpHybridAabbTree(const void* p)
 {
     _mm_prefetch((const char*)p, _MM_HINT_NTA);
 }
-}   // namespace ns_hkMath_prefetch128_hknpHybridAabbTree
 
 // @f4 0x141915ff0
 int hkMath_max2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned short apArg2)
@@ -29,12 +27,10 @@ int hkMath_max2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned shor
 }
 
 // @f4 0x141916010
-namespace ns_hkMath_min2_unsigned_short_unsigned_int {
 int hkMath_min2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned short apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_unsigned_short_unsigned_int
 
 // @f4 0x141916030
 int hkMath_max2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned short apArg2)
@@ -43,12 +39,10 @@ int hkMath_max2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned sh
 }
 
 // @f4 0x141916050
-namespace ns_hkMath_min2_unsigned_short_unsigned_short {
 int hkMath_min2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned short apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_unsigned_short_unsigned_short
 
 // @f4 0x141916060
 namespace ns_hknpHybridAabbTreeUtil_combine_hkAabb16 {
@@ -87,11 +81,9 @@ void hkArrayUtil_construct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16()
 }
 
 // @f4 0x1419160f0
-namespace ns_hkArrayUtil_construct_Node {
 void hkArrayUtil_construct_Node()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_Node
 
 // @f4 0x141916100
 void hkArrayUtil_construct_PtrPair()
@@ -189,11 +181,9 @@ template void hkArrayUtil::constructWithCopy<OptimizeStruct<unsigned int, unsign
 }   // namespace ns_hkArrayUtil_constructWithCopy_OptimizeStruct
 
 // @f4 0x141916170
-namespace ns_hkArrayUtil_destruct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16 {
 void hkArrayUtil_destruct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
 
 // @f4 0x141916180
 namespace ns_hkArrayUtil_destruct_LeafData {
@@ -299,7 +289,6 @@ void hkArrayUtil_destruct_hknpHybridAabbTree()
 }
 
 // @f4 0x1419161b0
-namespace ns_hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16 {
 // src: PC_PDB_2019 0x1419161b0
 
 
@@ -314,7 +303,6 @@ int32_t hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16(const hkAabb16& aabb, c
     const int dz = c[2] - point[2];
     return dx * dx + (dy * dy + dz * dz);
 }
-}   // namespace ns_hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16
 
 // @f4 0x141916200
 // hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16: adds a byte offset to a buffer pointer.
@@ -2074,7 +2062,6 @@ unsigned int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManag
 }   // namespace ns_hknpHybridAabbTree_NodeManager_pushBack
 
 // @f4 0x14191a7d0
-namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs {
 // addr: 0x1418fb330
 // src: reasoned name
 
@@ -2090,7 +2077,6 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs(SubTas
     if (size > 1)
         hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16(arr, 0, size - 1, comp);
 }
-}   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs
 
 // @f4 0x14191a7f0
 namespace ns_hknpHybridAabbTree_NodeManager_removeAt {
@@ -2215,12 +2201,10 @@ void Manager::reserveFreeListBy(unsigned int count) {
 }   // namespace ns_hknpHybridAabbTree_NodeManager_reserveFreeListBy
 
 // @f4 0x14191a920
-namespace ns_hkAabb16_set {
 // hkAabb16_set: copy one aligned 16-byte SSE vector from src to dst.
 void hkAabb16_set(__m128* dst, const __m128* src) {
     *dst = *src;
 }
-}   // namespace ns_hkAabb16_set
 
 // @f4 0x14191a930
 namespace ns_hkArray_setSize_LeafData {

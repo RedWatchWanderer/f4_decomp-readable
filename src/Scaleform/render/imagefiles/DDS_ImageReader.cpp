@@ -5,7 +5,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1424204e0
-namespace ns_Scaleform_Render_FileHeaderReader_4_ctor {
 // Scaleform_Render_FileHeaderReader_4_ctor: initialises the object through the shared initialiser, handing it the
 // member at +8 and the kind 4.
 
@@ -23,7 +22,6 @@ SharedInitTarget* SharedInitTarget::Scaleform_Render_FileHeaderReader_4_ctor(voi
     Scaleform_Render_FileHeaderReaderImpl_ctor(a_arg1, a_arg2, a_arg3, &member, 4);
     return this;
 }
-}   // namespace ns_Scaleform_Render_FileHeaderReader_4_ctor
 
 // @f4 0x142420550
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ctor {
@@ -147,7 +145,6 @@ void** Scaleform_Render_DDS_FileReader_scalar_deleting_dtor(void** apThis, unsig
 }   // namespace ns_Scaleform_Render_DDS_FileReader_scalar_deleting_dtor
 
 // @f4 0x142420750
-namespace ns_Scaleform_Render_DDS_DDSDescr_CalcShifts {
 struct BitWidths {
     uint32_t unk00;
     uint32_t field04;
@@ -197,7 +194,6 @@ void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
     self->width17 = (uint8_t)bit_width(self->field0c);
     self->width18 = (uint8_t)bit_width(self->field10);
 }
-}   // namespace ns_Scaleform_Render_DDS_DDSDescr_CalcShifts
 
 // @f4 0x142420ae0
 // Returns the fixed value 0x3; what the value means is not known yet.
@@ -207,7 +203,6 @@ int Scaleform_Render_DDS_FileReader_GetFormat()
 }
 
 // @f4 0x142420af0
-namespace ns_Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount {
 struct Record
 {
     int unk00;
@@ -235,7 +230,6 @@ int Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount(const Record* record)
 {
     return record->unk4c;
 }
-}   // namespace ns_Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount
 
 // @f4 0x142420b00
 namespace ns_Scaleform_Render_DDS_Image_ParseDDSHeader {
@@ -340,7 +334,6 @@ bool Image_ParseDDSHeader(ImageInfo* pinfo, const unsigned* buf, const void** pd
 }   // namespace ns_Scaleform_Render_DDS_Image_ParseDDSHeader
 
 // @f4 0x142420d20
-namespace ns_Scaleform_Render_DDS_ProcessUDDSData {
 struct Shifts {
     uint8_t unk00[0x14];
     uint8_t hasAlpha;
@@ -373,7 +366,6 @@ bool Scaleform_Render_DDS_ProcessUDDSData(uint8_t* buf, size_t size, uint32_t mo
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_DDS_ProcessUDDSData
 
 // @f4 0x142420f90
 namespace ns_Scaleform_Render_DDS_FileReader_ReadImageSource {

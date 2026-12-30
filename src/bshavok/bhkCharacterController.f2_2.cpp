@@ -10,7 +10,6 @@
 // @f4 0x141d9c080
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterController_HandleBumpedCharacter {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterController
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
@@ -118,6 +117,5 @@ void bhkCharacterController::HandleBumpedCharacter(bhkCharacterController &arCha
         pOrientationCtrl->methods->OnBump(pOrientationCtrl, *this, arContact, arCharCon);
     }
 }
-}   // namespace ns_bhkCharacterController_HandleBumpedCharacter
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

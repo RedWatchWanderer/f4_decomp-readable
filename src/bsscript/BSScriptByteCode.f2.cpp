@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142789830
-namespace ns_BSScript_ByteCode_Argument_operator_eq {
 namespace BSScript { namespace ByteCode {
 class Argument {
 public:
@@ -42,4 +41,3 @@ bool Argument::operator==(Argument const& arOther) const
     return result;
 }
 }}
-}   // namespace ns_BSScript_ByteCode_Argument_operator_eq

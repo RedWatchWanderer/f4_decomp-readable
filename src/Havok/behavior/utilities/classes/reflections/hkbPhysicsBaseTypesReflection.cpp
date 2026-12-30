@@ -72,11 +72,9 @@ void cleanupLoadedObjecthkbRagdollControllerSetup()
 }
 
 // @f4 0x1419b5570
-namespace ns_cleanupLoadedObjecthkbRagdollControllerSetup {
 void cleanupLoadedObjecthkbRagdollControllerSetup_hkbPhysicsBaseTypesReflection()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbRagdollControllerSetup
 
 // @f4 0x1419b5580
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
@@ -142,13 +140,11 @@ void* hkbCharacterControllerSetup_operator_new(unsigned __int64 size, void* p)
 }
 
 // @f4 0x1419b55f0
-namespace ns_hkbRigidBodySetup_operator_new {
 // src: PC_PDB_2019 0x1419b55f0  static void* hkbRigidBodySetup::operator new(unsigned __int64, void* p)
 void* hkbRigidBodySetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbRigidBodySetup_operator_new
 
 // @f4 0x1419b5600
 // src: PC_PDB_2019 0x1419b5600  static void* hkbShapeSetup::operator new(unsigned __int64, void* p)

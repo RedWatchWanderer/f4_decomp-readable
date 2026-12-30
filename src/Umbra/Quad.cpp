@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1428fbbf0
-namespace ns_Umbra_Quad_ctor {
 struct Umbra_Quad_ctor_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -36,10 +35,8 @@ extern "C" Umbra_Quad_ctor_Struct* Umbra_Quad_ctor(Umbra_Quad_ctor_Struct* self,
     self->unk2c = src->unk2c;
     return self;
 }
-}   // namespace ns_Umbra_Quad_ctor
 
 // @f4 0x1428fbc40
-namespace ns_Umbra_Quad_ctor_2 {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -61,4 +58,3 @@ extern "C" TargetStruct* Umbra_Quad_ctor_2(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Umbra_Quad_ctor_2

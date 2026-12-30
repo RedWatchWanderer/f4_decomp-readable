@@ -249,13 +249,11 @@ __int64 hkMemoryRouter_getEasyAllocSize(int a, int *p)
 }
 
 // @f4 0x1414aea40
-namespace ns_hkMemoryRouter_getEasyAllocStartAddress {
 // Returns the second argument shifted back by sixteen bytes.
 void* hkMemoryRouter_getEasyAllocStartAddress(void* unused, void* p)
 {
     return (char*)p - 16;
 }
-}   // namespace ns_hkMemoryRouter_getEasyAllocStartAddress
 
 // @f4 0x1414aea50
 

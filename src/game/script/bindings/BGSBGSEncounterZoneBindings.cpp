@@ -24,7 +24,6 @@
 #include "types/PositionPlayerEvent.h"
 
 // @f4 0x1413a6590
-namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -38,10 +37,8 @@ PairB220* BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor(PairB220* self, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413a65b0
-namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -58,17 +55,14 @@ bool BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call(void*** self, voi
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413a65f0
-namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBGSEncounterZoneBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_ctor
 
 // @f4 0x1413a6600
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call {
@@ -111,7 +105,6 @@ bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, En
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413a66a0
-namespace ns_GameScript_mem_EncounterZone_Reset {
 void BGSEncounterZone_SetDetachTime(void*, uint32_t);
 void BGSEncounterZone_SetZoneLevel(void*, int);
 
@@ -120,10 +113,8 @@ void GameScript_mem_EncounterZone_Reset(void*, uint32_t value2, void* object)
     BGSEncounterZone_SetDetachTime(object, value2 | 0xffffffff);
     BGSEncounterZone_SetZoneLevel(object, 0);
 }
-}   // namespace ns_GameScript_mem_EncounterZone_Reset
 
 // @f4 0x1413a6880
-namespace ns_BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call {
 
 struct ScrapPointerArray {
     BSScrapArrayAllocator allocator;
@@ -147,7 +138,6 @@ uint32_t ScrapPointerCollector::BGSBGSEncounterZoneBindings_lambda_ae89de01_oper
     }
     return 1;
 }
-}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call
 
 // @f4 0x1413a6900
 namespace ns_GameScript_mem_EncounterZone_CountActors {
@@ -634,7 +624,6 @@ ForEachResult ProcessLists::ForAllActors(const ActorVisitor& aVisitor) const
 }   // namespace ns_ProcessLists_ForAllActors_lambda_ceb76a2c
 
 // @f4 0x1413a74a0
-namespace ns_BSTArray_ForEach_lambda_8a746608 {
 class Visitor
 {
 public:
@@ -665,7 +654,6 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_8a746608
 
 // @f4 0x1413a7520
 namespace ns_BSTArray_ForEach_lambda_ceb76a2c {
@@ -1227,7 +1215,6 @@ bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor
 
 // @f4 0x1413a7fa0
-namespace ns_BSScript_SelfTraits_BGSEncounterZone_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSEncounterZone_IsValid();
@@ -1239,7 +1226,6 @@ bool NiObject::BSScript_SelfTraits_BGSEncounterZone_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSEncounterZone_IsValid
 
 // @f4 0x1413a7fb0
 namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch {
@@ -1478,7 +1464,6 @@ void init_DEG_1_BGSBGSEncounterZoneBindings()
 }   // namespace ns_init_DEG_1_BGSBGSEncounterZoneBindings
 
 // @f4 0x142ad6830
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSEncounterZoneBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1486,7 +1471,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSEncounterZoneBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings
 
 // @f4 0x142ad6840
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBGSEncounterZoneBindings {
@@ -1640,7 +1624,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSEncounterZoneBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBGSEncounterZoneBindings
 
 // @f4 0x142bf87a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSEncounterZoneBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1655,7 +1638,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSEncounterZoneBindings
 
 // @f4 0x142bf8830
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings {

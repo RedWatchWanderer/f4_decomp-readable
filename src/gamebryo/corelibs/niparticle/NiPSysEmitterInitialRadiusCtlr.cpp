@@ -123,7 +123,6 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c70c20
-namespace ns_NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -176,7 +175,6 @@ bool NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType(Host* self, Arg2* 
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c70cc0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue {

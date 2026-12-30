@@ -223,7 +223,6 @@ AlchemyItem::AlchemyItem()
 }   // namespace ns_AlchemyItem_ctor
 
 // @f4 0x14006a610
-namespace ns_TESFile_GetChunkDataStructStream_AlchemyItem_Data {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -267,7 +266,6 @@ bool TESFile_GetChunkDataStructStream_AlchemyItem_Data(SaveSource* a_source, voi
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_AlchemyItem_Data
 
 // @f4 0x142b52aa0
 namespace ns_atexit_sAlchemyFactory {

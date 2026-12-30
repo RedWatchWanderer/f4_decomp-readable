@@ -512,7 +512,6 @@ bool NiQuatTransform_operator_ne(const void* thisTransform, const void* otherTra
 }
 
 // @f4 0x141c20dd0
-namespace ns_NiQuaternion_operator_ne {
 struct Vector4
 {
     float x;
@@ -527,7 +526,6 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
         return false;
     return true;
 }
-}   // namespace ns_NiQuaternion_operator_ne
 
 // @f4 0x141c20fa0
 // name: compares to -FLT_MAX

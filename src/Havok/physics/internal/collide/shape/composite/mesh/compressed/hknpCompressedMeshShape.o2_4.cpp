@@ -7,7 +7,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14159c240
-namespace ns_hkcdDynamicTree_Tree_insert_DynamicStoragePtr_uint {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;
@@ -127,4 +126,3 @@ hkUlong Tree<DynamicStoragePtr>::insert<unsigned>(const hkAabb &aabb, unsigned d
     return leaf;
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_insert_DynamicStoragePtr_uint

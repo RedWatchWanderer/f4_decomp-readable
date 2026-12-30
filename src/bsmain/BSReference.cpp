@@ -17,7 +17,6 @@
 #include "types/NiExtraDataContainer.h"
 
 // @f4 0x141cfb6d0
-namespace ns_BSReference_LoadBinary {
 // The load stream (virtual 0x48 registers a loaded object).
 class BSReference_LoadBinary_Stream
 {
@@ -49,7 +48,6 @@ void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_
     if (object)
         stream->Register(object);
 }
-}   // namespace ns_BSReference_LoadBinary
 
 // @f4 0x141cfb720
 class BSReference;
@@ -496,7 +494,6 @@ void CreateNS_BSNodeReferences_Create(void)
 }
 
 // @f4 0x141cfbc50
-namespace ns_BSReference_ctor {
 struct Object
 {
 	void** pVtable;
@@ -513,7 +510,6 @@ Object* BSReference_ctor(Object* apThis)
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_BSReference_ctor
 
 // @f4 0x141cfbc80
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_Add {

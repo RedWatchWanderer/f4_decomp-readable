@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141c1c000
-namespace ns_NiQuatTransform_LoadBinary {
 uint64_t NiPoint3_LoadBinary();
 uint64_t NiQuaternion_LoadBinary(uint64_t, uint64_t);
 class DispatchInterface141c1c000_38 {
@@ -29,10 +28,8 @@ uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult3);
     return callResult3;
 }
-}   // namespace ns_NiQuatTransform_LoadBinary
 
 // @f4 0x141c1c050
-namespace ns_NiQuatTransform_SaveBinary {
 struct Stream
 {
     virtual ~Stream();
@@ -78,7 +75,6 @@ void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* context)
     Stream* stream = context->stream;
     stream->position += stream->Read(&transform->scale, sizeof(transform->scale));
 }
-}   // namespace ns_NiQuatTransform_SaveBinary
 
 // @f4 0x142af0930
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the

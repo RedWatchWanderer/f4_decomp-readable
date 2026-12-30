@@ -885,7 +885,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbEventsFromRangeModifier_scalar_deleting_dtor
 
 // @f4 0x141ed4a60
-namespace ns_hkArrayBase_hkbEventRangeData_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -919,7 +918,6 @@ LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, Loca
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbEventRangeData_reserve
 
 // @f4 0x141ed4ab0
 namespace ns_hkArrayBase_hkBool_reserveExactly {

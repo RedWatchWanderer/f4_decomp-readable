@@ -218,7 +218,6 @@ void BGSWaterCollisionManager_SetAllEnabled(bool enable)
 }   // namespace ns_BGSWaterCollisionManager_SetAllEnabled
 
 // @f4 0x1407d77f0
-namespace ns_BGSWaterCollisionManager_Update {
 void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
 
 void BGSWaterCollisionManager_Update(void)
@@ -226,7 +225,6 @@ void BGSWaterCollisionManager_Update(void)
     BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
     return;
 }
-}   // namespace ns_BGSWaterCollisionManager_Update
 
 // @f4 0x1407d7800
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ctor_bhkNPCollisionObject {
@@ -505,13 +503,10 @@ BGSWaterCollisionManager::BGSWaterUpdateI::~BGSWaterUpdateI()
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_dtor
 
 // @f4 0x1407d79e0
-namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_RefreshCameraInWater {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BGSWaterCollisionManager_BGSWaterUpdateI_RefreshCameraInWater() {}
-}   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_RefreshCameraInWater
 
 // @f4 0x1407d79f0
-namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -526,10 +521,8 @@ struct UnkObject {
 void BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent(UnkObject* self, void* value) {
     self->unk38 = value;
 }
-}   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent
 
 // @f4 0x1407d7a00
-namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled {
 // Reasoned: flag 1 at 0x0c; turning it on also notifies (virtual 0x28).
 class BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object
 {
@@ -556,7 +549,6 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object::BGSWaterCollis
     else
         flags &= ~1u;
 }
-}   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled
 
 // @f4 0x1407d7a20
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_IsEnabled {
@@ -1020,10 +1012,8 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_Update
 
 // @f4 0x1407d7f80
-namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_GetIsSwimmable {
 // Returns a fixed byte-sized constant.
 unsigned char BGSWaterCollisionManager_BGSWaterUpdateI_GetIsSwimmable() { return 1; }
-}   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_GetIsSwimmable
 
 // @f4 0x1407d8500
 namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_ctor {
@@ -1180,10 +1170,8 @@ __m128 BGSWaterCollisionManager_bhkPlaceableWater_GetWaterHeight(bhkPlaceableWat
 }   // namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_GetWaterHeight
 
 // @f4 0x1407d86a0
-namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_RefreshCameraInWater {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BGSWaterCollisionManager_bhkPlaceableWater_RefreshCameraInWater() {}
-}   // namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_RefreshCameraInWater
 
 // @f4 0x1407d86b0
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_ctor {
@@ -1254,13 +1242,11 @@ BGSWaterCollisionManager::bhkWaterfall::bhkWaterfall(bhkNPCollisionObject* apCol
 }   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_ctor
 
 // @f4 0x1407d8810
-namespace ns_BGSWaterCollisionManager_bhkWaterfall_GetWaterHeight {
 // Clears the vector result and returns zero.
 float BGSWaterCollisionManager_bhkWaterfall_GetWaterHeight()
 {
     return 0.0f;
 }
-}   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_GetWaterHeight
 
 // @f4 0x1407d8820
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_Update {
@@ -1368,10 +1354,8 @@ void BGSWaterCollisionManager::bhkWaterfall::Update(float afDeltaTime) {
 void __stdcall BGSWaterCollisionManager_bhkWaterfall_ResetAllWaterRefData() {}
 
 // @f4 0x1407d8940
-namespace ns_BGSWaterCollisionManager_bhkWaterfall_GetIsSwimmable {
 // Returns false.
 bool BGSWaterCollisionManager_bhkWaterfall_GetIsSwimmable() { return false; }
-}   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_GetIsSwimmable
 
 // @f4 0x1407d8d80
 namespace ns_BGSWaterCollisionManager_AutoWater_dtor {
@@ -1484,12 +1468,10 @@ bool Object::BGSWaterCollisionManager_AutoWater_IsEnabled() const
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_IsEnabled
 
 // @f4 0x1407d9320
-namespace ns_BGSWaterCollisionManager_FindByHandle {
 // src: REASONED compares the selected object field with the supplied field.
 bool CompareDwordAt18WithArgumentField0E(const uint32_t* fields, const uint32_t* expected) {
     return fields[6] == expected[0];
 }
-}   // namespace ns_BGSWaterCollisionManager_FindByHandle
 
 // @f4 0x1407d9330
 namespace ns_BGSWaterCollisionManager_FindByBodyId {
@@ -1648,7 +1630,6 @@ bool BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl(void* const& ite
 }
 
 // @f4 0x1407d9830
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -1695,7 +1676,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId
 
 // @f4 0x1407d9920
 namespace ns_Find_BGSWaterCollisionManager_RefInWater_hknpBodyId {
@@ -3225,7 +3205,6 @@ bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* a_key
 }   // namespace ns_BSTSetBase_RemoveElement_hknpBodyId
 
 // @f4 0x1407dacf0
-namespace ns_BSTArray_RemoveFast_BGSWaterCollisionManager {
 void BSTArray_RemoveFast_BGSWaterCollisionManager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3239,7 +3218,6 @@ void BSTArray_RemoveFast_BGSWaterCollisionManager(void* storage, uint32_t first,
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BGSWaterCollisionManager
 
 // @f4 0x1407dad50
 namespace ns_BSTScatterTableBase_RemoveImpl_hknpBodyId {
@@ -3425,7 +3403,6 @@ void hkSignal2_MemberSlot_call_bhkWaterfall(Obj* self) { self->m_fn(self->m_off 
 }   // namespace ns_hkSignal2_MemberSlot_call_bhkWaterfall
 
 // @f4 0x1407db240
-namespace ns_BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3439,10 +3416,8 @@ extern "C" uint64_t* BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAl
 
     return dest;
 }
-}   // namespace ns_BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_end
 
 // @f4 0x1407db270
-namespace ns_hknpMotionPropertiesLibrary_getEntry {
 struct hknpMotionPropertiesLibrary_getEntry_Entry
 {
     uint8_t data[0x40];
@@ -3461,7 +3436,6 @@ hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry
 {
     return &entries[index];
 }
-}   // namespace ns_hknpMotionPropertiesLibrary_getEntry
 
 // @f4 0x1407db280
 namespace ns_hknpWorld_getGravity {
@@ -3610,7 +3584,6 @@ extern "C" int hkSignal2_MemberSlot_matchMethod_bhkWaterfall(hkSignal2_MemberSlo
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkWaterfall
 
 // @f4 0x1407db3f0
-namespace ns_hkVector4f_mul4 {
 // A four-component float vector stored as one SSE register.
 struct Vec4f
 {
@@ -3623,10 +3596,8 @@ void Vec4f::hkVector4f_mul4(const Vec4f* factor)
 {
     m = _mm_mul_ps(factor->m, m);
 }
-}   // namespace ns_hkVector4f_mul4
 
 // @f4 0x1407db400
-namespace ns_hkVector4f_setSub4 {
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -3638,10 +3609,8 @@ void LocalHkVector4::hkVector4f_setSub4(const LocalHkVector4& a, const LocalHkVe
 {
     quad = _mm_sub_ps(a.quad, b.quad);
 }
-}   // namespace ns_hkVector4f_setSub4
 
 // @f4 0x1407db410
-namespace ns_hkVector4f_setW {
 // hkVector4f_setW: recombine the four-float vector at [rcx], taking the high
 // pair of the unpack of [rcx] with [rdx] and the low pair of [rcx] itself.
 // src: reasoned name (SSE shuffle/unpack sequence on a four-float vector)
@@ -3652,7 +3621,6 @@ void hkVector4f_setW(float* dst, const float* src)
     __m128 result = _mm_shuffle_ps(a, hi, 0xC4);
     _mm_store_ps(dst, result);
 }
-}   // namespace ns_hkVector4f_setW
 
 // @f4 0x1407db430
 namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_val {
@@ -3708,7 +3676,6 @@ void init_DEG_1_BGSWaterCollisionManager()
 }   // namespace ns_init_DEG_1_BGSWaterCollisionManager
 
 // @f4 0x142a682a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager {
 extern unsigned char EmptyIdentifierSC_BGSWaterCollisionManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3716,7 +3683,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSWaterCollisionManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager
 
 // @f4 0x142a682b0
 extern uint8_t atexit_BGSWaterCollisionManager_FrameProcessedBodySet;

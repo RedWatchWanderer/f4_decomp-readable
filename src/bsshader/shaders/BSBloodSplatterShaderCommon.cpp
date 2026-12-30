@@ -98,7 +98,6 @@ const char* BSBloodSplatterShaderSamplers_GetString(uint32_t index)
 }
 
 // @f4 0x1428dc110
-namespace ns_BSBloodSplatterShaderMacros_Get {
 extern char str_empty[];
 struct Names {
     const char* name;
@@ -131,7 +130,6 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
     names->b = 0;
     return names;
 }
-}   // namespace ns_BSBloodSplatterShaderMacros_Get
 
 // @f4 0x1428dc170
 // Returns the value it was given unchanged.

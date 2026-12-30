@@ -6,7 +6,6 @@
 #include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d3240
-namespace ns_ImageSpaceEffectBlurCS_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -128,4 +127,3 @@ void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffect_SetEffectInputs(this, 1, 2, 0);
   ImageSpaceEffect_SetEffect(this, 1, s, p, 0);
 }
-}   // namespace ns_ImageSpaceEffectBlurCS_Setup

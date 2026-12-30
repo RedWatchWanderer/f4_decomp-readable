@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c70ec0
-namespace ns_NiPSysEmitterLifeSpanCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysEmitterLifeSpanCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysEmitterLifeSpanCtlr_CreateObject

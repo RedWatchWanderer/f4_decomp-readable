@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142458570
-namespace ns_Scaleform_HeapPT_AllocBitSet1_ctor {
 void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
@@ -20,7 +19,6 @@ Object* Scaleform_HeapPT_AllocBitSet1_ctor(Object* object, uint64_t count)
     Scaleform_HeapPT_FreeBin_ctor(&object->unknown010);
     return object;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_ctor
 
 // @f4 0x1424585a0
 namespace ns_Scaleform_HeapPT_AllocBitSet1_Alloc {
@@ -388,7 +386,6 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_InitSegment
 
 // @f4 0x142458920
-namespace ns_Scaleform_HeapPT_AllocBitSet1_ReleaseSegment {
 // One allocated block descriptor.  src: reasoned name
 struct Block
 {
@@ -417,7 +414,6 @@ void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
 {
     Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->m_pMemory);
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_ReleaseSegment
 
 // @f4 0x142458930
 // name: solver name, address-suffixed
@@ -447,7 +443,6 @@ void Scaleform_HeapPT_AllocBitSet1_markBusy(unsigned int* bitSet, unsigned __int
 }
 
 // @f4 0x1424589b0
-namespace ns_Scaleform_HeapPT_AllocBitSet1_markFree {
 struct BitSet {
     uint32_t* bits;
     void Clear(uint64_t i) { bits[i >> 5] &= ~(1u << (i & 31)); }
@@ -458,7 +453,6 @@ void Scaleform_HeapPT_AllocBitSet1_markFree(uint32_t* bits, uint64_t start, uint
     set.Clear(start);
     set.Clear(start + count - 1);
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_markFree
 
 // @f4 0x14245b130
 extern "C" void* png_create_struct_2(uint32_t type, void* a, void* b);

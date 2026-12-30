@@ -6,7 +6,6 @@
 #include "NiBound.h"
 
 // @f4 0x141d00520
-namespace ns_BSCombinedTriShape_CheckModelBounds {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -57,4 +56,3 @@ void BSCombinedTriShape::CheckModelBounds() {
       kModelBound.m_fRadius = fRadius;
   }
 }
-}   // namespace ns_BSCombinedTriShape_CheckModelBounds

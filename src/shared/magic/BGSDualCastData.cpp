@@ -479,7 +479,6 @@ bool BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl
 
 // @f4 0x14006bb60
-namespace ns_TESFile_GetChunkDataStructStream_BGSDualCastDataDEF {
 extern "C" {
     void BSStreamer_ScrapAllocator_Allocate(void*);
     uint8_t TESFile_GetChunkData_uint(void*, void*, uint32_t);
@@ -509,7 +508,6 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
     BSStreamer_ScrapAllocator_Free(&loc);
     return r;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_BGSDualCastDataDEF
 
 // @f4 0x14006bcd0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1039,13 +1037,11 @@ bool TESObject_IsAutoCalc()
 }
 
 // @f4 0x14006c370
-namespace ns_TESForm_IsMagicItem {
 // Always false (a trivial override).
 bool TESForm_IsMagicItem()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsMagicItem
 
 // @f4 0x1429a3010
 extern void* sDualCastDataFactory;

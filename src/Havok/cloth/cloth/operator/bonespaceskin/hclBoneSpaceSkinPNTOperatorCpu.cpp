@@ -15,7 +15,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e69c70
-namespace ns_hclBoneSpaceSkinPNTOperator_ctor_hclBoneSpaceSkinPNTOperatorCpu {
 extern "C" {
     extern void* hclBoneSpaceSkinPNTOperator_vftable[];
     void __fastcall hclBoneSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -54,7 +53,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x14) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Skin Operator (PNT)");
 }
-}   // namespace ns_hclBoneSpaceSkinPNTOperator_ctor_hclBoneSpaceSkinPNTOperatorCpu
 
 // @f4 0x141e69da0
 class hclBoneSpaceSkinPNTOperator;
@@ -72,7 +70,6 @@ unsigned char* hclBoneSpaceSkinPNTOperator_spuSupported(const void* context, uns
 }
 
 // @f4 0x141e69dc0
-namespace ns_hclBoneSpaceSkinPNTOperator_getBufferUsage {
 struct Object;
 
 struct Object
@@ -91,7 +88,6 @@ void hclBoneSpaceSkinPNTOperator_getBufferUsage(Object* apThis, unsigned __int64
 	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->u30, 1);
 	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->u30, 2);
 }
-}   // namespace ns_hclBoneSpaceSkinPNTOperator_getBufferUsage
 
 // @f4 0x141e69e30
 namespace ns_hclBoneSpaceSkinPNTOperator_executeCpu {

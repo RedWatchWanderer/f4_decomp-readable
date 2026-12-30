@@ -12538,7 +12538,6 @@ Arg1* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix(Object* apThis, Arg1*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix
 
 // @f4 0x1423ca510
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrixF {
 struct Matrix2F
 {
 	float M[2][4];
@@ -12578,7 +12577,6 @@ Matrix2F DoubleTransform::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrixF(
 	result.M[1][3] = (float)ty;
 	return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrixF
 
 // @f4 0x1423ca570
 namespace ns_Scaleform_Render_Matrix4x4_double_GetMinor {
@@ -12630,7 +12628,6 @@ Holder* Scaleform_Render_Matrix2x4_double_Invert(Holder* self) {
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_Invert
 
 // @f4 0x1423ca820
-namespace ns_Scaleform_Render_Matrix4x4_double_Invert {
 // Reasoned: a 128-byte value (copied as a whole).
 struct Scaleform_Render_Matrix4x4_double_Invert_Value
 {
@@ -12650,7 +12647,6 @@ void Scaleform_Render_Matrix4x4_double_Invert_Object::Scaleform_Render_Matrix4x4
 {
     value = Scaleform_Render_Matrix4x4_double_GetInverse();
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_double_Invert
 
 // @f4 0x1423ca8f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeInstance {
@@ -13629,7 +13625,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_AS3_Obj_Geom_All_2
 
 // @f4 0x1423cba10
-namespace ns_Scaleform_Render_Matrix4x4_double_Scaling {
 struct Transform128 {
     double x;
     uint8_t unk08[0x20];
@@ -13649,7 +13644,6 @@ Transform128* Scaleform_Render_Matrix4x4_double_Scaling(Transform128* transform,
     transform->scale = 1.0;
     return transform;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_double_Scaling
 
 // @f4 0x1423cbb10
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_ColorTransform {
@@ -14307,7 +14301,6 @@ void Vector3D::add(SPtr<Vector3D>& result, Vector3D* v) throw()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add
 
 // @f4 0x1423cc890
-namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween {
 struct Vector3d {
     uint64_t unk00;
     uint64_t unk08;
@@ -14337,7 +14330,6 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween(void* unused, doubl
 
     *result = acos(dot / (lenA * lenB));
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween
 
 // @f4 0x1423cd3c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet {
@@ -15587,7 +15579,6 @@ void Object::Scaleform_GFx_AS3_Classes_fl_geom_Point_distance(double* distance, 
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_distance
 
 // @f4 0x1423cf5b0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance {
 // Writes the distance between the double-precision positions (+40) of two points to the result.
 
 struct DoublePoint
@@ -15617,7 +15608,6 @@ void PointMath::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* a_re
 	double dz = a_first->z - a_second->z;
 	*a_result = sqrt(dx * dx + dy * dy + dz * dz);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance
 
 // @f4 0x1423cf600
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct {

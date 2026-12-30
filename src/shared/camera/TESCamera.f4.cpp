@@ -7,7 +7,6 @@
 #include "types/NiNode.h"
 
 // @f4 0x14082e820
-namespace ns_TESCamera_Update {
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -145,4 +144,3 @@ void TESCamera::Update()
     TranslationInput = BSTPoint3_float_BSTPointDefaultOps_float_ZERO;
     fZoomInput = 0.0f;
 }
-}   // namespace ns_TESCamera_Update

@@ -346,7 +346,6 @@ NiExtraData* BSSplatterExtraData_scalar_deleting_dtor(NiExtraData* data, uint32_
 }   // namespace ns_BSSplatterExtraData_scalar_deleting_dtor
 
 // @f4 0x1401e6540
-namespace ns_ScreenSplatterTextureManager_Begin {
 uint64_t BSTextureDB_Request_char(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t, uint8_t);
 
 extern uint64_t sBloodSplatterAlpha01OPTFilename_uValue_str;
@@ -363,7 +362,6 @@ uint64_t ScreenSplatterTextureManager_Begin(uint64_t self)
     const uint64_t callResult3 = BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     return callResult3;
 }
-}   // namespace ns_ScreenSplatterTextureManager_Begin
 
 // @f4 0x1401e65e0
 namespace ns_BSRandom_Bool_float {

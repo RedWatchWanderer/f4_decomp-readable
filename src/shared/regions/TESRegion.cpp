@@ -1794,7 +1794,6 @@ ENUM_FORM_ID GetTESRegionFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_TESRegion_61_GetFormID
 
 // @f4 0x14028c160
-namespace ns_ConcreteFormFactory_TESRegion_61_GetFormName {
 class TESRegionFactory
 {
 public:
@@ -1809,20 +1808,16 @@ const char* TESRegionFactory::ConcreteFormFactory_TESRegion_61_GetFormName() con
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_TESRegion_61_GetFormName
 
 // @f4 0x14028c170
-namespace ns_BSSimpleList_TESRegionData_GetItem {
 // Returns the object itself.
 void* BSSimpleList_TESRegionData_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_TESRegionData_GetItem
 
 // @f4 0x14028c180
 // Returns the object itself.
 void* BSSimpleList_TESRegionPointList_GetItem(void* self) { return self; }
 
 // @f4 0x14028c190
-namespace ns_BSSimpleList_TESRegionData_GetNext {
 struct PointerField {
     void* unk00;   // 0x00
     void* value;   // 0x08
@@ -1832,7 +1827,6 @@ void* BSSimpleList_TESRegionData_GetNext(PointerField* self)
 {
     return self->value;
 }
-}   // namespace ns_BSSimpleList_TESRegionData_GetNext
 
 // @f4 0x14028c1a0
 namespace ns_BSSimpleList_TESRegionPointList_GetNext {
@@ -1880,14 +1874,12 @@ void* TESRegion_GetRegionDataList(UnkObject* self) {
 }   // namespace ns_TESRegion_GetRegionDataList
 
 // @f4 0x14028c1d0
-namespace ns_TESDataHandler_GetRegionDataManager {
 struct Obj {
     char m_pad_0x0[0x1018];
     void* m_value;
 };
 
 void* TESDataHandler_GetRegionDataManager(Obj* self) { return self->m_value; }
-}   // namespace ns_TESDataHandler_GetRegionDataManager
 
 // @f4 0x14028c1e0
 namespace ns_TESRegion_GetRegionPointLists {
@@ -1941,7 +1933,6 @@ void* TESRegion_GetWorldSpace(UnkObject* self) {
 }   // namespace ns_TESRegion_GetWorldSpace
 
 // @f4 0x14028c210
-namespace ns_BSSimpleList_TESRegionPointList_IsEmpty {
 
 extern "C" bool BSSimpleList_TESRegionPointList_IsEmpty(TargetStruct* self)
 {
@@ -1951,7 +1942,6 @@ extern "C" bool BSSimpleList_TESRegionPointList_IsEmpty(TargetStruct* self)
     }
     return true;
 }
-}   // namespace ns_BSSimpleList_TESRegionPointList_IsEmpty
 
 // @f4 0x14028c230
 namespace ns_BSSimpleList_TESRegionPointList_Remove {
@@ -2108,14 +2098,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESReg
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion
 
 // @f4 0x1429bf620
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion
 
 // @f4 0x1429bf630
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion;

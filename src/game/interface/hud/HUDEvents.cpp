@@ -12,7 +12,6 @@
 #include "shared/RegistryKey.h"
 
 // @f4 0x140a2df00
-namespace ns_ShowHUDMessageEvent_ctor_char {
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 
 struct Cls {
@@ -32,7 +31,6 @@ extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const ch
     self->field12 = e;
     return self;
 }
-}   // namespace ns_ShowHUDMessageEvent_ctor_char
 
 // @f4 0x140a2df60
 namespace ns_ThrottleMessageData_ctor_BSFixedString {
@@ -223,7 +221,6 @@ bool HUDEvents_lambda_897fbd0c_helper_func_cdecl(void* object) {
 }   // namespace ns_HUDEvents_lambda_897fbd0c_helper_func_cdecl
 
 // @f4 0x142a79cb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDEvents {
 extern unsigned char EmptyIdentifierSC_HUDEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -231,10 +228,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDEvents()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDEvents, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDEvents
 
 // @f4 0x142bc8930
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEvents {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -253,4 +248,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEvents

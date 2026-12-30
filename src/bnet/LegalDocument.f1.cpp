@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1426baf50
-namespace ns_bnet_LegalDocument_CreateDownloader {
 // Heap allocation hook of the battle.net client code.
 extern void* (__cdecl* bnet_impl_Memory_s_allocator)(unsigned __int64);
 extern char bnet_LegalDocumentContent_s_fixedPool;
@@ -215,4 +214,3 @@ bnet_FileDownloader_ctor_2::LocalC* bnet::LegalDocument::CreateDownloader(const 
     kCallback.pObject->uiOperationId = pRequest->uiOperationId;
     return pRequest;
 }
-}   // namespace ns_bnet_LegalDocument_CreateDownloader

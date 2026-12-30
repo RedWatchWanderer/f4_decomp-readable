@@ -4,7 +4,6 @@
 #include "types/BSRenderPass.h"
 
 // @f4 0x142889050
-namespace ns_BSDistantTreeShaderProperty_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -97,4 +96,3 @@ BSDistantTreeShaderProperty::BSDistantTreeShaderProperty()
 	m_object78 = 0;
 	m_unk80 = 0;
 }
-}   // namespace ns_BSDistantTreeShaderProperty_ctor

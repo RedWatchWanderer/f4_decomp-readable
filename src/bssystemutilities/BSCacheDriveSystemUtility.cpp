@@ -21,7 +21,6 @@ void BSCacheDriveSystemUtility_dtor(void* self)
 }
 
 // @f4 0x14292d340
-namespace ns_BSCacheDriveSystemUtility_Initialize {
 class TaskState {
 public:
     virtual void onFirst() = 0;
@@ -47,10 +46,8 @@ void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool enable) {
     self->unk18 = true;
     self->onActivate();
 }
-}   // namespace ns_BSCacheDriveSystemUtility_Initialize
 
 // @f4 0x14292d3a0
-namespace ns_BSCacheDriveSystemUtility_Destroy {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -64,7 +61,6 @@ void BSCacheDriveSystemUtility_Destroy(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_BSCacheDriveSystemUtility_Destroy
 
 // @f4 0x14292d3b0
 void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t index) {

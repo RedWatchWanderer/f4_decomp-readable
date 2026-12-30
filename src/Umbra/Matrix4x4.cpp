@@ -59,7 +59,6 @@ Matrix4x4& Matrix4x4::operator=(const Matrix4x4& o)
 }   // namespace ns_Umbra_Matrix4x4_operator_assign
 
 // @f4 0x1428b9560
-namespace ns_Umbra_Matrix4x4_transformDivByW {
 struct Vec3f {
     float x, y, z;
 };
@@ -80,15 +79,12 @@ Vec3f* Umbra_Matrix4x4_transformDivByW(const Mat4f* mat, Vec3f* __restrict out, 
     out->z = static_cast<float>((x * mat->m[2][0] + y * mat->m[2][1] + z * mat->m[2][2] + mat->m[2][3]) * invW);
     return out;
 }
-}   // namespace ns_Umbra_Matrix4x4_transformDivByW
 
 // @f4 0x1428b9650
-namespace ns_Umbra_Matrix4x4_transformProjectToXYZ {
 // Reference: saved FNV SpeedTree leafgeometry_ob1_variant.cpp affine transform. Target matrix has three contiguous four-float rows and returns the point by value.
 struct Vector {float x,y,z;Vector(){}};
 struct Transform {float m00,m01,m02,t0,m10,m11,m12,t1,m20,m21,m22,t2;Vector Umbra_Matrix4x4_transformProjectToXYZ(const Vector&)const;};
 Vector Transform::Umbra_Matrix4x4_transformProjectToXYZ(const Vector& input)const{float y=input.y,z=input.z,x=input.x;Vector result;result.x=y*m01+m00*x+m02*z+t0;result.y=x*m10+y*m11+m12*z+t1;result.z=m20*x+m21*y+z*m22+t2;return result;}
-}   // namespace ns_Umbra_Matrix4x4_transformProjectToXYZ
 
 // @f4 0x1428f8220
 namespace ns_Umbra_Matrix4x4_operator_mul_assign {

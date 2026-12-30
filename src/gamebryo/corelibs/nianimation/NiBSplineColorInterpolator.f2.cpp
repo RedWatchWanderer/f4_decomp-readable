@@ -7,7 +7,6 @@
 #include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36530
-namespace ns_NiBSplineColorInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiBSplineColorInterpolator {
@@ -41,10 +40,8 @@ bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolato
     }
     return true;
 }
-}   // namespace ns_NiBSplineColorInterpolator_IsEqual
 
 // @f4 0x141c36710
-namespace ns_NiBSplineColorInterpolator_Update_NiColorA {
 struct Color {float r,g,b,a;};
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,Color* output,int dimension,void* data,unsigned int start);
@@ -80,4 +77,3 @@ bool Interpolator::NiBSplineColorInterpolator_Update_NiColorA(float time,void*,C
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_NiColorA

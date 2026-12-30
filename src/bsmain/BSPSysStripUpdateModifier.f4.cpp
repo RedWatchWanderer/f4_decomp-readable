@@ -4,7 +4,6 @@
 #include "NiRefObject.h"
 
 // @f4 0x141cfd830
-namespace ns_BSPSysStripUpdateModifier_ctor_char {
 class BSFixedString
 {
 public:
@@ -34,4 +33,3 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_
     vtable = BSPSysStripUpdateModifier_vftable;
     return this;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_ctor_char

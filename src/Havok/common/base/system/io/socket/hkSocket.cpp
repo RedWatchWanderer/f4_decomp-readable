@@ -11,7 +11,6 @@
 #include "types/hkSocket.h"
 
 // @f4 0x1419976d0
-namespace ns_hkSocket_getAddress {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t hkSocket_s_platformGetAddressString;
 
@@ -21,7 +20,6 @@ void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
   *portOut = 0xffffffff;
   return;
 }
-}   // namespace ns_hkSocket_getAddress
 
 // @f4 0x141997780
 namespace ns_hkSocket_ReaderAdapter_read {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1429ab350
-namespace ns_init_TESActorBaseData_fAlignGoodMinKarma {
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);
@@ -27,4 +26,3 @@ int init_TESActorBaseData_fAlignGoodMinKarma() {
     etMemContextS = prev;
     return atexit_atonexit(atexit_TESActorBaseData_fAlignGoodMinKarma);
 }
-}   // namespace ns_init_TESActorBaseData_fAlignGoodMinKarma

@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x14265f5d0
-namespace ns_bnet_SessionValidateResult_ctor {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -48,10 +47,8 @@ Holder* bnet_SessionValidateResult_ctor(Holder* self) {
     self->r7.Init();
     return self;
 }
-}   // namespace ns_bnet_SessionValidateResult_ctor
 
 // @f4 0x14265f880
-namespace ns_bnet_SessionValidateResult_dtor {
 struct SessionExternalAccountInfo; // src: PDB 1.10.155
 
 struct SessionValidateResult // src: PDB 1.10.155
@@ -102,4 +99,3 @@ void __fastcall bnet_SessionValidateResult_dtor(SessionValidateResult* self) // 
         *((unsigned __int64*)((char*)&self->field_0 + 16)) = 0;
     }
 }
-}   // namespace ns_bnet_SessionValidateResult_dtor

@@ -443,7 +443,6 @@ void BSStaticTriShapeDB_RegisterPSGRegisteredEvent(void* rcx, void* rdx) {
 }   // namespace ns_BSStaticTriShapeDB_RegisterPSGRegisteredEvent
 
 // @f4 0x141c82470
-namespace ns_BSStaticTriShapeDB_UnregisterPSGRegisteredEvent {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
     extern void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink(void* rcx, void* rdx);
@@ -455,7 +454,6 @@ void BSStaticTriShapeDB_UnregisterPSGRegisteredEvent(void* rcx, void* rdx) {
 
     BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink(target_rcx, target_rdx);
 }
-}   // namespace ns_BSStaticTriShapeDB_UnregisterPSGRegisteredEvent
 
 // @f4 0x141c82490
 namespace ns_BSStaticTriShapeDB_QueuedHandles_ctor {
@@ -4092,7 +4090,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSStaticTriShapeDB
 
 // @f4 0x141c86990
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSStaticTriShapeDB {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x40000];
@@ -4117,7 +4114,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSStaticTriShapeDB()
     count40180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSStaticTriShapeDB
 
 // @f4 0x141c869d0
 namespace ns_BSResource_REntryCache_ctor_BSStaticTriShapeDB {
@@ -6626,7 +6622,6 @@ void Entry::BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1(const Source* source
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1
 
 // @f4 0x141c89100
-namespace ns_BSTObjectArena_Begin_CpuBuffer {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -6654,7 +6649,6 @@ Cursor* BSTObjectArena_Begin_CpuBuffer(Container* container, Cursor* result)
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_CpuBuffer
 
 // @f4 0x141c89180
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSStaticTriShapeDB {
@@ -7962,7 +7956,6 @@ void BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB(char* apThis)
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB
 
 // @f4 0x141c8a250
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSStaticTriShapeDB {
 struct UnkTarget
 {
     unsigned int unk00;
@@ -8041,7 +8034,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSStaticTriShapeDB(UnkSlotLi
     }
     return list->count;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSStaticTriShapeDB
 
 // @f4 0x141c8a2f0
 namespace ns_BSStaticTriShapeDB_CsgStream_DoGetName {
@@ -8505,13 +8497,11 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(StandInStream* self, int64_t offset,
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoSeek
 
 // @f4 0x141c8a7b0
-namespace ns_BSStaticTriShapeDB_CsgStream_DoWrite {
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* output) {
     output[0] = 0;
     return 0x8;
 }
-}   // namespace ns_BSStaticTriShapeDB_CsgStream_DoWrite
 
 // @f4 0x141c8a8a0
 void* BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(void* part, void** object);
@@ -9255,12 +9245,10 @@ Obj* BSTObjectArena_PageEnd_Builder(Obj* self) { return (Obj*)((char*)self + 0x2
 }   // namespace ns_BSTObjectArena_PageEnd_Builder
 
 // @f4 0x141c8b510
-namespace ns_BSTObjectArena_PageEnd_CpuBuffer {
 void* BSTObjectArena_PageEnd_CpuBuffer(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_CpuBuffer
 
 // @f4 0x141c8b520
 namespace ns_BSTObjectArena_PageEndT_BSStaticTriShapeDB {

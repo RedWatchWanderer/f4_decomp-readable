@@ -4,7 +4,6 @@
 #include <atomic>
 
 // @f4 0x141fc87c0
-namespace ns_hkbAttributeModifierUtils_modifyInternal {
 struct Assignment
 {
     int32_t m_attributeIndex;
@@ -65,4 +64,3 @@ void hkbAttributeModifierUtils_modifyInternal(const AttributeModifier* mod, cons
         }
     }
 }
-}   // namespace ns_hkbAttributeModifierUtils_modifyInternal

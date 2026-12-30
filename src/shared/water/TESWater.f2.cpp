@@ -10,7 +10,6 @@
 #include "types/TESWaterDisplacement.h"
 
 // @f4 0x1407ddf30
-namespace ns_TESWaterSystem_UpdateWaterDisplacementGeometry {
 struct WaterPosition {
   float x, y, z;
   WaterPosition(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -117,7 +116,6 @@ void TESWaterSystem_UpdateWaterDisplacementGeometry(WaterSystem *water) {
     }
   }
 }
-}   // namespace ns_TESWaterSystem_UpdateWaterDisplacementGeometry
 
 // @f4 0x1407dfdd0
 namespace ns_TESWaterSystem_FindWaterReflection {
@@ -209,7 +207,6 @@ TESWaterDisplacement* TESWaterSystem::FindWaterDisplacement(float afHeight, cons
 }   // namespace ns_TESWaterSystem_FindWaterDisplacement
 
 // @f4 0x1407e0a20
-namespace ns_TESWaterSystem_ToggleWaterRipples {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -336,4 +333,3 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     LCopy:;
     return;
 }
-}   // namespace ns_TESWaterSystem_ToggleWaterRipples

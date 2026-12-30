@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x14265db80
-namespace ns_bnet_TwitchAccountInfoResult_ctor {
 namespace bnet
 {
 namespace _impl
@@ -122,7 +121,6 @@ TwitchAccountInfoResult::TwitchAccountInfoResult(UniquePtr<TwitchAccountInfoResu
 {
 }
 }
-}   // namespace ns_bnet_TwitchAccountInfoResult_ctor
 
 // @f4 0x14265ddd0
 namespace ns_bnet_TwitchAccountInfoResult_dtor {
@@ -205,7 +203,6 @@ Item* Slots::bnet_TwitchAccountInfoResult_GetTwitchUserEmail()
 }   // namespace ns_bnet_TwitchAccountInfoResult_GetTwitchUserEmail
 
 // @f4 0x14265e420
-namespace ns_bnet_TwitchAccountInfoResult_GetTwitchUserId {
 struct StandInStruct {
     void* field0;
     uint8_t pad8[0x8];
@@ -222,7 +219,6 @@ void* bnet_TwitchAccountInfoResult_GetTwitchUserId(StandInStruct* obj)
     }
     return &obj->field20;
 }
-}   // namespace ns_bnet_TwitchAccountInfoResult_GetTwitchUserId
 
 // @f4 0x14265e430
 namespace ns_bnet_TwitchAccountInfoResult_GetTwitchUserName {

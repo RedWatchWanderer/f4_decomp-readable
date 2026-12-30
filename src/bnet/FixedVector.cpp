@@ -121,7 +121,6 @@ bnet_impl_FixedVector_StaticBuffer_StringCountryPair_237_0_2_Entry* bnet_impl_Fi
 }   // namespace ns_bnet_impl_FixedVector_StaticBuffer_StringCountryPair_237_0_2
 
 // @f4 0x1425ac880
-namespace ns_bnet_impl_FixedVector_begin_StringCountryPair_237_0 {
 struct C {
     long long unk00;
     char unk08;
@@ -131,7 +130,6 @@ void* bnet_impl_FixedVector_begin_StringCountryPair_237_0(C* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_bnet_impl_FixedVector_begin_StringCountryPair_237_0
 
 // @f4 0x1425ac890
 namespace ns_bnet_impl_FixedVector_begin_StringCountryPair_237_0_2 {
@@ -238,7 +236,6 @@ __int64 bnet_impl_FixedVector_size_StringCountryPair(const __int64* value)
 }
 
 // @f4 0x1425e9390
-namespace ns_bnet_impl_FixedVector_dtor_OneToManyObserver {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* allocation);
 
 struct ByteBuffer
@@ -264,7 +261,6 @@ void bnet_impl_FixedVector_dtor_OneToManyObserver(ByteBuffer* buffer)
         buffer->capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_dtor_OneToManyObserver
 
 // @f4 0x1425e93e0
 namespace ns_bnet_impl_FixedVector_dtor_ConfigurationEntry_40 {
@@ -3655,7 +3651,6 @@ void Pool::bnet_impl_FixedVector_clear_UgcReleaseNote() throw()
 }   // namespace ns_bnet_impl_FixedVector_clear_UgcReleaseNote
 
 // @f4 0x142625b90
-namespace ns_bnet_impl_FixedVector_dtor_ElementNode_64 {
 struct BufferStorage
 {
     uint8_t* begin;
@@ -3682,7 +3677,6 @@ void bnet_impl_FixedVector_dtor_ElementNode_64(BufferStorage* storage)
         storage->capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_dtor_ElementNode_64
 
 // @f4 0x142625be0
 namespace ns_bnet_impl_FixedVector_dtor_Count {
@@ -3948,7 +3942,6 @@ uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1_2(uintptr_t rcx, u
 }
 
 // @f4 0x1426269c0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_Count {
 struct bnet_impl_FixedVector_StaticBuffer_Count_Entry
 {
     uint8_t data[0x68];
@@ -3967,7 +3960,6 @@ bnet_impl_FixedVector_StaticBuffer_Count_Entry* bnet_impl_FixedVector_StaticBuff
 {
     return &entries[index];
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_Count
 
 // @f4 0x1426270e0
 namespace ns_bnet_impl_FixedVector_clear_Count {
@@ -4544,7 +4536,6 @@ void FixedStringVector40::bnet_impl_FixedVector_resize_64_40(size_t _Newsize)
 }   // namespace ns_bnet_impl_FixedVector_resize_64_40
 
 // @f4 0x142631b70
-namespace ns_bnet_impl_FixedVector_dtor_JsonSubString_16 {
 // bnet_impl_FixedVector_dtor_JsonSubString_16: releases a buffer-backed vector: empties it, resets its counter and frees its
 // storage through the installed free callback.
 
@@ -4574,7 +4565,6 @@ void CallbackVector::bnet_impl_FixedVector_dtor_JsonSubString_16()
         capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_dtor_JsonSubString_16
 
 // @f4 0x142632440
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_32 {
@@ -5226,7 +5216,6 @@ void PairVector::bnet_impl_FixedVector_reserve_JsonSubString_8(size_t requested)
 }   // namespace ns_bnet_impl_FixedVector_reserve_JsonSubString_8
 
 // @f4 0x1426349e0
-namespace ns_bnet_impl_FixedVector_resize_Platform {
 // src: reasoned name from the inline storage and heap range
 struct SmallUIntArray {
     uint32_t* heapBegin;
@@ -5274,7 +5263,6 @@ void SmallUIntArray::Resize(size_t newSize)
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_resize(this, newSize);
     size = heapEnd - heapBegin;
 }
-}   // namespace ns_bnet_impl_FixedVector_resize_Platform
 
 // @f4 0x142635910
 namespace ns_bnet_impl_FixedVector_dtor_128_8 {
@@ -7120,7 +7108,6 @@ void AccountFixedVector4::bnet_impl_FixedVector_resize_ExternalIdAccountInfo(siz
 }   // namespace ns_bnet_impl_FixedVector_resize_ExternalIdAccountInfo
 
 // @f4 0x1426674f0
-namespace ns_bnet_impl_FixedVector_size_ElementNode {
 // Owner of an 8-byte pointer at 0x18; the class is not identified yet.
 class Unknown {
 public:
@@ -7137,7 +7124,6 @@ void* Unknown::bnet_impl_FixedVector_size_ElementNode()
 {
     return unk18;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_ElementNode
 
 // @f4 0x1426685b0
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_StaticBuffer {
@@ -10552,7 +10538,6 @@ uint32_t* Object::bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_Stat
 }   // namespace ns_bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_StaticBuffer_2
 
 // @f4 0x14269e0b0
-namespace ns_bnet_impl_FixedVector_capacity_uchar {
 struct bnet_impl_FixedVector_capacity_uchar_Target
 {
     void* ptr00;
@@ -10572,7 +10557,6 @@ extern "C" uintptr_t bnet_impl_FixedVector_capacity_uchar(bnet_impl_FixedVector_
 
     return 0x20;
 }
-}   // namespace ns_bnet_impl_FixedVector_capacity_uchar
 
 // @f4 0x14269e0d0
 namespace ns_bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_capacity {

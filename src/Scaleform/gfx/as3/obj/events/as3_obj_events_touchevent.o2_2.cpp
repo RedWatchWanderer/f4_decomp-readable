@@ -412,7 +412,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet(
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet
 
 // @f4 0x142b1b140
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Events_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -428,7 +427,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Events_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Events_All
 
 // @f4 0x142b1b180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2 {
@@ -1961,7 +1959,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13() {
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13
 
 // @f4 0x142b1c140
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_15 {
 // A callback entry: the function and the value pair it carries.  src: reasoned name
 struct CallbackEntry {
     void* fn;       // 0x00
@@ -1980,7 +1977,6 @@ void InitCallbackEntry()
     entry.fn = (void*)&Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localYGet;
     Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_15 = entry;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_15
 
 // @f4 0x142b1c170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event {
@@ -2856,7 +2852,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0
 
 // @f4 0x142b1cb30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_11 {
 // One slot of the static dispatch table: a target function and the offset
 // that its caller adds to the this pointer before calling it.
 struct DispatchEntry {
@@ -2876,7 +2871,6 @@ void InitTransformGestureEventDispatchEntry()
     entry.target = &Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_toString;
     Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_11 = entry;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_11
 
 // @f4 0x142b1cb60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1 {
@@ -3560,7 +3554,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20
 
 // @f4 0x142b1d3a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12 {
 struct HandlerBase
 {
     virtual void HandleEvent();
@@ -3583,7 +3576,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12()
 {
     Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12 = &CallbackTarget::Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12
 
 // @f4 0x142b1d3d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14 {

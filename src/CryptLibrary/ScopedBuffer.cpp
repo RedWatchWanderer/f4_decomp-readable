@@ -18,7 +18,6 @@ TwoPointers* CryptLibrary_ScopedBuffer_ctor(TwoPointers* ptr)
 }
 
 // @f4 0x1425fb920
-namespace ns_CryptLibrary_ScopedBuffer_ctor_uint64 {
 extern void* (*CryptLibrary_CryptLibrary_sAllocator)(void* source); // opens a handle on the source
 
 // src: reasoned (an opened handle and its source)
@@ -37,10 +36,8 @@ Handle::Handle(void* s) : handle(NULL), source(NULL)
     if (handle)
         source = s;
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_ctor_uint64
 
 // @f4 0x1425fb960
-namespace ns_CryptLibrary_ScopedBuffer_dtor {
 extern void (*CryptLibrary_Hasher_256_dtor_data)(void* memory);   // the library's free function
 
 struct CompressorBuffer
@@ -55,7 +52,6 @@ void CryptLibrary_ScopedBuffer_dtor(CompressorBuffer* buffer)
     if (buffer->memory)
         CryptLibrary_Hasher_256_dtor_data(buffer->memory);
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_dtor
 
 // @f4 0x1425fb9a0
 namespace ns_CryptLibrary_ScopedBuffer_Allocate {

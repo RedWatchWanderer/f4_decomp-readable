@@ -23,7 +23,6 @@ BSWArray* BSWArray_CreateClone(BSWArray* self)
 }   // namespace ns_BSWArray_CreateClone
 
 // @f4 0x141cfcd10
-namespace ns_BSWArray_CopyMembers {
 void NiIntegersExtraData_CopyMembers();
 
 void BSWArray_CopyMembers(void)
@@ -31,10 +30,8 @@ void BSWArray_CopyMembers(void)
     NiIntegersExtraData_CopyMembers();
     return;
 }
-}   // namespace ns_BSWArray_CopyMembers
 
 // @f4 0x141cfcd20
-namespace ns_BSWArray_LoadBinary {
 void NiIntegersExtraData_LoadBinary();
 
 void BSWArray_LoadBinary(void)
@@ -42,10 +39,8 @@ void BSWArray_LoadBinary(void)
     NiIntegersExtraData_LoadBinary();
     return;
 }
-}   // namespace ns_BSWArray_LoadBinary
 
 // @f4 0x141cfcd30
-namespace ns_BSWArray_LinkObject {
 void NiIntegersExtraData_LinkObject();
 
 void BSWArray_LinkObject(void)
@@ -53,10 +48,8 @@ void BSWArray_LinkObject(void)
     NiIntegersExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSWArray_LinkObject
 
 // @f4 0x141cfcd40
-namespace ns_BSWArray_RegisterStreamables {
 unsigned char NiIntegersExtraData_RegisterStreamables();
 
 bool BSWArray_RegisterStreamables()
@@ -64,10 +57,8 @@ bool BSWArray_RegisterStreamables()
     unsigned char result = NiIntegersExtraData_RegisterStreamables();
     return result == 0;
 }
-}   // namespace ns_BSWArray_RegisterStreamables
 
 // @f4 0x141cfcd60
-namespace ns_BSWArray_SaveBinary {
 void NiIntegersExtraData_SaveBinary();
 
 void BSWArray_SaveBinary(void)
@@ -75,10 +66,8 @@ void BSWArray_SaveBinary(void)
     NiIntegersExtraData_SaveBinary();
     return;
 }
-}   // namespace ns_BSWArray_SaveBinary
 
 // @f4 0x141cfcd70
-namespace ns_BSWArray_IsEqual {
 void NiIntegersExtraData_IsEqual();
 
 void BSWArray_IsEqual(void)
@@ -86,7 +75,6 @@ void BSWArray_IsEqual(void)
     NiIntegersExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSWArray_IsEqual
 
 // @f4 0x141cfcd80
 namespace ns_BSWArray_CreateObject {

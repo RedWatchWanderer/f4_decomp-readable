@@ -22,7 +22,6 @@ float Distance2D(float* p1, float* p2)
 }
 
 // @f4 0x140296bb0
-namespace ns_TESRegionPoint_Collide {
 struct Point2
 {
     float x;
@@ -49,7 +48,6 @@ bool Point2::TESRegionPoint_Collide(const Point2* other, uint32_t radius) const
     }
     return inside;
 }
-}   // namespace ns_TESRegionPoint_Collide
 
 // @f4 0x140296c50
 

@@ -6,7 +6,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263fc50
-namespace ns_bnet_Ugc_RefreshEntitlementRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -32,10 +31,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Ugc_RefreshEntitlementRequest_dtor
 
 // @f4 0x14263fd30
-namespace ns_bnet_Ugc_RefreshEntitlementRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -77,4 +74,3 @@ void* bnet_Ugc_RefreshEntitlementRequest_ApplyResponse(Owner* owner, void* outpu
     }
     return output;
 }
-}   // namespace ns_bnet_Ugc_RefreshEntitlementRequest_ApplyResponse

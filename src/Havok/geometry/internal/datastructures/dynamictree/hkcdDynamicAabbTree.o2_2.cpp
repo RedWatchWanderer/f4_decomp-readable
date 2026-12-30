@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141f39260
-namespace ns_hkcdDynamicTree_Tree_tryInsert {
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
   struct MetricData {
@@ -113,4 +112,3 @@ NodeId Tree<DynamicStorage32>::tryInsert<unsigned>(const hkAabb &aabb,
   return leaf;
 }
 } // namespace hkcdDynamicTree
-}   // namespace ns_hkcdDynamicTree_Tree_tryInsert

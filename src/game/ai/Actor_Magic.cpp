@@ -789,7 +789,6 @@ void Actor_SetCurrentWeaponEnchantment(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_Actor_SetCurrentWeaponEnchantment
 
 // @f4 0x140e11710
-namespace ns_Actor_GetMagicEquipSlot {
 extern int BGSEquipIndex_DEFAULT;
 void TESObjectREFR_GetEquipSlot(void*, int);
 
@@ -797,7 +796,6 @@ void Actor_GetMagicEquipSlot(void* apArg1)
 {
     TESObjectREFR_GetEquipSlot(apArg1, BGSEquipIndex_DEFAULT);
 }
-}   // namespace ns_Actor_GetMagicEquipSlot
 
 // @f4 0x140e11730
 // src: reasoned — constant 1
@@ -807,16 +805,13 @@ int Actor_GetMagicCastingSource_BGSEquipSlot()
 }
 
 // @f4 0x140e11740
-namespace ns_Actor_GetMagicCastingSource_BGSEquipIndex {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Actor_GetMagicCastingSource_BGSEquipIndex()
 {
     return 0x1;
 }
-}   // namespace ns_Actor_GetMagicCastingSource_BGSEquipIndex
 
 // @f4 0x140e117f0
-namespace ns_Actor_GetMagicCasterAt {
 // src: reasoned layout from this function: the owner (a table of pointers at +0x3C8; slot 4 means none)
 struct SlotTableOwner {
     uint8_t unk000[0x3c8];
@@ -831,7 +826,6 @@ void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t slot)
     }
     return 0;
 }
-}   // namespace ns_Actor_GetMagicCasterAt
 
 // @f4 0x140e118e0
 namespace ns_Actor_AddCastPower_Actor_Magic {
@@ -1490,7 +1484,6 @@ bool Actor::CheckAbsorb(Actor* caster, MagicItem*, const EffectItem* effect) {
 }   // namespace ns_Actor_CheckAbsorb
 
 // @f4 0x140e11e80
-namespace ns_Actor_IsInCastPowerList {
 struct Actor_IsInCastPowerList_Node
 {
     void*               item; // 0x00
@@ -1514,7 +1507,6 @@ bool Actor_IsInCastPowerList_Object::Actor_IsInCastPowerList(void* item) const
         found = node->item == item;
     return found;
 }
-}   // namespace ns_Actor_IsInCastPowerList
 
 // @f4 0x140e11eb0
 namespace ns_Actor_SaveCastPowers {
@@ -1953,7 +1945,6 @@ void Actor::Eat(TESBoundObject *apFood, unsigned auiStackID) throw() {
 }   // namespace ns_Actor_Eat
 
 // @f4 0x140e12500
-namespace ns_Actor_DrinkPotion {
 // Actor_DrinkPotion: Actor, virtual function slot 281: runs the visitor callback DrinkPotionSuccessCallback over
 // the actor's items for the given target and value; false when there is no target.
 
@@ -1993,15 +1984,12 @@ bool VisitingActor::Actor_DrinkPotion(void* a_target, unsigned int a_value)
     }
     return false;
 }
-}   // namespace ns_Actor_DrinkPotion
 
 // @f4 0x140e12550
-namespace ns_Actor_RemoveCastScroll {
 // Does nothing (an empty override or callback).
 void Actor_RemoveCastScroll()
 {
 }
-}   // namespace ns_Actor_RemoveCastScroll
 
 // @f4 0x140e12560
 namespace ns_Actor_CanCastWornEnchantment {
@@ -3555,7 +3543,6 @@ extern "C" void Actor_SetDualCasting(Cls* self, bool flag)
 }   // namespace ns_Actor_SetDualCasting
 
 // @f4 0x140e13a10
-namespace ns_Actor_GetIsDualCasting {
 bool AIProcess_GetIsDualCasting(void* apObject);
 
 bool Actor_GetIsDualCasting(char* apThis)
@@ -3565,7 +3552,6 @@ bool Actor_GetIsDualCasting(char* apThis)
 		return AIProcess_GetIsDualCasting(pObject);
 	return false;
 }
-}   // namespace ns_Actor_GetIsDualCasting
 
 // @f4 0x140e13ba0
 namespace ns_Actor_ApplySpell {
@@ -3867,7 +3853,6 @@ extern "C" void Actor_DeselectSpell(Self* self, void* item)
 }   // namespace ns_Actor_DeselectSpell
 
 // @f4 0x140e13f80
-namespace ns_Actor_GetSelectedSpellPower {
 struct Actor_GetSelectedSpellPower_Form
 {
     uint8_t unk00[0x1a];
@@ -3890,7 +3875,6 @@ Actor_GetSelectedSpellPower_Form* Actor_GetSelectedSpellPower_Owner::Actor_GetSe
         return f;
     return NULL;
 }
-}   // namespace ns_Actor_GetSelectedSpellPower
 
 // @f4 0x140e13fa0
 namespace ns_Actor_IsImmune {
@@ -4542,7 +4526,6 @@ void Actor_SetWardState(Owner* owner)
 }   // namespace ns_Actor_SetWardState
 
 // @f4 0x140e14c70
-namespace ns_Actor_GetMaxWardPower {
 // A game object whose pointer at offset 0x300 selects an alternate value.
 struct SelectableObject {
     uint64_t unk000;
@@ -4654,7 +4637,6 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
         return AIProcess_GetMaxWardPower(selector);
     return -1.0f;
 }
-}   // namespace ns_Actor_GetMaxWardPower
 
 // @f4 0x140e14c90
 namespace ns_Actor_SetMaxWardPower {
@@ -5174,13 +5156,11 @@ void Owner::Actor_InvalidateCommandedActorEffect()
 }   // namespace ns_Actor_InvalidateCommandedActorEffect
 
 // @f4 0x140e154c0
-namespace ns_Actor_RefreshItemCharge {
 // Always false (a trivial override).
 bool Actor_RefreshItemCharge()
 {
     return false;
 }
-}   // namespace ns_Actor_RefreshItemCharge
 
 // @f4 0x140e154d0
 namespace ns_Actor_GetSoul {
@@ -6205,7 +6185,6 @@ int Actor_Magic_lambda_443a6c42_operator_call(Target** slot)
 }   // namespace ns_Actor_Magic_lambda_443a6c42_operator_call
 
 // @f4 0x140e15f60
-namespace ns_Actor_Magic_lambda_b6bbf88c_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -6222,10 +6201,8 @@ int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_Actor_Magic_lambda_b6bbf88c_operator_call
 
 // @f4 0x140e15f90
-namespace ns_Actor_Magic_lambda_b6bbf88c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -6245,7 +6222,6 @@ int Actor_Magic_lambda_b6bbf88c_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_Actor_Magic_lambda_b6bbf88c_helper_func_cdecl
 
 // @f4 0x140e15fc0
 namespace ns_SoulsTrapped_QEventSource {
@@ -7007,7 +6983,6 @@ bool AddTarget_IfGhostIgnoreSpell(void* apArg1, Object* apArg2)
 }   // namespace ns_AddTarget_IfGhostIgnoreSpell
 
 // @f4 0x140e168a0
-namespace ns_SpellAddable {
 inline uint32_t QuerySelectionMode(void *object) {
   typedef uint32_t (*Query)(void *);
   return reinterpret_cast<Query>((*static_cast<void ***>(object))[107])(object);
@@ -7022,7 +6997,6 @@ bool MatchesRequestedSelectionMode(void *object, uint32_t mode) {
     return true;
   return false;
 }
-}   // namespace ns_SpellAddable
 
 // @f4 0x140e16900
 namespace ns_StartStopEquipAbilities {
@@ -8460,7 +8434,6 @@ unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, Arg1* apA
 }   // namespace ns_Actor_Magic_lambda_794956d3_operator_call
 
 // @f4 0x140e172e0
-namespace ns_Find_SoulsTrapped_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -8473,7 +8446,6 @@ int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t star
     }
     return result;
 }
-}   // namespace ns_Find_SoulsTrapped_Event_ArrayEqualFunctor
 
 // @f4 0x140e17330
 namespace ns_Find_BSTEventSink_SoulsTrapped_Event {
@@ -8537,7 +8509,6 @@ int32_t Find_SpellsLearned(PointerArray* array, void* const& item)
 }   // namespace ns_Find_BSTEventSink_SpellsLearned_Event
 
 // @f4 0x140e17420
-namespace ns_Find_SpellItem {
 uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
@@ -8552,10 +8523,8 @@ uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_SpellItem
 
 // @f4 0x140e17480
-namespace ns_Find_SpellItem_BSTSmallArrayHeapAllocator_8_SpellItem {
 typedef uint64_t Elem;
 struct SmallArr {
     uint32_t capFlags;
@@ -8583,7 +8552,6 @@ struct SmallArr {
 int32_t FindKey(SmallArr* arr, const uint64_t* key) {
     return arr->Find(key);
 }
-}   // namespace ns_Find_SpellItem_BSTSmallArrayHeapAllocator_8_SpellItem
 
 // @f4 0x140e174e0
 namespace ns_BSTArray_ForEach_CanCastWornEnchantmentVisitor {
@@ -11545,7 +11513,6 @@ int LocalCastAliasSpellVisitor::CastAliasSpellVisitor_operator_call(void* arRefA
 }   // namespace ns_CastAliasSpellVisitor_operator_call
 
 // @f4 0x140e19990
-namespace ns_CheckCastMagicCasterVisitor_operator_call {
 class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11575,7 +11542,6 @@ bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value571 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
     return value571 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_CheckCastMagicCasterVisitor_operator_call
 
 // @f4 0x140e199e0
 namespace ns_CheckSummonedActorEffect_operator_call {
@@ -11888,7 +11854,6 @@ int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* item)
 }   // namespace ns_DispelWornItemEnchantsVisitor_operator_call
 
 // @f4 0x140e19cb0
-namespace ns_FindEquippedExtraFunctor_operator_call_Actor_Magic {
 // One node of a hash table chain as seen by the lookup helpers: the key
 // compared here lives at offset zero.
 struct HashLookupResult {
@@ -11908,7 +11873,6 @@ int FindEquippedExtraFunctor_operator_call_Actor_Magic(HashLookupResult* query, 
     }
     return 1;
 }
-}   // namespace ns_FindEquippedExtraFunctor_operator_call_Actor_Magic
 
 // @f4 0x140e19ce0
 namespace ns_FindEquippedExtraFunctor_operator_call_Stack {
@@ -12002,7 +11966,6 @@ extern "C" bool FindEquippedWeaponMagicItemFunctor_operator_call_Stack(Cls* self
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Stack
 
 // @f4 0x140e19dd0
-namespace ns_HasSpellVisitor_operator_call {
 struct HasSpellVisitor_operator_call_Item;
 
 struct HasSpellVisitor_operator_call_Visitor {
@@ -12018,7 +11981,6 @@ int HasSpellVisitor_operator_call(HasSpellVisitor_operator_call_Visitor* visitor
     visitor->found = found;
     return !found;
 }
-}   // namespace ns_HasSpellVisitor_operator_call
 
 // @f4 0x140e19df0
 namespace ns_InterruptCastMagicCasterVisitor_operator_call {
@@ -12422,7 +12384,6 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
 }   // namespace ns_UnloadWornItemEnchantsVisitor_operator_call
 
 // @f4 0x140e19fc0
-namespace ns_UpdateMagicCasterVisitor_operator_call {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -12438,7 +12399,6 @@ uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     reinterpret_cast<DispatchInterface_13*>(arg2)->Invoke(value1);
     return 1;
 }
-}   // namespace ns_UpdateMagicCasterVisitor_operator_call
 
 // @f4 0x140e19fe0
 namespace ns_CastAliasSpellVisitor_scalar_deleting_dtor {
@@ -12787,7 +12747,6 @@ void BSTArray_DestructItems_SpellsLearned()
 }
 
 // @f4 0x140e1a390
-namespace ns_CastPowerItem_GetCount {
 // Reasoned: a node in a tree; its depth counting itself (parent at 0x10).
 struct CastPowerItem_GetCount_Node
 {
@@ -12804,10 +12763,8 @@ int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
         ++depth;
     return depth;
 }
-}   // namespace ns_CastPowerItem_GetCount
 
 // @f4 0x140e1a3b0
-namespace ns_TESSpellList_GetSpellItem {
 uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -12822,10 +12779,8 @@ uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_TESSpellList_GetSpellItem
 
 // @f4 0x140e1a3d0
-namespace ns_BSSimpleList_SpellItem_IsEmpty {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -12840,10 +12795,8 @@ extern "C" bool BSSimpleList_SpellItem_IsEmpty(TargetStruct* self)
     }
     return true;
 }
-}   // namespace ns_BSSimpleList_SpellItem_IsEmpty
 
 // @f4 0x140e1a3f0
-namespace ns_SpellItem_IsPCStartSpell {
 struct SpellItem_IsPCStartSpell_Data
 {
     uint32_t unk00;
@@ -12990,7 +12943,6 @@ uint32_t SpellItem_IsPCStartSpell_Object::SpellItem_IsPCStartSpell()
 {
     return (GetData()->flags >> 17) & 1;
 }
-}   // namespace ns_SpellItem_IsPCStartSpell
 
 // @f4 0x140e1a410
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems {
@@ -13025,14 +12977,12 @@ void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t destIndex, uint
 }   // namespace ns_BSTArray_MoveItems_SpellsLearned
 
 // @f4 0x140e1a470
-namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_MoveItems
 
 // @f4 0x140e1a4b0
 namespace ns_BSTEventSource_ActorCPMEvent_Notify {
@@ -13461,14 +13411,12 @@ void Unknown::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* even
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_Notify
 
 // @f4 0x140e1adb0
-namespace ns_ActorValue_QABSORB_CHANCE {
 struct Ret {
     void* m_value;
 };
 
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QABSORB_CHANCE() { return *(void**)((char*)BSTSingletonImplicit_ActorValue_QInstance() + 0x0); }
-}   // namespace ns_ActorValue_QABSORB_CHANCE
 
 // @f4 0x140e1add0
 namespace ns_BGSRefAlias_QAliasSpellArray {
@@ -13597,7 +13545,6 @@ unsigned int HasSpellVisitor_QFound(UnkObject* self) {
 }   // namespace ns_HasSpellVisitor_QFound
 
 // @f4 0x140e1ae80
-namespace ns_BGSCureEvent_QIndex {
 // mov eax, dword ptr [rip -> BGSCureEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSCureEvent_uiIndex; }
@@ -13606,10 +13553,8 @@ int BGSCureEvent_QIndex(void)
 {
     return BGSCureEvent_uiIndex;
 }
-}   // namespace ns_BGSCureEvent_QIndex
 
 // @f4 0x140e1ae90
-namespace ns_BGSInfectionEvent_QIndex {
 // mov eax, dword ptr [rip -> BGSInfectionEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSInfectionEvent_uiIndex; }
@@ -13618,10 +13563,8 @@ int BGSInfectionEvent_QIndex(void)
 {
     return BGSInfectionEvent_uiIndex;
 }
-}   // namespace ns_BGSInfectionEvent_QIndex
 
 // @f4 0x140e1aea0
-namespace ns_BGSNewVoicePowerEvent_QIndex {
 // mov eax, dword ptr [rip -> BGSNewVoicePowerEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSNewVoicePowerEvent_uiIndex; }
@@ -13630,7 +13573,6 @@ int BGSNewVoicePowerEvent_QIndex(void)
 {
     return BGSNewVoicePowerEvent_uiIndex;
 }
-}   // namespace ns_BGSNewVoicePowerEvent_QIndex
 
 // @f4 0x140e1aeb0
 namespace ns_IsCastingMagicCasterVisitor_QIsCasting {
@@ -14244,7 +14186,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }
 
 // @f4 0x142aa7210
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Magic {
 union TransformPair
 {
     uint64_t packed;
@@ -14279,7 +14220,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Magic()
     transform.yRow.zTranslation.packed = 0;
     transform.zRow.xy.packed = 0;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Magic
 
 // @f4 0x142aa7260
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic {

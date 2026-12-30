@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x142655b60
-namespace ns_bnet_AccountDeletionRequest_ctor {
 extern void* bnet_AccountDeletionRequest_vftable[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern const char* bnet_ENDPOINT_2;
@@ -60,4 +59,3 @@ AccountDeletionRequest::AccountDeletionRequest(const void* host, const void* acc
 }
 
 }
-}   // namespace ns_bnet_AccountDeletionRequest_ctor

@@ -136,7 +136,6 @@ HttpRequestLayout::~HttpRequestLayout()
 }   // namespace ns_bnet_BaseHttpRequest_dtor
 
 // @f4 0x14260c9a0
-namespace ns_bnet_BaseHttpRequest_AddSupportedMedia {
 struct SmallVec {
     uint64_t* first;
     uint64_t* last;
@@ -171,10 +170,8 @@ void Owner::bnet_BaseHttpRequest_AddSupportedMedia(uint64_t value) {
     std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(v, &value);
     v->count = v->last - v->first;
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddSupportedMedia
 
 // @f4 0x14260e840
-namespace ns_bnet_BaseHttpRequest_GetEndpoint {
 struct StringState
 {
     uint64_t unk00;
@@ -243,7 +240,6 @@ uint16_t* bnet_BaseHttpRequest_GetEndpoint(StringState* self)
     int64_t size = self->end - data;
     return size ? data : &self->inlineBuffer;
 }
-}   // namespace ns_bnet_BaseHttpRequest_GetEndpoint
 
 // @f4 0x14260e970
 namespace ns_bnet_BaseHttpRequest_GetSetupError {
@@ -962,7 +958,6 @@ void bnet_BaseHttpRequest_AddContentType(void* object, void* destination)
 }
 
 // @f4 0x14267e8f0
-namespace ns_bnet_BaseHttpRequest_AddFingerprint {
 extern "C" void* bnet_GlobalInfo_GetFingerprint(void* self);
 extern "C" void bnet_BaseHttpRequest_AddHeader_wchar_t_wchar_t(void* self, void* a, void* b);
 extern "C" float bnet_FINGERPRINT_HEADER;
@@ -974,7 +969,6 @@ extern "C" void bnet_BaseHttpRequest_AddFingerprint(void* self)
     uint64_t local = reinterpret_cast<uint64_t>(r);
     bnet_BaseHttpRequest_AddHeader_wchar_t_wchar_t(self, &bnet_FINGERPRINT_HEADER, &local);
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddFingerprint
 
 // @f4 0x14267e930
 void bnet_BaseHttpRequest_AddHeader_wchar_t_char(void* object, const char* format, void** destination);
@@ -1485,13 +1479,11 @@ const char* bnet_BaseHttpRequest_GetAdditionalInfo()
 }
 
 // @f4 0x14267f590
-namespace ns_bnet_BaseHttpRequest_GetOperationId {
 // bnet_BaseHttpRequest_GetOperationId: returns all-ones (-1) â€” an invalid/index sentinel.
 // src: reasoned â€” `or rax,-1; ret` is the canonical 64-bit return of -1.
 long long bnet_BaseHttpRequest_GetOperationId(void* self) {
     return -1;
 }
-}   // namespace ns_bnet_BaseHttpRequest_GetOperationId
 
 // @f4 0x14267f740
 namespace ns_bnet_BaseHttpRequest_GetServerUrl {

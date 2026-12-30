@@ -19,14 +19,12 @@
 #include "types/BSShaderData.h"
 
 // @f4 0x1404c2cc0
-namespace ns_BGSTextureSet_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTextureSet_lambda_3917b636_ctor
 
 // @f4 0x1404c2cd0
 namespace ns_BGSTextureSet_lambda_3917b636_operator_call {
@@ -126,7 +124,6 @@ void BGSTextureSet_dtor(Object* apArg1)
 }   // namespace ns_BGSTextureSet_dtor
 
 // @f4 0x1404c2f40
-namespace ns_BGSTextureSet_InitializeData {
 typedef void (*StoredCallback1)(uint64_t);
 
 void BGSTextureSet_InitializeData(int64_t self)
@@ -164,7 +161,6 @@ void BGSTextureSet_InitializeData(int64_t self)
   return;
 
 }
-}   // namespace ns_BGSTextureSet_InitializeData
 
 // @f4 0x1404c30a0
 namespace ns_BGSTextureSet_Load {
@@ -507,7 +503,6 @@ bool BGSTextureSet::Load(TESFile* file)
 }   // namespace ns_BGSTextureSet_Load
 
 // @f4 0x1404c3460
-namespace ns_BGSTextureSet_InitItemImpl {
 void BGSTextureSet_GetTexturesFromMaterial();
 
 void BGSTextureSet_InitItemImpl(void)
@@ -515,7 +510,6 @@ void BGSTextureSet_InitItemImpl(void)
     BGSTextureSet_GetTexturesFromMaterial();
     return;
 }
-}   // namespace ns_BGSTextureSet_InitItemImpl
 
 // @f4 0x1404c3560
 namespace ns_BGSTextureSet_UnClone3D {
@@ -984,14 +978,12 @@ void* BGSTextureSet_GetNullTextureSet()
 }   // namespace ns_BGSTextureSet_GetNullTextureSet
 
 // @f4 0x1404c4130
-namespace ns_BGSTextureSet_lambda_247f27db_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTextureSet_lambda_247f27db_ctor
 
 // @f4 0x1404c4140
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;

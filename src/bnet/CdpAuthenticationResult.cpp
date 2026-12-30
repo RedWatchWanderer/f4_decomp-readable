@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1426c02e0
-namespace ns_bnet_CdpAuthenticationResult_MoveAccessToken {
 struct DynBuffer {
     char* pFirst;
     char* pLast;
@@ -51,7 +50,6 @@ BnetString BnetString::bnet_CdpAuthenticationResult_MoveAccessToken() const
 {
     return *this;
 }
-}   // namespace ns_bnet_CdpAuthenticationResult_MoveAccessToken
 
 // @f4 0x1426dc470
 void bnet_impl_detail_FixedString_ctor_char_1800(void* apThis);
@@ -63,7 +61,6 @@ void* bnet_CdpAuthenticationResult_ctor(void* apThis)
 }
 
 // @f4 0x1426dc550
-namespace ns_bnet_CdpAuthenticationResult_dtor {
 // A three-pointer block that owns its first pointer.
 struct OwnedBlock
 {
@@ -86,4 +83,3 @@ void bnet_CdpAuthenticationResult_dtor(OwnedBlock* block)
         block->unk10 = nullptr;
     }
 }
-}   // namespace ns_bnet_CdpAuthenticationResult_dtor

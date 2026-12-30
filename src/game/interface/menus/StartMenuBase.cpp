@@ -240,7 +240,6 @@ void StartMenuBase::MapCodeObjectFunctions()
 }   // namespace ns_StartMenuBase_MapCodeObjectFunctions
 
 // @f4 0x140bbcd00
-namespace ns_StartMenuBase_PreDisplay {
 void StartMenuBase_UpdateModManager_RenderLock();
 
 void StartMenuBase_PreDisplay(void)
@@ -248,7 +247,6 @@ void StartMenuBase_PreDisplay(void)
     StartMenuBase_UpdateModManager_RenderLock();
     return;
 }
-}   // namespace ns_StartMenuBase_PreDisplay
 
 // @f4 0x140bbcd10
 class PauseMenu;
@@ -259,7 +257,6 @@ bool StartMenuBase_GetIsMenuReady(const PauseMenu*)
 }
 
 // @f4 0x140bbcd20
-namespace ns_StartMenuBase_GetHasSavedGames {
 struct Manager
 {
     bool BGSSaveLoadManager_HasSaveGames() throw();
@@ -273,7 +270,6 @@ bool StartMenuBase_GetHasSavedGames()
         return true;
     return false;
 }
-}   // namespace ns_StartMenuBase_GetHasSavedGames
 
 // @f4 0x140bbcd50
 namespace ns_StartMenuBase_OnSaveLoadPress {
@@ -443,7 +439,6 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, Object* apArg2)
 }   // namespace ns_StartMenuBase_ShouldHandleEvent
 
 // @f4 0x140bbcf80
-namespace ns_StartMenuBase_HandleEvent {
 extern "C" void StartMenuBase_OnRightStickInput(void* self, float xmm1, float xmm2);
 
 struct CreationClubMenu_HandleEvent_Struct {
@@ -465,10 +460,8 @@ extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEve
     }
     obj->unk24 = 2;
 }
-}   // namespace ns_StartMenuBase_HandleEvent
 
 // @f4 0x140bbd0e0
-namespace ns_StartMenuBase_QuitToDesktop {
 extern void* appMain;
 void Main_RequestQuitGame(void*);
 
@@ -476,7 +469,6 @@ void StartMenuBase_QuitToDesktop()
 {
     Main_RequestQuitGame(appMain);
 }
-}   // namespace ns_StartMenuBase_QuitToDesktop
 
 // @f4 0x140bbd100
 namespace ns_StartMenuBase_SaveSettings {
@@ -727,7 +719,6 @@ void PauseMenu::UpdateTargetColors() {
 }   // namespace ns_StartMenuBase_SetMenuColor
 
 // @f4 0x140bbe220
-namespace ns_StartMenuBase_SetUpPanelBackground {
 // StartMenuBase_SetUpPanelBackground: registers a movie clip: appends it to the clip list, sets its property 2 to
 // the default value and resets its state.
 
@@ -764,7 +755,6 @@ void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
     a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(2, real_3f800000);
     a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
-}   // namespace ns_StartMenuBase_SetUpPanelBackground
 
 // @f4 0x140bbe2b0
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1612,7 +1602,6 @@ void BSGFxObject_make_unique_ptr_Value_15(Holder* target, void* first, void* sec
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_15
 
 // @f4 0x140bbf2a0
-namespace ns_StartMenuBase_scalar_deleting_dtor {
 extern "C" void StartMenuBase_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -1632,7 +1621,6 @@ void *ObjectStub::StartMenuBase_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_StartMenuBase_scalar_deleting_dtor
 
 // @f4 0x140bbf320
 namespace ns_BSTEventSource_ColorUpdateEvent_Notify {
@@ -1797,7 +1785,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenuBase
 
 // @f4 0x142a8aac0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenuBase {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1805,10 +1792,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenuBase
 
 // @f4 0x142a8aad0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenuBase {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1821,7 +1806,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenuBase
 
 // @f4 0x142a8ab20
 void atexit_atonexit(void (*)());
@@ -1876,7 +1860,6 @@ void init_DEG_1_StartMenuBase()
 }
 
 // @f4 0x142a8ab90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenuBase {
 extern unsigned char EmptyIdentifierSC_StartMenuBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1884,7 +1867,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenuBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenuBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenuBase
 
 // @f4 0x142a8aba0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StartMenuBase {

@@ -14,7 +14,6 @@
 #include <stdint.h>
 
 // @f4 0x141b46f50
-namespace ns_BSSystemFile_ctor_char {
 struct Packed
 {
     uint32_t flags;         // 0x00
@@ -31,10 +30,8 @@ Packed* Packed::BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t 
     flags = (flags & 0x80000000) | value;
     return this;
 }
-}   // namespace ns_BSSystemFile_ctor_char
 
 // @f4 0x141b46fa0
-namespace ns_BSSystemFile_dtor {
 void BSSystemFile_DoClose();
 
 void BSSystemFile_dtor(void)
@@ -42,7 +39,6 @@ void BSSystemFile_dtor(void)
     BSSystemFile_DoClose();
     return;
 }
-}   // namespace ns_BSSystemFile_dtor
 
 // @f4 0x141b46fb0
 namespace ns_BSSystemFile_SetErrorCallback {
@@ -175,7 +171,6 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 }   // namespace ns_BSSystemFileAsyncFunctor_scalar_deleting_dtor
 
 // @f4 0x141b47340
-namespace ns_BSSystemFile_ReadAsync {
 // Async file-read request object.  The high bit of status marks a usable handle,
 // the remaining bits carry the result of the most recent read.  src: reasoned name
 // from the ReadFileEx call in the callee at 0x141b47b80.
@@ -205,7 +200,6 @@ uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t b
     request->status = (request->status & 0x80000000u) | result;
     return result;
 }
-}   // namespace ns_BSSystemFile_ReadAsync
 
 // @f4 0x141b47370
 namespace ns_BSSystemFile_WriteAsync {

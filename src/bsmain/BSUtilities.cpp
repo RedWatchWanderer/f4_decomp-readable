@@ -810,7 +810,6 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj
 }   // namespace ns_BSUtilities_lambda_0df06984_operator_call
 
 // @f4 0x141c953a0
-namespace ns_BSUtilities_lambda_af9e15b2_operator_call {
 // The object queried for a pointer; the called entry is vtable slot 18.
 // src: reasoned name
 class QuerySource {
@@ -848,7 +847,6 @@ bool StoreQueryResult(FlagHolder* self, QuerySource* source)
     *self->m_flag = source->Query() != NULL;
     return *self->m_flag != 0;
 }
-}   // namespace ns_BSUtilities_lambda_af9e15b2_operator_call
 
 // @f4 0x141c95860
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2 {
@@ -968,7 +966,6 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_lambda_0df06984(NiAVObje
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_0df06984
 
 // @f4 0x141c95a10
-namespace ns_NiMatrixStoreTranspose {
 extern const __m128 DirectX_g_XMIdentityR3;
 
 struct MatrixRows
@@ -996,7 +993,6 @@ void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
     _mm_store_ps(rows.y.m128_f32, rowY);
     _mm_store_ps(rows.z.m128_f32, rowZ);
 }
-}   // namespace ns_NiMatrixStoreTranspose
 
 // @f4 0x141c95a70
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;

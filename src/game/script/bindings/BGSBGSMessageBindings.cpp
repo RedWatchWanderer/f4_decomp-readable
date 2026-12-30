@@ -21,7 +21,6 @@
 #include "types/HelpMessageManager.h"
 
 // @f4 0x1413aef10
-namespace ns_BGSBGSMessageBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,10 +34,8 @@ PairB220* BGSBGSMessageBindings_lambda_3763db3e_ctor(PairB220* self, void* first
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413aef30
-namespace ns_BGSBGSMessageBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -55,17 +52,14 @@ bool BGSBGSMessageBindings_lambda_3763db3e_operator_call(void*** self, void** ot
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413aef70
-namespace ns_BGSBGSMessageBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBGSMessageBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_3917b636_ctor
 
 // @f4 0x1413aef80
 namespace ns_BGSBGSMessageBindings_lambda_3917b636_operator_call {
@@ -101,7 +95,6 @@ bool BGSBGSMessageBindings_lambda_4b841932_operator_call(void* context, ManagedO
 }   // namespace ns_BGSBGSMessageBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413af020
-namespace ns_BGSBGSMessageBindings_lambda_b36daa5a_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -121,10 +114,8 @@ int BGSBGSMessageBindings_lambda_b36daa5a_operator_call(void* self, Closable21e*
     }
     return 1;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_b36daa5a_operator_call
 
 // @f4 0x1413af050
-namespace ns_BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl {
 
 // Lambda helper: refresh a message alias from its external source, then report success.
 int BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl(BGSBaseAlias* apAlias) // src: PDB 1.10.155
@@ -133,7 +124,6 @@ int BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl(BGSBaseAlias* apAlia
         apAlias->UpdateFromExternalAlias();
     return 1;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl
 
 // @f4 0x1413af5c0
 namespace ns_GameScript_mem_Message_ShowAsHelpMessage {
@@ -161,7 +151,6 @@ void GameScript_mem_Message_UnshowAsHelpMessage(void* apArg1, void* apArg2, void
 }   // namespace ns_GameScript_mem_Message_UnshowAsHelpMessage
 
 // @f4 0x1413af640
-namespace ns_GameScript_BindBGSMessageTypeToScript {
 // GameScript_BindBGSMessageTypeToScript: asks the wrapped interface (slot 7) for entry 0x6C named "Message".
 
 class NamedEntrySource
@@ -188,7 +177,6 @@ void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
     return source->GetEntry(0x6c, "Message");
 }
-}   // namespace ns_GameScript_BindBGSMessageTypeToScript
 
 // @f4 0x1413af660
 namespace ns_GameScript_BindBGSMessageToScript {
@@ -1545,7 +1533,6 @@ bool BSScript_NativeFunction9_HasStub_BGSMessage(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction9_HasStub_BGSMessage
 
 // @f4 0x1413b0a80
-namespace ns_BSScript_SelfTraits_BGSMessage_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSMessage_IsValid();
@@ -1557,7 +1544,6 @@ bool NiObject::BSScript_SelfTraits_BGSMessage_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSMessage_IsValid
 
 // @f4 0x1413b0a90
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSBGSMessageBindings {
@@ -1884,7 +1870,6 @@ void init_DEG_1_BGSBGSMessageBindings()
 }   // namespace ns_init_DEG_1_BGSBGSMessageBindings
 
 // @f4 0x142ad7200
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSMessageBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSMessageBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1892,7 +1877,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSMessageBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSMessageBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSMessageBindings
 
 // @f4 0x142ad7210
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBGSMessageBindings {
@@ -2060,7 +2044,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSMessageBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBGSMessageBindings
 
 // @f4 0x142bf8ae0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSMessageBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2075,7 +2058,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSMessageBindings
 
 // @f4 0x142bf8b70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMessageBindings {

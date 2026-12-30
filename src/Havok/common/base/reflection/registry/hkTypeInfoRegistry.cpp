@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x1417fb820
-namespace ns_hkTypeInfoRegistrycreate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -43,4 +42,3 @@ hkTypeInfoRegistry* hkTypeInfoRegistrycreate()
 {
     return new hkTypeInfoRegistry;
 }
-}   // namespace ns_hkTypeInfoRegistrycreate

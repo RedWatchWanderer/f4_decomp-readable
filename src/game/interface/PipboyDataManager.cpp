@@ -440,7 +440,6 @@ extern "C" void PipboyDataManager_Clear(void* self)
 }   // namespace ns_PipboyDataManager_Clear
 
 // @f4 0x140c06420
-namespace ns_PipboyDataManager_Populate {
 struct Vtbl {
     void* unk00;
     void (*func08)(void* self, uint8_t flag);
@@ -458,7 +457,6 @@ extern "C" void PipboyDataManager_Populate(void* self, uint8_t flag)
         obj->vtable->func08(obj, flag);
     }
 }
-}   // namespace ns_PipboyDataManager_Populate
 
 // @f4 0x140c06470
 namespace ns_PipboyDataManager_IsDataAvailable {
@@ -543,7 +541,6 @@ void PipboyDataManager_UnregisterSink(Object* object, uint64_t context, int inde
 }   // namespace ns_PipboyDataManager_UnregisterSink
 
 // @f4 0x140c06510
-namespace ns_PipboyDataManager_SerializeChanges {
 // Holds all eleven locks of the object while the second interface processes the request, then releases them.
 
 struct Lock
@@ -991,7 +988,6 @@ void LockedProcessor::PipboyDataManager_SerializeChanges(void* a_request, bool a
 	for (int32_t i = 0; i < 11; ++i)
 		locks[i]->PipboyDataGroup_UnlockDataGroup();
 }
-}   // namespace ns_PipboyDataManager_SerializeChanges
 
 // @f4 0x140c065b0
 namespace ns_PipboyDataManager_LockData {
@@ -1247,7 +1243,6 @@ void DestroySlots(SlotOwner* self)
 }   // namespace ns_PipboyDataManager_ForEachDataGroup_lambda_6fc0900b
 
 // @f4 0x140c06b20
-namespace ns_PipboyDataManager_ForEachDataGroup_lambda_f8f713aa {
 struct Sub {
     void* vtable;
     void* unk08;
@@ -1270,7 +1265,6 @@ extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, v
         ++arr;
     } while (--count);
 }
-}   // namespace ns_PipboyDataManager_ForEachDataGroup_lambda_f8f713aa
 
 // @f4 0x140c06b70
 namespace ns_PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617 {
@@ -4702,85 +4696,67 @@ void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c0a030
-namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QKey
 
 // @f4 0x140c0a040
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QKey
 
 // @f4 0x140c0a050
-namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QKey
 
 // @f4 0x140c0a060
-namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey
 
 // @f4 0x140c0a070
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESQuest {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_TESQuest(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESQuest
 
 // @f4 0x140c0a080
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_ActiveEffect {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_ActiveEffect(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ActiveEffect
 
 // @f4 0x140c0a090
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey
 
 // @f4 0x140c0a0a0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_int {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_int(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_int
 
 // @f4 0x140c0a0b0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a0c0
 // Returns the object pointer it is given.
@@ -4790,91 +4766,71 @@ void* BSTScatterTableEntry_QKey_PipboyInventoryData(void* object)
 }
 
 // @f4 0x140c0a0d0
-namespace ns_BSTScatterTableEntry_QKey_uint_PipboyObject {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_QKey_uint_PipboyObject(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_PipboyObject
 
 // @f4 0x140c0a0e0
-namespace ns_BSTScatterTableEntry_QKey_MagicItem {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_QKey_MagicItem(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_MagicItem
 
 // @f4 0x140c0a0f0
-namespace ns_BSTScatterTableEntry_QKey_BGSComponent {
 // src: reasoned name: returns the identical pointer value.
 void *IdentityValue(void *value) { return value; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSComponent
 
 // @f4 0x140c0a100
-namespace ns_BSTScatterTableEntry_QKey_BGSInstancedQuestObjective {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_QKey_BGSInstancedQuestObjective(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSInstancedQuestObjective
 
 // @f4 0x140c0a110
-namespace ns_BSTScatterTableEntry_QKey_ActiveEffect {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_QKey_ActiveEffect(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ActiveEffect
 
 // @f4 0x140c0a120
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_PipboyObject {
 // Returns the object it was given; no other state is read.
 void* BSTScatterTableEntry_QKey_BSFixedString_PipboyObject(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_PipboyObject
 
 // @f4 0x140c0a130
-namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_int {
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_QKey_BSFixedStringCS_int(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_int
 
 // @f4 0x140c0a140
-namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR {
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a150
-namespace ns_BSTScatterTableEntry_ENUM_FORM_ID_ENUM_FORM_ID_BSTSetKeyValuePolicy_QKey {
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_ENUM_FORM_ID_ENUM_FORM_ID_BSTSetKeyValuePolicy_QKey(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_ENUM_FORM_ID_ENUM_FORM_ID_BSTSetKeyValuePolicy_QKey
 
 // @f4 0x140c0a160
-namespace ns_BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QKey {
 // Returns its argument unchanged.
 void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QKey(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QKey
 
 // @f4 0x140c0a170
 namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue {
@@ -5095,22 +5051,18 @@ void* BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self)
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a290
-namespace ns_BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c0a2a0
-namespace ns_BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue {
 // Returns its argument unchanged.
 void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue
 
 // @f4 0x140c0a2b0
 namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink {
@@ -5300,7 +5252,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager
 
 // @f4 0x142a8e910
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyDataManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5308,10 +5259,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyDataManager
 
 // @f4 0x142a8e920
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyDataManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5324,7 +5273,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyDataManager
 
 // @f4 0x142a8e970
 namespace ns_init_PipboyDataManager_LogObjectKeySC {
@@ -5535,7 +5483,6 @@ void init_DEG_1_PipboyDataManager()
 }   // namespace ns_init_DEG_1_PipboyDataManager
 
 // @f4 0x142a8ebf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager {
 extern unsigned char EmptyIdentifierSC_PipboyDataManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5543,7 +5490,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyDataManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager
 
 // @f4 0x142a8ec00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyDataManager {
@@ -5621,7 +5567,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyDataManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyDataManager
 
 // @f4 0x142bd2420
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -5636,7 +5581,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager
 
 // @f4 0x142bd2480
 namespace ns_atexit_PipboyDataManager_LogObjectKeySC {

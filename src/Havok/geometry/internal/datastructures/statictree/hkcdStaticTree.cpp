@@ -6,7 +6,6 @@
 
 // @f4 0x141802fb0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdStaticTree_Codec3Axis_pack {
 // src: rebuilt from the listing and PDB layouts (no SDK source for hkcdStaticTree::Codec3Axis is on disk)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -54,5 +53,4 @@ void hkcdStaticTree::Codec3Axis::pack(hkAabb const & parent, hkAabb const & chil
         }
     }
 }
-}   // namespace ns_hkcdStaticTree_Codec3Axis_pack
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -8,7 +8,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426dd6a0
-namespace ns_bnet_SessionResumeTokenRequest_ctor {
 namespace bnet {
 
 struct HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40
@@ -39,10 +38,8 @@ SessionResumeTokenRequest::SessionResumeTokenRequest(void* a, void* b, void* ext
 }
 
 }
-}   // namespace ns_bnet_SessionResumeTokenRequest_ctor
 
 // @f4 0x1426dd780
-namespace ns_bnet_SessionResumeTokenRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -68,4 +65,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionResumeTokenRequest_dtor

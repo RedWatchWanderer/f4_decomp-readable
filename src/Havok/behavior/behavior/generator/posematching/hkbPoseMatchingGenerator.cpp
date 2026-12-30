@@ -14,7 +14,6 @@
 #include "types/hkbRagdollInterface.h"
 
 // @f4 0x1419bc110
-namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
 {
@@ -22,7 +21,6 @@ __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator
 
 // @f4 0x1419bc130
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -200,7 +198,6 @@ void hkbPoseMatchingGenerator_getClassType(void)
 }
 
 // @f4 0x1419bcab0
-namespace ns_hkbPoseMatchingGenerator_update {
 void hkbPoseMatchingGenerator_updateInternal(void* self);
 void hkbBlenderGenerator_update(void* self, void* arg, float value);
 
@@ -209,7 +206,6 @@ void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
     hkbPoseMatchingGenerator_updateInternal(self);
     hkbBlenderGenerator_update(self, arg, value);
 }
-}   // namespace ns_hkbPoseMatchingGenerator_update
 
 // @f4 0x1419bcaf0
 void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)

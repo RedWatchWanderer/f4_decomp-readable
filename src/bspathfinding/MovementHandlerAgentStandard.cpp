@@ -255,7 +255,6 @@ void MovementHandlerAgentStandard_RegisterWithController(Obj* self, void* v) { s
 }   // namespace ns_MovementHandlerAgentStandard_RegisterWithController
 
 // @f4 0x142551540
-namespace ns_MovementHandlerAgentStandard_UnregisterWithController {
 struct BSStaticStringT_128_dtor_Target
 {
     uint64_t unk_field_1;
@@ -284,7 +283,6 @@ extern "C" void MovementHandlerAgentStandard_UnregisterWithController(BSStaticSt
         self->unk80 = 0;
     }
 }
-}   // namespace ns_MovementHandlerAgentStandard_UnregisterWithController
 
 // @f4 0x142551560
 namespace ns_MovementHandlerAgentStandard_Init {

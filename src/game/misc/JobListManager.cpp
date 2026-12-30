@@ -2266,7 +2266,6 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPoin
 }   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add
 
 // @f4 0x140cbfc80
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2 {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2286,7 +2285,6 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerAr
     }
     return index;
 }
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2
 
 // @f4 0x140cbfce0
 namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized {

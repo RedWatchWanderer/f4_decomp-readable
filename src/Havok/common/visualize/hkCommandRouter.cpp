@@ -12,7 +12,6 @@
 #include "types/hkStreamReader.h"
 
 // @f4 0x141a91760
-namespace ns_hkCommandRouter_registerProcess {
 struct Source
 {
     virtual void unk00();
@@ -47,7 +46,6 @@ void hkCommandRouter_registerProcess(Target* target, Source* source)
         } while (i < (int)count);
     }
 }
-}   // namespace ns_hkCommandRouter_registerProcess
 
 // @f4 0x141a917e0
 namespace ns_hkCommandRouter_unregisterProcess {
@@ -325,7 +323,6 @@ void* hkReplayStreamReader_isOk(Object* apArg1, void* apArg2)
 }   // namespace ns_hkReplayStreamReader_isOk
 
 // @f4 0x141a91f20
-namespace ns_hkReplayStreamReader_read {
 // hkReplayStreamReader::read
 // src: PC_PDB_2019 0x141a91f20
 
@@ -356,7 +353,6 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
     m_current += nbytes;
     return nbytes;
 }
-}   // namespace ns_hkReplayStreamReader_read
 
 // @f4 0x141a92030
 void hkMultiMap_remove_uint64_hkMultiMapOperations(void*, void*, int);

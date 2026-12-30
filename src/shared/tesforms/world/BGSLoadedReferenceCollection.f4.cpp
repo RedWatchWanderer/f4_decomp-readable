@@ -701,7 +701,6 @@ uint32_t Unknown_Array::BSTArray_Add_FindObjectIterator(Unknown_Handle aP0, BGSO
 }   // namespace ns_BSTArray_Add_FindObjectIterator
 
 // @f4 0x14037b580
-namespace ns_BSTArray_ConstructItems_FindObjectIterator {
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -763,7 +762,6 @@ void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_FindObjectIterator
 
 // @f4 0x14037bb10
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator {

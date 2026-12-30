@@ -1103,16 +1103,13 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef() {
 }
 
 // @f4 0x14203f460
-namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire
 
 // @f4 0x14203f470
-namespace ns_Scaleform_Thread_CanAcquire {
 typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_Thread_CanAcquire(int64_t self)
@@ -1120,7 +1117,6 @@ void Scaleform_Thread_CanAcquire(int64_t self)
                      ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
   return;
 }
-}   // namespace ns_Scaleform_Thread_CanAcquire
 
 // @f4 0x14203f480
 namespace ns_Scaleform_HashSetBase_CheckExpand_Thread {
@@ -1300,7 +1296,6 @@ void Scaleform_Thread_Exit(Object* apArg1, int apArg2)
 }   // namespace ns_Scaleform_Thread_Exit
 
 // @f4 0x14203f690
-namespace ns_Scaleform_Thread_FinishAllThreads {
 void Scaleform_ThreadList_FinishAllThreads();
 
 void Scaleform_Thread_FinishAllThreads(void)
@@ -1308,7 +1303,6 @@ void Scaleform_Thread_FinishAllThreads(void)
     Scaleform_ThreadList_FinishAllThreads();
     return;
 }
-}   // namespace ns_Scaleform_Thread_FinishAllThreads
 
 // @f4 0x14203f6a0
 namespace ns_Scaleform_ThreadList_FinishAllThreads {
@@ -2249,11 +2243,9 @@ namespace Scaleform
 }   // namespace ns_Scaleform_WaitConditionImpl_NotifyAll
 
 // @f4 0x14203fcd0
-namespace ns_Scaleform_Thread_OnExit {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Thread_OnExit() {
 }
-}   // namespace ns_Scaleform_Thread_OnExit
 
 // @f4 0x14203fce0
 namespace ns_Scaleform_Thread_PRun {
@@ -2414,7 +2406,6 @@ bool Thread::Resume() {
 }   // namespace ns_Scaleform_Thread_Resume
 
 // @f4 0x14203feb0
-namespace ns_Scaleform_Thread_Run {
 struct CallbackHolder
 {
     uint8_t unk00[0x20];
@@ -2429,7 +2420,6 @@ void Scaleform_Thread_Run(CallbackHolder* holder)
         return;
     callback(holder, holder->context);
 }
-}   // namespace ns_Scaleform_Thread_Run
 
 // @f4 0x14203fed0
 namespace ns_Scaleform_HashsetCachedEntry_SetCachedHash {
@@ -2576,11 +2566,9 @@ void Thread::SetExitFlag(bool exitFlag)
 }   // namespace ns_Scaleform_Thread_SetExitFlag
 
 // @f4 0x14203ff20
-namespace ns_Scaleform_Thread_SetThreadName {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Thread_SetThreadName() {
 }
-}   // namespace ns_Scaleform_Thread_SetThreadName
 
 // @f4 0x14203ff30
 namespace ns_Scaleform_Thread_Sleep {
@@ -2908,13 +2896,11 @@ bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel(Scaleform::Mu
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel
 
 // @f4 0x142040280
-namespace ns_Scaleform_Mutex_TryAcquireCommit {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Mutex_TryAcquireCommit()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Mutex_TryAcquireCommit
 
 // @f4 0x142040290
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit {

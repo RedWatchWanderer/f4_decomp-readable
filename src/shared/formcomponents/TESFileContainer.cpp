@@ -115,7 +115,6 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
 }   // namespace ns_TESFileArray_Add
 
 // @f4 0x140150de0
-namespace ns_TESFileArray_RemoveNonMasters {
 // Elements of the source array are game objects carrying a flag at +0x334,
 // tested by TESFile_GetMaster.
 struct SourceObject;
@@ -166,7 +165,6 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
     }
     return self;
 }
-}   // namespace ns_TESFileArray_RemoveNonMasters
 
 // @f4 0x140150ec0
 namespace ns_TESFileArray_AddNew {
@@ -179,7 +177,6 @@ void TESFileArray_AddNew(void* item)
 }   // namespace ns_TESFileArray_AddNew
 
 // @f4 0x140150ef0
-namespace ns_TESFileArray_IndexInArray {
 // Reasoned: BSTArray-style find: the index of the pointer, or the count when absent.
 struct TESFileArray_IndexInArray_Array
 {
@@ -199,7 +196,6 @@ uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* value)
     }
     return i;
 }
-}   // namespace ns_TESFileArray_IndexInArray
 
 // @f4 0x140150f20
 namespace ns_TESFileArray_ctor_BSStaticArray {
@@ -420,7 +416,6 @@ uint32_t Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray(TESFileArrayPtrArr
 }   // namespace ns_Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray
 
 // @f4 0x140151590
-namespace ns_BSStaticArray_TESFile_ctor {
 extern "C" {
     void BSStaticArray_TESFile_AllocateElements(void* param1, uint32_t param2);
 }
@@ -437,7 +432,6 @@ TargetObject* BSStaticArray_TESFile_ctor(TargetObject* self, uint32_t unk_arg1) 
     BSStaticArray_TESFile_AllocateElements(self, unk_arg1);
     return self;
 }
-}   // namespace ns_BSStaticArray_TESFile_ctor
 
 // @f4 0x1401515d0
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor {

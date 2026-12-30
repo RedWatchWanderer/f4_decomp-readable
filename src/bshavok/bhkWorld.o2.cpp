@@ -263,7 +263,6 @@ void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(RefCountedObject** slot, R
 }   // namespace ns_hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount
 
 // @f4 0x141d7e150
-namespace ns_hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount {
 struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -293,7 +292,6 @@ void hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount(hkRefPtr_hknpBroa
     }
     pointer->object = object;
 }
-}   // namespace ns_hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount
 
 // @f4 0x141d7e280
 namespace ns_hknpBodyQualityLibrary_updateEntry {
@@ -454,7 +452,6 @@ void InitINISetting_bFindContactPointsOnAdd_HAVOK()
 }   // namespace ns_init_bhkWorld_bFindContactPointsOnAddS
 
 // @f4 0x142af74e0
-namespace ns_init_bhkWorld_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkWorld_ms_RTTI;
@@ -466,7 +463,6 @@ void init_bhkWorld_ms_RTTI()
 {
     NiRTTI_ctor(&bhkWorld_ms_RTTI, "bhkWorld", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_bhkWorld_ms_RTTI
 
 // @f4 0x142af7500
 namespace ns_init_BSClothJobs_ClothJobA {
@@ -515,14 +511,12 @@ void init_TheadLocalColObjDeferredReleaseA()
 }
 
 // @f4 0x142af7570
-namespace ns_init_DeferredPhysicsWorld_ThreadRegisterationLock {
 extern uint32_t DeferredPhysicsWorld_ThreadRegisterationLock_uiLockCount;
 
 void init_DeferredPhysicsWorld_ThreadRegisterationLock()
 {
     DeferredPhysicsWorld_ThreadRegisterationLock_uiLockCount = 0;
 }
-}   // namespace ns_init_DeferredPhysicsWorld_ThreadRegisterationLock
 
 // @f4 0x142af7580
 namespace ns_init_bDebugMultithreaded {

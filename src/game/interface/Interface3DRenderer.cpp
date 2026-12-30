@@ -251,7 +251,6 @@ void Interface3D::Renderer::Release()
 }   // namespace ns_Interface3D_Renderer_Release
 
 // @f4 0x140ae5bb0
-namespace ns_Interface3D_Renderer_DisableAll {
 // mov byte ptr [rip -> Interface3D_bSystemDisabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bSystemDisabled; }
@@ -260,10 +259,8 @@ void Interface3D_Renderer_DisableAll(char v)
 {
     Interface3D_bSystemDisabled = v;
 }
-}   // namespace ns_Interface3D_Renderer_DisableAll
 
 // @f4 0x140ae5bc0
-namespace ns_Interface3D_Renderer_Enable {
 // The sound start.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_4866592b(void* p, bool* flag);
 
@@ -290,7 +287,6 @@ void Interface3D_Renderer_Enable(SoundObject* self, bool aUnhideGeometries)
     memset(&flag, 0, sizeof(flag));
     BSVisit_TraverseScenegraphGeometries_lambda_4866592b(p, &flag);
 }
-}   // namespace ns_Interface3D_Renderer_Enable
 
 // @f4 0x140ae5c10
 namespace ns_Interface3D_Renderer_Disable {
@@ -433,7 +429,6 @@ bool Interface3D_Renderer_GetHasOffscreen3D()
 }   // namespace ns_Interface3D_Renderer_GetHasOffscreen3D
 
 // @f4 0x140ae5eb0
-namespace ns_Interface3D_Renderer_MainScreen_SetBackgroundMode {
 // src: reasoned name. An object with a uint32_t field at +0x5c.
 struct FieldHolder_u32_5c {
     char unk00[0x5c];
@@ -445,7 +440,6 @@ void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holde
 {
     holder->field = value;
 }
-}   // namespace ns_Interface3D_Renderer_MainScreen_SetBackgroundMode
 
 // @f4 0x140ae5ec0
 namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D {
@@ -531,7 +525,6 @@ void Holder::Interface3D_Renderer_MainScreen_SetWorldAttached3D(RefObject* other
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
 
 // @f4 0x140ae5f70
-namespace ns_Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport {
 // src: reasoned name. An object with a void* field at +0xa8.
 struct FieldHolder_ptr_a8 {
     char unk00[0xa8];
@@ -543,7 +536,6 @@ void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(Field
 {
     holder->field = value;
 }
-}   // namespace ns_Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport
 
 // @f4 0x140ae5f80
 namespace ns_Interface3D_Renderer_MainScreen_AddPointLight {
@@ -891,7 +883,6 @@ bool EntryPair::Interface3D_Renderer_SupportsScreenAttached3DMasking()
 }   // namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking
 
 // @f4 0x140ae63d0
-namespace ns_Interface3D_Renderer_Offscreen_SetRenderTargetSize {
 // src: reasoned name. An object with a uint32_t field at +0x68.
 struct FieldHolder_u32_68 {
     char unk00[0x68];
@@ -903,7 +894,6 @@ void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* hold
 {
     holder->field = value;
 }
-}   // namespace ns_Interface3D_Renderer_Offscreen_SetRenderTargetSize
 
 // @f4 0x140ae63e0
 namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth {
@@ -964,7 +954,6 @@ void Interface3D_Renderer_Offscreen_SetDisplayMode(TwoTextsWithId* object, uint3
 }   // namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode
 
 // @f4 0x140ae6470
-namespace ns_Interface3D_Renderer_Offscreen_SetPostEffect {
 // src: reasoned name. An object with a uint32_t field at +0x60.
 struct FieldHolder_u32_60 {
     char unk00[0x60];
@@ -976,7 +965,6 @@ void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, ui
 {
     holder->field = value;
 }
-}   // namespace ns_Interface3D_Renderer_Offscreen_SetPostEffect
 
 // @f4 0x140ae6480
 namespace ns_Interface3D_Renderer_Offscreen_Set3D {
@@ -1033,7 +1021,6 @@ void Interface3D_Renderer_Offscreen_Set3D(LocalRenderer* renderer, LocalNiAVObje
 }   // namespace ns_Interface3D_Renderer_Offscreen_Set3D
 
 // @f4 0x140ae64f0
-namespace ns_Interface3D_Renderer_Offscreen_Clear3D {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedObject {
 public:
@@ -1060,7 +1047,6 @@ void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
         }
     }
 }
-}   // namespace ns_Interface3D_Renderer_Offscreen_Clear3D
 
 // @f4 0x140ae6960
 namespace ns_Interface3D_Renderer_Offscreen_ClearLights {
@@ -1162,7 +1148,6 @@ void Interface3D_Renderer_Offscreen_ClearLights(Object* apArg1)
 }   // namespace ns_Interface3D_Renderer_Offscreen_ClearLights
 
 // @f4 0x140ae6a40
-namespace ns_Interface3D_Renderer_Offscreen_QPipboyEffectControl {
 // src: reasoned name. An owner with an embedded member at +0xbc.
 struct MemberOwnerbc {
     char unk00[0xbc];
@@ -1174,7 +1159,6 @@ void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
 {
     return owner->member;
 }
-}   // namespace ns_Interface3D_Renderer_Offscreen_QPipboyEffectControl
 
 // @f4 0x140ae6a50
 namespace ns_Interface3D_Renderer_Highlight_SetElement {
@@ -1737,7 +1721,6 @@ bool PickHelper::Interface3D_Renderer_GetUVFromScreenPoint(HitPoint* hit, const 
 }   // namespace ns_Interface3D_Renderer_GetUVFromScreenPoint
 
 // @f4 0x140ae7560
-namespace ns_Interface3D_Renderer_Debug_EnablePreAA {
 // mov byte ptr [rip -> Interface3D_bPreAAEnabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bPreAAEnabled; }
@@ -1746,7 +1729,6 @@ void Interface3D_Renderer_Debug_EnablePreAA(char v)
 {
     Interface3D_bPreAAEnabled = v;
 }
-}   // namespace ns_Interface3D_Renderer_Debug_EnablePreAA
 
 // @f4 0x140ae7570
 // mov byte ptr [rip -> Interface3D_bPostAAEnabled], cl. // src: reasoned name
@@ -3074,7 +3056,6 @@ uint32_t ModeOwner::Interface3D_Renderer_InitialOffscreenTarget() const
 }   // namespace ns_Interface3D_Renderer_InitialOffscreenTarget
 
 // @f4 0x140ae9da0
-namespace ns_Interface3D_Renderer_FinalOffscreenTarget {
 // src: reasoned name. An object with a mode at +0x60, a style at +0x68 and an override at +0x1c0 (-1 for none).
 struct ModeStyleChoice {
     char unk000[0x60];
@@ -3111,10 +3092,8 @@ int32_t Interface3D_Renderer_FinalOffscreenTarget(const ModeStyleChoice* choice)
     }
     return result;
 }
-}   // namespace ns_Interface3D_Renderer_FinalOffscreenTarget
 
 // @f4 0x140ae9de0
-namespace ns_Interface3D_Renderer_PickCamera {
 // src: reasoned name. An object with three candidates and a selector byte at +0x58.
 struct ThreeWayChoice {
     char unk000[0x58];
@@ -3134,7 +3113,6 @@ void* Interface3D_Renderer_PickCamera(ThreeWayChoice* choice, int32_t kind)
     }
     return choice->forSpecial;
 }
-}   // namespace ns_Interface3D_Renderer_PickCamera
 
 // @f4 0x140ae9e10
 namespace ns_Interface3D_Renderer_DisableDisplays {
@@ -3784,7 +3762,6 @@ void Interface3DRenderer_lambda_a877013e_operator_call(Arg1* self, Arg2* apR) {
 }   // namespace ns_Interface3DRenderer_lambda_a877013e_operator_call
 
 // @f4 0x140aeaa20
-namespace ns_Interface3DRenderer_lambda_4866592b_operator_call {
 // src: reasoned name. An object whose virtual at slot 0x2d (+0x168) is called with false.
 class SlotObject45 {
 public:
@@ -3847,10 +3824,8 @@ uint32_t DisableObjectVisitor::Interface3DRenderer_lambda_4866592b_operator_call
     object->Toggle(false);
     return 0;
 }
-}   // namespace ns_Interface3DRenderer_lambda_4866592b_operator_call
 
 // @f4 0x140aeaa40
-namespace ns_Interface3DRenderer_lambda_4866592b_helper_func_cdecl {
 // src: reasoned name. The object asked (virtual slot 45).
 class Slot45Target {
 public:
@@ -3908,7 +3883,6 @@ uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* tar
     target->Call(0);
     return 0;
 }
-}   // namespace ns_Interface3DRenderer_lambda_4866592b_helper_func_cdecl
 
 // @f4 0x140aeaae0
 namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator {
@@ -5418,7 +5392,6 @@ void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::Destru
 }   // namespace ns_BSTArray_DestructItems_Interface3D
 
 // @f4 0x140aec120
-namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedSlotObject {
 public:
@@ -5459,7 +5432,6 @@ void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSl
         } while (--i);
     }
 }
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140aec1f0
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems {
@@ -5478,7 +5450,6 @@ void Interface3D_RendererPtrArray::MoveItems(uint32_t destIndex, uint32_t srcInd
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140aec350
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove {
 void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5496,7 +5467,6 @@ void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140aec4b0
 namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer {
@@ -5564,7 +5534,6 @@ void Object::BSGraphics_RendererShadowState_SetTextureStateDirty(uint32_t bit)
 }   // namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty
 
 // @f4 0x140aec550
-namespace ns_ImageSpaceEffectHUDGlass_SetUIFXInfoArrays {
 // src: reasoned name. An object with a void* field at +0x108.
 struct FieldHolder_ptr_108 {
     char unk00[0x108];
@@ -5576,7 +5545,6 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
 {
     holder->field = value;
 }
-}   // namespace ns_ImageSpaceEffectHUDGlass_SetUIFXInfoArrays
 
 // @f4 0x140aec560
 // src: REASONED copies the observed fields in order.
@@ -5645,7 +5613,6 @@ void Scaleform_GFx_Movie_SetViewport(Object* apThis, unsigned int auiArg1, unsig
 }   // namespace ns_Scaleform_GFx_Movie_SetViewport
 
 // @f4 0x142a82000
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Interface3DRenderer {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5658,7 +5625,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Interface3DRenderer
 
 // @f4 0x142a82050
 extern unsigned char Interface3D_Renderers[];

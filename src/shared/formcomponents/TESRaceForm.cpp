@@ -46,7 +46,6 @@ bool TESRaceForm_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 
 // @f4 0x140164ce0
-namespace ns_TESRaceForm_ctor {
 extern void* TESRaceForm_vftable[];
 
 void** TESRaceForm_ctor(void** apThis)
@@ -55,7 +54,6 @@ void** TESRaceForm_ctor(void** apThis)
 	*apThis = TESRaceForm_vftable;
 	return apThis;
 }
-}   // namespace ns_TESRaceForm_ctor
 
 // @f4 0x140164d00
 void TESRaceForm_InitializeDataComponent(void* rcx)
@@ -64,12 +62,10 @@ void TESRaceForm_InitializeDataComponent(void* rcx)
 }
 
 // @f4 0x140164d10
-namespace ns_TESRaceForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESRaceForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESRaceForm_ClearDataComponent
 
 // @f4 0x140164d20
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
@@ -145,7 +141,6 @@ extern "C" void* TESRaceForm_GetFormRaceEditorID(void* obj)
 }   // namespace ns_TESRaceForm_GetFormRaceEditorID
 
 // @f4 0x140164ec0
-namespace ns_TESRaceForm_SwitchRace {
 struct Record
 {
     unsigned __int64 unk00;
@@ -156,7 +151,6 @@ bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 value)
     record->unk08 = value;
     return true;
 }
-}   // namespace ns_TESRaceForm_SwitchRace
 
 // @f4 0x140164ed0
 // Copies the tracked counter into this cell and returns the cell.
@@ -258,7 +252,6 @@ bool TESRaceForm_lambda_e98fecad_helper_func_cdecl(ManagedObject* const& object)
 }
 
 // @f4 0x140165120
-namespace ns_TESRaceForm_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -284,7 +277,6 @@ void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     return object;
 }
-}   // namespace ns_TESRaceForm_scalar_deleting_dtor
 
 // @f4 0x1429acc20
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm;
@@ -334,7 +326,6 @@ void init_DEG_1_TESRaceForm()
 }
 
 // @f4 0x1429acc90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm {
 extern unsigned char EmptyIdentifierSC_TESRaceForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -342,7 +333,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRaceForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm
 
 // @f4 0x1429acca0
 extern float DEG_15_TESRaceForm;

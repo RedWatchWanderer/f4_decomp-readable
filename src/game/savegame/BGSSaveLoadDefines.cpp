@@ -10,7 +10,6 @@
 #include "BSTArray.h"
 
 // @f4 0x140cd9da0
-namespace ns_SaveGameWarning {
 struct Log;
 extern Log* pSaveLoadGame;
 
@@ -26,7 +25,6 @@ void SaveGameWarning(const char* format, ...)
     if (pSaveLoadGame)
         BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, args);
 }
-}   // namespace ns_SaveGameWarning
 
 // @f4 0x140cd9e00
 namespace ns_SaveGameDataToFileFunction {
@@ -61,7 +59,6 @@ int GetUnsignedWidthClass(unsigned int value)
 }
 
 // @f4 0x140cd9e40
-namespace ns_GetSizeTypeSize {
 extern const uint32_t iSizeTypeSize[]; // a global table
 
 // Reasoned: entry i of the global table.
@@ -69,7 +66,6 @@ uint32_t GetSizeTypeSize(int32_t index)
 {
     return iSizeTypeSize[index];
 }
-}   // namespace ns_GetSizeTypeSize
 
 // @f4 0x140cd9e60
 namespace ns_SaveGameSizeToFile {
@@ -97,7 +93,6 @@ void SaveGameSizeToFile(ByteWriter* writer, uint32_t value, uint32_t sizeCode) {
 }   // namespace ns_SaveGameSizeToFile
 
 // @f4 0x140cd9ed0
-namespace ns_SaveGameSizeToBuffer {
 // Reasoned: writes a value of 1, 2 or 4 bytes (size code 0, 1, 2).
 void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
 {
@@ -114,7 +109,6 @@ void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
         break;
     }
 }
-}   // namespace ns_SaveGameSizeToBuffer
 
 // @f4 0x140cd9ef0
 extern "C" void BGSSaveLoadFile_Read(void* self, void* out, uint32_t size);
@@ -143,7 +137,6 @@ extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t typ
 }
 
 // @f4 0x140cd9f80
-namespace ns_LoadGameSizeFromBuffer {
 uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destination, uint32_t size)
 {
     switch (size)
@@ -160,10 +153,8 @@ uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destinat
     }
     return 0;
 }
-}   // namespace ns_LoadGameSizeFromBuffer
 
 // @f4 0x140cd9fc0
-namespace ns_GetVariableSizedValueSize {
 // Returns how many bytes a value takes in an encoding with a 2-bit length prefix: 1 below 2^6, 2 below 2^14,
 // 4 below 2^30, and 0 when the value does not fit.  src: reasoned name
 int GetPackedUIntSize(unsigned int value)
@@ -178,10 +169,8 @@ int GetPackedUIntSize(unsigned int value)
     }
     return size;
 }
-}   // namespace ns_GetVariableSizedValueSize
 
 // @f4 0x140cd9ff0
-namespace ns_SaveVariableSizedValueToBuffer {
 extern void* str_Variable_sized_value_08X_is_too_large_to;
 
 void SaveGameWarning_char(void* errorContext);
@@ -208,7 +197,6 @@ void SaveVariableSizedValueToBuffer(void* out, uint32_t value)
 
     SaveGameWarning_char(&str_Variable_sized_value_08X_is_too_large_to);
 }
-}   // namespace ns_SaveVariableSizedValueToBuffer
 
 // @f4 0x140cda040
 // src: PC_PDB_2019 0x140cda040
@@ -262,7 +250,6 @@ void SaveGameStringToFile(void* obj, const char* str) {
 }   // namespace ns_SaveGameStringToFile
 
 // @f4 0x140cda100
-namespace ns_LoadGameStringFromFile {
 // src: symbol map (??4BSFixedString@@QEAAAEAV0@PEBD@Z)
 class BSFixedString
 {
@@ -307,7 +294,6 @@ bool LoadGameStringFromFile(Reader* reader, BSFixedString* out)
     }
     return ok;
 }
-}   // namespace ns_LoadGameStringFromFile
 
 // @f4 0x140cda1d0
 namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call {

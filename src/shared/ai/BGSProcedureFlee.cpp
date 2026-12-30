@@ -44,7 +44,6 @@
 #include "types/BGSProcedureTravelExecState.h"
 
 // @f4 0x1406d3c10
-namespace ns_BGSProcedureFlee_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -58,10 +57,8 @@ PairB220* BGSProcedureFlee_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureFlee_lambda_3763db3e_ctor
 
 // @f4 0x1406d3c30
-namespace ns_BGSProcedureFlee_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -84,17 +81,14 @@ bool HolderStub::BGSProcedureFlee_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureFlee_lambda_3763db3e_operator_call
 
 // @f4 0x1406d3c70
-namespace ns_BGSProcedureFlee_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureFlee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureFlee_lambda_3917b636_ctor
 
 // @f4 0x1406d3c80
 namespace ns_BGSProcedureFlee_lambda_3917b636_operator_call {
@@ -3656,7 +3650,6 @@ void BSTDerivedCreator_BGSProcedureFlee_IProcedure_Destroy(void*, IProcedure* pr
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406d8580
-namespace ns_BGSProcedureFleeExecState_GetFleeSucceeded {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3676,10 +3669,8 @@ struct UnkObject {
 unsigned int BGSProcedureFleeExecState_GetFleeSucceeded(UnkObject* self) {
     return self->unk60;
 }
-}   // namespace ns_BGSProcedureFleeExecState_GetFleeSucceeded
 
 // @f4 0x1406d8590
-namespace ns_IMovementState_GetMovementRadius {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -3702,7 +3693,6 @@ void IMovementState_GetMovementRadius(__int64 self)
     ((vc0*)((__int64)(self)))->s11();
     return;
 }
-}   // namespace ns_IMovementState_GetMovementRadius
 
 // @f4 0x1406d85a0
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes {
@@ -3715,7 +3705,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes(const void*,
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes
 
 // @f4 0x1406d85c0
-namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_IncRefCount {
 // Atomically bumps the reference count at +0x18 of the object.
 // src: reasoned name
 
@@ -3732,10 +3721,8 @@ void RefCountedObject::AddRef()
 {
     _InterlockedIncrement(&m_refCount);
 }
-}   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_IncRefCount
 
 // @f4 0x1406d85d0
-namespace ns_IMovementQueryPathFollowing_QClassType {
 // src: reasoned name
 
 extern unsigned char IMovementQueryPathFollowing_TypeString[];
@@ -3744,7 +3731,6 @@ void* IMovementQueryPathFollowing_QClassType()
 {
     return IMovementQueryPathFollowing_TypeString;
 }
-}   // namespace ns_IMovementQueryPathFollowing_QClassType
 
 // @f4 0x1406d85e0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes {
@@ -3757,7 +3743,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes(const 
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes
 
 // @f4 0x1406d8600
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes {
 extern "C" {
     extern void* kProcedureFleeParamTypes_0_pTypeCheck[];
 }
@@ -3766,7 +3751,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes(v
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureFleeParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes
 
 // @f4 0x1406d8620
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes {
@@ -4003,7 +3987,6 @@ extern "C" void BSPathingRequest_SetCantOpenDoors(void* self, uint8_t r8)
 }
 
 // @f4 0x1406d8710
-namespace ns_BGSProcedureFleeExecState_SetFleeSucceeded {
 // An object with a byte field at 0x60; the words below it are not read here.
 struct ByteSetter
 {
@@ -4027,10 +4010,8 @@ void BGSProcedureFleeExecState_SetFleeSucceeded(ByteSetter* target, uint8_t valu
 {
     target->value = value;
 }
-}   // namespace ns_BGSProcedureFleeExecState_SetFleeSucceeded
 
 // @f4 0x1406d8720
-namespace ns_BSPathingGoal_SetLocationUnused {
 // stand-in: only the flag byte at 0x3A is known; the fields before it are placeholders at their offsets
 class UnknownFlagsOwner {
 public:
@@ -4052,15 +4033,12 @@ void UnknownFlagsOwner::BSPathingGoal_SetLocationUnused()
 {
     flags3A |= 2;
 }
-}   // namespace ns_BSPathingGoal_SetLocationUnused
 
 // @f4 0x1406d8730
-namespace ns_PathingRequestFlee_SetMinFleeDistance {
 void PathingRequestFlee_SetMinFleeDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = value;
 }
-}   // namespace ns_PathingRequestFlee_SetMinFleeDistance
 
 // @f4 0x1406d8740
 namespace ns_BSPathingRequest_SetNoDestination {
@@ -4092,13 +4070,11 @@ void BSPathingRequest_SetNoDestination(Record* record)
 }   // namespace ns_BSPathingRequest_SetNoDestination
 
 // @f4 0x1406d8750
-namespace ns_BSPathingLocation_SetUnused {
 // Sets bit 0x2 of a byte located at offset 0x2a in the object passed in rcx.
 void BSPathingLocation_SetUnused(uint8_t* arg)
 {
     arg[0x2a] |= 2;
 }
-}   // namespace ns_BSPathingLocation_SetUnused
 
 // @f4 0x142a5a350
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlee {
@@ -4121,14 +4097,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlee
 
 // @f4 0x142a5a380
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlee {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlee(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlee
 
 // @f4 0x142a5a390
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFlee {
@@ -4421,7 +4395,6 @@ void init_DEG_1_BGSProcedureFlee()
 }   // namespace ns_init_DEG_1_BGSProcedureFlee
 
 // @f4 0x142a5a610
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlee {
 extern unsigned char EmptyIdentifierSC_BGSProcedureFlee[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4429,7 +4402,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlee()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureFlee, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlee
 
 // @f4 0x142a5a620
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureFlee {

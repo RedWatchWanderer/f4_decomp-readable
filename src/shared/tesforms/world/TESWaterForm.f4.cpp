@@ -171,7 +171,6 @@ TESWaterForm::TESWaterForm()
 }   // namespace ns_TESWaterForm_ctor
 
 // @f4 0x14048b500
-namespace ns_TESFile_GetChunkDataStructStream_WaterShaderData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -215,7 +214,6 @@ bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_WaterShaderData
 
 // @f4 0x14048b710
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_ctor {

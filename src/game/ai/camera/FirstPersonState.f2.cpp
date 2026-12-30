@@ -8,7 +8,6 @@
 #include "types/VATS.h"
 
 // @f4 0x141244140
-namespace ns_FirstPersonState_GetCameraPitchFromNode {
 extern float real_bf800000;
 extern float real_3f800000;
 extern float NI_HALF_PI_FirstPersonState;
@@ -41,7 +40,6 @@ float FirstPersonState_GetCameraPitchFromNode(Holder* self)
     }
     return -(-NI_HALF_PI_FirstPersonState);
 }
-}   // namespace ns_FirstPersonState_GetCameraPitchFromNode
 
 // @f4 0x141244610
 namespace ns_FirstPersonState_UpdateSittingRotation {

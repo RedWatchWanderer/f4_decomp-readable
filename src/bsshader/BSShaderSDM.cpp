@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x14289c380
-namespace ns_BSShaderSDM_KillSDM {
 extern uint8_t bShaderInitialized;
 
 void BSMaterialDB_KillSDM();
@@ -34,7 +33,6 @@ void BSShaderSDM_KillSDM()
         BSDFPrePassShader_KillSDM();
     }
 }
-}   // namespace ns_BSShaderSDM_KillSDM
 
 // @f4 0x14289c3f0
 namespace ns_BSShaderSDM_lambda_90573464_operator_call {

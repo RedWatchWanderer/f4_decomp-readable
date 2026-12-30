@@ -389,7 +389,6 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1416e9600
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char_AnimationFileLookupSingleton {
 
 struct FixedStringArray
 {
@@ -410,10 +409,8 @@ void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructIte
         ++item;
     }
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char_AnimationFileLookupSingleton
 
 // @f4 0x1416e9650
-namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f {
 
 struct RefCountedEntry
 {
@@ -513,4 +510,3 @@ uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(void* sel
     return none;
 }
 
-}   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f

@@ -19,7 +19,6 @@ void finishLoadedObjecthknpShapeInstance()
 }
 
 // @f4 0x141a5e760
-namespace ns_cleanupLoadedObjecthknpShapeInstance {
 // src: PC_PDB_2019 0x141a5e760
 
 struct hkbClipTrigger {
@@ -33,7 +32,6 @@ void target(hkbClipTrigger* self) {
     }
     self->m_pntr = nullptr;
 }
-}   // namespace ns_cleanupLoadedObjecthknpShapeInstance
 
 // @f4 0x142ae7680
 extern unsigned char hknpShapeInstance_Members[];

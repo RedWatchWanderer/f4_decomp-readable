@@ -10,7 +10,6 @@
 #include "types/NiUpdateData.h"
 
 // @f4 0x141bc2c00
-namespace ns_NiDirectionalLight_CopyMembers {
 extern "C" void NiLight_CopyMembers(void* self, void* other);
 
 struct Object {
@@ -27,7 +26,6 @@ extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* other)
     other->unk174 = self->unk174;
     other->unk178 = self->unk178;
 }
-}   // namespace ns_NiDirectionalLight_CopyMembers
 
 // @f4 0x141bc2c50
 void NiLight_LoadBinary();

@@ -11,7 +11,6 @@
 #include "types/BGSMaterialSwap.h"
 
 // @f4 0x1402f3360
-namespace ns_BGSMod_Attachment_Mod_TryAttach3DRecurse {
 class NiObject;
 class NiAVObject;
 class NiNode;
@@ -280,7 +279,6 @@ bool BGSMod::Attachment::Mod::TryAttach3DRecurse(NiNode* apRoot, const char* apS
     }
     return bResult;
 }
-}   // namespace ns_BGSMod_Attachment_Mod_TryAttach3DRecurse
 
 // @f4 0x1402f6bc0
 namespace ns_BGSTypedKeywordValueArray_4_LoadData {

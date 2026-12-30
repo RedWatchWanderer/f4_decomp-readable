@@ -23,7 +23,6 @@ void BSSysInfoSystemUtility_dtor(void* self)
 }
 
 // @f4 0x14292cf90
-namespace ns_BSSysInfoSystemUtility_Initialize {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -36,7 +35,6 @@ void BSSysInfoSystemUtility_Initialize(__int64 self)
     ((vc0*)((__int64)(self)))->s1();
     return;
 }
-}   // namespace ns_BSSysInfoSystemUtility_Initialize
 
 // @f4 0x14292cfa0
 namespace ns_BSSysInfoSystemUtility_Destroy {

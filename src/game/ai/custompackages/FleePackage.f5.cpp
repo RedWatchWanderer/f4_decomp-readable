@@ -10,7 +10,6 @@
 #include "types/PackageLocation.h"
 
 // @f4 0x140f54a20
-namespace ns_FleePackage_GetClosestAvoidedRef {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 // This handle is copied into an argument slot and returned through a caller buffer.
@@ -226,4 +225,3 @@ ObjectHandle FleePackage::GetClosestAvoidedRef(ObjectHandle ahRef) {
     }
     return hClosest;
 }
-}   // namespace ns_FleePackage_GetClosestAvoidedRef

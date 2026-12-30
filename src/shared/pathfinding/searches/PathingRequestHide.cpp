@@ -132,7 +132,6 @@ PathingRequestHide::PathingRequestHide(const PathingRequestHide& other)
 }   // namespace ns_PathingRequestHide_ctor_2
 
 // @f4 0x140796690
-namespace ns_PathingRequestHide_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -145,7 +144,6 @@ void* PathingRequestHide_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestHide_operator_assign
 
 // @f4 0x1407966c0
 namespace ns_PathingRequestHide_CopyTo {
@@ -702,7 +700,6 @@ template BSPathingRequest* BSTDerivedCreator<PathingRequestHide, BSPathingReques
 
 // @f4 0x140796c30
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -713,14 +710,11 @@ void BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy(void*, BSPath
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140796c50
-namespace ns_PathingRequestHide_GetThreatLocation {
 struct Obj { char m_pad[1]; };
 Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return (Obj*)((char*)self + 0x140); }
-}   // namespace ns_PathingRequestHide_GetThreatLocation
 
 // @f4 0x142a66460
 extern int icrc_PathingRequestHide;

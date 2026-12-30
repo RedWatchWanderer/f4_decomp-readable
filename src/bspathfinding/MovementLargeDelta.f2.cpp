@@ -6,7 +6,6 @@
 
 // @f4 0x1424f34f0
 #pragma push_macro("NI_TWO_PI")
-namespace ns_MovementLargeDelta_GenerateIdleSelectionEnums {
 extern const __m128 DirectX_g_XMInfinity;  // positive infinity in every lane
 extern const float fMaxAngleToConsiderForwardC_MovementLargeDelta;   // fMaxAngleToConsiderForwardC
 extern const float fMaxForwardAngleSC;   // fMaxForwardAngleSC
@@ -180,5 +179,4 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
     else
         arOutIdleEnums.ToState.eDirection = fOrientation > -DEG_135_MovementLargeDelta ? TO_TURN_LEFT : TO_TURN_BACKWARD;
 }
-}   // namespace ns_MovementLargeDelta_GenerateIdleSelectionEnums
 #pragma pop_macro("NI_TWO_PI")

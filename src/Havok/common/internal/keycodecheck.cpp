@@ -169,12 +169,10 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
 }   // namespace ns_hknpProcessFlyingColors
 
 // @f4 0x1417c2af0
-namespace ns_hknpCheckKeycode {
 // src: PC_PDB_2019 0x1417c2af0
 extern "C" void hknpCheckKeycode()
 {
 }
-}   // namespace ns_hknpCheckKeycode
 
 // @f4 0x1417c2b00
 const char* findChar_hknpInternal(const char* text, char value)
@@ -376,11 +374,9 @@ extern "C" int hkaProcessFlyingColors(hkBool& flyingColors) {
 }
 
 // @f4 0x142035240
-namespace ns_hkaCheckKeycode {
 // Empty stub: returns immediately without touching any state.
 void hkaCheckKeycode_hkaProcessFlyingColors() {
 }
-}   // namespace ns_hkaCheckKeycode
 
 // @f4 0x142035250
 char* findChar_hkaProcessFlyingColors(char* text, char stop) {

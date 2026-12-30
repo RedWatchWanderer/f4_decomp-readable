@@ -94,7 +94,6 @@ bool TESActorBase_lambda_4b841932_operator_call(void* unused, Record** recordSlo
 }   // namespace ns_TESActorBase_lambda_4b841932_operator_call
 
 // @f4 0x1405a2560
-namespace ns_TESActorBase_GetSex {
 
 // A non-player character form: form type at 0x1a, base data flags at 0x70.  src: modding community (F4SE TESNPC)
 class TESNPC {
@@ -130,10 +129,8 @@ SEX TESNPC::GetSex()
     }
     return SEX_NONE;
 }
-}   // namespace ns_TESActorBase_GetSex
 
 // @f4 0x1405a2580
-namespace ns_TESActorBase_IsAutoCalc {
 // Reasoned: a form of type 0x2D whose flag bit 4 (at 0x70) is set.
 struct TESActorBase_IsAutoCalc_Form
 {
@@ -154,10 +151,8 @@ bool TESActorBase_IsAutoCalc_Form::TESActorBase_IsAutoCalc() const
         return true;
     return false;
 }
-}   // namespace ns_TESActorBase_IsAutoCalc
 
 // @f4 0x1405a25a0
-namespace ns_TESActorBase_SetAutoCalc {
 extern "C" {
     extern void TESActorBaseData_SetFlagBit(void* rcx, int32_t rdx, uint8_t r8, uint8_t r9);
 }
@@ -181,7 +176,6 @@ extern "C" void TESActorBase_SetAutoCalc(TESActorBase_SetAutoCalc_Object* self, 
         TESActorBaseData_SetFlagBit(arg_rcx, arg_edx, arg_r8, arg_r9);
     }
 }
-}   // namespace ns_TESActorBase_SetAutoCalc
 
 // @f4 0x1405a25d0
 namespace ns_TESActorBase_GetActorValue {
@@ -250,7 +244,6 @@ float LocalActorValueOwner::TESActorBase_GetActorValue(ActorValueInfo* actorValu
 }   // namespace ns_TESActorBase_GetActorValue
 
 // @f4 0x1405a2830
-namespace ns_TESActorBase_GetIsPlayerOwner {
 // Reasoned: the record that holds this part at 0x11c; its state word is at 0x00.
 struct TESActorBase_GetIsPlayerOwner_Outer
 {
@@ -267,7 +260,6 @@ bool TESActorBase_GetIsPlayerOwner_Inner::TESActorBase_GetIsPlayerOwner() const
     const TESActorBase_GetIsPlayerOwner_Outer* outer = reinterpret_cast<const TESActorBase_GetIsPlayerOwner_Outer*>(reinterpret_cast<const char*>(this) - 0x11c);
     return outer->state == 7;
 }
-}   // namespace ns_TESActorBase_GetIsPlayerOwner
 
 // @f4 0x1405a2850
 namespace ns_TESActorBase_ShouldRunInitDefaultWorn {
@@ -638,7 +630,6 @@ extern "C" void TESActorBase_RemoveChange(Cls* self, uint32_t flags)
 }   // namespace ns_TESActorBase_RemoveChange
 
 // @f4 0x1405a2a40
-namespace ns_TESActorBase_SaveGame {
 uint64_t TESForm_SaveGame();
 uint64_t TESActorBaseData_SaveGame(uint64_t, uint64_t);
 uint64_t TESSpellList_SaveGame(uint64_t, uint64_t);
@@ -671,10 +662,8 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
     return;
 }
-}   // namespace ns_TESActorBase_SaveGame
 
 // @f4 0x1405a2ac0
-namespace ns_TESActorBase_LoadGame {
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct SourceFile
@@ -717,7 +706,6 @@ void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
         etMemContextS = savedContext;
     }
 }
-}   // namespace ns_TESActorBase_LoadGame
 
 // @f4 0x1405a2b80
 void TESForm_Revert();

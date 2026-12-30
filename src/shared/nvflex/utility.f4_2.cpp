@@ -23,7 +23,6 @@ extern "C"
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NVFlex_convertCompressedHeightFieldShape {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -254,7 +253,6 @@ void convertCompressedHeightFieldShape(
                      positions, rotations, prevPositions, prevRotations, offsets, flags);
 }
 } // namespace NVFlex
-}   // namespace ns_NVFlex_convertCompressedHeightFieldShape
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

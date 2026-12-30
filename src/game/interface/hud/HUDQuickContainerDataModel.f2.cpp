@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140a98c50
-namespace ns_BGSInventoryItem_ForEachStack_HealthiestBatteryCollector {
 // src: PC_PDB_2019 0x140a98c50
 
 class TESBoundObject;
@@ -109,4 +108,3 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) co
 }
 
 template BSContainer::ForEachResult BGSInventoryItem::ForEachStack<HealthiestBatteryCollector>(HealthiestBatteryCollector& arFunctor) const;
-}   // namespace ns_BGSInventoryItem_ForEachStack_HealthiestBatteryCollector

@@ -34,12 +34,10 @@ void init_std_Error_objects_int_System_object_BSShaderPCH()
 }
 
 // @f4 0x142b4f6e0
-namespace ns_init_std_num_put_id_char_BSShaderPCH {
 extern void *std_num_put_id_char;
 extern void (*imp_0id_locale_std_QEAA_K_Z)(void *object, uint64_t index);
 
 void init_std_num_put_id_char_BSShaderPCH() { imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0); }
-}   // namespace ns_init_std_num_put_id_char_BSShaderPCH
 
 // @f4 0x142b4f700
 extern float DEG_1_BSShaderPCH;

@@ -9,7 +9,6 @@
 #include <cstring>
 
 // @f4 0x142672ed0
-namespace ns_bnet_Entitlements_ConsumeResponse_dtor {
 extern "C" void bnet_EntitlementsType_BaseMapping_dtor(void* self);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
@@ -42,10 +41,8 @@ extern "C" void bnet_Entitlements_ConsumeResponse_dtor(Cls_142672ed0* self)
     }
     bnet_EntitlementsType_BaseMapping_dtor(self);
 }
-}   // namespace ns_bnet_Entitlements_ConsumeResponse_dtor
 
 // @f4 0x142673580
-namespace ns_bnet_Entitlements_ConsumeResponse_operator_assign {
 extern "C" void bnet_EntitlementsType_BaseMapping_operator_assign(void* self, void* other);
 extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(void* self, void* a, void* b);
 extern "C" void bnet_impl_detail_FixedString_Append_40_uint64(void* self, void* a, void* b);
@@ -103,10 +100,8 @@ extern "C" Cls* bnet_Entitlements_ConsumeResponse_operator_assign(Cls* self, Src
 
     return self;
 }
-}   // namespace ns_bnet_Entitlements_ConsumeResponse_operator_assign
 
 // @f4 0x1426729b0
-namespace ns_bnet_Entitlements_ConsumeResponse_ctor {
 // bnet::Entitlements::ConsumeResponse constructor (src: PDB 1.10.155).
 // Growable string buffer: dynamic vector header followed by an inline
 // character buffer.  Laid out to match the 0x48-byte stride used by the object.
@@ -149,4 +144,3 @@ ConsumeResponse* bnet_Entitlements_ConsumeResponse_ctor(ConsumeResponse* self)
 
     return self;
 }
-}   // namespace ns_bnet_Entitlements_ConsumeResponse_ctor

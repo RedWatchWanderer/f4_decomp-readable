@@ -7,7 +7,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkMeshVertexBufferUtil_transform_LockedVertices {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -56,7 +55,6 @@ void hkMeshVertexBufferUtil::transform(const hkMeshVertexBuffer::LockedVertices:
  }
 }
 
-}   // namespace ns_hkMeshVertexBufferUtil_transform_LockedVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

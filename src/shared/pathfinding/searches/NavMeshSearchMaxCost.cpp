@@ -51,7 +51,6 @@ void NavMeshSearchMaxCost_dtor(DispatchObject* self)
 }
 
 // @f4 0x14078ca10
-namespace ns_NavMeshSearchMaxCost_IsGoalNode {
 // Reasoned: the check runs only when enabled (0x1d4).
 struct NavMeshSearchMaxCost_IsGoalNode_Object
 {
@@ -68,10 +67,8 @@ bool NavMeshSearchMaxCost_IsGoalNode_Object::NavMeshSearchMaxCost_IsGoalNode()
         return false;
     return BSNavmeshSearch_IsGoalNode();
 }
-}   // namespace ns_NavMeshSearchMaxCost_IsGoalNode
 
 // @f4 0x14078ca30
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMaxCost {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -82,10 +79,8 @@ Obj* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMa
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMaxCost
 
 // @f4 0x14078ca50
-namespace ns_BSNavmeshSearchMaxCostFilters_ctor {
 extern const void *BSNavmeshSearchMaxCostFilters_vftable[];
 struct BSNavmeshSearchMaxCostFilters {
   const void *vtable;
@@ -104,7 +99,6 @@ BSNavmeshSearchMaxCostFilters *InitializeNavmeshMaximumCost(
   *tail = maximumCost;
   return filters;
 }
-}   // namespace ns_BSNavmeshSearchMaxCostFilters_ctor
 
 // @f4 0x14078ca90
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_dtor {
@@ -183,7 +177,6 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMax
 }   // namespace ns_NavMeshSearchMaxCost_scalar_deleting_dtor
 
 // @f4 0x14078cc40
-namespace ns_BSTHashMapBase_Clear_BSFastNavmeshTriLocation {
 struct PoolBlock
 {
     uint8_t unknown000[0x540];
@@ -232,10 +225,8 @@ void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool release)
     }
     pool->count = 0;
 }
-}   // namespace ns_BSTHashMapBase_Clear_BSFastNavmeshTriLocation
 
 // @f4 0x14078cca0
-namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation {
 
 
 
@@ -346,4 +337,3 @@ void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::ClearSea
     pLastSearchedNode = 0;
     pStartAStarNode = 0;
 }
-}   // namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation

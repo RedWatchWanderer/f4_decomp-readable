@@ -956,7 +956,6 @@ extern "C" bool HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP(Cls* 
 }   // namespace ns_HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP
 
 // @f4 0x140a66f60
-namespace ns_HUDNotificationsModel_IsFrontXPChange {
 // src: reasoned name. The handle checked for validity.
 class CheckedHandle {
 public:
@@ -978,7 +977,6 @@ bool HandleOwner::HUDNotificationsModel_IsFrontXPChange() const
 {
     return count && handle->XPChangeData_operator_eq();
 }
-}   // namespace ns_HUDNotificationsModel_IsFrontXPChange
 
 // @f4 0x140a67050
 namespace ns_HUDNotificationsModel_lambda_1a1336f5_operator_call {
@@ -3650,7 +3648,6 @@ bool IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor(PointerArray* array, v
 }   // namespace ns_IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor
 
 // @f4 0x140a699b0
-namespace ns_IsInArray_BSTEventSink_HUDObjectiveDisplayEvent {
 struct SearchArray
 {
     void** entries;
@@ -3669,7 +3666,6 @@ bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* array, SearchV
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_BSTEventSink_HUDObjectiveDisplayEvent
 
 // @f4 0x140a69a10
 namespace ns_IsInArray_HUDTutorialTextEvent_ArrayEqualFunctor {
@@ -4244,7 +4240,6 @@ void* BSTCachedCalculation_lambda_09310c68_ctor(void* rcx, void* rdx)
 }   // namespace ns_BSTCachedCalculation_lambda_09310c68_ctor
 
 // @f4 0x140a6a4a0
-namespace ns_BSTCachedCalculation_lambda_13219fb9_ctor {
 // src: reasoned name. A value with a cleared byte at +0x4 and a pointer at +0x8.
 struct FlaggedPointer_4_8 {
     char unk00[0x4];
@@ -4261,7 +4256,6 @@ FlaggedPointer_4_8* BSTCachedCalculation_lambda_13219fb9_ctor(FlaggedPointer_4_8
     value->pointer = *pointer;
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_13219fb9_ctor
 
 // @f4 0x140a6a4b0
 namespace ns_BSTCachedCalculation_lambda_139ac0ba_ctor {
@@ -4504,7 +4498,6 @@ void* BSTCachedCalculation_lambda_a798ac73_ctor(void* rcx, void* rdx)
 }   // namespace ns_BSTCachedCalculation_lambda_a798ac73_ctor
 
 // @f4 0x140a6a5b0
-namespace ns_BSTCachedCalculation_lambda_ac7b54ec_ctor {
 // src: reasoned name. A value with a cleared byte at +0x8 and a pointer at +0x10.
 struct FlaggedPointer_8_10 {
     char unk00[0x8];
@@ -4521,7 +4514,6 @@ FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_
     value->pointer = *pointer;
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_ac7b54ec_ctor
 
 // @f4 0x140a6a5c0
 namespace ns_BSTCachedCalculation_lambda_b38698cc_ctor {
@@ -4613,7 +4605,6 @@ void* BSTCachedCalculation_lambda_dcc96a88_ctor(void* rcx, void* rdx)
 }   // namespace ns_BSTCachedCalculation_lambda_dcc96a88_ctor
 
 // @f4 0x140a6a610
-namespace ns_BSTCachedCalculation_lambda_e1192457_ctor {
 struct Binding;
 struct BindingContext;
 
@@ -4639,7 +4630,6 @@ PendingBinding* PendingBinding::BSTCachedCalculation_lambda_e1192457_ctor(const 
     payload.context = source.context;
     return this;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_e1192457_ctor
 
 // @f4 0x140a6a630
 namespace ns_BSTCachedCalculation_lambda_f313a7d9_ctor {
@@ -4680,7 +4670,6 @@ void* BSTCachedCalculation_lambda_f9bdea5a_ctor(void* rcx, void* rdx)
 }   // namespace ns_BSTCachedCalculation_lambda_f9bdea5a_ctor
 
 // @f4 0x140a6a650
-namespace ns_BSTEventSink_HUDNotificationEvent_ctor {
 extern const char BSTEventSink_HUDNotificationEvent_vftable[];
 
 DispatchObject* BSTEventSink_HUDNotificationEvent_ctor(DispatchObject* self)
@@ -4688,7 +4677,6 @@ DispatchObject* BSTEventSink_HUDNotificationEvent_ctor(DispatchObject* self)
     self->dispatch = BSTEventSink_HUDNotificationEvent_vftable;
     return self;
 }
-}   // namespace ns_BSTEventSink_HUDNotificationEvent_ctor
 
 // @f4 0x140a6a660
 namespace ns_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor {
@@ -4766,7 +4754,6 @@ DispatchObject* BSTEventSink_CanDisplayNextHUDObjective_ctor(DispatchObject* sel
 }   // namespace ns_BSTEventSink_CanDisplayNextHUDObjective_ctor
 
 // @f4 0x140a6a6d0
-namespace ns_BSTEventSink_HUDExperienceUpdateEvent_ctor {
 extern const char BSTEventSink_HUDExperienceUpdateEvent_vftable[];
 
 DispatchObject* BSTEventSink_HUDExperienceUpdateEvent_ctor(DispatchObject* self)
@@ -4774,7 +4761,6 @@ DispatchObject* BSTEventSink_HUDExperienceUpdateEvent_ctor(DispatchObject* self)
     self->dispatch = BSTEventSink_HUDExperienceUpdateEvent_vftable;
     return self;
 }
-}   // namespace ns_BSTEventSink_HUDExperienceUpdateEvent_ctor
 
 // @f4 0x140a6a6e0
 namespace ns_BSTEventSource_HUDNotificationEvent_ctor {
@@ -7787,7 +7773,6 @@ CachedValue* BSTCachedCalculation_lambda_00dd95b4_operator_call(CachedValue* obj
 }   // namespace ns_BSTCachedCalculation_lambda_00dd95b4_operator_call
 
 // @f4 0x140a6df50
-namespace ns_BSTCachedCalculation_lambda_1beeb77a_operator_call {
 // _lambda_1beeb77a8f08ad88852ac5bdc70d1e9a_: computes the value (its type has no name in C++).
 struct Calculation1beeb77a8f08ad88852ac5bdc70d1e9a {
     void* owner;  // the captured object
@@ -7817,10 +7802,8 @@ bool& CachedCalculation1beeb77a8f08ad88852ac5bdc70d1e9a::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_1beeb77a_operator_call
 
 // @f4 0x140a6df90
-namespace ns_BSTCachedCalculation_lambda_3d999aff_operator_call {
 // _lambda_3d999affbd9235e74a929e678753b667_: computes the value (its type has no name in C++).
 struct Calculation3d999affbd9235e74a929e678753b667 {
     void* owner;  // the captured object
@@ -7850,7 +7833,6 @@ bool& CachedCalculation3d999affbd9235e74a929e678753b667::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_3d999aff_operator_call
 
 // @f4 0x140a6dff0
 namespace ns_BSTCachedCalculation_lambda_7e4df549_operator_call {
@@ -7877,7 +7859,6 @@ FlaggedValue* BSTCachedCalculation_lambda_7e4df549_operator_call(FlaggedValue* o
 }   // namespace ns_BSTCachedCalculation_lambda_7e4df549_operator_call
 
 // @f4 0x140a6e030
-namespace ns_BSTCachedCalculation_lambda_8228188a_operator_call {
 // _lambda_8228188a208cfa56238c454f2b1538a0_: computes the value (its type has no name in C++).
 struct Calculation8228188a208cfa56238c454f2b1538a0 {
     void* owner;  // the captured object
@@ -7907,10 +7888,8 @@ bool& CachedCalculation8228188a208cfa56238c454f2b1538a0::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_8228188a_operator_call
 
 // @f4 0x140a6e0b0
-namespace ns_BSTCachedCalculation_lambda_a798ac73_operator_call {
 // _lambda_a798ac73dd199e8f73b89c7c69881aa7_: computes the value (its type has no name in C++).
 struct Calculationa798ac73dd199e8f73b89c7c69881aa7 {
     void* owner;  // the captured object
@@ -7940,7 +7919,6 @@ bool& CachedCalculationa798ac73dd199e8f73b89c7c69881aa7::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_a798ac73_operator_call
 
 // @f4 0x140a6e0f0
 namespace ns_BSTCachedCalculation_lambda_ac7b54ec_operator_call {
@@ -7980,7 +7958,6 @@ Object* BSTCachedCalculation_lambda_ac7b54ec_operator_call(Object* apArg1)
 }   // namespace ns_BSTCachedCalculation_lambda_ac7b54ec_operator_call
 
 // @f4 0x140a6e1b0
-namespace ns_BSTCachedCalculation_lambda_e1192457_operator_call {
 // _lambda_e1192457b1dfb72cbbede24aeed85ccc_: computes the value (its type has no name in C++).
 struct Calculatione1192457b1dfb72cbbede24aeed85ccc {
     void* owner;  // the captured object
@@ -8010,10 +7987,8 @@ bool& CachedCalculatione1192457b1dfb72cbbede24aeed85ccc::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_e1192457_operator_call
 
 // @f4 0x140a6e1f0
-namespace ns_BSTCachedCalculation_lambda_f313a7d9_operator_call {
 // _lambda_f313a7d94a8e69c7603a027283ca3c4a_: computes the value (its type has no name in C++).
 struct Calculationf313a7d94a8e69c7603a027283ca3c4a {
     void* owner;  // the captured object
@@ -8043,10 +8018,8 @@ bool& CachedCalculationf313a7d94a8e69c7603a027283ca3c4a::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_f313a7d9_operator_call
 
 // @f4 0x140a6e230
-namespace ns_BSTCachedCalculation_lambda_f9bdea5a_operator_call {
 // _lambda_f9bdea5afe0439879a1da2862c6abb1f_: computes the value (its type has no name in C++).
 struct Calculationf9bdea5afe0439879a1da2862c6abb1f {
     void* owner;  // the captured object
@@ -8076,7 +8049,6 @@ bool& CachedCalculationf9bdea5afe0439879a1da2862c6abb1f::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_f9bdea5a_operator_call
 
 // @f4 0x140a6e280
 namespace ns_BSTEventSink_HUDNotificationEvent_scalar_deleting_dtor {
@@ -9058,7 +9030,6 @@ uint32_t BSTArray_Add_ShowingExperienceEvent(PointerArray* array, void* const& i
 }   // namespace ns_BSTArray_Add_ShowingExperienceEvent
 
 // @f4 0x140a6f220
-namespace ns_BSTArray_Add_BSTEventSink_CanDisplayNextHUDObjective {
 struct ArrayEntry;
 
 struct EntryArray {
@@ -9086,7 +9057,6 @@ uint32_t BSTArray_Add_BSTEventSink_CanDisplayNextHUDObjective(EntryArray* array,
         CopyConstructEntry(array->Slot(index), value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_CanDisplayNextHUDObjective
 
 // @f4 0x140a6f280
 namespace ns_BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_Add {
@@ -10103,7 +10073,6 @@ void BSTEventSinkHUDTutorialTextEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a6ffe0
-namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_Clear {
 // A BSTArray with the heap allocator: the allocator's block followed by the element count.
 struct BSTHeapArray {
     BSTArrayHeapAllocator allocator;
@@ -10120,7 +10089,6 @@ void BSTHeapArray_Clear(BSTHeapArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a70010
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear {
@@ -11093,7 +11061,6 @@ bool BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs(ValueEventS
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs
 
 // @f4 0x140a70b80
-namespace ns_BSTOptional_ExperienceMeterDisplayData_IsEqualValue {
 // src: reasoned name. An object with an enabled flag at +0xc.
 struct EnabledAtc {
     char unk00[0xc];
@@ -11110,7 +11077,6 @@ bool BSTOptional_ExperienceMeterDisplayData_IsEqualValue(EnabledAtc* object)
     }
     return false;
 }
-}   // namespace ns_BSTOptional_ExperienceMeterDisplayData_IsEqualValue
 
 // @f4 0x140a70bd0
 namespace ns_BSTSingletonSDM_KillSDM_HUDNotificationEvent {

@@ -13,7 +13,6 @@
 
 // @f4 0x140645e20
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
-namespace ns_Clouds_Update {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 class NiTexture;
@@ -572,5 +571,4 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
         }
     }
 }
-}   // namespace ns_Clouds_Update
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")

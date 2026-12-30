@@ -282,7 +282,6 @@ int bnet_ElementNode_GetSubStringArray_40(const ResponseNode *root, const char *
 }   // namespace ns_bnet_ElementNode_GetSubStringArray_40
 
 // @f4 0x142630350
-namespace ns_bnet_ElementNode_GetType {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     int value;
@@ -290,7 +289,6 @@ struct Owner {
 
 // Returns the object's value field.
 int bnet_ElementNode_GetType(Owner* self) { return self->value; }
-}   // namespace ns_bnet_ElementNode_GetType
 
 // @f4 0x142630360
 namespace ns_bnet_ElementNode_GetValue {
@@ -1098,7 +1096,6 @@ namespace bnet {
 }   // namespace ns_bnet_ElementNode_GetElementNodeArray
 
 // @f4 0x14269f290
-namespace ns_bnet_ElementNode_AllocateChildren {
 // An element of the owner's table; each one points back at the owner's shared value.
 struct UnkEntry1426
 {
@@ -1136,7 +1133,6 @@ void UnkOwner1426::bnet_ElementNode_AllocateChildren(void* apArg)
     for (UnkEntry1426* pIter = kTable.begin(), *pEnd = kTable.end(); pIter != pEnd; ++pIter)
         pIter->pShared = pShared;
 }
-}   // namespace ns_bnet_ElementNode_AllocateChildren
 
 // @f4 0x14269f780
 namespace ns_bnet_ElementNode_GetBool {

@@ -50,7 +50,6 @@ Object* RagDollData_ctor(Object* apThis)
 }   // namespace ns_RagDollData_ctor
 
 // @f4 0x1401e3150
-namespace ns_RagDollData_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -77,7 +76,6 @@ void RagDollData_dtor(ByteSizedBuffer* buffer)
     buffer->length = 0;
     buffer->data = 0;
 }
-}   // namespace ns_RagDollData_dtor
 
 // @f4 0x1401e3420
 namespace ns_RagDollData_UpdateDataFromReference {
@@ -974,7 +972,6 @@ bool RagDollData_lambda_f74a081b_helper_func_cdecl(void** handle)
 }
 
 // @f4 0x1401e4500
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor {
 struct RefCountedObject {
     virtual void Destroy(uint32_t mode);
     int32_t refCount;
@@ -1004,7 +1001,6 @@ void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(Object
         }
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor
 
 // @f4 0x1401e4630
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor {
@@ -1266,7 +1262,6 @@ bool NiMatrix3_operator_ne()
 }   // namespace ns_NiMatrix3_operator_ne
 
 // @f4 0x1429b37f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RagDollData {
 extern unsigned char EmptyIdentifierSC_RagDollData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1274,7 +1269,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RagDollData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RagDollData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RagDollData
 
 // @f4 0x1429b3800
 namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData {

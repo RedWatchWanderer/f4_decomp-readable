@@ -148,7 +148,6 @@ AirFieldSpreadController* AirFieldSpreadController::NiPSysAirFieldSpreadCtlr_cto
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_ctor
 
 // @f4 0x141c69d40
-namespace ns_NiPSysAirFieldSpreadCtlr_InterpTargetIsCorrectType {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -291,7 +290,6 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtl
     }
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
-}   // namespace ns_NiPSysAirFieldSpreadCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c69de0
 namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue {
@@ -394,7 +392,6 @@ const NiRTTI* NiPSysAirFieldSpreadCtlr::GetRTTI() const
 }
 
 // @f4 0x141c69ed0
-namespace ns_NiPSysAirFieldModifier_GetSpread {
 // NiPSysAirFieldModifier_GetSpread: returns the float at +0x84.
 // src: reasoned (name unknown)
 struct Object {
@@ -424,7 +421,6 @@ float Object::NiPSysAirFieldModifier_GetSpread()
 {
     return value;
 }
-}   // namespace ns_NiPSysAirFieldModifier_GetSpread
 
 // @f4 0x142af2ea0
 namespace ns_init_NiPSysAirFieldSpreadCtlr_ms_RTTI {

@@ -398,7 +398,6 @@ void RefrInteraction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_RefrInteraction_SaveGame
 
 // @f4 0x140f1c920
-namespace ns_RefrInteraction_FinishLoadGame {
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -439,17 +438,14 @@ uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
     }
     return reinterpret_cast<DispatchInterface_20*>(self)->Invoke();
 }
-}   // namespace ns_RefrInteraction_FinishLoadGame
 
 // @f4 0x140f1c950
-namespace ns_RefrInteraction_Revert {
 void RefrInteraction_ClearHelper(void* obj, int value);
 
 void RefrInteraction_Revert(void* obj)
 {
 	RefrInteraction_ClearHelper(obj, 0);
 }
-}   // namespace ns_RefrInteraction_Revert
 
 // @f4 0x140f1ca40
 namespace ns_RefrInteraction_GetActor {
@@ -561,22 +557,18 @@ Arg1* RefrInteraction_GetTargetActorHandle(void*, Arg1* apArg1)
 }   // namespace ns_RefrInteraction_GetTargetActorHandle
 
 // @f4 0x140f1cb10
-namespace ns_RefrInteraction_InitHavok {
 class MountInteraction;
 
 // src: RTTI (slot 5 of MountInteraction's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void RefrInteraction_InitHavok(MountInteraction* object)
 {
 }
-}   // namespace ns_RefrInteraction_InitHavok
 
 // @f4 0x140f1cb20
-namespace ns_RefrInteraction_GetFurnMarkerIndex {
 int RefrInteraction_GetFurnMarkerIndex()
 {
     return -1;
 }
-}   // namespace ns_RefrInteraction_GetFurnMarkerIndex
 
 // @f4 0x140f1cb30
 namespace ns_RefrInteraction_BeginInteraction {
@@ -1800,7 +1792,6 @@ bool RefrInteraction_CanBeginInteractionImpl(RefrInteraction* object)
 }   // namespace ns_RefrInteraction_CanBeginInteractionImpl
 
 // @f4 0x140f1db80
-namespace ns_RefrInteraction_SyncImpl {
 // src: reasoned name (marks an object as ready and reports success)
 struct UnkObject
 {
@@ -1815,10 +1806,8 @@ int RefrInteraction_SyncImpl(UnkObject* obj)
 	obj->ready = 1;
 	return 0;
 }
-}   // namespace ns_RefrInteraction_SyncImpl
 
 // @f4 0x140f1db90
-namespace ns_RefrInteraction_DesyncImpl {
 struct Record
 {
     unsigned char unk00;
@@ -1852,7 +1841,6 @@ bool RefrInteraction_DesyncImpl(Record* record)
     record->value = 0;
     return true;
 }
-}   // namespace ns_RefrInteraction_DesyncImpl
 
 // @f4 0x140f1dba0
 namespace ns_RefrInteraction_SaveGameImpl {
@@ -1886,7 +1874,6 @@ void RefrInteraction_FinishLoadGameImpl(RefrInteraction* object)
 }   // namespace ns_RefrInteraction_FinishLoadGameImpl
 
 // @f4 0x140f1dbd0
-namespace ns_RefrInteraction_BeginInteractionFinalizeImpl {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1907,7 +1894,6 @@ void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
     ((vc0*)((__int64)(self)))->s9();
     return;
 }
-}   // namespace ns_RefrInteraction_BeginInteractionFinalizeImpl
 
 // @f4 0x140f1dbe0
 namespace ns_RefrInteraction_EndInteractionFinalizeImpl {
@@ -1920,7 +1906,6 @@ void RefrInteraction_EndInteractionFinalizeImpl(RefrInteraction* object)
 }   // namespace ns_RefrInteraction_EndInteractionFinalizeImpl
 
 // @f4 0x140f1dbf0
-namespace ns_RefrInteraction_EndInteractionImpl {
 // Reasoned: calls virtual 0x50 with both flags set; returns true.
 class RefrInteraction_EndInteractionImpl_Object
 {
@@ -1945,7 +1930,6 @@ bool RefrInteraction_EndInteractionImpl_Object::RefrInteraction_EndInteractionIm
     Update(flag, flag);
     return true;
 }
-}   // namespace ns_RefrInteraction_EndInteractionImpl
 
 // @f4 0x140f1dc20
 namespace ns_RefrInteraction_lambda_b6d79f2b_operator_call {
@@ -2541,7 +2525,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrIn
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
 
 // @f4 0x142aadc90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RefrInteraction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2549,7 +2532,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RefrInteraction
 
 // @f4 0x142aadca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {
@@ -2641,7 +2623,6 @@ void init_DEG_1_RefrInteraction()
 }   // namespace ns_init_DEG_1_RefrInteraction
 
 // @f4 0x142aadd40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction {
 extern unsigned char EmptyIdentifierSC_RefrInteraction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2649,7 +2630,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RefrInteraction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction
 
 // @f4 0x142aadd50
 extern float fHk2BSScaleSC_RefrInteraction;
@@ -2736,7 +2716,6 @@ void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction
 
 // @f4 0x142be4c10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2751,7 +2730,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
 
 // @f4 0x142be4c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {

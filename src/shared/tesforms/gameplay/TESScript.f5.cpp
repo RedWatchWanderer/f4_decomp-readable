@@ -6,7 +6,6 @@
 #include "TESForm.h"
 
 // @f4 0x1404e3330
-namespace ns_Script_InitItem {
 // src: PC_PDB_2019 0x1404e3330 Script::InitItem (TESScript.obj); structure after the FNV twin
 // src: fnv_decomp src\fallout_shared\tesscript.cpp:3287 Script::InitItem
 
@@ -178,4 +177,3 @@ void Script::InitItem(TESForm* apOwner)
 
     TESForm_SetInitialized(this, true);
 }
-}   // namespace ns_Script_InitItem

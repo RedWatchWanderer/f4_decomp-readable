@@ -7,7 +7,6 @@
 
 // @f4 0x141ebbde0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclMeshBoneDeformOperator_executeCpu {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern const char str_Et[];      // "Et", timer end marker
@@ -250,5 +249,4 @@ void hclMeshBoneDeformOperator::executeCpu( hclBuffer const& inputMesh, hclTrans
 		endStream->m_current = endEvent + 1;
 	}
 }
-}   // namespace ns_hclMeshBoneDeformOperator_executeCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14126f930
-namespace ns_FavoritesManager_HandleEvent {
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }
@@ -105,4 +104,3 @@ void FavoritesManager::HandleEvent(const ButtonEvent* event)
     }
     event->SetHandled();
 }
-}   // namespace ns_FavoritesManager_HandleEvent

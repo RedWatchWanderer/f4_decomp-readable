@@ -227,7 +227,6 @@ void MovementManager_dtor(Object* apThis)
 }   // namespace ns_MovementManager_dtor
 
 // @f4 0x1425188e0
-namespace ns_BSTSmartPointer_ctor_NullMovementSelectIdleResult {
 extern "C" {
     void BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount_Callee(void* param);
 }
@@ -246,7 +245,6 @@ TargetObject* BSTSmartPointer_ctor_NullMovementSelectIdleResult(TargetObject* se
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_ctor_NullMovementSelectIdleResult
 
 // @f4 0x142518c70
 namespace ns_MovementArbitrationAverage_float_scalar_deleting_dtor {
@@ -539,7 +537,6 @@ void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2
 }   // namespace ns_NullMovementSelectIdleResult_scalar_deleting_dtor
 
 // @f4 0x142518ff0
-namespace ns_BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire {
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
@@ -554,17 +551,14 @@ Self* BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire(Self
     }
     return object;
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire
 
 // @f4 0x142519110
-namespace ns_MovementArbitrationMaxWeight_Arbitrate {
 void MovementArbitrationMaxWeight_DoArbitrate(void*, void*, void*);
 
 void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* apArg2, void* apArg3)
 {
     MovementArbitrationMaxWeight_DoArbitrate(apArg2, apArg3, apArg3);
 }
-}   // namespace ns_MovementArbitrationMaxWeight_Arbitrate
 
 // @f4 0x142519120
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_Arbitrate {

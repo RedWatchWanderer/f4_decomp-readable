@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x14265d340
-namespace ns_bnet_VerifyLinkRequest_ctor {
 extern "C" {
     extern const void* bnet_ENDPOINT_6;
     void bnet_BaseHttpRequest_AddBNETorBEAMKey(void* self);
@@ -41,10 +40,8 @@ VerifyLinkRequest::VerifyLinkRequest(const void* arg2, const void* arg3, const u
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_VerifyLinkRequest_ctor
 
 // @f4 0x14265d3e0
-namespace ns_bnet_VerifyLinkRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -70,10 +67,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_VerifyLinkRequest_dtor
 
 // @f4 0x14265d730
-namespace ns_bnet_VerifyLinkRequest_GetAdditionalInfo {
 // The singleton returned for the alternate object type.  src: reasoned name
 extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
 
@@ -97,4 +92,3 @@ char* bnet_VerifyLinkRequest_GetAdditionalInfo(Host* self, uint32_t type)
 
     return bnet_BaseHttpRequest_GetAdditionalInfo(self, type);
 }
-}   // namespace ns_bnet_VerifyLinkRequest_GetAdditionalInfo

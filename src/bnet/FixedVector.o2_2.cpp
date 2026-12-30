@@ -65,7 +65,6 @@ FixedVectorImpl::FixedVectorImpl(void* apFirst, void* apLast)
 }   // namespace ns_bnet_impl_FixedVector_ctor_uint64_4
 
 // @f4 0x1425f1dc0
-namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_dtor {
 struct OwnedBlock
 {
     void* data;
@@ -89,7 +88,6 @@ void bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_dtor(OwnedBlock* b
         block->unk10 = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_dtor
 
 // @f4 0x1425f1e10
 namespace ns_bnet_impl_FixedVector_dtor_BNetErrorResult {
@@ -242,7 +240,6 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64
 
 // @f4 0x14267fbd0
-namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_uchar_1000 {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
 }
@@ -291,4 +288,3 @@ void DynArray::MigrateToDynamic(size_t newCap) {
         }
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_uchar_1000

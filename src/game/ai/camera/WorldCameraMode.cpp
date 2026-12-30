@@ -1671,7 +1671,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldC
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 
 // @f4 0x142a6fbc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_WorldCameraMode {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1679,7 +1678,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_W
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_WorldCameraMode
 
 // @f4 0x142a6fbd0
 namespace ns_init_WorldCameraMode_MapTimer {
@@ -1816,12 +1814,10 @@ void init_DEG_1_WorldCameraMode()
 }
 
 // @f4 0x142a6fcb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode {
 extern char EmptyIdentifierSC_WorldCameraMode;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_WorldCameraMode, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode
 
 // @f4 0x142a6fcc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_WorldCameraMode {
@@ -1905,7 +1901,6 @@ void init_bhkConvert_vHk2BSScaleSC_WorldCameraMode()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_WorldCameraMode
 
 // @f4 0x142bc42b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1920,7 +1915,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 
 // @f4 0x142bc4310
 // Same code as 0x140043a30 (matched). Original name unknown.

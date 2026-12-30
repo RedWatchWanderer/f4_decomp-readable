@@ -349,7 +349,6 @@ bool NiStream::Load(const char* pcFileName)
 }   // namespace ns_NiStream_Load_char
 
 // @f4 0x141bb9770
-namespace ns_NiStream_Save_uint64 {
 struct Query {
     char pad[0x20];
     uint64_t value;
@@ -381,7 +380,6 @@ bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
     *result = NiMemStream_Str(&g.q);
     return ok;
 }
-}   // namespace ns_NiStream_Save_uint64
 
 // @f4 0x141bb9a50
 namespace ns_NiStream_LoadFixedString {

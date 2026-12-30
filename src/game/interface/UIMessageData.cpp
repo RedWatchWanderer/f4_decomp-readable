@@ -939,7 +939,6 @@ void FaderData_dtor(char* self)
 }   // namespace ns_FaderData_dtor
 
 // @f4 0x1412bb750
-namespace ns_LoadingMenuData_dtor {
 extern "C" {
     void BSFixedString_dtor(void* param);
     void UIMessage_dtor(void* param);
@@ -954,7 +953,6 @@ void LoadingMenuData_dtor(void* param) {
     *(const void**)param = IUIMessageData_vftable;
     UIMessage_dtor(param);
 }
-}   // namespace ns_LoadingMenuData_dtor
 
 // @f4 0x1412bb910
 namespace ns_DialogueMenuUtils_DialogueMessageData_scalar_deleting_dtor {
@@ -1344,7 +1342,6 @@ void init_DEG_1_UIMessageData()
 }   // namespace ns_init_DEG_1_UIMessageData
 
 // @f4 0x142ad1270
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData {
 extern unsigned char EmptyIdentifierSC_UIMessageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1352,7 +1349,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UIMessageData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData
 
 // @f4 0x142ad1280
 extern float fHk2BSScaleSC_UIMessageData;
@@ -1428,7 +1424,6 @@ void init_bhkConvert_vHk2BSScaleSC_UIMessageData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_UIMessageData
 
 // @f4 0x142bf67c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIMessageData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1443,4 +1438,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIMessageData

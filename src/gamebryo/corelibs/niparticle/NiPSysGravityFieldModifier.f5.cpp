@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c72f70
-namespace ns_NiPSysGravityFieldModifier_ctor {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -50,4 +49,3 @@ NiPSysGravityFieldModifier::NiPSysGravityFieldModifier()
     if (m_kUnitDirection == NiPoint3_ZERO)
         m_kUnitDirection = -NiPoint3_UNIT_Y;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_ctor

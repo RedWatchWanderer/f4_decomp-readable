@@ -298,12 +298,10 @@ void hkReferencedObject_deinitializeLock()
 }   // namespace ns_hkReferencedObject_deinitializeLock
 
 // @f4 0x1414ba330
-namespace ns_hkReferencedObject_getClassType {
 int hkReferencedObject_getClassType()
 {
     return 0;
 }
-}   // namespace ns_hkReferencedObject_getClassType
 
 // @f4 0x1414ba340
 // Havok base object types. The shared headers do not declare them.
@@ -318,13 +316,11 @@ void hkReferencedObject::deleteThisReferencedObject() const
 }
 
 // @f4 0x1414ba360
-namespace ns_finishLoadedObjecthkBaseObject {
 // Nothing to unload for a base object.
 // src: PC_PDB_2019 0x1414ba360
 void cleanupLoadedObjecthkBaseObject()
 {
 }
-}   // namespace ns_finishLoadedObjecthkBaseObject
 
 // @f4 0x1414ba370
 namespace ns_cleanupLoadedObjecthkBaseObject {
@@ -344,15 +340,12 @@ void* getVtablehkBaseObject()
 }   // namespace ns_getVtablehkBaseObject
 
 // @f4 0x1414ba390
-namespace ns_hkAddByteOffsetConst_hkReferencedObject {
 // hkAddByteOffsetConst_hkReferencedObject: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkReferencedObject(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkReferencedObject
 
 // @f4 0x1414ba3a0
-namespace ns_hkSingleton_hkReferencedObjectLock_ctor {
 // src: PC_PDB_2019 0x1414ba3a0  hkSingleton<hkReferencedObjectLock>::hkSingleton<hkReferencedObjectLock>()
 struct hkSingleton_hkReferencedObjectLock_ctor
 {
@@ -362,7 +355,6 @@ struct hkSingleton_hkReferencedObjectLock_ctor
 hkSingleton_hkReferencedObjectLock_ctor::hkSingleton_hkReferencedObjectLock_ctor()
 {
 }
-}   // namespace ns_hkSingleton_hkReferencedObjectLock_ctor
 
 // @f4 0x1414ba3b0
 namespace ns_hkBaseObject_ctor_hkFinishLoadedObjectFlag {
@@ -689,7 +681,6 @@ void init_hkBaseObjectTypeInfo()
 }   // namespace ns_init_hkBaseObjectTypeInfo
 
 // @f4 0x142adfc80
-namespace ns_init_hkSingletonRegisterhkReferencedObjectLock {
 extern unsigned char hkSingletonRegisterhkReferencedObjectLock[];
 extern void* hkSingletonRegisterhkReferencedObjectLock_m_next;
 extern void* hkSingletonInitList_2;
@@ -700,4 +691,3 @@ void* init_hkSingletonRegisterhkReferencedObjectLock()
     hkSingletonInitList_2 = hkSingletonRegisterhkReferencedObjectLock;
     return hkSingletonRegisterhkReferencedObjectLock;
 }
-}   // namespace ns_init_hkSingletonRegisterhkReferencedObjectLock

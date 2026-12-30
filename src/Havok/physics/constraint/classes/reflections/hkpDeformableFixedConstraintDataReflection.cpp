@@ -4,11 +4,9 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df1e80
-namespace ns_finishLoadedObjecthkpDeformableFixedConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpDeformableFixedConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpDeformableFixedConstraintDataAtoms
 
 // @f4 0x141df1e90
 // Empty stub: returns immediately without touching any state.

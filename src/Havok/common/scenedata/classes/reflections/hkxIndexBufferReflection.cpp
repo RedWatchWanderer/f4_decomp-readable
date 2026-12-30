@@ -57,7 +57,6 @@ void* getVtablehkxIndexBuffer()
 }   // namespace ns_getVtablehkxIndexBuffer
 
 // @f4 0x141a97790
-namespace ns_hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor {
 // src: PC_PDB_2019 0x141a97790  hkEnum<hkxIndexBuffer::IndexType,signed char>::hkEnum<hkxIndexBuffer::IndexType,signed char>()
 struct hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor
 {
@@ -67,7 +66,6 @@ struct hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor
 hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor::hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor
 
 // @f4 0x141a977a0
 namespace ns_hkxIndexBuffer_ctor {

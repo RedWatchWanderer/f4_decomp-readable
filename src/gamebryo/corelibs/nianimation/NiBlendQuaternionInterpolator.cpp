@@ -169,7 +169,6 @@ extern "C" NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator_ctor_boo
 }   // namespace ns_NiBlendQuaternionInterpolator_ctor_bool
 
 // @f4 0x141c32ee0
-namespace ns_NiBlendQuaternionInterpolator_Update_NiQuaternion {
 class NiObjectNET;
 struct NiQuaternion;
 
@@ -202,7 +201,6 @@ bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, N
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update_NiQuaternion
 
 // @f4 0x141c32f60
 class NiBlendQuaternionInterpolator;

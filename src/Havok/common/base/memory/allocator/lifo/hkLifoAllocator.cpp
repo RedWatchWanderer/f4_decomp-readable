@@ -355,7 +355,6 @@ void* hkLifoAllocator_bufRealloc(Allocator* allocator, void* base, uint32_t offs
 }   // namespace ns_hkLifoAllocator_bufRealloc
 
 // @f4 0x141506f20
-namespace ns_hkLifoAllocator_allocateFromNewSlab {
 struct Checkpoint_506f20 {
     void* m_cur;
     void* m_next;
@@ -414,7 +413,6 @@ void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
     m_impl->m_activePointers._pushBack(*m_internalAllocator, slab);
     return slab;
 }
-}   // namespace ns_hkLifoAllocator_allocateFromNewSlab
 
 // @f4 0x141507190
 namespace ns_hkLifoAllocator_slowBlockFree {
@@ -768,7 +766,6 @@ template void hkArrayBase<void*>::_pushBack(hkMemoryAllocator& alloc, void* cons
 }   // namespace ns_hkArrayBase_void_pushBack_hkLifoAllocator
 
 // @f4 0x141507750
-namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve {
 struct HashTable
 {
     int unk00;
@@ -795,7 +792,6 @@ HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTab
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve
 
 // @f4 0x1415077f0
 int hkLifoAllocator_getAllocatedSize(__int64, __int64, int p)

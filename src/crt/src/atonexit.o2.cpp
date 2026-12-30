@@ -5,7 +5,6 @@
 
 // @f4 0x142936b1c
 #pragma push_macro("_EXIT_LOCK1")
-namespace ns_onexit {
 // src: PC_PDB_2019 0x142936b1c
 // _onexit (CRT/atonexit.c): registers an exit function. An EXE whose table is not set up (-1) hands it to the CRT
 // DLL; otherwise it goes into this module's own encoded onexit table under the exit lock.
@@ -60,5 +59,4 @@ extern "C" _onexit_t __cdecl _onexit(_onexit_t func)
 
     return retval;
 }
-}   // namespace ns_onexit
 #pragma pop_macro("_EXIT_LOCK1")

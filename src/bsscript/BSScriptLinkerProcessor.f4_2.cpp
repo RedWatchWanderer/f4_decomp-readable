@@ -9,7 +9,6 @@
 
 // @f4 0x14279a000
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSScript_LinkerProcessor_LoadAndLinkClass {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x14279a000
@@ -387,5 +386,4 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 		BSScript_Internal_LinkedType_dtor(&linkData);
 	}
 }
-}   // namespace ns_BSScript_LinkerProcessor_LoadAndLinkClass
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

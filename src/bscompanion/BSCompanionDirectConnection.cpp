@@ -249,7 +249,6 @@ unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
 }
 
 // @f4 0x141b0cf60
-namespace ns_BSCompanionSocket_QConnected {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -270,7 +269,6 @@ struct UnkObject {
 unsigned int BSCompanionSocket_QConnected(UnkObject* self) {
     return self->unk68;
 }
-}   // namespace ns_BSCompanionSocket_QConnected
 
 // @f4 0x141b0cf70
 class BSCompanionDirectConnection;

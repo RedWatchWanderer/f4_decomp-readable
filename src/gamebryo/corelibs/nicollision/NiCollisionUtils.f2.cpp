@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141be2060
-namespace ns_NiCollisionUtils_IntersectTriangle {
 struct NiPoint3
 {
     float x, y, z;
@@ -93,4 +92,3 @@ bool NiCollisionUtils_IntersectTriangle(const NiPoint3& origin, const NiPoint3& 
     hit.z += origin.z;
     return true;
 }
-}   // namespace ns_NiCollisionUtils_IntersectTriangle

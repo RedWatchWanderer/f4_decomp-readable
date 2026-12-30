@@ -543,7 +543,6 @@ bool TESLandTexture::Load(TESFile* file)
 }   // namespace ns_TESLandTexture_Load
 
 // @f4 0x1403ab460
-namespace ns_TESLandTexture_QueueTexture {
 struct TESLandTexture_QueueTexture_Object;
 void BGSTextureSet_QueueTextureSet(TESLandTexture_QueueTexture_Object* object, void* a, void* b, bool flag);
 
@@ -561,7 +560,6 @@ void TESLandTexture_QueueTexture_Owner::TESLandTexture_QueueTexture(void* a, voi
     if (object)
         BGSTextureSet_QueueTextureSet(object, a, b, true);
 }
-}   // namespace ns_TESLandTexture_QueueTexture
 
 // @f4 0x1403ab480
 namespace ns_TESLandTexture_GetGrassList {
@@ -827,14 +825,12 @@ void TESLandTexture_SetSpecularExponent(Owner* p, bool value) { p->value = value
 }   // namespace ns_TESLandTexture_SetSpecularExponent
 
 // @f4 0x1403ab730
-namespace ns_TESLandTexture_lambda_34f346f2_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESLandTexture_lambda_34f346f2_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESLandTexture_lambda_34f346f2_ctor
 
 // @f4 0x1403ab740
 namespace ns_TESLandTexture_lambda_34f346f2_operator_call {

@@ -30,7 +30,6 @@ void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* src)
 }   // namespace ns_BGSCharacterMorph_Transform_operator_assign
 
 // @f4 0x1402a2ce0
-namespace ns_BGSCharacterMorph_Transform_operator_add_assign {
 // Stand-ins (Q5 flagged until include/ has the types).
 struct Row {
     float x;
@@ -58,7 +57,6 @@ void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* o)
     r1 += o->r1;
     r2 += o->r2;
 }
-}   // namespace ns_BGSCharacterMorph_Transform_operator_add_assign
 
 // @f4 0x1402a2d70
 namespace ns_BGSCharacterMorph_Transform_operator_mul_assign {
@@ -102,7 +100,6 @@ void BGSCharacterMorph::Transform::operator*=(float afScalar)
 }   // namespace ns_BGSCharacterMorph_Transform_operator_mul_assign
 
 // @f4 0x1402a2df0
-namespace ns_BGSCharacterMorph_Transform_SaveTo {
 struct MorphPoint {
   float x, y, z;
 };
@@ -138,7 +135,6 @@ void BGSCharacterMorph_Transform_SaveTo(const FaceMorphValues &morph, MorphWrite
   writer.write(morph.extra[0]);
   writer.write(morph.extra[1]);
 }
-}   // namespace ns_BGSCharacterMorph_Transform_SaveTo
 
 // @f4 0x1402a3300
 namespace ns_BGSCharacterMorph_TransformMinMax_CalcWeightedTransform {
@@ -419,7 +415,6 @@ void* BGSCharacterMorph_QBodyMorphRegionName(int32_t index)
 void* BGSCharacterMorph_lambda_6527b89e_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x1402a36e0
-namespace ns_BGSCharacterMorph_lambda_6527b89e_operator_call {
 // Holds a pointer to a scale factor.
 struct ScaledRate
 {
@@ -434,7 +429,6 @@ float ScaledRate::BGSCharacterMorph_lambda_6527b89e_operator_call(float a_negati
 {
 	return (a_amount > 0.0f ? a_positive * a_amount : -(a_negative * a_amount)) * *m_scale;
 }
-}   // namespace ns_BGSCharacterMorph_lambda_6527b89e_operator_call
 
 // @f4 0x1402a3720
 void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* value) { *self = value; return self; }
@@ -842,7 +836,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_TransformMinMax(void* apArg1, void* a
 }
 
 // @f4 0x1402a3bd0
-namespace ns_BSTScatterTableEntry_ctor_TransformMinMax {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -861,10 +854,8 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_TransformMinMax(uint64_t a, const 
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_TransformMinMax
 
 // @f4 0x1402a3ca0
-namespace ns_BGSCharacterMorph_TransformMinMax_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -879,7 +870,6 @@ V18* BGSCharacterMorph_TransformMinMax_ctor(V18* self)
     self->f[15] = NiPoint3_ZERO; self->f[16] = NiPoint3_ZERO_y; self->f[17] = NiPoint3_ZERO_z;
     return self;
 }
-}   // namespace ns_BGSCharacterMorph_TransformMinMax_ctor
 
 // @f4 0x1402a3d90
 void BSFixedString_dtor();
@@ -903,7 +893,6 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BSFixedStrin
 }
 
 // @f4 0x1402a3dc0
-namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph {
 // An object holding one pointer at +0x0.
 struct PointerHolder
 {
@@ -917,10 +906,8 @@ bool PointerHolder::BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMo
 {
 	return m_pointer != a_other.m_pointer;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph
 
 // @f4 0x1402a3dd0
-namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph {
 struct Elem { char pad0[0x10]; void* p; };
 struct LocalIt { Elem* cur; Elem* end; };
 LocalIt* BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph(LocalIt* it)
@@ -931,7 +918,6 @@ LocalIt* BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph(LocalI
     } while (it->cur < end && it->cur->p == 0);
     return it;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph
 
 // @f4 0x1402a3df0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TransformMinMax {

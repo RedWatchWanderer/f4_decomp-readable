@@ -39,7 +39,6 @@ hkSingletonInitNode* hkSingletonInitNode::findByName(char const * targetName)
 }   // namespace ns_hkSingletonInitNode_findByName
 
 // @f4 0x14175b800
-namespace ns_hkStringMap_hkSingletonInitNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x14175b800
 // hkStringMap<hkSingletonInitNode const*, hkContainerHeapAllocator>::hkStringMap
 // Starts the map empty.
@@ -61,4 +60,3 @@ hkStringMap<KEY, ALLOC>::hkStringMap()
 }
 
 template class hkStringMap<hkSingletonInitNode const*, hkContainerHeapAllocator>;
-}   // namespace ns_hkStringMap_hkSingletonInitNode_hkContainerHeapAllocator_ctor

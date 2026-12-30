@@ -927,7 +927,6 @@ void* GetOptionalDataMember(const Record* record)
 }   // namespace ns_BGSSoundOutput_DoGetEffectChain
 
 // @f4 0x1404c0a90
-namespace ns_BGSSoundOutput_DoGetDebugID {
 struct VirtualTable {
     void* unk00;
     void* unk08;
@@ -1003,7 +1002,6 @@ void BGSSoundOutput_DoGetDebugID(VirtualObject* self)
     typedef void (*VirtualMethod)(VirtualObject*);
     reinterpret_cast<VirtualMethod>(base->vtable->unk1D0)(base);
 }
-}   // namespace ns_BGSSoundOutput_DoGetDebugID
 
 // @f4 0x1404c0ab0
 namespace ns_BGSSoundOutput_DoGetTryPlayThroughController {
@@ -1088,7 +1086,6 @@ uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float x, float 
 }   // namespace ns_BSTObjectArena_Add_BSISoundOutputModel
 
 // @f4 0x1404c0c00
-namespace ns_TESFile_GetChunkFormID_BGSAudioEffectChain {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
@@ -1103,7 +1100,6 @@ uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpF
     }
     return callResult1;
 }
-}   // namespace ns_TESFile_GetChunkFormID_BGSAudioEffectChain
 
 // @f4 0x1404c0c70
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1849,12 +1845,10 @@ void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* rcx)
 }
 
 // @f4 0x1404c1720
-namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel {
 void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel
 
 // @f4 0x1404c1730
 uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t type, int index)
@@ -1866,7 +1860,6 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 
 // @f4 0x1404c1750
-namespace ns_BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel {
 // src: reasoned - returns the incremented value for selector two, otherwise zero.
 unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigned int value)
 {
@@ -1874,7 +1867,6 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
         return value + 1;
     return 0;
 }
-}   // namespace ns_BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel
 
 // @f4 0x1404c1760
 namespace ns_BGSSoundOutput_QCanRumble {
@@ -1891,7 +1883,6 @@ unsigned int BGSSoundOutput_QCanRumble(const Flags* apThis)
 }   // namespace ns_BGSSoundOutput_QCanRumble
 
 // @f4 0x1404c1770
-namespace ns_BSTObjectArena_QEmpty_BSISoundOutputModel {
 class NiAVObject {
 public:
     bool BSTObjectArena_QEmpty_BSISoundOutputModel();
@@ -1905,7 +1896,6 @@ bool NiAVObject::BSTObjectArena_QEmpty_BSISoundOutputModel()
 {
     return flags == 0;
 }
-}   // namespace ns_BSTObjectArena_QEmpty_BSISoundOutputModel
 
 // @f4 0x1404c1780
 namespace ns_BGSSoundOutput_QHasSpeakerBias {
@@ -1971,7 +1961,6 @@ unsigned int BGSSoundOutput_QReverbSendLevel(UnkObject* self) {
 }   // namespace ns_BGSSoundOutput_QReverbSendLevel
 
 // @f4 0x1404c17b0
-namespace ns_BSTObjectArena_QSize_BSISoundOutputModel {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1980,7 +1969,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BSTObjectArena_QSize_BSISoundOutputModel(Owner* p) { return p->value; }
-}   // namespace ns_BSTObjectArena_QSize_BSISoundOutputModel
 
 // @f4 0x1404c17c0
 namespace ns_BGSSoundOutput_QUseDoppler {

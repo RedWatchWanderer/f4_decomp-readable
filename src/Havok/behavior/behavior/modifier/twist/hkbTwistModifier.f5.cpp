@@ -4,7 +4,6 @@
 #include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141ef68d0
-namespace ns_hkbTwistModifier_isValid {
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkbGeneratorOutput;
@@ -158,4 +157,3 @@ bool hkbTwistModifier::isValid(const hkbCharacter* character, hkStringPtr& error
 
     return true;
 }
-}   // namespace ns_hkbTwistModifier_isValid

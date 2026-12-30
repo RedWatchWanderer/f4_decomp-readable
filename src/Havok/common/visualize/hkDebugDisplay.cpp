@@ -20,7 +20,6 @@
 #include "fields/hkDebugDisplay.h"
 
 // @f4 0x1418e7330
-namespace ns_hkMath_quadReciprocalSquareRoot_hkDebugDisplay {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkDebugDisplay(const Vector4* vector)
 {
@@ -29,7 +28,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkDebugDisplay(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkDebugDisplay
 
 // @f4 0x1418e7360
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
@@ -2657,7 +2655,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_pushBack
 
 // @f4 0x142ae30a0
-namespace ns_init_hkSingletonRegisterhkDebugDisplay {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkDebugDisplay_m_next;
@@ -2669,4 +2666,3 @@ void init_hkSingletonRegisterhkDebugDisplay() {
     hkSingletonRegisterhkDebugDisplay_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkDebugDisplay;
 }
-}   // namespace ns_init_hkSingletonRegisterhkDebugDisplay

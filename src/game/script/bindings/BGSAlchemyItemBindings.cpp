@@ -16,7 +16,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a4f40
-namespace ns_GameScript_BindAlchemyItemTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -26,17 +25,14 @@ void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
 {
     holder->sink->Report(48, "Potion");
 }
-}   // namespace ns_GameScript_BindAlchemyItemTypeToScript
 
 // @f4 0x1413a5060
-namespace ns_GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile {
 struct Record { unsigned char unknown[0xb0]; int count; };
 
 bool GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile(void*, void*, const Record* self)
 {
     return self->count > 0;
 }
-}   // namespace ns_GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile
 
 // @f4 0x1413a5090
 namespace ns_BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call {
@@ -222,7 +218,6 @@ NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_Alchemy
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_ctor
 
 // @f4 0x1413a5330
-namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -242,7 +237,6 @@ void* BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor
 
 // @f4 0x1413a5390
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem {
@@ -378,7 +372,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable
 
 // @f4 0x1413a5510
-namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -390,7 +383,6 @@ bool BSScript_NativeFunction0_AlchemyItem_bool_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_HasStub
 
 // @f4 0x1413a5520
 // src: reasoned - non-null pointer at 0x0

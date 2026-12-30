@@ -3817,7 +3817,6 @@ void hkRefPtr_InternedStringRefCounted_operator_assign(SharedObject** slot, Shar
 }
 
 // @f4 0x1417cf050
-namespace ns_hkRefPtr_hkDataClassDict_operator_assign {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 
 void hkRefPtr_hkDataClassDict_operator_assign(int64_t *self,int64_t e)
@@ -3859,7 +3858,6 @@ void hkRefPtr_hkDataClassDict_operator_assign(int64_t *self,int64_t e)
   return;
 
 }
-}   // namespace ns_hkRefPtr_hkDataClassDict_operator_assign
 
 // @f4 0x1417cf280
 namespace ns_BasicArrayImplementation_unsigned_char_scalar_deleting_dtor {
@@ -5643,7 +5641,6 @@ void Array::hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate(Allocator& 
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate
 
 // @f4 0x1417d0500
-namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_clearAndDeallocate {
 
 // A 24-byte array element; its fields are not used here.
 struct hkArrayElement {
@@ -5658,7 +5655,6 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array, hkMemoryAllocato
 {
     array->_clearAndDeallocate(alloc);
 }
-}   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_clearAndDeallocate
 
 // @f4 0x1417d0550
 namespace ns_hkArrayBase_StructArrayImplementation_MemberData_clearAndDeallocate {
@@ -8113,7 +8109,6 @@ float RealArrayView_asReal(const Array* array, int i)
 }   // namespace ns_RealArrayView_asReal
 
 // @f4 0x1417d2190
-namespace ns_ArrayOfTuplesImplementation_View_asReal {
 struct IndexedStore;
 
 
@@ -8151,7 +8146,6 @@ void ArrayOfTuplesImplementation_View_asReal(StoreRange* range, uint32_t index)
     IndexedStore* store = binding->store;
     return store->dispatch->SelectEntry(store, index);
 }
-}   // namespace ns_ArrayOfTuplesImplementation_View_asReal
 
 // @f4 0x1417d21b0
 namespace ns_hkDataArrayImpl_asReal {
@@ -13853,7 +13847,6 @@ uint32_t hkDataClassDict_getNumMembers(Node* node)
 }   // namespace ns_hkDataClassDict_getNumMembers
 
 // @f4 0x1417d4780
-namespace ns_hkTypeManager_Type_getParent {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -13873,7 +13866,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkTypeManager_Type_getParent()
 {
     return form;
 }
-}   // namespace ns_hkTypeManager_Type_getParent
 
 // @f4 0x1417d4790
 namespace ns_hkDataClass_getParent {
@@ -13907,7 +13899,6 @@ hkDataClass hkDataClass::getParent() const
 }   // namespace ns_hkDataClass_getParent
 
 // @f4 0x1417d47b0
-namespace ns_hkDataClassDict_getParent {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -13923,7 +13914,6 @@ uint64_t hkDataClassDict_getParent(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_hkDataClassDict_getParent
 
 // @f4 0x1417d47c0
 namespace ns_BasicArrayImplementation_unsigned_char_getSize {
@@ -14187,7 +14177,6 @@ uint32_t hkArrayBase_int64_getSize(const Object* object)
 }   // namespace ns_hkArrayBase_int64_getSize
 
 // @f4 0x1417d48e0
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getSize {
 // Object whose flags word lives at offset 8.
 struct Unk {
     void* unk00;
@@ -14198,7 +14187,6 @@ struct Unk {
 uint32_t hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getSize(Unk* obj) {
     return obj->unk08 & ~(1u << 31);
 }
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getSize
 
 // @f4 0x1417d48f0
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getSize {

@@ -5,7 +5,6 @@
 #include "types/XAPO_REGISTRATION_PROPERTIES.h"
 
 // @f4 0x141b03d50
-namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor {
 
 class CXAPOBase
 {
@@ -64,4 +63,3 @@ BSCXAPOCache<BSStateVariableFilter_XAPO, 16>::BSCXAPOCache()
 }
 
 }
-}   // namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor

@@ -35,7 +35,6 @@ extern "C" void* BSBlastNode_CreateClone(void* self, void* arg)
 }   // namespace ns_BSBlastNode_CreateClone
 
 // @f4 0x141cc03e0
-namespace ns_BSBlastNode_LoadBinary {
 void BSRangeNode_LoadBinary();
 
 void BSBlastNode_LoadBinary(void)
@@ -43,10 +42,8 @@ void BSBlastNode_LoadBinary(void)
     BSRangeNode_LoadBinary();
     return;
 }
-}   // namespace ns_BSBlastNode_LoadBinary
 
 // @f4 0x141cc03f0
-namespace ns_BSBlastNode_LinkObject {
 void BSRangeNode_LinkObject();
 
 void BSBlastNode_LinkObject(void)
@@ -54,7 +51,6 @@ void BSBlastNode_LinkObject(void)
     BSRangeNode_LinkObject();
     return;
 }
-}   // namespace ns_BSBlastNode_LinkObject
 
 // @f4 0x141cc0400
 namespace ns_BSBlastNode_RegisterStreamables {
@@ -87,7 +83,6 @@ void BSBlastNode_SaveBinary(void)
 }
 
 // @f4 0x141cc0430
-namespace ns_BSBlastNode_IsEqual {
 void BSRangeNode_IsEqual();
 
 void BSBlastNode_IsEqual(void)
@@ -95,7 +90,6 @@ void BSBlastNode_IsEqual(void)
     BSRangeNode_IsEqual();
     return;
 }
-}   // namespace ns_BSBlastNode_IsEqual
 
 // @f4 0x141cc0440
 namespace ns_BSBlastNode_CreateObject {

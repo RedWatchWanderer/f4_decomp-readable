@@ -84,7 +84,6 @@ SizedBuffer* BGSMod_Filter_Data_CreateAndLoad(BufferSource* source) {
 }   // namespace ns_BGSMod_Filter_Data_CreateAndLoad
 
 // @f4 0x14004edf0
-namespace ns_BGSMod_Filter_Compile {
 // Runs the query over the scratch record.  src: reasoned name
 extern "C" int BGSMod_Filter_Compiler_2048_Run(void* aRecord, void* aObject);
 
@@ -107,10 +106,8 @@ int BGSMod_Filter_Compile(void* aObject)
     }
     return 0;
 }
-}   // namespace ns_BGSMod_Filter_Compile
 
 // @f4 0x14004ee30
-namespace ns_BGSMod_Filter_Test {
 extern "C" void BGSMod_Filter_Tester_Run(void* a);
 
 struct EE_S { uint64_t a; uint32_t b; uint32_t c; void* d; };
@@ -123,7 +120,6 @@ void BGSMod_Filter_Test(void* p)
     s.d = p;
     BGSMod_Filter_Tester_Run(&s);
 }
-}   // namespace ns_BGSMod_Filter_Test
 
 // @f4 0x14004f010
 namespace ns_BSTStaticPrimitiveArray_char_Create {
@@ -154,7 +150,6 @@ SizedBuffer* CreateSizedBuffer(uint32_t size, const void* source)
 }   // namespace ns_BSTStaticPrimitiveArray_char_Create
 
 // @f4 0x14004f1e0
-namespace ns_BGSMod_Filter_Reader_HasData {
 // An optional count together with the bound it is measured against. The count is held by
 // reference and may be absent, in which case there is nothing to measure.
 struct BoundedCount {
@@ -169,10 +164,8 @@ bool BGSMod_Filter_Reader_HasData(BoundedCount* self)
 {
     return self->count != 0 ? self->bound < *self->count : false;
 }
-}   // namespace ns_BGSMod_Filter_Reader_HasData
 
 // @f4 0x14004f200
-namespace ns_BGSMod_Filter_Reader_Init {
 struct Object
 {
 	void* pValue;
@@ -184,10 +177,8 @@ void BGSMod_Filter_Reader_Init(Object* apThis, void* apValue)
 	apThis->pValue = apValue;
 	apThis->uiValue = 0;
 }
-}   // namespace ns_BGSMod_Filter_Reader_Init
 
 // @f4 0x14004f210
-namespace ns_BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop {
 struct StackItem {
     __forceinline StackItem() : id(0xff), value(0) {}
 
@@ -208,7 +199,6 @@ struct ItemStack {
 StackItem ItemStack::BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop() {
     return count ? items[--count] : StackItem();
 }
-}   // namespace ns_BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop
 
 // @f4 0x14004f340
 namespace ns_BGSMod_Filter_Tester_PopProperty {
@@ -345,7 +335,6 @@ const char* Reader::PopString()
 }   // namespace ns_BGSMod_Filter_Reader_PopString
 
 // @f4 0x14004f400
-namespace ns_BGSMod_Filter_Compiler_2048_Push_OP {
 struct F4Buffer400 {
     char data[0x800];
     uint32_t pos;
@@ -357,7 +346,6 @@ void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t value) {
         self->pos += 2;
     }
 }
-}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_OP
 
 // @f4 0x14004f420
 namespace ns_BGSMod_Filter_Compiler_2048_Push_int {

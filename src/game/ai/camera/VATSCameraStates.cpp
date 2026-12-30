@@ -187,7 +187,6 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
 }   // namespace ns_VATSCamera_ModFuncLookAtEuler_Execute
 
 // @f4 0x14083e9d0
-namespace ns_VATSCamera_ModFuncInputLookAt_Execute {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -206,7 +205,6 @@ void VATSCamera_ModFuncInputLookAt_Execute(VATSCamera_StateOutput& arOutput, con
     currentEuler.z += arInput.x;
     arOutput.matrix.FromEulerAnglesZXY(currentEuler.z, currentEuler.x, currentEuler.y);
 }
-}   // namespace ns_VATSCamera_ModFuncInputLookAt_Execute
 
 // @f4 0x14083ea70
 namespace ns_VATSCamera_ModFuncFOVSpring_Execute {
@@ -338,12 +336,10 @@ void VATSCameraBaseState::VATSCamera_BaseState_dtor()
 }   // namespace ns_VATSCamera_BaseState_dtor
 
 // @f4 0x14083ec40
-namespace ns_VATSCamera_BaseState_PreUpdate {
 // Does nothing (an empty override or callback).
 void VATSCamera_BaseState_PreUpdate()
 {
 }
-}   // namespace ns_VATSCamera_BaseState_PreUpdate
 
 // @f4 0x14083ec50
 namespace ns_VATSCamera_BaseState_Update {
@@ -377,20 +373,16 @@ void Collection::VATSCamera_BaseState_Update(void* object)
 }   // namespace ns_VATSCamera_BaseState_Update
 
 // @f4 0x14083ecb0
-namespace ns_VATSCamera_BaseState_PostUpdate {
 // Does nothing (an empty override or callback).
 void VATSCamera_BaseState_PostUpdate()
 {
 }
-}   // namespace ns_VATSCamera_BaseState_PostUpdate
 
 // @f4 0x14083ecc0
-namespace ns_VATSCamera_BaseState_Deactivate {
 // Does nothing (an empty override or callback).
 void VATSCamera_BaseState_Deactivate()
 {
 }
-}   // namespace ns_VATSCamera_BaseState_Deactivate
 
 // @f4 0x14083ecd0
 namespace ns_VATSCamera_StationaryCameraState_ctor {
@@ -493,7 +485,6 @@ StationaryCameraState::StationaryCameraState()
 }   // namespace ns_VATSCamera_StationaryCameraState_ctor
 
 // @f4 0x14083eea0
-namespace ns_VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR {
 // src: modding community (TESObjectREFR: its BSHandleRefObject reference count at +0x28)
 struct CountedReference28 {
     char unk00[0x28];
@@ -521,10 +512,8 @@ HeldReferenceEntry* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(HeldRef
     entry->extra = extra;
     return entry;
 }
-}   // namespace ns_VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR
 
 // @f4 0x14083eed0
-namespace ns_VATSCamera_LookAtCameraState_Data_ctor_NiAVObject {
 // src: reasoned name. An object with its reference count at +8.
 struct CountedObject8 {
     void* unk00;
@@ -552,7 +541,6 @@ HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEnt
     entry->extra = extra;
     return entry;
 }
-}   // namespace ns_VATSCamera_LookAtCameraState_Data_ctor_NiAVObject
 
 // @f4 0x14083ef00
 namespace ns_VATSCamera_LookAtCameraState_Data_dtor {
@@ -1300,7 +1288,6 @@ uint32_t VATSCameraStates_lambda_a233cf68_operator_call(VisitedItem* const& item
 }   // namespace ns_VATSCameraStates_lambda_a233cf68_operator_call
 
 // @f4 0x14083fd10
-namespace ns_VATSCameraStates_lambda_0a09fba7_operator_call {
 // Object whose first member is the value handed to the callback.
 struct CallbackSource {
     void* value;
@@ -1316,7 +1303,6 @@ int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invok
     target->invoke(source->value);
     return true;
 }
-}   // namespace ns_VATSCameraStates_lambda_0a09fba7_operator_call
 
 // @f4 0x14083fd50
 class RegistryItem;
@@ -2082,7 +2068,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCa
 }
 
 // @f4 0x142a6f750
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSCameraStates {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2090,7 +2075,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSCameraStates
 
 // @f4 0x142a6f760
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSCameraStates {

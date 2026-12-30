@@ -16213,25 +16213,19 @@ SettingT<INISettingCollection> bValidateTravelCommand("bValidateTravelCommand:Pa
 }   // namespace ns_atexit_bValidateTravelCommand
 
 // @f4 0x142be2ce0
-namespace ns_atexit_fDialogueCameraCollisionCheckDist {
 // src: PC_PDB_2019 0x142aaa680: fDialogueCameraCollisionCheckDist. One definition, two functions: its dynamic initializer 0x142aaa680 and its atexit
 // destructor 0x142be2ce0.
 SettingT<INISettingCollection> fDialogueCameraCollisionCheckDist("fDialogueCameraCollisionCheckDist:Interface", 128.0f);
-}   // namespace ns_atexit_fDialogueCameraCollisionCheckDist
 
 // @f4 0x142be2d20
-namespace ns_atexit_fDialogueCameraResumeTime {
 // src: PC_PDB_2019 0x142aaa6f0: fDialogueCameraResumeTime. One definition, two functions: its dynamic initializer 0x142aaa6f0 and its atexit
 // destructor 0x142be2d20.
 SettingT<INISettingCollection> fDialogueCameraResumeTime("fDialogueCameraResumeTime:Dialogue", 1.0f);
-}   // namespace ns_atexit_fDialogueCameraResumeTime
 
 // @f4 0x142be2d60
-namespace ns_atexit_fDialogueRotationPitchOffset {
 // src: PC_PDB_2019 0x142aaa760: fDialogueRotationPitchOffset. One definition, two functions: its dynamic initializer 0x142aaa760 and its atexit
 // destructor 0x142be2d60.
 SettingT<INISettingCollection> fDialogueRotationPitchOffset("fDialogueRotationPitchOffset:Dialogue", 0.2f);
-}   // namespace ns_atexit_fDialogueRotationPitchOffset
 
 // @f4 0x142be2da0
 // src: PC_PDB_2019 0x142aaa7d0: fDialogueRotationPitchOffsetFurniture. One definition, two functions: its dynamic initializer 0x142aaa7d0 and its atexit
@@ -16239,53 +16233,39 @@ SettingT<INISettingCollection> fDialogueRotationPitchOffset("fDialogueRotationPi
 SettingT<INISettingCollection> fDialogueRotationPitchOffsetFurniture("fDialogueRotationPitchOffsetFurniture:Dialogue", 0.2f);
 
 // @f4 0x142be2de0
-namespace ns_atexit_fDialogueRotationSecs {
 // src: PC_PDB_2019 0x142aaa840: fDialogueRotationSecs. One definition, two functions: its dynamic initializer 0x142aaa840 and its atexit
 // destructor 0x142be2de0.
 SettingT<INISettingCollection> fDialogueRotationSecs("fDialogueRotationSecs:Dialogue", 1.85f);
-}   // namespace ns_atexit_fDialogueRotationSecs
 
 // @f4 0x142be2e20
-namespace ns_atexit_fEncumberedReminderTimer {
 // src: PC_PDB_2019 0x142aaa8b0: fEncumberedReminderTimer. One definition, two functions: its dynamic initializer 0x142aaa8b0 and its atexit
 // destructor 0x142be2e20.
 SettingT<INISettingCollection> fEncumberedReminderTimer("fEncumberedReminderTimer:General", 30.0f);
-}   // namespace ns_atexit_fEncumberedReminderTimer
 
 // @f4 0x142be2ea0
-namespace ns_atexit_fHorseClampAngle {
 // src: PC_PDB_2019 0x142aaa990: fHorseClampAngle. One definition, two functions: its dynamic initializer 0x142aaa990 and its atexit
 // destructor 0x142be2ea0.
 SettingT<INISettingCollection> fHorseClampAngle("fHorseClampAngle:Controls", 10.0f);
-}   // namespace ns_atexit_fHorseClampAngle
 
 // @f4 0x142be2ee0
-namespace ns_atexit_fIronSightsFOVRotateMult {
 // src: PC_PDB_2019 0x142aaaa00: fIronSightsFOVRotateMult. One definition, two functions: its dynamic initializer 0x142aaaa00 and its atexit
 // destructor 0x142be2ee0.
 SettingT<INISettingCollection> fIronSightsFOVRotateMult("fIronSightsFOVRotateMult", 1.0f);
-}   // namespace ns_atexit_fIronSightsFOVRotateMult
 
 // @f4 0x142be2f20
-namespace ns_atexit_fIronSightsPitchSpeedRatio {
 // src: PC_PDB_2019 0x142aaaa70: fIronSightsPitchSpeedRatio. One definition, two functions: its dynamic initializer 0x142aaaa70 and its atexit
 // destructor 0x142be2f20.
 SettingT<INISettingCollection> fIronSightsPitchSpeedRatio("fIronSightsPitchSpeedRatio:Controls", 0.8f);
-}   // namespace ns_atexit_fIronSightsPitchSpeedRatio
 
 // @f4 0x142be3020
-namespace ns_atexit_fMapMarkerUpdateTime {
 // src: PC_PDB_2019 0x142aaac30: fMapMarkerUpdateTime. One definition, two functions: its dynamic initializer 0x142aaac30 and its atexit
 // destructor 0x142be3020.
 SettingT<INISettingCollection> fMapMarkerUpdateTime("fMapMarkerUpdateTime:GamePlay", 0.05f);
-}   // namespace ns_atexit_fMapMarkerUpdateTime
 
 // @f4 0x142be30e0
-namespace ns_atexit_fPipboyEffectColorSaturationMesh {
 // src: PC_PDB_2019 0x142aaadc0: fPipboyEffectColorSaturationMesh. One definition, two functions: its dynamic initializer 0x142aaadc0 and its atexit
 // destructor 0x142be30e0.
 SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh("fPipboyEffectColorSaturationMesh:Pipboy", 0.65f);
-}   // namespace ns_atexit_fPipboyEffectColorSaturationMesh
 
 // @f4 0x142be3120
 namespace ns_atexit_fPipboyEffectColorSaturationOnLight {
@@ -16295,46 +16275,34 @@ SettingT<INISettingCollection> fPipboyEffectColorSaturationOnLight("fPipboyEffec
 }   // namespace ns_atexit_fPipboyEffectColorSaturationOnLight
 
 // @f4 0x142be3160
-namespace ns_atexit_fPipboyLightShadowDepthBias {
 // src: PC_PDB_2019 0x142aaaea0: fPipboyLightShadowDepthBias. One definition, two functions: its dynamic initializer 0x142aaaea0 and its atexit
 // destructor 0x142be3160.
 SettingT<INISettingCollection> fPipboyLightShadowDepthBias("fPipboyLightShadowDepthBias", 8.0f);
-}   // namespace ns_atexit_fPipboyLightShadowDepthBias
 
 // @f4 0x142be31a0
-namespace ns_atexit_fPitchSpeedRatioSC {
 // src: PC_PDB_2019 0x142aaaf10: fPitchSpeedRatioSC. One definition, two functions: its dynamic initializer 0x142aaaf10 and its atexit
 // destructor 0x142be31a0.
 SettingT<INISettingCollection> fPitchSpeedRatioSC("fPitchSpeedRatio:Controls", 0.5625f);
-}   // namespace ns_atexit_fPitchSpeedRatioSC
 
 // @f4 0x142be31e0
-namespace ns_atexit_fPlayerAutoReloadDelaySec {
 // src: PC_PDB_2019 0x142aaaf80: fPlayerAutoReloadDelaySec. One definition, two functions: its dynamic initializer 0x142aaaf80 and its atexit
 // destructor 0x142be31e0.
 SettingT<INISettingCollection> fPlayerAutoReloadDelaySec("fPlayerAutoReloadDelaySec:Controls", 0.66f);
-}   // namespace ns_atexit_fPlayerAutoReloadDelaySec
 
 // @f4 0x142be3220
-namespace ns_atexit_fPlayerCharacterDrawSheatheTimeoutG {
 // src: PC_PDB_2019 0x142aaaff0: fPlayerCharacterDrawSheatheTimeoutG. One definition, two functions: its dynamic initializer 0x142aaaff0 and its atexit
 // destructor 0x142be3220.
 SettingT<INISettingCollection> fPlayerCharacterDrawSheatheTimeoutG("fPlayerCharacterDrawSheatheTimeout:Animation", 3.0f);
-}   // namespace ns_atexit_fPlayerCharacterDrawSheatheTimeoutG
 
 // @f4 0x142be35a0
-namespace ns_atexit_fPlayerVelocityCacheTime {
 // src: PC_PDB_2019 0x142aab610: fPlayerVelocityCacheTime. One definition, two functions: its dynamic initializer 0x142aab610 and its atexit
 // destructor 0x142be35a0.
 SettingT<GameSettingCollection> fPlayerVelocityCacheTime("fPlayerVelocityCacheTime", 0.05f);
-}   // namespace ns_atexit_fPlayerVelocityCacheTime
 
 // @f4 0x142be35e0
-namespace ns_atexit_fPlayerVelocitySampleInterval {
 // src: PC_PDB_2019 0x142aab680: fPlayerVelocitySampleInterval. One definition, two functions: its dynamic initializer 0x142aab680 and its atexit
 // destructor 0x142be35e0.
 SettingT<GameSettingCollection> fPlayerVelocitySampleInterval("fPlayerVelocitySampleInterval", 0.05f);
-}   // namespace ns_atexit_fPlayerVelocitySampleInterval
 
 // @f4 0x142be3620
 namespace ns_atexit_fPlayerVelocitySampleTime {
@@ -16349,32 +16317,24 @@ SettingT<GameSettingCollection> fPlayerVelocitySampleTime("fPlayerVelocitySample
 SettingT<INISettingCollection> fSecondsToBlendOut1stPersonRotationOffset("fSecondsToBlendOut1stPersonRotationOffset", 0.6f);
 
 // @f4 0x142be36a0
-namespace ns_atexit_fSprintStopDirectionThresholdDegrees_G {
 // src: PC_PDB_2019 0x142aab810: fSprintStopDirectionThresholdDegrees_G. One definition, two functions: its dynamic initializer 0x142aab810 and its atexit
 // destructor 0x142be36a0.
 SettingT<INISettingCollection> fSprintStopDirectionThresholdDegrees_G("fSprintStopDirectionThresholdDegrees:Controls", 33.0f);
-}   // namespace ns_atexit_fSprintStopDirectionThresholdDegrees_G
 
 // @f4 0x142be36e0
-namespace ns_atexit_fSprintStopSpeedPercentageThreshold_G {
 // src: PC_PDB_2019 0x142aab880: fSprintStopSpeedPercentageThreshold_G. One definition, two functions: its dynamic initializer 0x142aab880 and its atexit
 // destructor 0x142be36e0.
 SettingT<INISettingCollection> fSprintStopSpeedPercentageThreshold_G("fSprintStopSpeedPercentageThreshold:Controls", 0.5f);
-}   // namespace ns_atexit_fSprintStopSpeedPercentageThreshold_G
 
 // @f4 0x142be3720
-namespace ns_atexit_fTeleportPreloadDistance {
 // src: PC_PDB_2019 0x142aab8f0: fTeleportPreloadDistance. One definition, two functions: its dynamic initializer 0x142aab8f0 and its atexit
 // destructor 0x142be3720.
 SettingT<INISettingCollection> fTeleportPreloadDistance("fTeleportPreloadDistance:General", 4096.0f);
-}   // namespace ns_atexit_fTeleportPreloadDistance
 
 // @f4 0x142be3760
-namespace ns_atexit_fTooCloseToBorderDistance {
 // src: PC_PDB_2019 0x142aab960: fTooCloseToBorderDistance. One definition, two functions: its dynamic initializer 0x142aab960 and its atexit
 // destructor 0x142be3760.
 SettingT<INISettingCollection> fTooCloseToBorderDistance("fTooCloseToBorderDistance:General", 1024.0f);
-}   // namespace ns_atexit_fTooCloseToBorderDistance
 
 // @f4 0x142be3840
 namespace ns_atexit_iDifficultySetting_G {

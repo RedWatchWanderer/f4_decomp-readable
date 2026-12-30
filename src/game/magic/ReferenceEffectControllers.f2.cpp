@@ -11,7 +11,6 @@
 #include "types/BGSEquipSlot.h"
 
 // @f4 0x140c7ded0
-namespace ns_WeaponEnchantmentController_GetParticleAttachExtent {
 class NiUpdateData;
 
 namespace MagicSystem
@@ -133,4 +132,3 @@ float WeaponEnchantmentController::GetParticleAttachExtent()
     }
     return real_7f7fffff;
 }
-}   // namespace ns_WeaponEnchantmentController_GetParticleAttachExtent

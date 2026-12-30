@@ -356,7 +356,6 @@ extern "C" int BSSystemDir_MakeDir();
 bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == 0; }
 
 // @f4 0x141b3ede0
-namespace ns_NiFile_DefaultDirectoryExistsFunc {
 void BSSystemDir_ctor(void* info, void* path);
 void BSSystemDir_dtor(void* info);
 
@@ -376,7 +375,6 @@ bool NiFile_DefaultDirectoryExistsFunc(void* path)
     BSSystemDir_dtor(&info);
     return error == 0;
 }
-}   // namespace ns_NiFile_DefaultDirectoryExistsFunc
 
 // @f4 0x141b3ee20
 namespace ns_NiFile_scalar_deleting_dtor {

@@ -572,7 +572,6 @@ uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetI
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorIndexFx
 
 // @f4 0x141c1c8f0
-namespace ns_NiMultiTargetTransformController_GetInterpolator {
 struct TargetEntry_141c1c8f0
 {
     uint8_t data[0x48];
@@ -588,7 +587,6 @@ TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controll
 {
     return &self->entries[index];
 }
-}   // namespace ns_NiMultiTargetTransformController_GetInterpolator
 
 // @f4 0x141c1c910
 // Does nothing (an empty override or callback).
@@ -982,7 +980,6 @@ void NiMultiTargetTransformController::ProcessClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiMultiTargetTransformController_ProcessClone
 
 // @f4 0x141c1cee0
-namespace ns_NiMultiTargetTransformController_ReAllocateStorage {
 extern "C" void* memcpy(void* dst, const void* src, size_t n);
 void NiFree(void* p);
 void operator_delete_array(void* block) throw();
@@ -1026,7 +1023,6 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
         NiFree(oldData);
     }
 }
-}   // namespace ns_NiMultiTargetTransformController_ReAllocateStorage
 
 // @f4 0x141c1cf80
 namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType {

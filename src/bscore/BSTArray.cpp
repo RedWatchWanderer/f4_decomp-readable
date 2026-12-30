@@ -16,7 +16,6 @@
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 
 // @f4 0x141b10d00
-namespace ns_BSTArrayBase_ctor {
 struct Integer {
     int value;
 };
@@ -26,19 +25,15 @@ Integer* BSTArrayBase_ctor(Integer* integer)
     integer->value = 0;
     return integer;
 }
-}   // namespace ns_BSTArrayBase_ctor
 
 // @f4 0x141b10d10
-namespace ns_BSTArrayBase_MoveItems {
 void BSTArrayBase_MoveItems(uint64_t self, uint64_t apBuffer, uint32_t auiDestIndex, uint32_t auiSrcIndex, uint32_t auiCount, uint32_t auiElemSize)
 {
     static_cast<uint32_t>(memmove_s(reinterpret_cast<void*>((static_cast<uint64_t>((auiElemSize * auiDestIndex)) + apBuffer)), static_cast<size_t>((auiCount * auiElemSize)), reinterpret_cast<const void*>((static_cast<uint64_t>((auiSrcIndex * auiElemSize)) + apBuffer)), static_cast<size_t>((auiCount * auiElemSize))));
     return;
 }
-}   // namespace ns_BSTArrayBase_MoveItems
 
 // @f4 0x141b10d50
-namespace ns_BSTArrayBase_InitialReserve {
 class Arg1;
 
 class Arg1
@@ -57,10 +52,8 @@ unsigned char BSTArrayBase_InitialReserve(void*, Arg1* apArg1, unsigned int auiA
 	}
 	return 1;
 }
-}   // namespace ns_BSTArrayBase_InitialReserve
 
 // @f4 0x141b10d80
-namespace ns_BSTArrayBase_AddUninitialized {
 class DispatchInterface_60 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -100,7 +93,6 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
         }
     }
 }
-}   // namespace ns_BSTArrayBase_AddUninitialized
 
 // @f4 0x141b10f40
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiAllocSize, uint32_t auiNewAllocSize, uint32_t auiElemSize)
@@ -135,12 +127,10 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFu
 }
 
 // @f4 0x141b10fc0
-namespace ns_BSTArrayBase_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayBase_dtor()
 {
 }
-}   // namespace ns_BSTArrayBase_dtor
 
 // @f4 0x141b10fd0
 void** BSTArrayHeapAllocator_ctor(void** apThis)
@@ -471,7 +461,6 @@ bool BSTAlignedScrapArrayAllocatorBase_Allocate(uint64_t *self,uint8_t aucAlignm
 }   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Allocate
 
 // @f4 0x141b11850
-namespace ns_BSTAlignedScrapArrayAllocatorBase_Reallocate {
 extern "C" {
 __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t numberOfElements, const void* src, size_t count);
 void* ScrapHeap_Allocate(void*, size_t, size_t);
@@ -515,7 +504,6 @@ extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, u
     }
     return result;
 }
-}   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Reallocate
 
 // @f4 0x141b11960
 namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate {

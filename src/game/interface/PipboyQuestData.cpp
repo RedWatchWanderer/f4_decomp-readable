@@ -180,7 +180,6 @@ extern "C" void PipboyQuestData_DoClearData(Cls* self)
 }   // namespace ns_PipboyQuestData_DoClearData
 
 // @f4 0x140c353a0
-namespace ns_PipboyQuestData_DoClearSink {
 extern "C" void PlayerCharacterQuestEvent_UnregisterSink(void* self);
 extern "C" void TESQuestEvent_UnregisterSink(void* self);
 
@@ -192,7 +191,6 @@ extern "C" void PipboyQuestData_DoClearSink(void* self)
     void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
     TESQuestEvent_UnregisterSink(second);
 }
-}   // namespace ns_PipboyQuestData_DoClearSink
 
 // @f4 0x140c353f0
 namespace ns_PipboyQuestData_GetQuestFromInfo {
@@ -1072,7 +1070,6 @@ BSTTuple PipboyQuestData::PipboyQuestData_GetQuestKey(const BGSInstancedQuestObj
 }   // namespace ns_PipboyQuestData_GetQuestKey
 
 // @f4 0x140c381f0
-namespace ns_PipboyQuestData_lambda_66d059c1_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -1089,10 +1086,8 @@ int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_PipboyQuestData_lambda_66d059c1_operator_call
 
 // @f4 0x140c38220
-namespace ns_PipboyQuestData_lambda_66d059c1_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1112,7 +1107,6 @@ int PipboyQuestData_lambda_66d059c1_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PipboyQuestData_lambda_66d059c1_helper_func_cdecl
 
 // @f4 0x140c38250
 namespace ns_PipboyQuestData_lambda_4a972eba_operator_call {
@@ -1486,7 +1480,6 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
 }   // namespace ns_PipboyObject_CreateMember_BSFixedString
 
 // @f4 0x140c38a70
-namespace ns_Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator {
 struct SearchEntry
 {
     void* value;
@@ -1522,7 +1515,6 @@ int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* 
     }
     return result;
 }
-}   // namespace ns_Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x140c38ad0
 namespace ns_Find_BSTTuple_TESQuest_uint_BSScrapArrayAllocator {
@@ -1641,7 +1633,6 @@ void BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(BSTScatterTableB
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c38fa0
-namespace ns_IsInObjectArena_BGSQuestObjective {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -1702,7 +1693,6 @@ bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* v
     }
     return false;
 }
-}   // namespace ns_IsInObjectArena_BGSQuestObjective
 
 // @f4 0x140c39220
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData {
@@ -2105,7 +2095,6 @@ void* BSTArray_scalar_deleting_dtor_BGSInstancedQuestObjective(ArrayObject* obje
 }   // namespace ns_BSTArray_scalar_deleting_dtor_BGSInstancedQuestObjective
 
 // @f4 0x140c39c80
-namespace ns_PipboyPrimitiveValue_BSFixedString_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2132,7 +2121,6 @@ void* PipboyPrimitiveValue_BSFixedString_scalar_deleting_dtor(void** self, uint3
     }
     return self;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_scalar_deleting_dtor
 
 // @f4 0x140c39cf0
 namespace ns_BGSInstancedQuestObjective_scalar_deleting_dtor {
@@ -2636,17 +2624,14 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective(Entry* a_beg
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective
 
 // @f4 0x140c3a3b0
-namespace ns_PipboyPrimitiveValue_BSFixedString_GetType {
 // Type code reported by the fixed-string pipboy primitive value: the string
 // kind is 6. The value is a compile-time constant, so no state is read.
 unsigned char PipboyPrimitiveValue_BSFixedString_GetType()
 {
     return 6;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_GetType
 
 // @f4 0x140c3a3c0
-namespace ns_nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -2655,7 +2640,6 @@ struct UnkObject {
 unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId
 
 // @f4 0x140c3a3d0
 namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash {
@@ -2741,7 +2725,6 @@ void BGSInstancedQuestObjectiveArray::MoveItems(uint32_t destIndex, uint32_t src
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140c3a550
-namespace ns_PipboyPrimitiveValue_BSFixedString_OnValueChanged {
 void PipboyValue_SetDirty();
 
 void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
@@ -2749,23 +2732,18 @@ void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
     PipboyValue_SetDirty();
     return;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_OnValueChanged
 
 // @f4 0x140c3a560
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd {
 void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x140c3a570
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT {
 void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x140c3a580
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty {
@@ -2785,7 +2763,6 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 }   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty
 
 // @f4 0x140c3a590
-namespace ns_BGSInstancedQuestObjective_QFailed {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool BGSInstancedQuestObjective_QFailed(char* self)
 {
@@ -2794,10 +2771,8 @@ bool BGSInstancedQuestObjective_QFailed(char* self)
     bool value3 = value2 <= 1;
     return value3;
 }
-}   // namespace ns_BGSInstancedQuestObjective_QFailed
 
 // @f4 0x140c3a5a0
-namespace ns_BGSInstancedQuestObjective_QObjective {
 // Stand-in for the object this accessor reads its first field from.
 struct PointerObject
 {
@@ -2808,10 +2783,8 @@ void *BGSInstancedQuestObjective_QObjective(PointerObject *self)
 {
     return self->unk00;
 }
-}   // namespace ns_BGSInstancedQuestObjective_QObjective
 
 // @f4 0x140c3a5b0
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize {
 // Stand-in for the object this accessor reads a counter from.
 struct SizedObject
 {
@@ -2829,7 +2802,6 @@ int BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize(SizedObject *s
 {
     return self->unk38;
 }
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x140c3a5c0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective {
@@ -2926,7 +2898,6 @@ void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
 
 // @f4 0x140c3a6f0
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2943,7 +2914,6 @@ void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove(ArrayStora
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140c3a750
 namespace ns_BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective {
@@ -3544,7 +3514,6 @@ void init_DEG_1_PipboyQuestData()
 }   // namespace ns_init_DEG_1_PipboyQuestData
 
 // @f4 0x142a92400
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData {
 extern unsigned char EmptyIdentifierSC_PipboyQuestData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3552,7 +3521,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyQuestData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData
 
 // @f4 0x142a92410
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyQuestData {
@@ -3688,7 +3656,6 @@ void atexit_PipboyQuestData_FormIDKeySC() { BSFixedString_dtor(&PipboyQuestData_
 }   // namespace ns_atexit_PipboyQuestData_FormIDKeySC
 
 // @f4 0x142bd3c90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyQuestData {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -3707,7 +3674,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyQuestData
 
 // @f4 0x142bd3cf0
 namespace ns_atexit_PipboyQuestData_InstanceKeySC {

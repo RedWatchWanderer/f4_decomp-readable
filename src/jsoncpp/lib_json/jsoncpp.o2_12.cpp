@@ -6,7 +6,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141497990
-namespace ns_Json_ValueIteratorBase_index {
 // src: PC_PDB_2019 0x141497990
 // src: jsoncpp 1.6.2 src/lib_json/json_valueiterator.inl (ValueIteratorBase::index)
 
@@ -67,7 +66,6 @@ unsigned int ValueIteratorBase::index() const {
   return unsigned int(-1);
 }
 }
-}   // namespace ns_Json_ValueIteratorBase_index
 
 // @f4 0x141497a40
 namespace ns_std_Tree_insert_Tset_traits_basic_string {

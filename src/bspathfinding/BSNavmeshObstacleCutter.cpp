@@ -1409,7 +1409,6 @@ void Unknown_Cutter::BSNavmeshObstacleCutter_EnumerateBoundingTriangles(Unknown_
 }   // namespace ns_BSNavmeshObstacleCutter_EnumerateBoundingTriangles
 
 // @f4 0x14255fdb0
-namespace ns_AddVertex {
 extern "C" void BSNavmesh_AddVertex(void* self, const float* vec);
 
 extern "C" void AddVertex(void* self, const float* vec)
@@ -1420,7 +1419,6 @@ extern "C" void AddVertex(void* self, const float* vec)
     tmp[2] = vec[2];
     BSNavmesh_AddVertex(self, tmp);
 }
-}   // namespace ns_AddVertex
 
 // @f4 0x14255fe30
 namespace ns_GetAdjacentTriAndEdge {
@@ -1467,7 +1465,6 @@ bool GetAdjacentTriAndEdge(Mesh* mesh, uint16_t index, uint32_t edge, uint16_t* 
 }   // namespace ns_GetAdjacentTriAndEdge
 
 // @f4 0x14255ff70
-namespace ns_BSNavmeshObstacleCutter_lambda_ad760492_operator_call {
 extern "C" void BSNavmesh_AddCoverToEdge(void* self, uint16_t a, uint32_t b, uint32_t c);
 extern "C" void BSNavmesh_RemoveCoverFromEdge(void* self, uint16_t a, uint32_t b);
 
@@ -1489,7 +1486,6 @@ extern "C" int BSNavmeshObstacleCutter_lambda_ad760492_operator_call(void** self
     BSNavmesh_RemoveCoverFromEdge(obj, param->unk08, param->unk10);
     return 1;
 }
-}   // namespace ns_BSNavmeshObstacleCutter_lambda_ad760492_operator_call
 
 // @f4 0x14255ffd0
 namespace ns_BSNavmeshObstacleCutter_lambda_20d549fb_operator_call {
@@ -2254,7 +2250,6 @@ void EdgeCoverTable::BSTScatterTableBase_ForEachImpl_lambda_ad760492<UpdateEdgeC
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ad760492
 
 // @f4 0x1425605e0
-namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor {
 unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
@@ -2304,7 +2299,6 @@ unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __in
     }
     return (unsigned char)(v1003 != (__int64)0);
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor
 
 // @f4 0x142560660
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle {
@@ -3536,7 +3530,6 @@ bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short,
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshEdgeHandle
 
 // @f4 0x142561a00
-namespace ns_BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle {
 unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
@@ -3586,7 +3579,6 @@ unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 sel
     }
     return (unsigned char)(v1003 != (__int64)0);
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle
 
 // @f4 0x142561b40
 namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle {
@@ -3857,7 +3849,6 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTSca
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableDefaultKVStorage
 
 // @f4 0x142561f50
-namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
 // Forward declarations of types used by this function // src: PDB 1.10.155
 
 
@@ -3909,10 +3900,8 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScat
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x142562030
-namespace ns_BSNavmeshCoverEdge_SetVertexPosition {
 uint16_t BSNavmeshCoverEdge_GetVertexPositionIndex(float value);
 
 // Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `index` of the object's 16-bit table.
@@ -3920,7 +3909,6 @@ void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t index, float
 {
     table[index] = BSNavmeshCoverEdge_GetVertexPositionIndex(value);
 }
-}   // namespace ns_BSNavmeshCoverEdge_SetVertexPosition
 
 // @f4 0x142b40270
 namespace ns_init_DEG_1_BSNavmeshObstacleCutter {

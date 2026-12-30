@@ -18,7 +18,6 @@
 #include "types/NiUpdateData.h"
 
 // @f4 0x141cfe910
-namespace ns_BSLagBoneController_CopyMembers {
 extern __declspec(thread) int32_t etMemContextS;
 struct PhysicsCloneContext;
 struct AllocationContext
@@ -76,7 +75,6 @@ void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsCons
 
     allocationContext.Leave();
 }
-}   // namespace ns_BSLagBoneController_CopyMembers
 
 // @f4 0x141cfeba0
 // src: PC_PDB_2019 0x141cfeba0

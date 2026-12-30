@@ -3,7 +3,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x142b61ce0
-namespace ns_atexit_sRegionFactory {
 // Destroys the global ConcreteFormFactory<TESRegion, 61>: clears the factory slot of form type 61 (0x3d), then
 // destroys the base part.  src: RTTI (the vtable it stores)
 
@@ -32,4 +31,3 @@ void atexit_sRegionFactory()
 {
     sRegionFactory.ConcreteFormFactory<TESRegion, 61>::~ConcreteFormFactory();
 }
-}   // namespace ns_atexit_sRegionFactory

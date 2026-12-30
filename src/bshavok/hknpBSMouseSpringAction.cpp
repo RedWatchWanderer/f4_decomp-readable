@@ -127,7 +127,6 @@ void hknpBSMouseSpringAction_setWorldPosition(Object* object, const __m128* valu
 }   // namespace ns_hknpBSMouseSpringAction_setWorldPosition
 
 // @f4 0x141dc2080
-namespace ns_hknpBSMouseSpringAction_setGoalRotation {
 struct Float4
 {
     __m128 v;
@@ -166,7 +165,6 @@ void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* second,
     hkMatrix3f_mul(&local, second);
     output->result = local.rows;
 }
-}   // namespace ns_hknpBSMouseSpringAction_setGoalRotation
 
 // @f4 0x141dc20e0
 namespace ns_hknpBSMouseSpringAction_getWorldPosition {

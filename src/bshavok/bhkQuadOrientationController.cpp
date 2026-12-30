@@ -25,7 +25,6 @@ void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* obje
 }   // namespace ns_bhkQuadOrientationController_SetSizeImpl
 
 // @f4 0x141e168d0
-namespace ns_bhkQuadOrientationController_UpdateSupportQueryLocationsImpl {
 
 // Four floats in one 16-byte record.  src: reasoned name
 struct Vec4 {
@@ -70,7 +69,6 @@ void UpdateVectors(UpdateTarget* target, GameObject* obj)
         target->results[i].z += obj->field424;
     }
 }
-}   // namespace ns_bhkQuadOrientationController_UpdateSupportQueryLocationsImpl
 
 // @f4 0x141e16a50
 namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl {
@@ -139,7 +137,6 @@ void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientatio
 }
 
 // @f4 0x141e16e70
-namespace ns_bhkQuadOrientationController_IsContactPointTooHighImpl {
 struct ObjectElement
 {
     float unknown000;
@@ -171,7 +168,6 @@ bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Othe
     }
     return result;
 }
-}   // namespace ns_bhkQuadOrientationController_IsContactPointTooHighImpl
 
 // @f4 0x141e16ff0
 namespace ns_bhkQuadOrientationController_ResetSupportImpl {
@@ -371,7 +367,6 @@ int BSTArray_ForEach_lambda_39e30753(ElementList* list, void* context)
 }   // namespace ns_BSTArray_ForEach_lambda_39e30753
 
 // @f4 0x141e17d30
-namespace ns_hknpBSQuadOrientationCollector_ctor {
 struct hknpBSWorld;
 
 struct Collector
@@ -449,10 +444,8 @@ Collector* hknpBSQuadOrientationCollector_ctor(Collector* apThis, void* arWorld,
     (&apThis->m0)[0] = hknpBSQuadOrientationCollector_vftable;
     return apThis;
 }
-}   // namespace ns_hknpBSQuadOrientationCollector_ctor
 
 // @f4 0x141e17e20
-namespace ns_hknpBSQuadOrientationCollector_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -463,7 +456,6 @@ void hknpBSQuadOrientationCollector_dtor(void* self)
 {
     *(void**)self = hkBaseObject_vftable;
 }
-}   // namespace ns_hknpBSQuadOrientationCollector_dtor
 
 // @f4 0x141e17e30
 class MemoryManager;
@@ -527,7 +519,6 @@ uint64_t * hknpBSQuadOrientationCollector_scalar_deleting_dtor(uint64_t *argumen
 
 // @f4 0x141e17f30
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hknpBSQuadOrientationCollector_addHit {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #undef hkSse_floatTwo
 
@@ -719,7 +710,6 @@ void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
     }
 }
 }
-}   // namespace ns_hknpBSQuadOrientationCollector_addHit
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x142b149e0

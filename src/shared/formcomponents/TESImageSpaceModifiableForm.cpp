@@ -30,7 +30,6 @@ void TESImageSpaceModifiableForm_ClearDataComponent()
 }
 
 // @f4 0x14015afb0
-namespace ns_TESImageSpaceModifiableForm_InitComponent {
 struct File;
 
 struct Form {
@@ -121,7 +120,6 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, Form* form)
             form->unk1C8();
     }
 }
-}   // namespace ns_TESImageSpaceModifiableForm_InitComponent
 
 // @f4 0x14015b040
 class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}

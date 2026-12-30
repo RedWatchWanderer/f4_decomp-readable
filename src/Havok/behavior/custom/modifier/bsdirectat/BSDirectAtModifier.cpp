@@ -278,7 +278,6 @@ float BSDirectAtModifier_activate(uint64_t self)
 }
 
 // @f4 0x141f65b20
-namespace ns_BSDirectAtModifier_deactivate {
 struct Cls {
     uint8_t unk00[0xb1];
     uint8_t unk_b1;
@@ -306,7 +305,6 @@ extern "C" void BSDirectAtModifier_deactivate(Cls* self)
     self->unk_c8 = zero;
     self->unk_b4 = zero;
 }
-}   // namespace ns_BSDirectAtModifier_deactivate
 
 // @f4 0x141f65b60
 namespace ns_BSDirectAtModifier_cloneNode {

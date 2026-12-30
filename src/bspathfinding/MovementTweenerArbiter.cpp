@@ -210,12 +210,10 @@ unsigned char MovementTweenerArbiter_GetArbiterSaveType()
 }   // namespace ns_MovementTweenerArbiter_GetArbiterSaveType
 
 // @f4 0x1424f6760
-namespace ns_MovementTweenerArbiter_QClassArbiterSaveType {
 uint8_t MovementTweenerArbiter_QClassArbiterSaveType()
 {
     return 4;
 }
-}   // namespace ns_MovementTweenerArbiter_QClassArbiterSaveType
 
 // @f4 0x1424f6770
 namespace ns_MovementTweenerArbiter_RegisterWithController {
@@ -404,7 +402,6 @@ void MovementTweenerArbiter_ClearTweenerData(Object* apArg1)
 }   // namespace ns_MovementTweenerArbiter_ClearTweenerData
 
 // @f4 0x1424f6900
-namespace ns_MovementTweenerArbiter_InitTweeningCorrection {
 // src: reasoned layout from this function: a blackboard value (slot 1 takes the computed data)
 class TweenerBlackboardValue {
 public:
@@ -450,7 +447,6 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
     }
     arbiter->v02();
 }
-}   // namespace ns_MovementTweenerArbiter_InitTweeningCorrection
 
 // @f4 0x1424f6970
 namespace ns_MovementTweenerArbiter_GetTransform {
@@ -552,7 +548,6 @@ bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* 
 }
 
 // @f4 0x1424f6a70
-namespace ns_MovementTweenerArbiter_GetCorrection {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -566,7 +561,6 @@ struct UnkObject {
 void* MovementTweenerArbiter_GetCorrection(UnkObject* self) {
     return &self->unk30;
 }
-}   // namespace ns_MovementTweenerArbiter_GetCorrection
 
 // @f4 0x1424f6a80
 namespace ns_MovementTweenerArbiter_GetTweenerActive {
@@ -1382,7 +1376,6 @@ extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(TargetObject* se
 }   // namespace ns_MovementTweenerAgent_GetPipelineStageInterface
 
 // @f4 0x1424f73d0
-namespace ns_MovementTweenerAgent_GetTweenerAgentType {
 struct Virtual2
 {
 	virtual void F0();
@@ -1393,7 +1386,6 @@ void MovementTweenerAgent_GetTweenerAgentType(char* apThis)
 {
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
-}   // namespace ns_MovementTweenerAgent_GetTweenerAgentType
 
 // @f4 0x1424f73e0
 namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent {
@@ -1414,7 +1406,6 @@ void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t sta
 }   // namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent
 
 // @f4 0x1424f7410
-namespace ns_Find_IMovementTweenerAgent {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1429,7 +1420,6 @@ int32_t Find_IMovementTweenerAgent(BSTPointerArray* array, void* const* key, uin
     }
     return index;
 }
-}   // namespace ns_Find_IMovementTweenerAgent
 
 // @f4 0x1424f7460
 namespace ns_Find_IMovementTweenerAgent_BSTArrayHeapAllocator_IMovementTweenerAgent {
@@ -2062,12 +2052,10 @@ void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, Mov
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424f7d20
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1424f7d30
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems {
@@ -2306,7 +2294,6 @@ void atexit_IMovementQueryTweener_TypeString() { BSFixedString_dtor(&IMovementQu
 }   // namespace ns_atexit_IMovementQueryTweener_TypeString
 
 // @f4 0x142c025d0
-namespace ns_atexit_autoRegisterMovementTweenerArbiter {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementArbiter_vftable;
@@ -2316,7 +2303,6 @@ void atexit_autoRegisterMovementTweenerArbiter()
 {
     autoRegisterMovementTweenerArbiter = &IBSTCreator_MovementArbiter_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementTweenerArbiter
 
 // @f4 0x142c025e0
 namespace ns_atexit_bUseTweenedAnimationsSC {

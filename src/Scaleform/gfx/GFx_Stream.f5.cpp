@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1422fa590
-namespace ns_Scaleform_GFx_Stream_PopulateBuffer {
 struct StreamSource
 {
     virtual int32_t unk00() = 0;
@@ -94,4 +93,3 @@ bool Scaleform_GFx_Stream_PopulateBuffer(BufferedStream* self, int32_t requested
         return false;
     }
 }
-}   // namespace ns_Scaleform_GFx_Stream_PopulateBuffer

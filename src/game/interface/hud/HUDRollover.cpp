@@ -3563,7 +3563,6 @@ void BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived(ValueEventS
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived
 
 // @f4 0x140ab53a0
-namespace ns_BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent {
 void BSTValueEventSink_HUDRolloverStateEvent_OnEventReceived();
 
 int BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent()
@@ -3571,7 +3570,6 @@ int BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent()
     BSTValueEventSink_HUDRolloverStateEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent
 
 // @f4 0x140ab53b0
 // BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent: 16 bytes.
@@ -3943,7 +3941,6 @@ void BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(RegistrationLists
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink
 
 // @f4 0x140ab5a50
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3957,10 +3954,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent(void* storag
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab5ab0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3974,7 +3969,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab5b10
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent {
@@ -4248,7 +4242,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRol
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRollover
 
 // @f4 0x142a81440
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDRollover {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -4256,10 +4249,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDRollover
 
 // @f4 0x142a81450
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDRollover {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4272,7 +4263,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDRollover
 
 // @f4 0x142a814a0
 void atexit_atonexit(void* object);
@@ -4295,7 +4285,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover
 
 // @f4 0x142a814c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover {
 extern unsigned char EmptyIdentifierSC_HUDRollover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4303,7 +4292,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDRollover, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover
 
 // @f4 0x142bcaf80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRollover {

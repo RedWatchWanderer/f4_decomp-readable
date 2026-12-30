@@ -90,7 +90,6 @@ Object* hkbStateMachineInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbStateMachineInternalState_ctor
 
 // @f4 0x141de7670
-namespace ns_hkbStateMachineInternalState_operator_new_hkbStateMachineInternalStateReflection {
 // src: PC_PDB_2019 0x141de7670
 class hkbStateMachineInternalState {
 public:
@@ -101,10 +100,8 @@ void * hkbStateMachineInternalState::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbStateMachineInternalState_operator_new_hkbStateMachineInternalStateReflection
 
 // @f4 0x142affb50
-namespace ns_init_hkbStateMachineInternalStateClass {
 extern unsigned char hkbStateMachineInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbStateMachineInternalStateClass[];
@@ -115,7 +112,6 @@ void init_hkbStateMachineInternalStateClass()
 {
     hkClass_ctor(hkbStateMachineInternalStateClass, "hkbStateMachineInternalState", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkbStateMachineInternalStateClass_Members, 12, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateMachineInternalStateClass
 
 // @f4 0x142affbc0
 namespace ns_init_hkbStateMachineInternalStateTypeInfo {

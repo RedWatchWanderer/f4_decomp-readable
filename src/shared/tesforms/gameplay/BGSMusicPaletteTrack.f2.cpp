@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1404b6b60
-namespace ns_BGSMusicPaletteTrack_InitItem {
 class TESForm;
 class BSIMusicTrack;
 
@@ -125,4 +124,3 @@ void BGSMusicPaletteTrack::InitItem(TESForm* apOwner)
     if (fTrackDuration < fFadeOutTime)
         fFadeOutTime = fTrackDuration;
 }
-}   // namespace ns_BGSMusicPaletteTrack_InitItem

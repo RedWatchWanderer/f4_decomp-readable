@@ -1707,7 +1707,6 @@ void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(EventSinkLists* sour
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_RegisterSink
 
 // @f4 0x140a36900
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1721,7 +1720,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36960
 namespace ns_BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent {
@@ -1880,7 +1878,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDFatigueWarning
 
 // @f4 0x142a7a360
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFatigueWarning {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1893,7 +1890,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFatigueWarning
 
 // @f4 0x142a7a3b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning {

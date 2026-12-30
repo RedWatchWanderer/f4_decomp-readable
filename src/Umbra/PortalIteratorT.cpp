@@ -16,7 +16,6 @@ void Umbra_PortalIteratorT_1_dtor()
 }
 
 // @f4 0x142907e00
-namespace ns_Umbra_PortalIteratorT_1_init_MappedTile {
 namespace Umbra
 {
 // Type and member names are guesses, inferred from tile mapping and the portal ranges.
@@ -103,10 +102,8 @@ uint32_t Umbra_PortalIteratorT_1_init_MappedTile(PortalIterator& it, const Mappe
     return it.count + it.external.count;
 }
 }
-}   // namespace ns_Umbra_PortalIteratorT_1_init_MappedTile
 
 // @f4 0x1429084b0
-namespace ns_Umbra_PortalIteratorT_1_next {
 struct Elem { char data[16]; };
 
 struct __declspec(align(8)) RelPtr {
@@ -154,7 +151,6 @@ Elem* Iter::Next()
     _mm_prefetch((const char*)cur, _MM_HINT_T0);
     return r;
 }
-}   // namespace ns_Umbra_PortalIteratorT_1_next
 
 // @f4 0x14290e190
 namespace ns_Umbra_PortalIteratorT_1_init_MappedTome {
@@ -259,7 +255,6 @@ uint32_t PortalIterator::Umbra_PortalIteratorT_1_init_MappedTome(MappedTome& tom
 }   // namespace ns_Umbra_PortalIteratorT_1_init_MappedTome
 
 // @f4 0x1429159f0
-namespace ns_Umbra_PortalIteratorT_0_init {
 // Target: Umbra_PortalIteratorT_0_init (156 bytes)
 
 typedef unsigned int u32;
@@ -310,4 +305,3 @@ u32 Umbra_PortalIteratorT_0_init(Out* out, Src* src, Idx* a, Idx* b)
     _mm_prefetch(p, _MM_HINT_T0);
     return n;
 }
-}   // namespace ns_Umbra_PortalIteratorT_0_init

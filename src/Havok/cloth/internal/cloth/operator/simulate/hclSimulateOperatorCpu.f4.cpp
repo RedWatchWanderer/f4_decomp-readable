@@ -4,7 +4,6 @@
 #include "hkAabb16.h"
 
 // @f4 0x141ebf1d0
-namespace ns_hclSimulateOperator_computeContactPlanesCpu {
 extern unsigned long hkMonitorStream_m_instance;
 
 struct hkMonitorStreamState
@@ -184,4 +183,3 @@ void hclSimulateOperator::_computeContactPlanesCpu(hclSimClothInstance* simCloth
     _releaseStuckParticlesCpu(simClothInstance, contactPlanes);
     hkMonitorTimer("Et");
 }
-}   // namespace ns_hclSimulateOperator_computeContactPlanesCpu

@@ -20,7 +20,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_InitHavokForWaterfall {
 #define NIPOINT3COPY_SPECIAL_MEMBERS 1
 // src: PC_PDB_2019 0x1404076a0
 #define BSTARRAY_SPECIAL_MEMBERS 1
@@ -627,7 +626,6 @@ void TESObjectREFR::InitHavokForWaterfall()
     }
     pWaterfall->SetCurrent(pActionArray);
 }
-}   // namespace ns_TESObjectREFR_InitHavokForWaterfall
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -677,7 +677,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor(void* apA
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor
 
 // @f4 0x14016b930
-namespace ns_BSTScatterTableEntry_ctor_BGSActionData {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -696,7 +695,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSActionData(uint64_t a, const vo
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSActionData
 
 // @f4 0x14016b9c0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSActionData {
@@ -1044,7 +1042,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationS
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSequencer
 
 // @f4 0x1429ad0e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSequencer {
 extern unsigned char EmptyIdentifierSC_BGSAnimationSequencer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1052,7 +1049,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSequencer()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAnimationSequencer, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSequencer
 
 // @f4 0x142b585a0
 // Same code as 0x140043a30 (matched). Original name unknown.

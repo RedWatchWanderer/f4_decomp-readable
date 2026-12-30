@@ -1903,7 +1903,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToComba
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard
 
 // @f4 0x14117c1d0
-namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEvent {
 extern "C" void AutoSetCurrentCombatBehaviorThread_ctor(void* out, void* arg);
 extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
@@ -1928,7 +1927,6 @@ extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEv
     }
     AutoSetCurrentCombatBehaviorThread_dtor(local);
 }
-}   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEvent
 
 // @f4 0x14117d5b0
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {

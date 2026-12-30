@@ -645,7 +645,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath
 
 // @f4 0x142a730e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatSharedPath {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -653,7 +652,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatSharedPath
 
 // @f4 0x142a730f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath {
@@ -689,7 +687,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath
 
 // @f4 0x142a73120
-namespace ns_init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
 
@@ -699,7 +696,6 @@ void init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath()
     CombatEventT_CombatMovementRequestEvent_uiEventID = value;
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath
 
 // @f4 0x142a73140
 namespace ns_init_DEG_15_CombatSharedPath {
@@ -723,7 +719,6 @@ void init_DEG_1_CombatSharedPath()
 }
 
 // @f4 0x142a73180
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath {
 extern unsigned char EmptyIdentifierSC_CombatSharedPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -731,7 +726,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatSharedPath, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath
 
 // @f4 0x142a73190
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatSharedPath {

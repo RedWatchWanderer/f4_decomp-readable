@@ -554,7 +554,6 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateParams
 
 // @f4 0x14286c540
-namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO {
 struct Object {
     char pad00[8];
     bool visible;     // 08
@@ -574,7 +573,6 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO(Object* object)
         object->visible = toggled;
     }
 }
-}   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO
 
 // @f4 0x14286c570
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateComputeShaderParam {
@@ -992,7 +990,6 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
 }
 
 // @f4 0x14286d8b0
-namespace ns_ImageSpaceEffect_EffectDesc_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -1010,7 +1007,6 @@ extern "C" TargetStruct* ImageSpaceEffect_EffectDesc_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_ImageSpaceEffect_EffectDesc_ctor
 
 // @f4 0x14286d8d0
 extern int MemoryManager_Instance_uiinitFence;

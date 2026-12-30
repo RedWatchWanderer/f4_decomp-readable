@@ -80,13 +80,11 @@ bool CameraCaster_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_CameraCaster_lambda_4b841932_operator_call
 
 // @f4 0x1408245b0
-namespace ns_CameraCaster_GetCollisionGroup {
 // src: reasoned — constant 9
 int CameraCaster_GetCollisionGroup()
 {
     return 9;
 }
-}   // namespace ns_CameraCaster_GetCollisionGroup
 
 // @f4 0x1408245c0
 void* CameraCollisionRig_ctor(void** self) { *self = NULL; return self; }
@@ -165,7 +163,6 @@ void CameraCollisionRig_Destroy(OwningHolder* holder)
 }   // namespace ns_CameraCollisionRig_Destroy
 
 // @f4 0x1408246b0
-namespace ns_CameraCollisionRig_SamplePoints {
 void CameraCollisionRigImpl_SamplePoints(void* apObject);
 
 void CameraCollisionRig_SamplePoints(void** apThis)
@@ -173,7 +170,6 @@ void CameraCollisionRig_SamplePoints(void** apThis)
 	if (*apThis)
 		CameraCollisionRigImpl_SamplePoints(*apThis);
 }
-}   // namespace ns_CameraCollisionRig_SamplePoints
 
 // @f4 0x1408246d0
 namespace ns_CameraCollisionRig_CalculateAdjustment {
@@ -206,7 +202,6 @@ uint64_t* CameraCollisionRig_CalculateAdjustment(StampedThingHandle* handle, uin
 }   // namespace ns_CameraCollisionRig_CalculateAdjustment
 
 // @f4 0x140824710
-namespace ns_CameraCollisionRig_SetCollisionGroup {
 // src: reasoned name. An object with a packed word at +0x204: the low half and a 16-bit value in the high half.
 struct PackedWordOwner {
     char unk000[0x204];
@@ -233,7 +228,6 @@ void CameraCollisionRig_SetCollisionGroup(PackedWordHandle* handle, uint32_t val
         object->packed |= value << 16;
     }
 }
-}   // namespace ns_CameraCollisionRig_SetCollisionGroup
 
 // @f4 0x140824740
 namespace ns_CameraCollisionRig_Reset {
@@ -2157,7 +2151,6 @@ int CameraCaster_lambda_7d5d5e28_operator_call(TypeMatcher* matcher, Form** slot
 }   // namespace ns_CameraCaster_lambda_7d5d5e28_operator_call
 
 // @f4 0x140826c10
-namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster {
 struct EventKey
 {
     uint16_t type;
@@ -2224,7 +2217,6 @@ bool EventSender::isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster(const Eve
     }
     return true;
 }
-}   // namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster
 
 // @f4 0x140826cf0
 namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster {
@@ -5703,7 +5695,6 @@ void CameraCollisionRigImpl_dtor(CellGridOwner* owner)
 }   // namespace ns_CameraCollisionRigImpl_dtor
 
 // @f4 0x14082bd00
-namespace ns_bhkCollisionQueryRequest_dtor {
 // src: reasoned name. An object with a 16-bit use count in the low half of the word at +8 (the high half at +0xA
 // says whether counting is live); virtual slot 3 deletes it.
 class HalfCountedObject {
@@ -5746,7 +5737,6 @@ void bhkCollisionQueryRequest_dtor(HalfCountedHolder38* holder)
     }
     holder->object = 0;
 }
-}   // namespace ns_bhkCollisionQueryRequest_dtor
 
 // @f4 0x14082bd70
 namespace ns_CameraCollisionRigImpl_scalar_deleting_dtor {
@@ -6755,7 +6745,6 @@ void init_DEG_1_CameraCaster()
 }   // namespace ns_init_DEG_1_CameraCaster
 
 // @f4 0x142a6ccb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster {
 extern unsigned char EmptyIdentifierSC_CameraCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6763,7 +6752,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CameraCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster
 
 // @f4 0x142a6cda0
 extern float fHk2BSScaleSC_CameraCaster; // game units per metre (69.99125)
@@ -6850,7 +6838,6 @@ void init_bhkConvert_vHk2BSScaleSC_CameraCaster()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CameraCaster
 
 // @f4 0x142bc2bc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CameraCaster {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6865,4 +6852,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CameraCaster

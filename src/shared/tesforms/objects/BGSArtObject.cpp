@@ -10,14 +10,12 @@
 #include "BSFixedString.h"
 
 // @f4 0x1402e5200
-namespace ns_BGSArtObject_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSArtObject_lambda_3917b636_ctor
 
 // @f4 0x1402e5210
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -254,7 +252,6 @@ void CloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 }   // namespace ns_BGSArtObjectCloneTask_DoRequestHandles
 
 // @f4 0x1402e5970
-namespace ns_BGSArtObjectCloneTask_DoOnCollectionFinished {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern "C" void BackgroundProcessThread_AddTask(void* self, void* arg);
 
@@ -286,7 +283,6 @@ extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTa
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x1300);
     BackgroundProcessThread_AddTask(obj, self);
 }
-}   // namespace ns_BGSArtObjectCloneTask_DoOnCollectionFinished
 
 // @f4 0x1402e59c0
 namespace ns_BGSArtObjectCloneTask_Process {
@@ -1062,7 +1058,6 @@ void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1
 
 // @f4 0x1402e63d0
-namespace ns_NiPointer_BGSArtObjectCloneTask_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1083,7 +1078,6 @@ RefCounted** NiPointer_BGSArtObjectCloneTask_operator_assign(RefCounted** apThis
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_BGSArtObjectCloneTask_operator_assign
 
 // @f4 0x1402e6470
 namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1 {
@@ -1392,7 +1386,6 @@ void BSQueuedResourceCollection_DoForceLoad_BSModelDB_1(char* apThis)
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1
 
 // @f4 0x1402e6b20
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1 {
 // addr: 0x1402e6b20
 // src: public symbol PC_PDB_2019 0x1402e6b20
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
@@ -1451,7 +1444,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBS
     }
     return self->uiBusyCount;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1
 
 // @f4 0x1402e6bc0
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(void* apThis, int* apValue);
@@ -1581,21 +1573,16 @@ OBJECT_TYPE GetBGSArtObjectFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1402e6cc0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode {
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode
 
 // @f4 0x1402e6cd0
-namespace ns_BSQueuedResourceCollection_QRequestedHandles_BGSArtObject {
 struct Obj { char m_pad[1]; };
 Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return (Obj*)((char*)self + 0x88); }
-}   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_BGSArtObject
 
 // @f4 0x1402e6ce0
-namespace ns_NiPointer_BGSArtObjectCloneTask_Release {
 class ReferencedObject {
 public:
   virtual ~ReferencedObject();
@@ -1608,7 +1595,6 @@ void ReleaseReferencedObject(void *context, ReferencedObject *object) {
     delete object;
   }
 }
-}   // namespace ns_NiPointer_BGSArtObjectCloneTask_Release
 
 // @f4 0x1429c0f40
 extern unsigned char EmptyIdentifierSC_BGSArtObject[];
@@ -1620,7 +1606,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSArtObject()
 }
 
 // @f4 0x1429c0f50
-namespace ns_init_sArtObjectFactory {
 extern void* sArtObjectFactory;
 extern void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1633,4 +1618,3 @@ void init_sArtObjectFactory()
 	sArtObjectFactory = ConcreteObjectFormFactory_BGSArtObject_129_84_4_vftable;
 	atexit_atonexit(atexit_sArtObjectFactory);
 }
-}   // namespace ns_init_sArtObjectFactory

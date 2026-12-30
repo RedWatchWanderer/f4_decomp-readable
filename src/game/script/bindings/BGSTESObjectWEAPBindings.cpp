@@ -18,7 +18,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1414467f0
-namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -32,10 +31,8 @@ PairB220* BGSTESObjectWEAPBindings_lambda_3763db3e_ctor(PairB220* self, void* fi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_ctor
 
 // @f4 0x141446810
-namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -52,17 +49,14 @@ bool BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call(void*** self, void**
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call
 
 // @f4 0x141446850
-namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_ctor
 
 // @f4 0x141446860
 namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_operator_call {
@@ -107,7 +101,6 @@ bool BGSTESObjectWEAPBindings_lambda_4b841932_operator_call(void* context, Manag
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_4b841932_operator_call
 
 // @f4 0x141446a70
-namespace ns_GameScript_mem_Weapon_GetAmmo {
 struct Record
 {
     unsigned char unknown[0x200];
@@ -118,10 +111,8 @@ unsigned __int64 GameScript_mem_Weapon_GetAmmo(void*, void*, const Record* self)
 {
     return self->value;
 }
-}   // namespace ns_GameScript_mem_Weapon_GetAmmo
 
 // @f4 0x141446a80
-namespace ns_GameScript_BindTESObjectWEAPTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -131,7 +122,6 @@ void GameScript_BindTESObjectWEAPTypeToScript(Holder* holder)
 {
     holder->sink->Report(43, "Weapon");
 }
-}   // namespace ns_GameScript_BindTESObjectWEAPTypeToScript
 
 // @f4 0x141446c70
 namespace ns_BGSTESObjectWEAPBindings_lambda_dd5dc028_operator_call {
@@ -857,7 +847,6 @@ bool BSScript_NativeFunction2_HasStub_TESObjectWEAP(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESObjectWEAP
 
 // @f4 0x141447890
-namespace ns_BSScript_SelfTraits_TESObjectWEAP_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectWEAP_IsValid();
@@ -869,7 +858,6 @@ bool NiObject::BSScript_SelfTraits_TESObjectWEAP_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESObjectWEAP_IsValid
 
 // @f4 0x1414478a0
 namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_MarshallAndDispatch {
@@ -1317,7 +1305,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfad50
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectWEAPBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1332,7 +1319,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfade0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings {

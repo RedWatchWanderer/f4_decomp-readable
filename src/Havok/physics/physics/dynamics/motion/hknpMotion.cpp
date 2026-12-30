@@ -29,7 +29,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
 }
 
 // @f4 0x14174eb20
-namespace ns_hknpMotion_getInverseInertiaWorld {
 struct Matrix
 {
     __m128 rows[3];
@@ -75,7 +74,6 @@ void hknpMotion_getInverseInertiaWorld(Source* source, void* destination)
 
     hkMatrix3f_setMulInverse(destination, &scaled, &matrix);
 }
-}   // namespace ns_hknpMotion_getInverseInertiaWorld
 
 // @f4 0x14174ec70
 namespace ns_hknpMotion_getAngularVelocity {

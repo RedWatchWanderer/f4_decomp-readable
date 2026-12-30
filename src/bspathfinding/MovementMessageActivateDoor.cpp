@@ -79,7 +79,6 @@ extern "C" void MovementMessageDoor_Write(Cls* self, void* arg)
 }   // namespace ns_MovementMessageDoor_Write
 
 // @f4 0x142534b90
-namespace ns_MovementMessageDoor_Read {
 // The second argument's type is a stand-in whose virtual method at vtable slot 10
 // (offset 0x50) reports a flag through its out parameter.
 struct DoorMessage {
@@ -111,7 +110,6 @@ void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
         BSTPathingFactoryManager_Read_BSPathingDoor(msg, &state->unk10);
     }
 }
-}   // namespace ns_MovementMessageDoor_Read
 
 // @f4 0x142534be0
 namespace ns_MovementMessageDoor_FixupNumericID {
@@ -162,7 +160,6 @@ MovementMessageDoor::MovementMessageDoor(const DoorPtr& d) : door(d) {}
 }   // namespace ns_MovementMessageDoor_ctor_BSTSmartPointer
 
 // @f4 0x142534c50
-namespace ns_MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor {
 // MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor: MovementMessageApproachingDoor constructor: clears the message fields and
 // installs the vtable.
 
@@ -185,7 +182,6 @@ MovementMessageApproachingDoor* MovementMessageApproachingDoor::MovementMessageA
     this->MovementMessageApproachingDoor::~MovementMessageApproachingDoor();
     return this;
 }
-}   // namespace ns_MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor
 
 // @f4 0x142534c70
 namespace ns_MovementMessageApproachingDoor_ctor_BSTSmartPointer {
@@ -355,12 +351,10 @@ int MovementMessageActivateDoor_GetClassType()
 }
 
 // @f4 0x142534ed0
-namespace ns_MovementMessageActivateDoor_GetPathFollowerActionInterface {
 struct Obj {
     char m_pad[1];
 };
 Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)((char*)self + 0x18) : 0; }
-}   // namespace ns_MovementMessageActivateDoor_GetPathFollowerActionInterface
 
 // @f4 0x142534ef0
 namespace ns_MovementMessageActivateDoor_Init {
@@ -605,16 +599,13 @@ bool MovementMessageActivateDoor_Prepare(Slot* slot, Context* context, float* ou
 }   // namespace ns_MovementMessageActivateDoor_Prepare
 
 // @f4 0x142535140
-namespace ns_MovementMessageActivateDoor_Execute {
 // src: REASONED copies the selected field to the output and reports success.
 bool CopyDwordAt48ToOutput0(const void*, const uint32_t* fields, uint32_t* output) {
     output[0] = fields[18];
     return true;
 }
-}   // namespace ns_MovementMessageActivateDoor_Execute
 
 // @f4 0x142535150
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageApproachingDoor {
 struct Counted {
     void* vtable;
     volatile long refCount;
@@ -629,7 +620,6 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     }
     return target;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageApproachingDoor
 
 // @f4 0x142535170
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor {

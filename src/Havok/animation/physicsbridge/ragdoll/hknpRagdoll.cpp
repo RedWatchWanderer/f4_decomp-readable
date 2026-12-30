@@ -164,7 +164,6 @@ void hknpRagdoll_dtor(Object* apArg1)
 }   // namespace ns_hknpRagdoll_dtor
 
 // @f4 0x1418dc0c0
-namespace ns_hknpRagdoll_getPoseWorldSpace {
 extern unsigned char hkQsTransformf_identityStorage_2[];
 void hknpRagdoll_getPoseWorldSpace_2(void*, void*, void*, int);
 
@@ -172,7 +171,6 @@ void hknpRagdoll_getPoseWorldSpace(void* apArg1, void* apArg2)
 {
     hknpRagdoll_getPoseWorldSpace_2(apArg1, apArg2, hkQsTransformf_identityStorage_2, 0);
 }
-}   // namespace ns_hknpRagdoll_getPoseWorldSpace
 
 // @f4 0x1418dc0e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

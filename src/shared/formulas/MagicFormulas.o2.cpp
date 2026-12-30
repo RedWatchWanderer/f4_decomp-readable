@@ -310,7 +310,6 @@ float MagicFormulas_CalcConstantEffectEnchantmentDrain(float scalar)
 }   // namespace ns_MagicFormulas_CalcConstantEffectEnchantmentDrain
 
 // @f4 0x140665fc0
-namespace ns_MagicFormulas_CalcDiseaseTransferChance {
 extern const float fMagicDiseaseTransferMult_uValue_str;
 extern const float fMagicDiseaseTransferBase_uValue_str;
 
@@ -319,7 +318,6 @@ float MagicFormulas_CalcDiseaseTransferChance(int32_t rating) {
     int32_t clamped = rating < 100 ? rating : 100;
     return static_cast<float>(100 - clamped) * fMagicDiseaseTransferMult_uValue_str + fMagicDiseaseTransferBase_uValue_str;
 }
-}   // namespace ns_MagicFormulas_CalcDiseaseTransferChance
 
 // @f4 0x140665ff0
 namespace ns_MagicFormulas_CalcAccumulatingModifierEffectRate {
@@ -842,7 +840,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicFormulas()
 }
 
 // @f4 0x142ba66f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -857,7 +854,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas
 
 // @f4 0x142ba6750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas {

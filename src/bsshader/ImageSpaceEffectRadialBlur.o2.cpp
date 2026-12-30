@@ -87,7 +87,6 @@ void DestroyImageSpaceEffectRadialBlur(ImageSpaceEffectRadialBlur_Object* effect
 }   // namespace ns_ImageSpaceEffectRadialBlur_dtor
 
 // @f4 0x142899ff0
-namespace ns_ImageSpaceEffectRadialBlur_UpdateParams {
 // src: reasoned layout from this function: the image-space parameters (the radial-blur block at +0xF0)
 struct RadialBlurParameters {
     uint8_t unk000[0xf0];
@@ -129,10 +128,8 @@ bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* eff
     ImageSpaceShaderParam_SetPixelConstant_2(shader, 1, x, y, z, BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     return true;
 }
-}   // namespace ns_ImageSpaceEffectRadialBlur_UpdateParams
 
 // @f4 0x14289a420
-namespace ns_ImageSpaceEffectRadialBlur_scalar_deleting_dtor {
 struct ImageSpaceEffectRadialBlur
 {
     ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_scalar_deleting_dtor(uint32_t flags);
@@ -158,4 +155,3 @@ ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBl
     }
     return this;
 }
-}   // namespace ns_ImageSpaceEffectRadialBlur_scalar_deleting_dtor

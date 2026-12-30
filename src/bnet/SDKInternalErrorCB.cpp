@@ -8,7 +8,6 @@
 #include "shared/CallbackSlot.h"
 
 // @f4 0x1425af5e0
-namespace ns_bnet_SDKInternalErrorCB_ctor {
 
 struct CallbackOwnedPointer {
     CallbackOwnedPointer() : pointer(0), release(0) {}
@@ -62,7 +61,6 @@ Holder* bnet_SDKInternalErrorCB_ctor(Holder* dst, Owner* src)
     return dst;
 }
 
-}   // namespace ns_bnet_SDKInternalErrorCB_ctor
 
 // @f4 0x1425afc10
 void bnet_SDKInternalErrorCB_dtor(CallbackSlot* slot) {
@@ -74,7 +72,6 @@ void bnet_SDKInternalErrorCB_dtor(CallbackSlot* slot) {
 }
 
 // @f4 0x1425f3820
-namespace ns_bnet_SDKInternalErrorCB_Call {
 // A pending value: a handle, a length and an inline byte buffer.
 struct PendingResult {
     void* handle;
@@ -123,4 +120,3 @@ void bnet_SDKInternalErrorCB_Call(ResultOwner* owner, PendingResult* result)
         owner->target->Release();
     }
 }
-}   // namespace ns_bnet_SDKInternalErrorCB_Call

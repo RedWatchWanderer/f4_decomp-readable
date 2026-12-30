@@ -509,7 +509,6 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
 }
 
 // @f4 0x14028e640
-namespace ns_TESRegionDataManager_GetLastLoadedRegion {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -518,4 +517,3 @@ struct UnkObject {
 void* TESRegionDataManager_GetLastLoadedRegion(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_TESRegionDataManager_GetLastLoadedRegion

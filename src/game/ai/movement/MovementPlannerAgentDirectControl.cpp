@@ -151,12 +151,10 @@ void* MovementPlannerAgentDirectControl_QClassAgentType()
 }   // namespace ns_MovementPlannerAgentDirectControl_QClassAgentType
 
 // @f4 0x140f3bfc0
-namespace ns_MovementPlannerAgentDirectControl_GetAgentSaveType {
 uint8_t MovementPlannerAgentDirectControl_GetAgentSaveType()
 {
     return 0x88;
 }
-}   // namespace ns_MovementPlannerAgentDirectControl_GetAgentSaveType
 
 // @f4 0x140f3bfd0
 unsigned char MovementPlannerAgentDirectControl_QClassAgentSaveType()
@@ -1081,7 +1079,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 
 // @f4 0x142be54c0
-namespace ns_atexit_autoRegisterMovementPlannerAgentDirectControl {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1091,7 +1088,6 @@ void atexit_autoRegisterMovementPlannerAgentDirectControl()
 {
     autoRegisterMovementPlannerAgentDirectControl = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPlannerAgentDirectControl
 
 // @f4 0x142be54d0
 namespace ns_atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString {

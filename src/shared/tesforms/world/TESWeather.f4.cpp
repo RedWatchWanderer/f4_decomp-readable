@@ -627,7 +627,6 @@ bool TESWeather::Load(TESFile *apFile) {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14048e3f0
-namespace ns_TESFile_GetChunkDataStructStream_TESWeather_SpellData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -671,7 +670,6 @@ bool TESFile_GetChunkDataStructStream_TESWeather_SpellData(SaveSource* a_source,
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_TESWeather_SpellData
 
 // @f4 0x14048e470
 namespace ns_TESFile_GetChunkDataStructStream_TESWeather_WeatherSound {

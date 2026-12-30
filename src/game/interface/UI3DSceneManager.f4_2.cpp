@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142acf880
-namespace ns_init_UI3DSceneManager_fBookLightDiffuseColorB {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
@@ -29,4 +28,3 @@ int init_UI3DSceneManager_fBookLightDiffuseColorB()
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLightDiffuseColorB_Interface);
 }
-}   // namespace ns_init_UI3DSceneManager_fBookLightDiffuseColorB

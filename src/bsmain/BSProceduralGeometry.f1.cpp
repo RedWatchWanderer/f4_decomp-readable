@@ -3,7 +3,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x141cdc9d0
-namespace ns_BSProceduralGeometry_Lightning_GetRandomBranchPos {
 namespace BSRandom
 {
     // src: PC_PDB_2019 0x141b12d20
@@ -46,4 +45,3 @@ namespace BSProceduralGeometry
         }
     }
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_GetRandomBranchPos

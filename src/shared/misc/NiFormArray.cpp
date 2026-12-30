@@ -163,7 +163,6 @@ int32_t NiFormArray::GetIndexForForm(TESForm* form)
 }   // namespace ns_NiFormArray_GetIndexForForm
 
 // @f4 0x1401e21e0
-namespace ns_NiFormArray_GetFormAt {
 struct Array
 {
     uint8_t unknown000[8];
@@ -178,7 +177,6 @@ uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
         return array->items[index];
     return 0;
 }
-}   // namespace ns_NiFormArray_GetFormAt
 
 // @f4 0x1401e2200
 extern void* NiMalloc_uint64(unsigned __int64 size);
@@ -241,7 +239,6 @@ void LargePtrArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact
 
 // @f4 0x1401e2380
-namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow {
 // NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow: NiTArray<T*>::SetAtGrow: grows the array (by the grow-by amount) when the
 // index is beyond its capacity, then stores the element, keeping the highest-used size and
 // the count of non-null elements up to date. Returns the index.
@@ -290,7 +287,6 @@ unsigned int PointerNiTArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_S
     SetAt(a_index, a_element);
     return a_index;
 }
-}   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow
 
 // @f4 0x1401e2400
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize {

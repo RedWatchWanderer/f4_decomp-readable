@@ -17,7 +17,6 @@
 #include "types/hclClothInstance.h"
 
 // @f4 0x141dced60
-namespace ns_hclWorld_Options_ctor {
 // A small object whose first byte is a flag.
 struct FlagByte
 {
@@ -30,7 +29,6 @@ FlagByte* hclWorld_Options_ctor(FlagByte* self)
     self->flag = 1;
     return self;
 }
-}   // namespace ns_hclWorld_Options_ctor
 
 // @f4 0x141dcf0e0
 namespace ns_hclWorld_registerWithJobQueue {
@@ -1146,7 +1144,6 @@ void* hclWorld_getNextAvailableBuffer(Pool* pool)
 }   // namespace ns_hclWorld_getNextAvailableBuffer
 
 // @f4 0x141dd0350
-namespace ns_hclWorld_returnBuffer {
 struct SubscriberList {
     uint8_t unk00[0x50];
     void** entries;
@@ -1177,10 +1174,8 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
     }
     LeaveCriticalSection(&list->lock);
 }
-}   // namespace ns_hclWorld_returnBuffer
 
 // @f4 0x141dd03d0
-namespace ns_hclWorld_reusingBuffers {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1200,7 +1195,6 @@ unsigned int hclWorld_reusingBuffers(const Record* record)
 {
     return record->value > 0;
 }
-}   // namespace ns_hclWorld_reusingBuffers
 
 // @f4 0x141dd03e0
 // Answers whether the flag at offset 0x98 is set.
@@ -2405,7 +2399,6 @@ int BodyArray::hkArrayBase_hclCollidable_indexOf(Body* const& value, int first, 
 }   // namespace ns_hkArrayBase_hclCollidable_indexOf
 
 // @f4 0x141dd1b10
-namespace ns_hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs {
 // src: unknown (stand-in type; address 0x141dd1b10)
 
 // A two-field record: a 64-bit value followed by a 32-bit value.
@@ -2423,7 +2416,6 @@ void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, 
     unk00 = value;
     unk08 = flags;
 }
-}   // namespace ns_hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs
 
 // @f4 0x141dd1b20
 class hclWorldListener;

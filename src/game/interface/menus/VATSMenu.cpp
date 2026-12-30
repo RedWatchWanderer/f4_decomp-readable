@@ -217,7 +217,6 @@ void VATSMenu_dtor(char* self)
 }   // namespace ns_VATSMenu_dtor
 
 // @f4 0x140bd3d30
-namespace ns_VATSMenu_ShouldHandleEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void VATSMenu_ShouldHandleEvent(char* self)
 {
@@ -225,7 +224,6 @@ void VATSMenu_ShouldHandleEvent(char* self)
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[1]((value1 + 0xB0));
 }
-}   // namespace ns_VATSMenu_ShouldHandleEvent
 
 // @f4 0x140bd3e60
 namespace ns_VATSMenu_HandleEvent_CursorMoveEvent {
@@ -239,7 +237,6 @@ void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
 }   // namespace ns_VATSMenu_HandleEvent_CursorMoveEvent
 
 // @f4 0x140bd3e80
-namespace ns_VATSMenu_HandleEvent_ThumbstickEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void VATSMenu_HandleEvent_ThumbstickEvent(char* self)
 {
@@ -247,7 +244,6 @@ void VATSMenu_HandleEvent_ThumbstickEvent(char* self)
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[4]((value1 + 0xB0));
 }
-}   // namespace ns_VATSMenu_HandleEvent_ThumbstickEvent
 
 // @f4 0x140bd3ea0
 namespace ns_VATSMenu_ProcessEvent {
@@ -6193,7 +6189,6 @@ int Find_TargetHeading(Self* self, int* arValue, unsigned int start)
 }   // namespace ns_Find_TargetHeading
 
 // @f4 0x140be1450
-namespace ns_Find_VATSMenu {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6208,7 +6203,6 @@ int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIn
     }
     return index;
 }
-}   // namespace ns_Find_VATSMenu
 
 // @f4 0x140be14a0
 namespace ns_Find_lambda_72e0ffac {
@@ -7206,7 +7200,6 @@ int KeyedEntryGroups::BSTArray_ForEach_lambda_b157552f(FindKeyVisitor& visitor)
 }   // namespace ns_BSTArray_ForEach_lambda_b157552f
 
 // @f4 0x140be1c70
-namespace ns_BSTArray_ForEach_lambda_cd0547c1 {
 struct InventoryEntry {
     uint64_t data[4];
 };
@@ -7244,7 +7237,6 @@ int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_cd0547c1
 
 // @f4 0x140be1ce0
 namespace ns_BSTArray_ForEach_lambda_d574a3c9 {
@@ -8601,7 +8593,6 @@ void* HUDActionPointData_ctor(Object* apArg1)
 }   // namespace ns_HUDActionPointData_ctor
 
 // @f4 0x140be3cc0
-namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor {
 void BSFixedString_ctor(char*);
 void BSGFxDisplayObject_DisplayObjectInit_ctor(char*);
 
@@ -8614,7 +8605,6 @@ char* VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor(char* self)
     *reinterpret_cast<uint8_t*>((self + 0x11C)) = 0x0;
     return self;
 }
-}   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor
 
 // @f4 0x140be3e30
 namespace ns_BSScrapArray_BSTTuple_float_bool_dtor {
@@ -10814,7 +10804,6 @@ void BSTSmallArrayHeapAllocator_2944_Allocate(void* apArg1, void* apArg2, void* 
 }   // namespace ns_BSTSmallArrayHeapAllocator_2944_Allocate
 
 // @f4 0x140be5d50
-namespace ns_BSWrap_int {
 void BSWrap_int(uint64_t ariVal, uint32_t aiMin, uint32_t aiMax)
 {
     if (!(static_cast<int32_t>(aiMin) >= static_cast<int32_t>(aiMax))) {
@@ -10828,7 +10817,6 @@ void BSWrap_int(uint64_t ariVal, uint32_t aiMin, uint32_t aiMax)
         }
     }
 }
-}   // namespace ns_BSWrap_int
 
 // @f4 0x140be5da0
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent {
@@ -11459,12 +11447,10 @@ void BSTSmallArrayHeapAllocator_2944_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_2944_Deallocate
 
 // @f4 0x140be6430
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems
 
 // @f4 0x140be6440
 namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems {
@@ -11475,12 +11461,10 @@ void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140be6450
-namespace ns_BSTArray_DestructItems_BGSBodyPart {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSBodyPart()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSBodyPart
 
 // @f4 0x140be6460
 namespace ns_BSTArray_DestructItems_ActionInfo_168 {
@@ -13809,7 +13793,6 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(Obje
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink
 
 // @f4 0x140be93b0
-namespace ns_std_unique_ptr_reset_VATSMenuPrivate {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -13824,4 +13807,3 @@ void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObjec
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_VATSMenuPrivate

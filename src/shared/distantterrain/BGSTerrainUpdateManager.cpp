@@ -72,7 +72,6 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
 }   // namespace ns_BGSQueuedTerrainUpgrade_ctor
 
 // @f4 0x1407c8600
-namespace ns_BGSQueuedTerrainUpgrade_QReady {
 // src: PC_PDB_2019 0x1407c8600
 
 struct TESForm
@@ -122,7 +121,6 @@ bool FormList::AreAllReferences() const
 
     return true;
 }
-}   // namespace ns_BGSQueuedTerrainUpgrade_QReady
 
 // @f4 0x1407c8680
 namespace ns_BGSQueuedTerrainUpgrade_Perform {
@@ -448,7 +446,6 @@ void BGSQueuedTerrainDowngrade_Cancel(Object* apThis)
 }   // namespace ns_BGSQueuedTerrainDowngrade_Cancel
 
 // @f4 0x1407c8a00
-namespace ns_BGSQueuedTerrainInitialLoad_QReady {
 // The load task holding the object.  src: RTTI (BGSQueuedTerrainInitialLoad)
 struct QueuedTerrainInitialLoad {
     uint8_t m_pad00[0x18];
@@ -468,7 +465,6 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
 
     return (char)(uintptr_t)pObject;
 }
-}   // namespace ns_BGSQueuedTerrainInitialLoad_QReady
 
 // @f4 0x1407c8a30
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
@@ -921,7 +917,6 @@ void BGSQueuedObjectUpgrade::Cancel() {
 }
 
 // @f4 0x1407c8f40
-namespace ns_BGSQueuedObjectDowngrade_QReady {
 // The downgrade task holding the object.  src: RTTI (BGSQueuedObjectDowngrade)
 struct QueuedObjectDowngrade {
     uint8_t m_pad00[0x18];
@@ -941,7 +936,6 @@ char BGSQueuedObjectDowngrade_QReady(QueuedObjectDowngrade* self)
 
     return (char)(uintptr_t)pObject;
 }
-}   // namespace ns_BGSQueuedObjectDowngrade_QReady
 
 // @f4 0x1407c8f70
 namespace ns_BGSQueuedObjectDowngrade_Perform {
@@ -1017,7 +1011,6 @@ void BGSQueuedObjectDowngrade_Cancel(Object* apThis)
 }   // namespace ns_BGSQueuedObjectDowngrade_Cancel
 
 // @f4 0x1407c9080
-namespace ns_BGSQueuedObjectInitialLoad_QReady {
 // The initial-load task holding the object.  src: RTTI (BGSQueuedObjectInitialLoad)
 struct QueuedObjectInitialLoad {
     uint8_t m_pad00[0x18];
@@ -1037,7 +1030,6 @@ char BGSQueuedObjectInitialLoad_QReady(QueuedObjectInitialLoad* self)
 
     return (char)(uintptr_t)pObject;
 }
-}   // namespace ns_BGSQueuedObjectInitialLoad_QReady
 
 // @f4 0x1407c90b0
 namespace ns_BGSQueuedObjectInitialLoad_Perform {
@@ -1102,7 +1094,6 @@ bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
 }
 
 // @f4 0x1407c91c0
-namespace ns_BGSTerrainUpdateManager_ProcessUpdates {
 struct Item
 {
     virtual void unk00(int flags) = 0;
@@ -1165,10 +1156,8 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
     if (changed)
         TES_InitDistantTextureBlending(tes_2);
 }
-}   // namespace ns_BGSTerrainUpdateManager_ProcessUpdates
 
 // @f4 0x1407c92d0
-namespace ns_BGSTerrainUpdateManager_CancelAllUpdates {
 // An array element with a virtual release entry point.  src: reasoned name
 struct Element {
     virtual void DeleteThis(int32_t freeMemory);
@@ -1194,7 +1183,6 @@ void ReleaseAll(ElementArray* self)
         self->base.size = 0;
     }
 }
-}   // namespace ns_BGSTerrainUpdateManager_CancelAllUpdates
 
 // @f4 0x1407c9330
 namespace ns_BGSTerrainUpdateManager_RequestTerrainExistence {
@@ -2733,7 +2721,6 @@ bool BGSQueuedTerrainInitialLoad::CheckValid() {
 }   // namespace ns_BGSQueuedTerrainInitialLoad_CheckValid
 
 // @f4 0x1407ca800
-namespace ns_BGSQueuedTerrainUpgrade_CheckValid {
 struct CellNode
 {
     std::aligned_storage<0x30, 8>::type nodeData;
@@ -2782,7 +2769,6 @@ bool BGSQueuedTerrainUpgrade_CheckValid(const CellQuery* query)
 notReady:
     return false;
 }
-}   // namespace ns_BGSQueuedTerrainUpgrade_CheckValid
 
 // @f4 0x1407ca850
 namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems {
@@ -2889,7 +2875,6 @@ int BGSQueuedTerrainUpgrade_QUpdateType(const BGSQueuedTerrainUpgrade*)
 }   // namespace ns_BGSQueuedTerrainUpgrade_QUpdateType
 
 // @f4 0x1407ca930
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2907,4 +2892,3 @@ void BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove(void* storage,
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove

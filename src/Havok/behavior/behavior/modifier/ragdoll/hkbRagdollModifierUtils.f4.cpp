@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141fccd90
-namespace ns_hkbRagdollModifierUtils_keyframeBonesModifierModify {
 template <class T>
 class hkLocalArray : public hkArray<T>
 {
@@ -228,4 +227,3 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
         }
     }
 }
-}   // namespace ns_hkbRagdollModifierUtils_keyframeBonesModifierModify

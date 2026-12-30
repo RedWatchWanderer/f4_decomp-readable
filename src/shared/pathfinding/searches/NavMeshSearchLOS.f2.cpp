@@ -340,7 +340,6 @@ void NavMeshSearchLOS::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNav
 }   // namespace ns_NavMeshSearchLOS_SetNodeData
 
 // @f4 0x14078b630
-namespace ns_NavMeshSearchLOS_IsGoalNode {
 struct Point { volatile float x; volatile float y; volatile float z; };
 
 struct vc0 {
@@ -483,4 +482,3 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     v1078 = false;
     return v1078;
 }
-}   // namespace ns_NavMeshSearchLOS_IsGoalNode

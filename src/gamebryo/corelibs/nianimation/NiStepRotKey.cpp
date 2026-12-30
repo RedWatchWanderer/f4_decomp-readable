@@ -87,11 +87,9 @@ void NiStepRotKey_RegisterSupportedFunctions(int a_row, int a_column)
 }   // namespace ns_NiStepRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c51ca0
-namespace ns_NiStepRotKey_SaveToStream {
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiRotKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiStepRotKey_SaveToStream
 
 // @f4 0x141c51d00
 // Same code as 0x1420863b0 (matched). Original name unknown.
@@ -138,7 +136,6 @@ void NiStepRotKey_FillDerivedVals(void)
 }
 
 // @f4 0x141c52100
-namespace ns_NiStepRotKey_ctor {
 // NiStepRotKey_ctor: resets a keyed value: time -1 and all four components zero. Returns it.
 
 struct Float4Value
@@ -165,7 +162,6 @@ TimedFloat4* TimedFloat4::NiStepRotKey_ctor()
     value.NiQuaternion_ctor(0.0f, 0.0f, 0.0f, 0.0f);
     return this;
 }
-}   // namespace ns_NiStepRotKey_ctor
 
 // @f4 0x141c52130
 namespace ns_NiStepRotKeyautoloader_ctor {

@@ -3240,7 +3240,6 @@ void Destroy(BSTDerivedCreator<MovementParametersFixed, IMovementParameters>* cr
 }   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy
 
 // @f4 0x140f23e60
-namespace ns_BSTScatterTableKernel_DestructEntry_IMovementParameters {
 struct Self {
     void* f0;
     void* f1;
@@ -3251,7 +3250,6 @@ void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_IMovementParameters
 
 // @f4 0x140f23e70
 namespace ns_BSTScatterTableKernel_GetNewEntry_IMovementParameters {

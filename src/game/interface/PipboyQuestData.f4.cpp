@@ -2268,7 +2268,6 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
 }   // namespace ns_BSTObjectArena_ForEach_PipboyObject
 
 // @f4 0x140c39080
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData {
 struct ScatterKey {
     void* first;
     uint64_t second;
@@ -2349,7 +2348,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData
 
 // @f4 0x140c392c0
 namespace ns_BGSQuestObjective_VisitTargets_nsQuestMenuUtils {

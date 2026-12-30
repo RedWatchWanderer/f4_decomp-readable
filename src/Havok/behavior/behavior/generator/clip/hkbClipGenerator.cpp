@@ -3916,7 +3916,6 @@ void* hkbClipTriggerArray_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }   // namespace ns_hkbClipTriggerArray_scalar_deleting_dtor
 
 // @f4 0x1418aff40
-namespace ns_hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate {
 struct hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct
 {
     void* unk00;
@@ -3942,10 +3941,8 @@ extern "C" void hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeal
     self->unk00 = nullptr;
     self->unk0c = 0x80000000U;
 }
-}   // namespace ns_hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate
 
 // @f4 0x1418affa0
-namespace ns_hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate {
 class PooledBlockHeap
 {
 public:
@@ -3973,7 +3970,6 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
     array->data = nullptr;
     array->capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate
 
 // @f4 0x1418b0000
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {

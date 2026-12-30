@@ -38,7 +38,6 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
 }
 
 // @f4 0x141e1a200
-namespace ns_hkaNpRagdollPenetrationDetector_resetBoneStates {
 struct IntArrayOwner
 {
     char unk00[0x28];
@@ -59,10 +58,8 @@ void hkaNpRagdollPenetrationDetector_resetBoneStates(IntArrayOwner* owner)
     }
     owner->flag = 0;
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_resetBoneStates
 
 // @f4 0x141e1a240
-namespace ns_hkArrayUtil_constructWithCopy_BonePenetration {
 struct Rotation {
     __m128 column0;
     __m128 column1;
@@ -82,7 +79,6 @@ void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, co
         } while (--left);
     }
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_BonePenetration
 
 // @f4 0x141e1a270
 // Copies one source value into a run of destination slots.  src: reasoned name
@@ -346,7 +342,6 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus
 
 // @f4 0x141e1a530
-namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack {
 struct Object
 {
     __m128 unk00;
@@ -378,7 +373,6 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
 
     array->size++;
 }
-}   // namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack
 
 // @f4 0x141e1a5a0
 namespace ns_hkArrayBase_reserve_hkaNpRagdollPenetrationDetector {

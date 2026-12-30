@@ -228,7 +228,6 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu_140bb8c10* menu, const BSFixed
 }   // namespace ns_SPECIALMenu_OnButtonEventRelease
 
 // @f4 0x140bb8dc0
-namespace ns_SPECIALMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void SPECIALMenu_MapCodeObjectFunctions(void* apArg1)
@@ -243,7 +242,6 @@ void SPECIALMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "StopPerkSound", 7);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "confirmResetPoints", 8);
 }
-}   // namespace ns_SPECIALMenu_MapCodeObjectFunctions
 
 // @f4 0x140bb8e90
 #pragma push_macro("SF_INLINE")
@@ -952,7 +950,6 @@ void SPECIALMenu_PlayPerkSound(Object* __restrict apArg1, void* apArg2)
 }   // namespace ns_SPECIALMenu_PlayPerkSound
 
 // @f4 0x140bba600
-namespace ns_LoadValidChars {
 struct BSResourceNiBinaryStream {
     struct Functions {
         void (*destroy)(BSResourceNiBinaryStream*);
@@ -1008,7 +1005,6 @@ void LoadValidChars() {
         stream.BSResourceNiBinaryStream_dtor();
     }
 }
-}   // namespace ns_LoadValidChars
 
 // @f4 0x140bba850
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -1116,7 +1112,6 @@ bool SPECIALMenu_lambda_6cad098c_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_SPECIALMenu_lambda_6cad098c_helper_func_cdecl
 
 // @f4 0x140bbaaf0
-namespace ns_Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1131,7 +1126,6 @@ int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray
     }
     return index;
 }
-}   // namespace ns_Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140bbab40
 namespace ns_Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent {
@@ -1472,7 +1466,6 @@ void* ScalarDeletingDestructor(nsSPECIALMenu::ConfirmResetPointsCallback* object
 }   // namespace ns_nsSPECIALMenu_ConfirmResetPointsCallback_scalar_deleting_dtor
 
 // @f4 0x140bbb070
-namespace ns_SPECIALMenu_scalar_deleting_dtor {
 extern "C" void SPECIALMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -1492,7 +1485,6 @@ void *ObjectStub::SPECIALMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_SPECIALMenu_scalar_deleting_dtor
 
 // @f4 0x140bbb0b0
 namespace ns_BSTArray_Add_SPECIALMenuEvent {
@@ -1973,7 +1965,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIA
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu
 
 // @f4 0x142a8a7d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SPECIALMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1981,7 +1972,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SPECIALMenu
 
 // @f4 0x142a8a7e0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -2052,7 +2042,6 @@ void init_DEG_1_SPECIALMenu()
 }   // namespace ns_init_DEG_1_SPECIALMenu
 
 // @f4 0x142a8a8a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SPECIALMenu {
 extern unsigned char EmptyIdentifierSC_SPECIALMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2060,7 +2049,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SPECIALMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SPECIALMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SPECIALMenu
 
 // @f4 0x142a8a8b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SPECIALMenu {
@@ -2106,7 +2094,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu
 
 // @f4 0x142a8a930
-namespace ns_init_g_SPECIALMenuFactory {
 // InitSPECIALMenuUI: lazily create the shared UI object in its static storage,
 // then register the SPECIAL menu page with its callback.
 // src: reasoned name from the "SPECIALMenu" argument and the registration callee.
@@ -2128,7 +2115,6 @@ void InitSPECIALMenuUI()
     }
     UI_RegisterMenu(obj, "SPECIALMenu", TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_SPECIALMenuFactory
 
 // @f4 0x142a8a970
 

@@ -36,13 +36,11 @@ void cleanupLoadedObjecthkDocumentationAttribute()
 }
 
 // @f4 0x141994db0
-namespace ns_cleanupLoadedObjecthkGizmoAttribute {
 // Nothing to unload for a modeller node type attribute.
 // src: PC_PDB_2019 0x141994db0
 void cleanupLoadedObjecthkModelerNodeTypeAttribute()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkGizmoAttribute
 
 // @f4 0x141994dc0
 namespace ns_cleanupLoadedObjecthkLinkAttribute {
@@ -77,11 +75,9 @@ void cleanupLoadedObjecthkRangeInt32Attribute_hkAttributesReflection()
 }   // namespace ns_cleanupLoadedObjecthkRangeInt32Attribute
 
 // @f4 0x141994e00
-namespace ns_cleanupLoadedObjecthkRangeRealAttribute {
 void cleanupLoadedObjecthkRangeRealAttribute()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkRangeRealAttribute
 
 // @f4 0x141994e10
 namespace ns_cleanupLoadedObjecthkScriptableAttribute {
@@ -222,7 +218,6 @@ void init_hkGizmoAttributeClass()
 }   // namespace ns_init_hkGizmoAttributeClass
 
 // @f4 0x142ae4090
-namespace ns_init_hkGizmoAttributeClass_Members {
 extern uint64_t hkGizmoAttributeGizmoTypeEnum;
 extern uint64_t hkGizmoAttributeClass_Members_2_m_enum;
 
@@ -230,7 +225,6 @@ void init_hkGizmoAttributeClass_Members()
 {
     hkGizmoAttributeClass_Members_2_m_enum = hkGizmoAttributeGizmoTypeEnum;
 }
-}   // namespace ns_init_hkGizmoAttributeClass_Members
 
 // @f4 0x142ae40a0
 extern unsigned char hkLinkAttributeEnums[];
@@ -372,7 +366,6 @@ void init_hkSemanticsAttributeClass()
 }
 
 // @f4 0x142ae4390
-namespace ns_init_hkSemanticsAttributeClass_Members {
 extern uint64_t hkSemanticsAttributeSemanticsEnum;
 extern uint64_t hkSemanticsAttributeClass_Members_0_m_enum;
 
@@ -380,7 +373,6 @@ void init_hkSemanticsAttributeClass_Members()
 {
     hkSemanticsAttributeClass_Members_0_m_enum = hkSemanticsAttributeSemanticsEnum;
 }
-}   // namespace ns_init_hkSemanticsAttributeClass_Members
 
 // @f4 0x142ae43a0
 namespace ns_init_hkUiAttributeClass {

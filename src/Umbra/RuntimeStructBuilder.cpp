@@ -11,7 +11,6 @@
 #include <limits.h>
 
 // @f4 0x1428e4730
-namespace ns_Umbra_RuntimeStructBuilder_beginStruct_Umbra_ImpTile {
 struct BufferSection {
     int beginOffset;
     int endOffset;
@@ -56,7 +55,6 @@ uint8_t* NestedBufferWriter::BeginZeroedSection80(int& relativeOffset) {
     sections[sectionDepth].endOffset = sectionEnd;
     return header;
 }
-}   // namespace ns_Umbra_RuntimeStructBuilder_beginStruct_Umbra_ImpTile
 
 // @f4 0x1428e4800
 namespace ns_Umbra_RuntimeStructBuilder_beginStruct_Umbra_ImpTome {

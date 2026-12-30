@@ -247,7 +247,6 @@ void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* other)
 }   // namespace ns_TESModel_CopyComponent
 
 // @f4 0x14015ffd0
-namespace ns_TESModel_LoadFlags {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
@@ -258,7 +257,6 @@ uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
     *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
     return static_cast<uint32_t>(value2);
 }
-}   // namespace ns_TESModel_LoadFlags
 
 // @f4 0x140160010
 namespace ns_TESModel_SetModel {
@@ -324,7 +322,6 @@ void TESModel_GetDistantModelName(const ModelComponent* model, char* path)
 }   // namespace ns_TESModel_GetDistantModelName
 
 // @f4 0x1401601e0
-namespace ns_TESModel_LoadModelChildDataChunk {
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
 
 extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
@@ -335,7 +332,6 @@ extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
     uint8_t* p = static_cast<uint8_t*>(self);
     TESModel_LoadModelChildDataChunkIntoArrays(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, arg);
 }
-}   // namespace ns_TESModel_LoadModelChildDataChunk
 
 // @f4 0x140160230
 namespace ns_TESModel_LoadModelChildDataChunkIntoArrays_BSTArray {
@@ -1153,7 +1149,6 @@ void AllocatorArray::BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor
 
 // @f4 0x140161960
-namespace ns_TESModel_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1182,7 +1177,6 @@ void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_TESModel_scalar_deleting_dtor
 
 // @f4 0x1401619e0
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add {
@@ -1404,7 +1398,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel(void) {
 }
 
 // @f4 0x1429ac8a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModel {
 extern unsigned char EmptyIdentifierSC_TESModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1412,7 +1405,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModel
 
 // @f4 0x142b58140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel {

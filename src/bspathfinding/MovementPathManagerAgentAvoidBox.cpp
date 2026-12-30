@@ -143,7 +143,6 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
 }   // namespace ns_MovementPathManagerAgentAvoidBox_dtor
 
 // @f4 0x14254b3c0
-namespace ns_MovementPathManagerAgentAvoidBox_RegisterWithController {
 struct Setter {
     void* f00;
     void* f08;
@@ -156,7 +155,6 @@ struct Setter {
 void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter* self, void* value) {
     self->value28 = value;
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_RegisterWithController
 
 // @f4 0x14254b3d0
 namespace ns_MovementPathManagerAgentAvoidBox_UnregisterWithController {
@@ -214,7 +212,6 @@ void MovementPathManagerAgentAvoidBox_Activate(Object* apArg1)
 }   // namespace ns_MovementPathManagerAgentAvoidBox_Activate
 
 // @f4 0x14254b440
-namespace ns_MovementPathManagerAgentAvoidBox_Deactivate {
 class MovementPathManagerAgentAvoidBox_Deactivate_Interface
 {
 public:
@@ -239,7 +236,6 @@ void MovementPathManagerAgentAvoidBox_Deactivate_Owner::MovementPathManagerAgent
 {
     part.Run();
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_Deactivate
 
 // @f4 0x14254b460
 namespace ns_MovementPathManagerAgentAvoidBox_GetAgentType {
@@ -280,10 +276,8 @@ void* MovementPathManagerAgentAvoidBox_QClassAgentType()
 }
 
 // @f4 0x14254b520
-namespace ns_MovementPathManagerAgentAvoidBox_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementPathManagerAgentAvoidBox_GetAgentSaveType() { return 16; }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_GetAgentSaveType
 
 // @f4 0x14254b530
 // Returns a fixed byte-sized constant.
@@ -447,7 +441,6 @@ void MovementPathManagerAgentAvoidBox_AddRestrictionsForRepath(MovementPathManag
 }   // namespace ns_MovementPathManagerAgentAvoidBox_AddRestrictionsForRepath
 
 // @f4 0x14254b820
-namespace ns_MovementPathManagerAgentAvoidBox_SaveGame {
 struct Writer;
 struct SubObject;
 
@@ -523,10 +516,8 @@ void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
         writer->vtbl->setUInt(writer, 0);
     }
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_SaveGame
 
 // @f4 0x14254b900
-namespace ns_MovementPathManagerAgentAvoidBox_LoadGame {
 // src: reasoned layout from this function: the load stream's virtual readers (slot 1 a float, 4 a 32-bit value,
 // 10 a bool)
 class AvoidBoxLoadStream {
@@ -587,7 +578,6 @@ void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxL
     BSTPathingFactoryManager_Read_BSPathingDoor(stream, agent->unk98);
     BSTPathingFactoryManager_Read_BSPathingLockData(stream, agent->unkA0);
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_LoadGame
 
 // @f4 0x14254c400
 namespace ns_MovementPathManagerAgentAvoidBox_ProcessDoorOnPath {
@@ -744,7 +734,6 @@ bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgent
 }   // namespace ns_MovementPathManagerAgentAvoidBox_ProcessDoorOnPath
 
 // @f4 0x14254c660
-namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox {
 struct TableEntry
 {
 	uint32_t key;
@@ -785,10 +774,8 @@ bool BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox(TableHeader* t
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254c6e0
-namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -806,10 +793,8 @@ void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE
 
 // @f4 0x14254c700
-namespace ns_BSPathingStreamWrite_Write_BSTSmartPointer {
 // BSPathingStreamWrite_Write_BSTSmartPointer: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
 // virtual at +0x20, then the object itself (its virtual at +0x18); for no object only a 0 is written. Always returns
 // true. The stream and the object are private stand-ins with their virtuals named by offset.
@@ -847,7 +832,6 @@ bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject*
     }
     return true;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_BSTSmartPointer
 
 // @f4 0x14254c770
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentAvoidBox {
@@ -994,7 +978,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox
 }
 
 // @f4 0x14254c940
-namespace ns_MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox {
 // Base constructor.  src: reasoned name
 void BSPathingLocation_ctor(void* self);
 
@@ -1015,7 +998,6 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
     self->limitZ = 3.402823466e+38F;
     return self;
 }
-}   // namespace ns_MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254ca60
 namespace ns_BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox {
@@ -1696,7 +1678,6 @@ bool MovementAvoidBoxResultSignal_TryGet(SourceSlot* self, Slot* result)
 }   // namespace ns_MovementAvoidBoxResultSignal_TryGet
 
 // @f4 0x14254d630
-namespace ns_BSTPathingFactoryManager_Write_BSPathingLockData {
 class Stream
 {
 public:
@@ -1731,7 +1712,6 @@ bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
     WriteCount(0);
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingLockData
 
 // @f4 0x142b3eae0
 namespace ns_init_DEG_15_MovementPathManagerAgentAvoidBox {

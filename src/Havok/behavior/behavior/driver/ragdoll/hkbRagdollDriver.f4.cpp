@@ -8,7 +8,6 @@
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbRagdollDriver_initRagdollPoseAndVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -331,7 +330,6 @@ void hkbRagdollDriver::initRagdollPoseAndVelocity(const hkbContext& context, con
         ragdollInterface->setPoseWorldSpace(ragdollPoseWorld.begin());
     }
 }
-}   // namespace ns_hkbRagdollDriver_initRagdollPoseAndVelocity
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

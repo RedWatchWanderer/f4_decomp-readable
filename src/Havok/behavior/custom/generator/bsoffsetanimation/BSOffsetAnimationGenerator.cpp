@@ -252,7 +252,6 @@ void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, in
 }   // namespace ns_BSOffsetAnimationGenerator_getChildren
 
 // @f4 0x141f70070
-namespace ns_BSOffsetAnimationGenerator_isValid {
 // src: modding community (Havok hkStringPtr, the error text the check fills)
 struct OffsetGeneratorError {
     const char* text;
@@ -310,7 +309,6 @@ bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator,
     }
     return hkStringPtr_getLength(&error) == 0;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_isValid
 
 // @f4 0x141f700f0
 namespace ns_BSOffsetAnimationGenerator_update {

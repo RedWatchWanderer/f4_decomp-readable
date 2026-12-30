@@ -23,7 +23,6 @@
 #include "fields/ActionOutput.h"
 
 // @f4 0x140012980
-namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -37,7 +36,6 @@ PairB220* BGSProcedurePlayIdle_lambda_3763db3e_ctor(PairB220* self, void* first,
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_ctor
 
 // @f4 0x1400129a0
 namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_operator_call {
@@ -68,7 +66,6 @@ bool Holder::BGSProcedurePlayIdle_lambda_3763db3e_operator_call(Node* other)
 }   // namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_operator_call
 
 // @f4 0x1400129e0
-namespace ns_BGSProcedurePlayIdle_lambda_3917b636_ctor {
 // Four-byte value wrapper.
 struct Value32 {
     uint32_t value;
@@ -82,7 +79,6 @@ Value32& Value32::BGSProcedurePlayIdle_lambda_3917b636_ctor(const Value32& other
     value = other.value;
     return *this;
 }
-}   // namespace ns_BGSProcedurePlayIdle_lambda_3917b636_ctor
 
 // @f4 0x1400129f0
 namespace ns_BGSProcedurePlayIdle_lambda_3917b636_operator_call {
@@ -121,30 +117,24 @@ bool BGSProcedurePlayIdle_lambda_4b841932_operator_call(void* context, ManagedOb
 }   // namespace ns_BGSProcedurePlayIdle_lambda_4b841932_operator_call
 
 // @f4 0x140012a90
-namespace ns_BGSProcedurePlayIdle_GetNumParamsExpected {
 // BGSProcedurePlayIdle_GetNumParamsExpected: virtual function slot 17 of BGSProcedurePlayIdle; answers with a constant.
 
 int BGSProcedurePlayIdle_GetNumParamsExpected()
 {
     return 1;
 }
-}   // namespace ns_BGSProcedurePlayIdle_GetNumParamsExpected
 
 // @f4 0x140012aa0
-namespace ns_BGSProcedurePlayIdle_InitExecState {
 // Does nothing (an empty override or callback).
 void BGSProcedurePlayIdle_InitExecState()
 {
 }
-}   // namespace ns_BGSProcedurePlayIdle_InitExecState
 
 // @f4 0x140012ab0
-namespace ns_BGSProcedurePlayIdle_InitActorLocation {
 // Does nothing (an empty override or callback).
 void BGSProcedurePlayIdle_InitActorLocation()
 {
 }
-}   // namespace ns_BGSProcedurePlayIdle_InitActorLocation
 
 // @f4 0x140012ac0
 namespace ns_BGSProcedurePlayIdle_Process {
@@ -305,7 +295,6 @@ BGSProcedurePlayIdleExecState* __fastcall BGSProcedurePlayIdleExecState_ctor(BGS
 }   // namespace ns_BGSProcedurePlayIdleExecState_ctor
 
 // @f4 0x1400131c0
-namespace ns_BGSProcedurePlayIdleExecState_dtor {
 extern "C" {
 extern uint8_t BGSProcedurePlayIdleExecState_vftable_BGSTypedItem;
 extern uint8_t BGSProcedurePlayIdleExecState_vftable_BSTEventSink;
@@ -324,10 +313,8 @@ void BGSProcedurePlayIdleExecState_dtor(void** self)
     self[1] = &BSTEventSink_TESPickNewIdleEvent_vftable;
     self[0] = &IProcedureTreeExecState_vftable;
 }
-}   // namespace ns_BGSProcedurePlayIdleExecState_dtor
 
 // @f4 0x140013220
-namespace ns_BGSProcedurePlayIdleExecState_CleanUp {
 extern "C" void AIProcess_StopCurrentIdle(void* p, void* inner, int zero, bool one);
 
 struct Outer
@@ -355,15 +342,12 @@ void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* self)
         return;
     AIProcess_StopCurrentIdle(p, inner, 0, true);
 }
-}   // namespace ns_BGSProcedurePlayIdleExecState_CleanUp
 
 // @f4 0x140013250
-namespace ns_BGSProcedurePlayIdleExecState_RecycleChildren {
 // Does nothing (an empty override or callback).
 void BGSProcedurePlayIdleExecState_RecycleChildren()
 {
 }
-}   // namespace ns_BGSProcedurePlayIdleExecState_RecycleChildren
 
 // @f4 0x140013260
 namespace ns_BGSProcedurePlayIdleExecState_ProcessEvent {
@@ -464,17 +448,13 @@ void BGSProcedurePlayIdleExecState_LoadGame(IdleLoadData* data, Reader* reader)
 }   // namespace ns_BGSProcedurePlayIdleExecState_LoadGame
 
 // @f4 0x1400133f0
-namespace ns_BGSProcedurePlayIdleExecState_InitLoadGame {
 // Does nothing (an empty override or callback).
 void BGSProcedurePlayIdleExecState_InitLoadGame()
 {
 }
-}   // namespace ns_BGSProcedurePlayIdleExecState_InitLoadGame
 
 // @f4 0x140013400
-namespace ns_BGSProcedurePlayIdle_lambda_45e52a22_ctor {
 void* BGSProcedurePlayIdle_lambda_45e52a22_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSProcedurePlayIdle_lambda_45e52a22_ctor
 
 // @f4 0x140013410
 namespace ns_BGSProcedurePlayIdle_lambda_45e52a22_operator_call {
@@ -1459,7 +1439,6 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(Object* object, bool rele
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear
 
 // @f4 0x140014450
-namespace ns_ActionOutput_CopyTo {
 class C {
 public:
     void* f0;
@@ -1480,7 +1459,6 @@ void ActionOutput_CopyTo(C* src, C* dst)
     dst->f18 = src->f18;
     dst->f28 = t;
 }
-}   // namespace ns_ActionOutput_CopyTo
 
 // @f4 0x140014490
 namespace ns_BGSActionData_CopyTo {
@@ -1572,21 +1550,17 @@ void BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Destroy(IProcedure* ob
 }   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy
 
 // @f4 0x140014650
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_unsigned_int_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140014660
-namespace ns_BGSActionData_DoIt {
 // Always false (a trivial override).
 bool BGSActionData_DoIt()
 {
     return false;
 }
-}   // namespace ns_BGSActionData_DoIt
 
 // @f4 0x140014670
 namespace ns_ActionInput_GetActionQueue {
@@ -1602,32 +1576,25 @@ int BGSActionData::ActionInput_GetActionQueue() {
 }   // namespace ns_ActionInput_GetActionQueue
 
 // @f4 0x140014680
-namespace ns_ActionInput_GetActorState {
 // BGSActionData virtual slot 1: stub that returns zero.
 int ActionInput_GetActorState()
 {
     return 0;
 }
-}   // namespace ns_ActionInput_GetActorState
 
 // @f4 0x140014690
-namespace ns_ActionInput_GetAnimationSequencer {
 // BGSActionData virtual slot 3: stub that returns zero.
 int ActionInput_GetAnimationSequencer()
 {
     return 0;
 }
-}   // namespace ns_ActionInput_GetAnimationSequencer
 
 // @f4 0x1400146a0
-namespace ns_NiTFlags_unsigned_int_Actor_GetBit {
 // NiTFlags_unsigned_int_Actor_GetBit: true if any mask bit is set in the flags dword.
 // src: reasoned â€” test/setne pair is a bool bit test.
 bool NiTFlags_unsigned_int_Actor_GetBit(int* self, int mask) { return (*self & mask) != 0; }
-}   // namespace ns_NiTFlags_unsigned_int_Actor_GetBit
 
 // @f4 0x1400146b0
-namespace ns_Actor_GetBit {
 struct Record
 {
     unsigned int unk00;
@@ -1816,7 +1783,6 @@ bool Actor_GetBit(const Record* record, unsigned int mask)
 {
     return (record->unk2d0 & mask) != 0;
 }
-}   // namespace ns_Actor_GetBit
 
 // @f4 0x1400146c0
 namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTargetSelector {
@@ -1885,7 +1851,6 @@ void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetTypeName
 }   // namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTargetSelector
 
 // @f4 0x140014710
-namespace ns_NiAVObject_GetWorldRotate {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1907,7 +1872,6 @@ struct UnkObject {
 void* NiAVObject_GetWorldRotate(UnkObject* self) {
     return &self->unk70;
 }
-}   // namespace ns_NiAVObject_GetWorldRotate
 
 // @f4 0x140014720
 // Returns the address of the object's field at offset 0xa0.
@@ -1971,14 +1935,12 @@ bool BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup(UIntScrapArray* th
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x140014820
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes {
 extern void* kProcedurePlayIdleParamTypes_2[];
 
 void* BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes(unsigned int, unsigned int index)
 {
     return kProcedurePlayIdleParamTypes_2[(uint64_t)index * 3];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes
 
 // @f4 0x140014840
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedurePlayIdleParamTypes {
@@ -2112,7 +2074,6 @@ unsigned int RandomUnsignedInt(unsigned int aiMax)
 }   // namespace ns_RandomUnsignedInt_BGSProcedurePlayIdle
 
 // @f4 0x140014950
-namespace ns_ActionOutput_SetResult {
 struct DwordSlot {                    // Q5 debt
     char pad0000[0x10];
     unsigned int value;               // 0x10
@@ -2123,20 +2084,16 @@ void ActionOutput_SetResult(DwordSlot* slot, unsigned int value)
 {
     slot->value = value;
 }
-}   // namespace ns_ActionOutput_SetResult
 
 // @f4 0x140014960
-namespace ns_ActionOutput_SetSequence {
 // Unknown object type: stores two fields, one 64-bit value at 0x18 and one 32-bit value at 0x28.
 void ActionOutput_SetSequence(void *obj, uint64_t value18, uint32_t value28)
 {
     *(uint64_t *)&((fields::ActionOutput *)obj)->pSequence = value18;
     ((fields::ActionOutput *)obj)->uiSequenceIndex = value28;
 }
-}   // namespace ns_ActionOutput_SetSequence
 
 // @f4 0x140014970
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Swap {
 struct ElementList
 {
     char pad[8];
@@ -2152,17 +2109,14 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_
     *leftSlot = *rightSlot;
     *rightSlot = value;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Swap
 
 // @f4 0x140014990
-namespace ns_BSTArrayInternal_SwapItems_unsigned_int_4_Swap {
 void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apA, int* apB)
 {
 	int iTmp = *apA;
 	*apA = *apB;
 	*apB = iTmp;
 }
-}   // namespace ns_BSTArrayInternal_SwapItems_unsigned_int_4_Swap
 
 // @f4 0x1400149a0
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_begin {
@@ -2230,14 +2184,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle
 
 // @f4 0x1429a06f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle
 
 // @f4 0x1429a0700
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle {
@@ -2504,7 +2456,6 @@ void init_DEG_1_BGSProcedurePlayIdle()
 }   // namespace ns_init_DEG_1_BGSProcedurePlayIdle
 
 // @f4 0x1429a0920
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedurePlayIdle {
 extern unsigned char EmptyIdentifierSC_BGSProcedurePlayIdle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2512,7 +2463,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedurePlayIdle()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedurePlayIdle, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedurePlayIdle
 
 // @f4 0x1429a0930
 extern float fHk2BSScaleSC_BGSProcedurePlayIdle;

@@ -1819,7 +1819,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexMesh_operator_assign
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_operator_assign
 
 // @f4 0x1423994b0
-namespace ns_Scaleform_Render_operator_ne {
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -1831,7 +1830,6 @@ bool Scaleform_Render_operator_ne(const void* param_rdi, const void* param_rsi, 
 
     return (result != 0);
 }
-}   // namespace ns_Scaleform_Render_operator_ne
 
 // @f4 0x1423995e0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive {
@@ -2684,7 +2682,6 @@ void** Scaleform_Render_SortKeyInterface_RefCountImpl_scalar_deleting_dtor(void*
 }   // namespace ns_Scaleform_Render_SortKeyInterface_RefCountImpl_scalar_deleting_dtor
 
 // @f4 0x142399ea0
-namespace ns_Scaleform_Render_UserDataBundle_scalar_deleting_dtor {
 typedef void (*DeallocateFn)(void* allocator, void* block);
 
 extern "C" {
@@ -2702,7 +2699,6 @@ void* Scaleform_Render_UserDataBundle_scalar_deleting_dtor(void* self, uint32_t 
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_UserDataBundle_scalar_deleting_dtor
 
 // @f4 0x142399ee0
 namespace ns_Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor {
@@ -2897,7 +2893,6 @@ Object* Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dtor(Object* apTh
 }   // namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dtor
 
 // @f4 0x14239a020
-namespace ns_Scaleform_Render_SKI_UserData_AcceptMatch {
 struct Scaleform_Render_SKI_UserData_AcceptMatch_Item
 {
     uint8_t unk00[0x1c];
@@ -2920,10 +2915,8 @@ bool Scaleform_Render_SKI_UserData_AcceptMatch_Object::Scaleform_Render_SKI_User
         return true;
     return !((a->flags & 4) && a->active);
 }
-}   // namespace ns_Scaleform_Render_SKI_UserData_AcceptMatch
 
 // @f4 0x14239a050
-namespace ns_Scaleform_Render_SKI_ComplexPrimitive_AddRef {
 class Scaleform_Render_SKI_ComplexPrimitive_AddRef_Object
 {
 public:
@@ -2943,7 +2936,6 @@ void Scaleform_Render_SKI_ComplexPrimitive_AddRef_Owner::Scaleform_Render_SKI_Co
     if (object)
         object->Unk01();
 }
-}   // namespace ns_Scaleform_Render_SKI_ComplexPrimitive_AddRef
 
 // @f4 0x14239a070
 // Does nothing (an empty override or callback).
@@ -4155,7 +4147,6 @@ void SKI_Primitive::DrawBundleEntry(void*, BundleEntry* p, Renderer2DImpl* rende
 }   // namespace ns_Scaleform_Render_SKI_Primitive_DrawBundleEntry
 
 // @f4 0x14239a7c0
-namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry {
 struct EntryHeader {
     uint64_t unk00;
     uint64_t unk08;
@@ -4237,7 +4228,6 @@ void Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry(void* unused0, void
         sink->Post(HandlerMessage(&owner->entry));
     }
 }
-}   // namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry
 
 // @f4 0x14239a810
 namespace ns_Scaleform_Render_SKI_UserData_DrawBundleEntry {
@@ -4422,12 +4412,10 @@ void Scaleform_Render_SKI_ViewMatrix3D_DrawBundleEntry(void* unused1, void* unus
 }   // namespace ns_Scaleform_Render_SKI_ViewMatrix3D_DrawBundleEntry
 
 // @f4 0x14239a8b0
-namespace ns_Scaleform_Render_SortKeyInterface_DrawBundleEntry {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_SortKeyInterface_DrawBundleEntry()
 {
 }
-}   // namespace ns_Scaleform_Render_SortKeyInterface_DrawBundleEntry
 
 // @f4 0x14239a8c0
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_EmitToHAL {
@@ -4943,7 +4931,6 @@ void ComplexPrimitiveBundle::EmitToHAL(RenderQueueItem& item, RenderQueueProcess
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_EmitToHAL
 
 // @f4 0x14239a970
-namespace ns_Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL {
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5048,7 +5035,6 @@ void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t
     }
     return;
 }
-}   // namespace ns_Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL
 
 // @f4 0x14239a9a0
 namespace ns_Scaleform_Render_BlendModeEffect_GetBoundsMatrix {
@@ -5105,12 +5091,10 @@ void **Scaleform_Render_MaskEffect_GetBoundsMatrix(void *object, void **output) 
 }   // namespace ns_Scaleform_Render_MaskEffect_GetBoundsMatrix
 
 // @f4 0x14239aa00
-namespace ns_Scaleform_Render_RQCacheInterface_GetCache {
 // src: REASONED reads a 64-bit element at a signed index.
 uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
     return values[index];
 }
-}   // namespace ns_Scaleform_Render_RQCacheInterface_GetCache
 
 // @f4 0x14239aa10
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ComplexPrimitiveBundle {
@@ -5149,7 +5133,6 @@ void* Object::Scaleform_Render_DrawableBundle_GetHAL() const
 }   // namespace ns_Scaleform_Render_DrawableBundle_GetHAL
 
 // @f4 0x14239aa30
-namespace ns_Scaleform_Render_Primitive_GetMatrix {
 // A 16-byte item.
 struct Item {
     uint64_t unk00;
@@ -5163,10 +5146,8 @@ Item* Scaleform_Render_Primitive_GetMatrix(char* self, uint32_t index)
     Item* items = *(Item**)(self + 0x40);
     return &items[index];
 }
-}   // namespace ns_Scaleform_Render_Primitive_GetMatrix
 
 // @f4 0x14239aa40
-namespace ns_Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe {
 extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 int64_t Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe(int64_t self)
@@ -5192,7 +5173,6 @@ int64_t Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe(int64_t self)
          0xfffffffffffffffe) + 0x10;
 
 }
-}   // namespace ns_Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe
 
 // @f4 0x14239aaa0
 namespace ns_Scaleform_Render_RenderQueueProcessor_GetMeshCache {
@@ -5262,7 +5242,6 @@ int Scaleform_Render_RenderQueueProcessor_GetQueuePrepareFilter(const Record* re
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueuePrepareFilter
 
 // @f4 0x14239aae0
-namespace ns_Scaleform_Render_SKI_BlendMode_GetRangeTransition {
 struct TypedEntry
 {
     void* unk00;
@@ -5275,10 +5254,8 @@ int Scaleform_Render_SKI_BlendMode_GetRangeTransition(const TypedEntry* entry, v
         return 2;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_SKI_BlendMode_GetRangeTransition
 
 // @f4 0x14239ab00
-namespace ns_Scaleform_Render_SKI_Filter_GetRangeTransition {
 struct Scaleform_Render_SKI_Filter_GetRangeTransition_Typed
 {
     uint64_t unk00;
@@ -5300,10 +5277,8 @@ int32_t Scaleform_Render_SKI_Filter_GetRangeTransition_Rule::Scaleform_Render_SK
         return 2;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_SKI_Filter_GetRangeTransition
 
 // @f4 0x14239ab20
-namespace ns_Scaleform_Render_SKI_MaskEnd_GetRangeTransition {
 struct Scaleform_Render_SKI_MaskEnd_GetRangeTransition_Typed
 {
     uint64_t unk00;
@@ -5323,10 +5298,8 @@ int32_t Scaleform_Render_SKI_MaskEnd_GetRangeTransition_Rule::Scaleform_Render_S
         result = 2;
     return result;
 }
-}   // namespace ns_Scaleform_Render_SKI_MaskEnd_GetRangeTransition
 
 // @f4 0x14239ab40
-namespace ns_Scaleform_Render_SKI_MaskStart_GetRangeTransition {
 struct StateObject {
     uint64_t unk00;
     uint32_t state;
@@ -5337,10 +5310,8 @@ int Scaleform_Render_SKI_MaskStart_GetRangeTransition(void* first, void* second,
 {
     return (*object)->state == 5;
 }
-}   // namespace ns_Scaleform_Render_SKI_MaskStart_GetRangeTransition
 
 // @f4 0x14239ab50
-namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition {
 struct Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition_Typed
 {
     uint64_t unk00;
@@ -5362,10 +5333,8 @@ int32_t Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition_Rule::Scalefo
         return 2;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition
 
 // @f4 0x14239ab70
-namespace ns_Scaleform_Render_SKI_UserData_GetRangeTransition {
 struct Scaleform_Render_SKI_UserData_GetRangeTransition_Typed
 {
     uint64_t unk00;
@@ -5387,10 +5356,8 @@ int32_t Scaleform_Render_SKI_UserData_GetRangeTransition_Rule::Scaleform_Render_
         return 2;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_SKI_UserData_GetRangeTransition
 
 // @f4 0x14239ab90
-namespace ns_Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition {
 struct Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition_Typed
 {
     uint64_t unk00;
@@ -5412,13 +5379,10 @@ int32_t Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition_Rule::Scaleform_Ren
         return 2;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition
 
 // @f4 0x14239abb0
-namespace ns_Scaleform_Render_SortKeyInterface_GetRangeTransition {
 // Returns zero.
 int Scaleform_Render_SortKeyInterface_GetRangeTransition() { return 0; }
-}   // namespace ns_Scaleform_Render_SortKeyInterface_GetRangeTransition
 
 // @f4 0x14239abc0
 namespace ns_Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle {
@@ -5686,7 +5650,6 @@ void Owner::Record(uint64_t id, Context* context)
 }   // namespace ns_Scaleform_Render_PrimitiveBundle_InsertEntry
 
 // @f4 0x14239afb0
-namespace ns_Scaleform_Render_ComplexPrimitiveBundle_Prepare {
 uint64_t Scaleform_Render_MeshCache_PrepareComplexMesh(uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t self, uint64_t item, uint64_t qp, uint64_t waitForCache)
@@ -5709,10 +5672,8 @@ uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t self, uint64_t
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_Prepare
 
 // @f4 0x14239b020
-namespace ns_Scaleform_Render_SKI_ComplexPrimitive_Release {
 class Scaleform_Render_SKI_ComplexPrimitive_Release_Object
 {
 public:
@@ -5732,15 +5693,12 @@ void Scaleform_Render_SKI_ComplexPrimitive_Release_Owner::Scaleform_Render_SKI_C
     if (object)
         object->Unk02();
 }
-}   // namespace ns_Scaleform_Render_SKI_ComplexPrimitive_Release
 
 // @f4 0x14239b040
-namespace ns_Scaleform_Render_SortKeyInterface_Release {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_SortKeyInterface_Release()
 {
 }
-}   // namespace ns_Scaleform_Render_SortKeyInterface_Release
 
 // @f4 0x14239b050
 namespace ns_Scaleform_Render_SortKeyInterface_RefCountImpl_Release {
@@ -6670,13 +6628,11 @@ bool ChildFactory::Scaleform_Render_SKI_ViewMatrix3D_UpdateBundleEntry(void* sou
 }   // namespace ns_Scaleform_Render_SKI_ViewMatrix3D_UpdateBundleEntry
 
 // @f4 0x14239bae0
-namespace ns_Scaleform_Render_SortKeyInterface_UpdateBundleEntry {
 // Always false (a trivial override).
 bool Scaleform_Render_SortKeyInterface_UpdateBundleEntry()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_SortKeyInterface_UpdateBundleEntry
 
 // @f4 0x14239baf0
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_UpdateMesh {
@@ -6883,7 +6839,6 @@ void init_Scaleform_Render_SKI_ViewMatrix3D_End_Instance()
 }   // namespace ns_init_Scaleform_Render_SKI_ViewMatrix3D_End_Instance
 
 // @f4 0x142b318f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveBundle {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -6894,7 +6849,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveBundle
 
 // @f4 0x142b31930
 namespace ns_init_Scaleform_Render_SKI_ComplexPrimitive_Instance3D {

@@ -94,7 +94,6 @@ void NiTCBPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int a
 }   // namespace ns_NiTCBPosKey_RegisterSupportedFunctions
 
 // @f4 0x141c53000
-namespace ns_NiTCBPosKey_LoadBinary {
 struct BinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 Read(void* dst, unsigned __int64 size);
@@ -113,7 +112,6 @@ void Obj::NiTCBPosKey_LoadBinary(NiStream* stream) {
     ReadValue(stream->input, &b);
     ReadValue(stream->input, &c);
 }
-}   // namespace ns_NiTCBPosKey_LoadBinary
 
 // @f4 0x141c53090
 namespace ns_NiTCBPosKey_SaveToStream {

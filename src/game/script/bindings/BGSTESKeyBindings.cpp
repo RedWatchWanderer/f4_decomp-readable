@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413f21e0
-namespace ns_GameScript_BindTESKeyTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +19,6 @@ void GameScript_BindTESKeyTypeToScript(Holder* holder)
 {
     holder->sink->Report(47, "Key");
 }
-}   // namespace ns_GameScript_BindTESKeyTypeToScript
 
 // @f4 0x142adacf0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESKeyBindings {

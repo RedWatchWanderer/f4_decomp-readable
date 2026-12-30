@@ -1212,7 +1212,6 @@ template class hkArrayBase<hkcdBspBooleanImpl::StackEntry>;
 }   // namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_expandOne
 
 // @f4 0x141fee230
-namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
@@ -1241,7 +1240,6 @@ HashSlot* hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve(HashTable* table, Ha
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve
 
 // @f4 0x141fee2b0
 namespace ns_hkArray_clearAndDeallocate_hkcdBspBooleanImpl {

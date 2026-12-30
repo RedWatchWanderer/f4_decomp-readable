@@ -499,7 +499,6 @@ void ModManager::ConfirmCloseManager()
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b749c0
-namespace ns_MainMenu_ModManager_lambda_e7ce949c_operator_call {
 // src: PC_PDB_2019 0x140b749c0
 
 struct FileEntry {
@@ -570,7 +569,6 @@ uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context,
     }
     return 1;
 }
-}   // namespace ns_MainMenu_ModManager_lambda_e7ce949c_operator_call
 
 // @f4 0x140b74b30
 namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call {
@@ -720,7 +718,6 @@ uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* src) {
 }   // namespace ns_BSTArray_Add_MainMenu_ModManager
 
 // @f4 0x140b74f50
-namespace ns_AddUnique_BSStringT {
 void BSTArray_Add_CreationClubMenu(void*, void*);
 uint32_t Find_BSStringT();
 
@@ -730,4 +727,3 @@ void AddUnique_BSStringT(void* object, void* object2)
         BSTArray_Add_CreationClubMenu(object, object2);
     }
 }
-}   // namespace ns_AddUnique_BSStringT

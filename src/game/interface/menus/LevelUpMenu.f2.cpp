@@ -3,7 +3,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x140b38cd0
-namespace ns_LevelUpMenu_HandleEvent_ButtonEvent {
 // src: PDB 1.10.155 ButtonEvent
 struct ButtonEvent {
     void** vtable;
@@ -132,10 +131,8 @@ baseHandle:
     if (IMenu_ShouldHandleEvent(this, apEvent))
         IMenu_HandleEvent(this, apEvent);
 }
-}   // namespace ns_LevelUpMenu_HandleEvent_ButtonEvent
 
 // @f4 0x140b3a570
-namespace ns_nsLevelUpMenu_TickLevelUpReminder {
 // src: PC_PDB_2019 0x140b3a570
 // Game/Interface/Menus/LevelUpMenu.cpp
 
@@ -172,4 +169,3 @@ void TickLevelUpReminder()
     }
 }
 }
-}   // namespace ns_nsLevelUpMenu_TickLevelUpReminder

@@ -3,7 +3,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142686520
-namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ApplyResponse {
 struct BNetResponseData;
 
 namespace bnet {
@@ -153,4 +152,3 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     holder.ptr = 0;
     return *reinterpret_cast<bnet::UniquePtr<bnet::BaseCallback>*>(&this->result);
 }
-}   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ApplyResponse

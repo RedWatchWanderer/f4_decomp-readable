@@ -1634,7 +1634,6 @@ void PipboyObject::RecordRemovedMember(unsigned id)
 }   // namespace ns_PipboyObject_RecordRemovedMember
 
 // @f4 0x140c31da0
-namespace ns_PipboyObject_lambda_80efccc5_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0, char* apMember)
 {
@@ -1645,10 +1644,8 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0
     }
     return 1;
 }
-}   // namespace ns_PipboyObject_lambda_80efccc5_operator_call
 
 // @f4 0x140c31dd0
-namespace ns_PipboyObject_lambda_80efccc5_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* apMember)
 {
@@ -1659,10 +1656,8 @@ uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* 
     }
     return 1;
 }
-}   // namespace ns_PipboyObject_lambda_80efccc5_helper_func_cdecl
 
 // @f4 0x140c31e30
-namespace ns_PipboyObject_lambda_63c61677_operator_call {
 struct FlagHolder
 {
     uint8_t value;
@@ -1694,7 +1689,6 @@ int PipboyObject_lambda_63c61677_operator_call(SourceObject* object, void* owner
     }
     return 1;
 }
-}   // namespace ns_PipboyObject_lambda_63c61677_operator_call
 
 // @f4 0x140c31e90
 namespace ns_PipboyObject_lambda_0001852e_operator_call {
@@ -2295,7 +2289,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor(void* apArg
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor
 
 // @f4 0x140c326b0
-namespace ns_BSTScatterTableEntry_ctor_PipboyValue {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -2314,7 +2307,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyValue(uint64_t a, const void
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_PipboyValue
 
 // @f4 0x140c32790
 namespace ns_BSTScatterTableBase_dtor_PipboyValue {
@@ -2527,12 +2519,10 @@ BSFixedStringPipboyValueEntry* BSFixedStringPipboyValueEntryKernel::GetNewEntry(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyValue
 
 // @f4 0x140c32d90
-namespace ns_PipboyObject_GetType {
 unsigned char PipboyObject_GetType(void* self)
 {
     return 8;
 }
-}   // namespace ns_PipboyObject_GetType
 
 // @f4 0x140c32da0
 namespace ns_BSTHashMapBase_GetValue_PipboyValue {
@@ -2581,7 +2571,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uin
 }
 
 // @f4 0x140c32e00
-namespace ns_BSTScatterTableKernel_InitializeTable_PipboyValue {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2603,7 +2592,6 @@ void BSTScatterTableKernel_InitializeTable_PipboyValue(ArrayObject* obj, void** 
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_PipboyValue
 
 // @f4 0x140c32e20
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyValue {
@@ -2614,16 +2602,13 @@ void BSTScatterTableKernel_NoOpFunctor_PipboyValue()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyValue
 
 // @f4 0x140c32e30
-namespace ns_BSTHashMapBase_QSize_PipboyValue {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_PipboyValue(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_PipboyValue
 
 // @f4 0x140c32e40
-namespace ns_BSTScatterTableBase_QSizeImpl_PipboyValue {
 struct Record
 {
     unsigned int unk00;
@@ -2634,7 +2619,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_PipboyValue(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_PipboyValue
 
 // @f4 0x140c32e50
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyValue {

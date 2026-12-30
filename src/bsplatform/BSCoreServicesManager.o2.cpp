@@ -22,7 +22,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x1425da080
-namespace ns_BSPlatform_BSCoreServicesManager_ctor {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -31,7 +30,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_ctor
 
 // @f4 0x1425da0a0
 namespace ns_BSPlatform_BSCoreServicesManager_dtor {
@@ -67,7 +65,6 @@ void BSPlatform_BSCoreServicesManager_dtor(ManagedBlock* object)
 }   // namespace ns_BSPlatform_BSCoreServicesManager_dtor
 
 // @f4 0x1425da110
-namespace ns_BSPlatform_BSCoreServicesManager_Initialize {
 // The caller's object as this setter sees it.
 struct ValueHolder {
     void *unk000;     // +0x00
@@ -78,26 +75,20 @@ void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t val
 {
     self->unk008 = value;
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_Initialize
 
 // @f4 0x1425da120
-namespace ns_BSPlatform_BSCoreServicesManager_Shutdown {
 // src: REASONED sets the field to the observed constant.
 void BSPlatform_BSCoreServicesManager_Shutdown(uint32_t* fields) {
     fields[2] = 0x0;
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_Shutdown
 
 // @f4 0x1425da130
-namespace ns_BSPlatform_BSCoreServicesManager_Update {
 // Does nothing (an empty override or callback).
 void BSPlatform_BSCoreServicesManager_Update()
 {
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_Update
 
 // @f4 0x1425da140
-namespace ns_BSPlatform_BSCoreServicesManager_IsPlatformInitialized {
 struct TargetObject
 {
     uint64_t unk00;
@@ -116,7 +107,6 @@ extern "C" bool BSPlatform_BSCoreServicesManager_IsPlatformInitialized(TargetObj
     }
     return false;
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_IsPlatformInitialized
 
 // @f4 0x1425da280
 #pragma push_macro("_VARIADIC_MAX")
@@ -275,7 +265,6 @@ uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425da4b0
-namespace ns_BSPlatform_BSCoreServicesManager_GetMOTDCached {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* logger, const char* text, int32_t level);
 extern "C" const char str_empty[];
 
@@ -309,7 +298,6 @@ extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* 
     BSStringT_char_1_DynamicMemoryManagementPol_Set(logger, label, 0);
     return 0;
 }
-}   // namespace ns_BSPlatform_BSCoreServicesManager_GetMOTDCached
 
 // @f4 0x1425da620
 #pragma push_macro("_VARIADIC_MAX")
@@ -1531,7 +1519,6 @@ template UniquePtr<MessageCallback> UniquePtr<MessageCallbackBind>::StaticCast<M
 }   // namespace ns_bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager
 
 // @f4 0x1425db690
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager {
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address[];
 void bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1540,7 +1527,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager(vo
     bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(self, input, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager
 
 // @f4 0x1425db6c0
 namespace ns_bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager {

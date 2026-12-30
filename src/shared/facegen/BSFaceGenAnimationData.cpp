@@ -65,7 +65,6 @@ bool BSFaceGenAnimationData_lambda_4b841932_operator_call(void* unused, Record**
 }   // namespace ns_BSFaceGenAnimationData_lambda_4b841932_operator_call
 
 // @f4 0x140667db0
-namespace ns_BSFaceGenAnimationData_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -89,10 +88,8 @@ int BSFaceGenAnimationData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     }
     return true;
 }
-}   // namespace ns_BSFaceGenAnimationData_lambda_b4f61d57_operator_call
 
 // @f4 0x140667e10
-namespace ns_BSFaceGenAnimationData_lambda_8070c6ed_operator_call {
 // BSFaceGenAnimationData_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -122,7 +119,6 @@ uint32_t Callback::BSFaceGenAnimationData_lambda_8070c6ed_operator_call(void* a_
     }
     return 1;
 }
-}   // namespace ns_BSFaceGenAnimationData_lambda_8070c6ed_operator_call
 
 // @f4 0x140668040
 namespace ns_BSFaceGenAnimationData_ReleaseLipHandleIfFinished {
@@ -660,7 +656,6 @@ extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(Cls* self)
 }   // namespace ns_BSFaceGenAnimationData_SetLipSynchAnimResource
 
 // @f4 0x140668f30
-namespace ns_BSFaceGenAnimationData_GetBlinkStateString {
 struct BlinkStateOwner
 {
     uint8_t unk000[0x2a8];
@@ -685,7 +680,6 @@ const char* BSFaceGenAnimationData_GetBlinkStateString(BlinkStateOwner* owner)
     names[5] = str_PreDead;
     return names[owner->blinkState];
 }
-}   // namespace ns_BSFaceGenAnimationData_GetBlinkStateString
 
 // @f4 0x140668fa0
 namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData {
@@ -893,7 +887,6 @@ int BSFaceGenAnimationData_lambda_7e4e145a_operator_call(Target** slot)
 }   // namespace ns_BSFaceGenAnimationData_lambda_7e4e145a_operator_call
 
 // @f4 0x140669660
-namespace ns_UpdateBlendInTimeRecip {
 extern float fBlendInTimeRecip;   // the blend speed that goes with fBlendInTimeAtStartOfLine
 
 // src: reasoned name (the handler BSFaceGenAnimationData::InitSDM installs for fBlendInTimeAtStartOfLine)
@@ -905,7 +898,6 @@ void OnBlendInTimeChanged(const Setting& setting)
     else
         fBlendInTimeRecip = 0.0f;
 }
-}   // namespace ns_UpdateBlendInTimeRecip
 
 // @f4 0x1406696a0
 namespace ns_BlendInLipFile {
@@ -1140,21 +1132,17 @@ const NiRTTI* BSFaceGenAnimationData::GetRTTI() const
 }   // namespace ns_BSFaceGenAnimationData_GetRTTI
 
 // @f4 0x140669d00
-namespace ns_FaceEmotionalIdles_InstanceData_IsValid {
 bool FaceEmotionalIdles_InstanceData_IsValid(const int* value)
 {
     return *value != -1;
 }
-}   // namespace ns_FaceEmotionalIdles_InstanceData_IsValid
 
 // @f4 0x140669d10
-namespace ns_BSFaceGenManager_QUseProceduralEyeBlinking {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x34F0.
 uint8_t BSFaceGenManager_QUseProceduralEyeBlinking(void* object)
 {
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x34F0);
 }
-}   // namespace ns_BSFaceGenManager_QUseProceduralEyeBlinking
 
 // @f4 0x142a51ab0
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
@@ -1193,7 +1181,6 @@ void init_DEG_1_BSFaceGenAnimationData()
 }   // namespace ns_init_DEG_1_BSFaceGenAnimationData
 
 // @f4 0x142a51b10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData {
 extern unsigned char EmptyIdentifierSC_BSFaceGenAnimationData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1201,7 +1188,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSFaceGenAnimationData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData
 
 // @f4 0x142a51b20
 
@@ -1380,7 +1366,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData
 
 // @f4 0x142bb61b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenAnimationData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1395,7 +1380,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenAnimationData
 
 // @f4 0x142bb6250
 namespace ns_atexit_bAllowBlinksDuringSpeech {

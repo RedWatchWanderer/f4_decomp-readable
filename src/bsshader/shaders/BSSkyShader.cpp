@@ -730,9 +730,7 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 int BSSkyShader_GetTechniqueID(int value) { return value; }
 
 // @f4 0x14287bc70
-namespace ns_BSSkyShader_GetTechniqueCount {
 int BSSkyShader_GetTechniqueCount(void* self) { return 9; }
-}   // namespace ns_BSSkyShader_GetTechniqueCount
 
 // @f4 0x14287bc80
 // Copies the tracked counter into this cell and returns the cell.

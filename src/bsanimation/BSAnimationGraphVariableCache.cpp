@@ -196,7 +196,6 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
 }   // namespace ns_BSAnimationGraphVariableCache_dtor
 
 // @f4 0x1417216f0
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool {
 extern void GetGraphVariableFromCacheHelper_bool(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t self,uint64_t arVariable,uint64_t arbOut)
@@ -204,10 +203,8 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t s
   GetGraphVariableFromCacheHelper_bool((uint64_t)(arVariable), (uint64_t)(arbOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool
 
 // @f4 0x141721720
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int {
 extern void GetGraphVariableFromCacheHelper_int(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t self,uint64_t arVariable,uint64_t ariOut)
@@ -215,7 +212,6 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t se
   GetGraphVariableFromCacheHelper_int((uint64_t)(arVariable), (uint64_t)(ariOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int
 
 // @f4 0x141721750
 extern void GetGraphVariableFromCacheHelper_float(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -323,7 +319,6 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t graphVarId, uint32
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_float
 
 // @f4 0x1417217f0
-namespace ns_GetVariableSlotFromGraph {
 extern void* BShkbAnimationGraph_GraphTypeName;
 
 void* BShkbAnimationGraph_GetGraphTypeImpl(void* arg);
@@ -341,7 +336,6 @@ void* GetVariableSlotFromGraph(void* target, void* object)
         return BShkbAnimationGraph_GetVariableSlot(object, target);
     return 0;
 }
-}   // namespace ns_GetVariableSlotFromGraph
 
 // @f4 0x141721850
 namespace ns_BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call {
@@ -957,7 +951,6 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
 }   // namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142ae1320
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache {
 extern unsigned char EmptyIdentifierSC_BSAnimationGraphVariableCache[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -965,7 +958,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAnimationGraphVariableCache, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache
 
 // @f4 0x142ae1330
 namespace ns_init_bUseVariableCacheS {

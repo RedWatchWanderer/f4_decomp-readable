@@ -1933,7 +1933,6 @@ OBJECT_TYPE GetObjectType(const BGSRelationshipObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectType
 
 // @f4 0x140589f90
-namespace ns_BGSRelationship_GetRelationshipKey {
 // Reasoned: a 64-bit key for an unordered pair of ids (larger id in the high half).
 uint64_t BGSRelationship_GetRelationshipKey(uint32_t a, uint32_t b)
 {
@@ -1945,7 +1944,6 @@ uint64_t BGSRelationship_GetRelationshipKey(uint32_t a, uint32_t b)
     }
     return ((uint64_t)a << 32) | b;
 }
-}   // namespace ns_BGSRelationship_GetRelationshipKey
 
 // @f4 0x140589fb0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {

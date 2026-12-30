@@ -5,7 +5,6 @@
 #include "shared/BSStaticStringT.h"
 
 // @f4 0x14012e4a0
-namespace ns_TESFile_OpenTES_char {
 extern __declspec(thread) unsigned etMemContextS;
 extern char const str_empty_13[];
 extern bool bEnableFileStreamerForESM_uValue_str;
@@ -189,4 +188,3 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
   }
   return result;
 }
-}   // namespace ns_TESFile_OpenTES_char

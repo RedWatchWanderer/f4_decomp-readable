@@ -46,10 +46,8 @@ void hkBaseObject::hknpNullShapeTagCodec_decode() {}
 }   // namespace ns_hknpNullShapeTagCodec_decode
 
 // @f4 0x14176a700
-namespace ns_hkEnum_hknpShapeTagCodec_Type_unsigned_char_ctor {
 struct Obj { unsigned char f; Obj(int e); };
 Obj::Obj(int e) { f = (unsigned char)e; }
-}   // namespace ns_hkEnum_hknpShapeTagCodec_Type_unsigned_char_ctor
 
 // @f4 0x14176a710
 namespace ns_hknpShapeTagCodec_ctor {

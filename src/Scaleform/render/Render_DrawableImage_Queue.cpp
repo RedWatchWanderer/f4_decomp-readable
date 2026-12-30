@@ -6,7 +6,6 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x1423f46c0
-namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImage_Queue {
 struct Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImage_Queue_Object {
     void* vtable;
 };
@@ -23,7 +22,6 @@ extern "C" Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImag
     *out = *src;
     return out;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImage_Queue
 
 // @f4 0x1423f4790
 namespace ns_Scaleform_Render_DICommandContext_ctor {
@@ -466,7 +464,6 @@ Target* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_dtor(Targ
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_dtor
 
 // @f4 0x1423f4c40
-namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene {
 struct Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct {
     void* unk00;
     uint8_t unk08;
@@ -489,7 +486,6 @@ extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene(Sca
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene
 
 // @f4 0x1423f4c80
 namespace ns_Scaleform_Render_DICommandQueue_DiscardCommands {
@@ -2020,7 +2016,6 @@ void* Scaleform_Render_DICommandQueue_allocPage(Object* apArg1)
 }   // namespace ns_Scaleform_Render_DICommandQueue_allocPage
 
 // @f4 0x1423f6020
-namespace ns_Scaleform_Render_DIQueuePage_destroyAndGetNext {
 struct Source {
     virtual void unk00(uint32_t flags);
     virtual void unk08();
@@ -2047,10 +2042,8 @@ Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* sou
     source->unk00(0);
     return (Source*)result;
 }
-}   // namespace ns_Scaleform_Render_DIQueuePage_destroyAndGetNext
 
 // @f4 0x1423f6080
-namespace ns_Scaleform_Render_DICommand_executeHWHelper {
 uint64_t Scaleform_Render_DrawableImage_unmapTextureRT(uint64_t);
 class DispatchInterface_29 {
 public:
@@ -2082,10 +2075,8 @@ uint8_t Scaleform_Render_DICommand_executeHWHelper(uint64_t self, uint64_t conte
     Scaleform_Render_DrawableImage_addToGPUModifiedListRT(i);
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_executeHWHelper
 
 // @f4 0x1423f6310
-namespace ns_Scaleform_Render_DIQueuePage_getNext {
 class BufferRecord
 {
 public:
@@ -2112,7 +2103,6 @@ BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* a
 	char* next = reinterpret_cast<char*>(a_record) + a_record->GetSize();
 	return next >= data + used ? 0 : reinterpret_cast<BufferRecord*>(next);
 }
-}   // namespace ns_Scaleform_Render_DIQueuePage_getNext
 
 // @f4 0x1423f6360
 namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS {

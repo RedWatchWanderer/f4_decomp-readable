@@ -23,7 +23,6 @@
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_TESObjectCELL_AttachReference3D {
 // MATCH (0 rows) under /O2 /GS- /MD /GR /fp:fast
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1463,7 +1462,6 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     if (tes->IsCellLoaded(this, true))
         apRef->AttachSound(true);
 }
-}   // namespace ns_TESObjectCELL_AttachReference3D
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

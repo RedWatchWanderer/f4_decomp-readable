@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1428e3f90
-namespace ns_Umbra_ImpTile_getPortalDataSize {
 namespace Umbra
 {
 struct RelativeOffset
@@ -71,4 +70,3 @@ uint32_t ImpTile::getPortalDataSize(const ImpTile* tile)
     return static_cast<uint32_t>(static_cast<size_t>(range.count + range.offset) * 16 + portalCount * sizeof(PortalData));
 }
 }
-}   // namespace ns_Umbra_ImpTile_getPortalDataSize

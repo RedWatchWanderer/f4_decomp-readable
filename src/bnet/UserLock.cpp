@@ -10,7 +10,6 @@
 #include <memory>
 
 // @f4 0x1425fc110
-namespace ns_bnet_UserLock_dtor {
 struct RefCounted
 {
     virtual void unknown000();
@@ -38,10 +37,8 @@ void bnet_UserLock_dtor(RefHolder* holder)
         }
     }
 }
-}   // namespace ns_bnet_UserLock_dtor
 
 // @f4 0x1425fcc00
-namespace ns_bnet_UserLock_IsValid {
 class NiObject {
 public:
     bool IsValid();
@@ -53,7 +50,6 @@ bool NiObject::IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_bnet_UserLock_IsValid
 
 // @f4 0x14264bf50
 void std_weak_ptr_bnet_InternalUser_lock(void*, void*);

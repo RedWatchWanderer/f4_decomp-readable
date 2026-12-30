@@ -569,7 +569,6 @@ void init_DEG_1_CommandEffect()
 }   // namespace ns_init_DEG_1_CommandEffect
 
 // @f4 0x142a94bd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CommandEffect {
 extern unsigned char EmptyIdentifierSC_CommandEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -577,7 +576,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CommandEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CommandEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CommandEffect
 
 // @f4 0x142a94be0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandEffect {
@@ -651,7 +649,6 @@ void init_bhkConvert_vHk2BSScaleSC_CommandEffect()
 }
 
 // @f4 0x142bd4ae0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -666,7 +663,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect
 
 // @f4 0x142bd4b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect {

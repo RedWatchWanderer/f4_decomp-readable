@@ -1220,7 +1220,6 @@ void MaskSet::BSInputEnableManager_UpdateCachedResults()
 }   // namespace ns_BSInputEnableManager_UpdateCachedResults
 
 // @f4 0x141b22310
-namespace ns_BSInputEnableManager_EnableLayer_Save {
 struct BinaryOutput;
 extern int BSStorage_PrepareStreamBuffer(BinaryOutput*, unsigned);
 
@@ -1270,10 +1269,8 @@ bool BSInputEnableManager_EnableLayer_Save(const Pair* pair, BinaryOutput* strea
 failed:
     return false;
 }
-}   // namespace ns_BSInputEnableManager_EnableLayer_Save
 
 // @f4 0x141b223f0
-namespace ns_BSInputEnableManager_EnableLayer_Load {
 class DispatchInterface_20 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1309,7 +1306,6 @@ uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t self, uint64_t akLoadBuff
     }
     return 0;
 }
-}   // namespace ns_BSInputEnableManager_EnableLayer_Load
 
 // @f4 0x141b22460
 namespace ns_BSInputEnableLayer_DecRef {
@@ -1334,7 +1330,6 @@ long BSInputEnableLayer_DecRef(Entry* entry)
 }   // namespace ns_BSInputEnableLayer_DecRef
 
 // @f4 0x141b224b0
-namespace ns_BSInputEnableManager_lambda_51898d9d_operator_call {
 extern "C" {
 
 // Lazily initialised global fixed string and its initialisation guard.
@@ -1372,7 +1367,6 @@ void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out)
 }
 
 } // extern "C"
-}   // namespace ns_BSInputEnableManager_lambda_51898d9d_operator_call
 
 // @f4 0x141b22530
 namespace ns_BSInputEnableManager_lambda_0f518b3e_operator_call {
@@ -2206,7 +2200,6 @@ void* BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_ctor(vo
 }
 
 // @f4 0x141b23890
-namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2219,7 +2212,6 @@ void* BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor(voi
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b238b0
 namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint {

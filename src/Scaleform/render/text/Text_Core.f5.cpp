@@ -3,7 +3,6 @@
 #include <windows.h>
 
 // @f4 0x1422716b0
-namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_wchar_t {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Core.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1422716b0
@@ -305,4 +304,3 @@ void TextFormat::SetFontList(const wchar_t* pfontList, UPInt fontListSz)
         PresentMask &= ~PresentMask_SingleFontName;
 }
 }}}
-}   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_wchar_t

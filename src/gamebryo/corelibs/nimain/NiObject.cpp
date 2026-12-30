@@ -242,7 +242,6 @@ bool NiObject::NiObject_IsEqual(NiObject* object)
 }   // namespace ns_NiObject_IsEqual
 
 // @f4 0x141b94be0
-namespace ns_NiObject_Clone_NiCloningProcess {
 struct NiObject_Clone_NiCloningProcess_Object;
 
 typedef void* (NiObject_Clone_NiCloningProcess_Method)(NiObject_Clone_NiCloningProcess_Object*, void*);
@@ -266,7 +265,6 @@ extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess
     vtable2->method_100(self, arg);
     return result;
 }
-}   // namespace ns_NiObject_Clone_NiCloningProcess
 
 // @f4 0x141b94c30
 namespace ns_NiObject_CreateSharedClone {
@@ -521,7 +519,6 @@ bool NiObject_StreamCanSkip(const BGSRetargetOnDeleteExtraData*)
 }   // namespace ns_NiObject_StreamCanSkip
 
 // @f4 0x141b94e90
-namespace ns_NiObject_GetStreamableRTTI {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -535,7 +532,6 @@ void NiObject_GetStreamableRTTI(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_NiObject_GetStreamableRTTI
 
 // @f4 0x141b94ea0
 namespace ns_NiObject_GetBlockAllocationSize {
@@ -593,7 +589,6 @@ uint64_t NiObject_ctor(uint64_t self)
 }   // namespace ns_NiObject_ctor
 
 // @f4 0x141b94f10
-namespace ns_BSCRC32_CRC_NiObject {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -605,7 +600,6 @@ uint32_t BSCRC32_CRC_NiObject(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiObject
 
 // @f4 0x141b94f30
 namespace ns_BSCRC32_CRC_NiObject_BSIntToType {
@@ -629,7 +623,6 @@ uint32_t BSCRC32_CRC_NiObject_BSIntToType(Key** key, int flags, Context* context
 }   // namespace ns_BSCRC32_CRC_NiObject_BSIntToType
 
 // @f4 0x141b94f50
-namespace ns_BSTScatterTableKernel_GetAt_NiObject {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -665,10 +658,8 @@ bool Map::BSTScatterTableKernel_GetAt_NiObject(Node* buckets, uint32_t hash, con
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiObject
 
 // @f4 0x141b94fc0
-namespace ns_NiStreamLoadBinary_unsigned_int_NiObject {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -694,7 +685,6 @@ void Reader::NiStreamLoadBinary_unsigned_int_NiStream(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_int_NiObject
 
 // @f4 0x141b94ff0
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor {
@@ -921,7 +911,6 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 }   // namespace ns_DeepCopyStream_ctor
 
 // @f4 0x141b954b0
-namespace ns_NiPointer_NiObject_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -937,7 +926,6 @@ OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiObject_operator_assign
 
 // @f4 0x141b95520
 namespace ns_NiPointer_NiObject_vector_deleting_dtor {
@@ -1582,7 +1570,6 @@ void HashTable::Grow()
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256
 
 // @f4 0x141b95e10
-namespace ns_DeepCopyStream_SaveHeader {
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1604,7 +1591,6 @@ uint64_t DeepCopyStream_SaveHeader(uint64_t self)
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_DeepCopyStream_SaveHeader
 
 // @f4 0x141b95e70
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256 {
@@ -1848,7 +1834,6 @@ void NiTLargeArray_SetSize(Object2_141b96230* array, uint32_t newSize)
 }   // namespace ns_NiTLargeArray_SetSize
 
 // @f4 0x142aee9a0
-namespace ns_init_NiObject_ms_RTTI {
 extern unsigned char NiObject_ms_RTTI[];
 void NiRTTI_ctor(void*, const char*, int);
 
@@ -1856,10 +1841,8 @@ void init_NiObject_ms_RTTI()
 {
     NiRTTI_ctor(NiObject_ms_RTTI, "NiObject", 0);
 }
-}   // namespace ns_init_NiObject_ms_RTTI
 
 // @f4 0x142aee9c0
-namespace ns_init_NiMainSDMObject {
 extern unsigned char NiMainSDMObject[];
 void NiMainSDM_ctor(void*);
 
@@ -1867,4 +1850,3 @@ void init_NiMainSDMObject()
 {
     NiMainSDM_ctor(NiMainSDMObject);
 }
-}   // namespace ns_init_NiMainSDMObject

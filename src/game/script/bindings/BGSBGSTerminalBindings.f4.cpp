@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1413b8570
-namespace ns_GameScript_BindBGSTerminalToScript {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -118,4 +117,3 @@ void GameScript_BindBGSTerminalToScript(IVirtualMachine** vm)
         fn = 0;
     (*vm)->RegisterFunction(fn);
 }
-}   // namespace ns_GameScript_BindBGSTerminalToScript

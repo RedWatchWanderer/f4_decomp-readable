@@ -6,7 +6,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x1426604e0
-namespace ns_bnet_AccountInfoRequest_ctor {
 extern const void* bnet_ENDPOINT_9;
 
 
@@ -67,7 +66,6 @@ AccountInfoRequest::AccountInfoRequest(
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_AccountInfoRequest_ctor
 
 // @f4 0x1426606b0
 namespace ns_bnet_AccountInfoRequest_dtor {
@@ -99,7 +97,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_AccountInfoRequest_dtor
 
 // @f4 0x142660c50
-namespace ns_bnet_AccountInfoRequest_GetAdditionalInfo {
 extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
 struct GameData {
@@ -119,4 +116,3 @@ void* bnet_AccountInfoRequest_GetAdditionalInfo(GameData* gameData, int index)
 
     return bnet_BaseHttpRequest_GetAdditionalInfo(gameData, index);
 }
-}   // namespace ns_bnet_AccountInfoRequest_GetAdditionalInfo

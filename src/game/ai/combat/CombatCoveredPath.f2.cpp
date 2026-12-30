@@ -207,7 +207,6 @@ void CombatCoveredPath::UpdateQueuedPath() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1408ad160
-namespace ns_CombatCoveredPath_CalculateAimLocation {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -418,7 +417,6 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
     }
     return v1009;
 }
-}   // namespace ns_CombatCoveredPath_CalculateAimLocation
 
 // @f4 0x1408af220
 namespace ns_CombatPathingSearchPolicyCovered_CalculateCost {

@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x142510150
-namespace ns_BSNavmeshBounds_ctor {
 // A 3-component float vector.
 struct BoundsCorner {
     BoundsCorner(float value) : x(value), y(value), z(value) {}
@@ -27,4 +26,3 @@ struct EmptyBoundsBox {
 EmptyBoundsBox::EmptyBoundsBox() : max(-3.402823466e+38f), min(3.402823466e+38f), first(0), last(0), count(0)
 {
 }
-}   // namespace ns_BSNavmeshBounds_ctor

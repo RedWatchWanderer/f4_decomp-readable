@@ -61,7 +61,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x142326640
-namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2 {
 struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object
 {
     uint64_t unk00;
@@ -82,7 +81,6 @@ Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scale
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2
 
 // @f4 0x142326660
 namespace ns_Scaleform_Render_Fence_ctor {
@@ -491,7 +489,6 @@ void Scaleform_Render_RenderSync_dtor(Object* object)
 }   // namespace ns_Scaleform_Render_RenderSync_dtor
 
 // @f4 0x142326a20
-namespace ns_Scaleform_Render_FenceImpl_operator_gt {
 // Reasoned: orders two entries by the 64-bit key at 0x18 (greater first).
 struct Scaleform_Render_FenceImpl_operator_gt_Entry
 {
@@ -505,7 +502,6 @@ bool Scaleform_Render_FenceImpl_operator_gt_Entry::Scaleform_Render_FenceImpl_op
 {
     return key > other->key;
 }
-}   // namespace ns_Scaleform_Render_FenceImpl_operator_gt
 
 // @f4 0x142326a30
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor {
@@ -1009,7 +1005,6 @@ uint64_t Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 }
 
 // @f4 0x1423270f0
-namespace ns_Scaleform_Render_FenceImpl_IsPending {
 class Scaleform_Render_FenceImpl_IsPending_Target
 {
 public:
@@ -1036,7 +1031,6 @@ bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPe
         return false;
     return target->Handle(value, extra, active);
 }
-}   // namespace ns_Scaleform_Render_FenceImpl_IsPending
 
 // @f4 0x142327110
 // Always true (a trivial override).
@@ -1391,7 +1385,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(uint64_t self, uint64_t phe
 }
 
 // @f4 0x1423274e0
-namespace ns_Scaleform_Render_FenceImpl_WaitFence {
 class Scaleform_Render_FenceImpl_WaitFence_Target
 {
 public:
@@ -1417,7 +1410,6 @@ void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_Wait
     if (active)
         target->Handle(value, extra, active);
 }
-}   // namespace ns_Scaleform_Render_FenceImpl_WaitFence
 
 // @f4 0x142327500
 namespace ns_Scaleform_ListAllocBase_allocate_Fence {

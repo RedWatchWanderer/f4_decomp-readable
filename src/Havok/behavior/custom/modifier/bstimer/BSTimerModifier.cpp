@@ -132,14 +132,12 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSTimerModifier_cloneNode
 
 // @f4 0x141f75f50
-namespace ns_BSTimerModifier_activate {
 struct Obj {
     char m_pad_0x0[0x74];
     int m_value;
 };
 
 void BSTimerModifier_activate(Obj* self) { self->m_value = 0; }
-}   // namespace ns_BSTimerModifier_activate
 
 // @f4 0x141f75f60
 namespace ns_BSTimerModifier_update {

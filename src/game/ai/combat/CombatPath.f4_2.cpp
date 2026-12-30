@@ -5,7 +5,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1411e0460
-namespace ns_CombatEventSource_NotifyInternal_CombatPathStateChangeEvent {
 struct Callback;
 struct CallbackTable;
 
@@ -157,4 +156,3 @@ bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CallbackTable* 
     }
     return called;
 }
-}   // namespace ns_CombatEventSource_NotifyInternal_CombatPathStateChangeEvent

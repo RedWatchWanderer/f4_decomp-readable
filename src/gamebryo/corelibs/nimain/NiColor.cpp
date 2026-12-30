@@ -29,7 +29,6 @@ void NiColor_Scale(Vector3* vector)
 }
 
 // @f4 0x141ba9980
-namespace ns_NiColor_LoadBinary {
 struct Stream_141b8f960 {
     void** vtable;
     uint64_t unk08;
@@ -60,10 +59,8 @@ extern "C" uint64_t NiColor_LoadBinary(Writer_141b8f960* self, Context_141b8f960
     stream->unk08 += n;
     return n;
 }
-}   // namespace ns_NiColor_LoadBinary
 
 // @f4 0x141ba9a10
-namespace ns_NiColor_SaveBinary {
 // A stream that reports how many bytes each write consumed.  src: reasoned name
 struct Stream
 {
@@ -96,10 +93,8 @@ void NiColor_SaveBinary(const uint32_t* values, Owner* owner)
     stream = owner->stream;
     stream->position += stream->Write(values + 2, 4);
 }
-}   // namespace ns_NiColor_SaveBinary
 
 // @f4 0x141ba9aa0
-namespace ns_NiColor_LoadBinary_uint {
 // NiColor_LoadBinary_uint
 struct Stream_141ba9aa0 {
     virtual void v0();
@@ -121,7 +116,6 @@ void NiColor_LoadBinary_uint(Writer_141ba9aa0* self, const void* data, uint32_t 
     Stream_141ba9aa0* s = self->stream;
     s->position += s->Write(data, (uint64_t)(count * 3) << 2);
 }
-}   // namespace ns_NiColor_LoadBinary_uint
 
 // @f4 0x141ba9ad0
 namespace ns_NiColor_SaveBinary_uint {
@@ -167,7 +161,6 @@ void NiColor::SaveBinary(NiStream& stream, NiColor* values, unsigned int count)
 }   // namespace ns_NiColor_SaveBinary_uint
 
 // @f4 0x141ba9bc0
-namespace ns_NiColorA_LoadBinary {
 class Stream_141ba9bc0 {
 public:
     virtual void Unk00();
@@ -203,10 +196,8 @@ void NiColorA_LoadBinary(Values_141ba9bc0* values, Loader_141ba9bc0* loader)
     stream = loader->stream;
     stream->position += stream->Read(&values->fourth, 4);
 }
-}   // namespace ns_NiColorA_LoadBinary
 
 // @f4 0x141ba9c70
-namespace ns_NiColorA_SaveBinary {
 class DispatchInterface141ba9c70_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -264,10 +255,8 @@ uint64_t NiColorA_SaveBinary(uint64_t self, uint64_t stream)
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
     return callResult4;
 }
-}   // namespace ns_NiColorA_SaveBinary
 
 // @f4 0x141ba9d20
-namespace ns_NiColorA_LoadBinary_uint {
 struct SubObject
 {
     virtual void unknown000();
@@ -291,10 +280,8 @@ void NiColorA_LoadBinary_uint(Object* object, uint64_t context, uint32_t count)
     SubObject* child = object->unknown398;
     child->totalSize += child->unknown028(context, (uint64_t)(count * 4) * 4);
 }
-}   // namespace ns_NiColorA_LoadBinary_uint
 
 // @f4 0x141ba9d60
-namespace ns_NiColorA_SaveBinary_uint {
 class DispatchInterface141ba9d60_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -313,7 +300,6 @@ uint64_t NiColorA_SaveBinary_uint(uint64_t stream, uint64_t pkValues, uint64_t u
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiColorA_SaveBinary_uint
 
 // @f4 0x141ba9d90
 namespace ns_NiStreamLoadBinary_float_uint {

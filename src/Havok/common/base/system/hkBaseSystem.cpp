@@ -591,7 +591,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkSingletonInitNode_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1418943b0
-namespace ns_hkDummySingleton_forceLinkage {
 struct Obj
 {
     void hkDummySingleton_forceLinkage();
@@ -600,7 +599,6 @@ struct Obj
 void Obj::hkDummySingleton_forceLinkage()
 {
 }
-}   // namespace ns_hkDummySingleton_forceLinkage
 
 // @f4 0x1418943c0
 namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity {

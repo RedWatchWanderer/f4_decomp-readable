@@ -8,7 +8,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x1423e0d00
-namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageTagDesc {
 
 struct Holder
 {
@@ -30,7 +29,6 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageT
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageTagDesc
 
 // @f4 0x1423e0d40
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t {
@@ -631,7 +629,6 @@ extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc(Cls* sel
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc
 
 // @f4 0x1423e3300
-namespace ns_Scaleform_ArrayBase_Iterator_operator_dec {
 // A counted handle: the count drops while it is positive.
 struct Counter
 {
@@ -650,7 +647,6 @@ Counter* Counter::Scaleform_ArrayBase_Iterator_operator_dec()
     }
     return this;
 }
-}   // namespace ns_Scaleform_ArrayBase_Iterator_operator_dec
 
 // @f4 0x1423e3320
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_scalar_deleting_dtor {
@@ -3141,7 +3137,6 @@ int Scaleform_SFiswalnum(wchar_t ch)
 }
 
 // @f4 0x1423e5350
-namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3158,7 +3153,6 @@ struct UnkObject {
 void Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite(UnkObject* self) {
     self->unk48 = 1;
 }
-}   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite
 
 // @f4 0x1423e5360
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipAttribute {

@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14082ca70
-namespace ns_BSSpring_SpringState_NiPoint2_Simulate {
 extern "C" float expf(float);
 
 struct NiPoint2 {
@@ -42,4 +41,3 @@ void DampedSpring2D::Update(float elapsed, const NiPoint2& target) {
     velocity = (velocity - (velocity * omega + delta * stiffness) * elapsed) * decay;
     position = target + offset;
 }
-}   // namespace ns_BSSpring_SpringState_NiPoint2_Simulate

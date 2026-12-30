@@ -27,7 +27,6 @@ PairB220* TESEffectShader_lambda_3763db3e_ctor(PairB220* self, void* first, void
 }   // namespace ns_TESEffectShader_lambda_3763db3e_ctor
 
 // @f4 0x14030fe60
-namespace ns_TESEffectShader_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +49,6 @@ bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESEffectShader_lambda_3763db3e_operator_call
 
 // @f4 0x14030fea0
 namespace ns_TESEffectShader_lambda_b4f61d57_ctor {
@@ -70,7 +68,6 @@ PairB220* TESEffectShader_lambda_b4f61d57_ctor(PairB220* self, void* first, void
 }   // namespace ns_TESEffectShader_lambda_b4f61d57_ctor
 
 // @f4 0x14030fec0
-namespace ns_TESEffectShader_lambda_b4f61d57_operator_call {
 struct VisitEntry;
 struct EntryPredicate
 {
@@ -94,10 +91,8 @@ uint32_t AccumulatingVisitor::TESEffectShader_lambda_b4f61d57_operator_call(cons
         *passed &= predicate->Accept(entry);
     return 1;
 }
-}   // namespace ns_TESEffectShader_lambda_b4f61d57_operator_call
 
 // @f4 0x14030ff20
-namespace ns_TESEffectShader_lambda_8070c6ed_operator_call {
 // TESEffectShader_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -127,10 +122,8 @@ uint32_t Callback::TESEffectShader_lambda_8070c6ed_operator_call(void* a_key, It
     }
     return 1;
 }
-}   // namespace ns_TESEffectShader_lambda_8070c6ed_operator_call
 
 // @f4 0x14030ff80
-namespace ns_EffectShaderData_LoadFrom {
 struct SoundDescriptor;
 
 struct ShaderData {
@@ -282,7 +275,6 @@ void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
     }
     shader->ambientSound = reinterpret_cast<SoundDescriptor*>(static_cast<uintptr_t>(ambientSoundId));
 }
-}   // namespace ns_EffectShaderData_LoadFrom
 
 // @f4 0x1403110f0
 namespace ns_TESEffectShader_ctor {
@@ -364,12 +356,10 @@ void TESEffectShader_dtor(Object* apArg1)
 }   // namespace ns_TESEffectShader_dtor
 
 // @f4 0x140311200
-namespace ns_TESEffectShader_InitializeData {
 // Does nothing (an empty override or callback).
 void TESEffectShader_InitializeData()
 {
 }
-}   // namespace ns_TESEffectShader_InitializeData
 
 // @f4 0x140311210
 namespace ns_TESEffectShader_Load {
@@ -1058,7 +1048,6 @@ float TESEffectShader::AnimateFillEffectAlpha(
 }
 
 // @f4 0x1403122e0
-namespace ns_TESEffectShader_AnimateEdgeEffectAlpha {
 extern float fEffectShaderFillEdgeMinFadeRate_uValue_str;
 
 struct ObjectState {
@@ -1083,7 +1072,6 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
                   state->unk88, state->unk90, state->unk8c, state->unka4,
                   state->unk94, fEffectShaderFillEdgeMinFadeRate_uValue_str);
 }
-}   // namespace ns_TESEffectShader_AnimateEdgeEffectAlpha
 
 // @f4 0x140312450
 extern float NI_TWO_PI_TESEffectShader;
@@ -1154,7 +1142,6 @@ float TESEffectShader_GetFadeInTime(Bounds* bounds)
 }   // namespace ns_TESEffectShader_GetFadeInTime
 
 // @f4 0x140312530
-namespace ns_CreateNiColorA {
 class NiColorA
 {
 public:
@@ -1192,10 +1179,8 @@ NiColorA CreateNiColorA(unsigned int auiPackedRGB)
     color *= (1.0f / 255.0f);
     return color;
 }
-}   // namespace ns_CreateNiColorA
 
 // @f4 0x1403125c0
-namespace ns_OldEffectShaderFlags_MapShaderFlag {
 // src: PC_PDB_2019 0x1403125c0
 unsigned int LocalFn(int flag) {
     unsigned int res = 1;
@@ -1229,10 +1214,8 @@ unsigned int LocalFn(int flag) {
     }
     return res;
 }
-}   // namespace ns_OldEffectShaderFlags_MapShaderFlag
 
 // @f4 0x1403126d0
-namespace ns_CheckNodeFilter {
 struct CheckNodeFilter_Object
 {
     uint8_t unk00[0x08];
@@ -1253,17 +1236,14 @@ extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* rcx, void* rdx)
 
     return 0;
 }
-}   // namespace ns_CheckNodeFilter
 
 // @f4 0x1403126f0
-namespace ns_TESEffectShader_lambda_af771232_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESEffectShader_lambda_af771232_ctor
 
 // @f4 0x140312700
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1620,15 +1600,12 @@ void* ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName(UnkObject*
 }   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName
 
 // @f4 0x140313240
-namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectType {
 int ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectType()
 {
     return 31;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectType
 
 // @f4 0x140313250
-namespace ns_TESEffectShader_GetTextureBlendModeDest {
 struct C {
     long long unk00;
     long long unk08;
@@ -1658,7 +1635,6 @@ unsigned int TESEffectShader_GetTextureBlendModeDest(C* self)
 {
     return self->unka8;
 }
-}   // namespace ns_TESEffectShader_GetTextureBlendModeDest
 
 // @f4 0x140313260
 namespace ns_TESEffectShader_GetTextureBlendModeSource {
@@ -1700,13 +1676,11 @@ bool __fastcall TESEffectShader_IsFlagSet(TESEffectShader *a_this, unsigned int 
 }   // namespace ns_TESEffectShader_IsFlagSet
 
 // @f4 0x140313290
-namespace ns_NiMax_float {
 // The larger of two floats (the second when they are equal or unordered).
 float NiMax(float a_first, float a_second)
 {
 	return a_first > a_second ? a_first : a_second;
 }
-}   // namespace ns_NiMax_float
 
 // @f4 0x1403132b0
 namespace ns_TESEffectShader_QAmbientSound {
@@ -1719,7 +1693,6 @@ void* TESEffectShader_QAmbientSound(Obj* self) { return self->m_value; }
 }   // namespace ns_TESEffectShader_QAmbientSound
 
 // @f4 0x1403132c0
-namespace ns_BSEffectShaderData_QBaseFillAlpha {
 // Stand-in for the object this getter reads.
 struct ValueHolderC0
 {
@@ -1740,10 +1713,8 @@ float BSEffectShaderData_QBaseFillAlpha(ValueHolderC0* holder)
 {
     return holder->unk50;
 }
-}   // namespace ns_BSEffectShaderData_QBaseFillAlpha
 
 // @f4 0x1403132d0
-namespace ns_BSEffectShaderData_QBaseRimAlpha {
 // Stand-in for the object this getter reads.
 struct ValueHolder
 {
@@ -1765,7 +1736,6 @@ float BSEffectShaderData_QBaseRimAlpha(ValueHolder* holder)
 {
     return holder->unk54;
 }
-}   // namespace ns_BSEffectShaderData_QBaseRimAlpha
 
 // @f4 0x1403132e0
 namespace ns_BSEffectShaderData_QNodeFilterFunction {
@@ -1780,7 +1750,6 @@ void* BSEffectShaderData_QNodeFilterFunction(UnkObject* self) {
 }   // namespace ns_BSEffectShaderData_QNodeFilterFunction
 
 // @f4 0x1403132f0
-namespace ns_BSEffectShaderData_QUOffset {
 // Stand-in for the object this getter reads.
 struct ValueHolderF0
 {
@@ -1803,10 +1772,8 @@ float BSEffectShaderData_QUOffset(ValueHolderF0* holder)
 {
     return holder->unk58;
 }
-}   // namespace ns_BSEffectShaderData_QUOffset
 
 // @f4 0x140313300
-namespace ns_BSEffectShaderData_QVOffset {
 // Stand-in for the object this getter reads.
 struct ValueHolder00
 {
@@ -1829,7 +1796,6 @@ float BSEffectShaderData_QVOffset(ValueHolder00* holder)
 {
     return holder->unk5c;
 }
-}   // namespace ns_BSEffectShaderData_QVOffset
 
 // @f4 0x140313310
 namespace ns_BSEffectShaderData_SetAlpha {
@@ -2237,7 +2203,6 @@ void BSEffectShaderData_SetVOffset(Self* self, float v) { self->value = v; }
 }   // namespace ns_BSEffectShaderData_SetVOffset
 
 // @f4 0x1403134d0
-namespace ns_BSEffectShaderData_SetVScale {
 struct ObjectWithFloat64 {
   void *unk00;
   void *unk08;
@@ -2258,7 +2223,6 @@ struct ObjectWithFloat64 {
 void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float value) {
   object->value64 = value;
 }
-}   // namespace ns_BSEffectShaderData_SetVScale
 
 // @f4 0x1403134e0
 namespace ns_BSEffectShaderData_SetZTestFunc {
@@ -2273,7 +2237,6 @@ void BSEffectShaderData_SetZTestFunc(Owner* p, int value) { p->value = value; }
 }   // namespace ns_BSEffectShaderData_SetZTestFunc
 
 // @f4 0x1429c3380
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESEffectShader {
 extern unsigned char EmptyIdentifierSC_TESEffectShader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2281,7 +2244,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESEffectShader()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESEffectShader, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESEffectShader
 
 // @f4 0x1429c3400
 namespace ns_init_sEffectShaderFactory {

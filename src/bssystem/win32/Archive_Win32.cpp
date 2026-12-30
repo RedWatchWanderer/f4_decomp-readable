@@ -98,7 +98,6 @@ extern "C" bool Archive_PlatformGetLastWriteTime(void* self)
 }
 
 // @f4 0x141b69d80
-namespace ns_ArchiveFile_ReadFromBuffer {
 // src: PC_PDB_2019 (BSFile, reduced to the read buffer fields; names reasoned from Gamebryo NiFile)
 class BSFile
 {
@@ -149,7 +148,6 @@ unsigned __int64 ArchiveFile::ReadFromBuffer(void* apReadBuffer, unsigned __int6
     uiBufferOffset += auiByteCount;
     return uiCopied + auiByteCount;
 }
-}   // namespace ns_ArchiveFile_ReadFromBuffer
 
 // @f4 0x141b69e60
 #pragma push_macro("Assert")
@@ -3350,7 +3348,6 @@ void bi_flush_2(BitWriter* writer)
 unsigned int bi_reverse_2(unsigned int code,int length) { unsigned int result=0; do { result |= code & 1; code >>=1; result <<=1; } while(--length>0); return result>>1; }
 
 // @f4 0x141b6a470
-namespace ns_bi_windup {
 struct ByteQueue {
     uint8_t unk00[0x10];
     void* buffer;
@@ -3382,7 +3379,6 @@ void bi_windup_2(ByteQueue* queue)
     *(uint16_t*)&queue->pending0 = zero;
     queue->pendingCount = zero;
 }
-}   // namespace ns_bi_windup
 
 // @f4 0x141b6a4d0
 #pragma push_macro("Assert")

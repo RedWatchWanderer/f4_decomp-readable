@@ -25,7 +25,6 @@ void cleanupLoadedObjecthkVertexFormat() {
 }
 
 // @f4 0x141ac1b40
-namespace ns_hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor {
 // src: PC_PDB_2019 0x141ac1b40  hkFlags<hkVertexFormat::HintFlags,unsigned char>::hkFlags<hkVertexFormat::HintFlags,unsigned char>()
 struct hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor
 {
@@ -35,10 +34,8 @@ struct hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor
 hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor::hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor
 
 // @f4 0x141ac1b50
-namespace ns_hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor {
 // src: PC_PDB_2019 0x141ac1b50  hkEnum<hkVertexFormat::ComponentUsage,unsigned char>::hkEnum<hkVertexFormat::ComponentUsage,unsigned char>()
 struct hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor
 {
@@ -48,10 +45,8 @@ struct hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor
 hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor::hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor
 
 // @f4 0x141ac1b60
-namespace ns_hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor {
 // src: PC_PDB_2019 0x141ac1b60  hkVertexFormat::hkVertexFormat(hkFinishLoadedObjectFlag flag)
 struct hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor
 {
@@ -61,10 +56,8 @@ struct hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor
 hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor::hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor
 
 // @f4 0x141ac1b70
-namespace ns_hkVertexFormat_Element_ctor {
 // src: PC_PDB_2019 0x141ac1b70  hkVertexFormat::Element::Element()
 struct hkVertexFormat_Element_ctor
 {
@@ -74,10 +67,8 @@ struct hkVertexFormat_Element_ctor
 hkVertexFormat_Element_ctor::hkVertexFormat_Element_ctor()
 {
 }
-}   // namespace ns_hkVertexFormat_Element_ctor
 
 // @f4 0x141ac1b80
-namespace ns_hkVertexFormat_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ac1b80
 struct hkVertexFormat_ctor_hkFinishLoadedObjectFlag
 {
@@ -87,7 +78,6 @@ struct hkVertexFormat_ctor_hkFinishLoadedObjectFlag
 hkVertexFormat_ctor_hkFinishLoadedObjectFlag::hkVertexFormat_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkVertexFormat_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ac1b90
 // Empty stub: returns immediately without touching any state.

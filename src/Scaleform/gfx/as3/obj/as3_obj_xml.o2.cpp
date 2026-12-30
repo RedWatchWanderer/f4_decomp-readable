@@ -15280,7 +15280,6 @@ void Date::AS3getUTCMinutes(double& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes
 
 // @f4 0x142175810
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth {
 struct FloatHolder
 {
     uint8_t unk00[0x48];
@@ -15301,7 +15300,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const FloatHolder* holde
     else
         *out = (double)(int32_t)Scaleform_GFx_AS3_Instances_fl_Date_MonthFromTime();
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth
 
 // @f4 0x142175870
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCSeconds {
@@ -21087,7 +21085,6 @@ void Array::AS3unshift(Value& result, unsigned int argc, const Value* const argv
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_AS3unshift
 
 // @f4 0x14217f410
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf {
 struct Record
 {
     unsigned char unknown[0x48];
@@ -21098,7 +21095,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf(const Record* self, unsigned
 {
     *result = self->value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf
 
 // @f4 0x14217f480
 // Same code as 0x141654f60 (matched). Original name unknown.

@@ -50,7 +50,6 @@ extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, Object* 
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
 
 // @f4 0x1424f32f0
-namespace ns_MovementLargeDelta_DesiredState_Clear {
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
 struct PairOfUInt32 {
     uint32_t first;
@@ -63,7 +62,6 @@ void MovementLargeDelta_DesiredState_Clear(PairOfUInt32* lock)
     lock->first = 0;
     lock->second = 0;
 }
-}   // namespace ns_MovementLargeDelta_DesiredState_Clear
 
 // @f4 0x1424f3300
 namespace ns_MovementLargeDelta_DesiredState_SaveGame {
@@ -127,7 +125,6 @@ void Object::MovementLargeDelta_IdleSelectionData_Clear()
 }   // namespace ns_MovementLargeDelta_IdleSelectionData_Clear
 
 // @f4 0x1424f33a0
-namespace ns_MovementLargeDelta_IdleSelectionData_SaveGame {
 struct Stream {
     virtual void Unused0();
     virtual void Unused1();
@@ -144,10 +141,8 @@ void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Strea
     stream->Write(record[2]);
     stream->Write(record[3]);
 }
-}   // namespace ns_MovementLargeDelta_IdleSelectionData_SaveGame
 
 // @f4 0x1424f33f0
-namespace ns_MovementLargeDelta_IdleSelectionData_LoadGame {
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -198,7 +193,6 @@ uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t a
     *reinterpret_cast<uint32_t*>(self + 0xc) = value15;
     return value15;
 }
-}   // namespace ns_MovementLargeDelta_IdleSelectionData_LoadGame
 
 // @f4 0x1424f3490
 bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t packed, uint32_t* out)
@@ -325,7 +319,6 @@ void MovementLargeDelta_IEnumVisitor_dtor(void* self)
 }
 
 // @f4 0x1424f3970
-namespace ns_MovementLargeDelta_ForEachPossibleFromState {
 struct SearchState
 {
     uint32_t first;
@@ -356,7 +349,6 @@ void MovementLargeDelta_ForEachPossibleFromState(SearchObject* object)
         }
     }
 }
-}   // namespace ns_MovementLargeDelta_ForEachPossibleFromState
 
 // @f4 0x1424f39f0
 namespace ns_MovementLargeDelta_ForEachPossibleToState {
@@ -456,7 +448,6 @@ void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED(Source* source, uint
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED
 
 // @f4 0x1424f3af0
-namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION {
 struct ValueReader
 {
     void** dispatch;
@@ -475,7 +466,6 @@ int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* re
     result = value;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION
 
 // @f4 0x142b39a00
 extern float DEG_1_MovementLargeDelta;

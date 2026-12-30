@@ -96,7 +96,6 @@ Object* bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo(Object* apThi
 }   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo
 
 // @f4 0x1425f5270
-namespace ns_bnet_Network_NetworkLoopArrayAllocator_NewArray {
 // src: reasoned name for the record used to initialize each array element.
 struct RecordInitializer
 {
@@ -145,4 +144,3 @@ LargeArrayElement* bnet_Network_NetworkLoopArrayAllocator_NewArray(RecordInitial
     }
     return records;
 }
-}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_NewArray

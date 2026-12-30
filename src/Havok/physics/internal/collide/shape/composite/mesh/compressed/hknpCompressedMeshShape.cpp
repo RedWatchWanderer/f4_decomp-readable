@@ -1402,7 +1402,6 @@ void hknpCompressedMeshShape::computeRuntimeInfo()
 }   // namespace ns_hknpCompressedMeshShape_computeRuntimeInfo
 
 // @f4 0x141580060
-namespace ns_hkcdPointSegmentDistanceSquared_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x141580060
 hkSimdFloat32 hkcdPointSegmentDistanceSquared(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1427,7 +1426,6 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared(hkVector4fParameter point, hkVecto
     }
     return distSq;
 }
-}   // namespace ns_hkcdPointSegmentDistanceSquared_hknpCompressedMeshShape
 
 // @f4 0x141581470
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpCompressedMeshShape {
@@ -2205,7 +2203,6 @@ void* hkMemoryAllocator_bufAlloc_VertexMap(Object* allocator, uint32_t* size)
 // @f4 0x141583190
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdRayCastTriangle_rayTriangleImpl_1_1_1 {
 // hkcdRayCastTriangle::safeUsingDynamicTolerance  // src: PC_PDB_2019 0x141583190
 // Written after the Havok 2014.1.0 SDK: the declaration is in Geometry/Internal/Algorithms/RayCast/hkcdRayCastTriangle.h;
 // the body of the function it forwards to (_rayTriangleImpl, declared forced-inline there) is in an .inl that is not
@@ -2412,7 +2409,6 @@ namespace hkcdRayCastTriangle
 template hkcdRayCastResult hkcdRayCastTriangle::_rayTriangleImpl<true, true, true>(
 	const hkcdRay& ray, hkVector4fParameter vA, hkVector4fParameter vB, hkVector4fParameter vC,
 	hkFlags<hkcdRayQueryFlags::Enum, hkUint32> flags, hkSimdFloat32& fractionInOut, hkVector4f& nonUnitNormalOut);
-}   // namespace ns_hkcdRayCastTriangle_rayTriangleImpl_1_1_1
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
@@ -28315,7 +28311,6 @@ void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processSubTrees<
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryUnscaled
 
 // @f4 0x1415bcba0
-namespace ns_hkAlgorithm_quickSort_DataSorter {
 // src: PC_PDB_2019 0x1415bcba0
 
 // The comparison helper the mesh-tree sorting uses is a nested class of the tree template; it
@@ -28334,7 +28329,6 @@ void hkAlgorithm_quickSort_DataSorter(int* pArr, int iSize, DataSorter cmpLess)
     if (iSize > 1)
         hkAlgorithm_quickSortRecursive_DataSorter(pArr, 0, iSize - 1, cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSort_DataSorter
 
 // @f4 0x1415bcbe0
 namespace ns_hkAlgorithm_quickSort_HalfEdge {
@@ -28357,7 +28351,6 @@ void quickSortHalfEdges(void* array, int size, less<HalfEdge> lessOp)
 }   // namespace ns_hkAlgorithm_quickSort_HalfEdge
 
 // @f4 0x1415bcc20
-namespace ns_hkAlgorithm_quickSort_InternalEdgeSortingStruct {
 // src: PC_PDB_2019 0x1415bcc20
 
 struct InternalEdgeSortingStruct;
@@ -28380,7 +28373,6 @@ void hkAlgorithm_quickSort_InternalEdgeSortingStruct(InternalEdgeSortingStruct* 
         hkAlgorithm_quickSortRecursive_InternalEdgeSortingStruct(pArr, 0, iSize - 1, cmpLess);
     }
 }
-}   // namespace ns_hkAlgorithm_quickSort_InternalEdgeSortingStruct
 
 // @f4 0x1415bcc60
 namespace ns_hkAlgorithm_quickSort_Quad {

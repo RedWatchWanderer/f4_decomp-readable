@@ -578,7 +578,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_lam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_761a9567
 
 // @f4 0x142608370
-namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa {
 // The callback handle stores a heap object and the routine that releases it.
 // src: vtable names in the constructing caller (bnet::CallbackWrapper<>).
 struct VolatileSlot {
@@ -602,7 +601,6 @@ CallbackHandle::CallbackHandle(void* anObject)
     object = anObject;
     release = &bnet_impl_Memory_Deleter_lambda_b03e91aa;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa
 
 // @f4 0x1426084e0
 namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_cb01a838 {
@@ -2576,7 +2574,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlo
 }
 
 // @f4 0x14266e530
-namespace ns_bnet_impl_UniquePtrFactory_Create_SessionResumeFlow {
 extern "C" void bnet_impl_Memory_Deleter_SessionResumeFlow(void* object);
 
 // A holder that owns one object together with the function that releases it.
@@ -2601,7 +2598,6 @@ extern "C" Holder* bnet_impl_UniquePtrFactory_Create_SessionResumeFlow(Holder* o
     out->release = &bnet_impl_Memory_Deleter_SessionResumeFlow;
     return out;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionResumeFlow
 
 // @f4 0x14266e8f0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionResumeFlow {

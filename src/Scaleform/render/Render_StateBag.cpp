@@ -26,7 +26,6 @@ void* Scaleform_Render_Render_States_ForceLinkClass_ctor(void* apArg1)
 }
 
 // @f4 0x1421cb760
-namespace ns_Scaleform_Render_StateBag_ctor {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_StateBag_allocData(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -50,7 +49,6 @@ uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *self,uint64_t *src)
   }
   return self;
 }
-}   // namespace ns_Scaleform_Render_StateBag_ctor
 
 // @f4 0x1421cb800
 namespace ns_Scaleform_Render_StateData_Interface_scalar_deleting_dtor {
@@ -91,7 +89,6 @@ const Scaleform::Render::State& Scaleform::Render::StateBag::GetAt(unsigned long
 }   // namespace ns_Scaleform_Render_StateBag_GetAt
 
 // @f4 0x1421cb870
-namespace ns_Scaleform_Render_State_GetData {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -111,7 +108,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_State_GetData()
 {
     return form;
 }
-}   // namespace ns_Scaleform_Render_State_GetData
 
 // @f4 0x1421cb880
 namespace ns_Scaleform_Render_StateBag_GetState {
@@ -168,7 +164,6 @@ Scaleform::Render::State const* Scaleform::Render::StateBag::GetState(Scaleform:
 }   // namespace ns_Scaleform_Render_StateBag_GetState
 
 // @f4 0x1421cb8e0
-namespace ns_Scaleform_Render_StateData_ArrayData_GetStates {
 struct Obj
 {
     char pad[4];
@@ -180,7 +175,6 @@ void* Obj::Scaleform_Render_StateData_ArrayData_GetStates()
 {
     return &f;
 }
-}   // namespace ns_Scaleform_Render_StateData_ArrayData_GetStates
 
 // @f4 0x1421cb8f0
 namespace ns_Scaleform_Render_StateData_ArrayData_Release {
@@ -974,7 +968,6 @@ void StateData::assignBag(const StateData& src) {
 }   // namespace ns_Scaleform_Render_StateData_assignBag
 
 // @f4 0x1421cbff0
-namespace ns_Scaleform_Render_StateBag_copyArrayAddRef {
 struct PairObject
 {
     virtual void unk00();
@@ -1006,7 +999,6 @@ void Scaleform_Render_StateBag_copyArrayAddRef(DestPair* dest, SrcPair* src, uin
         ++dest;
     }
 }
-}   // namespace ns_Scaleform_Render_StateBag_copyArrayAddRef
 
 // @f4 0x1421cc050
 namespace ns_Scaleform_Render_StateData_destroyBag_NotEmpty {

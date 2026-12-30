@@ -6,7 +6,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1425622d0
-namespace ns_BSPathingRestrictions_Read {
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -146,4 +145,3 @@ void BSPathingRestrictions::Read(BSPathingStreamRead& stream)
     }
     searchArea.Read(stream);
 }
-}   // namespace ns_BSPathingRestrictions_Read

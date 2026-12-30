@@ -675,7 +675,6 @@ unsigned long long Measure(Holder* self, unsigned long long key) {
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize
 
 // @f4 0x1422f50d0
-namespace ns_Scaleform_HeapPT_AllocEngine_GetUsedSpace {
 struct Layout
 {
     uint8_t unk00[0x28];
@@ -691,7 +690,6 @@ uint64_t Scaleform_HeapPT_AllocEngine_GetUsedSpace(Layout* self)
 {
     return self->total - (self->base << self->shift) - self->reserved;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_GetUsedSpace
 
 // @f4 0x1422f5100
 namespace ns_Scaleform_List_IsNull_Heap {
@@ -1256,7 +1254,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_VisitMem
 
 // @f4 0x1422f55f0
-namespace ns_Scaleform_HeapPT_AllocEngine_VisitSegments {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1271,7 +1268,6 @@ void Scaleform_HeapPT_AllocEngine_VisitSegments(int64_t self,int64_t *visitor)
   Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x38), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x28)), (uint64_t)(0x85));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_VisitSegments
 
 // @f4 0x1422f5690
 namespace ns_Scaleform_HeapPT_AllocEngine_allocBitSet {

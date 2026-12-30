@@ -48,7 +48,6 @@ Holder* BGSSaveLoadFile_ctor(Holder* holder, Source* source, bool flag, uint32_t
 }   // namespace ns_BGSSaveLoadFile_ctor
 
 // @f4 0x140cda3c0
-namespace ns_BGSSaveLoadFile_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
@@ -58,10 +57,8 @@ void BGSSaveLoadFile_dtor(char* self)
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
     }
 }
-}   // namespace ns_BGSSaveLoadFile_dtor
 
 // @f4 0x140cda3e0
-namespace ns_BGSSaveLoadFile_Read {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_Read(char* self)
 {
@@ -70,7 +67,6 @@ void BGSSaveLoadFile_Read(char* self)
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[5](value1);
     *reinterpret_cast<uint64_t*>((value1 + 0x8)) += reinterpret_cast<uint64_t>(result3);
 }
-}   // namespace ns_BGSSaveLoadFile_Read
 
 // @f4 0x140cda410
 namespace ns_BGSSaveLoadFile_Write {
@@ -284,7 +280,6 @@ void BGSSaveLoadFile_SeekCurrent(Object* apThis, unsigned int auiArg1)
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 
 // @f4 0x140cda5b0
-namespace ns_BGSSaveLoadFile_GetFileName {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
@@ -294,7 +289,6 @@ char* BGSSaveLoadFile_GetFileName(char* self)
     }
     return "Unknown";
 }
-}   // namespace ns_BGSSaveLoadFile_GetFileName
 
 // @f4 0x140cda5d0
 namespace ns_BGSSaveLoadFile_CreateFileA {
@@ -349,13 +343,11 @@ BGSSaveLoadFile* BGSSaveLoadFile::CreateFileA(const char* apFileName, bool abWri
 }   // namespace ns_BGSSaveLoadFile_CreateFileA
 
 // @f4 0x140cda690
-namespace ns_BGSSaveLoadFile_SetSaveFileName {
 // Copies a_source into a 260-character buffer (MAX_PATH) with the bounds-checked C runtime copy.
 void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* a_source)
 {
 	strcpy_s(a_buffer, 260, a_source);
 }
-}   // namespace ns_BGSSaveLoadFile_SetSaveFileName
 
 // @f4 0x140cda6b0
 // src: PC_PDB_2019 0x140cda6b0 (declaration types; members are read and written at byte offsets)
@@ -528,7 +520,6 @@ void BGSSaveLoadFileEntry_DeleteGame(char* self)
 }   // namespace ns_BGSSaveLoadFileEntry_DeleteGame
 
 // @f4 0x140cdaa00
-namespace ns_BGSSaveLoadFileEntry_GetPlayerName {
 struct LazyObject {
     void* source;
     void* object;
@@ -545,7 +536,6 @@ void* LazyObject::BGSSaveLoadFileEntry_GetPlayerName()
     }
     return object;
 }
-}   // namespace ns_BGSSaveLoadFileEntry_GetPlayerName
 
 // @f4 0x140cdaa30
 namespace ns_BGSSaveLoadFileEntry_GetPlayerLevel {
@@ -600,7 +590,6 @@ void* CachedDataHolder_GetData(CachedDataHolder* self)
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayTime
 
 // @f4 0x140cdaa90
-namespace ns_BGSSaveLoadFileEntry_GetNeedsSync {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -622,7 +611,6 @@ struct UnkObject {
 unsigned int BGSSaveLoadFileEntry_GetNeedsSync(UnkObject* self) {
     return self->unk66;
 }
-}   // namespace ns_BGSSaveLoadFileEntry_GetNeedsSync
 
 // @f4 0x140cdaaa0
 namespace ns_BGSSaveLoadFileEntry_GetScreenshot {
@@ -777,7 +765,6 @@ void BGSSaveLoadFileEntry_CalculateFileTime(InputObject* object)
 }   // namespace ns_BGSSaveLoadFileEntry_CalculateFileTime
 
 // @f4 0x140cdacb0
-namespace ns_BGSSaveLoadFileEntry_SetSaveTime {
 // An object holding a pair of 32-bit values at +0x58/+0x5C (its earlier fields are not known here).
 struct ValuePairHolder
 {
@@ -804,7 +791,6 @@ void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second
 	m_first = a_first;
 	m_second = a_second;
 }
-}   // namespace ns_BGSSaveLoadFileEntry_SetSaveTime
 
 // @f4 0x140cdacc0
 extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);

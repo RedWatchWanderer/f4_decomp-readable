@@ -11,7 +11,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413f7680
-namespace ns_GameScript_BindTESObjectACTITypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -21,7 +20,6 @@ void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
 {
     holder->sink->Report(27, "Activator");
 }
-}   // namespace ns_GameScript_BindTESObjectACTITypeToScript
 
 // @f4 0x1413f76a0
 namespace ns_GameScript_BindTESObjectACTIToScript {
@@ -349,7 +347,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable
 
 // @f4 0x1413f7a40
-namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_HasStub {
 class BSFile;
 class TESFile {
 public:
@@ -365,10 +362,8 @@ bool TESFile::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_HasStub
 
 // @f4 0x1413f7a50
-namespace ns_BSScript_SelfTraits_TESObjectACTI_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectACTI_IsValid();
@@ -380,7 +375,6 @@ bool NiObject::BSScript_SelfTraits_TESObjectACTI_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESObjectACTI_IsValid
 
 // @f4 0x1413f7a60
 namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_MarshallAndDispatch {

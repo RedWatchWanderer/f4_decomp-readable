@@ -5468,7 +5468,6 @@ void VersionErrorFunctor::operator()(BSFixedString& arsError) const
 }   // namespace ns_BGSGameVM_lambda_06310060_operator_call
 
 // @f4 0x141379020
-namespace ns_BGSGameVM_lambda_c44894a3_operator_call {
 extern "C" {
     extern const char str_Count_of_s_stacks_is_over_our_warning_th[];
     extern const char str_empty[];
@@ -5491,7 +5490,6 @@ void FormatLabel(void*** a, void* dst) {
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Count_of_s_stacks_is_over_our_warning_th, **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
-}   // namespace ns_BGSGameVM_lambda_c44894a3_operator_call
 
 // @f4 0x141379090
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -8883,13 +8881,11 @@ void* BSTThreadScrapSTLAllocator_ctor_bool_BSScrapArray_Variable_BGSGameVM(void*
 }   // namespace ns_BSTThreadScrapSTLAllocator_ctor_bool_BSScrapArray_Variable_BGSGameVM
 
 // @f4 0x14137d300
-namespace ns_BSTThreadScrapSTLAllocator_ctor_bool_BSScrapArray_Variable_BGSGameVM_2 {
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* BSTThreadScrapSTLAllocator_ctor_bool_BSScrapArray_Variable_BGSGameVM_2(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_ctor_bool_BSScrapArray_Variable_BGSGameVM_2
 
 // @f4 0x14137d310
 namespace ns_BSTThreadScrapSTLAllocator_ctor_BSContainer_ForEachResult_Object_BGSGameVM {
@@ -13816,13 +13812,11 @@ void LocalBaseCallbackAdapter::BaseCallbackAdapter_CallQueued()
 }   // namespace ns_BaseCallbackAdapter_CallQueued
 
 // @f4 0x141381040
-namespace ns_BaseCallbackAdapter_CanSave {
 // Always true (a trivial override).
 bool BaseCallbackAdapter_CanSave()
 {
     return true;
 }
-}   // namespace ns_BaseCallbackAdapter_CanSave
 
 // @f4 0x141381050
 namespace ns_BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Clear {
@@ -14661,13 +14655,11 @@ int EventCallbackAdapter_GetCallbackType()
 }   // namespace ns_EventCallbackAdapter_GetCallbackType
 
 // @f4 0x141381c70
-namespace ns_LatentCallback_GetCallbackType {
 // Returns the fixed value 0x2; what the value means is not known yet.
 int LatentCallback_GetCallbackType()
 {
     return 0x2;
 }
-}   // namespace ns_LatentCallback_GetCallbackType
 
 // @f4 0x141381c80
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize {

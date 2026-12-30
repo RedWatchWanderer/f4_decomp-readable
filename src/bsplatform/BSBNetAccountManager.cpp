@@ -9097,14 +9097,12 @@ extern "C" void std_Pmf_wrap_operator_call_BSEntitlement(void* self, void* _Pfno
 }   // namespace ns_std_Pmf_wrap_operator_call_BSEntitlement
 
 // @f4 0x1425bea30
-namespace ns_std_Pmf_wrap_operator_call_BSLegalDocument {
 extern "C" void std_Pmf_wrap_operator_call_BSLegalDocument(void* self, void* _Pfnobj, uint32_t _V0, void* _V1, void* _V2, void* _V3, void* _V4)
 {
     typedef void (*Fn)(void*, uint32_t, void*, void*, void*, void*);
     Fn fn = *reinterpret_cast<Fn*>(self);
     fn(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSLegalDocument
 
 // @f4 0x1425bea80
 namespace ns_std_Pmf_wrap_operator_call_BSBNetAccountManager {
@@ -13707,12 +13705,10 @@ void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSBNetAccountManager_3(v
 }   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSBNetAccountManager_3
 
 // @f4 0x1425c1d10
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSBNetAccountManager_4 {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSBNetAccountManager_4(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSBNetAccountManager_4
 
 // @f4 0x1425c1d20
 namespace ns_std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager {

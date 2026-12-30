@@ -9,7 +9,6 @@
 #include "types/BGSKeyword.h"
 
 // @f4 0x1402c1420
-namespace ns_BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget {
 class TESTopic;
 class BGSSoundOutput;
 
@@ -364,4 +363,3 @@ void BGSSceneActionConversationBase::ComputeCurrentHeadtrackTarget(BGSScene* apP
         fHeadTrackChangeTimer = 0.0f;
     }
 }
-}   // namespace ns_BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget

@@ -28,7 +28,6 @@ float CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep)
 }   // namespace ns_BSCustomUtils_CalcTimeDeltaAdjustedGain
 
 // @f4 0x142008b50
-namespace ns_BSCustomUtils_Wrap {
 struct Object;
 
 struct Object
@@ -60,7 +59,6 @@ void BSCustomUtils_Wrap(Object* apArg1, float apArg2, float apArg3)
         apArg1->m0 = value3;
     }
 }
-}   // namespace ns_BSCustomUtils_Wrap
 
 // @f4 0x142008c40
 namespace ns_BSCustomUtils_ComputeYawOffsetBetweenVectors {

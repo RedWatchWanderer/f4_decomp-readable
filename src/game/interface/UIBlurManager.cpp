@@ -114,7 +114,6 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
 }   // namespace ns_UIBlurManager_ProcessEvent_BlurEvent
 
 // @f4 0x1412b83f0
-namespace ns_UIBlurManager_StartSaveGame {
 extern "C" void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 
 struct Self {
@@ -128,7 +127,6 @@ void UIBlurManager_StartSaveGame(Self* self)
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(self->ptr);
 }
-}   // namespace ns_UIBlurManager_StartSaveGame
 
 // @f4 0x1412b8400
 namespace ns_UIBlurManager_EndSaveGame {
@@ -174,7 +172,6 @@ void UIBlurManager_IncrementBlurCount(NestedCounterOwner* owner)
 }   // namespace ns_UIBlurManager_IncrementBlurCount
 
 // @f4 0x1412b84d0
-namespace ns_Find_BlurEvent {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -189,7 +186,6 @@ int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_BlurEvent
 
 // @f4 0x1412b8520
 namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent {
@@ -289,7 +285,6 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& array, BSTEventSinkBlurEvent*& key
 }   // namespace ns_IsInArray_BSTEventSink_BlurEvent
 
 // @f4 0x1412b8700
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -302,7 +297,6 @@ void* BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412b8740
 namespace ns_BSTEventSource_BlurEvent_ctor {

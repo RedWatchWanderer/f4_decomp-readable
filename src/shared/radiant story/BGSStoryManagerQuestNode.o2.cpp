@@ -59,7 +59,6 @@ void EntryOwner::BGSStoryManagerQuestNode_AddChild(Entry* entry, int position)
 }   // namespace ns_BGSStoryManagerQuestNode_AddChild
 
 // @f4 0x1407f7690
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -79,10 +78,8 @@ uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode(Ke
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode
 
 // @f4 0x1407f76f0
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2 {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -102,7 +99,6 @@ uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2(
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2
 
 // @f4 0x1407f7750
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_AddUninitialized {

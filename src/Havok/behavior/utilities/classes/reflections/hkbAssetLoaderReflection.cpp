@@ -99,7 +99,6 @@ void cleanupLoadedObjecthkbAssetBundleStringData(void)
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundleStringData
 
 // @f4 0x1419b3510
-namespace ns_hkArray_hkRefVariant_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419b3510  hkEnum<hkbAssetBundle::BundleType,signed char>::hkEnum<hkbAssetBundle::BundleType,signed char>()
 struct hkArray_hkRefVariant_hkContainerHeapAllocator_ctor
 {
@@ -109,10 +108,8 @@ struct hkArray_hkRefVariant_hkContainerHeapAllocator_ctor
 hkArray_hkRefVariant_hkContainerHeapAllocator_ctor::hkArray_hkRefVariant_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkRefVariant_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419b3520
-namespace ns_hkArrayBase_hkRefVariant_ctor {
 // src: PC_PDB_2019 0x1419b3520  hkArrayBase<hkRefVariant>::hkArrayBase<hkRefVariant>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkRefVariant_ctor
 {
@@ -122,10 +119,8 @@ struct hkArrayBase_hkRefVariant_ctor
 hkArrayBase_hkRefVariant_ctor::hkArrayBase_hkRefVariant_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkRefVariant_ctor
 
 // @f4 0x1419b3530
-namespace ns_hkEnum_hkbAssetBundle_BundleType_signed_char_ctor {
 // src: PC_PDB_2019 0x1419b3530  hkEnum<hkbAssetBundle::BundleType,signed char>::hkEnum<hkbAssetBundle::BundleType,signed char>()
 struct hkEnum_hkbAssetBundle_BundleType_signed_char_ctor
 {
@@ -135,7 +130,6 @@ struct hkEnum_hkbAssetBundle_BundleType_signed_char_ctor
 hkEnum_hkbAssetBundle_BundleType_signed_char_ctor::hkEnum_hkbAssetBundle_BundleType_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbAssetBundle_BundleType_signed_char_ctor
 
 // @f4 0x1419b3570
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
@@ -147,7 +141,6 @@ void* hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
 }
 
 // @f4 0x1419b3680
-namespace ns_hkbAssetBundleStringData_dtor {
 // src: PC_PDB_2019 0x1419b3680
 
 extern "C" void hkStringPtr_dtor(void* str);
@@ -179,7 +172,6 @@ Bundle::~Bundle() {
     capacity = 0x80000000;
     hkStringPtr_dtor(this);
 }
-}   // namespace ns_hkbAssetBundleStringData_dtor
 
 // @f4 0x1419b3730
 namespace ns_hkbAssetBundle_operator_delete {

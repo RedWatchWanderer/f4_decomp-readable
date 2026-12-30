@@ -57,7 +57,6 @@ bool HUDExplosivesDataModel_lambda_4b841932_operator_call(void* context, Managed
 }   // namespace ns_HUDExplosivesDataModel_lambda_4b841932_operator_call
 
 // @f4 0x140a309c0
-namespace ns_HUDExplosivesDataModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -81,10 +80,8 @@ int HUDExplosivesDataModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     }
     return true;
 }
-}   // namespace ns_HUDExplosivesDataModel_lambda_b4f61d57_operator_call
 
 // @f4 0x140a30a20
-namespace ns_HUDExplosivesDataModel_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -112,7 +109,6 @@ uint32_t HUDExplosivesDataModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* 
     }
     return 1;
 }
-}   // namespace ns_HUDExplosivesDataModel_lambda_8070c6ed_operator_call
 
 // @f4 0x140a30a60
 namespace ns_HUDExplosivesDataModel_ctor {
@@ -149,7 +145,6 @@ extern "C" void* HUDExplosivesDataModel_ctor(Cls* self)
 }   // namespace ns_HUDExplosivesDataModel_ctor
 
 // @f4 0x140a30eb0
-namespace ns_HUDExplosivesDataModel_ProcessEvent {
 class QueuedItem;
 
 // src: reasoned name. A queue at +0x38 of its owner.
@@ -173,7 +168,6 @@ uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const
     queue.HUDModes_OnHUDModesChanged(item);
     return 0;
 }
-}   // namespace ns_HUDExplosivesDataModel_ProcessEvent
 
 // @f4 0x140a31320
 namespace ns_HUDExplosivesDataModel_lambda_13c83e8b_operator_call {
@@ -289,7 +283,6 @@ int Holder::HUDExplosivesDataModel_lambda_598f664a_operator_call(Item* item)
 }   // namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call
 
 // @f4 0x140a31640
-namespace ns_BSTArray_Add_HUDExplosiveIndicatorData {
 struct Object;
 struct Elem1_0;
 
@@ -323,7 +316,6 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_HUDExplosiveIndicatorData
 
 // @f4 0x140a31860
 namespace ns_ArrayQuickSortRecursive_HUDExplosiveIndicatorData {
@@ -2163,7 +2155,6 @@ void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve(Hea
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x140a33a30
-namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue {
 // src: reasoned name. What the check fills in (unused here).
 struct CheckScratch {
     void* value;  // 00
@@ -2188,7 +2179,6 @@ bool BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue(EnabledChecker* che
     }
     return false;
 }
-}   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue
 
 // @f4 0x140a33a60
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
@@ -2735,7 +2725,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(void
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
 // @f4 0x140a343a0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent {
 void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2749,7 +2738,6 @@ void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* storag
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent
 
 // @f4 0x140a34400
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize {
@@ -3082,7 +3070,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }
 
 // @f4 0x142a79fb0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDExplosivesDataModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3095,7 +3082,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDExplosivesDataModel
 
 // @f4 0x142a7a000
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosivesDataModel {
@@ -3156,7 +3142,6 @@ void init_DEG_1_HUDExplosivesDataModel()
 }   // namespace ns_init_DEG_1_HUDExplosivesDataModel
 
 // @f4 0x142a7a070
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExplosivesDataModel {
 extern unsigned char EmptyIdentifierSC_HUDExplosivesDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3164,7 +3149,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDExplosivesDataModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDExplosivesDataModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExplosivesDataModel
 
 // @f4 0x142a7a080
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel {
@@ -3240,7 +3224,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel
 
 // @f4 0x142bc8ac0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3255,7 +3238,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel
 
 // @f4 0x142bc8b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosivesDataModel {

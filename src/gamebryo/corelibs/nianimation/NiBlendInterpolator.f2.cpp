@@ -57,7 +57,6 @@ bool Blend::NiBlendInterpolator_IsEqual(Blend* other)
 }   // namespace ns_NiBlendInterpolator_IsEqual
 
 // @f4 0x141c2a4c0
-namespace ns_NiBlendInterpolator_ComputeNormalizedWeights {
 extern const float real_ff7fffff;
 extern const float real_bf800000;
 
@@ -158,7 +157,6 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
     blend->items[largest].normalizedWeight = 1.0f;
   }
 }
-}   // namespace ns_NiBlendInterpolator_ComputeNormalizedWeights
 
 // @f4 0x141c2ad10
 

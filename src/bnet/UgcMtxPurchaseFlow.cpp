@@ -11,7 +11,6 @@
 #include <xutility>
 
 // @f4 0x142688dc0
-namespace ns_bnet_UgcMtxPurchaseFlow_dtor {
 // bnet_UgcMtxPurchaseFlow_dtor: destructor of bnet::UgcMtxPurchaseFlow.
 // src: RTTI ??_R0?AVUgcMtxPurchaseFlow@bnet@@@8 0x1438bb588 (vtables bound in the symbol map)
 
@@ -247,7 +246,6 @@ namespace bnet
         bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(static_cast<_impl::Observable<_impl::AsyncOperation, BNetError>*>(this));
     }
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_dtor
 
 // @f4 0x142689470
 // src: REASONED sets the field to the observed constant.
@@ -256,7 +254,6 @@ void SetByteAt1B8To1(uint8_t* fields) {
 }
 
 // @f4 0x1426896a0
-namespace ns_bnet_UgcMtxPurchaseFlow_DoPump {
 struct Object {
     char pad00[0x2d8];
     bool loaded;  // 2D8
@@ -272,10 +269,8 @@ void bnet_UgcMtxPurchaseFlow_DoPump(Object* object)
     }
     bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(object);
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_DoPump
 
 // @f4 0x1426896d0
-namespace ns_bnet_UgcMtxPurchaseFlow_GetProgress {
 extern float real_3f800000;
 class Base {
 public:
@@ -296,7 +291,6 @@ float bnet_UgcMtxPurchaseFlow_GetProgress(char* part)
     }
     return *reinterpret_cast<float*>(part + 0x1bc);
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_GetProgress
 
 // @f4 0x142689850
 namespace ns_bnet_UgcMtxPurchaseFlow_OnCompletion {
@@ -358,7 +352,6 @@ void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
 }   // namespace ns_bnet_UgcMtxPurchaseFlow_OnCompletion
 
 // @f4 0x142689b80
-namespace ns_bnet_UgcMtxPurchaseFlow_OnUgcRefreshCompleted {
 struct FixedStr {
     void* vt; unsigned __int64 length; char buf[0x200];
     void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* s, unsigned __int64 n);
@@ -380,4 +373,3 @@ void Loader::bnet_UgcMtxPurchaseFlow_OnUgcRefreshCompleted(void* x, void* y, voi
     s->path.Assign(p.path);
     bnet_UgcMtxPurchaseFlow_OnCompletion();
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_OnUgcRefreshCompleted

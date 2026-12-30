@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1428e38d0
-namespace ns_Umbra_SystemAllocator_ctor {
 
 uint32_t Umbra_Thread_allocTls();
 
@@ -31,10 +30,8 @@ Object* Umbra_SystemAllocator_ctor(Object* object)
     return object;
 }
 
-}   // namespace ns_Umbra_SystemAllocator_ctor
 
 // @f4 0x1428e3910
-namespace ns_Umbra_SystemAllocator_dtor {
 namespace Umbra
 {
 class Thread
@@ -68,7 +65,6 @@ SystemAllocator::~SystemAllocator()
     Thread::freeTls(m_tlsIndex);
 }
 }
-}   // namespace ns_Umbra_SystemAllocator_dtor
 
 // @f4 0x1428e39b0
 // src: reasoned - allocates the requested number of bytes through malloc.

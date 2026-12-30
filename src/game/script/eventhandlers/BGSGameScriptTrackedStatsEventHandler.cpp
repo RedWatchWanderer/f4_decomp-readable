@@ -183,7 +183,6 @@ void GameScript_TrackedStatsEventHandler_dtor(TrackedStatsEventHandler* handler)
 }   // namespace ns_GameScript_TrackedStatsEventHandler_dtor
 
 // @f4 0x141474a10
-namespace ns_GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents {
 void TESObjectREFR_Events_RegisterForTrackedStatsEvent();
 
 void GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents(void)
@@ -191,10 +190,8 @@ void GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents(void)
     TESObjectREFR_Events_RegisterForTrackedStatsEvent();
     return;
 }
-}   // namespace ns_GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents
 
 // @f4 0x141474a20
-namespace ns_GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents {
 void TESObjectREFR_Events_UnregisterForTrackedStatsEvent();
 
 void GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents(void)
@@ -202,7 +199,6 @@ void GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents(void)
     TESObjectREFR_Events_UnregisterForTrackedStatsEvent();
     return;
 }
-}   // namespace ns_GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents
 
 // @f4 0x141474a30
 namespace ns_GameScript_TrackedStatsEventHandler_DropAllRunningData {
@@ -661,7 +657,6 @@ void __fastcall TrackedStatsEventHandler::DumpEventInformationToLog(void* self, 
 }   // namespace ns_GameScript_TrackedStatsEventHandler_DumpEventInformationToLog
 
 // @f4 0x1414751b0
-namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1591a3a9_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 void __fastcall BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(void* arr, uint32_t newSize);
@@ -728,7 +723,6 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     }
     return true;
 }
-}   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1591a3a9_operator_call
 
 // @f4 0x141475400
 namespace ns_GameScript_Internal_StatsEventList_Unregister {
@@ -1141,7 +1135,6 @@ BSContainer::ForEachResult SaveTrackedStatFunctor::BGSGameScriptTrackedStatsEven
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_3bccc65c_operator_call
 
 // @f4 0x141475be0
-namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_256019cf_operator_call {
 extern "C" {
     extern const char str_Object_with_save_ID_0x_016I64X_is_missin_11[];
     extern const char str_empty[];
@@ -1164,7 +1157,6 @@ void FormatLabel(void*** a, void* dst) {
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_11, **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
-}   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_256019cf_operator_call
 
 // @f4 0x141475c70
 namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call {
@@ -1758,7 +1750,6 @@ void BSTScatterTableBase_ConditionalRemoveImpl_StatsEventList(StatsEventTable *t
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_StatsEventList
 
 // @f4 0x141476fd0
-namespace ns_Find_lambda_0f8299e0 {
 struct SearchEntry
 {
     void* value;
@@ -1785,7 +1776,6 @@ int Find_lambda_0f8299e0(SearchArray* object, SearchValue* target, uint32_t star
     }
     return result;
 }
-}   // namespace ns_Find_lambda_0f8299e0
 
 // @f4 0x141477030
 namespace ns_BSTArray_ForEach_int {
@@ -2707,7 +2697,6 @@ extern "C" Result* BSTScatterTableEntry_ctor_StatsEventList(Result* self, void* 
 }   // namespace ns_BSTScatterTableEntry_ctor_StatsEventList
 
 // @f4 0x141478340
-namespace ns_BSTTuple_ctor_BSScript {
 void BSScript_Object_IncRef(void* object);
 
 struct Record {
@@ -2725,7 +2714,6 @@ Record* BSTTuple_ctor_BSScript(Record* record, void* const* object, const unsign
     record->value = *value;
     return record;
 }
-}   // namespace ns_BSTTuple_ctor_BSScript
 
 // @f4 0x141478380
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_ctor {
@@ -3281,7 +3269,6 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_cfe91902
 
 // @f4 0x141478c00
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_1591a3a9 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3304,7 +3291,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_1591a3a9(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_1591a3a9
 
 // @f4 0x141478c50
 namespace ns_GameScript_Internal_StatsEventList_scalar_deleting_dtor {
@@ -3862,7 +3848,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(Messa
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg
 
 // @f4 0x1414794f0
-namespace ns_BSTScatterTableKernel_GetNewEntry_StatsEventList {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -3897,15 +3882,12 @@ BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerInt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_StatsEventList
 
 // @f4 0x1414795e0
-namespace ns_BSTArray_MoveItems_Object_int {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
 }
-}   // namespace ns_BSTArray_MoveItems_Object_int
 
 // @f4 0x141479610
 namespace ns_BSTScatterTableKernel_NoOpFunctor_StatsEventList {
@@ -4628,23 +4610,18 @@ void std_Func_impl_Do_call_lambda_1591a3a9(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_1591a3a9
 
 // @f4 0x14147a100
-namespace ns_std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler {
 void* std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler
 
 // @f4 0x14147a110
-namespace ns_std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler_2 {
 void* std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_1591a3a9_0_Get_BGSGameScriptTrackedStatsEventHandler_2
 
 // @f4 0x14147a120
-namespace ns_std_Func_impl_Get_lambda_1591a3a9 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -4653,7 +4630,6 @@ struct UnkObject {
 void* std_Func_impl_Get_lambda_1591a3a9(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_lambda_1591a3a9
 
 // @f4 0x14147a130
 namespace ns_std_Func_impl_Move_lambda_1591a3a9 {
@@ -4710,7 +4686,6 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_1591a3a9_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_1591a3a9
 
 // @f4 0x14147a1c0
-namespace ns_std_Func_impl_Target_type_lambda_1591a3a9 {
 // src: reasoned name
 
 extern unsigned char lambda_1591a3a9_RTTI_Type_Descriptor[];
@@ -4719,7 +4694,6 @@ void* std_Func_impl_Target_type_lambda_1591a3a9()
 {
     return lambda_1591a3a9_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_1591a3a9
 
 // @f4 0x14147a1d0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_1591a3a9 {
@@ -4793,7 +4767,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptT
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptTrackedStatsEventHandler
 
 // @f4 0x142aded90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTrackedStatsEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptTrackedStatsEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4801,7 +4774,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTrackedStatsEventHand
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptTrackedStatsEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTrackedStatsEventHandler
 
 // @f4 0x142adeda0
 namespace ns_init_OnTrackedStatsEventC {

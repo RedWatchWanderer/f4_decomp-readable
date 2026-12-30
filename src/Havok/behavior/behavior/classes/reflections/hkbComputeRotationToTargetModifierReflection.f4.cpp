@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de1540
-namespace ns_getVtablehkbComputeRotationToTargetModifier {
 
 class hkbComputeRotationToTargetModifier
 {
@@ -21,4 +20,3 @@ void* getVtablehkbComputeRotationToTargetModifier()
 	new (u.buf) hkbComputeRotationToTargetModifier(f);
 	return u.ptr;
 }
-}   // namespace ns_getVtablehkbComputeRotationToTargetModifier

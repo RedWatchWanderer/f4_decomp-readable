@@ -7,7 +7,6 @@
 #include "types/hkArrayUtil.h"
 
 // @f4 0x141a85b90
-namespace ns_hkAlgorithm_quickSort_int_hkVector2Util_IndexedLess {
 struct CmpLess
 {
     void* m_pContext;
@@ -20,10 +19,8 @@ void hkAlgorithm_quickSort_int_hkVector2Util_IndexedLess(void* pArr, int iSize, 
     if (iSize > 1)
         hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess(pArr, 0, iSize - 1, cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSort_int_hkVector2Util_IndexedLess
 
 // @f4 0x141a85cd0
-namespace ns_hkVector2Util_Deque_int_ctor {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* allocator, int numBytes);
 
 struct Deque
@@ -70,7 +67,6 @@ int64_t* hkVector2Util_Deque_int_ctor(int64_t* self, int n)
 
     return (int64_t*)d;
 }
-}   // namespace ns_hkVector2Util_Deque_int_ctor
 
 // @f4 0x141a85d50
 namespace ns_hkLocalBuffer_hkVector2f_ctor {

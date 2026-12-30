@@ -106,7 +106,6 @@ TriangleIntersection* NiTriIntersect_ctor(TriangleIntersection* intersection, co
 }   // namespace ns_NiTriIntersect_ctor
 
 // @f4 0x141bf4ac0
-namespace ns_NiTriIntersect_FindIntervals {
 struct Vec3
 {
     float x;
@@ -174,7 +173,6 @@ bool NiTriIntersect_FindIntervals(Tracker* tracker, uint32_t id, Vec3* a, Vec3* 
 
     return false;
 }
-}   // namespace ns_NiTriIntersect_FindIntervals
 
 // @f4 0x141bf4bf0
 namespace ns_NiTriIntersect_TestN {
@@ -330,7 +328,6 @@ bool NiTriIntersect_TestM(SweptTriangleEdgeQuery* query)
 }   // namespace ns_NiTriIntersect_TestM
 
 // @f4 0x141bf5830
-namespace ns_NiTriIntersect_TestE2xF1 {
 struct SweepTest
 {
     uint8_t unk00[0x9c];
@@ -397,7 +394,6 @@ bool SweepTest::NiTriIntersect_TestE2xF1()
     }
     return true;
 }
-}   // namespace ns_NiTriIntersect_TestE2xF1
 
 // @f4 0x141bf5970
 namespace ns_NiTriIntersect_TestMxF0 {

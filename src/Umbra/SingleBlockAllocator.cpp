@@ -17,7 +17,6 @@ void Umbra_SingleBlockAllocator_dtor(void* self)
 }
 
 // @f4 0x1428a3480
-namespace ns_Umbra_SingleBlockAllocator_allocate {
 struct Pool {
     char pad00[8];
     void* block;   // 08
@@ -37,10 +36,8 @@ void* Umbra_SingleBlockAllocator_allocate(Pool* pool, size_t size)
     pool->taken = true;
     return pool->block;
 }
-}   // namespace ns_Umbra_SingleBlockAllocator_allocate
 
 // @f4 0x1428a37c0
-namespace ns_Umbra_SingleBlockAllocator_deallocate {
 // Umbra_SingleBlockAllocator_deallocate: clears a byte flag at offset 0x18.
 // src: reasoned â€” immediate byte-zero store is a bool set to false.
 struct Self {
@@ -51,4 +48,3 @@ struct Self {
 void Umbra_SingleBlockAllocator_deallocate(Self* self) {
     self->flag18 = false;
 }
-}   // namespace ns_Umbra_SingleBlockAllocator_deallocate

@@ -13,7 +13,6 @@
 #include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cc7320
-namespace ns_BSMultiBoundSphere_CopyMembers {
 class Arg1;
 struct Object;
 
@@ -95,10 +94,8 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u242 = apThis->u24;
 	apArg1->u24 = u242;
 }
-}   // namespace ns_BSMultiBoundSphere_CopyMembers
 
 // @f4 0x141cc7360
-namespace ns_BSMultiBoundSphere_LoadBinary {
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
 extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
@@ -129,7 +126,6 @@ extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, void* arg)
     uint64_t written = vtbl->unk28(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(stream) + 8) += written;
 }
-}   // namespace ns_BSMultiBoundSphere_LoadBinary
 
 // @f4 0x141cc73b0
 void BSMultiBoundShape_LinkObject();
@@ -263,7 +259,6 @@ unsigned int BSMultiBoundSphere_QType(const BSMultiBoundSphere*)
 }
 
 // @f4 0x141cc7560
-namespace ns_BSMultiBoundSphere_SetCenter {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -290,10 +285,8 @@ extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* s
     dest->unk1c = src->unk04;
     dest->unk20 = src->unk08;
 }
-}   // namespace ns_BSMultiBoundSphere_SetCenter
 
 // @f4 0x141cc78e0
-namespace ns_BSMultiBoundSphere_GetNiBound {
 struct Src {
     uint8_t unk00[0x18];
     uint32_t unk18;
@@ -317,7 +310,6 @@ extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* dest)
     dest->unk08 = self->unk20;
     dest->unk0c = a;
 }
-}   // namespace ns_BSMultiBoundSphere_GetNiBound
 
 // @f4 0x141cc7960
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

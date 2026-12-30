@@ -109,7 +109,6 @@ void BSPCGamepadDeviceHandler_Initialize(Object* object)
 }   // namespace ns_BSPCGamepadDeviceHandler_Initialize
 
 // @f4 0x141b31bf0
-namespace ns_BSPCGamepadDeviceHandler_Poll {
 // src: reasoned layout from this function: the gamepad device (slot 3 says it is connected, slot 1 polls it)
 class GamepadDevice {
 public:
@@ -169,7 +168,6 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
         handler->device->v01(time);
     }
 }
-}   // namespace ns_BSPCGamepadDeviceHandler_Poll
 
 // @f4 0x141b31c90
 namespace ns_BSPCGamepadDeviceHandler_Shutdown {

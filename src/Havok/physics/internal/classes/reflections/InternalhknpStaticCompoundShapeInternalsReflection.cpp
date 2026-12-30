@@ -1591,7 +1591,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpStaticCompoundShapeInternals_scalar_deleting_dtor
 
 // @f4 0x141e10600
-namespace ns_hknpStaticCompoundShape_getType {
 // hknpStaticCompoundShape_getType: 6 bytes, hknpStaticCompoundShape::getType() const (virtual slot 4).
 // Real name (PC_PDB_2019): hknpStaticCompoundShape::getType
 // Decorated: ?getType@hknpStaticCompoundShape@@UEBA?AW4Enum@hknpShapeType@@XZ
@@ -1606,7 +1605,6 @@ hknpShapeTypeEnum hknpStaticCompoundShape_getType()
 {
     return HKNP_SHAPE_TYPE_STATIC_COMPOUND;
 }
-}   // namespace ns_hknpStaticCompoundShape_getType
 
 // @f4 0x142b13780
 namespace ns_init_hknpStaticCompoundShapeInternalsClass {

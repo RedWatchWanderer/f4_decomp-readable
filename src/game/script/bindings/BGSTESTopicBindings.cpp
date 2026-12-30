@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x14144e9b0
-namespace ns_GameScript_mem_Topic_Add {
 struct Data { unsigned char unknown[0x20]; unsigned flags; };
 struct Owner { unsigned char unknown[0x38]; Data* data; };
 
@@ -18,10 +17,8 @@ void GameScript_mem_Topic_Add(void*, void*, Owner* self)
 {
     self->data->flags |= 1;
 }
-}   // namespace ns_GameScript_mem_Topic_Add
 
 // @f4 0x14144e9c0
-namespace ns_GameScript_BindTESTopicTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -31,7 +28,6 @@ void GameScript_BindTESTopicTypeToScript(Holder* holder)
 {
     holder->sink->Report(78, "Topic");
 }
-}   // namespace ns_GameScript_BindTESTopicTypeToScript
 
 // @f4 0x14144eae0
 namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor {
@@ -83,7 +79,6 @@ NativeFunction* BSScript_NativeFunction0_TESTopic_void_ctor(NativeFunction* apTh
 }   // namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor
 
 // @f4 0x14144eb70
-namespace ns_BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor {
 struct NativeScriptFunction;
 struct MemoryManager;
 
@@ -105,7 +100,6 @@ NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dto
     }
     return function;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor
 
 // @f4 0x14144ebd0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic {
@@ -195,7 +189,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(ItemSource* source, 
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic
 
 // @f4 0x14144ecb0
-namespace ns_BSScript_NativeFunction0_TESTopic_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -207,14 +200,11 @@ bool BSScript_NativeFunction0_TESTopic_void_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_HasStub
 
 // @f4 0x14144ecc0
-namespace ns_BSScript_SelfTraits_TESTopic_IsValid {
 bool BSScript_SelfTraits_TESTopic_IsValid(const void *object) {
   return *reinterpret_cast<void *const *>(object) != nullptr;
 }
-}   // namespace ns_BSScript_SelfTraits_TESTopic_IsValid
 
 // @f4 0x14144ecd0
 namespace ns_BSScript_NativeFunction0_TESTopic_void_MarshallAndDispatch {

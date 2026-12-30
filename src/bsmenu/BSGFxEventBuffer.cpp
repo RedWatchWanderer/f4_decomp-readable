@@ -158,7 +158,6 @@ Entry* Owner::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t self, float aeCode,
 }   // namespace ns_BSGFxEventBuffer_GetGamePadAnalogEvent
 
 // @f4 0x14211cf80
-namespace ns_BSGFxEventBuffer_ClearEventBuffers {
 // The event queue's counters, cleared together before the queue is processed.  src: F4SE 0.6.23 (Hooks_Threads.cpp)
 #pragma pack(push, 4)
 struct EventQueueState {
@@ -173,4 +172,3 @@ void ProcessEventQueue_Internal(EventQueueState* state)
     state->unk0C = 0;
     state->unk04 = 0;
 }
-}   // namespace ns_BSGFxEventBuffer_ClearEventBuffers

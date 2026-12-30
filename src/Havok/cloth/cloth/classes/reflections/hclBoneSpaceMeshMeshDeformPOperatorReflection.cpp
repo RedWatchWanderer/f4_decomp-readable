@@ -159,7 +159,6 @@ void* DeletehclBoneSpaceMeshMeshDeformPOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_scalar_deleting_dtor
 
 // @f4 0x141df7690
-namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate {
 struct Element256
 {
     unsigned char unknown000[0x100];
@@ -199,7 +198,6 @@ void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(Me
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
-}   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate
 
 // @f4 0x141df76f0
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate {

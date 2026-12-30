@@ -5,7 +5,6 @@
 // @f4 0x142302410
 #pragma push_macro("SF_ASSERT")
 #pragma push_macro("SF_FREE")
-namespace ns_Scaleform_GFx_MemoryBufferZlibImage_Decode {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageSupport.cpp:592 (MemoryBufferZlibImage::Decode),
 //      with the unit's own static decoder scaffolding (GFx_ImageSupport.cpp:46-553: the
 //      GFx_UndoPremultiplyTable, UndoPremultiplyAlphaScanline, the anonymous-namespace Params
@@ -959,6 +958,5 @@ bool MemoryBufferZlibImage::Decode(ImageData* pdest, Image::CopyScanlineFunc cop
     return rv;
 }
 }}
-}   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_Decode
 #pragma pop_macro("SF_ASSERT")
 #pragma pop_macro("SF_FREE")

@@ -228,7 +228,6 @@ void NiPSysGrowFadeModifier_SaveBinary(const GrowFadeModifier* modifier, NiStrea
 }   // namespace ns_NiPSysGrowFadeModifier_SaveBinary
 
 // @f4 0x141c73e70
-namespace ns_NiPSysGrowFadeModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -255,7 +254,6 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 	apThis->u40 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_ctor
 
 // @f4 0x141c73eb0
 // Same code as 0x14019c020 (matched). Original name unknown.

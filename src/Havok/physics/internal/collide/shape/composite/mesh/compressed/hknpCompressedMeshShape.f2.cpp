@@ -5,7 +5,6 @@
 
 // @f4 0x1415bced0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkAlgorithm_quickSortRecursive_InternalEdgeSortingStruct {
 // src: PC_PDB_2019 0x1415bced0
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -89,11 +88,9 @@ begin:
 		goto begin;
 	}
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_InternalEdgeSortingStruct
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1415bcfb0
-namespace ns_hkAlgorithm_quickSortRecursive_Quad {
 // src: PDB 1.10.155
 
 struct Quad {
@@ -132,4 +129,3 @@ begin:
     if (d < i) quickSortRecursive(pArr, d, i, cmpLess);
     if (j < h) { d = j; goto begin; }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_Quad

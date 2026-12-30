@@ -1232,7 +1232,6 @@ int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* b) {
 }   // namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call
 
 // @f4 0x140c8bcb0
-namespace ns_BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect {
 struct FirstBase {
     virtual void unk00();
 
@@ -1277,7 +1276,6 @@ PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierE
     }
     return this;
 }
-}   // namespace ns_BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect
 
 // @f4 0x140c8bd00
 namespace ns_ValueModifierEffect_scalar_deleting_dtor {
@@ -1336,7 +1334,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect
 
 // @f4 0x142a99430
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1344,7 +1341,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ValueModifierEffect
 
 // @f4 0x142a99440
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {
@@ -1416,7 +1412,6 @@ void init_DEG_1_ValueModifierEffect()
 }   // namespace ns_init_DEG_1_ValueModifierEffect
 
 // @f4 0x142a994c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_ValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1424,7 +1419,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ValueModifierEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ValueModifierEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ValueModifierEffect
 
 // @f4 0x142a994d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect {
@@ -1511,7 +1505,6 @@ void init_bhkConvert_vHk2BSScaleSC_ValueModifierEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ValueModifierEffect
 
 // @f4 0x142a995d0
-namespace ns_init_valueModifierRegistrar {
 // callee and data/function references resolve by their addresses in the symbol names (src: executable addresses).
 extern "C" {
 void ActiveEffectFactory_AutoAERegistrar_ctor(void* arg0, uintptr_t arg1, void* arg2, uintptr_t arg3, void* arg4);
@@ -1525,10 +1518,8 @@ void RegisterHandlerTable()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, 0, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_valueModifierRegistrar
 
 // @f4 0x142bd6480
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1543,7 +1534,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect
 
 // @f4 0x142bd64e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {

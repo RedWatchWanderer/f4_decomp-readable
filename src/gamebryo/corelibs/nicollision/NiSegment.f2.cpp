@@ -17,7 +17,6 @@ extern "C" bool NiSegment_operator_eq(const float* self, const float* other)
 }
 
 // @f4 0x141c076f0
-namespace ns_NiSegment_operator_ne {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -45,4 +44,3 @@ bool NiSegment::operator!=(const NiSegment& rhs) const
 {
     return !(*this == rhs);
 }
-}   // namespace ns_NiSegment_operator_ne

@@ -309,7 +309,6 @@ bool FutBinaryFileC::seek(long offset)
 }   // namespace ns_FutBinaryFileC_seek
 
 // @f4 0x14292ec30
-namespace ns_FutBinaryFileC_close {
 extern char str_empty[];
 struct Object {
     char pad00[8];
@@ -327,10 +326,8 @@ void FutBinaryFileC_close(Object* object)
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->name, str_empty, 0);
     object->file = 0;
 }
-}   // namespace ns_FutBinaryFileC_close
 
 // @f4 0x14292ec80
-namespace ns_file_ptr_dtor {
 // A file handle owner.
 struct FileHolder
 {
@@ -345,10 +342,8 @@ void FileHolder::file_ptr_dtor()
 	if (m_file)
 		fclose(m_file);
 }
-}   // namespace ns_file_ptr_dtor
 
 // @f4 0x14292eca0
-namespace ns_file_ptr_operator_cast_iobuf {
 struct UnkObject {
     void* unk00;
 };
@@ -356,7 +351,6 @@ struct UnkObject {
 void* file_ptr_operator_cast_iobuf(UnkObject* self) {
     return self->unk00;
 }
-}   // namespace ns_file_ptr_operator_cast_iobuf
 
 // @f4 0x14292ecb0
 // Closes the held file, if any, and clears the holder.

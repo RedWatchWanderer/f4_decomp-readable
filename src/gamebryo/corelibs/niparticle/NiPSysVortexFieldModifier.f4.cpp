@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c7bd40
-namespace ns_NiPSysVortexFieldModifier_CreateObject {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -98,4 +97,3 @@ NiObject* NiPSysVortexFieldModifier::CreateObject()
     MemoryContextScope kContext(0x3e);
     return new NiPSysVortexFieldModifier;
 }
-}   // namespace ns_NiPSysVortexFieldModifier_CreateObject

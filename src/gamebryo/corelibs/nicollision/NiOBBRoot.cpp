@@ -234,7 +234,6 @@ int NiOBBRoot::FindCollisions(NiOBBRoot* pTestRoot, NiAVObject* pThisRoot, NiAVO
 }   // namespace ns_NiOBBRoot_FindCollisions
 
 // @f4 0x141bf3ce0
-namespace ns_NiOBBRoot_FindIntersections {
 class NiOBBRoot_FindIntersections_Target
 {
 public:
@@ -258,7 +257,6 @@ void* NiOBBRoot_FindIntersections_Forwarder::NiOBBRoot_FindIntersections(void* a
 {
     return target->Handle(a, b, c, d);
 }
-}   // namespace ns_NiOBBRoot_FindIntersections
 
 // @f4 0x141bf3cf0
 namespace ns_NiOBBRoot_scalar_deleting_dtor {

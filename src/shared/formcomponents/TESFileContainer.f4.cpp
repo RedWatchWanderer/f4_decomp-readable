@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x140150b70
-namespace ns_TESFileArray_Remove {
 class TESFile;
 class TESFileArray;
 class MemoryManager {
@@ -101,4 +100,3 @@ const TESFileArray *TESFileArray::Remove(TESFile *apFile) const {
   }
   return found;
 }
-}   // namespace ns_TESFileArray_Remove

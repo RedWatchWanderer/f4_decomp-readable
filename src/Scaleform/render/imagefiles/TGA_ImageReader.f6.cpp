@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x14241fd80
-namespace ns_Scaleform_Render_TGA_TGAFileImageSource_Decode {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/TGA_ImageReader.cpp, TGAFileImageSource::Decode
 // src: PC_PDB_2019 0x14241fd80
 
@@ -228,4 +227,3 @@ bool TGAFileImageSource::Decode(ImageData* pdest,
 }
 
 }}}
-}   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_Decode

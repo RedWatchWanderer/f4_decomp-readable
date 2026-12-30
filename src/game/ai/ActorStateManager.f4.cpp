@@ -5,7 +5,6 @@
 #include "shared/BGSEquipIndex.h"
 
 // @f4 0x140e24290
-namespace ns_ActorStateManager_TestInterpretedAction {
 class ActorValueInfo;
 class ActorValueOwner {
 public:
@@ -418,4 +417,3 @@ bool TestInterpretedAction(BGSActionData &arData)
     return bResult;
 }
 }
-}   // namespace ns_ActorStateManager_TestInterpretedAction

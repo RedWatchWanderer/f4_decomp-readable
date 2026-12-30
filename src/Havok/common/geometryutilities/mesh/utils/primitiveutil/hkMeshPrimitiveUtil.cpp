@@ -494,7 +494,6 @@ void hkMeshPrimitiveUtil::appendTriangleIndices32(hkMeshSection::PrimitiveType t
 }   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices32
 
 // @f4 0x141fff300
-namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape {
 struct Object;
 
 struct Object
@@ -517,7 +516,6 @@ void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void*
     hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(tmp, apArg3);
     apArg1->vf6(tmp);
 }
-}   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape
 
 // @f4 0x141fff390
 namespace ns_hkMeshPrimitiveUtil_copyPrimitives {

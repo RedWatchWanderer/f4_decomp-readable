@@ -88,7 +88,6 @@ NiObject* BSPSysMultiTargetEmitterCtlr::CreateObject()
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject
 
 // @f4 0x141ce5840
-namespace ns_BSPSysMultiTargetEmitterCtlr_EmitParticles {
 extern unsigned short BSPSysMultiTargetEmitterCtlr_usMaxParticlesPerEmitterS;extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class BSScrapArrayAllocator{public:void* arena;float* data;unsigned capacity;BSScrapArrayAllocator():arena(0),data(0),capacity(0){}void Deallocate();};
 void BSTArrayBase_ctor(BSTArrayBase*);void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayBase_InitialReserve(BSTArrayBase*,BSTArrayBase::IAllocatorFunctor&,unsigned,unsigned);
@@ -98,4 +97,3 @@ struct System {virtual void v0();virtual void v1();virtual void v2();virtual voi
 void Controller::BSPSysMultiTargetEmitterCtlr_EmitParticles(float now,float start,float end,float emitStart,float emitEnd,float rate){
  if(!emitter||!(rate>0)||emitStart>=emitEnd||!(start>emitStart)||end>=emitEnd)return;{float duration=start;if(start>emitEnd)duration=emitEnd;duration-=emitStart;float elapsed=0;if(end>=emitStart)elapsed=end-emitStart;
  if(emitter->GetCount()){unsigned previous=(unsigned)(rate*elapsed);unsigned added=(unsigned)(rate*duration)-previous;if(added){unsigned available=emitter->count;unsigned a=maxCount*added,b=available*added;unsigned total=a<b?a:b;unsigned steps=total/available;if(steps>BSPSysMultiTargetEmitterCtlr_usMaxParticlesPerEmitterS)steps=BSPSysMultiTargetEmitterCtlr_usMaxParticlesPerEmitterS;if(!steps)steps=1;float interval=1.0f/rate;Times times;times.Reserve(steps);for(unsigned i=0;i<steps;++i){++previous;times.Add(duration-previous*interval);}System* ps=system;void* saved=ps->current;float savedTime=ps->time;emitter->BSMasterParticleSystem_EmitParticles(ps,now,steps,times.data,maxCount);ps->SetCurrent(saved);ps->time=savedTime;}}}}
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_EmitParticles

@@ -198,7 +198,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSBehaviorGraphSwapGenerator_cloneNode
 
 // @f4 0x1418a48f0
-namespace ns_BSBehaviorGraphSwapGenerator_getMaxNumChildren {
 struct Obj {
     char m_pad_0x0[0x90];
     void* m_value;
@@ -212,10 +211,8 @@ int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_v
 #else
 bool BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
 #endif
-}   // namespace ns_BSBehaviorGraphSwapGenerator_getMaxNumChildren
 
 // @f4 0x1418a4910
-namespace ns_BSBehaviorGraphSwapGenerator_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -266,10 +263,8 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
         childrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
     }
 }
-}   // namespace ns_BSBehaviorGraphSwapGenerator_getChildren
 
 // @f4 0x1418a49f0
-namespace ns_BSBehaviorGraphSwapGenerator_generate {
 extern "C" {
 extern uint32_t hkMonitorStream_m_instance;
 extern char str_TtBSBehaviorGraphSwapGenerator_generate[];
@@ -380,7 +375,6 @@ void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, v
 
     profilePush(str_Et);
 }
-}   // namespace ns_BSBehaviorGraphSwapGenerator_generate
 
 // @f4 0x1418a4b30
 class BSBehaviorGraphSwapGenerator;

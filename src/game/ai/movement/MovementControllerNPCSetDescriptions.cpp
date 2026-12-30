@@ -2960,7 +2960,6 @@ bool BSPathingStream_Trait_Write_BSFixedString_8(Writer* writer, Source* source)
 }   // namespace ns_BSPathingStream_Trait_Write_BSFixedString_8
 
 // @f4 0x140f37930
-namespace ns_BSPathingStream_Trait_Write_BSFixedString_16 {
 // A small array of 8-byte items (two stored inline, flagged by the capacity's high bit).
 struct ItemArray
 {
@@ -2996,7 +2995,6 @@ bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray*
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSFixedString_16
 
 // @f4 0x140f379c0
 namespace ns_BSPathingStream_Trait_Write_BSFixedString_24 {

@@ -7,7 +7,6 @@
 #include "types/BSGrassShaderProperty.h"
 
 // @f4 0x142825580
-namespace ns_BSGrassShaderProperty_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -34,10 +33,8 @@ void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int uf42 = apThis->uf4;
 	apArg1->uf4 = uf42;
 }
-}   // namespace ns_BSGrassShaderProperty_CopyMembers
 
 // @f4 0x1428255c0
-namespace ns_BSGrassShaderProperty_LoadBinary {
 void BSLightingShaderProperty_LoadBinary();
 
 void BSGrassShaderProperty_LoadBinary(void)
@@ -45,10 +42,8 @@ void BSGrassShaderProperty_LoadBinary(void)
     BSLightingShaderProperty_LoadBinary();
     return;
 }
-}   // namespace ns_BSGrassShaderProperty_LoadBinary
 
 // @f4 0x1428255d0
-namespace ns_BSGrassShaderProperty_LinkObject {
 void BSShaderProperty_LinkObject();
 
 void BSGrassShaderProperty_LinkObject(void)
@@ -56,10 +51,8 @@ void BSGrassShaderProperty_LinkObject(void)
     BSShaderProperty_LinkObject();
     return;
 }
-}   // namespace ns_BSGrassShaderProperty_LinkObject
 
 // @f4 0x1428255e0
-namespace ns_BSGrassShaderProperty_RegisterStreamables {
 void BSShaderProperty_RegisterStreamables();
 
 void BSGrassShaderProperty_RegisterStreamables(void)
@@ -67,7 +60,6 @@ void BSGrassShaderProperty_RegisterStreamables(void)
     BSShaderProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSGrassShaderProperty_RegisterStreamables
 
 // @f4 0x1428255f0
 void BSShaderProperty_SaveBinary();
@@ -79,12 +71,10 @@ void BSGrassShaderProperty_SaveBinary(void)
 }
 
 // @f4 0x142825600
-namespace ns_BSGrassShaderProperty_IsEqual {
 bool BSGrassShaderProperty_IsEqual(const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_BSGrassShaderProperty_IsEqual
 
 // @f4 0x142825610
 namespace ns_BSGrassShaderProperty_CreateObject {
@@ -160,12 +150,9 @@ void BSGrassShaderProperty::PostLinkObject(NiStream& kStream)
 }   // namespace ns_BSGrassShaderProperty_PostLinkObject
 
 // @f4 0x142825820
-namespace ns_BSGrassShaderProperty_QShader {
 int BSGrassShaderProperty_QShader(void* self) { return 4; }
-}   // namespace ns_BSGrassShaderProperty_QShader
 
 // @f4 0x142825830
-namespace ns_BSGrassShaderProperty_SetFadeParameters {
 // Globals holding the two stored float intervals.
 extern "C" {
 extern float BSGrassShaderProperty_fGrassFadeParameters;
@@ -183,7 +170,6 @@ void BSGrassShaderProperty_SetFadeParameters(float a, float b, float c, float d)
     BSGrassShaderProperty_fGrassFadeParameters_3 = d - c;
     BSGrassShaderProperty_fGrassFadeParameters_2 = c;
 }
-}   // namespace ns_BSGrassShaderProperty_SetFadeParameters
 
 // @f4 0x142825860
 void BSGrassShaderProperty_CreateObject();
@@ -195,14 +181,12 @@ void CreateNS_BSGrassShaderProperty_Create(void)
 }
 
 // @f4 0x142825870
-namespace ns_BSGrassShaderProperty_lambda_62f22f16_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSGrassShaderProperty_lambda_62f22f16_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSGrassShaderProperty_lambda_62f22f16_ctor
 
 // @f4 0x142825880
 namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call {
@@ -275,14 +259,12 @@ const NiRTTI* BSGrassShaderProperty::GetRTTI() const
 }
 
 // @f4 0x1428259d0
-namespace ns_BSGrassShaderProperty_QClampMode {
 struct Obj {
     char m_pad_0x0[0xf0];
     int m_value;
 };
 
 int BSGrassShaderProperty_QClampMode(Obj* self) { return self->m_value; }
-}   // namespace ns_BSGrassShaderProperty_QClampMode
 
 // @f4 0x1428259e0
 namespace ns_BSGrassShaderProperty_SetClampMode {
@@ -332,13 +314,11 @@ void BSGrassShaderProperty::SetClampMode(uint32_t value)
 }   // namespace ns_BSGrassShaderProperty_SetClampMode
 
 // @f4 0x1428259f0
-namespace ns_BSGrassShaderProperty_SetupGeometry {
 // Always true (a trivial override).
 bool BSGrassShaderProperty_SetupGeometry()
 {
     return true;
 }
-}   // namespace ns_BSGrassShaderProperty_SetupGeometry
 
 // @f4 0x142b4b860
 namespace ns_init_BSGrassShaderProperty_ms_RTTI {

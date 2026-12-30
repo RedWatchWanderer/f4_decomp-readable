@@ -833,14 +833,12 @@ float MagicUtilities_GetCooldownTimer(Object* apThis)
 }   // namespace ns_MagicUtilities_GetCooldownTimer
 
 // @f4 0x140c73c40
-namespace ns_MagicUtilities_GetImmunityThreshold {
 extern float real_49742400;
 
 float MagicUtilities_GetImmunityThreshold()
 {
     return real_49742400;
 }
-}   // namespace ns_MagicUtilities_GetImmunityThreshold
 
 // @f4 0x140c73c50
 namespace ns_MagicUtilities_GetSpellResistance {
@@ -1764,7 +1762,6 @@ void TESDataHandler_ForEachFormOfType_lambda_7994efec(Owner* owner, int index, Q
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_7994efec
 
 // @f4 0x140c74660
-namespace ns_CountActorValueEffects_operator_call {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 
 bool CountActorValueEffects_operator_call(uint64_t arg1, uint64_t arg2)
@@ -1798,7 +1795,6 @@ bool CountActorValueEffects_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value981 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
     return value981 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_CountActorValueEffects_operator_call
 
 // @f4 0x140c746f0
 namespace ns_ActorValue_QLEFT_ITEM_CHARGE {
@@ -1848,7 +1844,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicU
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities
 
 // @f4 0x142a96fa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicUtilities {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1856,7 +1851,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicUtilities
 
 // @f4 0x142a96fb0
 extern "C" void atexit_atonexit(void *callback);
@@ -1916,7 +1910,6 @@ void init_DEG_1_MagicUtilities()
 }   // namespace ns_init_DEG_1_MagicUtilities
 
 // @f4 0x142a97020
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicUtilities {
 extern unsigned char EmptyIdentifierSC_MagicUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1924,7 +1917,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicUtilities
 
 // @f4 0x142a97030
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicUtilities {
@@ -2000,7 +1992,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicUtilities()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicUtilities
 
 // @f4 0x142bd5730
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2015,7 +2006,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities
 
 // @f4 0x142bd5790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities {

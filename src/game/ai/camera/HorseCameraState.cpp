@@ -48,7 +48,6 @@ bool HorseCameraState_lambda_4b841932_operator_call(void* context, ManagedObject
 }   // namespace ns_HorseCameraState_lambda_4b841932_operator_call
 
 // @f4 0x141247620
-namespace ns_HorseCameraState_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -72,10 +71,8 @@ int HorseCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_HorseCameraState_lambda_b4f61d57_operator_call
 
 // @f4 0x141247680
-namespace ns_HorseCameraState_lambda_8070c6ed_operator_call {
 // HorseCameraState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -105,7 +102,6 @@ uint32_t Callback::HorseCameraState_lambda_8070c6ed_operator_call(void* a_key, I
     }
     return 1;
 }
-}   // namespace ns_HorseCameraState_lambda_8070c6ed_operator_call
 
 // @f4 0x1412476c0
 namespace ns_HorseCameraState_ctor {
@@ -424,7 +420,6 @@ void HorseCameraState_Begin(HorseCameraStateUpdateView* state)
 }   // namespace ns_HorseCameraState_Begin
 
 // @f4 0x141247790
-namespace ns_HorseCameraState_End {
 // An object with a byte flag at +0x140.  src: reasoned name
 struct Object {
     char unknown000[0x140];
@@ -441,7 +436,6 @@ void Object::HorseCameraState_End()
     ThirdPersonState_End(this);
     flag = 0;
 }
-}   // namespace ns_HorseCameraState_End
 
 // @f4 0x1412477c0
 namespace ns_HorseCameraState_GetFreeRotationMode {
@@ -1092,7 +1086,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseC
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState
 
 // @f4 0x142ac3e50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HorseCameraState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1100,7 +1093,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HorseCameraState
 
 // @f4 0x142ac3e60
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState();
@@ -1158,7 +1150,6 @@ void init_DEG_1_HorseCameraState()
 }
 
 // @f4 0x142ac3ed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HorseCameraState {
 extern unsigned char EmptyIdentifierSC_HorseCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1166,7 +1157,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HorseCameraState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HorseCameraState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HorseCameraState
 
 // @f4 0x142ac3ee0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HorseCameraState {

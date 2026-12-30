@@ -5,7 +5,6 @@
 
 // @f4 0x1416a2a20
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdTriangleUtil_isDegenerate {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: havok2013 Source/Geometry/Collide/Algorithms/Triangle/hkcdTriangleUtil.cpp:24
@@ -68,5 +67,4 @@ hkBool32 __cdecl hkcdTriangleUtil::isDegenerate(hkVector4Parameter a, hkVector4P
 		return (Det == 0.0f);
 	}
 }
-}   // namespace ns_hkcdTriangleUtil_isDegenerate
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

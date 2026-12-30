@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418a4d80
-namespace ns_IBehaviorGraphSymbolSwapSingleton_GetExternalEventID {
 struct Object;
 
 struct Manager
@@ -57,10 +56,8 @@ uint32_t Object::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(Object* ta
     }
     return modifier->Adjust(value);
 }
-}   // namespace ns_IBehaviorGraphSymbolSwapSingleton_GetExternalEventID
 
 // @f4 0x1418a4de0
-namespace ns_IBehaviorGraphSymbolSwapSingleton_dtor {
 // src: RTTI
 class IBehaviorGraphSymbolSwapSingleton
 {
@@ -76,4 +73,3 @@ void IBehaviorGraphSymbolSwapSingleton::IBehaviorGraphSymbolSwapSingleton_dtor()
 {
     this->IBehaviorGraphSymbolSwapSingleton::IBehaviorGraphSymbolSwapSingleton();
 }
-}   // namespace ns_IBehaviorGraphSymbolSwapSingleton_dtor

@@ -8,7 +8,6 @@
 #include "types/hkbEventPayload.h"
 
 // @f4 0x1418b1300
-namespace ns_iStateTaggingFunctor_CheckStateInfo {
 class hkbEventPropertyArray;
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
@@ -151,4 +150,3 @@ hkbGenerator* iStateTaggingFunctor::CheckStateInfo(hkbStateMachine& arStateMachi
     return generator;
 }
 }
-}   // namespace ns_iStateTaggingFunctor_CheckStateInfo

@@ -10,7 +10,6 @@
 #include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e165c0
-namespace ns_bhkQuadOrientationController_ctor {
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
 namespace bhkQuadOrientationControllerUnit {
@@ -194,4 +193,3 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
         SupportQueryPosA_BS[3].set(vMax.getComponent<0>().getReal(), 0.0f, 0.0f, 0.0f);
     }
 }
-}   // namespace ns_bhkQuadOrientationController_ctor

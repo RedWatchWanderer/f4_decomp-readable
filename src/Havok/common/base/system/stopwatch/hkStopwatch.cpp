@@ -6,7 +6,6 @@
 #include "hkMultiMap.h"
 
 // @f4 0x141a772f0
-namespace ns_hkStopwatch_getTickCounter {
 void hkSystemClock_getTickCounter();
 
 void hkStopwatch_getTickCounter(void)
@@ -14,7 +13,6 @@ void hkStopwatch_getTickCounter(void)
     hkSystemClock_getTickCounter();
     return;
 }
-}   // namespace ns_hkStopwatch_getTickCounter
 
 // @f4 0x141a77300
 namespace ns_hkStopwatch_getTicksPerSecond {

@@ -1061,7 +1061,6 @@ void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IGCQueue* col
 }   // namespace ns_IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData
 
 // @f4 0x141711b80
-namespace ns_BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1073,7 +1072,6 @@ uint32_t BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton(uint64_t* value,
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton
 
 // @f4 0x141711ba0
 namespace ns_BSCRC32_CRC_SubgraphHandle_BSIntToType {
@@ -3349,7 +3347,6 @@ void* CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePoli
 }   // namespace ns_CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141714d30
-namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3375,7 +3372,6 @@ void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self
     }
     return self;
 }
-}   // namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor
 
 // @f4 0x141714da0
 namespace ns_BSSubBehaviorGraphSingleton_scalar_deleting_dtor {
@@ -4230,7 +4226,6 @@ void QueuedSubBehaviorHandles::DoOnCanceled()
 }   // namespace ns_QueuedSubBehaviorHandles_DoOnCanceled
 
 // @f4 0x1417158d0
-namespace ns_BSTHashMapBase_End_BSFixedString {
 void** BSTHashMapBase_End_BSFixedString(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -4245,7 +4240,6 @@ void** BSTHashMapBase_End_BSFixedString(char* apThis, void** apOut)
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_End_BSFixedString
 
 // @f4 0x141715900
 namespace ns_BSTScatterTableBase_EndImpl_hkbAnimationBindingWithTriggers {
@@ -4434,13 +4428,11 @@ extern "C" void BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton(void* 
 }
 
 // @f4 0x141715b10
-namespace ns_CleanupQueue_GetName_BSSubBehaviorGraphSingletonDataQueuePolicy {
 // Returns the string "DeferredDeleter:BSSubBehaviorGraphSingletonData".  src: STRING "DeferredDeleter:BSSubBehaviorGraphSingletonData"
 const char* GetDeferredDeleterBSSubBehaviorGraphSingletonDataName()
 {
     return "DeferredDeleter:BSSubBehaviorGraphSingletonData";
 }
-}   // namespace ns_CleanupQueue_GetName_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141715b20
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphHandle {
@@ -4544,13 +4536,11 @@ bool Owner::CleanupQueue_HasItems_BSSubBehaviorGraphSingletonDataQueuePolicy() c
 }   // namespace ns_CleanupQueue_HasItems_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141715c60
-namespace ns_DoNothingProcessPolicy_HasItems {
 // Always false (a trivial override).
 bool DoNothingProcessPolicy_HasItems()
 {
     return false;
 }
-}   // namespace ns_DoNothingProcessPolicy_HasItems
 
 // @f4 0x141715c70
 namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_HasItems {
@@ -4693,13 +4683,11 @@ int Owner::CleanupQueue_ItemCount_BSSubBehaviorGraphSingletonDataQueuePolicy() c
 }   // namespace ns_CleanupQueue_ItemCount_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141715eb0
-namespace ns_DoNothingProcessPolicy_ItemCount {
 // src: reasoned; a stub that reports no value.
 int DoNothingProcessPolicy_ItemCount()
 {
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_ItemCount
 
 // @f4 0x141715ec0
 namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_ItemCount {
@@ -4813,12 +4801,10 @@ void BSTScatterTableKernel_NoOpFunctor_SubgraphHandle()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphHandle
 
 // @f4 0x1417160d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbAnimationBindingWithTriggers {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hkbAnimationBindingWithTriggers()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbAnimationBindingWithTriggers
 
 // @f4 0x141716890
 namespace ns_CleanupQueue_PostCleanup_BSSubBehaviorGraphSingletonDataQueuePolicy {
@@ -4947,13 +4933,11 @@ int CleanupQueue_QueueSize_BSSubBehaviorGraphSingletonDataQueuePolicy()
 }   // namespace ns_CleanupQueue_QueueSize_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141716ba0
-namespace ns_DoNothingProcessPolicy_QueueSize {
 // src: reasoned; a stub that reports no value.
 int DoNothingProcessPolicy_QueueSize()
 {
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_QueueSize
 
 // @f4 0x141716bb0
 namespace ns_BSTScatterTableBase_Rehash_SubgraphHandle {

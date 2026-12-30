@@ -13,7 +13,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x141af0270
-namespace ns_BSMultisound_QMasterID {
 // src: reasoned; a 0x68-byte entry with a 32-bit value at +0x58
 struct Entry {
     char unk00[0x58];
@@ -33,7 +32,6 @@ unsigned int BSMultisound_QMasterID(const Table* table)
 {
     return table->entries[table->current].value;
 }
-}   // namespace ns_BSMultisound_QMasterID
 
 // @f4 0x141af0290
 namespace ns_BSMultisound_GetForwardingList {
@@ -677,7 +675,6 @@ void Array::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(
 }   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x141af0da0
-namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup {
 struct AttenIndexArray
 {
     BSScrapArrayAllocator allocator;
@@ -721,7 +718,6 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
     }
     return result;
 }
-}   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x141af0e20
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup {

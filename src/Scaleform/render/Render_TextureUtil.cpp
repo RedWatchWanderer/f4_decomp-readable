@@ -772,7 +772,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_GenerateMipLevel
 
 // @f4 0x142322cd0
-namespace ns_Scaleform_Render_GetImageConvertFunc {
 extern "C" void* Scaleform_Render_ImageBase_CopyScanlineDefault();
 
 struct Node {
@@ -799,7 +798,6 @@ extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
     }
     return nullptr;
 }
-}   // namespace ns_Scaleform_Render_GetImageConvertFunc
 
 // @f4 0x142322d10
 // Scaleform_Render_GetImageFormatRescaleType: maps a value onto a small category number.  src: reasoned name (placeholder kept)

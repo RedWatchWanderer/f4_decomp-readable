@@ -8,7 +8,6 @@
 #include <windows.h>
 
 // @f4 0x1425ad920
-namespace ns_bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_ctor {
 void bnet_impl_Mutex_lock(void* counter); // adds a reference
 
 struct Shared
@@ -36,7 +35,6 @@ Handle* Handle::bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMut
     }
     return this;
 }
-}   // namespace ns_bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_ctor
 
 // @f4 0x1425adb20
 extern "C" {

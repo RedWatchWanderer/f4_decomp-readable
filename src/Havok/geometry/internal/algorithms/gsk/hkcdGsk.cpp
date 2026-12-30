@@ -752,7 +752,6 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction
 }
 
 // @f4 0x14151a980
-namespace ns_hkcdGskBase_RayCastShapeInterface_getSupportingVertices {
 // src: PC_PDB_2019 0x14151a980
 
 
@@ -775,7 +774,6 @@ void RayCastTarget::hkcdGskBase_RayCastShapeInterface_getSupportingVertices(void
 	vertexBinAout->setZero();
 	static_cast<const hkcdGsk_Vector4Shape*>(shapeA)->getSupportingVertex(directionA, *vertexAinAOut);
 }
-}   // namespace ns_hkcdGskBase_RayCastShapeInterface_getSupportingVertices
 
 // @f4 0x14151b7d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -131,7 +131,6 @@ ThreadContainer::ThreadOptions::ThreadOptions(const Affinity &cpus,
 }   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector
 
 // @f4 0x1425f25c0
-namespace ns_bnet_Network_ThreadContainer_ThreadOptions_dtor {
 // bnet_Network_ThreadContainer_ThreadOptions_dtor is the compiler's destructor for the small-value pair that bnet_Network_ThreadContainer_ctor builds on
 // its stack (bnet_Network_ThreadContainer_ThreadOptions_ctor constructs it, this frees it).  src: reasoned name (caller/copy constructors)
 //
@@ -189,7 +188,6 @@ struct SmallVecPair {
 SmallVecPair::~SmallVecPair()
 {
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_dtor
 
 // @f4 0x1425f1a20
 namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor {

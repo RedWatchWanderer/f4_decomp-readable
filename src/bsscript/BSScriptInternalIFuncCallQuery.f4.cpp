@@ -5,7 +5,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x142794710
-namespace ns_BSScript_Internal_IFuncCallQuery_PreSave {
 // src: PC_PDB_2019 (class name)
 class BSFixedString {
 public:
@@ -232,4 +231,3 @@ void IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad) const
 
 }  // namespace Internal
 }  // namespace BSScript
-}   // namespace ns_BSScript_Internal_IFuncCallQuery_PreSave

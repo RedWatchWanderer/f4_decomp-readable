@@ -96,7 +96,6 @@ void updateIntersection(const hkVector4f &d0, const hkVector4f &d1,
 }   // namespace ns_updateIntersection
 
 // @f4 0x1419ed280
-namespace ns_hkcdInterval4_ctor {
 // 295 bytes. Real name (PC_PDB_2019): hkcdInterval4::hkcdInterval4
 // src: PC_PDB_2019 0x1419ed280
 class hkcdInterval4
@@ -121,4 +120,3 @@ hkcdInterval4::hkcdInterval4(const hkVector4f& d0, const hkVector4f& d1, const h
 	m_max.setMax(tmp0, tmp1);
 	m_max.setMax(m_max, tmp2);
 }
-}   // namespace ns_hkcdInterval4_ctor

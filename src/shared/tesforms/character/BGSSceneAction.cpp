@@ -246,7 +246,6 @@ bool BGSSceneAction::Load(TESFile* file)
 }   // namespace ns_BGSSceneAction_Load
 
 // @f4 0x140597710
-namespace ns_BGSSceneAction_InitItem {
 struct IndexedHandle
 {
     uint32_t unk00;
@@ -269,7 +268,6 @@ void BGSSceneAction_InitItem(IndexedHandle* handle, OwnerWithTable* owner)
     uint32_t result = (entry != 0) ? index : 0xffffffff;
     handle->index = result;
 }
-}   // namespace ns_BGSSceneAction_InitItem
 
 // @f4 0x140597750
 namespace ns_BGSSceneAction_ClearData {
@@ -353,7 +351,6 @@ bool BGSSceneAction_IsPackageActive(const BGSSceneAction*)
 }   // namespace ns_BGSSceneAction_IsPackageActive
 
 // @f4 0x1405977c0
-namespace ns_BGSSceneAction_LoadGame {
 struct Obj {
     uint8_t unk00[0x14];
     uint8_t bit0 : 1;
@@ -370,7 +367,6 @@ void BGSSceneAction_LoadGame(Obj* obj, int unused, void* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
     obj->bit1 = v;
 }
-}   // namespace ns_BGSSceneAction_LoadGame
 
 // @f4 0x140597830
 namespace ns_BGSSceneAction_SaveGame {
@@ -528,7 +524,6 @@ void BGSSceneAction_ResetActionData(Object* apThis)
 }   // namespace ns_BGSSceneAction_ResetActionData
 
 // @f4 0x140597910
-namespace ns_BGSSceneAction_GetInPhaseRange {
 // Two sixteen-bit bounds held inside a larger block; the fields ahead of them are not read here.
 struct Bounds
 {
@@ -549,17 +544,14 @@ bool BGSSceneAction_GetInPhaseRange(const Bounds* bounds, unsigned int value)
         inside = true;
     return inside;
 }
-}   // namespace ns_BGSSceneAction_GetInPhaseRange
 
 // @f4 0x140597940
-namespace ns_BGSSceneAction_StartAction {
 // BGSSceneAction virtual slot 18: sets a flag bit. // src: RTTI (owner in pack.json)
 
 void BGSSceneAction_StartAction(void* self)
 {
     *(unsigned char*)((char*)self + 0x14) |= 1;
 }
-}   // namespace ns_BGSSceneAction_StartAction
 
 // @f4 0x140597950
 namespace ns_BGSSceneAction_EndAction {
@@ -636,7 +628,6 @@ void BGSSceneAction::UpdateAction()
 }   // namespace ns_BGSSceneAction_UpdateAction
 
 // @f4 0x1405979a0
-namespace ns_BGSSceneAction_lambda_38999ae0_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -656,10 +647,8 @@ int BGSSceneAction_lambda_38999ae0_operator_call(void* self, Closable21e* target
     }
     return 1;
 }
-}   // namespace ns_BGSSceneAction_lambda_38999ae0_operator_call
 
 // @f4 0x1405979d0
-namespace ns_BGSSceneAction_lambda_38999ae0_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -679,7 +668,6 @@ int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSSceneAction_lambda_38999ae0_helper_func_cdecl
 
 // @f4 0x140597a10
 namespace ns_BGSSceneAction_lambda_8aa6c39b_operator_call {
@@ -784,7 +772,6 @@ bool BGSSceneAction_lambda_933c79b9_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSSceneAction_lambda_933c79b9_helper_func_cdecl
 
 // @f4 0x140597c40
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -833,7 +820,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue
 
 // @f4 0x140597d10
 namespace ns_BGSSceneActionDialogue_ctor {
@@ -895,7 +881,6 @@ BGSSceneActionDialogue::BGSSceneActionDialogue()
 }   // namespace ns_BGSSceneActionDialogue_ctor
 
 // @f4 0x140597da0
-namespace ns_BGSSceneActionNPCResponseDialogue_ctor {
 extern char BGSSceneActionNPCResponseDialogue_vftable;
 
 void BGSSceneActionConversationBase_ctor(VtableObject* object);
@@ -907,7 +892,6 @@ VtableObject* BGSSceneActionNPCResponseDialogue_ctor(VtableObject* object)
     object->vtable = &BGSSceneActionNPCResponseDialogue_vftable;
     return object;
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_ctor
 
 // @f4 0x140597e90
 // src: PC_PDB_2019 0x140597e90 (declaration types; members are read and written at byte offsets)
@@ -1361,7 +1345,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction
 
 // @f4 0x1429d4ed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction {
 extern unsigned char EmptyIdentifierSC_BGSSceneAction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1369,7 +1352,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneAction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction
 
 // @f4 0x142b6de40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction {

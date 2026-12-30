@@ -10,7 +10,6 @@
 #include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x14032d5d0
-namespace ns_TESObjectANIO_Load {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -201,7 +200,6 @@ bool __fastcall Form::Load(File* file) {
     }
     return true;
 }
-}   // namespace ns_TESObjectANIO_Load
 
 // @f4 0x14032d920
 namespace ns_TESObjectANIO_SetFormEditorID {

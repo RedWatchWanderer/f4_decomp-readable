@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x141bc67a0
-namespace ns_NiBound_Merge {
 // src: PC_PDB_2019 0x141bc67a0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
@@ -94,7 +93,6 @@ void NiBound::Merge(const NiBound* pBound)
         }
         m_fRadius = 0.5f * (pBound->m_fRadius + distance + m_fRadius);
     }}
-}   // namespace ns_NiBound_Merge
 
 // @f4 0x142aef970
 extern "C" float real_3f758559;

@@ -392,7 +392,6 @@ int NiObjectGarbage_GetCount(void)
 }
 
 // @f4 0x141ba5e00
-namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor {
 struct Object;
 
 struct Object
@@ -417,10 +416,8 @@ Object* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor(Ob
 	apThis->u30 = 0;
 	return apThis;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor
 
 // @f4 0x141ba5e20
-namespace ns_NiPointer_NiRefObject_ctor {
 class Obj
 {
 public:
@@ -443,10 +440,8 @@ Ptr* Ptr::NiPointer_NiRefObject_ctor(Ptr* other)
     ptr = p;
     return this;
 }
-}   // namespace ns_NiPointer_NiRefObject_ctor
 
 // @f4 0x141ba5e40
-namespace ns_BSTObjectArena_Page_ctor_NiPointer {
 struct UnknownObject {
     uint8_t unk00[0x800];
     uint64_t unk800;
@@ -460,7 +455,6 @@ void* BSTObjectArena_Page_ctor_NiPointer(UnknownObject* self, void* ptr_to_ptr, 
     *(void**)ptr_to_ptr = sub_obj;
     return self;
 }
-}   // namespace ns_BSTObjectArena_Page_ctor_NiPointer
 
 // @f4 0x141ba5e60
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_dtor {
@@ -549,7 +543,6 @@ void DestroyPagedQueue(PagedQueue* q) {
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_dtor
 
 // @f4 0x141ba5f90
-namespace ns_NiPointer_NiRefObject_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -575,7 +568,6 @@ void* NiPointer_NiRefObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_NiPointer_NiRefObject_scalar_deleting_dtor
 
 // @f4 0x141ba6000
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add {
@@ -691,7 +683,6 @@ void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool freeAll) {
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Clear
 
 // @f4 0x141ba6190
-namespace ns_BSTObjectArena_ClearFront_NiRefObject {
 
 template <class T>
 class NiPointer
@@ -741,7 +732,6 @@ void PointerQueueEA10_141ba6190::BSTObjectArena_ClearFront_NiRefObject(bool a_ar
 	}
 	--m_count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_NiRefObject
 
 // @f4 0x141ba6220
 namespace ns_BSTObjectArena_RemoveHeadPage_NiRefObject {

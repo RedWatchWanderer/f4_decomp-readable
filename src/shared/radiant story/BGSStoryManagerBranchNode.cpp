@@ -161,7 +161,6 @@ bool BGSStoryManagerBranchNode::RemoveChild(BGSStoryManagerNodeBase* apChild, bo
 }   // namespace ns_BGSStoryManagerBranchNode_RemoveChild
 
 // @f4 0x1407f13a0
-namespace ns_BGSStoryManagerBranchNode_ClearData {
 void BGSStoryManagerNodeBase_ClearData();
 
 void BGSStoryManagerBranchNode_ClearData(void)
@@ -169,7 +168,6 @@ void BGSStoryManagerBranchNode_ClearData(void)
     BGSStoryManagerNodeBase_ClearData();
     return;
 }
-}   // namespace ns_BGSStoryManagerBranchNode_ClearData
 
 // @f4 0x1407f13b0
 void TESForm_SetInitialized(void*, unsigned char);
@@ -182,7 +180,6 @@ void BGSStoryManagerBranchNode_InitItemImpl(void* apArg1)
 }
 
 // @f4 0x1407f13e0
-namespace ns_BGSStoryManagerBranchNode_AcceptVisitor {
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08(void *value);
@@ -191,10 +188,8 @@ struct VirtualObject {
 void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *object) {
   object->Unknown08(value);
 }
-}   // namespace ns_BGSStoryManagerBranchNode_AcceptVisitor
 
 // @f4 0x1407f1400
-namespace ns_BGSStoryManagerBranchNode_GetQuestsStarted {
 struct Cls {
     uint8_t unk00[0x48];
     void** items;
@@ -217,10 +212,8 @@ extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls* self)
     }
     return total;
 }
-}   // namespace ns_BGSStoryManagerBranchNode_GetQuestsStarted
 
 // @f4 0x1407f1480
-namespace ns_Find_BGSStoryManagerNodeBase_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -235,7 +228,6 @@ int32_t Find_BGSStoryManagerNodeBase_ArrayEqualFunctor(BSTPointerArray* array, v
     }
     return index;
 }
-}   // namespace ns_Find_BGSStoryManagerNodeBase_ArrayEqualFunctor
 
 // @f4 0x1407f14d0
 namespace ns_Find_BGSStoryManagerNodeBase_BSTArray {
@@ -409,7 +401,6 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSStoryManagerBranchNode, kSMB
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormID
 
 // @f4 0x1407f1720
-namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormName {
 // An object whose word at 0x08 is read.
 struct Word08Holder
 {
@@ -421,7 +412,6 @@ uint64_t ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormName(Word08Hol
 {
     return object->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormName
 
 // @f4 0x1407f1730
 namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert {
@@ -503,7 +493,6 @@ void BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove(void* storage
 }
 
 // @f4 0x142a6b1f0
-namespace ns_init_sBranchNodeFactory {
 extern unsigned char sBranchNodeFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());
@@ -514,4 +503,3 @@ void init_sBranchNodeFactory()
     IFormFactory_RegisterFormFactory(0x74, sBranchNodeFactory);
     atexit_atonexit(atexit_sBranchNodeFactory);
 }
-}   // namespace ns_init_sBranchNodeFactory

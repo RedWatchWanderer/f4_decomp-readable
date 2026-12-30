@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x142911c80
-namespace ns_Umbra_LinkedList_Umbra_PortalCuller_CellData_unsigned_short_clear {
 // An object with a pointer to a 16-bit value at +0x8.
 struct ShortPointer
 {
@@ -20,4 +19,3 @@ void ShortPointer::Umbra_LinkedList_Umbra_PortalCuller_CellData_unsigned_short_c
 {
 	*m_value = 0;
 }
-}   // namespace ns_Umbra_LinkedList_Umbra_PortalCuller_CellData_unsigned_short_clear

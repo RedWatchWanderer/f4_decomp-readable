@@ -144,7 +144,6 @@ void NiInterpController::ResetTimeExtrema()
 }   // namespace ns_NiInterpController_ResetTimeExtrema
 
 // @f4 0x141c1b670
-namespace ns_NiInterpController_GetCtlrID {
 // NiMultiTargetTransformController is not in the shared headers yet;
 // declare only what virtual slot 57 needs.
 class NiMultiTargetTransformController {
@@ -157,7 +156,6 @@ int NiMultiTargetTransformController::NiInterpController_GetCtlrID()
 {
     return 0;
 }
-}   // namespace ns_NiInterpController_GetCtlrID
 
 // @f4 0x141c1b680
 namespace ns_NiInterpController_GuaranteeTimeRange {
@@ -366,7 +364,6 @@ void NiInterpController::GuaranteeTimeRange(NiAVObject* pkObject, float fStartTi
 }   // namespace ns_NiInterpController_GuaranteeTimeRange
 
 // @f4 0x141c1b820
-namespace ns_NiInterpController_ctor {
 struct Object;
 
 struct Object
@@ -386,7 +383,6 @@ Object* NiInterpController_ctor(Object* apThis)
 	apThis->u10 = apThis->u10 & 0xffdf;
 	return apThis;
 }
-}   // namespace ns_NiInterpController_ctor
 
 // @f4 0x141c1b850
 // NiInterpController::`scalar deleting destructor'  // src: RTTI (NiInterpController vtable slot 0)

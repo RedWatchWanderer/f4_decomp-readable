@@ -209,7 +209,6 @@ extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(PathingStreamMasterF
 }   // namespace ns_PathingStreamMasterFileRead_DoReadNumericID
 
 // @f4 0x14077c1f0
-namespace ns_PathingStreamMasterFileRead_DoReadNumericID_bool {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -233,10 +232,8 @@ void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 self)
     ((vc0*)((__int64)(self)))->s12();
     return;
 }
-}   // namespace ns_PathingStreamMasterFileRead_DoReadNumericID_bool
 
 // @f4 0x14077c310
-namespace ns_PathingStreamMasterFileRead_GetStaticDataVersionNumber {
 struct Object;
 struct Type1_10;
 
@@ -257,7 +254,6 @@ unsigned int PathingStreamMasterFileRead_GetStaticDataVersionNumber(Object* apTh
 
 	return apThis->p10->u2b0;
 }
-}   // namespace ns_PathingStreamMasterFileRead_GetStaticDataVersionNumber
 
 // @f4 0x14077c330
 class PathingStreamMasterFileRead;
@@ -346,7 +342,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePat
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short
 
 // @f4 0x14077c480
-namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_ushort {
 class BufferWriter
 {
 public:
@@ -363,7 +358,6 @@ bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t 
     cursor += sizeof(value);
     return true;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_ushort
 
 // @f4 0x14077c4c0
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int {

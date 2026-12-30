@@ -4,7 +4,6 @@
 #include "types/TESRegionGrassObjectList.h"
 
 // @f4 0x14028c9c0
-namespace ns_TESRegionDataGrass_BlendInto {
 class TESRegionData;
 extern bool TESRegionData_SetPriority(TESRegionData *, unsigned char);
 class TESRegionData {
@@ -62,4 +61,3 @@ void TESRegionDataGrass::BlendInto(TESRegionData const *apRegionData,
     }
   }
 }
-}   // namespace ns_TESRegionDataGrass_BlendInto

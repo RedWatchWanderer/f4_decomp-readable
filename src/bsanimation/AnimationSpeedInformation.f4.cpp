@@ -676,7 +676,6 @@ bool SaveLoadBinaryHelpers::LoadContourArray(NiBinaryStream& arStream, unsigned 
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x1416ec6d0
-namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16_BSFixedString {
 
 struct NamedStateEntry {
   explicit NamedStateEntry(const BSFixedString &value)
@@ -697,7 +696,6 @@ uint32_t AppendNamedStateEntry(void *owner, const BSFixedString &name) {
              static_cast<const uint8_t *>(owner) + 0x38) -
          1;
 }
-}   // namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16_BSFixedString
 
 // @f4 0x1416eced0
 namespace ns_LoadStringHelper_BSFixedString {

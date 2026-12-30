@@ -92,7 +92,6 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const Regi
 }   // namespace ns_TESRegionGrassObject_ctor
 
 // @f4 0x140290ef0
-namespace ns_TESRegionGrassObject_Copy {
 // addr: 0x140290ef0
 // src: reasoned from disassembly of region grass object factory
 
@@ -135,10 +134,8 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
     }
     return 0;
 }
-}   // namespace ns_TESRegionGrassObject_Copy
 
 // @f4 0x1402912b0
-namespace ns_TESRegionGrassObject_ValidObject {
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
@@ -153,7 +150,6 @@ uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
     const uint64_t callResult1 = BSFixedString_QLength((apObject + 0x70));
     return (static_cast<uint32_t>(callResult1) == 0) ? 4 : 0;
 }
-}   // namespace ns_TESRegionGrassObject_ValidObject
 
 // @f4 0x140291310
 namespace ns_TESRegionGrassObject_lambda_8042af94_operator_call {
@@ -307,7 +303,6 @@ void TESRegionPoint_SetX(float* value, float source)
 }
 
 // @f4 0x140291540
-namespace ns_TESRegionPoint_SetY {
 // The object this setter writes: a float at +0x04.
 struct FloatValueAt04
 {
@@ -319,4 +314,3 @@ void TESRegionPoint_SetY(FloatValueAt04* object, float value)
 {
     object->value = value;
 }
-}   // namespace ns_TESRegionPoint_SetY

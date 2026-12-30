@@ -895,7 +895,6 @@ void FrustumFootprint::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* 
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 
 // @f4 0x1407c2d50
-namespace ns_BGSTerrainManager_SetCullState {
 uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3a);
@@ -918,7 +917,6 @@ uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
     *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
     return static_cast<uint32_t>(value8);
 }
-}   // namespace ns_BGSTerrainManager_SetCullState
 
 // @f4 0x1407c2d80
 namespace ns_BGSTerrainManager_RestoreCullState {
@@ -1735,7 +1733,6 @@ bool BGSTerrainManager_lambda_4308c4c3_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_BGSTerrainManager_lambda_4308c4c3_helper_func_cdecl
 
 // @f4 0x1407c4140
-namespace ns_Find_BGSTerrainNode {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1750,7 +1747,6 @@ int32_t Find_BGSTerrainNode(BSTPointerArray* array, void* const* key, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_BGSTerrainNode
 
 // @f4 0x1407c4190
 namespace ns_Find_BGSTerrainNode_BSTArrayHeapAllocator_BGSTerrainNode {
@@ -2353,7 +2349,6 @@ void BGSTerrainNodePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, ui
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407c4b30
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2371,7 +2366,6 @@ void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1407c4b90
 namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveAt {
@@ -2499,7 +2493,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager
 
 // @f4 0x142a67380
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerrainManager {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2507,7 +2500,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerrainManager
 
 // @f4 0x142a67390
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSTerrainManager {
@@ -2719,7 +2711,6 @@ void init_DEG_1_BGSTerrainManager()
 }
 
 // @f4 0x142a67550
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainManager {
 extern unsigned char EmptyIdentifierSC_BGSTerrainManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2727,7 +2718,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTerrainManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainManager
 
 // @f4 0x142a67560
 namespace ns_init_bDisplayCloudLOD {
@@ -2837,7 +2827,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerrainManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTerrainManager
 
 // @f4 0x142bbeb70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2852,7 +2841,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager
 
 // @f4 0x142bbebd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainManager {

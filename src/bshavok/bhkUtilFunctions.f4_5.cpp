@@ -23,7 +23,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_bhkUtilFunctions_GatherObjectsFromPick {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -324,7 +323,6 @@ namespace bhkUtilFunctions
         }
     }
 }
-}   // namespace ns_bhkUtilFunctions_GatherObjectsFromPick
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

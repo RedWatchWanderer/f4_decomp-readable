@@ -234,7 +234,6 @@ void BGSProcedureHeadtrackExecState_CleanUp(int self, T_f9f0** arCleanUpContext)
 }   // namespace ns_BGSProcedureHeadtrackExecState_CleanUp
 
 // @f4 0x14000fa30
-namespace ns_BGSProcedureHeadtrackExecState_SaveGame {
 extern "C" void AITimeStamp_SaveGame(void*);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 
@@ -251,7 +250,6 @@ void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* arr)
     arr->data[arr->pos] = v;
     arr->pos = n;
 }
-}   // namespace ns_BGSProcedureHeadtrackExecState_SaveGame
 
 // @f4 0x14000fa90
 namespace ns_BGSProcedureHeadtrackExecState_LoadGame {
@@ -1206,7 +1204,6 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_dtor_BGSProcedureB
 }   // namespace ns_BSTArray_dtor_BGSProcedureBase
 
 // @f4 0x140010b10
-namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -1217,7 +1214,6 @@ void BSTArrayBase_IAllocatorFunctor_Ctor(void* self)
 {
     *(void**)self = BSTArrayBase_IAllocatorFunctor_vftable;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_dtor
 
 // @f4 0x140010b20
 namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_dtor {
@@ -2174,13 +2170,11 @@ void BSmemcpy(void)
 }   // namespace ns_BSmemcpy
 
 // @f4 0x140011720
-namespace ns_BGSProcedureBase_CanHaveFlagOverrides {
 // BGSProcedureBase vtable slot 33 (RTTI): always answers true.
 bool BGSProcedureBase_CanHaveFlagOverrides()
 {
     return true;
 }
-}   // namespace ns_BGSProcedureBase_CanHaveFlagOverrides
 
 // @f4 0x140011730
 namespace ns_BGSProcedureBase_CheckGuardWarnTargets {
@@ -2381,7 +2375,6 @@ void StaticAllocator_Deallocate_IBSTCreator()
 }   // namespace ns_StaticAllocator_Deallocate_IBSTCreator
 
 // @f4 0x1400118f0
-namespace ns_NiRefObject_DecRefCount {
 struct RefObj {
     void** vtbl;
     long ref;
@@ -2397,7 +2390,6 @@ long NiRefObject_DecRefCount(RefObj* self)
     }
     return r;
 }
-}   // namespace ns_NiRefObject_DecRefCount
 
 // @f4 0x140011910
 namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Destroy {
@@ -2787,13 +2779,11 @@ ObjectRefHandle BGSProcedureBase::GetFollowTarget() const
 }   // namespace ns_BGSProcedureBase_GetFollowTarget
 
 // @f4 0x140011c70
-namespace ns_IProcedureTreeExecState_GetHoldPositionLocation {
 // IProcedureTreeExecState vtable slot 4 (RTTI): returns no object.
 void* IProcedureTreeExecState_GetHoldPositionLocation()
 {
     return 0;
 }
-}   // namespace ns_IProcedureTreeExecState_GetHoldPositionLocation
 
 // @f4 0x140011c80
 namespace ns_BGSProcedureBase_GetMentalOnly {
@@ -3009,12 +2999,10 @@ uint32_t HashTable::BSTScatterTableKernel_HashToIndex_IProcedure(uint32_t hash)
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_IProcedure
 
 // @f4 0x140011e20
-namespace ns_BGSProcedureBase_InitActorAnimPose {
 // Does nothing (an empty override or callback).
 void BGSProcedureBase_InitActorAnimPose()
 {
 }
-}   // namespace ns_BGSProcedureBase_InitActorAnimPose
 
 // @f4 0x140011e30
 namespace ns_BGSProcedureBase_InitActorLocation {
@@ -3102,13 +3090,11 @@ void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* items)
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_IProcedure
 
 // @f4 0x140011e90
-namespace ns_BGSProcedureBase_IsForceGreet {
 // Always false (a trivial override).
 bool BGSProcedureBase_IsForceGreet()
 {
     return false;
 }
-}   // namespace ns_BGSProcedureBase_IsForceGreet
 
 // @f4 0x140011ea0
 namespace ns_IProcedure_Load {
@@ -3197,7 +3183,6 @@ float BGSPackageDataBasicTemplate_QData_IPackageData(Self* self) { return self->
 }   // namespace ns_BGSPackageDataBasicTemplate_QData_IPackageData
 
 // @f4 0x140012000
-namespace ns_BGSPackageDataBool_QData {
 struct Flags
 {
 	char pad00[0x8];
@@ -3208,7 +3193,6 @@ unsigned int BGSPackageDataBool_QData(const Flags* apThis)
 {
 	return static_cast<unsigned int>((static_cast<unsigned __int64>(apThis->uiFlags) >> 1) & 0x1);
 }
-}   // namespace ns_BGSPackageDataBool_QData
 
 // @f4 0x140012010
 namespace ns_BGSProcessContext_QExecState {
@@ -3438,7 +3422,6 @@ void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS()
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS
 
 // @f4 0x1400122b0
-namespace ns_AITimer_QTimer {
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float AITimer_fTimer;
@@ -3447,7 +3430,6 @@ float AITimer_QTimer()
 {
     return AITimer_fTimer;
 }
-}   // namespace ns_AITimer_QTimer
 
 // @f4 0x1400122d0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHeadtrackParamTypes_QType {
@@ -3827,12 +3809,10 @@ void IProcedure_Save()
 }   // namespace ns_IProcedure_Save
 
 // @f4 0x1400126b0
-namespace ns_IProcedureTreeExecState_SaveGame {
 // Does nothing (an empty override or callback).
 void IProcedureTreeExecState_SaveGame()
 {
 }
-}   // namespace ns_IProcedureTreeExecState_SaveGame
 
 // @f4 0x1400126c0
 namespace ns_BSTHashMapBase_SetAt_IProcedure {
@@ -3966,13 +3946,11 @@ void BSTScatterTableKernel_SetTableCounters_IProcedure(ThreeInts* ptr, int value
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedure
 
 // @f4 0x140012940
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedure {
 // Copies the given 64-bit value into the second 8-byte slot of the object.
 void BSTScatterTableDefaultKVStorage_SetValue_IProcedure(uint64_t* object, const uint64_t* newValue)
 {
     object[1] = *newValue;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedure
 
 // @f4 0x140012950
 namespace ns_BSTScatterTableEntry_SetValue_IProcedure {
@@ -4286,7 +4264,6 @@ void init_DEG_1_BGSProcedureHeadtrack()
 }   // namespace ns_init_DEG_1_BGSProcedureHeadtrack
 
 // @f4 0x1429a0410
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHeadtrack {
 extern unsigned char EmptyIdentifierSC_BGSProcedureHeadtrack[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4294,7 +4271,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHeadtrack()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureHeadtrack, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHeadtrack
 
 // @f4 0x1429a0420
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureHeadtrack {

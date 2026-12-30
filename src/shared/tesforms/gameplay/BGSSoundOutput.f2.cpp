@@ -218,7 +218,6 @@ float AttenuationCurve::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolu
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance
 
 // @f4 0x1404c0ac0
-namespace ns_SetupDoubleFade {
 extern float real_40000000;
 extern float real_3f000000;
 
@@ -262,7 +261,6 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
     data->ucFadeOutCurveA[3] = 0;
 }
 }
-}   // namespace ns_SetupDoubleFade
 
 // @f4 0x1404c17e0
 uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t self)

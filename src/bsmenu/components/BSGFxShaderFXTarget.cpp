@@ -199,7 +199,6 @@ int BSGFxShaderFXTarget_EnableShadedBackground_NiColor(Object* apArg1, Object2* 
 }   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor
 
 // @f4 0x1420f1cf0
-namespace ns_BSGFxShaderFXTarget_EnableVerticalGradient {
 // Reasoned: sets flag 4 (0x8c); outside state 4 (0xac) also runs BSGFxShaderFXTarget_ApplyBackgroundColorFromType.
 struct BSGFxShaderFXTarget_EnableVerticalGradient_Object
 {
@@ -218,7 +217,6 @@ void BSGFxShaderFXTarget_EnableVerticalGradient_Object::BSGFxShaderFXTarget_Enab
     if (state != 4)
         BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 }
-}   // namespace ns_BSGFxShaderFXTarget_EnableVerticalGradient
 
 // @f4 0x1420f1d10
 namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled {
@@ -343,7 +341,6 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(ColorTarget* target, ui
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint
 
 // @f4 0x1420f1e70
-namespace ns_BSGFxShaderFXTarget_SetUseAlphaForDropshadow {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -352,7 +349,6 @@ void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
         fields[35] &= ~0x8;
     }
 }
-}   // namespace ns_BSGFxShaderFXTarget_SetUseAlphaForDropshadow
 
 // @f4 0x1420f1fd0
 namespace ns_BSGFxShaderFXTarget_ProcessEvent {
@@ -691,7 +687,6 @@ Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(Obj* self, Result* out)
 }   // namespace ns_BSGFxShaderFXTarget_GetColorMultipliersFromType
 
 // @f4 0x1420f2d90
-namespace ns_ShaderFXUtils_TransformQuad {
 // src: modding community (NiRect<float>)
 struct NiRectF
 {
@@ -708,7 +703,6 @@ NiRectF ShaderFXUtils_TransformQuad(const NiRectF& rect, float dx, float dy, flo
 {
     return NiRectF((dx + rect.left) * sx, (dx + rect.right) * sx, (dy + rect.top) * sy, (dy + rect.bottom) * sy);
 }
-}   // namespace ns_ShaderFXUtils_TransformQuad
 
 // @f4 0x1420f2de0
 namespace ns_BSTObjectArena_Add_BSGFxShaderFXTarget {
@@ -800,7 +794,6 @@ uint32_t BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::
 }   // namespace ns_BSTArray_Add_UIShaderFXInfo
 
 // @f4 0x1420f2fd0
-namespace ns_Find_ApplyColorUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -815,7 +808,6 @@ int32_t Find_ApplyColorUpdateEvent(BSTPointerArray* array, void* const* key, uin
     }
     return index;
 }
-}   // namespace ns_Find_ApplyColorUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1420f3020
 namespace ns_Find_BSTEventSink_ApplyColorUpdateEvent {
@@ -945,7 +937,6 @@ void BSTGlobalEvent_Notify_ApplyColorUpdateEvent(Item* item)
 }   // namespace ns_BSTGlobalEvent_Notify_ApplyColorUpdateEvent
 
 // @f4 0x1420f3250
-namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -958,7 +949,6 @@ void* BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_ctor(voi
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1420f32a0
 namespace ns_BSTEventSource_ApplyColorUpdateEvent_ctor {
@@ -2112,7 +2102,6 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_begin_BSGFxShaderFXTarget
 
 // @f4 0x142b15270
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSGFxShaderFXTarget {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2125,4 +2114,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSGFxShaderFXTarget

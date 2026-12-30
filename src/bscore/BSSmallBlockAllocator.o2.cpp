@@ -7,7 +7,6 @@
 #include "shared/CriticalSection.h"
 
 // @f4 0x141b1bec0
-namespace ns_BSSmallBlockAllocator_ctor {
 extern "C" __declspec(dllimport) void
 InitializeCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void *
@@ -110,4 +109,3 @@ BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned capacityBytes,
   for (unsigned i = 0; i < 64; ++i)
     pools[i].blockSize = (i + 1) * 8;
 }
-}   // namespace ns_BSSmallBlockAllocator_ctor

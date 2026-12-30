@@ -51,7 +51,6 @@ void* getVtablehkbAttachmentSetup()
 }
 
 // @f4 0x141ddfbe0
-namespace ns_hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor {
 // src: PC_PDB_2019 0x141ddfbe0
 struct hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor
 {
@@ -61,7 +60,6 @@ struct hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor
 hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor::hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor
 
 // @f4 0x141ddfbf0
 namespace ns_hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag {
@@ -100,13 +98,11 @@ void* hkbAttachmentSetup_dtor(Object* apArg1)
 }   // namespace ns_hkbAttachmentSetup_dtor
 
 // @f4 0x141ddfc10
-namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection {
 // src: PC_PDB_2019 0x141ddfc10  static void* hkbAttachmentSetup::operator new(unsigned __int64, void* p)
 void* hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection
 
 // @f4 0x141ddfc20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -153,7 +149,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbAttachmentSetup_scalar_deleting_dtor
 
 // @f4 0x142af99c0
-namespace ns_init_hkbAttachmentSetupClass {
 extern unsigned char hkbAttachmentSetup_Default[];
 extern unsigned char hkbAttachmentSetupEnums[];
 extern unsigned char hkbAttachmentSetupClass_Members[];
@@ -166,7 +161,6 @@ void init_hkbAttachmentSetupClass()
 {
     hkClass_ctor(hkbAttachmentSetupClass, "hkbAttachmentSetup", hkReferencedObjectClass_2, 48, 0, 0, hkbAttachmentSetupEnums, 1, hkbAttachmentSetupClass_Members, 8, hkbAttachmentSetup_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbAttachmentSetupClass
 
 // @f4 0x142af9a40
 extern uint64_t hkbAttachmentSetupAttachmentTypeEnum;

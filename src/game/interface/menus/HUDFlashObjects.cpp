@@ -1781,7 +1781,6 @@ uint32_t Std_unique_ptrFlashExplosiveIndicators_SingleExplosiveIndicatorArray::A
 }   // namespace ns_BSTArray_AddUninitialized_FlashExplosiveIndicators
 
 // @f4 0x140b37020
-namespace ns_BSTFunction_FlashHitIndicator_CallFlashFunction {
 struct VirtualTable
 {
     void* unk00;
@@ -1799,7 +1798,6 @@ void BSTFunction_FlashHitIndicator_CallFlashFunction(void* self)
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
     func(static_cast<char*>(vtable->unk30) + vtable->unk28);
 }
-}   // namespace ns_BSTFunction_FlashHitIndicator_CallFlashFunction
 
 // @f4 0x140b37030
 namespace ns_BSTArray_Clear_FlashDirectionalHitIndicators {
@@ -2488,7 +2486,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFl
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFlashObjects
 
 // @f4 0x142a841d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDFlashObjects {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2496,10 +2493,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDFlashObjects
 
 // @f4 0x142a841e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFlashObjects {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2512,7 +2507,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFlashObjects
 
 // @f4 0x142a84230
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
@@ -2535,7 +2529,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObject
 }
 
 // @f4 0x142a84250
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects {
 extern unsigned char EmptyIdentifierSC_HUDFlashObjects[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2543,7 +2536,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFlashObjects, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects
 
 // @f4 0x142a842d0
 namespace ns_init_HUDNamespace_iMaxDirectionalHitIndicators {

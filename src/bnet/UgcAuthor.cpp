@@ -8,7 +8,6 @@
 #include <vector>
 
 // @f4 0x142637660
-namespace ns_bnet_UgcAuthor_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -28,7 +27,6 @@ void bnet_UgcAuthor_dtor(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_bnet_UgcAuthor_dtor
 
 // @f4 0x1426a9a10
 void bnet_impl_detail_FixedString_ctor_char_40(void* apThis);

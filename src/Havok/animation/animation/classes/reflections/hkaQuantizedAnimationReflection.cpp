@@ -9,11 +9,9 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141e139f0
-namespace ns_cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams() {
 }
-}   // namespace ns_cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams
 
 // @f4 0x141e13a00
 extern void* hkaQuantizedAnimation_vftable;

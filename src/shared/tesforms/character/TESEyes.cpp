@@ -562,7 +562,6 @@ OBJECT_TYPE GetObjectType(const TESEyesObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectType
 
 // @f4 0x1429d5990
-namespace ns_init_sEyesFactory {
 extern void* sEyesFactory;
 extern void* ConcreteObjectFormFactory_TESEyes_16_51_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -575,4 +574,3 @@ void init_sEyesFactory()
 	sEyesFactory = ConcreteObjectFormFactory_TESEyes_16_51_9_vftable;
 	atexit_atonexit(atexit_sEyesFactory);
 }
-}   // namespace ns_init_sEyesFactory

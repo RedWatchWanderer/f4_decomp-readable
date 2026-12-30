@@ -41,14 +41,12 @@ void InitializePackInItem(BGSPackIn* form)
 }   // namespace ns_BGSPackIn_InitItemImpl
 
 // @f4 0x1402f9030
-namespace ns_BGSPackIn_lambda_b27cb0d3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSPackIn_lambda_b27cb0d3_ctor
 
 // @f4 0x1402f9040
 namespace ns_BGSPackIn_lambda_b27cb0d3_operator_call {
@@ -400,7 +398,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectTy
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectType
 
 // @f4 0x1429c21e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn {
 extern unsigned char EmptyIdentifierSC_BGSPackIn[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -408,10 +405,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackIn, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn
 
 // @f4 0x1429c21f0
-namespace ns_init_sPackInFactory {
 extern void* sPackInFactory;
 extern void* ConcreteObjectFormFactory_BGSPackIn_139_103_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -424,4 +419,3 @@ void init_sPackInFactory()
 	sPackInFactory = ConcreteObjectFormFactory_BGSPackIn_139_103_4_vftable;
 	atexit_atonexit(atexit_sPackInFactory);
 }
-}   // namespace ns_init_sPackInFactory

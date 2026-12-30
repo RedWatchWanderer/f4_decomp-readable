@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1426b9a80
-namespace ns_bnet_SessionRefreshRequest_ctor {
 struct GlobalInfo;
 
 struct JsonBuilder
@@ -56,10 +55,8 @@ SessionRefreshRequest::SessionRefreshRequest(char* token, GlobalInfo& info, char
 
     bnet_impl_JsonBuilder_ObjectEnd(&m_builder);
 }
-}   // namespace ns_bnet_SessionRefreshRequest_ctor
 
 // @f4 0x1426b9ba0
-namespace ns_bnet_SessionRefreshRequest_dtor {
 struct Member_1426b9ba0 {
     ~Member_1426b9ba0();   // 0x14260c2a0
 };
@@ -85,4 +82,3 @@ HttpRequest_1426b9ba0::~HttpRequest_1426b9ba0() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionRefreshRequest_dtor

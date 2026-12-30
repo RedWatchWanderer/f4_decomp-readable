@@ -3,7 +3,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141eef660
-namespace ns_hkbModifierGenerator_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_MODIFIER_GENERATOR = 6 };
 class hkbNode {
 public:
@@ -42,4 +41,3 @@ public:
 hkbModifierGenerator::hkbModifierGenerator() : hkbGenerator(HKB_NODE_TYPE_MODIFIER_GENERATOR) {
     m_userData |= 1;
 }
-}   // namespace ns_hkbModifierGenerator_ctor

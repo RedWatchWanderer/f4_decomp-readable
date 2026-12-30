@@ -239,7 +239,6 @@ uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *self,int64_t gen)
 }
 
 // @f4 0x141f4b480
-namespace ns_hkbCustomTestGenerator_ctor {
 struct hkbCustomTestGeneratorAnnotatedTypes {
     virtual ~hkbCustomTestGeneratorAnnotatedTypes();
     hkbCustomTestGeneratorAnnotatedTypes(const hkbCustomTestGeneratorAnnotatedTypes& other);
@@ -253,7 +252,6 @@ public:
 // src: RTTI (copy constructor of hkbCustomTestGenerator; base call targets 0x141f4b2b0)
 hkbCustomTestGenerator::hkbCustomTestGenerator(const hkbCustomTestGenerator& other)
     : hkbCustomTestGeneratorAnnotatedTypes(other) {}
-}   // namespace ns_hkbCustomTestGenerator_ctor
 
 // @f4 0x141f4b4b0
 namespace ns_hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -572,7 +570,6 @@ void hkArrayUtil::constructWithArray<hkRefPtr<hkbModifier>>(
 }   // namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbModifier
 
 // @f4 0x141f4b7a0
-namespace ns_hkArrayUtil_destruct_hkbCustomTestGeneratorNestedTypesBase {
 struct Element {
     virtual void unk00(int flags);
     char unk08[0x2c0 - 8];
@@ -585,7 +582,6 @@ void hkArrayUtil_destruct_hkbCustomTestGeneratorNestedTypesBase(Element* element
         elements[index].unk00(0);
     }
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbCustomTestGeneratorNestedTypesBase
 
 // @f4 0x141f4b800
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector {

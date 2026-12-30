@@ -9,7 +9,6 @@
 #include "types/BSPathingCell.h"
 
 // @f4 0x140288d40
-namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSPathingLocation {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -102,4 +101,3 @@ static_assert(sizeof(BSVirtualPathingNode) == 56, "BSVirtualPathingNode");
 static_assert(sizeof(Unknown_Allocator) == 120, "allocator");
 
 template uint32_t Unknown_Array<BSVirtualPathingNode>::BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation<BSPathingLocation>(BSPathingLocation aP0);
-}   // namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSPathingLocation

@@ -174,7 +174,6 @@ hclBuffer* hclSimClothData::createPoseBuffer(unsigned int poseIndex) const throw
 }   // namespace ns_hclSimClothData_createPoseBuffer
 
 // @f4 0x141ec2b20
-namespace ns_hclSimClothData_OverridableSimulationInfo_ctor {
 extern __m128 xmm_00000000c11ccccd0000000000000000;
 
 struct OverridableSimulationInfo
@@ -201,7 +200,6 @@ OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(Overri
     (&apArg1->m_gravity)[0] = gravity;
     return result;
 }
-}   // namespace ns_hclSimClothData_OverridableSimulationInfo_ctor
 
 // @f4 0x141ec2b50
 namespace ns_hclSimClothData_ParticleData_ctor {
@@ -269,7 +267,6 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
 }
 
 // @f4 0x141ec2c10
-namespace ns_hclSimClothData_enableTransferMotion {
 struct CopyData
 {
 	int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
@@ -288,7 +285,6 @@ void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
 	self->flag = true;
 	self->data = *src;
 }
-}   // namespace ns_hclSimClothData_enableTransferMotion
 
 // @f4 0x141ec2c90
 namespace ns_hclSimClothData_disableTransferMotion {

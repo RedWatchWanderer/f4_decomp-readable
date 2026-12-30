@@ -184,7 +184,6 @@ void BSImagespaceShaderLensFlare_ShutdownLensFlare()
 }   // namespace ns_BSImagespaceShaderLensFlare_ShutdownLensFlare
 
 // @f4 0x142819510
-namespace ns_BSImagespaceShaderLensFlare_SetupStaticParameters {
 extern "C" void ImageSpaceEffect_SetTexture(void* self, int a, void* b, int c);
 
 extern "C" void BSImagespaceShaderLensFlare_SetupStaticParameters(void* self)
@@ -193,7 +192,6 @@ extern "C" void BSImagespaceShaderLensFlare_SetupStaticParameters(void* self)
     ImageSpaceEffect_SetTexture(p + 0x118, 0, p + 0x2D0, 0);
     ImageSpaceEffect_SetTexture(p + 0x118, 2, p + 0x320, 0);
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_SetupStaticParameters
 
 // @f4 0x142819de0
 namespace ns_BSImagespaceShaderLensFlare_RenderLensFlareSprite {
@@ -934,7 +932,6 @@ void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor
 
 // @f4 0x14281a740
-namespace ns_BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros {
 struct Table;
 extern const Table str_empty;
 
@@ -957,7 +954,6 @@ Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describe
     out->second = 0;
     return out;
 }
-}   // namespace ns_BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros
 
 // @f4 0x14281a770
 namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture {

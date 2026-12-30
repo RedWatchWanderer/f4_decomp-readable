@@ -5,7 +5,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263db70
-namespace ns_bnet_UgcNotificationAcknowledgeRequest_ctor {
 extern void* bnet_UgcNotificationAcknowledgeRequest_ENDPOINT;
 extern "C" void* bnet_UgcNotificationAcknowledgeRequest_vftable[];
 
@@ -56,10 +55,8 @@ UgcNotificationAcknowledgeRequest::UgcNotificationAcknowledgeRequest(void* targe
 }
 
 }
-}   // namespace ns_bnet_UgcNotificationAcknowledgeRequest_ctor
 
 // @f4 0x14263dc40
-namespace ns_bnet_UgcNotificationAcknowledgeRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -85,10 +82,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcNotificationAcknowledgeRequest_dtor
 
 // @f4 0x14263dd20
-namespace ns_bnet_UgcNotificationAcknowledgeRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -130,4 +125,3 @@ void* bnet_UgcNotificationAcknowledgeRequest_ApplyResponse(Owner* owner, void* o
     }
     return output;
 }
-}   // namespace ns_bnet_UgcNotificationAcknowledgeRequest_ApplyResponse

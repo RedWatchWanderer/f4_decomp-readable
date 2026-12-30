@@ -36,7 +36,6 @@
 #include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x1401ab350
-namespace ns_BGSInventoryList_BuildFromContainer {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 void TESContainer_ForEachContainerObject_lambda_3e19872c(void* target, void** owner);
@@ -67,7 +66,6 @@ void BGSInventoryList_BuildFromContainer(Holder_1401ab350* holder, void* target)
     void* owner = holder;
     TESContainer_ForEachContainerObject_lambda_3e19872c(target, &owner);
 }
-}   // namespace ns_BGSInventoryList_BuildFromContainer
 
 // @f4 0x1401aba60
 namespace ns_BGSInventoryList_Clear {

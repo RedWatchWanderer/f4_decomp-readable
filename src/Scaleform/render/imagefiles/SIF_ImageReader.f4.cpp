@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x142422910
-namespace ns_Scaleform_Render_SIF_SIFFileImageSource_scalar_deleting_dtor {
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
@@ -104,4 +103,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_scalar_deleting_dtor

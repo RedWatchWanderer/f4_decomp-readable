@@ -202,7 +202,6 @@ void NiStringsExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd4dd0
-namespace ns_NiStringsExtraData_SaveBinary {
 struct SaveStream {
     virtual void Unk00();
     virtual void Unk08();
@@ -241,7 +240,6 @@ void ObjectList::Save(SaveContext* context)
     for (uint32_t i = 0; i < count; ++i)
         NiStream_SaveCString(context, objects[i]);
 }
-}   // namespace ns_NiStringsExtraData_SaveBinary
 
 // @f4 0x141bd4e60
 namespace ns_NiStringsExtraData_IsEqual {

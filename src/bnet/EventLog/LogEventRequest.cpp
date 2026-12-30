@@ -10,7 +10,6 @@
 #include "shared/WideStringStorage.h"
 
 // @f4 0x142676f70
-namespace ns_bnet_EventLog_LogEventRequest_dtor {
 namespace bnet_std { struct void_t; }
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -80,10 +79,8 @@ namespace bnet
 
     template class HttpRequest<Callback<bnet_std::void_t, HttpResponseInfo> >;
 }
-}   // namespace ns_bnet_EventLog_LogEventRequest_dtor
 
 // @f4 0x142677030
-namespace ns_bnet_EventLog_LogEventRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -125,10 +122,8 @@ void* bnet_EventLog_LogEventRequest_ApplyResponse(Owner* owner, void* output, In
     }
     return output;
 }
-}   // namespace ns_bnet_EventLog_LogEventRequest_ApplyResponse
 
 // @f4 0x142677360
-namespace ns_bnet_EventLog_LogEventRequest_GetEndpoint {
 struct RequestStorage
 {
     unsigned char unk00[0x22668];
@@ -141,4 +136,3 @@ const wchar_t* bnet_EventLog_LogEventRequest_GetEndpoint(const RequestStorage* r
     const WideStringStorage& text = request->text;
     return static_cast<size_t>(text.capacity()) > 0 ? text.begin : text.inlineBuffer;
 }
-}   // namespace ns_bnet_EventLog_LogEventRequest_GetEndpoint

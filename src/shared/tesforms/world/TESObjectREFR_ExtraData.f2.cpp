@@ -250,7 +250,6 @@ float TESObjectREFR::GetRadius() const
 }   // namespace ns_TESObjectREFR_GetRadius
 
 // @f4 0x14047e920
-namespace ns_TESObjectREFR_GetFade {
 extern float real_7f7fffff; // the "no value" marker
 
 float ExtraDataList_GetLightFade(void* value);
@@ -279,7 +278,6 @@ float Owner::TESObjectREFR_GetFade(float base)
     }
     return base;
 }
-}   // namespace ns_TESObjectREFR_GetFade
 
 // @f4 0x14047e9e0
 namespace ns_TESObjectREFR_GetEndDistanceCap {
@@ -325,7 +323,6 @@ float TESObjectREFR::GetEndDistanceCap() const
 }   // namespace ns_TESObjectREFR_GetEndDistanceCap
 
 // @f4 0x14047ead0
-namespace ns_TESObjectREFR_GetLightSpotNearClip {
 float ExtraDataList_GetLightSpotNearClip(void* source);
 
 // The data the value is read from.
@@ -359,7 +356,6 @@ float TESObjectREFR_GetLightSpotNearClip(Holder* self)
     }
     return result;
 }
-}   // namespace ns_TESObjectREFR_GetLightSpotNearClip
 
 // @f4 0x14047ec50
 namespace ns_TESObjectREFR_SetTimeLeft {

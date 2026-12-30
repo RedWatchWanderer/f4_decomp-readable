@@ -2866,7 +2866,6 @@ void Wrapper::hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_Wrapp
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_hkcdStaticTree
 
 // @f4 0x141f3fd00
-namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree {
 struct Arg2;
 
 struct Target {
@@ -2916,7 +2915,6 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg
     __m128 updated = _mm_shuffle_ps(original, high, 0xc4);
     _mm_store_ps(outer->values, updated);
 }
-}   // namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree
 
 // @f4 0x141f3fd70
 namespace ns_hkcdTreeQueries_SphereCastWrapper_processLeaf_hkcdStaticTree {
@@ -7557,7 +7555,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DefaultTreeStorage6
 
 // @f4 0x141f42650
-namespace ns_hkArrayBase_expandOne_DefaultTreeStorage6 {
 struct PtrArray;
 
 struct Entry
@@ -7591,7 +7588,6 @@ Entry* hkArrayBase_expandOne_DefaultTreeStorage6(EntryArray* array, void* lock)
 
     return array->data + array->size++;
 }
-}   // namespace ns_hkArrayBase_expandOne_DefaultTreeStorage6
 
 // @f4 0x141f426b0
 namespace ns_hkArray_clearAndDeallocate_DefaultTreeStorage6 {

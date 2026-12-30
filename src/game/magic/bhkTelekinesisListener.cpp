@@ -200,7 +200,6 @@ void bhkTelekinesisListener::UnsubscribeForContacts(bhkNPCollisionObject* apColO
 }   // namespace ns_bhkTelekinesisListener_UnsubscribeForContacts
 
 // @f4 0x140c56d10
-namespace ns_bhkTelekinesisListener_onContactImpulseEvent {
 struct RefCounted {
     virtual void vf0();
     virtual void DeleteThis();
@@ -267,7 +266,6 @@ void bhkTelekinesisListener_onContactImpulseEvent(Selector* selector, IdPair* pa
         }
     }
 }
-}   // namespace ns_bhkTelekinesisListener_onContactImpulseEvent
 
 // @f4 0x140c56de0
 namespace ns_bhkTelekinesisListener_lambda_76432766_operator_call {
@@ -381,7 +379,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTel
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener
 
 // @f4 0x142a94770
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_bhkTelekinesisListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -389,7 +386,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_b
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_bhkTelekinesisListener
 
 // @f4 0x142a94780
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener {
@@ -449,7 +445,6 @@ void init_DEG_1_bhkTelekinesisListener()
 }
 
 // @f4 0x142a947f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_bhkTelekinesisListener {
 extern unsigned char EmptyIdentifierSC_bhkTelekinesisListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -457,7 +452,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_bhkTelekinesisListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_bhkTelekinesisListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_bhkTelekinesisListener
 
 // @f4 0x142a94800
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkTelekinesisListener {

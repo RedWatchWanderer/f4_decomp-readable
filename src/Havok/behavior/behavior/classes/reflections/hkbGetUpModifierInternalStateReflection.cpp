@@ -87,7 +87,6 @@ void* hkbGetUpModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbGetUpModifierInternalState_dtor
 
 // @f4 0x141de42f0
-namespace ns_hkbGetUpModifierInternalState_operator_new_hkbGetUpModifierInternalStateReflection {
 class hkbGetUpModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -97,7 +96,6 @@ void * hkbGetUpModifierInternalState::operator new(unsigned __int64, void * arg1
 {
     return arg1;
 }
-}   // namespace ns_hkbGetUpModifierInternalState_operator_new_hkbGetUpModifierInternalStateReflection
 
 // @f4 0x141de4300
 namespace ns_hkbGetUpModifierInternalState_operator_delete {

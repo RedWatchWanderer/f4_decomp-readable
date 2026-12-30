@@ -4,7 +4,6 @@
 #include "types/CombatPathingRequest.h"
 
 // @f4 0x1411dcdf0
-namespace ns_CombatPathRequestLanding_SetupRequest {
 extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 
 class CombatPath;
@@ -72,4 +71,3 @@ void CombatPathRequestLanding_SetupRequest(CombatPathRequestLanding* initial, Co
 {
     SetupRequestImpl(initial, apPath, initial);
 }
-}   // namespace ns_CombatPathRequestLanding_SetupRequest

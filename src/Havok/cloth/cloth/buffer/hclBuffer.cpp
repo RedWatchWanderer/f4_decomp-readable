@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x141e18a80
-namespace ns_hclBuffer_ctor {
 // hclBuffer::hclBuffer (src: RTTI vtable name stored). Clears the element descriptors and
 // resets both transforms to identity.
 
@@ -84,7 +83,6 @@ hclBuffer::hclBuffer()
     transform1.col2 = g_vectorfConstants_31_m128_f32_0;
     transform1.col3 = g_vectorfConstants_32_m128_f32_0;
 }
-}   // namespace ns_hclBuffer_ctor
 
 // @f4 0x141e18b50
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)

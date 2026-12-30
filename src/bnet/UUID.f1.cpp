@@ -3,7 +3,6 @@
 #include <objbase.h>
 
 // @f4 0x1426b96e0
-namespace ns_bnet_impl_UUID_ctor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(char*);   // bnet free hook
 
 // Owning character storage of a bnet string (field names inferred, as in 0x1426647d0).
@@ -63,4 +62,3 @@ GuidString::GuidString()
         kGuid.Data4[0], kGuid.Data4[1], kGuid.Data4[2], kGuid.Data4[3],
         kGuid.Data4[4], kGuid.Data4[5], kGuid.Data4[6], kGuid.Data4[7]);
 }
-}   // namespace ns_bnet_impl_UUID_ctor

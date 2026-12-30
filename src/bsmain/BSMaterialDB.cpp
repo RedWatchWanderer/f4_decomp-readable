@@ -781,7 +781,6 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(Object* self)
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c9d800
-namespace ns_BSMaterialDB_NameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
@@ -789,7 +788,6 @@ void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
 	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "materials\\");
 	return apThis;
 }
-}   // namespace ns_BSMaterialDB_NameContext_ctor
 
 // @f4 0x141c9d840
 // Does nothing (an empty override or callback).
@@ -798,14 +796,12 @@ void BSMaterialDB_NameContext_dtor()
 }
 
 // @f4 0x141c9d850
-namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor
 
 // @f4 0x141c9d860
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1807,7 +1803,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData
 
 // @f4 0x141c9ea60
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x20000];
@@ -1832,7 +1827,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData()
     count20180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData
 
 // @f4 0x141c9eaa0
 namespace ns_BSResource_REntryCache_ctor_BSShaderData {

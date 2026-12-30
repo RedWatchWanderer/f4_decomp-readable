@@ -16,7 +16,6 @@
 #include "Setting.h"
 
 // @f4 0x14144d420
-namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor(PairB220* self,
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor
 
 // @f4 0x14144d440
-namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call {
 // An intrusive handle whose first word holds the controlled object, or null when empty.
 struct RefHandle {
     void* object;
@@ -61,7 +58,6 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call(HandleOwner
         owner->current->object = other;
     return owner->current->object == nullptr;
 }
-}   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call
 
 // @f4 0x14144d620
 namespace ns_GameScript_latentMem_Sound_PlayAndWait {
@@ -582,7 +578,6 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
 }   // namespace ns_GameScript_st_Sound_SetInstanceVolume
 
 // @f4 0x14144d960
-namespace ns_GameScript_BindBGSSoundDescriptorFormTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -592,7 +587,6 @@ void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
 {
     holder->sink->Report(132, "Sound");
 }
-}   // namespace ns_GameScript_BindBGSSoundDescriptorFormTypeToScript
 
 // @f4 0x14144d980
 namespace ns_GameScript_BindBGSSoundDescriptorFormToScript {

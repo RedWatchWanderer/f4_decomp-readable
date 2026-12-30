@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141eca080
-namespace ns_hkaSplineCompressedAnimation_Linspace {
 class hkaSplineCompressedAnimation {
     static void Linspace(int m, hkArray<float>& ub, float a, float b);
 };
@@ -15,4 +14,3 @@ ub[0] = a;
 }
 
 
-}   // namespace ns_hkaSplineCompressedAnimation_Linspace

@@ -335,7 +335,6 @@ bool NiBSplineFloatInterpolator_IsFloatValueSupported(const NiBSplineCompFloatIn
 }
 
 // @f4 0x141c389e0
-namespace ns_NiBSplineFloatInterpolator_SetPoseValue {
 class Data_141c389e0 {
 public:
     virtual void Slot00();
@@ -364,7 +363,6 @@ void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolato
         }
     }
 }
-}   // namespace ns_NiBSplineFloatInterpolator_SetPoseValue
 
 // @f4 0x141c38a20
 class NiBSplineCompFloatInterpolator;
@@ -392,7 +390,6 @@ int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsi
 }   // namespace ns_NiBSplineFloatInterpolator_GetDimension
 
 // @f4 0x141c38a50
-namespace ns_NiBSplineFloatInterpolator_GetDegree {
 // Channel numbers of NiBSplineCompFloatInterpolator.
 enum BSplineCompFloatInterpolatorChannel { FLOAT_CHANNEL };
 
@@ -403,7 +400,6 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
         return 3;
     return 0;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_GetDegree
 
 // @f4 0x141c38a70
 namespace ns_NiBSplineFloatInterpolator_GetChannelPosed {

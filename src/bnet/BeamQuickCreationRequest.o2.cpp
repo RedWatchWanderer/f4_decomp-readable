@@ -7,7 +7,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c1e50
-namespace ns_bnet_BeamQuickCreationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -33,10 +32,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_BeamQuickCreationRequest_dtor
 
 // @f4 0x1426c2270
-namespace ns_bnet_BeamQuickCreationRequest_GetAdditionalInfo {
 struct AddFingerprintRequest;
 struct Object2;
 
@@ -81,4 +78,3 @@ const char* bnet_BeamQuickCreationRequest_GetAdditionalInfo(AddFingerprintReques
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_BeamQuickCreationRequest_GetAdditionalInfo

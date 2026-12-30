@@ -963,7 +963,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools
 
 // @f4 0x1401cae00
-namespace ns_Find_BSClonePool {
 struct Resource;
 struct ResourceArray
 {
@@ -985,7 +984,6 @@ int32_t ResourceArray::Find_BSClonePool(Resource* const& resource, uint32_t star
     }
     return found;
 }
-}   // namespace ns_Find_BSClonePool
 
 // @f4 0x1401cae50
 namespace ns_Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_NiAVObject {
@@ -2103,7 +2101,6 @@ bool BSTScatterTableBase_RemoveImpl_BSClonePools(HashTable* table, const uint64_
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSClonePools
 
 // @f4 0x1401cc270
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast {
 struct Element
 {
     virtual void unknown000();
@@ -2129,7 +2126,6 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast(Container* c
     }
     --container->count;
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast
 
 // @f4 0x1401cc2e0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2 {

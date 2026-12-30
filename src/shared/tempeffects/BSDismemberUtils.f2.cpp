@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14029b800
-namespace ns_BSDismember_DoFacePlaneCut {
 typedef unsigned short VertexIndex;
 typedef unsigned __int64 FaceKey;
 struct Point3 {
@@ -189,4 +188,3 @@ void BSDismember_DoFacePlaneCut(const __m128 &origin, const __m128 &normal, Tria
     BSDismember_VertexData_dtor(&bc);
     BSDismember_VertexData_dtor(&ab);
 }
-}   // namespace ns_BSDismember_DoFacePlaneCut

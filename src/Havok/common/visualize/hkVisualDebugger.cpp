@@ -1390,7 +1390,6 @@ template void hkArrayBase<hkProcessContext*>::_pushBack(hkMemoryAllocator& alloc
 }   // namespace ns_hkArrayBase_hkProcessContext_pushBack
 
 // @f4 0x1419c76d0
-namespace ns_hkArrayBase_hkProcess_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -1424,7 +1423,6 @@ LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlo
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkProcess_reserve
 
 // @f4 0x1419c7720
 namespace ns_hkArrayBase_hkVisualDebuggerClient_reserve {

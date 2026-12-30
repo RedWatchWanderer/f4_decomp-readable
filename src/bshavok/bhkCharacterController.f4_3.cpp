@@ -13,7 +13,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_bhkCharacterController_InitShapes {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterController
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define g_vectorfConstants g_vectorfConstants_2
@@ -190,7 +189,6 @@ void bhkCharacterController::InitShapes(const bhkCharacterControllerCinfo& arInf
     bhkCharacterController_CreateBoundFromAABB(this, collisionAABB, CollisionBound);
     bhkCharacterController_CreateBoundFromAABB(this, bumperAABB, BumperCollisionBound);
 }
-}   // namespace ns_bhkCharacterController_InitShapes
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -136,7 +136,6 @@ PairB220* CombatBehaviorSearch_lambda_3763db3e_ctor(PairB220* self, void* first,
 }   // namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor
 
 // @f4 0x141195f40
-namespace ns_CombatBehaviorSearch_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -153,7 +152,6 @@ bool CombatBehaviorSearch_lambda_3763db3e_operator_call(void*** self, void** oth
     }
     return *self[1] == 0;
 }
-}   // namespace ns_CombatBehaviorSearch_lambda_3763db3e_operator_call
 
 // @f4 0x141195f80
 namespace ns_CombatBehaviorSearch_lambda_3917b636_ctor {
@@ -1004,7 +1002,6 @@ void CombatBehaviorSearchInvestigateFromCover::Enter() throw() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141199430
-namespace ns_CombatBehaviorSearchInvestigateFromCover_SaveGame {
 extern "C" {
     void CombatBehaviorIdle_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -1024,7 +1021,6 @@ void CombatBehaviorSearchInvestigateFromCover_SaveGame(TargetObject* self, void*
     void* arg_rdx = param_rbx->unk_field_8;
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
-}   // namespace ns_CombatBehaviorSearchInvestigateFromCover_SaveGame
 
 // @f4 0x141199470
 namespace ns_CombatBehaviorSearchInvestigateFromCover_LoadGame {
@@ -4352,7 +4348,6 @@ CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>* CreateCombatBe
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextSearch
 
 // @f4 0x14119e3f0
-namespace ns_CombatBehaviorTree_CreateExpression_CombatGroup {
 struct Pair {
     void* first;
     uint64_t second;
@@ -4366,7 +4361,6 @@ Pair* CombatBehaviorTree_CreateExpression_CombatGroup(Pair* result, void* first)
     *result = local;
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_CombatGroup
 
 // @f4 0x14119e410
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLocation {
@@ -5293,7 +5287,6 @@ void CursorBuffer::CombatBehaviorStack_Deallocate_CombatBehaviorContextSearch() 
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextSearch
 
 // @f4 0x14119ed30
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearch {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -5322,7 +5315,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorSearch(PopStack16* stack)
     reinterpret_cast<PopStackElement16*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     stack->size -= sizeof(PopStackElement16);
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearch
 
 // @f4 0x14119ed60
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchCenter {
@@ -5405,7 +5397,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor(EntryByt
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor
 
 // @f4 0x14119edc0
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateFromCover {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer at +8
 struct PopStackElementTail16 {
     uint8_t unk00[8];
@@ -5434,7 +5425,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateFromCover(Pop
     reinterpret_cast<PopStackElementTail16*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
     stack->size -= sizeof(PopStackElementTail16);
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateFromCover
 
 // @f4 0x14119ee00
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchLocation {
@@ -5596,7 +5586,6 @@ uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, c
 }   // namespace ns_Find_lambda_3bbb0386
 
 // @f4 0x14119efc0
-namespace ns_Find_lambda_5da91ae4 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t Find_lambda_5da91ae4(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -5609,7 +5598,6 @@ uint32_t Find_lambda_5da91ae4(const BSTArrayHeapAllocator* entries, const uint16
     }
     return result;
 }
-}   // namespace ns_Find_lambda_5da91ae4
 
 // @f4 0x14119f010
 namespace ns_Find_lambda_5ee8cf35 {
@@ -12851,13 +12839,11 @@ CombatBehaviorSearchCenter::CombatBehaviorSearchCenter(unsigned int auiPriority)
 }   // namespace ns_CombatBehaviorSearchCenter_ctor_uint
 
 // @f4 0x1411a38e0
-namespace ns_CombatBehaviorSearchCenter_ctor {
 Pointer* CombatBehaviorSearchCenter_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_CombatBehaviorSearchCenter_ctor
 
 // @f4 0x1411a38f0
 namespace ns_CombatBehaviorSearchInvestigateDoor_ctor {
@@ -13292,7 +13278,6 @@ Pointer* CombatBehaviorSearchWander_ctor(Pointer* ptr)
 }   // namespace ns_CombatBehaviorSearchWander_ctor
 
 // @f4 0x1411a3b40
-namespace ns_CombatBehaviorTreeSearch_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeSearch {
     const void* const* vtable;
@@ -13311,7 +13296,6 @@ CombatBehaviorTreeSearch* ConstructCombatBehaviorTreeSearch(CombatBehaviorTreeSe
     tree->vtable = CombatBehaviorTreeSearch_vftable;
     return tree;
 }
-}   // namespace ns_CombatBehaviorTreeSearch_ctor
 
 // @f4 0x1411a3c10
 namespace ns_CombatPathingGoalPolicySearch_ctor_CombatBehaviorSearch {

@@ -38,7 +38,6 @@ void StyledWriter::unindent() {
 }   // namespace ns_Json_StyledWriter_unindent
 
 // @f4 0x1414a1070
-namespace ns_std_uppercase {
 struct Record_1414a1070 { unsigned char unknown[0x18]; unsigned flags; };
 
 Record_1414a1070* std_uppercase(Record_1414a1070* self)
@@ -46,7 +45,6 @@ Record_1414a1070* std_uppercase(Record_1414a1070* self)
     self->flags |= 4;
     return self;
 }
-}   // namespace ns_std_uppercase
 
 // @f4 0x1414a1080
 namespace ns_Json_CharReaderBuilder_validate {

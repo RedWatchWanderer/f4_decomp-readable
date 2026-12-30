@@ -5,7 +5,6 @@
 
 // @f4 0x1419535e0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkgpMesh_fixTJunctions {
 #define g_vectorfConstants g_vectorfConstants_2
 
 template <class T> class hkLocalArray : public hkArray<T> {
@@ -205,5 +204,4 @@ void hkgpMesh::fixTJunctions(float maxDistanceToEdgeR, bool report) {
     m_hasPerVertexNormals = false;
   }
 }
-}   // namespace ns_hkgpMesh_fixTJunctions
 #pragma pop_macro("g_vectorfConstants")

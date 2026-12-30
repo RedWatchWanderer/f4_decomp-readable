@@ -10,7 +10,6 @@
 #include "SEX.h"
 
 // @f4 0x140352780
-namespace ns_WeaponUtils_CalculateWeaponAnimationTime {
 class TESRace;
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -166,4 +165,3 @@ float WeaponUtils::CalculateWeaponAnimationTime(TESNPC& arNPC, TESObjectREFR* ap
     }
     return factionAnimTime;
 }
-}   // namespace ns_WeaponUtils_CalculateWeaponAnimationTime

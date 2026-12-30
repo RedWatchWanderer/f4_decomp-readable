@@ -9,7 +9,6 @@
 
 // @f4 0x1424da5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_DynamicNavmesh_BuildThread_ResetAllNavmeshReplacements {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // Sets the thread's memory context for as long as it lives.
@@ -140,5 +139,4 @@ namespace DynamicNavmesh
         }
     }
 }
-}   // namespace ns_DynamicNavmesh_BuildThread_ResetAllNavmeshReplacements
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

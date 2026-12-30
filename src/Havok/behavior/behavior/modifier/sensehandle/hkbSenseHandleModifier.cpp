@@ -893,7 +893,6 @@ void hkArrayBase<hkbSenseHandleModifier::Range>::_clearAndDeallocate(hkMemoryAll
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate
 
 // @f4 0x141ef5840
-namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_reserve {
 struct HashTable
 {
     int unk00;
@@ -920,7 +919,6 @@ HashSlot* hkArrayBase_hkbSenseHandleModifier_Range_reserve(HashTable* table, Has
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_reserve
 
 // @f4 0x141ef5890
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clear {

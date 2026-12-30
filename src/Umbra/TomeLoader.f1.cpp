@@ -3,7 +3,6 @@
 #include <stdlib.h>
 
 // @f4 0x1428a5140
-namespace ns_Umbra_TomeLoader_load {
 namespace Umbra
 {
     // src: PDB 1.10.155
@@ -146,4 +145,3 @@ namespace Umbra
         return load.result;
     }
 }
-}   // namespace ns_Umbra_TomeLoader_load

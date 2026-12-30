@@ -10,7 +10,6 @@
 #include <string.h>
 
 // @f4 0x142627e60
-namespace ns_bnet_UgcContentUploadRequest_ctor {
 struct Object;
 
 struct Object
@@ -28,4 +27,3 @@ Object* bnet_UgcContentUploadRequest_ctor(Object* apThis, unsigned __int64 auiAr
 	apThis->pVtable = bnet_UgcContentUploadRequest_vftable;
 	return apThis;
 }
-}   // namespace ns_bnet_UgcContentUploadRequest_ctor

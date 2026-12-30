@@ -12,7 +12,6 @@
 #include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140ce8d40
-namespace ns_BGSSaveLoadHeader_SaveHeader {
 class PlayerCharacter : public Actor {};
 // Only slot 58 (+0x1d0) is called; the other slots stand in so it lands at that offset.
 class TESRace {
@@ -228,7 +227,6 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   if (screenShotDims[0] != BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO || screenShotDims[1] != BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO_y)
     ScreenShot::SaveScreenShot(apFile, aspScreenshot);
 }
-}   // namespace ns_BGSSaveLoadHeader_SaveHeader
 
 // @f4 0x142a9cb20
 namespace ns_init_sSaveGameFaceScreenshotName {

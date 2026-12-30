@@ -527,7 +527,6 @@ bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
 }
 
 // @f4 0x141ecd840
-namespace ns_hkbBlendingTransitionEffect_getFromGeneratorSyncInfo {
 // addr: 0x141ecd840
 // src: reasoned
 
@@ -553,7 +552,6 @@ void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context* context, voi
     uint8_t d = item->kind - 0x30;
     return d <= 0xf ? item->result : ((Item*)hkbBehaviorGraph_getNodeClone(graph, item))->result;
 }
-}   // namespace ns_hkbBlendingTransitionEffect_getFromGeneratorSyncInfo
 
 // @f4 0x141ecd880
 namespace ns_hkbBlendingTransitionEffect_getTransitionDuration {

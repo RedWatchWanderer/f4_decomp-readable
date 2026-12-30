@@ -257,7 +257,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t apEntry, uin
 }
 
 // @f4 0x1424191b0
-namespace ns_BSTScatterTableKernel_GetAt_BSTranslator_2 {
 struct Entry
 {
     const void* key;
@@ -304,7 +303,6 @@ Entry* BSTScatterTableKernel_GetAt_BSTranslator_2(const EntryTable* table, Entry
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTranslator_2
 
 // @f4 0x142419210
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringWCS {
@@ -348,7 +346,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(HashTable* table, uint64_t* 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringWCS
 
 // @f4 0x1424192b0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringWCS {
 // BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS>: one slot of the hash table.
 struct BSFixedStringWCSBSFixedStringWCSEntry {
     void* key;
@@ -383,7 +380,6 @@ BSFixedStringWCSBSFixedStringWCSEntry* BSFixedStringWCSBSFixedStringWCSEntryKern
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringWCS
 
 // @f4 0x142419310
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);

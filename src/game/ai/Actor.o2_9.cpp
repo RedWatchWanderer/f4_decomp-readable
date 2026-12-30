@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x140d9ee60
-namespace ns_Actor_WaitforPlayerAtJailMarker {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();
@@ -168,4 +167,3 @@ void Actor::WaitforPlayerAtJailMarker(TESObjectREFR *apPrisonMarker, bool abSetW
     }
   }
 }
-}   // namespace ns_Actor_WaitforPlayerAtJailMarker

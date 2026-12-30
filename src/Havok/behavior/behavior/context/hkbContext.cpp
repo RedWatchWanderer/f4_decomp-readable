@@ -651,7 +651,6 @@ char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
 }
 
 // @f4 0x1417209b0
-namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -667,10 +666,8 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer)
         pointer->addReference();
     object = pointer;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext
 
 // @f4 0x141720a00
-namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext_2 {
 struct LocalC {
     char* vptr;               // 0x00
 };
@@ -681,10 +678,8 @@ LocalC* hkRefPtr_hkbPhysicsInterface_ctor(LocalC* self)
     self->vptr = 0;
     return self;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext_2
 
 // @f4 0x141720a10
-namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext {
 // Record of a 32-bit key, three pointer-sized values and a trailing 32-bit value.
 struct KeyedRecord {
     uint32_t key;
@@ -706,10 +701,8 @@ KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const K
     extra = other.extra;
     return *this;
 }
-}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext
 
 // @f4 0x141720a40
-namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2 {
 struct TargetStruct
 {
     int32_t unk00;
@@ -725,7 +718,6 @@ extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(Target
 
     return self;
 }
-}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2
 
 // @f4 0x141720a60
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
@@ -747,7 +739,6 @@ void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
 }
 
 // @f4 0x141720ac0
-namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext {
 struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -799,7 +790,6 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPt
     }
     self->object = other->object;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext
 
 // @f4 0x141720b60
 void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** slot, SharedObject* object)

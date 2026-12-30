@@ -56,7 +56,6 @@ uint64_t CreditsMenu_dtor(uint64_t self)
 }   // namespace ns_CreditsMenu_dtor
 
 // @f4 0x14126a3f0
-namespace ns_CreditsMenu_ProcessMessage {
 struct EventState
 {
 	uint32_t m_code;  // 00
@@ -102,10 +101,8 @@ uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* a_event)
 	IMenu_ProcessMessage(this, a_event);
 	return result;
 }
-}   // namespace ns_CreditsMenu_ProcessMessage
 
 // @f4 0x14126a460
-namespace ns_CreditsMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
@@ -114,7 +111,6 @@ void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "getScrollSpeed", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
 }
-}   // namespace ns_CreditsMenu_MapCodeObjectFunctions
 
 // @f4 0x14126a4b0
 namespace ns_CreditsMenu_Call {
@@ -431,7 +427,6 @@ void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argu
 }   // namespace ns_BSGFxObject_make_unique_ptr_char_17
 
 // @f4 0x14126a9e0
-namespace ns_TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -451,7 +446,6 @@ void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* userDa
     UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, userData);
     return self;
 }
-}   // namespace ns_TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor
 
 // @f4 0x14126aa50
 namespace ns_CreditsMenu_scalar_deleting_dtor {
@@ -495,7 +489,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Credit
 }
 
 // @f4 0x142ac7c00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CreditsMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -503,10 +496,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CreditsMenu
 
 // @f4 0x142ac7c10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CreditsMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -519,7 +510,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CreditsMenu
 
 // @f4 0x142ac7c60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu {
@@ -546,7 +536,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu
 
 // @f4 0x142ac7c80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu {
 extern unsigned char EmptyIdentifierSC_CreditsMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -554,7 +543,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CreditsMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu
 
 // @f4 0x142ac7c90
 namespace ns_init_g_CreditsMenuFactory {
@@ -576,7 +564,6 @@ uint64_t init_g_CreditsMenuFactory()
 }   // namespace ns_init_g_CreditsMenuFactory
 
 // @f4 0x142bf1080
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -591,7 +578,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu
 
 // @f4 0x142bf10e0
 // Same code as 0x140043a30 (matched). Original name unknown.

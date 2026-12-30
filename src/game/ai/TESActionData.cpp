@@ -122,7 +122,6 @@ int TESActionData_GetActionQueue(const TESActionData*)
 }   // namespace ns_TESActionData_GetActionQueue
 
 // @f4 0x140f1e860
-namespace ns_TESActionData_GetAnimationSequencer {
 // Hands out a value.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -228,10 +227,8 @@ void* Owner::TESActionData_GetAnimationSequencer()
 {
     return part ? part->Get() : 0;
 }
-}   // namespace ns_TESActionData_GetAnimationSequencer
 
 // @f4 0x140f1e880
-namespace ns_TESActionData_DoIt {
 extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 void ActorMediator_DoAction(void*, void*);
 
@@ -239,10 +236,8 @@ void TESActionData_DoIt(void* apArg1)
 {
     ActorMediator_DoAction(BSTSingletonSDMBase_pinstanceS_ActorMediator, apArg1);
 }
-}   // namespace ns_TESActionData_DoIt
 
 // @f4 0x140f1e8a0
-namespace ns_TESActionData_lambda_c9b19c4a_ctor {
 struct Pair { int value; };
 
 Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* other)
@@ -250,7 +245,6 @@ Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* other)
     self->value = other->value;
     return self;
 }
-}   // namespace ns_TESActionData_lambda_c9b19c4a_ctor
 
 // @f4 0x140f1e8b0
 namespace ns_TESActionData_lambda_c9b19c4a_operator_call {
@@ -344,7 +338,6 @@ bool TESActionData_lambda_f3f84950_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_TESActionData_lambda_f3f84950_helper_func_cdecl
 
 // @f4 0x140f1eae0
-namespace ns_TESActionData_ctor {
 // Base constructor of the object.
 void BGSActionData_ctor(ConstructedObject* object);
 
@@ -357,7 +350,6 @@ ConstructedObject* TESActionData_ctor(ConstructedObject* object)
     object->vtable = &TESActionData_vftable;
     return object;
 }
-}   // namespace ns_TESActionData_ctor
 
 // @f4 0x140f1eb10
 namespace ns_TESActionData_CopyTo {
@@ -447,7 +439,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData
 
 // @f4 0x142aade80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESActionData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -455,7 +446,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESActionData
 
 // @f4 0x142aade90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActionData {
@@ -512,7 +502,6 @@ void init_DEG_1_TESActionData()
 }   // namespace ns_init_DEG_1_TESActionData
 
 // @f4 0x142aadf00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActionData {
 extern unsigned char EmptyIdentifierSC_TESActionData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -520,7 +509,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESActionData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActionData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActionData
 
 // @f4 0x142aadf10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActionData {

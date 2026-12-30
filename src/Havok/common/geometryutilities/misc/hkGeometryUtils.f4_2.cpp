@@ -7,7 +7,6 @@
 // @f4 0x14182fdb0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkGeometryUtils_createBox {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkGeometryUtils
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -64,6 +63,5 @@ void hkGeometryUtils::createBox(const hkVector4f& center, const hkVector4f& half
     hull.build(vertices, 8);
     hull.generateGeometry(hkgpConvexHull::SOURCE_VERTICES, *geometryOut, material, true);
 }
-}   // namespace ns_hkGeometryUtils_createBox
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

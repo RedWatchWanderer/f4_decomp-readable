@@ -64,7 +64,6 @@ int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
 }
 
 // @f4 0x141935960
-namespace ns_hkMemoryStreamReader_skip {
 // src: PC_PDB_2019 0x141935960
 struct Buffer
 {
@@ -84,7 +83,6 @@ int hkMemoryStreamReader_skip(Buffer* b, int n)
     if (take == 0 && n != 0) b->m_flag = 1;
     return take;
 }
-}   // namespace ns_hkMemoryStreamReader_skip
 
 // @f4 0x141935990
 namespace ns_hkMemoryStreamReader_isOk {
@@ -111,7 +109,6 @@ Object2* hkMemoryStreamReader_isOk(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkMemoryStreamReader_isOk
 
 // @f4 0x1419359b0
-namespace ns_hkMemoryStreamReader_peek {
 struct Stream
 {
     uint64_t unk00;
@@ -133,7 +130,6 @@ int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t req
     hkMemUtil_memCpy(destination, stream->data + position, count);
     return count;
 }
-}   // namespace ns_hkMemoryStreamReader_peek
 
 // @f4 0x1419359f0
 namespace ns_hkMemoryStreamReader_seek {
@@ -190,7 +186,6 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 }   // namespace ns_hkMemoryStreamReader_seek
 
 // @f4 0x141935a60
-namespace ns_hkMemoryStreamReader_tell {
 // src: PC_PDB_2019 0x141935a60  virtual int hkMemoryStreamReader::tell() const
 struct hkMemoryStreamReader_tell
 {
@@ -203,7 +198,6 @@ int hkMemoryStreamReader_tell::get() const
 {
     return value;
 }
-}   // namespace ns_hkMemoryStreamReader_tell
 
 // @f4 0x141935a70
 int hkMath_min2_int_int_hkMemoryStreamReader(int apArg1, int apArg2)

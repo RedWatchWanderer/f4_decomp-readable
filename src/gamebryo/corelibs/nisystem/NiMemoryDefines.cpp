@@ -13,7 +13,6 @@
 #include "types/NiAllocator.h"
 
 // @f4 0x141b38b90
-namespace ns_std_Tree_clear_wchar_t {
 extern "C" void std_Tree_Erase_wchar_t(void* self, void* node);
 
 struct List {
@@ -33,7 +32,6 @@ extern "C" void std_Tree_clear_wchar_t(List* self)
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
     self->count = 0;
 }
-}   // namespace ns_std_Tree_clear_wchar_t
 
 // @f4 0x141b397c0
 namespace ns_ProcessPadWriteQueue {
@@ -1075,7 +1073,6 @@ InsertResult* std_set_insert_wchar_t(void* tree, InsertResult* __restrict output
 }   // namespace ns_std_set_insert_wchar_t
 
 // @f4 0x141b3c020
-namespace ns_StartAddress_helper_13 {
 // src: reasoned; four 8-byte state records with a busy flag first
 struct Record {
     bool busy;
@@ -1094,7 +1091,6 @@ bool StartAddress_helper_13()
     }
     return true;
 }
-}   // namespace ns_StartAddress_helper_13
 
 // @f4 0x141b3c050
 namespace ns_HasEntryWithIds {
@@ -1124,7 +1120,6 @@ bool HasEntryWithIds(const Entry* entries, uint16_t count, uint16_t id0, uint16_
 }   // namespace ns_HasEntryWithIds
 
 // @f4 0x141b3c090
-namespace ns_unknown_libname_1 {
 class NiObject {
 public:
     bool unknown_libname_1();
@@ -1136,10 +1131,8 @@ bool NiObject::unknown_libname_1()
 {
     return vtable != 0;
 }
-}   // namespace ns_unknown_libname_1
 
 // @f4 0x141b3c0a0
-namespace ns_std_char_traits_wchar_t_length {
 uint64_t std_char_traits_wchar_t_length(const uint16_t* text)
 {
     if (*text == 0)
@@ -1151,7 +1144,6 @@ uint64_t std_char_traits_wchar_t_length(const uint16_t* text)
     } while (text[index] != 0);
     return index;
 }
-}   // namespace ns_std_char_traits_wchar_t_length
 
 // @f4 0x141b3c0c0
 void* std_Tree_Lbound_wchar_t(void* object, void* key);
@@ -1690,7 +1682,6 @@ void setTimerResolution(unsigned int value)
 }   // namespace ns_setTimerResolution
 
 // @f4 0x141b3c870
-namespace ns_std_basic_string_size {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1700,7 +1691,6 @@ struct UnkObject {
 void* std_basic_string_size(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_std_basic_string_size
 
 // @f4 0x141b3cce0
 namespace ns_StartAddress_helper_18 {
@@ -1888,7 +1878,6 @@ void gbeUpdate_helper(const Vec3A* a, const Vec3* b, Vec3* out)
 }   // namespace ns_gbeUpdate_helper
 
 // @f4 0x141b3d0c0
-namespace ns_GetSquaredEndpointDistances {
 struct PointCoordinates
 {
     float x;
@@ -1923,7 +1912,6 @@ void GetSquaredEndpointDistances(const GridRegion* region, PointCoordinates* dis
     distances->y = SquaredEndpointDistances(point->y, region->lower.y, region->upper.y);
     distances->z = SquaredEndpointDistances(point->z, region->lower.z, region->upper.z);
 }
-}   // namespace ns_GetSquaredEndpointDistances
 
 // @f4 0x141b3d150
 namespace ns_MoveTowardPointClamped {
@@ -1963,7 +1951,6 @@ void Point::MoveTowardPointClamped(Vec3* out, const Vec3* other, const Vec3* lim
 }   // namespace ns_MoveTowardPointClamped
 
 // @f4 0x141b3d1e0
-namespace ns_GetLowestBit {
 // Reasoned: bit 0 of the flags as 0 or 1.
 int32_t GetLowestBit(uint8_t flags)
 {
@@ -1972,7 +1959,6 @@ int32_t GetLowestBit(uint8_t flags)
         result = 1;
     return result;
 }
-}   // namespace ns_GetLowestBit
 
 // @f4 0x141b3d1f0
 namespace ns_IsEveryCoordinateGreater {
@@ -2021,7 +2007,6 @@ void ClearStateFields(Object* apThis)
 }   // namespace ns_ClearStateFields
 
 // @f4 0x141b3d250
-namespace ns_SetVectorAt10 {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -2046,7 +2031,6 @@ extern "C" void SetVectorAt10(TargetStruct* dest, SourceStruct* src)
     dest->unk14 = src->unk04;
     dest->unk18 = src->unk08;
 }
-}   // namespace ns_SetVectorAt10
 
 // @f4 0x141b3d270
 namespace ns_gbeUpdate_helper_2 {
@@ -2106,7 +2090,6 @@ void PointAccumulator::gbeUpdate_helper_2(int16_t x, int16_t y, int16_t z)
 }   // namespace ns_gbeUpdate_helper_2
 
 // @f4 0x141b3d300
-namespace ns_gbeInit {
 // gbeInit: clears a 0x94-byte object and resets its leading count field.
 // src: reasoned name (the symbol is unknown; the behaviour follows from the object layout)
 struct NiZeroedObject {
@@ -2120,10 +2103,8 @@ void gbeInit(NiZeroedObject* object) {
     memset(object, 0, 0x94);
     object->count = 0;
 }
-}   // namespace ns_gbeInit
 
 // @f4 0x141b3d360
-namespace ns_gbeSetup {
 // A packed integer segment: start point, end point and the number of steps between them.
 struct PackedSegment
 {
@@ -2196,7 +2177,6 @@ void gbeSetup(SegmentStepper* apStepper, const PackedSegment* apSegment)
     apStepper->fSpreadZ = apStepper->fStepZ * apStepper->fStepZ;
     apStepper->fSpreadZ += apStepper->fSpreadZ;
 }
-}   // namespace ns_gbeSetup
 
 // @f4 0x141b3d4b0
 namespace ns_gbeUpdate {
@@ -2854,7 +2834,6 @@ void NiMemManager_Allocate(Object* apThis, unsigned __int64 auiArg1, unsigned __
 }   // namespace ns_NiMemManager_Allocate
 
 // @f4 0x141b3dca0
-namespace ns_NiMemManager_AllocateExternal {
 class ForwardedInterface
 {
 public:
@@ -2876,7 +2855,6 @@ void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* first, void
 {
     wrapper->target->Forward(first, second, third, flag, fifth, sixth, seventh);
 }
-}   // namespace ns_NiMemManager_AllocateExternal
 
 // @f4 0x141b3dd30
 namespace ns_NiMemManager_Reallocate {

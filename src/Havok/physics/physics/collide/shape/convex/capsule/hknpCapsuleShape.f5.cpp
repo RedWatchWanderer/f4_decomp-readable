@@ -9,7 +9,6 @@
 // @f4 0x141658b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpCapsuleShape_buildSurfaceGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -101,6 +100,5 @@ hkResult hknpCapsuleShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hknpCapsuleShape_buildSurfaceGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")

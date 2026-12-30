@@ -7,7 +7,6 @@
 #include "shared/hkbEventBase.h"
 
 // @f4 0x14171dca0
-namespace ns_BGSGamebryoSequenceGenerator_update {
 // src: PC_PDB_2019 0x14171dca0
 
 class hkMonitorStream;
@@ -305,4 +304,3 @@ void BGSGamebryoSequenceGenerator::update(const hkbContext& context, float times
         stream2->m_end = reinterpret_cast<char*>(entry2 + 1);
     }
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_update

@@ -373,7 +373,6 @@ void hkArrayBase_hkDataClass_pushBack(Object* apArg1, void* apArg2, Object2* apA
 }   // namespace ns_hkArrayBase_hkDataClass_pushBack
 
 // @f4 0x1417f2490
-namespace ns_hkArrayBase_hkDataClass_MemberInfo_reserve {
 struct HashTable
 {
     int unk00;
@@ -400,7 +399,6 @@ HashSlot* hkArrayBase_hkDataClass_MemberInfo_reserve(HashTable* table, HashSlot*
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkDataClass_MemberInfo_reserve
 
 // @f4 0x1417f24e0
 namespace ns_hkArrayBase_hkDataClass_MemberInfo_setSize {
@@ -943,7 +941,6 @@ hkResult hkMapBase<Key, Value, Ops>::get(Key key, Value* out) const
 template hkResult hkMapBase<hkDataObject_Handle, int, HandleOps>::get(hkDataObject_Handle key, int* out) const;
 
 // @f4 0x1417f2df0
-namespace ns_SeenObjects_getObjectId {
 
 struct Provider {
     virtual ~Provider() {}
@@ -964,7 +961,6 @@ int SeenObjects_getObjectId(void* map, Provider* const* provider)
     }
     return hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(map, *selected, -1);
 }
-}   // namespace ns_SeenObjects_getObjectId
 
 // @f4 0x1417f2eb0
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault {
@@ -1065,7 +1061,6 @@ hkBool hkMapBase::hasKey(hkDataObject_Handle key) const
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_hasKey
 
 // @f4 0x1417f2f90
-namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_init {
 // src: PC_PDB_2019 0x1417f2f90
 // Initializes an hkMapBase<hkDataObject_Handle, int, HandleOps> buffer and marks all keys invalid (-1).
 
@@ -1097,7 +1092,6 @@ void HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_init(void* ptr, int 
         m_elem[i].key0 = static_cast<uint64_t>(-1);
     }
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_init
 
 // @f4 0x1417f2ff0
 namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert {

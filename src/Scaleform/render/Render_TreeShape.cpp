@@ -1158,7 +1158,6 @@ float Scaleform_Render_TreeCacheShapeLayer_GetMorphRatio(Object* object)
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetMorphRatio
 
 // @f4 0x1421e1050
-namespace ns_Scaleform_Render_OrigScale9ParentState_GetNode {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1178,7 +1177,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_OrigScale9Paren
 {
     return form;
 }
-}   // namespace ns_Scaleform_Render_OrigScale9ParentState_GetNode
 
 // @f4 0x1421e1060
 namespace ns_Scaleform_Render_TreeCacheNode_GetNode {
@@ -1370,7 +1368,6 @@ uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
 }
 
 // @f4 0x1421e1150
-namespace ns_Scaleform_Render_TreeCacheNode_GetParent {
 struct TargetObject {
     void* field00;
     void* field08;
@@ -1382,7 +1379,6 @@ struct TargetObject {
 };
 
 void* Scaleform_Render_TreeCacheNode_GetParent(TargetObject* self) { return self->field30; }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_GetParent
 
 // @f4 0x1421e1160
 namespace ns_Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager {
@@ -2811,7 +2807,6 @@ void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(int64_t sel
 }
 
 // @f4 0x142b1aed0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeShape {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -2827,4 +2822,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeShape()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeShape

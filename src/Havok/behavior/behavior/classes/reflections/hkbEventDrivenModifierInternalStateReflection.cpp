@@ -86,7 +86,6 @@ void* hkbEventDrivenModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbEventDrivenModifierInternalState_dtor
 
 // @f4 0x141de27b0
-namespace ns_hkbEventDrivenModifierInternalState_operator_new_hkbEventDrivenModifierInternalStateRefle {
 class hkbEventDrivenModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -96,7 +95,6 @@ void * hkbEventDrivenModifierInternalState::operator new(unsigned __int64, void 
 {
     return arg1;
 }
-}   // namespace ns_hkbEventDrivenModifierInternalState_operator_new_hkbEventDrivenModifierInternalStateRefle
 
 // @f4 0x141de27c0
 namespace ns_hkbEventDrivenModifierInternalState_operator_delete {

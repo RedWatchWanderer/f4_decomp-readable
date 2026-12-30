@@ -4,7 +4,6 @@
 #include <float.h>
 
 // @f4 0x142012970
-namespace ns_hkCalculateFrictionalEllipsoidScale {
 // Friction circle description for one axis (type and field names are guesses; offsets from the loop below).
 struct FrictionAxisDesc
 {
@@ -52,4 +51,3 @@ void hkCalculateFrictionalEllipsoidScale(const FrictionAxisDesc& adesc, hkReal x
     scaleXOut = hkMath::clamp(fScaleX, -1.1f, 1.1f);
     scaleYOut = hkMath::clamp(fScaleY, -1.1f, 1.1f);
 }
-}   // namespace ns_hkCalculateFrictionalEllipsoidScale

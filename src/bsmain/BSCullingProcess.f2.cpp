@@ -254,7 +254,6 @@ bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_NiBound
 
 // @f4 0x141cceab0
-namespace ns_BSCullingProcess_lambda_e672c220_operator_call {
 struct Controller
 {
     uint8_t unk00[0x160];
@@ -358,7 +357,6 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* i
 done:
     return 1;
 }
-}   // namespace ns_BSCullingProcess_lambda_e672c220_operator_call
 
 // @f4 0x141ccf370
 namespace ns_NiNode_ForEachChild_lambda_e672c220 {

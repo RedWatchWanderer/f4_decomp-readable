@@ -6,7 +6,6 @@
 #include "NiObject.h"
 
 // @f4 0x141bd1fa0
-namespace ns_NiFogProperty_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -59,4 +58,3 @@ NiObject* NiFogProperty::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiFogProperty_CreateObject

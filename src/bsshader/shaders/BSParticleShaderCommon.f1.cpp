@@ -3,7 +3,6 @@
 #include <stdlib.h>
 
 // @f4 0x14291d070
-namespace ns_Umbra_sha1Hash_helper_2 {
 // SHA-1 block transform used by Umbra::sha1Hash (0x14291d230): processes one
 // 64-byte block and adds the result into the five-word digest.
 // Real name unknown; identified from its caller sha1Hash and the SHA-1 constants.
@@ -66,4 +65,3 @@ void Umbra_sha1Hash_helper_2(const uint8_t* pBlock, Umbra::Sha1Digest* pDigest)
     pDigest->h[3] += d;
     pDigest->h[4] += e;
 }
-}   // namespace ns_Umbra_sha1Hash_helper_2

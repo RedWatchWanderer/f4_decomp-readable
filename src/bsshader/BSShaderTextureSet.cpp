@@ -57,7 +57,6 @@ void BSTextureSet_SaveBinary(void)
 }
 
 // @f4 0x1427bcd90
-namespace ns_BSTextureSet_IsEqual {
 void NiObject_IsEqual();
 
 void BSTextureSet_IsEqual(void)
@@ -65,7 +64,6 @@ void BSTextureSet_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSTextureSet_IsEqual
 
 // @f4 0x1427bcda0
 namespace ns_BSTextureSet_GetTexture {
@@ -721,7 +719,6 @@ void ThreadFlag_Set(uint8_t value)
 }   // namespace ns_BSShaderTextureSet_SetAllowDegradeOverride
 
 // @f4 0x1427bd4d0
-namespace ns_CreateNS_BSShaderTextureSet_Create {
 void BSShaderTextureSet_CreateObject();
 
 void CreateNS_BSShaderTextureSet_Create(void)
@@ -729,17 +726,14 @@ void CreateNS_BSShaderTextureSet_Create(void)
     BSShaderTextureSet_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSShaderTextureSet_Create
 
 // @f4 0x1427bd4e0
-namespace ns_BSShaderTextureSet_lambda_5536399b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSShaderTextureSet_lambda_5536399b_ctor
 
 // @f4 0x1427bd4f0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -836,7 +830,6 @@ void NiBinaryStreamSave<BSShaderProperty::TextureTypeEnum>(NiBinaryStream& strea
 }   // namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum
 
 // @f4 0x1427bd600
-namespace ns_NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -863,7 +856,6 @@ void Reader::NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum
 
 // @f4 0x142b49ba0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet {

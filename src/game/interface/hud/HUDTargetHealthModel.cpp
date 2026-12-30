@@ -61,7 +61,6 @@ bool HUDTargetHealthModel_lambda_4b841932_operator_call(void* context, ManagedOb
 }   // namespace ns_HUDTargetHealthModel_lambda_4b841932_operator_call
 
 // @f4 0x140ad9a90
-namespace ns_HUDTargetHealthModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -85,10 +84,8 @@ int HUDTargetHealthModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, voi
     }
     return true;
 }
-}   // namespace ns_HUDTargetHealthModel_lambda_b4f61d57_operator_call
 
 // @f4 0x140ad9af0
-namespace ns_HUDTargetHealthModel_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -116,7 +113,6 @@ uint32_t HUDTargetHealthModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* vi
     }
     return 1;
 }
-}   // namespace ns_HUDTargetHealthModel_lambda_8070c6ed_operator_call
 
 // @f4 0x140ada630
 namespace ns_HUDTargetHealthModel_lambda_ab606b13_operator_call {
@@ -201,7 +197,6 @@ uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(int64_t *self)
 }   // namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call
 
 // @f4 0x140ada740
-namespace ns_HUDTargetHealthModel_lambda_b43d9181_operator_call {
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -238,7 +233,6 @@ uint32_t * HUDTargetHealthModel_lambda_b43d9181_operator_call(int64_t *argument1
 
   return argument2;
 }
-}   // namespace ns_HUDTargetHealthModel_lambda_b43d9181_operator_call
 
 // @f4 0x140ada7e0
 namespace ns_HUDTargetHealthModel_lambda_6660e3ce_operator_call {
@@ -3475,7 +3469,6 @@ float LocalClosure::operator()() const
 }   // namespace ns_HUDTargetHealthModel_lambda_a988cd2d_operator_call
 
 // @f4 0x140adc210
-namespace ns_HUDTargetHealthModel_lambda_d2ce6ae4_operator_call {
 struct CopiedValue;
 
 // src: reasoned name. A source whose value is at +0x60.
@@ -3497,7 +3490,6 @@ CopiedValue* HUDTargetHealthModel_lambda_d2ce6ae4_operator_call(const ValueSourc
     BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData(holder->source->value, out);
     return out;
 }
-}   // namespace ns_HUDTargetHealthModel_lambda_d2ce6ae4_operator_call
 
 // @f4 0x140adc250
 namespace ns_HUDTargetHealthModel_lambda_5a03e611_operator_call {
@@ -4178,7 +4170,6 @@ bool HUDTargetHealthModel_lambda_23cc784d_helper_func_cdecl(void* object) {
 }   // namespace ns_HUDTargetHealthModel_lambda_23cc784d_helper_func_cdecl
 
 // @f4 0x140add640
-namespace ns_HUDEnemyHealthDisplayData_ctor_HUDTargetHealthModel {
 void BSFixedString_ctor(void* apThis);
 
 void* HUDEnemyHealthDisplayData_ctor_HUDTargetHealthModel(void* apThis)
@@ -4186,7 +4177,6 @@ void* HUDEnemyHealthDisplayData_ctor_HUDTargetHealthModel(void* apThis)
 	BSFixedString_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_HUDEnemyHealthDisplayData_ctor_HUDTargetHealthModel
 
 // @f4 0x140add830
 namespace ns_BSTCachedCalculation_lambda_773cb59d_dtor {
@@ -4230,7 +4220,6 @@ void BSTCachedCalculation_lambda_773cb59d_dtor(OptionalHandleRef* optional)
 }   // namespace ns_BSTCachedCalculation_lambda_773cb59d_dtor
 
 // @f4 0x140add900
-namespace ns_BSTCachedCalculation_lambda_b6076428_dtor {
 // BSTCachedCalculation_lambda_b6076428_dtor: resets an optional reference: when it holds one, drops the reference and
 // marks it empty.
 
@@ -4269,7 +4258,6 @@ void OptionalTarget::BSTCachedCalculation_lambda_b6076428_dtor()
         hasValue = false;
     }
 }
-}   // namespace ns_BSTCachedCalculation_lambda_b6076428_dtor
 
 // @f4 0x140add950
 namespace ns_BSTCachedCalculation_lambda_ba986178_dtor {
@@ -5824,7 +5812,6 @@ LazyObjectTest* BSTCachedCalculation_lambda_a6951061_operator_call(LazyObjectTes
 }   // namespace ns_BSTCachedCalculation_lambda_a6951061_operator_call
 
 // @f4 0x140ade6f0
-namespace ns_BSTCachedCalculation_lambda_a988cd2d_operator_call {
 struct OptionalFloat
 {
     float value;
@@ -5864,7 +5851,6 @@ const OptionalFloat& BSTCachedCalculation_lambda_a988cd2d_operator_call(CachedFl
         cache->result.Set(HUDTargetHealthModel_lambda_a988cd2d_operator_call(&cache->source));
     return cache->result;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_a988cd2d_operator_call
 
 // @f4 0x140ade730
 namespace ns_BSTCachedCalculation_lambda_aa5ded43_operator_call {
@@ -7438,7 +7424,6 @@ void init_DEG_1_HUDTargetHealthModel()
 }
 
 // @f4 0x142a81b90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTargetHealthModel {
 extern unsigned char EmptyIdentifierSC_HUDTargetHealthModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7446,7 +7431,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDTargetHealthModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDTargetHealthModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTargetHealthModel
 
 // @f4 0x142a81ba0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDTargetHealthModel {

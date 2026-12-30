@@ -92,7 +92,6 @@ NiSphereTriIntersector::NiSphereTriIntersector(const NiSphereBV& kSphere, const 
 }   // namespace ns_NiSphereTriIntersector_ctor
 
 // @f4 0x141c028d0
-namespace ns_NiSphereTriIntersector_Pseudodistance {
 struct Vector3
 {
     float x, y, z;
@@ -134,7 +133,6 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
     return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
                    real_3f800000);
 }
-}   // namespace ns_NiSphereTriIntersector_Pseudodistance
 
 // @f4 0x141c029e0
 namespace ns_NiSphereTriIntersector_ComputeContactInformation {

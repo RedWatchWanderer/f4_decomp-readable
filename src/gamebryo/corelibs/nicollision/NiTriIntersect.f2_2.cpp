@@ -8,7 +8,6 @@
 // @f4 0x141bf45c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiTriIntersect_Find {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -139,6 +138,5 @@ bool NiTriIntersect::Find(float fTime, float& rfTime, NiPoint3& kIntersect, bool
     }
     return true;
 }
-}   // namespace ns_NiTriIntersect_Find
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -825,7 +825,6 @@ void BSGFxDisplayObjectScopedUpdate_SetRotation(CachedValueObject* self, float v
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation
 
 // @f4 0x14210dfb0
-namespace ns_BSGFxDisplayObjectScopedUpdate_SetVisible {
 struct BSGFxDisplayObjectScopedUpdate_SetVisible_Target
 {
     uint8_t unk00[0x1c4];
@@ -841,7 +840,6 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScop
         self->unk1c6 = val;
     }
 }
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetVisible
 
 // @f4 0x14210dfd0
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation {

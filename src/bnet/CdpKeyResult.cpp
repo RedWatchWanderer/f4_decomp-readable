@@ -6,7 +6,6 @@
 #include <vector>
 
 // @f4 0x14261d310
-namespace ns_bnet_CdpKeyResult_GetIV {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -22,7 +21,6 @@ struct UnkObject {
 void* bnet_CdpKeyResult_GetIV(UnkObject* self) {
     return &self->unk40;
 }
-}   // namespace ns_bnet_CdpKeyResult_GetIV
 
 // @f4 0x14261d320
 void* bnet_CdpKeyResult_GetKey(void* value)
@@ -31,7 +29,6 @@ void* bnet_CdpKeyResult_GetKey(void* value)
 }
 
 // @f4 0x14269d340
-namespace ns_bnet_CdpKeyResult_dtor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 // bnet_CdpKeyResult_dtor is the compiler's destructor for the small-value pair that bnet_Network_ThreadContainer_ctor builds on
@@ -91,4 +88,3 @@ struct SmallVecPair {
 SmallVecPair::~SmallVecPair()
 {
 }
-}   // namespace ns_bnet_CdpKeyResult_dtor

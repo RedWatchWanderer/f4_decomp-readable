@@ -62,7 +62,6 @@ bool PipboyMenu_lambda_1f3f8807_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_PipboyMenu_lambda_1f3f8807_helper_func_cdecl
 
 // @f4 0x140b97090
-namespace ns_BSTArray_ForEach_lambda_08aa2a5f {
 // addr: 0x140b97090
 // src: Fallout 4 PC_PDB_2019 0x140b97090 (BSTArray of TESObjectREFR handles, ForEach with a PipboyMenu lambda)
 // BSTArray of TESObjectREFR handles, ForEach with the PipboyMenu lambda that
@@ -170,10 +169,8 @@ int HandleArray::BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& arFunctor)
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_08aa2a5f
 
 // @f4 0x140b97180
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu {
 struct HashEntry16 {
     uint16_t key;
     uint16_t unk02;
@@ -211,7 +208,6 @@ bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* bu
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu
 
 // @f4 0x140b971f0
 namespace ns_BSTScatterTableBase_KillTable_ushort_char {
@@ -435,7 +431,6 @@ void BSTScatterTableBase_dtor_ushort_char(ScatterTableBase* self)
 }   // namespace ns_BSTScatterTableBase_dtor_ushort_char
 
 // @f4 0x140b97854
-namespace ns_PipboyMenu_vector_deleting_dtor {
 // src: RTTI PipboyMenu, reasoned names for the two base interfaces
 struct PipboyMenuPrimary
 {
@@ -463,7 +458,6 @@ public:
 };
 
 template PipboyMenu::PipboyMenu(unsigned int);
-}   // namespace ns_PipboyMenu_vector_deleting_dtor
 
 // @f4 0x140b97880
 namespace ns_BSTEventSink_IdleInputEvent_scalar_deleting_dtor {
@@ -582,7 +576,6 @@ void BSTScatterTableHeapAllocator_Deallocate_ushort_char(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_char
 
 // @f4 0x140b97af0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu_2 {
 struct BSTScatterTableEntry
 {
     uint16_t Key;
@@ -628,7 +621,6 @@ const BSTScatterTableEntry* BSTScatterTableKernel::GetAt(const BSTScatterTableEn
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu_2
 
 // @f4 0x140b97b50
 namespace ns_BSTScatterTableBase_GetAtImpl_ushort_char {
@@ -684,7 +676,6 @@ bool BSTScatterTableBase_GetAtImpl_ushort_char(HashTable *table, const uint16_t 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ushort_char
 
 // @f4 0x140b97c00
-namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_char {
 // BSTScatterTableEntry<ushort, char*>: one slot of the hash table.
 struct UshortCharEntry {
     uint16_t key;
@@ -719,7 +710,6 @@ UshortCharEntry* UshortCharEntryKernel::GetNewEntry(UshortCharEntry* entries)
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_char
 
 // @f4 0x140b97cd0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char {
@@ -730,24 +720,19 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_char()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char
 
 // @f4 0x140b97ce0
-namespace ns_PipboyMenu_QInputDisabled {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsByteAt258Positive(const uint8_t* fields) {
     return fields[600] > 0;
 }
-}   // namespace ns_PipboyMenu_QInputDisabled
 
 // @f4 0x140b97cf0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_char_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_unsigned_short_char_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_char_QKey
 
 // @f4 0x140b97d00
-namespace ns_BSTScatterTableEntry_QKey_ushort_char {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
 struct UnkObject;
@@ -756,30 +741,24 @@ UnkObject* BSTScatterTableEntry_QKey_ushort_char(UnkObject* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ushort_char
 
 // @f4 0x140b97d10
-namespace ns_Interface3D_Renderer_QNativeAspectCamera {
 struct Obj {
     char m_pad_0x0[0x1b0];
     void* m_value;
 };
 
 void* Interface3D_Renderer_QNativeAspectCamera(Obj* self) { return self->m_value; }
-}   // namespace ns_Interface3D_Renderer_QNativeAspectCamera
 
 // @f4 0x140b97d20
-namespace ns_PipboyManager_QPipboyExamineMode {
 // movzx eax, byte ptr [rcx + 0x1c4]. // src: reasoned name
 
 unsigned char PipboyManager_QPipboyExamineMode(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::PipboyManager *)self)->bPipboyExamineMode;
 }
-}   // namespace ns_PipboyManager_QPipboyExamineMode
 
 // @f4 0x140b97d30
-namespace ns_PipboyManager_QPipboyLowered {
 // PipboyManager_QPipboyLowered: whether the 32-bit value at +0x1A8 is not zero.
 // src: reasoned (name unknown)
 struct Object {
@@ -845,7 +824,6 @@ bool Object::PipboyManager_QPipboyLowered()
 {
     return value != 0;
 }
-}   // namespace ns_PipboyManager_QPipboyLowered
 
 // @f4 0x140b97d40
 extern int UserEvents_QQuickData_local_static_guard;
@@ -1370,7 +1348,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMenu
 
 // @f4 0x142a882f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1378,7 +1355,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyMenu
 
 // @f4 0x142a88300
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1604,7 +1580,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyMenu
 
 // @f4 0x142bcf0b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1619,7 +1594,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMenu
 
 // @f4 0x142bcf110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu {

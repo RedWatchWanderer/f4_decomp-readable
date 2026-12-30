@@ -41,7 +41,6 @@
 #include "types/hknpIdxRange.h"
 
 // @f4 0x141754e40
-namespace ns_hknpDeactivatedIsland_ctor {
 // src: PC_PDB_2019 0x141754e40 (declaration types; members are read and written at byte offsets)
 
 uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
@@ -63,7 +62,6 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
     ((fields::hknpDeactivatedIsland *)self)->m_headConnectedIslandId_m_value = (uint16_t)0xffff;
     return (uint64_t)self;
 }
-}   // namespace ns_hknpDeactivatedIsland_ctor
 
 // @f4 0x141754e90
 namespace ns_hknpDeactivatedIsland_deleteAllCaches {
@@ -5539,7 +5537,6 @@ void hknpDeactivationManager::markIslandsForActivationFromNewPairs(hkBlockStream
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141756030
-namespace ns_hknpDeactivationManager_isNewlyDeactivatedIslandScheduledForActivation {
 struct IslandEntry
 {
     uint64_t value;
@@ -5585,7 +5582,6 @@ bool hknpDeactivationManager_isNewlyDeactivatedIslandScheduledForActivation(Mana
     }
     return false;
 }
-}   // namespace ns_hknpDeactivationManager_isNewlyDeactivatedIslandScheduledForActivation
 
 // @f4 0x1417565f0
 namespace ns_hknpDeactivationManager_moveActivatedCaches {
@@ -10851,7 +10847,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange
 
 // @f4 0x14175a440
-namespace ns_hknpCollisionCache_destruct {
 struct IndexSource
 {
     uint64_t unk00;
@@ -10911,7 +10906,6 @@ void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third
     Target* target = second->block->handlers[first->selector];
     target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
-}   // namespace ns_hknpCollisionCache_destruct
 
 // @f4 0x14175a4b0
 namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne {
@@ -10971,7 +10965,6 @@ Object* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(Entry
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne
 
 // @f4 0x14175a770
-namespace ns_hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
@@ -10989,7 +10982,6 @@ void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64
   }
   return;
 }
-}   // namespace ns_hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers
 
 // @f4 0x14175a820
 namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_pushBack {
@@ -11158,7 +11150,6 @@ template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBa
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_pushBack
 
 // @f4 0x14175a8e0
-namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager(void* apArg1, void* apArg2)
@@ -11166,4 +11157,3 @@ void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeacti
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager

@@ -30,7 +30,6 @@ void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
 }
 
 // @f4 0x141af5060
-namespace ns_BSNullImplAudioListener_SetOrientation {
 // A three-component audio vector, stored as 32-bit components.
 struct AudioVec3 {
     uint32_t x;
@@ -60,7 +59,6 @@ void BSNullImplAudioListener_SetOrientation(NullListenerState* self, const Audio
     self->posY = position->y;
     self->posZ = position->z;
 }
-}   // namespace ns_BSNullImplAudioListener_SetOrientation
 
 // @f4 0x141af5090
 namespace ns_BSAudioListener_ctor {

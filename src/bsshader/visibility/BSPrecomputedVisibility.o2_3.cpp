@@ -7,7 +7,6 @@
 
 // @f4 0x1427b1420
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_BSTArray_CopyTo_BSPrecomputedVisibility {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x1427b1420
@@ -114,5 +113,4 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<U, A>& arDestArray) const {
     return copied;
 }
 template bool RecordArray::CopyTo(RecordArray&) const;
-}   // namespace ns_BSTArray_CopyTo_BSPrecomputedVisibility
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

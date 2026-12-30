@@ -29,7 +29,6 @@ extern "C" int little2_scanCdataSection(const char* begin, const char* end, cons
 }
 
 // @f4 0x1424475c0
-namespace ns_little2_predefinedEntityName {
 // p points at one UTF-16LE code unit, read byte by byte.
 static inline bool Is(const char* p, char value)
 {
@@ -83,7 +82,6 @@ int EntityDecoder::little2_predefinedEntityName(const char* begin, const char* e
     }
     return 0;
 }
-}   // namespace ns_little2_predefinedEntityName
 
 // @f4 0x142447840
 // Compares a narrow NUL-terminated string against a byte pair string.

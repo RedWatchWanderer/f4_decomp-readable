@@ -38,7 +38,6 @@
 #include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410f1750
-namespace ns_CombatBehaviorBlock_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -52,10 +51,8 @@ PairB220* CombatBehaviorBlock_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorBlock_lambda_3763db3e_ctor
 
 // @f4 0x1410f1770
-namespace ns_CombatBehaviorBlock_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -78,17 +75,14 @@ bool HolderStub::CombatBehaviorBlock_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorBlock_lambda_3763db3e_operator_call
 
 // @f4 0x1410f17b0
-namespace ns_CombatBehaviorBlock_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorBlock_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorBlock_lambda_3917b636_ctor
 
 // @f4 0x1410f17c0
 namespace ns_CombatBehaviorBlock_lambda_3917b636_operator_call {
@@ -1280,7 +1274,6 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorBlock(Buffer* __restrict buff
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlock
 
 // @f4 0x1410f48b0
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlockAttack {
 // CombatBehaviorStack_Allocate_CombatBehaviorBlockAttack: appends a new 16-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
 // (four floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
 // their offsets.
@@ -1322,10 +1315,8 @@ RecordHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorBlockAttack(
     new (data + handle.offset) Record;
     return handle;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlockAttack
 
 // @f4 0x1410f4920
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlockThreat {
 // Appends a 16-byte slot initialized to four -FLT_MAX values and returns a handle (buffer, offset) to it.
 
 struct SlotBuffer;
@@ -1368,7 +1359,6 @@ SlotHandle SlotBuffer::CombatBehaviorStack_Allocate_CombatBehaviorBlockThreat()
 	new (data + offset) LowestFloats();
 	return handle;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlockThreat
 
 // @f4 0x1410f4a00
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBlock_CombatBehaviorContextMelee {
@@ -1568,7 +1558,6 @@ void* CombatBehaviorTree_CreateContext_CombatBehaviorContextBlock(void* apArg1, 
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextBlock
 
 // @f4 0x1410f4c50
-namespace ns_CombatBehaviorTree_CreateExpression_float_CombatBehaviorTarget {
 struct Pair {
     void* first;
     uint64_t second;
@@ -1582,7 +1571,6 @@ Pair* CombatBehaviorTree_CreateExpression_float_CombatBehaviorTarget(Pair* resul
     *result = local;
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_float_CombatBehaviorTarget
 
 // @f4 0x1410f4ca0
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorBash {
@@ -2283,7 +2271,6 @@ BehaviorValueNode* CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorContextBlock(
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorContextBlock
 
 // @f4 0x1410f55d0
-namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextMelee {
 // Stand-ins for the array halves; their default constructors are BSTArrayHeapAllocator_ctor and BSTArrayBase_ctor
 // (constructors listed in BSTArray.h, not declared there yet).
 class ArrayAllocator_BSTArrayHeapAllocator_ctor
@@ -2315,7 +2302,6 @@ public:
 Array::Array()
 {
 }
-}   // namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextMelee
 
 // @f4 0x1410f5660
 namespace ns_CombatBehaviorContextBlock_ctor_CombatInventoryItem {
@@ -2329,7 +2315,6 @@ void* CombatBehaviorContextBlock_ctor_CombatInventoryItem(void* apThis)
 }   // namespace ns_CombatBehaviorContextBlock_ctor_CombatInventoryItem
 
 // @f4 0x1410f5680
-namespace ns_CombatBehaviorContextBlock_ctor_CombatBehaviorBlock {
 void CombatBehaviorContextMelee_ctor_CombatBehaviorMelee(void* apThis);
 
 void* CombatBehaviorContextBlock_ctor_CombatBehaviorBlock(void* apThis)
@@ -2337,7 +2322,6 @@ void* CombatBehaviorContextBlock_ctor_CombatBehaviorBlock(void* apThis)
 	CombatBehaviorContextMelee_ctor_CombatBehaviorMelee(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorContextBlock_ctor_CombatBehaviorBlock
 
 // @f4 0x1410f56a0
 namespace ns_CombatBehaviorTreeBlock_ctor {
@@ -3542,7 +3526,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Exit(uint64_t co
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Exit
 
 // @f4 0x1410f64e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Exit {
 // src: RTTI: virtual function slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>.
 // Shrinks the signed child counter at +0x0C of the tree node it is given by 4.
 
@@ -3560,7 +3543,6 @@ void CbParryTreeNodeSlot3::CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_
     int* counter = static_cast<int*>(node);
     counter[3] += -4;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Exit
 
 // @f4 0x1410f64f0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMelee_Fail {
@@ -4274,12 +4256,10 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_SaveGame(Con
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_SaveGame
 
 // @f4 0x1410f6fb0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_SaveGame
 
 // @f4 0x1410f6fc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_SaveGame {
@@ -4369,20 +4349,16 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_SaveGame(void* a
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_SaveGame
 
 // @f4 0x1410f7090
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_SaveGame
 
 // @f4 0x1410f70a0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextMelee_Update {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextMelee_Update()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMelee_Update
 
 // @f4 0x1410f70b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_Update {
@@ -4481,18 +4457,14 @@ void CreateContextNode_Block_SyncThreadSlot() { CombatBehaviorController_pCurren
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextBlock
 
 // @f4 0x1410f7130
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget
 
 // @f4 0x1410f7140
-namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate {
 // CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate
 
 // @f4 0x1410f7150
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_Validate {
@@ -4598,7 +4570,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorBlock
 
 // @f4 0x142abcd20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorBlock {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4606,7 +4577,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorBlock
 
 // @f4 0x142abcd30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorBlock {
@@ -4704,7 +4674,6 @@ void init_DEG_90_CombatBehaviorBlock()
 }   // namespace ns_init_DEG_90_CombatBehaviorBlock
 
 // @f4 0x142abce00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorBlock {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorBlock[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4712,7 +4681,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorBlock()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorBlock, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorBlock
 
 // @f4 0x142abce10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorBlock {

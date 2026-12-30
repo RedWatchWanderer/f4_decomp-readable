@@ -2565,7 +2565,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Te
 }
 
 // @f4 0x1423b82d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All {
 // The virtual interface the lookup goes through.
 // src: reasoned name
 struct LookupInterface
@@ -2641,7 +2640,6 @@ LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Ob
     }
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All
 
 // @f4 0x1423b8340
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_SPtr {

@@ -8,7 +8,6 @@
 
 // @f4 0x140bca870
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TerminalMenu_OnButtonEventRelease {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace Scaleform {
@@ -186,5 +185,4 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
   }
   return bHandled;
 }
-}   // namespace ns_TerminalMenu_OnButtonEventRelease
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

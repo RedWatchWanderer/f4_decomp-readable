@@ -166,7 +166,6 @@ extern "C" void JetpackEffect_FinishLoadGame(Cls* self)
 }   // namespace ns_JetpackEffect_FinishLoadGame
 
 // @f4 0x140c60880
-namespace ns_JetpackEffect_Revert {
 void ActiveEffect_Revert(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -176,7 +175,6 @@ void JetpackEffect_Revert(char* self)
     char* value2 = *reinterpret_cast<char**>(self);
     (*reinterpret_cast<void (***)(char*)>(self))[23](self);
 }
-}   // namespace ns_JetpackEffect_Revert
 
 // @f4 0x140c608b0
 namespace ns_JetpackEffect_ProcessEvent {
@@ -646,7 +644,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Jetpac
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect
 
 // @f4 0x142a96540
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_JetpackEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -654,10 +651,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_J
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_JetpackEffect
 
 // @f4 0x142a96550
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_JetpackEffect {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -670,7 +665,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_JetpackEffect
 
 // @f4 0x142a965a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect {
@@ -730,7 +724,6 @@ void init_DEG_1_JetpackEffect()
 }   // namespace ns_init_DEG_1_JetpackEffect
 
 // @f4 0x142a96610
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_JetpackEffect {
 extern unsigned char EmptyIdentifierSC_JetpackEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -738,7 +731,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_JetpackEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_JetpackEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_JetpackEffect
 
 // @f4 0x142a96620
 namespace ns_init_JetpackRegistrar {
@@ -828,7 +820,6 @@ void init_bhkConvert_vHk2BSScaleSC_JetpackEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_JetpackEffect
 
 // @f4 0x142bd52c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -843,7 +834,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect
 
 // @f4 0x142bd5320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect {

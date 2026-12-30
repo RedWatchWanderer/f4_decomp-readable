@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a8eda0
-namespace ns_hkMemorySnapshotProcess_step {
 // Havok 2014.1 hkOArchive.h
 class hkOArchive : public hkReferencedObject
 {
@@ -140,4 +139,3 @@ void hkMemorySnapshotProcess::step(hkReal frameTimeInMs)
         m_processHandler->deleteProcess(hkMemorySnapshotProcess_m_tag);
     }
 }
-}   // namespace ns_hkMemorySnapshotProcess_step

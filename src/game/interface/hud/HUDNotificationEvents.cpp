@@ -602,7 +602,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNot
 }
 
 // @f4 0x142a7fcd0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDNotificationEvents {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -610,7 +609,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDNotificationEvents
 
 // @f4 0x142a7fce0
 void atexit_atonexit(void* object);
@@ -642,7 +640,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEven
 }
 
 // @f4 0x142a7fd10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents {
 extern unsigned char EmptyIdentifierSC_HUDNotificationEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -650,7 +647,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDNotificationEvents, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents
 
 // @f4 0x142bca270
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

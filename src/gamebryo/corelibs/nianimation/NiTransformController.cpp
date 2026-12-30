@@ -57,7 +57,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiTransformController_CreateClone
 
 // @f4 0x141c26250
-namespace ns_NiTransformController_LoadBinary {
 void NiSingleInterpController_LoadBinary();
 
 void NiTransformController_LoadBinary(void)
@@ -65,7 +64,6 @@ void NiTransformController_LoadBinary(void)
     NiSingleInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiTransformController_LoadBinary
 
 // @f4 0x141c26260
 void NiSingleInterpController_LinkObject();
@@ -97,7 +95,6 @@ void NiTransformController_SaveBinary(void)
 }
 
 // @f4 0x141c26290
-namespace ns_NiTransformController_IsEqual {
 unsigned char NiSingleInterpController_IsEqual();
 
 bool NiTransformController_IsEqual()
@@ -105,7 +102,6 @@ bool NiTransformController_IsEqual()
     unsigned char result = NiSingleInterpController_IsEqual();
     return result != 0;
 }
-}   // namespace ns_NiTransformController_IsEqual
 
 // @f4 0x141c262b0
 namespace ns_NiTransformController_CreateObject {
@@ -515,7 +511,6 @@ void CreateNS_NiTransformController_Create(void)
 }
 
 // @f4 0x141c26890
-namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ctor {
 uint64_t NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues(float, float);
 
 extern float NiQuatTransform_INVALID_TRANSLATE;
@@ -564,7 +559,6 @@ uint64_t NiBlendAccumTransformInterpolator_AccumArrayItem_ctor(uint64_t self)
     NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues(value31, value21);
     return self;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ctor
 
 // @f4 0x141c26a80
 namespace ns_NiTransformController_dtor {
@@ -842,7 +836,6 @@ void NiTransformInterpolator_SetPoseRotate(Target* self, const uint32_t* words)
 }   // namespace ns_NiTransformInterpolator_SetPoseRotate
 
 // @f4 0x141c26ca0
-namespace ns_NiTransformInterpolator_SetPoseScale {
 uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
@@ -855,7 +848,6 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
     NiTransformData_ReplaceScaleAnim(value2, 0, 0, 0);
     return;
 }
-}   // namespace ns_NiTransformInterpolator_SetPoseScale
 
 // @f4 0x141c26cc0
 uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
@@ -896,7 +888,6 @@ void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
 }
 
 // @f4 0x141c26dd0
-namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
@@ -904,7 +895,6 @@ void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c26de0
 void NiInterpolator_Update_NiQuaternion();

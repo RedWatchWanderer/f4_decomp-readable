@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1408c9750
-namespace ns_CombatMathUtilities_CreateBoundingBox_float {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -164,4 +163,3 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &points, float angl
   box.center = worldCenter;
   result = box;
 }
-}   // namespace ns_CombatMathUtilities_CreateBoundingBox_float

@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141e13970
-namespace ns_finishLoadedObjecthkaPredictiveCompressedAnimation {
 // src: PC_PDB_2019 0x141e13970
 
 class hkFinishLoadedObjectFlag
@@ -27,4 +26,3 @@ void finishLoadedObjecthkaPredictiveCompressedAnimation(void* p, bool finishing)
     if (p)
         new (p) hkaPredictiveCompressedAnimation(hkFinishLoadedObjectFlag(finishing));
 }
-}   // namespace ns_finishLoadedObjecthkaPredictiveCompressedAnimation

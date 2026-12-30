@@ -25,7 +25,6 @@ int bnet_NetworkLoop_GetSleepTime(Obj* self) { return self->m_value; }
 }   // namespace ns_bnet_NetworkLoop_GetSleepTime
 
 // @f4 0x1425f4790
-namespace ns_bnet_NetworkLoop_GetThreadId {
 // src: PDB 1.10.155 0x1425f4790
 struct Src { char pad[0xd588]; uint32_t value; uint8_t has; };
 
@@ -36,10 +35,8 @@ Opt* bnet_NetworkLoop_GetThreadId(Src* src, Opt* out) {
     if (src->has) out->value = src->value;
     return out;
 }
-}   // namespace ns_bnet_NetworkLoop_GetThreadId
 
 // @f4 0x1425f5f80
-namespace ns_bnet_NetworkLoop_Terminate {
 // Reasoned: sets the busy flag at 0xd468; returns the previous value.
 struct bnet_NetworkLoop_Terminate_Object
 {
@@ -53,7 +50,6 @@ long bnet_NetworkLoop_Terminate_Object::bnet_NetworkLoop_Terminate()
 {
     return _InterlockedExchange(&busy, 1);
 }
-}   // namespace ns_bnet_NetworkLoop_Terminate
 
 // @f4 0x142646380
 namespace ns_bnet_NetworkLoop_ctor {
@@ -308,7 +304,6 @@ void HttpConnectionJob::bnet_NetworkLoop_dtor()
 }   // namespace ns_bnet_NetworkLoop_dtor
 
 // @f4 0x142646710
-namespace ns_bnet_NetworkLoop_Connection_scalar_deleting_dtor {
 extern void bnet_HttpConnection_dtor(void*);
 extern void bnet_ConnectionInfo_Server_dtor(void*);
 extern void FreeDefaultAlignedAllocation(void*);
@@ -332,10 +327,8 @@ void* bnet_NetworkLoop_Connection_scalar_deleting_dtor(Object_bnet_NetworkLoop_C
         FreeDefaultAlignedAllocation(obj);
     return obj;
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_scalar_deleting_dtor
 
 // @f4 0x142646920
-namespace ns_bnet_NetworkLoop_DoIsCompleted {
 struct Guard;
 struct Record { unsigned __int64 field00; unsigned __int64 field08; unsigned int field10; long count; };
 extern void bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Record*,Guard*);
@@ -347,7 +340,6 @@ bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
  { Guard guard(object); result=bnet_detail_Composite_DoIsCompleted(object); }
  return result && _InterlockedOr(&object->count,0) != 0;
 }
-}   // namespace ns_bnet_NetworkLoop_DoIsCompleted
 
 // @f4 0x142646990
 namespace ns_bnet_NetworkLoop_DoPump {
@@ -646,7 +638,6 @@ Server* NetworkLoop::GetServerInfo(int index)
 }   // namespace ns_bnet_NetworkLoop_GetServerInfo
 
 // @f4 0x142647130
-namespace ns_bnet_NetworkLoop_IsSystemActive {
 struct Object
 {
     bool bnet_NetworkLoop_IsSystemActive(int position) const;
@@ -660,7 +651,6 @@ bool Object::bnet_NetworkLoop_IsSystemActive(int position) const
 {
     return flags.test(position);
 }
-}   // namespace ns_bnet_NetworkLoop_IsSystemActive
 
 // @f4 0x142647180
 namespace ns_bnet_NetworkLoop_OnConnectionFailure {
@@ -722,7 +712,6 @@ bool bnet::NetworkLoopConnectionProvider::bnet_NetworkLoop_OnConnectionFailure(v
 }   // namespace ns_bnet_NetworkLoop_OnConnectionFailure
 
 // @f4 0x142647220
-namespace ns_bnet_NetworkLoop_Push {
 struct OwnedPayload
 {
     void* pObject;
@@ -756,4 +745,3 @@ void bnet_NetworkLoop_Push(void* apSelf, OwnedPayload aPayload)
         return;
     bnet_detail_Composite_Push(apSelf, std::move(aPayload));
 }
-}   // namespace ns_bnet_NetworkLoop_Push

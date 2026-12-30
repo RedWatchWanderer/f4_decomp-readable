@@ -798,7 +798,6 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
 }   // namespace ns_Actor_SetParentCell
 
 // @f4 0x140d7a100
-namespace ns_Actor_GetActorValuePercentage {
 // The element type whose share of the total weight is being computed.
 struct ShareKey;
 
@@ -825,7 +824,6 @@ float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
         return holder->table.WeightOf(key) / total;
     return 1.0f;
 }
-}   // namespace ns_Actor_GetActorValuePercentage
 
 // @f4 0x140d7a170
 namespace ns_Actor_GetActorValuePercentage_float {

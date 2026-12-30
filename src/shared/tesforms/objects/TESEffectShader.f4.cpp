@@ -67,7 +67,6 @@ BSEffectShaderData *TESEffectShader::CreateEffectShaderData(NiAVObject *apObject
 }   // namespace ns_TESEffectShader_CreateEffectShaderData
 
 // @f4 0x140312d10
-namespace ns_TESFile_GetChunkDataStructStream_EffectShaderData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -111,7 +110,6 @@ bool TESFile_GetChunkDataStructStream_EffectShaderData(SaveSource* a_source, voi
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_EffectShaderData
 
 // @f4 0x140312dc0
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_ctor {

@@ -7,7 +7,6 @@
 #include "Setting.h"
 
 // @f4 0x14131bd70
-namespace ns_BSLog_FlushBuffer {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline void UnlockSpinLock(BSSpinLock* lock) {
@@ -49,7 +48,6 @@ bool EventRegistry::BSLog_FlushBuffer(uint32_t id, bool enable) {
     LockGuard guard(&lock);
     return BSLog_FlushBufferToFile(id, enable);
 }
-}   // namespace ns_BSLog_FlushBuffer
 
 // @f4 0x142ad3380
 namespace ns_init_bVMEnableLogging {

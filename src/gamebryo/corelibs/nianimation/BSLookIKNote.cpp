@@ -403,7 +403,6 @@ void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(Object* object, uint64_t value
 }   // namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE
 
 // @f4 0x141c49180
-namespace ns_NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
 
@@ -451,10 +450,8 @@ void NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE(NiBinaryStream& stream, uint32
     uint32_t elementSize = sizeof(uint32_t);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE
 
 // @f4 0x141c491b0
-namespace ns_NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE {
 struct Stream
 {
 	virtual void F0();
@@ -472,7 +469,6 @@ void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(char* apThis, void* apValue)
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE
 
 // @f4 0x141c491e0
 namespace ns_NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE {

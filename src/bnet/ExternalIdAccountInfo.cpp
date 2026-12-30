@@ -76,7 +76,6 @@ StringPair::StringPair(const StringPair& arOther) :
 }   // namespace ns_bnet_ExternalIdAccountInfo_ctor
 
 // @f4 0x1426655c0
-namespace ns_bnet_ExternalIdAccountInfo_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct Object
@@ -109,7 +108,6 @@ void bnet_ExternalIdAccountInfo_dtor(Object* object)
         object->unknown010 = nullptr;
     }
 }
-}   // namespace ns_bnet_ExternalIdAccountInfo_dtor
 
 // @f4 0x142665780
 namespace ns_bnet_ExternalIdAccountInfo_operator_assign {
@@ -166,7 +164,6 @@ StringPair* bnet_ExternalIdAccountInfo_operator_assign(StringPair* apThis, const
 }   // namespace ns_bnet_ExternalIdAccountInfo_operator_assign
 
 // @f4 0x142666470
-namespace ns_bnet_ExternalIdAccountInfo_GetExternalId {
 // src: reasoned name
 struct Item {
     char unknown000[1];
@@ -189,4 +186,3 @@ Item* Slots::bnet_ExternalIdAccountInfo_GetExternalId()
 {
     return other != first ? first : &storage;
 }
-}   // namespace ns_bnet_ExternalIdAccountInfo_GetExternalId

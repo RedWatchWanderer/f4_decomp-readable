@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x1413b7320
-namespace ns_GameScript_BindBGSShaderParticleGeometryDataToScript {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 
@@ -235,4 +234,3 @@ void BindBGSShaderParticleGeometryDataToScript(const BSTSmartPointer<BSScript::I
 }
 
 } // namespace GameScript
-}   // namespace ns_GameScript_BindBGSShaderParticleGeometryDataToScript

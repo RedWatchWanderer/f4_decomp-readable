@@ -84,7 +84,6 @@ void* hkbTimerModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbTimerModifierInternalState_dtor
 
 // @f4 0x141de7980
-namespace ns_hkbTimerModifierInternalState_operator_new_hkbTimerModifierInternalStateReflection {
 class hkbTimerModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -94,7 +93,6 @@ void * hkbTimerModifierInternalState::operator new(unsigned __int64, void * arg1
 {
     return arg1;
 }
-}   // namespace ns_hkbTimerModifierInternalState_operator_new_hkbTimerModifierInternalStateReflection
 
 // @f4 0x141de7990
 namespace ns_hkbTimerModifierInternalState_operator_delete {

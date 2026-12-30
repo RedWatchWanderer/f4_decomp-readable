@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14289c640
-namespace ns_BSDFCompositeShaderEnvmapAccumulator_Init {
 class MemoryManager;
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -49,4 +48,3 @@ void Init() {
   }
 }
 }  // namespace BSDFCompositeShaderEnvmapAccumulator
-}   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_Init

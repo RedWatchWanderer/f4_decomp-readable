@@ -261,7 +261,6 @@ void* atexit_autoRegisterCombatPathingRequestFindAttackLocation()
 }
 
 // @f4 0x142bec0f0
-namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)
 struct GlobalArray {
     BSTArrayHeapAllocator heap;
@@ -285,7 +284,6 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocatio
     BSTArrayBase_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation.base);
     BSTArrayHeapAllocator_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation.heap);
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x142bec150
 // Same code as 0x142a62da0 (matched). Original name unknown.

@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x14286aba0
-namespace ns_Gauss1D {
 // src: PC_PDB_2019 0x14286aba0
 namespace {
 double Gauss1D(double aX, double aSigma)
@@ -13,10 +12,8 @@ double Gauss1D(double aX, double aSigma)
 }
 }
 double Gauss1D_double(double aX, double aSigma) { return Gauss1D(aX, aSigma); }
-}   // namespace ns_Gauss1D
 
 // @f4 0x14286ac00
-namespace ns_ComputeKernel {
 extern void BSCoreMessage_DebugString(const char *format, ...);
 extern bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator *, unsigned, unsigned);
 extern bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator *, unsigned, unsigned, unsigned,
@@ -82,4 +79,3 @@ bool ComputeAOBlurKernel(float sigma) {
     weight /= sum;
   return true;
 }
-}   // namespace ns_ComputeKernel

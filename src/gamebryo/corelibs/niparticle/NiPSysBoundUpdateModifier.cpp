@@ -179,7 +179,6 @@ bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
 }   // namespace ns_NiPSysBoundUpdateModifier_RegisterStreamables
 
 // @f4 0x141c6b720
-namespace ns_NiPSysBoundUpdateModifier_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_2c {
 public:
@@ -200,7 +199,6 @@ uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }
-}   // namespace ns_NiPSysBoundUpdateModifier_SaveBinary
 
 // @f4 0x141c6b770
 namespace ns_NiPSysBoundUpdateModifier_IsEqual {
@@ -556,7 +554,6 @@ int WrappedRange_Wrap(const WrappedRange* range, int index)
 }   // namespace ns_BSStripPSysData_StripData_NormalizeIndex
 
 // @f4 0x141c6c720
-namespace ns_NiParticlesData_QBound {
 struct C {
     long long unk00;
     long long unk08;
@@ -569,17 +566,14 @@ void* NiParticlesData_QBound(C* self)
 {
     return &self->unk20;
 }
-}   // namespace ns_NiParticlesData_QBound
 
 // @f4 0x141c6c730
-namespace ns_NiParticleSystem_SetDynamicBounds {
 struct Obj {
     char m_pad[0x19d];
     unsigned char m_value;
 };
 
 void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace ns_NiParticleSystem_SetDynamicBounds
 
 // @f4 0x141c6c740
 namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip {

@@ -72,7 +72,6 @@ unsigned int bnet_ConfigurationEntryBoolean_GetBooleanValue(Object* apThis, Arg1
 }   // namespace ns_bnet_ConfigurationEntryBoolean_GetBooleanValue
 
 // @f4 0x1425eab10
-namespace ns_bnet_ConfigurationEntryBoolean_SetValue {
 extern "C" {
     void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* param);
 }
@@ -89,4 +88,3 @@ bool bnet_ConfigurationEntryBoolean_SetValue(bnet_ConfigurationEntryBoolean_SetV
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(self);
     return true;
 }
-}   // namespace ns_bnet_ConfigurationEntryBoolean_SetValue

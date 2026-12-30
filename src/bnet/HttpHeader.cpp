@@ -8,7 +8,6 @@
 #include <type_traits>
 
 // @f4 0x14260ae20
-namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_ctor {
 // The base part and the member's copy constructors are not bound to names yet: called by placeholder.
 struct CopyBase;
 struct CopyMember;
@@ -46,7 +45,6 @@ CopyPair::CopyPair(const CopyPair& arOther) : CopyBase(arOther), kMember(arOther
 }
 
 }
-}   // namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_ctor
 
 // @f4 0x14260bce0
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);

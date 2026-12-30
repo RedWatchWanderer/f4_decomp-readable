@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140c7c190
-namespace ns_ReferenceEffect_CheckAge {
 // Reasoned: whether forced (0x40) or the value (0x10) is within [0, limit (0x20)).
 struct ReferenceEffect_CheckAge_Object
 {
@@ -20,4 +19,3 @@ bool ReferenceEffect_CheckAge_Object::ReferenceEffect_CheckAge() const
 {
     return forced || (value >= 0.0f && value < limit);
 }
-}   // namespace ns_ReferenceEffect_CheckAge

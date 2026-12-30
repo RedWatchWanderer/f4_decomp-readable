@@ -6,7 +6,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1418f2290
-namespace ns_hknpModifierSharedData_initSt {
 struct Source
 {
     uint8_t unk000[0x170];
@@ -33,10 +32,8 @@ void hknpModifierSharedData_initSt(Result* result, Source* source)
     result->unk08 = source->unk170;
     *(__m128*)result->unk20 = value;
 }
-}   // namespace ns_hknpModifierSharedData_initSt
 
 // @f4 0x1418f22c0
-namespace ns_hknpInternalCollideSharedData_ctor {
 struct Object;
 struct Object2;
 
@@ -96,7 +93,6 @@ Object2* hknpInternalCollideSharedData_ctor(Object2* apArg1, Object* __restrict 
     apArg1->m38 = value5;
     return apArg1;
 }
-}   // namespace ns_hknpInternalCollideSharedData_ctor
 
 // @f4 0x1418f2330
 namespace ns_hkPadSpu_hkBlockStream_char_operator_assign {

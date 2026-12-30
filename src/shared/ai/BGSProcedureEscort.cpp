@@ -36,7 +36,6 @@
 #include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406cd2f0
-namespace ns_BGSProcedureEscort_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,10 +49,8 @@ PairB220* BGSProcedureEscort_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureEscort_lambda_3763db3e_ctor
 
 // @f4 0x1406cd310
-namespace ns_BGSProcedureEscort_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -76,17 +73,14 @@ bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureEscort_lambda_3763db3e_operator_call
 
 // @f4 0x1406cd350
-namespace ns_BGSProcedureEscort_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureEscort_lambda_3917b636_ctor
 
 // @f4 0x1406cd360
 namespace ns_BGSProcedureEscort_lambda_3917b636_operator_call {
@@ -254,7 +248,6 @@ void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, EscortProce
 }   // namespace ns_BGSProcedureEscort_InitExecState
 
 // @f4 0x1406cd520
-namespace ns_BGSProcedureEscort_InitActorLocation {
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* self, void* arg);
 
 struct Cls_Inner {
@@ -293,7 +286,6 @@ skip:
         }
     }
 }
-}   // namespace ns_BGSProcedureEscort_InitActorLocation
 
 // @f4 0x1406cd5a0
 namespace ns_BGSProcedureEscort_InitActorAnimPose {
@@ -2245,7 +2237,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSm
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort
 
 // @f4 0x1406d13a0
-namespace ns_BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -2266,7 +2257,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIn
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2
 
 // @f4 0x1406d1450
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort {
@@ -2489,7 +2479,6 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandle
 
 // @f4 0x1406d17e0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2500,7 +2489,6 @@ void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406d1800
@@ -2514,7 +2502,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes(const void
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes
 
 // @f4 0x1406d1820
-namespace ns_BSTSmartPointer_PathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr {
 // An object that hands out the pointer it keeps at offset 0.  src: reasoned from the field read
 struct Holder
 {
@@ -2525,7 +2512,6 @@ void* BSTSmartPointer_PathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr(Hol
 {
     return holder->value;
 }
-}   // namespace ns_BSTSmartPointer_PathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr
 
 // @f4 0x1406d1830
 namespace ns_BGSProcessContext_QActorPackage {
@@ -2550,7 +2536,6 @@ void* Object::BGSProcessContext_QActorPackage() const
 }   // namespace ns_BGSProcessContext_QActorPackage
 
 // @f4 0x1406d1840
-namespace ns_BGSProcessParams_QActorPackage {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2561,7 +2546,6 @@ struct UnkObject {
 void* BGSProcessParams_QActorPackage(UnkObject* self) {
     return self->unk18;
 }
-}   // namespace ns_BGSProcessParams_QActorPackage
 
 // @f4 0x1406d1850
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes {
@@ -2617,7 +2601,6 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes
 
 // @f4 0x1406d18b0
-namespace ns_BSPathingGoal_QNormalizedSpeedAtGoal {
 struct C {
     long long unk00;
     long long unk08;
@@ -2635,16 +2618,13 @@ float BSPathingGoal_QNormalizedSpeedAtGoal(C* self)
 {
     return self->unk48;
 }
-}   // namespace ns_BSPathingGoal_QNormalizedSpeedAtGoal
 
 // @f4 0x1406d18c0
-namespace ns_BSPathingRequest_QNormalizedSpeedAtGoal {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x90.
 float BSPathingRequest_QNormalizedSpeedAtGoal(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x90);
 }
-}   // namespace ns_BSPathingRequest_QNormalizedSpeedAtGoal
 
 // @f4 0x1406d18d0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QType {
@@ -2724,21 +2704,17 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(RefCounted* object)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release
 
 // @f4 0x1406d1920
-namespace ns_BSPathingRequest_SetActorRadius {
 void BSPathingRequest_SetActorRadius(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc0) = value;
 }
-}   // namespace ns_BSPathingRequest_SetActorRadius
 
 // @f4 0x1406d1930
-namespace ns_BSPathingActorAttributes_SetFlag {
 // Sets the flags the object keeps at offset 0x18; no other part of the type is visible here.
 void BSPathingActorAttributes_SetFlag(uint32_t* object, uint32_t flags)
 {
     object[6] |= flags;
 }
-}   // namespace ns_BSPathingActorAttributes_SetFlag
 
 // @f4 0x1406d1960
 namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails {
@@ -2761,7 +2737,6 @@ void Flags::BSPathingRequest_SetIgnoreSmoothingIfFails(bool on)
 }   // namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails
 
 // @f4 0x1406d1980
-namespace ns_BSPathingRequest_SetPathAsLargeCreature {
 void BSPathingRequest_SetPathAsLargeCreature(void *object, bool value) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xdc);
@@ -2771,34 +2746,27 @@ void BSPathingRequest_SetPathAsLargeCreature(void *object, bool value) {
     *flag &= 0xef;
   }
 }
-}   // namespace ns_BSPathingRequest_SetPathAsLargeCreature
 
 // @f4 0x1406d19a0
-namespace ns_BSPathingActorAttributes_SetRadius {
 // Stores a float through the pointer the caller passes in.
 void BSPathingActorAttributes_SetRadius(float* target, float value)
 {
     *target = value;
 }
-}   // namespace ns_BSPathingActorAttributes_SetRadius
 
 // @f4 0x1406d19e0
-namespace ns_BSPathingActorAttributes_SetTraversalFlag {
 // Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
 void BSPathingActorAttributes_SetTraversalFlag(uint8_t* object, uint8_t bits)
 {
     object[0x1c] |= bits;
 }
-}   // namespace ns_BSPathingActorAttributes_SetTraversalFlag
 
 // @f4 0x1406d19f0
-namespace ns_BSPathingActorAttributes_SetTraversalFlags {
 // Stores the byte the object keeps at offset 0x1c; no other part of the type is visible here.
 void BSPathingActorAttributes_SetTraversalFlags(uint8_t* object, uint8_t value)
 {
     object[0x1c] = value;
 }
-}   // namespace ns_BSPathingActorAttributes_SetTraversalFlags
 
 // @f4 0x1406d1a00
 namespace ns_BSPathingRequest_SetTraversalFlags {
@@ -2861,14 +2829,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEscort
 
 // @f4 0x142a59500
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEscort {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEscort(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEscort
 
 // @f4 0x142a59510
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEscort {
@@ -3146,7 +3112,6 @@ void init_DEG_1_BGSProcedureEscort()
 }
 
 // @f4 0x142a59790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEscort {
 extern unsigned char EmptyIdentifierSC_BGSProcedureEscort[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3154,7 +3119,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEscort()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureEscort, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEscort
 
 // @f4 0x142a597a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureEscort {
@@ -3442,7 +3406,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureEscort()
 }
 
 // @f4 0x142bb9a40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEscort {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3457,7 +3420,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEscort
 
 // @f4 0x142bb9aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEscort {

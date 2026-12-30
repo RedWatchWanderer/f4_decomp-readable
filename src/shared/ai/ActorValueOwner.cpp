@@ -11,17 +11,14 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x1406a1f60
-namespace ns_ActorValueOwner_GetIsPlayerOwner {
 class ActorValueOwner;
 
 bool ActorValueOwner_GetIsPlayerOwner(const ActorValueOwner*)
 {
     return false;
 }
-}   // namespace ns_ActorValueOwner_GetIsPlayerOwner
 
 // @f4 0x1406a1f70
-namespace ns_ActorValueOwner_GetClampedActorValue {
 struct ActorValueOwner_GetClampedActorValue_Target;
 void ActorValueInfo_ClampActorValue(ActorValueOwner_GetClampedActorValue_Target* target, float value);
 
@@ -39,7 +36,6 @@ void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActo
 {
     ActorValueInfo_ClampActorValue(target, GetValue());
 }
-}   // namespace ns_ActorValueOwner_GetClampedActorValue
 
 // @f4 0x1406a1fb0
 namespace ns_ActorValueOwner_lambda_1252c717_operator_call {

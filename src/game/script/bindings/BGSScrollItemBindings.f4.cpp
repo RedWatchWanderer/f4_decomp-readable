@@ -9,7 +9,6 @@
 #include "shared/ScriptVirtualMachine.h"
 
 // @f4 0x1413e5ea0
-namespace ns_GameScript_BindScrollItemToScript {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -87,7 +86,6 @@ void BindScrollItemToScript(VMHolder* holder) {
     holder->vm->RegisterFunction(obj0);
     holder->vm->SetFunctionFlag("Scroll", "Cast", true);
 }
-}   // namespace ns_GameScript_BindScrollItemToScript
 
 // @f4 0x1413e6370
 namespace ns_BSScript_NativeFunction2_ctor_ScrollItem {

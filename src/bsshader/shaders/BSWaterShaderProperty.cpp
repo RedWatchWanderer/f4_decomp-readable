@@ -198,7 +198,6 @@ bool BSWaterShaderProperty::RegisterStreamables(NiStream& kStream)
 }
 
 // @f4 0x142831900
-namespace ns_BSWaterShaderProperty_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -234,7 +233,6 @@ void Record::BSWaterShaderProperty_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_BSWaterShaderProperty_SaveBinary
 
 // @f4 0x142831950
 namespace ns_BSWaterShaderProperty_IsEqual {
@@ -292,7 +290,6 @@ void* AllocWithTag()
 }   // namespace ns_BSWaterShaderProperty_CreateObject
 
 // @f4 0x1428319f0
-namespace ns_BSWaterShaderProperty_PostLinkObject {
 void NiObjectNET_PostLinkObject();
 
 void BSWaterShaderProperty_PostLinkObject(void)
@@ -300,7 +297,6 @@ void BSWaterShaderProperty_PostLinkObject(void)
     NiObjectNET_PostLinkObject();
     return;
 }
-}   // namespace ns_BSWaterShaderProperty_PostLinkObject
 
 // @f4 0x142831a80
 namespace ns_BSWaterShaderProperty_dtor {
@@ -928,7 +924,6 @@ BSRenderPassList* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderPr
 }   // namespace ns_BSWaterShaderProperty_GetSimpleRenderPassArray
 
 // @f4 0x142832440
-namespace ns_BSWaterShaderProperty_ClearUnusedMaterialValues {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -959,7 +954,6 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
         *reinterpret_cast<uint8_t*>(value141 + 0x160) = 0;
     }
 }
-}   // namespace ns_BSWaterShaderProperty_ClearUnusedMaterialValues
 
 // @f4 0x1428324c0
 namespace ns_BSWaterShaderProperty_DoClearRenderPasses {
@@ -1035,7 +1029,6 @@ unsigned int BSWaterShaderProperty_GetMaterialType(const BSWaterShaderProperty*)
 }   // namespace ns_BSWaterShaderProperty_GetMaterialType
 
 // @f4 0x142832570
-namespace ns_BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask {
 // A level clamped to at most 7, shifted into bits 13-15.
 unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int a_level)
 {
@@ -1043,7 +1036,6 @@ unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int a
 		a_level = 7;
 	return a_level << 13;
 }
-}   // namespace ns_BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask
 
 // @f4 0x142832580
 namespace ns_BSWaterShaderProperty_GetRTTI {
@@ -1089,7 +1081,6 @@ void* BSWaterShaderMaterial_QNormalTexture01(UnkObject* self) {
 }   // namespace ns_BSWaterShaderMaterial_QNormalTexture01
 
 // @f4 0x1428325b0
-namespace ns_BSWaterShaderProperty_QSSREnabled {
 // src: reasoned name
 struct Member {
     char unknown000[1];
@@ -1114,7 +1105,6 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
 {
     return part ? part->flag : false;
 }
-}   // namespace ns_BSWaterShaderProperty_QSSREnabled
 
 // @f4 0x1428325d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
@@ -1139,7 +1129,6 @@ void* BSWaterShaderProperty_QWaterShaderMaterial(UnkObject* self) {
 }   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial
 
 // @f4 0x142b4bbe0
-namespace ns_init_BSWaterShaderProperty_WaterColorMult {
 extern int NiColorA_WHITE;
 extern int NiColorA_WHITE_g;
 extern int NiColorA_WHITE_b;
@@ -1157,7 +1146,6 @@ int init_BSWaterShaderProperty_WaterColorMult()
     BSWaterShaderProperty_WaterColorMult_a = NiColorA_WHITE_a;
     return NiColorA_WHITE_a;
 }
-}   // namespace ns_init_BSWaterShaderProperty_WaterColorMult
 
 // @f4 0x142b4bc20
 namespace ns_init_BSWaterShaderProperty_bForceLowDetailWater {

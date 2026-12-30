@@ -6,7 +6,6 @@
 
 // @f4 0x1401f8cd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_Workshop_GetSelectedWorkshopMenuNode {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 
@@ -95,5 +94,4 @@ namespace Workshop
         return uiRow == auiRow ? pNode : 0;
     }
 }
-}   // namespace ns_Workshop_GetSelectedWorkshopMenuNode
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

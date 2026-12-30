@@ -25,7 +25,6 @@ int BSSocket_InitSDM()
 }   // namespace ns_BSSocket_InitSDM
 
 // @f4 0x141b670e0
-namespace ns_BSSocket_KillSDM {
 extern void (*imp_WSACleanup)(void);
 
 void BSSocket_KillSDM(void)
@@ -33,7 +32,6 @@ void BSSocket_KillSDM(void)
     imp_WSACleanup();
     return;
 }
-}   // namespace ns_BSSocket_KillSDM
 
 // @f4 0x141b670f0
 // src: REASONED compares an unsigned field with the requested or fixed value.

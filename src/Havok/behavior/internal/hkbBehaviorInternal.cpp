@@ -7,7 +7,6 @@
 #include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x141881380
-namespace ns_hkbBehaviorGraph_updateActiveNodes {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t HK_flyingcolors_behavior;
 extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64_t, uint8_t);
@@ -66,7 +65,6 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
   }
   return;
 }
-}   // namespace ns_hkbBehaviorGraph_updateActiveNodes
 
 // @f4 0x1418814d0
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)

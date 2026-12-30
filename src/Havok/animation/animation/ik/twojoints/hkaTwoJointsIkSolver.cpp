@@ -168,7 +168,6 @@ __m128 acos(float r)
 
 // @f4 0x1418c0970
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaPose_setBoneModelSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -255,5 +254,4 @@ void hkaPose::setBoneModelSpace(int boneIdx, const hkQsTransformf &boneModel, Pr
   m_localInSync = false;
 }
 
-}   // namespace ns_hkaPose_setBoneModelSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

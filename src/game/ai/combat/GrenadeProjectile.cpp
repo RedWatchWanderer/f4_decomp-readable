@@ -133,7 +133,6 @@ bool GrenadeProjectile_IsGrenadeProjectile(const GrenadeProjectile*)
 }   // namespace ns_GrenadeProjectile_IsGrenadeProjectile
 
 // @f4 0x140fb8fe0
-namespace ns_GrenadeProjectile_Process3D {
 // src: RTTI -- GrenadeProjectile, virtual function slot 205.
 // Broadcasts the projectile's "third person" state flag to the global event source.
 extern "C" {
@@ -153,7 +152,6 @@ void GrenadeProjectile_Process3D(void* self)
     bool flag = ~flags->inThirdPerson & 1;
     TaskQueueInterface_QueueSetLightState(TaskQueueInterface_pInstance, self, flag);
 }
-}   // namespace ns_GrenadeProjectile_Process3D
 
 // @f4 0x140fb9270
 namespace ns_GrenadeProjectile_OnKill {
@@ -1254,7 +1252,6 @@ bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* actionActor, bool silen
 }   // namespace ns_GrenadeProjectile_TurnOff
 
 // @f4 0x140fb98f0
-namespace ns_GrenadeProjectile_HitBackToShooter {
 // The zero point.
 extern const Point3 NiPoint3_ZERO;
 
@@ -1562,7 +1559,6 @@ void Reference::GrenadeProjectile_HitBackToShooter()
         UpdateBody();
     }
 }
-}   // namespace ns_GrenadeProjectile_HitBackToShooter
 
 // @f4 0x140fb9990
 namespace ns_GrenadeProjectile_IsPermanent {
@@ -1858,7 +1854,6 @@ void GrenadeProjectile::GrenadeProjectile_SaveGame(BGSSaveFormBuffer* buffer)
 }   // namespace ns_GrenadeProjectile_SaveGame
 
 // @f4 0x140fb9a10
-namespace ns_GrenadeProjectile_LoadGame {
 extern "C" {
     void Projectile_LoadGame(void* param);
     void BGSDecalGroup_LoadDecalGroup(void* param1, void* param2);
@@ -1880,7 +1875,6 @@ void GrenadeProjectile_LoadGame(void* self, void* apLoadGameBuffer) {
 
     BGSDecalGroup_LoadDecalGroup(arg_rcx, arg_rdx);
 }
-}   // namespace ns_GrenadeProjectile_LoadGame
 
 // @f4 0x140fb9a50
 void Projectile_InitLoadGame();
@@ -2003,7 +1997,6 @@ unsigned int GrenadeProjectile::GetCollisionGroup() const {
 }   // namespace ns_GrenadeProjectile_GetCollisionGroup
 
 // @f4 0x140fb9b00
-namespace ns_GrenadeProjectile_GetLinearVelocity {
 void TESObjectREFR_GetLinearVelocity();
 
 void GrenadeProjectile_GetLinearVelocity(void)
@@ -2011,7 +2004,6 @@ void GrenadeProjectile_GetLinearVelocity(void)
     TESObjectREFR_GetLinearVelocity();
     return;
 }
-}   // namespace ns_GrenadeProjectile_GetLinearVelocity
 
 // @f4 0x140fb9d50
 namespace ns_GrenadeProjectile_TargetsWholeBody {
@@ -2024,11 +2016,9 @@ bool GrenadeProjectile_TargetsWholeBody(const GrenadeProjectile*)
 }   // namespace ns_GrenadeProjectile_TargetsWholeBody
 
 // @f4 0x140fb9d60
-namespace ns_GrenadeProjectile_GetDecalGroup {
 // GrenadeProjectile_GetDecalGroup: qword field getter at far offset 0x270.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long GrenadeProjectile_GetDecalGroup(void* self) { return *(long long*)((char*)self + 0x270); }
-}   // namespace ns_GrenadeProjectile_GetDecalGroup
 
 // @f4 0x140fb9d70
 namespace ns_GrenadeProjectile_KillDecalGroup {

@@ -198,7 +198,6 @@ int Main_lambda_99f846e7_operator_call(Target** slot)
 }   // namespace ns_Main_lambda_99f846e7_operator_call
 
 // @f4 0x140d35bb0
-namespace ns_Main_lambda_f5be4cdf_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -215,7 +214,6 @@ int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_Main_lambda_f5be4cdf_operator_call
 
 // @f4 0x140d35be0
 namespace ns_Main_lambda_f5be4cdf_helper_func_cdecl {
@@ -738,12 +736,10 @@ extern "C" void Main_OnIdle_ScaleLOD()
 }   // namespace ns_Main_OnIdle_ScaleLOD
 
 // @f4 0x140d39c60
-namespace ns_Main_OnIdle_UpdateMessageBox {
 // Does nothing (an empty override or callback).
 void Main_OnIdle_UpdateMessageBox()
 {
 }
-}   // namespace ns_Main_OnIdle_UpdateMessageBox
 
 // @f4 0x140d39c70
 namespace ns_Main_OnIdle_UpdateTimer {
@@ -1306,12 +1302,10 @@ extern "C" void Main_OnSettingsLoaded()
 }
 
 // @f4 0x140d3b790
-namespace ns_Main_OnGameSettingsLoaded {
 // Does nothing (an empty override or callback).
 void Main_OnGameSettingsLoaded()
 {
 }
-}   // namespace ns_Main_OnGameSettingsLoaded
 
 // @f4 0x140d3b7a0
 namespace ns_Main_OnInitAllFormsStart {
@@ -2262,7 +2256,6 @@ void Main_PickIniFile(char* apPath) // src: PC_PDB_2019 0x140d3ec60
 }   // namespace ns_Main_PickIniFile
 
 // @f4 0x140d3edf0
-namespace ns_Main_InitResourceSystem {
 void BSResource_InitSDM(int);
 void BSResource_RegisterGlobalPath(const char*);
 
@@ -2271,7 +2264,6 @@ void Main_InitResourceSystem()
     BSResource_InitSDM(0);
     BSResource_RegisterGlobalPath("DATA");
 }
-}   // namespace ns_Main_InitResourceSystem
 
 // @f4 0x140d3ee20
 namespace ns_Main_InitSystemUtilities {
@@ -2589,13 +2581,11 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 }   // namespace ns_SystemUtilitySaveDataEventCallback
 
 // @f4 0x140d40170
-namespace ns_SystemUtilityDialogIdleCallback {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int SystemUtilityDialogIdleCallback()
 {
     return 0;
 }
-}   // namespace ns_SystemUtilityDialogIdleCallback
 
 // @f4 0x140d40780
 namespace ns_ShaderError {
@@ -2761,10 +2751,8 @@ bool InitCopyProtection()
 }   // namespace ns_InitCopyProtection
 
 // @f4 0x140d40c00
-namespace ns_NoWin32FaultHandler {
 // Same code as 0x142302720 (matched). Original name unknown.
 int NoWin32FaultHandler(void* self) { return 1; }
-}   // namespace ns_NoWin32FaultHandler
 
 // @f4 0x140d40c10
 namespace ns_ResetScaleformRenderTargets {
@@ -3189,7 +3177,6 @@ uint32_t Main_lambda_cacd573c_helper_func_cdecl()
 }
 
 // @f4 0x140d420a0
-namespace ns_AdjustWorldTrans {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -3291,7 +3278,6 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     }
     return;
 }
-}   // namespace ns_AdjustWorldTrans
 
 // @f4 0x140d421c0
 namespace ns_Main_RegisterPlayerForEvents {
@@ -6198,7 +6184,6 @@ char* BSPackedTask_ctor(char* self)
 }   // namespace ns_BSPackedTask_ctor
 
 // @f4 0x140d456a0
-namespace ns_FindStartingWorld_ctor {
 void BSFixedString_ctor_char(void*, void*);
 
 void* FindStartingWorld_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -6210,7 +6195,6 @@ void* FindStartingWorld_ctor(void* apArg1, void* apArg2, void* apArg3)
     BSFixedString_ctor_char(apArg1, apArg2);
     return temp;
 }
-}   // namespace ns_FindStartingWorld_ctor
 
 // @f4 0x140d45700
 namespace ns_HUDSubtitleDisplayEvent_ctor {
@@ -9273,7 +9257,6 @@ void Object::MovementControllerActiveSetDescription_dtor()
 }   // namespace ns_MovementControllerActiveSetDescription_dtor
 
 // @f4 0x140d484f0
-namespace ns_MovementControllerLoadedSetDescription_dtor {
 extern "C" {
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_dtor(void* param);
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_dtor(void* param);
@@ -9283,7 +9266,6 @@ void MovementControllerLoadedSetDescription_dtor(void* self) {
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_dtor((uint8_t*)self + 0x50);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_dtor(self);
 }
-}   // namespace ns_MovementControllerLoadedSetDescription_dtor
 
 // @f4 0x140d48510
 namespace ns_MovementControllerSetDescriptions_dtor {
@@ -9725,7 +9707,6 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor_operator_call
 
 // @f4 0x140d48e40
-namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_operator_call {
 void MovementControllerNPC_OnMoveToNotHigh(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -9736,7 +9717,6 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerF
     (*reinterpret_cast<void (***)(char*)>((arg1 + 0x128)))[2]((arg1 + 0x128));
     return 1;
 }
-}   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_operator_call
 
 // @f4 0x140d48ef0
 namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure {
@@ -9751,7 +9731,6 @@ void Scaleform_GFx_CharEvent_default_ctor_closure(char* arg0)
 }   // namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure
 
 // @f4 0x140d48f10
-namespace ns_Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure {
 // Layout of the object this routine initializes.
 struct InitObject {
     uint32_t kind;
@@ -9771,7 +9750,6 @@ void Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure(InitObject* self)
     self->flags = 0;
     self->handle = 0;
 }
-}   // namespace ns_Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure
 
 // @f4 0x140d48f30
 // src: REASONED initializes the selected object fields to their observed default values.

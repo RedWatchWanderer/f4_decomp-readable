@@ -17,7 +17,6 @@
 // @f4 0x1411e6530
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_CombatPathBuilderOpen_BuildDetailedPath {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -227,6 +226,5 @@ void CombatPathBuilderOpen::BuildDetailedPath()
     }
     eState = eState == RESUMING ? WAITING : eSearchState != CombatNavmeshSearch::FAILED ? NORMAL : FAILURE;
 }
-}   // namespace ns_CombatPathBuilderOpen_BuildDetailedPath
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

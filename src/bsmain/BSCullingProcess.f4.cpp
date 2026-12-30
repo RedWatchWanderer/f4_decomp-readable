@@ -505,7 +505,6 @@ bool BSCullingProcess::AddShared(NiAVObject* apObject)
 // @f4 0x141cd1d80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CullingJob_BatchCull_EndBatch {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -763,6 +762,5 @@ void BatchCull::EndBatch() {
   BatchList.Submit(0, false);
 }
 } // namespace CullingJob
-}   // namespace ns_CullingJob_BatchCull_EndBatch
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x14144d400
-namespace ns_GameScript_BindTESSoulGemTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESSoulGemTypeToScript(Holder* holder)
 {
     holder->sink->Report(54, "SoulGem");
 }
-}   // namespace ns_GameScript_BindTESSoulGemTypeToScript
 
 // @f4 0x142adcea0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESSoulGemBindings {

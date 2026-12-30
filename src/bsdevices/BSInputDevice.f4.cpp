@@ -8,7 +8,6 @@
 #include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141b2fcf0
-namespace ns_BSInputDevice_ParseFileLine {
 enum INPUT_DEVICE {
     INPUT_DEVICE_NONE = -1,
     INPUT_DEVICE_KEYBOARD = 0,
@@ -216,4 +215,3 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
     DeviceButtons.SetAt(uihardwareVal, pnewButton);
     ButtonNameIDMap.SetAt(pButton->name, uihardwareVal);
 }
-}   // namespace ns_BSInputDevice_ParseFileLine

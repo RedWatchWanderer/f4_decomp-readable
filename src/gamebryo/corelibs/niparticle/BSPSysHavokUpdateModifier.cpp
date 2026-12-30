@@ -33,7 +33,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c605d0
-namespace ns_BSPSysHavokUpdateModifier_CopyMembers {
 uint64_t NiPSysMeshUpdateModifier_CopyMembers();
 class DispatchInterface_2c {
 public:
@@ -107,10 +106,8 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, u
         return callResult241;
     }
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_CopyMembers
 
 // @f4 0x141c60640
-namespace ns_BSPSysHavokUpdateModifier_LoadBinary {
 void NiStream_ReadLinkID(void*);
 void NiPSysMeshUpdateModifier_LoadBinary(void*, void*);
 
@@ -119,10 +116,8 @@ void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* apArg2)
     NiPSysMeshUpdateModifier_LoadBinary(apArg1, apArg2);
     NiStream_ReadLinkID(apArg2);
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_LoadBinary
 
 // @f4 0x141c60670
-namespace ns_BSPSysHavokUpdateModifier_LinkObject {
 
 
 struct LoadSource;
@@ -157,7 +152,6 @@ void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_source)
 	NiPSysMeshUpdateModifier_LinkObject(this, a_source);
 	m_object = NiStream_GetObjectFromLinkID(a_source);
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_LinkObject
 
 // @f4 0x141c606d0
 namespace ns_BSPSysHavokUpdateModifier_RegisterStreamables {
@@ -430,7 +424,6 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
 }   // namespace ns_BSPSysHavokUpdateModifier_dtor
 
 // @f4 0x141c60980
-namespace ns_BSPSysHavokUpdateModifier_SetCollisionObjectHandler {
 class DispatchInterface_26 {
 public:
 
@@ -448,7 +441,6 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t
         *reinterpret_cast<uint64_t*>(self + 0x48) = apHandler;
     }
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_SetCollisionObjectHandler
 
 // @f4 0x141c60a00
 namespace ns_BSPSysHavokUpdateModifier_Update {
@@ -930,7 +922,6 @@ uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t self, uint64_t arClonin
 }   // namespace ns_BSPSysHavokUpdateModifier_ProcessClone
 
 // @f4 0x141c60d30
-namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1064,7 +1055,6 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
     BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)(v1084));
     return;
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
 
 // @f4 0x141c60e60
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -1100,7 +1090,6 @@ void NiPSysMeshUpdateModifier_dtor(Object* apThis)
 }   // namespace ns_NiPSysMeshUpdateModifier_dtor
 
 // @f4 0x141c60ed0
-namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1116,10 +1105,8 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMod
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier
 
 // @f4 0x141c60f10
-namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1153,7 +1140,6 @@ RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMo
 
     return self;
 }
-}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2
 
 // @f4 0x141c60f70
 namespace ns_BSPSysHavokUpdateModifier_scalar_deleting_dtor {
@@ -1241,7 +1227,6 @@ const NiRTTI* BSPSysHavokUpdateModifier::GetRTTI() const
 }   // namespace ns_BSPSysHavokUpdateModifier_GetRTTI
 
 // @f4 0x141c61090
-namespace ns_NiParticlesData_GetRotationAxes {
 struct C {
     long long unk00;
     long long unk08;
@@ -1262,7 +1247,6 @@ void* NiParticlesData_GetRotationAxes(C* self)
 {
     return self->unk60;
 }
-}   // namespace ns_NiParticlesData_GetRotationAxes
 
 // @f4 0x141c610a0
 namespace ns_NiPSysData_GetRotationSpeeds {

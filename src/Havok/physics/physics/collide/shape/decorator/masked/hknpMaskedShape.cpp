@@ -219,7 +219,6 @@ void hknpMaskedShape_resetMask(MainObject* object)
 }   // namespace ns_hknpMaskedShape_resetMask
 
 // @f4 0x141e14510
-namespace ns_hknpMaskedShape_commitChanges {
 struct Interface
 {
     virtual uint8_t unk00() = 0;
@@ -253,7 +252,6 @@ uint8_t hknpMaskedShape_commitChanges(Container* container)
     hkSignal1_unsigned_char_fire(&container->data, 2);
     return result;
 }
-}   // namespace ns_hknpMaskedShape_commitChanges
 
 // @f4 0x141e14550
 // Empty stub: returns immediately without touching any state.

@@ -41,7 +41,6 @@ DispatchObject* BSWin32GameDataSystemUtility_ctor(DispatchObject* self)
 }
 
 // @f4 0x14292caf0
-namespace ns_BSWin32GameDataSystemUtility_FindAndRegisterDLC {
 class Object {
 public:
     virtual void Unk00();
@@ -57,7 +56,6 @@ void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool releas
         object->Release(false);
     }
 }
-}   // namespace ns_BSWin32GameDataSystemUtility_FindAndRegisterDLC
 
 // @f4 0x14292ccc0
 namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call {

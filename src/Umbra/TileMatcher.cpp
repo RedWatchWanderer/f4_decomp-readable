@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x1428e5b60
-namespace ns_Umbra_TileMatcher_ctor {
 struct Point3 {
   float v[3];
   Point3() {}
@@ -130,4 +129,3 @@ PortalBuilder::PortalBuilder(Buffer<Portal> *output, Buffer<int> *links,
   if (firstWidth && secondWidth)
     Umbra_TileMatcher_matchTiles(0, leftRect, 0, rightRect);
 }
-}   // namespace ns_Umbra_TileMatcher_ctor

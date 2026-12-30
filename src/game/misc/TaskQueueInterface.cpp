@@ -177,14 +177,12 @@ bool TaskQueueInterface::ProcessQueues(float afBudgetMS, unsigned int auiMaxIter
 }   // namespace ns_TaskQueueInterface_ProcessQueues
 
 // @f4 0x140d58140
-namespace ns_TaskQueueInterface_FlushQueues {
 void TaskQueueInterface_ProcessQueues(void*, float, int);
 
 void TaskQueueInterface_FlushQueues(void* apArg1)
 {
     TaskQueueInterface_ProcessQueues(apArg1, 2e+03f, 0x80);
 }
-}   // namespace ns_TaskQueueInterface_FlushQueues
 
 // @f4 0x140d58160
 namespace ns_TaskQueueInterface_ForceFlushQueues {
@@ -6383,7 +6381,6 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(Object* self)
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_helper_func_cdecl
 
 // @f4 0x140d63ac0
-namespace ns_TaskQueueInterface_lambda_93b8699e_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apObj)
 {
@@ -6395,10 +6392,8 @@ uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apOb
     }
     return 0;
 }
-}   // namespace ns_TaskQueueInterface_lambda_93b8699e_operator_call
 
 // @f4 0x140d63b00
-namespace ns_TaskQueueInterface_lambda_93b8699e_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
 {
@@ -6410,7 +6405,6 @@ uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
     }
     return 0;
 }
-}   // namespace ns_TaskQueueInterface_lambda_93b8699e_helper_func_cdecl
 
 // @f4 0x140d63b60
 namespace ns_TaskQueueInterface_lambda_046e47ec_operator_call {
@@ -7188,7 +7182,6 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 }   // namespace ns_BSTScatterTableBase_KillTable_NiNodeSetHashPolicy
 
 // @f4 0x140d64730
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface {
 extern "C" {
 void* __fastcall BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(void* table, void* entries);
 }
@@ -7274,7 +7267,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface
 
 // @f4 0x140d64890
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface {
@@ -7879,15 +7871,12 @@ void RefPointer::BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor()
 }   // namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor
 
 // @f4 0x140d64f90
-namespace ns_BSTScatterTableBase_ConstIterator_dtor_NiPointer {
 // Does nothing (an empty override or callback).
 void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 {
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_dtor_NiPointer
 
 // @f4 0x140d64fa0
-namespace ns_NiPointer_BSTextureSet_operator_assign_TaskQueueInterface {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7921,7 +7910,6 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
 
     return self;
 }
-}   // namespace ns_NiPointer_BSTextureSet_operator_assign_TaskQueueInterface
 
 // @f4 0x140d65020
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call {
@@ -8241,15 +8229,12 @@ void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(v
 }
 
 // @f4 0x140d65520
-namespace ns_NiNodeSetHashPolicy_NiPointer_NiNode_Hash {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftRightQwordAt0By4(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) >> 0x4;
 }
-}   // namespace ns_NiNodeSetHashPolicy_NiPointer_NiNode_Hash
 
 // @f4 0x140d65530
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -8260,10 +8245,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface
 
 // @f4 0x140d65550
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -8274,10 +8257,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2
 
 // @f4 0x140d65570
-namespace ns_BSTScatterTableKernel_HashToIndex_NiNode {
 class DecrementAndMask {
 public:
     uint32_t BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mask) const;
@@ -8290,10 +8271,8 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mas
 {
     return (count - 1) & mask;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_NiNode
 
 // @f4 0x140d65580
-namespace ns_BSTScatterTableKernel_InitializeTable_NiNode {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -8316,7 +8295,6 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
             slots->next = 0;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_NiNode
 
 // @f4 0x140d655a0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy {
@@ -8443,7 +8421,6 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy
 
 // @f4 0x140d657e0
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2 {
 // src: reasoned names for a pointer-key hash table and its collision chains.
 struct PointerHashEntry {
     uintptr_t key;
@@ -8501,7 +8478,6 @@ bool InsertPointerHashEntry(PointerHashTable* table, PointerHashEntry* entries,
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2
 
 // @f4 0x140d65970
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2 {
@@ -8525,7 +8501,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQu
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2
 
 // @f4 0x140d65a50
-namespace ns_FilterBipedPartOnAdd_ShouldAddToWorld {
 char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -8540,7 +8515,6 @@ bool FilterBipedPartOnAdd_ShouldAddToWorld(char* self, char* apColObj)
     bool value6 = value4 != value5;
     return value6;
 }
-}   // namespace ns_FilterBipedPartOnAdd_ShouldAddToWorld
 
 // @f4 0x142aa3d70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface {
@@ -8563,7 +8537,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQu
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
 // @f4 0x142aa3da0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TaskQueueInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8571,10 +8544,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TaskQueueInterface
 
 // @f4 0x142aa3db0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TaskQueueInterface {
 struct FloatPair
 {
     union
@@ -8605,7 +8576,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_TaskQueueInterface()
     Scaleform_Render_Matrix3x4_float_Identity_M_1_2 = 0;
     Scaleform_Render_Matrix3x4_float_Identity_M_2_0 = 0;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TaskQueueInterface
 
 // @f4 0x142aa3e00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
@@ -8733,17 +8703,14 @@ void init_DEG_1_TaskQueueInterface()
 }   // namespace ns_init_DEG_1_TaskQueueInterface
 
 // @f4 0x142aa3ed0
-namespace ns_init_DeferredCellNodeLock {
 extern int DeferredCellNodeLock_uiLockCount;
 
 void init_DeferredCellNodeLock()
 {
     DeferredCellNodeLock_uiLockCount = 0;
 }
-}   // namespace ns_init_DeferredCellNodeLock
 
 // @f4 0x142aa3ee0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TaskQueueInterface {
 extern unsigned char EmptyIdentifierSC_TaskQueueInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8751,7 +8718,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TaskQueueInterface()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TaskQueueInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TaskQueueInterface
 
 // @f4 0x142aa3ef0
 namespace ns_init_ForcedDeferredCellNodes {
@@ -8897,7 +8863,6 @@ void init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface
 
 // @f4 0x142bdc6f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -8912,7 +8877,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
 // @f4 0x142bdc750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
@@ -8985,14 +8949,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueI
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface
 
 // @f4 0x142bdc7d0
-namespace ns_atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DynamicNodeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName() { BSFixedString_dtor(&DynamicNodeName); }
-}   // namespace ns_atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName
 
 // @f4 0x142bdc7e0
 namespace ns_atexit_ForcedDeferredCellNodes {

@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1429034e0
-namespace ns_Umbra_StatsAlloc_allocate {
 struct Arena {
     char pad00[8];
     char* top;  // 08
@@ -18,10 +17,8 @@ void* Umbra_StatsAlloc_allocate(Arena* arena, size_t size)
     arena->top = block + (size + 0x20);
     return block + 0x10;
 }
-}   // namespace ns_Umbra_StatsAlloc_allocate
 
 // @f4 0x1429036f0
-namespace ns_Umbra_StatsAlloc_deallocate {
 struct Object {
     char pad00[8];
     char* header;  // 08
@@ -35,4 +32,3 @@ void Umbra_StatsAlloc_deallocate(Object* object, char* data)
         object->header = header;
     }
 }
-}   // namespace ns_Umbra_StatsAlloc_deallocate

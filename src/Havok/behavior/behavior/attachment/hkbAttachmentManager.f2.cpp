@@ -10,7 +10,6 @@
 // @f4 0x1418c7260
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbAttachmentManager_updateSetWorldFromModel {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
@@ -200,6 +199,5 @@ void hkbAttachmentManager::updateSetWorldFromModel(float timestep, hkbAttachment
         attacherOutput->accessWorldFromModel() = attacherResult;
     }
 }
-}   // namespace ns_hkbAttachmentManager_updateSetWorldFromModel
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

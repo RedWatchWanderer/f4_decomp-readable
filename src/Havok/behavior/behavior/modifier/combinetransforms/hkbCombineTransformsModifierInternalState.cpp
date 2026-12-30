@@ -75,7 +75,6 @@ void hkbCombineTransformsModifier_setInternalState(hkbCombineTransformsModifier 
 }   // namespace ns_hkbCombineTransformsModifier_setInternalState
 
 // @f4 0x141fca150
-namespace ns_hkbCombineTransformsModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -92,7 +91,6 @@ Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbCombineTransformsModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_ctor
 
 // @f4 0x141fca170
 namespace ns_hkbCombineTransformsModifierInternalState_operator_new_2 {

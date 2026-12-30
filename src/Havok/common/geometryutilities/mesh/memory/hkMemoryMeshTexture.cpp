@@ -181,7 +181,6 @@ int Obj::hkMemoryMeshTexture_getFormat() { return f; }
 }   // namespace ns_hkMemoryMeshTexture_getFormat
 
 // @f4 0x141f5d580
-namespace ns_hkMemoryMeshTexture_getFilename {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -192,7 +191,6 @@ uint64_t hkMemoryMeshTexture_getFilename(UnkObject* obj)
 {
     return obj->unk10 & ~(uint64_t)1;
 }
-}   // namespace ns_hkMemoryMeshTexture_getFilename
 
 // @f4 0x141f5d590
 namespace ns_hkMemoryMeshTexture_setFilename {
@@ -264,7 +262,6 @@ void hkMemoryMeshTexture_setFilterMode(Obj* p, char v)
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 
 // @f4 0x141f5d5e0
-namespace ns_hkMemoryMeshTexture_getUsageHint {
 struct Record
 {
     unsigned __int64 unk00;
@@ -280,7 +277,6 @@ int hkMemoryMeshTexture_getUsageHint(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkMemoryMeshTexture_getUsageHint
 
 // @f4 0x141f5d5f0
 namespace ns_hkMemoryMeshTexture_setUsageHint {

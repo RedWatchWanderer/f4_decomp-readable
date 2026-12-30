@@ -93,12 +93,10 @@ void BGSAttackDataForm_dtor(Object* apThis)
 }   // namespace ns_BGSAttackDataForm_dtor
 
 // @f4 0x140138150
-namespace ns_BGSAttackDataForm_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSAttackDataForm_InitializeDataComponent()
 {
 }
-}   // namespace ns_BGSAttackDataForm_InitializeDataComponent
 
 // @f4 0x140138160
 namespace ns_BGSAttackDataForm_ClearDataComponent {
@@ -263,14 +261,12 @@ void Holder::BGSAttackDataForm_SetAttackDataMap(RefObject* other)
 }   // namespace ns_BGSAttackDataForm_SetAttackDataMap
 
 // @f4 0x140138450
-namespace ns_BGSAttackDataForm_lambda_3cae48f0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSAttackDataForm_lambda_3cae48f0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSAttackDataForm_lambda_3cae48f0_ctor
 
 // @f4 0x140138460
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -380,7 +376,6 @@ bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& entry)
 }   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl
 
 // @f4 0x140138700
-namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -396,10 +391,8 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm
 
 // @f4 0x140138740
-namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -433,7 +426,6 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCe
 
     return self;
 }
-}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2
 
 // @f4 0x1401387a0
 namespace ns_BGSAttackDataForm_scalar_deleting_dtor {
@@ -535,7 +527,6 @@ void init_DEG_1_BGSAttackDataForm()
 }
 
 // @f4 0x1429aa750
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm {
 extern unsigned char EmptyIdentifierSC_BGSAttackDataForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -543,7 +534,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttackDataForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm
 
 // @f4 0x1429aa760
 extern float DEG_15_BGSAttackDataForm;

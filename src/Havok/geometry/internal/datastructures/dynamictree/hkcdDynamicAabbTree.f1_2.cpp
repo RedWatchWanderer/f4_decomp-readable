@@ -5,7 +5,6 @@
 
 // @f4 0x141f3b620
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalRemove_hkAabb {
 // src: rebuilt from the listing and PDB layouts
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
@@ -111,5 +110,4 @@ unsigned int Tree<DynamicStorage32>::internalRemove(unsigned int leafIndex, cons
     return m_root;
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalRemove_hkAabb
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

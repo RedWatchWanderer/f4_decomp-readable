@@ -259,7 +259,6 @@ void init_DEG_1_LocalMapSnapshotCommand()
 }
 
 // @f4 0x142a76230
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMapSnapshotCommand {
 extern unsigned char EmptyIdentifierSC_LocalMapSnapshotCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -267,7 +266,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LocalMapSnapshotCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LocalMapSnapshotCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMapSnapshotCommand
 
 // @f4 0x142a76240
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand {

@@ -25,11 +25,9 @@ void* hknpBodyCinfo_staticClass()
 }
 
 // @f4 0x141a6a5b0
-namespace ns_cleanupLoadedObjecthknpBody {
 void cleanupLoadedObjecthknpBody()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthknpBody
 
 // @f4 0x141a6a5c0
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);

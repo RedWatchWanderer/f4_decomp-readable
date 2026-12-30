@@ -6,7 +6,6 @@
 #include "shared/HandleOwner.h"
 
 // @f4 0x142869ef0
-namespace ns_ImageSpaceEffectAmbientOcclusion_ctor {
 // Stand-in for ImageSpaceEffect (src: RTTI); its constructor is ImageSpaceEffect_ctor.
 class ImageSpaceEffect_ctor_
 {
@@ -30,10 +29,8 @@ ImageSpaceEffectAmbientOcclusion::ImageSpaceEffectAmbientOcclusion()
 {
     isActive = false;
 }
-}   // namespace ns_ImageSpaceEffectAmbientOcclusion_ctor
 
 // @f4 0x142869f20
-namespace ns_ImageSpaceEffectAmbientOcclusion_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectItem {
 public:
@@ -85,7 +82,6 @@ void DestroyImageSpaceEffectAmbientOcclusion(ImageSpaceEffectAmbientOcclusion_Ob
     }
     ImageSpaceEffect_dtor(effect);
 }
-}   // namespace ns_ImageSpaceEffectAmbientOcclusion_dtor
 
 // @f4 0x142869f90
 namespace ns_ImageSpaceEffectAmbientOcclusion_Setup {

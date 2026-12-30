@@ -17,7 +17,6 @@
 #pragma push_macro("hkSse_sinCoeff0")
 #pragma push_macro("hkSse_sinCoeff1")
 #pragma push_macro("hkSse_sinCoeff2")
-namespace ns_hknpConvexShape_createFromCylinder {
 // The Havok trigonometric tables used by this unit have no mapped names.
 #define hkSse_sinCoeff0 hkMath_hkSse_sinCoeff0
 #define hkSse_sinCoeff1 hkMath_hkSse_sinCoeff1
@@ -98,7 +97,6 @@ hknpConvexShape* hknpConvexShape::createFromCylinder(
         convexRadius,
         cylinderConfig);
 }
-}   // namespace ns_hknpConvexShape_createFromCylinder
 #pragma pop_macro("hkSse_DP1")
 #pragma pop_macro("hkSse_DP2")
 #pragma pop_macro("hkSse_DP3")

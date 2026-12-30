@@ -88,7 +88,6 @@ extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int row, int slot)
 }
 
 // @f4 0x141c52490
-namespace ns_NiTCBFloatKey_LoadBinary {
 // LoadBinary-style loader: base class data, then three 4-byte values.
 
 struct NiBinaryStream
@@ -135,7 +134,6 @@ void NiTCBFloatKey_LoadBinary(Emitter* self, NiStream* stream)
 	StreamRead(stream, &self->height, 4);
 	StreamRead(stream, &self->depth, 4);
 }
-}   // namespace ns_NiTCBFloatKey_LoadBinary
 
 // @f4 0x141c52520
 namespace ns_NiTCBFloatKey_SaveToStream {

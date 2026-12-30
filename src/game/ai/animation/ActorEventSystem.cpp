@@ -29,7 +29,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140f646f0
-namespace ns_ResponseDefinitionMissPolicy_OnMiss {
 extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__int64, __int64);
 
 void ResponseDefinitionMissPolicy_OnMiss(__int64 self, __int64 arsIdentifier, __int64 arspReturnedObject)
@@ -46,7 +45,6 @@ void ResponseDefinitionMissPolicy_OnMiss(__int64 self, __int64 arsIdentifier, __
     }
     return;
 }
-}   // namespace ns_ResponseDefinitionMissPolicy_OnMiss
 
 // @f4 0x140f64710
 namespace ns_PreloadResponsesInitializationPolicy_Initialize {
@@ -1571,7 +1569,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_IHandlerFunctor
 
 // @f4 0x140f66c00
-namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -1606,7 +1603,6 @@ BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor
 
 // @f4 0x140f66cf0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256 {

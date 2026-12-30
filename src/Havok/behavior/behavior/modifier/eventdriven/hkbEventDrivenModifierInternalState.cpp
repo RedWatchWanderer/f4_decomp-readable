@@ -78,7 +78,6 @@ void hkbEventDrivenModifier::setInternalState(const hkbEventDrivenModifierRecord
 }   // namespace ns_hkbEventDrivenModifier_setInternalState
 
 // @f4 0x141fcba40
-namespace ns_hkbEventDrivenModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -95,7 +94,6 @@ Object* hkbEventDrivenModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbEventDrivenModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbEventDrivenModifierInternalState_ctor
 
 // @f4 0x141fcba60
 namespace ns_hkbEventDrivenModifierInternalState_operator_new {

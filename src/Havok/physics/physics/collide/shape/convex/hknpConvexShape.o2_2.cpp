@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdRayCastConvex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
@@ -207,7 +206,6 @@ hkcdRayCastResult hkcdRayCastConvex(
     inter.setSelect(pathSelect, inter1, inter0);
     return hkcdRayCastResult::create(inter, pathSelect);
 }
-}   // namespace ns_hkcdRayCastConvex
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

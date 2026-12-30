@@ -1221,7 +1221,6 @@ void BSFile::Seek(__int64 aiOffset, int aiWhence)
 }   // namespace ns_BSFile_Seek
 
 // @f4 0x141b55a20
-namespace ns_BSFile_GetFileSize {
 struct BSFile_GetFileSize_Struct {
     uint64_t unk00[0x31];
     void* unk188;
@@ -1237,10 +1236,8 @@ extern "C" void* BSFile_GetFileSize(BSFile_GetFileSize_Struct* self)
     }
     return self->unk188;
 }
-}   // namespace ns_BSFile_GetFileSize
 
 // @f4 0x141b55a60
-namespace ns_BSFile_DoRead {
 uint64_t BSFile_ReadUsingExtraFeatures(uint64_t, uint64_t, uint64_t);
 uint64_t NiFile_DoRead(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_2f {
@@ -1275,7 +1272,6 @@ uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
         return callResult781;
     }
 }
-}   // namespace ns_BSFile_DoRead
 
 // @f4 0x141b55ae0
 namespace ns_BSFile_DoWrite {
@@ -1708,7 +1704,6 @@ uint64_t Lambda::BSFile_lambda_3c105f59_operator_call(void* apBuffer, uint64_t a
 #pragma pop_macro("RET_T")
 
 // @f4 0x141b56110
-namespace ns_AllocatePageCachePages {
 // AllocatePageCachePages
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long long size, unsigned long type, unsigned long protect);
 
@@ -1720,7 +1715,6 @@ void* AllocatePageCachePages(unsigned int blocks)
         VirtualAlloc(p, size, 0x1000, 4);
     return p;
 }
-}   // namespace ns_AllocatePageCachePages
 
 // @f4 0x141b56170
 namespace ns_BSBTreeFile_PageCache_16_ctor {
@@ -1790,7 +1784,6 @@ Handle* BSTSmartPointer_operator_assign_BSFile(Handle* handle, Handle* other)
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFile
 
 // @f4 0x141b562d0
-namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_add_assign {
 extern "C" {
 bool __fastcall BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void* self, const wchar_t* str, size_t minSize);
 }
@@ -1842,7 +1835,6 @@ LocalBSStringT& LocalBSStringT::Append(const wchar_t* apStr) {
     }
     return *this;
 }
-}   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_add_assign
 
 // @f4 0x141b56450
 namespace ns_BSFile_scalar_deleting_dtor {
@@ -2006,7 +1998,6 @@ void BSFile_InvalidateFilePointer_Object::BSFile_InvalidateFilePointer()
 }   // namespace ns_BSFile_InvalidateFilePointer
 
 // @f4 0x141b56770
-namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QLength {
 struct WideString {
     const wchar_t* text;
     uint16_t length;
@@ -2019,10 +2010,8 @@ size_t BSStringT_wchar_t_1_DynamicMemoryManagementPol_QLength(WideString* self)
         return (uint32_t)wcslen(self->text);
     return self->length;
 }
-}   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QLength
 
 // @f4 0x141b567a0
-namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QMaxLength {
 struct UnkObject {
     uint64_t unk00;
     uint16_t unk08;
@@ -2032,10 +2021,8 @@ struct UnkObject {
 unsigned int BSStringT_wchar_t_1_DynamicMemoryManagementPol_QMaxLength(UnkObject* self) {
     return self->unk0A;
 }
-}   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QMaxLength
 
 // @f4 0x141b567b0
-namespace ns_BSBTreeFile_PageCache_16_QPageToInfo {
 struct BSBTreeFile_PageCache_16_QPageToInfo_Context {
     uint8_t unk00[0x18];
     uint64_t field_0x18;
@@ -2054,7 +2041,6 @@ extern "C" uint64_t BSBTreeFile_PageCache_16_QPageToInfo(BSBTreeFile_PageCache_1
     uint64_t rdx_calc = diff + (diff << 1);
     return base + (rdx_calc << 3);
 }
-}   // namespace ns_BSBTreeFile_PageCache_16_QPageToInfo
 
 // @f4 0x141b567d0
 namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString {

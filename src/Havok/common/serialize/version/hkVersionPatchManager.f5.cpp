@@ -4,7 +4,6 @@
 #include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417f51f0
-namespace ns_hkVersionPatchManager_recomputePatchDependencies {
 // src: Havok 2013.2 Common/Serialize/Version/hkVersionPatchManager.cpp:316 (recomputePatchDependencies)
 // src: PC_PDB_2019 0x1417f51f0
 
@@ -363,4 +362,3 @@ hkResult hkVersionPatchManager::recomputePatchDependencies() const
 	}
 	return HK_SUCCESS;
 }
-}   // namespace ns_hkVersionPatchManager_recomputePatchDependencies

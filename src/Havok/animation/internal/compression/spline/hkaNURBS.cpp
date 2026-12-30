@@ -19,9 +19,7 @@ void hkaCompression_approximateNURBSCurve(void)
 }
 
 // @f4 0x141fc0830
-namespace ns_hkaNURBS_Point_ctor {
 struct Type { float x,y,z,w; Type(float a,float b,float c,float d); }; Type::Type(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
-}   // namespace ns_hkaNURBS_Point_ctor
 
 // @f4 0x141fc0860
 namespace ns_hkaNURBS_Point_operator_assign {
@@ -46,7 +44,6 @@ FourDwordValue& FourDwordValue::operator=(const FourDwordValue& other)
 }   // namespace ns_hkaNURBS_Point_operator_assign
 
 // @f4 0x141fc0880
-namespace ns_hkaNURBS_Point_operator_add_assign {
 struct Components
 {
     float w, x, y, z;
@@ -61,7 +58,6 @@ Components& Components::hkaNURBS_Point_operator_add_assign(const Components& oth
     z += other.z;
     return *this;
 }
-}   // namespace ns_hkaNURBS_Point_operator_add_assign
 
 // @f4 0x141fc08d0
 namespace ns_hkaNURBS_Point_operator_sub_assign {
@@ -632,7 +628,6 @@ void hkaNURBS::ChordLengthParameterization(int m, const hkArray<Point>& Q, hkArr
 }   // namespace ns_hkaNURBS_ChordLengthParameterization
 
 // @f4 0x141fc3090
-namespace ns_hkaNURBS_BasisFuns {
 struct KnotArray {
     const float* data;
 };
@@ -657,7 +652,6 @@ void hkaNURBS_BasisFuns(int span, float parameter, int degree,
         basis[order] = saved;
     }
 }
-}   // namespace ns_hkaNURBS_BasisFuns
 
 // @f4 0x141fc4350
 namespace ns_hkaNURBS_Distance3D {
@@ -1046,7 +1040,6 @@ void hkaNURBS::UpdateFit(int m, const hkArray<Point>& Q, int n, int p,
 }   // namespace ns_hkaNURBS_UpdateFit
 
 // @f4 0x141fc6fa0
-namespace ns_hkaNURBS_MaxIndex {
 struct FloatArrayHolder {
     float* values;
 };
@@ -1069,7 +1062,6 @@ int32_t hkaNURBS_MaxIndex(FloatArrayHolder* holder, int32_t count)
 
     return bestIndex;
 }
-}   // namespace ns_hkaNURBS_MaxIndex
 
 // @f4 0x141fc7090
 void hkaNURBS_Point_operator_mul(unsigned __int64, unsigned __int64, float);
@@ -2061,7 +2053,6 @@ uint32_t hkaMatrix_float_Width(const Object* object)
 }   // namespace ns_hkaMatrix_float_Width
 
 // @f4 0x141fc83b0
-namespace ns_hkArrayBase_hkaNURBS_Point_clearAndDeallocate {
 struct BlockAllocator
 {
     virtual void* Allocate(uint32_t bytes);
@@ -2089,7 +2080,6 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_hkaNURBS_Point_clearAndDeallocate
 
 // @f4 0x141fc8410
 namespace ns_hkArrayBase_hkaNURBS_Point_reserve {

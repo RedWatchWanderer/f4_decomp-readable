@@ -7,7 +7,6 @@
 
 // @f4 0x141a8a750
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCharacterProxyInternals_updateManifold {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
@@ -190,5 +189,4 @@ void hknpCharacterProxyInternals::updateManifold(
     }
   }
 }
-}   // namespace ns_hknpCharacterProxyInternals_updateManifold
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

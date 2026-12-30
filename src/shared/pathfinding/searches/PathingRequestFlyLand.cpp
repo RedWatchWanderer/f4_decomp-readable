@@ -81,7 +81,6 @@ extern "C" Cls* PathingRequestFlyLand_ctor_2(Cls* self, Cls* other)
 }   // namespace ns_PathingRequestFlyLand_ctor_2
 
 // @f4 0x140795060
-namespace ns_PathingRequestFlyLand_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -94,10 +93,8 @@ void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlyLand_operator_assign
 
 // @f4 0x140795090
-namespace ns_PathingRequestFlyLand_CopyTo {
 struct Object;
 struct Arg1;
 
@@ -141,7 +138,6 @@ void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u17e = (unsigned char)apThis->u17e;
 	PathingRequestFly_CopyTo();
 }
-}   // namespace ns_PathingRequestFlyLand_CopyTo
 
 // @f4 0x140795100
 namespace ns_PathingRequestFlyLand_GetType {
@@ -174,7 +170,6 @@ int PathingRequestFlyLand_GetClassType()
 }   // namespace ns_PathingRequestFlyLand_GetClassType
 
 // @f4 0x140795180
-namespace ns_PathingRequestFlyLand_Write {
 class SaveStream {
 public:
     virtual void v00();
@@ -232,7 +227,6 @@ void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
         static_cast<BSHandleRefObject*>(held)->DecRefCount();
     }
 }
-}   // namespace ns_PathingRequestFlyLand_Write
 
 // @f4 0x1407953f0
 namespace ns_PathingRequestFlyLand_lambda_bb38a8cf_operator_call {
@@ -330,7 +324,6 @@ bool PathingRequestFlyLand_lambda_9d1c293b_helper_func_cdecl(void* const& item)
 }   // namespace ns_PathingRequestFlyLand_lambda_9d1c293b_helper_func_cdecl
 
 // @f4 0x140795630
-namespace ns_BSPathingStreamRead_ReadEnum_LANDING_TYPE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -348,7 +341,6 @@ void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* value)
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_LANDING_TYPE
 
 // @f4 0x140795670
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyLand {
@@ -754,7 +746,6 @@ void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write
 
 // @f4 0x142a66360
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyLand {
 extern unsigned char EmptyIdentifierSC_PathingRequestFlyLand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -762,7 +753,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyLand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestFlyLand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyLand
 
 // @f4 0x142a66370
 namespace ns_init_autoRegisterPathingRequestFlyLand {
@@ -785,7 +775,6 @@ void init_autoRegisterPathingRequestFlyLand()
 }   // namespace ns_init_autoRegisterPathingRequestFlyLand
 
 // @f4 0x142bbe4e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyLand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -800,7 +789,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyLand
 
 // @f4 0x142bbe560
 // Same code as 0x141b0f540 (matched). Original name unknown.

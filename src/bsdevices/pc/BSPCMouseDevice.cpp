@@ -92,7 +92,6 @@ void BSPCMouseDevice_Shutdown(BSPCMouseDevice*)
 }
 
 // @f4 0x141b2f4e0
-namespace ns_BSPCMouseDevice_ClearInputState {
 struct Slot {
     uint64_t unk00;
     uint64_t unk08;
@@ -123,10 +122,8 @@ void Slot::BSPCMouseDevice_ClearInputState()
     id2 = 0xffffffff;
     memset(&count, 0, 4);
 }
-}   // namespace ns_BSPCMouseDevice_ClearInputState
 
 // @f4 0x141b2f500
-namespace ns_BSPCMouseDevice_ProcessWinPCRawInput {
 struct Event
 {
     char pad00[0x18];
@@ -180,7 +177,6 @@ void State::BSPCMouseDevice_ProcessWinPCRawInput(Event* e)
         y += e->dy;
     }
 }
-}   // namespace ns_BSPCMouseDevice_ProcessWinPCRawInput
 
 // @f4 0x141b2f5a0
 namespace ns_BSPCMouseDevice_ProcessWinPCStandardInput {

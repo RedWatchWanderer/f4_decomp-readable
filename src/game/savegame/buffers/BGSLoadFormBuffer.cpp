@@ -15,7 +15,6 @@
 #include "types/BGSSaveLoadFormInfo.h"
 
 // @f4 0x140d06340
-namespace ns_BGSLoadFormData_ctor {
 // Small record of pointers, a count and three flags, all starting cleared.
 struct ClearedRecord
 {
@@ -41,7 +40,6 @@ ClearedRecord* ClearedRecord::BGSLoadFormData_ctor()
     enabled = false;
     return this;
 }
-}   // namespace ns_BGSLoadFormData_ctor
 
 // @f4 0x140d06370
 namespace ns_BGSLoadFormData_LoadHeader {
@@ -137,7 +135,6 @@ void BGSLoadFormData::LoadHeader(BGSSaveLoadFile* apFile)
 }   // namespace ns_BGSLoadFormData_LoadHeader
 
 // @f4 0x140d06410
-namespace ns_BGSLoadFormData_SkipData {
 void BGSSaveLoadFile_SeekCurrent(void* target, int32_t delta);
 
 // Reasoned: applies the difference between the current value (0x04) and a reference value, when there is one.
@@ -155,7 +152,6 @@ void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* target, int
     if (delta)
         BGSSaveLoadFile_SeekCurrent(target, delta);
 }
-}   // namespace ns_BGSLoadFormData_SkipData
 
 // @f4 0x140d06430
 
@@ -289,7 +285,6 @@ Actor* BGSLoadFormData::GetActor()
 }   // namespace ns_BGSLoadFormData_GetActor
 
 // @f4 0x140d06520
-namespace ns_BGSLoadFormBuffer_GetVersion {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -308,7 +303,6 @@ struct UnkObject {
 unsigned int BGSLoadFormBuffer_GetVersion(UnkObject* self) {
     return self->unk4B;
 }
-}   // namespace ns_BGSLoadFormBuffer_GetVersion
 
 // @f4 0x140d066e0
 namespace ns_BGSLoadFormBuffer_lambda_7fb19e66_operator_call {

@@ -93,7 +93,6 @@ Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(Object* apArg1, i
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind
 
 // @f4 0x1421aff30
-namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_GetDouble {
 struct Element {
     uint64_t unk00;
 };
@@ -114,7 +113,6 @@ float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t index)
     }
     return 0.0f;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_GetDouble
 
 // @f4 0x1421aff70
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize {

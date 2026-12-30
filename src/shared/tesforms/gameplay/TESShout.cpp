@@ -25,7 +25,6 @@
 #include "types/TESDescription.h"
 
 // @f4 0x1405583c0
-namespace ns_TESShout_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -49,10 +48,8 @@ int TESShout_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_TESShout_lambda_b4f61d57_operator_call
 
 // @f4 0x140558420
-namespace ns_TESShout_lambda_8070c6ed_operator_call {
 // TESShout_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -82,7 +79,6 @@ uint32_t Callback::TESShout_lambda_8070c6ed_operator_call(void* a_key, Item* a_i
     }
     return 1;
 }
-}   // namespace ns_TESShout_lambda_8070c6ed_operator_call
 
 // @f4 0x140558540
 namespace ns_TESShout_dtor {
@@ -796,7 +792,6 @@ bool TESShout::BuildWordDisplayString(char* buffer, uint32_t bufferSize)
 }   // namespace ns_TESShout_BuildWordDisplayString
 
 // @f4 0x140558bd0
-namespace ns_TESShout_GetEquipSlot {
 // TESShout_GetEquipSlot: the pointer at +0xA0 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -829,7 +824,6 @@ void* TESShout_GetEquipSlot()
 {
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
-}   // namespace ns_TESShout_GetEquipSlot
 
 // @f4 0x140558bf0
 // src: RTTI .?AVTESShout@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -845,7 +839,6 @@ void TESShout::SetEquipSlot()
 }
 
 // @f4 0x140558c00
-namespace ns_TESShout_Preload {
 uint64_t MagicItem_Preload(uint64_t);
 
 void TESShout_Preload(uint64_t self)
@@ -864,7 +857,6 @@ void TESShout_Preload(uint64_t self)
         }
     }
 }
-}   // namespace ns_TESShout_Preload
 
 // @f4 0x140558c40
 uint64_t MagicItem_Unload(uint64_t, uint8_t);
@@ -1601,7 +1593,6 @@ bool TESForm_GetUnlocked(const Record* record)
 }   // namespace ns_TESForm_GetUnlocked
 
 // @f4 0x1405597c0
-namespace ns_TESShout_Variation_IsValid {
 // True when both pointers of the pair are set.
 
 struct PointerPair
@@ -1616,7 +1607,6 @@ bool PointerPair::TESShout_Variation_IsValid() const
 {
 	return first && second;
 }
-}   // namespace ns_TESShout_Variation_IsValid
 
 // @f4 0x1405597e0
 // src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.

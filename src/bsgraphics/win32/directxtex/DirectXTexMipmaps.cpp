@@ -1962,7 +1962,6 @@ size_t Vec::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t 
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to
 
 // @f4 0x141d53e80
-namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside {
 struct Range
 {
     uint64_t lower;
@@ -1975,7 +1974,6 @@ bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* ra
         return true;
     return false;
 }
-}   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside
 
 // @f4 0x141d53ea0
 // Does nothing (an empty override or callback).

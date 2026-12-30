@@ -2577,7 +2577,6 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140356620
-namespace ns_TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -2621,7 +2620,6 @@ bool TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData(SaveSource* a_sou
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData
 
 // @f4 0x140358180
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_ctor {
@@ -2906,18 +2904,14 @@ SettingT<GameSettingCollection> fCombatSneak2HAxeMult("fCombatSneak2HAxeMult", 1
 }   // namespace ns_atexit_fCombatSneak2HAxeMult
 
 // @f4 0x142b659d0
-namespace ns_atexit_fCombatSneak2HSwordMult {
 // src: PC_PDB_2019 0x1429c6c80: fCombatSneak2HSwordMult. One definition, two functions: its dynamic initializer 0x1429c6c80 and its atexit
 // destructor 0x142b659d0.
 SettingT<GameSettingCollection> fCombatSneak2HSwordMult("fCombatSneak2HSwordMult", 1.0f);
-}   // namespace ns_atexit_fCombatSneak2HSwordMult
 
 // @f4 0x142b65a10
-namespace ns_atexit_fCombatSneakBowMult {
 // src: PC_PDB_2019 0x1429c6cf0: fCombatSneakBowMult. One definition, two functions: its dynamic initializer 0x1429c6cf0 and its atexit
 // destructor 0x142b65a10.
 SettingT<GameSettingCollection> fCombatSneakBowMult("fCombatSneakBowMult", 2.0f);
-}   // namespace ns_atexit_fCombatSneakBowMult
 
 // @f4 0x142b65a50
 namespace ns_atexit_fCombatSneakGrenadeMult {

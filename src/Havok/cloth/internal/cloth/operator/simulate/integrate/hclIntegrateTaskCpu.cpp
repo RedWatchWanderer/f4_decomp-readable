@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x141fb6e70
-namespace ns_hclSimulateOperator_integrateTaskCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern unsigned hkMonitorStream_m_instance;   // thread slot of the monitor stream
@@ -310,4 +309,3 @@ void hclSimulateOperator_integrateTaskCpu(void* job, void* context, ClothInstanc
     if (forceCapacity >= 0)
         GetContainerHeap().BufFree(forces, (forceCapacity & 0x3fffffff) * 16);
 }
-}   // namespace ns_hclSimulateOperator_integrateTaskCpu

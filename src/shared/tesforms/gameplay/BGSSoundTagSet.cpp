@@ -1372,7 +1372,6 @@ ConcreteFormFactory<BGSSoundTagSet, 153>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_ctor
 
 // @f4 0x1402dfc70
-namespace ns_BGSSoundTagSet_TagMapTESFileHelper_ctor {
 extern "C" {
     void BSFixedString_ctor(void* param);
 }
@@ -1389,7 +1388,6 @@ void* BGSSoundTagSet_TagMapTESFileHelper_ctor(void* self) {
     ((TargetObject*)self)->unk_field_2 = 0;
     return self;
 }
-}   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_ctor
 
 // @f4 0x1402dfcd0
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_BGSSoundDescriptorForm {
@@ -1973,7 +1971,6 @@ Node* BSTScatterTableKernel_GetOccupied_BSFixedString_BGSSoundDescriptorForm(Nod
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e0440
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundTagSet {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1984,7 +1981,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet(void* rcx, 
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundTagSet
 
 // @f4 0x1402e0460
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2 {
@@ -2008,7 +2004,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorF
 }
 
 // @f4 0x1402e0490
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSSoundDescriptorForm {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2030,7 +2025,6 @@ void BSTScatterTableKernel_InitializeTable_BGSSoundDescriptorForm(ArrayObject* o
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSSoundDescriptorForm
 
 // @f4 0x1402e04b0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSSoundDescriptorForm {
@@ -2061,13 +2055,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSSoundDescriptorForm(void* object)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSoundDescriptorForm
 
 // @f4 0x1402e04e0
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BGSSoundDescriptorForm {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableEntry_QKey_BSFixedString_BGSSoundDescriptorForm(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e04f0
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).

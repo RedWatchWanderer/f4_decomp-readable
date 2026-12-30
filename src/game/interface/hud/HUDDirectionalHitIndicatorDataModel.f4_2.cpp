@@ -7,7 +7,6 @@
 
 // @f4 0x140a26db0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_HUDDirectionalHitIndicatorDataModel_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct HUDModeEvent;
@@ -95,5 +94,4 @@ HUDDirectionalHitIndicatorDataModel::HUDDirectionalHitIndicatorDataModel()
     BSTEventSource_HUDModeEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_HUDModeEvent->kSource, this);
     TESObjectREFR_Events_RegisterForHit(this);
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

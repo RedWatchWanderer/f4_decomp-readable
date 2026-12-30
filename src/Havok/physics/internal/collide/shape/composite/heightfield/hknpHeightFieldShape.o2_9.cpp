@@ -6,7 +6,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x1414f5d30
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithExtendedRay_1 {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 
 
@@ -140,5 +139,4 @@ namespace hknpHeightFieldShapeUtils
         }
     }
 }
-}   // namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithExtendedRay_1
 #pragma pop_macro("HK_MASKTOCMP_F")

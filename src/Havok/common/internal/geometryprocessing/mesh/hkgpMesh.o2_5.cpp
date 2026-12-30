@@ -6,7 +6,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x14196ec90
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkgpMesh_TriangleShape_getSupportingVertex {
 // This unit's copy of the comparison mask table.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpMesh
 
@@ -58,5 +57,4 @@ void hkgpMesh::TriangleShape::getSupportingVertex(const hkVector4f& direction, h
 	out = vertices[index];
 	out.setInt24W(index);
 }
-}   // namespace ns_hkgpMesh_TriangleShape_getSupportingVertex
 #pragma pop_macro("HK_MASKTOCMP_F")

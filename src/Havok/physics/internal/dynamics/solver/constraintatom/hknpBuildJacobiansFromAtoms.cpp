@@ -276,7 +276,6 @@ void buildJacobianFromStiffSpringAtom(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419d7e70
-namespace ns_NpJacobianBuilder_setLocalTransformsFromAtom {
 struct Vector4 {
 	__m128 m_quad;
 };
@@ -337,7 +336,6 @@ void JacobianBuilder::NpJacobianBuilder_setLocalTransformsFromAtom(const Constra
 	SetMul(arOutA, *apAtom->pTransformA, localA);
 	SetMul(arOutB, *apAtom->pTransformB, localB);
 }
-}   // namespace ns_NpJacobianBuilder_setLocalTransformsFromAtom
 
 // @f4 0x1419d80a0
 namespace ns_NpJacobianBuilder_buildJacobianFromLinAtom {
@@ -512,7 +510,6 @@ void NpJacobianBuilder::setupStabilizationFromAtom(const NpSetupStabilizationAto
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x1419d8780
-namespace ns_NpJacobianBuilder_buildJacobianFromLinLimitAtom {
 struct Input {
     uint8_t unk00;
     uint8_t unk01;
@@ -542,7 +539,6 @@ void NpJacobianBuilder_buildJacobianFromLinLimitAtom(Input* input, void* context
     local.unk20 = vectors[input->index];
     hk1dLinearLimitBuildJacobian(&local, context, result, vectors);
 }
-}   // namespace ns_NpJacobianBuilder_buildJacobianFromLinLimitAtom
 
 // @f4 0x1419d87e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

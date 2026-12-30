@@ -73,7 +73,6 @@ Effect* Effect::DarknessEffect_ctor()
 }   // namespace ns_DarknessEffect_ctor
 
 // @f4 0x140c5a090
-namespace ns_DarknessEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -110,10 +109,8 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_DarknessEffect_Instantiate
 
 // @f4 0x140c5a200
-namespace ns_DarknessEffect_Finish {
 struct Menu;
 struct MenuSource;
 struct Movie;
@@ -169,7 +166,6 @@ void DarknessEffect_Finish(Menu* menu)
         }
     }
 }
-}   // namespace ns_DarknessEffect_Finish
 
 // @f4 0x140c5a2c0
 namespace ns_DarknessEffect_lambda_de44e442_operator_call {
@@ -375,7 +371,6 @@ void init_DEG_1_DarknessEffect()
 }   // namespace ns_init_DEG_1_DarknessEffect
 
 // @f4 0x142a95370
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect {
 extern unsigned char EmptyIdentifierSC_DarknessEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -383,10 +378,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DarknessEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect
 
 // @f4 0x142a95380
-namespace ns_init_darknessRegistrar {
 extern unsigned char darknessRegistrar[];
 
 void ActiveEffect_CheckTargetActorsOnly();
@@ -397,7 +390,6 @@ void init_darknessRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(darknessRegistrar, 13, DarknessEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
-}   // namespace ns_init_darknessRegistrar
 
 // @f4 0x142a953b0
 extern float fHk2BSScaleSC_DarknessEffect;
@@ -471,7 +463,6 @@ void init_bhkConvert_vHk2BSScaleSC_DarknessEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DarknessEffect
 
 // @f4 0x142bd4d20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -486,7 +477,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect
 
 // @f4 0x142bd4d80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect {

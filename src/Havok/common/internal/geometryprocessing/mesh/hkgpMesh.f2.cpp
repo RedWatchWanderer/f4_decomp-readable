@@ -477,7 +477,6 @@ IndexedMeshBase::EdgeIterator::EdgeIterator(Edge first) : m_edge(first)
 }   // namespace ns_hkgpAbstractMesh_EdgeIterator_ctor_hkgpMeshBase
 
 // @f4 0x141967bb0
-namespace ns_hkgpMeshBase_Vertex_compare {
 struct Vector
 {
     uint8_t unknown000[0x20];
@@ -495,7 +494,6 @@ int hkgpMeshBase_Vertex_compare(const Vector* object, const Vector* source)
     }
     return 0;
 }
-}   // namespace ns_hkgpMeshBase_Vertex_compare
 
 // @f4 0x141973900
 namespace ns_hkgpAbstractMesh_EdgeIterator_next_hkgpMeshBase {

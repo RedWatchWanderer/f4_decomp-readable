@@ -1120,7 +1120,6 @@ bool Commit(Holder* pThis)
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_commitChanges
 
 // @f4 0x1415e0020
-namespace ns_hkcdStaticMeshTree_HalfEdge_compare {
 // src: PC_PDB_2019 0x1415e0020 (HalfEdge::compare)
 struct LocalHalfEdge {
     int m_va;
@@ -1136,7 +1135,6 @@ int LocalHalfEdge::hkcdStaticMeshTree_HalfEdge_compare(const LocalHalfEdge& othe
     if (m_vb < other.m_vb) return -1;
     return m_vb > other.m_vb ? 1 : 0;
 }
-}   // namespace ns_hkcdStaticMeshTree_HalfEdge_compare
 
 // @f4 0x1415e0760
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2937,7 +2935,6 @@ bool hknpCompressedMeshShapeInternals::BaseBinaryQuery::filterPrimitiveKeyInB(co
 }   // namespace ns_hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInB
 
 // @f4 0x1415e4f90
-namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_findLeafByValue {
 struct RecordArray
 {
     uint8_t* data;
@@ -2962,7 +2959,6 @@ int hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_findLeafByValue(const Rec
     }
     return -1;
 }
-}   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_findLeafByValue
 
 // @f4 0x1415e4fd0
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_get {
@@ -3128,7 +3124,6 @@ int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getHeight(Index n
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1415e60e0
-namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndex {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
@@ -3143,7 +3138,6 @@ int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,i
   buffer18[2] = *(uint32_t *)(value1 + (int64_t)buffer18[2] * 4);
   return buffer18[vi];
 }
-}   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndex
 
 // @f4 0x1415e6150
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndices {
@@ -3408,7 +3402,6 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices(Object* ap
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices
 
 // @f4 0x1415e6650
-namespace ns_hkcdStaticMeshTree_Decoder_getPrimitive {
 struct Table
 {
     uint64_t unk00;
@@ -3428,7 +3421,6 @@ uint32_t* hkcdStaticMeshTree_Decoder_getPrimitive(Table* table, int index)
 {
     return table->entries + index;
 }
-}   // namespace ns_hkcdStaticMeshTree_Decoder_getPrimitive
 
 // @f4 0x1415e6700
 namespace ns_hkcdStaticMeshTree_Decoder_getPrimitiveData {
@@ -3640,7 +3632,6 @@ void Object::hknpCompressedMeshShapeInternals_GeometryProvider_getVertex()
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getVertex
 
 // @f4 0x1415e75c0
-namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertices {
 class DispatchInterface_1f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3697,7 +3688,6 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uin
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
     return callResult4;
 }
-}   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertices
 
 // @f4 0x1415e7650
 namespace ns_hkMapBase_hasKey_uint64 {
@@ -4481,7 +4471,6 @@ int BitSetOwner::IsSet(int aiIndex) const
 }   // namespace ns_hknpCompressedMeshShape_isTriangleInterior
 
 // @f4 0x1415e8dc0
-namespace ns_hknpCompressedMeshShapeInternals_isTriangleInterior {
 // src: PC_PDB_2019 0x1415e8dc0
 struct BitWords { unsigned int m_words[8]; };
 struct Shape {
@@ -4503,7 +4492,6 @@ unsigned int isTriangleInterior(Shape const* s, unsigned int k)
     }
     return 0;
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_isTriangleInterior
 
 // @f4 0x1415e8e00
 namespace ns_hknpCompressedMeshShape_isTrianglePartOfQuad {
@@ -4697,7 +4685,6 @@ extern "C" void hknpCompressedMeshShapeInternals_ShapeCastQueryBase_leaveSubTree
 }
 
 // @f4 0x1415e8f10
-namespace ns_hkcdStaticMeshTree_BaseBinaryQuery_leaveSubTrees {
 struct MeshTreeSection;
 struct MeshTreeBinaryQuery
 {
@@ -4707,7 +4694,6 @@ struct MeshTreeBinaryQuery
 void MeshTreeBinaryQuery::hkcdStaticMeshTree_BaseBinaryQuery_leaveSubTrees(const MeshTreeSection&, const void*, const MeshTreeSection&, const void*) const
 {
 }
-}   // namespace ns_hkcdStaticMeshTree_BaseBinaryQuery_leaveSubTrees
 
 // @f4 0x1415e8f20
 namespace ns_hkcdStaticMeshTreeBase_CodecParameters_load {

@@ -11,7 +11,6 @@
 #include "types/BSFixedStringCS.h"
 
 // @f4 0x1400e0020
-namespace ns_DoorTeleportData_GetTeleportCellMapName {
 class TESObjectCELL;
 
 
@@ -138,7 +137,6 @@ const BGSLocalizedString& DoorTeleportData::GetTeleportCellMapName() const
     }
     return BGSLocalizedString_QEmptyString_empty;
 }
-}   // namespace ns_DoorTeleportData_GetTeleportCellMapName
 
 // @f4 0x1429a7810
 namespace ns_init_bAllowTransitionCells {

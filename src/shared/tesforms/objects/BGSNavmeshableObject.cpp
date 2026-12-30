@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x1402f7880
-namespace ns_BGSNavmeshableObject_GetAsNavmeshableObject {
 struct Component {
     void* unk00;
 };
@@ -33,7 +32,6 @@ Component* BGSNavmeshableObject_GetAsNavmeshableObject(Form* form)
         return nullptr;
     }
 }
-}   // namespace ns_BGSNavmeshableObject_GetAsNavmeshableObject
 
 // @f4 0x1402f78b0
 namespace ns_BGSNavmeshableObject_SetEmbeddedNavmesh {
@@ -67,7 +65,6 @@ void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& source)
 }   // namespace ns_BGSNavmeshableObject_SetEmbeddedNavmesh
 
 // @f4 0x1402f78f0
-namespace ns_BGSNavmeshableObject_GetEmbeddedNavmesh {
 struct RefCounted
 {
     virtual void unknown000(int value);
@@ -90,7 +87,6 @@ void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** s
             other->unknown000(1);
     }
 }
-}   // namespace ns_BGSNavmeshableObject_GetEmbeddedNavmesh
 
 // @f4 0x1402f7930
 // BGSNavmeshableObject_HasEmbeddedNavmesh: null test of the first pointer in a block (src: reasoned from cmp [rcx],rax / setne al).

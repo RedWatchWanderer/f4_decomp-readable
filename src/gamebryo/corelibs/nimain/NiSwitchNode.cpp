@@ -83,7 +83,6 @@ void NiSwitchNode_CopyMembers(Object* apThis, Arg1* apArg1, unsigned __int64 aui
 }   // namespace ns_NiSwitchNode_CopyMembers
 
 // @f4 0x141ba7350
-namespace ns_NiSwitchNode_LoadBinary {
 uint64_t NiNode_LoadBinary();
 class DispatchInterface141ba7350_39 {
 public:
@@ -116,7 +115,6 @@ uint64_t NiSwitchNode_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint16_t*>(self + 0x140) = (*reinterpret_cast<const uint16_t*>(self + 0x140) | 2);
     return callResult3;
 }
-}   // namespace ns_NiSwitchNode_LoadBinary
 
 // @f4 0x141ba73e0
 void NiNode_LinkObject();
@@ -137,7 +135,6 @@ void NiSwitchNode_RegisterStreamables(void)
 }
 
 // @f4 0x141ba7400
-namespace ns_NiSwitchNode_SaveBinary {
 class BinaryStream_141ba7400
 {
 public:
@@ -209,7 +206,6 @@ void NiSwitchNode_NiNode_SaveBinary::NiSwitchNode_SaveBinary(Stream_141ba7400* s
     out = stream->binary;
     out->position += out->Write(&updateFlags, 4);
 }
-}   // namespace ns_NiSwitchNode_SaveBinary
 
 // @f4 0x141ba7480
 namespace ns_NiSwitchNode_IsEqual {
@@ -686,7 +682,6 @@ void NiSwitchNode::clearChildCount(uint32_t index, uint64_t arg3, uint64_t arg4)
 }   // namespace ns_NiSwitchNode_SetAt_NiPointer
 
 // @f4 0x141ba7a50
-namespace ns_NiSwitchNode_UpdateControllers {
 // src: reasoned layout. The culling process (bit 0 of +0x10 asks for controller callbacks).
 struct SwitchCullingProcess {
     void* unk00;
@@ -861,7 +856,6 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
         NiNode_UpdateControllers(node, culler);
     }
 }
-}   // namespace ns_NiSwitchNode_UpdateControllers
 
 // @f4 0x141ba7af0
 namespace ns_NiSwitchNode_UpdateDownwardPass {
@@ -1778,7 +1772,6 @@ const NiRTTI* NiSwitchNode::GetRTTI() const
 }   // namespace ns_NiSwitchNode_GetRTTI
 
 // @f4 0x141ba82b0
-namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1789,7 +1782,6 @@ struct UnkObject {
 unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkObject* self) {
     return self->unk12;
 }
-}   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize
 
 // @f4 0x141ba82c0
 namespace ns_NiSwitchNode_GetUpdateControllers {

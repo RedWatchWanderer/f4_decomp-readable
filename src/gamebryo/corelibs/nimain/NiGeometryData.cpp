@@ -203,7 +203,6 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiGeometryData_LoadBinary
 
 // @f4 0x141bae5f0
-namespace ns_NiGeometryData_LinkObject {
 uint64_t NiObject_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -242,7 +241,6 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
         }
     }
 }
-}   // namespace ns_NiGeometryData_LinkObject
 
 // @f4 0x141bae650
 namespace ns_NiGeometryData_RegisterStreamables {
@@ -980,7 +978,6 @@ void NiGeometryData_SetConsistency(Object* object, unsigned short bits)
 }   // namespace ns_NiGeometryData_SetConsistency
 
 // @f4 0x141baf520
-namespace ns_NiGeometryData_MarkAsChanged {
 // Shared state; a non-zero byte at 0x17 locks the dirty flags.
 struct SharedState
 {
@@ -1004,7 +1001,6 @@ void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t flags)
     if (!shared || !shared->locked)
         dirtyFlags |= flags & 0xFFF;
 }
-}   // namespace ns_NiGeometryData_MarkAsChanged
 
 // @f4 0x141baf550
 namespace ns_NiGeometryData_SetAdditionalGeometryData {
@@ -1492,7 +1488,6 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 }   // namespace ns_NiGeometryData_ChoosePivot
 
 // @f4 0x141bb02e0
-namespace ns_NiPointer_NiAdditionalGeometryData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1526,7 +1521,6 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
 
     return self;
 }
-}   // namespace ns_NiPointer_NiAdditionalGeometryData_operator_assign
 
 // @f4 0x141bb0430
 __int64 NiPointer_operator_cast_NiAdditionalGeometryData(const __int64* value)
@@ -1535,12 +1529,10 @@ __int64 NiPointer_operator_cast_NiAdditionalGeometryData(const __int64* value)
 }
 
 // @f4 0x141bb0440
-namespace ns_NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA {
 __int64 NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA
 
 // @f4 0x141bb0450
 __int64 NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2(const __int64* value)
@@ -1549,12 +1541,10 @@ __int64 NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2(const _
 }
 
 // @f4 0x141bb0460
-namespace ns_NiGeometryData_TConstPtrAccessor_NiPoint3_operator_cast_NiPoint3 {
 __int64 NiGeometryData_TConstPtrAccessor_NiPoint3_operator_cast_NiPoint3(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiGeometryData_TConstPtrAccessor_NiPoint3_operator_cast_NiPoint3
 
 // @f4 0x141bb0470
 namespace ns_NiGeometryData_TConstPtrAllocation_NiColorA_operator_cast_bool {
@@ -1780,13 +1770,11 @@ unsigned int NiGeometryData_GetCompressFlags(UnkObject* self) {
 }   // namespace ns_NiGeometryData_GetCompressFlags
 
 // @f4 0x141bb06a0
-namespace ns_NiGeometryData_GetDataAlignment {
 // Fixed result: always reports four.
 int NiGeometryData_GetDataAlignment()
 {
     return 4;
 }
-}   // namespace ns_NiGeometryData_GetDataAlignment
 
 // @f4 0x141bb06b0
 namespace ns_NiGeometryData_GetKeepFlags {
@@ -1847,7 +1835,6 @@ const NiRTTI* NiGeometryData::GetRTTI() const
 }   // namespace ns_NiGeometryData_GetRTTI
 
 // @f4 0x141bb06e0
-namespace ns_NiGeometryData_GetTextureSets {
 // src: unknown (stand-in type; address 0x141bb06e0)
 
 struct UnkClass_141bb06e0 {
@@ -1864,7 +1851,6 @@ struct UnkClass_141bb06e0 {
 int UnkClass_141bb06e0::NiGeometryData_GetTextureSets() {
     return unk16 & 1;
 }
-}   // namespace ns_NiGeometryData_GetTextureSets
 
 // @f4 0x141bb06f0
 namespace ns_NiAdditionalGeometryData_GetVBReady {
@@ -1896,7 +1882,6 @@ unsigned int NiGeometryData_GetVertexCount(UnkObject* self) {
 }   // namespace ns_NiGeometryData_GetVertexCount
 
 // @f4 0x141bb0710
-namespace ns_NiGeometryData_HasColors {
 // NiGeometryData_HasColors: whether the pointer at +0x40 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0710 {
@@ -1917,10 +1902,8 @@ bool Object_141bb0710::NiGeometryData_HasColors()
 {
     return value != 0;
 }
-}   // namespace ns_NiGeometryData_HasColors
 
 // @f4 0x141bb0720
-namespace ns_NiGeometryData_HasNormals {
 // NiGeometryData_HasNormals: whether the pointer at +0x38 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0720 {
@@ -1940,10 +1923,8 @@ bool Object_141bb0720::NiGeometryData_HasNormals()
 {
     return value != 0;
 }
-}   // namespace ns_NiGeometryData_HasNormals
 
 // @f4 0x141bb0730
-namespace ns_NiGeometryData_HasTextures {
 // NiGeometryData_HasTextures: whether the pointer at +0x48 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0730 {
@@ -1965,10 +1946,8 @@ bool Object_141bb0730::NiGeometryData_HasTextures()
 {
     return value != 0;
 }
-}   // namespace ns_NiGeometryData_HasTextures
 
 // @f4 0x141bb0740
-namespace ns_NiGeometryData_HasVertices {
 // NiGeometryData_HasVertices: whether the pointer at +0x30 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0740 {
@@ -1987,7 +1966,6 @@ bool Object_141bb0740::NiGeometryData_HasVertices()
 {
     return value != 0;
 }
-}   // namespace ns_NiGeometryData_HasVertices
 
 // @f4 0x141bb0750
 class NiGeometryData;
@@ -2126,7 +2104,6 @@ void NiGeometryData_SetNormalBinormalTangentMethod(Object* apThis, unsigned shor
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 
 // @f4 0x141bb0870
-namespace ns_NiGeometryData_SetNumTextureSets {
 // Reasoned: sets bit 0 of the 16-bit flags at 0x16 from the argument's bit 0.
 struct NiGeometryData_SetNumTextureSets_Object
 {
@@ -2140,7 +2117,6 @@ void NiGeometryData_SetNumTextureSets_Object::NiGeometryData_SetNumTextureSets(u
 {
     flags = (flags & 0xFFFE) | (value & 1);
 }
-}   // namespace ns_NiGeometryData_SetNumTextureSets
 
 // @f4 0x142aef0b0
 namespace ns_init_NiGeometryData_ms_RTTI {

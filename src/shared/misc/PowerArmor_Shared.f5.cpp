@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x1429b3740
-namespace ns_init_PowerArmor_fWorkbenchMaxPowerArmorDistance {
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);
@@ -28,4 +27,3 @@ int init_PowerArmor_fWorkbenchMaxPowerArmorDistance() {
     etMemContextS = prev;
     return atexit_atonexit(atexit_PowerArmor_fWorkbenchMaxPowerArmorDistance);
 }
-}   // namespace ns_init_PowerArmor_fWorkbenchMaxPowerArmorDistance

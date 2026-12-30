@@ -1764,7 +1764,6 @@ void BShkbUtils_DataToSave_dtor(Object* apThis)
 }   // namespace ns_BShkbUtils_DataToSave_dtor
 
 // @f4 0x1416385e0
-namespace ns_BShkbUtils_GraphTraverser_dtor {
 extern "C" {
     void BSTBTreePolicy_dtor_hkbNode(void* param);
     void BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor(void* param);
@@ -1774,7 +1773,6 @@ void BShkbUtils_GraphTraverser_dtor(void* self) {
     BSTBTreePolicy_dtor_hkbNode((uint8_t*)self + 0x40);
     BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor(self);
 }
-}   // namespace ns_BShkbUtils_GraphTraverser_dtor
 
 // @f4 0x141638600
 namespace ns_hkaSkeleton_LocalFrameOnBone_dtor {
@@ -2806,7 +2804,6 @@ Array& Array::hkArray_short_hkContainerHeapAllocator_operator_assign(const Array
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x141639ab0
-namespace ns_hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph {
 void hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2830,10 +2827,8 @@ void hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph(SharedObject** slo
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph
 
 // @f4 0x141639b40
-namespace ns_hkRefPtr_hkbBehaviorGraph_operator_assign {
 void hkRefPtr_hkbBehaviorGraph_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2857,10 +2852,8 @@ void hkRefPtr_hkbBehaviorGraph_operator_assign(SharedObject** slot, SharedObject
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbBehaviorGraph_operator_assign
 
 // @f4 0x141639bd0
-namespace ns_hkRefPtr_hkbProjectData_operator_assign {
 void hkRefPtr_hkbProjectData_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2884,7 +2877,6 @@ void hkRefPtr_hkbProjectData_operator_assign(SharedObject** slot, SharedObject* 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbProjectData_operator_assign
 
 // @f4 0x141639c60
 namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign {
@@ -2900,7 +2892,6 @@ void* BShkbUtils_ClipGeneratorSaveData_operator_assign(void* apArg1, void* apArg
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign
 
 // @f4 0x141639c90
-namespace ns_LoadedBehavior_operator_assign {
 void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void* apThis);
 
 void* LoadedBehavior_operator_assign(void* apThis)
@@ -2908,7 +2899,6 @@ void* LoadedBehavior_operator_assign(void* apThis)
 	BSTSmartPointer_operator_assign_hkbBehaviorGraph(apThis);
 	return apThis;
 }
-}   // namespace ns_LoadedBehavior_operator_assign
 
 // @f4 0x141639cb0
 namespace ns_hkaSkeleton_LocalFrameOnBone_operator_assign {
@@ -3203,28 +3193,22 @@ Element* BSTArray_operator_index_PushedSpeedContourInfo(SmallArray* array, unsig
 }   // namespace ns_BSTArray_operator_index_PushedSpeedContourInfo
 
 // @f4 0x14163a330
-namespace ns_BSTArray_operator_index_SavedActiveTransitionInfo {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint64_t* GetQwordArrayEntryAt8Stride48(const uint64_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 9;
 }
-}   // namespace ns_BSTArray_operator_index_SavedActiveTransitionInfo
 
 // @f4 0x14163a340
-namespace ns_BSTArray_operator_index_SavedIntervalTransitionInfo {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint64_t* GetQwordArrayEntryAt8Stride18(const uint64_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 3;
 }
-}   // namespace ns_BSTArray_operator_index_SavedIntervalTransitionInfo
 
 // @f4 0x14163a350
-namespace ns_BSTArray_operator_index_SavedLookAtModifierBoneData {
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
 const uint8_t* GetArrayEntryAt8StrideFC(const uint8_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 0xfc;
 }
-}   // namespace ns_BSTArray_operator_index_SavedLookAtModifierBoneData
 
 // @f4 0x14163a360
 namespace ns_BSTArray_operator_index_BShkbAnimationGraph {
@@ -3303,7 +3287,6 @@ Item* Object::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_B
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2
 
 // @f4 0x14163a3a0
-namespace ns_hkArrayBase_short_operator_index {
 // A run of 16-bit values that starts at the pointer at +0x0, indexed by a signed slot number.
 struct ShortRun
 {
@@ -3317,7 +3300,6 @@ unsigned short* ShortRun::hkArrayBase_short_operator_index(int a_index)
 {
 	return &m_values[a_index];
 }
-}   // namespace ns_hkArrayBase_short_operator_index
 
 // @f4 0x14163a3b0
 namespace ns_hkArrayBase_hkbNodeInfo_operator_index {
@@ -3534,292 +3516,220 @@ Element* hkFixedArray_CachedBodyInitData_operator_index(const Array* array, int 
 }   // namespace ns_hkFixedArray_CachedBodyInitData_operator_index
 
 // @f4 0x14163a460
-namespace ns_hkPadSpu_operator_anonymous_namespace_CachedBodyInitData_ptr64 {
 __int64 hkPadSpu_operator_anonymous_namespace_CachedBodyInitData_ptr64(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkPadSpu_operator_anonymous_namespace_CachedBodyInitData_ptr64
 
 // @f4 0x14163a470
-namespace ns_hkPadSpu_operator_hkbGeneratorOutputUtils_TrackInfo_ptr64 {
 __int64 hkPadSpu_operator_hkbGeneratorOutputUtils_TrackInfo_ptr64(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkPadSpu_operator_hkbGeneratorOutputUtils_TrackInfo_ptr64
 
 // @f4 0x14163a480
-namespace ns_hkRefPtr_hkaSkeleton_operator_cast_hkaSkeleton {
 __int64 hkRefPtr_hkaSkeleton_operator_cast_hkaSkeleton(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkaSkeleton_operator_cast_hkaSkeleton
 
 // @f4 0x14163a490
-namespace ns_hkRefPtr_hkaSkeletonMapper_operator_cast_hkaSkeletonMapper {
 __int64 hkRefPtr_hkaSkeletonMapper_operator_cast_hkaSkeletonMapper(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkaSkeletonMapper_operator_cast_hkaSkeletonMapper
 
 // @f4 0x14163a4a0
-namespace ns_hkRefPtr_hkbAnimationBindingSet_operator_cast_hkbAnimationBindingSet {
 __int64 hkRefPtr_hkbAnimationBindingSet_operator_cast_hkbAnimationBindingSet(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbAnimationBindingSet_operator_cast_hkbAnimationBindingSet
 
 // @f4 0x14163a4b0
-namespace ns_hkRefPtr_hkbCharacterStringData_operator_cast_hkbCharacterStringData {
 __int64 hkRefPtr_hkbCharacterStringData_operator_cast_hkbCharacterStringData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbCharacterStringData_operator_cast_hkbCharacterStringData
 
 // @f4 0x14163a4c0
-namespace ns_hkRefPtr_hkbHandIkDriver_operator_cast_hkbHandIkDriver {
 __int64 hkRefPtr_hkbHandIkDriver_operator_cast_hkbHandIkDriver(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbHandIkDriver_operator_cast_hkbHandIkDriver
 
 // @f4 0x14163a4d0
-namespace ns_hkRefPtr_hkbHandIkDriverInfo_operator_cast_hkbHandIkDriverInfo {
 __int64 hkRefPtr_hkbHandIkDriverInfo_operator_cast_hkbHandIkDriverInfo(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbHandIkDriverInfo_operator_cast_hkbHandIkDriverInfo
 
 // @f4 0x14163a4e0
-namespace ns_hkRefPtr_hkbRagdollDriver_operator_cast_hkbRagdollDriver {
 __int64 hkRefPtr_hkbRagdollDriver_operator_cast_hkbRagdollDriver(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbRagdollDriver_operator_cast_hkbRagdollDriver
 
 // @f4 0x14163a4f0
-namespace ns_hkRefPtr_hkbSymbolIdMap_operator_cast_hkbSymbolIdMap {
 __int64 hkRefPtr_hkbSymbolIdMap_operator_cast_hkbSymbolIdMap(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbSymbolIdMap_operator_cast_hkbSymbolIdMap
 
 // @f4 0x14163a500
-namespace ns_hkRefPtr_hkbnpPhysicsInterface_operator_cast_hkbnpPhysicsInterface {
 __int64 hkRefPtr_hkbnpPhysicsInterface_operator_cast_hkbnpPhysicsInterface(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbnpPhysicsInterface_operator_cast_hkbnpPhysicsInterface
 
 // @f4 0x14163a510
-namespace ns_hkRefPtr_hknpPhysicsSystem_operator_cast_hknpPhysicsSystem {
 __int64 hkRefPtr_hknpPhysicsSystem_operator_cast_hknpPhysicsSystem(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hknpPhysicsSystem_operator_cast_hknpPhysicsSystem
 
 // @f4 0x14163a520
-namespace ns_hkRefPtr_hkaSkeletonMapper_operator_arrow {
 __int64 hkRefPtr_hkaSkeletonMapper_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkaSkeletonMapper_operator_arrow
 
 // @f4 0x14163a530
-namespace ns_hkRefPtr_hkbBehaviorGraph_operator_arrow {
 __int64 hkRefPtr_hkbBehaviorGraph_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkbBehaviorGraph_operator_arrow
 
 // @f4 0x14163a540
-namespace ns_BSTObjectArena_Iterator_operator_arrow_ClipGeneratorSaveData {
 __int64 BSTObjectArena_Iterator_operator_arrow_ClipGeneratorSaveData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_ClipGeneratorSaveData
 
 // @f4 0x14163a550
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedLookAtModifierData {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedLookAtModifierData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedLookAtModifierData
 
 // @f4 0x14163a560
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedPoseMatchingGenData {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedPoseMatchingGenData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedPoseMatchingGenData
 
 // @f4 0x14163a570
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedStateMachineData {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedStateMachineData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedStateMachineData
 
 // @f4 0x14163a580
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedSyncClipGenData {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedSyncClipGenData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedSyncClipGenData
 
 // @f4 0x14163a590
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedTweenerModifierData {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedTweenerModifierData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedTweenerModifierData
 
 // @f4 0x14163a5a0
-namespace ns_BSTObjectArena_Iterator_operator_arrow_BSTTuple_BSFixedString {
 __int64 BSTObjectArena_Iterator_operator_arrow_BSTTuple_BSFixedString(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_BSTTuple_BSFixedString
 
 // @f4 0x14163a5b0
-namespace ns_BSTObjectArena_Iterator_operator_arrow_bool {
 __int64 BSTObjectArena_Iterator_operator_arrow_bool(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_bool
 
 // @f4 0x14163a5c0
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedActiveTransitionInfo {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedActiveTransitionInfo(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedActiveTransitionInfo
 
 // @f4 0x14163a5d0
-namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedIntervalTransitionInfo {
 __int64 BSTObjectArena_Iterator_operator_arrow_SavedIntervalTransitionInfo(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_arrow_SavedIntervalTransitionInfo
 
 // @f4 0x14163a5e0
-namespace ns_BSTArrayConstIterator_operator_mul_BShkbUtils {
 __int64 BSTArrayConstIterator_operator_mul_BShkbUtils(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_operator_mul_BShkbUtils
 
 // @f4 0x14163a5f0
-namespace ns_BSTArrayIterator_BSTEventSink_BSMovementDataChangedEvent_operator_mul {
 __int64 BSTArrayIterator_BSTEventSink_BSMovementDataChangedEvent_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BSTEventSink_BSMovementDataChangedEvent_operator_mul
 
 // @f4 0x14163a600
-namespace ns_BSTArrayIterator_BSTEventSink_BSTransformDeltaEvent_operator_mul {
 __int64 BSTArrayIterator_BSTEventSink_BSTransformDeltaEvent_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BSTEventSink_BSTransformDeltaEvent_operator_mul
 
 // @f4 0x14163a610
-namespace ns_BSTArrayIterator_BShkNonTransformController_operator_mul {
 __int64 BSTArrayIterator_BShkNonTransformController_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BShkNonTransformController_operator_mul
 
 // @f4 0x14163a620
-namespace ns_BSTArrayIterator_BShkbAnimationGraph_PushedSpeedContourInfo_operator_mul {
 __int64 BSTArrayIterator_BShkbAnimationGraph_PushedSpeedContourInfo_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BShkbAnimationGraph_PushedSpeedContourInfo_operator_mul
 
 // @f4 0x14163a630
-namespace ns_BSTSmartPointer_operator_mul_hkbBehaviorGraph {
 __int64 BSTSmartPointer_operator_mul_hkbBehaviorGraph(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_operator_mul_hkbBehaviorGraph
 
 // @f4 0x14163a640
-namespace ns_BSTObjectArena_Iterator_operator_mul_short {
 __int64 BSTObjectArena_Iterator_operator_mul_short(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_short
 
 // @f4 0x14163a650
-namespace ns_BSTObjectArena_Iterator_operator_mul_SavedDirectAtModifierData {
 __int64 BSTObjectArena_Iterator_operator_mul_SavedDirectAtModifierData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_SavedDirectAtModifierData
 
 // @f4 0x14163a660
-namespace ns_BSTObjectArena_Iterator_operator_mul_SavedLayerGeneratorData {
 __int64 BSTObjectArena_Iterator_operator_mul_SavedLayerGeneratorData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_SavedLayerGeneratorData
 
 // @f4 0x14163a670
-namespace ns_BSTObjectArena_Iterator_operator_mul_SavedManualSelectorGeneratorData {
 __int64 BSTObjectArena_Iterator_operator_mul_SavedManualSelectorGeneratorData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_SavedManualSelectorGeneratorData
 
 // @f4 0x14163a680
-namespace ns_BSTObjectArena_Iterator_operator_mul_LoadedBehavior {
 __int64 BSTObjectArena_Iterator_operator_mul_LoadedBehavior(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_LoadedBehavior
 
 // @f4 0x14163a690
-namespace ns_BSTObjectArena_Iterator_operator_mul_SavedLayerData {
 __int64 BSTObjectArena_Iterator_operator_mul_SavedLayerData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_SavedLayerData
 
 // @f4 0x14163a6a0
 namespace ns_BSTArrayConstIterator_operator_inc_BShkbUtils {
@@ -3911,7 +3821,6 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_int(Iterator* object)
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_int
 
 // @f4 0x14163a710
-namespace ns_BSTObjectArena_Iterator_operator_inc_short {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -3925,10 +3834,8 @@ uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_short
 
 // @f4 0x14163a740
-namespace ns_BSTObjectArena_Iterator_operator_inc_ClipGeneratorSaveData {
 // BSTObjectArena_Iterator_operator_inc_ClipGeneratorSaveData: advances a chunked-list iterator by one 24-byte entry, moving to the next
 // chunk (32 entries each, link at the end) when the current one is used up.
 
@@ -3958,10 +3865,8 @@ ChunkIterator* ChunkIterator::BSTObjectArena_Iterator_operator_inc_ClipGenerator
     }
     return this;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_ClipGeneratorSaveData
 
 // @f4 0x14163a770
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedDirectAtModifierData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy90ToBoundary1200(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -3975,7 +3880,6 @@ uintptr_t* AdvanceChunkIteratorBy90ToBoundary1200(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedDirectAtModifierData
 
 // @f4 0x14163a7a0
 namespace ns_BSTObjectArena_Iterator_operator_inc_SavedLayerGeneratorData {
@@ -4019,7 +3923,6 @@ extern "C" BSTObjectArena_Iterator_operator_inc_SavedLayerGeneratorData_Struct* 
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedLayerGeneratorData
 
 // @f4 0x14163a7d0
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedLookAtModifierData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy58ToBoundaryB00(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4033,7 +3936,6 @@ uintptr_t* AdvanceChunkIteratorBy58ToBoundaryB00(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedLookAtModifierData
 
 // @f4 0x14163a800
 namespace ns_BSTObjectArena_Iterator_operator_inc_SavedManualSelectorGeneratorData {
@@ -4053,7 +3955,6 @@ uintptr_t* AdvanceChunkIteratorBy18ToBoundary300(uintptr_t* fields) {
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedManualSelectorGeneratorData
 
 // @f4 0x14163a830
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedPoseMatchingGenData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy20ToBoundary400(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4067,10 +3968,8 @@ uintptr_t* AdvanceChunkIteratorBy20ToBoundary400(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedPoseMatchingGenData
 
 // @f4 0x14163a860
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedStateMachineData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy28ToBoundary500(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4084,10 +3983,8 @@ uintptr_t* AdvanceChunkIteratorBy28ToBoundary500(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedStateMachineData
 
 // @f4 0x14163a890
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedSyncClipGenData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorByA0ToBoundary1400(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4101,10 +3998,8 @@ uintptr_t* AdvanceChunkIteratorByA0ToBoundary1400(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedSyncClipGenData
 
 // @f4 0x14163a8c0
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedTweenerModifierData {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy70ToBoundaryE00(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4118,7 +4013,6 @@ uintptr_t* AdvanceChunkIteratorBy70ToBoundaryE00(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedTweenerModifierData
 
 // @f4 0x14163a8f0
 namespace ns_BSTObjectArena_Iterator_operator_inc_BSTTuple_BSFixedString {
@@ -4203,7 +4097,6 @@ extern "C" BSTObjectArena_Iterator_operator_inc_SavedLayerGeneratorData_Struct* 
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_bool
 
 // @f4 0x14163a950
-namespace ns_BSTObjectArena_Iterator_operator_inc_LoadedBehavior {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy8ToBoundary100(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4217,10 +4110,8 @@ uintptr_t* AdvanceChunkIteratorBy8ToBoundary100(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_LoadedBehavior
 
 // @f4 0x14163a980
-namespace ns_BSTObjectArena_Iterator_operator_inc_SavedActiveTransitionInfo {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy48ToBoundary900(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -4234,7 +4125,6 @@ uintptr_t* AdvanceChunkIteratorBy48ToBoundary900(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_SavedActiveTransitionInfo
 
 // @f4 0x14163a9b0
 namespace ns_BSTObjectArena_Iterator_operator_inc_SavedIntervalTransitionInfo {
@@ -4310,24 +4200,19 @@ bool ArrayEqualFunctor_operator_call_BSTTuple(void* unused, const Key* a, const 
 }   // namespace ns_ArrayEqualFunctor_operator_call_BSTTuple
 
 // @f4 0x14163aa30
-namespace ns_ArrayEqualFunctor_operator_call_BSTSmartPointer {
 bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_BSTSmartPointer
 
 // @f4 0x14163aa40
-namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_hkbNode {
 // src: reasoned - constant getter
 int BSTBTreePolicy_NoOpFunctor_operator_call_hkbNode()
 {
     return 1;
 }
-}   // namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_hkbNode
 
 // @f4 0x14163aa50
-namespace ns_NonTransControllerSyncFunctor_operator_call {
 class Visitor {
 public:
     virtual void Slot00();
@@ -4343,7 +4228,6 @@ int NonTransControllerSyncFunctor_operator_call(void* const* value, Visitor* vis
     }
     return 1;
 }
-}   // namespace ns_NonTransControllerSyncFunctor_operator_call
 
 // @f4 0x14163aa80
 namespace ns_NonTransControllerTargetFinder_operator_call {
@@ -5249,7 +5133,6 @@ void* BSTTuple_scalar_deleting_dtor_SavedTweenerModifierData(void* apArg1, int a
 }   // namespace ns_BSTTuple_scalar_deleting_dtor_SavedTweenerModifierData
 
 // @f4 0x14163b670
-namespace ns_hkRefPtr_hkbAssetBundle_scalar_deleting_dtor {
 class Shared
 {
 public:
@@ -5298,7 +5181,6 @@ Handle* Handle::hkRefPtr_hkbAssetBundle_scalar_deleting_dtor()
 	ptr = 0;
 	return this;
 }
-}   // namespace ns_hkRefPtr_hkbAssetBundle_scalar_deleting_dtor
 
 // @f4 0x14163b6e0
 namespace ns_hkRefPtr_hkbEventPayload_scalar_deleting_dtor {
@@ -6752,7 +6634,6 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(
 }   // namespace ns_GraphPhysicsStepListener_AfterWholePhysicsUpdate_GenerateGraphImpl
 
 // @f4 0x14163d020
-namespace ns_GraphPhysicsStepListener_BeforeWholePhysicsUpdate_GenerateGraphImpl {
 extern "C" {
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 void BShkbAnimationGraph_BeforeWholePhysicsUpdate(void*, void*);
@@ -6812,7 +6693,6 @@ extern "C" void GraphPhysicsStepListener_BeforeWholePhysicsUpdate_GenerateGraphI
         stream->cur = e + 1;
     }
 }
-}   // namespace ns_GraphPhysicsStepListener_BeforeWholePhysicsUpdate_GenerateGraphImpl
 
 // @f4 0x14163d140
 namespace ns_BSTObjectArena_Begin_short {
@@ -6975,7 +6855,6 @@ CursorPair CursorRange::BSTObjectArena_Begin_SavedLayerGeneratorData() {
 }   // namespace ns_BSTObjectArena_Begin_SavedLayerGeneratorData
 
 // @f4 0x14163d300
-namespace ns_BSTObjectArena_Begin_SavedLookAtModifierData {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundaryB00(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -7001,7 +6880,6 @@ uint64_t* BuildChunkIteratorAtBoundaryB00(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_SavedLookAtModifierData
 
 // @f4 0x14163d370
 namespace ns_BSTObjectArena_Begin_SavedManualSelectorGeneratorData {
@@ -7033,7 +6911,6 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_Begin_SavedManualSelectorGeneratorData
 
 // @f4 0x14163d3e0
-namespace ns_BSTObjectArena_Begin_SavedPoseMatchingGenData {
 struct StreamChunk
 {
     uint8_t payload[1024];
@@ -7081,10 +6958,8 @@ StreamIterator ChunkStream::BSTObjectArena_Begin_SavedPoseMatchingGenData() cons
         ? StreamIterator(NextReadablePosition(position, writeChunk), 0)
         : StreamIterator(firstChunk ? end : 0, firstChunk);
 }
-}   // namespace ns_BSTObjectArena_Begin_SavedPoseMatchingGenData
 
 // @f4 0x14163d450
-namespace ns_BSTObjectArena_Begin_SavedStateMachineData {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -7110,7 +6985,6 @@ uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_SavedStateMachineData
 
 // @f4 0x14163d4c0
 namespace ns_BSTObjectArena_Begin_SavedSyncClipGenData {
@@ -7294,7 +7168,6 @@ CursorPair CursorRange::BSTObjectArena_Begin_bool() {
 }   // namespace ns_BSTObjectArena_Begin_BSFixedString_bool
 
 // @f4 0x14163d680
-namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -7322,10 +7195,8 @@ Cursor* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin(Containe
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x14163d6f0
-namespace ns_BSTObjectArena_Begin_SavedActiveTransitionInfo {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary900(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -7351,7 +7222,6 @@ uint64_t* BuildChunkIteratorAtBoundary900(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_SavedActiveTransitionInfo
 
 // @f4 0x14163d760
 namespace ns_BSTObjectArena_Begin_SavedIntervalTransitionInfo {
@@ -7412,7 +7282,6 @@ EntryIterator EntryCursor::BSTObjectArena_Begin_SavedIntervalTransitionInfo() co
 }   // namespace ns_BSTObjectArena_Begin_SavedIntervalTransitionInfo
 
 // @f4 0x14163d7d0
-namespace ns_BSTObjectArena_Begin_SavedLayerData {
 struct ChunkOwner;
 
 // A 0x200-byte chunk followed by the link to the next chunk.
@@ -7459,7 +7328,6 @@ ChunkPosition ChunkReader::BSTObjectArena_Begin_SavedLayerData() const
 {
     return end == cursor ? ChunkPosition(ReadPointer(), 0) : ChunkPosition(owner ? end : 0, owner);
 }
-}   // namespace ns_BSTObjectArena_Begin_SavedLayerData
 
 // @f4 0x14163d880
 namespace ns_BSTArray_Clear_BSTEventSink_BSMovementDataChangedEvent {
@@ -7966,7 +7834,6 @@ void ScrapArr::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear(bool free
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14163ddf0
-namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Clear {
 struct QueueBlock {
     void* items[32];
     QueueBlock* next;
@@ -8041,7 +7908,6 @@ void BlockQueue::BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Clear(bool f
         }
     }
 }
-}   // namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Clear
 
 // @f4 0x14163df40
 namespace ns_BSTObjectArena_Clear_short {
@@ -9898,7 +9764,6 @@ void Kernel::BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(BSTScatt
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData
 
 // @f4 0x141640030
-namespace ns_BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData {
 uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(uint64_t, uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
@@ -9908,7 +9773,6 @@ void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t apE
         *reinterpret_cast<uint64_t*>(apEntry + 0x90) = apNext;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData
 
 // @f4 0x141640070
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData {
@@ -9987,7 +9851,6 @@ template struct BSTScatterTableKernel<BShkbManualSelectorTraits, 8>;
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData
 
 // @f4 0x1416401b0
-namespace ns_BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData {
 struct ConfiguredObject
 {
     uint8_t unk00[0xa0];
@@ -10003,10 +9866,8 @@ void BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData(ConfiguredObject*
     BSTScatterTableDefaultKVStorage_ctor_SavedSyncClipGenData(object, second, third);
     object->unkA0 = first;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData
 
 // @f4 0x1416401f0
-namespace ns_BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData {
 uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(uint64_t, uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
@@ -10016,7 +9877,6 @@ void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t apEn
         *reinterpret_cast<uint64_t*>(apEntry + 0x70) = apNext;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData
 
 // @f4 0x141640230
 namespace ns_BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator {
@@ -10290,7 +10150,6 @@ void BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph(RefObjectPtrArra
 }   // namespace ns_BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph
 
 // @f4 0x1416406b0
-namespace ns_BSTArray_DestructItems_hkbEventPayload {
 
 // An array of hkRefPtr<T> whose elements live inline at +8 while bit 31 of the first word is set, else behind the
 // pointer at +8.  src: reasoned
@@ -10317,10 +10176,8 @@ void ClearReferences(HavokReferenceSmallArray* array, unsigned int start, unsign
         pointers[i] = 0;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_hkbEventPayload
 
 // @f4 0x141640740
-namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems {
 // BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems: destroys a run of entries of an array (from the given position, the given count): each entry's object
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
@@ -10346,7 +10203,6 @@ void ObjectEntryArray::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Destruc
     for (uint32_t i = 0; i < count; ++i)
         first[i].~ObjectEntry();
 }
-}   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141640c00
 namespace ns_BSTHashMapBase_GetAt_ClipGeneratorSaveData {
@@ -10703,7 +10559,6 @@ BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* BSTScatterTab
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5
 
 // @f4 0x1416410c0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6 {
 struct WideScatterLookupEntry {
     uintptr_t key;
     uintptr_t unknown08;
@@ -10742,7 +10597,6 @@ const WideScatterLookupEntry* FindWideScatterEntry(const WideScatterLookupTable*
     }
     return match;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6
 
 // @f4 0x1416411c0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2 {
@@ -11358,7 +11212,6 @@ Entry* BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData(Table* table,
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData
 
 // @f4 0x141641950
-namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
@@ -11388,7 +11241,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData
 
 // @f4 0x1416419b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLookAtModifierData {
@@ -11635,7 +11487,6 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_SavedSyncCl
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SavedSyncClipGenData
 
 // @f4 0x141641b80
-namespace ns_BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData {
 // A slot of the table: 0x70 bytes of key and value, then the chain link (null while the slot is free).
 struct TableEntry {
     uint64_t unk00;
@@ -11683,7 +11534,6 @@ TableEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_SavedTweenerMod
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData
 
 // @f4 0x141641bd0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_bool_BSTScatterTableScrapAllocator {
@@ -12118,36 +11968,28 @@ void BShkbAnimationGraph_PushedSpeedContourInfoArraySmall24::MoveItems(uint32_t 
 }   // namespace ns_BSTArray_MoveItems_PushedSpeedContourInfo
 
 // @f4 0x141642860
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_short {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_short()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_short
 
 // @f4 0x141642870
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator
 
 // @f4 0x141642880
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_float_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_float_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141642890
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ClipGeneratorSaveData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ClipGeneratorSaveData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ClipGeneratorSaveData
 
 // @f4 0x1416428a0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData {
@@ -12166,12 +12008,10 @@ void BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData
 
 // @f4 0x1416428c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData
 
 // @f4 0x1416428d0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedManualSelectorGeneratorData {
@@ -12533,7 +12373,6 @@ unsigned char BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid(Object* apThis
 }   // namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid
 
 // @f4 0x141643850
-namespace ns_BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper {
 void BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(uint64_t* next, uint64_t value, uint64_t* count);
 
 bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* object, uint64_t source, uint64_t count)
@@ -12541,7 +12380,6 @@ bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* ob
     BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(object + 1, source, &count);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper
 
 // @f4 0x141643870
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {

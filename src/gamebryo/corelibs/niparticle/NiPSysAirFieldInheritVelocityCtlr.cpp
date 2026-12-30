@@ -152,7 +152,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor
 
 // @f4 0x141c68080
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_InterpTargetIsCorrectType {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -295,7 +294,6 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller
     }
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c68120
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue {
@@ -427,7 +425,6 @@ const NiRTTI* NiPSysAirFieldInheritVelocityCtlr::GetRTTI() const
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetRTTI
 
 // @f4 0x141c68200
-namespace ns_NiPSysAirFieldModifier_SetInheritVelocity {
 class Cls {
 public:
     uint64_t unk00;
@@ -457,7 +454,6 @@ void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float v)
     else if (v > 1.0f) { t = 1.0f; }
     m_f7c = t;
 }
-}   // namespace ns_NiPSysAirFieldModifier_SetInheritVelocity
 
 // @f4 0x142af2dc0
 struct TypeRegistration;

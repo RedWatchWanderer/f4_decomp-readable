@@ -123,7 +123,6 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Reallocate
 
 // @f4 0x14026ae90
-namespace ns_NVFlex_PinnedArrayAllocator_Deallocate {
 uint64_t flexFree_2(uint64_t);
 
 uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
@@ -138,7 +137,6 @@ uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     return 0;
 }
-}   // namespace ns_NVFlex_PinnedArrayAllocator_Deallocate
 
 // @f4 0x14026aee0
 namespace ns_PinnedArrayAllocator_lambda_95e10740_operator_call {
@@ -256,7 +254,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAl
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator
 
 // @f4 0x1429bdcf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PinnedArrayAllocator {
 extern unsigned char EmptyIdentifierSC_PinnedArrayAllocator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -264,7 +261,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PinnedArrayAllocator()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PinnedArrayAllocator, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PinnedArrayAllocator
 
 // @f4 0x142b61070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator {

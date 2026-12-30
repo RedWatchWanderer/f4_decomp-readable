@@ -278,7 +278,6 @@ __m128 hkMath_cos_hknpConvexShape(float angle)
 }   // namespace ns_hkMath_cos_hknpConvexShape
 
 // @f4 0x14164d000
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexShape {
 struct Matrix4 {
     __m128 rows[4];
 };
@@ -301,7 +300,6 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexSh
     out->rows[2] = Transform(b2, a0, a1, a2);
     out->rows[3] = Transform(b3, a0, a1, a2);
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexShape
 
 // @f4 0x14164d0f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1034,7 +1032,6 @@ BuildConfig* hknpConvexShape_buildSurfaceGeometry(SurfaceShape* self, const Buil
 }   // namespace ns_hknpConvexShape_buildSurfaceGeometry
 
 // @f4 0x141651280
-namespace ns_hkcdPointSegmentDistanceSquared_hknpConvexShape {
 // src: PC_PDB_2019 0x141651280
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpConvexShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1059,7 +1056,6 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpConvexShape(hkVector4fParamete
     }
     return distSq;
 }
-}   // namespace ns_hkcdPointSegmentDistanceSquared_hknpConvexShape
 
 // @f4 0x141651370
 namespace ns_prevFaceIdStillGood {

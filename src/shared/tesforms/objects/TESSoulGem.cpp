@@ -9,7 +9,6 @@
 #include "shared/IFormFactory.h"
 
 // @f4 0x14035b650
-namespace ns_TESSoulGem_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -33,10 +32,8 @@ int TESSoulGem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_TESSoulGem_lambda_b4f61d57_operator_call
 
 // @f4 0x14035b6b0
-namespace ns_TESSoulGem_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -61,7 +58,6 @@ int TESSoulGem_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_TESSoulGem_lambda_8070c6ed_operator_call
 
 // @f4 0x14035b6f0
 namespace ns_TESSoulGem_ctor {
@@ -215,7 +211,6 @@ void TESSoulGem::InitializeData()
 }   // namespace ns_TESSoulGem_InitializeData
 
 // @f4 0x14035b8b0
-namespace ns_TESSoulGem_GetDefaultKeyword {
 // TESSoulGem_GetDefaultKeyword: the pointer at +0x780 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -468,10 +463,8 @@ void* TESSoulGem_GetDefaultKeyword()
 {
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
-}   // namespace ns_TESSoulGem_GetDefaultKeyword
 
 // @f4 0x14035b950
-namespace ns_TESSoulGem_GetSoulLevelValue {
 extern uint32_t TESSoulGem_iSoulLevelValuePetty_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueLesser_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueCommon_uValue_str;
@@ -501,10 +494,8 @@ uint32_t GetConfiguredCategoryValue(uint32_t category) {
   }
   return value;
 }
-}   // namespace ns_TESSoulGem_GetSoulLevelValue
 
 // @f4 0x14035b990
-namespace ns_TESSoulGem_LoadImpl {
 // The parsed record the chunk handler reads from.  src: reasoned name
 struct Record {
     uint8_t m_pad00[0x2b8];
@@ -552,7 +543,6 @@ void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
         break;
     }
 }
-}   // namespace ns_TESSoulGem_LoadImpl
 
 // @f4 0x14035ba70
 namespace ns_TESSoulGem_InitItemImpl {

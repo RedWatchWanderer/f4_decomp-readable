@@ -58,7 +58,6 @@ bool Package_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 }   // namespace ns_Package_lambda_4b841932_operator_call
 
 // @f4 0x1407175c0
-namespace ns_Package_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -82,10 +81,8 @@ int Package_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_Package_lambda_b4f61d57_operator_call
 
 // @f4 0x140717620
-namespace ns_Package_lambda_8070c6ed_operator_call {
 // Package_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -115,7 +112,6 @@ uint32_t Callback::Package_lambda_8070c6ed_operator_call(void* a_key, Item* a_it
     }
     return 1;
 }
-}   // namespace ns_Package_lambda_8070c6ed_operator_call
 
 // @f4 0x140717660
 namespace ns_TESPackage_CreatePackage {
@@ -484,7 +480,6 @@ void RuntimeForm::TESPackage_SetWaiting(bool enabled)
 }   // namespace ns_TESPackage_SetWaiting
 
 // @f4 0x1407179d0
-namespace ns_TESPackage_CopyAllFlags {
 struct PackageOptions {
     unsigned char formData[0x20];
     unsigned int flags;
@@ -553,7 +548,6 @@ void TESPackage_CopyAllFlags(PackageOptions& destination, const PackageOptions& 
     SetPackageFlag(destination.flags, 29, PackageFlag(source.flags, 29));
     destination.preferredSpeed = source.preferredSpeed;
 }
-}   // namespace ns_TESPackage_CopyAllFlags
 
 // @f4 0x140717c60
 namespace ns_TESPackage_GetUnlockDoorsAtStart {
@@ -595,7 +589,6 @@ void Object::TESPackage_SetUnlockDoorsAtStart(bool a_set)
 }   // namespace ns_TESPackage_SetUnlockDoorsAtStart
 
 // @f4 0x140717c90
-namespace ns_TESPackage_GetUnlockDoorsAtEnd {
 struct FlagHolder {
     int unk00; int unk04; int unk08; int unk0c;
     int unk10; int unk14; int unk18; int unk1c;
@@ -607,7 +600,6 @@ struct FlagHolder {
 bool FlagHolder::TESPackage_GetUnlockDoorsAtEnd() const {
     return flag7;
 }
-}   // namespace ns_TESPackage_GetUnlockDoorsAtEnd
 
 // @f4 0x140717ca0
 namespace ns_TESPackage_SetUnlockDoorsAtEnd {
@@ -1004,7 +996,6 @@ bool ret = false; if ((PackData.cPackType == 15 || PackData.cPackType == 28) && 
 }   // namespace ns_TESPackage_GetDialogueNoHeadtrack
 
 // @f4 0x140718060
-namespace ns_TESPackage_GetDialogueFOV {
 extern float real_3f800000;
 
 float TESPackage_GetDialogueFOV(uint64_t self)
@@ -1029,7 +1020,6 @@ float TESPackage_GetDialogueFOV(uint64_t self)
     const float value4 = *reinterpret_cast<const float*>(value3 + 0x8);
     return value4;
 }
-}   // namespace ns_TESPackage_GetDialogueFOV
 
 // @f4 0x140718090
 namespace ns_TESPackage_GetDialogueDoNotControlTarget {
@@ -1123,7 +1113,6 @@ bool TESPackage::GetDialogueSpeakerWalkTalk()
 }   // namespace ns_TESPackage_GetDialogueSpeakerWalkTalk
 
 // @f4 0x1407180f0
-namespace ns_TESPackage_GetDialogueSpeakerDistanceTalk {
 // name: form types 0xf/0x1c
 
 struct TESFormRef {
@@ -1145,7 +1134,6 @@ float GetReferencedFormFloat(TESFormRef* ref)
     }
     return 0.0f;
 }
-}   // namespace ns_TESPackage_GetDialogueSpeakerDistanceTalk
 
 // @f4 0x140718120
 namespace ns_TESPackage_GetAcquireRadius {
@@ -2181,14 +2169,12 @@ unsigned int TESPackage_QMaxSpeed(UnkObject* self) {
 }   // namespace ns_TESPackage_QMaxSpeed
 
 // @f4 0x140718fd0
-namespace ns_TESPackage_SetMaxSpeed {
 // Stores a byte at offset 0x26 of the object.
 // src: reasoned name from the stored field offset
 void TESPackage_SetMaxSpeed(char* object, char value)
 {
     object[0x26] = value;
 }
-}   // namespace ns_TESPackage_SetMaxSpeed
 
 // @f4 0x140718fe0
 namespace ns_TESPackage_InitializeData {
@@ -4462,7 +4448,6 @@ void* TESPackage_GetEscortPackageData(Obj* self) { return self->m_type == 2 ? se
 }   // namespace ns_TESPackage_GetEscortPackageData
 
 // @f4 0x14071c730
-namespace ns_TESPackage_GetInitialTargetCount {
 struct Info {
     int PackageTarget_GetTargType();
     int PackageTarget_GetTargValue();
@@ -4481,7 +4466,6 @@ int Pkg::TESPackage_GetInitialTargetCount() {
     if (type == 2 || type == 3 || type == 0x18) return 0x7fffffff;
     return 0;
 }
-}   // namespace ns_TESPackage_GetInitialTargetCount
 
 // @f4 0x14071c7d0
 namespace ns_TESPackage_IsInterruptPackage {
@@ -6077,7 +6061,6 @@ void TESPackage::InitializeChosenPackage(Actor* apActor)
 }   // namespace ns_TESPackage_InitializeChosenPackage
 
 // @f4 0x14071e420
-namespace ns_TESPackage_GetObjectTypeFromForm {
 struct InventoryForm;
 struct FormMethods {
   void *preceding[113];
@@ -6182,7 +6165,6 @@ unsigned TESPackage_GetObjectTypeFromForm(InventoryForm *form) {
   }
   return category;
 }
-}   // namespace ns_TESPackage_GetObjectTypeFromForm
 
 // @f4 0x14071e670
 namespace ns_TESPackage_GetObjectTypeName {
@@ -6803,7 +6785,6 @@ void TESPackage_GetSecondLocationRadius(void)
 }   // namespace ns_TESPackage_GetSecondLocationRadius
 
 // @f4 0x14071eb10
-namespace ns_GetObjectbyPackObjTypeFunctor_operator_call {
 uint64_t TESPackage_FormMatchesPackageObjectType(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
@@ -6821,7 +6802,6 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arg
     }
     return 1;
 }
-}   // namespace ns_GetObjectbyPackObjTypeFunctor_operator_call
 
 // @f4 0x14071eb80
 namespace ns_Package_lambda_e75f9ae4_operator_call {
@@ -6846,7 +6826,6 @@ int32_t Package_lambda_5246dfff_operator_call(void** owner)
 }   // namespace ns_Package_lambda_5246dfff_operator_call
 
 // @f4 0x14071ebd0
-namespace ns_Package_lambda_7c768cf6_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -6866,10 +6845,8 @@ int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_Package_lambda_7c768cf6_operator_call
 
 // @f4 0x14071ec00
-namespace ns_Package_lambda_7c768cf6_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -6889,17 +6866,14 @@ int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_Package_lambda_7c768cf6_helper_func_cdecl
 
 // @f4 0x14071ec80
-namespace ns_Package_lambda_9ca21981_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_Package_lambda_9ca21981_ctor
 
 // @f4 0x14071ec90
 namespace ns_Package_lambda_9ca21981_operator_call {
@@ -7485,7 +7459,6 @@ void* TESPackage_GetPackageTarget(UnkObject* self) {
 }   // namespace ns_TESPackage_GetPackageTarget
 
 // @f4 0x14071f550
-namespace ns_TESPackage_GetRefCount {
 struct C {
     long long unk00;
     long long unk08;
@@ -7522,7 +7495,6 @@ unsigned int TESPackage_GetRefCount(C* self)
 {
     return self->unkc4;
 }
-}   // namespace ns_TESPackage_GetRefCount
 
 // @f4 0x14071f560
 namespace ns_PackageSchedule_GetStartDate {
@@ -7549,10 +7521,8 @@ int PackageSchedule_GetStartDayOfWeek(UnkObject* self) {
 }   // namespace ns_PackageSchedule_GetStartDayOfWeek
 
 // @f4 0x14071f580
-namespace ns_PackageSchedule_GetStartMonth {
 // src: reasoned name: reads a signed byte and widens it to int.
 int ReadSignedByte(const signed char *value) { return *value; }
-}   // namespace ns_PackageSchedule_GetStartMonth
 
 // @f4 0x14071f590
 namespace ns_TESPackage_GetUsePrefSpeed {
@@ -7604,7 +7574,6 @@ bool TESPackage_GuardGetTargetIsLinkedRef(const Flags* apThis)
 }   // namespace ns_TESPackage_GuardGetTargetIsLinkedRef
 
 // @f4 0x14071f5c0
-namespace ns_Actor_IsMountDismount {
 // Reasoned: bit 3 of the flags at 0x43c.
 struct Actor_IsMountDismount_Object
 {
@@ -7621,7 +7590,6 @@ bool Actor_IsMountDismount_Object::Actor_IsMountDismount() const
 {
     return IsBit();
 }
-}   // namespace ns_Actor_IsMountDismount
 
 // @f4 0x14071f5d0
 namespace ns_TESPackage_IsPackageOwner {
@@ -8172,7 +8140,6 @@ void Object::TESPackage_SetFOEnableGreetCorpseBehavior(bool a_set)
 }   // namespace ns_TESPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x14071f890
-namespace ns_TESPackage_SetFOEnableHellosToPlayer {
 void TESPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
 {
     char* property = static_cast<char*>(alphaProperty);
@@ -8182,7 +8149,6 @@ void TESPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
     else
         flags &= ~1;
 }
-}   // namespace ns_TESPackage_SetFOEnableHellosToPlayer
 
 // @f4 0x14071f8b0
 namespace ns_TESPackage_SetFOEnableIdleChatterBehavior {
@@ -8210,7 +8176,6 @@ void Object::TESPackage_SetFOEnableIdleChatterBehavior(bool a_set)
 }   // namespace ns_TESPackage_SetFOEnableIdleChatterBehavior
 
 // @f4 0x14071f8d0
-namespace ns_TESPackage_SetFOEnableIdleChatterOffforScene {
 struct Obj_TESPackage_SetFOEnableIdleChatterOffforScene {
     char pad[0x28];
     uint16_t flags;
@@ -8222,7 +8187,6 @@ void TESPackage_SetFOEnableIdleChatterOffforScene(Obj_TESPackage_SetFOEnableIdle
     else
         self->flags &= ~0x400;
 }
-}   // namespace ns_TESPackage_SetFOEnableIdleChatterOffforScene
 
 // @f4 0x14071f8f0
 namespace ns_TESPackage_SetFOEnableObserveCombatBehavior {
@@ -8472,7 +8436,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Package
 
 // @f4 0x142a62700
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Package {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -8480,7 +8443,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Package
 
 // @f4 0x142a62710
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package {
@@ -8782,7 +8744,6 @@ void init_DEG_1_Package()
 }
 
 // @f4 0x142a62950
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Package {
 extern unsigned char EmptyIdentifierSC_Package[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8790,7 +8751,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Package()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Package, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Package
 
 // @f4 0x142a62960
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Package {
@@ -8895,7 +8855,6 @@ void init_bhkConvert_vHk2BSScaleSC_Package()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Package
 
 // @f4 0x142bbc7b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Package {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -8910,7 +8869,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Package
 
 // @f4 0x142bbc810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package {

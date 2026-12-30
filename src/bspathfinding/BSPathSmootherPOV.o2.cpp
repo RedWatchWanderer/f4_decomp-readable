@@ -689,7 +689,6 @@ uint32_t BSTArray_Add_BSPathSmootherPOVNode(SmallPointerArray* array, void* cons
 }   // namespace ns_BSTArray_Add_BSPathSmootherPOVNode
 
 // @f4 0x1424d4610
-namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -708,7 +707,6 @@ uint32_t BSTArray_BSNavmesh_BSScrapArrayAllocator_Add(ScrapArray* array, void** 
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_Add
 
 // @f4 0x1424d4670
 class BSScrapArrayAllocator;

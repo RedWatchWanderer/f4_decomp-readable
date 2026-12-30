@@ -4,7 +4,6 @@
 #include "types/QuestMenuUtils.h"
 
 // @f4 0x140c4b790
-namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -21,7 +20,6 @@ int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call
 
 // @f4 0x140c4b7c0
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -41,7 +39,6 @@ void QuestMenuUtils_SetDisplayingMiscObjectives()
 }
 
 // @f4 0x140c4b800
-namespace ns_QuestMenuUtils_IsValidForJournal {
 struct RaceData {
     uint8_t unk00[0xf7];
     uint8_t type;
@@ -71,7 +68,6 @@ bool StateCheck::QuestMenuUtils_IsValidForJournal() {
     }
     return false;
 }
-}   // namespace ns_QuestMenuUtils_IsValidForJournal
 
 // @f4 0x140c4b840
 typedef int QUEST_TYPE;

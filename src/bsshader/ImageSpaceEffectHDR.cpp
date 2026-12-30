@@ -209,7 +209,6 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
 }   // namespace ns_ImageSpaceEffectHDR_Setup
 
 // @f4 0x142869a30
-namespace ns_ImageSpaceEffectHDR_ClearAdaptedLight {
 extern "C" {
     void ImageSpaceTexture_ClearTexture(void* param_rcx);
 }
@@ -229,7 +228,6 @@ void ImageSpaceEffectHDR_ClearAdaptedLight()
 
     ImageSpaceEffectHDR_bClearAdaptedLight = 0;
 }
-}   // namespace ns_ImageSpaceEffectHDR_ClearAdaptedLight
 
 // @f4 0x142869a60
 namespace ns_ImageSpaceEffectHDR_UpdateParams {
@@ -472,7 +470,6 @@ extern "C" void ImageSpaceTexture_ReleaseTarget(Cls* self)
 }   // namespace ns_ImageSpaceTexture_ReleaseTarget
 
 // @f4 0x142869ec0
-namespace ns_ImageSpaceEffectHDR_Shutdown {
 extern "C" {
     void ImageSpaceTexture_ClearTexture(void* param_rcx);
 }
@@ -492,7 +489,6 @@ void ImageSpaceEffectHDR_Shutdown()
 
     ImageSpaceEffectHDR_bClearAdaptedLight = 0;
 }
-}   // namespace ns_ImageSpaceEffectHDR_Shutdown
 
 // @f4 0x142b4cf90
 void atexit_atonexit(void (*)());

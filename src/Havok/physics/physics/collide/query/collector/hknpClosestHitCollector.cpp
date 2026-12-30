@@ -9,7 +9,6 @@
 #include <new>
 
 // @f4 0x1414ae7e0
-namespace ns_hknpClosestHitCollector_addHit {
 union ExtentValue
 {
     float value;
@@ -86,7 +85,6 @@ void hknpClosestHitCollector_addHit(Dest* dest, const Source* source)
         dest->broadcast = _mm_set1_ps(source->extent.value);
     }
 }
-}   // namespace ns_hknpClosestHitCollector_addHit
 
 // @f4 0x1414ae870
 void hkSimdFloat32_load_1(float* destination, float* source)
@@ -97,7 +95,6 @@ void hkSimdFloat32_load_1(float* destination, float* source)
 }
 
 // @f4 0x1414ae880
-namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_1_apply {
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -109,7 +106,6 @@ void LocalHkVector4::hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const flo
 {
     quad = _mm_set1_ps(value);
 }
-}   // namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_1_apply
 
 // @f4 0x1414ae890
 void hkSimdReal_AdvancedInterface_unrollf_load_2_apply(float* destination, float* source)

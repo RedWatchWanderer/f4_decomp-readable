@@ -83,7 +83,6 @@ void hkbLookAtModifier_setInternalState(Dest* dest, Source* src)
 }   // namespace ns_hkbLookAtModifier_setInternalState
 
 // @f4 0x141fd1b80
-namespace ns_hkbLookAtModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -100,7 +99,6 @@ Object* hkbLookAtModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbLookAtModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbLookAtModifierInternalState_ctor
 
 // @f4 0x141fd1ba0
 namespace ns_hkbLookAtModifierInternalState_operator_new {

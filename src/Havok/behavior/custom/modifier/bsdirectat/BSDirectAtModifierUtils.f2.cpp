@@ -43,7 +43,6 @@ float hkMath_clamp_float_float_int(float x, float mi, int ma)
 }
 
 // @f4 0x142007e20
-namespace ns_WrapForNoYawLimit {
 class BSDirectAtModifier {
 public:
     char modifierState[0xc4];
@@ -73,4 +72,3 @@ hkBool WrapForNoYawLimit(BSDirectAtModifier& arMod, float& aYawTargetOffset)
     }
     return adjusted;
 }
-}   // namespace ns_WrapForNoYawLimit

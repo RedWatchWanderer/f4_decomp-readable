@@ -10,7 +10,6 @@
 #include "types/BSPathingAvoidNode.h"
 
 // @f4 0x142562240
-namespace ns_BSPathingRestrictions_Write {
 
 
 // src: PDB 1.10.155
@@ -62,10 +61,8 @@ void BSPathingRestrictions_Write(BSPathingRestrictions* restrictions, BSPathingS
 
     BSPathingSearchAreaRestrictions_Write(&restrictions->AreaRestrictions, arStream);
 }
-}   // namespace ns_BSPathingRestrictions_Write
 
 // @f4 0x1425623e0
-namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions {
 struct Counted {
     char unused0[0x18];
     volatile long refCount;
@@ -89,4 +86,3 @@ Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestriction
     }
     return holder;
 }
-}   // namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions

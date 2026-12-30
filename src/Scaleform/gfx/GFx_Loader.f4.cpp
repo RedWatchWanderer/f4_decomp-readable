@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1420414c0
-namespace ns_Scaleform_GFx_Loader_InitLoader {
 // GFx::ParseControl vftable
 extern const void* const Scaleform_GFx_ParseControl_vftable[];
 
@@ -186,4 +185,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_Loader_InitLoader

@@ -5,12 +5,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df1430
-namespace ns_cleanupLoadedObjectBSIStateManagerModifierBSiStateData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjectBSIStateManagerModifierBSiStateData()
 {
 }
-}   // namespace ns_cleanupLoadedObjectBSIStateManagerModifierBSiStateData
 
 // @f4 0x141df1440
 namespace ns_finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener {

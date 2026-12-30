@@ -632,7 +632,6 @@ float DownloadFlow::GetProgress() {
 }   // namespace ns_bnet_DownloadFlow_GetProgress
 
 // @f4 0x14261d630
-namespace ns_bnet_DownloadFlow_IsLastCdpChunk {
 extern "C" {
     bool bnet_DownloadFlow_IsLastCdpChunk(void* param_rcx);
 }
@@ -656,10 +655,8 @@ extern "C" bool bnet_DownloadFlow_IsLastCdpChunk(void* param_rcx) {
     bool result = (self->field_14a8 == rdx);
     return result;
 }
-}   // namespace ns_bnet_DownloadFlow_IsLastCdpChunk
 
 // @f4 0x14261d650
-namespace ns_bnet_DownloadFlow_IsOverflowEmpty {
 // Reasoned: whether the read position (0x1520) has caught up with the write position (0x101928).
 struct bnet_DownloadFlow_IsOverflowEmpty_Queue
 {
@@ -675,7 +672,6 @@ bool bnet_DownloadFlow_IsOverflowEmpty_Queue::bnet_DownloadFlow_IsOverflowEmpty(
 {
     return readPosition == writePosition ? true : false;
 }
-}   // namespace ns_bnet_DownloadFlow_IsOverflowEmpty
 
 // @f4 0x14261d930
 namespace ns_bnet_DownloadFlow_OnCdpChunkDownloaded {
@@ -817,7 +813,6 @@ void bnet_DownloadFlow_OnCdpChunkDownloaded(Object* object, void* unused, Block*
 }   // namespace ns_bnet_DownloadFlow_OnCdpChunkDownloaded
 
 // @f4 0x14261db30
-namespace ns_bnet_DownloadFlow_OnChunkDestruction {
 struct StateObject
 {
     uint8_t unk00[0x120];
@@ -843,7 +838,6 @@ void bnet_DownloadFlow_OnChunkDestruction(StateObject* object, void* handle)
     object->state = 3;
     object->flag = 1;
 }
-}   // namespace ns_bnet_DownloadFlow_OnChunkDestruction
 
 // @f4 0x14261db70
 extern unsigned char str_Download_stat_increment_failed_Server_me[];
@@ -907,7 +901,6 @@ void bnet_DownloadFlow_OnDownloadStatIncremented(__int64 a0, __int64 a1, __int64
 }
 
 // @f4 0x14261df40
-namespace ns_bnet_DownloadFlow_ResetOverflow {
 struct Range1508 {
     uint64_t begin;
     uint64_t end;
@@ -939,4 +932,3 @@ void bnet_DownloadFlow_ResetOverflow(Owner* owner)
     range->length = 0;
     owner->counter = 0;
 }
-}   // namespace ns_bnet_DownloadFlow_ResetOverflow

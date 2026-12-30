@@ -1765,7 +1765,6 @@ void BSScript_UnlinkedTypes_Object_dtor(int64_t self)
 }   // namespace ns_BSScript_UnlinkedTypes_Object_dtor
 
 // @f4 0x14278f290
-namespace ns_BSScript_UnlinkedTypes_CountInstructionInfo_operator_call_Opcode {
 uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 6);
@@ -1785,7 +1784,6 @@ uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1
     }
     return 1;
 }
-}   // namespace ns_BSScript_UnlinkedTypes_CountInstructionInfo_operator_call_Opcode
 
 // @f4 0x14278f2d0
 namespace ns_BSScript_UnlinkedTypes_CountInstructionInfo_operator_call_Argument {
@@ -2326,13 +2324,11 @@ namespace UnlinkedTypes
 }   // namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_operator_call_Opcode
 
 // @f4 0x14278f8e0
-namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode()
 {
     return 0x1;
 }
-}   // namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode
 
 // @f4 0x14278f8f0
 namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument {
@@ -7027,7 +7023,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void
 }
 
 // @f4 0x142793630
-namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -7038,19 +7033,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(vo
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2
 
 // @f4 0x142793650
-namespace ns_BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
 // @f4 0x142793660
-namespace ns_BSTScatterTableKernel_InitializeTable_uint_BSTScatterTableScrapAllocator {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -7073,7 +7064,6 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
             slots->next = 0;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142793680
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTScatterTableScrapAllocator {
@@ -7110,7 +7100,6 @@ uint64_t BSBitReader_Peek(const Reader* reader, uint64_t count)
 }   // namespace ns_BSBitReader_Peek
 
 // @f4 0x1427936e0
-namespace ns_BSBitWriter_Poke {
 struct BitWriter
 {
     uint64_t* words;
@@ -7130,7 +7119,6 @@ void BSBitWriter_Poke(BitWriter* writer, uint64_t value, uint64_t bitCount)
         writer->words[1] = (writer->words[1] & ~(mask >> remaining)) | (value >> remaining);
     }
 }
-}   // namespace ns_BSBitWriter_Poke
 
 // @f4 0x142793810
 namespace ns_BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator {

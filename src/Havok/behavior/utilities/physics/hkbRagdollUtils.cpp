@@ -436,7 +436,6 @@ void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
 }
 
 // @f4 0x1418a83f0
-namespace ns_hkbRagdollUtils_driveControllerToPose {
 struct Target {
     virtual void unk00();
     virtual void unk08();
@@ -481,7 +480,6 @@ void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* in
         (*out)->unk20(context, f);
     }
 }
-}   // namespace ns_hkbRagdollUtils_driveControllerToPose
 
 // @f4 0x1418a8460
 namespace ns_hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose {

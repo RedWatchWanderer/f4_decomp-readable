@@ -259,7 +259,6 @@ float LerpByFactor(float t, float start, float end)
 }
 
 // @f4 0x14123ba90
-namespace ns_CombatAIFormulas_Interpolate_3 {
 // Blends between the two ranges depending on the factor.  src: reasoned name
 float CombatAIFormulas_Interpolate_3(float fFactor, float fFrom, float fMiddle, float fTo)
 {
@@ -272,19 +271,15 @@ float CombatAIFormulas_Interpolate_3(float fFactor, float fFrom, float fMiddle, 
 
     return fResult;
 }
-}   // namespace ns_CombatAIFormulas_Interpolate_3
 
 // @f4 0x14123bb50
-namespace ns_CombatAIFormulas_Approach {
 // Linear interpolation from start to end by t.  src: reasoned name
 float Lerp(float start, float end, float t)
 {
     return (end - start) * t + start;
 }
-}   // namespace ns_CombatAIFormulas_Approach
 
 // @f4 0x14123bb70
-namespace ns_CombatAIFormulas_lambda_b234320d_operator_call {
 // A comparer whose test is whether a 16-bit key equals the value it is given.
 struct KeyComparer
 {
@@ -295,10 +290,8 @@ bool KeyComparer::CombatAIFormulas_lambda_b234320d_operator_call(const unsigned 
 {
 	return a_key == a_value;
 }
-}   // namespace ns_CombatAIFormulas_lambda_b234320d_operator_call
 
 // @f4 0x14123bb80
-namespace ns_CombatAIFormulas_lambda_b234320d_helper_func_cdecl {
 struct UnkObject {
     uint16_t unk00;
 };
@@ -308,10 +301,8 @@ bool CombatAIFormulas_lambda_b234320d_helper_func_cdecl(UnkObject* obj, uint16_t
 {
     return obj->unk00 == candidate;
 }
-}   // namespace ns_CombatAIFormulas_lambda_b234320d_helper_func_cdecl
 
 // @f4 0x14123bb90
-namespace ns_CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_GenericShape_const_ptr64_unsigned_short {
 // A global singleton instance.
 extern char CombatAIFormulas_lambda_b234320d_helper_func_cdecl_address[];
 
@@ -320,7 +311,6 @@ void* CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_G
 {
     return CombatAIFormulas_lambda_b234320d_helper_func_cdecl_address;
 }
-}   // namespace ns_CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_GenericShape_const_ptr64_unsigned_short
 
 // @f4 0x14123bba0
 void* CombatAIFormulas_lambda_463b270b_ctor(void** self, void* value) { *self = value; return self; }
@@ -594,7 +584,6 @@ void init_DEG_360_CombatAIFormulas()
 }   // namespace ns_init_DEG_360_CombatAIFormulas
 
 // @f4 0x142ac1810
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -602,7 +591,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas
 
 // @f4 0x142ac1820
 extern float fHk2BSScaleSC_CombatAIFormulas;

@@ -278,7 +278,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySubMenu
 
 // @f4 0x142a89810
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySubMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -286,10 +285,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySubMenu
 
 // @f4 0x142a89820
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboySubMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -302,7 +299,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboySubMenu
 
 // @f4 0x142a89870
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySubMenu {
@@ -359,7 +355,6 @@ void init_DEG_1_PipboySubMenu()
 }
 
 // @f4 0x142a898e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySubMenu {
 extern unsigned char EmptyIdentifierSC_PipboySubMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -367,7 +362,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySubMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboySubMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySubMenu
 
 // @f4 0x142a898f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboySubMenu {

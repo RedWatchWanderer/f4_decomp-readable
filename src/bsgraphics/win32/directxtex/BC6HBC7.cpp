@@ -2622,14 +2622,12 @@ Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float factor) const
 }   // namespace ns_DirectX_HDRColorA_operator_mul_float
 
 // @f4 0x141d65aa0
-namespace ns_DirectX_HDRColorA_operator_mul_BC6HBC7 {
 
 struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const; };
 float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const
 {
     return x * o.x + y * o.y + z * o.z + w * o.w;
 }
-}   // namespace ns_DirectX_HDRColorA_operator_mul_BC6HBC7
 
 // @f4 0x141d65ae0
 namespace ns_DirectX_HDRColorA_operator_sub {
@@ -2662,7 +2660,6 @@ Vector4 Vector4::DirectX_HDRColorA_operator_add(const Vector4& right) const
 }   // namespace ns_DirectX_HDRColorA_operator_add
 
 // @f4 0x141d65b80
-namespace ns_DirectX_HDRColorA_operator_mul_assign {
 struct Vec4_DirectX_HDRColorA_operator_mul_assign {
     float x, y, z, w;
 };
@@ -2674,7 +2671,6 @@ Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assig
     v->w *= s;
     return v;
 }
-}   // namespace ns_DirectX_HDRColorA_operator_mul_assign
 
 // @f4 0x141d65bc0
 namespace ns_DirectX_HDRColorA_operator_add_assign {
@@ -2770,7 +2766,6 @@ Object* DirectX_INTColor_operator_and_assign(Object* apThis, Arg1* apArg1)
 }   // namespace ns_DirectX_INTColor_operator_and_assign
 
 // @f4 0x141d65cf0
-namespace ns_DirectX_INTColor_Clamp {
 struct IntTriple
 {
     int unknown000;
@@ -2785,7 +2780,6 @@ IntTriple* DirectX_INTColor_Clamp(IntTriple* object, int lo, int hi)
     object->unknown008 = std::min(hi, std::max(lo, object->unknown008));
     return object;
 }
-}   // namespace ns_DirectX_INTColor_Clamp
 
 // @f4 0x141d65df0
 extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, uint64_t count)

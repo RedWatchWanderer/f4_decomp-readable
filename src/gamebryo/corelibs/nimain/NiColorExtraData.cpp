@@ -14,7 +14,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141bd0e80
-namespace ns_NiColorExtraData_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -47,7 +46,6 @@ void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u242 = apThis->u24;
 	apArg1->u24 = u242;
 }
-}   // namespace ns_NiColorExtraData_CopyMembers
 
 // @f4 0x141bd0ec0
 extern "C" {
@@ -80,7 +78,6 @@ void NiColorExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd0f20
-namespace ns_NiColorExtraData_SaveBinary {
 struct Arg;
 
 // src: reasoned name
@@ -105,7 +102,6 @@ void Owner::NiColorExtraData_SaveBinary(Arg* arg)
     NiExtraData_SaveBinary(this, arg);
     NiColorA_SaveBinary(&member, arg);
 }
-}   // namespace ns_NiColorExtraData_SaveBinary
 
 // @f4 0x141bd1080
 namespace ns_NiColorExtraData_ctor_NiColorA {
@@ -212,7 +208,6 @@ void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src)
 }
 
 // @f4 0x141bd1170
-namespace ns_NiColorExtraData_SetValue_NiColor {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -239,7 +234,6 @@ extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStru
     dest->unk1c = src->unk04;
     dest->unk20 = src->unk08;
 }
-}   // namespace ns_NiColorExtraData_SetValue_NiColor
 
 // @f4 0x141bd1190
 void NiColorExtraData_CreateObject();

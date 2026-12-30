@@ -701,13 +701,11 @@ void *GetEmbeddedReferenceListValue(const void *owner, uint32_t index) {
 }   // namespace ns_TESFile_GetIndexName
 
 // @f4 0x14012f9f0
-namespace ns_TESFile_GetIndexCount {
 uint32_t TESFile_GetIndexCount(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uint32_t*>(data + 0x358);
 }
-}   // namespace ns_TESFile_GetIndexCount
 
 // @f4 0x14012fa00
 namespace ns_TESFile_GetFileIndex {
@@ -750,11 +748,9 @@ uint32_t TableObj::TESFile_GetFileIndex(const void* target) {
 }   // namespace ns_TESFile_GetFileIndex
 
 // @f4 0x14012fa40
-namespace ns_TESFile_ClearMasters {
 extern "C" void TESFile_ClearMasterLists(void* self);
 // src: PC_PDB_2019 0x14012fa40
 void TESFile_ClearMasters(void* self) { TESFile_ClearMasterLists(self); }
-}   // namespace ns_TESFile_ClearMasters
 
 // @f4 0x1401301c0
 namespace ns_TESFile_DependsOnMaster {
@@ -1047,12 +1043,10 @@ void Object::TESFile_ClearCompileIndex()
 }   // namespace ns_TESFile_ClearCompileIndex
 
 // @f4 0x140130540
-namespace ns_TESFile_IsCompiledFile {
 bool TESFile_IsCompiledFile(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffu;
 }
-}   // namespace ns_TESFile_IsCompiledFile
 
 // @f4 0x140130560
 namespace ns_TESFile_CheckValidIDForSmallFile {
@@ -2054,14 +2048,12 @@ void *ResolvePreparedReferenceHandle(void *object) {
 }   // namespace ns_TESFile_GetTESForm
 
 // @f4 0x140131310
-namespace ns_TESFile_GetOffsetChunk {
 // Returns the sum of two counters plus a fixed offset. // src: reasoned name
 
 int SumCounters(void* self)
 {
     return *(int*)((char*)self + 0x2c0) + 0x18 + *(int*)((char*)self + 0x2c4);
 }
-}   // namespace ns_TESFile_GetOffsetChunk
 
 // @f4 0x140131330
 namespace ns_TESFile_SetOffset {
@@ -2726,7 +2718,6 @@ void TESFile_GetChunkData_char(void* apArg1, void* apArg2)
 }   // namespace ns_TESFile_GetChunkData_char
 
 // @f4 0x140131ae0
-namespace ns_TESFile_SetFilename {
 struct PathHolder
 {
     void* vtable;
@@ -2758,7 +2749,6 @@ bool PathHolder::TESFile_SetFilename(const char* newPath)
     }
     return false;
 }
-}   // namespace ns_TESFile_SetFilename
 
 // @f4 0x140131b30
 namespace ns_TESFile_AddTESForm {
@@ -3406,7 +3396,6 @@ uint32_t Flags::TESFile_GetSmallFile() const
 }   // namespace ns_TESFile_GetSmallFile
 
 // @f4 0x140131fa0
-namespace ns_TESFile_AdjustFormIDFileIndex {
 extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out)
 {
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(out) + 3) = 0;
@@ -3422,7 +3411,6 @@ extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out
         *out |= value << 24;
     }
 }
-}   // namespace ns_TESFile_AdjustFormIDFileIndex
 
 // @f4 0x140131fe0
 namespace ns_TESFile_SetOptimizedFile {
@@ -3472,7 +3460,6 @@ void TESFile::SetChecked(bool abChecked)
 }   // namespace ns_TESFile_SetChecked
 
 // @f4 0x140132040
-namespace ns_TESFile_GetChecked {
 uint32_t TESFile_GetChecked(const void* file)
 {
     const char* record = static_cast<const char*>(file);
@@ -3480,7 +3467,6 @@ uint32_t TESFile_GetChecked(const void* file)
     const unsigned int checkedBit = 2;
     return (flags >> checkedBit) & 1u;
 }
-}   // namespace ns_TESFile_GetChecked
 
 // @f4 0x140132060
 namespace ns_TESFile_SetAltered {
@@ -3658,7 +3644,6 @@ void Object::TESFile_SetDelocalized(bool a_set)
 }   // namespace ns_TESFile_SetDelocalized
 
 // @f4 0x140132100
-namespace ns_TESFile_QDelocalized {
 uint32_t TESFile_QDelocalized(const void* file)
 {
     const char* record = static_cast<const char*>(file);
@@ -3666,7 +3651,6 @@ uint32_t TESFile_QDelocalized(const void* file)
     const unsigned int delocalizedBit = 7;
     return (flags >> delocalizedBit) & 1u;
 }
-}   // namespace ns_TESFile_QDelocalized
 
 // @f4 0x140132120
 namespace ns_TESFile_GetPercentage {
@@ -3867,12 +3851,10 @@ void TESFile_CopyThreadSafeParentAuxBuffer()
 }   // namespace ns_TESFile_CopyThreadSafeParentAuxBuffer
 
 // @f4 0x1401323a0
-namespace ns_TESFile_ClearAuxBuffer {
 // Does nothing (an empty override or callback).
 void TESFile_ClearAuxBuffer()
 {
 }
-}   // namespace ns_TESFile_ClearAuxBuffer
 
 // @f4 0x1401323b0
 namespace ns_TESFile_SetFile {
@@ -4040,7 +4022,6 @@ void TESFile_SetFile(OutputState* state, InputValue* input)
 }   // namespace ns_TESFile_SetFile
 
 // @f4 0x140132490
-namespace ns_TESFile_GetDecompressedBuffer {
 extern "C" void TESFile_DecompressCurrentForm(void* self);
 
 struct TESFile_GetDecompressedBuffer_Struct
@@ -4056,7 +4037,6 @@ extern "C" void* TESFile_GetDecompressedBuffer(TESFile_GetDecompressedBuffer_Str
     }
     return self->unk398;
 }
-}   // namespace ns_TESFile_GetDecompressedBuffer
 
 // @f4 0x140132740
 namespace ns_TESFile_ReadFormHeader {
@@ -4522,7 +4502,6 @@ bool TESFile_AddAuxBuffer()
 }   // namespace ns_TESFile_AddAuxBuffer
 
 // @f4 0x140132f50
-namespace ns_TESFile_SetTempIDOwner {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask20(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -4531,7 +4510,6 @@ void SetDwordBitAt334Mask20(uint32_t* fields, bool enabled) {
         fields[205] &= ~0x20;
     }
 }
-}   // namespace ns_TESFile_SetTempIDOwner
 
 // @f4 0x140132f70
 namespace ns_TESFile_GetTempIDOwner {
@@ -6641,7 +6619,6 @@ void BSTScatterTableKernel_ConstructEntry_TESFile(void* apArg1, void* apArg2, vo
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESFile
 
 // @f4 0x140135560
-namespace ns_BSTScatterTableKernel_ConstructEntry_ENUM_FORM_ID {
 struct PairEntry
 {
     uint32_t first;
@@ -6657,7 +6634,6 @@ void BSTScatterTableKernel_ConstructEntry_ENUM_FORM_ID(PairEntry* dest, uint64_t
     dest->second = *srcSecond;
     dest->data = data;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_ENUM_FORM_ID
 
 // @f4 0x140135580
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_TESFile {
@@ -6911,7 +6887,6 @@ bool BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID(const void* table, const uint32_
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID
 
 // @f4 0x140135a10
-namespace ns_BSSystemFile_GetInfo {
 extern "C" {
 
     int32_t BSSystemFile_DoGetInfo();
@@ -6926,7 +6901,6 @@ void BSSystemFile_GetInfo(int32_t* out_val) {
 
     out_val[0] |= result;
 }
-}   // namespace ns_BSSystemFile_GetInfo
 
 // @f4 0x140135a70
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESFile {
@@ -7179,10 +7153,8 @@ void* BSTSingletonExplicit_TESPageCache_QInstance()
 void* BSTScatterTableDefaultKVStorage_unsigned_int_TESFile_QKey(void* self) { return self; }
 
 // @f4 0x140135df0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_ENUM_FORM_ID_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_ENUM_FORM_ID_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_ENUM_FORM_ID_QKey
 
 // @f4 0x140135e00
 namespace ns_BSTScatterTableEntry_QKey_uint_TESFile {
@@ -7191,10 +7163,8 @@ void* BSTScatterTableEntry_QKey_uint_TESFile(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_uint_TESFile
 
 // @f4 0x140135e10
-namespace ns_BSTScatterTableEntry_QKey_ENUM_FORM_ID {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_ENUM_FORM_ID(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_ENUM_FORM_ID
 
 // @f4 0x140135e20
 namespace ns_BSTHashMapBase_QSize_TESFile {
@@ -7220,7 +7190,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_TESFile(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_TESFile
 
 // @f4 0x140135e40
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_TESFile {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_TESFile[];
@@ -7229,7 +7198,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_TESFile()
 {
     return BSTScatterTableKernel_deadbeef_uint_TESFile;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_TESFile
 
 // @f4 0x140135e50
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ENUM_FORM_ID {
@@ -7314,7 +7282,6 @@ void* BSTSingletonExplicit_TESPageCache_QinstancePtr()
 }   // namespace ns_BSTSingletonExplicit_TESPageCache_QinstancePtr
 
 // @f4 0x140135ec0
-namespace ns_NiBinaryStream_Read {
 extern "C" {
     struct VTable {
         void* unk_0x00;
@@ -7332,7 +7299,6 @@ void NiBinaryStream_Read(void* self) {
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += result;
 }
-}   // namespace ns_NiBinaryStream_Read
 
 // @f4 0x140135ee0
 namespace ns_MemoryManager_Reallocate_TESFile {
@@ -8191,7 +8157,6 @@ bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocator(SetTa
 }   // namespace ns_BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocator
 
 // @f4 0x140136d80
-namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt {
 struct SparseUInt32Array {
     virtual ~SparseUInt32Array();
     uint32_t* entries;
@@ -8214,7 +8179,6 @@ void SetSparseUInt32At(SparseUInt32Array* array, uint32_t index, const uint32_t&
     }
     array->entries[index] = value;
 }
-}   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt
 
 // @f4 0x140136df0
 namespace ns_NiTMapBase_SetAt_uint_TESFile {
@@ -8448,7 +8412,6 @@ void NiTMapBase_SetValue_uint_TESFile(void* owner, Self* self, int a, long long 
 }   // namespace ns_NiTMapBase_SetValue_uint_TESFile
 
 // @f4 0x1401371f0
-namespace ns_BSFile_Tell {
 // Reasoned: the index at 0x60, or the fallback at 0x180 when it is -1.
 struct BSFile_Tell_Object
 {
@@ -8466,7 +8429,6 @@ int64_t BSFile_Tell_Object::BSFile_Tell() const
         return fallback;
     return index;
 }
-}   // namespace ns_BSFile_Tell
 
 // @f4 0x140137210
 namespace ns_NiBinaryStream_Write {

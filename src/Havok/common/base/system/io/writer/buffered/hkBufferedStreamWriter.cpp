@@ -146,7 +146,6 @@ hkBufferedStreamWriter::~hkBufferedStreamWriter() throw()
 }   // namespace ns_hkBufferedStreamWriter_dtor
 
 // @f4 0x141897310
-namespace ns_hkBufferedStreamWriter_write {
 struct Object
 {
     uint8_t unk00[0x18];
@@ -181,7 +180,6 @@ int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* source, int size
     buffer->position += remaining;
     return size;
 }
-}   // namespace ns_hkBufferedStreamWriter_write
 
 // @f4 0x1418973c0
 namespace ns_hkBufferedStreamWriter_flush {
@@ -382,7 +380,6 @@ hkResult hkBufferedStreamWriter::seek(int relOffset, SeekWhence whence)
 }   // namespace ns_hkBufferedStreamWriter_seek
 
 // @f4 0x141897550
-namespace ns_hkBufferedStreamWriter_tell {
 struct VirtualSource
 {
     virtual void unk00() = 0;
@@ -418,7 +415,6 @@ int32_t hkBufferedStreamWriter_tell(Owner* owner)
     }
     return owner->value + delta;
 }
-}   // namespace ns_hkBufferedStreamWriter_tell
 
 // @f4 0x141897590
 unsigned char* hkBufferedStreamWriter_isBuffered(const void* context, unsigned char* value)

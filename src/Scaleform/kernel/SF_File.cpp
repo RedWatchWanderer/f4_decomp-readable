@@ -174,7 +174,6 @@ void Scaleform_BufferedFile_dtor(MovieResource* resource) {
 }   // namespace ns_Scaleform_BufferedFile_dtor
 
 // @f4 0x14239d9f0
-namespace ns_Scaleform_BufferedFile_scalar_deleting_dtor {
 struct ScaleformReference;
 
 
@@ -207,7 +206,6 @@ ResourceOwner* Scaleform_BufferedFile_scalar_deleting_dtor(ResourceOwner* owner,
         Scaleform_Memory_pGlobalHeap->Free(owner);
     return owner;
 }
-}   // namespace ns_Scaleform_BufferedFile_scalar_deleting_dtor
 
 // @f4 0x14239da70
 namespace ns_Scaleform_BufferedFile_BytesAvailable {
@@ -581,7 +579,6 @@ uint64_t Scaleform_BufferedFile_LSeek(Timer* timer, uint64_t delta, uint32_t dir
 }   // namespace ns_Scaleform_BufferedFile_LSeek
 
 // @f4 0x14239de50
-namespace ns_Scaleform_BufferedFile_LTell {
 struct Cursor_139de50;
 
 struct CursorSource_139de50 {
@@ -620,10 +617,8 @@ int64_t Scaleform_BufferedFile_LTell(Cursor_139de50* cursor)
         position += cursor->offset24;
     return position;
 }
-}   // namespace ns_Scaleform_BufferedFile_LTell
 
 // @f4 0x14239dea0
-namespace ns_Scaleform_BufferedFile_LoadBuffer {
 // The object whose state is advanced by this routine.  Offsets are the stand-in fields the code touches.
 struct Scaleform_BufferedFile_LoadBuffer_Obj {
     void* field00;
@@ -653,7 +648,6 @@ void Scaleform_BufferedFile_LoadBuffer(Scaleform_BufferedFile_LoadBuffer_Obj* se
         self->acc += (unsigned int)result;
     }
 }
-}   // namespace ns_Scaleform_BufferedFile_LoadBuffer
 
 // @f4 0x14239dee0
 #pragma push_macro("FILEBUFFER_SIZE")
@@ -888,7 +882,6 @@ int BufferedFile::Seek(int offset, int origin)
 }   // namespace ns_Scaleform_BufferedFile_Seek
 
 // @f4 0x14239e100
-namespace ns_Scaleform_BufferedFile_SetBufferMode {
 // Switches the controller to a new state: fails without a target (+0x18); same state is a no-op success; otherwise
 // leaves the current state (Scaleform_BufferedFile_FlushBuffer), and entering state 2 also needs the handler (+0x10) to agree (virtual
 // slot 3). On success the state is stored and its two counters reset. Real names unknown.
@@ -929,7 +922,6 @@ bool Controller::SetState(int32_t newState)
     elapsed = 0;
     return true;
 }
-}   // namespace ns_Scaleform_BufferedFile_SetBufferMode
 
 // @f4 0x14239e160
 namespace ns_Scaleform_BufferedFile_SkipBytes {

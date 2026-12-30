@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1412c7860
-namespace ns_GameScript_BindBGSIdleMarkerTypeToScript {
 // src: STRING "IdleMarker" (the script object type name it passes); reasoned name. It forwards the type id 0x31 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSIdleMarkerTypeToScript(void** owner)
@@ -14,7 +13,6 @@ void GameScript_BindBGSIdleMarkerTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x31, "IdleMarker");
 }
-}   // namespace ns_GameScript_BindBGSIdleMarkerTypeToScript
 
 // @f4 0x142ad2060
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings {

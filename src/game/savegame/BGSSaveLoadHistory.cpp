@@ -301,7 +301,6 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
 }
 
 // @f4 0x140cea0a0
-namespace ns_BGSSaveLoadHistory_Swap {
 // The note array: a heap-allocated block plus its element count.
 struct NoteArray {
     BSTArrayHeapAllocator allocator;
@@ -315,7 +314,6 @@ void BGSSaveLoadHistory_Swap(NoteArray* self, NoteArray* arRhs)
     std::swap(arRhs->allocator.capacity, self->allocator.capacity);
     std::swap(arRhs->allocator.data, self->allocator.data);
 }
-}   // namespace ns_BGSSaveLoadHistory_Swap
 
 // @f4 0x140cea0d0
 namespace ns_AllocateSufficient_char_BSTArrayHeapAllocator {

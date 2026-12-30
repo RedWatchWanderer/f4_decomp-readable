@@ -25,7 +25,6 @@ void hknpQueryAabbNmpUtil_resetNmp(Vec4Pair* self) {
 }   // namespace ns_hknpQueryAabbNmpUtil_resetNmp
 
 // @f4 0x1417c45c0
-namespace ns_hknpQueryAabbNmpUtil_checkNmpStillValid {
 struct Bounds
 {
     float lower[4];
@@ -52,7 +51,6 @@ bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* inner, const Bounds* 
     *counter = 0xff;
     return false;
 }
-}   // namespace ns_hknpQueryAabbNmpUtil_checkNmpStillValid
 
 // @f4 0x1417c4600
 // src: PC_PDB_2019 0x1417c4600

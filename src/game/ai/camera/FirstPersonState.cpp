@@ -55,7 +55,6 @@ bool FirstPersonState_lambda_4b841932_operator_call(void* context, ManagedObject
 }   // namespace ns_FirstPersonState_lambda_4b841932_operator_call
 
 // @f4 0x1412430b0
-namespace ns_FirstPersonState_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -79,10 +78,8 @@ int FirstPersonState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_FirstPersonState_lambda_b4f61d57_operator_call
 
 // @f4 0x141243110
-namespace ns_FirstPersonState_lambda_8070c6ed_operator_call {
 // FirstPersonState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -112,10 +109,8 @@ uint32_t Callback::FirstPersonState_lambda_8070c6ed_operator_call(void* a_key, I
     }
     return 1;
 }
-}   // namespace ns_FirstPersonState_lambda_8070c6ed_operator_call
 
 // @f4 0x141243150
-namespace ns_FirstPersonState_dtor {
 // src: RTTI
 class BSInputEventUser
 {
@@ -131,7 +126,6 @@ void BSInputEventUser::FirstPersonState_dtor()
 {
     this->BSInputEventUser::BSInputEventUser();
 }
-}   // namespace ns_FirstPersonState_dtor
 
 // @f4 0x141243170
 namespace ns_FirstPersonState_Begin {
@@ -208,7 +202,6 @@ void FirstPersonState_End(Object* apThis)
 }   // namespace ns_FirstPersonState_End
 
 // @f4 0x141243ad0
-namespace ns_FirstPersonState_GetRotation {
 // src: modding community (NiQuaternion: four floats)
 struct CameraQuaternion {
     float w;
@@ -267,7 +260,6 @@ void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQua
         *rotation = NiQuaternion_IDENTITY;
     }
 }
-}   // namespace ns_FirstPersonState_GetRotation
 
 // @f4 0x141243ba0
 namespace ns_FirstPersonState_GetTranslation {
@@ -526,7 +518,6 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 }   // namespace ns_FirstPersonState_Init3D
 
 // @f4 0x141243de0
-namespace ns_FirstPersonState_Clear3D {
 struct Record { unsigned char unknown[0x50]; void* first; void* last; };
 
 void FirstPersonState_Clear3D(Record* self)
@@ -534,7 +525,6 @@ void FirstPersonState_Clear3D(Record* self)
     self->first = 0;
     self->last = 0;
 }
-}   // namespace ns_FirstPersonState_Clear3D
 
 // @f4 0x141243e00
 namespace ns_FirstPersonState_ShouldHandleEvent {
@@ -596,7 +586,6 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
 }   // namespace ns_FirstPersonState_ShouldHandleEvent
 
 // @f4 0x1412441e0
-namespace ns_FirstPersonState_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
@@ -676,10 +665,8 @@ extern "C" void FirstPersonState_SaveGame(Src* src, Dst* dst)
     *(dst->data + dst->size) = b2;
     dst->size = idx;
 }
-}   // namespace ns_FirstPersonState_SaveGame
 
 // @f4 0x141244330
-namespace ns_FirstPersonState_LoadGame {
 class FirstPersonStateLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
@@ -708,7 +695,6 @@ void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonState
     BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk81, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk82, 1, 1);
 }
-}   // namespace ns_FirstPersonState_LoadGame
 
 // @f4 0x1412443f0
 namespace ns_FirstPersonState_Revert {
@@ -1583,7 +1569,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstP
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState
 
 // @f4 0x142ac2b90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FirstPersonState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1591,10 +1576,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FirstPersonState
 
 // @f4 0x142ac2ba0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FirstPersonState {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1607,7 +1590,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FirstPersonState
 
 // @f4 0x142ac2bf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState {

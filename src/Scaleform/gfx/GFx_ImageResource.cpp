@@ -408,7 +408,6 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr(const Object* o
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr
 
 // @f4 0x1423a1ec0
-namespace ns_Scaleform_GFx_ImageFileKeyInterface_KeyEquals {
 // src: PC_PDB_2019 0x1423a1ec0
 
 namespace Scaleform {
@@ -510,7 +509,6 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_KeyEquals
 
 // @f4 0x1423a1f30
 extern void Scaleform_RefCountImpl_Release(void* value);

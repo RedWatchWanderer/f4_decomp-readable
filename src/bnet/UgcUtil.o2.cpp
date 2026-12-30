@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x1426b51e0
-namespace ns_bnet_UgcUtil_GenerateFilterUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -53,7 +52,6 @@ Url bnet::UgcUtil::GenerateFilterUrl(const char* basePath, const _detail::UgcFil
     bnet_UgcUtil_AppendFilterParameters(filter, authorFilter, &url);
     return url;
 }
-}   // namespace ns_bnet_UgcUtil_GenerateFilterUrl
 
 // @f4 0x1426b5240
 // Returns the static label associated with a sort/order selector.

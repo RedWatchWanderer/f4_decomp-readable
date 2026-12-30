@@ -18,7 +18,6 @@ uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, ui
 }
 
 // @f4 0x141b8cea0
-namespace ns_BSResource_Archive2_ReaderStream_PlatformSeek {
 struct Arg2;
 
 struct Arg2
@@ -31,7 +30,6 @@ unsigned int BSResource_Archive2_ReaderStream_PlatformSeek(void*, void*, Arg2* a
 	apArg2->u0 = 0;
 	return 8;
 }
-}   // namespace ns_BSResource_Archive2_ReaderStream_PlatformSeek
 
 // @f4 0x141b8cec0
 // Does nothing (an empty override or callback).

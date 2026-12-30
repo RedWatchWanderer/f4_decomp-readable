@@ -33,7 +33,6 @@ void hkbAttributeModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbAttributeModifier_cloneNode
 
 // @f4 0x141ecbe80
-namespace ns_hkbAttributeModifier_isValid {
 struct IndexList {
     uint8_t unk00[0x58];
     int64_t* indices;
@@ -59,7 +58,6 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
     }
     return true;
 }
-}   // namespace ns_hkbAttributeModifier_isValid
 
 // @f4 0x141ecbed0
 namespace ns_hkbAttributeModifier_modify {
@@ -367,7 +365,6 @@ void hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate(ValueBuffer*
 }   // namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate
 
 // @f4 0x141ecc300
-namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_reserve {
 struct HashTable
 {
     int unk00;
@@ -394,7 +391,6 @@ HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, 
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_reserve
 
 // @f4 0x141ecc360
 namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier {

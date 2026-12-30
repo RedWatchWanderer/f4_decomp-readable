@@ -11,7 +11,6 @@
 #include "types/hknpCollisionQuery.h"
 
 // @f4 0x1414c25d0
-namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpWorld {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 class hkcdVertex : public hkVector4f {};
@@ -388,4 +387,3 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 } // namespace hknpClosestPointFuncs
 } // namespace anon
-}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpWorld

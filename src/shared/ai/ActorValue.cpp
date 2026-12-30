@@ -41,7 +41,6 @@ PairB220* ActorValue_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
 }   // namespace ns_ActorValue_lambda_3763db3e_ctor
 
 // @f4 0x14069af60
-namespace ns_ActorValue_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -64,7 +63,6 @@ bool HolderStub::ActorValue_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_ActorValue_lambda_3763db3e_operator_call
 
 // @f4 0x14069afa0
 namespace ns_ActorValue_lambda_3917b636_ctor {
@@ -1657,7 +1655,6 @@ void ActorValueInfo::ClearData()
 }   // namespace ns_ActorValueInfo_ClearData
 
 // @f4 0x14069f5f0
-namespace ns_ActorValueInfo_AddEnumeration {
 void ActorValueInfo_AddEnumeration(uint64_t self, uint64_t acName)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x178);
@@ -1666,7 +1663,6 @@ void ActorValueInfo_AddEnumeration(uint64_t self, uint64_t acName)
         *reinterpret_cast<uint32_t*>(self + 0x178) = (*reinterpret_cast<const uint32_t*>(self + 0x178) + 1);
     }
 }
-}   // namespace ns_ActorValueInfo_AddEnumeration
 
 // @f4 0x14069f620
 namespace ns_ActorValueInfo_GetActorValueName {
@@ -1761,7 +1757,6 @@ const char* NamedObject::ActorValueInfo_GetActorValueName() {
 }   // namespace ns_ActorValueInfo_GetActorValueName
 
 // @f4 0x14069f720
-namespace ns_ActorValueInfo_HasImplicitBaseValue {
 struct ActorFlags
 {
     uint8_t unk000[0x16C];
@@ -1798,7 +1793,6 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
     }
     return false;
 }
-}   // namespace ns_ActorValueInfo_HasImplicitBaseValue
 
 // @f4 0x14069f790
 namespace ns_ActorValueInfo_GetDerivedActorValue {
@@ -2373,10 +2367,8 @@ Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3
 
 // @f4 0x1406a0500
-namespace ns_std_allocator_ctor_ActorValueOwner {
 // Returns the object itself.
 void* std_allocator_ctor_ActorValueOwner(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_ActorValueOwner
 
 // @f4 0x1406a0510
 namespace ns_std_allocator_ctor_Actor {
@@ -2420,7 +2412,6 @@ uint32_t AddUnique_ActorValueInfo_BSTArrayHeapAllocator(ElementArray* array, Ele
 }   // namespace ns_AddUnique_ActorValueInfo_BSTArrayHeapAllocator
 
 // @f4 0x1406a0600
-namespace ns_Find_ActorValueInfo {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2435,7 +2426,6 @@ int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_ActorValueInfo
 
 // @f4 0x1406a0650
 namespace ns_Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo {
@@ -3604,7 +3594,6 @@ ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create
 
 // @f4 0x1406a1810
-namespace ns_ActorValueInfo_GetFormEditorID {
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x68, or "" when there is none.
@@ -3620,7 +3609,6 @@ const char* ActorValueInfo_GetFormEditorID_Object::ActorValueInfo_GetFormEditorI
 {
     return (uintptr_t)name >= 1 ? name : str_empty;
 }
-}   // namespace ns_ActorValueInfo_GetFormEditorID
 
 // @f4 0x1406a1830
 namespace ns_ActorValueInfo_GetFormEditorIDLength {
@@ -3725,7 +3713,6 @@ OBJECT_TYPE GetObjectType(const ActorValueInfoObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_GetObjectType
 
 // @f4 0x1406a18b0
-namespace ns_ActorValueInfo_QFullCacheIndex {
 struct C {
     long long unk00;
     long long unk08;
@@ -3785,7 +3772,6 @@ unsigned int ActorValueInfo_QFullCacheIndex(C* self)
 {
     return self->unk17c;
 }
-}   // namespace ns_ActorValueInfo_QFullCacheIndex
 
 // @f4 0x1406a18c0
 namespace ns_ActorValueInfo_QPermanentCacheIndex {
@@ -3848,7 +3834,6 @@ unsigned int ActorValueInfo_QPermanentCacheIndex(C* self)
 }   // namespace ns_ActorValueInfo_QPermanentCacheIndex
 
 // @f4 0x1406a18d0
-namespace ns_ActorValueInfo_SetFlag {
 // An object with 32-bit flags at +0x16c.  src: reasoned name
 struct Flags {
     char unknown000[0x16c];
@@ -3865,7 +3850,6 @@ void Flags::ActorValueInfo_SetFlag(uint32_t mask, bool on)
     else
         bits &= ~mask;
 }
-}   // namespace ns_ActorValueInfo_SetFlag
 
 // @f4 0x1406a18f0
 namespace ns_ActorValueInfo_SetModifiedCallback {
@@ -4232,7 +4216,6 @@ void std_Func_class_Reset_Actor(Node* object, Node* source)
 }   // namespace ns_std_Func_class_Reset_Actor
 
 // @f4 0x1406a1d80
-namespace ns_std_Func_impl_Target_type_ActorValueOwner {
 extern void* float_cdecl_ActorValueOwner_const_ptr64_ActorValueInfo_const_ptr64_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143734890.
@@ -4240,7 +4223,6 @@ void* std_Func_impl_Target_type_ActorValueOwner()
 {
     return &float_cdecl_ActorValueOwner_const_ptr64_ActorValueInfo_const_ptr64_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_ActorValueOwner
 
 // @f4 0x1406a1d90
 namespace ns_std_Func_impl_Target_type_Actor {
@@ -4452,7 +4434,6 @@ void init_DEG_1_ActorValue()
 }   // namespace ns_init_DEG_1_ActorValue
 
 // @f4 0x142a55940
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue {
 extern unsigned char EmptyIdentifierSC_ActorValue[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4460,7 +4441,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorValue, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue
 
 // @f4 0x142a55950
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorValue {
@@ -4552,7 +4532,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorValue()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorValue
 
 // @f4 0x142bb8090
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorValue {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4567,4 +4546,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorValue

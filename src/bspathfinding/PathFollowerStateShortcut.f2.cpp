@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x142569550
-namespace ns_PathFollowerStateShortcut_Update {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -181,4 +180,3 @@ int PathFollowerStateShortcut::Update(const FollowerInput &input,
   out.target = target;
   return handled;
 }
-}   // namespace ns_PathFollowerStateShortcut_Update

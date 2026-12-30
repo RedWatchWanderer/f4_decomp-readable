@@ -1398,7 +1398,6 @@ void ScopedObject_ID3D11Texture1D_dtor(Virtual3** apObject)
 }   // namespace ns_ScopedObject_ID3D11Texture1D_dtor
 
 // @f4 0x141d48830
-namespace ns_ScopedObject_ID3D11Texture2D_dtor {
 // Releases the held object through its virtual 0x10 and clears the pointer.
 
 class Releasable
@@ -1423,7 +1422,6 @@ void Holder::ScopedObject_ID3D11Texture2D_dtor()
 		object = 0;
 	}
 }
-}   // namespace ns_ScopedObject_ID3D11Texture2D_dtor
 
 // @f4 0x141d48860
 namespace ns_ScopedObject_ID3D11Texture3D_dtor {
@@ -1503,7 +1501,6 @@ __int64 ScopedObject_ID3D11Resource_Get(const __int64* value)
 }
 
 // @f4 0x141d48a00
-namespace ns_ScopedObject_ID3D11Texture1D_Get {
 struct Object
 {
     uint64_t value; // 0x00
@@ -1514,7 +1511,6 @@ uint64_t ScopedObject_ID3D11Texture1D_Get(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_ScopedObject_ID3D11Texture1D_Get
 
 // @f4 0x141d48a10
 __int64 ScopedObject_ID3D11Texture2D_Get(const __int64* value)

@@ -56,7 +56,6 @@ void BGSBlockBashData_ClearDataComponent()
 }
 
 // @f4 0x140138e40
-namespace ns_BGSBlockBashData_InitComponent {
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -95,7 +94,6 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
         }
     }
 }
-}   // namespace ns_BGSBlockBashData_InitComponent
 
 // @f4 0x140138f10
 
@@ -119,7 +117,6 @@ void BGSBlockBashData::CopyComponent(BaseFormComponent* source)
 }
 
 // @f4 0x140138f60
-namespace ns_BGSBlockBashData_GetBlockBashDataForForm {
 // addr: 0x140138f60
 // src: reasoned from the virtual call at vtable slot +0x20 and the two form offsets
 
@@ -165,7 +162,6 @@ Sub* BGSBlockBashData_GetBlockBashDataForForm(Form* form, Provider* prov)
     }
     return result;
 }
-}   // namespace ns_BGSBlockBashData_GetBlockBashDataForForm
 
 // @f4 0x140138fc0
 namespace ns_BGSBlockBashData_ModBlockBashImpactData {

@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x14265f520
-namespace ns_bnet_SessionValidateRequest_ctor {
 struct CbBase;
 struct RequestBodyWriter {
     void bnet_impl_JsonBuilder_ObjectBegin();
@@ -51,7 +50,6 @@ SessionValidateRequest::SessionValidateRequest(const char* token, const void* se
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }
 }
-}   // namespace ns_bnet_SessionValidateRequest_ctor
 
 // @f4 0x14265f820
 namespace ns_bnet_SessionValidateRequest_dtor {

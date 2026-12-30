@@ -10,7 +10,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("NDEBUG")
-namespace ns_hkSimplexSolverSolve2d {
 #define NDEBUG
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
@@ -230,7 +229,6 @@ static_assert(sizeof(hkSurfaceConstraintInfo) == 64 &&
     sizeof(hkSimplexSolverInput) == 96 && sizeof(hkSimplexSolverOutput) == 48 &&
     sizeof(hkSimplexSolverActivePlanes) == 24 && sizeof(hkSimplexSolverInfo) == 144,
     "PDB solver layouts");
-}   // namespace ns_hkSimplexSolverSolve2d
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

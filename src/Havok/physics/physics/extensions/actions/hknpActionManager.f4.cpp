@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x1414d4f30
-namespace ns_hknpActionManager_dtor {
 // src: PC_PDB_2019 0x1414d4f30
 
 class hknpActionManager;
@@ -77,4 +76,3 @@ hknpActionManager::~hknpActionManager()
         m_actions[i]->detachFromManager(this);
     }
 }
-}   // namespace ns_hknpActionManager_dtor

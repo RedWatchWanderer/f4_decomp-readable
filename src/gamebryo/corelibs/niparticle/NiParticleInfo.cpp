@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141c7fc70
-namespace ns_NiParticleInfo_ctor {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 struct Point {
@@ -35,10 +34,8 @@ Value* NiParticleInfo_ctor(Value* result)
     memset(&result->a, 0, 16);
     return result;
 }
-}   // namespace ns_NiParticleInfo_ctor
 
 // @f4 0x141c7fcb0
-namespace ns_NiParticleInfo_LoadBinary {
 extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
 struct Cls {
@@ -95,10 +92,8 @@ extern "C" void NiParticleInfo_LoadBinary(Cls* self, Ctx* ctx)
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->unk1a, 2);
     w->unk08 += r;
 }
-}   // namespace ns_NiParticleInfo_LoadBinary
 
 // @f4 0x141c7fd90
-namespace ns_NiParticleInfo_SaveBinary {
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
 class StreamWriter {
 public:
@@ -174,4 +169,3 @@ void NiParticleInfo_SaveBinary(Record* record, Stream* stream)
     WriteBytes(stream, &record->fourth, 2);
     WriteBytes(stream, &record->fifth, 2);
 }
-}   // namespace ns_NiParticleInfo_SaveBinary

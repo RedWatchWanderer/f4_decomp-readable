@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x14030e620
-namespace ns_BSTArray_ConstructDefaultItems_bhkUtilFunctions {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -71,4 +70,3 @@ void Unknown_Array::BSTArray_ConstructDefaultItems_bhkUtilFunctions(uint32_t aiS
         ++item;
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_bhkUtilFunctions

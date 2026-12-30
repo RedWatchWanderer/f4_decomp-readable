@@ -610,7 +610,6 @@ void BGSScene_AddAction(This* pThis, uint64_t ullVal)
 }   // namespace ns_BGSScene_AddAction
 
 // @f4 0x14058af40
-namespace ns_BGSScene_RemoveAction {
 struct ListOwner_140058af40 {
     uint8_t unk00[0x90];
     void* items;
@@ -638,7 +637,6 @@ void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value)
         }
     }
 }
-}   // namespace ns_BGSScene_RemoveAction
 
 // @f4 0x14058afe0
 namespace ns_BGSScene_HasKeyword {
@@ -2323,7 +2321,6 @@ bool BGSScene::CanActorsRunScene() {
 }   // namespace ns_BGSScene_CanActorsRunScene
 
 // @f4 0x14058d740
-namespace ns_BGSScene_CheckforScenePackage {
 uint64_t BSTArray_ForEach_CalculateActorScenePackageFunctor(uint64_t, uint64_t);
 
 uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
@@ -2338,7 +2335,6 @@ uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
     const uint64_t callResult1 = BSTArray_ForEach_CalculateActorScenePackageFunctor((self + 0x90), reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_BGSScene_CheckforScenePackage
 
 // @f4 0x14058d770
 namespace ns_BGSScene_GetDialogueActionPlayerFOV {
@@ -4338,7 +4334,6 @@ void BGSScene::AddorRemoveSceneOnActors(bool add)
 }   // namespace ns_BGSScene_AddorRemoveSceneOnActors
 
 // @f4 0x14058fdb0
-namespace ns_BGSScene_ResetSpeechChallengeInfosFunctor_operator_call {
 extern void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(void *object);
 // src: reasoned — processes objects selecting virtual operation three.
 uint32_t ProcessOperationThreeObject(void *context, void *object) {
@@ -4349,7 +4344,6 @@ uint32_t ProcessOperationThreeObject(void *context, void *object) {
     BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(object);
   return 1;
 }
-}   // namespace ns_BGSScene_ResetSpeechChallengeInfosFunctor_operator_call
 
 // @f4 0x14058ffa0
 namespace ns_BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call {
@@ -4447,7 +4441,6 @@ uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(uint64_t ar
 }   // namespace ns_BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call
 
 // @f4 0x140590010
-namespace ns_BGSScene_ResetAllSceneActionsFunctor_operator_call {
 extern "C" {
     typedef void (*VFn)(void* self, uint32_t param_edx);
 }
@@ -4464,7 +4457,6 @@ int32_t BGSScene_ResetAllSceneActionsFunctor_operator_call(void* param_rcx, void
 
     return 1;
 }
-}   // namespace ns_BGSScene_ResetAllSceneActionsFunctor_operator_call
 
 // @f4 0x140590040
 namespace ns_BGSScene_CompleteAllActionsFunctor_operator_call {
@@ -4747,7 +4739,6 @@ BSContainer::ForEachResult BGSScene::AllowFaceTargetFunctor::operator()(BGSScene
 }   // namespace ns_BGSScene_AllowFaceTargetFunctor_operator_call
 
 // @f4 0x140590ef0
-namespace ns_BGSScene_IsScenePackageActionActiveFunctor_operator_call {
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4779,7 +4770,6 @@ bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uin
     const uint8_t value481 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
     return value481 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_BGSScene_IsScenePackageActionActiveFunctor_operator_call
 
 // @f4 0x140590ff0
 namespace ns_BGSScene_DisplaySpeechChallengeFunctor_operator_call {
@@ -5021,7 +5011,6 @@ int Closure::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item)
 }   // namespace ns_BGSScene_SetSoundForRadioActionFunctor_operator_call
 
 // @f4 0x1405913e0
-namespace ns_BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5063,10 +5052,8 @@ uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint
     }
     return 1;
 }
-}   // namespace ns_BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call
 
 // @f4 0x1405914a0
-namespace ns_BGSScene_lambda_df2cd6fd_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -5086,10 +5073,8 @@ int BGSScene_lambda_df2cd6fd_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_BGSScene_lambda_df2cd6fd_operator_call
 
 // @f4 0x1405914d0
-namespace ns_BGSScene_lambda_df2cd6fd_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -5109,7 +5094,6 @@ int BGSScene_lambda_df2cd6fd_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSScene_lambda_df2cd6fd_helper_func_cdecl
 
 // @f4 0x140591510
 namespace ns_BGSScene_lambda_eb651fb8_operator_call {
@@ -5542,7 +5526,6 @@ uint32_t IntArray::Append(int value)
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_int
 
 // @f4 0x1405920c0
-namespace ns_BSCRC32_CRC_BGSSceneActionDialogue {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5554,7 +5537,6 @@ uint32_t BSCRC32_CRC_BGSSceneActionDialogue(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSceneActionDialogue
 
 // @f4 0x1405920e0
 namespace ns_BSCRC32_CRC_BGSSceneActionDialogue_BSIntToType {
@@ -5578,7 +5560,6 @@ uint32_t BSCRC32_CRC_BGSSceneActionDialogue_BSIntToType(Key** key, int flags, Co
 }   // namespace ns_BSCRC32_CRC_BGSSceneActionDialogue_BSIntToType
 
 // @f4 0x140592100
-namespace ns_BSCRC32_CRC_BGSScene {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5590,7 +5571,6 @@ uint32_t BSCRC32_CRC_BGSScene(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSScene
 
 // @f4 0x140592120
 namespace ns_BSCRC32_CRC_BGSScene_BSIntToType {
@@ -7315,7 +7295,6 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const RemovePhaseLam
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_639945cf
 
 // @f4 0x1405932b0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSScene_BGSKeywordForm_BGSScene {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSScene_BGSKeywordForm_BGSScene(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -7341,10 +7320,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSScene_BGSKeywordForm_B
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSScene_BGSKeywordForm_BGSScene
 
 // @f4 0x140593320
-namespace ns_BSTScatterTableKernel_GetAt_BGSScene {
 bool BSTScatterTableKernel_GetAt_BGSScene(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -7370,7 +7347,6 @@ bool BSTScatterTableKernel_GetAt_BGSScene(HashMapCtl* map, BucketNode** table, u
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSScene
 
 // @f4 0x140593390
 namespace ns_BSTScatterTableKernel_GetAt_BGSScene_2 {
@@ -9908,10 +9884,8 @@ unsigned int BGSSceneAction_QEndPhase(UnkObject* self) {
 }   // namespace ns_BGSSceneAction_QEndPhase
 
 // @f4 0x140595c90
-namespace ns_NiTFlags_unsigned_int_BGSScene_QFlags {
 // Returns the object itself.
 void* NiTFlags_unsigned_int_BGSScene_QFlags(void* self) { return self; }
-}   // namespace ns_NiTFlags_unsigned_int_BGSScene_QFlags
 
 // @f4 0x140595ca0
 namespace ns_BGSScene_QGamePause {
@@ -9932,23 +9906,18 @@ uint32_t Object::BGSScene_QGamePause() const
 }   // namespace ns_BGSScene_QGamePause
 
 // @f4 0x140595cb0
-namespace ns_TESQuest_QHasDialogueData {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t ShiftRightWordAtF4ByF(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[122]) >> 0xf;
 }
-}   // namespace ns_TESQuest_QHasDialogueData
 
 // @f4 0x140595cc0
-namespace ns_BGSSceneAction_QID {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt18By3FFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[6]) & 0x3fffffff;
 }
-}   // namespace ns_BGSSceneAction_QID
 
 // @f4 0x140595cd0
-namespace ns_BGSScenePhase_QInheritPhase {
 struct Flags
 {
 	char pad00[0x10];
@@ -9960,43 +9929,30 @@ bool BGSScenePhase_QInheritPhase(const Flags* apThis)
 {
 	return apThis->ucField;
 }
-}   // namespace ns_BGSScenePhase_QInheritPhase
 
 // @f4 0x140595ce0
-namespace ns_BSTScatterTableDefaultKVStorage_BGSSceneActionDialogue_FOVDATA_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSSceneActionDialogue_FOVDATA_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSSceneActionDialogue_FOVDATA_QKey
 
 // @f4 0x140595cf0
-namespace ns_BSTScatterTableDefaultKVStorage_BGSScene_BGSKeywordForm_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSScene_BGSKeywordForm_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSScene_BGSKeywordForm_QKey
 
 // @f4 0x140595d00
-namespace ns_BSTScatterTableDefaultKVStorage_BGSScene_SCENE_QUESTSTAGEDATA_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSScene_SCENE_QUESTSTAGEDATA_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSScene_SCENE_QUESTSTAGEDATA_QKey
 
 // @f4 0x140595d10
-namespace ns_BSTScatterTableEntry_QKey_BGSSceneActionDialogue {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSSceneActionDialogue(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSceneActionDialogue
 
 // @f4 0x140595d20
-namespace ns_BSTScatterTableEntry_QKey_BGSKeywordForm {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSKeywordForm(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSKeywordForm
 
 // @f4 0x140595d30
-namespace ns_BSTScatterTableEntry_QKey_BGSScene_SCENE_QUESTSTAGEDATA {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSScene_SCENE_QUESTSTAGEDATA(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSScene_SCENE_QUESTSTAGEDATA
 
 // @f4 0x140595d40
 namespace ns_MenuTopicManager_QLeaveOpen {
@@ -10075,7 +10031,6 @@ uint32_t Object::BGSScene_QNeedsToEnd() const
 }   // namespace ns_BGSScene_QNeedsToEnd
 
 // @f4 0x140595d70
-namespace ns_BGSScene_QNoFollowerIdleChatter {
 // Reasoned: bit 12 of the flags at 0xb8.
 struct BGSScene_QNoFollowerIdleChatter_Object
 {
@@ -10092,7 +10047,6 @@ bool BGSScene_QNoFollowerIdleChatter_Object::BGSScene_QNoFollowerIdleChatter() c
 {
     return IsBit();
 }
-}   // namespace ns_BGSScene_QNoFollowerIdleChatter
 
 // @f4 0x140595d80
 namespace ns_BGSScene_QNoUpdate {
@@ -10199,7 +10153,6 @@ unsigned char BGSSceneActionStartScene_QRunEndEarly(const Record* record)
 }   // namespace ns_BGSSceneActionStartScene_QRunEndEarly
 
 // @f4 0x140595de0
-namespace ns_PlayerCharacter_QSceneAllowsDialogueCamera {
 struct PlayerCharacter_QSceneAllowsDialogueCamera_Struct {
     uint64_t unk00;
     uint8_t unk08[0xd68];
@@ -10215,7 +10168,6 @@ extern "C" uint64_t PlayerCharacter_QSceneAllowsDialogueCamera(PlayerCharacter_Q
     }
     return self->unkD70;
 }
-}   // namespace ns_PlayerCharacter_QSceneAllowsDialogueCamera
 
 // @f4 0x140595f50
 namespace ns_BSTScatterTableBase_Rehash_BGSScene_float_BSTScatterTableHeapAllocator {
@@ -10536,7 +10488,6 @@ void BSTScatterTable<uint64_t, uint64_t, ActorRefTertiaryMapTag>::Grow() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA
 
 // @f4 0x140596280
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10554,10 +10505,8 @@ void BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405962e0
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10575,7 +10524,6 @@ void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140596340
 namespace ns_BSTHashMapBase_Remove_BGSScene_float {
@@ -11458,7 +11406,6 @@ void BGSScene::SetMaxDialogueFOV(float afFOV)
 }   // namespace ns_BGSScene_SetMaxDialogueFOV
 
 // @f4 0x1405970e0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBack {
 // Replaces the handler stored at +0x58, handing the previous one to the new handler first.
 
 struct Handler58
@@ -11493,7 +11440,6 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBac
 	}
 	a_this->current = a_new;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBack
 
 // @f4 0x1429d4b60
 namespace ns_init_BGSScene_AllKeywordDataMap {
@@ -11546,17 +11492,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene
 
 // @f4 0x1429d4bc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScene {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScene(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScene
 
 // @f4 0x1429d4bd0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSScene {
 // The three 16-byte blocks hold a lone unit float at offsets 0, 4 and 8
 // respectively; the remaining words are cleared.
 union InitWord {
@@ -11587,7 +11530,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_BGSScene()
     Scaleform_Render_Matrix3x4_float_Identity_M_1_0.second.all = 0;
     Scaleform_Render_Matrix3x4_float_Identity_M_2_0.first.all = 0;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSScene
 
 // @f4 0x1429d4c20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene {
@@ -11707,7 +11649,6 @@ void init_DEG_1_BGSScene()
 }   // namespace ns_init_DEG_1_BGSScene
 
 // @f4 0x1429d4d10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScene {
 extern unsigned char EmptyIdentifierSC_BGSScene[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11715,7 +11656,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSScene()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSScene, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScene
 
 // @f4 0x1429d4d20
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScene {
@@ -11873,7 +11813,6 @@ void atexit_BGSScene_DialogueCameraDistanceOverrideMap() { BSTScatterTableBase_d
 }   // namespace ns_atexit_BGSScene_DialogueCameraDistanceOverrideMap
 
 // @f4 0x142b6dcf0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -11888,7 +11827,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene
 
 // @f4 0x142b6dd50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene {

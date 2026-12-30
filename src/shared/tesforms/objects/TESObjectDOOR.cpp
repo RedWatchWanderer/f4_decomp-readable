@@ -55,7 +55,6 @@
 #include "types/TESFullName.h"
 
 // @f4 0x14033ac40
-namespace ns_TESObjectDOOR_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -69,10 +68,8 @@ PairB220* TESObjectDOOR_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_TESObjectDOOR_lambda_3763db3e_ctor
 
 // @f4 0x14033ac60
-namespace ns_TESObjectDOOR_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -95,17 +92,14 @@ bool HolderStub::TESObjectDOOR_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESObjectDOOR_lambda_3763db3e_operator_call
 
 // @f4 0x14033aca0
-namespace ns_TESObjectDOOR_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectDOOR_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectDOOR_lambda_3917b636_ctor
 
 // @f4 0x14033acb0
 namespace ns_TESObjectDOOR_lambda_3917b636_operator_call {
@@ -152,7 +146,6 @@ bool TESObjectDOOR_lambda_4b841932_operator_call(void* unused, Record** recordSl
 }   // namespace ns_TESObjectDOOR_lambda_4b841932_operator_call
 
 // @f4 0x14033ad70
-namespace ns_TESObjectDOOR_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -176,7 +169,6 @@ int TESObjectDOOR_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_TESObjectDOOR_lambda_b4f61d57_operator_call
 
 // @f4 0x14033add0
 namespace ns_TESObjectDOOR_lambda_8070c6ed_operator_call {
@@ -1549,12 +1541,10 @@ void QueuedObject::TESObjectDOOR_ReleaseTransitionCell()
 }   // namespace ns_TESObjectDOOR_ReleaseTransitionCell
 
 // @f4 0x14033ef30
-namespace ns_TESObjectDOOR_IsRandomDoor {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt148Positive(const uint32_t* fields) {
     return fields[82] > 0;
 }
-}   // namespace ns_TESObjectDOOR_IsRandomDoor
 
 // @f4 0x14033ef50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -3428,7 +3418,6 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6
 
 // @f4 0x140340c30
-namespace ns_Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3443,7 +3432,6 @@ int32_t Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array,
     }
     return index;
 }
-}   // namespace ns_Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140340c80
 namespace ns_Find_BSTEventSink_AutoLoadDoorRolloverEvent {
@@ -5644,14 +5632,12 @@ void* ConcreteFormFactory_TESObjectDOOR_32_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormName
 
 // @f4 0x140342d50
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140342d60
 namespace ns_DoorTeleportData_GetInstant {
@@ -5669,7 +5655,6 @@ bool DoorTeleportData_GetInstant(const Flags* apThis)
 }   // namespace ns_DoorTeleportData_GetInstant
 
 // @f4 0x140342d70
-namespace ns_TESForm_GetNonOccluder {
 // src: reasoned - flag bit 4 of the word at +0x10.
 struct FlaggedObject
 {
@@ -5684,7 +5669,6 @@ bool FlaggedObject::TESForm_GetNonOccluder() const
 {
 	return (flags >> 4) & 1 ? true : false;
 }
-}   // namespace ns_TESForm_GetNonOccluder
 
 // @f4 0x140342d80
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectCategory {
@@ -5738,14 +5722,12 @@ bool DoorTeleportData_GetRelativePosition(const Flags* apThis)
 }   // namespace ns_DoorTeleportData_GetRelativePosition
 
 // @f4 0x140342dc0
-namespace ns_ProcessLists_GetUpdateInPlayerCell {
 // movzx eax, byte ptr [rcx + 0x217]. // src: reasoned name
 
 unsigned char ProcessLists_GetUpdateInPlayerCell(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::ProcessLists *)self)->bUpdateActorsInPlayerCell;
 }
-}   // namespace ns_ProcessLists_GetUpdateInPlayerCell
 
 // @f4 0x140342dd0
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent {
@@ -6326,7 +6308,6 @@ void Unknown::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* event
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_Notify
 
 // @f4 0x140343950
-namespace ns_NormalDoorFadeCallback_OnFadeComplete {
 extern void TESObjectDOOR_HandlePlayerTeleport(void *object, const uint32_t *handle);
 // src: RTTI for NormalDoorFadeCallback, reasoned forwarding of the stored
 // handle.
@@ -6338,7 +6319,6 @@ void InvokeDoorFadeCallback(const void *callback) {
     TESObjectDOOR_HandlePlayerTeleport(object, &handle);
   }
 }
-}   // namespace ns_NormalDoorFadeCallback_OnFadeComplete
 
 // @f4 0x140343980
 namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent {
@@ -6461,7 +6441,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::Pro
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent
 
 // @f4 0x140343b10
-namespace ns_ActorValue_QLOCKPICKING {
 // ActorValue_QLOCKPICKING: the pointer at +0x138 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -6513,7 +6492,6 @@ void* ActorValue_QLOCKPICKING()
 {
     return BSTSingletonImplicit_ActorValue_QInstance()->value;
 }
-}   // namespace ns_ActorValue_QLOCKPICKING
 
 // @f4 0x140343b60
 namespace ns_BSTEventSource_DoorLockpick_Event_RegisterSink {
@@ -6892,17 +6870,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }
 
 // @f4 0x1429c5d70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR
 
 // @f4 0x1429c5d80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectDOOR {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6915,7 +6890,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectDOOR
 
 // @f4 0x1429c5dd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR {
@@ -7045,7 +7019,6 @@ void init_DOORregister()
 }   // namespace ns_init_DOORregister
 
 // @f4 0x1429c5eb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectDOOR {
 extern unsigned char EmptyIdentifierSC_TESObjectDOOR[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7053,7 +7026,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectDOOR()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectDOOR, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectDOOR
 
 // @f4 0x1429c5ec0
 namespace ns_init_KeywordNoPackageLockUnlockDO_SC {
@@ -7262,7 +7234,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR
 
 // @f4 0x142b65150
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7277,7 +7248,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR
 
 // @f4 0x142b651b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR {

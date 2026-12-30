@@ -18,7 +18,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSObjectVisibilityManager_AddReference {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -429,7 +428,6 @@ void BGSObjectVisibilityManager::AddReference(TESObjectREFR& arRef)
             VisibilityBounds(CombatMathUtilities::Box(arRef.data.Location + NiPoint3A(center), extent, orientation), extent.Length()));
     }
 }
-}   // namespace ns_BGSObjectVisibilityManager_AddReference
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

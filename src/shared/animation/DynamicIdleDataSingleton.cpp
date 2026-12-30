@@ -268,13 +268,11 @@ char DynamicIdleDataSingleton_QReplaceSymbol()
 }   // namespace ns_DynamicIdleDataSingleton_QReplaceSymbol
 
 // @f4 0x140037980
-namespace ns_DynamicIdleDataSingleton_QWildcardSymbol {
 // Returns the character code 0x2a ('*').
 char DynamicIdleDataSingleton_QWildcardSymbol()
 {
     return 0x2a;
 }
-}   // namespace ns_DynamicIdleDataSingleton_QWildcardSymbol
 
 // @f4 0x140037990
 namespace ns_DynamicIdleDataSingleton_QVersionString {
@@ -836,7 +834,6 @@ int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(SearchArray* 
 }   // namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor
 
 // @f4 0x1400384c0
-namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray {
 struct PointerEntry
 {
     void* key;
@@ -865,7 +862,6 @@ int32_t PointerArray::Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray(void
     }
     return result;
 }
-}   // namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray
 
 // @f4 0x140038510
 namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper {
@@ -1696,7 +1692,6 @@ int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper(void
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper
 
 // @f4 0x1400395a0
-namespace ns_BSStaticStringT_260_operator_add_assign_char {
 extern "C" {
     void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void* self);
 }
@@ -1706,7 +1701,6 @@ void* BSStaticStringT_260_operator_add_assign_char(void* self)
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self);
     return self;
 }
-}   // namespace ns_BSStaticStringT_260_operator_add_assign_char
 
 // @f4 0x1400395c0
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign {
@@ -2728,7 +2722,6 @@ void BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper()
 }   // namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003aa00
-namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingletonHelper {
 
 extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global;  // the singleton, constructed in a static buffer
 
@@ -2746,7 +2739,6 @@ void DynamicIdleDataSingletonHelperSingleton::KillSDM()
         BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003aa30
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems {

@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1426572a0
-namespace ns_bnet_UserCredentialsAuthenticationFlow_ctor {
 // Stand-ins for the Bethesda.net SDK types this function uses (not in the shared headers).
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // SDK alloc
 
@@ -361,4 +360,3 @@ bnet::UserCredentialsAuthenticationFlow::UserCredentialsAuthenticationFlow(Conte
     if (count + jobs->Count() == 0)
         job->Finish(0x1000000000001);
 }
-}   // namespace ns_bnet_UserCredentialsAuthenticationFlow_ctor

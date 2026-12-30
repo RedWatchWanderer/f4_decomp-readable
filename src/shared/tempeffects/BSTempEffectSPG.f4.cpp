@@ -11,7 +11,6 @@
 #include "types/BGSShaderParticleGeometryData.h"
 
 // @f4 0x140737430
-namespace ns_BSTempEffectSPG_FadeInSPG {
 // BSTempEffectSPG::FadeInSPG (0x140737430): starts fading in the particle geometry of a shader particle record, unless
 // it is showing already.
 
@@ -353,4 +352,3 @@ void BSTempEffectSPG::FadeInSPG(BGSShaderParticleGeometryData* apData, float afF
     BSTempEffectSPG_AllEffectsMap.SetAt(apData, peffect);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessLists_AddTempEffect(peffect);
 }
-}   // namespace ns_BSTempEffectSPG_FadeInSPG

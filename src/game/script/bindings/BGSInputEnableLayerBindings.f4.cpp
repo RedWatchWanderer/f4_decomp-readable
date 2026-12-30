@@ -6,7 +6,6 @@
 #include "types/BSInputEnableLayer.h"
 
 // @f4 0x1413cfe20
-namespace ns_GameScript_st_InputEnableLayer_Create {
 namespace BSScript { class IVirtualMachine; }
 
 
@@ -96,7 +95,6 @@ BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtua
 }
 }
 }
-}   // namespace ns_GameScript_st_InputEnableLayer_Create
 
 // @f4 0x1413d3410
 namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings {

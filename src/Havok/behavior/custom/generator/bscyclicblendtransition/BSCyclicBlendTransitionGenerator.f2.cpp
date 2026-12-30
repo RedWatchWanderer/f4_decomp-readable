@@ -7,7 +7,6 @@
 #include "types/hkbBindableCollector.h"
 
 // @f4 0x141f63e60
-namespace ns_BSCyclicBlendTransitionGenerator_update {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 extern const char str_TtBSCyclicBlendTransitionGenerator_updat[];
@@ -134,4 +133,3 @@ void BSCyclicBlendTransitionGenerator::update(const hkbContext& arContext, float
     }
     hkMonitorStream::getInstance().timer(str_Et);
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_update

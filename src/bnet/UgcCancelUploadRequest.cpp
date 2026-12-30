@@ -7,7 +7,6 @@
 #include "shared/Input.h"
 
 // @f4 0x1426974e0
-namespace ns_bnet_UgcCancelUploadRequest_ctor {
 extern unsigned char str_application_json[];
 extern unsigned char bnet_UgcCancelUploadRequest_vftable[];
 extern unsigned char str_upload_id[];
@@ -39,10 +38,8 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 arg4)
     bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(self + 136664, (__int64)str_upload_id, value2);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
-}   // namespace ns_bnet_UgcCancelUploadRequest_ctor
 
 // @f4 0x1426975b0
-namespace ns_bnet_UgcCancelUploadRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -68,10 +65,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcCancelUploadRequest_dtor
 
 // @f4 0x142697690
-namespace ns_bnet_UgcCancelUploadRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -113,4 +108,3 @@ void* bnet_UgcCancelUploadRequest_ApplyResponse(Owner* owner, void* output, Inpu
     }
     return output;
 }
-}   // namespace ns_bnet_UgcCancelUploadRequest_ApplyResponse

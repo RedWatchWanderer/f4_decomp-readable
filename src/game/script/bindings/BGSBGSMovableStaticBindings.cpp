@@ -9,7 +9,6 @@
 #include <stddef.h>
 
 // @f4 0x1413b11c0
-namespace ns_GameScript_BindBGSMovableStaticTypeToScript {
 // src: STRING "MovableStatic" (the script object type name it passes); reasoned name. It forwards the type id 0x26 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSMovableStaticTypeToScript(void** owner)
@@ -18,7 +17,6 @@ void GameScript_BindBGSMovableStaticTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x26, "MovableStatic");
 }
-}   // namespace ns_GameScript_BindBGSMovableStaticTypeToScript
 
 // @f4 0x142ad7410
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSMovableStaticBindings {

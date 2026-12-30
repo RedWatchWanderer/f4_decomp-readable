@@ -6,7 +6,6 @@
 #include <emmintrin.h>
 
 // @f4 0x142925340
-namespace ns_Umbra_RasterOps_testRectAnyReference {
 // src: PC_PDB_2019 0x142924f50 (class name)
 struct BlockRasterBuffer
 {
@@ -81,4 +80,3 @@ bool Umbra_RasterOps_testRectAnyReference(const BlockRasterBuffer& mask, const R
     }
     return false;
 }
-}   // namespace ns_Umbra_RasterOps_testRectAnyReference

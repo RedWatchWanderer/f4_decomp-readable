@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428de770
-namespace ns_BSDFCompositeShaderPixelConstants_GetSize {
 // src: PC_PDB_2019 0x1428de770 (BSDFCompositeShaderPixelConstants::GetSize)
 //
 // A namespace-scope function (the mangled name is
@@ -37,7 +36,6 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique)
 }
 
 }
-}   // namespace ns_BSDFCompositeShaderPixelConstants_GetSize
 
 // @f4 0x1428de7d0
 extern uint8_t str_DepthSampler[];
@@ -97,7 +95,6 @@ uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t auiIndex)
 }
 
 // @f4 0x1428de8c0
-namespace ns_BSDFCompositeShaderMacros_Get {
 // One preprocessor define handed to the shader compiler: a name and its value, the list ending with an
 // all-null entry.
 struct ShaderDefine
@@ -238,7 +235,6 @@ ShaderDefine* BSDFCompositeShaderMacros_Get(uint32_t technique, ShaderDefine* de
     defines[count].definition = NULL;
     return defines;
 }
-}   // namespace ns_BSDFCompositeShaderMacros_Get
 
 // @f4 0x1428deb50
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t value)

@@ -129,7 +129,6 @@ void NiBinaryExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bcffc0
-namespace ns_NiBinaryExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -188,10 +187,8 @@ void SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
         output->bytesDone += output->Write(data->binaryData, data->size);
     }
 }
-}   // namespace ns_NiBinaryExtraData_SaveBinary
 
 // @f4 0x141bd0040
-namespace ns_NiBinaryExtraData_IsEqual {
 extern "C" int memcmp_2(const void* lhs, const void* rhs, size_t count);
 
 struct NiBinaryExtraData_IsEqual_Struct {
@@ -213,7 +210,6 @@ extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self
     }
     return memcmp_2(self->data, other->data, size) == 0;
 }
-}   // namespace ns_NiBinaryExtraData_IsEqual
 
 // @f4 0x141bd0150
 namespace ns_NiBinaryExtraData_ctor {

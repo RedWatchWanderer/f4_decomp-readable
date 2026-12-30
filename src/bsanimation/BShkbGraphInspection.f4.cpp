@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x14172b3e0
-namespace ns_GraphInspectionInactiveHelper {
 // src: PC_PDB_2019 0x14172b3e0
 
 class hkbContext;
@@ -137,4 +136,3 @@ hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arN
     }
     return result;
 }
-}   // namespace ns_GraphInspectionInactiveHelper

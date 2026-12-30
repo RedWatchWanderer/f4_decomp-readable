@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1429376b0
-namespace ns_GSHandlerCheckCommon {
 struct RUNTIME_FUNCTION_1429376b0
 {
     uint32_t BeginAddress;
@@ -74,4 +73,3 @@ extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, DISPATCHER_CONTEX
     Cookie ^= (uintptr_t)CookieXorValue;
     __security_check_cookie(Cookie);
 }
-}   // namespace ns_GSHandlerCheckCommon

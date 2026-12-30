@@ -6,7 +6,6 @@
 #include "types/NiParticleSystem.h"
 
 // @f4 0x141c7ed40
-namespace ns_BSPSysRecycleBoundModifier_IsEqual {
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 {
@@ -40,7 +39,6 @@ bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* o
     }
     return equal;
 }
-}   // namespace ns_BSPSysRecycleBoundModifier_IsEqual
 
 // @f4 0x142af3fb0
 extern "C" float real_3f758559;

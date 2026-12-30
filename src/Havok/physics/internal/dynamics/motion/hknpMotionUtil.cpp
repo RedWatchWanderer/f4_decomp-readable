@@ -1820,7 +1820,6 @@ void hknpInternalMotionUtil::integrateBodyAndMotionfterSolverAfterSubStep(hknpBo
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
 // @f4 0x141752d60
-namespace ns_zeroSolverVelocities {
 struct SolverVelocity
 {
     __m128 unk00;
@@ -1842,7 +1841,6 @@ void zeroSolverVelocities(SolverVelocity* solverVelsOut, SolverVelocity* solverS
         ++sum;
     }
 }
-}   // namespace ns_zeroSolverVelocities
 
 // @f4 0x141752db0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

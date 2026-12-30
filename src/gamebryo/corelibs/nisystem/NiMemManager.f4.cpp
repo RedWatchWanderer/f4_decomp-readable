@@ -5,7 +5,6 @@
 #include "types/NiInitOptions.h"
 
 // @f4 0x141b3f360
-namespace ns_NiMemManager_SDMInit {
 class MemoryManager {
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned);
@@ -43,4 +42,3 @@ void NiMemManager::_SDMInit()
     NiMemManager_ms_pkMemManager->m_pkAllocator = NiStaticDataManager_ms_pkInitOptions->GetAllocator();
     NiMemManager_ms_pkMemManager->m_pkAllocator->Initialize();
 }
-}   // namespace ns_NiMemManager_SDMInit

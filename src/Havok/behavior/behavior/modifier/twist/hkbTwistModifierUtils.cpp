@@ -11,7 +11,6 @@
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbTwistModifierUtils_modifyInternal {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -283,7 +282,6 @@ void __cdecl hkbTwistModifierUtils::modifyInternal(
     }
   }
 }
-}   // namespace ns_hkbTwistModifierUtils_modifyInternal
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

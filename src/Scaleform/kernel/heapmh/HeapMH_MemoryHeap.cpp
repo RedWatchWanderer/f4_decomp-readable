@@ -148,13 +148,11 @@ void Scaleform_MemoryHeapMH_AddRef(hkDefaultImage* object)
 }   // namespace ns_Scaleform_MemoryHeapMH_AddRef
 
 // @f4 0x142039780
-namespace ns_Scaleform_MemoryHeapMH_ArenaIsEmpty {
 // Always true (a trivial override).
 bool Scaleform_MemoryHeapMH_ArenaIsEmpty()
 {
     return true;
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_ArenaIsEmpty
 
 // @f4 0x142039790
 namespace ns_Scaleform_MemoryHeap_CleanUpMH {
@@ -172,12 +170,10 @@ void Scaleform_MemoryHeap_CleanUpMH()
 }   // namespace ns_Scaleform_MemoryHeap_CleanUpMH
 
 // @f4 0x1420397c0
-namespace ns_Scaleform_MemoryHeapMH_CreateArena {
 // Does nothing (an empty override or callback).
 void Scaleform_MemoryHeapMH_CreateArena()
 {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_CreateArena
 
 // @f4 0x142039890
 namespace ns_Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc {
@@ -258,7 +254,6 @@ void Scaleform_MemoryHeapMH_DestroyArena()
 }
 
 // @f4 0x1420399a0
-namespace ns_Scaleform_Lock_DoLock {
 extern void (*imp_EnterCriticalSection)(void);
 
 void Scaleform_Lock_DoLock(void)
@@ -266,10 +261,8 @@ void Scaleform_Lock_DoLock(void)
     imp_EnterCriticalSection();
     return;
 }
-}   // namespace ns_Scaleform_Lock_DoLock
 
 // @f4 0x1420399b0
-namespace ns_Scaleform_LockSafe_DoLock {
 extern void (*imp_EnterCriticalSection)(void);
 
 void Scaleform_LockSafe_DoLock(void)
@@ -277,7 +270,6 @@ void Scaleform_LockSafe_DoLock(void)
     imp_EnterCriticalSection();
     return;
 }
-}   // namespace ns_Scaleform_LockSafe_DoLock
 
 // @f4 0x1420399c0
 namespace ns_Scaleform_RadixTree_FindGrEq_HeapMH {
@@ -477,7 +469,6 @@ extern "C" void Scaleform_MemoryHeapMH_FreeSysDirect(void* a, void* b, void* c)
 }   // namespace ns_Scaleform_MemoryHeapMH_FreeSysDirect
 
 // @f4 0x142039d10
-namespace ns_Scaleform_MemoryHeapMH_GetFootprint {
 class CriticalSectionGuard {
     CRITICAL_SECTION* lock_;
 public:
@@ -492,7 +483,6 @@ uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t self)
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value291 + 0x230);
     return value391;
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_GetFootprint
 
 // @f4 0x142039da0
 namespace ns_Scaleform_MemoryHeapMH_GetRootStats {
@@ -883,15 +873,12 @@ void MemoryHeapMH::SetLimit(UPInt newLimit)
 }   // namespace ns_Scaleform_MemoryHeapMH_SetLimit
 
 // @f4 0x14203a570
-namespace ns_Scaleform_MemoryHeapMH_SetTracer {
 // Does nothing (an empty override or callback).
 void Scaleform_MemoryHeapMH_SetTracer()
 {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_SetTracer
 
 // @f4 0x14203a580
-namespace ns_Scaleform_Lock_Unlock {
 extern void (*imp_LeaveCriticalSection)(void);
 
 void Scaleform_Lock_Unlock(void)
@@ -899,10 +886,8 @@ void Scaleform_Lock_Unlock(void)
     imp_LeaveCriticalSection();
     return;
 }
-}   // namespace ns_Scaleform_Lock_Unlock
 
 // @f4 0x14203a590
-namespace ns_Scaleform_LockSafe_Unlock {
 extern void (*imp_LeaveCriticalSection)(void);
 
 void Scaleform_LockSafe_Unlock(void)
@@ -910,23 +895,18 @@ void Scaleform_LockSafe_Unlock(void)
     imp_LeaveCriticalSection();
     return;
 }
-}   // namespace ns_Scaleform_LockSafe_Unlock
 
 // @f4 0x14203a5a0
-namespace ns_Scaleform_MemoryHeapMH_VisitHeapSegments {
 // Does nothing (an empty override or callback).
 void Scaleform_MemoryHeapMH_VisitHeapSegments()
 {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_VisitHeapSegments
 
 // @f4 0x14203a5b0
-namespace ns_Scaleform_MemoryHeapMH_VisitMem {
 // Does nothing (an empty override or callback).
 void Scaleform_MemoryHeapMH_VisitMem()
 {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_VisitMem
 
 // @f4 0x14203a5c0
 // Does nothing (an empty override or callback).
@@ -992,12 +972,10 @@ void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, voi
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2
 
 // @f4 0x14203a690
-namespace ns_Scaleform_MemoryHeapMH_checkIntegrity {
 // Does nothing (an empty override or callback).
 void Scaleform_MemoryHeapMH_checkIntegrity()
 {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_checkIntegrity
 
 // @f4 0x14203a6a0
 namespace ns_Scaleform_MemoryHeapMH_destroyItself {
@@ -1071,13 +1049,11 @@ void NodeOwner::Scaleform_MemoryHeapMH_destroyItself() {
 }   // namespace ns_Scaleform_MemoryHeapMH_destroyItself
 
 // @f4 0x14203a710
-namespace ns_Scaleform_MemoryHeapMH_dumpMemoryLeaks {
 // Always false (a trivial override).
 bool Scaleform_MemoryHeapMH_dumpMemoryLeaks()
 {
     return false;
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_dumpMemoryLeaks
 
 // @f4 0x14203a890
 namespace ns_Scaleform_SysAlloc_initHeapEngine {
@@ -1136,11 +1112,9 @@ void* Scaleform_MemoryHeapMH_reallocMem(Scaleform::MemoryHeapMH* object, Scalefo
 }   // namespace ns_Scaleform_MemoryHeapMH_reallocMem_NodeMH
 
 // @f4 0x14203a9e0
-namespace ns_Scaleform_MemoryHeapMH_releaseCachedMem {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_MemoryHeapMH_releaseCachedMem() {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_releaseCachedMem
 
 // @f4 0x14203a9f0
 extern void* Scaleform_HeapMH_GlobalRootMH;
@@ -1160,8 +1134,6 @@ bool Scaleform_SysAlloc_shutdownHeapEngine()
 }
 
 // @f4 0x14203aa30
-namespace ns_Scaleform_MemoryHeapMH_ultimateCheck {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_MemoryHeapMH_ultimateCheck() {
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_ultimateCheck

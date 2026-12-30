@@ -10,7 +10,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x140e79f30
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_AIProcess_SaveCharController {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 
@@ -208,5 +207,4 @@ void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
     const unsigned char movementState = controller->movementState;
     saveBuffer->SaveData(&movementState);
 }
-}   // namespace ns_AIProcess_SaveCharController
 #pragma pop_macro("HK_MASKTOCMP_F")

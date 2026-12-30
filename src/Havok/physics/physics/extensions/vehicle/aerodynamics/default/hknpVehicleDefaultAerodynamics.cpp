@@ -188,7 +188,6 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
 }
 
 // @f4 0x141f95a30
-namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicLift {
 // src: PC_PDB_2019 0x141f95a30
 
 struct RatioSource
@@ -204,10 +203,8 @@ float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self
 {
     return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
 }
-}   // namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicLift
 
 // @f4 0x141f95a50
-namespace ns_hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics {
 struct Object;
 
 struct Object
@@ -224,4 +221,3 @@ Object* hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics(Object* apAr
     apArg1->m0 = hknpVehicleAerodynamics_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics

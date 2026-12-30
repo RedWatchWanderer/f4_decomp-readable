@@ -3377,7 +3377,6 @@ void Scaleform_HashsetCachedEntry_Free_FontManager(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_FontManager
 
 // @f4 0x1422e1750
-namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_FontManager {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -3397,7 +3396,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_Get
 {
     return form;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_FontManager
 
 // @f4 0x1422e1760
 extern void Scaleform_RefCountImpl_AddRef(uint64_t);
@@ -3746,7 +3744,6 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontManager
 
 // @f4 0x142b241c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontManager {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3762,4 +3759,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontManager()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontManager

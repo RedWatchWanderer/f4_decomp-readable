@@ -50,7 +50,6 @@ PairB220* BGSLoadedReferenceCollection_lambda_3763db3e_ctor(PairB220* self, void
 }   // namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor
 
 // @f4 0x140379960
-namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,7 +72,6 @@ bool HolderStub::BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(void
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_operator_call
 
 // @f4 0x1403799a0
 namespace ns_LoadedReferenceMap_ctor {
@@ -2718,7 +2716,6 @@ void SmartEntry20ScrapArray::DestroyItems(uint32_t index, uint32_t count)
 }   // namespace ns_BSTArray_DestructItems_FindObjectIterator
 
 // @f4 0x14037ccb0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2750,7 +2747,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointe
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14037cd00
 namespace ns_TESForm_GetNoAIAcquire {
@@ -2806,7 +2802,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollecti
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollection
 
 // @f4 0x14037cd50
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection {
 class DecrementAndMask {
 public:
     uint32_t BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection(uint32_t mask) const;
@@ -2819,7 +2814,6 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceC
 {
     return (count - 1) & mask;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection
 
 // @f4 0x14037cd60
 namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_InitialReserve {
@@ -2856,10 +2850,8 @@ void* BSTScatterTableDefaultKVStorage_QKey_BSPointerHandle_BSUntypedPointerHandl
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSPointerHandle_BSUntypedPointerHandle
 
 // @f4 0x14037ce70
-namespace ns_BSTScatterTableEntry_QKey_BSPointerHandle_BSUntypedPointerHandle {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BSPointerHandle_BSUntypedPointerHandle(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSPointerHandle_BSUntypedPointerHandle
 
 // @f4 0x14037ce80
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_BSUntypedPointerHandle {
@@ -3169,7 +3161,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadedReferenceCollection()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadedReferenceCollection
 
 // @f4 0x142b681a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadedReferenceCollection {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3184,4 +3175,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadedReferenceCollection

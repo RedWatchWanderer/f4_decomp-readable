@@ -394,7 +394,6 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
 }
 
 // @f4 0x140f9a9b0
-namespace ns_BGShkMatFadeController_QAVObjectTarget {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -404,15 +403,12 @@ struct UnkObject {
 void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_BGShkMatFadeController_QAVObjectTarget
 
 // @f4 0x140f9a9c0
-namespace ns_BGShkMatFadeController_Reset {
 // BGShkMatFadeController_Reset: stores a constant dword at offset 0x18.
 // src: reasoned â€” immediate dword store shape.
 struct Self { void* f00; void* f08; void* f10; int value; };
 void BGShkMatFadeController_Reset(Self* self) { self->value = 0x7f7fffee; }
-}   // namespace ns_BGShkMatFadeController_Reset
 
 // @f4 0x142be7f60
 // Same code as 0x141b0f540 (matched). Original name unknown.

@@ -760,7 +760,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor
 
 // @f4 0x140055be0
-namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent {
 bool BSTScatterTableKernel_GetAt_BGSSoundTagComponent(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -786,7 +785,6 @@ bool BSTScatterTableKernel_GetAt_BGSSoundTagComponent(HashMapCtl* map, BucketNod
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent
 
 // @f4 0x140055c60
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1370,7 +1368,6 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent(NodeLinks* sel
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent
 
 // @f4 0x140056860
-namespace ns_BSTScatterTableEntry_QValue_BGSSoundTagComponent {
 struct ValueCell {
     void* unk00;   // 0x00
     void* unk08;   // 0x08
@@ -1380,7 +1377,6 @@ void* BSTScatterTableEntry_QValue_BGSSoundTagComponent(ValueCell* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSSoundTagComponent
 
 // @f4 0x140056870
 namespace ns_BSTScatterTableBase_Rehash_BGSSoundTagComponent {

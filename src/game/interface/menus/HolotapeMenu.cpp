@@ -717,7 +717,6 @@ extern "C" bool HolotapeMenu_CanHandleWhenDisabled(void* unused, void* obj)
 }   // namespace ns_HolotapeMenu_CanHandleWhenDisabled
 
 // @f4 0x140b833d0
-namespace ns_HolotapeMenu_ShouldHandleEvent {
 extern "C" bool IMenu_ShouldHandleEvent(void* self, void* param);
 
 extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
@@ -729,7 +728,6 @@ extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
     }
     return true;
 }
-}   // namespace ns_HolotapeMenu_ShouldHandleEvent
 
 // @f4 0x140b834d0
 namespace ns_HolotapeMenu_ClearSounds {
@@ -852,7 +850,6 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(Object* object)
 }   // namespace ns_HolotapeMenu_lambda_1992e45b_operator_call
 
 // @f4 0x140b83770
-namespace ns_HolotapeMenu_lambda_1992e45b_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -872,7 +869,6 @@ int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_HolotapeMenu_lambda_1992e45b_helper_func_cdecl
 
 // @f4 0x140b837c0
 namespace ns_HolotapeMenu_lambda_ea6bc415_operator_call {
@@ -1950,7 +1946,6 @@ void *ObjectStub::HolotapeMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_HolotapeMenu_scalar_deleting_dtor
 
 // @f4 0x140b84610
-namespace ns_HolotapeSaveData_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1975,7 +1970,6 @@ void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_HolotapeSaveData_scalar_deleting_dtor
 
 // @f4 0x140b84680
 namespace ns_PipboyHolotapeMenu_scalar_deleting_dtor {
@@ -2334,7 +2328,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HolotapeMenu
 
 // @f4 0x142a86c50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HolotapeMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2347,7 +2340,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HolotapeMenu
 
 // @f4 0x142a86ca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu {
@@ -2595,7 +2587,6 @@ void init_bhkConvert_vHk2BSScaleSC_HolotapeMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HolotapeMenu
 
 // @f4 0x142bce530
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2610,7 +2601,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu
 
 // @f4 0x142bce590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu {

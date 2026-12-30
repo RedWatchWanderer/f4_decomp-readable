@@ -9,7 +9,6 @@
 #include <stdlib.h>
 
 // @f4 0x1428a2c20
-namespace ns_Umbra_DataArray_getElem_Umbra_AlignedPtr_Umbra_ImpTile {
 struct TargetObject {
     void* vtable;
     uint32_t unk08;
@@ -22,7 +21,6 @@ void Umbra_DataArray_getElem_Umbra_AlignedPtr_Umbra_ImpTile(TargetObject* self, 
     void* final_ptr = *(void**)((uint8_t*)target_array + (uintptr_t)vtable_ptr);
     *(void**)out_ptr = final_ptr;
 }
-}   // namespace ns_Umbra_DataArray_getElem_Umbra_AlignedPtr_Umbra_ImpTile
 
 // @f4 0x1428a2c40
 namespace ns_Umbra_DataArray_getElem_Umbra_LeafTileMatchData {
@@ -125,7 +123,6 @@ void Umbra_DataArray_getElem_Umbra_ClusterNode(Container* container, Element* ou
 }   // namespace ns_Umbra_DataArray_getElem_Umbra_ClusterNode
 
 // @f4 0x1428a2d30
-namespace ns_Umbra_DataArray_getElem_Umbra_DataPtr {
 // Reasoned: a buffer of 32-bit values starting at an offset (0x08) into the data (0x00); reads value i.
 struct Umbra_DataArray_getElem_Umbra_DataPtr_Buffer
 {
@@ -139,10 +136,8 @@ void Umbra_DataArray_getElem_Umbra_DataPtr_Buffer::Umbra_DataArray_getElem_Umbra
 {
     *out = *reinterpret_cast<const uint32_t*>(data + (offset + (int64_t)index * 4));
 }
-}   // namespace ns_Umbra_DataArray_getElem_Umbra_DataPtr
 
 // @f4 0x1428a2ea0
-namespace ns_Umbra_DataArray_ctor {
 // Layout of the record written by this function: a 64-bit key at offset 0 and three 32-bit values after it.
 struct Record20 {
     uint64_t key;
@@ -159,7 +154,6 @@ Record20* Umbra_DataArray_ctor(Record20* out, uint64_t key, uint32_t first, uint
     out->second = second;
     return out;
 }
-}   // namespace ns_Umbra_DataArray_ctor
 
 // @f4 0x1428a3240
 namespace ns_Umbra_DataArray_operator_not {
@@ -179,7 +173,6 @@ bool Object::Umbra_DataArray_operator_not() const
 }   // namespace ns_Umbra_DataArray_operator_not
 
 // @f4 0x1428a4850
-namespace ns_Umbra_DataArray_getSizeInBytes {
 // A grid: a flag that it holds anything, then its width and height.
 struct Grid
 {
@@ -196,4 +189,3 @@ unsigned int Grid::Umbra_DataArray_getSizeInBytes() const
 {
 	return m_used ? m_width * m_height : 0;
 }
-}   // namespace ns_Umbra_DataArray_getSizeInBytes

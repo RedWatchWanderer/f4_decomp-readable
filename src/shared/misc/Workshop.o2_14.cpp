@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_Workshop_lambda_4a399da0_operator_call {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -200,7 +199,6 @@ lambda_4a399da025e423ff516b92432ed4f5c3::operator()(const bhkNPCollisionObject *
   }
   return applied != 0;
 }
-}   // namespace ns_Workshop_lambda_4a399da0_operator_call
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

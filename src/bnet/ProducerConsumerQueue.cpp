@@ -1031,7 +1031,6 @@ extern "C" uint64_t bnet_ProducerConsumerQueue_GetConsumerQueueIndex_Job_NonThre
 }   // namespace ns_bnet_ProducerConsumerQueue_GetConsumerQueueIndex_Job_NonThreadSafe_2
 
 // @f4 0x1425fca80
-namespace ns_bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe {
 struct bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe_Entry
 {
     uint8_t data[0x18];
@@ -1052,7 +1051,6 @@ bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe_Entry* bnet_ProducerCo
 {
     return &entries[current];
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe
 
 // @f4 0x1425fcb90
 // Answers whether both of the queue's lists are empty (+0x10 equals +0x18 and +0x28 equals +0x30).

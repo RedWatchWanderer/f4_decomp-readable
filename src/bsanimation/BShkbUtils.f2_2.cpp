@@ -12,7 +12,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x141704940
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_BShkbUtils_SyncSceneGraphs {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BShkbUtils
 
 
@@ -136,5 +135,4 @@ void BShkbUtils::SyncSceneGraphs(const hkQsTransformf* apSourceTransformsA, cons
         }
     }
 }
-}   // namespace ns_BShkbUtils_SyncSceneGraphs
 #pragma pop_macro("HK_MASKTOCMP_F")

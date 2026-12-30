@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ac5eb0
-namespace ns_hkTrackerPadSpuLayoutHandler_getReferences {
 struct HkTrackerTypeTreeNode
 {
     int m_type;                              // 0x00
@@ -21,7 +20,6 @@ void hkTrackerPadSpuLayoutHandler_getReferences(void* apThis, void* apBlock, con
 {
     hkTrackerLayoutCalculator_getReferencesRecursive(apCalc, apBlock, apData, apType->m_contains, apArray);
 }
-}   // namespace ns_hkTrackerPadSpuLayoutHandler_getReferences
 
 // @f4 0x141ac5ed0
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
@@ -32,7 +30,6 @@ int hkTrackerPadSpuLayoutHandler_getSize()
 }
 
 // @f4 0x141ac5ee0
-namespace ns_hkPadSpu_void_ref {
 // src: PC_PDB_2019 0x141ac5ee0  void*& hkPadSpu<void*>::ref() const
 struct hkPadSpu_void_ref
 {
@@ -42,4 +39,3 @@ struct hkPadSpu_void_ref
 hkPadSpu_void_ref::hkPadSpu_void_ref()
 {
 }
-}   // namespace ns_hkPadSpu_void_ref

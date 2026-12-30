@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1426b9c00
-namespace ns_bnet_SessionTokenRequest_dtor {
 struct Member_1426b9c00 {
     ~Member_1426b9c00();   // 0x14260c2a0
 };
@@ -35,10 +34,8 @@ HttpRequest_1426b9c00::~HttpRequest_1426b9c00() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionTokenRequest_dtor
 
 // @f4 0x1426d9f70
-namespace ns_bnet_SessionTokenRequest_ctor {
 
 struct CbBase;
 
@@ -79,4 +76,3 @@ SessionTokenRequest::SessionTokenRequest(const void* service, const void* url, c
     bnet_BaseHttpRequest_AddContentType("application/json");
 }
 }
-}   // namespace ns_bnet_SessionTokenRequest_ctor

@@ -4,7 +4,6 @@
 #include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a62e30
-namespace ns_hkbCompiledExpressionSet_addExpression {
 template <typename TMapOperations, typename TMapAllocator>
 class hkCachedHashMap
 {
@@ -634,4 +633,3 @@ done:
     m_numExpressions++;
     return success;
 }
-}   // namespace ns_hkbCompiledExpressionSet_addExpression

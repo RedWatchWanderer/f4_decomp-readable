@@ -127,22 +127,18 @@ __int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const E
 }   // namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call
 
 // @f4 0x140f90670
-namespace ns_BGSAnimationSystemUtils_GlobalSaveGame {
 // Always false (a trivial override).
 bool BGSAnimationSystemUtils_GlobalSaveGame()
 {
     return false;
 }
-}   // namespace ns_BGSAnimationSystemUtils_GlobalSaveGame
 
 // @f4 0x140f90680
-namespace ns_BGSAnimationSystemUtils_GlobalLoadGame {
 // Always false (a trivial override).
 bool BGSAnimationSystemUtils_GlobalLoadGame()
 {
     return false;
 }
-}   // namespace ns_BGSAnimationSystemUtils_GlobalLoadGame
 
 // @f4 0x140f90850
 namespace ns_BGSAnimationSystemUtils_LoadActiveDynamicIdlesForActor {
@@ -1085,7 +1081,6 @@ void* Owner::BGSAnimationSystemUtils_GetProjectForActor()
 }   // namespace ns_BGSAnimationSystemUtils_GetProjectForActor
 
 // @f4 0x140f929f0
-namespace ns_BGSAnimationSystemUtils_UseSpeedContoursForMovementCalculations {
 extern uint8_t bUseContoursToControlSpeedS_uValue_str;
 
 uint8_t Actor_IsGraphSetGraphDriven();
@@ -1099,7 +1094,6 @@ bool BGSAnimationSystemUtils_UseSpeedContoursForMovementCalculations()
     }
     return false;
 }
-}   // namespace ns_BGSAnimationSystemUtils_UseSpeedContoursForMovementCalculations
 
 // @f4 0x140f92b90
 #pragma push_macro("hkSse_floatHalf")
@@ -2018,7 +2012,6 @@ unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThi
 }   // namespace ns_BGSAnimationSystemUtils_lambda_b74c0df3_operator_call
 
 // @f4 0x140f94bb0
-namespace ns_GetReferenceTransformFromContext {
 struct GetReferenceTransformFromContext_Info {
     char unknown0[0x3c];
     float value;
@@ -2230,7 +2223,6 @@ bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(v
     }
     return false;
 }
-}   // namespace ns_GetReferenceTransformFromContext
 
 // @f4 0x140f94c70
 namespace ns_BGSAnimationSystemUtils_lambda_1e8539ca_operator_call {
@@ -2782,7 +2774,6 @@ template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::CopyTo<BS
 }   // namespace ns_BSTArray_CopyTo_BSFixedString_8
 
 // @f4 0x140f954e0
-namespace ns_Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool {
 struct SearchEntry
 {
     uint8_t unknown000[0x18];
@@ -2816,7 +2807,6 @@ int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchOb
     }
     return result;
 }
-}   // namespace ns_Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool
 
 // @f4 0x140f95770
 namespace ns_BSTObjectArena_ForEach_lambda_34fecfe6 {
@@ -3797,7 +3787,6 @@ Entry* BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAnimation
 }   // namespace ns_BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAnimationSystemUtils_3
 
 // @f4 0x140f96af0
-namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils {
 extern "C" {
     void BSFixedString_ctor_3(void* self);
 }
@@ -3818,7 +3807,6 @@ TargetObject* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils(TargetObj
     self->unk_field_8 = val;
     return self;
 }
-}   // namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils
 
 // @f4 0x140f96b20
 uint64_t BSFixedString_ctor_2();
@@ -6968,7 +6956,6 @@ bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(StringArray* ar
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize
 
 // @f4 0x140f9a200
-namespace ns_BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl {
 void BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(void* first, void* second, uint32_t third);
 
 // Forwards to BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace without the object pointer.
@@ -6976,7 +6963,6 @@ void BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl(v
 {
     BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(first, second, third);
 }
-}   // namespace ns_BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl
 
 // @f4 0x140f9a220
 void BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(unsigned __int64, unsigned __int64, unsigned int);
@@ -7061,7 +7047,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimationSystemUtils
 
 // @f4 0x142ab3930
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimationSystemUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -7069,7 +7054,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimationSystemUtils
 
 // @f4 0x142ab3940
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSystemUtils {
@@ -7189,7 +7173,6 @@ void init_DEG_1_BGSAnimationSystemUtils()
 }   // namespace ns_init_DEG_1_BGSAnimationSystemUtils
 
 // @f4 0x142ab3c80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSystemUtils {
 extern unsigned char EmptyIdentifierSC_BGSAnimationSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7197,7 +7180,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSystemUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAnimationSystemUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSystemUtils
 
 // @f4 0x142ab3c90
 namespace ns_init_bUseContoursToControlSpeedS {

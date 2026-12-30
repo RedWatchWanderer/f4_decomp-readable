@@ -428,7 +428,6 @@ uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t*
 
 // @f4 0x140798590
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -439,11 +438,9 @@ void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407985b0
-namespace ns_BSPathingActorAttributes_SetSkipRepathRestrictions {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -452,7 +449,6 @@ void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
         fields[6] &= ~0x200;
     }
 }
-}   // namespace ns_BSPathingActorAttributes_SetSkipRepathRestrictions
 
 // @f4 0x1407985d0
 // src: REASONED sets or clears one field bit according to the requested state.

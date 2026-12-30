@@ -412,7 +412,6 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
 }
 
 // @f4 0x142899c70
-namespace ns_ImageSpaceEffectGetHit_UpdateParams {
 // src: PC_PDB_2019 0x142899c70 (BSShader/ImageSpaceEffectGetHit.cpp)
 // ImageSpaceEffectGetHit::UpdateParams: sets the blur strength constant, then the hit direction (an angle that
 // turns once an hour of game time, scaled by the hit strength), and resets the blend factor to 2.
@@ -474,7 +473,6 @@ bool ImageSpaceEffectGetHit::UpdateParams(ImageSpaceEffectParam*)
     ImageSpaceEffectBlur_fBlurRadius = 2.0f;
     return true;
 }
-}   // namespace ns_ImageSpaceEffectGetHit_UpdateParams
 
 // @f4 0x142899d60
 extern int MemoryManager_Instance_uiinitFence;

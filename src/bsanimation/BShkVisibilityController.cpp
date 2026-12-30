@@ -419,7 +419,6 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x14171c4d0
-namespace ns_BShkVisibilityController_QAVObjectTarget {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -429,7 +428,6 @@ struct UnkObject {
 void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_BShkVisibilityController_QAVObjectTarget
 
 // @f4 0x142ae1290
 namespace ns_init_registerVisController {

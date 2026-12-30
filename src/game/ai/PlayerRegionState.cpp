@@ -150,7 +150,6 @@ bool PlayerRegionState_lambda_fe015366_operator_call(unsigned int* apValue, void
 }   // namespace ns_PlayerRegionState_lambda_fe015366_operator_call
 
 // @f4 0x140f02420
-namespace ns_PlayerRegionState_lambda_5475a809_operator_call {
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, void* item, uint32_t id);
@@ -172,7 +171,6 @@ bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* 
     BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)[0x200], item, id);
     return false;
 }
-}   // namespace ns_PlayerRegionState_lambda_5475a809_operator_call
 
 // @f4 0x140f024b0
 namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call {
@@ -606,7 +604,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
 }
 
 // @f4 0x142aacf90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerRegionState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -614,7 +611,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerRegionState
 
 // @f4 0x142aacfa0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
@@ -693,7 +689,6 @@ void init_DEG_1_PlayerRegionState()
 }
 
 // @f4 0x142aad030
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState {
 extern unsigned char EmptyIdentifierSC_PlayerRegionState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -701,7 +696,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerRegionState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState
 
 // @f4 0x142aad040
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState {

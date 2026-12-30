@@ -8,7 +8,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x140d866a0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_Actor_GetHeight {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 
 
@@ -101,5 +100,4 @@ float Actor::GetHeight() const
     const float extent = GetBoundMax(referenceBounds.lower).z - GetBoundMin(referenceBounds.upper).z;
     return GetScale() * extent;
 }
-}   // namespace ns_Actor_GetHeight
 #pragma pop_macro("HK_MASKTOCMP_F")

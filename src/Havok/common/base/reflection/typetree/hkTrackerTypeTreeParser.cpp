@@ -49,7 +49,6 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::parseType(const char* type
 }   // namespace ns_hkTrackerTypeTreeParser_parseType_char
 
 // @f4 0x141ac6310
-namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString {
 // Copies the string range [begin, end) into a NUL-terminated scratch buffer taken from the thread's LIFO allocator
 // (hkAllocateStack / hkDeallocateStack), runs hkTrackerTypeTreeParser_parseType_char on it with `context`, frees the buffer and returns the
 // result. Real names unknown.
@@ -95,10 +94,8 @@ void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& range, Co
     LocalHkDeallocateStack(text, size);
     return result;
 }
-}   // namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString
 
 // @f4 0x141ac63f0
-namespace ns_hkTrackerTypeTreeParser_parseNewType {
 struct Pair
 {
     Pair() throw() : first(0), second(0) {}
@@ -154,7 +151,6 @@ void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
         result = found;
     return result;
 }
-}   // namespace ns_hkTrackerTypeTreeParser_parseNewType
 
 // @f4 0x141ac64b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -427,7 +423,6 @@ hkBool __cdecl hkTrackerTypeTreeParser::_parseTokens(const hkSubString& str, Tok
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ac69a0
-namespace ns_hkTrackerTypeTreeParser_calcBuiltInType {
 struct MatchResult {
     bool equal;
     MatchResult(bool value) : equal(value) {}
@@ -515,7 +510,6 @@ BuiltinType hkTrackerTypeTreeParser_calcBuiltInType(const TypeName* name)
     }
     return Unknown;
 }
-}   // namespace ns_hkTrackerTypeTreeParser_calcBuiltInType
 
 // @f4 0x141ac7450
 namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_dtor {

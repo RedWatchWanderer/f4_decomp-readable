@@ -12,7 +12,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x140645920
-namespace ns_Clouds_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -36,10 +35,8 @@ int Clouds_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, voi
     }
     return true;
 }
-}   // namespace ns_Clouds_lambda_b4f61d57_operator_call
 
 // @f4 0x140645980
-namespace ns_Clouds_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -64,10 +61,8 @@ int Clouds_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_Clouds_lambda_8070c6ed_operator_call
 
 // @f4 0x140646600
-namespace ns_Clouds_ClearTransTextures {
 // addr: 0x140646600
 // src: PC_PDB_2019 0x140646600
 // src: reasoned layout
@@ -203,7 +198,6 @@ void LocalClouds::Clouds_ClearTransTextures()
         }
     }
 }
-}   // namespace ns_Clouds_ClearTransTextures
 
 // @f4 0x140646950
 namespace ns_Clouds_lambda_ffe0791a_operator_call {
@@ -308,7 +302,6 @@ bool Clouds_lambda_c973a2c3_helper_func_cdecl(void* const& item)
 }   // namespace ns_Clouds_lambda_c973a2c3_helper_func_cdecl
 
 // @f4 0x140646bc0
-namespace ns_Clouds_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -329,10 +322,8 @@ void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_Clouds_scalar_deleting_dtor
 
 // @f4 0x140646db0
-namespace ns_BSSkyShaderProperty_SetTexture {
 extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t index, void* value)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -352,10 +343,8 @@ extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t index, void*
         }
     }
 }
-}   // namespace ns_BSSkyShaderProperty_SetTexture
 
 // @f4 0x140646df0
-namespace ns_BSSkyShaderProperty_SetTextureFile {
 struct Object;
 
 struct Object
@@ -370,10 +359,8 @@ void BSSkyShaderProperty_SetTextureFile(Object* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m98);
 }
-}   // namespace ns_BSSkyShaderProperty_SetTextureFile
 
 // @f4 0x140646e00
-namespace ns_Clouds_ZeroGeo {
 struct RefCountedObject
 {
     virtual void Unk00();
@@ -402,7 +389,6 @@ void Clouds_ZeroGeo(SlotTable* table)
         }
     }
 }
-}   // namespace ns_Clouds_ZeroGeo
 
 // @f4 0x1429da230
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -423,14 +409,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds
 }
 
 // @f4 0x1429da260
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Clouds {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Clouds(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Clouds
 
 // @f4 0x1429da270
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds {
@@ -462,7 +446,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Clouds()
 }
 
 // @f4 0x142b70890
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -477,7 +460,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds
 
 // @f4 0x142b708f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds {

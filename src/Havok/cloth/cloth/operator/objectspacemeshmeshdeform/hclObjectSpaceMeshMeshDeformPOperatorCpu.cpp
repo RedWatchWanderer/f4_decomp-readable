@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x141eb7d30
-namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_hclObjectSpaceMeshMeshDeformPOperatorCpu {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -45,7 +44,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x1e) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (P)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_hclObjectSpaceMeshMeshDeformPOperatorCpu
 
 // @f4 0x141eb7da0
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor {
@@ -120,7 +118,6 @@ void* hclObjectSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apA
 }
 
 // @f4 0x141eb7e90
-namespace ns_hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage {
 struct Object;
 
 struct Member50_Object
@@ -147,7 +144,6 @@ void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsign
 	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 0);
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage
 
 // @f4 0x141eb7ee0
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_executeCpu {

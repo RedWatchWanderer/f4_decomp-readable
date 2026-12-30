@@ -107,7 +107,6 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
 }   // namespace ns_hknpMotionManager_MotionIterator_ctor
 
 // @f4 0x14175eb70
-namespace ns_hknpMotionManager_ctor {
 struct Bounds
 {
     uint64_t unk00;
@@ -134,7 +133,6 @@ Bounds* hknpMotionManager_ctor(Bounds* bounds)
     bounds->unk3c = 0x80000000;
     return bounds;
 }
-}   // namespace ns_hknpMotionManager_ctor
 
 // @f4 0x14175ece0
 #pragma push_macro("g_vectorfConstants")
@@ -867,15 +865,12 @@ void hknpMotionManager::checkConsistency() const
 }   // namespace ns_hknpMotionManager_checkConsistency
 
 // @f4 0x14175fe00
-namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager {
 int hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager
 
 // @f4 0x14175fe10
-namespace ns_hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager {
 // Returns the larger of two unsigned values.
 unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned int a, unsigned int b)
 {
@@ -884,10 +879,8 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned in
     }
     return b;
 }
-}   // namespace ns_hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager
 
 // @f4 0x14175fe20
-namespace ns_hkArrayUtil_construct_hknpMotionManager_CellData {
 void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
 {
   int64_t value1;
@@ -906,7 +899,6 @@ void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hknpMotionManager_CellData
 
 // @f4 0x14175fe50
 namespace ns_hkArrayUtil_destruct_hknpMotionManager_CellData {
@@ -1875,7 +1867,6 @@ HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve
 
 // @f4 0x141760dc0
-namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap {
 void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1892,7 +1883,6 @@ void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap
 
 // @f4 0x141760df0
 namespace ns_hkPadSpu_hknpMotionId_val {

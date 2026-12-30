@@ -4,7 +4,6 @@
 #include "TESForm.h"
 
 // @f4 0x14028d140
-namespace ns_TESRegionDataLandscape_BlendInto {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -111,4 +110,3 @@ void TESRegionDataLandscape::BlendInto(const TESRegionData* apRegionData, unsign
         }
     }
 }
-}   // namespace ns_TESRegionDataLandscape_BlendInto

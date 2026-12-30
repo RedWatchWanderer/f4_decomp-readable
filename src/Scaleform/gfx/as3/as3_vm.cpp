@@ -840,7 +840,6 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Scaleform_GFx_AS3_Value_long(Target* object
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Scaleform_GFx_AS3_Value_long
 
 // @f4 0x142051ca0
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ASString {
 struct Scaleform_GFx_AS3_ConvertUnsafe_ASStringNode;
 
 // Target pointer plus an extra word, copied as one unit.
@@ -877,7 +876,6 @@ void Scaleform_GFx_AS3_ConvertUnsafe_ASString(Scaleform_GFx_AS3_ConvertUnsafe_AS
         out->ref.target->useCount++;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ASString
 
 // @f4 0x142051d00
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape {
@@ -1095,7 +1093,6 @@ extern "C" Result* Scaleform_HashSetBase_FindAlt_ulong(Cls* self, Result* result
 }   // namespace ns_Scaleform_HashSetBase_FindAlt_ulong
 
 // @f4 0x142051f80
-namespace ns_Scaleform_GFx_AS3_STPtr_ForEachChild_GC_328 {
 typedef void (*Visitor)(void* context, uint64_t* pointer);
 
 void Scaleform_GFx_AS3_STPtr_ForEachChild_GC_328(uint64_t* self, void* context, Visitor visitor)
@@ -1108,7 +1105,6 @@ void Scaleform_GFx_AS3_STPtr_ForEachChild_GC_328(uint64_t* self, void* context, 
         *self = pointer | tag;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_STPtr_ForEachChild_GC_328
 
 // @f4 0x142052430
 namespace ns_Scaleform_MsgFormat_FormatD1_int {
@@ -4453,7 +4449,6 @@ uint8_t* Scaleform_GFx_AS3_ToType_unsigned_long(Object* object, uint8_t* flag)
 }   // namespace ns_Scaleform_GFx_AS3_ToType_unsigned_long
 
 // @f4 0x1420548f0
-namespace ns_Scaleform_GFx_AS3_ToType_double {
 struct Result_Scaleform_GFx_AS3_ToType_double {
     uint32_t valid;
 };
@@ -4487,7 +4482,6 @@ uint8_t* Scaleform_GFx_AS3_ToType_double(Owner_Scaleform_GFx_AS3_ToType_double* 
     }
     return Scaleform_GFx_AS3_ToType_double_tmp;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ToType_double
 
 // @f4 0x142054970
 extern "C" bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* self);
@@ -8277,7 +8271,6 @@ SPInt HashSet::Scaleform_HashSetBase_findIndex_ASString(const ASString& key) con
 }   // namespace ns_Scaleform_HashSetBase_findIndex_ASString
 
 // @f4 0x142058010
-namespace ns_Scaleform_HashSetBase_findIndexAlt_AutoPtr {
 struct Scaleform_HashSetBase_findIndexAlt_AutoPtr_Data
 {
     uint64_t unk00;
@@ -8299,7 +8292,6 @@ int64_t Scaleform_HashSetBase_findIndexAlt_AutoPtr_Table::Scaleform_HashSetBase_
         return -1;
     return Scaleform_HashSetBase_findIndexCore_AutoPtr(key, data->mask & (int64_t)*key);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_AutoPtr
 
 // @f4 0x142058030
 namespace ns_Scaleform_HashSetBase_findIndexAlt_Function {
@@ -8403,7 +8395,6 @@ __int64 HashSet::Scaleform_HashSetBase_findIndexAlt_GASRefCountBase(void* const&
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_GASRefCountBase
 
 // @f4 0x142058170
-namespace ns_Scaleform_HashSetBase_findIndexAlt_MovieDefImpl {
 struct Scaleform_HashSetBase_findIndexAlt_MovieDefImpl_Data
 {
     uint64_t unk00;
@@ -8425,7 +8416,6 @@ int64_t Scaleform_HashSetBase_findIndexAlt_MovieDefImpl_Table::Scaleform_HashSet
         return -1;
     return Scaleform_HashSetBase_findIndexCore_MovieDefImpl(key, data->mask & *key);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_MovieDefImpl
 
 // @f4 0x142058190
 namespace ns_Scaleform_HashSetBase_findIndexAlt_Object {
@@ -8955,7 +8945,6 @@ SPInt HashSet::Scaleform_HashSetBase_findIndexAlt_Abc(const uint32_t& key) const
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Abc
 
 // @f4 0x142058430
-namespace ns_Scaleform_HashSetBase_findIndexCore_AutoPtr {
 // src: PC_PDB_2019 0x142058430
 // HashSetBase<HashNode<int,AutoPtr<ArrayLH<WeakPtr<DisplayObject>>>>,IdentityHash<int>>::findIndexCore<int>
 struct W4Node32 { int64_t Next; int32_t Hash; char Pad[0x14]; };
@@ -8979,7 +8968,6 @@ __int64 FindIndexCoreI32(const W4Set32* self, const int& key, unsigned __int64 h
         node = &self->pTable->Nodes[index];
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_AutoPtr
 
 // @f4 0x142058500
 namespace ns_Scaleform_HashSetBase_findIndexCore_int64 {
@@ -10643,7 +10631,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_Render_ContextImpl_ContextDa
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData
 
 // @f4 0x14205a900
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor {
 union Value16_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor { int i; void* p[2]; };
 struct Holder_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor { unsigned int flags; unsigned int pad4; void* p8; Value16_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor value; };
 
@@ -10660,7 +10647,6 @@ Setter_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor* S
     h->value = t;
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_long_Scaleform_GFx_AS3_Value_ctor
 
 // @f4 0x14205a930
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ASString {
@@ -10830,7 +10816,6 @@ void* Scaleform_FixedBitSetDH_341_ctor_AS3_All(void* apThis)
 }
 
 // @f4 0x14205aae0
-namespace ns_Scaleform_FixedBitSetDH_341_ctor_MemoryHeap {
 struct ScaleformAllocator {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -10861,7 +10846,6 @@ FixedBitSetData* Scaleform_FixedBitSetDH_341_ctor_MemoryHeap(FixedBitSetData* se
     memset(data, 0, byteCount);
     return self;
 }
-}   // namespace ns_Scaleform_FixedBitSetDH_341_ctor_MemoryHeap
 
 // @f4 0x14205ab40
 namespace ns_Scaleform_FixedBitSetLH_323_ctor {
@@ -11168,7 +11152,6 @@ Target* Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All_2(Target* out, 
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All_2
 
 // @f4 0x14205b0a0
-namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3_All {
 struct LocalA
 {
     char pad00[0x18];
@@ -11200,7 +11183,6 @@ Handle* Handle::Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3_All(const Hand
     third = other->third;
     return this;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3_All
 
 // @f4 0x14205b0e0
 namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3_All_2 {
@@ -11327,7 +11309,6 @@ CopyResult* Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor_NodeRef
 
 // @f4 0x14205b190
-namespace ns_Scaleform_HashNode_ctor_Ptr_AS3_All {
 struct Scaleform_HashNode_ctor_ASStringNode_Src {
     uint64_t unk00;
     uint32_t unk08;
@@ -11351,7 +11332,6 @@ extern "C" Scaleform_HashNode_ctor_ASStringNode_Src* Scaleform_HashNode_ctor_ASS
     self->unk08 = src->unk08;
     return self;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_Ptr_AS3_All
 
 // @f4 0x14205b1b0
 namespace ns_Scaleform_HashNode_ctor_Ptr_GFx_ASStringNode_ulong_AS3_ASStringNodePtrHashFunc_NodeRef {
@@ -11397,7 +11377,6 @@ HashNode::HashNode(const NodeRef& src)
 }   // namespace ns_Scaleform_HashNode_ctor_Ptr_GFx_ASStringNode_ulong_AS3_ASStringNodePtrHashFunc_NodeRef
 
 // @f4 0x14205b1e0
-namespace ns_Scaleform_HashNode_ctor_GFx_ASString_MovieImpl_AS3_All {
 struct Scaleform_HashNode_ctor_GFx_ASString_MovieImpl_AS3_All_Shared
 {
     uint8_t  unk00[0x18];
@@ -11420,7 +11399,6 @@ Scaleform_HashNode_ctor_GFx_ASString_MovieImpl_AS3_All_Handle* Scaleform_HashNod
     owner = other.owner;
     return this;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_GFx_ASString_MovieImpl_AS3_All
 
 // @f4 0x14205b200
 namespace ns_Scaleform_HashNode_ctor_GFx_ASString_MovieImpl_StickyVarNode_ASStringHashFunctor_NodeRef {
@@ -11656,7 +11634,6 @@ Pointer* Scaleform_HashSet_ctor_WeakProxy(Pointer* ptr)
 }
 
 // @f4 0x14205b400
-namespace ns_Scaleform_HashSet_ctor_MovieDefImpl {
 struct Scaleform_HashSet_ctor_MovieDefImpl_Object {
     void* data;
 };
@@ -11667,7 +11644,6 @@ Scaleform_HashSet_ctor_MovieDefImpl_Object* Scaleform_HashSet_ctor_MovieDefImpl(
     object->data = 0;
     return object;
 }
-}   // namespace ns_Scaleform_HashSet_ctor_MovieDefImpl
 
 // @f4 0x14205b410
 Pointer* Scaleform_HashSet_ctor_Object(Pointer* ptr)
@@ -12125,7 +12101,6 @@ uint64_t Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_fl_GlobalObjec
 }
 
 // @f4 0x14205b750
-namespace ns_Scaleform_HashsetCachedEntry_ctor_GFx_ASString_FixedSizeHash {
 struct Scaleform_HashsetCachedEntry_ctor_ASString_FixedSizeHash_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -12146,10 +12121,8 @@ extern "C" Scaleform_HashsetCachedEntry_ctor_ASString_FixedSizeHash_Struct* Scal
 
     return self;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_ctor_GFx_ASString_FixedSizeHash
 
 // @f4 0x14205b770
-namespace ns_Scaleform_HashsetCachedEntry_ctor_ASString_FixedSizeHash_int64 {
 // An object with a plain (non-atomic) reference count at 0x18.
 struct Scaleform_HashsetCachedEntry_ctor_ASString_int64_Shared
 {
@@ -12173,7 +12146,6 @@ Scaleform_HashsetCachedEntry_ctor_ASString_int64_Handle* Scaleform_HashsetCached
     this->Scaleform_HashsetCachedEntry_ctor_ASString_int64_Handle::Scaleform_HashsetCachedEntry_ctor_ASString_int64_Handle(s, o);
     return this;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_ctor_ASString_FixedSizeHash_int64
 
 // @f4 0x14205b790
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_ulong_GFx_AS3_All {
@@ -12513,7 +12485,6 @@ Dest* Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All(Dest* dest,
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All
 
 // @f4 0x14205bae0
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2 {
 struct Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Inner {
     uint64_t unk00;
     uint64_t unk08;
@@ -12549,7 +12520,6 @@ extern "C" Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Oute
     self->unk20 = *flag;
     return self;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2
 
 // @f4 0x14205bb20
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_3 {
@@ -12721,7 +12691,6 @@ extern "C" Scaleform_HashsetCachedNodeEntry_ctor_HashNode_ulong_GFx_AS3_All_3_Ta
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_6
 
 // @f4 0x14205bc00
-namespace ns_Scaleform_HashsetEntry_ctor_AS3_All {
 struct Scaleform_HashsetEntry_ctor_AS3_All_Src {
     uint64_t unk00;
     void* unk08;
@@ -12746,7 +12715,6 @@ extern "C" Scaleform_HashsetEntry_ctor_AS3_All_Src* Scaleform_HashsetEntry_ctor_
     self->unk08 = ptr;
     return self;
 }
-}   // namespace ns_Scaleform_HashsetEntry_ctor_AS3_All
 
 // @f4 0x14205bc20
 namespace ns_Scaleform_HashsetEntry_ctor_int64 {
@@ -12798,7 +12766,6 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All(uint64_t 
 }
 
 // @f4 0x14205bc70
-namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2 {
 // Stand-in for the entry's handle member: a pointer adopted from the source node plus a
 // one-byte counter that lives in the pointee. Assigning adopts the target, copies the
 // counter and clears the source's counter.
@@ -12829,10 +12796,8 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2(uint64_
   destHandle = *value1;
   return self;
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2
 
 // @f4 0x14205bca0
-namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_3 {
 struct Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_3_Struct
 {
     uint64_t unk00;
@@ -12854,7 +12819,6 @@ extern "C" Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_3_Struct*
 
     return self;
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_3
 
 // @f4 0x14205bcd0
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASStringNode_int64_AS3_All {
@@ -13311,7 +13275,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_ShapeBaseCharacterDef_ctor(Obj
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeBaseCharacterDef_ctor
 
 // @f4 0x14205c920
-namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All {
 struct Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All_Obj {
     void* unk00;
 };
@@ -13329,7 +13292,6 @@ extern "C" Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All_Obj* Sc
     out->unk00 = *src;
     return out;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All
 
 // @f4 0x14205cdd0
 namespace ns_Scaleform_GFx_AS3_SH1_1_bool_ctor {
@@ -16175,7 +16137,6 @@ extern "C" TargetStruct* Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor(TargetStruc
 }
 
 // @f4 0x1420604f0
-namespace ns_Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor_uint64 {
 // One stored pair: a pointer and a signed value.  src: reasoned name
 struct ValuePair {
     void* m_ptr;      // +0x00
@@ -16189,7 +16150,6 @@ ValuePair* MakeValuePair(ValuePair* self, void* ptr, int32_t value)
     self->m_value = value;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor_uint64
 
 // @f4 0x142060500
 namespace ns_Scaleform_GFx_AS3_MultinameHash_Key_ctor_ClassTraits {
@@ -16368,7 +16328,6 @@ unsigned char* StoreByteWithHighBit(unsigned char* output, unsigned char value)
 }
 
 // @f4 0x1420605d0
-namespace ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All {
 struct Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src {
     uint32_t unk00;
     void* unk08;
@@ -16392,7 +16351,6 @@ extern "C" Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* Scaleform_GFx_Mov
     self->unk08 = ptr;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All
 
 // @f4 0x1420605f0
 namespace ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2 {
@@ -16957,7 +16915,6 @@ Self* Scaleform_GFx_AS3_MovieRoot_LoadedMovieDefInfo_ctor_MovieDefImpl(Self* sel
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_LoadedMovieDefInfo_ctor_MovieDefImpl
 
 // @f4 0x142060bf0
-namespace ns_Scaleform_GFx_URLBuilder_LocationInfo_ctor {
 struct ScaleformString
 {
     uintptr_t taggedData;
@@ -16983,7 +16940,6 @@ TextBinding* TextBinding::Scaleform_GFx_URLBuilder_LocationInfo_ctor(uint32_t bi
     Scaleform_String_ctor_SF_String(&value, &bindingValue);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_URLBuilder_LocationInfo_ctor
 
 // @f4 0x142060c50
 namespace ns_Scaleform_GFx_AS3_MovieRoot_MemContextPtr_ctor {
@@ -17799,7 +17755,6 @@ uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(ObservedLayout1* typed1, const Obs
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_ctor_Value_SlotInfo
 
 // @f4 0x1420620a0
-namespace ns_Scaleform_GFx_AS3_PropRef_ctor_Object_Value {
 // src: reasoned 0x1420620a0
 struct GASObj
 {
@@ -17831,7 +17786,6 @@ PropRef::PropRef(GASObj* o, uint64_t f)
         o->refCount = r;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_PropRef_ctor_Object_Value
 
 // @f4 0x1420620d0
 namespace ns_Scaleform_GFx_AS3_PropRef_ctor_SlotInfo_uint64 {
@@ -19149,7 +19103,6 @@ ReadValueObject::ReadValueObject(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ReadValueObject_ctor
 
 // @f4 0x142062fa0
-namespace ns_Scaleform_GFx_AS3_TR_ReadValueObject_ctor {
 // Scaleform_GFx_AS3_TR_ReadValueObject_ctor: sets up a two-slot snapshot of a source's state: records the owner and the
 // source, then copies the source's state into both slots, counting them. Returns the snapshot.
 
@@ -19192,7 +19145,6 @@ StateSnapshot* StateSnapshot::Scaleform_GFx_AS3_TR_ReadValueObject_ctor(void* a_
     ++count;
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_TR_ReadValueObject_ctor
 
 // @f4 0x142063290
 namespace ns_Scaleform_GFx_AS3_ShapeObject_ctor {

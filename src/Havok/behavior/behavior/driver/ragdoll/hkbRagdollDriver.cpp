@@ -510,7 +510,6 @@ void hkbRagdollDriver::setRagdollPoseFromHighResLocal(const hkQsTransformf* high
 }   // namespace ns_hkbRagdollDriver_setRagdollPoseFromHighResLocal
 
 // @f4 0x1416fde60
-namespace ns_hkbRagdollDriver_preGenerate {
 struct Obj {
     char m_pad_0x0[0x70];
     void* m_guard;
@@ -519,7 +518,6 @@ struct Obj {
 };
 
 void hkbRagdollDriver_preGenerate(Obj* self) { if (self->m_guard) self->m_value = 0; }
-}   // namespace ns_hkbRagdollDriver_preGenerate
 
 // @f4 0x1416ff3a0
 namespace ns_hkbRagdollDriver_postPhysics {
@@ -895,7 +893,6 @@ void hkbRagdollDriver_removeAttachedRigidBody(Object* apThis, unsigned __int64 a
 }   // namespace ns_hkbRagdollDriver_removeAttachedRigidBody
 
 // @f4 0x1416ff7a0
-namespace ns_hkbRagdollDriver_scalePose {
 extern "C" {
   extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
   extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
@@ -913,7 +910,6 @@ void hkbRagdollDriver_scalePose(bool cond, uint32_t count, void* src, void* dst,
     scale *= factor;
     hkaSampleAndCombineUtils_scaleTranslations(scale, dst, count);
 }
-}   // namespace ns_hkbRagdollDriver_scalePose
 
 // @f4 0x1416ff820
 namespace ns_hkbRagdollDriver_scaleTransf {
@@ -1103,7 +1099,6 @@ extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver_discardRa
 }   // namespace ns_hkbRagdollDriver_discardRagdollPoseWS
 
 // @f4 0x141700df0
-namespace ns_hkbRagdollDriver_addRagdollToWorld {
 extern "C" void hkbContext_markPhysicsForWrite(void* self);
 extern "C" void* hkbContext_getPhysicsInterface(void* self);
 extern "C" void hkbContext_unmarkPhysicsForWrite(void* self);
@@ -1134,10 +1129,8 @@ extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
         self->unk_b4 = 0;
     }
 }
-}   // namespace ns_hkbRagdollDriver_addRagdollToWorld
 
 // @f4 0x141701a40
-namespace ns_BSIRagdollDriverSingleton_ctor {
 extern const char BSIRagdollDriverSingleton_vftable[];
 
 DispatchObject* BSIRagdollDriverSingleton_ctor(DispatchObject* self)
@@ -1145,7 +1138,6 @@ DispatchObject* BSIRagdollDriverSingleton_ctor(DispatchObject* self)
     self->dispatch = BSIRagdollDriverSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSIRagdollDriverSingleton_ctor
 
 // @f4 0x141701a60
 namespace ns_BSIRagdollDriverSingleton_dtor {
@@ -1174,30 +1166,24 @@ int hkMath_min2_int_int_hkbRagdollDriver(int a_left, int a_right)
 }
 
 // @f4 0x141701a90
-namespace ns_hkPointerMap_LoadCast_hkReferencedObject {
 // src: reasoned; passes its argument back unchanged.
 int hkPointerMap_LoadCast_hkReferencedObject(int value)
 {
     return value;
 }
-}   // namespace ns_hkPointerMap_LoadCast_hkReferencedObject
 
 // @f4 0x141701aa0
-namespace ns_hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver {
 int hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver(int value)
 {
     return value;
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver
 
 // @f4 0x141701ab0
-namespace ns_hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2 {
 // Returns its argument unchanged.
 void* hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2(void* object)
 {
     return object;
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2
 
 // @f4 0x141701ac0
 // Does nothing (an empty override or callback).

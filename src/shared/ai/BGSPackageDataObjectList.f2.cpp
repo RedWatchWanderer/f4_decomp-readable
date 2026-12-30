@@ -125,7 +125,6 @@ bool BGSPackageDataObjectList::Compare(IPackageData const* apCompare) const
 }   // namespace ns_BGSPackageDataObjectList_Compare
 
 // @f4 0x1406af4c0
-namespace ns_BGSPackageDataObjectList_SortedInsert {
 extern "C" float fAIDistanceRadiusMinLocation_uValue_str;
 
 struct BGSPackageDataObjectList_SortedInsert_Struct {
@@ -149,7 +148,6 @@ extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_S
     out->val = v;
     SortedInsert_ObjectListItem_BSTArrayHeapAllocator((BGSPackageDataObjectList_SortedInsert_Struct*)((uint8_t*)self + 0x20), out);
 }
-}   // namespace ns_BGSPackageDataObjectList_SortedInsert
 
 // @f4 0x1406b0140
 namespace ns_FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor_bool {

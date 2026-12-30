@@ -303,18 +303,15 @@ void* std_forward_std_default_delete_BSStorageDefs_StreamBuffer(void* value)
 }
 
 // @f4 0x140d0a710
-namespace ns_std_move_unique_ptr {
 void* std_move_unique_ptr(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_unique_ptr
 
 // @f4 0x140d0a720
 void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x140d0a730
-namespace ns_BSStorageDefs_StreamBuffer_ctor {
 void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -327,7 +324,6 @@ char* BSStorageDefs_StreamBuffer_ctor(char* self, char* aCapacity)
     *reinterpret_cast<char**>((self + 0x10)) = value3;
     return self;
 }
-}   // namespace ns_BSStorageDefs_StreamBuffer_ctor
 
 // @f4 0x140d0a770
 void std_unique_ptr_reset_BSStorageDefs(char*, char*);

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413f1300
-namespace ns_GameScript_BindTESIdleFormTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESIdleFormTypeToScript(Holder* holder)
 {
     holder->sink->Report(81, "Idle");
 }
-}   // namespace ns_GameScript_BindTESIdleFormTypeToScript
 
 // @f4 0x142adab10
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESIdleFormBindings {

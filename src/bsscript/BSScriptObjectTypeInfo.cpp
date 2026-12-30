@@ -610,7 +610,6 @@ bool BSScript_ObjectTypeInfo_VariableHasUserFlag(Container* container, Node* nod
 }   // namespace ns_BSScript_ObjectTypeInfo_VariableHasUserFlag
 
 // @f4 0x1426f3790
-namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString {
 uint32_t BSScript_ObjectTypeInfo_GetVariableIndex(void* object, void* key);
 void BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(void* object, uint32_t index, void* value, bool flag);
 
@@ -619,7 +618,6 @@ void BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString(void* object,
 {
     BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, key), value, flag);
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString
 
 // @f4 0x1426f37e0
 namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_uint {
@@ -1577,7 +1575,6 @@ uint32_t BSScript_ObjectTypeInfo_GetVariableCount(Node* node)
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableCount
 
 // @f4 0x1426f42d0
-namespace ns_BSScript_ObjectTypeInfo_GetVariableHash {
 extern "C" {
 void BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator(void* target, uint32_t count);
 void BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor(void* self, void* info, int start);
@@ -1639,7 +1636,6 @@ void BSScript_ObjectTypeInfo_GetVariableHash(ChainNode* self, void* target, bool
     info.weight = total;
     BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor(self, &info, start);
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableHash
 
 // @f4 0x1426f43a0
 namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
@@ -2920,7 +2916,6 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo,
 }   // namespace ns_BSTArray_ForEach_lambda_9091a531
 
 // @f4 0x1426f89e0
-namespace ns_BSTArray_ForEach_lambda_dfe4d123 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2942,7 +2937,6 @@ int BSTArray_ForEach_lambda_dfe4d123(ElementList* list, void* context)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_dfe4d123
 
 // @f4 0x1426f8a50
 namespace ns_BSScript_ObjectTypeInfo_ForEachProperty_lambda_97faa5de {
@@ -3402,7 +3396,6 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo(Table* table, TableEntry
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo
 
 // @f4 0x1426f90a0
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2 {
 bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -3428,7 +3421,6 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2(HashMapCtl* map, Bucke
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426f9110
 namespace ns_BSScript_ObjectTypeInfo_LinearSearch {
@@ -4791,7 +4783,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4(Tabl
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4
 
 // @f4 0x1426fb820
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -4821,7 +4812,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAlloca
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fb8c0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction {

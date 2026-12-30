@@ -833,7 +833,6 @@ void* Scaleform_ArrayBase_GetSize_uchar_AllocatorLH(Unk* self) {
 }   // namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorLH
 
 // @f4 0x142302770
-namespace ns_Scaleform_Render_FileImageSource_GetSize {
 struct Value
 {
     float element1;
@@ -852,7 +851,6 @@ Value* Scaleform_Render_FileImageSource_GetSize(const Source* source, Value* des
     destination->element2 = source->value.element2;
     return destination;
 }
-}   // namespace ns_Scaleform_Render_FileImageSource_GetSize
 
 // @f4 0x142302780
 namespace ns_Scaleform_Render_MemoryBufferImage_GetSize {

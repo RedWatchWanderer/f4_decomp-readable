@@ -1011,7 +1011,6 @@ void ReferenceEffect_DetachImpl(ReferenceEffect* object)
 }   // namespace ns_ReferenceEffect_DetachImpl
 
 // @f4 0x140c7c7d0
-namespace ns_ReferenceEffect_HandleDeferredDeleteImpl {
 struct Owner;
 
 struct Listener {
@@ -1039,10 +1038,8 @@ void ReferenceEffect_HandleDeferredDeleteImpl(Owner* owner)
     if (owner->listener)
         owner->listener->OnOwnerChanged(owner);
 }
-}   // namespace ns_ReferenceEffect_HandleDeferredDeleteImpl
 
 // @f4 0x140c7c7f0
-namespace ns_ReferenceEffect_ClearController {
 struct ReferenceEffect_ClearController_Sub {
     virtual void ReferenceEffect_ClearController_vt00(int flag);
     virtual void ReferenceEffect_ClearController_vt08();
@@ -1079,7 +1076,6 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
     }
     self->unk30 = nullptr;
 }
-}   // namespace ns_ReferenceEffect_ClearController
 
 // @f4 0x140c7c960
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1377,7 +1373,6 @@ bool ReferenceEffect_Init(const ReferenceEffect*)
 }
 
 // @f4 0x140c7cdf0
-namespace ns_ReferenceEffect_QOwnController {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1394,10 +1389,8 @@ struct UnkObject {
 unsigned int ReferenceEffect_QOwnController(UnkObject* self) {
     return self->unk41;
 }
-}   // namespace ns_ReferenceEffect_QOwnController
 
 // @f4 0x140c7ce00
-namespace ns_ReferenceEffect_SetOwnController {
 // Stand-in for the object whose flag byte this setter writes.
 struct FlagObject
 {
@@ -1417,7 +1410,6 @@ void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char value)
 {
     self->unk41 = value;
 }
-}   // namespace ns_ReferenceEffect_SetOwnController
 
 // @f4 0x140c7ce10
 namespace ns_ReferenceEffect_UpdatePosition {
@@ -1450,7 +1442,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect
 
 // @f4 0x142a97cf0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ReferenceEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1458,7 +1449,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ReferenceEffect
 
 // @f4 0x142a97d00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
@@ -1519,7 +1509,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 }
 
 // @f4 0x142a97d50
-namespace ns_init_ReferenceEffect_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t ReferenceEffect_ms_RTTI;
@@ -1531,7 +1520,6 @@ void RegisterType_ReferenceEffect()
 {
     NiRTTI_ctor(&ReferenceEffect_ms_RTTI, "ReferenceEffect", &BSTempEffect_ms_RTTI);
 }
-}   // namespace ns_init_ReferenceEffect_ms_RTTI
 
 // @f4 0x142a97d70
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect {
@@ -1568,7 +1556,6 @@ void init_DEG_1_ReferenceEffect()
 }   // namespace ns_init_DEG_1_ReferenceEffect
 
 // @f4 0x142a97dc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect {
 extern unsigned char EmptyIdentifierSC_ReferenceEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1576,7 +1563,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReferenceEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect
 
 // @f4 0x142a97dd0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffect {
@@ -1666,7 +1652,6 @@ void init_bhkConvert_vHk2BSScaleSC_ReferenceEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ReferenceEffect
 
 // @f4 0x142bd5ce0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1681,7 +1666,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect
 
 // @f4 0x142bd5d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {

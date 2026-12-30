@@ -188,7 +188,6 @@ void XInput_StopVibration()
 }   // namespace ns_Rumble_PauseRumble
 
 // @f4 0x141b268f0
-namespace ns_PlatformRumble {
 // The object reached through the lookup.
 struct Object
 {
@@ -210,10 +209,8 @@ extern "C" void PlatformRumble(float x, float y)
     if (object != 0)
         ((void (*)(Object*, float, float))object->vtable[6])(object, (float)a, (float)b);
 }
-}   // namespace ns_PlatformRumble
 
 // @f4 0x141b26c50
-namespace ns_BSRumble_lambda_586e44e5_operator_call {
 struct Pair
 {
     float value;    // 0x00
@@ -265,10 +262,8 @@ void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue,
         }
     }
 }
-}   // namespace ns_BSRumble_lambda_586e44e5_operator_call
 
 // @f4 0x141b26e00
-namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -281,7 +276,6 @@ void* BSTArray_Continuous_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b26e20
 extern "C" {
@@ -298,7 +292,6 @@ void* BSTArray_Discrete_BSTArrayHeapAllocator_ctor(void* array)
 }
 
 // @f4 0x141b26e40
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -311,7 +304,6 @@ void* BSTArray_Pattern_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b26f40
 namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_dtor {
@@ -466,7 +458,6 @@ uint32_t Anonymous_namespace_PatternArray::Add(const Anonymous_namespace_Pattern
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b27260
-namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -483,7 +474,6 @@ uint32_t BSTArray_Continuous_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisi
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141b272a0
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_AddUninitialized {
@@ -605,17 +595,14 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x141b273e0
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x141b273f0
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex {
 struct BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element
 {
     uint8_t data[20];
@@ -626,7 +613,6 @@ ptrdiff_t BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex(BSTArray_Pattern_BSTAr
 {
     return *last - *first;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x141b27420
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_MoveItems {
@@ -661,7 +647,6 @@ void Anonymous_namespace_PatternArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141b27480
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
     Iterator(const Iterator& other) : ptr(other.ptr) {}
@@ -694,7 +679,6 @@ Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArr
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b27510
 void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
@@ -712,7 +696,6 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint
 }
 
 // @f4 0x141b27570
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Item {
     uint8_t unk00[0x14];
 };
@@ -740,10 +723,8 @@ Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* a
     }
     return out;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b27620
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -757,7 +738,6 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint3
                               moved, 20);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142aed060
 extern unsigned char BigMotorContinuousA[];

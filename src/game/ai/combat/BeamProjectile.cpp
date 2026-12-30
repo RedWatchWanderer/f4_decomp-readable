@@ -66,12 +66,10 @@ bool BeamProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_BeamProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fa4e60
-namespace ns_BeamProjectile_GetCastResultValid {
 bool BeamProjectile_GetCastResultValid(const void* self)
 {
     return *reinterpret_cast<const uint64_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffffffffffffffffULL;
 }
-}   // namespace ns_BeamProjectile_GetCastResultValid
 
 // @f4 0x140fa4e80
 namespace ns_BeamProjectile_ProcessEvent {
@@ -353,7 +351,6 @@ void BeamProjectile_Handle3DLoaded(Object* apThis)
 }   // namespace ns_BeamProjectile_Handle3DLoaded
 
 // @f4 0x140fa5210
-namespace ns_BeamProjectile_Set3D {
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(void* self, void* arg);
 extern "C" void Projectile_Set3D(void* self, void* arg, uint8_t flag);
 
@@ -366,7 +363,6 @@ extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
     }
     Projectile_Set3D(self, arg, flag);
 }
-}   // namespace ns_BeamProjectile_Set3D
 
 // @f4 0x140fa55a0
 namespace ns_BeamProjectile_GetKillOnCollision {
@@ -581,7 +577,6 @@ bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectileView* projectile)
 }   // namespace ns_BeamProjectile_ShouldUseDesiredTarget
 
 // @f4 0x140fa57c0
-namespace ns_BeamProjectile_SaveGame {
 void Projectile_SaveGame();
 
 void BeamProjectile_SaveGame(void)
@@ -589,7 +584,6 @@ void BeamProjectile_SaveGame(void)
     Projectile_SaveGame();
     return;
 }
-}   // namespace ns_BeamProjectile_SaveGame
 
 // @f4 0x140fa57d0
 void Projectile_LoadGame();
@@ -601,7 +595,6 @@ void BeamProjectile_LoadGame(void)
 }
 
 // @f4 0x140fa57e0
-namespace ns_BeamProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void BeamProjectile_InitLoadGame(void)
@@ -609,10 +602,8 @@ void BeamProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_BeamProjectile_InitLoadGame
 
 // @f4 0x140fa57f0
-namespace ns_BeamProjectile_FinishLoadGame {
 void Projectile_FinishLoadGame();
 
 void BeamProjectile_FinishLoadGame(void)
@@ -620,10 +611,8 @@ void BeamProjectile_FinishLoadGame(void)
     Projectile_FinishLoadGame();
     return;
 }
-}   // namespace ns_BeamProjectile_FinishLoadGame
 
 // @f4 0x140fa5800
-namespace ns_BeamProjectile_Revert {
 void Projectile_Revert();
 
 void BeamProjectile_Revert(void)
@@ -631,7 +620,6 @@ void BeamProjectile_Revert(void)
     Projectile_Revert();
     return;
 }
-}   // namespace ns_BeamProjectile_Revert
 
 // @f4 0x140fa5810
 namespace ns_BeamProjectile_ScaleBeam3D {
@@ -1033,7 +1021,6 @@ bool BeamProjectile_lambda_63f82da8_helper_func_cdecl(ManagedObject* const& obje
 }   // namespace ns_BeamProjectile_lambda_63f82da8_helper_func_cdecl
 
 // @f4 0x140fa5fb0
-namespace ns_Find_BSProceduralGeomEvent_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -1046,10 +1033,8 @@ int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t s
     }
     return result;
 }
-}   // namespace ns_Find_BSProceduralGeomEvent_ArrayEqualFunctor
 
 // @f4 0x140fa6000
-namespace ns_Find_BSTEventSink_BSProceduralGeomEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -1066,10 +1051,8 @@ int32_t Find_BSTEventSink_BSProceduralGeomEvent(PointerArray* array, void* const
     }
     return index;
 }
-}   // namespace ns_Find_BSTEventSink_BSProceduralGeomEvent
 
 // @f4 0x140fa6050
-namespace ns_IsInArray_BSProceduralGeomEvent_ArrayEqualFunctor {
 struct Entry;
 
 struct EntryArray {
@@ -1095,7 +1078,6 @@ uint32_t EntryArray::IsInArray_BSProceduralGeomEvent(Entry* const& entry) const
 {
     return Find(entry) != uint32_t(-1) ? 1 : 0;
 }
-}   // namespace ns_IsInArray_BSProceduralGeomEvent_ArrayEqualFunctor
 
 // @f4 0x140fa60b0
 namespace ns_IsInArray_BSTEventSink_BSProceduralGeomEvent {
@@ -1442,7 +1424,6 @@ char* SettingT_INISettingCollection_ctor_BeamProjectile(char* self, char* apID, 
 }   // namespace ns_SettingT_INISettingCollection_ctor_BeamProjectile
 
 // @f4 0x140fa64e0
-namespace ns_ProjectileLaunchData_ctor_BeamProjectile {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
@@ -1520,7 +1501,6 @@ uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
     *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
     return self;
 }
-}   // namespace ns_ProjectileLaunchData_ctor_BeamProjectile
 
 // @f4 0x140fa6880
 namespace ns_BSTArray_dtor_BeamProjectileImpactEvent {
@@ -1632,7 +1612,6 @@ extern "C" void BeamProjectile_dtor(Cls* self)
 }   // namespace ns_BeamProjectile_dtor
 
 // @f4 0x140fa69e0
-namespace ns_hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile {
 void hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -1656,7 +1635,6 @@ void hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile(SharedObject** slot, Sh
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile
 
 // @f4 0x140fa6ac0
 namespace ns_RegisterProceduralGeomFunctor_operator_call {
@@ -2346,7 +2324,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BeamPr
 }
 
 // @f4 0x142ab48a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BeamProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2354,7 +2331,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BeamProjectile
 
 // @f4 0x142ab48b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile {
@@ -2433,7 +2409,6 @@ void init_DEG_1_BeamProjectile()
 }
 
 // @f4 0x142ab4940
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BeamProjectile {
 extern unsigned char EmptyIdentifierSC_BeamProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2441,7 +2416,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BeamProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BeamProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BeamProjectile
 
 // @f4 0x142ab4950
 namespace ns_init_cBeamMaxRaycastResults {
@@ -2543,7 +2517,6 @@ void init_bhkConvert_vHk2BSScaleSC_BeamProjectile()
 }
 
 // @f4 0x142be83b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BeamProjectile {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2558,7 +2531,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BeamProjectile
 
 // @f4 0x142be8410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile {

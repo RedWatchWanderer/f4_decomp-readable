@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1425afcf0
-namespace ns_bnet_UserQueue_dtor {
 extern "C" void bnet_detail_Composite_dtor(void*);
 extern "C" const unsigned char bnet_IProducerConsumerQueue_bnet_UniquePtr_bnet_Job_vftable[];
 
@@ -41,7 +40,6 @@ void bnet_UserQueue_dtor(UserQueue* self)
 {
     self->~UserQueue();
 }
-}   // namespace ns_bnet_UserQueue_dtor
 
 // @f4 0x1425f9c90
 extern void* bnet_UserQueue_vftable_Job[];

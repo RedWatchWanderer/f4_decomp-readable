@@ -76,7 +76,6 @@
 #include "types/MuzzleFlash.h"
 
 // @f4 0x140f02ca0
-namespace ns_ProcessLists_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -90,10 +89,8 @@ PairB220* ProcessLists_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_ProcessLists_lambda_3763db3e_ctor
 
 // @f4 0x140f02cc0
-namespace ns_ProcessLists_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -116,10 +113,8 @@ bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_ProcessLists_lambda_3763db3e_operator_call
 
 // @f4 0x140f02d00
-namespace ns_ProcessLists_lambda_3917b636_ctor {
 struct Pair { int value; };
 
 Pair* ProcessLists_lambda_3917b636_ctor(Pair* self, Pair* other)
@@ -127,7 +122,6 @@ Pair* ProcessLists_lambda_3917b636_ctor(Pair* self, Pair* other)
     self->value = other->value;
     return self;
 }
-}   // namespace ns_ProcessLists_lambda_3917b636_ctor
 
 // @f4 0x140f02d10
 namespace ns_ProcessLists_lambda_3917b636_operator_call {
@@ -839,7 +833,6 @@ void ProcessLists_RemoveReference(Owner* self, const int32_t* value, int index)
 }   // namespace ns_ProcessLists_RemoveReference
 
 // @f4 0x140f03c50
-namespace ns_ProcessLists_ProcessEvent {
 // Reasoned: an event sink: handles events of kind 4; always continues.
 struct ProcessLists_ProcessEvent_Sink
 {
@@ -853,7 +846,6 @@ int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t*
         ProcessLists_RemoveStaleHandles(kind);
     return 0;
 }
-}   // namespace ns_ProcessLists_ProcessEvent
 
 // @f4 0x140f04900
 namespace ns_ProcessLists_QueueLowMovementMessage {
@@ -1839,13 +1831,11 @@ bool ProcessLists_InitPackageLocationsStillWaitingP()
 }   // namespace ns_ProcessLists_InitPackageLocationsStillWaitingP
 
 // @f4 0x140f06200
-namespace ns_ProcessLists_GetAliveActorList {
 // src: reasoned - address of subobject at 0x180
 void* ProcessLists_GetAliveActorList(void* self)
 {
     return (char*)self + 0x180;
 }
-}   // namespace ns_ProcessLists_GetAliveActorList
 
 // @f4 0x140f06210
 namespace ns_ProcessLists_InsertAliveActor {
@@ -2194,7 +2184,6 @@ void ProcessLists_RemoveIdleChatterActorList(unsigned __int64 auiArg0, unsigned 
 }   // namespace ns_ProcessLists_RemoveIdleChatterActorList
 
 // @f4 0x140f06780
-namespace ns_ProcessLists_IsInIdleChatterActorList {
 struct ProcessLists_IsInIdleChatterActorList_Node
 {
     uint32_t            item; // 0x00
@@ -2217,7 +2206,6 @@ bool ProcessLists_IsInIdleChatterActorList_Object::ProcessLists_IsInIdleChatterA
         node = node->next;
     return node != NULL;
 }
-}   // namespace ns_ProcessLists_IsInIdleChatterActorList
 
 // @f4 0x140f068b0
 namespace ns_ProcessLists_InsertRandomDialogueActorList {
@@ -2356,7 +2344,6 @@ void ProcessLists_EnableAI(void *object, uint8_t value) {
 }   // namespace ns_ProcessLists_EnableAI
 
 // @f4 0x140f070f0
-namespace ns_ProcessLists_ToggleAI {
 // Reasoned: flips the flag at 0x214; turning it off runs ProcessLists_TurnOffMovementinHigh.
 struct ProcessLists_ToggleAI_Object
 {
@@ -2373,10 +2360,8 @@ void ProcessLists_ToggleAI_Object::ProcessLists_ToggleAI()
     if (!flag)
         ProcessLists_TurnOffMovementinHigh();
 }
-}   // namespace ns_ProcessLists_ToggleAI
 
 // @f4 0x140f07110
-namespace ns_ProcessLists_ToggleMovement {
 // Reasoned: flips the flag at 0x215.
 struct ProcessLists_ToggleMovement_Object
 {
@@ -2390,10 +2375,8 @@ void ProcessLists_ToggleMovement_Object::ProcessLists_ToggleMovement()
 {
     flag = !flag;
 }
-}   // namespace ns_ProcessLists_ToggleMovement
 
 // @f4 0x140f07130
-namespace ns_ProcessLists_ToggleAnimation {
 // Reasoned: flips the flag at 0x216.
 struct ProcessLists_ToggleAnimation_Object
 {
@@ -2407,7 +2390,6 @@ void ProcessLists_ToggleAnimation_Object::ProcessLists_ToggleAnimation()
 {
     flag = !flag;
 }
-}   // namespace ns_ProcessLists_ToggleAnimation
 
 // @f4 0x140f07150
 namespace ns_ProcessLists_UpdateHighListTargets {
@@ -2534,7 +2516,6 @@ void ProcessLists::UpdateHighListTargets()
 }   // namespace ns_ProcessLists_UpdateHighListTargets
 
 // @f4 0x140f093c0
-namespace ns_ProcessLists_GetSystemTimeClock {
 extern "C" float fSystemTimeClock;
 
 // src: reasoned — getter for a global float
@@ -2542,7 +2523,6 @@ float ProcessLists_GetSystemTimeClock()
 {
     return fSystemTimeClock;
 }
-}   // namespace ns_ProcessLists_GetSystemTimeClock
 
 // @f4 0x140f094e0
 namespace ns_ProcessLists_StopCombatandAlarmonActor {
@@ -4611,12 +4591,10 @@ void ProcessLists_Accumulate1stPersonEffects(void* arg) {
 }   // namespace ns_ProcessLists_Accumulate1stPersonEffects
 
 // @f4 0x140f0e650
-namespace ns_ProcessLists_PrintActorsInDialog {
 // Does nothing (an empty override or callback).
 void ProcessLists_PrintActorsInDialog()
 {
 }
-}   // namespace ns_ProcessLists_PrintActorsInDialog
 
 // @f4 0x140f0f090
 namespace ns_ProcessLists_AlertGuardsToPlayerResistingArrest {
@@ -4855,12 +4833,10 @@ void ProcessLists_ClearCachedFactionFightReactions(const LocalProcessLists* apTh
 }   // namespace ns_ProcessLists_ClearCachedFactionFightReactions
 
 // @f4 0x140f0f740
-namespace ns_ProcessLists_CleanUpHandleListsAndMaps {
 // Does nothing (an empty override or callback).
 void ProcessLists_CleanUpHandleListsAndMaps()
 {
 }
-}   // namespace ns_ProcessLists_CleanUpHandleListsAndMaps
 
 // @f4 0x140f0f750
 namespace ns_ProcessLists_SaveGame {
@@ -5051,7 +5027,6 @@ void ProcessLists::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_ProcessLists_LoadGame
 
 // @f4 0x140f0fa90
-namespace ns_ProcessLists_InitLoadGame {
 void ProcessLists_CalculateAliveActorList();
 
 void ProcessLists_InitLoadGame(void)
@@ -5059,7 +5034,6 @@ void ProcessLists_InitLoadGame(void)
     ProcessLists_CalculateAliveActorList();
     return;
 }
-}   // namespace ns_ProcessLists_InitLoadGame
 
 // @f4 0x140f0faa0
 namespace ns_ProcessLists_Revert {
@@ -5447,7 +5421,6 @@ void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ReferenceSearc
 }   // namespace ns_ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR
 
 // @f4 0x140f10a20
-namespace ns_ProcessLists_GetClosestActorWithinRangeOfPoint {
 uint64_t ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(float, uint64_t, uint64_t, uint64_t);
 
 extern float real_7f7fffff;
@@ -5465,7 +5438,6 @@ uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t 
     const uint64_t callResult1 = ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(value1, arCenter, afRadius, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_ProcessLists_GetClosestActorWithinRangeOfPoint
 
 // @f4 0x140f10a50
 namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_BSScrapArray {
@@ -7268,7 +7240,6 @@ uint32_t AliveCheckFunctor::ProcessLists_lambda_2cd66446_operator_call(const uin
 }   // namespace ns_ProcessLists_lambda_2cd66446_operator_call
 
 // @f4 0x140f13c40
-namespace ns_ProcessLists_lambda_060480bd_operator_call {
 struct StateObject
 {
     virtual void unk00();
@@ -7289,10 +7260,8 @@ int32_t ProcessLists_lambda_060480bd_operator_call(void* context, StateObject** 
     *result = 1;
     return 1;
 }
-}   // namespace ns_ProcessLists_lambda_060480bd_operator_call
 
 // @f4 0x140f13c80
-namespace ns_ProcessLists_lambda_060480bd_helper_func_cdecl {
 struct VirtualObject {
   virtual void U00();
   virtual int Type();
@@ -7307,7 +7276,6 @@ int32_t ProcessLists_lambda_060480bd_helper_func_cdecl(void *object, uint8_t *ou
   *output = 1;
   return 1;
 }
-}   // namespace ns_ProcessLists_lambda_060480bd_helper_func_cdecl
 
 // @f4 0x140f13ce0
 namespace ns_ProcessLists_lambda_298eee52_operator_call {
@@ -9221,7 +9189,6 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_fb826251
 
 // @f4 0x140f15dc0
-namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArray {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -9234,10 +9201,8 @@ uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
     }
     return result;
 }
-}   // namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArray
 
 // @f4 0x140f15e10
-namespace ns_Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 int32_t Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -9251,7 +9216,6 @@ int32_t Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_H
     }
     return idx;
 }
-}   // namespace ns_Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager
 
 // @f4 0x140f15e60
 namespace ns_Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
@@ -9270,7 +9234,6 @@ int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqua
 }   // namespace ns_Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x140f15eb0
-namespace ns_Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct SearchArray
 {
     void** entries;
@@ -9288,7 +9251,6 @@ int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray(
     }
     return found;
 }
-}   // namespace ns_Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x140f15f00
 namespace ns_Find_BSTempEffect {
@@ -11121,7 +11083,6 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
 }   // namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctor
 
 // @f4 0x140f17820
-namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager_ArrayEqualFunctor {
 // A flat table of pointers with its element count at +0x18.  src: reasoned name
 struct PointerTable {
     uint8_t pad00[0x08];   // +0x00
@@ -11141,10 +11102,8 @@ bool PointerTable_Contains(PointerTable* self, void** key)
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager_ArrayEqualFunctor
 
 // @f4 0x140f17880
-namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager_BSScrapArrayAllocator {
 // Fixed-size pointer table with an inline element count.
 struct SearchTable {
     void* unk00;
@@ -11166,7 +11125,6 @@ bool SearchTableContains(const SearchTable* table, const void* value)  // src: r
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager_BSScrapArrayAllocator
 
 // @f4 0x140f178e0
 namespace ns_QuickSort_BSTTuple_Actor_float_lambda_0877561c_BSScrapArrayAllocator {
@@ -11479,7 +11437,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_Actor(void* apThis)
 }   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_Actor
 
 // @f4 0x140f18260
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_Actor {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x4000];
@@ -11504,7 +11461,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_Actor()
     count4180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_Actor
 
 // @f4 0x140f182b0
 namespace ns_ChangeProcessLevelFunctor_ctor {
@@ -12087,7 +12043,6 @@ void PackageLocationsAwaitingPaths_dtor(Holder* holder)
 }   // namespace ns_PackageLocationsAwaitingPaths_dtor
 
 // @f4 0x140f18d80
-namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign {
 // Holds a locked BSSpinLock pointer; assigning a different lock locks the new one and releases the old one.
 struct LockRef
 {
@@ -12107,7 +12062,6 @@ LockRef* LockRef::BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign(
     }
     return this;
 }
-}   // namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign
 
 // @f4 0x140f19090
 namespace ns_GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call {
@@ -12415,7 +12369,6 @@ uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_FindTempEffectFunctor_operator_call
 
 // @f4 0x140f19350
-namespace ns_FinishLoadTempEffectVisitor_operator_call {
 struct Cls_rdi {
     void* ptr;
 };
@@ -12439,7 +12392,6 @@ extern "C" int FinishLoadTempEffectVisitor_operator_call(Cls_rdi* a, Cls_rbx* b)
     }
     return 1;
 }
-}   // namespace ns_FinishLoadTempEffectVisitor_operator_call
 
 // @f4 0x140f193e0
 namespace ns_MovementControllerAIAdapter_operator_call {
@@ -13130,7 +13082,6 @@ uint32_t BSTempEffectNiPtrArray::Add(const NiPointer<BSTempEffect>& item)
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add
 
 // @f4 0x140f19e90
-namespace ns_BSTObjectArena_Add_ProcessLists {
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
 int BSTObjectArena_Add_ProcessLists(void* apArg1, void* apArg2)
@@ -13144,7 +13095,6 @@ int BSTObjectArena_Add_ProcessLists(void* apArg1, void* apArg2)
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_Add_ProcessLists
 
 // @f4 0x140f19ec0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Actor {
@@ -13806,7 +13756,6 @@ void ProcessListJobs_MFJobDataArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140f1a630
-namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear {
 // BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems_PackageLocationsAwaitingPaths over the whole
 // range), gives the buffer back when asked, and sets the size to 0. The array uses include/ BSTArray.h; the owning
 // struct is a private stand-in in own words.
@@ -13830,10 +13779,8 @@ void ElementArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140f1a670
-namespace ns_BSTArray_Clear_SyncQueueObj {
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -13865,7 +13812,6 @@ void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_SyncQueueObj
 
 // @f4 0x140f1a6f0
 namespace ns_BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
@@ -14153,22 +14099,18 @@ void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1)
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle
 
 // @f4 0x140f1ac10
-namespace ns_Crime_GetCrimeStamp {
 uint32_t *Crime_GetCrimeStamp(const void *object, uint32_t *destination) {
   const char *bytes = static_cast<const char *>(object);
   *destination = *reinterpret_cast<const uint32_t *>(bytes + 0x54);
   return destination;
 }
-}   // namespace ns_Crime_GetCrimeStamp
 
 // @f4 0x140f1ac20
-namespace ns_BSTempEffectParticle_GetFollowObject {
 // src: reasoned - read qword at offset 0x98
 long long BSTempEffectParticle_GetFollowObject(void* self)
 {
     return *(long long*)((char*)self + 0x98);
 }
-}   // namespace ns_BSTempEffectParticle_GetFollowObject
 
 // @f4 0x140f1ac30
 namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetIndex {
@@ -14181,30 +14123,24 @@ ptrdiff_t Count18ByteEntriesFrom0To0(const Entry* const* start, const Entry* con
 }   // namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140f1ac60
-namespace ns_BSTArray_GetIndex_SyncQueueObj {
 int64_t BSTArray_GetIndex_SyncQueueObj(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_GetIndex_SyncQueueObj
 
 // @f4 0x140f1ac70
-namespace ns_BSSimpleList_Actor_GetItem {
 void* BSSimpleList_Actor_GetItem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSSimpleList_Actor_GetItem
 
 // @f4 0x140f1ac80
-namespace ns_BSSimpleList_MuzzleFlash_GetItem {
 void* BSSimpleList_MuzzleFlash_GetItem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSSimpleList_MuzzleFlash_GetItem
 
 // @f4 0x140f1ac90
 namespace ns_ProcessListMovementInterface_GetMovementState {
@@ -14331,7 +14267,6 @@ void ProcessListMovementInterface_IsPlayerWaiting()
 }   // namespace ns_ProcessListMovementInterface_IsPlayerWaiting
 
 // @f4 0x140f1aee0
-namespace ns_BSSimpleList_Crime_ItemsInList {
 struct ListEntry {
     void* data;
     ListEntry* next;
@@ -14350,7 +14285,6 @@ int BSSimpleList_Crime_ItemsInList(ListEntry* entry)
     }
     return count;
 }
-}   // namespace ns_BSSimpleList_Crime_ItemsInList
 
 // @f4 0x140f1af00
 namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_MoveItems {
@@ -14385,7 +14319,6 @@ void BSTSmartPointerSyncQueueObjBSTSmartPointerIntrusiveRefCountArray::MoveItems
 }   // namespace ns_BSTArray_MoveItems_SyncQueueObj
 
 // @f4 0x140f1afa0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_Actor {
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -14429,7 +14362,6 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 
     return nullptr;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_Actor
 
 // @f4 0x140f1b060
 namespace ns_LowListIndex_Next {
@@ -14455,22 +14387,18 @@ bool LowListIndex_Next(uint32_t& index)
 }   // namespace ns_LowListIndex_Next
 
 // @f4 0x140f1b0c0
-namespace ns_BSTObjectArena_PageEnd_BSPointerHandle {
 // src: reasoned - address of subobject at 0x80
 void* BSTObjectArena_PageEnd_BSPointerHandle(void* self)
 {
     return (char*)self + 0x80;
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSPointerHandle
 
 // @f4 0x140f1b0d0
-namespace ns_BSTObjectArena_PageEndT_BSPointerHandle {
 // src: reasoned - address of subobject at 0x80
 void* BSTObjectArena_PageEndT_BSPointerHandle(void* self)
 {
     return (char*)self + 0x80;
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSPointerHandle
 
 // @f4 0x140f1b0e0
 namespace ns_ProcessListJobs_ActorProcessData_Process {
@@ -15914,7 +15842,6 @@ void init_DEG_1_ProcessLists()
 }   // namespace ns_init_DEG_1_ProcessLists
 
 // @f4 0x142aad2f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ProcessLists {
 extern unsigned char EmptyIdentifierSC_ProcessLists[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15922,7 +15849,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ProcessLists()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ProcessLists, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ProcessLists
 
 // @f4 0x142aad300
 namespace ns_init_ProcessListJobs_MFJobDataA {
@@ -15984,14 +15910,12 @@ void init_PackageLocationsAwaitingPathsA()
 }   // namespace ns_init_PackageLocationsAwaitingPathsA
 
 // @f4 0x142aad3a0
-namespace ns_init_ProcessArraysLock {
 extern int ProcessArraysLock_uiLockCount;
 
 void init_ProcessArraysLock()
 {
     ProcessArraysLock_uiLockCount = 0;
 }
-}   // namespace ns_init_ProcessArraysLock
 
 // @f4 0x142aad3b0
 namespace ns_init_ProcessListJobs_RagdollVelUpdateDataA {
@@ -16032,14 +15956,12 @@ void init_ProcessListJobs_RagdollVelUpdateDataA()
 }   // namespace ns_init_ProcessListJobs_RagdollVelUpdateDataA
 
 // @f4 0x142aad410
-namespace ns_init_TempChangeListLock {
 extern int TempChangeListLock_uiLockCount;
 
 void init_TempChangeListLock()
 {
     TempChangeListLock_uiLockCount = 0;
 }
-}   // namespace ns_init_TempChangeListLock
 
 // @f4 0x142aad720
 namespace ns_init_bTaskletActorSceneGraphUpdates {
@@ -16226,7 +16148,6 @@ void atexit_LowListIndex_EndEvent()
 }   // namespace ns_atexit_LowListIndex_EndEvent
 
 // @f4 0x142be44c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ProcessLists {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -16241,7 +16162,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ProcessLists
 
 // @f4 0x142be4580
 namespace ns_atexit_LowListIndex_StartEvent {

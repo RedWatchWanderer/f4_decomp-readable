@@ -273,7 +273,6 @@ uint32_t BGSSceneActionPackage::BGSSceneActionPackage_GetActionType()
 }   // namespace ns_BGSSceneActionPackage_GetActionType
 
 // @f4 0x14059bf50
-namespace ns_BGSSceneActionPackage_EndAction {
 class DispatchInterface14059bf50_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -294,7 +293,6 @@ uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 2);
     return callResult1;
 }
-}   // namespace ns_BGSSceneActionPackage_EndAction
 
 // @f4 0x14059c0e0
 namespace ns_BGSSceneActionPackage_CleanUpActionActor {
@@ -463,7 +461,6 @@ void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) t
 }
 
 // @f4 0x14059c240
-namespace ns_BGSSceneActionPackage_SaveGame {
 struct SceneWriteBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(SceneWriteBuffer* buffer, uint32_t capacity);
 
@@ -497,7 +494,6 @@ void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWrite
     buffer->WritePackageId(action->packageId);
     BGSSceneAction_SaveGame(action, buffer);
 }
-}   // namespace ns_BGSSceneActionPackage_SaveGame
 
 // @f4 0x14059c2b0
 namespace ns_BGSSceneActionPackage_Revert {
@@ -760,7 +756,6 @@ int BGSSceneActionPackage_lambda_d2792d0b_operator_call(Target** slot)
 }   // namespace ns_BGSSceneActionPackage_lambda_d2792d0b_operator_call
 
 // @f4 0x14059c5c0
-namespace ns_BGSSceneActionPackage_lambda_8ed7416c_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -780,10 +775,8 @@ int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, Closable21e*
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionPackage_lambda_8ed7416c_operator_call
 
 // @f4 0x14059c5f0
-namespace ns_BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -803,7 +796,6 @@ int BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl
 
 // @f4 0x14059c630
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -987,7 +979,6 @@ uint32_t BSTArray_ForEach_TESPackage(ItemArray* items, Context* context)
 }   // namespace ns_BSTArray_ForEach_TESPackage
 
 // @f4 0x14059cb30
-namespace ns_ActorValue_QWAITING_FOR_PLAYER {
 // ActorValue_QWAITING_FOR_PLAYER: the pointer at +0x278 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -1079,7 +1070,6 @@ void* ActorValue_QWAITING_FOR_PLAYER()
 {
     return BSTSingletonImplicit_ActorValue_QInstance()->value;
 }
-}   // namespace ns_ActorValue_QWAITING_FOR_PLAYER
 
 // @f4 0x1429d5110
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage {
@@ -1171,7 +1161,6 @@ void init_DEG_1_BGSSceneActionPackage()
 }   // namespace ns_init_DEG_1_BGSSceneActionPackage
 
 // @f4 0x1429d51d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1179,7 +1168,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage
 
 // @f4 0x1429d51e0
 extern float fHk2BSScaleSC_BGSSceneActionPackage;

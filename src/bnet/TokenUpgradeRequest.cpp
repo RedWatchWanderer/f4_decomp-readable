@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c3f30
-namespace ns_bnet_TokenUpgradeRequest_ctor {
 struct CbBase;
 extern const char* bnet_TokenUpgradeRequest_ENDPOINT;
 struct RequestBodyWriter {
@@ -73,7 +72,6 @@ TokenUpgradeRequest::TokenUpgradeRequest(const void* service, const void* sessio
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }
 }
-}   // namespace ns_bnet_TokenUpgradeRequest_ctor
 
 // @f4 0x1426c4110
 namespace ns_bnet_TokenUpgradeRequest_dtor {

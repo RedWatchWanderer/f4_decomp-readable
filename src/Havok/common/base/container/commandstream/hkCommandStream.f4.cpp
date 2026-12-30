@@ -152,7 +152,6 @@ hkPrimaryCommandDispatcher::hkPrimaryCommandDispatcher()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1417698d0
-namespace ns_hkPrimaryCommandDispatcher_dtor {
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
 struct LocalHkRefPtr {
@@ -177,4 +176,3 @@ struct HavokReferenceTable {
 HavokReferenceTable::~HavokReferenceTable()
 {
 }
-}   // namespace ns_hkPrimaryCommandDispatcher_dtor

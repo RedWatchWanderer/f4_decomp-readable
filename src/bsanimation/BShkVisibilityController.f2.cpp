@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14171c160
-namespace ns_BShkVisibilityController_Sync {
 extern float BShkFloatController_GetRawValue();
 
 class EnableTarget {
@@ -76,4 +75,3 @@ void EnableOwner_Sync(EnableOwner* owner)
         }
     }
 }
-}   // namespace ns_BShkVisibilityController_Sync

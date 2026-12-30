@@ -8,7 +8,6 @@
 #include "shared/PolymorphicObject.h"
 
 // @f4 0x14077b420
-namespace ns_PathingNumericIDVisitor_FixupNumericID {
 // src: PC_PDB_2019 0x14077b420
 
 namespace BSCRC32
@@ -91,7 +90,6 @@ void PathingNumericIDVisitor::FixupNumericID(unsigned int& arInOutID)
     CheckinIDRemap.GetAt(arInOutID, uiNewID);
     arInOutID = uiNewID;
 }
-}   // namespace ns_PathingNumericIDVisitor_FixupNumericID
 
 // @f4 0x14077b4d0
 // Heap singleton and its initialisation state.

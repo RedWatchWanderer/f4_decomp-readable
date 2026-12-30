@@ -74,7 +74,6 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(Object* apArg1, Object2* apArg2)
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ctor
 
 // @f4 0x1424220f0
-namespace ns_Scaleform_Render_PNG_FileReader_MatchFormat {
 namespace Scaleform {
 
 class File;
@@ -111,4 +110,3 @@ bool FileReader::MatchFormat(File* file, unsigned char* headerArg, unsigned __in
 }
 }
 }
-}   // namespace ns_Scaleform_Render_PNG_FileReader_MatchFormat

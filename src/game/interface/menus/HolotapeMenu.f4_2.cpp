@@ -18,7 +18,6 @@
 
 // @f4 0x140b822a0
 #pragma push_macro("SF_INLINE")
-namespace ns_HolotapeMenu_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -390,5 +389,4 @@ HolotapeMenu::HolotapeMenu(const UIMessage&)
     }
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.RegisterSink(this);
 }
-}   // namespace ns_HolotapeMenu_ctor
 #pragma pop_macro("SF_INLINE")

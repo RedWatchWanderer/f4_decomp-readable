@@ -48,7 +48,6 @@ void* BSSpringState_ctor_hkFinishLoadedObjectFlag(void* object)
 }
 
 // @f4 0x141f73a50
-namespace ns_BSSpringState_Update {
 // A critically damped spring that smooths a value toward a target.  src: PC_PDB_2019 (layout)
 class BSSpringState {
 public:
@@ -95,7 +94,6 @@ float BSSpringState::Update(float timestep, float maxSmoothedValue, float maxAbs
     }
     return m_Current;
 }
-}   // namespace ns_BSSpringState_Update
 
 // @f4 0x141f73c50
 namespace ns_BSReverseSpineTwistModifier_ctor_2 {

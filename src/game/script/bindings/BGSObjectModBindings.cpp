@@ -43,7 +43,6 @@ bool BGSObjectModBindings_lambda_4b841932_operator_call(void* context, ManagedOb
 }   // namespace ns_BGSObjectModBindings_lambda_4b841932_operator_call
 
 // @f4 0x14147f7c0
-namespace ns_GameScript_BindObjectModTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -53,7 +52,6 @@ void GameScript_BindObjectModTypeToScript(Holder* holder)
 {
     holder->sink->Report(144, "ObjectMod");
 }
-}   // namespace ns_GameScript_BindObjectModTypeToScript
 
 // @f4 0x142adf160
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings {

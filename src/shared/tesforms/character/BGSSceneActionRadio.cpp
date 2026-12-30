@@ -633,7 +633,6 @@ void BGSSceneActionRadio::SaveGame(BGSSaveFormBuffer* buffer)
 }   // namespace ns_BGSSceneActionRadio_SaveGame
 
 // @f4 0x1402c7cb0
-namespace ns_BGSSceneActionRadio_Revert {
 // src: reasoned name
 struct Tracker {
     char unknown000[0x10];
@@ -664,10 +663,8 @@ void Tracker::BGSSceneActionRadio_Revert()
     index = -1;
     BGSSceneAction_Revert(this);
 }
-}   // namespace ns_BGSSceneActionRadio_Revert
 
 // @f4 0x1402c7d70
-namespace ns_BGSSceneActionRadio_lambda_cd7182c1_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -687,10 +684,8 @@ int BGSSceneActionRadio_lambda_cd7182c1_operator_call(void* self, Closable21e* t
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionRadio_lambda_cd7182c1_operator_call
 
 // @f4 0x1402c7da0
-namespace ns_BGSSceneActionRadio_lambda_cd7182c1_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -710,7 +705,6 @@ int BGSSceneActionRadio_lambda_cd7182c1_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionRadio_lambda_cd7182c1_helper_func_cdecl
 
 // @f4 0x1402c7de0
 namespace ns_BGSSceneActionRadio_lambda_600c10f8_operator_call {
@@ -986,14 +980,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionRadio
 
 // @f4 0x1429c0490
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionRadio {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionRadio(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionRadio
 
 // @f4 0x1429c04a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionRadio {
@@ -1057,7 +1049,6 @@ void init_DEG_1_BGSSceneActionRadio()
 }   // namespace ns_init_DEG_1_BGSSceneActionRadio
 
 // @f4 0x1429c0520
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionRadio {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionRadio[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1065,7 +1056,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionRadio()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionRadio, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionRadio
 
 // @f4 0x1429c0530
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionRadio {
@@ -1156,7 +1146,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionRadio()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneActionRadio
 
 // @f4 0x142b622c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionRadio {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1171,7 +1160,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionRadio
 
 // @f4 0x142b62320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionRadio {

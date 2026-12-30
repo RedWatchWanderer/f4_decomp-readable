@@ -6,7 +6,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ed39f0
-namespace ns_hkbEventDrivenModifier_modifySyncInfo {
 struct hkbContext;
 struct hkbGeneratorSyncInfo;
 struct hkbCharacter;
@@ -105,4 +104,3 @@ void hkbEventDrivenModifier::modifySyncInfo(const hkbContext& context, hkbGenera
     if (context.getBehaviorGraph()->m_checkNodeValidity == 0 || node->isValid(context.getCharacter(), errorString))
         node->modifySyncInfo(context, syncInfo);
 }
-}   // namespace ns_hkbEventDrivenModifier_modifySyncInfo

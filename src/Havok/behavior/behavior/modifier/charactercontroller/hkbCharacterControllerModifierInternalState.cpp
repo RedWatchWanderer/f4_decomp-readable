@@ -50,7 +50,6 @@ hkReferencedObject* hkbCharacterControllerModifier_createInternalState(hkbCharac
 }   // namespace ns_hkbCharacterControllerModifier_createInternalState
 
 // @f4 0x141fc9e50
-namespace ns_hkbCharacterControllerModifier_getInternalState {
 // src: REASONED 0x141fc9e50: copies a 16-byte vector and two flag bytes between two structures
 
 class SourceRecord {
@@ -75,10 +74,8 @@ void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source,
     destination->m_byte20 = source->m_byteA0;
     destination->m_byte21 = source->m_byte85;
 }
-}   // namespace ns_hkbCharacterControllerModifier_getInternalState
 
 // @f4 0x141fc9e80
-namespace ns_hkbCharacterControllerModifier_setInternalState {
 // src: PC_PDB_2019 0x141fc9e80
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -119,10 +116,8 @@ void TargetState::CopyFrom(SourceState const& src)
     m_flagA = src.m_flagA;
     m_flagB = src.m_flagB;
 }
-}   // namespace ns_hkbCharacterControllerModifier_setInternalState
 
 // @f4 0x141fc9ea0
-namespace ns_hkbCharacterControllerModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -139,7 +134,6 @@ Object* hkbCharacterControllerModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbCharacterControllerModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbCharacterControllerModifierInternalState_ctor
 
 // @f4 0x141fc9ec0
 namespace ns_hkbCharacterControllerModifierInternalState_operator_new_2 {

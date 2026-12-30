@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 // @f4 0x1426426e0
-namespace ns_CryptLibrary_CryptLogger_Log {
 typedef void (*LogSink)(const char* text);
 typedef int (*VsprintfSink)(char* buffer, size_t sizeInBytes, size_t count, const char* format, va_list argptr);
 
@@ -22,4 +21,3 @@ void CryptLibrary_CryptLogger_Log(const char* format, ...)
         CryptLibrary_CryptLogger_sLogFct(buffer);
     }
 }
-}   // namespace ns_CryptLibrary_CryptLogger_Log

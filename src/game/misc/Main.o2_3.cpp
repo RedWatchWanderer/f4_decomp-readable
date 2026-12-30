@@ -1020,7 +1020,6 @@ void Main_PostSwapProcess(Object* apThis)
 }   // namespace ns_Main_PostSwapProcess
 
 // @f4 0x140d38de0
-namespace ns_Main_ProcessWindowsMessages {
 // Pumps the thread's window messages.
 void Main_ProcessWindowsMessages() {
     MSG message;
@@ -1030,7 +1029,6 @@ void Main_ProcessWindowsMessages() {
         DispatchMessageA(&message);
     }
 }
-}   // namespace ns_Main_ProcessWindowsMessages
 
 // @f4 0x140d38e60
 namespace ns_Main_OnIdle {
@@ -2021,7 +2019,6 @@ void Main_StartLoadGameData(void)
 }
 
 // @f4 0x140d3c330
-namespace ns_Main_GetCanLoad {
 extern "C" void* InitGameDataThread_pInstance;
 extern "C" void* imp_WaitForSingleObject;
 extern "C" void BSThread_Close(void* self);
@@ -2041,7 +2038,6 @@ extern "C" bool Main_GetCanLoad()
     }
     return !result;
 }
-}   // namespace ns_Main_GetCanLoad
 
 // @f4 0x140d3c5a0
 namespace ns_Main_SetActive {
@@ -2731,12 +2727,10 @@ void Main_SaveGame()
 }
 
 // @f4 0x140d3cb90
-namespace ns_Main_LoadGame {
 // Does nothing (an empty override or callback).
 void Main_LoadGame()
 {
 }
-}   // namespace ns_Main_LoadGame
 
 // @f4 0x140d3cba0
 // Does nothing (an empty override or callback).
@@ -2755,7 +2749,6 @@ int Main_ProcessEvent(const Main*)
 }   // namespace ns_Main_ProcessEvent
 
 // @f4 0x140d3cbc0
-namespace ns_Main_RequestDeferredLocalMapRender {
 struct UnknownRecord
 {
     int unk00;
@@ -2772,7 +2765,6 @@ void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int value)
 {
     record->unk20 = value;
 }
-}   // namespace ns_Main_RequestDeferredLocalMapRender
 
 // @f4 0x140d3cbd0
 // Does nothing (an empty override or callback).
@@ -3255,7 +3247,6 @@ uint32_t InitTESThread_ThreadProc(char* self)
 }   // namespace ns_InitTESThread_ThreadProc
 
 // @f4 0x140d3fc50
-namespace ns_InitTESThread_WaitFinished {
 extern bool RecordRawInputFlag;
 
 struct MessagePump {
@@ -3279,7 +3270,6 @@ void MessagePump::InitTESThread_WaitFinished() {
         RecordRawInputFlag = true;
     }
 }
-}   // namespace ns_InitTESThread_WaitFinished
 
 // @f4 0x140d3fd10
 // ShutdownModelLoaderAndIOManager  // src: PDB 1.10.155

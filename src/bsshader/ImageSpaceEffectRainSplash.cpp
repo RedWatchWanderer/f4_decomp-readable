@@ -147,7 +147,6 @@ void ImageSpaceEffectRainSplash::Render(BSTriShape* geometry, ImageSpaceEffectPa
 }
 
 // @f4 0x14287cc80
-namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_ctor {
 // A 32-bit handle value.
 struct Handle32
 {
@@ -162,7 +161,6 @@ Handle32& Handle32::ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle
     value = other.value;
     return *this;
 }
-}   // namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_ctor
 
 // @f4 0x14287cc90
 namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call {

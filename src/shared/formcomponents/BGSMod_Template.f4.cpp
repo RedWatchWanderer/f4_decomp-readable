@@ -149,7 +149,6 @@ BGSMod::Template::Item::Item(const Item& arItem, Data& arData)
 }   // namespace ns_BGSMod_Template_Item_ctor_Data
 
 // @f4 0x140051400
-namespace ns_BGSMod_Template_Items_Load {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -323,7 +322,6 @@ void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
         }
     } while (!done && file->TESFile_NextChunk());
 }
-}   // namespace ns_BGSMod_Template_Items_Load
 
 // @f4 0x140051700
 namespace ns_BGSMod_Template_Items_CreateInstanceDataForReference {

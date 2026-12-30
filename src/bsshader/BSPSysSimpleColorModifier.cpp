@@ -148,7 +148,6 @@ void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStr
 }   // namespace ns_BSPSysSimpleColorModifier_LoadBinary
 
 // @f4 0x1428c6dc0
-namespace ns_BSPSysSimpleColorModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSPSysSimpleColorModifier_LinkObject(void)
@@ -156,7 +155,6 @@ void BSPSysSimpleColorModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_LinkObject
 
 // @f4 0x1428c6dd0
 void NiPSysModifier_RegisterStreamables();
@@ -665,7 +663,6 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }   // namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials
 
 // @f4 0x1428c7960
-namespace ns_CreateNS_BSPSysSimpleColorModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysSimpleColorModifier_CreateObject();
 
@@ -674,7 +671,6 @@ void CreateNS_BSPSysSimpleColorModifier_Create(void)
     BSPSysSimpleColorModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysSimpleColorModifier_Create
 
 // @f4 0x1428c7970
 namespace ns_BSVisit_TraverseScenegraphGeometries_CreateUniqueMaterialFunctor {

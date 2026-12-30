@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x1426374b0
-namespace ns_bnet_UgcListFollowedAuthorRequest_ctor {
 struct CbBase;
 extern const char* bnet_UgcListFollowedAuthorRequest_ENDPOINT;
 
@@ -45,7 +44,6 @@ UgcListFollowedAuthorRequest::UgcListFollowedAuthorRequest(const void* options, 
     bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
 }
 }
-}   // namespace ns_bnet_UgcListFollowedAuthorRequest_ctor
 
 // @f4 0x142637690
 namespace ns_bnet_UgcListFollowedAuthorRequest_dtor {

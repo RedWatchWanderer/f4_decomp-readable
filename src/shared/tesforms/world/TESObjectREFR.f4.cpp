@@ -14966,8 +14966,6 @@ SettingT<INISettingCollection> fPrimitiveAlphaPortal("fPrimitiveAlphaPortal:Grap
 SettingT<INISettingCollection> fPrimitiveAlphaRoom("fPrimitiveAlphaRoom:Graphics", 0.2f);
 
 // @f4 0x142b6a1e0
-namespace ns_atexit_fPrimitiveAlphaSoundEmitter {
 // src: PC_PDB_2019 0x1429cde60: fPrimitiveAlphaSoundEmitter. One definition, two functions: its dynamic initializer 0x1429cde60 and its atexit
 // destructor 0x142b6a1e0.
 SettingT<INISettingCollection> fPrimitiveAlphaSoundEmitter("fPrimitiveAlphaSoundEmitter:Graphics", 1.0f);
-}   // namespace ns_atexit_fPrimitiveAlphaSoundEmitter

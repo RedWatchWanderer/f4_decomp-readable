@@ -9,7 +9,6 @@
 #include <stddef.h>
 
 // @f4 0x1413b1860
-namespace ns_GameScript_BindBGSOutfitTypeToScript {
 // src: STRING "Outfit" (the script object type name it passes); reasoned name. It forwards the type id 0x80 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSOutfitTypeToScript(void** owner)
@@ -18,7 +17,6 @@ void GameScript_BindBGSOutfitTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x80, "Outfit");
 }
-}   // namespace ns_GameScript_BindBGSOutfitTypeToScript
 
 // @f4 0x142ad76f0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSOutfitBindings {

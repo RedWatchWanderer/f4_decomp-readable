@@ -16,7 +16,6 @@
 
 // @f4 0x1407dd210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_TESWaterSystem_UpdateWaterSystem {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -1038,5 +1037,4 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
         BSWaterShaderProperty_WaterColorMult.a = 1.0f;
     }
 }
-}   // namespace ns_TESWaterSystem_UpdateWaterSystem
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

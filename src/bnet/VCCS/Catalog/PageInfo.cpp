@@ -9,7 +9,6 @@
 #include <xutility>
 
 // @f4 0x142691710
-namespace ns_bnet_VCCS_Catalog_PageInfo_GetEndRow {
 struct Range {
     size_t start;  // 00
     size_t count;  // 08
@@ -24,10 +23,8 @@ size_t bnet_VCCS_Catalog_PageInfo_GetEndRow(const Range* range)
     }
     return start;
 }
-}   // namespace ns_bnet_VCCS_Catalog_PageInfo_GetEndRow
 
 // @f4 0x142691750
-namespace ns_bnet_VCCS_Catalog_PageInfo_GetPageSize {
 // Stand-in for the object whose field at +0x08 is handed back.
 struct RefTarget {
     void* unk00;    // +0x00
@@ -38,10 +35,8 @@ void* bnet_VCCS_Catalog_PageInfo_GetPageSize(RefTarget* self)
 {
     return self->ptr08;
 }
-}   // namespace ns_bnet_VCCS_Catalog_PageInfo_GetPageSize
 
 // @f4 0x142691770
-namespace ns_bnet_VCCS_Catalog_PageInfo_GetStartRow {
 struct Object
 {
     uint64_t value; // 0x00
@@ -52,4 +47,3 @@ uint64_t bnet_VCCS_Catalog_PageInfo_GetStartRow(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_VCCS_Catalog_PageInfo_GetStartRow

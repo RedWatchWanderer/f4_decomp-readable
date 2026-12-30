@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142647d80
-namespace ns_bnet_TransportFactory_Create {
 struct OptionalStorage
 {
     char storage[8];
@@ -59,4 +58,3 @@ OwnedResult bnet_TransportFactory_Create(void* apSource, ValueArg aValue)
     OptionalStorage kOpt = bnet_g_bnet->bnet_Network_GetHttpRequestTimeout();
     return bnet_TransportFactory_Create_Optional(apSource, aValue, kOpt);
 }
-}   // namespace ns_bnet_TransportFactory_Create

@@ -88,7 +88,6 @@ int NiColorKey_CreateFromStream()
 }
 
 // @f4 0x141c2d750
-namespace ns_NiColorKey_LoadBinary {
 struct Object;
 
 struct Member4_Object
@@ -110,19 +109,15 @@ void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiAnimationKey_LoadBinary();
 	NiColorA_LoadBinary(&apThis->k4, auiArg1);
 }
-}   // namespace ns_NiColorKey_LoadBinary
 
 // @f4 0x141c2d790
-namespace ns_NiColorKey_SaveToStream {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_SaveToStream()
 {
 }
-}   // namespace ns_NiColorKey_SaveToStream
 
 // @f4 0x141c2d7a0
-namespace ns_NiColorKey_SaveBinary {
 struct Arg1;
 
 struct Member4_Arg1
@@ -144,7 +139,6 @@ void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiAnimationKey_SaveBinary();
 	NiColorA_SaveBinary(&apArg1->k4, auiArg0);
 }
-}   // namespace ns_NiColorKey_SaveBinary
 
 // @f4 0x141c2db60
 extern int NiColorKeyautoloaderresult;
@@ -157,13 +151,11 @@ void* NiColorKeyautoloader_ctor(void* apArg1)
 }
 
 // @f4 0x141c2db80
-namespace ns_NiColorKey_Copy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_Copy()
 {
 }
-}   // namespace ns_NiColorKey_Copy
 
 // @f4 0x141c2db90
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
@@ -173,13 +165,11 @@ int NiColorKey_CreateArray()
 }
 
 // @f4 0x141c2dba0
-namespace ns_NiColorKey_DeleteArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_DeleteArray()
 {
 }
-}   // namespace ns_NiColorKey_DeleteArray
 
 // @f4 0x141c2dbc0
 namespace ns_NiColorKey_Interpolate {

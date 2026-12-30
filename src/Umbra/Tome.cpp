@@ -6,7 +6,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428a3980
-namespace ns_Umbra_Tome_findObjectIndex {
 // Offset from the start of the owning block to an array; zero means no array.
 template <class T>
 struct BlockOffset
@@ -64,10 +63,8 @@ int GroupedValueBlock::Umbra_Tome_findObjectIndex(int value) const
     }
     return FindValue(value);
 }
-}   // namespace ns_Umbra_Tome_findObjectIndex
 
 // @f4 0x1428a3ce0
-namespace ns_Umbra_Tome_getBounds {
 struct Object;
 struct Arg1;
 struct Arg2;
@@ -107,10 +104,8 @@ void Umbra_Tome_getBounds(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 	unsigned int u282 = apThis->u28;
 	apArg2->u8 = u282;
 }
-}   // namespace ns_Umbra_Tome_getBounds
 
 // @f4 0x1428a3d70
-namespace ns_Umbra_Tome_getCellCount {
 struct OffsetTable {
     uint64_t unk00[17];
     uint32_t tableOffset;
@@ -127,7 +122,6 @@ int Umbra_Tome_getCellCount(OffsetTable* t)
     TableOffset offset = { t->tableOffset };
     return offset.value == 0 ? offset.value : ((int*)((char*)t + offset.value))[t->index];
 }
-}   // namespace ns_Umbra_Tome_getCellCount
 
 // @f4 0x1428a40a0
 namespace ns_Umbra_Tome_getGateCount {
@@ -153,7 +147,6 @@ int Tome::getGateCount() const
 }   // namespace ns_Umbra_Tome_getGateCount
 
 // @f4 0x1428a40f0
-namespace ns_Umbra_Tome_getGateStateSize {
 struct PackedBitField
 {
     int32_t bitCount;
@@ -173,10 +166,8 @@ size_t PackedBitFieldOwner::Umbra_Tome_getGateStateSize() const
     const int32_t wordCount = (field.bitCount + 31) >> 5;
     return static_cast<size_t>(wordCount) * sizeof(uint32_t);
 }
-}   // namespace ns_Umbra_Tome_getGateStateSize
 
 // @f4 0x1428a4130
-namespace ns_Umbra_Tome_getGateUserID {
 // Reasoned: a table stored at a self-relative offset (0x6c; 0 = none); entry i.
 struct Umbra_Tome_getGateUserID_Object
 {
@@ -191,7 +182,6 @@ int32_t Umbra_Tome_getGateUserID_Object::Umbra_Tome_getGateUserID(int32_t index)
     const int32_t* table = tableOffset == 0 ? NULL : (const int32_t*)((const char*)this + tableOffset);
     return table[index];
 }
-}   // namespace ns_Umbra_Tome_getGateUserID
 
 // @f4 0x1428a4440
 namespace ns_Umbra_Tome_getObjectBounds {
@@ -326,7 +316,6 @@ unsigned int Tome::getObjectUserID(int index) const
 }   // namespace ns_Umbra_Tome_getObjectUserID
 
 // @f4 0x1428a4670
-namespace ns_Umbra_Tome_getObjectUserIDs {
 struct Container
 {
     uint64_t unk00;
@@ -378,7 +367,6 @@ int32_t Umbra_Tome_getObjectUserIDs(Container* container, int index, int32_t* ou
         *out = value;
     return 1;
 }
-}   // namespace ns_Umbra_Tome_getObjectUserIDs
 
 // @f4 0x1428a47f0
 namespace ns_Umbra_Tome_getSize {
@@ -849,14 +837,12 @@ Status Tome::getStatus()
 }   // namespace ns_Umbra_Tome_getStatus
 
 // @f4 0x1428a4cf0
-namespace ns_Umbra_Tome_getTileCount {
 struct Obj {
     char m_pad_0x0[0x90];
     int m_value;
 };
 
 int Umbra_Tome_getTileCount(Obj* self) { return self->m_value; }
-}   // namespace ns_Umbra_Tome_getTileCount
 
 // @f4 0x1428a4e60
 // 1 for the 0xbaadc0de marker, otherwise the low 16 bits.
@@ -921,7 +907,6 @@ int Umbra_Tome_init(const unsigned int** ppHeader, const unsigned int* pHeader, 
 }   // namespace ns_Umbra_Tome_init
 
 // @f4 0x1428a53f0
-namespace ns_Umbra_Tome_setObjectUserIDs {
 // Variable-width slot table: each slot holds a run of 32-bit values (reasoned name).
 struct SlotTable
 {
@@ -967,4 +952,3 @@ bool Umbra_Tome_setObjectUserIDs(SlotTable* table, int slot, const uint32_t* val
     table->stamp = 0xd15ab1ed;
     return true;
 }
-}   // namespace ns_Umbra_Tome_setObjectUserIDs

@@ -503,7 +503,6 @@ void Scaleform_GFx_URLBuilder_BuildURL(void* apArg1, void* apArg2, void* apArg3)
 }
 
 // @f4 0x142041050
-namespace ns_Scaleform_GFx_Loader_CancelLoading {
 class PinnedArrayAllocator;
 void Scaleform_GFx_LoaderImpl_CancelLoading(PinnedArrayAllocator* allocator);
 
@@ -521,7 +520,6 @@ void PinnedArrayAllocatorFunctor::Scaleform_GFx_Loader_CancelLoading()
 {
     Scaleform_GFx_LoaderImpl_CancelLoading(allocator);
 }
-}   // namespace ns_Scaleform_GFx_Loader_CancelLoading
 
 // @f4 0x142041060
 namespace ns_Scaleform_GFx_Loader_CheckTagLoader {
@@ -732,7 +730,6 @@ done:
 }   // namespace ns_Scaleform_GFx_URLBuilder_ExtractFilePath
 
 // @f4 0x1420412d0
-namespace ns_Scaleform_GFx_StateBag_GetFileOpener {
 class DispatchInterface_11 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -747,7 +744,6 @@ uint64_t Scaleform_GFx_StateBag_GetFileOpener(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg2) = callResult1;
     return arg2;
 }
-}   // namespace ns_Scaleform_GFx_StateBag_GetFileOpener
 
 // @f4 0x142041300
 namespace ns_Scaleform_GFx_Loader_GetMovieInfo {
@@ -778,7 +774,6 @@ uint8_t Scaleform_GFx_Loader_GetMovieInfo(Owner* self, const char* name, void* a
 }   // namespace ns_Scaleform_GFx_Loader_GetMovieInfo
 
 // @f4 0x142041350
-namespace ns_Scaleform_GFx_Loader_GetResourceLib {
 struct C {
     long long unk00;
     long long unk08;
@@ -789,7 +784,6 @@ void* Scaleform_GFx_Loader_GetResourceLib(C* self)
 {
     return self->unk10;
 }
-}   // namespace ns_Scaleform_GFx_Loader_GetResourceLib
 
 // @f4 0x142041360
 namespace ns_Scaleform_String_DataDesc_GetSize {
@@ -824,7 +818,6 @@ extern "C" uint64_t Scaleform_String_GetSize(void* obj)
 }
 
 // @f4 0x1420413a0
-namespace ns_Scaleform_GFx_StateBag_GetStateAddRef {
 class StateTarget {
 public:
     virtual void Unk00();
@@ -845,7 +838,6 @@ void Scaleform_GFx_StateBag_GetStateAddRef(StateSource* source, uint32_t state) 
         target->SetState(state);
     }
 }
-}   // namespace ns_Scaleform_GFx_StateBag_GetStateAddRef
 
 // @f4 0x1420413d0
 namespace ns_Scaleform_GFx_Loader_GetStateBagImpl {
@@ -883,7 +875,6 @@ void *Scaleform_GFx_StateBag_GetStateBagImpl()
 }
 
 // @f4 0x1420413f0
-namespace ns_Scaleform_GFx_StateBag_GetStatesAddRef {
 struct EventReceiver;
 struct EventSource;
 struct EventData;
@@ -908,7 +899,6 @@ void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const Ev
     if (receiver)
         receiver->dispatch->deliver(receiver, source, event, flags);
 }
-}   // namespace ns_Scaleform_GFx_StateBag_GetStatesAddRef
 
 // @f4 0x1420414b0
 void Scaleform_System_Init_MemoryHeap();

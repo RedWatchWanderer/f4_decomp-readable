@@ -5,7 +5,6 @@
 
 // @f4 0x141a895b0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbPosePredictionUtils_predictWorldFromModelWithBone {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkbCharacter;
@@ -108,5 +107,4 @@ void hkbPosePredictionUtils::predictWorldFromModelWithBone(const hkbCharacter &c
     }
   }
 }
-}   // namespace ns_hkbPosePredictionUtils_predictWorldFromModelWithBone
 #pragma pop_macro("g_vectorfConstants")

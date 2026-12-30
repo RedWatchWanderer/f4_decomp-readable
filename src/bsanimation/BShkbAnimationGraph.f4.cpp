@@ -6055,7 +6055,6 @@ hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
 }   // namespace ns_hkaSkeleton_ctor_BShkbAnimationGraph
 
 // @f4 0x141634ef0
-namespace ns_BSTArray_dtor_SavedIntervalTransitionInfo {
 
 struct NamePair {
     BSFixedString first;
@@ -6090,7 +6089,6 @@ void NamePairArray::BSTArray_dtor_SavedIntervalTransitionInfo() {
     }
     BSTArrayBase_dtor(&base);
 }
-}   // namespace ns_BSTArray_dtor_SavedIntervalTransitionInfo
 
 // @f4 0x1416367e0
 namespace ns_BSTObjectArena_dtor_SavedActiveTransitionInfo {
@@ -6619,7 +6617,6 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
 }   // namespace ns_BSTObjectArena_Clear_SavedActiveTransitionInfo
 
 // @f4 0x141640140
-namespace ns_BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData {
 
 struct NamedBounds {
     uint32_t values[5];
@@ -6639,7 +6636,6 @@ void BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData(void* memory,
         new (memory) NamedBoundsEntry(owner, name, bounds);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData
 
 // @f4 0x141642590
 namespace ns_BSTArray_Insert_PushedSpeedContourInfo_BSTArrayIterator {

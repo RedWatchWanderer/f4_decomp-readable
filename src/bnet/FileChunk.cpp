@@ -23,7 +23,6 @@ uint64_t bnet_FileChunk_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
 }
 
 // @f4 0x1425de070
-namespace ns_bnet_FileChunk_dtor {
 // src: reasoned from disassembly -- a refcounted lock object holding a CRITICAL_SECTION
 // at +0x10, and an owner that locks it around a virtual call then releases its ref.
 extern "C" {
@@ -68,7 +67,6 @@ void bnet_FileChunk_dtor(TargetObj* self)
         ((void (*)(void*))bnet_impl_detail_ToValue_ctor_helper)(lock);
     }
 }
-}   // namespace ns_bnet_FileChunk_dtor
 
 // @f4 0x1425de0f0
 namespace ns_bnet_FileChunk_GetNextChunk {

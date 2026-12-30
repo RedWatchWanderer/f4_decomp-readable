@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140a81740
-namespace ns_HUDMenuUtils_ShouldShowHealthBar {
 // src: reasoned name. The object the getter returns: its part at +0xd8.
 struct LevelSource {
     char unk00[0xd8];
@@ -17,4 +16,3 @@ bool HUDMenuUtils_ShouldShowHealthBar()
 {
     return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance()->part) < 100.0f;
 }
-}   // namespace ns_HUDMenuUtils_ShouldShowHealthBar

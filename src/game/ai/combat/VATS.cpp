@@ -1527,14 +1527,12 @@ uint32_t RequestQueue::GetFrontRequestId()
 }   // namespace ns_VATS_GetTargetLimb
 
 // @f4 0x140fe10c0
-namespace ns_VATS_SetForce1stPerson {
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char v) {
     void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
     *(unsigned char*)((char*)inner + 0x6d) = v;
 }
-}   // namespace ns_VATS_SetForce1stPerson
 
 // @f4 0x140fe2070
 namespace ns_VATS_QueueAction {
@@ -2068,14 +2066,12 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
 }   // namespace ns_VATS_UpdateFollowCameraLocation
 
 // @f4 0x140fe39e0
-namespace ns_VATS_SetForceCameraPath {
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
 void VATS_SetForceCameraPath(void* self, long long v) {
     void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
     *(long long*)inner = v;
 }
-}   // namespace ns_VATS_SetForceCameraPath
 
 // @f4 0x140fe3da0
 namespace ns_VATS_GetUpdateMult {
@@ -2706,7 +2702,6 @@ BSEventNotifyControl VATS::ProcessEvent(const WeaponFiredEvent &arEvent,
 }   // namespace ns_VATS_ProcessEvent_WeaponFiredEvent
 
 // @f4 0x140fe5510
-namespace ns_VATS_ProcessEvent_ProjectileBeginUpdateEvent {
 struct SceneNode;
 struct Reference;
 
@@ -2783,7 +2778,6 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
     }
     return 0;
 }
-}   // namespace ns_VATS_ProcessEvent_ProjectileBeginUpdateEvent
 
 // @f4 0x140fe5c40
 namespace ns_VATS_SaveGame {
@@ -2843,7 +2837,6 @@ void VATS::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_VATS_SaveGame
 
 // @f4 0x140fe5ce0
-namespace ns_VATS_LoadGame {
 struct LoadStream;
 struct Component;
 
@@ -2858,7 +2851,6 @@ void VATS_LoadGame(Component* component, LoadStream* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, &scale, sizeof(scale), sizeof(scale));
     VATS_SetMagicTimeSlowdown(component, value, scale);
 }
-}   // namespace ns_VATS_LoadGame
 
 // @f4 0x140fe5d50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -5383,7 +5375,6 @@ int32_t Find_BSTEventSink_VATSCommand(PointerArray* array, void* const& item)
 }   // namespace ns_Find_BSTEventSink_VATSCommand
 
 // @f4 0x140fea270
-namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTObjectArenaScrapAlloc {
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
@@ -5446,7 +5437,6 @@ int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* valu
     }
     return -1;
 }
-}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTObjectArenaScrapAlloc
 
 // @f4 0x140fea350
 namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
@@ -6800,7 +6790,6 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& item)
 }   // namespace ns_BSTArray_Add_VATS_2
 
 // @f4 0x140feba00
-namespace ns_BSTObjectArena_Add_VATS {
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
 int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
@@ -6814,10 +6803,8 @@ int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_Add_VATS
 
 // @f4 0x140feba30
-namespace ns_BSTArray_AddUninitialized_VATSEvents {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -6834,7 +6821,6 @@ uint32_t BSTArray_AddUninitialized_VATSEvents(BhkNPCollisionObjectPtrArray* arra
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSEvents
 
 // @f4 0x140feba70
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized {
@@ -7236,7 +7222,6 @@ extern "C" void VATSCameraContext_EndPlayback(Cls* self)
 }   // namespace ns_VATSCameraContext_EndPlayback
 
 // @f4 0x140fec300
-namespace ns_Projectile_GetImpactData_VATS {
 // Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
 struct Projectile_GetImpactData_VATS_Object
 {
@@ -7254,14 +7239,11 @@ void* Projectile_GetImpactData_VATS_Object::Projectile_GetImpactData_VATS() cons
         return NULL;
     return object;
 }
-}   // namespace ns_Projectile_GetImpactData_VATS
 
 // @f4 0x140fec320
-namespace ns_Projectile_GetImpacts {
 // Projectile_GetImpacts: returns address 0x110 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
-}   // namespace ns_Projectile_GetImpacts
 
 // @f4 0x140fec330
 int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
@@ -7272,7 +7254,6 @@ int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
 }
 
 // @f4 0x140fec340
-namespace ns_VATSCameraContext_GetNextCamera {
 struct Node
 {
     void* item;                 // 0x00
@@ -7300,7 +7281,6 @@ void* VATSCameraContext_GetNextCamera(List* list, void* key)
     }
     return node ? node->item : 0;
 }
-}   // namespace ns_VATSCameraContext_GetNextCamera
 
 // @f4 0x140fec370
 namespace ns_BGSCameraShot_GetNoTracer {
@@ -7321,7 +7301,6 @@ bool BGSCameraShot_GetNoTracer(Self* self)
 }   // namespace ns_BGSCameraShot_GetNoTracer
 
 // @f4 0x140fec380
-namespace ns_BGSCameraShot_GetPlayerTimeMult {
 // The object whose float at 0x70 is read.
 struct WideFloatHolder
 {
@@ -7346,18 +7325,14 @@ float BGSCameraShot_GetPlayerTimeMult(WideFloatHolder* self)
 {
     return self->value;
 }
-}   // namespace ns_BGSCameraShot_GetPlayerTimeMult
 
 // @f4 0x140fec390
-namespace ns_BSTSmartPointer_GetPtr_PathingRequestClosePoint {
 __int64 BSTSmartPointer_GetPtr_PathingRequestClosePoint(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_PathingRequestClosePoint
 
 // @f4 0x140fec3a0
-namespace ns_BGSCameraShot_GetTargetTimeMult {
 struct C {
     long long unk00;
     long long unk08;
@@ -7384,7 +7359,6 @@ float BGSCameraShot_GetTargetTimeMult(C* self)
 {
     return self->unk74;
 }
-}   // namespace ns_BGSCameraShot_GetTargetTimeMult
 
 // @f4 0x140fec8a0
 namespace ns_BSTArray_Insert_VATSCommand {
@@ -8701,7 +8675,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS()
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS
 
 // @f4 0x142ab6290
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATS {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8709,10 +8682,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATS
 
 // @f4 0x142ab62a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATS {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8725,7 +8696,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATS
 
 // @f4 0x142ab62f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
@@ -8948,7 +8918,6 @@ void init_VATSUtils_DeferredPathLoc()
 }   // namespace ns_init_VATSUtils_DeferredPathLoc
 
 // @f4 0x142ab6540
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATS {
 extern unsigned char EmptyIdentifierSC_VATS[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8956,7 +8925,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATS()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATS, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATS
 
 // @f4 0x142ab6550
 namespace ns_init_VATSFillCrit {

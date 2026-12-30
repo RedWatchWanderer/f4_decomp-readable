@@ -101,17 +101,14 @@ extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls* self,
 }   // namespace ns_WeaponAnimationGraphManagerHolder_CreateWeaponManager
 
 // @f4 0x1408224f0
-namespace ns_WeaponAnimationGraphManagerHolder_TargetWeaponManager {
 void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void*, void*, unsigned char);
 
 void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* apArg2)
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(apArg1, apArg2, 1);
 }
-}   // namespace ns_WeaponAnimationGraphManagerHolder_TargetWeaponManager
 
 // @f4 0x140822500
-namespace ns_WeaponAnimationGraphManagerHolder_UpdateWeaponManager {
 void IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
 
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
@@ -119,10 +116,8 @@ void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
     IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
     return;
 }
-}   // namespace ns_WeaponAnimationGraphManagerHolder_UpdateWeaponManager
 
 // @f4 0x140822670
-namespace ns_WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl {
 // src: reasoned name. A counted object (count at +8).
 class OutCountedD {
 public:
@@ -166,7 +161,6 @@ bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDO
     }
     return result->object != 0;
 }
-}   // namespace ns_WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl
 
 // @f4 0x1408226c0
 namespace ns_WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
@@ -275,7 +269,6 @@ bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphM
 }   // namespace ns_WeaponAnimationGraphManagerHolder_SetupAnimEventSinks
 
 // @f4 0x1408227f0
-namespace ns_WeaponAnimationGraphManagerHolder_SetManagerAsDependent {
 // Stand-in (Q5 flagged until include/ has the class).
 class Obj {
 public:
@@ -317,7 +310,6 @@ void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* self, Obj* arP
         }
     }
 }
-}   // namespace ns_WeaponAnimationGraphManagerHolder_SetManagerAsDependent
 
 // @f4 0x140822880
 namespace ns_WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl {
@@ -515,7 +507,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimati
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6cb10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder {
 extern unsigned char EmptyIdentifierSC_WeaponAnimationGraphManagerHolder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -523,7 +514,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder(
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WeaponAnimationGraphManagerHolder, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6cb20
 namespace ns_init_UncullBoneTagC {
@@ -542,7 +532,6 @@ int init_UncullBoneTagC()
 }   // namespace ns_init_UncullBoneTagC
 
 // @f4 0x142bc2b30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -557,7 +546,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder {

@@ -153,7 +153,6 @@ void ThunkFunc0<Instances::fl_vec::Vector_uint, 4, ASString>::Func(const ThunkIn
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_4
 
 // @f4 0x1422aba30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double_ulong {
 struct VU_1422aba30 {
     union {
         uint32_t VUInt;
@@ -215,7 +214,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double_ulong
 
 // @f4 0x1422abb70
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double_3 {
@@ -812,7 +810,6 @@ void ThunkFunc0<Instances::fl_vec::Vector_String, 4, ASString>::Func(const Thunk
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_String_4
 
 // @f4 0x1422abf60
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object_ulong {
 struct VU_1422abf60 {
     union {
         uint32_t VUInt;
@@ -874,7 +871,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object_ulong
 
 // @f4 0x1422ac0a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object_3 {
@@ -1140,7 +1136,6 @@ void ThunkFunc0<Instances::fl_vec::Vector_object, 4, ASString>::Func(const Thunk
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object_4
 
 // @f4 0x1422ac300
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int_ulong {
 struct VU_1422ac300 {
     union {
         uint32_t VUInt;
@@ -1202,7 +1197,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int_ulong
 
 // @f4 0x1422ac710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int_3 {
@@ -1468,7 +1462,6 @@ void ThunkFunc0<Instances::fl_vec::Vector_int, 4, ASString>::Func(const ThunkInf
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int_4
 
 // @f4 0x1422ac7f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_ulong {
 struct VU_1422ac7f0 {
     union {
         uint32_t VUInt;
@@ -1530,7 +1523,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_ulong
 
 // @f4 0x1422ac930
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_3 {

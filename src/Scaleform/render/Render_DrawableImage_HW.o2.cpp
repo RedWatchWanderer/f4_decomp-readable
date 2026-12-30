@@ -35,7 +35,6 @@ void Scaleform_Render_DICommand_Draw_ExecuteDiscard(Object* apThis)
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard
 
 // @f4 0x1423fa310
-namespace ns_Scaleform_Render_DICommand_CreateTexture_ExecuteHW {
 struct RenderImage;
 struct TextureImage;
 struct TextureManager;
@@ -70,7 +69,6 @@ bool Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destina
     TextureManager* manager = source->image->dispatch->GetTextureManager(source->image);
     return Scaleform_Render_DrawableImage_createTextureFromManager(destination->image, source->image, manager);
 }
-}   // namespace ns_Scaleform_Render_DICommand_CreateTexture_ExecuteHW
 
 // @f4 0x1423fa350
 namespace ns_Scaleform_Render_DICommand_Draw_ExecuteHW {
@@ -243,7 +241,6 @@ namespace Render
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ExecuteHW
 
 // @f4 0x1423faa60
-namespace ns_Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction {
 struct Cls {
     uint8_t unk00[0x10];
     void* unk10;
@@ -276,7 +273,6 @@ extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* sel
     void** vtbl5 = *reinterpret_cast<void***>(v3);
     return reinterpret_cast<void*(*)(void*, void**, void*)>(vtbl5[0x35])(v3, out, r9);
 }
-}   // namespace ns_Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction
 
 // @f4 0x1423fb300
 // Does nothing (an empty override or callback).
@@ -285,7 +281,6 @@ void Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction()
 }
 
 // @f4 0x1423fb310
-namespace ns_Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages {
 struct Src
 {
     uint64_t a;      // 0x00
@@ -315,7 +310,6 @@ void Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages(Src* src, uint64_
     out[2] = f0.x;
     out[3] = f0.y;
 }
-}   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages
 
 // @f4 0x1423fb360
 namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteHWGetImages {
@@ -516,7 +510,6 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteHWGetImages
 
 // @f4 0x1423fb3d0
-namespace ns_Scaleform_Render_Renderer2D_GetImpl {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -526,7 +519,6 @@ struct UnkObject {
 void* Scaleform_Render_Renderer2D_GetImpl(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_GetImpl
 
 // @f4 0x1423fb3e0
 namespace ns_Scaleform_Render_Rect_long_GetSize {
@@ -564,7 +556,6 @@ void Scaleform_Render_Size_float_SetHeight(void* self, float h)
 }
 
 // @f4 0x1423fb410
-namespace ns_Scaleform_Render_Size_float_SetWidth {
 // Stores the second of two incoming floats in the object's first field.
 struct FloatHolder {
     float value;  // 0x00
@@ -574,7 +565,6 @@ void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
 {
     object->value = value;
 }
-}   // namespace ns_Scaleform_Render_Size_float_SetWidth
 
 // @f4 0x142b36570
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

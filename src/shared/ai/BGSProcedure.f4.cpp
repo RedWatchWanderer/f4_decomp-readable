@@ -7,7 +7,6 @@
 #include "NiRefObject.h"
 
 // @f4 0x1406c1780
-namespace ns_BSTDerivedCreator_BGSProcedureDone_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -64,4 +63,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureDone_IProcedure_Create()
 {
     return new BGSProcedureDone();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDone_IProcedure_Create

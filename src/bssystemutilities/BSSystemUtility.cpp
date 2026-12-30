@@ -692,7 +692,6 @@ void BSSystemUtility_ResumeDeferredSignOut(Object* apArg1)
 }   // namespace ns_BSSystemUtility_ResumeDeferredSignOut
 
 // @f4 0x14292c7d0
-namespace ns_BSSystemUtility_SetLostFocus {
 // The object whose mode changes.  src: reasoned name
 struct ModeOwner {
     uint8_t m_pad00[0xa0];
@@ -710,7 +709,6 @@ void SetMode(ModeOwner* self, uint8_t mode)
 
     self->m_modeBC = mode;
 }
-}   // namespace ns_BSSystemUtility_SetLostFocus
 
 // @f4 0x14292c830
 namespace ns_BSSystemUtility_RequireMinimumProcessorResources {

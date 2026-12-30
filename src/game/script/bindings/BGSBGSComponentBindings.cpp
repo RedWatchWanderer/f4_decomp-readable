@@ -6,7 +6,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x141457200
-namespace ns_GameScript_BindBGSComponentTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -16,7 +15,6 @@ void GameScript_BindBGSComponentTypeToScript(Holder* holder)
 {
     holder->sink->Report(8, "Component");
 }
-}   // namespace ns_GameScript_BindBGSComponentTypeToScript
 
 // @f4 0x142add750
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSComponentBindings {

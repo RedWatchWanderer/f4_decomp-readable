@@ -131,7 +131,6 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
 }   // namespace ns_getBestFitPlane
 
 // @f4 0x141cd3f20
-namespace ns_SinglePrecision_Eigen_DecrSortEigenStuff {
 struct Transform
 {
     float a;                // 0x00
@@ -159,7 +158,6 @@ void SinglePrecision_Eigen_DecrSortEigenStuff(Transform* self)
         self->c = -self->c;
     }
 }
-}   // namespace ns_SinglePrecision_Eigen_DecrSortEigenStuff
 
 // @f4 0x141cd3f80
 namespace ns_SinglePrecision_Eigen_DecreasingSort {

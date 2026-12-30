@@ -72,7 +72,6 @@ Object* hkaAnimationPreviewColorContainer_ctor(Object* apArg1)
 }   // namespace ns_hkaAnimationPreviewColorContainer_ctor
 
 // @f4 0x141e12760
-namespace ns_hkaAnimationPreviewColorContainer_operator_new {
 // src: PC_PDB_2019 0x141e12760
 class hkaAnimationPreviewColorContainer {
 public:
@@ -83,7 +82,6 @@ void * hkaAnimationPreviewColorContainer::operator new(unsigned __int64, void * 
 {
     return arg1;
 }
-}   // namespace ns_hkaAnimationPreviewColorContainer_operator_new
 
 // @f4 0x141e12770
 namespace ns_hkaAnimationPreviewColorContainer_operator_delete {
@@ -134,7 +132,6 @@ void* hkaAnimationPreviewColorContainer_scalar_deleting_dtor(hkReferencedObject*
 }   // namespace ns_hkaAnimationPreviewColorContainer_scalar_deleting_dtor
 
 // @f4 0x142b13d10
-namespace ns_init_hkaAnimationPreviewColorContainerClass {
 // Havok reflection class object; hkClass_ctor is its constructor (hkClass::hkClass), called here by the
 // static initializer of the class object (a defined global cannot be bound by f4check, so it is declared extern).
 struct LocalHkClass
@@ -155,7 +152,6 @@ void init_hkaAnimationPreviewColorContainerClass()
     hkaAnimationPreviewColorContainerClass.hkClass_ctor("hkaAnimationPreviewColorContainer", &hkReferencedObjectClass_2, 0x20,
                                 0, 0, 0, 0, &hkaAnimationPreviewColorContainerClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkaAnimationPreviewColorContainerClass
 
 // @f4 0x142b13d80
 namespace ns_init_hkaAnimationPreviewColorContainerTypeInfo {

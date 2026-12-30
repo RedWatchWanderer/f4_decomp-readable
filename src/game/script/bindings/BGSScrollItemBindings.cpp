@@ -58,7 +58,6 @@ bool BGSScrollItemBindings_lambda_4b841932_operator_call(void* context, ManagedO
 }   // namespace ns_BGSScrollItemBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413e5c10
-namespace ns_GameScript_ScrollCastFunctor_SaveImpl {
 struct Object;
 struct Type1_10;
 
@@ -119,7 +118,6 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 	}
 	return 0;
 }
-}   // namespace ns_GameScript_ScrollCastFunctor_SaveImpl
 
 // @f4 0x1413e5c80
 namespace ns_GameScript_ScrollCastFunctor_LoadImpl {
@@ -673,7 +671,6 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg
 }   // namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem
 
 // @f4 0x1413e6760
-namespace ns_GameScript_ScrollCastFunctor_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -701,7 +698,6 @@ void* GameScript_ScrollCastFunctor_scalar_deleting_dtor(void** self, uint32_t fl
     }
     return self;
 }
-}   // namespace ns_GameScript_ScrollCastFunctor_scalar_deleting_dtor
 
 // @f4 0x1413e67f0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem {
@@ -1025,7 +1021,6 @@ uint32_t GetFunctorTypeID(const ScrollCastFunctor*)
 }   // namespace ns_GameScript_ScrollCastFunctor_GetType
 
 // @f4 0x1413e6a40
-namespace ns_BSScript_NativeFunction2_HasStub_ScrollItem {
 class BSFile;
 class TESFile {
 public:
@@ -1041,19 +1036,15 @@ bool TESFile::BSScript_NativeFunction2_HasStub_ScrollItem()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_ScrollItem
 
 // @f4 0x1413e6a50
-namespace ns_GameScript_ScrollCastFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_ScrollCastFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_ScrollCastFunctor_IsLatent
 
 // @f4 0x1413e6a60
-namespace ns_BSScript_SelfTraits_ScrollItem_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_ScrollItem_IsValid();
@@ -1065,7 +1056,6 @@ bool NiObject::BSScript_SelfTraits_ScrollItem_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_ScrollItem_IsValid
 
 // @f4 0x1413e6a70
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem {
@@ -1198,7 +1188,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings
 
 // @f4 0x142ad9900
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScrollItemBindings {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1206,7 +1195,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScrollItemBindings
 
 // @f4 0x142ad9910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings {
@@ -1267,7 +1255,6 @@ void init_DEG_1_BGSScrollItemBindings()
 }   // namespace ns_init_DEG_1_BGSScrollItemBindings
 
 // @f4 0x142ad9980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings {
 extern unsigned char EmptyIdentifierSC_BGSScrollItemBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1275,7 +1262,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSScrollItemBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings
 
 // @f4 0x142ad9990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScrollItemBindings {
@@ -1459,7 +1445,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScrollItemBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSScrollItemBindings
 
 // @f4 0x142bf9a40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1474,7 +1459,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings
 
 // @f4 0x142bf9aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings {

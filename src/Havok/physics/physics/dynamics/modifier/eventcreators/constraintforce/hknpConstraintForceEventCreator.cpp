@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141789080
-namespace ns_hknpConstraintForceEventCreator_postConstraintExport {
 struct CommandTarget
 {
     virtual void unk00();
@@ -154,4 +153,3 @@ void hknpConstraintForceEventCreator_postConstraintExport(void* unused, Context*
     command.value = *valuePtr;
     target->unk20(&command);
 }
-}   // namespace ns_hknpConstraintForceEventCreator_postConstraintExport

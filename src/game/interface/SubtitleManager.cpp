@@ -181,7 +181,6 @@ int SubtitleManager_lambda_108e8e09_operator_call(Target** slot)
 }
 
 // @f4 0x1412b3950
-namespace ns_SubtitleManager_lambda_bbd91feb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -201,10 +200,8 @@ int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* targe
     }
     return 1;
 }
-}   // namespace ns_SubtitleManager_lambda_bbd91feb_operator_call
 
 // @f4 0x1412b3980
-namespace ns_SubtitleManager_lambda_bbd91feb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -224,10 +221,8 @@ int SubtitleManager_lambda_bbd91feb_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_SubtitleManager_lambda_bbd91feb_helper_func_cdecl
 
 // @f4 0x1412b39d0
-namespace ns_SubtitleManager_lambda_28f16390_operator_call {
 extern "C" {
 void* TESQuest_GetAliasedRef(void* object, void* result, unsigned int arg);
 }
@@ -257,7 +252,6 @@ bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned
     *self->matched = (*found == *expected);
     return *self->matched == false;
 }
-}   // namespace ns_SubtitleManager_lambda_28f16390_operator_call
 
 // @f4 0x1412b3a80
 namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call {
@@ -600,7 +594,6 @@ uint32_t Array::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized()
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1412b47f0
-namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems {
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -609,7 +602,6 @@ void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems(char* self, uint32_t 
     char* v1 = *reinterpret_cast<char**>(self);
     BSTArrayBase_MoveItems((self + 0x10), v1, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
-}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1412b4820
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove {
@@ -889,7 +881,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }
 
 // @f4 0x142acef70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SubtitleManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -902,7 +893,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SubtitleManager
 
 // @f4 0x142acefc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager {

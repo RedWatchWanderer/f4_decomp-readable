@@ -89,7 +89,6 @@ void hkbBlenderGeneratorChild_collectBindables(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hkbBlenderGeneratorChild_collectBindables
 
 // @f4 0x1419b9ec0
-namespace ns_hkRefPtr_hkbBoneWeightArray_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x1419b9ec0)
 
 struct hkRefObj {
@@ -144,4 +143,3 @@ struct hkRefPtr {
 void call(hkRefPtr* a, const hkRefPtr& b) {
     a->hkRefPtr_hkbBoneWeightArray_operator_assign(b);
 }
-}   // namespace ns_hkRefPtr_hkbBoneWeightArray_operator_assign

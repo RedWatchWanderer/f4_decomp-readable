@@ -13,7 +13,6 @@
 // @f4 0x14084aec0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatBehaviorSprintAway_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class BSHandleRefObject : public NiRefObject {
@@ -249,6 +248,5 @@ void CombatBehaviorSprintAway::Enter() {
   }
   CombatBehaviorController_pCurrentThread->Fail();
 }
-}   // namespace ns_CombatBehaviorSprintAway_Enter
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

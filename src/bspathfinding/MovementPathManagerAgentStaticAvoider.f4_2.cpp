@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b3c0c0
-namespace ns_init_fTotalTimeThresholdC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
@@ -29,4 +28,3 @@ int init_fTotalTimeThresholdC()
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fTotalTimeThreshold_Pathfinding);
 }
-}   // namespace ns_init_fTotalTimeThresholdC

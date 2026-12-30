@@ -1367,7 +1367,6 @@ void TargetAction::BSFaceGenPendingHeadData_Attach_BSFaceGenManager()
 }   // namespace ns_BSFaceGenPendingHeadData_Attach_BSFaceGenManager
 
 // @f4 0x14067b390
-namespace ns_BSFaceGenPendingHeadData_TryCompleteTask {
 void BSFaceGenPendingHeadData_UpdateLoadState();
 
 void BSFaceGenPendingHeadData_TryCompleteTask(void)
@@ -1375,10 +1374,8 @@ void BSFaceGenPendingHeadData_TryCompleteTask(void)
     BSFaceGenPendingHeadData_UpdateLoadState();
     return;
 }
-}   // namespace ns_BSFaceGenPendingHeadData_TryCompleteTask
 
 // @f4 0x14067b4a0
-namespace ns_BSFaceGenPendingHeadData_DoOnChildrenFinished {
 extern "C" {
     extern void* pIOManager_2;
     extern void IOManager_AddTask(void* rcx, void* rdx);
@@ -1399,7 +1396,6 @@ extern "C" void BSFaceGenPendingHeadData_DoOnChildrenFinished(BSFaceGenPendingHe
         IOManager_AddTask(arg_rcx, arg_rdx);
     }
 }
-}   // namespace ns_BSFaceGenPendingHeadData_DoOnChildrenFinished
 
 // @f4 0x14067b4c0
 namespace ns_BSFaceGenPendingHeadData_DoOnTaskFinished {
@@ -2563,7 +2559,6 @@ PendingCustomizationPool::PendingCustomizationPool() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSFaceGenManager
 
 // @f4 0x14067cd00
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x800];
@@ -2588,7 +2583,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager()
     count980 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager
 
 // @f4 0x14067cda0
 namespace ns_BSFaceGenDB_TRI_QueuedHandles_ctor {
@@ -3140,7 +3134,6 @@ RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_BSFaceGenNiNode_operator_assign
 
 // @f4 0x14067d410
-namespace ns_NiPointer_BSFaceGenPendingHeadData_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3162,7 +3155,6 @@ RefCounted** NiPointer_BSFaceGenPendingHeadData_operator_assign(RefCounted** apT
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_BSFaceGenPendingHeadData_operator_assign
 
 // @f4 0x14067d4d0
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB {
@@ -4034,7 +4026,6 @@ void BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB(char* apThis)
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB
 
 // @f4 0x14067df40
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB {
 struct UnkTarget
 {
     unsigned int unk00;
@@ -4113,7 +4104,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB(UnkSlotList* lis
     }
     return list->count;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB
 
 // @f4 0x14067dfe0
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSFaceGenDB {
@@ -4205,7 +4195,6 @@ void Holder::NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) 
 }   // namespace ns_NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager
 
 // @f4 0x14067e0c0
-namespace ns_NiGeometryDataIteratorNiPoint3_Get_int64 {
 struct TargetData
 {
     uint32_t val00;
@@ -4230,7 +4219,6 @@ extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t
     out->val04 = src[1];
     out->val08 = src[2];
 }
-}   // namespace ns_NiGeometryDataIteratorNiPoint3_Get_int64
 
 // @f4 0x14067e0f0
 namespace ns_BSFaceGenModel_GetModelMeshData {
@@ -4246,7 +4234,6 @@ void* BSFaceGenModel_GetModelMeshData(UnkObject* self) {
 }   // namespace ns_BSFaceGenModel_GetModelMeshData
 
 // @f4 0x14067e100
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager {
 // Reasoned: a 256-entry ring; the number of entries between the read (0x800) and write (0x900) positions.
 struct BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager_Ring
 {
@@ -4268,10 +4255,8 @@ int32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager_Ring::
         return w - r;
     return w - r + 0x100;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager
 
 // @f4 0x14067e130
-namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager {
 // Reasoned: a 256-entry ring; the number of entries between the read (0x2400) and write (0x2500) positions.
 struct BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring
 {
@@ -4293,7 +4278,6 @@ int32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring
         return w - r;
     return w - r + 0x100;
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager
 
 // @f4 0x14067e160
 namespace ns_TESRace_GetWrinkleMapPath {
@@ -4328,7 +4312,6 @@ void* Object::TESRace_GetWrinkleMapPath(int index)
 }   // namespace ns_TESRace_GetWrinkleMapPath
 
 // @f4 0x14067e180
-namespace ns_BSGeometry_HasVertexAttribute {
 bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t param_edx)
 {
     uint64_t mask = 0x40100000000000ULL;
@@ -4336,10 +4319,8 @@ bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t param_edx)
 
     return (auiVertexDesc & shifted_mask) != 0;
 }
-}   // namespace ns_BSGeometry_HasVertexAttribute
 
 // @f4 0x14067e1a0
-namespace ns_BSTLocklessQueue_LocklessQueueSize {
 // Reasoned: the distance from a to b around a ring of the given (power-of-two) size.
 int32_t BSTLocklessQueue_LocklessQueueSize(int32_t a, int32_t b, int32_t size)
 {
@@ -4350,10 +4331,8 @@ int32_t BSTLocklessQueue_LocklessQueueSize(int32_t a, int32_t b, int32_t size)
         return to - from;
     return to - from + size;
 }
-}   // namespace ns_BSTLocklessQueue_LocklessQueueSize
 
 // @f4 0x14067e1c0
-namespace ns_NiTConvertingStrideIterator_NiPoint3_Next {
 struct ObjectWithValues {
   uint64_t value0;
   uint64_t value8;
@@ -4364,7 +4343,6 @@ uint64_t NiTConvertingStrideIterator_NiPoint3_Next(ObjectWithValues *object) {
   object->value0 += value;
   return value;
 }
-}   // namespace ns_NiTConvertingStrideIterator_NiPoint3_Next
 
 // @f4 0x14067e1d0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager {
@@ -4404,12 +4382,10 @@ void* PopPointer(LockFreePointerRing* ring)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager
 
 // @f4 0x14067e280
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB {
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB
 
 // @f4 0x14067e290
 namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager {
@@ -4483,7 +4459,6 @@ extern "C" bool BSTCommonStaticMessageQueue_Push_BSFaceGenManager(StaticMessageQ
 }   // namespace ns_BSTCommonStaticMessageQueue_Push_BSFaceGenManager
 
 // @f4 0x14067e340
-namespace ns_BSTCommonStaticMessageQueue_QCount {
 struct Inner
 {
     unsigned char pad00[0x2400];
@@ -4510,7 +4485,6 @@ int BSTCommonStaticMessageQueue_QCount(Outer* self)
         return a - b;
     return a - b + 256;
 }
-}   // namespace ns_BSTCommonStaticMessageQueue_QCount
 
 // @f4 0x14067e370
 namespace ns_BSTObjectArena_QEmpty_BSFaceGenManager {
@@ -4573,7 +4547,6 @@ int BSTObjectArena_QSize_BSFaceGenManager(Owner* p) { return p->value; }
 }   // namespace ns_BSTObjectArena_QSize_BSFaceGenManager
 
 // @f4 0x14067e3c0
-namespace ns_BGSHeadPart_QUseBodyTexture {
 // Reasoned: bit 5 of the signed flag byte at 0x70.
 struct BGSHeadPart_QUseBodyTexture_Object
 {
@@ -4587,7 +4560,6 @@ uint32_t BGSHeadPart_QUseBodyTexture_Object::BGSHeadPart_QUseBodyTexture() const
 {
     return ((uint32_t)flags & 0x20) >> 5;
 }
-}   // namespace ns_BGSHeadPart_QUseBodyTexture
 
 // @f4 0x14067e3d0
 namespace ns_BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release {
@@ -4810,14 +4782,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFace
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager
 
 // @f4 0x142a532f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSFaceGenManager {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSFaceGenManager(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSFaceGenManager
 
 // @f4 0x142a53300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager {
@@ -5145,7 +5115,6 @@ void init_DEG_1_BSFaceGenManager()
 }   // namespace ns_init_DEG_1_BSFaceGenManager
 
 // @f4 0x142a53800
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenManager {
 extern unsigned char EmptyIdentifierSC_BSFaceGenManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5153,7 +5122,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSFaceGenManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenManager
 
 // @f4 0x142a53810
 namespace ns_init_HeadModelArgs {

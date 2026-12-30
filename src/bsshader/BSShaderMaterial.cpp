@@ -53,7 +53,6 @@ BSShaderMaterial::BSShaderMaterial() : hashKey(-1), uniqueCode(0)
 }   // namespace ns_BSShaderMaterial_ctor
 
 // @f4 0x14283aba0
-namespace ns_BSShaderMaterial_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -64,7 +63,6 @@ void BSShaderMaterial_dtor(void* self)
 {
     *(void**)self = BSShaderMaterial_vftable;
 }
-}   // namespace ns_BSShaderMaterial_dtor
 
 // @f4 0x14283ac80
 namespace ns_BSShaderMaterial_Create {
@@ -138,7 +136,6 @@ BSShaderMaterial* BSShaderMaterial::Create() const
 }   // namespace ns_BSShaderMaterial_Create
 
 // @f4 0x14283ad60
-namespace ns_BSShaderMaterial_CopyMembers {
 struct RecordPayload
 {
     uint32_t firstWordPair[2];
@@ -160,7 +157,6 @@ void BSShaderMaterial_CopyMembers(Record* destination, const Record& source)
     memcpy(destination->payload.thirdWordPair, source.payload.thirdWordPair, sizeof(source.payload.thirdWordPair));
     memcpy(destination->payload.fourthWordPair, source.payload.fourthWordPair, sizeof(source.payload.fourthWordPair));
 }
-}   // namespace ns_BSShaderMaterial_CopyMembers
 
 // @f4 0x14283ad90
 namespace ns_BSShaderMaterial_ComputeCRC32 {
@@ -398,7 +394,6 @@ void InitializeSMEDFixedString()
 }
 
 // @f4 0x142b4be50
-namespace ns_init_BSShaderMaterialExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderMaterialExtraData_ms_RTTI;
@@ -410,7 +405,6 @@ void init_BSShaderMaterialExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&BSShaderMaterialExtraData_ms_RTTI, "BSShaderMaterialExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSShaderMaterialExtraData_ms_RTTI
 
 // @f4 0x142c094b0
 namespace ns_atexit_BSShaderMaterialExtraData_TagS {

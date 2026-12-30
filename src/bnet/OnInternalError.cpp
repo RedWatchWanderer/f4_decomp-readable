@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x142645d70
-namespace ns_bnet_OnInternalError_operator_call {
 struct bnet_OnInternalError_operator_call_Object;
 void bnet_Network_PushInternalError(bnet_OnInternalError_operator_call_Object* object); // releases a reference
 
@@ -22,4 +21,3 @@ void bnet_OnInternalError_operator_call_Ptr::bnet_OnInternalError_operator_call(
     if (object)
         bnet_Network_PushInternalError(object);
 }
-}   // namespace ns_bnet_OnInternalError_operator_call

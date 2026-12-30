@@ -155,7 +155,6 @@ void BSThreadEvent_KillSDM() {
 }   // namespace ns_BSThreadEvent_KillSDM
 
 // @f4 0x141b1d100
-namespace ns_Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -170,7 +169,6 @@ int32_t Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor(BSTPointerArray* array,
     }
     return index;
 }
-}   // namespace ns_Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor
 
 // @f4 0x141b1d150
 namespace ns_Find_BSTEventSink_BSThreadEvent_ThreadEvent {

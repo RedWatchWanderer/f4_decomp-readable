@@ -336,7 +336,6 @@ void hkArrayBase<hkbHandIkControlsModifier::Hand>::_clearAndDeallocate(hkMemoryA
 }   // namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate
 
 // @f4 0x141ee0a60
-namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_reserve {
 struct HashTable
 {
     int unk00;
@@ -363,7 +362,6 @@ HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, H
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_reserve
 
 // @f4 0x141ee0ad0
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier {

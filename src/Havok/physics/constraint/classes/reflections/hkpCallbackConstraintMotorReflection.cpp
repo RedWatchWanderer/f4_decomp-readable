@@ -149,7 +149,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpCallbackConstraintMotor_scalar_deleting_dtor
 
 // @f4 0x142b07d10
-namespace ns_init_hkpCallbackConstraintMotorClass {
 extern unsigned char hkpCallbackConstraintMotorEnums[];
 extern unsigned char hkpCallbackConstraintMotor_Default[];
 extern unsigned char hkpCallbackConstraintMotorClass_Members[];
@@ -162,7 +161,6 @@ void init_hkpCallbackConstraintMotorClass()
 {
     hkClass_ctor(hkpCallbackConstraintMotorClass, "hkpCallbackConstraintMotor", hkpLimitedForceConstraintMotorClass, 72, 0, 0, hkpCallbackConstraintMotorEnums, 1, hkpCallbackConstraintMotorClass_Members, 5, hkpCallbackConstraintMotor_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkpCallbackConstraintMotorClass
 
 // @f4 0x142b07d90
 namespace ns_init_hkpCallbackConstraintMotorClass_Members {

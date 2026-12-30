@@ -56,7 +56,6 @@ char* Umbra_IndexList_ctor(char* storage)
 }   // namespace ns_Umbra_IndexList_ctor
 
 // @f4 0x1428a9020
-namespace ns_Umbra_IndexList_operator_assign {
 struct Value {
     uint64_t a;
     uint64_t b;
@@ -76,7 +75,6 @@ char* Umbra_IndexList_operator_assign(char* destination, char* source)
     to->b = from->b;
     return destination;
 }
-}   // namespace ns_Umbra_IndexList_operator_assign
 
 // @f4 0x1428aeb10
 // Reads the 8-byte value at the pointer rounded up to 8 bytes.
@@ -87,7 +85,6 @@ void* Umbra_IndexList_getPtr(char* pointer)
 }
 
 // @f4 0x1428aed00
-namespace ns_Umbra_IndexList_getSize {
 struct Node {
     uint64_t unk00;
     int32_t value;
@@ -108,7 +105,6 @@ uint64_t Umbra_IndexList_getSize(Node* __restrict node)
     }
     return (uint32_t)(*valuePtr);
 }
-}   // namespace ns_Umbra_IndexList_getSize
 
 // @f4 0x1428b8380
 namespace ns_Umbra_IndexList_setCapacity {
@@ -133,7 +129,6 @@ void Umbra_IndexList_setCapacity(char* buffer, uint32_t a)
 }   // namespace ns_Umbra_IndexList_setCapacity
 
 // @f4 0x1428b87f0
-namespace ns_Umbra_IndexList_setPtr {
 struct Range
 {
     int lo;
@@ -158,10 +153,8 @@ void Umbra_IndexList_setPtr(void* mem, void* data)
     updated.range.hi = *upper;
     *entry = updated;
 }
-}   // namespace ns_Umbra_IndexList_setPtr
 
 // @f4 0x1428b88b0
-namespace ns_Umbra_IndexList_setSize {
 struct PackedData {
     uint64_t first;
     uint32_t second;
@@ -179,4 +172,3 @@ void Umbra_IndexList_setSize(void* a1, uint32_t a2) {
     d.third = a2;
     memcpy(p, &d, sizeof(PackedData));
 }
-}   // namespace ns_Umbra_IndexList_setSize

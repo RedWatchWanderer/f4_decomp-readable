@@ -87,7 +87,6 @@ bool ExamineMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_ExamineMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b19360
-namespace ns_ExamineMenu_MapCodeObjectFunctions {
 
 extern void WorkbenchMenuBase_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler);
 
@@ -123,7 +122,6 @@ void ExamineMenu_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
     handler->MapCodeMethodToASFunction("ZoomIn", 36);
     handler->MapCodeMethodToASFunction("ZoomOut", 37);
 }
-}   // namespace ns_ExamineMenu_MapCodeObjectFunctions
 
 // @f4 0x140b199c0
 namespace ns_ExamineMenu_SetItemName {
@@ -159,7 +157,6 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 }   // namespace ns_ExamineMenu_VirtualKeyboardDone
 
 // @f4 0x140b19a70
-namespace ns_ExamineMenu_VirtualKeyboardUserCancelled {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
@@ -169,7 +166,6 @@ void ExamineMenu_VirtualKeyboardUserCancelled(void* apThis)
 	if (apThis)
 		ExamineMenu_OnVirtualKeyboardCancel(apThis);
 }
-}   // namespace ns_ExamineMenu_VirtualKeyboardUserCancelled
 
 // @f4 0x140b19c00
 namespace ns_ExamineMenu_ModdedItemHasKeyword {
@@ -255,7 +251,6 @@ char ExamineMenu_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 }   // namespace ns_ExamineMenu_ShouldHandleEvent
 
 // @f4 0x140b1b240
-namespace ns_ExamineMenu_GetCurrentObj {
 struct LazyOwner;
 
 struct LazyOwnerVtable {
@@ -323,7 +318,6 @@ void* ExamineMenu_GetCurrentObj(LazyOwner* owner)
     }
     return value;
 }
-}   // namespace ns_ExamineMenu_GetCurrentObj
 
 // @f4 0x140b1bd00
 namespace ns_ExamineMenu_SortModChoiceArray {
@@ -683,7 +677,6 @@ void* ExamineMenu_GetItemExtraDataList(Object* obj)
 }   // namespace ns_ExamineMenu_GetItemExtraDataList
 
 // @f4 0x140b1cc80
-namespace ns_ExamineMenu_ResetHighlight {
 void VatsEffectControl_ClearTargets();
 
 void ExamineMenu_ResetHighlight(void)
@@ -691,7 +684,6 @@ void ExamineMenu_ResetHighlight(void)
     VatsEffectControl_ClearTargets();
     return;
 }
-}   // namespace ns_ExamineMenu_ResetHighlight
 
 // @f4 0x140b1d0c0
 namespace ns_ExamineMenu_StartModifyMode {
@@ -923,7 +915,6 @@ void WorkshopModMenu::ExamineMenu_SetInspectModeState(MenuMode mode)
 }   // namespace ns_ExamineMenu_SetInspectModeState
 
 // @f4 0x140b1d840
-namespace ns_ExamineMenu_RevertToInventoryItem {
 void Inventory3DManager_StoreModelPosition(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -937,7 +928,6 @@ void ExamineMenu_RevertToInventoryItem(char* self)
     char* v6 = *reinterpret_cast<char**>(self);
     (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[46](self, 0);
 }
-}   // namespace ns_ExamineMenu_RevertToInventoryItem
 
 // @f4 0x140b1d890
 namespace ns_ExamineMenu_GetCurrentName {
@@ -1376,14 +1366,12 @@ bool Handler::ExamineMenu_CheckRequirements(Event* a_event)
 }   // namespace ns_ExamineMenu_CheckRequirements
 
 // @f4 0x140b1f5b0
-namespace ns_ExamineMenu_GetBuildConfirmButtonLabel {
 extern void* pBuildConfirmButtonLabelC;
 
 void* ExamineMenu_GetBuildConfirmButtonLabel()
 {
     return pBuildConfirmButtonLabelC;
 }
-}   // namespace ns_ExamineMenu_GetBuildConfirmButtonLabel
 
 // @f4 0x140b1f5c0
 namespace ns_ExamineMenu_GetBuildConfirmQuestion {
@@ -1538,7 +1526,6 @@ void ExamineMenu_OnSwitchBaseItem(CookingMenu* object)
 }   // namespace ns_ExamineMenu_OnSwitchBaseItem
 
 // @f4 0x140b1f9b0
-namespace ns_ExamineMenu_PopulateInventoryItemObj {
 void InventoryUserUIUtils_PopulateMenuObj(uint32_t*, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1549,7 +1536,6 @@ void ExamineMenu_PopulateInventoryItemObj(void* self, char* ahOwner, void* arEnt
     l38 = v1;
     InventoryUserUIUtils_PopulateMenuObj(&l38, arEntry, arItemObj);
 }
-}   // namespace ns_ExamineMenu_PopulateInventoryItemObj
 
 // @f4 0x140b1fef0
 namespace ns_ExamineMenu_RepairSelectedItem {
@@ -1562,7 +1548,6 @@ void ExamineMenu_RepairSelectedItem(CookingMenu* object)
 }   // namespace ns_ExamineMenu_RepairSelectedItem
 
 // @f4 0x140b200e0
-namespace ns_ExamineMenu_SetMouseRotation {
 // The part at 0x110 with its two modes.
 struct ExamineMenu_SetMouseRotation_Part
 {
@@ -1587,7 +1572,6 @@ void ExamineMenu_SetMouseRotation_Owner::ExamineMenu_SetMouseRotation(bool on)
     else
         part.Inventory3DManager_StopMouseRotation();
 }
-}   // namespace ns_ExamineMenu_SetMouseRotation
 
 // @f4 0x140b20100
 namespace ns_ExamineMenu_ToggleItemEquipped {
@@ -1600,13 +1584,11 @@ void ExamineMenu_ToggleItemEquipped(CookingMenu* object)
 }   // namespace ns_ExamineMenu_ToggleItemEquipped
 
 // @f4 0x140b20a60
-namespace ns_ExamineMenu_GetRankSuffix {
 extern void BGSMod_Attachment_Mod_GetRankSuffix(unsigned int value);
 void ExamineMenu_GetRankSuffix(const void* context, unsigned int value)
 {
     BGSMod_Attachment_Mod_GetRankSuffix(value);
 }
-}   // namespace ns_ExamineMenu_GetRankSuffix
 
 // @f4 0x140b20a70
 namespace ns_ExamineMenu_SetDataForConditionCheck {
@@ -6515,7 +6497,6 @@ int Handler::ExamineMenu_lambda_dd739411_operator_call(Event* event)
 }   // namespace ns_ExamineMenu_lambda_dd739411_operator_call
 
 // @f4 0x140b298e0
-namespace ns_std_unique_ptr_operator_assign_ExamineMenu {
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* unk00;
 };
@@ -6536,7 +6517,6 @@ extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_ope
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_ExamineMenu
 
 // @f4 0x140b29920
 namespace ns_BSTArray_Add_WorkbenchMenuBase_ModChoiceData {
@@ -12498,7 +12478,6 @@ extern "C" int32_t SortedInsert_NiAVObject(void* self, void* arValue, void* arFu
 }   // namespace ns_SortedInsert_NiAVObject
 
 // @f4 0x140b2e780
-namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91 {
 struct EntryOwner;
 struct EntryData;
 struct EntryState
@@ -12518,7 +12497,6 @@ void EntryState::InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(E
     InventoryUserUIInterface_AddEntries_lambda_bf11cf91(this, owner, data);
     initialized = false;
 }
-}   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91
 
 // @f4 0x140b2e7e0
 namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_ctor {
@@ -13440,7 +13418,6 @@ void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(Trigge
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor
 
 // @f4 0x140b30000
-namespace ns_CheckItemSelectListFunc_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -13463,7 +13440,6 @@ void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) 
     }
     return self;
 }
-}   // namespace ns_CheckItemSelectListFunc_scalar_deleting_dtor
 
 // @f4 0x140b30050
 namespace ns_ComponentCountVerifyFunc_scalar_deleting_dtor {
@@ -13492,7 +13468,6 @@ void* ScalarDeletingDestructor(ComponentCountVerifyFunc* object, unsigned int fl
 }   // namespace ns_ComponentCountVerifyFunc_scalar_deleting_dtor
 
 // @f4 0x140b300b0
-namespace ns_ExamineMenu_scalar_deleting_dtor {
 extern "C" void ExamineMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -13512,7 +13487,6 @@ void *ObjectStub::ExamineMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_ExamineMenu_scalar_deleting_dtor
 
 // @f4 0x140b300f0
 namespace ns_ExitCallback_scalar_deleting_dtor {
@@ -14074,7 +14048,6 @@ void BSTTupleTESFormUintArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140b30ac0
-namespace ns_WorkbenchMenuBase_HandleEvent_ButtonEvent {
 void IMenu_HandleEvent();
 
 void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
@@ -14082,7 +14055,6 @@ void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
     IMenu_HandleEvent();
     return;
 }
-}   // namespace ns_WorkbenchMenuBase_HandleEvent_ButtonEvent
 
 // @f4 0x140b30ad0
 namespace ns_WorkbenchMenuBase_HandleEvent_ThumbstickEvent {
@@ -14323,17 +14295,14 @@ void Unknown::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify(const Unkno
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify
 
 // @f4 0x140b30ee0
-namespace ns_ExitCallback_OnAccept {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ExitCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
     *reinterpret_cast<uint8_t*>((v1 + 0x2F1)) = 0x1;
 }
-}   // namespace ns_ExitCallback_OnAccept
 
 // @f4 0x140b30ef0
-namespace ns_ModConfirmCallback_OnAccept {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ModConfirmCallback_OnAccept(char* self)
 {
@@ -14341,7 +14310,6 @@ void ModConfirmCallback_OnAccept(char* self)
     char* v2 = *reinterpret_cast<char**>(v1);
     (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
 }
-}   // namespace ns_ModConfirmCallback_OnAccept
 
 // @f4 0x140b30f00
 void ExamineMenu_ScrapCurrentItem(void*, uint32_t);
@@ -14423,7 +14391,6 @@ void BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent(RegistrationLi
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent
 
 // @f4 0x140b31240
-namespace ns_BSTArray_Remove_TESBoundObject {
 void BSTArray_Remove_TESBoundObject(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -14437,7 +14404,6 @@ void BSTArray_Remove_TESBoundObject(void* self, uint32_t index, uint32_t count)
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_TESBoundObject
 
 // @f4 0x140b312b0
 namespace ns_BSTArray_RemoveAt_TESBoundObject {
@@ -14550,7 +14516,6 @@ ObjectCountIterator ObjectCountArray::RemoveFast(ObjectCountIterator aWhere)
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESBoundObject_BSScrapArrayAllocator_BSTArrayIterator
 
 // @f4 0x140b313e0
-namespace ns_BSTArray_RemoveFast_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator {
 void BSTArray_RemoveFast_TESBoundObject(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -14560,10 +14525,8 @@ void BSTArray_RemoveFast_TESBoundObject(void* self, uint32_t index, uint32_t cou
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x10);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator
 
 // @f4 0x140b31440
-namespace ns_PipboyManager_RequestItemInspection {
 struct RefHandle
 {
     uint32_t handle;
@@ -14589,7 +14552,6 @@ void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uin
     value = newValue;
     InventoryInterface_Handle_dtor(&newTarget);
 }
-}   // namespace ns_PipboyManager_RequestItemInspection
 
 // @f4 0x140b31490
 namespace ns_ExamineMenu_ComponentBuilderFunctor_ResetItems {
@@ -15165,7 +15127,6 @@ void init_DEG_1_ExamineMenu()
 }   // namespace ns_init_DEG_1_ExamineMenu
 
 // @f4 0x142a837e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu {
 extern unsigned char EmptyIdentifierSC_ExamineMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15173,7 +15134,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExamineMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu
 
 // @f4 0x142a837f0
 extern float InputRepeatHandler_fRepeatRate;

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413fab90
-namespace ns_GameScript_BindTESObjectLIGHTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESObjectLIGHTypeToScript(Holder* holder)
 {
     holder->sink->Report(34, "Light");
 }
-}   // namespace ns_GameScript_BindTESObjectLIGHTypeToScript
 
 // @f4 0x142adba00
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectLIGHBindings {

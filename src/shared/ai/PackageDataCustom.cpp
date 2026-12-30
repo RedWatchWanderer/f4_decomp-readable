@@ -33,7 +33,6 @@
 #include "types/TESPackage.h"
 
 // @f4 0x14071fe20
-namespace ns_PackageDataCustom_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -47,10 +46,8 @@ PairB220* PackageDataCustom_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_PackageDataCustom_lambda_3763db3e_ctor
 
 // @f4 0x14071fe40
-namespace ns_PackageDataCustom_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,17 +70,14 @@ bool HolderStub::PackageDataCustom_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PackageDataCustom_lambda_3763db3e_operator_call
 
 // @f4 0x14071fe80
-namespace ns_PackageDataCustom_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PackageDataCustom_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_PackageDataCustom_lambda_3917b636_ctor
 
 // @f4 0x14071fe90
 namespace ns_PackageDataCustom_lambda_3917b636_operator_call {
@@ -2920,12 +2914,10 @@ void* TESCustomPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_TESCustomPackageData_scalar_deleting_dtor
 
 // @f4 0x140722630
-namespace ns_IProcedureTreeVisitor_EndVisitTreeNode {
 // Does nothing (an empty override or callback).
 void IProcedureTreeVisitor_EndVisitTreeNode()
 {
 }
-}   // namespace ns_IProcedureTreeVisitor_EndVisitTreeNode
 
 // @f4 0x140722640
 namespace ns_TESCustomPackageData_GetNameMap {
@@ -3027,7 +3019,6 @@ void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(SharedData* 
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release
 
 // @f4 0x140722720
-namespace ns_CustomUtils_HasForceGreetVisitor_VisitProcedure {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3065,7 +3056,6 @@ uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_CustomUtils_HasForceGreetVisitor_VisitProcedure
 
 // @f4 0x140722740
 namespace ns_IProcedureTreeVisitor_VisitProcedure {
@@ -3084,12 +3074,10 @@ void IProcedureTreeVisitor::VisitProcedure()
 }   // namespace ns_IProcedureTreeVisitor_VisitProcedure
 
 // @f4 0x140722750
-namespace ns_IProcedureTreeVisitor_VisitTreeNode {
 // Does nothing (an empty override or callback).
 void IProcedureTreeVisitor_VisitTreeNode()
 {
 }
-}   // namespace ns_IProcedureTreeVisitor_VisitTreeNode
 
 // @f4 0x142a62d40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom {
@@ -3112,7 +3100,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom
 
 // @f4 0x142a62d70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageDataCustom {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3120,7 +3107,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageDataCustom
 
 // @f4 0x142a62d80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataCustom {
@@ -3435,7 +3421,6 @@ void init_DEG_1_PackageDataCustom()
 }   // namespace ns_init_DEG_1_PackageDataCustom
 
 // @f4 0x142a62fe0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataCustom {
 extern unsigned char EmptyIdentifierSC_PackageDataCustom[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3443,7 +3428,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataCustom()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PackageDataCustom, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataCustom
 
 // @f4 0x142a62ff0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageDataCustom {
@@ -3532,7 +3516,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageDataCustom()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageDataCustom
 
 // @f4 0x142bbcb30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3547,7 +3530,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom
 
 // @f4 0x142bbcb90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataCustom {

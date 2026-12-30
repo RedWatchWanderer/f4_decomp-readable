@@ -5,7 +5,6 @@
 #include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406a8150
-namespace ns_BGSPackageDataNameMap_Load {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -99,4 +98,3 @@ void BGSPackageDataNameMap::Load(TESFile* apFile)
         chunk = apFile->GetTESChunk();
     }
 }
-}   // namespace ns_BGSPackageDataNameMap_Load

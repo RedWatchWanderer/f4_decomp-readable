@@ -524,7 +524,6 @@ char* hkAddByteOffset_hknpContactPointSolverProperties(char* a, size_t b) {
 }
 
 // @f4 0x1418eb880
-namespace ns_hknpCollisionCacheUtils_checkConsistency {
 struct Obj
 {
     void hknpCollisionCacheUtils_checkConsistency();
@@ -533,7 +532,6 @@ struct Obj
 void Obj::hknpCollisionCacheUtils_checkConsistency()
 {
 }
-}   // namespace ns_hknpCollisionCacheUtils_checkConsistency
 
 // @f4 0x1418eb890
 namespace ns_hknpMaterial_getCombinedRestitution {
@@ -681,7 +679,6 @@ void hkString_memCpy16Backwards(Entry* dest, Entry* src, int count)
 }   // namespace ns_hkString_memCpy16Backwards
 
 // @f4 0x1418eb9c0
-namespace ns_hknpManifoldCollisionCache_setPropertyOffset {
 struct Field {
     uint64_t unk00;
     uint64_t unk08;
@@ -695,4 +692,3 @@ void hknpManifoldCollisionCache_setPropertyOffset(Field* self, uint8_t index, ui
     uint32_t mask = ~(0xFu << shift);
     self->value = (self->value & mask) | ((data >> 2) << shift);
 }
-}   // namespace ns_hknpManifoldCollisionCache_setPropertyOffset

@@ -79,7 +79,6 @@ hkbJigglerModifier::hkbJigglerModifier()
 }   // namespace ns_hkbJigglerModifier_ctor
 
 // @f4 0x141ee5f40
-namespace ns_hkbJigglerModifier_collectBindables {
 struct Visitor {
     virtual void unk00(void* target);
 };
@@ -117,7 +116,6 @@ void hkbJigglerModifier_collectBindables(Container* container, Visitor* visitor)
         container->elements[i]->unk20(visitor);
     }
 }
-}   // namespace ns_hkbJigglerModifier_collectBindables
 
 // @f4 0x141ee5fb0
 #pragma push_macro("g_vectorfConstants")

@@ -13,7 +13,6 @@
 #include "types/EffectItem.h"
 
 // @f4 0x140c4ca20
-namespace ns_AbsorbEffect_ModifyOnUpdate {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -284,4 +283,3 @@ void AbsorbEffect::ModifyOnUpdate(float afSecondsElapsed)
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcaster(hCaster);
     ModifyActorValue(spcaster, -(GetMagnitude() * afSecondsElapsed), nullptr);
 }
-}   // namespace ns_AbsorbEffect_ModifyOnUpdate

@@ -705,7 +705,6 @@ void Object::BGSChargenUtils_GetBodyMorphRegionValue()
 }   // namespace ns_BGSChargenUtils_GetBodyMorphRegionValue
 
 // @f4 0x140cad370
-namespace ns_BGSChargenUtils_SetBodyMorphRegionValue {
 struct ControlledObject
 {
 	virtual void Unk00();
@@ -904,7 +903,6 @@ void ControlOwner::BGSChargenUtils_SetBodyMorphRegionValue()
 	object->SetFlags(0x4000);
 	marked = true;
 }
-}   // namespace ns_BGSChargenUtils_SetBodyMorphRegionValue
 
 // @f4 0x140cad3b0
 namespace ns_BGSChargenUtils_ResetBodyMorphRegions {
@@ -3831,7 +3829,6 @@ void BGSChargenUtils::RandomizeFacialBoneRegions()
 }   // namespace ns_BGSChargenUtils_RandomizeFacialBoneRegions
 
 // @f4 0x140caf6d0
-namespace ns_BGSChargenUtils_ResetFacialMorphSliders {
 void TESNPC_ResetMorphSliderValues(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -3841,7 +3838,6 @@ void BGSChargenUtils_ResetFacialMorphSliders(char* self)
     TESNPC_ResetMorphSliderValues(value1);
     *reinterpret_cast<uint8_t*>((self + 0x518)) = 0x1;
 }
-}   // namespace ns_BGSChargenUtils_ResetFacialMorphSliders
 
 // @f4 0x140caf700
 namespace ns_BGSChargenUtils_RandomizeFacialMorphSliders {
@@ -4005,7 +4001,6 @@ int BGSChargenUtils_GetSkinToneColorCount(Obj* self) { return self->m_value ? *(
 }   // namespace ns_BGSChargenUtils_GetSkinToneColorCount
 
 // @f4 0x140caf8a0
-namespace ns_BGSChargenUtils_GetSkinToneColor {
 struct BGSChargenUtils_GetSkinToneColor_Entry
 {
     void*   value;
@@ -4035,7 +4030,6 @@ void* BGSChargenUtils_GetSkinToneColor_Object::BGSChargenUtils_GetSkinToneColor(
         return data->entries[index].value;
     return NULL;
 }
-}   // namespace ns_BGSChargenUtils_GetSkinToneColor
 
 // @f4 0x140caf8d0
 namespace ns_BGSChargenUtils_GetSkinToneColorIndex {
@@ -4397,7 +4391,6 @@ uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(uint64_t self, uint64
 }   // namespace ns_BGSChargenUtils_GetFacePartCustomizationGroupName
 
 // @f4 0x140cafbf0
-namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryCount {
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(uint64_t self, uint64_t auiGroupIndex)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x348);
@@ -4409,7 +4402,6 @@ uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(uint64_t self, uint6
     }
     return 0;
 }
-}   // namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryCount
 
 // @f4 0x140cafc20
 namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryName {
@@ -4450,7 +4442,6 @@ const char* BGSChargenUtils_GetFacePartCustomizationEntryName(TextTable* table, 
 }   // namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryName
 
 // @f4 0x140cafc60
-namespace ns_BGSChargenUtils_GetFacePartCustomizationEntrySlot {
 uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(uint64_t self, uint64_t auiGroupIndex, uint64_t auiEntryIndex)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x348);
@@ -4471,7 +4462,6 @@ uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(uint64_t self, uint64
     }
     return 0x1a;
 }
-}   // namespace ns_BGSChargenUtils_GetFacePartCustomizationEntrySlot
 
 // @f4 0x140cafca0
 namespace ns_BGSChargenUtils_GetFacePartCustomizationGroupIndexFromBoneRegion {
@@ -5122,7 +5112,6 @@ unsigned int BGSChargenUtils::GetActiveFacePartCustomizationEntry(unsigned int a
 }   // namespace ns_BGSChargenUtils_GetActiveFacePartCustomizationEntry
 
 // @f4 0x140cb0060
-namespace ns_BGSChargenUtils_GetFaceExtraGroupCount {
 struct C {
     long long unk00;
     long long unk08;
@@ -5243,7 +5232,6 @@ unsigned int BGSChargenUtils_GetFaceExtraGroupCount(C* self)
 {
     return self->unk380;
 }
-}   // namespace ns_BGSChargenUtils_GetFaceExtraGroupCount
 
 // @f4 0x140cb0070
 namespace ns_BGSChargenUtils_GetFaceExtraGroupName {
@@ -6295,7 +6283,6 @@ void BGSChargenUtils_Undo(void* self)
 }   // namespace ns_BGSChargenUtils_Undo
 
 // @f4 0x140cb0ec0
-namespace ns_BGSChargenUtils_ClearSaveData {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BGSChargenUtils_ClearSaveData(char* self)
 {
@@ -6304,7 +6291,6 @@ void BGSChargenUtils_ClearSaveData(char* self)
     *reinterpret_cast<uint32_t*>((self + 0x404)) = 0xFFFFFFFF;
     *reinterpret_cast<uint32_t*>((self + 0x408)) = 0x0;
 }
-}   // namespace ns_BGSChargenUtils_ClearSaveData
 
 // @f4 0x140cb0ef0
 namespace ns_BGSChargenUtils_CreateSavePoint {
@@ -8181,7 +8167,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_bca97883
 
 // @f4 0x140cb3160
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_std_nullptr_t {
 // Append one uninitialised pair-sized element to an engine array and clear it.
 // src: reasoned name (engine array append idiom, measured at 0x141041bd0).
 struct PairArray {
@@ -8200,7 +8185,6 @@ uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_std_nullptr_t(PairArray*
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_std_nullptr_t
 
 // @f4 0x140cb31c0
 namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils {
@@ -8541,7 +8525,6 @@ void ArrayQuickSortRecursive_Group(SortedRange* range, void* items, unsigned int
 }   // namespace ns_ArrayQuickSortRecursive_Group
 
 // @f4 0x140cb3920
-namespace ns_BSCRC32_CRC_BGSCharacterMorph_Group_ChargenUtils {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -8553,7 +8536,6 @@ uint32_t BSCRC32_CRC_BGSCharacterMorph_Group_ChargenUtils(uint64_t* value, uint3
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSCharacterMorph_Group_ChargenUtils
 
 // @f4 0x140cb3940
 namespace ns_BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType {
@@ -8577,7 +8559,6 @@ uint32_t BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType(Key** key, int flags, C
 }   // namespace ns_BSCRC32_CRC_BGSCharacterMorph_Group_BSIntToType
 
 // @f4 0x140cb3960
-namespace ns_BSCRC32_CRC_ChargenUtils {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -8589,7 +8570,6 @@ uint32_t BSCRC32_CRC_ChargenUtils(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_ChargenUtils
 
 // @f4 0x140cb3980
 namespace ns_BSCRC32_CRC_BSTArray_BGSCharacterTint_Template_Entry_uint_BSIntToType {
@@ -11637,7 +11617,6 @@ void Owner::BGSChargenUtils_UndoData_dtor()
 }   // namespace ns_BGSChargenUtils_UndoData_dtor
 
 // @f4 0x140cb7a10
-namespace ns_BSContainer_ArrayElementDeleter_operator_call_BGSCharacterTint_Entry {
 int BSContainer_ArrayElementDeleter_operator_call_BGSCharacterTint(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -11646,7 +11625,6 @@ int BSContainer_ArrayElementDeleter_operator_call_BGSCharacterTint(void* owner, 
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BGSCharacterTint_Entry
 
 // @f4 0x140cb7a40
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSTArray_Entry {
@@ -12378,7 +12356,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry(Arra
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry
 
 // @f4 0x140cb84d0
-namespace ns_BSTObjectArena_Begin_NiTexture {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -12406,7 +12383,6 @@ Cursor* BSTObjectArena_Begin_NiTexture(Container* container, Cursor* result)
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_NiTexture
 
 // @f4 0x140cb8580
 namespace ns_BSTArray_Clear_BGSCharacterTint_Template {
@@ -12634,7 +12610,6 @@ void SlotPool::BSTObjectArena_ClearFront_NiTexture(bool releaseBlock)
 }   // namespace ns_BSTObjectArena_ClearFront_NiTexture
 
 // @f4 0x140cb8910
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSChargenUtils {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
@@ -12656,10 +12631,8 @@ void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(char* apEntry, char* a
         *reinterpret_cast<uint32_t*>((apEntry + 0x18)) = value7;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSChargenUtils
 
 // @f4 0x140cb8950
-namespace ns_BSTScatterTableKernel_ConstructEntry_LooksMenuEvent {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableKernel_ConstructEntry_LooksMenuEvent(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
@@ -12671,10 +12644,8 @@ void BSTScatterTableKernel_ConstructEntry_LooksMenuEvent(char* apEntry, char* ap
         *reinterpret_cast<uint32_t*>((apEntry + 0x4)) = value2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_LooksMenuEvent
 
 // @f4 0x140cb8970
-namespace ns_BSTScatterTableKernel_ConstructEntry_Preset {
 void BSTScatterTableKernel_ConstructEntry_Preset(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -12687,10 +12658,8 @@ void BSTScatterTableKernel_ConstructEntry_Preset(void* apArg1, void* apArg2, voi
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_Preset
 
 // @f4 0x140cb8990
-namespace ns_BSTScatterTableKernel_ConstructEntry_Template {
 void BSTScatterTableKernel_ConstructEntry_Template(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -12703,7 +12672,6 @@ void BSTScatterTableKernel_ConstructEntry_Template(void* apArg1, void* apArg2, v
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_Template
 
 // @f4 0x140cb89b0
 namespace ns_TESNPC_CopyMorphSlidersTo {
@@ -14041,15 +14009,12 @@ void BSResource_REntryCache_NoOpFunctor_NiTexture()
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_NiTexture
 
 // @f4 0x140cb9e10
-namespace ns_BSTObjectArena_PageEnd_NiTexture {
 void* BSTObjectArena_PageEnd_NiTexture(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_NiTexture
 
 // @f4 0x140cb9e20
-namespace ns_BSTObjectArena_PageEndT_NiTexture {
 // Object holding a second part at offset 0x400.
 struct LargeObject
 {
@@ -14064,10 +14029,8 @@ uint8_t* LargeObject::BSTObjectArena_PageEndT_NiTexture()
 {
     return tail;
 }
-}   // namespace ns_BSTObjectArena_PageEndT_NiTexture
 
 // @f4 0x140cb9e30
-namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedHeadPartType {
 struct GetterTarget
 {
     int unk00;
@@ -14093,10 +14056,8 @@ int BGSCharacterMorph_FacialBoneRegion_QAssociatedHeadPartType(const GetterTarge
 {
     return object->unk3c;
 }
-}   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedHeadPartType
 
 // @f4 0x140cb9e40
-namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphGroupName {
 struct Stand {
     uint64_t unk00;
     uint64_t unk08;
@@ -14114,7 +14075,6 @@ uint64_t* Stand::BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphGroupName()
 {
     return &unk30;
 }
-}   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphGroupName
 
 // @f4 0x140cb9e50
 namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphSliders {
@@ -14160,7 +14120,6 @@ void* BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot(UnkObject* self) {
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot
 
 // @f4 0x140cb9e70
-namespace ns_TESRace_QAvailableHairColors {
 struct TESRace_QAvailableHairColors_Struct {
     uint8_t unk00[0x698];
     void* unk698[0x1];
@@ -14184,7 +14143,6 @@ extern "C" void* TESRace_QAvailableHairColors(TESRace_QAvailableHairColors_Struc
 
     return nullptr;
 }
-}   // namespace ns_TESRace_QAvailableHairColors
 
 // @f4 0x140cb9e90
 namespace ns_TESRace_QAvailableHeadPresets {
@@ -14236,7 +14194,6 @@ int32_t BGSCharacterTint_Template_Group_QChargenIndex(UnkObject *object)
 }   // namespace ns_BGSCharacterTint_Template_Group_QChargenIndex
 
 // @f4 0x140cb9ed0
-namespace ns_BGSChargenUtils_QComplexionCount {
 // The record the owner below points to at +0x90; a 32-bit value at +0x10.
 struct LinkedRecord
 {
@@ -14276,7 +14233,6 @@ unsigned int RecordHolder::BGSChargenUtils_QComplexionCount() const
 {
 	return m_record->m_value;
 }
-}   // namespace ns_BGSChargenUtils_QComplexionCount
 
 // @f4 0x140cb9ee0
 namespace ns_BGSColorForm_QConditions {
@@ -14297,7 +14253,6 @@ void* BGSColorForm_QConditions(UnkObject* self) {
 }   // namespace ns_BGSColorForm_QConditions
 
 // @f4 0x140cb9ef0
-namespace ns_BGSCharacterTint_Template_Palette_QDefaultIndex {
 // Stand-in for the block this accessor reads a counter from.
 struct CounterBlock
 {
@@ -14313,7 +14268,6 @@ int BGSCharacterTint_Template_Palette_QDefaultIndex(CounterBlock *self)
 {
     return self->unk28;
 }
-}   // namespace ns_BGSCharacterTint_Template_Palette_QDefaultIndex
 
 // @f4 0x140cb9f00
 namespace ns_BSTObjectArena_QEmpty_NiTexture {
@@ -14333,7 +14287,6 @@ bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
 }   // namespace ns_BSTObjectArena_QEmpty_NiTexture
 
 // @f4 0x140cb9f10
-namespace ns_BGSCharacterTint_Template_Group_QEntryCount {
 struct ObjectWithValue20 {
   void *unk00;
   void *unk08;
@@ -14346,7 +14299,6 @@ struct ObjectWithValue20 {
 uint32_t ReadValue20(const ObjectWithValue20 *object) {
   return object->value20;
 }
-}   // namespace ns_BGSCharacterTint_Template_Group_QEntryCount
 
 // @f4 0x140cb9f20
 namespace ns_TESRace_QFaceDetailsTextureSets {
@@ -14375,7 +14327,6 @@ FaceRelatedData* TESRace_QFaceDetailsTextureSets(TESRace* aThis, int aeSex)
 }   // namespace ns_TESRace_QFaceDetailsTextureSets
 
 // @f4 0x140cb9f40
-namespace ns_BGSCharacterTint_Template_Entry_QIsChargenDetail {
 // An object with a flag byte at +0x1E (its earlier fields are not known here).
 struct FlaggedObject
 {
@@ -14394,7 +14345,6 @@ bool FlaggedObject::BGSCharacterTint_Template_Entry_QIsChargenDetail() const
 {
 	return (m_flags & 2) > 0;
 }
-}   // namespace ns_BGSCharacterTint_Template_Entry_QIsChargenDetail
 
 // @f4 0x140cb9f50
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_float_QKey {
@@ -14411,31 +14361,25 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_float_QKey(UnkObject* object
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_float_QKey
 
 // @f4 0x140cb9f60
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterMorph_Group {
 // Identity accessor: hands the object pointer back unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSCharacterMorph_Group(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterMorph_Group
 
 // @f4 0x140cb9f70
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Group {
 // Identity accessor: hands the object pointer back unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Group(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Group
 
 // @f4 0x140cb9f80
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSChargenUtils {
 // Returns its argument unchanged.
 void *BSTScatterTableDefaultKVStorage_QKey_BGSChargenUtils(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSChargenUtils
 
 // @f4 0x140cb9f90
 void* BSTScatterTableDefaultKVStorage_QKey_LooksMenuEvent(void* value)
@@ -14444,78 +14388,60 @@ void* BSTScatterTableDefaultKVStorage_QKey_LooksMenuEvent(void* value)
 }
 
 // @f4 0x140cb9fa0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_Preset {
 void* BSTScatterTableDefaultKVStorage_QKey_Preset(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_Preset
 
 // @f4 0x140cb9fb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Entry {
 void* BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Entry(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCharacterTint_Template_Entry
 
 // @f4 0x140cb9fc0
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_float {
 __int64 BSTScatterTableEntry_QKey_BSFixedString_float(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_float
 
 // @f4 0x140cb9fd0
-namespace ns_BSTScatterTableEntry_QKey_BGSCharacterMorph_Group {
 void* BSTScatterTableEntry_QKey_BGSCharacterMorph_Group(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCharacterMorph_Group
 
 // @f4 0x140cb9fe0
-namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Group {
 void* BSTScatterTableEntry_QKey_uint_BGSCharacterTint_Template_Group(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Group
 
 // @f4 0x140cb9ff0
-namespace ns_BSTScatterTableEntry_QKey_BGSChargenUtils {
 void* BSTScatterTableEntry_QKey_BGSChargenUtils(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSChargenUtils
 
 // @f4 0x140cba000
-namespace ns_BSTScatterTableEntry_QKey_LooksMenuEvent {
 void* BSTScatterTableEntry_QKey_LooksMenuEvent(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_LooksMenuEvent
 
 // @f4 0x140cba010
-namespace ns_BSTScatterTableEntry_QKey_Preset {
 // src: reasoned name (returns the object it is called on)
 void* ReturnSelf(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Preset
 
 // @f4 0x140cba020
-namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Entry {
 // Identity accessor: hands the object pointer back unchanged.
 void* BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Entry_Group(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Entry
 
 // @f4 0x140cba030
 namespace ns_BGSCharacterTint_Template_Entry_QName {
@@ -14571,12 +14497,10 @@ uint32_t Object::BGSColorForm_QPlayable()
 }   // namespace ns_BGSColorForm_QPlayable
 
 // @f4 0x140cba060
-namespace ns_BGSCharacterMorph_Preset_QPlayable {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskByteAt18By1(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[24]) & 0x1;
 }
-}   // namespace ns_BGSCharacterMorph_Preset_QPlayable
 
 // @f4 0x140cba070
 namespace ns_BSTObjectArena_QSize_BSResource {
@@ -16428,7 +16352,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Charge
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils
 
 // @f4 0x142a9b0d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ChargenUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -16436,7 +16359,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ChargenUtils
 
 // @f4 0x142a9b0e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils {
@@ -16510,7 +16432,6 @@ void init_DEG_1_ChargenUtils()
 }   // namespace ns_init_DEG_1_ChargenUtils
 
 // @f4 0x142a9b160
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChargenUtils {
 extern unsigned char EmptyIdentifierSC_ChargenUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -16518,7 +16439,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ChargenUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ChargenUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChargenUtils
 
 // @f4 0x142a9b170
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ChargenUtils {
@@ -16605,7 +16525,6 @@ void init_bhkConvert_vHk2BSScaleSC_ChargenUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ChargenUtils
 
 // @f4 0x142bd7550
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -16620,7 +16539,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils
 
 // @f4 0x142bd75b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils {

@@ -8,7 +8,6 @@
 #include "havok_base.h"
 
 // @f4 0x141de92f0
-namespace ns_finishLoadedObjecthkcdPlanarCsgOperandGeomSource {
 void hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkcdPlanarCsgOperandGeomSource(void* object)
@@ -16,7 +15,6 @@ void finishLoadedObjecthkcdPlanarCsgOperandGeomSource(void* object)
     if (object != 0)
         hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarCsgOperandGeomSource
 
 // @f4 0x141de9310
 namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource {

@@ -4,7 +4,6 @@
 #include "shared/MemberValue.h"
 
 // @f4 0x140b98930
-namespace ns_PipboyPerksMenu_lambda_9e60007a_operator_call {
 // Builds a Scaleform object for one Pipboy perk entry that is shown and has
 // a rank (clip, file, ranks, text, per-rank descriptions) and appends it to
 // a Scaleform array.
@@ -289,4 +288,3 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
     }
     return 1;
 }
-}   // namespace ns_PipboyPerksMenu_lambda_9e60007a_operator_call

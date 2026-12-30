@@ -372,7 +372,6 @@ bool BSPathingStreamSimpleBufferRead_DoReadNumericID(Buffer* stream, uint32_t* v
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID
 
 // @f4 0x1424f95d0
-namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_bool {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -396,10 +395,8 @@ void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 self)
     ((vc0*)((__int64)(self)))->s12();
     return;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_bool
 
 // @f4 0x1424f95e0
-namespace ns_BSPathingStreamSimpleBufferRead_DoRead_BSFixedString {
 // src: modding community (BSFixedString: one pooled string)
 struct PathingStreamString {
     const char* data;
@@ -440,7 +437,6 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
     }
     return ok;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_BSFixedString
 
 // @f4 0x1424f9670
 class BSPathingStreamSimpleBufferRead;
@@ -696,7 +692,6 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(Buffer* stream, uint64_t val
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64
 
 // @f4 0x1424f9850
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint64 {
 struct ByteWriter
 {
     void* vtable;
@@ -717,7 +712,6 @@ bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value)
     }
     return fits;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint64
 
 // @f4 0x1424f9880
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_float {
@@ -776,7 +770,6 @@ bool BSPathingStreamSimpleBufferWrite_DoWriteNumericID(Buffer* stream, uint32_t 
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWriteNumericID
 
 // @f4 0x1424f98e0
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString {
 extern "C" int BSFixedString_QLength(const char* str);
 extern "C" const char* BSFixedString_QString(const char* str);
 extern "C" void* imp_strcpy_s;
@@ -807,7 +800,6 @@ extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self
     }
     return ok;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString
 
 // @f4 0x1424f9cb0
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;

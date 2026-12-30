@@ -584,28 +584,22 @@ int Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize(const Reco
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize
 
 // @f4 0x1422c8750
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_long {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_long(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_long
 
 // @f4 0x1422c8760
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH
 
 // @f4 0x1422c8770
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH
 
 // @f4 0x1422c8780
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
@@ -614,28 +608,22 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_Al
 }
 
 // @f4 0x1422c8790
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_AS3 {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AS3(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_AS3
 
 // @f4 0x1422c87a0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Pair_double {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Pair_double(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Pair_double
 
 // @f4 0x1422c87b0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_ASString {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ASString(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ASString
 
 // @f4 0x1422c87c0
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
@@ -644,7 +632,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_Al
 }
 
 // @f4 0x1422c87d0
-namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -654,15 +641,12 @@ public:
 int BGSActionData::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue
 
 // @f4 0x1422c87e0
-namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetDefaultValue {
 float Scaleform_GFx_AS3_VectorBase_double_GetDefaultValue()
 {
     return 0.0f;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetDefaultValue
 
 // @f4 0x1422c87f0
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetDefaultValue {
@@ -2712,7 +2696,6 @@ void Scaleform_GFx_AS3_VectorBase_GetValue(TableHolder* holder, uint32_t index, 
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetValue
 
 // @f4 0x1422c98b0
-namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue {
 extern void Scaleform_GFx_AS3_Value_Assign_AS3_All(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue(int64_t self,uint32_t ind,uint64_t v)
@@ -2720,7 +2703,6 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue(int64_t self,
   Scaleform_GFx_AS3_Value_Assign_AS3_All((uint64_t)(v), (uint64_t)((uint64_t)ind * 0x20 + *(int64_t *)(self + 0x18)));
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue
 
 // @f4 0x1422c98d0
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe {
@@ -7583,7 +7565,6 @@ void Scaleform_GFx_AS3_VectorBase_PushBackUnsafe(Container* container, void* sou
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackUnsafe
 
 // @f4 0x1422cc990
-namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe {
 void Scaleform_GFx_AS3_VectorBase_long_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe(void)
@@ -7591,10 +7572,8 @@ void Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe(void)
     Scaleform_GFx_AS3_VectorBase_long_PushBackUnsafe();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe
 
 // @f4 0x1422cc9a0
-namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe {
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe(void)
@@ -7602,7 +7581,6 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe(void)
     Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackUnsafe();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe
 
 // @f4 0x1422cc9b0
 void Scaleform_GFx_AS3_VectorBase_double_PushBackUnsafe();
@@ -7690,7 +7668,6 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Object3* apArg1, Object* a
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe
 
 // @f4 0x1422cca30
-namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe {
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe(void)
@@ -7698,7 +7675,6 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe(vo
     Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackUnsafe();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe
 
 // @f4 0x1422cca40
 namespace ns_Scaleform_GFx_AS3_SPtr_Release_fl_vec_Vector_String {
@@ -11620,7 +11596,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17
 
 // @f4 0x142b22b40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop();
@@ -11632,7 +11607,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15 = &Handler::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15
 
 // @f4 0x142b22b70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3 {
@@ -12519,7 +12493,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7
 
 // @f4 0x142b23590
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3forEach(void* event);
@@ -12531,7 +12504,6 @@ extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector
 void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8() {
     Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3forEach;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8
 
 // @f4 0x142b235c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9 {

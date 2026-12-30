@@ -5418,7 +5418,6 @@ void CombatController::UpdateViewControllers() {
 }   // namespace ns_CombatController_UpdateViewControllers
 
 // @f4 0x1408a4c60
-namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1408a4c60
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -5464,7 +5463,6 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
 }
 
 template BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode<Lambda>(Lambda&);
-}   // namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3
 
 // @f4 0x1408a52d0
 namespace ns_CombatEventSource_IsRegistered_CombatActorHitEvent {

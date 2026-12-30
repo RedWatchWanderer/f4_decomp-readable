@@ -271,7 +271,6 @@ bool GameScript_SendPlayerToJailFunctor_SaveImpl(Source* source, Target* target)
 }   // namespace ns_GameScript_SendPlayerToJailFunctor_SaveImpl
 
 // @f4 0x1413ea0d0
-namespace ns_GameScript_SendPlayerToJailFunctor_LoadImpl {
 uint64_t GameScript_ReadFormIDFromSave(uint64_t, uint64_t, uint64_t, uint64_t);
 class DispatchInterface_30 {
 public:
@@ -298,7 +297,6 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
     }
     return 0;
 }
-}   // namespace ns_GameScript_SendPlayerToJailFunctor_LoadImpl
 
 // @f4 0x1413ea130
 namespace ns_GameScript_mem_Faction_CanPayCrimeGold {
@@ -3582,16 +3580,13 @@ bool TESFile::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasS
 }   // namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub
 
 // @f4 0x1413ed490
-namespace ns_GameScript_SendPlayerToJailFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_SendPlayerToJailFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_SendPlayerToJailFunctor_IsLatent
 
 // @f4 0x1413ed4a0
-namespace ns_BSScript_SelfTraits_TESFaction_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESFaction_IsValid();
@@ -3603,7 +3598,6 @@ bool NiObject::BSScript_SelfTraits_TESFaction_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESFaction_IsValid
 
 // @f4 0x1413ed4b0
 namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_MarshallAndDispatch {
@@ -4405,7 +4399,6 @@ void init_DEG_1_BGSTESFactionBindings()
 }   // namespace ns_init_DEG_1_BGSTESFactionBindings
 
 // @f4 0x142ada4c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFactionBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESFactionBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4413,7 +4406,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFactionBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESFactionBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFactionBindings
 
 // @f4 0x142ada4d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESFactionBindings {

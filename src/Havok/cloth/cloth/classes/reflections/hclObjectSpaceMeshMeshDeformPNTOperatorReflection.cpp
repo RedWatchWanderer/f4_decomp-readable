@@ -159,7 +159,6 @@ void* DeletehclObjectSpaceMeshMeshDeformPNTOperator(void* object, uint32_t flags
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_scalar_deleting_dtor
 
 // @f4 0x141dfe300
-namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate {
 class hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Allocator {
 public:
     virtual void Unknown00();
@@ -185,7 +184,6 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArray
     buffer->data = 0;
     buffer->capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate
 
 // @f4 0x141dfe350
 

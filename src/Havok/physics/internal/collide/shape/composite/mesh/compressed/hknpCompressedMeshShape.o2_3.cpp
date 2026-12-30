@@ -9,7 +9,6 @@
 #include "havok_base.h"
 
 // @f4 0x14159bf80
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_insert_int {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;
@@ -129,4 +128,3 @@ hkUlong Tree<DynamicStoragePtr>::insert<int>(const hkAabb &aabb, int data) {
     return leaf;
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_insert_int

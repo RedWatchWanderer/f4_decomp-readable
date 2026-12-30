@@ -508,12 +508,10 @@ int BGSSceneActionDialogue_GetActionType(const BGSSceneActionDialogue*)
 }   // namespace ns_BGSSceneActionDialogue_GetActionType
 
 // @f4 0x140598b20
-namespace ns_BGSSceneActionDialogue_QIsLooping {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAt12By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[9]) & 0x1;
 }
-}   // namespace ns_BGSSceneActionDialogue_QIsLooping
 
 // @f4 0x14059a1b0
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -1406,7 +1404,6 @@ void* BGSSceneActionDialogue_QDialogueAnimFaceArchType(UnkObject* self) {
 }   // namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType
 
 // @f4 0x14059b1b0
-namespace ns_BGSSceneActionDialogue_QFaceTargetComplete {
 struct Record_14059b1b0
 {
     unsigned __int64 unk00;
@@ -1418,7 +1415,6 @@ unsigned char BGSSceneActionDialogue_QFaceTargetComplete(const Record_14059b1b0*
     unsigned char bits = static_cast<unsigned char>(record->flags >> 22);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BGSSceneActionDialogue_QFaceTargetComplete
 
 // @f4 0x14059b1c0
 namespace ns_BGSSceneActionDialogue_QHeadtrackPlayer {
@@ -1466,7 +1462,6 @@ unsigned char BGSSceneActionDialogue_QLockPlayerControls(const Record_14059b1e0*
 }   // namespace ns_BGSSceneActionDialogue_QLockPlayerControls
 
 // @f4 0x14059b1f0
-namespace ns_BGSSceneActionDialogue_QMaxLoopTime {
 // src: reasoned name - the object whose level field this accessor returns.
 class LevelHolder
 {
@@ -1483,7 +1478,6 @@ float BGSSceneActionDialogue_QMaxLoopTime(LevelHolder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_BGSSceneActionDialogue_QMaxLoopTime
 
 // @f4 0x14059b200
 namespace ns_BGSSceneActionDialogue_QMinLoopTime {
@@ -2022,7 +2016,6 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 
 // @f4 0x1429d4f20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSSceneActionDialogue {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2035,7 +2028,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSSceneActionDialogue
 
 // @f4 0x1429d4f70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue {

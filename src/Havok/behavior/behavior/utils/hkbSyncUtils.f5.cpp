@@ -5,7 +5,6 @@
 #include <float.h>
 
 // @f4 0x1419bae60
-namespace ns_hkbSyncUtils_computePlaybackSpeedsVelocityBased {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -294,4 +293,3 @@ void hkbSyncUtils::computePlaybackSpeedsVelocityBased(
                   desiredDurationToNextSyncPoint, commonSyncPointIds);
   }
 }
-}   // namespace ns_hkbSyncUtils_computePlaybackSpeedsVelocityBased

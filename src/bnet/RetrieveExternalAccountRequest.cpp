@@ -6,7 +6,6 @@
 #include <type_traits>
 
 // @f4 0x1426c6ba0
-namespace ns_bnet_RetrieveExternalAccountRequest_ctor {
 // src: RTTI (??_7RetrieveExternalAccountRequest@bnet@@6B@; an HttpRequest<Callback<UniquePtr<ExternalAccountInfo>,
 // HttpResponseInfo>> over BaseHttpRequest). Hands the "/accounts/retrieve_external_account" path to the HttpRequest
 // base (request kind 1), sets the JSON content type, then writes the request body.
@@ -60,7 +59,6 @@ namespace bnet
         bnet_RetrieveExternalAccountRequest_DoBody(this, apAccount);
     }
 }
-}   // namespace ns_bnet_RetrieveExternalAccountRequest_ctor
 
 // @f4 0x1426c6d40
 namespace ns_bnet_RetrieveExternalAccountRequest_dtor {

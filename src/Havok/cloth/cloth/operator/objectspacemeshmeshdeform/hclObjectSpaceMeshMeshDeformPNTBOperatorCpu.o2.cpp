@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141eba730
-namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -46,7 +45,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x21) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNTB)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor
 
 // @f4 0x141eba7a0
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_dtor {
@@ -122,7 +120,6 @@ void* hclObjectSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* 
 }
 
 // @f4 0x141eba890
-namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage {
 struct Object;
 
 struct Member50_Object
@@ -152,7 +149,6 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, uns
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 2);
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 3);
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage
 
 // @f4 0x141eba930
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_executeCpu {

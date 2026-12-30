@@ -101,13 +101,11 @@ void BSFogProperty_SetDepth(Object* apThis, float afArg1)
 }   // namespace ns_BSFogProperty_SetDepth
 
 // @f4 0x14289a7e0
-namespace ns_BSFogProperty_GetFog {
 // Always false (a trivial override).
 bool BSFogProperty_GetFog()
 {
     return false;
 }
-}   // namespace ns_BSFogProperty_GetFog
 
 // @f4 0x14289a7f0
 namespace ns_BSFogProperty_scalar_deleting_dtor {

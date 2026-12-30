@@ -377,11 +377,9 @@ bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAlloca
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator
 
 // @f4 0x142aef3a0
-namespace ns_init_NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock {
 extern uint32_t NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock_uiLockCount;
 
 void init_NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock()
 {
     NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock_uiLockCount = 0;
 }
-}   // namespace ns_init_NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock

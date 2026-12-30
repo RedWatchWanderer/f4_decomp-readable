@@ -225,7 +225,6 @@ namespace hkbInternal {
 }   // namespace ns_hkbInternal_hks_HashTable_searchTableForNext
 
 // @f4 0x141a1d2d0
-namespace ns_hkbInternal_hks_HashTable_hashPartAllocationToNodes {
 struct Header {
     uint64_t unk00;
     uint64_t unk08;
@@ -239,7 +238,6 @@ void* hkbInternal_hks_HashTable_hashPartAllocationToNodes(const Header* header, 
     uint32_t index = header->count + 1;
     return base + (uint64_t)(index * 3) * 8;
 }
-}   // namespace ns_hkbInternal_hks_HashTable_hashPartAllocationToNodes
 
 // @f4 0x141a1d2f0
 namespace ns_hkbInternal_hks_HashTable_hashNodesToAllocation {
@@ -462,7 +460,6 @@ int hkbInternal_hks_BytecodeWriter_dumpFunction(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction
 
 // @f4 0x141a1d580
-namespace ns_hkbInternal_hks_BytecodeWriter_getGcTable {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -478,10 +475,8 @@ uint64_t hkbInternal_hks_BytecodeWriter_getGcTable(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeWriter_getGcTable
 
 // @f4 0x141a1d590
-namespace ns_hkbInternal_hks_BytecodeWriter_getGcPrev {
 struct Obj
 {
     char pad[56];
@@ -493,7 +488,6 @@ void* Obj::hkbInternal_hks_BytecodeWriter_getGcPrev()
 {
     return f;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeWriter_getGcPrev
 
 // @f4 0x141a1d5a0
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);

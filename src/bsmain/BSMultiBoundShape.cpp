@@ -365,7 +365,6 @@ const NiRTTI* BSMultiBoundShape::GetRTTI() const
 }   // namespace ns_BSMultiBoundShape_GetRTTI
 
 // @f4 0x141cc2e80
-namespace ns_BSOcclusionShape_QCullResult {
 struct UnknownRecord
 {
     int unk00;
@@ -394,7 +393,6 @@ int BSOcclusionShape_QCullResult(const UnknownRecord* record)
 {
     return record->unk50;
 }
-}   // namespace ns_BSOcclusionShape_QCullResult
 
 // @f4 0x142af4960
 struct TypeRegistration;

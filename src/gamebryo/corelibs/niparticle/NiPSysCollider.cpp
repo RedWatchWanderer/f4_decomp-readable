@@ -207,7 +207,6 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 }   // namespace ns_NiPSysCollider_LinkObject
 
 // @f4 0x141c80e00
-namespace ns_NiPSysCollider_RegisterStreamables {
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
 struct NiPSysCollider_RegisterStreamables_Sub {
@@ -238,10 +237,8 @@ extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStream
     }
     return true;
 }
-}   // namespace ns_NiPSysCollider_RegisterStreamables
 
 // @f4 0x141c80e50
-namespace ns_NiPSysCollider_SaveBinary {
 // NiPSysCollider_SaveBinary: 189 bytes, NiPSysCollider, virtual function slot 30 (src: RTTI).
 
 // The byte sink reached through the context object. src: virtual call at +0x30 on the
@@ -313,7 +310,6 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
     ctx->WriteObject(self->p30);
     ctx->WriteObject(self->p38);
 }
-}   // namespace ns_NiPSysCollider_SaveBinary
 
 // @f4 0x141c81020
 namespace ns_NiPSysCollider_Resolve {

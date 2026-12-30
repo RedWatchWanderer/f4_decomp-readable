@@ -2605,7 +2605,6 @@ int BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent
 
 // @f4 0x140a5f6b0
-namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent {
 void BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived();
 
 int BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent()
@@ -2613,7 +2612,6 @@ int BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent()
     BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent
 
 // @f4 0x140a5f6c0
 namespace ns_BSTValueEventSource_ConditionBoyEvent_ProcessEvent {
@@ -5174,7 +5172,6 @@ void BSTArray_RemoveFast_ConditionBoyEvent(void* storage, uint32_t first, uint32
 }   // namespace ns_BSTArray_RemoveFast_ConditionBoyEvent
 
 // @f4 0x140a62120
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState {
 void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5188,10 +5185,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storag
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState
 
 // @f4 0x140a62180
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5205,10 +5200,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a621e0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5222,7 +5215,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a62240
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent {
@@ -5242,7 +5234,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* s
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a622a0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5256,10 +5247,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* stora
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent
 
 // @f4 0x140a62300
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5273,10 +5262,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a62360
-namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5290,7 +5277,6 @@ void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(vo
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140a623c0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState {
@@ -5344,7 +5330,6 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* storage, uin
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent
 
 // @f4 0x140a624e0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent {
 void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5358,7 +5343,6 @@ void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent
 
 // @f4 0x140a62540
 namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent {
@@ -5412,7 +5396,6 @@ void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* st
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a62670
-namespace ns_BSTOptional_SaveLoadMessageStringData_SetValue {
 extern "C" void BSFixedStringCS_operator_assign(void* self);
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" void BSFixedStringCS_ctor_2(void* self);
@@ -5435,7 +5418,6 @@ extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* o
     BSFixedString_ctor_2(&self->unk08, &other->unk08);
     self->unk10 = 1;
 }
-}   // namespace ns_BSTOptional_SaveLoadMessageStringData_SetValue
 
 // @f4 0x140a62750
 namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValue {
@@ -6988,7 +6970,6 @@ void init_DEG_1_HUDDataModel()
 }   // namespace ns_init_DEG_1_HUDDataModel
 
 // @f4 0x142a7fa30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel {
 extern unsigned char EmptyIdentifierSC_HUDDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6996,7 +6977,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDataModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel
 
 // @f4 0x142a7fb00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDataModel {
@@ -7073,7 +7053,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDDataModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDDataModel
 
 // @f4 0x142bca0e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDataModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7088,4 +7067,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDataModel

@@ -175,7 +175,6 @@ bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTrigger
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_GetEnabledImpl
 
 // @f4 0x140f9b750
-namespace ns_BSPassByTargetTriggerModifierInterface_GetInfoImpl {
 // Callees and data bound by address in the shared symbol map.
 void  PlayerCamera_GetCameraPosition(void* context, void* out, bool flag);
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -249,7 +248,6 @@ void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, SourceRef* s
     __m128 v = _mm_load_ps(found->bounds);
     _mm_store_ps((float*)result, _mm_and_ps(v, DirectX_g_XMMask3));
 }
-}   // namespace ns_BSPassByTargetTriggerModifierInterface_GetInfoImpl
 
 // @f4 0x140f9b800
 namespace ns_BSPassByTargetTriggerModifierInterface_GetMovementDirectionImpl {
@@ -467,7 +465,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPass
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142ab4070
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSPassByTargetTriggerModifierInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -475,7 +472,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142ab4080
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface {
@@ -532,7 +528,6 @@ void init_DEG_1_BSPassByTargetTriggerModifierInterface()
 }
 
 // @f4 0x142ab40f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface {
 extern unsigned char EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -540,7 +535,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPassByTargetTriggerModifierInter
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142ab4100
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface {

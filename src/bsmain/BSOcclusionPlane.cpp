@@ -492,7 +492,6 @@ bool CornerBounds::BSOcclusionPlane_CompletelyWithinFrustum(const CullingFrustum
 }   // namespace ns_BSOcclusionPlane_CompletelyWithinFrustum
 
 // @f4 0x141ccaf40
-namespace ns_BSOcclusionPlane_GetJoinedPlaneType {
 struct BSOcclusionPlane_GetJoinedPlaneType_Struct
 {
     uint8_t unk000[0x110];
@@ -512,7 +511,6 @@ extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoin
     }
     return 0;
 }
-}   // namespace ns_BSOcclusionPlane_GetJoinedPlaneType
 
 // @f4 0x141ccaf80
 class BSPortal;
@@ -564,7 +562,6 @@ const NiRTTI* BSOcclusionPlane::GetRTTI() const
 }
 
 // @f4 0x141ccb010
-namespace ns_NiMatrix3_GetRow_BSOcclusionPlane {
 
 
 // NiMatrix3::GetRow  // src: PDB 1.10.155
@@ -574,7 +571,6 @@ void NiMatrix3_GetRow_BSOcclusionPlane(NiMatrix3* pThis, unsigned int uiRow, flo
     pRow[1] = *(&pThis->m_pEntry[1].v.x + uiRow);
     pRow[2] = *(&pThis->m_pEntry[2].v.x + uiRow);
 }
-}   // namespace ns_NiMatrix3_GetRow_BSOcclusionPlane
 
 // @f4 0x141ccb030
 // lea rax, [rcx + 0x60]. // src: reasoned name

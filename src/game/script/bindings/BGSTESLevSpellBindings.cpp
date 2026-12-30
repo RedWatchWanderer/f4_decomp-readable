@@ -92,7 +92,6 @@ void mem_LeveledSpell_AddForm(BSScript::IVirtualMachine* apVM, unsigned int auiS
 }   // namespace ns_GameScript_mem_LeveledSpell_AddForm
 
 // @f4 0x1413f3760
-namespace ns_GameScript_BindTESLevSpellTypeToScript {
 // Registers form type 0x55 under the name "LeveledSpell" with the captured registry.
 
 class TypeRegistry
@@ -119,11 +118,9 @@ void RegisterLeveledSpell::GameScript_BindTESLevSpellTypeToScript()
 {
 	registry->Register(0x55, "LeveledSpell");
 }
-}   // namespace ns_GameScript_BindTESLevSpellTypeToScript
 
 // @f4 0x1413f38f0
 #pragma push_macro("F4_LEVELED_LIST_DECL")
-namespace ns_GameScript_BindTESLevSpellToScript_mem_LeveledSpell_Revert_LeveledSpell_Revert {
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
 #endif
@@ -133,7 +130,6 @@ void GameScript_BindTESLevSpellToScript_mem_LeveledSpell_Revert_LeveledSpell_Rev
 {
     owner->list.RemoveAllScriptAddedLeveledObjects();
 }
-}   // namespace ns_GameScript_BindTESLevSpellToScript_mem_LeveledSpell_Revert_LeveledSpell_Revert
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
 // @f4 0x1413f3900
@@ -443,7 +439,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESLevSpell_ExtractFromVariable
 
 // @f4 0x1413f3e20
-namespace ns_BSScript_NativeFunction0_TESLevSpell_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -455,10 +450,8 @@ bool BSScript_NativeFunction0_TESLevSpell_void_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESLevSpell_void_HasStub
 
 // @f4 0x1413f3e30
-namespace ns_BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub {
 class BSFile;
 class TESFile {
 public:
@@ -474,10 +467,8 @@ bool TESFile::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_Has
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub
 
 // @f4 0x1413f3e40
-namespace ns_BSScript_SelfTraits_TESLevSpell_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevSpell_IsValid();
@@ -489,7 +480,6 @@ bool NiObject::BSScript_SelfTraits_TESLevSpell_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESLevSpell_IsValid
 
 // @f4 0x1413f3e50
 namespace ns_BSScript_NativeFunction0_TESLevSpell_void_MarshallAndDispatch {

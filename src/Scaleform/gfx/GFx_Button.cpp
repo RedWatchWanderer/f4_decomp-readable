@@ -1713,7 +1713,6 @@ void* Scaleform_GFx_Button_GetCharacterDef(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_Button_GetCharacterDef
 
 // @f4 0x142273f30
-namespace ns_Scaleform_GFx_Button_GetCharacters_ButtonRecord {
 struct Element
 {
     uint64_t unk00;
@@ -1772,7 +1771,6 @@ Element* Scaleform_GFx_Button_GetCharacters_ButtonRecord(Container* container, i
     }
     return &container->elements[slot];
 }
-}   // namespace ns_Scaleform_GFx_Button_GetCharacters_ButtonRecord
 
 // @f4 0x1422742c0
 namespace ns_Scaleform_GFx_Button_GetRectBounds {
@@ -4054,7 +4052,6 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
 }   // namespace ns_Scaleform_GFx_Button_UnloadCharactersForState
 
 // @f4 0x142b21310
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Button {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4070,4 +4067,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Button()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Button

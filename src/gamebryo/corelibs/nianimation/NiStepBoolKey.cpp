@@ -84,10 +84,8 @@ void RegisterHandlerSlot(int a, int b) {
 }
 
 // @f4 0x141c50130
-namespace ns_NiStepBoolKey_SaveToStream {
 void NiBoolKey_SaveBinary(void* self, void** e);
 void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiBoolKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiStepBoolKey_SaveToStream
 
 // @f4 0x141c50190
 namespace ns_NiStepBoolKey_Copy {

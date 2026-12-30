@@ -6,7 +6,6 @@
 #include <atomic>
 
 // @f4 0x1428a7370
-namespace ns_Umbra_DownsampledDepthBuffer_ctor {
 struct DepthSurface {
     char surfaceState[0x590];
     float* depth;
@@ -42,4 +41,3 @@ TileDepths Umbra_DownsampledDepthBuffer_ctor(void*, void*, void*, const DepthSur
     }
     return result;
 }
-}   // namespace ns_Umbra_DownsampledDepthBuffer_ctor

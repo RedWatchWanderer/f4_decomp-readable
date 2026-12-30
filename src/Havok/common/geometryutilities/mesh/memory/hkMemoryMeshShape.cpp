@@ -476,7 +476,6 @@ void hkArrayBase<hkMemoryMeshShape::Section>::_clearAndDeallocate(hkMemoryAlloca
 }   // namespace ns_hkArrayBase_hkMemoryMeshShape_Section_clearAndDeallocate
 
 // @f4 0x141f5cab0
-namespace ns_hkArrayBase_hkMemoryMeshShape_Section_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -510,7 +509,6 @@ LocalHashSlot* hkArrayBase_hkMemoryMeshShape_Section_reserve(LocalHashTable* tab
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMemoryMeshShape_Section_reserve
 
 // @f4 0x141f5cb00
 namespace ns_hkArrayBase_hkMemoryMeshShape_Section_setSize {
@@ -781,7 +779,6 @@ void* hkMemoryMeshShape::getMesh() const
 }   // namespace ns_hkMemoryMeshShape_getName
 
 // @f4 0x141f5cce0
-namespace ns_hkMeshShape_getName {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -791,7 +788,6 @@ public:
 int BGSActionData::hkMeshShape_getName() {
     return 0;
 }
-}   // namespace ns_hkMeshShape_getName
 
 // @f4 0x141f5ccf0
 namespace ns_hkArrayBase_hkMemoryMeshShape_Section_getSize {

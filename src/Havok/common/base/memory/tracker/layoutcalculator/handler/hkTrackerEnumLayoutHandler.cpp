@@ -11,7 +11,6 @@ void hkTrackerEnumLayoutHandler_getReferences() {
 }
 
 // @f4 0x141ac6280
-namespace ns_hkTrackerEnumLayoutHandler_getSize {
 // src: PC_PDB_2019 0x141ac6280
 
 
@@ -31,4 +30,3 @@ unsigned __int64 hkTrackerEnumLayoutHandler::getSize(const hkTrackerTypeTreeNode
     const hkTrackerTypeTreeNode* nextType = containedType->m_next;
     return layoutCalc->calcTypeSize(nextType);
 }
-}   // namespace ns_hkTrackerEnumLayoutHandler_getSize

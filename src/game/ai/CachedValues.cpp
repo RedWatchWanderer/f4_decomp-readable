@@ -314,7 +314,6 @@ void Object::CachedValues_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380
-namespace ns_CachedValues_SetActorValueDirty {
 struct CachedValues_SetActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -342,10 +341,8 @@ void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(cons
     if (slot >= 0)
         slots[(uint32_t)slot].dirty = true;
 }
-}   // namespace ns_CachedValues_SetActorValueDirty
 
 // @f4 0x140e923a0
-namespace ns_CachedValues_IsPermanentActorValueDirty {
 struct CachedValues_IsPermanentActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -374,10 +371,8 @@ bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActo
         return slots[(uint32_t)slot].dirty;
     return false;
 }
-}   // namespace ns_CachedValues_IsPermanentActorValueDirty
 
 // @f4 0x140e923c0
-namespace ns_CachedValues_SetPermanentActorValueDirty {
 struct CachedValues_SetPermanentActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -405,10 +400,8 @@ void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentAc
     if (slot >= 0)
         slots[(uint32_t)slot].dirty = true;
 }
-}   // namespace ns_CachedValues_SetPermanentActorValueDirty
 
 // @f4 0x140e923e0
-namespace ns_CachedValues_GetCachedActorValue {
 // The indexed argument; only the signed index is read.  src: reasoned name
 struct LookupArg {
     uint8_t m_pad00[0x17c];
@@ -439,7 +432,6 @@ float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
 
     return 0.0f;
 }
-}   // namespace ns_CachedValues_GetCachedActorValue
 
 // @f4 0x140e92400
 namespace ns_CachedValues_GetCachedActorValue_float {
@@ -475,7 +467,6 @@ bool CachedValues::GetCachedActorValue(ActorValueInfo& info, float& value)
 }   // namespace ns_CachedValues_GetCachedActorValue_float
 
 // @f4 0x140e92430
-namespace ns_CachedValues_SetCachedActorValue {
 void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
     int32_t idx = *(const int32_t*)(info + 0x17C);
     if (idx >= 0) {
@@ -483,10 +474,8 @@ void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
         (*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer)[(uint32_t)idx * 8ULL + 4] = 0;
     }
 }
-}   // namespace ns_CachedValues_SetCachedActorValue
 
 // @f4 0x140e92460
-namespace ns_CachedValues_GetCachedPermanentActorValue {
 struct CachedValues_GetCachedPermanentActorValue_Slot
 {
     float    value;
@@ -515,7 +504,6 @@ float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPer
         return slots[(uint32_t)slot].value;
     return 0.0f;
 }
-}   // namespace ns_CachedValues_GetCachedPermanentActorValue
 
 // @f4 0x140e92480
 namespace ns_CachedValues_GetCachedPermanentActorValue_float {
@@ -575,7 +563,6 @@ void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float
 }   // namespace ns_CachedValues_SetCachedPermanentActorValue
 
 // @f4 0x140e924e0
-namespace ns_CachedValues_ClearCachedActorValues {
 struct CachedValues_ClearCachedActorValues_Struct {
     uint64_t unk00[6];
     uint64_t unk30;
@@ -606,7 +593,6 @@ extern "C" void CachedValues_ClearCachedActorValues(CachedValues_ClearCachedActo
         } while (j < self->unk58);
     }
 }
-}   // namespace ns_CachedValues_ClearCachedActorValues
 
 // @f4 0x140e92530
 namespace ns_LoadCachedActorValues {

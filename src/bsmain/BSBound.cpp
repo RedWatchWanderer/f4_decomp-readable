@@ -19,7 +19,6 @@ BSBound* BSBound_CreateClone(BSBound* self)
 }   // namespace ns_BSBound_CreateClone
 
 // @f4 0x141cd76f0
-namespace ns_BSBound_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -58,7 +57,6 @@ void BSBound_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u2c2 = apThis->u2c;
 	apArg1->u2c = u2c2;
 }
-}   // namespace ns_BSBound_CopyMembers
 
 // @f4 0x141cd7740
 namespace ns_BSBound_LoadBinary {
@@ -97,7 +95,6 @@ void BSBound::LoadBinary(NiStream& stream)
 }   // namespace ns_BSBound_LoadBinary
 
 // @f4 0x141cd7780
-namespace ns_BSBound_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSBound_LinkObject(void)
@@ -105,10 +102,8 @@ void BSBound_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSBound_LinkObject
 
 // @f4 0x141cd7790
-namespace ns_BSBound_RegisterStreamables {
 unsigned char NiExtraData_RegisterStreamables();
 
 bool BSBound_RegisterStreamables()
@@ -116,7 +111,6 @@ bool BSBound_RegisterStreamables()
     unsigned char result = NiExtraData_RegisterStreamables();
     return result == 0;
 }
-}   // namespace ns_BSBound_RegisterStreamables
 
 // @f4 0x141cd77b0
 uint64_t NiExtraData_SaveBinary();
@@ -335,7 +329,6 @@ bool BSBound_KeepForExport(const BSBound*)
 }
 
 // @f4 0x141cd7ae0
-namespace ns_BSBound_SetCenter {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -362,17 +355,14 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* src)
     dest->unk1c = src->unk04;
     dest->unk20 = src->unk08;
 }
-}   // namespace ns_BSBound_SetCenter
 
 // @f4 0x141cd7b00
-namespace ns_BSBound_SetExtents {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* src) {
     dest[9] = src[0];
     dest[10] = src[1];
     dest[11] = src[2];
 }
-}   // namespace ns_BSBound_SetExtents
 
 // @f4 0x142af4d80
 namespace ns_init_BSBound_TagS {

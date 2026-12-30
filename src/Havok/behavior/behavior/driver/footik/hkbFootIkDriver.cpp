@@ -524,7 +524,6 @@ float Obj::hkbFootIkDriver_getTimestep()
 }   // namespace ns_hkbFootIkDriver_getTimestep
 
 // @f4 0x141726400
-namespace ns_hkbFootIkDriver_getInternalLegData {
 struct FunHost {
     uint64_t unk00;
     uint64_t unk08;
@@ -534,7 +533,6 @@ struct FunHost {
 uint64_t* hkbFootIkDriver_getInternalLegData(FunHost* host) {
     return &host->field10;
 }
-}   // namespace ns_hkbFootIkDriver_getInternalLegData
 
 // @f4 0x141726410
 void hkbFootIkDriver_reset();
@@ -1549,7 +1547,6 @@ void Array::hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_set
 }   // namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize
 
 // @f4 0x14172a7a0
-namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize {
 // The array this routine grows: data, element count and capacity (the top two
 // capacity bits are flags).
 struct ResizeTarget {
@@ -1583,4 +1580,3 @@ void hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize(ResizeTarget* self, 
         self->size = newSize;
     }
 }
-}   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize

@@ -1702,7 +1702,6 @@ char const* TerminalMenuUtils::GetLoginScreenText()
 }   // namespace ns_TerminalMenuUtils_GetLoginScreenText
 
 // @f4 0x140bcb980
-namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call {
 void ExtraDataList_GetUniqueID(char*, char*, char*);
 char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
 
@@ -1731,7 +1730,6 @@ uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* self, char* arItem)
     }
     return 0;
 }
-}   // namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call
 
 // @f4 0x140bcb9f0
 namespace ns_TerminalMenuUtils_GetCurrentHolotape {
@@ -3627,7 +3625,6 @@ int Find_HackingGame(Object* object, const uint32_t& key, uint32_t startIndex)
 }   // namespace ns_Find_HackingGame
 
 // @f4 0x140bcf770
-namespace ns_Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int {
 struct Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -3657,7 +3654,6 @@ extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_i
     }
     return index;
 }
-}   // namespace ns_Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int
 
 // @f4 0x140bcf7c0
 namespace ns_FindFirstGreaterEqualSorted_HackingGame {
@@ -4669,7 +4665,6 @@ void HeapSortArray::HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocat
 }   // namespace ns_HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator
 
 // @f4 0x140bd0580
-namespace ns_IsInArray_TerminalMenu {
 bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
 {
     const uint8_t* base = static_cast<const uint8_t*>(arr);
@@ -4683,7 +4678,6 @@ bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
     }
     return idx != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_IsInArray_TerminalMenu
 
 // @f4 0x140bd05e0
 namespace ns_BSTScatterTableBase_KillTable_TerminalMenu {
@@ -5585,7 +5579,6 @@ void* BSStaticStringT_21_operator_add_assign(void* apThis)
 }   // namespace ns_BSStaticStringT_21_operator_add_assign
 
 // @f4 0x140bd1820
-namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_operator_add_assign {
 extern "C" {
 bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -5638,7 +5631,6 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     }
     return *this;
 }
-}   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_operator_add_assign
 
 // @f4 0x140bd19b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu {
@@ -6702,7 +6694,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2
 
 // @f4 0x140bd29d0
-namespace ns_BSTScatterTableBase_GetAtImpl_TerminalMenu {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -6732,7 +6723,6 @@ bool BSTScatterTableBase_GetAtImpl_TerminalMenu(uint8_t* self, const uint64_t* k
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TerminalMenu
 
 // @f4 0x140bd2a80
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback {
@@ -6865,13 +6855,11 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResults
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback
 
 // @f4 0x140bd2b50
-namespace ns_HackingGame_GetNumCharsPerColumn {
 // src: reasoned — constant 0xc0
 int HackingGame_GetNumCharsPerColumn()
 {
     return 0xc0;
 }
-}   // namespace ns_HackingGame_GetNumCharsPerColumn
 
 // @f4 0x140bd2b60
 namespace ns_HackingGame_GetNumSelectableChars {
@@ -7003,12 +6991,10 @@ void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd(BSTObje
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x140bd2d30
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT {
 void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x140bd2d40
 namespace ns_TerminalRunResultsCallback_QActive {
@@ -7121,7 +7107,6 @@ void BGSTerminal_QHeaderTextOverride(Object* apArg1)
 }   // namespace ns_BGSTerminal_QHeaderTextOverride
 
 // @f4 0x140bd2dd0
-namespace ns_BGSHackTerminal_QIndex {
 // mov eax, dword ptr [rip -> BGSHackTerminal_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSHackTerminal_uiIndex; }
@@ -7130,7 +7115,6 @@ int BGSHackTerminal_QIndex(void)
 {
     return BGSHackTerminal_uiIndex;
 }
-}   // namespace ns_BGSHackTerminal_QIndex
 
 // @f4 0x140bd2de0
 namespace ns_BGSTerminal_BodyTextItem_QItemText {
@@ -7151,10 +7135,8 @@ void *ReturnPointerValue(void *value) { return value; }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QKey
 
 // @f4 0x140bd2e10
-namespace ns_BSTScatterTableEntry_QKey_TerminalMenu {
 // src: reasoned name: echoes the input pointer.
 void *EchoPointer(void *value) { return value; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TerminalMenu
 
 // @f4 0x140bd2e20
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QLength {

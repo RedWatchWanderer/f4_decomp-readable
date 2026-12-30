@@ -596,7 +596,6 @@ void Scaleform_Ptr_Scaleform_Render_TextureManager_Clear(void** param) {
 }
 
 // @f4 0x14233d470
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget {
 // An object whose work needs the pointer at +0x10.
 struct Guarded
 {
@@ -615,7 +614,6 @@ int Guarded::Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarg
 		return 0;
 	return Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget();
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget
 
 // @f4 0x14233d680
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy {
@@ -844,7 +842,6 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(Object* apArg1)
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame
 
 // @f4 0x14233d790
-namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer {
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeE
 {
@@ -857,7 +854,6 @@ void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE
 {
     return node->unk10;
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer
 
 // @f4 0x14233d7a0
 namespace ns_Scaleform_List_GetFirst_RBGenericImpl {
@@ -1123,7 +1119,6 @@ bool Scaleform_Render_RBGenericImpl_MatchSize(void* unused, int32_t mode, const 
 }   // namespace ns_Scaleform_Render_RBGenericImpl_MatchSize
 
 // @f4 0x14233d980
-namespace ns_Scaleform_List_PushFront_RBGenericImpl {
 // Reasoned: a circular list node (next at 0x00, previous at 0x08); links a node in before this head.
 struct Scaleform_List_PushFront_RBGenericImpl_Node
 {
@@ -1141,7 +1136,6 @@ void Scaleform_List_PushFront_RBGenericImpl_Node::Scaleform_List_PushFront_RBGen
     prev->next = node;
     prev = node;
 }
-}   // namespace ns_Scaleform_List_PushFront_RBGenericImpl
 
 // @f4 0x14233d9a0
 void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)

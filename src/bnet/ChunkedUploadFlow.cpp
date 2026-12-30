@@ -363,7 +363,6 @@ bool bnet_ChunkedUploadFlow_DoIsCompleted(Object* apArg1)
 }   // namespace ns_bnet_ChunkedUploadFlow_DoIsCompleted
 
 // @f4 0x1426176f0
-namespace ns_bnet_ChunkedUploadFlow_GetProgress {
 extern const float real_3f800000;
 extern const float real_3f733333;
 
@@ -395,7 +394,6 @@ float LoadProgress::bnet_ChunkedUploadFlow_GetProgress() {
     }
     return progress;
 }
-}   // namespace ns_bnet_ChunkedUploadFlow_GetProgress
 
 // @f4 0x142618040
 namespace ns_bnet_ChunkedUploadFlow_OnCurrentUploadCancelled {
@@ -748,7 +746,6 @@ void bnet_ChunkedUploadFlow_OnFileCompleted(Context* context, void* arg2, void* 
 }   // namespace ns_bnet_ChunkedUploadFlow_OnFileCompleted
 
 // @f4 0x142618440
-namespace ns_bnet_ChunkedUploadFlow_OnResultDestruction {
 struct Request;
 
 struct Primary
@@ -775,7 +772,6 @@ void Flow::bnet_ChunkedUploadFlow_OnResultDestruction(Request* req)
     }
     pending = 0;
 }
-}   // namespace ns_bnet_ChunkedUploadFlow_OnResultDestruction
 
 // @f4 0x142618a10
 namespace ns_bnet_ChunkedUploadFlow_UploadNextChunk {

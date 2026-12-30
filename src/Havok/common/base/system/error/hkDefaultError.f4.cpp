@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141997440
-namespace ns_hkDefaultError_showMessage {
 // Havok 2014.1 hkStackTracer.h, only what this function uses.
 class hkStackTracer
 {
@@ -69,4 +68,3 @@ void hkDefaultError::showMessage(const char* what, int id, const char* desc, con
 		}
 	}
 }
-}   // namespace ns_hkDefaultError_showMessage

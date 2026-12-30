@@ -425,7 +425,6 @@ void CellLoaderTask::Run()
 }   // namespace ns_CellLoaderTask_Run
 
 // @f4 0x140391690
-namespace ns_CellLoaderTask_Finish {
 extern "C" {
     extern void* pIOManager_2;
     extern void IOManager_AddPostProcessTask(void* rcx, void* rdx);
@@ -448,7 +447,6 @@ extern "C" void CellLoaderTask_Finish(CellLoaderTask_Finish_Object* self)
         IOManager_AddPostProcessTask(arg_rcx, arg_rdx);
     }
 }
-}   // namespace ns_CellLoaderTask_Finish
 
 // @f4 0x1403916c0
 namespace ns_CellLoaderTask_PostProcess {
@@ -682,7 +680,6 @@ void CellLoaderTask::GenerateKey()
 }   // namespace ns_CellLoaderTask_GenerateKey
 
 // @f4 0x140391920
-namespace ns_CellLoaderTask_GetKey {
 struct CellLoaderTask_GetKey_Data
 {
     uint8_t  unk00[0x14];
@@ -708,10 +705,8 @@ uint32_t CellLoaderTask_GetKey_Object::CellLoaderTask_GetKey() const
         return data ? data->id : 0;
     return (high << 16) | low;
 }
-}   // namespace ns_CellLoaderTask_GetKey
 
 // @f4 0x140391950
-namespace ns_CellLoaderTask_GetCanCancel {
 // Reasoned: moves the state from 0 to 6; true when it was 0.
 struct CellLoaderTask_GetCanCancel_Task
 {
@@ -725,10 +720,8 @@ bool CellLoaderTask_GetCanCancel_Task::CellLoaderTask_GetCanCancel()
 {
     return _InterlockedCompareExchange(&state, 6, 0) == 0;
 }
-}   // namespace ns_CellLoaderTask_GetCanCancel
 
 // @f4 0x140391970
-namespace ns_CellLoaderTask_GetCanAttach {
 // Reasoned: moves the state from 2 to 3; true when the state was 2 or 3.
 struct CellLoaderTask_GetCanAttach_Task
 {
@@ -743,10 +736,8 @@ bool CellLoaderTask_GetCanAttach_Task::CellLoaderTask_GetCanAttach()
     uint32_t previous = _InterlockedCompareExchange(&state, 3, 2);
     return previous - 2 <= 1;
 }
-}   // namespace ns_CellLoaderTask_GetCanAttach
 
 // @f4 0x140391990
-namespace ns_CellLoaderTask_CancelAuxLoad {
 extern "C" {
     extern void* pIOManager_2;
     extern void IOManager_TryCancelTask(void* rcx, void* rdx, uint32_t r8);
@@ -768,7 +759,6 @@ extern "C" void CellLoaderTask_CancelAuxLoad(CellLoaderTask_CancelAuxLoad_Object
         IOManager_TryCancelTask(rcx_param, rdx, 0);
     }
 }
-}   // namespace ns_CellLoaderTask_CancelAuxLoad
 
 // @f4 0x1403919b0
 namespace ns_ExteriorCellLoader_ctor {
@@ -980,7 +970,6 @@ bool ExteriorCellLoader::CellIsQueued(short aiCellX, short aiCellY) const
 }   // namespace ns_ExteriorCellLoader_CellIsQueued_short
 
 // @f4 0x140392250
-namespace ns_ExteriorCellLoader_QueueCellLoad {
 extern void ExteriorCellLoader_QueueCellLoad(void *owner, uint32_t mode, void *object,
     uint16_t kind, uint16_t subtype, uint8_t options, uint32_t extra,
     bool immediate);
@@ -989,7 +978,6 @@ void DispatchDefaultObjectRequest(void *owner, void *object, uint16_t kind,
                                   uint16_t subtype, uint8_t options) {
   ExteriorCellLoader_QueueCellLoad(owner, 0, object, kind, subtype, options, 0, false);
 }
-}   // namespace ns_ExteriorCellLoader_QueueCellLoad
 
 // @f4 0x140392290
 void ExteriorCellLoader_ClearData();
@@ -1054,14 +1042,12 @@ void ExteriorCellLoader_TryCancelInterior(Loader* self, unsigned int key)
 }   // namespace ns_ExteriorCellLoader_TryCancelInterior
 
 // @f4 0x140392f80
-namespace ns_ExteriorCellLoader_QueuedCellCount {
 struct Obj {
     char m_pad_0x0[0x14];
     int m_a;
     int m_b;
 };
 int ExteriorCellLoader_QueuedCellCount(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_ExteriorCellLoader_QueuedCellCount
 
 // @f4 0x140392f90
 namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells {
@@ -1691,7 +1677,6 @@ unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* a
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl
 
 // @f4 0x1403934b0
-namespace ns_ExteriorCellLoader_lambda_eac3d95a_operator_call {
 extern "C" int BGSOpenCloseForm_GetOpenState(void* self);
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" void TESObjectDOOR_AttachTransitionCell(void* self);
@@ -1709,7 +1694,6 @@ extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, voi
     }
     return 1;
 }
-}   // namespace ns_ExteriorCellLoader_lambda_eac3d95a_operator_call
 
 // @f4 0x140393520
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -3231,7 +3215,6 @@ Holder* Holder::BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask(uint32_
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask
 
 // @f4 0x140394eb0
-namespace ns_NiPointer_CellLoaderTask_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3257,7 +3240,6 @@ void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags)
     }
     return self;
 }
-}   // namespace ns_NiPointer_CellLoaderTask_scalar_deleting_dtor
 
 // @f4 0x140394f20
 namespace ns_CellLoaderTask_scalar_deleting_dtor {
@@ -3408,7 +3390,6 @@ void* UintNiPointerCellLoaderTaskEntryAllocator::BSTScatterTableHeapAllocator_Al
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CellLoaderTask
 
 // @f4 0x1403950e0
-namespace ns_BSTObjectArena_Begin_CellLoaderTask {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -3452,7 +3433,6 @@ inline CursorPair CursorLinkPair(CursorRange* range) {
 CursorPair CursorRange::BSTObjectArena_Begin_CellLoaderTask() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
-}   // namespace ns_BSTObjectArena_Begin_CellLoaderTask
 
 // @f4 0x140395190
 namespace ns_BSTObjectArena_Clear_CellLoaderTask {
@@ -3749,20 +3729,16 @@ void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask()
 }
 
 // @f4 0x140395740
-namespace ns_BSTObjectArena_PageEnd_CellLoaderTask {
 void* BSTObjectArena_PageEnd_CellLoaderTask(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_CellLoaderTask
 
 // @f4 0x140395750
-namespace ns_BSTObjectArena_PageEndT_CellLoaderTask {
 void* BSTObjectArena_PageEndT_CellLoaderTask(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_CellLoaderTask
 
 // @f4 0x140395760
 namespace ns_BSTHashMapBase_QContainsKey_CellLoaderTask {
@@ -4356,7 +4332,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator
 
 // @f4 0x140396250
-namespace ns_BSTObjectArena_begin_CellLoaderTask {
 struct QueueRecord
 {
     void* payload;
@@ -4410,7 +4385,6 @@ QueueIterator PagedQueue::BSTObjectArena_begin_CellLoaderTask() const
         : QueueIterator(position, firstPage);
     return iterator;
 }
-}   // namespace ns_BSTObjectArena_begin_CellLoaderTask
 
 // @f4 0x1429cb170
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader {
@@ -4524,7 +4498,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader
 
 // @f4 0x1429cb220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader {
 extern unsigned char EmptyIdentifierSC_ExteriorCellLoader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4532,7 +4505,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExteriorCellLoader, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader
 
 // @f4 0x142b686a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

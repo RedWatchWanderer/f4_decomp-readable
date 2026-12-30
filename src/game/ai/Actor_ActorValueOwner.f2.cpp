@@ -192,7 +192,6 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ValueInfo* requested)
 }   // namespace ns_Actor_GetRestoreActorValueRate
 
 // @f4 0x140df7080
-namespace ns_Actor_RestoreActorValue {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -218,7 +217,6 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
     return;
 }
-}   // namespace ns_Actor_RestoreActorValue
 
 // @f4 0x140df7140
 namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2 {
@@ -854,7 +852,6 @@ void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, flo
 }
 
 // @f4 0x140df8260
-namespace ns_Actor_DamageResistanceModifiedCallback {
 void Actor_ResetArmorRating(void* a, void* b, void* c, float d);
 struct Inner { void** a; };
 struct Outer { Inner* inner; };
@@ -872,7 +869,6 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 		BSTArray_ForEach_lambda_9e2b9b08(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x40, &outer);
 	}
 }
-}   // namespace ns_Actor_DamageResistanceModifiedCallback
 
 // @f4 0x140df8360
 class ActorValueInfo;
@@ -1149,7 +1145,6 @@ void Actor::CheckActorValueDamaged(Actor* actor, const ActorValueInfo& info, flo
 }   // namespace ns_Actor_CheckActorValueDamaged_float
 
 // @f4 0x140dfa1f0
-namespace ns_Actor_ActorValueOwner_lambda_2ce5df49_operator_call {
 struct Iface58 {
     virtual void v00();
     virtual float Check(void* obj);
@@ -1175,7 +1170,6 @@ extern "C" bool Actor_ActorValueOwner_lambda_2ce5df49_operator_call(CheckFunctor
     *self->flag = obj && self->owner->iface.Check(obj) <= 0.0f;
     return !*self->flag;
 }
-}   // namespace ns_Actor_ActorValueOwner_lambda_2ce5df49_operator_call
 
 // @f4 0x140dfa9b0
 namespace ns_Actor_AlterActorValue_ModActorValueFunctor {

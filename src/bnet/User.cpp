@@ -13,7 +13,6 @@ TwoPointers* bnet_User_ctor(TwoPointers* ptr)
 }
 
 // @f4 0x1425df630
-namespace ns_bnet_User_dtor {
 struct RefCountBase
 {
     virtual void Destroy();
@@ -62,7 +61,6 @@ Object_bnet_User_dtor::~Object_bnet_User_dtor()
 {
     bnet_User_Logout(this);
 }
-}   // namespace ns_bnet_User_dtor
 
 // @f4 0x1425df890
 namespace ns_bnet_User_GetAccessToken {
@@ -109,7 +107,6 @@ uint8_t* Object::bnet_User_GetCdpAccessToken() const
 }   // namespace ns_bnet_User_GetCdpAccessToken
 
 // @f4 0x1425df8e0
-namespace ns_bnet_User_GetId {
 struct Node
 {
     void* unk00;
@@ -128,7 +125,6 @@ struct Holder
 
 // bnet_User_GetId: 22 bytes. No name is bound to this address in the symbol map.
 void* bnet_User_GetId(Holder* self){Node* view=self->view; void* cur=view->current; if((char*)view->last-(char*)cur) return cur; return &view->fallback;}
-}   // namespace ns_bnet_User_GetId
 
 // @f4 0x1425df900
 namespace ns_bnet_User_GetLoginToken {
@@ -331,7 +327,6 @@ bool TargetRef::bnet_User_HasLinkedGameAccount() const
 }   // namespace ns_bnet_User_HasLinkedGameAccount
 
 // @f4 0x1425dfa80
-namespace ns_bnet_User_HasSessionAuthentication {
 struct bnet_User_HasSessionAuthentication_Data
 {
     uint8_t  unk000[0x590];
@@ -349,7 +344,6 @@ bool bnet_User_HasSessionAuthentication_Ref::bnet_User_HasSessionAuthentication(
 {
     return data->length > 0;
 }
-}   // namespace ns_bnet_User_HasSessionAuthentication
 
 // @f4 0x1425dfd60
 namespace ns_bnet_User_Logout_Callback {

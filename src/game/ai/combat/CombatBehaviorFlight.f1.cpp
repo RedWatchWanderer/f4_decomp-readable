@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1411566b0
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorPerchAttack {
 struct CombatBehaviorPerchAttack
 {
     void** vtable;
@@ -51,4 +50,3 @@ void CombatBehaviorStack::Deallocate()
     char pad[8];
     pad[0] = 0;
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorPerchAttack

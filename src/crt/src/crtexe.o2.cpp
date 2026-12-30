@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x142936f90
-namespace ns_pre_cpp_init {
 struct Tag {};
 extern unsigned char RTC_Terminate[];
 extern unsigned char imp_getmainargs[];
@@ -50,7 +49,6 @@ void pre_cpp_init(Tag)
     }
     return;
 }
-}   // namespace ns_pre_cpp_init
 
 // @f4 0x142937000
 // src: reasoned name

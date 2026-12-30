@@ -10,18 +10,14 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141994760
-namespace ns_cleanupLoadedObjecthkAabb {
 void cleanupLoadedObjecthkAabb()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkAabb
 
 // @f4 0x141994770
-namespace ns_cleanupLoadedObjecthkAabbUint32 {
 void cleanupLoadedObjecthkAabbUint32()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkAabbUint32
 
 // @f4 0x142ae3bd0
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the

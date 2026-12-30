@@ -220,13 +220,11 @@ void* MovementPostUpdateArbiter_QClassArbiterType()
 }   // namespace ns_MovementPostUpdateArbiter_QClassArbiterType
 
 // @f4 0x142539470
-namespace ns_MovementPostUpdateArbiter_GetArbiterSaveType {
 // Virtual slot 3: the arbiter's stage index.
 unsigned char MovementPostUpdateArbiter_GetArbiterSaveType()
 {
     return 3;
 }
-}   // namespace ns_MovementPostUpdateArbiter_GetArbiterSaveType
 
 // @f4 0x142539480
 namespace ns_MovementPostUpdateArbiter_QClassArbiterSaveType {
@@ -566,14 +564,12 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
 }   // namespace ns_MovementPostUpdateArbiter_LoadGame
 
 // @f4 0x142539950
-namespace ns_MovementPostUpdateArbiter_GetMovementSpeed {
 struct Obj {
     char m_pad[0x38];
     float m_value;
 };
 
 float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
-}   // namespace ns_MovementPostUpdateArbiter_GetMovementSpeed
 
 // @f4 0x142539960
 namespace ns_MovementPostUpdateArbiter_GetMovementDirection {
@@ -938,7 +934,6 @@ void AutoRegisterCreator_dtor(void* self)
 }   // namespace ns_AutoRegisterCreator_dtor_MovementPostUpdateArbiter
 
 // @f4 0x142539ea0
-namespace ns_AutoRegisterFactory_dtor_MovementPostUpdateArbiter {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -949,7 +944,6 @@ void AutoRegisterFactory_dtor(void* self)
 {
     *(void**)self = IBSTCreator_MovementArbiter_vftable;
 }
-}   // namespace ns_AutoRegisterFactory_dtor_MovementPostUpdateArbiter
 
 // @f4 0x142539eb0
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor {
@@ -966,7 +960,6 @@ void AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor(void* sel
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor
 
 // @f4 0x142539ec0
-namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -977,7 +970,6 @@ void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor(void* self
 {
     *(void**)self = IBSTCreator_MovementArbiter_vftable;
 }
-}   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor
 
 // @f4 0x142539ef0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter {

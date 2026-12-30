@@ -14,7 +14,6 @@
 #include "types/hkStreamReader.h"
 
 // @f4 0x141941f10
-namespace ns_hkXmlStreamParser_advance {
 struct Object;
 
 struct Object
@@ -29,7 +28,6 @@ void hkXmlStreamParser_advance(Object* apArg1)
 {
     apArg1->mb0 = hkXmlStreamParser_advance_2(apArg1);
 }
-}   // namespace ns_hkXmlStreamParser_advance
 
 // @f4 0x141941fd0
 namespace ns_hkXmlStreamParser_getBlockName {
@@ -497,7 +495,6 @@ void hkXmlStreamParser::dumpParse(hkOstream& out)
 }   // namespace ns_hkXmlStreamParser_dumpParse
 
 // @f4 0x1419423a0
-namespace ns_hkXmlStreamParser_needsDecode {
 struct Range
 {
     const char* begin;
@@ -518,7 +515,6 @@ bool* hkXmlStreamParser_needsDecode(bool* result, Range* range)
     *result = false;
     return result;
 }
-}   // namespace ns_hkXmlStreamParser_needsDecode
 
 // @f4 0x1419423e0
 namespace ns_hkXmlStreamParser_decodeString {

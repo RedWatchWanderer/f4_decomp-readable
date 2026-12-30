@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14175ddd0
-namespace ns_hkBlockStreamBase_Stream_moveExclusiveRangeToBack {
 class hkThreadLocalBlockStreamAllocator;
 class hkBlockStreamAllocator;
 
@@ -74,4 +73,3 @@ void hkBlockStreamBase::Stream::moveExclusiveRangeToBack(
         m_blocks[previous]->m_next = m_blocks[previous + 1];
     m_blocks.back()->m_next = 0;
 }
-}   // namespace ns_hkBlockStreamBase_Stream_moveExclusiveRangeToBack

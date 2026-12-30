@@ -13,11 +13,9 @@
 #include "havok_base.h"
 
 // @f4 0x141a98960
-namespace ns_cleanupLoadedObjecthkxVertexAnimationUsageMap {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkxVertexAnimationUsageMap() {
 }
-}   // namespace ns_cleanupLoadedObjecthkxVertexAnimationUsageMap
 
 // @f4 0x141a989a0
 namespace ns_cleanupLoadedObjecthkxVertexAnimation {
@@ -692,7 +690,6 @@ void init_hkxVertexAnimationUsageMapClass()
 }   // namespace ns_init_hkxVertexAnimationUsageMapClass
 
 // @f4 0x142aea030
-namespace ns_init_hkxVertexAnimation_UsageMapClass_Members {
 extern uint64_t hkxVertexDescriptionDataUsageEnum;
 extern uint64_t hkxVertexAnimation_UsageMapClass_Members_0_m_enum;
 
@@ -700,4 +697,3 @@ void init_hkxVertexAnimation_UsageMapClass_Members()
 {
     hkxVertexAnimation_UsageMapClass_Members_0_m_enum = hkxVertexDescriptionDataUsageEnum;
 }
-}   // namespace ns_init_hkxVertexAnimation_UsageMapClass_Members

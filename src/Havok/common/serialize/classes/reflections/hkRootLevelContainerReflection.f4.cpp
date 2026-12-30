@@ -73,7 +73,6 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkRootLevelContainer_dtor
 
 // @f4 0x14174c860
-namespace ns_hkRootLevelContainer_scalar_deleting_dtor {
 // hkRootLevelContainer holds a heap array of named variants. // src: PDB 1.10.155
 class hkRootLevelContainer
 {
@@ -98,4 +97,3 @@ void* hkRootLevelContainer_scalar_deleting_dtor(hkRootLevelContainer* object, un
     }
     return object;
 }
-}   // namespace ns_hkRootLevelContainer_scalar_deleting_dtor

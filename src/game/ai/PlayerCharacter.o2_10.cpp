@@ -12,7 +12,6 @@
 // @f4 0x140ec58c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_SetupPlayerAudioOverrides {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -103,6 +102,5 @@ void SetupPlayerAudioOverrides(NiAVObject *apFirst, NiAVObject *apThird, const N
 }
 
 }  // namespace
-}   // namespace ns_SetupPlayerAudioOverrides
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -4,7 +4,6 @@
 #include "NiAVObject.h"
 
 // @f4 0x141d8bbd0
-namespace ns_bhkUtilFunctions_CreateUniquePhysicsSystem {
 
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -130,4 +129,3 @@ bool CreateUniquePhysicsSystem(NiAVObject& ar3d)
 }
 
 } // namespace bhkUtilFunctions
-}   // namespace ns_bhkUtilFunctions_CreateUniquePhysicsSystem

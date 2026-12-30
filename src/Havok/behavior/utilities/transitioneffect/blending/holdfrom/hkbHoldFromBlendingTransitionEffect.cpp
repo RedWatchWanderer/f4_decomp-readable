@@ -83,7 +83,6 @@ void hkbHoldFromBlendingTransitionEffect_activate(Object* apArg1)
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_activate
 
 // @f4 0x141f51210
-namespace ns_hkbHoldFromBlendingTransitionEffect_update {
 void hkbBlendingTransitionEffect_update();
 
 void hkbHoldFromBlendingTransitionEffect_update(void)
@@ -91,7 +90,6 @@ void hkbHoldFromBlendingTransitionEffect_update(void)
     hkbBlendingTransitionEffect_update();
     return;
 }
-}   // namespace ns_hkbHoldFromBlendingTransitionEffect_update
 
 // @f4 0x141f51220
 namespace ns_hkbHoldFromBlendingTransitionEffect_deactivate {

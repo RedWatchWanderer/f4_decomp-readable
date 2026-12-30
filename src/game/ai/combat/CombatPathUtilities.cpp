@@ -286,7 +286,6 @@ CombatPath* CombatPathUtilities::CreatePath(Actor* apActor, NiPoint3 const& arDe
 }   // namespace ns_CombatPathUtilities_CreatePath_NiPoint3
 
 // @f4 0x1411f79d0
-namespace ns_CombatPathUtilities_CreatePath_BGSWorldLocation {
 struct PosBlock {
     float x;
     float y;
@@ -322,10 +321,8 @@ void KindHolder::CombatPathUtilities_CreatePath_BGSWorldLocation(const PosBlock*
         CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(&v, p);
     }
 }
-}   // namespace ns_CombatPathUtilities_CreatePath_BGSWorldLocation
 
 // @f4 0x1411f7a40
-namespace ns_CombatPathUtilities_CreatePath_BSPathingLocation {
 // Builds a request from the resolved location of a_target and a_value, then passes it to the handler that fits the
 // object's current state (states 0 and 5 take CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation, the others CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation).
 
@@ -419,10 +416,8 @@ void StateOwner::CombatPathUtilities_CreatePath_BSPathingLocation(void* a_target
 	else
 		CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(&request, a_context);
 }
-}   // namespace ns_CombatPathUtilities_CreatePath_BSPathingLocation
 
 // @f4 0x1411f7af0
-namespace ns_CombatPathUtilities_CreatePath_TESObjectREFR {
 struct MoveRequest {
     uint8_t unk00[0x40];
 };
@@ -453,7 +448,6 @@ void MoveController::CombatPathUtilities_CreatePath_TESObjectREFR(void* a, void*
         CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(&request, target);
     }
 }
-}   // namespace ns_CombatPathUtilities_CreatePath_TESObjectREFR
 
 // @f4 0x1411f7b60
 namespace ns_CombatPathUtilities_CreatePath {
@@ -1566,7 +1560,6 @@ void CombatPathUtilities_StartFollowingPath(void* context, ResultHolder* holder)
 }   // namespace ns_CombatPathUtilities_StartFollowingPath
 
 // @f4 0x1411f8d30
-namespace ns_CombatPathUtilities_GetStartIndex {
 struct StandInPathPoint { char pad[0x2b]; uint8_t flags; char pad2[0x38 - 0x2c]; };   // src: reasoned
 struct StandInPathSource {
     char pad[0x120];
@@ -1595,7 +1588,6 @@ uint32_t CombatPathUtilities_GetStartIndex(StandInCombatPath* apPath) {
     }
     return 0;
 }
-}   // namespace ns_CombatPathUtilities_GetStartIndex
 
 // @f4 0x1411f8d90
 namespace ns_CombatPathUtilities_GetGoalIndex {
@@ -1820,7 +1812,6 @@ BSPathingAvoidNode CombatPathUtilities::CreateActorAvoidNode(const Actor& arActo
 }   // namespace ns_CombatPathUtilities_CreateActorAvoidNode
 
 // @f4 0x1411f9150
-namespace ns_CombatPathUtilities_CalculateFollowDistance {
 float Actor_GetRadius(void* object);
 
 float CombatPathUtilities_CalculateFollowDistance(void* first, void* second, float offset)
@@ -1830,7 +1821,6 @@ float CombatPathUtilities_CalculateFollowDistance(void* first, void* second, flo
     float secondValue = Actor_GetRadius(second);
     return secondValue + total;
 }
-}   // namespace ns_CombatPathUtilities_CalculateFollowDistance
 
 // @f4 0x1411f91a0
 namespace ns_CombatPathUtilities_GetCurrentPath {
@@ -2182,7 +2172,6 @@ unsigned char CombatPathingSolution_CalculateLocation(Object* apThis)
 }   // namespace ns_CombatPathingSolution_CalculateLocation
 
 // @f4 0x1411f9be0
-namespace ns_CombatPathingSolution_SaveGame {
 extern "C" void PathingStreamSaveGame_ctor(void* self);
 extern "C" void PathingStreamSaveGame_dtor(void* self);
 
@@ -2219,10 +2208,8 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     vt->unk08(local, self->unk08);
     PathingStreamSaveGame_dtor(local);
 }
-}   // namespace ns_CombatPathingSolution_SaveGame
 
 // @f4 0x1411f9c30
-namespace ns_CombatPathingSolution_LoadGame {
 extern "C" void PathingStreamLoadGame_ctor(void* self);
 extern "C" void PathingStreamLoadGame_dtor(void* self);
 
@@ -2241,7 +2228,6 @@ extern "C" void CombatPathingSolution_LoadGame(CombatPathingSolution_LoadGame_St
     reinterpret_cast<void(*)(void*, uint64_t*)>(vtable[1])(&obj, &self->unk08);
     PathingStreamLoadGame_dtor(&obj);
 }
-}   // namespace ns_CombatPathingSolution_LoadGame
 
 // @f4 0x1411fa240
 namespace ns_CombatApproachTargetPathController_LoadGame {
@@ -2382,14 +2368,12 @@ CombatFollowTargetPathController::CombatFollowTargetPathController(BSPointerHand
 }   // namespace ns_CombatFollowTargetPathController_ctor
 
 // @f4 0x1411fa9b0
-namespace ns_CombatFollowTargetPathController_Shutdown {
 extern void CombatPath_ResetSpeed(void* value);
 
 void CombatFollowTargetPathController_Shutdown(void*, void* value)
 {
     CombatPath_ResetSpeed(value);
 }
-}   // namespace ns_CombatFollowTargetPathController_Shutdown
 
 // @f4 0x1411faaa0
 namespace ns_CombatFollowTargetPathController_LoadGame {
@@ -2451,7 +2435,6 @@ int32_t CombatFollowTargetPathController_GetObjectType()
 }   // namespace ns_CombatFollowTargetPathController_GetObjectType
 
 // @f4 0x1411fab70
-namespace ns_CombatPathingGoalPolicyRetreat_IsGoal {
 __forceinline void accumulate(float& innerSum, float& sqB, float& sqC, float& total, float& sqA, float& thresholdBase, __int64& a0, float& thresholdSq)
 {
     innerSum = (float)(sqB + sqC);
@@ -2505,10 +2488,8 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode
     result = (bool)(total >= thresholdSq);
     return (unsigned char)(result);
 }
-}   // namespace ns_CombatPathingGoalPolicyRetreat_IsGoal
 
 // @f4 0x1411fac20
-namespace ns_CombatPathingGoalPolicyRetreat_SaveGame {
 // Growable byte stream: data pointer, capacity and write position.
 struct ByteStream
 {
@@ -2550,7 +2531,6 @@ void PointRadius::CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* stream) co
     *(float*)(stream->data + stream->size) = r;
     stream->size = end;
 }
-}   // namespace ns_CombatPathingGoalPolicyRetreat_SaveGame
 
 // @f4 0x1411facd0
 namespace ns_CombatPathingGoalPolicyRetreat_LoadGame {
@@ -6251,7 +6231,6 @@ uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, c
 }   // namespace ns_Find_lambda_1b298e75
 
 // @f4 0x1412002e0
-namespace ns_Find_lambda_a0445993 {
 struct KeyedEntry
 {
     void* object;
@@ -6288,7 +6267,6 @@ uint32_t Find_lambda_a0445993(const EntryArray* array, const uint16_t& key, uint
     }
     return result;
 }
-}   // namespace ns_Find_lambda_a0445993
 
 // @f4 0x141200330
 namespace ns_Find_lambda_cff40a0c {
@@ -7301,7 +7279,6 @@ unsigned int SortedFind_lambda_a795d787(const LocalBSTArray<Tuple>& arArray, con
 }   // namespace ns_SortedFind_lambda_a795d787
 
 // @f4 0x141200d60
-namespace ns_SortedFind_lambda_ca754c72 {
 struct Tuple3Item
 {
     uint32_t key;
@@ -7367,7 +7344,6 @@ uint32_t SortedFind_lambda_ca754c72(const Tuple3Array& arArray, const uint32_t& 
 
     return found ? index : 0xFFFFFFFF;
 }
-}   // namespace ns_SortedFind_lambda_ca754c72
 
 // @f4 0x141200e00
 namespace ns_SortedInsert_BSTTuple3 {
@@ -21386,7 +21362,6 @@ Unknown_Array* Unknown_Array::BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayH
 }   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities
 
 // @f4 0x141208a10
-namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities_2 {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -21399,7 +21374,6 @@ void* BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_Combat
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities_2
 
 // @f4 0x1412090d0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
@@ -21522,7 +21496,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
 // @f4 0x141209190
-namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow {
 // Base constructor of the object.
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
 
@@ -21535,7 +21508,6 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
     return object;
 }
-}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow
 
 // @f4 0x1412091c0
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow[];

@@ -4,7 +4,6 @@
 #include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d5360
-namespace ns_ImageSpaceEffectNoise_Setup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -120,4 +119,3 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* apManager, ImageSpaceEffect
     kEffectParams.SetAt(1, param);
     SetEffect(1, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
 }
-}   // namespace ns_ImageSpaceEffectNoise_Setup

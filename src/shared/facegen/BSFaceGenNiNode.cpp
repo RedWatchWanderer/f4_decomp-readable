@@ -452,7 +452,6 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 }   // namespace ns_BSFaceGenNiNode_dtor
 
 // @f4 0x140685560
-namespace ns_BSFaceGenNiNode_SetAnimationData {
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -480,10 +479,8 @@ void Holder::BSFaceGenNiNode_SetAnimationData(RefObject* other)
             old->DeleteThis();
     }
 }
-}   // namespace ns_BSFaceGenNiNode_SetAnimationData
 
 // @f4 0x1406855a0
-namespace ns_BSFaceGenNiNode_SetBaseRotation {
 // One row of a rotation (four floats).
 struct M55A0Row {
     float x;   // 00
@@ -529,7 +526,6 @@ void BSFaceGenNiNode_SetBaseRotation(M55A0Object* object, const M55A0Matrix* rot
     object->flags |= 8;
     object->current = object->target;
 }
-}   // namespace ns_BSFaceGenNiNode_SetBaseRotation
 
 // @f4 0x1406856d0
 namespace ns_BSFaceGenNiNode_UpdateDownwardPass {
@@ -762,7 +758,6 @@ void BSFaceGenNiNode_140685980::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap
 }   // namespace ns_BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap
 
 // @f4 0x140685c80
-namespace ns_BSFaceGenNiNode_ApplyFacialMorphs {
 // The morph weights of a face (54 of them, from +0x18).
 struct FaceMorphWeights {
     char unk00[0x18];       // 00
@@ -804,7 +799,6 @@ void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget*
     }
     BSFaceGenMorphDataHead_ApplyMorphs(target->target, index - indices, indices, weights, target->unk00);
 }
-}   // namespace ns_BSFaceGenNiNode_ApplyFacialMorphs
 
 // @f4 0x140685e30
 namespace ns_BSFaceGenNiNode_ApplyMorphToChildren {
@@ -965,7 +959,6 @@ void BSFaceGenNiNode_ResetFaceBaseMorphData(Table_140685f80* table)
 }   // namespace ns_BSFaceGenNiNode_ResetFaceBaseMorphData
 
 // @f4 0x140686020
-namespace ns_BSFaceGenNiNode_ClearMorphingDataFromChildren {
 // Reasoned: calls BSVisit_TraverseScenegraphGeometries_DoClearMorphingData with a scratch output it does not use.
 struct BSFaceGenNiNode_ClearMorphingDataFromChildren_Object
 {
@@ -978,7 +971,6 @@ uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_C
     uint32_t scratch;
     return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&scratch);
 }
-}   // namespace ns_BSFaceGenNiNode_ClearMorphingDataFromChildren
 
 // @f4 0x140686270
 namespace ns_BSFaceGenNiNode_lambda_2e2ed5c7_operator_call {
@@ -1768,7 +1760,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor(void* apArg1
 }
 
 // @f4 0x140686bf0
-namespace ns_BSTScatterTableEntry_ctor_NiAVObject {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1787,7 +1778,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_NiAVObject(uint64_t a, const void*
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_NiAVObject
 
 // @f4 0x140686c80
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject {
@@ -1873,7 +1863,6 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(EntryTabl
 }   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140686e80
-namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode {
 // Private stand-in for NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode (Q5 debt until a shared header lands):
 // a reference-counted object; the count lives at +0x8.
 class Counted {
@@ -1909,10 +1898,8 @@ Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle*
 
     return self;
 }
-}   // namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode
 
 // @f4 0x140686ec0
-namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1946,7 +1933,6 @@ RefCell42a* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2(R
 
     return self;
 }
-}   // namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2
 
 // @f4 0x140686f20
 namespace ns_DoClearMorphingData_operator_call {
@@ -2210,7 +2196,6 @@ const NiRTTI* BSFaceGenNiNode::GetRTTI() const
 }   // namespace ns_BSFaceGenNiNode_GetRTTI
 
 // @f4 0x1406872e0
-namespace ns_BSFaceGenNiNode_GetSex {
 // An object that keeps part of its state packed into a single word. Only that word is read here.
 struct Flagged {
     uint8_t unknown00[0x17c];   // +0x00  the rest of the object, untouched here
@@ -2225,10 +2210,8 @@ uint32_t BSFaceGenNiNode_GetSex(Flagged* self)
     uint8_t lowered = self->flags >> 13;
     return lowered & 1;
 }
-}   // namespace ns_BSFaceGenNiNode_GetSex
 
 // @f4 0x1406872f0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2239,7 +2222,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode
 
 // @f4 0x140687310
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(void* rcx, uint64_t rdx, uint32_t r8) {
@@ -2254,16 +2236,13 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 
 // @f4 0x140687330
-namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTScatterTableScrapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140687340
-namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAllocator {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2285,7 +2264,6 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAlloca
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140687360
 // Does nothing (an empty override or callback).
@@ -2294,24 +2272,20 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator(
 }
 
 // @f4 0x140687370
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey
 
 // @f4 0x140687380
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BSFixedString_NiAVObject(void* self) { return self; }
 
 // @f4 0x140687390
-namespace ns_BSFaceGenManager_QLodDistance {
 extern float BSFaceGenManager_fLodDistance_uValue_str;
 
 float BSFaceGenManager_QLodDistance()
 {
     return BSFaceGenManager_fLodDistance_uValue_str;
 }
-}   // namespace ns_BSFaceGenManager_QLodDistance
 
 // @f4 0x1406873a0
 extern float BSFaceGenManager_fTalkingDistance_uValue_str;

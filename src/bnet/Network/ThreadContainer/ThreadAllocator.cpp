@@ -53,7 +53,6 @@ Object* bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop(Object* ap
 }   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop
 
 // @f4 0x1425f5320
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_NewArray {
 struct Entry
 {
     char data[0xd588];
@@ -124,4 +123,3 @@ bnet_Thread_ctor_NetworkLoop::Result* BuildEntryResults(Context* ctx, uint64_t c
     }
     return results;
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_NewArray

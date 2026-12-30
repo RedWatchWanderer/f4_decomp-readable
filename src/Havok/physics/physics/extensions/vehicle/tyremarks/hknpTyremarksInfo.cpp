@@ -37,7 +37,6 @@ hknpTyremarkPoint::hknpTyremarkPoint()
 }   // namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo
 
 // @f4 0x141f94690
-namespace ns_hknpTyremarkPoint_getTyremarkStrength {
 // Pathing movement parameter block (RTTI: MovementParameters).
 class MovementParameters {
 public:
@@ -55,10 +54,8 @@ public:
 float MovementParameters::hknpTyremarkPoint_getTyremarkStrength() {
     return fMaxSpeed;
 }
-}   // namespace ns_hknpTyremarkPoint_getTyremarkStrength
 
 // @f4 0x141f946a0
-namespace ns_hknpTyremarksWheel_ctor_hknpTyremarksInfo {
 // hknpTyremarksWheel: refcounted tyre-mark container.  src: PC_PDB_2019 0x141f946a0
 struct Wheel {
     void* volatile vptr;             // +0x00
@@ -82,7 +79,6 @@ Wheel* hknpTyremarksWheel_ctor_hknpTyremarksInfo(Wheel* self)
     self->size = 0;
     return self;
 }
-}   // namespace ns_hknpTyremarksWheel_ctor_hknpTyremarksInfo
 
 // @f4 0x141f946d0
 namespace ns_hknpTyremarksWheel_setNumPoints {
@@ -323,7 +319,6 @@ void hkArrayBase_hknpTyremarkPoint_pushBack(EntryArray* array, hkMemoryAllocator
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack
 
 // @f4 0x141f94f20
-namespace ns_hkArrayBase_hknpTyremarksWheel_reserve {
 struct HashTable
 {
     int unk00;
@@ -350,7 +345,6 @@ HashSlot* hkArrayBase_hknpTyremarksWheel_reserve(HashTable* table, HashSlot* slo
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpTyremarksWheel_reserve
 
 // @f4 0x141f94f70
 namespace ns_hkArrayBase_hknpTyremarksWheel_setSize {
@@ -405,7 +399,6 @@ const hknpMotion& hknpVehicleInstance::getChassisMotion() const {return world->g
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141f95060
-namespace ns_hknpVehicleInstance_getChassisTransform {
 struct Object;
 struct Object2;
 
@@ -437,7 +430,6 @@ void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
     hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
     return value3;
 }
-}   // namespace ns_hknpVehicleInstance_getChassisTransform
 
 // @f4 0x141f950c0
 namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack {

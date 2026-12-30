@@ -393,7 +393,6 @@ void StopAllAnimSounds()
 }
 
 // @f4 0x14016d440
-namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_operator_call {
 extern "C" {
     void RefAnimSounds_StopAllSounds(void* param);
 }
@@ -403,7 +402,6 @@ int32_t BGSAnimAudioStateManager_lambda_ec90030d_operator_call(void* self, void*
     RefAnimSounds_StopAllSounds(*arspSounds);
     return 1;
 }
-}   // namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_operator_call
 
 // @f4 0x14016d460
 namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_helper_func_cdecl {
@@ -928,7 +926,6 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(NamedRefTable* a_t
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry
 
 // @f4 0x14016def0
-namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_AnimSoundEntry {
 extern "C" {
 uint32_t __fastcall BGSAnimAudioStateManager_lambda_0d39bfce_operator_call(void* visitor, void* key, void* val, bool* outErase);
 void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
@@ -1007,7 +1004,6 @@ void IterTable::VisitAndPrune(void* visitor) {
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_AnimSoundEntry
 
 // @f4 0x14016e0a0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45 {
@@ -3996,14 +3992,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAni
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAnimAudioStateManager
 
 // @f4 0x1429ad120
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAnimAudioStateManager
 
 // @f4 0x1429ad130
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager {

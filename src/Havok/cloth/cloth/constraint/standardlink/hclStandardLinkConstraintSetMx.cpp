@@ -8,7 +8,6 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
 // @f4 0x142010c40
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclStandardLinkConstraintSetMx_solveSingles {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclStandardLinkConstraintSetMx
 
 
@@ -86,5 +85,4 @@ void hclStandardLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const 
     }
     stream->recordTimer("Et");
 }
-}   // namespace ns_hclStandardLinkConstraintSetMx_solveSingles
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -465,7 +465,6 @@ bool BGSSoundCategory::Matches(const BSISoundCategory* apToCheck, bool abExclusi
 }   // namespace ns_BGSSoundCategory_Matches
 
 // @f4 0x1404bd570
-namespace ns_BGSSoundCategory_GetCategoryVolume {
 // addr: 0x1404bd570
 // src: reasoned from field usage (volume product over a parent chain)
 
@@ -512,7 +511,6 @@ float SoundCategory::BGSSoundCategory_GetCategoryVolume() const
     float base = pSnapshotData != nullptr ? pSnapshotData->fVolume : fDefaultVolume;
     return base * fFinalMultiplier * volume;
 }
-}   // namespace ns_BGSSoundCategory_GetCategoryVolume
 
 // @f4 0x1404bd5f0
 namespace ns_BGSSoundCategory_SetCategoryVolume {
@@ -540,7 +538,6 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
 }   // namespace ns_BGSSoundCategory_SetCategoryVolume
 
 // @f4 0x1404bd630
-namespace ns_BGSSoundCategory_GetCategoryFrequency {
 struct BGSSoundCategory_GetCategoryFrequency_Node
 {
     uint8_t             unk00[0x38];
@@ -567,7 +564,6 @@ float BGSSoundCategory_GetCategoryFrequency_Object::BGSSoundCategory_GetCategory
         result *= n->scale;
     return result;
 }
-}   // namespace ns_BGSSoundCategory_GetCategoryFrequency
 
 // @f4 0x1404bd660
 // src: RTTI - BGSSoundCategory. This is the sixth virtual slot, so the five before it are
@@ -700,7 +696,6 @@ unsigned short BGSSoundCategory::GetCategoryAttenuation(FadeType aeType) const
 }   // namespace ns_BGSSoundCategory_GetCategoryAttenuation
 
 // @f4 0x1404bd750
-namespace ns_BGSSoundCategory_SetCategoryAttenuation {
 // Reasoned: six 16-bit slots at 0x34; sets one when the index is in range.
 struct BGSSoundCategory_SetCategoryAttenuation_Object
 {
@@ -715,10 +710,8 @@ void BGSSoundCategory_SetCategoryAttenuation_Object::BGSSoundCategory_SetCategor
     if (index < 6)
         slots[(uint32_t)index] = value;
 }
-}   // namespace ns_BGSSoundCategory_SetCategoryAttenuation
 
 // @f4 0x1404bd770
-namespace ns_BGSSoundCategory_CategoryPaused {
 struct ChainNode {
     char pad38[0x38];
     ChainNode* next;
@@ -749,7 +742,6 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
     }
     return result;
 }
-}   // namespace ns_BGSSoundCategory_CategoryPaused
 
 // @f4 0x1404bd7b0
 namespace ns_BGSSoundCategory_CategoryMute {
@@ -831,13 +823,10 @@ void BGSSoundCategory::SetCategoryPaused(bool abPaused, bool abExclusive)
 }   // namespace ns_BGSSoundCategory_SetCategoryPaused
 
 // @f4 0x1404bd830
-namespace ns_BGSSoundCategory_SetCategoryMute {
 struct C { unsigned char pad[0x40]; unsigned short flags; };
 void SetCategoryMute(C* self, bool set, bool high) { unsigned short bit = high ? 2 : 1; C* q=self; q->flags = (unsigned short)(set ? (q->flags | bit) : (q->flags & ~bit)); }
-}   // namespace ns_BGSSoundCategory_SetCategoryMute
 
 // @f4 0x1404bd860
-namespace ns_BGSSoundCategory_GetMinFrequencyMult {
 // src: RTTI for BGSSoundCategory, reasoned maximum along the category chain.
 float GetMaximumSoundCategoryValue(const void *category) {
   const uint8_t *object = static_cast<const uint8_t *>(category);
@@ -851,7 +840,6 @@ float GetMaximumSoundCategoryValue(const void *category) {
   }
   return value;
 }
-}   // namespace ns_BGSSoundCategory_GetMinFrequencyMult
 
 // @f4 0x1404bd890
 namespace ns_BGSSoundCategory_GetBlockSpeedChange {
@@ -890,7 +878,6 @@ uint32_t Object::BGSSoundCategory_GetSkipOPMOverrides() const
 }   // namespace ns_BGSSoundCategory_GetSkipOPMOverrides
 
 // @f4 0x1404bd8b0
-namespace ns_BGSSoundCategory_GetDebugID {
 // The record that holds this part at 0x30 (virtual 0x1d0).
 class BGSSoundCategory_GetDebugID_Outer
 {
@@ -964,10 +951,8 @@ void BGSSoundCategory_GetDebugID_Inner::BGSSoundCategory_GetDebugID()
 {
     reinterpret_cast<BGSSoundCategory_GetDebugID_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
 }
-}   // namespace ns_BGSSoundCategory_GetDebugID
 
 // @f4 0x1404bd8d0
-namespace ns_BGSSoundCategory_LoadVolumeFromSettings {
 // src: reasoned name - the state block whose volume field this sets.
 class AudioState
 {
@@ -988,7 +973,6 @@ void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float value)
 {
     state->unk48 = value;
 }
-}   // namespace ns_BGSSoundCategory_LoadVolumeFromSettings
 
 // @f4 0x1404bd910
 namespace ns_BGSSoundCategoryUtils_AddRemoveVolumeChangedSink {
@@ -1612,12 +1596,10 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectType
 
 // @f4 0x1404be160
-namespace ns_BSISoundCategoryUtils_IsExclusiveFadeType {
 bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int value)
 {
     return value <= 0x2u;
 }
-}   // namespace ns_BSISoundCategoryUtils_IsExclusiveFadeType
 
 // @f4 0x1404be170
 namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils {
@@ -1993,7 +1975,6 @@ void dynamic_initializer_for_MenuVolChangedSrc() {
 }   // namespace ns_init_BGSSoundCategoryUtils_MenuVolChangedSrc
 
 // @f4 0x1429d0800
-namespace ns_init_sSoundCategoryFactory {
 extern void* sSoundCategoryFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2006,7 +1987,6 @@ void init_sSoundCategoryFactory()
 	sSoundCategoryFactory = ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_vftable;
 	atexit_atonexit(atexit_sSoundCategoryFactory);
 }
-}   // namespace ns_init_sSoundCategoryFactory
 
 // @f4 0x142b6bf30
 // Same code as 0x142a62da0 (matched). Original name unknown.

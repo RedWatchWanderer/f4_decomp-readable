@@ -6,7 +6,6 @@
 #include "shared/hkpVehicleFrictionStatus.h"
 
 // @f4 0x142011690
-namespace ns_hkVehicleFrictionDescriptionInitValues {
 // src: reasoned (layout from the field offsets this function uses)
 struct hkVehicleFrictionDescription : public hkReferencedObject
 {
@@ -100,11 +99,9 @@ void hkVehicleFrictionDescriptionInitValues(const hkVehicleFrictionDescription::
 		out.m_axleDescr[i].m_frictionCircleYtab[j] = 1.0f;
 	}
 }
-}   // namespace ns_hkVehicleFrictionDescriptionInitValues
 
 // @f4 0x142012b40
 #pragma push_macro("HK_REAL_HIGH")
-namespace ns_hkVehicleFrictionSolverClipImpulse {
 #define HK_REAL_HIGH    1.8446726e+019f
 
 extern "C" const float real_3f800000;   // 1.0f
@@ -230,5 +227,4 @@ void hkVehicleFrictionSolverClipImpulse( const hkpVehicleFrictionSolverAxleParam
 	scaleX = ( sideEnergy * sideEnergy + forwardEnergy * forwardEnergy ) * ( 1.0f / scaleX );
 	astatus->m_skid_energy_density = hkMath::sqrt( scaleX );
 }
-}   // namespace ns_hkVehicleFrictionSolverClipImpulse
 #pragma pop_macro("HK_REAL_HIGH")

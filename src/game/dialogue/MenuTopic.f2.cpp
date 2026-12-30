@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140ca3090
-namespace ns_MenuTopicManager_StopRotation {
 extern "C" {
     extern float real_c0000000;
 }
@@ -22,4 +21,3 @@ extern "C" bool MenuTopicManager_StopRotation(TargetStruct* self)
     self->field_28 = -1.0f;
     return false;
 }
-}   // namespace ns_MenuTopicManager_StopRotation

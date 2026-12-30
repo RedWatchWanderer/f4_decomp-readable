@@ -94,7 +94,6 @@ extern "C" void ZeroOverheadHeap_dtor(void* self)
 }   // namespace ns_ZeroOverheadHeap_dtor
 
 // @f4 0x141b1ab00
-namespace ns_ZeroOverheadHeap_GetName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -104,10 +103,8 @@ struct UnkObject {
 void* ZeroOverheadHeap_GetName(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_ZeroOverheadHeap_GetName
 
 // @f4 0x141b1ab10
-namespace ns_ZeroOverheadHeap_Allocate {
 class Heap_141b1ab10 {
 public:
     virtual void Slot00();
@@ -122,7 +119,6 @@ void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long size)
 {
     return heap->Slot04(size, 8);
 }
-}   // namespace ns_ZeroOverheadHeap_Allocate
 
 // @f4 0x141b1ab30
 class ZeroOverheadHeap;
@@ -132,7 +128,6 @@ void ZeroOverheadHeap_Deallocate(ZeroOverheadHeap*)
 }
 
 // @f4 0x141b1ab40
-namespace ns_ZeroOverheadHeap_PointerInHeap {
 // src: reasoned layout: a block size at +8 and its base at +0x18
 struct Block_141b1ab40 {
     void* unk00;              // 00
@@ -146,7 +141,6 @@ bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* ad
 {
     return address > block->base && address < block->base + block->size;
 }
-}   // namespace ns_ZeroOverheadHeap_PointerInHeap
 
 // @f4 0x141b1ab70
 // src: RTTI — vtable slot 1 of ZeroOverheadHeap. Returns the size of a live
@@ -159,7 +153,6 @@ int64_t ZeroOverheadHeap_Size(void*, int64_t* p)
 }
 
 // @f4 0x141b1ab80
-namespace ns_ZeroOverheadHeap_TotalSize {
 class Object_141b1ab80 {
 public:
     virtual void Slot00();
@@ -171,7 +164,6 @@ char* ZeroOverheadHeap_TotalSize(Object_141b1ab80* object)
 {
     return object->Slot01() + 4;
 }
-}   // namespace ns_ZeroOverheadHeap_TotalSize
 
 // @f4 0x141b1aba0
 class ZeroOverheadHeap;
@@ -240,7 +232,6 @@ void ZeroOverheadHeap::ZeroOverheadHeap_GetHeapStats(HeapStatistics* statistics)
 }   // namespace ns_ZeroOverheadHeap_GetHeapStats
 
 // @f4 0x141b1ac40
-namespace ns_ZeroOverheadHeap_GetMemoryStats {
 class DispatchInterface141b1ac40_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -270,7 +261,6 @@ uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, uint64_t apStats)
     *reinterpret_cast<uint64_t*>(apStats + 0x28) = static_cast<uint64_t>((value12 - value13));
     return (value12 - value13);
 }
-}   // namespace ns_ZeroOverheadHeap_GetMemoryStats
 
 // @f4 0x141b1aca0
 class ZeroOverheadHeap;
@@ -337,7 +327,6 @@ void* ZeroOverheadHeap::Allocate(uint64_t size, uint32_t alignment) {
 }   // namespace ns_ZeroOverheadHeap_AllocateAlignImpl
 
 // @f4 0x141b1ad80
-namespace ns_ZeroOverheadHeap_ContainsBlockImpl {
 // src: reasoned layout: a block size at +8 and its base at +0x18
 struct Block_141b1ad80 {
     void* unk00;              // 00
@@ -351,10 +340,8 @@ bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char
 {
     return address > block->base && address < block->base + block->size;
 }
-}   // namespace ns_ZeroOverheadHeap_ContainsBlockImpl
 
 // @f4 0x141b1adb0
-namespace ns_UnitTestZeroOverheadHeap_ctor {
 extern void* UnitTestZeroOverheadHeap_vftable[];
 
 struct UnitTestZeroOverheadHeap_ctor_Heap;
@@ -374,7 +361,6 @@ UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTest
     vtable = UnitTestZeroOverheadHeap_vftable;
     return this;
 }
-}   // namespace ns_UnitTestZeroOverheadHeap_ctor
 
 // @f4 0x141b1ade0
 namespace ns_UnitTestZeroOverheadHeap_dtor {

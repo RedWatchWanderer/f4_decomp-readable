@@ -79,7 +79,6 @@ extern "C" BSLookAtModifierInterface* BSLookAtModifierInterface_ctor(BSLookAtMod
 }   // namespace ns_BSLookAtModifierInterface_ctor
 
 // @f4 0x140834960
-namespace ns_BSLookAtModifierInterface_GetTargetInfoImpl {
 extern "C" bool Actor_GetLookAt(void* self);
 extern "C" float* Actor_GetLookAtLocation(void* self);
 
@@ -134,20 +133,16 @@ extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* 
     outVec[1] = y;
     outVec[2] = z;
 }
-}   // namespace ns_BSLookAtModifierInterface_GetTargetInfoImpl
 
 // @f4 0x140834a10
-namespace ns_BSLookAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl {
 void BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(void*, void*, void*);
 
 void BSLookAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(void* apArg1, void* apArg2, void* apArg3)
 {
     BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(apArg2, apArg3, apArg3);
 }
-}   // namespace ns_BSLookAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl
 
 // @f4 0x140834a30
-namespace ns_BSLookAtModifierInterface_lambda_4fe12740_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle32& other);
@@ -161,7 +156,6 @@ Handle32& Handle32::BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle3
     value = other.value;
     return *this;
 }
-}   // namespace ns_BSLookAtModifierInterface_lambda_4fe12740_ctor
 
 // @f4 0x140834a40
 namespace ns_BSLookAtModifierInterface_lambda_4fe12740_operator_call {
@@ -324,14 +318,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLook
 }
 
 // @f4 0x142a6e330
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSLookAtModifierInterface {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSLookAtModifierInterface(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSLookAtModifierInterface
 
 // @f4 0x142a6e340
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLookAtModifierInterface {
@@ -385,7 +377,6 @@ void init_DEG_1_BSLookAtModifierInterface()
 }   // namespace ns_init_DEG_1_BSLookAtModifierInterface
 
 // @f4 0x142a6e3b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSLookAtModifierInterface {
 extern unsigned char EmptyIdentifierSC_BSLookAtModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -393,7 +384,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSLookAtModifierInterface()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSLookAtModifierInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSLookAtModifierInterface
 
 // @f4 0x142a6e3c0
 extern float fHk2BSScaleSC_BSLookAtModifierInterface;
@@ -469,7 +459,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSLookAtModifierInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLookAtModifierInterface
 
 // @f4 0x142bc3610
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -484,7 +473,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface
 
 // @f4 0x142bc3670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLookAtModifierInterface {

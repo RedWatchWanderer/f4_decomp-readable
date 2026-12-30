@@ -20,7 +20,6 @@ void ImageSpaceManager_RestoreEOFData(char* object)
 }
 
 // @f4 0x1427dace0
-namespace ns_ImageSpaceManager_ApplyModifier {
 struct Settings {
     char pad00[0x34];
     float strength;  // 34
@@ -42,7 +41,6 @@ void ImageSpaceManager_ApplyModifier(Object* object, void* a, void* b, Settings*
         object->active = true;
     }
 }
-}   // namespace ns_ImageSpaceManager_ApplyModifier
 
 // @f4 0x1427daf70
 namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromPoint {

@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1426de990
-namespace ns_bnet_ConversionUtil_ConvertSizeTypeT_operator_call {
 int bnet_ElementNode_GetSizeType(void* json, const char* key, void* value);              // 0 when found
 void bnet_impl_detail_FixedString_format_512_0(void* log, const char* format, ...);
 
@@ -32,4 +31,3 @@ bool JsonReader::bnet_ConversionUtil_ConvertSizeTypeT_operator_call(const char* 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertSizeTypeT_operator_call

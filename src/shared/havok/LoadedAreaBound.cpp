@@ -2037,13 +2037,11 @@ uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t self, uint64_t ap
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId
 
 // @f4 0x14063a630
-namespace ns_BSTScatterTableKernel_HashToIndex_hknpBodyId {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_hknpBodyId(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_hknpBodyId
 
 // @f4 0x14063a6a0
 // Does nothing (an empty override or callback).
@@ -2096,10 +2094,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_BSTSetKeyValuePolicy()
 }
 
 // @f4 0x14063a700
-namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QValue {
 // Returns the object itself.
 void* BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QValue(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x14063a710
 namespace ns_BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QValue {
@@ -2465,14 +2461,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loaded
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound
 
 // @f4 0x1429d97b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadedAreaBound {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadedAreaBound(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadedAreaBound
 
 // @f4 0x1429d97c0
 namespace ns_init_LoadedAreaBound_HitListS {

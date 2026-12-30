@@ -129,7 +129,6 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
 }   // namespace ns_PipboyPerksData_GetPerkRankInfo
 
 // @f4 0x140c33450
-namespace ns_PipboyPerksData_ctor {
 void PipboyDataGroup_ctor(char*);
 void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
@@ -149,10 +148,8 @@ char* PipboyPerksData_ctor(char* self, void* arThrottleManager, char* arPerkChai
     BSTArrayBase_ctor((self + 0xD0));
     return self;
 }
-}   // namespace ns_PipboyPerksData_ctor
 
 // @f4 0x140c33620
-namespace ns_PipboyPerksData_DoClearData {
 // src: modding community (BSTArray<T>: heap block, then the count; clearing frees the block)
 struct PerksDataArray {
     BSTArrayHeapAllocator allocator;  // 00
@@ -204,7 +201,6 @@ void PipboyPerksData_DoClearData(PipboyPerksDataView* data)
     data->arrayA8.FreeAll();
     data->arrayC0.FreeAll();
 }
-}   // namespace ns_PipboyPerksData_DoClearData
 
 // @f4 0x140c33690
 namespace ns_PipboyPerksData_DoClearSink {
@@ -461,7 +457,6 @@ void PipboyPerksData::UpdatePerkChainRank(PipboyObject& arPerkChain, unsigned in
 }   // namespace ns_PipboyPerksData_UpdatePerkChainRank
 
 // @f4 0x140c338d0
-namespace ns_PipboyPerksData_GetPerkChainName {
 class Inner
 {
 public:
@@ -551,7 +546,6 @@ char* Outer::PipboyPerksData_GetPerkChainName()
         return flag;
     return Fallback();
 }
-}   // namespace ns_PipboyPerksData_GetPerkChainName
 
 // @f4 0x140c33d90
 namespace ns_PipboyPerksData_lambda_d3590da7_operator_call {
@@ -981,7 +975,6 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSPerk(Pool* pool, void* first, void* sec
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSPerk
 
 // @f4 0x140c345d0
-namespace ns_BSTBTreePolicy_Search_BGSPerk {
 // addr: 0x140063c60
 // src: reasoned from disassembly
 class TESObjectREFR;
@@ -1032,7 +1025,6 @@ bool BSTBTreePolicy_Search_BGSPerk(BTreeSearchNode const * apNode, TESObjectREFR
     }
     return bResult;
 }
-}   // namespace ns_BSTBTreePolicy_Search_BGSPerk
 
 // @f4 0x140c34650
 namespace ns_BSTBTreePolicy_SetAtImpl_BGSPerk_NoOpFunctor {
@@ -1581,7 +1573,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }
 
 // @f4 0x142a91d80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksData {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1594,7 +1585,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksData
 
 // @f4 0x142a91dd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData {
@@ -1783,7 +1773,6 @@ void init_DEG_1_PipboyPerksData()
 }   // namespace ns_init_DEG_1_PipboyPerksData
 
 // @f4 0x142a91fc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData {
 extern unsigned char EmptyIdentifierSC_PipboyPerksData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1791,7 +1780,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyPerksData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData
 
 // @f4 0x142a91fd0
 extern float fHk2BSScaleSC_PipboyPerksData;

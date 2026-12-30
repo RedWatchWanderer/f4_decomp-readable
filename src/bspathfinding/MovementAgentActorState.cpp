@@ -342,13 +342,11 @@ void* MovementAgentActorState_QClassAgentType()
 }   // namespace ns_MovementAgentActorState_QClassAgentType
 
 // @f4 0x142502940
-namespace ns_MovementAgentActorState_GetAgentSaveType {
 // Reports the object's type tag.
 char MovementAgentActorState_GetAgentSaveType()
 {
     return 0x0A;
 }
-}   // namespace ns_MovementAgentActorState_GetAgentSaveType
 
 // @f4 0x142502950
 // Returns a small constant tag.
@@ -418,7 +416,6 @@ char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 }   // namespace ns_MovementAgentActorState_QFaceTarget
 
 // @f4 0x142502e00
-namespace ns_MovementAgentActorState_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class MovementSaveStream {
 public:
@@ -465,7 +462,6 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, Moveme
     stream->WriteUInt32(state->unk58);
     stream->WriteUInt32(state->unk70);
 }
-}   // namespace ns_MovementAgentActorState_SaveGame
 
 // @f4 0x142503110
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState {
@@ -907,7 +903,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>*
 
 // @f4 0x1425035c0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -918,7 +913,6 @@ void BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy(void*, Move
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3aa70
@@ -1028,7 +1022,6 @@ void atexit_IMovementSetState_TypeString() { BSFixedString_dtor(&IMovementSetSta
 }   // namespace ns_atexit_IMovementSetState_TypeString
 
 // @f4 0x142c027c0
-namespace ns_atexit_autoRegisterMovementAgentActorState {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1038,7 +1031,6 @@ void atexit_autoRegisterMovementAgentActorState()
 {
     autoRegisterMovementAgentActorState = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementAgentActorState
 
 // @f4 0x142c02810
 // Same code as 0x142a62da0 (matched). Original name unknown.

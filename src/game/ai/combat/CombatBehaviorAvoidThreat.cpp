@@ -119,7 +119,6 @@ PairB220* CombatBehaviorAvoidThreat_lambda_3763db3e_ctor(PairB220* self, void* f
 }   // namespace ns_CombatBehaviorAvoidThreat_lambda_3763db3e_ctor
 
 // @f4 0x1410dff10
-namespace ns_CombatBehaviorAvoidThreat_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -142,7 +141,6 @@ bool HolderStub::CombatBehaviorAvoidThreat_lambda_3763db3e_operator_call(void **
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorAvoidThreat_lambda_3763db3e_operator_call
 
 // @f4 0x1410dff50
 namespace ns_CombatBehaviorAvoidThreat_lambda_3917b636_ctor {
@@ -777,7 +775,6 @@ uint64_t CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGa
 }   // namespace ns_CombatBehaviorAvoidThreatBase_LoadGame
 
 // @f4 0x1410e0ad0
-namespace ns_CombatBehaviorAvoidThreatBase_RestartInterruptedPath {
 class DispatchInterface_44 {
 public:
 
@@ -810,7 +807,6 @@ void CombatBehaviorAvoidThreatBase_RestartInterruptedPath(uint64_t self, uint64_
     reinterpret_cast<DispatchInterface_44*>(value10)->Invoke(1, self, arg4);
     return;
 }
-}   // namespace ns_CombatBehaviorAvoidThreatBase_RestartInterruptedPath
 
 // @f4 0x1410e17a0
 namespace ns_CombatBehaviorEvadeThreat_SaveGame {
@@ -5383,7 +5379,6 @@ char* CombatBehaviorEventSink_ctor_CombatNewThreatEvent(char* object)
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatNewThreatEvent
 
 // @f4 0x1410e7c70
-namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat {
 struct ComponentBlock
 {
     void CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat();
@@ -5396,7 +5391,6 @@ ComponentBlock* ComponentBlock::CombatBehaviorStaticBlackboard_ctor_CombatBehavi
     CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat();
     return this;
 }
-}   // namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410e7c90
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextAvoidThreat {
@@ -6552,7 +6546,6 @@ void *CombatBehaviorTreeAvoidThreat_ctor(void *thisPtr)
 }   // namespace ns_CombatBehaviorTreeAvoidThreat_ctor
 
 // @f4 0x1410e8900
-namespace ns_CombatPathingGoalPolicyAvoidThreat_ctor {
 float TESObjectREFR_GetHealth(uint64_t);
 
 uint64_t CombatPathingGoalPolicyAvoidThreat_ctor(uint64_t self, uint64_t apActor, float afCurrentThreatScore)
@@ -6563,7 +6556,6 @@ uint64_t CombatPathingGoalPolicyAvoidThreat_ctor(uint64_t self, uint64_t apActor
     *reinterpret_cast<float*>(self + 0xc) = callResult1;
     return self;
 }
-}   // namespace ns_CombatPathingGoalPolicyAvoidThreat_ctor
 
 // @f4 0x1410e8b10
 namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_dtor {
@@ -10146,7 +10138,6 @@ template<> void CombatBehaviorContext<CombatBehaviorContextAvoidThreat>::Abort()
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Abort
 
 // @f4 0x1410eaa50
-namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAvoidThreat {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Abort(void* object);
 
@@ -10161,7 +10152,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 {
     CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Abort(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410eaa60
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorImmediateFallbackSelector {
@@ -11572,7 +11562,6 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextAv
 
 // @f4 0x1410ec630
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -11583,7 +11572,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ec650
@@ -11604,7 +11592,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 
 // @f4 0x1410ec670
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -11615,7 +11602,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ec690
@@ -11636,7 +11622,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyAvoidThreat_Com
 
 // @f4 0x1410ec6b0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -11647,7 +11632,6 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ec6d0
@@ -12683,7 +12667,6 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat_Combat
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1410ecf60
-namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat {
 struct Virtual11
 {
 	virtual void F0();
@@ -12704,7 +12687,6 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat(char* 
 	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
-}   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410ecf90
 namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyAvoidThreat {
@@ -12750,12 +12732,10 @@ uint64_t CombatBehaviorAccessors_GetAttackerHandle(uint64_t arg1)
 }   // namespace ns_CombatBehaviorAccessors_GetAttackerHandle
 
 // @f4 0x1410ed010
-namespace ns_CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextAvoidThreat {
 void* CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextAvoidThreat(void* value)
 {
     return value;
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410ed020
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyAvoidThreat {
@@ -12769,7 +12749,6 @@ void CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyAvoidThre
 }   // namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410ed030
-namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_GetClass {
 // src: reasoned layout from this function: a 16-byte table entry (an offset at +8)
 struct OffsetTableEntry {
     uint64_t unk00;    // 00
@@ -12803,7 +12782,6 @@ uint8_t* CombatBehaviorContext_CombatBehaviorContextAvoidThreat_GetClass(OffsetT
                                                             : table->entries;
     return table->base + entries[static_cast<uint32_t>(index)].offset;
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_GetClass
 
 // @f4 0x1410ed060
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextAvoidThreat {
@@ -13267,13 +13245,11 @@ char* GetThreadScopedEntryAddress()
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410ed920
-namespace ns_CombatPathingGoalPolicy_GetGoalLocation {
 // Always false (a trivial override).
 bool CombatPathingGoalPolicy_GetGoalLocation()
 {
     return false;
 }
-}   // namespace ns_CombatPathingGoalPolicy_GetGoalLocation
 
 // @f4 0x1410ed930
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
@@ -13714,11 +13690,9 @@ long long CombatPathT_GetPathingRequest_CombatBehaviorAvoidThreat(void* self) { 
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatBehaviorAvoidThreat
 
 // @f4 0x1410eea00
-namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat: qword getter at far offset 0x98.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void* self) { return *(long long*)((char*)self + 0x98); }
-}   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410eea10
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -13774,11 +13748,9 @@ __int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyAvoidThreat(const __
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410eea40
-namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat: qword getter at far offset 0xd0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void* self) { return *(long long*)((char*)self + 0xd0); }
-}   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410eea50
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -15925,7 +15897,6 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyAvoidThreat(Ref** self, void
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0130
-namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -15945,7 +15916,6 @@ uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
     }
     return res;
 }
-}   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0190
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -15971,7 +15941,6 @@ uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
 }   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f01f0
-namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -15991,7 +15960,6 @@ uint8_t CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
     }
     return res;
 }
-}   // namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0250
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -16233,7 +16201,6 @@ void* CombatBehaviorTreeNodeObjectBase_SaveGame_CombatNewThreatEvent(void* self,
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatNewThreatEvent
 
 // @f4 0x1410f0440
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
@@ -16284,7 +16251,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_SaveGame(void* u
 {
     CombatBehaviorAvoidThreat_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_SaveGame
 
 // @f4 0x1410f0460
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_SaveGame {
@@ -16605,7 +16571,6 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalP
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0730
-namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyAvoidThreat(void* p, void* arg);
@@ -16642,7 +16607,6 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyAvoidThreat(u
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0800
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -16685,7 +16649,6 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyAvoidThreat_C
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f08d0
-namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyAvoidThreat(void* p, void* arg);
@@ -16722,7 +16685,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyAvoidThreat_CombatPathDestinati
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f09a0
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyAvoidThreat {
@@ -17338,12 +17300,10 @@ void CombatPathRequest_SetupRequest_CombatPathingGoalPolicyAvoidThreat()
 }   // namespace ns_CombatPathRequest_SetupRequest_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1060
-namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1070
 namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -17354,12 +17314,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1080
-namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1090
 namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {

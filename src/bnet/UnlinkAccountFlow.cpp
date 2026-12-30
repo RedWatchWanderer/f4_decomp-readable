@@ -29,7 +29,6 @@ bnet_UnlinkAccountFlow_dtor::~bnet_UnlinkAccountFlow_dtor(){ObservableStorage::f
 }   // namespace ns_bnet_UnlinkAccountFlow_dtor
 
 // @f4 0x14265c450
-namespace ns_bnet_UnlinkAccountFlow_Cancel {
 // The block whose flag byte at offset 0x41 this accessor sets.
 struct OwnedBlockQ {
     void* unk00;
@@ -49,10 +48,8 @@ void bnet_UnlinkAccountFlow_Cancel(OwnedBlockQ* self)
 {
     self->unk41 = 1;
 }
-}   // namespace ns_bnet_UnlinkAccountFlow_Cancel
 
 // @f4 0x14265c520
-namespace ns_bnet_UnlinkAccountFlow_DoPump {
 extern "C" {
     void bnet_Job_Abort(void* self);
     void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(void* self);
@@ -69,10 +66,8 @@ void bnet_UnlinkAccountFlow_DoPump(TargetObject* self) {
     }
     bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(self);
 }
-}   // namespace ns_bnet_UnlinkAccountFlow_DoPump
 
 // @f4 0x14265c580
-namespace ns_bnet_UnlinkAccountFlow_GetProgress {
 extern "C" float real_3f800000;
 
 struct VTable {
@@ -98,7 +93,6 @@ extern "C" float bnet_UnlinkAccountFlow_GetProgress(Obj* self)
     }
     return self->unk44;
 }
-}   // namespace ns_bnet_UnlinkAccountFlow_GetProgress
 
 // @f4 0x14265c710
 namespace ns_bnet_UnlinkAccountFlow_OnAccountUnlinked {

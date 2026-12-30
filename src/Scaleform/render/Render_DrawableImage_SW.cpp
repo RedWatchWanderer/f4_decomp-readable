@@ -104,7 +104,6 @@ extern "C" Obj* Scaleform_Render_ImageSwizzlerContext_ctor(Obj* self, void* swiz
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor
 
 // @f4 0x1423fb960
-namespace ns_Scaleform_Render_PerlinGenerator_CosInterpolate {
 extern const float real_3f800000;  // 1.0f
 extern const float real_3f000000;  // 0.5f
 
@@ -121,7 +120,6 @@ float CosineInterpolator::Interpolate(float from, float to, float t) const
     float weight = (real_3f800000 - cosf(t * 3.14159265f)) * real_3f000000;
     return (real_3f800000 - weight) * from + weight * to;
 }
-}   // namespace ns_Scaleform_Render_PerlinGenerator_CosInterpolate
 
 // @f4 0x1423fb9e0
 namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW {
@@ -1252,7 +1250,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_ExecuteSW
 
 // @f4 0x1423fd2a0
-namespace ns_Scaleform_Render_DICommand_GetPixel32_ExecuteSW {
 struct DrawContext;
 struct DrawArguments;
 
@@ -1338,7 +1335,6 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
         *operation->result = result;
     }
 }
-}   // namespace ns_Scaleform_Render_DICommand_GetPixel32_ExecuteSW
 
 // @f4 0x1423fd340
 namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW {
@@ -3468,7 +3464,6 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t n
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long
 
 // @f4 0x1423ff670
-namespace ns_Scaleform_Render_PerlinGenerator_SmoothNoise {
 // src: the integer lattice hash and the center, edge and corner weights of a 3x3 smoothing kernel.
 struct LatticeNoise {
     uint32_t rowStride;
@@ -3496,7 +3491,6 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
     const float center = Sample(x, y) / 4.0f;
     return corners + edges + center;
 }
-}   // namespace ns_Scaleform_Render_PerlinGenerator_SmoothNoise
 
 // @f4 0x142b365b0
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

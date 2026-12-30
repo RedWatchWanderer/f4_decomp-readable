@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142625d40
-namespace ns_bnet_UgcCategoryCountRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -29,4 +28,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcCategoryCountRequest_dtor

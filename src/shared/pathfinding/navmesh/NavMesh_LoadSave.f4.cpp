@@ -243,7 +243,6 @@ void NavMesh::InitItemImpl()
 // @f4 0x14074a430
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_LoadPrecutMap {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -414,7 +413,6 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
         }
     }
 }
-}   // namespace ns_LoadPrecutMap
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 

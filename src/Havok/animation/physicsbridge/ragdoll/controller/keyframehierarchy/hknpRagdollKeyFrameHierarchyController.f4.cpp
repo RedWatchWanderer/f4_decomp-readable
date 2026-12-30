@@ -3,7 +3,6 @@
 #include "types/hknpRagdoll.h"
 
 // @f4 0x141a766e0
-namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility_ControlData {
 struct hkArrayBase {
     __forceinline hkArrayBase() : data(0), size(0), capacityAndFlags(0x80000000) {}
 
@@ -54,4 +53,3 @@ public:
 hknpRagdollKeyFrameHierarchyController hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup) {
     return hknpRagdollKeyFrameHierarchyController(world, ragdoll, setup);
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility_ControlData

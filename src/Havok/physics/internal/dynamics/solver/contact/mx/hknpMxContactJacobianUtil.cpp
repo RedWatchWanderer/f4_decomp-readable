@@ -79,7 +79,6 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 }
 
 // @f4 0x141997ce0
-namespace ns_hknpMxContactJacobianUtil_setMaxImpulse {
 struct FloatArray
 {
     uint8_t unk00[0x34];
@@ -90,10 +89,8 @@ void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray* self, int index, float 
 {
     self->values[index] = value;
 }
-}   // namespace ns_hknpMxContactJacobianUtil_setMaxImpulse
 
 // @f4 0x141997cf0
-namespace ns_hknpMxContactJacobianUtil_setMaxFrictionImpulse {
 struct Object
 {
     uint8_t unk00[0xfc];
@@ -105,10 +102,8 @@ void hknpMxContactJacobianUtil_setMaxFrictionImpulse(uint8_t* base, int index, f
     Object* entry = (Object*)(base + (int64_t)index * 0x70);
     entry->value = value;
 }
-}   // namespace ns_hknpMxContactJacobianUtil_setMaxFrictionImpulse
 
 // @f4 0x141997d10
-namespace ns_hknpMxContactJacobianUtil_scaleEffectiveMass {
 struct FogData {
     char pad[0x70];
     float row0[8];
@@ -124,7 +119,6 @@ void hknpMxContactJacobianUtil_scaleEffectiveMass(FogData* __restrict obj, int i
     obj->row2[index] *= scale[2];
     obj->row3[index] *= scale[3];
 }
-}   // namespace ns_hknpMxContactJacobianUtil_scaleEffectiveMass
 
 // @f4 0x141997d80
 namespace ns_hknpMxContactJacobianUtil_scalePenetrations {

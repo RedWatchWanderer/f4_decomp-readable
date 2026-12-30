@@ -28,7 +28,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MovementPlannerAgentWarp_UpdateSmallDelta {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -406,7 +405,6 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
         break;
     }
 }
-}   // namespace ns_MovementPlannerAgentWarp_UpdateSmallDelta
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

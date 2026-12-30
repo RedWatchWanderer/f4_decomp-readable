@@ -7,7 +7,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x140c44370
-namespace ns_PipboyStatusData_ctor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -136,10 +135,8 @@ PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* mana
     PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorG_uValue_str);
     PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorB_uValue_str);
 }
-}   // namespace ns_PipboyStatusData_ctor
 
 // @f4 0x140c468c0
-namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bf5eea74 {
 
 struct Manager;
 struct Lock {
@@ -198,4 +195,3 @@ void TESObjectREFR_ForEachInventoryItem_lambda_bf5eea74(Holder* holder, void* va
         }
     }
 }
-}   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bf5eea74

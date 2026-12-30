@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142474cd0
-namespace ns_Scaleform_Render_GlyphQueue_VisitGlyphs {
 // src: PC_PDB_2019 0x142474cd0
 // Scaleform::Render::GlyphQueue::VisitGlyphs,
 // from Scaleform/Render/Render_GlyphQueue.cpp.
@@ -357,4 +356,3 @@ void GlyphQueue::VisitGlyphs(GlyphQueueVisitor* visitor) const
 }
 
 }} // Scaleform::Render
-}   // namespace ns_Scaleform_Render_GlyphQueue_VisitGlyphs

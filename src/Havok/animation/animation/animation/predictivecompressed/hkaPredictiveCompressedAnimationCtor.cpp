@@ -272,7 +272,6 @@ void hkaPredictiveCompressedAnimation_addArray_float(int64_t self,uint64_t *arr,
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_float
 
 // @f4 0x141fa5ec0
-namespace ns_hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor {
 int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2, int apArg3)
 {
     if (apArg1 < apArg2)
@@ -281,7 +280,6 @@ int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, in
     }
     return (apArg1 > apArg3 ? apArg3 : apArg1);
 }
-}   // namespace ns_hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor
 
 // @f4 0x141fa5ee0
 int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2)
@@ -308,7 +306,6 @@ void* hkMemoryAllocator_bufAlloc_hkEnum(Object* object, int& value)
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkEnum
 
 // @f4 0x141fa5f30
-namespace ns_hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -324,7 +321,6 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Rang
     size = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range
 
 // @f4 0x141fa6010
 namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerTempAllocator {
@@ -1697,7 +1693,6 @@ float hkaPredictiveCompressedAnimationUtil::Remapper::getDynamicTolerance(int ch
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getDynamicTolerance
 
 // @f4 0x141fa7720
-namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTolerance {
 struct DynamicTolerance
 {
     uint8_t unknown000[0x10];
@@ -1717,7 +1712,6 @@ float hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTo
 {
     return params->entries[params->count > index ? params->indices[index] : 0].tolerance;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTolerance
 
 // @f4 0x141fa7760
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex {
@@ -1746,7 +1740,6 @@ unsigned int hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackP
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex
 
 // @f4 0x141fa7780
-namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos {
 // addr: 0x141fa7780
 // src: reasoned from disassembly
 
@@ -1756,10 +1749,8 @@ int32_t hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos(int32_t u
     int32_t r = value % 9;
     return q * 12 + r / 3 + r;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos
 
 // @f4 0x141fa77c0
-namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance {
 // One entry of the table the lookup reads; only the value at +0xC is known.
 struct LookupEntry {
     int iUnknown00;
@@ -1793,7 +1784,6 @@ float IndexedValueTable::hkaPredictiveCompressedAnimation_CompressionParams_getS
     int iEntry = m_indices.m_size > aiIndex ? m_indices.m_data[aiIndex] : 0;
     return m_entries.m_data[iEntry].fValue;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance
 
 // @f4 0x141fa7800
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance {

@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142b29610
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCMatrixAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcEAlphaMul_BinarySize;
 
@@ -14,10 +13,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcEAlphaMu
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCMatrixAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcEAlphaMul
 
 // @f4 0x142b29620
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCMatrixAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcMul_BinarySize;
 
@@ -25,10 +22,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCMatrixAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCMatrixAcMul
 
 // @f4 0x142b29630
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxform_BinarySize;
 
@@ -36,10 +31,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxform
 
 // @f4 0x142b29640
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAc {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAc_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformAc_BinarySize;
 
@@ -47,10 +40,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAc()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformAc_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAc_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAc
 
 // @f4 0x142b29650
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlpha_BinarySize;
 
@@ -58,10 +49,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlpha
 
 // @f4 0x142b29660
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaInv_BinarySize;
 
@@ -69,10 +58,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaInv
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaInv
 
 // @f4 0x142b29670
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaMul_BinarySize;
 
@@ -80,10 +67,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaMul
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcEAlphaMul
 
 // @f4 0x142b29680
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcInv_BinarySize;
 
@@ -91,7 +76,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcInv
 
 // @f4 0x142b29690
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformAcMul_size;
@@ -103,7 +87,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformAcMul()
 }
 
 // @f4 0x142b296a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlpha_BinarySize;
 
@@ -111,10 +94,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlpha
 
 // @f4 0x142b296b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaInv_BinarySize;
 
@@ -122,10 +103,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaInv
 
 // @f4 0x142b296c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaMul_BinarySize;
 
@@ -133,10 +112,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformEAlphaMul
 
 // @f4 0x142b296d0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformInv_BinarySize;
 
@@ -144,10 +121,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformInv
 
 // @f4 0x142b296e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGCxformMul_BinarySize;
 
@@ -155,10 +130,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGCxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGCxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGCxformMul
 
 // @f4 0x142b296f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGEAlpha_BinarySize;
 
@@ -166,10 +139,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlpha
 
 // @f4 0x142b29700
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaInv_BinarySize;
 
@@ -177,7 +148,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaInv
 
 // @f4 0x142b29710
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGEAlphaMul_size;
@@ -189,7 +159,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGEAlphaMul()
 }
 
 // @f4 0x142b29720
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGInv_BinarySize;
 
@@ -197,10 +166,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGInv
 
 // @f4 0x142b29730
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGMul_BinarySize;
 
@@ -208,10 +175,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGMul
 
 // @f4 0x142b29740
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTG {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTG_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTG_BinarySize;
 
@@ -219,10 +184,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTG()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTG_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTG_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTG
 
 // @f4 0x142b29750
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxform_BinarySize;
 
@@ -230,10 +193,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxform
 
 // @f4 0x142b29760
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAc {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAc_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAc_BinarySize;
 
@@ -241,10 +202,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAc()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAc_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAc_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAc
 
 // @f4 0x142b29770
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlpha_BinarySize;
 
@@ -252,10 +211,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlp
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlpha
 
 // @f4 0x142b29780
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv_BinarySize;
 
@@ -263,7 +220,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlp
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlphaInv
 
 // @f4 0x142b29790
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcEAlphaMul_size;
@@ -275,7 +231,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcEAlp
 }
 
 // @f4 0x142b297a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcInv_BinarySize;
 
@@ -283,10 +238,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcInv(
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcInv
 
 // @f4 0x142b297b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcMul_BinarySize;
 
@@ -294,10 +247,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcMul(
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformAcMul
 
 // @f4 0x142b297c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha_BinarySize;
 
@@ -305,10 +256,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha
 
 // @f4 0x142b297d0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaInv_BinarySize;
 
@@ -316,10 +265,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaInv
 
 // @f4 0x142b297e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaMul_BinarySize;
 
@@ -327,10 +274,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlpha
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformEAlphaMul
 
 // @f4 0x142b297f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformInv_BinarySize;
 
@@ -338,10 +283,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformInv
 
 // @f4 0x142b29800
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformMul_BinarySize;
 
@@ -349,7 +292,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGCxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGCxformMul
 
 // @f4 0x142b29810
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGEAlpha_size;
@@ -361,7 +303,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlpha()
 }
 
 // @f4 0x142b29820
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaInv_BinarySize;
 
@@ -369,18 +310,14 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaInv
 
 // @f4 0x142b29830
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaMul {
 extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGEAlphaMul_size;
 extern uint32_t ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaMul_BinarySize;
 
 void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaMul() { ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGEAlphaMul_size; }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGEAlphaMul
 
 // @f4 0x142b29840
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGInv_BinarySize;
 
@@ -388,10 +325,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGInv
 
 // @f4 0x142b29850
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGTexTGMul_BinarySize;
 
@@ -399,10 +334,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGTexTGMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGTexTGMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGTexTGMul
 
 // @f4 0x142b29860
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertex_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertex_BinarySize;
 
@@ -410,10 +343,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertex()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertex_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertex_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertex
 
 // @f4 0x142b29870
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxform_BinarySize;
 
@@ -421,10 +352,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxform
 
 // @f4 0x142b29880
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAc {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAc_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAc_BinarySize;
 
@@ -432,7 +361,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAc()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAc_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAc_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAc
 
 // @f4 0x142b29890
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcEAlpha_size;
@@ -444,7 +372,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAl
 }
 
 // @f4 0x142b298a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv_BinarySize;
 
@@ -452,10 +379,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAl
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaInv
 
 // @f4 0x142b298b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul_BinarySize;
 
@@ -463,10 +388,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAl
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcEAlphaMul
 
 // @f4 0x142b298c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcInv_BinarySize;
 
@@ -474,10 +397,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcInv
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcInv
 
 // @f4 0x142b298d0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcMul_BinarySize;
 
@@ -485,10 +406,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcMul
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformAcMul
 
 // @f4 0x142b298e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlpha_BinarySize;
 
@@ -496,10 +415,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlph
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlpha
 
 // @f4 0x142b298f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaInv_BinarySize;
 
@@ -507,10 +424,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlph
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaInv
 
 // @f4 0x142b29900
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaMul_BinarySize;
 
@@ -518,7 +433,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlph
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformEAlphaMul
 
 // @f4 0x142b29910
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformInv_size;
@@ -530,7 +444,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformInv()
 }
 
 // @f4 0x142b29920
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformMul_BinarySize;
 
@@ -538,10 +451,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexCxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexCxformMul
 
 // @f4 0x142b29930
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlpha_BinarySize;
 
@@ -549,10 +460,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlpha
 
 // @f4 0x142b29940
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaInv_BinarySize;
 
@@ -560,10 +469,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaInv
 
 // @f4 0x142b29950
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaMul_BinarySize;
 
@@ -571,10 +478,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexEAlphaMul
 
 // @f4 0x142b29960
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexInv_BinarySize;
 
@@ -582,10 +487,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexInv
 
 // @f4 0x142b29970
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTexTGVertexMul_BinarySize;
 
@@ -593,10 +496,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTexTGVertexMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTexTGVertexMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTexTGVertexMul
 
 // @f4 0x142b29980
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FText {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FText_size;
 extern int ShaderDesc_FS_D3D1xFL93_FText_BinarySize;
 
@@ -604,7 +505,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FText()
 {
 	ShaderDesc_FS_D3D1xFL93_FText_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FText_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FText
 
 // @f4 0x142b29990
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTextInv_size;
@@ -616,7 +516,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTextInv()
 }
 
 // @f4 0x142b299a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTextMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTextMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FTextMul_BinarySize;
 
@@ -624,10 +523,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTextMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FTextMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FTextMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FTextMul
 
 // @f4 0x142b299b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertex_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertex_BinarySize;
 
@@ -635,10 +532,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertex()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertex_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertex_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertex
 
 // @f4 0x142b299c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxform_BinarySize;
 
@@ -646,10 +541,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxform
 
 // @f4 0x142b299d0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAc {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAc_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformAc_BinarySize;
 
@@ -657,10 +550,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAc()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformAc_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAc_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAc
 
 // @f4 0x142b299e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlpha_BinarySize;
 
@@ -668,10 +559,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlpha
 
 // @f4 0x142b299f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaInv_BinarySize;
 
@@ -679,10 +568,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaIn
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaInv
 
 // @f4 0x142b29a00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaMul_BinarySize;
 
@@ -690,7 +577,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaMu
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcEAlphaMul
 
 // @f4 0x142b29a10
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcInv_size;
@@ -702,7 +588,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcInv()
 }
 
 // @f4 0x142b29a20
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformAcMul_BinarySize;
 
@@ -710,10 +595,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformAcMul
 
 // @f4 0x142b29a30
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlpha_BinarySize;
 
@@ -721,10 +604,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlpha
 
 // @f4 0x142b29a40
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaInv_BinarySize;
 
@@ -732,10 +613,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaInv(
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaInv
 
 // @f4 0x142b29a50
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaMul_BinarySize;
 
@@ -743,10 +622,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaMul(
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformEAlphaMul
 
 // @f4 0x142b29a60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformInv_BinarySize;
 
@@ -754,10 +631,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformInv
 
 // @f4 0x142b29a70
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexCxformMul_BinarySize;
 
@@ -765,10 +640,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexCxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexCxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexCxformMul
 
 // @f4 0x142b29a80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexEAlpha_BinarySize;
 
@@ -776,7 +649,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlpha
 
 // @f4 0x142b29a90
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexEAlphaInv_size;
@@ -788,7 +660,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlphaInv()
 }
 
 // @f4 0x142b29aa0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexEAlphaMul_BinarySize;
 
@@ -796,10 +667,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexEAlphaMul
 
 // @f4 0x142b29ab0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexInv_BinarySize;
 
@@ -807,10 +676,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexInv
 
 // @f4 0x142b29ac0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FVertexMul_BinarySize;
 
@@ -818,10 +685,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FVertexMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FVertexMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FVertexMul
 
 // @f4 0x142b29ad0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUV {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUV_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUV_BinarySize;
 
@@ -829,10 +694,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUV()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUV_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUV_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUV
 
 // @f4 0x142b29ae0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVA {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVA_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVA_BinarySize;
 
@@ -840,10 +703,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVA()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVA_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVA_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVA
 
 // @f4 0x142b29af0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxform_BinarySize;
 
@@ -851,10 +712,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxform
 
 // @f4 0x142b29b00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAc {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAc_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformAc_BinarySize;
 
@@ -862,7 +721,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAc()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformAc_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAc_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAc
 
 // @f4 0x142b29b10
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcEAlpha_size;
@@ -874,7 +732,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlpha()
 }
 
 // @f4 0x142b29b20
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaInv_BinarySize;
 
@@ -882,10 +739,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaInv(
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaInv
 
 // @f4 0x142b29b30
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaMul_BinarySize;
 
@@ -893,10 +748,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaMul(
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcEAlphaMul
 
 // @f4 0x142b29b40
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformAcInv_BinarySize;
 
@@ -904,10 +757,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformAcInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcInv
 
 // @f4 0x142b29b50
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformAcMul_BinarySize;
 
@@ -915,10 +766,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformAcMul
 
 // @f4 0x142b29b60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlpha_BinarySize;
 
@@ -926,10 +775,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlpha
 
 // @f4 0x142b29b70
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaInv_BinarySize;
 
@@ -937,10 +784,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaInv
 
 // @f4 0x142b29b80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaMul_BinarySize;
 
@@ -948,7 +793,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformEAlphaMul
 
 // @f4 0x142b29b90
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformInv_size;
@@ -960,7 +804,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformInv()
 }
 
 // @f4 0x142b29ba0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVACxformMul_BinarySize;
 
@@ -968,10 +811,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVACxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVACxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVACxformMul
 
 // @f4 0x142b29bb0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVAEAlpha_BinarySize;
 
@@ -979,10 +820,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVAEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlpha
 
 // @f4 0x142b29bc0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlphaInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaInv_BinarySize;
 
@@ -990,10 +829,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlphaInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaInv
 
 // @f4 0x142b29bd0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaMul_BinarySize;
 
@@ -1001,10 +838,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAEAlphaMul
 
 // @f4 0x142b29be0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAInv {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAInv_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVAInv_BinarySize;
 
@@ -1012,10 +847,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAInv()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVAInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAInv_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAInv
 
 // @f4 0x142b29bf0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVAMul_BinarySize;
 
@@ -1023,10 +856,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVAMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVAMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVAMul
 
 // @f4 0x142b29c00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxform_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxform_BinarySize;
 
@@ -1034,7 +865,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxform()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxform_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxform
 
 // @f4 0x142b29c10
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAc_size;
@@ -1046,7 +876,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAc()
 }
 
 // @f4 0x142b29c20
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlpha_BinarySize;
 
@@ -1054,10 +883,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlpha
 
 // @f4 0x142b29c30
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlphaMul_BinarySize;
 
@@ -1065,10 +892,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcEAlphaMul
 
 // @f4 0x142b29c40
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformAcMul_BinarySize;
 
@@ -1076,10 +901,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformAcMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformAcMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformAcMul
 
 // @f4 0x142b29c50
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlpha_BinarySize;
 
@@ -1087,10 +910,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlpha
 
 // @f4 0x142b29c60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlphaMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformEAlphaMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlphaMul_BinarySize;
 
@@ -1098,10 +919,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlphaMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlphaMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformEAlphaMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformEAlphaMul
 
 // @f4 0x142b29c70
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVCxformMul_BinarySize;
 
@@ -1109,10 +928,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVCxformMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVCxformMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVCxformMul
 
 // @f4 0x142b29c80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVEAlpha_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVEAlpha_BinarySize;
 
@@ -1120,7 +937,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVEAlpha()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVEAlpha_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVEAlpha
 
 // @f4 0x142b29c90
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVEAlphaMul_size;
@@ -1132,7 +948,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVEAlphaMul()
 }
 
 // @f4 0x142b29ca0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVMul {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVMul_size;
 extern int ShaderDesc_FS_D3D1xFL93_FYUVMul_BinarySize;
 
@@ -1140,10 +955,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVMul()
 {
 	ShaderDesc_FS_D3D1xFL93_FYUVMul_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL93_FYUVMul_size;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL93_FYUVMul
 
 // @f4 0x142b29cb0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dSolid {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1170,7 +983,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dSolid(
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dSolid_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dSolid_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dSolid
 
 // @f4 0x142b29d00
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTG {
@@ -1369,7 +1181,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTG
 
 // @f4 0x142b29f30
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform_Attributes_2_Name;
@@ -1394,7 +1205,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTe
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGCxform
 
 // @f4 0x142b29f80
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGTexTGTexDensity {
@@ -1447,7 +1257,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGV
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertex
 
 // @f4 0x142b2a000
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexCxform {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1466,10 +1275,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGV
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexCxform
 
 // @f4 0x142b2a030
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexTexDensity_BinarySize;
@@ -1487,10 +1294,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexTGVertexTexDensity
 
 // @f4 0x142b2a060
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUV {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUV_BinarySize;
@@ -1508,7 +1313,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUV_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUV_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUV
 
 // @f4 0x142b2a090
 extern "C" {
@@ -1530,7 +1334,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
 }
 
 // @f4 0x142b2a0c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUVTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUVTexDensity_BinarySize;
@@ -1548,7 +1351,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUVTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUVTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTexUVTexDensity
 
 // @f4 0x142b2a0f0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dText {
@@ -1573,7 +1375,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTextTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dTextTexDensity
 
 // @f4 0x142b2a110
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertex_BinarySize;
@@ -1591,10 +1392,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertex
 
 // @f4 0x142b2a140
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxform_BinarySize;
@@ -1612,10 +1411,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxform
 
 // @f4 0x142b2a170
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha_BinarySize;
@@ -1633,10 +1430,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexCxformEAlpha
 
 // @f4 0x142b2a1a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexEAlpha_BinarySize;
@@ -1654,7 +1449,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosit
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dVertexEAlpha
 
 // @f4 0x142b2a1d0
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexTG_size;
@@ -1824,7 +1618,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVTexD
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVTexDensity
 
 // @f4 0x142b2a3b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchSolid {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchSolid_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VBatchSolid_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VBatchSolid_Attributes_2_Name;
@@ -1849,7 +1642,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchSolid()
     ShaderDesc_VS_D3D1xFL10X_VBatchSolid_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchSolid
 
 // @f4 0x142b2a400
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTG {
@@ -2041,7 +1833,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTG()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTG
 
 // @f4 0x142b2a630
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform_Attributes_2_Name;
@@ -2066,7 +1857,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform(
     ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGCxform
 
 // @f4 0x142b2a680
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGTexTGTexDensity {
@@ -2116,7 +1906,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTG
 }
 
 // @f4 0x142b2a700
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexTGVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexCxform_BinarySize;
@@ -2134,10 +1923,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTG
     ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexCxform
 
 // @f4 0x142b2a730
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexTexDensity_BinarySize;
@@ -2155,10 +1942,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTG
     ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexTGVertexTexDensity
 
 // @f4 0x142b2a760
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUV {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchTexUV_BinarySize;
@@ -2176,10 +1961,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUV
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUV_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUV_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUV
 
 // @f4 0x142b2a790
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUVCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexUVCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchTexUVCxform_BinarySize;
@@ -2197,10 +1980,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUV
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUVCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUVCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUVCxform
 
 // @f4 0x142b2a7c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUVTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchTexUVTexDensity_BinarySize;
@@ -2218,7 +1999,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUV
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUVTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchTexUVTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchTexUVTexDensity
 
 // @f4 0x142b2a7f0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchText {
@@ -2262,7 +2042,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVerte
 }
 
 // @f4 0x142b2a840
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxform_BinarySize;
@@ -2280,10 +2059,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVerte
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxform
 
 // @f4 0x142b2a870
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxformEAlpha_BinarySize;
@@ -2301,10 +2078,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVerte
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexCxformEAlpha
 
 // @f4 0x142b2a8a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VBatchVertexEAlpha_BinarySize;
@@ -2322,7 +2097,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVerte
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VBatchVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchVertexEAlpha
 
 // @f4 0x142b2a8d0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBatchYUV {
@@ -2519,7 +2293,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBox1Blur()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VBox1Blur
 
 // @f4 0x142b2ab00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VDrawableCopyPixels_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels_Attributes_2_Name;
@@ -2544,10 +2317,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels()
     ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixels
 
 // @f4 0x142b2ab50
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha {
 extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VDrawableCopyPixelsAlpha_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha_BinarySize;
 extern uint64_t ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha_Attributes_2_Name;
@@ -2571,7 +2342,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlp
     ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VDrawableCopyPixelsAlpha
 
 // @f4 0x142b2aba0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dSolid {
@@ -2741,7 +2511,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTG
 
 // @f4 0x142b2ad60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform_Attributes_2_Name;
@@ -2766,7 +2535,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTex
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGCxform
 
 // @f4 0x142b2adb0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGTexDensity {
@@ -2797,7 +2565,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGTexTGTexDensity
 
 // @f4 0x142b2ae00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertex_BinarySize;
@@ -2815,7 +2582,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertex
 
 // @f4 0x142b2ae30
 extern "C" {
@@ -2837,7 +2603,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
 }
 
 // @f4 0x142b2ae60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertexTexDensity_BinarySize;
@@ -2855,7 +2620,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexTGVertexTexDensity
 
 // @f4 0x142b2ae90
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUV {
@@ -2886,7 +2650,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUV
 
 // @f4 0x142b2aee0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform {
 extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dTexUVCxform_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform_BinarySize;
 extern uint64_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform_Attributes_2_Name;
@@ -2911,7 +2674,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTe
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVCxform
 
 // @f4 0x142b2af30
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVTexDensity {
@@ -2942,7 +2704,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTexUVTexDensity
 
 // @f4 0x142b2af80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dText {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dText_BinarySize;
@@ -2960,10 +2721,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dText_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dText_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dText
 
 // @f4 0x142b2afb0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTextTexDensity_BinarySize;
@@ -2981,10 +2740,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dTextTexDensity
 
 // @f4 0x142b2afe0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dVertex_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertex_Attributes_2_Name;
@@ -3009,7 +2766,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVer
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertex
 
 // @f4 0x142b2b030
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dVertexCxform_size;
@@ -3038,7 +2794,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVer
 }
 
 // @f4 0x142b2b080
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha {
 extern const unsigned int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha_size;
 extern unsigned int ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha_BinarySize;
 extern unsigned __int64 ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha_Attributes_3_Name;
@@ -3055,10 +2810,8 @@ __int64 init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3
 	ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha_Attributes_3_SemanticIndex = 0LL;
 	return 0LL;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexCxformEAlpha
 
 // @f4 0x142b2b0b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedPosition3dVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexEAlpha_BinarySize;
@@ -3076,7 +2829,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedP
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dVertexEAlpha
 
 // @f4 0x142b2b0e0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dYUV {
@@ -3201,7 +2953,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedPosition3dYU
 }
 
 // @f4 0x142b2b230
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedSolid {
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedSolid_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedSolid_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL10X_VInstancedSolid_Attributes_1_Name[0x60];
@@ -3211,7 +2962,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedSolid()
     ShaderDesc_VS_D3D1xFL10X_VInstancedSolid_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedSolid_size;
     memset(ShaderDesc_VS_D3D1xFL10X_VInstancedSolid_Attributes_1_Name, 0, 0x60);
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedSolid
 
 // @f4 0x142b2b250
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTG {
@@ -3356,7 +3106,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTG()
 }
 
 // @f4 0x142b2b3f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxform_Attributes_2_Name;
@@ -3381,7 +3130,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxf
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGCxform
 
 // @f4 0x142b2b440
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGTexDensity {
@@ -3412,7 +3160,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGTexTGTexDensity
 
 // @f4 0x142b2b490
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertex_BinarySize;
@@ -3430,10 +3177,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedT
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertex
 
 // @f4 0x142b2b4c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexTGVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexCxform_BinarySize;
@@ -3451,7 +3196,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedT
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexCxform
 
 // @f4 0x142b2b4f0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGVertexTexDensity {
@@ -3502,7 +3246,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUV()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUV
 
 // @f4 0x142b2b570
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexUVCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform_Attributes_2_Name;
@@ -3527,7 +3270,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform()
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVCxform
 
 // @f4 0x142b2b5c0
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexUV_size;
@@ -3556,7 +3298,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTexUVTexDensi
 }
 
 // @f4 0x142b2b610
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedText {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedText_BinarySize;
@@ -3574,10 +3315,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedT
     ShaderDesc_VS_D3D1xFL10X_VInstancedText_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedText_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedText
 
 // @f4 0x142b2b640
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedTextTexDensity_BinarySize;
@@ -3595,10 +3334,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedT
     ShaderDesc_VS_D3D1xFL10X_VInstancedTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedTextTexDensity
 
 // @f4 0x142b2b670
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedVertex_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedVertex_Attributes_2_Name;
@@ -3623,10 +3360,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertex()
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertex
 
 // @f4 0x142b2b6c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedVertexCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform_Attributes_2_Name;
@@ -3651,10 +3386,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform(
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxform
 
 // @f4 0x142b2b710
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxformEAlpha_BinarySize;
@@ -3672,10 +3405,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedV
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexCxformEAlpha
 
 // @f4 0x142b2b740
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedVertexEAlpha_BinarySize;
@@ -3693,7 +3424,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedV
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VInstancedVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedVertexEAlpha
 
 // @f4 0x142b2b770
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedYUV {
@@ -3817,7 +3547,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedYUVTexDensit
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VInstancedYUVTexDensity
 
 // @f4 0x142b2b8c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid {
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dSolid_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid_Attributes_1_Name[0x60];
@@ -3827,7 +3556,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid()
     ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dSolid_size;
     memset(ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid_Attributes_1_Name, 0, 0x60);
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dSolid
 
 // @f4 0x142b2b8e0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTG {
@@ -3979,7 +3707,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTG()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTG
 
 // @f4 0x142b2ba80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCxform_Attributes_2_Name;
@@ -4004,7 +3731,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCx
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGCxform
 
 // @f4 0x142b2bad0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGTexDensity {
@@ -4035,7 +3761,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGTexTGTexDensity
 
 // @f4 0x142b2bb20
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertex_BinarySize;
@@ -4053,7 +3778,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertex
 
 // @f4 0x142b2bb50
 extern "C" {
@@ -4075,7 +3799,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
 }
 
 // @f4 0x142b2bb80
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertexTexDensity_BinarySize;
@@ -4093,7 +3816,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexTGVertexTexDensity
 
 // @f4 0x142b2bbb0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUV {
@@ -4124,7 +3846,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUV()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUV
 
 // @f4 0x142b2bc00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxform {
 extern const unsigned Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dTexUVCxform_size;
 extern unsigned ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxform_BinarySize;
 extern unsigned __int64 ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxform_Attributes_2_Name;
@@ -4150,7 +3871,6 @@ __int64 init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxf
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVCxform
 
 // @f4 0x142b2bc50
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVTexDensity {
@@ -4181,7 +3901,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVTexDens
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTexUVTexDensity
 
 // @f4 0x142b2bca0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dText {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dText_BinarySize;
@@ -4199,10 +3918,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dText_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dText_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dText
 
 // @f4 0x142b2bcd0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dTextTexDensity_BinarySize;
@@ -4220,10 +3937,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dTextTexDensity
 
 // @f4 0x142b2bd00
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dVertex_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex_Attributes_2_Name;
@@ -4248,7 +3963,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex()
     ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertex
 
 // @f4 0x142b2bd50
 extern const unsigned Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dVertexCxform_size;
@@ -4278,7 +3992,6 @@ __int64 init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCx
 }
 
 // @f4 0x142b2bda0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCxformEAlpha_BinarySize;
@@ -4296,10 +4009,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexCxformEAlpha
 
 // @f4 0x142b2bdd0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VPosition3dVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexEAlpha_BinarySize;
@@ -4317,7 +4028,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3d
     ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dVertexEAlpha
 
 // @f4 0x142b2be00
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dYUV {
@@ -4441,7 +4151,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VPosition3dYUVTexDensi
 }
 
 // @f4 0x142b2bf50
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VSolid {
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VSolid_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VSolid_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL10X_VSolid_Attributes_1_Name[0x60];
@@ -4451,7 +4160,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VSolid()
     ShaderDesc_VS_D3D1xFL10X_VSolid_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VSolid_size;
     memset(ShaderDesc_VS_D3D1xFL10X_VSolid_Attributes_1_Name, 0, 0x60);
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VSolid
 
 // @f4 0x142b2bf70
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTG {
@@ -4603,7 +4311,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTG()
 }
 
 // @f4 0x142b2c110
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform_Attributes_2_Name;
@@ -4628,7 +4335,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform()
     ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGCxform
 
 // @f4 0x142b2c160
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGTexDensity {
@@ -4659,7 +4365,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGTexDensity()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGTexTGTexDensity
 
 // @f4 0x142b2c1b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VTexTGVertex_BinarySize;
@@ -4677,10 +4382,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVerte
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertex
 
 // @f4 0x142b2c1e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexTGVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VTexTGVertexCxform_BinarySize;
@@ -4698,10 +4401,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVerte
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertexCxform
 
 // @f4 0x142b2c210
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VTexTGVertexTexDensity_BinarySize;
@@ -4719,7 +4420,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVerte
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexTGVertexTexDensity
 
 // @f4 0x142b2c240
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUV {
@@ -4750,7 +4450,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUV()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUV
 
 // @f4 0x142b2c290
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUVCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexUVCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VTexUVCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VTexUVCxform_Attributes_2_Name;
@@ -4775,7 +4474,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUVCxform()
     ShaderDesc_VS_D3D1xFL10X_VTexUVCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUVCxform
 
 // @f4 0x142b2c2e0
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VTexUV_size;
@@ -4804,7 +4502,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTexUVTexDensity()
 }
 
 // @f4 0x142b2c330
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VText {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VText_BinarySize;
@@ -4822,10 +4519,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VText()
     ShaderDesc_VS_D3D1xFL10X_VText_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VText_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VText
 
 // @f4 0x142b2c360
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VTextTexDensity_BinarySize;
@@ -4843,10 +4538,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTextTexDen
     ShaderDesc_VS_D3D1xFL10X_VTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VTextTexDensity
 
 // @f4 0x142b2c390
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VVertex_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VVertex_Attributes_2_Name;
@@ -4871,10 +4564,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertex()
     ShaderDesc_VS_D3D1xFL10X_VVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertex
 
 // @f4 0x142b2c3e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VVertexCxform_size;
 extern int ShaderDesc_VS_D3D1xFL10X_VVertexCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL10X_VVertexCxform_Attributes_2_Name;
@@ -4899,10 +4590,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxform()
     ShaderDesc_VS_D3D1xFL10X_VVertexCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxform
 
 // @f4 0x142b2c430
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VVertexCxformEAlpha_BinarySize;
@@ -4920,10 +4609,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxfo
     ShaderDesc_VS_D3D1xFL10X_VVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexCxformEAlpha
 
 // @f4 0x142b2c460
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL10X_VVertexEAlpha_BinarySize;
@@ -4941,7 +4628,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexEAlp
     ShaderDesc_VS_D3D1xFL10X_VVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL10X_VVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VVertexEAlpha
 
 // @f4 0x142b2c490
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VYUV {
@@ -5065,7 +4751,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VYUVTexDensity()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL10X_VYUVTexDensity
 
 // @f4 0x142b2c5e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dSolid_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid_Attributes_2_Name;
@@ -5090,7 +4775,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid()
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dSolid
 
 // @f4 0x142b2c630
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTG {
@@ -5287,7 +4971,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTG
 
 // @f4 0x142b2c860
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform_Attributes_2_Name;
@@ -5312,7 +4995,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTe
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGCxform
 
 // @f4 0x142b2c8b0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGTexTGTexDensity {
@@ -5384,7 +5066,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
 }
 
 // @f4 0x142b2c960
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGVertexTexDensity_BinarySize;
@@ -5402,10 +5083,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexTGVertexTexDensity
 
 // @f4 0x142b2c990
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUV {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUV_BinarySize;
@@ -5423,10 +5102,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUV_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUV_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUV
 
 // @f4 0x142b2c9c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dTexUVCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVCxform_BinarySize;
@@ -5444,10 +5121,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVCxform
 
 // @f4 0x142b2c9f0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVTexDensity_BinarySize;
@@ -5465,7 +5140,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTexUVTexDensity
 
 // @f4 0x142b2ca20
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dText {
@@ -5490,7 +5164,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTextTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dTextTexDensity
 
 // @f4 0x142b2ca40
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertex_BinarySize;
@@ -5508,7 +5181,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertex
 
 // @f4 0x142b2ca70
 extern "C" {
@@ -5530,7 +5202,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
 }
 
 // @f4 0x142b2caa0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha_BinarySize;
@@ -5548,10 +5219,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexCxformEAlpha
 
 // @f4 0x142b2cad0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchPosition3dVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexEAlpha_BinarySize;
@@ -5569,7 +5238,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosit
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dVertexEAlpha
 
 // @f4 0x142b2cb00
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dYUV {
@@ -5727,7 +5395,6 @@ __int64 init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchPosition3dYUV
 }
 
 // @f4 0x142b2cce0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchSolid {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchSolid_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VBatchSolid_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VBatchSolid_Attributes_2_Name;
@@ -5752,7 +5419,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchSolid()
     ShaderDesc_VS_D3D1xFL11X_VBatchSolid_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchSolid
 
 // @f4 0x142b2cd30
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTG {
@@ -5949,7 +5615,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTG()
 }
 
 // @f4 0x142b2cf60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform_Attributes_2_Name;
@@ -5974,7 +5639,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform(
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGCxform
 
 // @f4 0x142b2cfb0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGTexDensity {
@@ -6005,7 +5669,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGTexDens
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGTexTGTexDensity
 
 // @f4 0x142b2d000
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertex_BinarySize;
@@ -6023,10 +5686,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTG
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertex
 
 // @f4 0x142b2d030
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexTGVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexCxform_BinarySize;
@@ -6044,10 +5705,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTG
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexCxform
 
 // @f4 0x142b2d060
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexTexDensity_BinarySize;
@@ -6065,10 +5724,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTG
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexTGVertexTexDensity
 
 // @f4 0x142b2d090
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUV {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexUV_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchTexUV_BinarySize;
@@ -6086,10 +5743,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUV
     ShaderDesc_VS_D3D1xFL11X_VBatchTexUV_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchTexUV_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUV
 
 // @f4 0x142b2d0c0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUVCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchTexUVCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchTexUVCxform_BinarySize;
@@ -6107,7 +5762,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUV
     ShaderDesc_VS_D3D1xFL11X_VBatchTexUVCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchTexUVCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTexUVCxform
 
 // @f4 0x142b2d0f0
 extern "C" {
@@ -6151,7 +5805,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTextTexDensity()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchTextTexDensity
 
 // @f4 0x142b2d140
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchVertex_BinarySize;
@@ -6169,10 +5822,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVerte
     ShaderDesc_VS_D3D1xFL11X_VBatchVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertex
 
 // @f4 0x142b2d170
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxform_BinarySize;
@@ -6190,10 +5841,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVerte
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxform
 
 // @f4 0x142b2d1a0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxformEAlpha_BinarySize;
@@ -6211,10 +5860,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVerte
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexCxformEAlpha
 
 // @f4 0x142b2d1d0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VBatchVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VBatchVertexEAlpha_BinarySize;
@@ -6232,7 +5879,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVerte
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VBatchVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchVertexEAlpha
 
 // @f4 0x142b2d200
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBatchYUV {
@@ -6429,7 +6075,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBox1Blur()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VBox1Blur
 
 // @f4 0x142b2d430
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VDrawableCopyPixels_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels_Attributes_2_Name;
@@ -6454,10 +6099,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels()
     ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixels
 
 // @f4 0x142b2d480
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VDrawableCopyPixelsAlpha_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlpha_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlpha_Attributes_2_Name;
@@ -6482,7 +6125,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlph
     ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlpha_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VDrawableCopyPixelsAlpha
 
 // @f4 0x142b2d4d0
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dSolid_size;
@@ -6522,7 +6164,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTe
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxform
 
 // @f4 0x142b2d530
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha {
 // Reloads the cached counter and clears the active result slots.
 // src: reasoned name - resets a block of global state to a fresh counter value.
 void ResetGlobalSearchState()
@@ -6548,7 +6189,6 @@ void ResetGlobalSearchState()
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha
 
 // @f4 0x142b2d580
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGEAlpha {
@@ -6702,7 +6342,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGTexTGTexDensity
 
 // @f4 0x142b2d730
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertex_BinarySize;
@@ -6720,10 +6359,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertex
 
 // @f4 0x142b2d760
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform_BinarySize;
@@ -6741,10 +6378,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexCxform
 
 // @f4 0x142b2d790
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexTexDensity_BinarySize;
@@ -6762,7 +6397,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGVertexTexDensity
 
 // @f4 0x142b2d7c0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUV {
@@ -6793,7 +6427,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUV
 
 // @f4 0x142b2d810
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dTexUVCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVCxform_Attributes_2_Name;
@@ -6818,7 +6451,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTex
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVCxform
 
 // @f4 0x142b2d860
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexUVTexDensity {
@@ -6868,7 +6500,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
 }
 
 // @f4 0x142b2d8e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTextTexDensity_BinarySize;
@@ -6886,10 +6517,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTextTexDensity
 
 // @f4 0x142b2d910
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dVertex_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertex_Attributes_2_Name;
@@ -6914,10 +6543,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVer
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertex
 
 // @f4 0x142b2d960
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dVertexCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxform_Attributes_2_Name;
@@ -6942,10 +6569,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVer
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxform
 
 // @f4 0x142b2d9b0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha_BinarySize;
@@ -6963,10 +6588,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexCxformEAlpha
 
 // @f4 0x142b2d9e0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexEAlpha_BinarySize;
@@ -6984,7 +6607,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedP
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dVertexEAlpha
 
 // @f4 0x142b2da10
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dYUV {
@@ -7108,7 +6730,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dYU
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dYUVTexDensity
 
 // @f4 0x142b2db60
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedSolid {
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedSolid_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedSolid_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL11X_VInstancedSolid_Attributes_1_Name[0x60];
@@ -7118,7 +6739,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedSolid()
     ShaderDesc_VS_D3D1xFL11X_VInstancedSolid_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedSolid_size;
     memset(ShaderDesc_VS_D3D1xFL11X_VInstancedSolid_Attributes_1_Name, 0, 0x60);
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedSolid
 
 // @f4 0x142b2db80
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTG {
@@ -7270,7 +6890,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTG()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTG
 
 // @f4 0x142b2dd20
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedTexTGTexTGCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxform_Attributes_2_Name;
@@ -7295,7 +6914,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxf
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGCxform
 
 // @f4 0x142b2dd70
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGTexDensity {
@@ -7326,7 +6944,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGTex
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGTexTGTexDensity
 
 // @f4 0x142b2ddc0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertex {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedTexTGVertex_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertex_BinarySize;
@@ -7344,10 +6961,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedT
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertex_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertex_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertex
 
 // @f4 0x142b2ddf0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexCxform {
 // Initializes the D3D11 vertex shader descriptor's binary size and trailing attribute slot.
 // src: PDB 1.10.155  Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexCxform
 
@@ -7366,7 +6981,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexC
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexCxform_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexCxform_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexTGVertexCxform
 
 // @f4 0x142b2de20
 extern "C" {
@@ -7416,7 +7030,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUV()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUV
 
 // @f4 0x142b2dea0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedTexUVCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform_Attributes_2_Name;
@@ -7441,7 +7054,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform()
     ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVCxform
 
 // @f4 0x142b2def0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVTexDensity {
@@ -7472,7 +7084,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVTexDensi
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTexUVTexDensity
 
 // @f4 0x142b2df40
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedText {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedText_BinarySize;
@@ -7490,10 +7101,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedT
     ShaderDesc_VS_D3D1xFL11X_VInstancedText_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedText_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedText
 
 // @f4 0x142b2df70
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTextTexDensity {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedText_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedTextTexDensity_BinarySize;
@@ -7511,10 +7120,8 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedT
     ShaderDesc_VS_D3D1xFL11X_VInstancedTextTexDensity_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedTextTexDensity_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedTextTexDensity
 
 // @f4 0x142b2dfa0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertex {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedVertex_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedVertex_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedVertex_Attributes_2_Name;
@@ -7539,10 +7146,8 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertex()
     ShaderDesc_VS_D3D1xFL11X_VInstancedVertex_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertex
 
 // @f4 0x142b2dff0
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedVertexCxform_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform_Attributes_2_Name;
@@ -7567,7 +7172,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform(
     ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertexCxform
 
 // @f4 0x142b2e040
 extern "C" {
@@ -7589,7 +7193,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedV
 }
 
 // @f4 0x142b2e070
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertexEAlpha {
 extern "C" {
     extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedVertexEAlpha_size;
     extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedVertexEAlpha_BinarySize;
@@ -7607,7 +7210,6 @@ extern "C" void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedV
     ShaderDesc_VS_D3D1xFL11X_VInstancedVertexEAlpha_Attributes_3_SemanticName = 0;
     ShaderDesc_VS_D3D1xFL11X_VInstancedVertexEAlpha_Attributes_3_SemanticIndex = 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedVertexEAlpha
 
 // @f4 0x142b2e0a0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedYUV {
@@ -7759,7 +7361,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTG()
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTG
 
 // @f4 0x142b2e230
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform {
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTGCxform_size;
 extern uint32_t ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform_Attributes_1_Name[0x60];
@@ -7769,10 +7370,8 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform
     ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTGCxform_size;
     memset(ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform_Attributes_1_Name, 0, 0x60);
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxform
 
 // @f4 0x142b2e250
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformEAlpha {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTGCxformEAlpha_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformEAlpha_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformEAlpha_Attributes_2_Name;
@@ -7797,7 +7396,6 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformE
     ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformEAlpha_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGCxformEAlpha
 
 // @f4 0x142b2e2a0
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGEAlpha {
@@ -7869,7 +7467,6 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexDen
 }   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexDensity
 
 // @f4 0x142b2e360
-namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG {
 extern int Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTGTexTG_size;
 extern int ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG_Attributes_2_Name;
@@ -7894,4 +7491,3 @@ int init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG()
     ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG_Attributes_3_SemanticIndex = 0;
     return 0;
 }
-}   // namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTG

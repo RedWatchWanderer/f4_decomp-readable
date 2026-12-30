@@ -10,7 +10,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_collideAndSolveSingleCollidable_hclPlaneShape_hclRegularContactHandler {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclCollideAndSolveTaskCpu
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -182,7 +181,6 @@ void _collideAndSolveSingleCollidable<hclPlaneShape, hclRegularContactHandler>(
         }
     }
 }
-}   // namespace ns_collideAndSolveSingleCollidable_hclPlaneShape_hclRegularContactHandler
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

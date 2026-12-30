@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14126b7c0
-namespace ns_DialogueMenu_HandleEvent_ButtonEvent {
 class BSFixedString
 {
 public:
@@ -83,4 +82,3 @@ void DialogueMenu::HandleEvent(const ButtonEvent* apEvent)
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x74);
     }
 }
-}   // namespace ns_DialogueMenu_HandleEvent_ButtonEvent

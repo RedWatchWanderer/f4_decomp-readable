@@ -1115,14 +1115,12 @@ int BSTArray_QAllocSize_BSProceduralGeometry(const UnknownRecord* record)
 }   // namespace ns_BSTArray_QAllocSize_BSProceduralGeometry
 
 // @f4 0x141cdd0d0
-namespace ns_BSProceduralGeometry_Geometry_QBound {
 // lea rax, [rcx + 0x30]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QBound(void* self)
 {
     return (char*)self + 0x30;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QBound
 
 // @f4 0x141cdd0e0
 // lea rax, [rcx + 0x50]. // src: reasoned name
@@ -1167,7 +1165,6 @@ Value Object::BSProceduralGeometry_Geometry_QNormals() const
 }   // namespace ns_BSProceduralGeometry_Geometry_QNormals
 
 // @f4 0x141cdd110
-namespace ns_BSProceduralGeometry_Geometry_QNumTris {
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -1178,7 +1175,6 @@ unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
 {
     return self->unk02;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QNumTris
 
 // @f4 0x141cdd120
 unsigned short BSProceduralGeometry_Geometry_QNumVerts(const unsigned short* value)
@@ -1208,14 +1204,12 @@ unsigned char BSProceduralGeometry_Geometry_QTangentSpace(C* self)
 }   // namespace ns_BSProceduralGeometry_Geometry_QTangentSpace
 
 // @f4 0x141cdd140
-namespace ns_BSProceduralGeometry_Geometry_QTexCoords {
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QTexCoords(void* self)
 {
     return (char*)self + 0x10;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QTexCoords
 
 // @f4 0x141cdd150
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name

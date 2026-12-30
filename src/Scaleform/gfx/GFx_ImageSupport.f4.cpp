@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1423022e0
-namespace ns_Scaleform_GFx_ZlibImageSource_CreateCompatibleImage {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageSupport.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423022e0
@@ -688,4 +687,3 @@ Render::Image* ZlibImageSource::CreateCompatibleImage(const Render::ImageCreateA
     return Render::ImageSource::CreateCompatibleImage(args);
 }
 }}
-}   // namespace ns_Scaleform_GFx_ZlibImageSource_CreateCompatibleImage

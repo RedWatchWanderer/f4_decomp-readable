@@ -1906,7 +1906,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1427b7990
-namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB {
 struct TaggedTreeNo {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -1944,7 +1943,6 @@ void RotateTaggedTreeLeft(TaggedTreeNo*& root, TaggedTreeNo* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB
 
 // @f4 0x1427b7a00
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
@@ -2177,7 +2175,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility(void* apThi
 }
 
 // @f4 0x1427b7d20
-namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility {
 namespace VisibilityStreaming {
 
 struct StreamRequest {
@@ -2223,7 +2220,6 @@ VisibilityRequestQueue::VisibilityRequestQueue() {
 }
 
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b7f30
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
@@ -2767,7 +2763,6 @@ void* BSResource_Streamer_AcquireEntry_BSPrecomputedVisibility(uint8_t* begin, u
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BSPrecomputedVisibility
 
 // @f4 0x1427b87e0
-namespace ns_BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
@@ -2812,7 +2807,6 @@ void Lock::WithReadLock(void* arg) {
     BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility
 
 // @f4 0x1427b8890
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility {
@@ -3852,7 +3846,6 @@ void BSResource_EntryDBBSPrecomputedVisibility_BSVisDB_DBTraitsSDMBase::KillSDM(
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSVisDB
 
 // @f4 0x1427b9a70
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility {
 // Lock-free ring of 128 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
     void* slots[128];
@@ -3886,7 +3879,6 @@ void* PopPointer(LockFreePointerRing* ring)
     }
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility
 
 // @f4 0x1427b9b20
 // Does nothing (an empty override or callback).

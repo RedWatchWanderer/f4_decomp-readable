@@ -6,7 +6,6 @@
 #include <math.h>
 
 // @f4 0x141c3c470
-namespace ns_NiLightColorController_Update {
 // Source: FNV nimaterialcolorcontroller.cpp, adapted to current target fields and two color slots.
 struct Color {float r,g,b; void Clamp(){if(r<0)r=0;else if(r>1)r=1;if(g<0)g=0;else if(g>1)g=1;if(b<0)b=0;else if(b>1)b=1;}};
 extern const float NiInterpController_INVALID_TIME;
@@ -108,7 +107,6 @@ void Controller::NiLightColorController_Update(UpdateData& data){
  if(target){Material* material=target->GetMaterial();if(channel&1){material->a=color;material->b=NiColor_BLACK;}else{material->a=NiColor_BLACK;material->b=color;}}
  }}
 }
-}   // namespace ns_NiLightColorController_Update
 
 // @f4 0x142af18a0
 extern "C" float real_3f758559;

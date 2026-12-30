@@ -11,7 +11,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x140cd6a60
-namespace ns_BGSChangeFlags_GetFlagName {
 const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
     if (flag == 1) return shortName ? "Flags" : "CHANGE_FORM_FLAGS";
     switch (formType) {
@@ -187,10 +186,8 @@ const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
     }
     return "Bad Flag Name";
 }
-}   // namespace ns_BGSChangeFlags_GetFlagName
 
 // @f4 0x140cd76a0
-namespace ns_BGSChangeFlags_IsForcedChange {
 // Decides whether a value belongs to the accepted value set of a few record
 // kinds (0x40-0x49 and 0x50), with a narrower set for kind 0x41.
 // src: reasoned name from the accepted value sets
@@ -221,10 +218,8 @@ bool BGSChangeFlags_IsForcedChange(int value, int kind)
 
     return false;
 }
-}   // namespace ns_BGSChangeFlags_IsForcedChange
 
 // @f4 0x140cd76f0
-namespace ns_BGSChangeFlags_ReduceToForcedChanges {
 class TESDataHandler {
 public:
     bool IsFormIDCreated(uint32_t formID);
@@ -290,10 +285,8 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
     flagsPtr->bits = newFlags;
     return (newFlags != 0 || keep);
 }
-}   // namespace ns_BGSChangeFlags_ReduceToForcedChanges
 
 // @f4 0x140cd77d0
-namespace ns_BGSChangeFlags_GetUnrevertibleChanges {
 // Form flags built for a query.
 struct QueryFlags {
     explicit QueryFlags(uint32_t value) : value(value) {}
@@ -309,10 +302,8 @@ QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t flags, uint32_t mask, 
     }
     return QueryFlags(flags);
 }
-}   // namespace ns_BGSChangeFlags_GetUnrevertibleChanges
 
 // @f4 0x140cd7800
-namespace ns_BGSChangeFlags_lambda_bc4bdd05_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
 void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
@@ -320,7 +311,6 @@ void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void
     *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
-}   // namespace ns_BGSChangeFlags_lambda_bc4bdd05_ctor
 
 // @f4 0x140cd7810
 // Opaque entry of the global handle store.
@@ -450,7 +440,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags
 
 // @f4 0x142a9c140
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags {
 extern unsigned char EmptyIdentifierSC_BGSChangeFlags[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -458,7 +447,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSChangeFlags, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags
 
 // @f4 0x142bd7df0
 // Same code as 0x140043a30 (matched). Original name unknown.

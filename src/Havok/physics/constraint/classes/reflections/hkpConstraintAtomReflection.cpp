@@ -2,87 +2,66 @@
 #include "f4_common.h"
 
 // @f4 0x141df3810
-namespace ns_finishLoadedObjecthkp2dAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkp2dAngConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkp2dAngConstraintAtom
 
 // @f4 0x141df3820
-namespace ns_cleanupLoadedObjecthkp2dAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkp2dAngConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkp2dAngConstraintAtom
 
 // @f4 0x141df3830
-namespace ns_finishLoadedObjecthkp3dAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkp3dAngConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkp3dAngConstraintAtom
 
 // @f4 0x141df3840
-namespace ns_cleanupLoadedObjecthkp3dAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkp3dAngConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkp3dAngConstraintAtom
 
 // @f4 0x141df3850
-namespace ns_finishLoadedObjecthkpAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpAngConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpAngConstraintAtom
 
 // @f4 0x141df3860
-namespace ns_cleanupLoadedObjecthkpAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpAngConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpAngConstraintAtom
 
 // @f4 0x141df3870
-namespace ns_finishLoadedObjecthkpAngFrictionConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpAngFrictionConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpAngFrictionConstraintAtom
 
 // @f4 0x141df3880
-namespace ns_cleanupLoadedObjecthkpAngFrictionConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpAngFrictionConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpAngFrictionConstraintAtom
 
 // @f4 0x141df3890
-namespace ns_finishLoadedObjecthkpAngLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpAngLimitConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpAngLimitConstraintAtom
 
 // @f4 0x141df38a0
-namespace ns_cleanupLoadedObjecthkpAngLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpAngLimitConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpAngLimitConstraintAtom
 
 // @f4 0x141df38b0
-namespace ns_finishLoadedObjecthkpAngMotorConstraintAtom {
 // Marks the three 16-bit indexes of the constraint atom (+0x4, +0x6, +0x8) as unset (-1), when there is an atom.
 void finishLoadedObjecthkpAngMotorConstraintAtom(char* atom)
 {
@@ -93,162 +72,122 @@ void finishLoadedObjecthkpAngMotorConstraintAtom(char* atom)
         *reinterpret_cast<int16_t*>(atom + 8) = unset;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpAngMotorConstraintAtom
 
 // @f4 0x141df38d0
-namespace ns_cleanupLoadedObjecthkpAngMotorConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpAngMotorConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpAngMotorConstraintAtom
 
 // @f4 0x141df38e0
-namespace ns_finishLoadedObjecthkpBallSocketConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpBallSocketConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpBallSocketConstraintAtom
 
 // @f4 0x141df38f0
-namespace ns_cleanupLoadedObjecthkpBallSocketConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpBallSocketConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpBallSocketConstraintAtom
 
 // @f4 0x141df3900
-namespace ns_finishLoadedObjecthkpCogWheelConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpCogWheelConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpCogWheelConstraintAtom
 
 // @f4 0x141df3910
-namespace ns_cleanupLoadedObjecthkpCogWheelConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpCogWheelConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpCogWheelConstraintAtom
 
 // @f4 0x141df3920
-namespace ns_finishLoadedObjecthkpConeLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpConeLimitConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpConeLimitConstraintAtom
 
 // @f4 0x141df3930
-namespace ns_cleanupLoadedObjecthkpConeLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpConeLimitConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpConeLimitConstraintAtom
 
 // @f4 0x141df3940
-namespace ns_finishLoadedObjecthkpConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpConstraintAtom
 
 // @f4 0x141df3950
-namespace ns_cleanupLoadedObjecthkpConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpConstraintAtom
 
 // @f4 0x141df3960
-namespace ns_finishLoadedObjecthkpDeformableAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpDeformableAngConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpDeformableAngConstraintAtom
 
 // @f4 0x141df3970
-namespace ns_cleanupLoadedObjecthkpDeformableAngConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpDeformableAngConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpDeformableAngConstraintAtom
 
 // @f4 0x141df3980
-namespace ns_finishLoadedObjecthkpDeformableLinConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpDeformableLinConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpDeformableLinConstraintAtom
 
 // @f4 0x141df3990
-namespace ns_cleanupLoadedObjecthkpDeformableLinConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpDeformableLinConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpDeformableLinConstraintAtom
 
 // @f4 0x141df39a0
-namespace ns_finishLoadedObjecthkpLinConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpLinConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpLinConstraintAtom
 
 // @f4 0x141df39b0
-namespace ns_cleanupLoadedObjecthkpLinConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpLinConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinConstraintAtom
 
 // @f4 0x141df39c0
-namespace ns_finishLoadedObjecthkpLinFrictionConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpLinFrictionConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpLinFrictionConstraintAtom
 
 // @f4 0x141df39d0
-namespace ns_cleanupLoadedObjecthkpLinFrictionConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpLinFrictionConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinFrictionConstraintAtom
 
 // @f4 0x141df39e0
-namespace ns_finishLoadedObjecthkpLinLimitConstraintAtom {
 // Does nothing.
 void finishLoadedObjecthkpLinLimitConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpLinLimitConstraintAtom
 
 // @f4 0x141df39f0
-namespace ns_cleanupLoadedObjecthkpLinLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpLinLimitConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinLimitConstraintAtom
 
 // @f4 0x141df3a00
-namespace ns_finishLoadedObjecthkpLinMotorConstraintAtom {
 // Marks both 16-bit indexes of the constraint atom (+0x4 and +0x6) as unset (-1), when there is an atom.
 void finishLoadedObjecthkpLinMotorConstraintAtom(char* atom)
 {
@@ -258,15 +197,12 @@ void finishLoadedObjecthkpLinMotorConstraintAtom(char* atom)
         *reinterpret_cast<int16_t*>(atom + 6) = unset;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpLinMotorConstraintAtom
 
 // @f4 0x141df3a20
-namespace ns_cleanupLoadedObjecthkpLinMotorConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpLinMotorConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinMotorConstraintAtom
 
 // @f4 0x141df3a30
 // Does nothing (an empty override or callback).
@@ -275,63 +211,48 @@ void finishLoadedObjecthkpLinSoftConstraintAtom()
 }
 
 // @f4 0x141df3a40
-namespace ns_cleanupLoadedObjecthkpLinSoftConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpLinSoftConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinSoftConstraintAtom
 
 // @f4 0x141df3a50
-namespace ns_finishLoadedObjecthkpOverwritePivotConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpOverwritePivotConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpOverwritePivotConstraintAtom
 
 // @f4 0x141df3a60
-namespace ns_cleanupLoadedObjecthkpOverwritePivotConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpOverwritePivotConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpOverwritePivotConstraintAtom
 
 // @f4 0x141df3a70
-namespace ns_finishLoadedObjecthkpPulleyConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpPulleyConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpPulleyConstraintAtom
 
 // @f4 0x141df3a80
-namespace ns_cleanupLoadedObjecthkpPulleyConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpPulleyConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintAtom
 
 // @f4 0x141df3a90
-namespace ns_finishLoadedObjecthkpRackAndPinionConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpRackAndPinionConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpRackAndPinionConstraintAtom
 
 // @f4 0x141df3aa0
-namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpRackAndPinionConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintAtom
 
 // @f4 0x141df3ab0
-namespace ns_finishLoadedObjecthkpRagdollMotorConstraintAtom {
 // Sets both 16-bit indexes of the constraint atom (+0x4 and +0x6) to -1 (unset), when there is an atom.
 void finishLoadedObjecthkpRagdollMotorConstraintAtom(char* atom)
 {
@@ -341,130 +262,98 @@ void finishLoadedObjecthkpRagdollMotorConstraintAtom(char* atom)
         *reinterpret_cast<int16_t*>(atom + 6) = unset;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpRagdollMotorConstraintAtom
 
 // @f4 0x141df3ad0
-namespace ns_cleanupLoadedObjecthkpRagdollMotorConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpRagdollMotorConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpRagdollMotorConstraintAtom
 
 // @f4 0x141df3ae0
-namespace ns_finishLoadedObjecthkpSetLocalRotationsConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpSetLocalRotationsConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpSetLocalRotationsConstraintAtom
 
 // @f4 0x141df3af0
-namespace ns_cleanupLoadedObjecthkpSetLocalRotationsConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpSetLocalRotationsConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpSetLocalRotationsConstraintAtom
 
 // @f4 0x141df3b00
-namespace ns_finishLoadedObjecthkpSetLocalTransformsConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpSetLocalTransformsConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpSetLocalTransformsConstraintAtom
 
 // @f4 0x141df3b10
-namespace ns_cleanupLoadedObjecthkpSetLocalTransformsConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpSetLocalTransformsConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpSetLocalTransformsConstraintAtom
 
 // @f4 0x141df3b20
-namespace ns_finishLoadedObjecthkpSetLocalTranslationsConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpSetLocalTranslationsConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpSetLocalTranslationsConstraintAtom
 
 // @f4 0x141df3b30
-namespace ns_cleanupLoadedObjecthkpSetLocalTranslationsConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpSetLocalTranslationsConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpSetLocalTranslationsConstraintAtom
 
 // @f4 0x141df3b40
-namespace ns_finishLoadedObjecthkpSetupStabilizationAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpSetupStabilizationAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpSetupStabilizationAtom
 
 // @f4 0x141df3b50
-namespace ns_cleanupLoadedObjecthkpSetupStabilizationAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpSetupStabilizationAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpSetupStabilizationAtom
 
 // @f4 0x141df3b60
-namespace ns_finishLoadedObjecthkpStiffSpringConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpStiffSpringConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpStiffSpringConstraintAtom
 
 // @f4 0x141df3b70
-namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpStiffSpringConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintAtom
 
 // @f4 0x141df3b80
-namespace ns_finishLoadedObjecthkpTwistLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpTwistLimitConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpTwistLimitConstraintAtom
 
 // @f4 0x141df3b90
-namespace ns_cleanupLoadedObjecthkpTwistLimitConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpTwistLimitConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpTwistLimitConstraintAtom
 
 // @f4 0x141df3ba0
-namespace ns_finishLoadedObjecthkpWheelFrictionConstraintAtomAxle {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpWheelFrictionConstraintAtomAxle()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintAtomAxle
 
 // @f4 0x141df3bb0
-namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintAtomAxle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpWheelFrictionConstraintAtomAxle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintAtomAxle
 
 // @f4 0x141df3bc0
-namespace ns_finishLoadedObjecthkpWheelFrictionConstraintAtom {
 // When there is an atom and the count is non-zero, clears its four 32-bit values at +0x14.
 void finishLoadedObjecthkpWheelFrictionConstraintAtom(char* atom, int count)
 {
@@ -476,67 +365,52 @@ void finishLoadedObjecthkpWheelFrictionConstraintAtom(char* atom, int count)
         values[3] = 0;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintAtom
 
 // @f4 0x141df3be0
-namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintAtom {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpWheelFrictionConstraintAtom()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintAtom
 
 // @f4 0x141df3bf0
-namespace ns_hkpWheelFrictionConstraintAtom_Axle_ctor {
 void* hkpWheelFrictionConstraintAtom_Axle_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpWheelFrictionConstraintAtom_Axle_ctor
 
 // @f4 0x141df3c00
-namespace ns_hkpOverwritePivotConstraintAtom_ctor {
 void* hkpOverwritePivotConstraintAtom_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpOverwritePivotConstraintAtom_ctor
 
 // @f4 0x141df3c10
-namespace ns_hkpWheelFrictionConstraintAtom_Axle_operator_new {
 // Returns its second argument unchanged.
 void* hkpWheelFrictionConstraintAtom_Axle_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpWheelFrictionConstraintAtom_Axle_operator_new
 
 // @f4 0x141df3c20
-namespace ns_hkp2dAngConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkp2dAngConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkp2dAngConstraintAtom_operator_new
 
 // @f4 0x141df3c30
-namespace ns_hkp3dAngConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkp3dAngConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkp3dAngConstraintAtom_operator_new
 
 // @f4 0x141df3c40
-namespace ns_hkpAngConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpAngConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpAngConstraintAtom_operator_new
 
 // @f4 0x141df3c50
 // Returns its second argument unchanged.
@@ -546,207 +420,158 @@ void* hkpAngFrictionConstraintAtom_operator_new(void* object, void* value)
 }
 
 // @f4 0x141df3c60
-namespace ns_hkpAngLimitConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpAngLimitConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpAngLimitConstraintAtom_operator_new
 
 // @f4 0x141df3c70
-namespace ns_hkpAngMotorConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpAngMotorConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpAngMotorConstraintAtom_operator_new
 
 // @f4 0x141df3c80
-namespace ns_hkpBallSocketConstraintAtom_operator_new {
 void* hkpBallSocketConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpBallSocketConstraintAtom_operator_new
 
 // @f4 0x141df3c90
-namespace ns_hkpCogWheelConstraintAtom_operator_new {
 void* hkpCogWheelConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpCogWheelConstraintAtom_operator_new
 
 // @f4 0x141df3ca0
-namespace ns_hkpConeLimitConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpConeLimitConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpConeLimitConstraintAtom_operator_new
 
 // @f4 0x141df3cb0
-namespace ns_hkpConstraintAtom_operator_new {
 void* hkpConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpConstraintAtom_operator_new
 
 // @f4 0x141df3cc0
-namespace ns_hkpDeformableAngConstraintAtom_operator_new {
 void* hkpDeformableAngConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpDeformableAngConstraintAtom_operator_new
 
 // @f4 0x141df3cd0
-namespace ns_hkpDeformableLinConstraintAtom_operator_new {
 void* hkpDeformableLinConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpDeformableLinConstraintAtom_operator_new
 
 // @f4 0x141df3ce0
-namespace ns_hkpLinConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpLinConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpLinConstraintAtom_operator_new
 
 // @f4 0x141df3cf0
-namespace ns_hkpLinFrictionConstraintAtom_operator_new {
 void* hkpLinFrictionConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpLinFrictionConstraintAtom_operator_new
 
 // @f4 0x141df3d00
-namespace ns_hkpLinLimitConstraintAtom_operator_new {
 void* hkpLinLimitConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpLinLimitConstraintAtom_operator_new
 
 // @f4 0x141df3d10
-namespace ns_hkpLinMotorConstraintAtom_operator_new {
 void* hkpLinMotorConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpLinMotorConstraintAtom_operator_new
 
 // @f4 0x141df3d20
-namespace ns_hkpLinSoftConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpLinSoftConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpLinSoftConstraintAtom_operator_new
 
 // @f4 0x141df3d30
-namespace ns_hkpOverwritePivotConstraintAtom_operator_new {
 void* hkpOverwritePivotConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpOverwritePivotConstraintAtom_operator_new
 
 // @f4 0x141df3d40
-namespace ns_hkpPulleyConstraintAtom_operator_new {
 void* hkpPulleyConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpPulleyConstraintAtom_operator_new
 
 // @f4 0x141df3d50
-namespace ns_hkpRackAndPinionConstraintAtom_operator_new {
 void* hkpRackAndPinionConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpRackAndPinionConstraintAtom_operator_new
 
 // @f4 0x141df3d60
-namespace ns_hkpRagdollMotorConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpRagdollMotorConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpRagdollMotorConstraintAtom_operator_new
 
 // @f4 0x141df3d70
-namespace ns_hkpSetLocalRotationsConstraintAtom_operator_new {
 void* hkpSetLocalRotationsConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpSetLocalRotationsConstraintAtom_operator_new
 
 // @f4 0x141df3d80
-namespace ns_hkpSetLocalTransformsConstraintAtom_operator_new {
 void* hkpSetLocalTransformsConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpSetLocalTransformsConstraintAtom_operator_new
 
 // @f4 0x141df3d90
-namespace ns_hkpSetLocalTranslationsConstraintAtom_operator_new {
 void* hkpSetLocalTranslationsConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpSetLocalTranslationsConstraintAtom_operator_new
 
 // @f4 0x141df3da0
-namespace ns_hkpSetupStabilizationAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpSetupStabilizationAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpSetupStabilizationAtom_operator_new
 
 // @f4 0x141df3db0
-namespace ns_hkpStiffSpringConstraintAtom_operator_new {
 void* hkpStiffSpringConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpStiffSpringConstraintAtom_operator_new
 
 // @f4 0x141df3dc0
-namespace ns_hkpTwistLimitConstraintAtom_operator_new {
 void* hkpTwistLimitConstraintAtom_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpTwistLimitConstraintAtom_operator_new
 
 // @f4 0x141df3dd0
-namespace ns_hkpWheelFrictionConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpWheelFrictionConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpWheelFrictionConstraintAtom_operator_new
 
 // @f4 0x142b098a0
-namespace ns_init_hkpBallSocketConstraintAtom_Members {
 extern void* hkpConstraintAtomSolvingMethodEnum;
 extern void* hkpBallSocketConstraintAtom_Members_0_m_enum;
 
@@ -755,7 +580,6 @@ void* init_hkpBallSocketConstraintAtom_Members()
     hkpBallSocketConstraintAtom_Members_0_m_enum = hkpConstraintAtomSolvingMethodEnum;
     return hkpConstraintAtomSolvingMethodEnum;
 }
-}   // namespace ns_init_hkpBallSocketConstraintAtom_Members
 
 // @f4 0x142b098b0
 namespace ns_init_hkp2dAngConstraintAtomClass {
@@ -897,7 +721,6 @@ void init_hkpConeLimitConstraintAtomClass()
 }   // namespace ns_init_hkpConeLimitConstraintAtomClass
 
 // @f4 0x142b09cb0
-namespace ns_init_hkpConeLimitConstraintAtomClass_Members {
 extern void* hkpConeLimitConstraintAtomMeasurementModeEnum;
 extern void* hkpConeLimitConstraintAtomClass_Members_3_m_enum;
 
@@ -906,7 +729,6 @@ void* init_hkpConeLimitConstraintAtomClass_Members()
     hkpConeLimitConstraintAtomClass_Members_3_m_enum = hkpConeLimitConstraintAtomMeasurementModeEnum;
     return hkpConeLimitConstraintAtomMeasurementModeEnum;
 }
-}   // namespace ns_init_hkpConeLimitConstraintAtomClass_Members
 
 // @f4 0x142b09cc0
 namespace ns_init_hkpConstraintAtomClass {
@@ -923,7 +745,6 @@ void init_hkpConstraintAtomClass()
 }   // namespace ns_init_hkpConstraintAtomClass
 
 // @f4 0x142b09d30
-namespace ns_init_hkpConstraintAtomClass_Members {
 extern uint64_t hkpConstraintAtomAtomTypeEnum;
 extern uint64_t hkpConstraintAtomClass_Members_0_m_enum;
 
@@ -931,7 +752,6 @@ extern uint64_t hkpConstraintAtomClass_Members_0_m_enum;
 void init_hkpConstraintAtomClass_Members() {
     hkpConstraintAtomClass_Members_0_m_enum = hkpConstraintAtomAtomTypeEnum;
 }
-}   // namespace ns_init_hkpConstraintAtomClass_Members
 
 // @f4 0x142b09d40
 namespace ns_init_hkpDeformableAngConstraintAtomClass {

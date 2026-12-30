@@ -623,7 +623,6 @@ void BSScaleformRenderer_LostDevice(Owner* self) {
 }   // namespace ns_BSScaleformRenderer_LostDevice
 
 // @f4 0x14204dce0
-namespace ns_Find_SFRendererInitializedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -638,7 +637,6 @@ int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key
     }
     return index;
 }
-}   // namespace ns_Find_SFRendererInitializedEvent_ArrayEqualFunctor
 
 // @f4 0x14204dd30
 namespace ns_Find_BSTEventSink_SFRendererInitializedEvent {
@@ -712,7 +710,6 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSi
 }   // namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent
 
 // @f4 0x14204de40
-namespace ns_BSTArray_ctor_SFRendererInitializedEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -725,7 +722,6 @@ void* BSTArray_ctor_SFRendererInitializedEvent(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_SFRendererInitializedEvent
 
 // @f4 0x14204de80
 namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor {
@@ -1990,7 +1986,6 @@ template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapA
 }   // namespace ns_BSTArray_Add_SFRendererInitializedEvent
 
 // @f4 0x14204ec50
-namespace ns_BSTArray_AddUninitialized_SFRendererInitializedEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2007,10 +2002,8 @@ uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObje
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_SFRendererInitializedEvent
 
 // @f4 0x14204ecb0
-namespace ns_Scaleform_Render_TextureManager_CanCreateTextureCurrentThread {
 extern uint64_t Scaleform_GetCurrentThreadId(void);
 
 uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t self)
@@ -2025,7 +2018,6 @@ uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t se
   }
   return 1;
 }
-}   // namespace ns_Scaleform_Render_TextureManager_CanCreateTextureCurrentThread
 
 // @f4 0x14204ece0
 namespace ns_BSTArray_Clear_SFRendererInitializedEvent {
@@ -2085,7 +2077,6 @@ void Scaleform_Render_TextureManager_EndScene() {
 }
 
 // @f4 0x14204ed70
-namespace ns_Scaleform_AtomicInt_int_ExchangeAdd_NoSync {
 typedef volatile long atomic_long_t;
 
 // Scaleform::AtomicOps<int>::ExchangeAdd_NoSync
@@ -2095,17 +2086,14 @@ int Scaleform_AtomicInt_int_ExchangeAdd_NoSync(int volatile* p, int val)
 {
     return _InterlockedExchangeAdd((atomic_long_t*)p, val);
 }
-}   // namespace ns_Scaleform_AtomicInt_int_ExchangeAdd_NoSync
 
 // @f4 0x14204ed80
-namespace ns_Scaleform_AtomicOps_int_ExchangeAdd_NoSync {
 // src: PC_PDB_2019 0x14204ed80
 // Scaleform::AtomicOps<int>::ExchangeAdd_NoSync(int volatile* p, int val)
 int Scaleform_AtomicOps_int_ExchangeAdd_NoSync(volatile long* p, int val)
 {
     return _InterlockedExchangeAdd(p, val);
 }
-}   // namespace ns_Scaleform_AtomicOps_int_ExchangeAdd_NoSync
 
 // @f4 0x14204ed90
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
@@ -2154,7 +2142,6 @@ void Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry(void)
 }   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry
 
 // @f4 0x14204edd0
-namespace ns_Scaleform_Render_RenderBuffer_GetRenderTargetData {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -2202,7 +2189,6 @@ void * Object20::Scaleform_Render_RenderBuffer_GetRenderTargetData()
 {
     return this->unk20;
 }
-}   // namespace ns_Scaleform_Render_RenderBuffer_GetRenderTargetData
 
 // @f4 0x14204ede0
 namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport {
@@ -2554,13 +2540,11 @@ Scaleform::Render::MappedTextureBase& Scaleform::Render::D3D1x::TextureManager::
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_getDefaultMappedTexture
 
 // @f4 0x14204f4a0
-namespace ns_Scaleform_Render_TextureManager_isScanlineCompatible {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_TextureManager_isScanlineCompatible()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_TextureManager_isScanlineCompatible
 
 // @f4 0x14204f4b0
 extern uint8_t BSGraphics_gRenderer[];

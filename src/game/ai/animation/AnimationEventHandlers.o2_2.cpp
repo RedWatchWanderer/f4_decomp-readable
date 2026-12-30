@@ -10217,7 +10217,6 @@ ActorStringHandler* ZeroPitchHandler_scalar_deleting_dtor(ActorStringHandler* ha
 }   // namespace ns_ZeroPitchHandler_scalar_deleting_dtor
 
 // @f4 0x140f87560
-namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256 {
 
 struct EventContext;
 struct EventSource;
@@ -10241,7 +10240,6 @@ void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* bind
         binding->context = context;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256
 
 // @f4 0x140f875b0
 namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler {

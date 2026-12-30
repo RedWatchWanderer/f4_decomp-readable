@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1425dfd90
-namespace ns_bnet_User_Logout {
 extern uint8_t* bnet_g_bnet;
 extern uint64_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 
@@ -44,4 +43,3 @@ void bnet_User_Logout(int64_t* a1)
     }
     bnet_InternalUser_Logout((void*)(uintptr_t)a1[0], (void*)a1);
 }
-}   // namespace ns_bnet_User_Logout

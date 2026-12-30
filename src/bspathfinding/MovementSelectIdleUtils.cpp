@@ -28,7 +28,6 @@ void IMovementPlayIdleResult_dtor(void* self)
 }
 
 // @f4 0x1424f3b60
-namespace ns_IMovementPlayIdleResult_SelectIdleResultIncRef {
 class StubOwner {
 public:
     void IMovementPlayIdleResult_SelectIdleResultIncRef(void* entry, int index);
@@ -40,7 +39,6 @@ void StubOwner::IMovementPlayIdleResult_SelectIdleResultIncRef(void* entry, int 
     (void)entry;
     (void)index;
 }
-}   // namespace ns_IMovementPlayIdleResult_SelectIdleResultIncRef
 
 // @f4 0x1424f3b70
 class IMovementPlayIdleResult;
@@ -515,7 +513,6 @@ void IdleResultMovementData_Read(char* object, Stream* stream)
 }   // namespace ns_IdleResultMovementData_Read
 
 // @f4 0x1424f4610
-namespace ns_MovementSelectIdleUtils_PathEventIdleSelector_ctor {
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -534,10 +531,8 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
     static_cast<Source*>(reader[0])->ReadSecond(reader + 4);
     return reader;
 }
-}   // namespace ns_MovementSelectIdleUtils_PathEventIdleSelector_ctor
 
 // @f4 0x1424f4650
-namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_ctor {
 struct Cls {
     void* ptr00;
     void* ptr08;
@@ -563,7 +558,6 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
     self->f34 = g;
     return self;
 }
-}   // namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_ctor
 
 // @f4 0x1424f58f0
 namespace ns_IMovementPlayIdleResult_scalar_deleting_dtor {
@@ -1060,7 +1054,6 @@ bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
 }
 
 // @f4 0x1424f5e40
-namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1074,7 +1067,6 @@ struct UnkObject {
 unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(UnkObject* self) {
     return self->unk25;
 }
-}   // namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired
 
 // @f4 0x1424f5e50
 namespace ns_BSTObjectArena_begin_IdleResultMovementData {

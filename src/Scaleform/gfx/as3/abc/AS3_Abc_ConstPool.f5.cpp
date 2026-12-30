@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1421b0470
-namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsPrimitiveType {
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
@@ -148,4 +147,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsPrimitiveType

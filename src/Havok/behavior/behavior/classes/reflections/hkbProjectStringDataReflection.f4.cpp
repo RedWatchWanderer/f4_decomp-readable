@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418e2470
-namespace ns_hkbProjectStringData_dtor {
 struct __declspec(novtable) hkStringData : public hkReferencedObject {
     hkArray<hkStringPtr> m_a;
     hkArray<hkStringPtr> m_b;
@@ -19,4 +18,3 @@ struct __declspec(novtable) hkStringData : public hkReferencedObject {
 };
 
 hkStringData::~hkStringData() {}
-}   // namespace ns_hkbProjectStringData_dtor

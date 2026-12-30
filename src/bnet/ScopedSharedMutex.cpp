@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x1425f9670
-namespace ns_bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_ctor {
 extern "C" {
     void bnet_impl_WinSRWMutex_lock_shared(void* param);
 }
@@ -19,7 +18,6 @@ TargetObject* bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_ctor(TargetObjec
     }
     return self;
 }
-}   // namespace ns_bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_ctor
 
 // @f4 0x1425f9cf0
 void bnet_impl_WinSRWMutex_unlock_shared(void* apObject);

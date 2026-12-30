@@ -14,7 +14,6 @@
 #include "Modifiers.h"
 
 // @f4 0x140e25c40
-namespace ns_ActorValueStorage_SetBaseActorValue {
 class TESFile;
 
 
@@ -70,4 +69,3 @@ void ActorValueStorage::SetBaseActorValue(const ActorValueInfo& arInfo, float af
     if (index != ~0u)
         new (static_cast<Entry*>(BaseValuesA.data) + index) Entry(formID, afValue);
 }
-}   // namespace ns_ActorValueStorage_SetBaseActorValue

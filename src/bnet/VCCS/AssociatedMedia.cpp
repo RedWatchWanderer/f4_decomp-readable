@@ -7,7 +7,6 @@
 #include <vector>
 
 // @f4 0x1426226e0
-namespace ns_bnet_VCCS_AssociatedMedia_dtor {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct Cls {
@@ -38,7 +37,6 @@ extern "C" void bnet_VCCS_AssociatedMedia_dtor(Cls* self)
         self->ptr18 = nullptr;
     }
 }
-}   // namespace ns_bnet_VCCS_AssociatedMedia_dtor
 
 // @f4 0x14268ec60
 namespace ns_bnet_VCCS_AssociatedMedia_ctor {

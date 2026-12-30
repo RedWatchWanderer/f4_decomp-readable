@@ -46,7 +46,6 @@ int storeAttributeValue(void *parser, const ENCODING *enc, unsigned char isCdata
 }   // namespace f4m_14235a2a0
 
 // @f4 0x14235e7f0
-namespace ns_Scaleform_SysFile_ctor_String {
 extern "C" {
     extern void* Scaleform_RefCountImplCore_vftable;
     extern float Scaleform_SysFile_vftable;
@@ -71,7 +70,6 @@ extern "C" RefCountImplCore_Scaleform* Scaleform_SysFile_ctor_String(RefCountImp
     Scaleform_SysFile_Open(self);
     return self;
 }
-}   // namespace ns_Scaleform_SysFile_ctor_String
 
 // @f4 0x14235e8f0
 namespace ns_Scaleform_DelegatedFile_scalar_deleting_dtor {
@@ -237,7 +235,6 @@ bool Scaleform_UnopenedFile_ChangeSize()
 }
 
 // @f4 0x14235ea20
-namespace ns_Scaleform_DelegatedFile_Close {
 // The object reached through the field at 0x10 is polymorphic; the call is made
 // through vtable slot 0x98 (index 19).
 struct ForwardTarget {
@@ -273,7 +270,6 @@ void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
 {
     holder->target->forward();
 }
-}   // namespace ns_Scaleform_DelegatedFile_Close
 
 // @f4 0x14235ea30
 namespace ns_Scaleform_SysFile_Close {
@@ -517,7 +513,6 @@ void Object::Scaleform_DelegatedFile_GetErrorCode()
 }   // namespace ns_Scaleform_DelegatedFile_GetErrorCode
 
 // @f4 0x14235eb30
-namespace ns_Scaleform_SysFile_GetErrorCode {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -544,7 +539,6 @@ uint32_t Scaleform_SysFile_GetErrorCode(Container* container)
         return object->unknown040();
     return 0x1001;
 }
-}   // namespace ns_Scaleform_SysFile_GetErrorCode
 
 // @f4 0x14235eb50
 // Returns the fixed value 0x1001; what the value means is not known yet.

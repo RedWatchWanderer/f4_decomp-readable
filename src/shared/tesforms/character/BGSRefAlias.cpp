@@ -84,7 +84,6 @@ bool BGSRefAlias_lambda_4b841932_operator_call(void* unused, Record** recordSlot
 }   // namespace ns_BGSRefAlias_lambda_4b841932_operator_call
 
 // @f4 0x140579e80
-namespace ns_BGSRefAlias_lambda_3606ad33_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -104,10 +103,8 @@ int BGSRefAlias_lambda_3606ad33_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_BGSRefAlias_lambda_3606ad33_operator_call
 
 // @f4 0x140579eb0
-namespace ns_BGSRefAlias_lambda_3606ad33_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -127,7 +124,6 @@ int BGSRefAlias_lambda_3606ad33_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSRefAlias_lambda_3606ad33_helper_func_cdecl
 
 // @f4 0x140579ee0
 namespace ns_BGSRefAlias_ctor {
@@ -2305,7 +2301,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSR
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias
 
 // @f4 0x14057f4e0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias_2 {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2331,7 +2326,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSR
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias_2
 
 // @f4 0x14057f550
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias_3 {
@@ -6557,7 +6551,6 @@ void BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem
 
 // @f4 0x140585620
-namespace ns_BGSRefAlias_QConditionalFillData {
 // src: REASONED returns the field address only when the tag has the expected value.
 uint16_t* GetOffset28IfWordAt20Equals0(uint16_t* fields) {
     if (fields[16] == 0x0) {
@@ -6565,10 +6558,8 @@ uint16_t* GetOffset28IfWordAt20Equals0(uint16_t* fields) {
     }
     return nullptr;
 }
-}   // namespace ns_BGSRefAlias_QConditionalFillData
 
 // @f4 0x140585630
-namespace ns_BGSRefAlias_QCreateAtAliasRaw {
 // Reasoned: a typed value (16-bit type at 0x20); the payload at 0x30 for type 4, else -1.
 struct BGSRefAlias_QCreateAtAliasRaw_Value
 {
@@ -6584,7 +6575,6 @@ int32_t BGSRefAlias_QCreateAtAliasRaw_Value::BGSRefAlias_QCreateAtAliasRaw() con
 {
     return type == 4 ? value : -1;
 }
-}   // namespace ns_BGSRefAlias_QCreateAtAliasRaw
 
 // @f4 0x140585640
 namespace ns_BGSRefAlias_QCreateInFlag {
@@ -6641,7 +6631,6 @@ void* Node::BGSRefAlias_QCreatedFillData()
 }   // namespace ns_BGSRefAlias_QCreatedFillData
 
 // @f4 0x140585680
-namespace ns_BGSRefAlias_QCreatedFillData_2 {
 // src: REASONED returns the field address only when the tag has the expected value.
 uint16_t* GetOffset28IfWordAt20Equals4(uint16_t* fields) {
     if (fields[16] == 0x4) {
@@ -6649,10 +6638,8 @@ uint16_t* GetOffset28IfWordAt20Equals4(uint16_t* fields) {
     }
     return nullptr;
 }
-}   // namespace ns_BGSRefAlias_QCreatedFillData_2
 
 // @f4 0x140585690
-namespace ns_BGSRefAlias_QForcedEventData {
 // Reasoned: a typed value (16-bit type at 0x20); the payload at 0x30 for type 3, else -1.
 struct BGSRefAlias_QForcedEventData_Value
 {
@@ -6668,7 +6655,6 @@ int32_t BGSRefAlias_QForcedEventData_Value::BGSRefAlias_QForcedEventData() const
 {
     return type == 3 ? value : -1;
 }
-}   // namespace ns_BGSRefAlias_QForcedEventData
 
 // @f4 0x1405856a0
 // src: REASONED returns the field address only when the tag has the expected value.
@@ -6680,7 +6666,6 @@ uint16_t* GetOffset28IfWordAt20Equals1(uint16_t* fields) {
 }
 
 // @f4 0x1405856b0
-namespace ns_BGSRefAlias_QForcedFromEvent {
 // Reasoned: a typed value (16-bit type at 0x20); the payload at 0x28 for type 3, else -1.
 struct BGSRefAlias_QForcedFromEvent_Value
 {
@@ -6696,7 +6681,6 @@ int32_t BGSRefAlias_QForcedFromEvent_Value::BGSRefAlias_QForcedFromEvent() const
 {
     return type == 3 ? value : -1;
 }
-}   // namespace ns_BGSRefAlias_QForcedFromEvent
 
 // @f4 0x1405856c0
 namespace ns_BGSRefAlias_QForcedRefType {
@@ -6755,70 +6739,48 @@ uint16_t* GetOffset28IfWordAt20Equals3(uint16_t* fields) {
 }   // namespace ns_BGSRefAlias_QFromEventFillData_2
 
 // @f4 0x140585710
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_SpellItem {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_SpellItem(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SpellItem
 
 // @f4 0x140585720
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESFaction {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_TESFaction(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESFaction
 
 // @f4 0x140585730
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSRefAlias_BGSKeyword {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSRefAlias_BGSKeyword(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSRefAlias_BGSKeyword
 
 // @f4 0x140585740
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceType_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceType_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceType_QKey
 
 // @f4 0x140585750
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_TESContainer_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSRefAlias_TESContainer_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_TESContainer_QKey
 
 // @f4 0x140585760
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_TESLevItem_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSRefAlias_TESLevItem_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_TESLevItem_QKey
 
 // @f4 0x140585770
-namespace ns_BSTScatterTableEntry_QKey_SpellItem {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_SpellItem(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_SpellItem
 
 // @f4 0x140585780
-namespace ns_BSTScatterTableEntry_QKey_TESFaction {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESFaction(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESFaction
 
 // @f4 0x140585790
-namespace ns_BSTScatterTableEntry_QKey_BSTTuple_BGSKeyword {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BSTTuple_BGSKeyword(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSTTuple_BGSKeyword
 
 // @f4 0x1405857a0
-namespace ns_BSTScatterTableEntry_QKey_BGSVoiceType {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSVoiceType(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSVoiceType
 
 // @f4 0x1405857b0
-namespace ns_BSTScatterTableEntry_QKey_BGSRefAlias_TESContainer {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSRefAlias_TESContainer(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSRefAlias_TESContainer
 
 // @f4 0x1405857c0
 // Returns the object itself.
@@ -6883,7 +6845,6 @@ unsigned long long BGSRefAlias_QLinkedAliasArray(unsigned long long key)
 }   // namespace ns_BGSRefAlias_QLinkedAliasArray
 
 // @f4 0x140585830
-namespace ns_BGSRefAlias_QNearAliasFillData {
 // src: REASONED returns the field address only when the tag has the expected value.
 uint16_t* GetOffset28IfWordAt20Equals7(uint16_t* fields) {
     if (fields[16] == 0x7) {
@@ -6891,10 +6852,8 @@ uint16_t* GetOffset28IfWordAt20Equals7(uint16_t* fields) {
     }
     return nullptr;
 }
-}   // namespace ns_BGSRefAlias_QNearAliasFillData
 
 // @f4 0x140585840
-namespace ns_BGSRefAlias_QRunOnAllEventRefs {
 // Reasoned: whether the value (0x30, only for kind 3 at 0x20) is the unset marker 0x7fffffff.
 struct BGSRefAlias_QRunOnAllEventRefs_Object
 {
@@ -6911,10 +6870,8 @@ bool BGSRefAlias_QRunOnAllEventRefs_Object::BGSRefAlias_QRunOnAllEventRefs() con
 {
     return GetValue() == 0x7fffffff;
 }
-}   // namespace ns_BGSRefAlias_QRunOnAllEventRefs
 
 // @f4 0x140585870
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_uint {
 extern void* BSTScatterTableKernel_deadbeef_BGSBaseAlias_uint;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143a8.
@@ -6922,10 +6879,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_uint()
 {
     return &BSTScatterTableKernel_deadbeef_BGSBaseAlias_uint;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_uint
 
 // @f4 0x140585880
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_BSTArray {
 extern void* BSTScatterTableKernel_deadbeef_BGSBaseAlias_BSTArray;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143ac.
@@ -6933,10 +6888,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_BSTArray()
 {
     return &BSTScatterTableKernel_deadbeef_BGSBaseAlias_BSTArray;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBaseAlias_BSTArray
 
 // @f4 0x140585890
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_SpellItem {
 extern void* BSTScatterTableKernel_deadbeef_SpellItem;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143b4.
@@ -6944,10 +6897,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_SpellItem()
 {
     return &BSTScatterTableKernel_deadbeef_SpellItem;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_SpellItem
 
 // @f4 0x1405858a0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESFaction {
 extern void* BSTScatterTableKernel_deadbeef_BGSRefAlias_TESFaction;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143b8.
@@ -6955,10 +6906,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESFaction()
 {
     return &BSTScatterTableKernel_deadbeef_BGSRefAlias_TESFaction;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESFaction
 
 // @f4 0x1405858b0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESPackage {
 extern void* BSTScatterTableKernel_deadbeef_TESPackage;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143bc.
@@ -6966,10 +6915,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESPackage()
 {
     return &BSTScatterTableKernel_deadbeef_TESPackage;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESPackage
 
 // @f4 0x1405858c0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTTuple_BGSKeyword {
 extern void* BSTScatterTableKernel_deadbeef_BSTTuple_BGSKeyword;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143cc.
@@ -6977,10 +6924,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSTTuple_BGSKeyword()
 {
     return &BSTScatterTableKernel_deadbeef_BSTTuple_BGSKeyword;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTTuple_BGSKeyword
 
 // @f4 0x1405858d0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeywordForm {
 extern void* BSTScatterTableKernel_deadbeef_BGSKeywordForm;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143c0.
@@ -6988,10 +6933,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeywordForm()
 {
     return &BSTScatterTableKernel_deadbeef_BGSKeywordForm;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeywordForm
 
 // @f4 0x1405858e0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMessage {
 extern void* BSTScatterTableKernel_deadbeef_BGSMessage;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143c4.
@@ -6999,10 +6942,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMessage()
 {
     return &BSTScatterTableKernel_deadbeef_BGSMessage;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMessage
 
 // @f4 0x1405858f0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSOverridePackCollection {
 extern void* BSTScatterTableKernel_deadbeef_BGSOverridePackCollection;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143c8.
@@ -7010,10 +6951,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSOverridePackCollection()
 {
     return &BSTScatterTableKernel_deadbeef_BGSOverridePackCollection;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSOverridePackCollection
 
 // @f4 0x140585900
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSVoiceType {
 extern void* BSTScatterTableKernel_deadbeef_BGSVoiceType;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143d4.
@@ -7021,10 +6960,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSVoiceType()
 {
     return &BSTScatterTableKernel_deadbeef_BGSVoiceType;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSVoiceType
 
 // @f4 0x140585910
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESContainer {
 extern void* BSTScatterTableKernel_deadbeef_BGSRefAlias_TESContainer;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143b0.
@@ -7032,10 +6969,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESContainer()
 {
     return &BSTScatterTableKernel_deadbeef_BGSRefAlias_TESContainer;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESContainer
 
 // @f4 0x140585920
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESLevItem {
 extern void* BSTScatterTableKernel_deadbeef_BGSRefAlias_TESLevItem;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437143d0.
@@ -7043,7 +6978,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESLevItem()
 {
     return &BSTScatterTableKernel_deadbeef_BGSRefAlias_TESLevItem;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRefAlias_TESLevItem
 
 // @f4 0x140585930
 namespace ns_BGSRefAlias_QType {
@@ -7145,7 +7079,6 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSRefAlias_BGSKeyword(UnkObject* s
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSRefAlias_BGSKeyword
 
 // @f4 0x1405859b0
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceType_QValue {
 struct EmbeddedState;
 struct StateOwner {
     const void* methods;
@@ -7158,7 +7091,6 @@ EmbeddedState* StateOwner::BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceT
 {
     return reinterpret_cast<EmbeddedState*>(&state);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSVoiceType_QValue
 
 // @f4 0x1405859c0
 namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_TESContainer_QValue {
@@ -7917,7 +7849,6 @@ void Table_BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem::BSTScatterTableBas
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem
 
 // @f4 0x1405864e0
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Remove {
 void BSTArray_SpellItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7935,10 +7866,8 @@ void BSTArray_SpellItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t fir
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140586540
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESFaction_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7956,10 +7885,8 @@ void BSTArray_TESFaction_BSTArrayHeapAllocator_Remove(void* storage, uint32_t fi
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405865a0
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESPackage_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7977,7 +7904,6 @@ void BSTArray_TESPackage_BSTArrayHeapAllocator_Remove(void* storage, uint32_t fi
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140586600
 namespace ns_BSTHashMapBase_Remove_SpellItem {
@@ -7992,7 +7918,6 @@ void BSTHashMapBase_Remove_SpellItem(char* apThis, unsigned __int64* apKey)
 }   // namespace ns_BSTHashMapBase_Remove_SpellItem
 
 // @f4 0x140586630
-namespace ns_BSTHashMapBase_Remove_TESFaction {
 struct Inner
 {
     char pad[0x20];
@@ -8015,7 +7940,6 @@ void Outer::BSTHashMapBase_Remove_TESFaction(uint64_t* key)
     Inner* p = &inner;
     p->BSTScatterTableKernel_ConditionalRemoveAt_TESFaction(p->table, (uint32_t)(*key >> 3), key, &out);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESFaction
 
 // @f4 0x140586660
 namespace ns_BSTHashMapBase_Remove_TESPackage {
@@ -9336,14 +9260,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRef
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias
 
 // @f4 0x1429d4770
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRefAlias {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRefAlias(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRefAlias
 
 // @f4 0x1429d4780
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias {
@@ -9461,7 +9383,6 @@ void init_DEG_1_BGSRefAlias()
 }   // namespace ns_init_DEG_1_BGSRefAlias
 
 // @f4 0x1429d4870
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefAlias {
 extern unsigned char EmptyIdentifierSC_BGSRefAlias[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9469,7 +9390,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefAlias()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSRefAlias, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefAlias
 
 // @f4 0x1429d4880
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRefAlias {

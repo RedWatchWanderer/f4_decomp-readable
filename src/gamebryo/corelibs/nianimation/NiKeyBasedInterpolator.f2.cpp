@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x141c2cd80
-namespace ns_NiKeyBasedInterpolator_GetActiveTimeRangeImpl {
 // src: PC_PDB_2019 (class names)
 class NiAnimationKey {
 public:
@@ -138,7 +137,6 @@ void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float&
         fEndKeyTime = fEnd > fEndKeyTime ? fEnd : fEndKeyTime;
     }
 }
-}   // namespace ns_NiKeyBasedInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x142af11c0
 extern "C" float real_3f758559;

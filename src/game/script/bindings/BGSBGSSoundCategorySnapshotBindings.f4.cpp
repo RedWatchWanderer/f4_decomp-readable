@@ -7,7 +7,6 @@
 #include <functional>
 
 // @f4 0x1412c8320
-namespace ns_GameScript_BindBGSSoundCategorySnapshotToScript {
 class MemoryManager
 {
 public:
@@ -215,4 +214,3 @@ namespace GameScript
             "Remove", "SoundCategorySnapshot", GameScript_mem_SoundCategorySnapshot_Remove));
     }
 }
-}   // namespace ns_GameScript_BindBGSSoundCategorySnapshotToScript

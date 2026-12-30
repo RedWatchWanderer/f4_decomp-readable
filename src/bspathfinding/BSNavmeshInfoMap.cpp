@@ -528,13 +528,11 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(List* se
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst
 
 // @f4 0x142514f80
-namespace ns_FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor {
 // Returns a null value for this interface slot.
 int FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor()
 {
     return 0;
 }
-}   // namespace ns_FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor
 
 // @f4 0x142514f90
 namespace ns_FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraversePortal {

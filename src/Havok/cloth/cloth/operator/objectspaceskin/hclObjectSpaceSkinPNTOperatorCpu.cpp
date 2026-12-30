@@ -17,7 +17,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e916b0
-namespace ns_hclObjectSpaceSkinPNTOperator_ctor_hclObjectSpaceSkinPNTOperatorCpu {
 extern "C" {
     extern void* hclObjectSpaceSkinPNTOperator_vftable[];
     void __fastcall hclObjectSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -56,7 +55,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x18) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Skin Operator (PNT)");
 }
-}   // namespace ns_hclObjectSpaceSkinPNTOperator_ctor_hclObjectSpaceSkinPNTOperatorCpu
 
 // @f4 0x141e91720
 namespace ns_hclObjectSpaceSkinPNTOperator_dtor {
@@ -126,7 +124,6 @@ unsigned char* hclObjectSpaceSkinPNTOperator_spuSupported(const void* context, u
 }
 
 // @f4 0x141e91800
-namespace ns_hclObjectSpaceSkinPNTOperator_getBufferUsage {
 struct Object;
 
 struct Member48_Object
@@ -150,7 +147,6 @@ void hclObjectSpaceSkinPNTOperator_getBufferUsage(Object* apThis, unsigned __int
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 1);
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 2);
 }
-}   // namespace ns_hclObjectSpaceSkinPNTOperator_getBufferUsage
 
 // @f4 0x141e91b70
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent {

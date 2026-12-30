@@ -256,7 +256,6 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
 }   // namespace ns_ArrowProjectile_dtor
 
 // @f4 0x140fa2290
-namespace ns_ArrowProjectile_ProcessImpacts {
 // src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
 struct ArrowProjectileImpactView {
     uint8_t unk000[0x120];
@@ -291,7 +290,6 @@ void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
     }
     MissileProjectile_ProcessImpacts(arrow);
 }
-}   // namespace ns_ArrowProjectile_ProcessImpacts
 
 // @f4 0x140fa2300
 namespace ns_ArrowProjectile_GetGravity {
@@ -329,7 +327,6 @@ float ArrowProjectile::ArrowProjectile_GetGravity()
 }   // namespace ns_ArrowProjectile_GetGravity
 
 // @f4 0x140fa2340
-namespace ns_ArrowProjectile_GetPowerSpeedMult {
 // src: reasoned name
 
 void Projectile_GetPowerSpeedMult();
@@ -340,7 +337,6 @@ void* ArrowProjectile_GetPowerSpeedMult()
     Projectile_GetPowerSpeedMult();
     return CombatFormulas_GetArrowPowerSpeedMult();
 }
-}   // namespace ns_ArrowProjectile_GetPowerSpeedMult
 
 // @f4 0x140fa2360
 namespace ns_ArrowProjectile_GetWeaponSpeedMult {
@@ -1156,7 +1152,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Arrow
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile
 
 // @f4 0x142ab45e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ArrowProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1164,7 +1159,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ArrowProjectile
 
 // @f4 0x142ab45f0
 void atexit_atonexit(void (*)());
@@ -1221,7 +1215,6 @@ void init_DEG_1_ArrowProjectile()
 }   // namespace ns_init_DEG_1_ArrowProjectile
 
 // @f4 0x142ab4660
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile {
 extern unsigned char EmptyIdentifierSC_ArrowProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1229,7 +1222,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ArrowProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile
 
 // @f4 0x142ab4670
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ArrowProjectile {
@@ -1307,7 +1299,6 @@ void init_bhkConvert_vHk2BSScaleSC_ArrowProjectile()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ArrowProjectile
 
 // @f4 0x142be8270
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1322,7 +1313,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile
 
 // @f4 0x142be82d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile {

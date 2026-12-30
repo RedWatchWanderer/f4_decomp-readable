@@ -95,12 +95,10 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
 }
 
 // @f4 0x1428df0d0
-namespace ns_BSFaceCustomizationShaderMacros_Get {
 struct Obj {
     char m_pad[1];
 };
 void* BSFaceCustomizationShaderMacros_Get(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSFaceCustomizationShaderMacros_Get
 
 // @f4 0x1428df0f0
 // Returns the value it was given unchanged.

@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14074bf80
-namespace ns_NavMeshArray_GetNavMeshIndex_BSTSmartPointer {
 
 // Holds a read lock for a scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -72,4 +71,3 @@ unsigned int NavMeshArray::GetNavMeshIndex(BSTSmartPointer<NavMesh> apNavMesh)
     }
     return (unsigned int)-1;
 }
-}   // namespace ns_NavMeshArray_GetNavMeshIndex_BSTSmartPointer

@@ -41,7 +41,6 @@ MovementArbiter::MovementArbiter() : state(NullMovementState::BSTSingletonImplic
 }   // namespace ns_MovementArbiter_ctor
 
 // @f4 0x14253a2f0
-namespace ns_MovementArbiter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -52,7 +51,6 @@ void MovementArbiter_dtor(void* self)
 {
     *(void**)self = MovementArbiter_vftable;
 }
-}   // namespace ns_MovementArbiter_dtor
 
 // @f4 0x14253a310
 namespace ns_MovementArbiter_RegisterWithController {
@@ -81,13 +79,11 @@ void MovementArbiter_Activate(MovementPostUpdateArbiter*)
 }
 
 // @f4 0x14253a340
-namespace ns_MovementArbiter_Init {
 class MovementPathManagerArbiter;
 
 void MovementArbiter_Init(MovementPathManagerArbiter*)
 {
 }
-}   // namespace ns_MovementArbiter_Init
 
 // @f4 0x14253a350
 namespace ns_MovementArbiter_Kill {
@@ -293,7 +289,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_Movem
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
 // @f4 0x14253a580
-namespace ns_BSTScatterTableBase_KillTable_uchar_6 {
 extern "C" void BSFixedString_dtor(void* self);
 
 struct Cls {
@@ -339,7 +334,6 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
     self->unk08 = eax;
     self->unk0c = eax;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_uchar_6
 
 // @f4 0x14253a630
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {

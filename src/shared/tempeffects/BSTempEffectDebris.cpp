@@ -531,14 +531,12 @@ void BSTempEffectDebris_LimitDebrisObjects() {
 }   // namespace ns_BSTempEffectDebris_LimitDebrisObjects
 
 // @f4 0x14072fbe0
-namespace ns_BSTempEffectDebris_lambda_aab271de_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSTempEffectDebris_lambda_aab271de_ctor
 
 // @f4 0x14072fbf0
 namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call {
@@ -856,7 +854,6 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSTempEffectDebris_scalar_deleting_dtor
 
 // @f4 0x1407301a0
-namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -883,7 +880,6 @@ uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t el
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
     return callResult1;
 }
-}   // namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead
 
 // @f4 0x140730240
 namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem {
@@ -1189,7 +1185,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTemp
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris
 
 // @f4 0x142a63d60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectDebris {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1197,7 +1192,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectDebris
 
 // @f4 0x142a63d70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris {
@@ -1296,7 +1290,6 @@ void init_DEG_1_BSTempEffectDebris()
 }   // namespace ns_init_DEG_1_BSTempEffectDebris
 
 // @f4 0x142a63e20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris {
 extern unsigned char EmptyIdentifierSC_BSTempEffectDebris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1304,7 +1297,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectDebris, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris
 
 // @f4 0x142a63e30
 extern float fHk2BSScaleSC_BSTempEffectDebris;

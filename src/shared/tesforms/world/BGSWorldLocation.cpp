@@ -7,7 +7,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x140390c00
-namespace ns_BGSWorldLocation_ctor_BSPathingLocation {
 uint64_t BSPathingLocation_GetCell(uint64_t);
 uint64_t PathingCell_GetParentSpace(uint64_t);
 
@@ -31,7 +30,6 @@ uint64_t BGSWorldLocation_ctor_BSPathingLocation(uint64_t self, uint64_t arPathi
     *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
     return self;
 }
-}   // namespace ns_BGSWorldLocation_ctor_BSPathingLocation
 
 // @f4 0x140390c70
 namespace ns_BGSWorldLocation_GetCell {
@@ -95,7 +93,6 @@ TESObjectCELL* LocalBGSWorldLocation::BGSWorldLocation_GetCell() const
 }   // namespace ns_BGSWorldLocation_GetCell
 
 // @f4 0x140390d00
-namespace ns_BGSWorldLocation_GetCellOrWorld {
 struct Node {
     uint8_t unk00[0x1a];
     uint8_t type;
@@ -125,7 +122,6 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node*
     }
     return false;
 }
-}   // namespace ns_BGSWorldLocation_GetCellOrWorld
 
 // @f4 0x140390d40
 uint64_t BGSWorldLocation_GetCell();
@@ -162,7 +158,6 @@ uint64_t BGSWorldLocation_IsLocationAttached()
 }   // namespace ns_BGSWorldLocation_IsLocationAttached
 
 // @f4 0x140390da0
-namespace ns_BGSWorldLocation_GetDistanceSquared {
 struct SpacePosition
 {
     float x;
@@ -184,10 +179,8 @@ float SpacePosition::BGSWorldLocation_GetDistanceSquared(const SpacePosition& ot
     float dz = other.z - z;
     return dx * dx + dy * dy + dz * dz;
 }
-}   // namespace ns_BGSWorldLocation_GetDistanceSquared
 
 // @f4 0x140390e40
-namespace ns_BGSWorldLocation_GetModifiedDistanceSquared {
 struct Vec3
 {
     float x, y, z;
@@ -211,10 +204,8 @@ float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Posit
     float dz = (b->z - a->z) * scale->z;
     return dx * dx + dy * dy + dz * dz;
 }
-}   // namespace ns_BGSWorldLocation_GetModifiedDistanceSquared
 
 // @f4 0x140390f00
-namespace ns_BGSWorldLocation_SaveGame {
 struct Buffer {
     uint8_t pad0[0x8];
     uint8_t* data;
@@ -249,10 +240,8 @@ void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
     buf->size = newSize;
     BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->next, 0);
 }
-}   // namespace ns_BGSWorldLocation_SaveGame
 
 // @f4 0x140390fa0
-namespace ns_BGSWorldLocation_LoadGame {
 // BGSWorldLocation_LoadGame: loads the record from a save buffer: reads its first 12 bytes, then a form
 // id; keeps the form only when it is of type 0x4A, or of type 0x3F with bit 0 of its flags
 // set.
@@ -302,7 +291,6 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
         form = 0;
     }
 }
-}   // namespace ns_BGSWorldLocation_LoadGame
 
 // @f4 0x140391070
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -343,7 +331,6 @@ bool BGSWorldLocation_lambda_255b5994_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x1429cb100
-namespace ns_init_BGSWorldLocation_INVALID {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -357,7 +344,6 @@ void init_BGSWorldLocation_INVALID()
     BGSWorldLocation_INVALID_Point_y = NiPoint3_ZERO_y;
     BGSWorldLocation_INVALID_Point_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_BGSWorldLocation_INVALID
 
 // @f4 0x1429cb140
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation();

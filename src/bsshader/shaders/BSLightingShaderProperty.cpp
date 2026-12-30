@@ -443,7 +443,6 @@ void BSLightingShaderProperty::LinkObject(NiStream& kStream)
 }   // namespace ns_BSLightingShaderProperty_LinkObject
 
 // @f4 0x1427cc660
-namespace ns_BSLightingShaderProperty_RegisterStreamables {
 extern "C" bool BSShaderProperty_RegisterStreamables(void* self, void* arg);
 
 struct Cls {
@@ -480,7 +479,6 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
     vtbl->fn38(arg, &self->unk_c0);
     return true;
 }
-}   // namespace ns_BSLightingShaderProperty_RegisterStreamables
 
 // @f4 0x1427cc6d0
 namespace ns_BSLightingShaderProperty_SaveBinary {
@@ -820,7 +818,6 @@ void BSLightingShaderProperty_InitINISettings()
 }
 
 // @f4 0x1427ccb50
-namespace ns_BSLightingShaderProperty_SetupGeometry {
 // src: reasoned name
 
 void BSLightingShaderProperty_MakeValidForRendering();
@@ -830,10 +827,8 @@ bool BSLightingShaderProperty_SetupGeometry()
     BSLightingShaderProperty_MakeValidForRendering();
     return 1;
 }
-}   // namespace ns_BSLightingShaderProperty_SetupGeometry
 
 // @f4 0x1427ccdf0
-namespace ns_BSLightingShaderProperty_ClearUnusedMaterialValues {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -883,7 +878,6 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     }
     return value941;
 }
-}   // namespace ns_BSLightingShaderProperty_ClearUnusedMaterialValues
 
 // @f4 0x1427cd200
 namespace ns_BSLightingShaderProperty_LoadTextureSet {
@@ -1252,7 +1246,6 @@ uint32_t BSLightingShaderProperty::DetermineBaseTechnique(BSGeometry*) const {
 }   // namespace ns_BSLightingShaderProperty_DetermineBaseTechnique
 
 // @f4 0x1427cd700
-namespace ns_BSLightingShaderProperty_DetermineUtilityShaderDecl {
 // An object carrying a 64-bit flag word at +0x30.  src: reasoned name
 struct FlagOwner
 {
@@ -1282,7 +1275,6 @@ uint32_t BSLightingShaderProperty_DetermineUtilityShaderDecl(FlagOwner* self)
 
     return mask;
 }
-}   // namespace ns_BSLightingShaderProperty_DetermineUtilityShaderDecl
 
 // @f4 0x1427cf7c0
 namespace ns_BSLightingShaderProperty_AddToDebugTintTable {
@@ -1396,7 +1388,6 @@ bool BSLightingShaderProperty::AcceptsEffectData() const
 }   // namespace ns_BSLightingShaderProperty_AcceptsEffectData
 
 // @f4 0x1427cf8d0
-namespace ns_BSLightingShaderProperty_ForEachTexture {
 struct ShaderTexture;
 
 // Visitor over shader textures: Visit returns <= 0 to stop the walk.
@@ -1479,7 +1470,6 @@ int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, Te
     }
     return result;
 }
-}   // namespace ns_BSLightingShaderProperty_ForEachTexture
 
 // @f4 0x1427cf9c0
 namespace ns_BSLightingShaderProperty_ComputeCRC32 {
@@ -1709,7 +1699,6 @@ uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* object, uint32_t seed,
 }
 
 // @f4 0x1427cfed0
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1722,7 +1711,6 @@ void* BSTArray_NiColor_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1427cff10
 namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_dtor {
@@ -1870,14 +1858,12 @@ void* NiAlphaProperty_GetDefault()
 }
 
 // @f4 0x1427d0120
-namespace ns_BSShaderManager_GetInterior {
 extern uint8_t BSShaderManager_St_bInterior;
 
 uint32_t BSShaderManager_GetInterior()
 {
     return BSShaderManager_St_bInterior;
 }
-}   // namespace ns_BSShaderManager_GetInterior
 
 // @f4 0x1427d0130
 class BSLightingShaderProperty;
@@ -1947,9 +1933,7 @@ NiPoint3 NodeOwner::GetScaledPosition() const
 }   // namespace ns_BSLightingShaderProperty_GetSpecularColor
 
 // @f4 0x1427d01a0
-namespace ns_BSLightingShaderUniqueFeatures_GetUniqueFeatureMask {
 int BSLightingShaderUniqueFeatures_GetUniqueFeatureMask(int value) { return value << 8; }
-}   // namespace ns_BSLightingShaderUniqueFeatures_GetUniqueFeatureMask
 
 // @f4 0x1427d01b0
 uint32_t BSEffectShaderData_QAlpha(const void* self)
@@ -1984,7 +1968,6 @@ int BSEffectShaderData_QAlphaDestBlend(UnkObject* self) {
 }   // namespace ns_BSEffectShaderData_QAlphaDestBlend
 
 // @f4 0x1427d01d0
-namespace ns_BSShaderPropertyLightData_QAnyShadowAccumFlag {
 // An object with an unsigned count at +0x4.
 struct Counted
 {
@@ -1999,15 +1982,12 @@ int Counted::BSShaderPropertyLightData_QAnyShadowAccumFlag()
 {
 	return m_count > 0;
 }
-}   // namespace ns_BSShaderPropertyLightData_QAnyShadowAccumFlag
 
 // @f4 0x1427d01e0
-namespace ns_BSEffectShaderData_QBaseTextureProjectedUVs {
 uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x80);
 }
-}   // namespace ns_BSEffectShaderData_QBaseTextureProjectedUVs
 
 // @f4 0x1427d01f0
 namespace ns_BSEffectShaderData_QBlockOutTexture {
@@ -2031,12 +2011,10 @@ float BSFadeNode_QCurrentDecalFade(const void* self)
 }
 
 // @f4 0x1427d0210
-namespace ns_BSShaderAccumulator_QDepthPassIndex {
 uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x580);
 }
-}   // namespace ns_BSShaderAccumulator_QDepthPassIndex
 
 // @f4 0x1427d0220
 namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture {
@@ -2049,7 +2027,6 @@ void* BSLightingShaderMaterialEnvmap_QEnvTexture(Obj* self) { return self->m_val
 }   // namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture
 
 // @f4 0x1427d0230
-namespace ns_BSEffectShaderData_QGrayscaleToAlpha {
 // Stand-in for the object whose byte at +0x7e is read.
 struct ByteTarget {
     void* unk00;    // +0x00
@@ -2081,10 +2058,8 @@ uint8_t BSEffectShaderData_QGrayscaleToAlpha(ByteTarget* self)
 {
     return self->unk7e;
 }
-}   // namespace ns_BSEffectShaderData_QGrayscaleToAlpha
 
 // @f4 0x1427d0240
-namespace ns_BSEffectShaderData_QGrayscaleToColor {
 // Stand-in for the object whose byte at +0x7d is read.
 struct ByteView7d {
     void* unk00;    // +0x00
@@ -2116,7 +2091,6 @@ uint8_t BSEffectShaderData_QGrayscaleToColor(ByteView7d* self)
 {
     return self->unk7d;
 }
-}   // namespace ns_BSEffectShaderData_QGrayscaleToColor
 
 // @f4 0x1427d0250
 uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const void* self)
@@ -2125,7 +2099,6 @@ uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const void* self)
 }
 
 // @f4 0x1427d0260
-namespace ns_BSEffectShaderData_QIgnoreTextureAlpha {
 // Stand-in for the object whose byte at +0x7f is read.
 struct ByteView7f {
     void* unk00;    // +0x00
@@ -2157,15 +2130,12 @@ uint8_t BSEffectShaderData_QIgnoreTextureAlpha(ByteView7f* self)
 {
     return self->unk7f;
 }
-}   // namespace ns_BSEffectShaderData_QIgnoreTextureAlpha
 
 // @f4 0x1427d0270
-namespace ns_BSEffectShaderData_QLighting {
 uint32_t BSEffectShaderData_QLighting(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x82);
 }
-}   // namespace ns_BSEffectShaderData_QLighting
 
 // @f4 0x1427d0280
 namespace ns_BSShadowLight_QMapCount {
@@ -2204,12 +2174,10 @@ void * BSEffectShaderData_QPaletteTexture(void * object)
 }
 
 // @f4 0x1427d02b0
-namespace ns_BSFadeNode_QPreviousShaderLODLevel {
 float BSFadeNode_QPreviousShaderLODLevel(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1bc);
 }
-}   // namespace ns_BSFadeNode_QPreviousShaderLODLevel
 
 // @f4 0x1427d02c0
 namespace ns_BSShaderPropertyLightData_QShadowAccumFlags {
@@ -2365,11 +2333,9 @@ void atexit_BSLightingShaderProperty_DebugTintColorTableS()
 }   // namespace ns_atexit_BSLightingShaderProperty_DebugTintColorTableS
 
 // @f4 0x142c08530
-namespace ns_atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strBoneTintingED_BSLightingShaderProperty;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED() { BSFixedString_dtor(&strBoneTintingED_BSLightingShaderProperty); }
-}   // namespace ns_atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED

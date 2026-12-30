@@ -11,7 +11,6 @@
 #include "types/hkaFootstepAnalysisInfo.h"
 
 // @f4 0x141fa0220
-namespace ns_hkaFootstepAnalysisInfo_ctor_hkFinishLoadedObjectFlag {
 struct Object;
 
 struct Object
@@ -26,7 +25,6 @@ Object* hkaFootstepAnalysisInfo_ctor(Object* apArg1)
     apArg1->m0 = hkaFootstepAnalysisInfo_vftable;
     return apArg1;
 }
-}   // namespace ns_hkaFootstepAnalysisInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141fa0770
 #pragma push_macro("HK_FORCE_INLINE")

@@ -56,7 +56,6 @@ bool PipboyMenu_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_PipboyMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b92fc0
-namespace ns_PipboyMenu_lambda_2c66d7b2_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -73,10 +72,8 @@ int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_PipboyMenu_lambda_2c66d7b2_operator_call
 
 // @f4 0x140b92ff0
-namespace ns_PipboyMenu_lambda_2c66d7b2_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -96,7 +93,6 @@ int PipboyMenu_lambda_2c66d7b2_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PipboyMenu_lambda_2c66d7b2_helper_func_cdecl
 
 // @f4 0x140b93020
 namespace ns_PipboyMenu_ctor {

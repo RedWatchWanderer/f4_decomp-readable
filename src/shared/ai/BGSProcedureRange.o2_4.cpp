@@ -10,7 +10,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x140026ac0
-namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* array, uint32_t index, uint32_t count);
@@ -115,4 +114,3 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
     UnlockSpinLock(lock);
 }
-}   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink

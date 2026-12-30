@@ -49,7 +49,6 @@ void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t self,uint64_t world,uint
 }   // namespace ns_hknpBodyExitedBroadPhaseEvent_printCommand
 
 // @f4 0x1418eedf0
-namespace ns_hknpBodyBreachedExpandedAabbEvent_printCommand {
 class hknpWorld;
 
 struct hknpUnaryBodyEvent : public hknpEvent {
@@ -64,7 +63,6 @@ void hknpBodyBreachedExpandedAabbEvent::printCommand(hknpWorld* world, hkOstream
     const unsigned int id = m_bodyId;
     out << "BodyBreachedExpandedAabbEvent id=" << id;
 }
-}   // namespace ns_hknpBodyBreachedExpandedAabbEvent_printCommand
 
 // @f4 0x1418eee20
 extern uint8_t str_empty_29[];

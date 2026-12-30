@@ -4,7 +4,6 @@
 #include <vector>
 
 // @f4 0x1425f1980
-namespace ns_bnet_Network_ThreadContainer_ctor {
 template <class T, size_t Capacity>
 struct InlineStorage {
     T* begin;
@@ -90,4 +89,3 @@ bnet::Network::ThreadContainer::ThreadContainer(ThreadFunction function, Object*
     : Holder(source->count, ThreadRange(function, source, options))
 {
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ctor

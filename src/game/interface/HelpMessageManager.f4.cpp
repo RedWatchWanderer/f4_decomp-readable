@@ -134,7 +134,6 @@ void HelpMessageManager::AddHelpMessage(const BGSMessage *apMessage,
 }   // namespace ns_HelpMessageManager_AddHelpMessage
 
 // @f4 0x141276f40
-namespace ns_HelpMessageManager_LoadGame {
 struct Item {
     char unk00[0x40];
 };
@@ -179,7 +178,6 @@ void HelpMessageManager_LoadGame(Task* self, Source* source)
 
     self->flag48 = 1;
 }
-}   // namespace ns_HelpMessageManager_LoadGame
 
 // @f4 0x141277050
 namespace ns_HelpMessageManager_Revert {

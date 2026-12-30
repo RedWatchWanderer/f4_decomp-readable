@@ -307,7 +307,6 @@ Result Object::hkDebugDisplayProcess_setGeometryTransparency(float alpha, uint64
 }   // namespace ns_hkDebugDisplayProcess_setGeometryTransparency
 
 // @f4 0x1418ea170
-namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf {
 // src: PC_PDB_2019 0x1418ea170
 // Forwards a geometry update to the wrapped display handler.
 
@@ -339,10 +338,8 @@ void* hkDebugDisplayProcess_updateGeometry_hkTransformf(char* self, hkMatrix4f c
     holder->m_handler->updateGeometry(transform, id, tag, a5);
     return (void*)&transform;
 }
-}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf
 
 // @f4 0x1418ea1a0
-namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f {
 struct VObj {
     virtual void f0() {}
     virtual void f1() {}
@@ -361,7 +358,6 @@ void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64
     obj->f8(a2, a3, a4, a5);
     return a2;
 }
-}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f
 
 // @f4 0x1418ea1d0
 namespace ns_hkDebugDisplayProcess_skinGeometry {

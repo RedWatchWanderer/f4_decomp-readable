@@ -174,7 +174,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_scalar_deleting_dtor
 
 // @f4 0x142afc310
-namespace ns_init_hkbExtrapolatingTransitionEffectInternalStateClass {
 extern unsigned char hkbExtrapolatingTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbExtrapolatingTransitionEffectInternalStateClass[];
@@ -185,7 +184,6 @@ void init_hkbExtrapolatingTransitionEffectInternalStateClass()
 {
     hkClass_ctor(hkbExtrapolatingTransitionEffectInternalStateClass, "hkbExtrapolatingTransitionEffectInternalState", hkReferencedObjectClass_2, 384, 0, 0, 0, 0, hkbExtrapolatingTransitionEffectInternalStateClass_Members, 11, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbExtrapolatingTransitionEffectInternalStateClass
 
 // @f4 0x142afc380
 extern const char* hkbExtrapolatingTransitionEffectInternalStateTypeInfo;

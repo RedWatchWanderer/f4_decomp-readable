@@ -15,7 +15,6 @@
 #include "shared/NiRefObj.h"
 
 // @f4 0x140c76d90
-namespace ns_NightEyeEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -29,10 +28,8 @@ PairB220* NightEyeEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_NightEyeEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c76db0
-namespace ns_NightEyeEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +52,6 @@ bool HolderStub::NightEyeEffect_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_NightEyeEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c76df0
 namespace ns_NightEyeEffect_ctor {
@@ -74,7 +70,6 @@ ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
 }   // namespace ns_NightEyeEffect_ctor
 
 // @f4 0x140c76e20
-namespace ns_NightEyeEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -111,10 +106,8 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_NightEyeEffect_Instantiate
 
 // @f4 0x140c76ef0
-namespace ns_NightEyeEffect_Update {
 void ValueModifierEffect_Update();
 
 void NightEyeEffect_Update(void)
@@ -122,10 +115,8 @@ void NightEyeEffect_Update(void)
     ValueModifierEffect_Update();
     return;
 }
-}   // namespace ns_NightEyeEffect_Update
 
 // @f4 0x140c76f00
-namespace ns_NightEyeEffect_Start {
 struct Target;
 
 struct Provider
@@ -157,10 +148,8 @@ Target* Object::NightEyeEffect_Start()
     }
     return NULL;
 }
-}   // namespace ns_NightEyeEffect_Start
 
 // @f4 0x140c76f50
-namespace ns_NightEyeEffect_Finish {
 void ValueModifierEffect_Finish();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -176,7 +165,6 @@ void NightEyeEffect_Finish(char* self)
         (*reinterpret_cast<void (***)(char*)>(value5))[2](value5);
     }
 }
-}   // namespace ns_NightEyeEffect_Finish
 
 // @f4 0x140c76fa0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -323,7 +311,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightE
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect
 
 // @f4 0x142a97360
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NightEyeEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -331,7 +318,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NightEyeEffect
 
 // @f4 0x142a97370
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect();
@@ -356,7 +342,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect
 
 // @f4 0x142a97390
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect {
 extern unsigned char EmptyIdentifierSC_NightEyeEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -364,10 +349,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NightEyeEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect
 
 // @f4 0x142a973a0
-namespace ns_init_nighteyeRegistrar {
 void ActiveEffectFactory_AutoAERegistrar_ctor(void* table, uint32_t id, void* first, void* unused, void* second);
 void NightEyeEffect_Instantiate();
 void ActiveEffect_CheckTargetActorsOnly();
@@ -378,7 +361,6 @@ void init_nighteyeRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(nighteyeRegistrar, 14, NightEyeEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
-}   // namespace ns_init_nighteyeRegistrar
 
 // @f4 0x142bd58d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

@@ -2487,11 +2487,9 @@ void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey(void
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey
 
 // @f4 0x142841150
-namespace ns_BSTScatterTableEntry_QKey_BSStaticTriShapeDB {
 void* BSTScatterTableEntry_QKey_BSStaticTriShapeDB(void* self) {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSStaticTriShapeDB
 
 // @f4 0x142841160
 namespace ns_BSTScatterTableEntry_QKey_TriShape {

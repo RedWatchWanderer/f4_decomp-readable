@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141c53550
-namespace ns_NiTCBPosKey_ComputeMaxCurvature {
 struct CurvePoint {
     float x, y, z;
     CurvePoint() {}
@@ -52,10 +51,8 @@ float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *keys, unsigned cou
     }
     return maximum;
 }
-}   // namespace ns_NiTCBPosKey_ComputeMaxCurvature
 
 // @f4 0x141c53920
-namespace ns_NiTCBPosKey_Equal {
 class Data;
 bool NiPosKey_Equal(const Data* a, const Data* b) throw();
 
@@ -88,4 +85,3 @@ bool Data::NiTCBPosKey_Equal(const Data* other) const
         v[13] == other->v[13] &&
         v[14] == other->v[14];
 }
-}   // namespace ns_NiTCBPosKey_Equal

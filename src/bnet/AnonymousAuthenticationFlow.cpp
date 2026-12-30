@@ -4,7 +4,6 @@
 
 // @f4 0x142654240
 #pragma push_macro("anonymousFlowObserverTable")
-namespace ns_bnet_AnonymousAuthenticationFlow_ctor {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 namespace bnet {
@@ -154,5 +153,4 @@ AnonymousAuthenticationFlow::AnonymousAuthenticationFlow(
         Fail(0x1000000000001ULL);
 }
 }
-}   // namespace ns_bnet_AnonymousAuthenticationFlow_ctor
 #pragma pop_macro("anonymousFlowObserverTable")

@@ -542,7 +542,6 @@ unsigned int TESFile_GetFileSize(C* self)
 }   // namespace ns_TESFile_GetFileSize
 
 // @f4 0x140128c10
-namespace ns_TESActorBaseData_GetFlagBit {
 // Stand-in for the object whose flags word sits at offset 8.
 struct LocalS {
     int unk00;
@@ -552,7 +551,6 @@ struct LocalS {
 
 // Returns true when any of the given mask bits is set in the flags word.
 bool TESActorBaseData_GetFlagBit(LocalS* self, int mask) { return (self->flags & mask) != 0; }
-}   // namespace ns_TESActorBaseData_GetFlagBit
 
 // @f4 0x140128c20
 namespace ns_TESFile_GetFormCount {
@@ -1032,7 +1030,6 @@ BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEnt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Stream
 
 // @f4 0x140129050
-namespace ns_BarterFindFunctor_GetOriginalReference {
 extern int BSUntypedPointerHandle_21_5_hNull;
 uint8_t * ExtraDataList_GetOriginalReference(uint8_t *, uint8_t *);
 
@@ -1056,7 +1053,6 @@ uint8_t * BarterFindFunctor_GetOriginalReference(uint8_t *self, uint8_t *a1, uin
     *(uint32_t *)a1 = *(uint32_t *)(self + 0xc);
     return a1;
 }
-}   // namespace ns_BarterFindFunctor_GetOriginalReference
 
 // @f4 0x140129120
 namespace ns_BSSystemFile_GetSize {
@@ -1188,7 +1184,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx
 }
 
 // @f4 0x140129290
-namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_4 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -1199,7 +1194,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(void* rcx
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_4
 
 // @f4 0x1401292b0
 namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_5 {
@@ -1296,13 +1290,11 @@ unsigned int BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAlloca
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator
 
 // @f4 0x140129360
-namespace ns_BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x140129370
 namespace ns_BSTScatterTableKernel_HashToIndex_TESObjectREFR_char {
@@ -1359,12 +1351,10 @@ long BSResource_StreamBase_IncRef(RefCounted* object)
 }   // namespace ns_BSResource_StreamBase_IncRef
 
 // @f4 0x140129510
-namespace ns_TESForm_InitItemImpl {
 // Does nothing (an empty override or callback).
 void TESForm_InitItemImpl()
 {
 }
-}   // namespace ns_TESForm_InitItemImpl
 
 // @f4 0x140129520
 struct Singleton;
@@ -1788,12 +1778,10 @@ void* NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem()
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem
 
 // @f4 0x140129be0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_TESForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_TESForm()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_TESForm
 
 // @f4 0x140129bf0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_bool {
@@ -2597,7 +2585,6 @@ int BGSStoryManagerTreeForm::QChildCount() { return 0; }
 }   // namespace ns_BGSStoryManagerTreeForm_QChildCount
 
 // @f4 0x14012aa30
-namespace ns_BGSStoryManagerNodeBase_QConditions {
 class BGSStoryManagerNodeBase {
 public:
     const void* QConditions() const;
@@ -2607,7 +2594,6 @@ const void* BGSStoryManagerNodeBase::QConditions() const
 {
     return reinterpret_cast<const unsigned char*>(this) + 0x40;
 }
-}   // namespace ns_BGSStoryManagerNodeBase_QConditions
 
 // @f4 0x14012aa40
 namespace ns_BSTHashMapBase_QContainsKey_uint_bool {
@@ -2972,10 +2958,8 @@ int TESFileCollection_QSmallFileCount(Owner* p) { return p->value; }
 }   // namespace ns_TESFileCollection_QSmallFileCount
 
 // @f4 0x14012b140
-namespace ns_BSResource_Archive2_DataReader_QStream {
 // Returns the object itself.
 void* BSResource_Archive2_DataReader_QStream(void* self) { return self; }
-}   // namespace ns_BSResource_Archive2_DataReader_QStream
 
 // @f4 0x14012b150
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_bool {
@@ -3026,7 +3010,6 @@ int BSResource_StreamBase_QTotalSize(Owner* p) { return p->value; }
 }   // namespace ns_BSResource_StreamBase_QTotalSize
 
 // @f4 0x14012b190
-namespace ns_GameVM_QVM {
 struct RefObject
 {
     virtual void Release(int flags) = 0;
@@ -3056,7 +3039,6 @@ void GameVM_QVM(SourceObject* source, RefObject** slot)
             previous->Release(1);
     }
 }
-}   // namespace ns_GameVM_QVM
 
 // @f4 0x14012b1d0
 namespace ns_HandleDetail_AsKeyStorage_QValue_char {
@@ -3103,7 +3085,6 @@ char* BSTScatterTableDefaultKVStorage_QValue_Stream(char* block)
 }
 
 // @f4 0x14012b220
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BGSRelationship_QValue {
 struct Holder
 {
     void* unk00;
@@ -3114,7 +3095,6 @@ void** BSTScatterTableDefaultKVStorage_unsigned_int64_BGSRelationship_QValue(Hol
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BGSRelationship_QValue
 
 // @f4 0x14012b230
 namespace ns_BSTScatterTableEntry_QValue_uint_TESForm {
@@ -3253,7 +3233,6 @@ void* BSTSingletonExplicit_TESDataHandlerPostBuildFileListSource_QinstancePtr()
 }   // namespace ns_BSTSingletonExplicit_TESDataHandlerPostBuildFileListSource_QinstancePtr
 
 // @f4 0x14012b2e0
-namespace ns_BSResource_Stream_Read {
 // Reasoned: the size: 8 while flag 1 (at 0x0c) is set, else virtual 0x30.
 class BSResource_Stream_Read_Object
 {
@@ -3277,7 +3256,6 @@ uint64_t BSResource_Stream_Read_Object::BSResource_Stream_Read()
         return 8;
     return GetSize();
 }
-}   // namespace ns_BSResource_Stream_Read
 
 // @f4 0x14012b300
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -4129,7 +4107,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResourc
 }
 
 // @f4 0x14012c0e0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2 {
 extern "C" {
     void BSFixedString_operator_assign(void* param);
     void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* param1, void* param2);
@@ -4146,7 +4123,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResourc
 
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(arg_rcx, arg_rdx);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2
 
 // @f4 0x14012c160
 namespace ns_BSTScatterTableKernel_SetAt_bool_BSTScatterTableHeapAllocator {
@@ -5055,14 +5031,12 @@ void init_ExamineMenuCraftingLoopSound_DO()
 }   // namespace ns_init_ExamineMenuCraftingLoopSound_DO
 
 // @f4 0x1429a9aa0
-namespace ns_init_NextIDLock {
 extern uint32_t NextIDLock_uiLockCount;
 
 void init_NextIDLock()
 {
     NextIDLock_uiLockCount = 0;
 }
-}   // namespace ns_init_NextIDLock
 
 // @f4 0x1429a9ab0
 namespace ns_init_RegisteredPluginArchiveLock {

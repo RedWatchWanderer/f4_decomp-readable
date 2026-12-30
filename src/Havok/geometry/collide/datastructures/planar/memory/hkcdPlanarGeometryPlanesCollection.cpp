@@ -267,7 +267,6 @@ void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* 
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets
 
 // @f4 0x141f271f0
-namespace ns_hkcdPlanarGeometryImpl_computeRotationMatrix {
 namespace hkcdPlanarGeometryImpl
 {
 	int __cdecl computeRotationMatrix(hkIntVectorParameter qIn, hkIntVector& row0Out, hkIntVector& row1Out, hkIntVector& row2Out);
@@ -299,7 +298,6 @@ int __cdecl hkcdPlanarGeometryImpl::computeRotationMatrix(hkIntVectorParameter q
 
 	return ww + xx + yy + zz;
 }
-}   // namespace ns_hkcdPlanarGeometryImpl_computeRotationMatrix
 
 // @f4 0x141f273f0
 namespace ns_hkInt64Vector4_countLeadingZeros_1 {
@@ -551,7 +549,6 @@ template void hkInt64Vector4::countLeadingZeros<3>(hkIntVector& leadingZerosOut)
 }   // namespace ns_hkInt64Vector4_countLeadingZeros_3
 
 // @f4 0x141f28090
-namespace ns_hkIntVector_horizontalMaxS32_3 {
 // int hkIntVector::horizontalMaxS32<3>() const
 // src: PC_PDB_2019 0x141f28090
 struct LocalHkIntVector
@@ -571,7 +568,6 @@ int LocalHkIntVector::hkIntVector_horizontalMaxS32_3() const
     const __m128i xyz = _mm_or_si128(_mm_and_si128(gt1, xy), _mm_andnot_si128(gt1, z));
     return _mm_cvtsi128_si32(xyz);
 }
-}   // namespace ns_hkIntVector_horizontalMaxS32_3
 
 // @f4 0x141f280e0
 namespace ns_hkIntVector_horizontalMinS32_3 {
@@ -601,7 +597,6 @@ int hkIntVector::horizontalMinS32<3>() const {
 }   // namespace ns_hkIntVector_horizontalMinS32_3
 
 // @f4 0x141f28130
-namespace ns_hkInt64Vector4_lessZero_hkVector4dComparison {
 struct Mask32
 {
     int32_t v[8];
@@ -619,7 +614,6 @@ Mask32* hkInt64Vector4_lessZero_hkVector4dComparison(const int32_t* source, Mask
     _mm_store_pd((double*)(dest->v + 4), _mm_castsi128_pd(b));
     return dest;
 }
-}   // namespace ns_hkInt64Vector4_lessZero_hkVector4dComparison
 
 // @f4 0x141f28160
 namespace ns_hkIntVector_setComponent_1 {
@@ -1622,7 +1616,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 }   // namespace ns_hkArray_reserve_Plane
 
 // @f4 0x141f29270
-namespace ns_hkInt64Vector4_set {
 // addr: 0x141f29270
 // src: Fallout standard vector store implementation
 
@@ -1646,7 +1639,6 @@ void hkInt64Vector4_set(DataBlock* dst, uint64_t rdx, uint64_t r8, uint64_t r9, 
     _mm_store_si128((__m128i*)&dst->v0, x0);
     _mm_store_si128((__m128i*)&dst->v2, x1);
 }
-}   // namespace ns_hkInt64Vector4_set
 
 // @f4 0x141f29e70
 namespace ns_hkArray_setSize_Plane {

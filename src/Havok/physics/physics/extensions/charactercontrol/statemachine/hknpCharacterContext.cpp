@@ -93,7 +93,6 @@ hknpCharacterContext::~hknpCharacterContext() throw()
 }
 
 // @f4 0x1416a60d0
-namespace ns_hknpCharacterContext_getState {
 struct UnknownRecord
 {
     int unk00;
@@ -110,10 +109,8 @@ int hknpCharacterContext_getState(const UnknownRecord* record)
 {
     return record->unk20;
 }
-}   // namespace ns_hknpCharacterContext_getState
 
 // @f4 0x1416a60e0
-namespace ns_hknpCharacterContext_setState {
 extern "C" void* hknpCharacterStateManager_getState(void* self, uint32_t index);
 
 struct Cls {
@@ -136,7 +133,6 @@ extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t a, void* b, vo
     void** vtbl2 = *reinterpret_cast<void***>(rax2);
     reinterpret_cast<void(*)(void*, Cls*, uint32_t, void*, void*)>(vtbl2[7])(rax2, self, edi, b, c);
 }
-}   // namespace ns_hknpCharacterContext_setState
 
 // @f4 0x1416a6180
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

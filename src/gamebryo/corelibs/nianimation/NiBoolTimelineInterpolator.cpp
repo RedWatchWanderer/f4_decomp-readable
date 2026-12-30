@@ -154,7 +154,6 @@ void CreateNS_NiBoolTimelineInterpolator_Create(void)
 }
 
 // @f4 0x141c34c30
-namespace ns_NiBoolTimelineInterpolator_dtor {
 extern "C" {
     void NiKeyBasedInterpolator_dtor(void* param);
 }
@@ -183,10 +182,8 @@ void NiBoolTimelineInterpolator_dtor(TargetObject* self) {
     }
     NiKeyBasedInterpolator_dtor(self);
 }
-}   // namespace ns_NiBoolTimelineInterpolator_dtor
 
 // @f4 0x141c34c60
-namespace ns_NiBoolTimelineInterpolator_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -214,7 +211,6 @@ void* NiBoolTimelineInterpolator_scalar_deleting_dtor(void** self, uint32_t flag
     }
     return self;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c34cd0
 namespace ns_NiBoolTimelineInterpolator_GetRTTI {

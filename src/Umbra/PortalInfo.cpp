@@ -33,7 +33,6 @@ void* Umbra_PortalInfo_operator_assign(void* dst, const void* src)
 }
 
 // @f4 0x1428ad130
-namespace ns_Umbra_PortalInfo_getAABB {
 extern const float real_7f7fffff;
 extern const float real_ff7fffff;
 
@@ -122,10 +121,8 @@ void PortalInfo::getAABB(Vector3 &minimum, Vector3 &maximum) const {
     }
 }
 } // namespace Umbra
-}   // namespace ns_Umbra_PortalInfo_getAABB
 
 // @f4 0x1428aedb0
-namespace ns_Umbra_PortalInfo_getTargetCluster {
 // Reads the count held at +8 of the 8-byte-aligned header found at or after a_memory (null stays null).
 struct AlignedHeader
 {
@@ -138,10 +135,8 @@ uint32_t Umbra_PortalInfo_getTargetCluster(void* a_memory)
 	AlignedHeader* header = !a_memory ? 0 : reinterpret_cast<AlignedHeader*>((reinterpret_cast<uintptr_t>(a_memory) + 7) & ~static_cast<uintptr_t>(7));
 	return header->count;
 }
-}   // namespace ns_Umbra_PortalInfo_getTargetCluster
 
 // @f4 0x1428aee30
-namespace ns_Umbra_PortalInfo_getTriangle {
 struct Row {
     int32_t x;
     int32_t y;
@@ -177,4 +172,3 @@ void Umbra_PortalInfo_getTriangle(Node* node, int extra, Row* first, Row* second
     int thirdIndex = q->box.value + extra;
     *third = rows[thirdIndex];
 }
-}   // namespace ns_Umbra_PortalInfo_getTriangle

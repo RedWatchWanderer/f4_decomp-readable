@@ -2284,7 +2284,6 @@ uint32_t CharArray::Add(const char& item)
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap
 
 // @f4 0x14251e420
-namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -2304,7 +2303,6 @@ uint32_t BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add(KeywordPointerA
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap
 
 // @f4 0x14251e480
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap_2 {
@@ -2535,7 +2533,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingLOSGrid(HashTable* table, const uint
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLOSGrid
 
 // @f4 0x14251ea20
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid {
 // BSTScatterTableEntry<uint, BSPathingLOSGrid*>: one slot of the hash table.
 struct UintBSPathingLOSGridEntry {
     uint32_t key;
@@ -2570,7 +2567,6 @@ UintBSPathingLOSGridEntry* UintBSPathingLOSGridEntryKernel::GetNewEntry(UintBSPa
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid
 
 // @f4 0x14251eb40
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid {
@@ -2581,7 +2577,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid
 
 // @f4 0x14251eb50
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap {
 struct Record
 {
     int unk00;
@@ -2592,7 +2587,6 @@ int BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap(const Rec
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap
 
 // @f4 0x14251eb60
 // Returns its argument unchanged.
@@ -2602,12 +2596,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QKey(void* o
 }
 
 // @f4 0x14251eb70
-namespace ns_BSTScatterTableEntry_QKey_BSPathingLOSGrid {
 void* BSTScatterTableEntry_QKey_BSPathingLOSGrid(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSPathingLOSGrid
 
 // @f4 0x14251eb80
 namespace ns_BSTHashMapBase_QSize_BSPathingLOSGrid {
@@ -2620,12 +2612,10 @@ int BSTHashMapBase_QSize_BSPathingLOSGrid(Obj* self) { return self->m_a - self->
 }   // namespace ns_BSTHashMapBase_QSize_BSPathingLOSGrid
 
 // @f4 0x14251eb90
-namespace ns_BSTScatterTableBase_QSizeImpl_BSPathingLOSGrid {
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSPathingLOSGrid
 
 // @f4 0x14251eba0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPathingLOSGrid {
@@ -2668,7 +2658,6 @@ void* BSTScatterTableEntry_QValue_BSPathingLOSGrid(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BSPathingLOSGrid
 
 // @f4 0x14251ebd0
-namespace ns_BSPathingStream_Trait_char_Read {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2689,7 +2678,6 @@ void BSPathingStream_Trait_char_Read(__int64 arStream)
     ((vc0*)((__int64)(arStream)))->s9();
     return;
 }
-}   // namespace ns_BSPathingStream_Trait_char_Read
 
 // @f4 0x14251ed40
 namespace ns_BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read {

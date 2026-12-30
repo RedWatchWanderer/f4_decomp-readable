@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1414517e0
-namespace ns_GameScript_BindTESWorldSpaceTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,17 +19,14 @@ void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
 {
     holder->sink->Report(74, "WorldSpace");
 }
-}   // namespace ns_GameScript_BindTESWorldSpaceTypeToScript
 
 // @f4 0x141451800
-namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_ctor
 
 // @f4 0x141451810
 namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call {

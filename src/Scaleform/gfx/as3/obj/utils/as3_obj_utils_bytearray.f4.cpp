@@ -284,7 +284,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_ByteArray(
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_ByteArray_2_ASString
 
 // @f4 0x14229bae0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3 {
 struct VU_14229bae0 {
     union {
         uint32_t VUInt;
@@ -346,10 +345,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3
 
 // @f4 0x14229bbc0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_5 {
 struct VU_14229bbc0 {
     union {
         uint32_t VUInt;
@@ -411,10 +408,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_5(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_5
 
 // @f4 0x14229bca0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_7 {
 struct VU_14229bca0 {
     union {
         uint32_t VUInt;
@@ -476,7 +471,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_7(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_7
 
 // @f4 0x14229bec0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_13 {
@@ -598,7 +592,6 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 13, bool>::Func(const ThunkInfo&
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_13
 
 // @f4 0x14229bf50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_14 {
 struct VU_14229bf50 {
     union {
         uint32_t VUInt;
@@ -660,7 +653,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_14(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_14
 
 // @f4 0x14229bfc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_utils_15 {

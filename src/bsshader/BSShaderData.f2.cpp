@@ -529,7 +529,6 @@ void BSShaderData_ApplyWetnessMaterialData(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSShaderData_ApplyWetnessMaterialData
 
 // @f4 0x1427ca160
-namespace ns_BSLightingShaderProperty_SetRefractionPower {
 // The material of a shader property (only the value set here).
 struct ShaderMaterial
 {
@@ -553,7 +552,6 @@ void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, flo
 {
     apProperty->pMaterial->fValue84 = Min(Max(afValue, 0.0f), 1.0f);
 }
-}   // namespace ns_BSLightingShaderProperty_SetRefractionPower
 
 // @f4 0x1427ca270
 namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale {

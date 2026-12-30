@@ -292,7 +292,6 @@ void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* reader, 
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot
 
 // @f4 0x140ce9630
-namespace ns_BGSSaveLoadHeader_GetFileCreationDate {
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void* lpSystemTime);
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const void* lpSystemTime, void* lpFileTime);
 extern "C" __declspec(dllimport) int __stdcall LocalFileTimeToFileTime(const void* lpLocalFileTime, void* lpFileTime);
@@ -305,7 +304,6 @@ extern "C" int BGSSaveLoadHeader_GetFileCreationDate(void* out)
     SystemTimeToFileTime(systemTime, fileTime);
     return LocalFileTimeToFileTime(fileTime, out);
 }
-}   // namespace ns_BGSSaveLoadHeader_GetFileCreationDate
 
 // @f4 0x140ce96c0
 namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call {
@@ -505,7 +503,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader
 
 // @f4 0x142a9ca10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadHeader {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -513,7 +510,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadHeader
 
 // @f4 0x142a9ca20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader {
@@ -573,7 +569,6 @@ void init_DEG_1_BGSSaveLoadHeader()
 }   // namespace ns_init_DEG_1_BGSSaveLoadHeader
 
 // @f4 0x142a9ca90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadHeader {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadHeader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -581,7 +576,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadHeader()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadHeader, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadHeader
 
 // @f4 0x142a9caa0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadHeader {
@@ -657,7 +651,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadHeader()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadHeader
 
 // @f4 0x142bd81d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -672,7 +665,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader
 
 // @f4 0x142bd8230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader {

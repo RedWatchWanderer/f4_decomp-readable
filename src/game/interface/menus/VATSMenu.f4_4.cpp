@@ -29,7 +29,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_VATSMenuPrivate_VatsMenuObj_SetMenuState {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -910,7 +909,6 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   }
 }
 } // namespace VATSMenuPrivate
-}   // namespace ns_VATSMenuPrivate_VatsMenuObj_SetMenuState
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

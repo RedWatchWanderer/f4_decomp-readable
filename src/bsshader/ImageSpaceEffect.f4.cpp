@@ -3,7 +3,6 @@
 #include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428ce0b0
-namespace ns_ImageSpaceEffect_ctor {
 template <class T>
 class NiTMallocInterface
 {
@@ -77,4 +76,3 @@ ImageSpaceEffect::ImageSpaceEffect()
     : bIsActive(false), bParamsChanged(true), bIsComputeShader(false), iNbOutput(1), bUseDynamicResolution(true)
 {
 }
-}   // namespace ns_ImageSpaceEffect_ctor

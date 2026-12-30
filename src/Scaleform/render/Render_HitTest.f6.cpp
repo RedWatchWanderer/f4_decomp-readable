@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1423969e0
-namespace ns_Scaleform_Render_Math2D_CheckCubicIntersection {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HitTest.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423969e0
@@ -278,4 +277,3 @@ int CheckCubicIntersection(int styleCount, float x1, float y1, float x2, float y
 }
 }
 }}
-}   // namespace ns_Scaleform_Render_Math2D_CheckCubicIntersection

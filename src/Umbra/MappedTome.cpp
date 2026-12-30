@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428adec0
-namespace ns_Umbra_MappedTome_getExtPortals {
 struct TomeInfo
 {
     uint8_t pad[0x18];
@@ -60,7 +59,6 @@ ExtPortals* Umbra_MappedTome_getExtPortals(TomeSource* source, ExtPortals* resul
     *result = tmp;
     return result;
 }
-}   // namespace ns_Umbra_MappedTome_getExtPortals
 
 // @f4 0x1428aedf0
 // Returns the pointer stored at offset 0x10 of the object.

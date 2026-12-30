@@ -81,7 +81,6 @@ void MovementNavmeshBoundsManager_dtor(char* object)
 }   // namespace ns_MovementNavmeshBoundsManager_dtor
 
 // @f4 0x142531eb0
-namespace ns_MovementNavmeshBoundsManager_RemoveAllPendingOperations {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -144,10 +143,8 @@ void Obj::target() {
         m_size = 0;
     }
 }
-}   // namespace ns_MovementNavmeshBoundsManager_RemoveAllPendingOperations
 
 // @f4 0x1425321d0
-namespace ns_BSTArray_ctor_NavmeshBoundsBuildObstacleOperation {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -160,7 +157,6 @@ void* BSTArray_ctor_NavmeshBoundsBuildObstacleOperation(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_NavmeshBoundsBuildObstacleOperation
 
 // @f4 0x142532240
 namespace ns_BSTArray_dtor_NavmeshBoundsBuildObstacleOperation {
@@ -374,7 +370,6 @@ Object* NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor(Object* apThis,
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor
 
 // @f4 0x142532530
-namespace ns_BSTArray_Add_NavmeshBoundsBuildObstacleOperation {
 struct RefCounted
 {
     volatile long refCount;         // 0x00
@@ -415,7 +410,6 @@ uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const Sm
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_NavmeshBoundsBuildObstacleOperation
 
 // @f4 0x1425325a0
 namespace ns_BSTArray_AddUninitialized_NavmeshBoundsBuildObstacleOperation {

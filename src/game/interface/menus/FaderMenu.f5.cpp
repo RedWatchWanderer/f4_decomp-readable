@@ -3,7 +3,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x14126d730
-namespace ns_FaderMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
 class Value
@@ -195,4 +194,3 @@ void FaderMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         FaderDisplayState.ClearValueIfHasValue();
     }
 }
-}   // namespace ns_FaderMenu_AdvanceMovie

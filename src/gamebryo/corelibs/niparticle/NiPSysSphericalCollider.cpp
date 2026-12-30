@@ -19,7 +19,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c79bc0
-namespace ns_NiPSysSphericalCollider_CopyMembers {
 struct CloneContext;
 
 struct PhysicsObject {
@@ -35,7 +34,6 @@ void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* target, C
     NiPSysCollider_CopyMembers(target, context);
     target->shapeFlags = shapeFlags;
 }
-}   // namespace ns_NiPSysSphericalCollider_CopyMembers
 
 // @f4 0x141c79bf0
 namespace ns_NiPSysSphericalCollider_LoadBinary {
@@ -87,9 +85,7 @@ void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream*
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
 // @f4 0x141c79c50
-namespace ns_NiPSysSphericalCollider_LinkObject {
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
-}   // namespace ns_NiPSysSphericalCollider_LinkObject
 
 // @f4 0x141c79c90
 void NiPSysCollider_RegisterStreamables();
@@ -101,7 +97,6 @@ void NiPSysSphericalCollider_RegisterStreamables(void)
 }
 
 // @f4 0x141c79ca0
-namespace ns_NiPSysSphericalCollider_SaveBinary {
 extern "C" void NiPSysCollider_SaveBinary(void* self);
 
 struct Cls {
@@ -122,7 +117,6 @@ extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* arg)
     uint64_t result = reinterpret_cast<Fn30>(vtbl2[0x30 / 8])(rbx, reinterpret_cast<uint8_t*>(self) + 0x48, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
 }
-}   // namespace ns_NiPSysSphericalCollider_SaveBinary
 
 // @f4 0x141c79d80
 namespace ns_NiPSysSphericalCollider_CreateObject {
@@ -759,7 +753,6 @@ const NiRTTI* NiPSysSphericalCollider::GetRTTI() const
 }   // namespace ns_NiPSysSphericalCollider_GetRTTI
 
 // @f4 0x141c7ad00
-namespace ns_NiPSysSphericalCollider_SetRadius {
 struct Object {
     char unk00[0x48];
     float value;  // 48
@@ -772,7 +765,6 @@ void NiPSysSphericalCollider_SetRadius(Object* object, float value)
         object->value = value;
     }
 }
-}   // namespace ns_NiPSysSphericalCollider_SetRadius
 
 // @f4 0x142af3da0
 struct TypeRegistration;

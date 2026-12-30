@@ -430,17 +430,14 @@ void WorkbenchMenuBase_OnMenuStackChanged(void* object)
 }   // namespace ns_WorkbenchMenuBase_OnMenuStackChanged
 
 // @f4 0x140beaa10
-namespace ns_WorkbenchMenuBase_OnHideMenu {
 extern uint32_t BSGraphics_gState_TaaDisableCounter;
 
 void WorkbenchMenuBase_OnHideMenu()
 {
     BSGraphics_gState_TaaDisableCounter--;
 }
-}   // namespace ns_WorkbenchMenuBase_OnHideMenu
 
 // @f4 0x140beaa20
-namespace ns_WorkbenchMenuBase_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void WorkbenchMenuBase_MapCodeObjectFunctions(void* apArg1)
@@ -455,7 +452,6 @@ void WorkbenchMenuBase_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "SendTutorialEvent", 7);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "OnAlternateButton", 8);
 }
-}   // namespace ns_WorkbenchMenuBase_MapCodeObjectFunctions
 
 // @f4 0x140beaaf0
 namespace ns_WorkbenchMenuBase_PreDisplay {
@@ -525,7 +521,6 @@ void WorkbenchMenuBase::PlayCraftingUseSound(TESForm* apComponent, bool abIsFina
 }   // namespace ns_WorkbenchMenuBase_PlayCraftingUseSound
 
 // @f4 0x140beb060
-namespace ns_WorkbenchMenuBase_QueueCraftingComponent {
 struct WorkbenchMenuBase_QueueCraftingComponent_Owner {
     uint8_t unk0[0x310];
     BSTArrayHeapAllocator allocator; // 0x310
@@ -545,7 +540,6 @@ void WorkbenchMenuBase_QueueCraftingComponent(WorkbenchMenuBase_QueueCraftingCom
         }
     }
 }
-}   // namespace ns_WorkbenchMenuBase_QueueCraftingComponent
 
 // @f4 0x140beb0d0
 namespace ns_WorkbenchMenuBase_StartCraftingSoundLoop {
@@ -1170,7 +1164,6 @@ bool WorkbenchMenuBase_GetWorkbenchHasInventory(const CookingMenu*)
 }   // namespace ns_WorkbenchMenuBase_GetWorkbenchHasInventory
 
 // @f4 0x140bec310
-namespace ns_WorkbenchMenuBase_QCurrentModChoiceData {
 uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
@@ -1181,10 +1174,8 @@ uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_WorkbenchMenuBase_QCurrentModChoiceData
 
 // @f4 0x140bec340
-namespace ns_WorkbenchMenuBase_ShowBuildFailureMessage {
 extern void* sCannotBuildMessage_uValue_str;
 
 void SendHUDMessage_ShowHUDMessage(void*, int, bool, bool);
@@ -1193,7 +1184,6 @@ void WorkbenchMenuBase_ShowBuildFailureMessage()
 {
     SendHUDMessage_ShowHUDMessage(sCannotBuildMessage_uValue_str, 0, true, true);
 }
-}   // namespace ns_WorkbenchMenuBase_ShowBuildFailureMessage
 
 // @f4 0x140bec360
 namespace ns_WorkbenchMenuBase_RemoveItemFromWorkshopContainers {
@@ -2295,7 +2285,6 @@ void BSTTupleBGSPerkUintArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bedb80
-namespace ns_InterfaceStrings_QRobotModMenu {
 extern int InterfaceStrings_QRobotModMenu_local_static_guard;
 extern unsigned char InterfaceStrings_QRobotModMenu_RobotModMenuStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -2312,7 +2301,6 @@ void* InterfaceStrings_QRobotModMenu()
     }
     return InterfaceStrings_QRobotModMenu_RobotModMenuStr;
 }
-}   // namespace ns_InterfaceStrings_QRobotModMenu
 
 // @f4 0x140bedc00
 namespace ns_BSTArray_SetAllocSize_BGSPerk {

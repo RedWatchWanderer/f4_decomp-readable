@@ -1723,7 +1723,6 @@ void CanAttackTarget(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_CanAttackTarget
 
 // @f4 0x1411543c0
-namespace ns_ShouldAttackerTakeOff {
 extern uint32_t Actor_CanFly(void);
 
 bool ShouldAttackerTakeOff(int64_t apAttacker)
@@ -1746,7 +1745,6 @@ bool ShouldAttackerTakeOff(int64_t apAttacker)
 finish:
   return 1;
 }
-}   // namespace ns_ShouldAttackerTakeOff
 
 // @f4 0x141154410
 namespace ns_DiveBombPathController_SaveGame {
@@ -3185,7 +3183,6 @@ CombatBehaviorStackObjectPtr CombatBehaviorStack::PushFloatEntry(const float& va
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLandNearby_float
 
 // @f4 0x1411558c0
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorOrbit {
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -3223,7 +3220,6 @@ RangeStreamRef RangeStream::AppendEntry()
     new (data + ref.offset) RangeStreamEntry;
     return ref;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorOrbit
 
 // @f4 0x141155920
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorOrbitDistant {
@@ -8591,7 +8587,6 @@ CombatObjectBase* BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::C
 
 // @f4 0x141159800
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -8602,7 +8597,6 @@ void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, Co
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141159820
@@ -9933,12 +9927,10 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::CombatBehaviorTree
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_Exit
 
 // @f4 0x14115a250
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint32_t* GetDwordArrayEntryAt8StrideC(const uint32_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 3;
 }
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt
 
 // @f4 0x14115a260
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_FLY_STATE {
@@ -12245,7 +12237,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight
 
 // @f4 0x142abde40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlight {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -12253,7 +12244,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlight
 
 // @f4 0x142abde50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlight {

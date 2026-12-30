@@ -7,7 +7,6 @@
 #include "types/hkbAttachmentManager.h"
 
 // @f4 0x1418cbf70
-namespace ns_hkbBlenderGenerator_updateSync {
 // hkbBlenderGenerator::updateSync  // src: PDB 1.10.155 ?updateSync@hkbBlenderGenerator@@UEAAXAEBVhkbContext@@@Z
 // Layouts from PC_PDB_2019 facts (same unit as verified donors 1418cbf40/1418cbea0/1418ccca0/1418cd0d0);
 // hkLocalArray body from Havok 2014.1.0 Source/Common/Base/Container/LocalArray/hkLocalArray.h.
@@ -423,4 +422,3 @@ void hkbBlenderGenerator::updateSync(const hkbContext& context)
 
 	syncInfo.m_isAdditive = syncInfo.m_isAdditive || m_doSubtractiveBlend;
 }
-}   // namespace ns_hkbBlenderGenerator_updateSync

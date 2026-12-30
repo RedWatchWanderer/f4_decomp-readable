@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 // @f4 0x141b56a10
-namespace ns_BSSystemDir_ctor {
 // Builds the file list from a search pattern and returns the error code.
 // src: reasoned name (0x141b56c00, FindFirstFileA based directory scan)
 extern "C" int32_t BSSystemDir_DoOpen(void* self, const char* pattern);
@@ -30,7 +29,6 @@ FileList::FileList(const char* pattern)
     this->totalSize = 0;
     this->error = result;
 }
-}   // namespace ns_BSSystemDir_ctor
 
 // @f4 0x141b56a40
 void BSSystemDir_DoClose();

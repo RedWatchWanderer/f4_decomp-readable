@@ -124,7 +124,6 @@ DispatchObject* NiPSysEmitterPlanarAngleVarCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c71720
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -177,7 +176,6 @@ bool NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2*
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c717c0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetTargetFloatValue {

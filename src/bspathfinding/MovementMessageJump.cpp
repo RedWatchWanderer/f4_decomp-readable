@@ -188,7 +188,6 @@ uint32_t MovementMessageJump_GetClassType()
 }   // namespace ns_MovementMessageJump_GetClassType
 
 // @f4 0x142538b60
-namespace ns_MovementMessageJump_Write {
 // Virtual interface so Slot1 sits at vtable+8 and Slot10 at +0x50 (Q5 flagged).
 class LocalV {
 public:
@@ -222,10 +221,8 @@ void Cls::MovementMessageJump_Write(LocalV* self)
     self->Slot1(f18);
     self->Slot10((uint32_t)f1c);
 }
-}   // namespace ns_MovementMessageJump_Write
 
 // @f4 0x142538ba0
-namespace ns_MovementMessageJump_Read {
 // The object whose virtual slots are driven here.  src: reasoned name
 struct Target {
     virtual void s0();
@@ -266,18 +263,14 @@ void MovementMessageJump_Read(Owner* self, Target* target)
     if (target->s19() >= 0x13)
         target->s10((char*)self + 0x1c);
 }
-}   // namespace ns_MovementMessageJump_Read
 
 // @f4 0x142538bf0
-namespace ns_MovementMessageJump_GetPathFollowerActionInterface {
 struct Obj {
     char m_pad[1];
 };
 Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)((char*)self + 0x10) : 0; }
-}   // namespace ns_MovementMessageJump_GetPathFollowerActionInterface
 
 // @f4 0x142538c10
-namespace ns_MovementMessageJump_Prepare {
 // The object reached through the message's path data; its second virtual
 // returns the current float value.  src: reasoned name
 struct IMovementValue {
@@ -313,7 +306,6 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
     *result = IMovementState_DenormalizeSpeed(msg->actor, value);
     return true;
 }
-}   // namespace ns_MovementMessageJump_Prepare
 
 // @f4 0x142538dc0
 namespace ns_AutoRegisterCreator_ctor_MovementMessageJump {
@@ -654,7 +646,6 @@ MovementMessage* BSTDerivedCreator<MovementMessageJump, MovementMessage>::Create
 
 // @f4 0x1425391b0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -665,7 +656,6 @@ void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, Moveme
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c750
@@ -756,7 +746,6 @@ void atexit_autoRegisterMovementMessageJump()
 }   // namespace ns_atexit_autoRegisterMovementMessageJump
 
 // @f4 0x142c03210
-namespace ns_atexit_fDropDownLedgeMaxXYJumpDistance {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -773,4 +762,3 @@ void DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDropDownLedgeMaxXYJumpDistance));
 	Setting_dtor(&fDropDownLedgeMaxXYJumpDistance);
 }
-}   // namespace ns_atexit_fDropDownLedgeMaxXYJumpDistance

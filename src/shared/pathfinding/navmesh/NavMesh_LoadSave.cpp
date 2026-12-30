@@ -611,7 +611,6 @@ void ArrayQuickSortRecursive_ushort(Sorter* sorter, void* data, uint32_t low, ui
 }   // namespace ns_ArrayQuickSortRecursive_ushort
 
 // @f4 0x14074ad70
-namespace ns_Find_ushort_BSScrapArrayAllocator {
 struct SearchObject
 {
     uint8_t unknown000[0x8];
@@ -638,7 +637,6 @@ int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, u
     }
     return result;
 }
-}   // namespace ns_Find_ushort_BSScrapArrayAllocator
 
 // @f4 0x14074adc0
 uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(uint8_t* arr, const uint16_t* key)
@@ -1138,12 +1136,10 @@ void NavMeshWarningDataArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14074b430
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort
 
 // @f4 0x14074b440
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {
@@ -1158,7 +1154,6 @@ uint32_t BSNavmeshCoverEdge_QContinuous_uint(uint64_t self, uint64_t auiDirectio
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_uint
 
 // @f4 0x14074b460
-namespace ns_BSNavmeshCoverEdge_QData {
 struct Self {
     int f00;
     unsigned int value;
@@ -1169,7 +1164,6 @@ unsigned int BSNavmeshCoverEdge_QData(Self* self, const unsigned int* other)
 {
     return self->value & *other;
 }
-}   // namespace ns_BSNavmeshCoverEdge_QData
 
 // @f4 0x14074b470
 namespace ns_BSNavmeshCoverEdge_QVertexIndex {
@@ -1206,7 +1200,6 @@ uint16_t BSNavmeshCoverEdge_QVertexIndex_Values::BSNavmeshCoverEdge_QVertexIndex
 }   // namespace ns_BSNavmeshCoverEdge_QVertexIndex
 
 // @f4 0x14074b4a0
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Swap {
 // An object holding a block of 16-bit indices at +0x08.  src: reasoned name
 struct IndexList {
     void* owner;
@@ -1224,7 +1217,6 @@ void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t firs
     a = b;
     b = saved;
 }
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Swap
 
 // @f4 0x14074b4d0
 namespace ns_BSTArrayInternal_SwapItems_unsigned_short_2_Swap {
@@ -1350,7 +1342,6 @@ void init_DeletedNavMeshIDs()
 }   // namespace ns_init_DeletedNavMeshIDs
 
 // @f4 0x142a64990
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh_LoadSave {
 extern unsigned char EmptyIdentifierSC_NavMesh_LoadSave[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1358,7 +1349,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh_LoadSave()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMesh_LoadSave, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh_LoadSave
 
 // @f4 0x142a64a60
 extern float fHk2BSScaleSC_NavMesh_LoadSave;
@@ -1403,7 +1393,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh_LoadSave()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMesh_LoadSave
 
 // @f4 0x142bbd970
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1418,7 +1407,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave
 
 // @f4 0x142bbd9d0
 // Same code as 0x140043a30 (matched). Original name unknown.

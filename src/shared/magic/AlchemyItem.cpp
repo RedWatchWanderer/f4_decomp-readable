@@ -1291,13 +1291,11 @@ AlchemyItem* ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)>::Cr
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_Create
 
 // @f4 0x14006ac30
-namespace ns_TESBoundObject_CreateInstanceData {
 // Returns zero.
 int TESBoundObject_CreateInstanceData()
 {
     return 0;
 }
-}   // namespace ns_TESBoundObject_CreateInstanceData
 
 // @f4 0x14006ac40
 namespace ns_TESObject_DecRef {
@@ -1412,13 +1410,11 @@ void* GetIndexedRegistryEntry(int32_t index)
 }   // namespace ns_BGSDefaultObjectManager_GetDefaultObject
 
 // @f4 0x14006acf0
-namespace ns_AlchemyItem_GetDelivery {
 // Returns zero.
 int AlchemyItem_GetDelivery()
 {
     return 0;
 }
-}   // namespace ns_AlchemyItem_GetDelivery
 
 // @f4 0x14006ad00
 namespace ns_TESForm_GetDescriptionOwnerFile {
@@ -1714,13 +1710,11 @@ void* TESForm_GetObjectTypeName()
 }   // namespace ns_TESForm_GetObjectTypeName
 
 // @f4 0x14006ae40
-namespace ns_TESBoundObject_GetObjectVoiceType {
 // Returns zero.
 int TESBoundObject_GetObjectVoiceType()
 {
     return 0;
 }
-}   // namespace ns_TESBoundObject_GetObjectVoiceType
 
 // @f4 0x14006ae50
 namespace ns_TESForm_GetObstacle {
@@ -1879,13 +1873,11 @@ void TESBoundObject_HandleRemoveItemFromContainer()
 }   // namespace ns_TESBoundObject_HandleRemoveItemFromContainer
 
 // @f4 0x14006aef0
-namespace ns_TESObject_IncRef {
 // Returns zero.
 int TESObject_IncRef()
 {
     return 0;
 }
-}   // namespace ns_TESObject_IncRef
 
 // @f4 0x14006af00
 namespace ns_AlchemyItem_Data_Initialize {
@@ -1966,7 +1958,6 @@ bool TESBoundObject_IsBoundObject()
 }   // namespace ns_TESBoundObject_IsBoundObject
 
 // @f4 0x14006af70
-namespace ns_MagicItem_Data_IsFlagSet {
 struct S {
     char unk00[4];
     uint32_t flags;
@@ -1982,7 +1973,6 @@ bool MagicItem_Data_IsFlagSet(S* self, uint32_t bit)
 fail:
     return false;
 }
-}   // namespace ns_MagicItem_Data_IsFlagSet
 
 // @f4 0x14006af90
 namespace ns_MagicItem_IsFlagSet {
@@ -2025,13 +2015,11 @@ bool TESForm_IsFormTypeChild()
 }   // namespace ns_TESForm_IsFormTypeChild
 
 // @f4 0x14006b010
-namespace ns_TESForm_IsHeadingMarker {
 // Always false (a trivial override).
 bool TESForm_IsHeadingMarker()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsHeadingMarker
 
 // @f4 0x14006b020
 // Always false (a trivial override).
@@ -2224,13 +2212,11 @@ uint32_t AlchemyItem_IsPoison(I* self)
 }   // namespace ns_AlchemyItem_IsPoison
 
 // @f4 0x14006b090
-namespace ns_TESForm_IsReference_AlchemyItem {
 // Returns zero.
 int TESForm_IsReference_AlchemyItem()
 {
     return 0;
 }
-}   // namespace ns_TESForm_IsReference_AlchemyItem
 
 // @f4 0x14006b0a0
 namespace ns_TESForm_IsReference_AlchemyItem_2 {
@@ -2293,13 +2279,11 @@ void TESForm_LoadEdit(__int64 self)
 }   // namespace ns_TESForm_LoadEdit
 
 // @f4 0x14006b0e0
-namespace ns_TESForm_LoadPartial {
 // Always true (a trivial override).
 bool TESForm_LoadPartial()
 {
     return true;
 }
-}   // namespace ns_TESForm_LoadPartial
 
 // @f4 0x14006b0f0
 namespace ns_TESForm_LoopingActivate {
@@ -2361,13 +2345,11 @@ void* ActorValue_QALCHEMY()
 }   // namespace ns_ActorValue_QALCHEMY
 
 // @f4 0x14006b1a0
-namespace ns_TESForm_QAvailableInGame {
 // Always true (a trivial override).
 bool TESForm_QAvailableInGame()
 {
     return true;
 }
-}   // namespace ns_TESForm_QAvailableInGame
 
 // @f4 0x14006b1b0
 namespace ns_AlchemyItem_QConsumptionSound {
@@ -2591,14 +2573,12 @@ void AlchemyItem_Data_SetAddictionItem(Object* self, void* value)
 }   // namespace ns_AlchemyItem_Data_SetAddictionItem
 
 // @f4 0x14006b3b0
-namespace ns_TESObject_SetAutoCalc {
 class TESObject;
 
 // src: RTTI and CommonLibF4, TESObject::SetAutoCalc, slot 0x4D.
 extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 {
 }
-}   // namespace ns_TESObject_SetAutoCalc
 
 // @f4 0x14006b3c0
 namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex {
@@ -2674,13 +2654,11 @@ void MagicItem_Data_SetFlags(int* object, int value)
 }   // namespace ns_MagicItem_Data_SetFlags
 
 // @f4 0x14006b420
-namespace ns_TESForm_SetFormEditorID {
 // Always true (a trivial override).
 bool TESForm_SetFormEditorID()
 {
     return true;
 }
-}   // namespace ns_TESForm_SetFormEditorID
 
 // @f4 0x14006b430
 // Stores a byte flag in the object's field at offset 0x1A.

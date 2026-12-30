@@ -22,7 +22,6 @@ void cleanupLoadedObjecthkbMessageLog(void)
 }
 
 // @f4 0x141de98a0
-namespace ns_hkbMessageLog_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
     void* hkbMessageLog_ctor_hkFinishLoadedObjectFlag();
@@ -32,10 +31,8 @@ void* Obj::hkbMessageLog_ctor_hkFinishLoadedObjectFlag()
 {
     return this;
 }
-}   // namespace ns_hkbMessageLog_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de98b0
-namespace ns_hkbMessageLog_operator_new {
 // src: PC_PDB_2019 0x141de98b0
 class hkbMessageLog {
 public:
@@ -46,7 +43,6 @@ void * hkbMessageLog::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbMessageLog_operator_new
 
 // @f4 0x141de98c0
 namespace ns_hkbMessageLog_operator_delete {

@@ -50,7 +50,6 @@ bool TESRegionPointList_ScaleResult_Matches(FloatRangeNode* self, void* other, f
 }   // namespace ns_TESRegionPointList_ScaleResult_Matches
 
 // @f4 0x140297000
-namespace ns_TESRegionPointList_ctor {
 struct S {
     uint64_t a;
     uint64_t b;
@@ -80,7 +79,6 @@ S* TESRegionPointList_ctor(S* self, uint8_t v)
     self->f24 = 0xff7fffff;
     return result;
 }
-}   // namespace ns_TESRegionPointList_ctor
 
 // @f4 0x140297040
 namespace ns_TESRegionPointList_dtor {
@@ -882,7 +880,6 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** source, Va
 }   // namespace ns_BSSimpleList_TESRegionPoint_AddHead
 
 // @f4 0x140298e00
-namespace ns_TESRegionPointList_Find_2 {
 // TESRegionPointList_Find_2: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
@@ -892,7 +889,6 @@ bool TESRegionPointList_Find_2()
 {
     return TESRegionPointList_Find() != 0;
 }
-}   // namespace ns_TESRegionPointList_Find_2
 
 // @f4 0x140298e90
 namespace ns_BSSimpleList_TESRegionPoint_Remove {

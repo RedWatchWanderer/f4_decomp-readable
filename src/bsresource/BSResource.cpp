@@ -208,7 +208,6 @@ extern "C" void BSResource_KillSDM()
 }   // namespace ns_BSResource_KillSDM
 
 // @f4 0x141b7d100
-namespace ns_BSResource_SetAllowRuntimeStreamCreation {
 // mov byte ptr [rip -> BSResource_AllowRuntimeStreamCreation], cl. // src: reasoned name
 
 extern "C" { extern unsigned char BSResource_AllowRuntimeStreamCreation; }
@@ -217,7 +216,6 @@ void BSResource_SetAllowRuntimeStreamCreation(char v)
 {
     BSResource_AllowRuntimeStreamCreation = v;
 }
-}   // namespace ns_BSResource_SetAllowRuntimeStreamCreation
 
 // @f4 0x141b7d110
 namespace ns_BSResource_RegisterLocation {
@@ -782,12 +780,10 @@ void BSResource_Update()
 }   // namespace ns_BSResource_Update
 
 // @f4 0x141b7db80
-namespace ns_UnitTestBSResource {
 // Does nothing (an empty override or callback).
 void UnitTestBSResource()
 {
 }
-}   // namespace ns_UnitTestBSResource
 
 // @f4 0x141b7db90
 namespace ns_BSResource_DAP_Allocate {
@@ -1505,7 +1501,6 @@ bool IsInSortedArray<BSFixedString, BSTArrayHeapAllocator>(const BSTArray<BSFixe
 }   // namespace ns_IsInSortedArray_BSFixedString_BSTArrayHeapAllocator
 
 // @f4 0x141b7e5d0
-namespace ns_BSTScatterTableBase_KillTable_IEntryDB {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCount)
@@ -1533,7 +1528,6 @@ void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCo
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_IEntryDB
 
 // @f4 0x141b7e670
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource {
@@ -4007,7 +4001,6 @@ void* BSResource::StreamBase::BSResource_DevNull_NullStream_scalar_deleting_dtor
 }   // namespace ns_BSResource_DevNull_NullStream_scalar_deleting_dtor
 
 // @f4 0x141b812a0
-namespace ns_BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4030,7 +4023,6 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
     }
     return self;
 }
-}   // namespace ns_BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
@@ -4278,12 +4270,10 @@ void BSResource_DevNull_NullStream_DoClone(Object* apThis, unsigned __int64 auiA
 }   // namespace ns_BSResource_DevNull_NullStream_DoClone
 
 // @f4 0x141b817e0
-namespace ns_BSResource_DevNull_NullStream_DoClose {
 // Does nothing (an empty override or callback).
 void BSResource_DevNull_NullStream_DoClose()
 {
 }
-}   // namespace ns_BSResource_DevNull_NullStream_DoClose
 
 // @f4 0x141b817f0
 namespace ns_BSResource_GlobalLocations_DoCreateAsyncStream {
@@ -4667,7 +4657,6 @@ int BSResource_DevNull_NullStream_DoOpen()
 }   // namespace ns_BSResource_DevNull_NullStream_DoOpen
 
 // @f4 0x141b81e60
-namespace ns_BSResource_DevNull_NullStream_DoRead {
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
 // The first three arguments are not read.
 int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
@@ -4675,7 +4664,6 @@ int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void*
 	*a_out = 0;
 	return 0;
 }
-}   // namespace ns_BSResource_DevNull_NullStream_DoRead
 
 // @f4 0x141b81e70
 namespace ns_BSResource_DevNull_NullStream_DoSeek {
@@ -4752,12 +4740,10 @@ uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t self,uint64_t apPrefix
 }   // namespace ns_BSResource_LocationTree_DoTraversePrefix
 
 // @f4 0x141b81fb0
-namespace ns_BSResource_DevNull_DoUnmount {
 // Does nothing (an empty override or callback).
 void BSResource_DevNull_DoUnmount()
 {
 }
-}   // namespace ns_BSResource_DevNull_DoUnmount
 
 // @f4 0x141b82030
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
@@ -5381,7 +5367,6 @@ namespace BSResource
 }   // namespace ns_BSResource_GlobalPaths_MakeName
 
 // @f4 0x141b82b10
-namespace ns_BSResource_Location_Mount {
 class Job {
 public:
     virtual void Slot00();
@@ -5401,7 +5386,6 @@ int BSResource_Location_Mount(Job* job)
     }
     return 0;
 }
-}   // namespace ns_BSResource_Location_Mount
 
 // @f4 0x141b82b40
 namespace ns_BSTArray_MoveItems_NameFoundEvent {
@@ -5868,12 +5852,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QKey(void
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QKey
 
 // @f4 0x141b83050
-namespace ns_BSTScatterTableEntry_QKey_IEntryDB {
 void* BSTScatterTableEntry_QKey_IEntryDB(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_IEntryDB
 
 // @f4 0x141b83060
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_IEntryDB {

@@ -647,7 +647,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, SceneObject* o
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1
 
 // @f4 0x1424029c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_ContextMenu_5 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5)(void*, void*);
 
@@ -655,10 +654,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_5(void* apA, void* apB, char*
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_ContextMenu_5
 
 // @f4 0x1424029e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2)(void*, void*);
 
@@ -666,10 +663,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2(void* apA, void* apB, char*
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2
 
 // @f4 0x142402a00
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3)(void*, void*);
 
@@ -677,7 +672,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3(void* apA, void* apB, char*
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3
 
 // @f4 0x142402a20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_MakeClassTraits {
@@ -5182,7 +5176,6 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGe
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet
 
 // @f4 0x142b368b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Ui_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5193,7 +5186,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Ui_All
 
 // @f4 0x142b368f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array {

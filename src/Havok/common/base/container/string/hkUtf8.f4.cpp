@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141896590
-namespace ns_hkUtf8_Utf8FromWide_ctor {
 namespace hkUtf8
 {
 	__declspec(noalias) int __cdecl utf8FromWide(char* const dst, wchar_t c);
@@ -36,4 +35,3 @@ hkUtf8::Utf8FromWide::Utf8FromWide(const wchar_t* s)
 		*p = 0;
 	}
 }
-}   // namespace ns_hkUtf8_Utf8FromWide_ctor

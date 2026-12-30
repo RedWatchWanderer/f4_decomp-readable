@@ -353,7 +353,6 @@ LocalHashSlot* hkArrayBase_hknpCollisionCacheRange_reserveExactly(LocalHashTable
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_reserveExactly
 
 // @f4 0x14176a5c0
-namespace ns_hknpCollisionDispatcher_createCollisionCache {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typeB,uint64_t world,uint64_t bodyA, uint64_t bodyB,uint64_t cacheWriter)
@@ -361,7 +360,6 @@ void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typ
                      ((Callback4V)(*(uint64_t *)(self + 8 + ((int64_t)typeA * 5 + (int64_t)typeB) * 8)))((uint64_t)(world), (uint64_t)(bodyA), (uint64_t)(bodyB), (uint64_t)(cacheWriter));
   return;
 }
-}   // namespace ns_hknpCollisionDispatcher_createCollisionCache
 
 // @f4 0x14176a670
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly {

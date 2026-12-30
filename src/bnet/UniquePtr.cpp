@@ -4037,7 +4037,6 @@ void bnet_UniquePtr_dtor_FixedVector_FixedString_32(OwnerSlot58A* self)
 }   // namespace ns_bnet_UniquePtr_dtor_FixedVector_FixedString_32
 
 // @f4 0x142631de0
-namespace ns_bnet_UniquePtr_operator_assign_32_16 {
 struct ManagedCallbackValue {
     typedef void (*Release)(void*);
 
@@ -4065,7 +4064,6 @@ ManagedCallbackValue* TransferManagedCallbackValue(ManagedCallbackValue* destina
     source->object = nullptr;
     return destination;
 }
-}   // namespace ns_bnet_UniquePtr_operator_assign_32_16
 
 // @f4 0x142632f20
 namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_FixedString_32 {
@@ -5863,7 +5861,6 @@ void bnet_UniquePtr_bnet_BeamAuthResult_reset(OwnerSlot58A* self)
 }   // namespace ns_bnet_UniquePtr_bnet_BeamAuthResult_reset
 
 // @f4 0x142653b70
-namespace ns_bnet_UniquePtr_bnet_BeamUserData_reset {
 struct ManagedResource
 {
     void* resource;
@@ -5876,7 +5873,6 @@ void bnet_UniquePtr_bnet_BeamUserData_reset(ManagedResource* owner)
         owner->release(owner->resource);
     owner->resource = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_BeamUserData_reset
 
 // @f4 0x142653bb0
 namespace ns_bnet_UniquePtr_bnet_LegalDocumentContent_reset {
@@ -9826,7 +9822,6 @@ void bnet_UniquePtr_dtor_ListItemsResult(OwnerSlot58A* self)
 }   // namespace ns_bnet_UniquePtr_dtor_ListItemsResult
 
 // @f4 0x14268f7a0
-namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_VCCS_Catalog_Item_dtor {
 struct CallbackForRelease {
     void* context;
     void (*release)(void*);
@@ -9839,7 +9834,6 @@ void bnet_UniquePtr_bnet_impl_Vector_bnet_VCCS_Catalog_Item_dtor(CallbackForRele
     }
     callback->context = nullptr;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_VCCS_Catalog_Item_dtor
 
 // @f4 0x14268ffe0
 namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_VCCS_Catalog_Item_operator_assign {
@@ -10239,7 +10233,6 @@ bnet::UniquePtr<bnet::BaseCallback> bnet_UniquePtr_StaticCast_SessionAuthResult_
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionAuthResult_BaseCallback
 
 // @f4 0x1426b9eb0
-namespace ns_bnet_UniquePtr_get_SessionAuthResult {
 struct Object_1426b9eb0
 {
     uint64_t value; // 0x00
@@ -10250,7 +10243,6 @@ uint64_t bnet_UniquePtr_get_SessionAuthResult(const Object_1426b9eb0* object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_UniquePtr_get_SessionAuthResult
 
 // @f4 0x1426ba9c0
 namespace ns_bnet_UniquePtr_StaticCast_FileChunk_LegalDocument {
@@ -10707,7 +10699,6 @@ void bnet_UniquePtr_dtor_40_AuthenticationFlow(OwnerSlot58A* self)
 }   // namespace ns_bnet_UniquePtr_dtor_40_AuthenticationFlow
 
 // @f4 0x1426bee10
-namespace ns_bnet_UniquePtr_dtor_LegalDocument_AuthenticationFlow {
 struct OwnedPointer {
     void* data;
     void (*release)(void* data);
@@ -10720,7 +10711,6 @@ void bnet_UniquePtr_dtor_LegalDocument_AuthenticationFlow(OwnedPointer* pointer)
         pointer->release(pointer->data);
     pointer->data = nullptr;
 }
-}   // namespace ns_bnet_UniquePtr_dtor_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bee50
 namespace ns_bnet_UniquePtr_dtor_CdpAuthenticationResult_AuthenticationFlow {

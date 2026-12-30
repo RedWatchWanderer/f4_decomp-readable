@@ -7,7 +7,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a8280
-namespace ns_GameScript_BindBGSImpactDataSetTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -17,7 +16,6 @@ void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
 {
     holder->sink->Report(104, "ImpactDataSet");
 }
-}   // namespace ns_GameScript_BindBGSImpactDataSetTypeToScript
 
 // @f4 0x142ad6bf0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings {

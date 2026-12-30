@@ -34,7 +34,6 @@ void cleanupLoadedObjecthkSimplePropertyValue() {
 }
 
 // @f4 0x141de8cf0
-namespace ns_hkSimpleProperty_ctor {
 struct Obj
 {
     void* hkSimpleProperty_ctor();
@@ -44,7 +43,6 @@ void* Obj::hkSimpleProperty_ctor()
 {
     return this;
 }
-}   // namespace ns_hkSimpleProperty_ctor
 
 // @f4 0x141de8d00
 class hkSimplePropertyValue {
@@ -57,7 +55,6 @@ hkSimplePropertyValue::hkSimplePropertyValue()
 }
 
 // @f4 0x141de8d10
-namespace ns_hkSimpleProperty_operator_new {
 // src: PC_PDB_2019 0x141de8d10
 class hkSimpleProperty {
 public:
@@ -68,7 +65,6 @@ void * hkSimpleProperty::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkSimpleProperty_operator_new
 
 // @f4 0x142b00b00
 extern unsigned char hkSimplePropertyClass_Members[];

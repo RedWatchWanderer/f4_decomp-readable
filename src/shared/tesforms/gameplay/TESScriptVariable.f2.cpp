@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1405581d0
-namespace ns_ScriptVariable_Compare {
 // The sub-object comparator.  src: traced callee
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(void* a1, void* a2);
 
@@ -30,4 +29,3 @@ bool ScriptVariable_Compare(CompareObject* self, CompareObject* other)
 
     return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(self->m_subField10, other->m_subField10) != 0;
 }
-}   // namespace ns_ScriptVariable_Compare

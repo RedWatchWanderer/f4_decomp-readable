@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_ExtraRefrPath_ComputeNextPosition {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -183,7 +182,6 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
         return false;
     return true;
 }
-}   // namespace ns_ExtraRefrPath_ComputeNextPosition
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

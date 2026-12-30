@@ -173,7 +173,6 @@ hkpDeformableFixedConstraintData::hkpDeformableFixedConstraintData()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14192bbb0
-namespace ns_hkpDeformableFixedConstraintData_setInBodySpace {
 struct Matrix
 {
     __m128 unk00;
@@ -199,7 +198,6 @@ void hkpDeformableFixedConstraintData_setInBodySpace(Transform* transform, const
     transform->unk30 = *first;
     transform->unk70 = *second;
 }
-}   // namespace ns_hkpDeformableFixedConstraintData_setInBodySpace
 
 // @f4 0x14192bc10
 #pragma push_macro("hkSse_floatHalf")
@@ -242,7 +240,6 @@ void hkpDeformableFixedConstraintData::setInWorldSpace(const hkTransformf& bodyA
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14192c020
-namespace ns_hkpDeformableFixedConstraintData_getType {
 struct Obj
 {
     int hkpDeformableFixedConstraintData_getType();
@@ -252,7 +249,6 @@ int Obj::hkpDeformableFixedConstraintData_getType()
 {
     return 0x18;
 }
-}   // namespace ns_hkpDeformableFixedConstraintData_getType
 
 // @f4 0x14192c030
 namespace ns_hkpDeformableFixedConstraintData_isValid {
@@ -289,7 +285,6 @@ void hkpDeformableFixedConstraintData_getConstraintInfo(Object* apArg1, void* ap
 }   // namespace ns_hkpDeformableFixedConstraintData_getConstraintInfo
 
 // @f4 0x14192c060
-namespace ns_hkpDeformableFixedConstraintData_getRuntimeInfo {
 struct Result
 {
     uint32_t unk00;
@@ -309,7 +304,6 @@ void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t flag,
         result->unk04 = 0;
     }
 }
-}   // namespace ns_hkpDeformableFixedConstraintData_getRuntimeInfo
 
 // @f4 0x14192c080
 namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor {

@@ -232,7 +232,6 @@ float CombatAIFormulas_CalcCrouchTime() {
 }   // namespace ns_CombatAIFormulas_CalcCrouchTime
 
 // @f4 0x141241830
-namespace ns_CombatAIFormulas_CalcOptimalMaxRange {
 struct Pair {
     Pair() : first(0.0f), second(0.0f) {}
     float first;
@@ -246,7 +245,6 @@ float CombatAIFormulas_CalcOptimalMaxRange(void* a, void* b)
     CombatAIFormulas_CalcOptimalRanges(a, b, &pair);
     return pair.second;
 }
-}   // namespace ns_CombatAIFormulas_CalcOptimalMaxRange
 
 // @f4 0x141241860
 namespace ns_CombatAIFormulas_CalcFindAttackLocationSearchDistance {
@@ -450,7 +448,6 @@ void init_DEG_90_CombatAIFormulas_RangedMovement()
 }
 
 // @f4 0x142ac2560
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_RangedMovement {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_RangedMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -458,7 +455,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_RangedMovement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_RangedMovement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_RangedMovement
 
 // @f4 0x142ac2570
 extern float fHk2BSScaleSC_CombatAIFormulas_RangedMovement;

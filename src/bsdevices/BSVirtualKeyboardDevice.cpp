@@ -15,7 +15,6 @@ DispatchObject* BSVirtualKeyboardDevice_ctor(DispatchObject* self)
 }
 
 // @f4 0x141b32490
-namespace ns_BSVirtualKeyboardDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -47,4 +46,3 @@ Obj* BSVirtualKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BSVirtualKeyboardDevice_scalar_deleting_dtor

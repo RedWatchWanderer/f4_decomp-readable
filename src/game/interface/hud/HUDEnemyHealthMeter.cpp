@@ -1973,7 +1973,6 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* sour
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink
 
 // @f4 0x140a2db70
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1987,7 +1986,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a2dbd0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent {
@@ -2191,7 +2189,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEne
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter
 
 // @f4 0x142a79b00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDEnemyHealthMeter {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2199,10 +2196,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDEnemyHealthMeter
 
 // @f4 0x142a79b10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDEnemyHealthMeter {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2215,7 +2210,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDEnemyHealthMeter
 
 // @f4 0x142a79b60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDEnemyHealthMeter {
@@ -2240,7 +2234,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDEnemyHealth
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDEnemyHealthMeter
 
 // @f4 0x142a79b80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDEnemyHealthMeter {
 extern unsigned char EmptyIdentifierSC_HUDEnemyHealthMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2248,10 +2241,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDEnemyHealthMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDEnemyHealthMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDEnemyHealthMeter
 
 // @f4 0x142bc8870
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2266,7 +2257,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter
 
 // @f4 0x142bc88d0
 // Same code as 0x140043a30 (matched). Original name unknown.

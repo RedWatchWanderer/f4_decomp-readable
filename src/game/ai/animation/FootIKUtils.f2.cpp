@@ -8,7 +8,6 @@
 #include "types/PlayerCamera.h"
 
 // @f4 0x140fa1b80
-namespace ns_FootIKUtils_FootIKUtilFunctor_operator_call {
 class hkbFootIkDriver {
 public:
   hkBool getHitSomething() const;
@@ -117,4 +116,3 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
   return BSContainer::Continue;
 }
 } // namespace FootIKUtils
-}   // namespace ns_FootIKUtils_FootIKUtilFunctor_operator_call

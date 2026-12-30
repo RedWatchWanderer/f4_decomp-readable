@@ -1182,7 +1182,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x1411108b0
-namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel {
 struct NavVec3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct NavObj { NavVt* vtbl; };
@@ -1261,7 +1260,6 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
     if (!this->p120) this->p120 = res;
     return res;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x141110a30
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard {
@@ -2695,7 +2693,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathi
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x141115400
-namespace ns_CombatInventory_QAdjustedOptimalMaxRange {
 struct Obj {
     uint8_t unk00[0x1b8];
     float unk1b8;
@@ -2712,7 +2709,6 @@ extern "C" float CombatInventory_QAdjustedOptimalMaxRange(Obj* self)
     }
     return a;
 }
-}   // namespace ns_CombatInventory_QAdjustedOptimalMaxRange
 
 // @f4 0x141116640
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindAttackLocation {

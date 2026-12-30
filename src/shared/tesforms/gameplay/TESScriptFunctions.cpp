@@ -115,7 +115,6 @@ bool TESScriptFunctions_lambda_4b841932_operator_call(void* unused, Record** rec
 }   // namespace ns_TESScriptFunctions_lambda_4b841932_operator_call
 
 // @f4 0x1404eea80
-namespace ns_TESScriptFunctions_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -139,10 +138,8 @@ int TESScriptFunctions_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void*
     }
     return true;
 }
-}   // namespace ns_TESScriptFunctions_lambda_b4f61d57_operator_call
 
 // @f4 0x1404eeae0
-namespace ns_TESScriptFunctions_lambda_8070c6ed_operator_call {
 // TESScriptFunctions_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -172,10 +169,8 @@ uint32_t Callback::TESScriptFunctions_lambda_8070c6ed_operator_call(void* a_key,
     }
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_lambda_8070c6ed_operator_call
 
 // @f4 0x1404eeb50
-namespace ns_TESScriptFunctions_lambda_317c8dda_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -195,10 +190,8 @@ int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, Closable21e* ta
     }
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_lambda_317c8dda_operator_call
 
 // @f4 0x1404eeb80
-namespace ns_TESScriptFunctions_lambda_317c8dda_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -218,16 +211,13 @@ int TESScriptFunctions_lambda_317c8dda_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_lambda_317c8dda_helper_func_cdecl
 
 // @f4 0x1404eebb0
-namespace ns_Script_UnimplementedFunction {
 // Always false (a trivial override).
 bool Script_UnimplementedFunction()
 {
     return false;
 }
-}   // namespace ns_Script_UnimplementedFunction
 
 // @f4 0x1404eebc0
 namespace ns_Script_BuildMessageBoxStringFromParameters {
@@ -1035,22 +1025,18 @@ bool Cmd_IsActionRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 }   // namespace ns_Script_IsActionRefFunction
 
 // @f4 0x1404f0bb0
-namespace ns_Script_ShowViewerStringsFunction {
 // Always true (a trivial override).
 bool Script_ShowViewerStringsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowViewerStringsFunction
 
 // @f4 0x1404f0bc0
-namespace ns_Script_TriggerHUDShudderFunction {
 // Always true (a trivial override).
 bool Script_TriggerHUDShudderFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TriggerHUDShudderFunction
 
 // @f4 0x1404f0bd0
 namespace ns_Script_ToggleDialogSubtitle {
@@ -1094,7 +1080,6 @@ bool Script_PurgeCellBuffers(void* context, void* const& item)
 }   // namespace ns_Script_PurgeCellBuffers
 
 // @f4 0x1404f0c60
-namespace ns_Script_ToggleMotionBlur {
 class Arg2;
 
 class Arg2
@@ -1259,7 +1244,6 @@ unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
 	}
 	return 1;
 }
-}   // namespace ns_Script_ToggleMotionBlur
 
 // @f4 0x1404f0c90
 namespace ns_Script_IsUniqueFunction {
@@ -2879,13 +2863,11 @@ bool Cmd_ForceValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 }   // namespace ns_Script_ForceActorValueFunction
 
 // @f4 0x1404f2ca0
-namespace ns_Script_RadioShutOffFunction {
 // Always true (a trivial override).
 bool Script_RadioShutOffFunction()
 {
     return true;
 }
-}   // namespace ns_Script_RadioShutOffFunction
 
 // @f4 0x1404f2cb0
 namespace ns_Script_IsGoreDisabledFunction {
@@ -4065,7 +4047,6 @@ void Script::SetAngleBase(TESObjectREFR* apRefObject, char acAxis, float afValue
 }   // namespace ns_Script_SetAngleBase
 
 // @f4 0x1404f3e90
-namespace ns_Script_SetScaleBase {
 // Prepares the object for its virtual call.  src: reasoned name
 extern "C" void TESObjectREFR_SetScale(void* aSelf);
 
@@ -4092,10 +4073,8 @@ void Script_SetScaleBase(Self* self)
     TESObjectREFR_SetScale(self);
     self->m_pVtbl->m_pfn148(self, true);
 }
-}   // namespace ns_Script_SetScaleBase
 
 // @f4 0x1404f3ec0
-namespace ns_Script_SetRigidBodyMassBase {
 // The effect's vtable; slot 140 is at +0x460.  src: reasoned name
 struct EffectVtbl {
     void* m_pad000[0x460 / 8];
@@ -4135,17 +4114,14 @@ void Script_SetRigidBodyMassBase(Effect* self, float value)
     void* result = self->m_pVTable->GetResult(self, value);
     bhkWorld_DoObjects(result, &params, (void*)SetRBMass);
 }
-}   // namespace ns_Script_SetRigidBodyMassBase
 
 // @f4 0x1404f3f10
-namespace ns_Script_DamageObjectBase {
 void TESObjectREFR_DamageObject(void*, void*, unsigned char);
 
 void Script_DamageObjectBase(void* apArg1, void* apArg2)
 {
     TESObjectREFR_DamageObject(apArg1, apArg2, 1);
 }
-}   // namespace ns_Script_DamageObjectBase
 
 // @f4 0x1404f3f20
 namespace ns_Script_GetCurrentTimeFunction {
@@ -4332,13 +4308,11 @@ bool Cmd_LoopGroup_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 }   // namespace ns_Script_LoopGroupFunction
 
 // @f4 0x1404f4210
-namespace ns_Script_SkipAnimFunction {
 // Always true (a trivial override).
 bool Script_SkipAnimFunction()
 {
     return true;
 }
-}   // namespace ns_Script_SkipAnimFunction
 
 // @f4 0x1404f4220
 namespace ns_Script_StartCombatFunction {
@@ -6235,13 +6209,11 @@ bool Script_AddMusicFunction(void* object, void* parent, void* source, void* ent
 }   // namespace ns_Script_AddMusicFunction
 
 // @f4 0x1404f56c0
-namespace ns_Script_CalcPathToPointFunction {
 // Always true (a trivial override).
 bool Script_CalcPathToPointFunction()
 {
     return true;
 }
-}   // namespace ns_Script_CalcPathToPointFunction
 
 // @f4 0x1404f6250
 namespace ns_Script_MenuModeFunction {
@@ -6267,7 +6239,6 @@ bool Script_MenuModeFunction(void* a, void* b, void* c, void* d, void* e, void* 
 }   // namespace ns_Script_MenuModeFunction
 
 // @f4 0x1404f62e0
-namespace ns_Script_GameModeFunction {
 struct GlobalObject
 {
     uint8_t unk000[0x1e0];
@@ -6287,10 +6258,8 @@ bool Script_GameModeFunction(void* unused1, void* unused2, void* unused3, void* 
     *out = 1.0f;
     return true;
 }
-}   // namespace ns_Script_GameModeFunction
 
 // @f4 0x1404f6320
-namespace ns_Script_ScriptEffectStartFunction {
 uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
@@ -6308,10 +6277,8 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
     }
     return 1;
 }
-}   // namespace ns_Script_ScriptEffectStartFunction
 
 // @f4 0x1404f6360
-namespace ns_Script_ScriptEffectFinishFunction {
 uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
@@ -6329,10 +6296,8 @@ uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apComp
     }
     return 1;
 }
-}   // namespace ns_Script_ScriptEffectFinishFunction
 
 // @f4 0x1404f63a0
-namespace ns_Script_ScriptEffectUpdateFunction {
 uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
@@ -6349,10 +6314,8 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     }
     return 1;
 }
-}   // namespace ns_Script_ScriptEffectUpdateFunction
 
 // @f4 0x1404f63e0
-namespace ns_Script_ScriptEffectElapsedTimeFunction {
 uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
@@ -6367,7 +6330,6 @@ uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t a
     *reinterpret_cast<uint32_t*>(afReturnValue) = value3;
     return 1;
 }
-}   // namespace ns_Script_ScriptEffectElapsedTimeFunction
 
 // @f4 0x1404f67b0
 namespace ns_Script_GetDisabledFunction {
@@ -7935,7 +7897,6 @@ void Script_GetCanFlyHereFunction(void* owner, void* parent, void* source, void*
 }   // namespace ns_Script_GetCanFlyHereFunction
 
 // @f4 0x1404f8590
-namespace ns_Script_SetResistingArrestFunction {
 void* Actor_GetCrimeTrackingFaction(StringData* string);
 void Actor_SetPlayerResistingArrest(StringData* string, uint8_t flag, void* value);
 
@@ -7950,7 +7911,6 @@ bool Script_SetResistingArrestFunction(void* apParameters, void* apCompiledParam
     }
     return true;
 }
-}   // namespace ns_Script_SetResistingArrestFunction
 
 // @f4 0x1404f85e0
 namespace ns_Script_IsCastingFunction {
@@ -15338,13 +15298,11 @@ bool Cmd_SetOpenState_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 }   // namespace ns_Script_SetOpenStateFunction
 
 // @f4 0x1405003d0
-namespace ns_Script_ShowClassMenu {
 // Always true (a trivial override).
 bool Script_ShowClassMenu()
 {
     return true;
 }
-}   // namespace ns_Script_ShowClassMenu
 
 // @f4 0x1405003e0
 namespace ns_Script_ShowRaceMenu {
@@ -15382,13 +15340,11 @@ bool Script_ShowRaceMenu(const ScriptParameter* parameters, const uint8_t* bytec
 }   // namespace ns_Script_ShowRaceMenu
 
 // @f4 0x140500480
-namespace ns_Script_ShowNameMenu {
 // Always true (a trivial override).
 bool Script_ShowNameMenu()
 {
     return true;
 }
-}   // namespace ns_Script_ShowNameMenu
 
 // @f4 0x140500490
 namespace ns_Script_ShowBarterMenu {
@@ -15439,13 +15395,11 @@ bool Script_ShowBarterMenu(const ParameterInfo* parameters, const void* scriptDa
 }   // namespace ns_Script_ShowBarterMenu
 
 // @f4 0x140500540
-namespace ns_Script_ShowRepairMenuFunction {
 // Always true (a trivial override).
 bool Script_ShowRepairMenuFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowRepairMenuFunction
 
 // @f4 0x140500550
 namespace ns_Script_ShowGenericMenu {
@@ -15557,31 +15511,25 @@ uintptr_t Script_GetCannibalFunction(void*, void*, const void* input, void*, voi
 }   // namespace ns_Script_GetCannibalFunction
 
 // @f4 0x140500780
-namespace ns_Script_GetIsClassDefaultFunction {
 // Always true (a trivial override).
 bool Script_GetIsClassDefaultFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetIsClassDefaultFunction
 
 // @f4 0x140500790
-namespace ns_Script_GetIsMyClassDefaultFunction {
 // Always true (a trivial override).
 bool Script_GetIsMyClassDefaultFunction()
 {
     return true;
 }
-}   // namespace ns_Script_GetIsMyClassDefaultFunction
 
 // @f4 0x1405007a0
-namespace ns_Script_ShowSpellmakingMenu {
 // Always true (a trivial override).
 bool Script_ShowSpellmakingMenu()
 {
     return true;
 }
-}   // namespace ns_Script_ShowSpellmakingMenu
 
 // @f4 0x1405007b0
 namespace ns_Script_SetGhostFunction {
@@ -16638,13 +16586,11 @@ uintptr_t Script_IsTimePassingFunction(void*, void*, const void* input, void*, v
 }   // namespace ns_Script_IsTimePassingFunction
 
 // @f4 0x140501500
-namespace ns_Script_TrapUpdateFunction {
 // Always true (a trivial override).
 bool Script_TrapUpdateFunction()
 {
     return true;
 }
-}   // namespace ns_Script_TrapUpdateFunction
 
 // @f4 0x140501510
 namespace ns_Script_DoTrapFunction {
@@ -17328,7 +17274,6 @@ bool Script_GetOwnershipFunction(void* paramInfo, void* scriptData, TESObjectREF
 }   // namespace ns_Script_GetOwnershipFunction
 
 // @f4 0x1405019c0
-namespace ns_Script_SetOwnershipFunction {
 extern "C" {
 extern void* pPlayer_2;
 
@@ -17367,7 +17312,6 @@ extern "C" bool Script_SetOwnershipFunction(void* apParameters, void* apCompiled
     }
     return true;
 }
-}   // namespace ns_Script_SetOwnershipFunction
 
 // @f4 0x140501a70
 namespace ns_Script_GetActorRefOwnerFunction {
@@ -17527,7 +17471,6 @@ bool Script_SetActorRefOwnerFunction(void* first, void* second, ResultContext* c
 }   // namespace ns_Script_SetActorRefOwnerFunction
 
 // @f4 0x140501bb0
-namespace ns_Script_HasActorRefOwnerFunction {
 extern bool ExtraDataList_HasOwnerRef(const void *value);
 // src: reasoned seven-argument condition callback, writing a numeric boolean.
 bool EvaluateReferencedObjectCondition(void *, void *, const void *reference,
@@ -17539,7 +17482,6 @@ bool EvaluateReferencedObjectCondition(void *, void *, const void *reference,
     *result = 1.0f;
   return true;
 }
-}   // namespace ns_Script_HasActorRefOwnerFunction
 
 // @f4 0x140501bf0
 namespace ns_Script_IsTimeSpanSunriseFunction {
@@ -19001,22 +18943,18 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace ns_Script_IsAnimPlayingFunction
 
 // @f4 0x140502d80
-namespace ns_Script_EnableLinkedPathPointsFunction {
 // Always true (a trivial override).
 bool Script_EnableLinkedPathPointsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_EnableLinkedPathPointsFunction
 
 // @f4 0x140502d90
-namespace ns_Script_DisableLinkedPathPointsFunction {
 // Always true (a trivial override).
 bool Script_DisableLinkedPathPointsFunction()
 {
     return true;
 }
-}   // namespace ns_Script_DisableLinkedPathPointsFunction
 
 // @f4 0x140502da0
 namespace ns_Script_IsInInteriorFunction {

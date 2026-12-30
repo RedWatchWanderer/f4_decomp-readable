@@ -1606,7 +1606,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14
 
 // @f4 0x142b34e00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21 {
 // Handler options; only the bit set is initialised.
 struct HandlerFlags
 {
@@ -1634,7 +1633,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21()
 {
     Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose);
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21
 
 // @f4 0x142b34e30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23 {

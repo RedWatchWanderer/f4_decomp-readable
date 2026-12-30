@@ -591,7 +591,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_float(TargetStruct* self)
 }
 
 // @f4 0x1424313c0
-namespace ns_Scaleform_ArrayData_ctor_uchar {
 // Clears a three-pointer record and returns it.
 
 struct PointerTriple
@@ -610,7 +609,6 @@ PointerTriple* PointerTriple::Scaleform_ArrayData_ctor_uchar()
 	third = 0;
 	return this;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_uchar
 
 // @f4 0x1424313e0
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_float(TargetStruct* self)
@@ -772,7 +770,6 @@ extern "C" Obj* Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache(Obj* self, O
 }   // namespace ns_Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache
 
 // @f4 0x142431580
-namespace ns_Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64 {
 struct SharedReference
 {
     virtual void Release();
@@ -803,10 +800,8 @@ ValueBinding* Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrH
     binding->sharedValue = source;
     return binding;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64
 
 // @f4 0x142431630
-namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache {
 struct Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All_Obj {
     void* unk00;
 };
@@ -824,7 +819,6 @@ extern "C" Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All_Obj* Sc
     out->unk00 = *src;
     return out;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache
 
 // @f4 0x142431670
 namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2 {
@@ -2779,7 +2773,6 @@ void* Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor(void* apThis, unsig
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor
 
 // @f4 0x142433690
-namespace ns_Scaleform_Render_StrokeScaler_AddVertex {
 class Scaleform_Render_StrokeScaler_AddVertex_Child
 {
 public:
@@ -2808,7 +2801,6 @@ void Scaleform_Render_StrokeScaler_AddVertex_Object::Scaleform_Render_StrokeScal
     y = newY;
     child->SetSize(newX * scaleX, newY * scaleY);
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_AddVertex
 
 // @f4 0x1424336c0
 namespace ns_Scaleform_Render_TextureUpdatePacker_Allocate {
@@ -3239,7 +3231,6 @@ void Scaleform_Render_StrokeScaler_ClosePath()
 }
 
 // @f4 0x142433c30
-namespace ns_Scaleform_ConstructorPOD_float_Construct {
 // Pair of same-shaped records this copy moves between.
 struct WordRecord {
     uint32_t value;  // 0x00
@@ -3249,10 +3240,8 @@ void Scaleform_ConstructorPOD_float_Construct(WordRecord* target, const WordReco
 {
     target->value = source->value;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_float_Construct
 
 // @f4 0x142433c40
-namespace ns_Scaleform_ConstructorPOD_Construct_Render {
 struct DataBlock7
 {
     uint32_t field00;
@@ -3274,7 +3263,6 @@ extern "C" void Scaleform_ConstructorPOD_Construct_Render(DataBlock7* dest, Data
     dest->field14 = src->field14;
     dest->field18 = src->field18;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_Construct_Render
 
 // @f4 0x142433c70
 // Does nothing (an empty override or callback).
@@ -3289,7 +3277,6 @@ void Scaleform_ConstructorPOD_ConstructArray_Render()
 }
 
 // @f4 0x142433c90
-namespace ns_Scaleform_Render_ImgBlurWrapperX_CopySpanTo {
 struct PixelCopyRegion { unsigned char* data; unsigned int pitch; unsigned int x; unsigned int y; };
 // src: reasoned name; copies bytes into a pitched region at a relative pixel offset.
 void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned int y,
@@ -3300,10 +3287,8 @@ void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned in
     offset += x;
     memcpy(region->data + offset, source, count);
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperX_CopySpanTo
 
 // @f4 0x142433cc0
-namespace ns_Scaleform_Render_ImgBlurWrapperY_CopySpanTo {
 struct Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct {
     uint8_t* unk00;
     uint32_t unk08;
@@ -3324,7 +3309,6 @@ extern "C" void Scaleform_Render_ImgBlurWrapperY_CopySpanTo(Scaleform_Render_Img
         dst += self->unk08;
     } while (--count);
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperY_CopySpanTo
 
 // @f4 0x142433d00
 namespace ns_Scaleform_Render_GlyphTextureImage_Create {
@@ -4112,7 +4096,6 @@ float Scaleform_Render_Rasterizer_GetGamma2(Obj* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma2
 
 // @f4 0x142434f00
-namespace ns_Scaleform_Render_VectorGlyphKey_GetHashValue {
 struct HashKey
 {
     uint64_t value;
@@ -4135,7 +4118,6 @@ uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const HashKey* key)
     hash ^= value;
     return hash;
 }
-}   // namespace ns_Scaleform_Render_VectorGlyphKey_GetHashValue
 
 // @f4 0x142434f40
 namespace ns_Scaleform_Render_ImgBlurWrapperX_GetHeight {
@@ -4215,7 +4197,6 @@ int Scaleform_Render_GlyphShape_GetHintedSize(const Record* record)
 }   // namespace ns_Scaleform_Render_GlyphShape_GetHintedSize
 
 // @f4 0x142434f70
-namespace ns_Scaleform_Render_GlyphCache_GetImage {
 struct InputContainer
 {
     uint8_t unk00[0xf8];
@@ -4235,10 +4216,8 @@ extern "C" void* Scaleform_Render_GlyphCache_GetImage(InputContainer* self, uint
 
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(target) + 0x100);
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_GetImage
 
 // @f4 0x142434fa0
-namespace ns_Scaleform_Render_GlyphTextureMapper_GetImage {
 // Reasoned: the object at 0x60, or the fallback at 0x68.
 struct Scaleform_Render_GlyphTextureMapper_GetImage_Object
 {
@@ -4253,7 +4232,6 @@ void* Scaleform_Render_GlyphTextureMapper_GetImage_Object::Scaleform_Render_Glyp
 {
     return primary ? primary : fallback;
 }
-}   // namespace ns_Scaleform_Render_GlyphTextureMapper_GetImage
 
 // @f4 0x142434fb0
 namespace ns_Scaleform_Render_StrokeScaler_GetLastX {
@@ -4353,7 +4331,6 @@ void* Scaleform_Render_GlyphFitter_GetNumContours(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetNumContours
 
 // @f4 0x142435070
-namespace ns_Scaleform_Render_Rasterizer_GetNumScanlines {
 struct Value_142435070;
 
 struct Object_142435070
@@ -4369,10 +4346,8 @@ Value_142435070* Object_142435070::Scaleform_Render_Rasterizer_GetNumScanlines()
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetNumScanlines
 
 // @f4 0x142435080
-namespace ns_Scaleform_Render_GlyphCache_GetNumTextures {
 struct Scaleform_Render_GlyphCache_GetNumTextures_Slot
 {
     uint8_t unk00[8];
@@ -4401,7 +4376,6 @@ uint32_t Scaleform_Render_GlyphCache_GetNumTextures_Pool::Scaleform_Render_Glyph
     }
     return used;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_GetNumTextures
 
 // @f4 0x1424350b0
 namespace ns_Scaleform_Render_GlyphCache_GetParams {
@@ -4416,7 +4390,6 @@ void* Scaleform_Render_GlyphCache_GetParams(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_GlyphCache_GetParams
 
 // @f4 0x1424350c0
-namespace ns_Scaleform_Render_ImgBlurWrapperX_GetPixel {
 struct Scaleform_Render_ImgBlurWrapperX_GetPixel_Context
 {
     uint64_t unk00;
@@ -4438,10 +4411,8 @@ extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_Im
 
     return static_cast<uint8_t>(*(uint8_t*)(static_cast<uintptr_t>(base) + eax));
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperX_GetPixel
 
 // @f4 0x1424350e0
-namespace ns_Scaleform_Render_ImgBlurWrapperY_GetPixel {
 // A window onto a grid of bytes stored row after row.
 struct ByteGrid {
     uint8_t Scaleform_Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32_t column) const;
@@ -4457,10 +4428,8 @@ uint8_t ByteGrid::Scaleform_Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32
 {
     return cells[(row + firstRow) * rowSize + firstColumn + column];
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperY_GetPixel
 
 // @f4 0x142435100
-namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_GetPtr {
 struct Object_142435100
 {
     uint64_t value; // 0x00
@@ -4471,7 +4440,6 @@ uint64_t Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_GetPtr(const Object_14
 {
     return object->value;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_GetPtr
 
 // @f4 0x142435110
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_ContourType {
@@ -4522,7 +4490,6 @@ void* Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_GetSize(U
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_GetSize
 
 // @f4 0x142435150
-namespace ns_Scaleform_HashSetBase_GetSize_Ptr {
 struct PointerChain {
     PointerChain* next;
 };
@@ -4533,10 +4500,8 @@ PointerChain* Scaleform_HashSetBase_GetSize_Ptr(PointerChain* chain)
         return chain->next;
     return chain->next->next;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetSize_Ptr
 
 // @f4 0x142435160
-namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayLH_POD {
 struct Record_142435160
 {
     int unk00;
@@ -4555,10 +4520,8 @@ int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayLH_POD(const Record_142
 {
     return record->unk28;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayLH_POD
 
 // @f4 0x142435170
-namespace ns_Scaleform_Render_GlyphParam_GetStretch {
 extern "C" float real_40200000;
 extern "C" float real_3f800000;
 
@@ -4574,10 +4537,8 @@ extern "C" float Scaleform_Render_GlyphParam_GetStretch(Obj_142435170* self)
     }
     return real_3f800000;
 }
-}   // namespace ns_Scaleform_Render_GlyphParam_GetStretch
 
 // @f4 0x142435190
-namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyle_ArrayLH_POD {
 struct Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Entry
 {
     uint8_t data[0x28];
@@ -4598,10 +4559,8 @@ void Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table::Scaleform_Render_Sha
 {
     Scaleform_Render_StrokeStyleType_operator_assign(target, &entries[number - 1]);
 }
-}   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyle_ArrayLH_POD
 
 // @f4 0x1424351b0
-namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayLH_POD {
 struct Record_1424351b0
 {
     int unk00;
@@ -4630,10 +4589,8 @@ int Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayLH_POD(const Recor
 {
     return record->unk50;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayLH_POD
 
 // @f4 0x1424351c0
-namespace ns_Scaleform_Render_GlyphCache_GetTextureId {
 // An object with a 16-bit word at +0x40 whose top bit is a flag.
 struct FlaggedWord_1424351c0
 {
@@ -4662,7 +4619,6 @@ unsigned int Scaleform_Render_GlyphCache_GetTextureId(void* a_unused, const Flag
 {
 	return a_ref.m_target->m_word & ~0x8000;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_GetTextureId
 
 // @f4 0x1424351d0
 // Does nothing (an empty override or callback).
@@ -4717,7 +4673,6 @@ int Scaleform_Render_StrokeScaler_GetVertices()
 }
 
 // @f4 0x142435270
-namespace ns_Scaleform_Render_ImgBlurWrapperX_GetWidth {
 struct Record_142435270
 {
     int unk00;
@@ -4731,10 +4686,8 @@ int Scaleform_Render_ImgBlurWrapperX_GetWidth(const Record_142435270* record)
 {
     return record->unk14;
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperX_GetWidth
 
 // @f4 0x142435280
-namespace ns_Scaleform_Render_ImgBlurWrapperY_GetWidth {
 struct Object_142435280
 {
     uint8_t unk00[0x18];
@@ -4746,10 +4699,8 @@ uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Object_142435280* objec
 {
     return object->value;
 }
-}   // namespace ns_Scaleform_Render_ImgBlurWrapperY_GetWidth
 
 // @f4 0x142435290
-namespace ns_Scaleform_Render_GlyphCache_GlyphFits {
 struct Obj_Scaleform_Render_GlyphCache_GlyphFits
 {
     char pad0[0x3c];
@@ -4764,10 +4715,8 @@ bool Obj_Scaleform_Render_GlyphCache_GlyphFits::Scaleform_Render_GlyphCache_Glyp
 {
     return (float)value < (float)count * scale;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_GlyphFits
 
 // @f4 0x1424352c0
-namespace ns_Scaleform_Render_Font_HasNativeHinting {
 struct Object_1424352c0
 {
     uint32_t Scaleform_Render_Font_HasNativeHinting() const;
@@ -4782,7 +4731,6 @@ uint32_t Object_1424352c0::Scaleform_Render_Font_HasNativeHinting() const
 {
     return flag;
 }
-}   // namespace ns_Scaleform_Render_Font_HasNativeHinting
 
 // @f4 0x1424352d0
 namespace ns_Scaleform_Render_GlyphCache_Initialize {
@@ -4809,7 +4757,6 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uin
 }   // namespace ns_Scaleform_Render_GlyphCache_Initialize
 
 // @f4 0x142435350
-namespace ns_Scaleform_Render_ShapeDataPacked_IsEmpty_ArrayLH_POD {
 struct Scaleform_Render_ShapeDataPacked_IsEmpty_Buffer
 {
     uint64_t unk00;
@@ -4833,10 +4780,8 @@ bool Scaleform_Render_ShapeDataPacked_IsEmpty_Reader::Scaleform_Render_ShapeData
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataPacked_IsEmpty_ArrayLH_POD
 
 // @f4 0x142435370
-namespace ns_Scaleform_Render_GlyphShape_IsEmpty {
 struct Object_142435370
 {
     bool Scaleform_Render_GlyphShape_IsEmpty() const;
@@ -4850,10 +4795,8 @@ bool Object_142435370::Scaleform_Render_GlyphShape_IsEmpty() const
 {
     return value == NULL;
 }
-}   // namespace ns_Scaleform_Render_GlyphShape_IsEmpty
 
 // @f4 0x142435380
-namespace ns_Scaleform_Render_MeshKeySet_IsEmpty {
 // Head of a doubly linked list of meshes.
 struct ListLink
 {
@@ -4883,10 +4826,8 @@ bool Scaleform_Render_MeshKeySet_IsEmpty(MeshKeySet* keySet)
     ListLink* root = &keySet->meshes;
     return root->next == root;
 }
-}   // namespace ns_Scaleform_Render_MeshKeySet_IsEmpty
 
 // @f4 0x142435390
-namespace ns_Scaleform_Render_MeshKeySetHandle_IsEmpty {
 // Scaleform intrusive list root: empty when it points at itself.
 struct ListRoot_142435390
 {
@@ -4916,10 +4857,8 @@ bool Owner_142435390::Scaleform_Render_MeshKeySetHandle_IsEmpty() const
 {
     return !data || data->items.IsEmpty();
 }
-}   // namespace ns_Scaleform_Render_MeshKeySetHandle_IsEmpty
 
 // @f4 0x1424353b0
-namespace ns_Scaleform_Render_MeshProvider_KeySupport_IsEmpty {
 struct Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Link
 {
     Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Link* prev; // 0x00
@@ -4946,7 +4885,6 @@ bool Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Object::Scaleform_Render_M
 {
     return !data || data->list.IsEmpty();
 }
-}   // namespace ns_Scaleform_Render_MeshProvider_KeySupport_IsEmpty
 
 // @f4 0x1424353d0
 bool Scaleform_HashsetCachedEntry_IsEndOfChain_Ptr(const uint64_t* self)
@@ -4967,7 +4905,6 @@ bool Scaleform_Render_TextMeshProvider_IsInUse(void* self)
 }
 
 // @f4 0x142435480
-namespace ns_Scaleform_Render_GlyphCache_LogError {
 // A log message header: its level and flags.
 struct Header_142435480
 {
@@ -4999,7 +4936,6 @@ void Object_142435480::Scaleform_Render_GlyphCache_LogError(const char* format, 
         log->Write(&header, format, args);
     }
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_LogError
 
 // @f4 0x1424354c0
 namespace ns_Scaleform_Render_GlyphCache_LogWarning {
@@ -5037,7 +4973,6 @@ void Object_1424354c0::Scaleform_Render_GlyphCache_LogWarning(const char* format
 }   // namespace ns_Scaleform_Render_GlyphCache_LogWarning
 
 // @f4 0x142435500
-namespace ns_Scaleform_Render_GlyphTextureMapper_Map {
 struct Cls_142435500 {
     uint8_t unk00[0x4];
     uint32_t state;
@@ -5083,7 +5018,6 @@ extern "C" void* Scaleform_Render_GlyphTextureMapper_Map(Cls_142435500* self)
     }
     return self->result30;
 }
-}   // namespace ns_Scaleform_Render_GlyphTextureMapper_Map
 
 // @f4 0x142435560
 namespace ns_Scaleform_Render_GlyphCache_MergeCacheSlots {
@@ -7130,7 +7064,6 @@ unsigned PathDataDecoder<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >::Re
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadRawEdge_ArrayLH_POD
 
 // @f4 0x142436b00
-namespace ns_Scaleform_Render_PathDataDecoder_ReadSInt30_ArrayLH_POD {
 struct Buf { const signed char* data; };
 struct Reader { Buf* buf; };
 
@@ -7155,7 +7088,6 @@ int Scaleform_Render_PathDataDecoder_ReadSInt30(Reader* self, uint32_t pos, int*
         return 4;
     }
 }
-}   // namespace ns_Scaleform_Render_PathDataDecoder_ReadSInt30_ArrayLH_POD
 
 // @f4 0x142436bb0
 extern "C" uint32_t Scaleform_Render_PathDataDecoder_ReadUInt15(void* self, uint32_t index, uint32_t* out)
@@ -7633,7 +7565,6 @@ float Curve::Scaleform_Render_GlyphCache_SnapShadowSizeToRamp(float position)
 }   // namespace ns_Scaleform_Render_GlyphCache_SnapShadowSizeToRamp
 
 // @f4 0x142437200
-namespace ns_Scaleform_Render_StrokeScaler_StretchTo {
 struct Arg1;
 
 #pragma pack(push, 1)
@@ -7656,7 +7587,6 @@ Arg1* Scaleform_Render_StrokeScaler_StretchTo(void*, Arg1* apArg1)
 	apArg1->u1c = 0;
 	return apArg1;
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_StretchTo
 
 // @f4 0x142437220
 namespace ns_Scaleform_Render_GlyphCache_TextureLost {

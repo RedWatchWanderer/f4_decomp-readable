@@ -17,17 +17,14 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x1413e70b0
-namespace ns_BGSSpellItemBindings_lambda_3763db3e_ctor {
 TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BGSSpellItemBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413e70d0
-namespace ns_BGSSpellItemBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -44,17 +41,14 @@ bool BGSSpellItemBindings_lambda_3763db3e_operator_call(void*** self, void** oth
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSSpellItemBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413e7110
-namespace ns_BGSSpellItemBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSSpellItemBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSSpellItemBindings_lambda_3917b636_ctor
 
 // @f4 0x1413e7120
 namespace ns_BGSSpellItemBindings_lambda_3917b636_operator_call {
@@ -1496,7 +1490,6 @@ bool BSScript_NativeFunction0_SpellItem_bool_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_SpellItem_bool_HasStub
 
 // @f4 0x1413e8c90
-namespace ns_BSScript_NativeFunction2_HasStub_SpellItem {
 class BSFile;
 class TESFile {
 public:
@@ -1512,7 +1505,6 @@ bool TESFile::BSScript_NativeFunction2_HasStub_SpellItem()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_SpellItem
 
 // @f4 0x1413e8ca0
 namespace ns_BSScript_NativeFunction3_HasStub_SpellItem {
@@ -1530,16 +1522,13 @@ bool BSScript_NativeFunction3_HasStub_SpellItem(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction3_HasStub_SpellItem
 
 // @f4 0x1413e8cb0
-namespace ns_GameScript_CastFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_CastFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_CastFunctor_IsLatent
 
 // @f4 0x1413e8cc0
-namespace ns_BSScript_SelfTraits_SpellItem_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_SpellItem_IsValid();
@@ -1551,7 +1540,6 @@ bool NiObject::BSScript_SelfTraits_SpellItem_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_SpellItem_IsValid
 
 // @f4 0x1413e8cd0
 namespace ns_BSScript_NativeFunction0_SpellItem_bool_MarshallAndDispatch {
@@ -1793,7 +1781,6 @@ void init_DEG_1_BGSSpellItemBindings()
 }   // namespace ns_init_DEG_1_BGSSpellItemBindings
 
 // @f4 0x142ad9d60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSpellItemBindings {
 extern unsigned char EmptyIdentifierSC_BGSSpellItemBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1801,7 +1788,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSpellItemBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSpellItemBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSpellItemBindings
 
 // @f4 0x142ad9d70
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSpellItemBindings {

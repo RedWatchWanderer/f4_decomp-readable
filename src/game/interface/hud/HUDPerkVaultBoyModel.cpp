@@ -2981,7 +2981,6 @@ uint32_t ItemPointerArray::BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpee
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e270
-namespace ns_BSTArray_Add_ShowingVATSCritAnim {
 // The array object: the heap block first, then the element count.
 struct BSTArrayObject {
     BSTArrayHeapAllocator allocator;
@@ -3000,7 +2999,6 @@ uint32_t BSTArray_Add_ShowingVATSCritAnim(BSTArrayObject* self, const uint64_t* 
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_ShowingVATSCritAnim
 
 // @f4 0x140a7e2d0
 namespace ns_BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
@@ -5624,7 +5622,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a80a20
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5638,7 +5635,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(void* storage,
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a80a80
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
@@ -6354,7 +6350,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDPerkVaultBoyModel
 
 // @f4 0x142a80500
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDPerkVaultBoyModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6367,7 +6362,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDPerkVaultBoyModel
 
 // @f4 0x142a80550
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel {
@@ -6403,7 +6397,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel
 
 // @f4 0x142bca800
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoyModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6418,7 +6411,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoyModel
 
 // @f4 0x142bca860
 // Same code as 0x140043a30 (matched). Original name unknown.

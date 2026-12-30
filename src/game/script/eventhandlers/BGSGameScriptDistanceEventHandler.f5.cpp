@@ -4,7 +4,6 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x14147bd80
-namespace ns_BGSGameScriptDistanceEventHandler_lambda_47fb9cba_operator_call {
 // src: modding community (the engine's pooled string handle)
 class BSFixedString {
 public:
@@ -181,4 +180,3 @@ void lambda_47fb9cba502debe7eadb015ef20a4823::operator()(BSFixedString& arMessag
                         arData.iType == 0 ? "less than" : "greater than", fDistance);
     arMessage = objectName.QString();
 }
-}   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_47fb9cba_operator_call

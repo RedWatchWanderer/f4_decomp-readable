@@ -5,7 +5,6 @@
 #include "types/BSTriShape.h"
 
 // @f4 0x1428d1680
-namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ctor {
 
 template <class T, class Alloc>
 class NiTArray {
@@ -96,4 +95,3 @@ ImageSpaceEffectDepthOfFieldSplitScreen::ImageSpaceEffectDepthOfFieldSplitScreen
     pEffectOn.SetSize(7);
     DoStandard();
 }
-}   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ctor

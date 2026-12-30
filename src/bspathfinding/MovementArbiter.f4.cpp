@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14253aaa0
-namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_6 {
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
@@ -27,4 +26,3 @@ void BSTScatterTableKernel_ConstructEntry_uchar_6(void* storage, void* value, co
 {
     new (storage) NamedEntry(*kind, *name, value);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_6

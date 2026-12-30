@@ -106,7 +106,6 @@ const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* 
 }   // namespace ns_hknpConstraintSolver_solveJacobians
 
 // @f4 0x141764c90
-namespace ns_hknpConstraintSolver_iterateAllocateTemps {
 struct Node
 {
     uint64_t unk00;
@@ -134,10 +133,8 @@ Node* hknpConstraintSolver_iterateAllocateTemps(Callback callback, Node* node, v
 
     return node;
 }
-}   // namespace ns_hknpConstraintSolver_iterateAllocateTemps
 
 // @f4 0x141764cf0
-namespace ns_hknpConstraintSolver_iterateSolveJacobians {
 typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
@@ -153,4 +150,3 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,u
     } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
     return jacRange_;
 }
-}   // namespace ns_hknpConstraintSolver_iterateSolveJacobians

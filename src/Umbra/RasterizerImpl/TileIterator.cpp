@@ -9,7 +9,6 @@
 #include <algorithm>
 
 // @f4 0x14291fc10
-namespace ns_Umbra_RasterizerImpl_TileIterator_ctor {
 extern const __m128 Umbra_RasterizerImpl_rasterize_data;
 extern const __m128 Umbra_RasterizerImpl_iterateTiles_data;
 
@@ -67,4 +66,3 @@ TileRange::TileRange(int minX, int minY, int maxX, int maxY,
     const int endY = (maxY + 3) >> 2;
     iUnknownA0 = (endY - beginY) * (endX - beginX);
 }
-}   // namespace ns_Umbra_RasterizerImpl_TileIterator_ctor

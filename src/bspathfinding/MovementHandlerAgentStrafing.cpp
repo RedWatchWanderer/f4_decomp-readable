@@ -78,10 +78,8 @@ void* MovementHandlerAgentStrafing_QClassAgentType()
 }
 
 // @f4 0x142548bd0
-namespace ns_MovementHandlerAgentStrafing_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStrafing_GetAgentSaveType() { return 8; }
-}   // namespace ns_MovementHandlerAgentStrafing_GetAgentSaveType
 
 // @f4 0x142548be0
 // Returns a fixed byte-sized constant.
@@ -440,7 +438,6 @@ MovementHandlerAgentStrafing* CreateMovementHandlerAgentStrafing()
 
 // @f4 0x142548fa0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -451,7 +448,6 @@ void BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142c03a40

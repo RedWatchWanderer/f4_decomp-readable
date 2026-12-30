@@ -58,7 +58,6 @@ bool ActorState::SetWeaponMagicDrawn(bool drawn)
 }   // namespace ns_ActorState_SetWeaponMagicDrawn
 
 // @f4 0x140e22e40
-namespace ns_ActorState_SetWeaponState {
 // Reasoned: a 3-bit mode in bits 1-3 of the word at 0x0c.
 struct ActorState_SetWeaponState_Object
 {
@@ -75,10 +74,8 @@ bool ActorState_SetWeaponState_Object::ActorState_SetWeaponState(uint32_t value)
     mode = value;
     return true;
 }
-}   // namespace ns_ActorState_SetWeaponState
 
 // @f4 0x140e22e60
-namespace ns_ActorState_GetMoveModeForMaxSpeed {
 struct FlagsHolder
 {
     uint64_t unk00;
@@ -107,7 +104,6 @@ uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t mode)
 
     return flags;
 }
-}   // namespace ns_ActorState_GetMoveModeForMaxSpeed
 
 // @f4 0x140e22eb0
 namespace ns_ActorState_SetGunState {
@@ -307,7 +303,6 @@ unsigned int ActorState_DoGetMoveMode(Self* self)
 }   // namespace ns_ActorState_DoGetMoveMode
 
 // @f4 0x140e23050
-namespace ns_ActorState_DoGetMoveMode_ushort {
 struct FlaggedObject {
     uint64_t field_0;
     uint32_t flags;
@@ -316,7 +311,6 @@ struct FlaggedObject {
 bool ActorState_DoGetMoveMode_ushort(FlaggedObject* object, uint16_t mask) {
     return (object->flags & mask & 0x3fff) != 0;
 }
-}   // namespace ns_ActorState_DoGetMoveMode_ushort
 
 // @f4 0x140e23070
 namespace ns_ActorState_DoGetMoveModeBits {
@@ -552,7 +546,6 @@ void ActorState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ActorState_SaveGame
 
 // @f4 0x140e234d0
-namespace ns_ActorState_LoadGame {
 // Reads a packed settings block back from a save-game reader, one field per value; the last field only exists
 // from format version 0x3C on.
 
@@ -631,10 +624,8 @@ void ActorState_LoadGame(PackedState* state, Reader* reader)
     else
         state->secondary21 = 0;
 }
-}   // namespace ns_ActorState_LoadGame
 
 // @f4 0x140e23850
-namespace ns_ActorState_Revert {
 // Stand-in for the object whose pending-state bits are adjusted here.
 struct PendingState {
     int unk00;
@@ -651,7 +642,6 @@ int ActorState_Revert(PendingState* self) {
     self->unk0c = bits;
     return bits;
 }
-}   // namespace ns_ActorState_Revert
 
 // @f4 0x140e23870
 extern const char IMovementState_vftable[];

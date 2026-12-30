@@ -304,12 +304,10 @@ extern "C" void Console_CreateConsoleMenu()
 }   // namespace ns_Console_CreateConsoleMenu
 
 // @f4 0x14125be50
-namespace ns_Console_ToggleOpenConsoleToggles {
 // Does nothing (an empty override or callback).
 void Console_ToggleOpenConsoleToggles()
 {
 }
-}   // namespace ns_Console_ToggleOpenConsoleToggles
 
 // @f4 0x14125be60
 namespace ns_Console_InitSDM {
@@ -2804,7 +2802,6 @@ template unsigned SortedInsert(BSTArray<BSPointerHandle<TESObjectREFR, BSUntyped
 }   // namespace ns_SortedInsert_Console
 
 // @f4 0x141261210
-namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2817,7 +2814,6 @@ void* BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141261230
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor {
@@ -2836,7 +2832,6 @@ void* BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141261250
-namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2849,7 +2844,6 @@ void* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141261310
 namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor {
@@ -3763,7 +3757,6 @@ Item* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(Item** items, uint32_t i
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x141262540
-namespace ns_ButtonEvent_GetBSButtonCode {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ButtonEvent_GetBSButtonCode(char* self)
 {
@@ -3773,7 +3766,6 @@ uint32_t ButtonEvent_GetBSButtonCode(char* self)
     uint32_t value4 = value2 | value3;
     return value4;
 }
-}   // namespace ns_ButtonEvent_GetBSButtonCode
 
 // @f4 0x141262560
 namespace ns_BSTArray_GetFirst_BSStringT {
@@ -4628,7 +4620,6 @@ void atexit_Console_ConsolePickRefs()
 }   // namespace ns_atexit_Console_ConsolePickRefs
 
 // @f4 0x142bf09b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Console {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -4647,7 +4638,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Con
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Console
 
 // @f4 0x142bf0a70
 namespace ns_atexit_Console_QueuedCommandArray {

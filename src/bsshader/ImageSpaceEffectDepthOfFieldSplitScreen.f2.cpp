@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1428d1f80
-namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_IsActive {
 struct PassMask
 {
     void* vtable;
@@ -86,4 +85,3 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_IsActive(RenderPasses* renderer)
     }
     return (primary || secondary) && bDoDepthOfField_uValue_str && active;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_IsActive

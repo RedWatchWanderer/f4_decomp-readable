@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141e21b10
-namespace ns_bhkThreadMemorySource_ctor {
 extern "C" __declspec(dllimport) void InitializeCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void *VirtualAlloc(void *, size_t, unsigned long, unsigned long);
 enum { MEM_RESERVE = 0x2000, MEM_COMMIT = 0x1000, PAGE_READWRITE = 4 };
@@ -101,4 +100,3 @@ bhkThreadMemorySource::bhkThreadMemorySource(int aiAddressSpaceSize)
     }
   }
 }
-}   // namespace ns_bhkThreadMemorySource_ctor

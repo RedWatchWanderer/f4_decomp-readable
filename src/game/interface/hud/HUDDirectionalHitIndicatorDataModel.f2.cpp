@@ -5,7 +5,6 @@
 #include "Actor.h"
 
 // @f4 0x140a27820
-namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call {
 // addr: 0x140a27820
 // src: reasoned name (PC_PDB_2019 0x140a27820, hit indicator lambda)
 
@@ -59,10 +58,8 @@ void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndica
     float angle = lenSq == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->pPlayerHeading;
     arHit->fAngle = angle;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call
 
 // @f4 0x140a27b70
-namespace ns_CompareArrays_HUDDirectionalHitIndicatorData {
 struct WeightedEntry {
     void* item;
     float lower, upper;
@@ -91,4 +88,3 @@ bool CompareArrays_HUDDirectionalHitIndicatorData(const WeightedEntries& left, c
     }
     return equal;
 }
-}   // namespace ns_CompareArrays_HUDDirectionalHitIndicatorData

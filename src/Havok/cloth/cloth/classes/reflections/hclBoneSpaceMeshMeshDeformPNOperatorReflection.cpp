@@ -473,7 +473,6 @@ void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallo
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate
 
 // @f4 0x141df6610
-namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPN_clearAndDeallocate {
 
 // class key unknown (no RTTI)
 class hclBoneSpaceDeformer {
@@ -508,10 +507,8 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPN>::_clearAndDeallocate(hkMemo
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPN_clearAndDeallocate
 
 // @f4 0x141df6660
-namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate {
 struct BlockAllocator {
     virtual void AllocateBlock();
     virtual void AllocateBlocks();
@@ -537,7 +534,6 @@ void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndD
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate
 
 // @f4 0x141df66c0
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate {

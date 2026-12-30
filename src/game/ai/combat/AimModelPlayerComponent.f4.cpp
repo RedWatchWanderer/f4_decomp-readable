@@ -4,7 +4,6 @@
 #include "Setting.h"
 
 // @f4 0x140844f90
-namespace ns_GetPlayerAimVec {
 struct __declspec(align(16)) NiPoint3A {
     __m128 v;
 };
@@ -60,7 +59,6 @@ void GetPlayerAimVec(NiPoint3A& arAimVec)
         arAimVec.v = aimRot.entry[1].v;
     }
 }
-}   // namespace ns_GetPlayerAimVec
 
 // @f4 0x142bc4bd0
 // src: PC_PDB_2019 0x142a70bc0: fAimModelPlayerSnapCapsuleRadius. One definition, two functions: its dynamic initializer 0x142a70bc0 and its atexit

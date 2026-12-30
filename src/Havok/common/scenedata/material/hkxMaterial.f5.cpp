@@ -4,7 +4,6 @@
 #include "types/hkxAttributeHolder.h"
 
 // @f4 0x141ab60a0
-namespace ns_hkxMaterial_equals {
 struct hkxAttributeGroup;
 
 
@@ -146,4 +145,3 @@ bool hkxMaterial::equals(const hkxMaterial* other) const
 
     return true;
 }
-}   // namespace ns_hkxMaterial_equals

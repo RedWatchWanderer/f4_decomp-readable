@@ -67,7 +67,6 @@ void AnimationSpeedInformationSingleton_KillSDM()
 }   // namespace ns_AnimationSpeedInformationSingleton_KillSDM
 
 // @f4 0x14164aef0
-namespace ns_AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativePath {
 // src: reasoned name
 
 extern unsigned char AnimationSpeedInformationRelativePathSC[];
@@ -76,7 +75,6 @@ void* AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativ
 {
     return AnimationSpeedInformationRelativePathSC;
 }
-}   // namespace ns_AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativePath
 
 // @f4 0x14164af00
 namespace ns_AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType {
@@ -1089,7 +1087,6 @@ void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedInformation(void*, vo
 
 // @f4 0x14164c010
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
@@ -1100,7 +1097,6 @@ void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimatio
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x14164c030
@@ -1730,7 +1726,6 @@ void init_DEG_1_AnimationSpeedInformationSingleton()
 }
 
 // @f4 0x142ae0840
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationSingleton {
 extern unsigned char EmptyIdentifierSC_AnimationSpeedInformationSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1738,7 +1733,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationSingleton
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSpeedInformationSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationSingleton
 
 // @f4 0x142ae0850
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInforma {

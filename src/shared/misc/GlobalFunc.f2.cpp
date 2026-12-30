@@ -58,7 +58,6 @@ void ConfigureFadeNodeRange(BSFadeNode& arFadeNode, float afCellWidthMultiplier,
 }   // namespace ns_ConfigureFadeNodeRange
 
 // @f4 0x1401cfdf0
-namespace ns_GlobalFunc_lambda_f103ab6d_operator_call {
 struct Vector4
 {
     float x;
@@ -122,10 +121,8 @@ int32_t GlobalFunc_lambda_f103ab6d_operator_call(ValueOutput* output, const Valu
     }
     return output->value->w > 0.0f;
 }
-}   // namespace ns_GlobalFunc_lambda_f103ab6d_operator_call
 
 // @f4 0x1401d1f10
-namespace ns_NiBound_WhichSide {
 class NiPlane {
 public:
     NiPoint3 normal;
@@ -150,4 +147,3 @@ PlaneSide NiBound::WhichSide(const NiPlane& plane) const
         return Negative;
     return distance >= radius ? Positive : Intersecting;
 }
-}   // namespace ns_NiBound_WhichSide

@@ -1400,7 +1400,6 @@ void NiCollisionData_SetCollisionMode(Object* object, uint32_t value)
 }   // namespace ns_NiCollisionData_SetCollisionMode
 
 // @f4 0x141be1200
-namespace ns_NiOBBRoot_SetDeltaTime {
 struct Self {
     void* f000;
     float value;
@@ -1411,7 +1410,6 @@ void NiOBBRoot_SetDeltaTime(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiOBBRoot_SetDeltaTime
 
 // @f4 0x141be1210
 namespace ns_NiCollisionData_SetPropagationMode {

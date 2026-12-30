@@ -19,7 +19,6 @@ uint8_t* InitializeBSCompanionThread(uint8_t* fields) {
 }
 
 // @f4 0x141b09c80
-namespace ns_BSCompanionThread_Start {
 // src: reasoned layout: a worker thread with its function and context at +0x50
 struct Thread {
     char unk00[0x50];
@@ -37,10 +36,8 @@ void* BSCompanionThread_Start(void* thread, void* function, void* context, const
     t->context = context;
     return BSThread_Initialize(thread, 0x4000, name);
 }
-}   // namespace ns_BSCompanionThread_Start
 
 // @f4 0x141b09ca0
-namespace ns_BSCompanionThread_Close {
 struct P8 { int a; int b; };
 struct S {
     void* u0;
@@ -58,7 +55,6 @@ void BSCompanionThread_Close(S* self) {
     BSThread_Close(self);
     memset(&self->f40, 0, 8);
 }
-}   // namespace ns_BSCompanionThread_Close
 
 // @f4 0x141b09cd0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -85,7 +81,6 @@ void* ScalarDeletingDestructor(BSCompanionThread* object, unsigned int flags)
 }
 
 // @f4 0x141b09d30
-namespace ns_BSCompanionThread_ThreadProc {
 struct Object
 {
     void BSCompanionThread_ThreadProc();
@@ -100,4 +95,3 @@ void Object::BSCompanionThread_ThreadProc()
 {
     callback(context);
 }
-}   // namespace ns_BSCompanionThread_ThreadProc

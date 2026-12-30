@@ -272,7 +272,6 @@ extern "C" void DialogueItem_dtor(Container* self)
 }   // namespace ns_DialogueItem_dtor
 
 // @f4 0x140ca0ae0
-namespace ns_DialogueItem_operator_assign {
 struct Record {
     uint64_t unk00;
     uint32_t unk08;
@@ -312,10 +311,8 @@ Record* DialogueItem_operator_assign(Record* self, Record* other)
     Swap(other->unk3e, self->unk3e);
     return self;
 }
-}   // namespace ns_DialogueItem_operator_assign
 
 // @f4 0x140ca0ba0
-namespace ns_DialogueItem_FirstResponse {
 struct Iter {
     void** data; char pad[8]; unsigned int count; char pad2[0x24]; unsigned int index;
     bool DialogueItem_FirstResponse();
@@ -324,10 +321,8 @@ bool Iter::DialogueItem_FirstResponse() {
     index = 0;
     return count != 0 && *data != 0;
 }
-}   // namespace ns_DialogueItem_FirstResponse
 
 // @f4 0x140ca0bd0
-namespace ns_DialogueItem_NextResponse {
 // name: cursor advance
 
 // src: reasoned name (advances a cursor field while it is below a count field, returning whether it did)
@@ -343,10 +338,8 @@ bool TryAdvanceIndex(void* self)
     }
     return advanced;
 }
-}   // namespace ns_DialogueItem_NextResponse
 
 // @f4 0x140ca0c00
-namespace ns_DialogueItem_HasNextResponse {
 // Reasoned: whether the cursor (0x38) is before the last item (size at 0x10).
 struct DialogueItem_HasNextResponse_List
 {
@@ -364,10 +357,8 @@ bool DialogueItem_HasNextResponse_List::DialogueItem_HasNextResponse() const
         return true;
     return false;
 }
-}   // namespace ns_DialogueItem_HasNextResponse
 
 // @f4 0x140ca0c20
-namespace ns_DialogueItem_GetCurrentResponse {
 // Reasoned: a list with a cursor (data at 0x00, size at 0x10, cursor at 0x38).
 struct DialogueItem_GetCurrentResponse_List
 {
@@ -387,7 +378,6 @@ void* DialogueItem_GetCurrentResponse_List::DialogueItem_GetCurrentResponse() co
         return data[cursor];
     return NULL;
 }
-}   // namespace ns_DialogueItem_GetCurrentResponse
 
 // @f4 0x140ca0c40
 namespace ns_DialogueItem_RunResult {
@@ -470,7 +460,6 @@ void Owner::DialogueItem_RunStartSceneOnEndResult()
 }   // namespace ns_DialogueItem_RunStartSceneOnEndResult
 
 // @f4 0x140ca0d30
-namespace ns_DialogueItem_SetCurrentResponse {
 struct SearchArray
 {
     void** entries;
@@ -500,7 +489,6 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
         array->found = 0xffffffff;
     }
 }
-}   // namespace ns_DialogueItem_SetCurrentResponse
 
 // @f4 0x140ca0d90
 namespace ns_DialogueItem_GetDialogueResponseIndex {
@@ -523,7 +511,6 @@ int DialogueItem_GetDialogueResponseIndex(PointerArray* self, void* target) {
 }   // namespace ns_DialogueItem_GetDialogueResponseIndex
 
 // @f4 0x140ca0e00
-namespace ns_DialogueItem_QOnLastResponse {
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -546,10 +533,8 @@ extern "C" bool DialogueItem_QOnLastResponse(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_DialogueItem_QOnLastResponse
 
 // @f4 0x140ca0e20
-namespace ns_DialogueItem_QSpeakingFirstResponse {
 // src: reasoned name — the only caller uses this object to decide whether an
 // idle/teleport step may run; the layout is its own (non-shared) state block.
 struct PredicateState
@@ -567,15 +552,12 @@ bool DialogueItem_QSpeakingFirstResponse(PredicateState* self)
         && self->m_uiFlags38 == 0
         && *self->m_ppOwner != 0;
 }
-}   // namespace ns_DialogueItem_QSpeakingFirstResponse
 
 // @f4 0x140ca0e50
-namespace ns_DialogueItem_LogDialogueItem {
 // Does nothing (an empty override or callback).
 void DialogueItem_LogDialogueItem()
 {
 }
-}   // namespace ns_DialogueItem_LogDialogueItem
 
 // @f4 0x140ca0e60
 namespace ns_DialogueItem_SaveGame {
@@ -780,7 +762,6 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueItem_LoadGame
 
 // @f4 0x140ca1170
-namespace ns_DialogueItem_lambda_1bceda6b_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -797,10 +778,8 @@ int DialogueItem_lambda_1bceda6b_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_DialogueItem_lambda_1bceda6b_operator_call
 
 // @f4 0x140ca11a0
-namespace ns_DialogueItem_lambda_1bceda6b_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -820,7 +799,6 @@ int DialogueItem_lambda_1bceda6b_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_DialogueItem_lambda_1bceda6b_helper_func_cdecl
 
 // @f4 0x140ca11e0
 namespace ns_DialogueItem_lambda_fef9c23c_operator_call {
@@ -995,7 +973,6 @@ void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool fr
 }   // namespace ns_ClearArray_DialogueResponse_BSTArrayHeapAllocator
 
 // @f4 0x140ca1530
-namespace ns_Find_DialogueResponse {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1010,7 +987,6 @@ int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t
     }
     return index;
 }
-}   // namespace ns_Find_DialogueResponse
 
 // @f4 0x140ca1580
 namespace ns_Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse {
@@ -1109,7 +1085,6 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
 }   // namespace ns_BSContainer_ArrayElementDeleter_DialogueResponse_operator_call
 
 // @f4 0x140ca1820
-namespace ns_DialogueResponse_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1134,7 +1109,6 @@ void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_DialogueResponse_scalar_deleting_dtor
 
 // @f4 0x140ca1890
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add {
@@ -1287,7 +1261,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem
 
 // @f4 0x142a9a880
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem {
 extern unsigned char EmptyIdentifierSC_DialogueItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1295,7 +1268,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem
 
 // @f4 0x142bd7190
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

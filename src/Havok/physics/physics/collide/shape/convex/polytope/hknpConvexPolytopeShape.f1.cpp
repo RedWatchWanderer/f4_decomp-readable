@@ -5,7 +5,6 @@
 
 // @f4 0x141656ce0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_reduceEdgesInFace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace
@@ -44,5 +43,4 @@ int reduceEdgesInFace(int numVerticesPerFace, const hkVector4f* vPtr, hkArray<hk
     return numVerticesPerFace;
 }
 }
-}   // namespace ns_reduceEdgesInFace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

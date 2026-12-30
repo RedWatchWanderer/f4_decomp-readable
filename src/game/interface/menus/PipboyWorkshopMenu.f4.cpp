@@ -3,7 +3,6 @@
 #include "shared/MemberValue.h"
 
 // @f4 0x140ba0570
-namespace ns_PipboyWorkshopMenu_lambda_8ab4c576_operator_call {
 // Copies one Pipboy entry (a few named values plus an array of sub-entries)
 // into a new Scaleform object and appends it to a Scaleform array.
 
@@ -215,4 +214,3 @@ int PipboyWorkshopMenu_lambda_8ab4c576_operator_call(EntryContext* ctx, PipboyOb
     }
     return 1;
 }
-}   // namespace ns_PipboyWorkshopMenu_lambda_8ab4c576_operator_call

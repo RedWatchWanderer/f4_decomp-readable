@@ -58,7 +58,6 @@ unsigned int hclMeshBoneDeformOperator_spuElfsSupported(const hclMeshBoneDeformO
 }
 
 // @f4 0x141ebbcd0
-namespace ns_hclMeshBoneDeformOperator_spuSupported {
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -92,7 +91,6 @@ Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(cons
     }
     return Bool(buffer->bones <= 0x400);
 }
-}   // namespace ns_hclMeshBoneDeformOperator_spuSupported
 
 // @f4 0x141ebbd10
 namespace ns_hclMeshBoneDeformOperator_getBufferUsage {

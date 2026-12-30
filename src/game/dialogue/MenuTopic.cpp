@@ -879,7 +879,6 @@ void Object::MenuTopicManager_ResetLookTimer()
 }   // namespace ns_MenuTopicManager_ResetLookTimer
 
 // @f4 0x140ca30c0
-namespace ns_MenuTopicManager_SetOutofDialogueMenuTimer {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; int f028;
     float value;
@@ -890,7 +889,6 @@ void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_MenuTopicManager_SetOutofDialogueMenuTimer
 
 // @f4 0x140ca30d0
 namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer {
@@ -918,12 +916,10 @@ void MenuTopicManager_StartCamera()
 }
 
 // @f4 0x140ca3100
-namespace ns_MenuTopicManager_StopCamera {
 // Does nothing (an empty override or callback).
 void MenuTopicManager_StopCamera()
 {
 }
-}   // namespace ns_MenuTopicManager_StopCamera
 
 // @f4 0x140ca3110
 namespace ns_MenuTopicManager_GetActorIsInDialogue {
@@ -1376,7 +1372,6 @@ void MenuTopicManager_ResetInputLayer(char* self)
 }   // namespace ns_MenuTopicManager_ResetInputLayer
 
 // @f4 0x140ca4810
-namespace ns_MenuTopic_lambda_8d1841b5_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -1393,10 +1388,8 @@ int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_MenuTopic_lambda_8d1841b5_operator_call
 
 // @f4 0x140ca4840
-namespace ns_MenuTopic_lambda_8d1841b5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1416,7 +1409,6 @@ int MenuTopic_lambda_8d1841b5_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_MenuTopic_lambda_8d1841b5_helper_func_cdecl
 
 // @f4 0x140ca4880
 struct Target;
@@ -1921,7 +1913,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTo
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic
 
 // @f4 0x142a9aa60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MenuTopic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1929,7 +1920,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MenuTopic
 
 // @f4 0x142a9aa70
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -2037,7 +2027,6 @@ void init_DEG_1_MenuTopic()
 }
 
 // @f4 0x142a9ab60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuTopic {
 extern unsigned char EmptyIdentifierSC_MenuTopic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2045,7 +2034,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MenuTopic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MenuTopic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuTopic
 
 // @f4 0x142a9ac90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MenuTopic {
@@ -2130,7 +2118,6 @@ void init_bhkConvert_vHk2BSScaleSC_MenuTopic()
 }
 
 // @f4 0x142bd72a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2145,7 +2132,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic
 
 // @f4 0x142bd7300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic {

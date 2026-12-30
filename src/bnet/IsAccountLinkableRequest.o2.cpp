@@ -7,7 +7,6 @@
 #include "BSTArray.h"
 
 // @f4 0x142656200
-namespace ns_bnet_IsAccountLinkableRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -33,10 +32,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_IsAccountLinkableRequest_dtor
 
 // @f4 0x142656470
-namespace ns_bnet_IsAccountLinkableRequest_GetAdditionalInfo {
 // twin propagate: copied from matched 0x14264cd40 (byte-identical normalised body), references renamed positionally
 
 struct LegalDocResponse {
@@ -76,4 +73,3 @@ const char *bnet_IsAccountLinkableRequest_GetAdditionalInfo(const AcceptLegalDoc
   }
   return bnet_BaseHttpRequest_GetAdditionalInfo(self, statusCode, errorCode);
 }
-}   // namespace ns_bnet_IsAccountLinkableRequest_GetAdditionalInfo

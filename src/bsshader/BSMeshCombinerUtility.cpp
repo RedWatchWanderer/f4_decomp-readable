@@ -422,14 +422,12 @@ bool BSMeshCombinerUtility_QComputeShaderEnabledS()
 }
 
 // @f4 0x14285a7a0
-namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_ctor
 
 // @f4 0x14285a7b0
 namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call {

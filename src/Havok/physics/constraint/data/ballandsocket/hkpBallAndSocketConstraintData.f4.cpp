@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x14192d360
-namespace ns_hkpBallAndSocketConstraintData_ctor {
 
 
 
@@ -40,4 +39,3 @@ hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData()
 	m_atoms.m_translationA.setZero();
 	m_atoms.m_translationB.setZero();
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_ctor

@@ -208,7 +208,6 @@ void DebugText::Reset()
 }   // namespace ns_DebugText_Reset
 
 // @f4 0x14211ac70
-namespace ns_DebugText_SkipLine {
 // Reasoned: adds count times the unit (0x40) to total i (0x44).
 struct DebugText_SkipLine_Object
 {
@@ -223,10 +222,8 @@ void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t index, int32_t count)
 {
     totals[index] += unit * count;
 }
-}   // namespace ns_DebugText_SkipLine
 
 // @f4 0x14211ac90
-namespace ns_DebugText_PrintX {
 struct Log
 {
     virtual void unk00();
@@ -244,10 +241,8 @@ void DebugText_PrintX(Log* log, void* channel, const char* format, ...)
     va_start(args, format);
     log->Print(channel, 0, 1, format, args, NULL);
 }
-}   // namespace ns_DebugText_PrintX
 
 // @f4 0x14211acd0
-namespace ns_DebugText_PrintX_DEBUGTEXT_LOCATION {
 struct DebugText_PrintX_DEBUGTEXT_LOCATION_object
 {
     virtual void unknown000();
@@ -262,7 +257,6 @@ void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_obj
 {
     object->unknown028(first, second, third, fourth, &source, 0);
 }
-}   // namespace ns_DebugText_PrintX_DEBUGTEXT_LOCATION
 
 // @f4 0x14211ad10
 namespace ns_DebugText_VAPrintX {
@@ -368,7 +362,6 @@ void DebugText_PrintXC(Object* object, void* context, void* source, const char* 
 }   // namespace ns_DebugText_PrintXC
 
 // @f4 0x14211aee0
-namespace ns_DebugText_PrintXC_DEBUGTEXT_LOCATION {
 struct Callback
 {
     virtual void unknown000();
@@ -383,7 +376,6 @@ void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t firstValue,
 {
     object->unknown028(firstValue, thirdValue, fourthValue, fifthValue, &contextValue, secondValue);
 }
-}   // namespace ns_DebugText_PrintXC_DEBUGTEXT_LOCATION
 
 // @f4 0x14211af20
 namespace ns_DebugText_PrintLineC {
@@ -566,7 +558,6 @@ void DebugText::SetColor(DebugTextData& text, const NiColorA* color)
 }   // namespace ns_DebugText_SetColor
 
 // @f4 0x14211bc20
-namespace ns_DebugText_ClearFloatingText_NiAVObject {
 extern "C" void DebugText_ClearFloatingText_NiNode(void* self, uint32_t value);
 
 struct Cls {
@@ -589,7 +580,6 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
     }
     DebugText_ClearFloatingText_NiNode(result, value);
 }
-}   // namespace ns_DebugText_ClearFloatingText_NiAVObject
 
 // @f4 0x14211bc70
 namespace ns_DebugText_ClearFloatingText_NiNode {
@@ -705,7 +695,6 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
 }   // namespace ns_DebugText_ClearFloatingText_NiNode
 
 // @f4 0x14211bd90
-namespace ns_DebugText_AddFloatingText {
 class DebugText_AddFloatingText_Object
 {
 public:
@@ -722,7 +711,6 @@ bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* object)
         object->Stop();
     return false;
 }
-}   // namespace ns_DebugText_AddFloatingText
 
 // @f4 0x14211bdc0
 namespace ns_DebugText_GetFloatingText {
@@ -855,7 +843,6 @@ SceneChild* DebugText_GetFloatingText(const SceneParent* parent, const void* sea
 }   // namespace ns_DebugText_GetFloatingText
 
 // @f4 0x14211c260
-namespace ns_BSTArray_ForEach_DebugText {
 struct Item;
 struct Context;
 
@@ -884,10 +871,8 @@ uint32_t BSTArray_ForEach_DebugText(ItemArray* items, Context* context)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_DebugText
 
 // @f4 0x14211c2d0
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -906,19 +891,15 @@ RecordArray* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_ctor(RecordArra
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14211c340
-namespace ns_Scaleform_Render_Color_ctor {
 // Scaleform_Render_Color_ctor: returns its first register argument unchanged.
 uint64_t Scaleform_Render_Color_ctor(uint64_t value)
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_Color_ctor
 
 // @f4 0x14211c4a0
-namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_DebugText {
 struct PropertyRecordStorage
 {
     unsigned int identifier;
@@ -950,7 +931,6 @@ PropertyRecordStorage* CopyPropertyRecordStorage(
     destination->active = source->active;
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_DebugText
 
 // @f4 0x14211c500
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor {
@@ -1391,13 +1371,11 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
 // @f4 0x14211ccc0
-namespace ns_DebugText_SetCurrentLine {
 // src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
 void SetIndexedDword(unsigned int* values, int index, unsigned int value)
 {
     values[static_cast<__int64>(index) + 17] = value;
 }
-}   // namespace ns_DebugText_SetCurrentLine
 
 // @f4 0x14211ccd0
 namespace ns_Scaleform_Render_Color_SetRGBAFloat {
@@ -1440,16 +1418,13 @@ void Scaleform_Render_Color_SetRGBFloat(Object* apThis, float afArg1, float afAr
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 
 // @f4 0x14211cd40
-namespace ns_Scaleform_Render_Rect_float_SetTopLeft {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
 }
-}   // namespace ns_Scaleform_Render_Rect_float_SetTopLeft
 
 // @f4 0x14211cd50
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1467,10 +1442,8 @@ void* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin(Source* self, vo
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin
 
 // @f4 0x14211cd70
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -1484,7 +1457,6 @@ extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(Sou
 
     return dest;
 }
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end
 
 // @f4 0x142b15ba0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];

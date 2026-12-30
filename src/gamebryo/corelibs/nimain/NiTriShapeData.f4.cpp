@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x141bd5e70
-namespace ns_NiTriShapeData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -67,4 +66,3 @@ NiObject* NiTriShapeData::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiTriShapeData_CreateObject

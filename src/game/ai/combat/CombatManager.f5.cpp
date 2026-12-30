@@ -25,7 +25,6 @@
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
-namespace ns_CombatManager_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -339,7 +338,6 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, str_empty));
   }
 }
-}   // namespace ns_CombatManager_LoadGame
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

@@ -7,7 +7,6 @@
 #include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x14255c4f0
-namespace ns_BSNavmeshObstacleCutter_UndoNavmeshCut {
 extern __declspec(thread) unsigned etMemContextS;
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 namespace BSCRC32 {
@@ -247,7 +246,6 @@ bool BSNavmeshObstacleCutter::UndoNavmeshCut(
     arUndoData.eState = 2;
   return true;
 }
-}   // namespace ns_BSNavmeshObstacleCutter_UndoNavmeshCut
 
 // @f4 0x142c03f80
 // src: PC_PDB_2019 0x142b402d0: fMaxHeightFromNavmeshToObstacleBoxBottomC. One definition, two functions: its dynamic initializer 0x142b402d0 and its atexit

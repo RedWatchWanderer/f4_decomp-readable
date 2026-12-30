@@ -6,7 +6,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140c84f70
-namespace ns_StimpakEffect_Start {
 class Actor;
 class ActorValueInfo;
 
@@ -170,4 +169,3 @@ void StimpakEffect::Start()
         ValueModifierEffect::Start();
     }
 }
-}   // namespace ns_StimpakEffect_Start

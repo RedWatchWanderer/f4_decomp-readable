@@ -548,7 +548,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21
 
 // @f4 0x142b362a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11 {
 struct CallbackReceiver;
 struct CallbackArguments;
 struct CallbackContext;
@@ -578,7 +577,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11()
     binding.invoke = Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distanceSet;
     Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11 = binding;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11
 
 // @f4 0x142b362d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13 {

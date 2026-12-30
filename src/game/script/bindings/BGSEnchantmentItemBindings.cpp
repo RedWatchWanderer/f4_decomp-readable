@@ -13,7 +13,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413bf3f0
-namespace ns_GameScript_BindEnchantmentItemTypeToScript {
 // src: STRING "Enchantment" (the script object type name it passes); reasoned name. It forwards the type id 0x18 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindEnchantmentItemTypeToScript(void** owner)
@@ -22,17 +21,14 @@ void GameScript_BindEnchantmentItemTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x18, "Enchantment");
 }
-}   // namespace ns_GameScript_BindEnchantmentItemTypeToScript
 
 // @f4 0x1413bf510
-namespace ns_GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantment_IsHostile {
 struct Record { unsigned char unknown[0xb0]; int count; };
 
 bool GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantment_IsHostile(void*, void*, const Record* self)
 {
     return self->count > 0;
 }
-}   // namespace ns_GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantment_IsHostile
 
 // @f4 0x1413bf540
 namespace ns_BGSEnchantmentItemBindings_lambda_375af456_operator_call {
@@ -124,7 +120,6 @@ bool BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl(ManagedObject*
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl
 
 // @f4 0x1413bf750
-namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_ctor {
 extern char BSScript_NativeFunction0_EnchantmentItem_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
@@ -169,10 +164,8 @@ Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, v
     object->returnType = code;
     return object;
 }
-}   // namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_ctor
 
 // @f4 0x1413bf7e0
-namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -192,7 +185,6 @@ void* BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor
 
 // @f4 0x1413bf840
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem {
@@ -326,7 +318,6 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var) {
 }
 
 // @f4 0x1413bf9c0
-namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -338,10 +329,8 @@ bool BSScript_NativeFunction0_EnchantmentItem_bool_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_HasStub
 
 // @f4 0x1413bf9d0
-namespace ns_BSScript_SelfTraits_EnchantmentItem_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_EnchantmentItem_IsValid();
@@ -353,7 +342,6 @@ bool NiObject::BSScript_SelfTraits_EnchantmentItem_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_EnchantmentItem_IsValid
 
 // @f4 0x1413bf9e0
 namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_MarshallAndDispatch {

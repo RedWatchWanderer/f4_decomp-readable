@@ -1103,7 +1103,6 @@ uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
 }
 
 // @f4 0x1422090f0
-namespace ns_Scaleform_GFx_DisplayObjContainer_GetChildAt {
 struct Table
 {
     uint8_t unk00[0xd8];
@@ -1118,7 +1117,6 @@ void* Scaleform_GFx_DisplayObjContainer_GetChildAt(const Table* table, uint32_t 
         return 0;
     return table->items[i * 2];
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetChildAt
 
 // @f4 0x1422092b0
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetFontManager {
@@ -3784,7 +3782,6 @@ void DisplayObjContainer::SetStateChangeFlags(unsigned char flags) {
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_SetStateChangeFlags
 
 // @f4 0x14220ab20
-namespace ns_Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective {
 void Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective(void* self);
 
 class Item
@@ -3830,10 +3827,8 @@ void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(ItemArray* self)
         } while (count != 0);
     }
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective
 
 // @f4 0x142b1b0c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DisplayObjContainer {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3849,4 +3844,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DisplayObjContainer()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DisplayObjContainer

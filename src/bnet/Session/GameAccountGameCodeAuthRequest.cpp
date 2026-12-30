@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c8420
-namespace ns_bnet_Session_GameAccountGameCodeAuthRequest_ctor {
 struct GlobalInfo;
 
 struct JsonBuilder
@@ -48,10 +47,8 @@ GameAccountGameCodeAuthRequest::GameAccountGameCodeAuthRequest(GlobalInfo& info,
 
     bnet_impl_JsonBuilder_ObjectEnd(&m_builder);
 }
-}   // namespace ns_bnet_Session_GameAccountGameCodeAuthRequest_ctor
 
 // @f4 0x1426c84d0
-namespace ns_bnet_Session_GameAccountGameCodeAuthRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -77,4 +74,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Session_GameAccountGameCodeAuthRequest_dtor

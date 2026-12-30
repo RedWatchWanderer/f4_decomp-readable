@@ -36,7 +36,6 @@ extern "C" void bnet_impl_PooledBuffer_clear(bnet_impl_PooledBuffer_clear_Struct
 }   // namespace ns_bnet_impl_PooledBuffer_clear
 
 // @f4 0x1426daa50
-namespace ns_bnet_impl_PooledBuffer_resize {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
@@ -93,4 +92,3 @@ void Buffer::bnet_impl_PooledBuffer_resize(size_t newSize)
     }
     size = newSize;
 }
-}   // namespace ns_bnet_impl_PooledBuffer_resize

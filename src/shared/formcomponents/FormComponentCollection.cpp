@@ -176,7 +176,6 @@ void FormComponentCollection_InitFormComponentArray(FormComponents* parts, TESFo
 }   // namespace ns_FormComponentCollection_InitFormComponentArray
 
 // @f4 0x140147ac0
-namespace ns_FormComponentCollection_InitializeDataAllComponents {
 extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -192,10 +191,8 @@ extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
         p += 8;
     } while (--count);
 }
-}   // namespace ns_FormComponentCollection_InitializeDataAllComponents
 
 // @f4 0x140147b00
-namespace ns_FormComponentCollection_ClearDataAllComponents {
 struct Cls {
     void* ptr;
 };
@@ -213,10 +210,8 @@ extern "C" void FormComponentCollection_ClearDataAllComponents(Cls* self)
         ++p;
     } while (--count);
 }
-}   // namespace ns_FormComponentCollection_ClearDataAllComponents
 
 // @f4 0x140147b40
-namespace ns_FormComponentCollection_CopyAllComponents {
 struct LinkedComponent
 {
     virtual void Slot0();
@@ -253,10 +248,8 @@ void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* sourceSet)
         } while (--remaining);
     }
 }
-}   // namespace ns_FormComponentCollection_CopyAllComponents
 
 // @f4 0x140147bd0
-namespace ns_FormComponentCollection_InitAllComponents {
 struct RecordVisitor;
 struct RecordGroup {
     virtual void Release();
@@ -283,4 +276,3 @@ void FormComponentCollection_InitAllComponents(const RecordGroups* collection, R
         } while (--remaining);
     }
 }
-}   // namespace ns_FormComponentCollection_InitAllComponents

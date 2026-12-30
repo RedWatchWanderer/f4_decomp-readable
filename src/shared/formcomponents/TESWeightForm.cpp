@@ -45,7 +45,6 @@ bool TESWeightForm_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_TESWeightForm_lambda_4b841932_operator_call
 
 // @f4 0x14016a1e0
-namespace ns_TESWeightForm_ctor {
 extern void* TESWeightForm_vftable[];
 
 void** TESWeightForm_ctor(void** apThis)
@@ -54,7 +53,6 @@ void** TESWeightForm_ctor(void** apThis)
 	*apThis = TESWeightForm_vftable;
 	return apThis;
 }
-}   // namespace ns_TESWeightForm_ctor
 
 // @f4 0x14016a200
 namespace ns_TESWeightForm_dtor {
@@ -74,22 +72,18 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESWeightForm_dtor
 
 // @f4 0x14016a220
-namespace ns_TESWeightForm_InitializeDataComponent {
 struct ObjectWithValue8 {
   void *unk00;
   uint32_t value08;
 };
 
 void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->value08 = 0; }
-}   // namespace ns_TESWeightForm_InitializeDataComponent
 
 // @f4 0x14016a230
-namespace ns_TESWeightForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESWeightForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESWeightForm_ClearDataComponent
 
 // @f4 0x14016a240
 namespace ns_TESWeightForm_CopyComponent {
@@ -320,14 +314,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWei
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm
 
 // @f4 0x1429acf20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESWeightForm {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESWeightForm(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESWeightForm
 
 // @f4 0x1429acf30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm {
@@ -381,7 +373,6 @@ void init_DEG_1_TESWeightForm()
 }   // namespace ns_init_DEG_1_TESWeightForm
 
 // @f4 0x1429acfa0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm {
 extern unsigned char EmptyIdentifierSC_TESWeightForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -389,7 +380,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWeightForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm
 
 // @f4 0x1429acfb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWeightForm {

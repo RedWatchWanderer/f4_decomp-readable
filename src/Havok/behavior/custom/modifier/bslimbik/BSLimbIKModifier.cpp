@@ -314,7 +314,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSLimbIKModifier_cloneNode
 
 // @f4 0x141f6ad70
-namespace ns_BSLimbIKModifier_update {
 struct Record
 {
     unsigned int unk00;
@@ -351,7 +350,6 @@ void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
 {
     record->value = value;
 }
-}   // namespace ns_BSLimbIKModifier_update
 
 // @f4 0x141f6bf10
 namespace ns_BSLimbIKModifier_ctor_2 {

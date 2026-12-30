@@ -251,7 +251,6 @@ bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolum
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect
 
 // @f4 0x141beeed0
-namespace ns_NiHalfSpaceBV_HalfSpaceSphereFindIntersect {
 struct CollisionVector
 {
     float x, y, z;
@@ -362,7 +361,6 @@ bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSp
     contact += sphere.center;
     return true;
 }
-}   // namespace ns_NiHalfSpaceBV_HalfSpaceSphereFindIntersect
 
 // @f4 0x141bf0500
 namespace ns_NiHalfSpaceBV_ctor {

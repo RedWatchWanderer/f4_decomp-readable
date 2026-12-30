@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a7d920
-namespace ns_hkAlgorithm_sortList {
 // src: PC_PDB_2019 0x141a7d920
 
 struct ListNode {
@@ -67,4 +66,3 @@ ListNode* target(ListNode* list) {
         insize *= 2;
     }
 }
-}   // namespace ns_hkAlgorithm_sortList

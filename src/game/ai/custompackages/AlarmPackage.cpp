@@ -728,7 +728,6 @@ void Crime::ClearActorKnowList() {
 }   // namespace ns_Crime_ClearActorKnowList
 
 // @f4 0x140f50a50
-namespace ns_Crime_IsCrimeViolent {
 // Reasoned: 1 when the state at 0x04 is 3 or 4, else 0.
 struct Crime_IsCrimeViolent_Object
 {
@@ -746,7 +745,6 @@ uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
         result = true;
     return result;
 }
-}   // namespace ns_Crime_IsCrimeViolent
 
 // @f4 0x140f50dd0
 namespace ns_Crime_LoadGame {
@@ -851,7 +849,6 @@ void Crime_LoadGame(Record* record, Reader* reader)
 }   // namespace ns_Crime_LoadGame
 
 // @f4 0x140f51020
-namespace ns_Crime_CalculateValueofStolenItem {
 struct UnknownRecord
 {
     int unk00;
@@ -887,7 +884,6 @@ int Crime_CalculateValueofStolenItem(const UnknownRecord* record)
 {
     return record->unk6c;
 }
-}   // namespace ns_Crime_CalculateValueofStolenItem
 
 // @f4 0x140f51030
 namespace ns_AlarmPackage_ctor {
@@ -1144,7 +1140,6 @@ void ProcessPendingPairAndClearReceiver(void* owner, void* value, void* receiver
 }   // namespace ns_AlarmPackage_RemoveCrime
 
 // @f4 0x140f51430
-namespace ns_AlarmPackage_IsCrimeInList {
 struct AlarmPackage_IsCrimeInList_Node
 {
     void*               item; // 0x00
@@ -1167,7 +1162,6 @@ bool AlarmPackage_IsCrimeInList_Object::AlarmPackage_IsCrimeInList(void* item) c
         node = node->next;
     return node != NULL;
 }
-}   // namespace ns_AlarmPackage_IsCrimeInList
 
 // @f4 0x140f51460
 namespace ns_AlarmPackage_SaveGame {
@@ -1380,7 +1374,6 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_AlarmPackage_LoadGame
 
 // @f4 0x140f516d0
-namespace ns_AlarmPackage_InitLoadGame {
 void TESForm_InitLoadGame();
 
 void AlarmPackage_InitLoadGame(void)
@@ -1388,12 +1381,9 @@ void AlarmPackage_InitLoadGame(void)
     TESForm_InitLoadGame();
     return;
 }
-}   // namespace ns_AlarmPackage_InitLoadGame
 
 // @f4 0x140f516e0
-namespace ns_AlarmPackage_lambda_b807a286_ctor {
 void* AlarmPackage_lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_AlarmPackage_lambda_b807a286_ctor
 
 // @f4 0x140f516f0
 namespace ns_AlarmPackage_lambda_b807a286_operator_call {
@@ -1789,7 +1779,6 @@ void init_DEG_1_AlarmPackage()
 }   // namespace ns_init_DEG_1_AlarmPackage
 
 // @f4 0x142ab1810
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage {
 extern unsigned char EmptyIdentifierSC_AlarmPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1797,7 +1786,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AlarmPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage
 
 // @f4 0x142ab1820
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AlarmPackage {
@@ -1886,7 +1874,6 @@ void init_bhkConvert_vHk2BSScaleSC_AlarmPackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AlarmPackage
 
 // @f4 0x142be6590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AlarmPackage {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -1905,4 +1892,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ala
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AlarmPackage

@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x140141320
-namespace ns_BGSKeywordForm_HasKeyword {
 class BGSKeyword;
 class BGSKeywordForm;
 
@@ -56,4 +55,3 @@ bool BGSKeywordForm::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceD
     const BGSKeyword* pDefault = pForm->GetDefaultKeyword();
     return apKeyword && ((pDefault && pDefault == apKeyword) || pForm->HasKeywordInArray(apKeyword));
 }
-}   // namespace ns_BGSKeywordForm_HasKeyword

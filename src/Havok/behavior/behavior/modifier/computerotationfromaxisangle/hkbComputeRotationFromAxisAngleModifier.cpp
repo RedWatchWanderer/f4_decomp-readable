@@ -117,7 +117,6 @@ void hkbComputeRotationFromAxisAngleModifier_cloneNode(uint64_t self)
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbComputeRotationFromAxisAngleModifier_modify {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -137,7 +136,6 @@ void AxisAngleModifier::modify_impl()
     m_axis.normalize<3>();
     m_rotationOut.setAxisAngle(m_axis, m_angleDegrees * 0.017453292f);
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_modify
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

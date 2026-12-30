@@ -10,7 +10,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpConvexShape_createFromAabb {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpConvexShape
 #define g_vectorfConstants g_vectorfConstants_2
@@ -191,7 +190,6 @@ hknpConvexShape *hknpConvexShape::createFromAabb(const hkAabb &aabbIn,
   }
   return shape;
 }
-}   // namespace ns_hknpConvexShape_createFromAabb
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

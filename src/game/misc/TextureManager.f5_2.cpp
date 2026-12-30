@@ -14,7 +14,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_ProcessObjectsDecals_Run {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -139,7 +138,6 @@ BSVisit::BSVisitControl ProcessObjectsDecals::Run()
     }
     return kVisitor.iResult == 1 ? BSVisit::kContinue : BSVisit::kStop;
 }
-}   // namespace ns_ProcessObjectsDecals_Run
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

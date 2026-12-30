@@ -82,7 +82,6 @@ float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMateri
 }   // namespace ns_BGSMaterialSwap_GetColorRemappingIndex
 
 // @f4 0x1402d6cf0
-namespace ns_BGSMaterialSwap_ModMaterialSwaps {
 // The script context id of the running thread.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -239,7 +238,6 @@ void Unknown::BGSMaterialSwap_ModMaterialSwaps(const Unknown_Event& event)
         }
     }
 }
-}   // namespace ns_BGSMaterialSwap_ModMaterialSwaps
 
 // @f4 0x1402d6f00
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

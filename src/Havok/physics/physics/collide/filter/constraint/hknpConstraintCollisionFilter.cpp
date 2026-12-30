@@ -661,7 +661,6 @@ template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpConstraint
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter
 
 // @f4 0x14176b070
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter {
 int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* b, int c)
 {
     if (c == 8)
@@ -674,4 +673,3 @@ int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter

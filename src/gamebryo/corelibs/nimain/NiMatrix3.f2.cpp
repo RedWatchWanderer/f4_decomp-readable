@@ -6,7 +6,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141b90110
-namespace ns_NiMatrix3_Congruence {
 struct BasisMatrix {
     float entries[3][4];
 };
@@ -31,7 +30,6 @@ BasisMatrix* NiMatrix3_Congruence(const BasisMatrix* matrix, BasisMatrix* result
     }
     return result;
 }
-}   // namespace ns_NiMatrix3_Congruence
 
 // @f4 0x141b906a0
 namespace ns_NiMatrix3_ToEulerAnglesXYZ {

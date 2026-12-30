@@ -11,7 +11,6 @@
 #include <stdexcept>
 
 // @f4 0x1426257b0
-namespace ns_bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor {
 struct TextStorage
 {
     void* buffer;
@@ -36,7 +35,6 @@ TextRecord* TextRecord::bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAll
     format = source.format;
     return this;
 }
-}   // namespace ns_bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142625b60
 namespace ns_bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_dtor {

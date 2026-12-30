@@ -257,7 +257,6 @@ bool BSMultiBoundAABB_IntersectPlane(const AABBShape* self, const NiPlane& aPlan
 }   // namespace ns_BSMultiBoundAABB_IntersectPlane
 
 // @f4 0x141cac700
-namespace ns_BSMultiBoundAABB_GetPointWithin {
 struct Box
 {
     Point3 axes[2];
@@ -279,7 +278,6 @@ bool Box::BSMultiBoundAABB_GetPointWithin(const Point3& point) const
         return false;
     return true;
 }
-}   // namespace ns_BSMultiBoundAABB_GetPointWithin
 
 // @f4 0x141cac760
 namespace ns_BSMultiBoundAABB_MoveToWorld {

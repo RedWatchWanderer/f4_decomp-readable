@@ -15,7 +15,6 @@
 // @f4 0x140af68f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSInventoryItem_ForEachStack_lambda_af80ec7b {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -287,6 +286,5 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_af80ec7b665694b
     }
     return result;
 }
-}   // namespace ns_BGSInventoryItem_ForEachStack_lambda_af80ec7b
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

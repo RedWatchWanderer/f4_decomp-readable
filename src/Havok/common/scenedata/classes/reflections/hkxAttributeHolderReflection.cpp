@@ -47,13 +47,11 @@ void* getVtablehkxAttributeHolder()
 }
 
 // @f4 0x141a89500
-namespace ns_hkxAttributeHolder_operator_new {
 // src: PC_PDB_2019 0x141a89500  static void* hkxAttributeHolder::operator new(unsigned __int64, void* p)
 void* hkxAttributeHolder_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkxAttributeHolder_operator_new
 
 // @f4 0x142ae9060
 extern unsigned char hkxAttributeHolderClass_Members[];

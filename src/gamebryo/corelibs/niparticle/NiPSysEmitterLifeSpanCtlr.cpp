@@ -134,7 +134,6 @@ DispatchObject* NiPSysEmitterLifeSpanCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c70fd0
-namespace ns_NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -187,7 +186,6 @@ bool NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c71070
 namespace ns_NiPSysEmitterLifeSpanCtlr_GetTargetFloatValue {

@@ -4097,7 +4097,6 @@ void BSD3DResourceCreator_AddRequestToObject(EventPool* pool, EventRequest* requ
 }   // namespace ns_BSD3DResourceCreator_AddRequestToObject
 
 // @f4 0x141d4bae0
-namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer {
 struct EventSource
 {
     uint8_t unknown000[0x99128];
@@ -4123,7 +4122,6 @@ void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* obje
     output->eventSlot = slot;
     _InterlockedIncrement(&output->count);
 }
-}   // namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer
 
 // @f4 0x141d4bb30
 namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer {
@@ -4156,7 +4154,6 @@ extern "C" void BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuf
 }   // namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer
 
 // @f4 0x141d4bb80
-namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture {
 struct Engine {
     uint8_t unknown000[0x99128];
     HANDLE* events;
@@ -4179,10 +4176,8 @@ void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(Engine* engine, 
     result->slot = slot;
     InterlockedIncrement(&result->count);
 }
-}   // namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture
 
 // @f4 0x141d4bc90
-namespace ns_BSTIntrusiveRBTree_Iterate_FreeAccess {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -4211,10 +4206,8 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_FreeAccess
 
 // @f4 0x141d4bd00
-namespace ns_BSTIntrusiveRBTree_Iterate_AddrAccess {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindPreviousTreeNodeWithParentTagAt18(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -4243,7 +4236,6 @@ const uintptr_t* FindPreviousTreeNodeWithParentTagAt18(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_AddrAccess
 
 // @f4 0x141d4bd70
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_AddrAccess_LeftRight {
@@ -5008,7 +5000,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft
 
 // @f4 0x141d4c850
-namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_LeftRight {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[1]);
@@ -5034,10 +5025,8 @@ void RotateTreeLeftWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     }
     pivot[3] = (pivot[3] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_LeftRight
 
 // @f4 0x141d4c8b0
-namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_FreeAccess_LeftRight {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
@@ -5063,10 +5052,8 @@ void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     }
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_FreeAccess_LeftRight
 
 // @f4 0x141d4c920
-namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
@@ -5092,10 +5079,8 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     }
     pivot[3] = (pivot[3] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_RightLeft
 
 // @f4 0x141d4c980
-namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_FreeAccess_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
@@ -5121,18 +5106,14 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     }
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_StoreBlock_uint_FreeAccess_RightLeft
 
 // @f4 0x141d4c9f0
-namespace ns_std_move_StoreBlock {
 void* std_move_StoreBlock(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_StoreBlock
 
 // @f4 0x141d4ca00
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_Request {
 void BSTLocklessQueue_ObjQueueBase_ctor_Request(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_Request(void* apThis)
@@ -5140,10 +5121,8 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_Request(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_Request(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_Request
 
 // @f4 0x141d4ca20
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_ResourceToEscalatePriority {
 void BSTLocklessQueue_ObjQueueBase_ctor_ResourceToEscalatePriority(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_ResourceToEscalatePriority(void* apThis)
@@ -5151,7 +5130,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_ResourceToEscalatePriority(void* ap
 	BSTLocklessQueue_ObjQueueBase_ctor_ResourceToEscalatePriority(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_ResourceToEscalatePriority
 
 // @f4 0x141d4ca40
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Request {
@@ -7467,7 +7445,6 @@ ImmutableConstantBuffer* ResourceCache<ImmutableConstantBuffer>::Get()
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Get
 
 // @f4 0x141d4e870
-namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Get {
 extern void *BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_80_BSGraphics(void *p);
 
 void *BSGraphics_ResourceCache_BSGraphics_Buffer_Get(char *self) {
@@ -7491,7 +7468,6 @@ void *BSGraphics_ResourceCache_BSGraphics_Buffer_Get(char *self) {
     }
     return r;
 }
-}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Get
 
 // @f4 0x141d4e8d0
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Get {
@@ -7578,7 +7554,6 @@ BSGraphics::StructuredBuffer* GetCachedStructuredBuffer(const BSGraphics::Resour
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Get
 
 // @f4 0x141d4e930
-namespace ns_BSTIntrusiveRBTree_GetSuccessor_AddrAccess {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -7607,10 +7582,8 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_GetSuccessor_AddrAccess
 
 // @f4 0x141d4e9a0
-namespace ns_BSTIntrusiveRBTree_GetSuccessor_FreeAccess {
 void BSTIntrusiveRBTree_Iterate_FreeAccess();
 
 void BSTIntrusiveRBTree_GetSuccessor_FreeAccess(void)
@@ -7618,7 +7591,6 @@ void BSTIntrusiveRBTree_GetSuccessor_FreeAccess(void)
     BSTIntrusiveRBTree_Iterate_FreeAccess();
     return;
 }
-}   // namespace ns_BSTIntrusiveRBTree_GetSuccessor_FreeAccess
 
 // @f4 0x141d4e9b0
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Init {
@@ -8578,120 +8550,94 @@ uint32_t Object::FreeAccess_QKey() const
 }   // namespace ns_FreeAccess_QKey
 
 // @f4 0x141d4f2c0
-namespace ns_TAccess_AddrAccessNode_QLeftChild {
 __int64 TAccess_AddrAccessNode_QLeftChild(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_TAccess_AddrAccessNode_QLeftChild
 
 // @f4 0x141d4f2d0
-namespace ns_TAccess_FreeAccessNode_QLeftChild {
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QLeftChild(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x20);
 }
-}   // namespace ns_TAccess_FreeAccessNode_QLeftChild
 
 // @f4 0x141d4f2e0
-namespace ns_RBTNode_QLeftChild {
 __int64 RBTNode_QLeftChild(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_RBTNode_QLeftChild
 
 // @f4 0x141d4f2f0
-namespace ns_AddrAccess_QMaxKeyValue {
 int AddrAccess_QMaxKeyValue()
 {
     return -1;
 }
-}   // namespace ns_AddrAccess_QMaxKeyValue
 
 // @f4 0x141d4f300
-namespace ns_FreeAccess_QMaxKeyValue {
 // Always returns -1.
 int32_t FreeAccess_QMaxKeyValue()
 {
     return -1;
 }
-}   // namespace ns_FreeAccess_QMaxKeyValue
 
 // @f4 0x141d4f310
-namespace ns_AddrAccessNode_QNode_BSD3DResourceCreator {
 void* AddrAccessNode_QNode_BSD3DResourceCreator(void* value)
 {
     return value;
 }
-}   // namespace ns_AddrAccessNode_QNode_BSD3DResourceCreator
 
 // @f4 0x141d4f320
-namespace ns_AddrAccessNode_QNode_BSD3DResourceCreator_2 {
 void* AddrAccessNode_QNode_BSD3DResourceCreator_2(void* value)
 {
     return value;
 }
-}   // namespace ns_AddrAccessNode_QNode_BSD3DResourceCreator_2
 
 // @f4 0x141d4f330
-namespace ns_FreeAccessNode_QNode_BSD3DResourceCreator {
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* FreeAccessNode_QNode_BSD3DResourceCreator(void* self)
 {
     return (char*)self + 0x20;
 }
-}   // namespace ns_FreeAccessNode_QNode_BSD3DResourceCreator
 
 // @f4 0x141d4f340
-namespace ns_FreeAccessNode_QNode_BSD3DResourceCreator_2 {
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* FreeAccessNode_QNode_BSD3DResourceCreator_2(void* self)
 {
     return (char*)self + 0x20;
 }
-}   // namespace ns_FreeAccessNode_QNode_BSD3DResourceCreator_2
 
 // @f4 0x141d4f350
-namespace ns_BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess {
 // Answers the block's secondary link.
 void* BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess(void** block)
 {
     return block[1];
 }
-}   // namespace ns_BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess
 
 // @f4 0x141d4f360
-namespace ns_BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess {
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x28);
 }
-}   // namespace ns_BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess
 
 // @f4 0x141d4f370
-namespace ns_BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess {
 __int64 BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess
 
 // @f4 0x141d4f380
-namespace ns_BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess {
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x20);
 }
-}   // namespace ns_BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess
 
 // @f4 0x141d4f390
 namespace ns_TAccess_AddrAccessNode_QParent {
@@ -8702,12 +8648,10 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }   // namespace ns_TAccess_AddrAccessNode_QParent
 
 // @f4 0x141d4f3a0
-namespace ns_TAccess_FreeAccessNode_QParent {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[7]) & 0xfffffffffffffffe;
 }
-}   // namespace ns_TAccess_FreeAccessNode_QParent
 
 // @f4 0x141d4f3b0
 namespace ns_RBTNode_QParent {
@@ -8718,62 +8662,50 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }   // namespace ns_RBTNode_QParent
 
 // @f4 0x141d4f3c0
-namespace ns_TAccess_AddrAccessNode_QRightChild {
 // Answers the block's secondary link.
 void* TAccess_AddrAccessNode_QRightChild(void** block)
 {
     return block[1];
 }
-}   // namespace ns_TAccess_AddrAccessNode_QRightChild
 
 // @f4 0x141d4f3d0
-namespace ns_TAccess_FreeAccessNode_QRightChild {
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QRightChild(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x28);
 }
-}   // namespace ns_TAccess_FreeAccessNode_QRightChild
 
 // @f4 0x141d4f3e0
-namespace ns_RBTNode_QRightChild {
 // Answers the block's secondary link.
 void* RBTNode_QRightChild(void** block)
 {
     return block[1];
 }
-}   // namespace ns_RBTNode_QRightChild
 
 // @f4 0x141d4f3f0
-namespace ns_TAccess_AddrAccessNode_QRootPtr {
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* TAccess_AddrAccessNode_QRootPtr(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x10);
 }
-}   // namespace ns_TAccess_AddrAccessNode_QRootPtr
 
 // @f4 0x141d4f400
-namespace ns_TAccess_FreeAccessNode_QRootPtr {
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QRootPtr(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x30);
 }
-}   // namespace ns_TAccess_FreeAccessNode_QRootPtr
 
 // @f4 0x141d4f410
-namespace ns_RBTNode_QRootPtr {
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* RBTNode_QRootPtr(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x10);
 }
-}   // namespace ns_RBTNode_QRootPtr
 
 // @f4 0x141d4f420
 namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess {
@@ -8790,33 +8722,27 @@ uint64_t BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess(const Object* object)
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess
 
 // @f4 0x141d4f430
-namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess {
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x20);
 }
-}   // namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess
 
 // @f4 0x141d4f440
-namespace ns_BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess {
 // Answers the block's secondary link.
 void* BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess(void** block)
 {
     return block[1];
 }
-}   // namespace ns_BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess
 
 // @f4 0x141d4f450
-namespace ns_BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess {
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x28);
 }
-}   // namespace ns_BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess
 
 // @f4 0x141d4f460
 namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove {

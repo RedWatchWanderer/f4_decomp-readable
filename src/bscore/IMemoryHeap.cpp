@@ -18,7 +18,6 @@ void IMemoryHeap_dtor(DispatchObject* self)
 }
 
 // @f4 0x141b1e0d0
-namespace ns_IMemoryHeap_AllocateAlignImpl {
 class Object;
 
 class Object
@@ -40,10 +39,8 @@ void IMemoryHeap_AllocateAlignImpl(Object* apThis, unsigned __int64 auiArg1)
 {
 	apThis->V8(auiArg1, 0);
 }
-}   // namespace ns_IMemoryHeap_AllocateAlignImpl
 
 // @f4 0x141b1e0e0
-namespace ns_IMemoryHeap_DeallocateAlignImpl {
 class Target {
 public:
     virtual void Slot00();
@@ -63,10 +60,8 @@ void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* value)
 {
     return target->Slot09(*value, 0);
 }
-}   // namespace ns_IMemoryHeap_DeallocateAlignImpl
 
 // @f4 0x141b1e100
-namespace ns_IMemoryHeap_ContainsBlockImpl {
 // src: PC_PDB_2019 0x141b1e100
 // Unidentified virtual members are numbered by slot.
 class IMemoryStore
@@ -96,4 +91,3 @@ bool IMemoryHeap::ContainsBlockImpl(void const* apBlock) const
 {
     return PointerInHeap(apBlock);
 }
-}   // namespace ns_IMemoryHeap_ContainsBlockImpl

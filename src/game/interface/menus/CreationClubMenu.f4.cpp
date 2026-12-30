@@ -8606,11 +8606,9 @@ SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDi
 SettingT<INISettingCollection> sCreationsInstallDirectory("sCreationsInstallDirectory:Bethesda.net", "");
 
 // @f4 0x142bcd550
-namespace ns_atexit_fSteamPollDuration {
 // src: PC_PDB_2019 0x142a85b40: fSteamPollDuration. One definition, two functions: its dynamic initializer 0x142a85b40 and its atexit
 // destructor 0x142bcd550.
 SettingT<INISettingCollection> fSteamPollDuration("fSteamPollDuration:Bethesda.net", 90.0f);
-}   // namespace ns_atexit_fSteamPollDuration
 
 // @f4 0x142bcd590
 // src: PC_PDB_2019 0x142a85bb0: fSteamPollInterval. One definition, two functions: its dynamic initializer 0x142a85bb0 and its atexit

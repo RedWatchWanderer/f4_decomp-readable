@@ -156,7 +156,6 @@ void hkLocalFrame::getDescendants(hkArrayBase<const hkLocalFrame*>& descendants,
 }   // namespace ns_hkLocalFrame_getDescendants
 
 // @f4 0x14198b8a0
-namespace ns_hkSimpleLocalFrame_getLocalTransform {
 struct SourceData {
     uint8_t unknown000[0x10];
     __m128 unknown010;
@@ -172,7 +171,6 @@ void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destinatio
     destination[2] = source->unknown030;
     destination[3] = source->unknown040;
 }
-}   // namespace ns_hkSimpleLocalFrame_getLocalTransform
 
 // @f4 0x14198b8d0
 namespace ns_hkSimpleLocalFrame_setLocalTransform {
@@ -266,7 +264,6 @@ void hkSimpleLocalFrame::getNearbyFrames(hkVector4f const & target, float maxDis
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14198ba10
-namespace ns_hkSimpleLocalFrame_getNumChildFrames {
 // src: PC_PDB_2019 0x14198ba10  virtual int hkSimpleLocalFrame::getNumChildFrames() const
 struct hkSimpleLocalFrame_getNumChildFrames
 {
@@ -279,7 +276,6 @@ int hkSimpleLocalFrame_getNumChildFrames::get() const
 {
     return value;
 }
-}   // namespace ns_hkSimpleLocalFrame_getNumChildFrames
 
 // @f4 0x14198ba20
 namespace ns_hkSimpleLocalFrame_getChildFrame {
@@ -467,7 +463,6 @@ __int64 hkSimpleLocalFrame_getGroup(Obj* p)
 }   // namespace ns_hkSimpleLocalFrame_getGroup
 
 // @f4 0x14198bc50
-namespace ns_hkSimpleLocalFrame_getName {
 struct UnkObject {
     uint8_t unk00[0x70];
     uint64_t unk70;
@@ -477,7 +472,6 @@ uint64_t hkSimpleLocalFrame_getName(UnkObject* obj)
 {
     return obj->unk70 & ~1ull;
 }
-}   // namespace ns_hkSimpleLocalFrame_getName
 
 // @f4 0x14198bc60
 namespace ns_hkSimpleLocalFrame_getParentFrame {

@@ -777,7 +777,6 @@ void hknpLodShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hk
 }   // namespace ns_hknpLodShape_castRayImpl
 
 // @f4 0x141f931d0
-namespace ns_hknpLodShape_buildSurfaceGeometry {
 struct IndexedObject {
     virtual void unk00();
     virtual void unk08();
@@ -852,7 +851,6 @@ void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Rang
     item->unke0(result, range, extra);
     return result;
 }
-}   // namespace ns_hknpLodShape_buildSurfaceGeometry
 
 // @f4 0x141f93230
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

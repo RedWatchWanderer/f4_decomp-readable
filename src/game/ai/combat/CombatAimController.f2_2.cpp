@@ -8,7 +8,6 @@
 #include "shared/CombatTargetPtrProxy.h"
 
 // @f4 0x140ff0e90
-namespace ns_CombatTrackTargetAimController_Update {
 class BSHandleRefObject : public NiRefObject {
 public:
   void release() {
@@ -219,4 +218,3 @@ void CombatTrackTargetAimController::Update() {
   if (held)
     held->handle.release();
 }
-}   // namespace ns_CombatTrackTargetAimController_Update

@@ -14,7 +14,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x141940b70
-namespace ns_hkObjectResource_getName {
 struct Obj
 {
     void* hkObjectResource_getName();
@@ -24,7 +23,6 @@ void* Obj::hkObjectResource_getName()
 {
     return 0;
 }
-}   // namespace ns_hkObjectResource_getName
 
 // @f4 0x141940d00
 namespace ns_hkObjectResource_getImportsExports {
@@ -289,7 +287,6 @@ void hkObjectResource_setTypeInfoRegistry(Object* apArg1, void* apArg2)
 }   // namespace ns_hkObjectResource_setTypeInfoRegistry
 
 // @f4 0x141940f00
-namespace ns_baseOrSameClass_hkObjectResource {
 
 
 
@@ -300,7 +297,6 @@ bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const 
 	const hkClass* typeClass = classReg.getClassByName(typeName);
 	return typeClass->isSuperClass(*topLevelClass);
 }
-}   // namespace ns_baseOrSameClass_hkObjectResource
 
 // @f4 0x141940f70
 namespace ns_hkMemHeapBlockFree_void {

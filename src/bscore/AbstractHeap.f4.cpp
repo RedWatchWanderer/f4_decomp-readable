@@ -5,7 +5,6 @@
 #include "types/BSCriticalSection.h"
 
 // @f4 0x141b1e630
-namespace ns_AbstractHeap_BaseAllocate {
 
 extern "C" {
 __declspec(dllimport) void EnterCriticalSection(void *);
@@ -299,4 +298,3 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
 done:
     return result;
 }
-}   // namespace ns_AbstractHeap_BaseAllocate

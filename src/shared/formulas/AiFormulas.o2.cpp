@@ -388,7 +388,6 @@ namespace AiFormulas
 }   // namespace ns_AiFormulas_GetWaterKnockdownMult
 
 // @f4 0x14065cfb0
-namespace ns_AiFormulas_GetFollowRadiusStop {
 extern "C" float fFollowStopZoneMinMult_uValue_str;
 extern "C" float fFollowSlowdownZoneWidth_uValue_str;
 
@@ -407,16 +406,13 @@ extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
 
     return diff;
 }
-}   // namespace ns_AiFormulas_GetFollowRadiusStop
 
 // @f4 0x14065cfe0
-namespace ns_AiFormulas_GetFollowRadiusSlow {
 // Gives the radius back as it is.
 float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
 {
     return afBasePackRadius;
 }
-}   // namespace ns_AiFormulas_GetFollowRadiusSlow
 
 // @f4 0x14065cff0
 namespace ns_AiFormulas_GetFollowRadiusStartMoving {
@@ -441,7 +437,6 @@ float AiFormulas_GetFollowRadiusMatchSpeed(float scalar)
 }   // namespace ns_AiFormulas_GetFollowRadiusMatchSpeed
 
 // @f4 0x14065d030
-namespace ns_AiFormulas_GetFollowRadiusWalk {
 extern "C" float fFollowWalkZoneMult_uValue_str;
 
 float AiFormulas_GetFollowRadiusWalk(float scalar)
@@ -449,7 +444,6 @@ float AiFormulas_GetFollowRadiusWalk(float scalar)
     float factor = fFollowWalkZoneMult_uValue_str;
     return scalar * factor;
 }
-}   // namespace ns_AiFormulas_GetFollowRadiusWalk
 
 // @f4 0x14065d360
 namespace ns_AiFormulas_ComputePickpocketSuccess {
@@ -673,7 +667,6 @@ extern "C" float AiFormulas_AVDeriveMeleeDamage(void* self)
 }   // namespace ns_AiFormulas_AVDeriveMeleeDamage
 
 // @f4 0x14065d770
-namespace ns_AiFormulas_AVDeriveRegenRate {
 struct Primary
 {
     char pad[0x418];
@@ -694,10 +687,8 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
     }
     return result;
 }
-}   // namespace ns_AiFormulas_AVDeriveRegenRate
 
 // @f4 0x14065d7e0
-namespace ns_AiFormulas_AVDeriveVoiceRate {
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float fVoiceRateBase_uValue_str;
@@ -706,10 +697,8 @@ float AiFormulas_AVDeriveVoiceRate()
 {
     return fVoiceRateBase_uValue_str;
 }
-}   // namespace ns_AiFormulas_AVDeriveVoiceRate
 
 // @f4 0x14065d7f0
-namespace ns_AiFormulas_AVDeriveBowSpeedBonus {
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float fDefaultBowSpeedBonus_uValue_str;
@@ -718,7 +707,6 @@ float AiFormulas_AVDeriveBowSpeedBonus()
 {
     return fDefaultBowSpeedBonus_uValue_str;
 }
-}   // namespace ns_AiFormulas_AVDeriveBowSpeedBonus
 
 // @f4 0x14065da30
 namespace ns_AiFormulas_AVDeriveActionPoints {
@@ -932,14 +920,12 @@ loop:
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 
 // @f4 0x14065ddf0
-namespace ns_AiFormulas_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_AiFormulas_lambda_3917b636_ctor
 
 // @f4 0x14065de00
 namespace ns_AiFormulas_lambda_3917b636_operator_call {
@@ -984,7 +970,6 @@ bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
 }   // namespace ns_AiFormulas_lambda_4b841932_operator_call
 
 // @f4 0x14065dec0
-namespace ns_AiFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -1008,10 +993,8 @@ int AiFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_AiFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x14065df20
-namespace ns_AiFormulas_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -1036,7 +1019,6 @@ int AiFormulas_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_AiFormulas_lambda_8070c6ed_operator_call
 
 // @f4 0x14065df90
 namespace ns_AVDeriveRegenRate_CheckException {
@@ -2015,7 +1997,6 @@ void init_DEG_90_AiFormulas()
 }   // namespace ns_init_DEG_90_AiFormulas
 
 // @f4 0x1429dc1d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas {
 extern unsigned char EmptyIdentifierSC_AiFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2023,7 +2004,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AiFormulas, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas
 
 // @f4 0x1429dc1e0
 namespace ns_init_LeaveWorkstationPackageDO_SC {
@@ -2182,7 +2162,6 @@ void init_bhkConvert_vHk2BSScaleSC_AiFormulas()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AiFormulas
 
 // @f4 0x142b71a90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AiFormulas {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2197,7 +2176,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AiFormulas
 
 // @f4 0x142b71b50
 namespace ns_atexit_CommandModeActivatePackageDO_SC {

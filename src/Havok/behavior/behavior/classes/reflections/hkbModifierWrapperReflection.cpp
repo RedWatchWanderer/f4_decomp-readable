@@ -95,7 +95,6 @@ void* hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de58d0
-namespace ns_hkRefPtr_hkbModifier_dtor {
 // src: PC_PDB_2019 0x141de58d0
 
 
@@ -106,7 +105,6 @@ class hkbModifier : public hkReferencedObject
 
 
 template class hkRefPtr<hkbModifier>;
-}   // namespace ns_hkRefPtr_hkbModifier_dtor
 
 // @f4 0x141de5940
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

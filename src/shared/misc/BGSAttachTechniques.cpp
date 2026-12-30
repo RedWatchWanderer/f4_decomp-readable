@@ -103,7 +103,6 @@ int BGSAttachTechniques_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void
 }   // namespace ns_BGSAttachTechniques_lambda_b4f61d57_operator_call
 
 // @f4 0x140171340
-namespace ns_BGSAttachTechniques_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -128,7 +127,6 @@ int BGSAttachTechniques_lambda_8070c6ed_operator_call(CheckAll* state, Unused* u
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSAttachTechniques_lambda_8070c6ed_operator_call
 
 // @f4 0x140171380
 namespace ns_RefAttachTechniqueInput_Clear {
@@ -954,7 +952,6 @@ unsigned int NiAVObjectNiPtrArray::AddUnique_NiPointer_NiAVObject_BSTArrayHeapAl
 }   // namespace ns_AddUnique_NiPointer_NiAVObject_BSTArrayHeapAllocator
 
 // @f4 0x1401727f0
-namespace ns_BSCRC32_CRC_NiPointer_NiAVObject_BGSAttachTechniques {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -966,7 +963,6 @@ uint32_t BSCRC32_CRC_NiPointer_NiAVObject_BGSAttachTechniques(uint64_t* value, u
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_NiAVObject_BGSAttachTechniques
 
 // @f4 0x140172810
 namespace ns_BSCRC32_CRC_NiPointer_NiAVObject_BSIntToType {
@@ -1164,7 +1160,6 @@ extern "C" void BGSKeywordForm_ForEachKeyword(Cls* self, Arg* arg)
 }   // namespace ns_BGSKeywordForm_ForEachKeyword
 
 // @f4 0x140172b20
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques {
 // Hash map header: bucket count and the end-of-chain sentinel.
 struct MapHeader
 {
@@ -1206,7 +1201,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSA
         *value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques
 
 // @f4 0x140172b90
 #pragma push_macro("LocalMemoryManager")
@@ -3567,7 +3561,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSAttachTechniques()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAttachTechniques
 
 // @f4 0x140175620
-namespace ns_BGSHavokGeometryAttach_AttachPolicy_Process {
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
@@ -3581,7 +3574,6 @@ uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arDa
     }
     return 0;
 }
-}   // namespace ns_BGSHavokGeometryAttach_AttachPolicy_Process
 
 // @f4 0x140175660
 namespace ns_BGSMultiTechniqueAttach_AttachPolicy_Process {

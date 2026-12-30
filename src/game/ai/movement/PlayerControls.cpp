@@ -515,7 +515,6 @@ int ProcessEvent(PlayerControlsView* controls, const PlayerControlsEventView& ev
 }   // namespace ns_PlayerControls_ProcessEvent_QuickContainerStateEvent
 
 // @f4 0x140f42b80
-namespace ns_PlayerControls_QIsRunning {
 // Tests the global object's state.  src: reasoned name
 extern "C" bool BSInputDeviceManager_IsGamepadConnected(void* object);
 
@@ -533,7 +532,6 @@ bool PlayerControls_QIsRunning(TestHolder* self)
 {
     return BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || self->flag != 0;
 }
-}   // namespace ns_PlayerControls_QIsRunning
 
 // @f4 0x140f42bc0
 namespace ns_PlayerControls_ClearLerpGraph {
@@ -587,7 +585,6 @@ void PlayerControls::ClearLerpGraph(LERP_GRAPH aGraph) {
 }   // namespace ns_PlayerControls_ClearLerpGraph
 
 // @f4 0x140f42c50
-namespace ns_PlayerControls_AddLerpGraphPoint {
 struct CurvePoint {
     float x;
     float y;
@@ -617,10 +614,8 @@ bool CurveTable::AddPoint(int curve, float x, float y)
     }
     return false;
 }
-}   // namespace ns_PlayerControls_AddLerpGraphPoint
 
 // @f4 0x140f42cd0
-namespace ns_PlayerControls_GetLerpGraphValue {
 struct CurveSample {
     float input, output;
 };
@@ -650,7 +645,6 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
     }
     return value;
 }
-}   // namespace ns_PlayerControls_GetLerpGraphValue
 
 // @f4 0x140f42ef0
 namespace ns_PlayerControls_CanPerformAction {
@@ -792,7 +786,6 @@ void PlayerControls_SetupHeldStatesForForceRelease(PendingOwner* self)
 }   // namespace ns_PlayerControls_SetupHeldStatesForForceRelease
 
 // @f4 0x140f437a0
-namespace ns_PlayerControls_ClearTogglePOV {
 struct PlayerControls_ClearTogglePOV_Data
 {
     uint8_t  unk00[0x30];
@@ -821,7 +814,6 @@ void PlayerControls_ClearTogglePOV_Object::PlayerControls_ClearTogglePOV()
         d->value2 = 0;
     }
 }
-}   // namespace ns_PlayerControls_ClearTogglePOV
 
 // @f4 0x140f437d0
 namespace ns_PlayerControls_SetCameraAutoRotation {
@@ -922,7 +914,6 @@ float Owner::PlayerControls_GetRightAttackLastHeldSeconds() const
 }   // namespace ns_PlayerControls_GetRightAttackLastHeldSeconds
 
 // @f4 0x140f43c70
-namespace ns_PlayerControls_GetRightAttackHeld {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
@@ -931,10 +922,8 @@ bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_PlayerControls_GetRightAttackHeld
 
 // @f4 0x140f43c90
-namespace ns_PlayerControls_GetLeftAttackHeld {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
@@ -943,7 +932,6 @@ bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_PlayerControls_GetLeftAttackHeld
 
 // @f4 0x140f43cb0
 namespace ns_PlayerControls_RegisterActor {
@@ -1186,11 +1174,9 @@ uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }   // namespace ns_PlayerControls_LoadGame
 
 // @f4 0x140f43fe0
-namespace ns_PlayerControls_FinishLoadGame {
 // PlayerControls_FinishLoadGame: sets a bool flag at far offset 0x8c.
 // src: reasoned â€” immediate byte store to an unknown owner (Q4).
 void PlayerControls_FinishLoadGame(void* self) { ((fields::PlayerControls *)self)->Data_bCheckHeldStates = true; }
-}   // namespace ns_PlayerControls_FinishLoadGame
 
 // @f4 0x140f43ff0
 namespace ns_PlayerControls_Revert {
@@ -2097,7 +2083,6 @@ uint32_t LocalVisitor::operator()(const Entry& entry) const
 }   // namespace ns_PlayerControls_lambda_1e2adfbd_operator_call
 
 // @f4 0x140f46c40
-namespace ns_DeleteAndClear_ActivateHandler {
 struct VirtualObject
 {
     virtual void unknown000(int value);
@@ -2115,7 +2100,6 @@ void DeleteAndClear_ActivateHandler(ObjectHolder* holder)
         object->unknown000(1);
     holder->object = NULL;
 }
-}   // namespace ns_DeleteAndClear_ActivateHandler
 
 // @f4 0x140f46c70
 namespace ns_DeleteAndClear_AttackBlockHandler {
@@ -2404,7 +2388,6 @@ void Object::DeleteAndClear_ToggleRunHandler()
 }   // namespace ns_DeleteAndClear_ToggleRunHandler
 
 // @f4 0x140f46ee0
-namespace ns_Find_SpellAttack_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -2417,7 +2400,6 @@ int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start
     }
     return result;
 }
-}   // namespace ns_Find_SpellAttack_Event_ArrayEqualFunctor
 
 // @f4 0x140f46f30
 namespace ns_Find_BSTEventSink_SpellAttack_Event {
@@ -2440,7 +2422,6 @@ int32_t Find_BSTEventSink_SpellAttack_Event(PointerArray* array, void* const& it
 }   // namespace ns_Find_BSTEventSink_SpellAttack_Event
 
 // @f4 0x140f46f80
-namespace ns_Find_HeldStateHandler {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2455,10 +2436,8 @@ int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t
     }
     return index;
 }
-}   // namespace ns_Find_HeldStateHandler
 
 // @f4 0x140f46fd0
-namespace ns_Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler {
 // A qword array with its element count.  The element data pointer is at offset 0
 // and the count at offset 0x10; the layout follows from the search's accesses.
 struct QwordArray {
@@ -2479,10 +2458,8 @@ int Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler(QwordArray* a
     }
     return found;
 }
-}   // namespace ns_Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler
 
 // @f4 0x140f47020
-namespace ns_Find_PlayerInputHandler_ArrayEqualFunctor {
 struct PointerSearchArray
 {
     BSTArrayHeapAllocator allocator;
@@ -2501,7 +2478,6 @@ unsigned int FindPointerEntryFromIndex(PointerSearchArray* array, void* const* v
     }
     return result;
 }
-}   // namespace ns_Find_PlayerInputHandler_ArrayEqualFunctor
 
 // @f4 0x140f47070
 namespace ns_Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler {
@@ -4258,7 +4234,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Sp
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x140f486e0
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -4278,7 +4253,6 @@ uint32_t BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add(KeywordPointerArray
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add
 
 // @f4 0x140f48740
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add {
@@ -4556,20 +4530,16 @@ void BSTArray_DestructItems_SpellAttack()
 }   // namespace ns_BSTArray_DestructItems_SpellAttack
 
 // @f4 0x140f48c80
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140f48c90
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140f48ca0
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -4744,7 +4714,6 @@ void LookHandler::HandleEvent(LocalMouseMoveEvent* a_event)
 }   // namespace ns_LookHandler_HandleEvent_MouseMoveEvent
 
 // @f4 0x140f49d60
-namespace ns_MovementHandler_HandleEvent_ThumbstickEvent {
 struct TargetContainer
 {
     uint8_t unk00[0x10];
@@ -4773,7 +4742,6 @@ extern "C" void MovementHandler_HandleEvent_ThumbstickEvent(TargetContainer* des
     dest->inner->field04 = src->field3c;
     src->field24 = 1;
 }
-}   // namespace ns_MovementHandler_HandleEvent_ThumbstickEvent
 
 // @f4 0x140f4afe0
 namespace ns_AttackBlockHandler_HandlePowerAttacks {
@@ -5616,7 +5584,6 @@ void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140f4c4a0
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5630,10 +5597,8 @@ void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140f4c500
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5647,10 +5612,8 @@ void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage,
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140f4c590
-namespace ns_AttackBlockHandler_SetHeldStateActive {
 // Reasoned: sets the flag at 0x20; turning it off clears the value at 0x72.
 struct AttackBlockHandler_SetHeldStateActive_Object
 {
@@ -5672,7 +5635,6 @@ void AttackBlockHandler_SetHeldStateActive_Object::AttackBlockHandler_SetHeldSta
         value2 = 0;
     }
 }
-}   // namespace ns_AttackBlockHandler_SetHeldStateActive
 
 // @f4 0x140f4c5a0
 namespace ns_HeldStateHandler_SetHeldStateActive {
@@ -5727,13 +5689,11 @@ void BSInputEventUser_SetInputEventHandlingEnabled(UnknownRecord* record, unsign
 }   // namespace ns_BSInputEventUser_SetInputEventHandlingEnabled
 
 // @f4 0x140f4c5d0
-namespace ns_PlayerCharacter_SetLoopingActivateRef {
 // src: reasoned - copy int from arg2 into 0xa5c
 void PlayerCharacter_SetLoopingActivateRef(void* self, void* other)
 {
     *(int *)&((fields::PlayerCharacter *)self)->hLoopingActivateRef_iBits = *(int*)other;
 }
-}   // namespace ns_PlayerCharacter_SetLoopingActivateRef
 
 // @f4 0x140f4c5e0
 namespace ns_HeldStateHandler_SetTriggerForceRelease {
@@ -6943,7 +6903,6 @@ void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedO
 }   // namespace ns_BSTEventSource_SpellAttack_Event_UnregisterSink
 
 // @f4 0x140f4d090
-namespace ns_AttackBlockHandler_UpdateHeldStateActive {
 struct TargetStruct
 {
     uint8_t unk00[0x20];
@@ -6962,10 +6921,8 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
         self->unk20 = 1;
     }
 }
-}   // namespace ns_AttackBlockHandler_UpdateHeldStateActive
 
 // @f4 0x140f4d0b0
-namespace ns_MovementUtils_WrapEulerAngleVector {
 float fmodf_2(float, float);
 
 extern float real_c0490fdb;
@@ -7018,7 +6975,6 @@ float MovementUtils_WrapEulerAngleVector(ObservedLayout1* typed1)
         }
     }
 }
-}   // namespace ns_MovementUtils_WrapEulerAngleVector
 
 // @f4 0x142ab0180
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -7050,7 +7006,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerControls
 
 // @f4 0x142ab01c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerControls {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -7063,7 +7018,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerControls
 
 // @f4 0x142ab0210
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls {
@@ -7190,7 +7144,6 @@ void init_DEG_90_PlayerControls()
 }   // namespace ns_init_DEG_90_PlayerControls
 
 // @f4 0x142ab0300
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerControls {
 extern unsigned char EmptyIdentifierSC_PlayerControls[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7198,7 +7151,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerControls()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerControls, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerControls
 
 // @f4 0x142ab0380
 namespace ns_init_nsPlayerControls_HandlerArrayLock {
@@ -7364,7 +7316,6 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerControls()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerControls
 
 // @f4 0x142be57f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7379,7 +7330,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls
 
 // @f4 0x142be5850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls {

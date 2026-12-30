@@ -214,7 +214,6 @@ void hkDataClass_getVersion(Object* apArg1)
 }   // namespace ns_hkDataClass_getVersion
 
 // @f4 0x1417d4d50
-namespace ns_hkDataClassDict_getVersion {
 // src: PC_PDB_2019 0x1417d4d50  virtual int hkDataClassDict::getVersion() const
 struct hkDataClassDict_getVersion
 {
@@ -227,7 +226,6 @@ int hkDataClassDict_getVersion::get() const
 {
     return value;
 }
-}   // namespace ns_hkDataClassDict_getVersion
 
 // @f4 0x1417d4d60
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
@@ -1345,14 +1343,12 @@ unsigned int hkDataObjectDict::isValid(int it) const
 }   // namespace ns_hkDataObjectDict_isValid
 
 // @f4 0x1417d5630
-namespace ns_hkTypeManager_Type_isVoid {
 // src: reasoned; writes whether the first 32-bit value is 1 to *result and returns result. Name unknown.
 bool* hkTypeManager_Type_isVoid(const int* value, bool* result)
 {
     *result = *value == 1;
     return result;
 }
-}   // namespace ns_hkTypeManager_Type_isVoid
 
 // @f4 0x1417d5640
 namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_pushBack {
@@ -2735,7 +2731,6 @@ void RealArrayView_reserve(RealArrayView*)
 }   // namespace ns_RealArrayView_reserve
 
 // @f4 0x1417d6620
-namespace ns_StructArrayImplementation_reserve {
 struct Handler {
     virtual void unk00();
     virtual void unk08();
@@ -2761,7 +2756,6 @@ void StructArrayImplementation_reserve(HandlerList* list, uint32_t arg)
         list->entries[i].handler->unk18(arg);
     }
 }
-}   // namespace ns_StructArrayImplementation_reserve
 
 // @f4 0x1417d6680
 namespace ns_VariableIntArrayImplementation_reserve {
@@ -3362,12 +3356,10 @@ void hkDataWorldDict::ObjectTracker::retractCastedObject(hkDataObjectDict* obj, 
 }   // namespace ns_hkDataWorldDict_ObjectTracker_retractCastedObject
 
 // @f4 0x1417d6990
-namespace ns_StructArrayImplementation_Object_selfDestruct {
 // Does nothing (an empty override or callback).
 void StructArrayImplementation_Object_selfDestruct()
 {
 }
-}   // namespace ns_StructArrayImplementation_Object_selfDestruct
 
 // @f4 0x1417d69a0
 namespace ns_hkDataClassDict_selfDestruct {
@@ -4042,7 +4034,6 @@ void VariableIntArrayImplementation_setAll_uint(Object* apArg1)
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint
 
 // @f4 0x1417d6fc0
-namespace ns_VariableIntArrayImplementation_setAll_int64 {
 class VariableIntArrayImplementation_setAll_int64_Writer {
 public:
     virtual void Slot00();
@@ -4079,7 +4070,6 @@ void VariableIntArrayImplementation_setAll_int64_Writer::VariableIntArrayImpleme
         values++;
     }
 }
-}   // namespace ns_VariableIntArrayImplementation_setAll_int64
 
 // @f4 0x1417d7020
 namespace ns_VariableIntArrayImplementation_setAll_uint64 {
@@ -4338,7 +4328,6 @@ void ArrayOfTuplesImplementation_View_setAll_uchar(Container* container, uint8_t
 }   // namespace ns_ArrayOfTuplesImplementation_View_setAll_uchar
 
 // @f4 0x1417d7210
-namespace ns_ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict {
 // src: reasoned (the backing array: Set in slot 18)
 class Backing
 {
@@ -4389,7 +4378,6 @@ void ArrayOfTuplesView::ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict
         impl->backing->Set(start + i, values[i]);
     }
 }
-}   // namespace ns_ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict
 
 // @f4 0x1417d7290
 namespace ns_ArrayOfTuplesImplementation_View_setAll_float {
@@ -5051,7 +5039,6 @@ void ByteArrayImplementation_setInt64(Array* array, int i, unsigned char value)
 }   // namespace ns_ByteArrayImplementation_setInt64
 
 // @f4 0x1417d7700
-namespace ns_VariableIntArrayImplementation_setInt64 {
 struct IndexedPointerTable {
     uint8_t unk00[0x18];
     int32_t state;
@@ -5073,7 +5060,6 @@ void VariableIntArrayImplementation_setInt64(IndexedPointerTable* table, int ind
     size_t offset = static_cast<size_t>(static_cast<int64_t>(index));
     (*slot)[offset] = value;
 }
-}   // namespace ns_VariableIntArrayImplementation_setInt64
 
 // @f4 0x1417d7740
 namespace ns_ArrayOfTuplesImplementation_View_setInt64 {
@@ -5154,7 +5140,6 @@ void ByteArrayImplementation_setInt(Array* array, int i, unsigned char value)
 }   // namespace ns_ByteArrayImplementation_setInt
 
 // @f4 0x1417d7780
-namespace ns_VariableIntArrayImplementation_setInt {
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5194,7 +5179,6 @@ uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, ui
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
     return callResult1;
 }
-}   // namespace ns_VariableIntArrayImplementation_setInt
 
 // @f4 0x1417d77c0
 namespace ns_ArrayOfTuplesImplementation_View_setInt {
@@ -5933,7 +5917,6 @@ void RealArrayView_setSize(RealArrayView*)
 }   // namespace ns_RealArrayView_setSize
 
 // @f4 0x1417d7da0
-namespace ns_StructArrayImplementation_setSize {
 struct ChildEntry {
     uint64_t unk00;
     void* node;
@@ -5974,7 +5957,6 @@ void StructArrayImplementation_setSize(ChildContainer* container, uint32_t mode)
         node->vtable->apply(node, mode);
     }
 }
-}   // namespace ns_StructArrayImplementation_setSize
 
 // @f4 0x1417d7e10
 namespace ns_VariableIntArrayImplementation_setSize {
@@ -6180,11 +6162,9 @@ void ArrayOfTuplesImplementation_View_setString(const View* view, int index, voi
 }   // namespace ns_ArrayOfTuplesImplementation_View_setString
 
 // @f4 0x1417d8050
-namespace ns_hkDataArrayImpl_setString {
 void hkDataArrayImpl_setString()
 {
 }
-}   // namespace ns_hkDataArrayImpl_setString
 
 // @f4 0x1417d8060
 namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue {

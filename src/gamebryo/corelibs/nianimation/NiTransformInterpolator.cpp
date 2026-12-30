@@ -325,7 +325,6 @@ void NiTransformInterpolator::NiTransformInterpolator_SaveBinary(NiStream& strea
 }   // namespace ns_NiTransformInterpolator_SaveBinary
 
 // @f4 0x141c1ff30
-namespace ns_NiTransformInterpolator_IsEqual {
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
 class TransformInterpData {
 public:
@@ -400,7 +399,6 @@ bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolator
     }
     return true;
 }
-}   // namespace ns_NiTransformInterpolator_IsEqual
 
 // @f4 0x141c200d0
 namespace ns_NiTransformInterpolator_ctor_NiTransformData {
@@ -889,7 +887,6 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(Own
 }
 
 // @f4 0x141c20cc0
-namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -923,7 +920,6 @@ RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2
 
 // @f4 0x141c20e00
 namespace ns_NiTransformInterpolator_scalar_deleting_dtor {
@@ -1071,7 +1067,6 @@ void Object::NiPointer_NiTransformData_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiTransformData_Release
 
 // @f4 0x141c20fe0
-namespace ns_NiTransformInterpolator_SetTransformData {
 struct RefCountedObject {
     virtual void unk00();
     virtual void unk08();
@@ -1109,7 +1104,6 @@ void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedO
     *reinterpret_cast<uint32_t*>(&holder->unk42) = 0;
     holder->flags = 0;
 }
-}   // namespace ns_NiTransformInterpolator_SetTransformData
 
 // @f4 0x141c21020
 void NiInterpolator_Update();

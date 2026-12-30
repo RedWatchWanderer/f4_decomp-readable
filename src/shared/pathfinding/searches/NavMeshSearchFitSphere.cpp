@@ -973,7 +973,6 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere
 
 // @f4 0x1407871d0
-namespace ns_AStarQueue_BSFastNavmeshTriLocation_void_ctor {
 extern "C" {
     void memset_2(void* dest, void* src, size_t count);
 }
@@ -1010,7 +1009,6 @@ void* AStarQueue_BSFastNavmeshTriLocation_void_ctor(void* self) {
 
     return self;
 }
-}   // namespace ns_AStarQueue_BSFastNavmeshTriLocation_void_ctor
 
 // @f4 0x140787200
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_ctor {
@@ -1747,7 +1745,6 @@ uint32_t BSTArray_Add_BSFastNavmeshTriLocation_24(SmallArray* pThis, uint64_t* p
 }   // namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_24
 
 // @f4 0x140787bf0
-namespace ns_BSTArray_void_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1767,7 +1764,6 @@ uint32_t BSTArray_void_BSTArrayHeapAllocator_Add(PointerArray* array, void* cons
     }
     return index;
 }
-}   // namespace ns_BSTArray_void_BSTArrayHeapAllocator_Add
 
 // @f4 0x140787c50
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add {
@@ -2747,7 +2743,6 @@ void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_3(void* apArg1, void* ap
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_3
 
 // @f4 0x140788870
-namespace ns_BSTArray_DestructItems_NavMeshSearchFitSphere {
 class NiRefObject
 {
 public:
@@ -2778,7 +2773,6 @@ void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, u
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_NavMeshSearchFitSphere
 
 // @f4 0x1407888d0
 namespace ns_BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3 {

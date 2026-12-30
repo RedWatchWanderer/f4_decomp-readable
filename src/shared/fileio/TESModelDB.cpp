@@ -593,7 +593,6 @@ void MaterialQueueCollection::BSAutoQueuedResourceCollection_BSMaterialDB_Queued
 }   // namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_dtor
 
 // @f4 0x140137ba0
-namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -621,7 +620,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB
 
 // @f4 0x140137c20
 namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow {
@@ -1020,7 +1018,6 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
 }   // namespace ns_TESModelDB_TESProcessor_PostCreate
 
 // @f4 0x1429aa6d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB {
 extern unsigned char EmptyIdentifierSC_TESModelDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1028,4 +1025,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESModelDB, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB

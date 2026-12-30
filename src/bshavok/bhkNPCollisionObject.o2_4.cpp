@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x141d7e8b0
-namespace ns_bhkNPCollisionObject_CopyMembers {
 uint64_t NiCollisionObject_CopyMembers();
 class DispatchInterface_34 {
 public:
@@ -75,10 +74,8 @@ void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t a
         *reinterpret_cast<uint32_t*>(apDest + 0x28) = value971;
     }
 }
-}   // namespace ns_bhkNPCollisionObject_CopyMembers
 
 // @f4 0x141d7e930
-namespace ns_bhkNPCollisionObject_LoadBinary {
 // The part of the writer's vtable this function uses.  src: reasoned name
 struct ChunkWriter;
 
@@ -133,10 +130,8 @@ void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
     writer = aRecord->m_pWriter;
     writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
 }
-}   // namespace ns_bhkNPCollisionObject_LoadBinary
 
 // @f4 0x141d7e9d0
-namespace ns_bhkNPCollisionObject_LinkObject {
 // An object whose flags live at offset 0x108.
 struct FlagValue {
     uint64_t reserved[33];   // 0x00 .. 0x107
@@ -198,10 +193,8 @@ void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
         }
     }
 }
-}   // namespace ns_bhkNPCollisionObject_LinkObject
 
 // @f4 0x141d7ea60
-namespace ns_bhkNPCollisionObject_RegisterStreamables {
 struct Event;
 struct EventTarget;
 
@@ -234,10 +227,8 @@ void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* event
         }
     }
 }
-}   // namespace ns_bhkNPCollisionObject_RegisterStreamables
 
 // @f4 0x141d7eaa0
-namespace ns_bhkNPCollisionObject_SaveBinary {
 uint64_t NiCollisionObject_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -288,7 +279,6 @@ uint64_t bhkNPCollisionObject_SaveBinary(uint64_t self, uint64_t arStream)
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult4);
     return callResult4;
 }
-}   // namespace ns_bhkNPCollisionObject_SaveBinary
 
 // @f4 0x141d7eb20
 namespace ns_bhkNPCollisionObject_CreateObject {

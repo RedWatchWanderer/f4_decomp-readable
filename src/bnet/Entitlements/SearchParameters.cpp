@@ -6,7 +6,6 @@
 #include <stdlib.h>
 
 // @f4 0x1426cd060
-namespace ns_bnet_Entitlements_SearchParameters_GetCategoryId {
 struct Source
 {
     uint8_t pad0[8];
@@ -37,7 +36,6 @@ Dest* bnet_Entitlements_SearchParameters_GetCategoryId(Source* src, Dest* dst)
     }
     return dst;
 }
-}   // namespace ns_bnet_Entitlements_SearchParameters_GetCategoryId
 
 // @f4 0x1426cd0c0
 namespace ns_bnet_Entitlements_SearchParameters_GetFranchiseId {
@@ -107,7 +105,6 @@ Opt* bnet_Entitlements_SearchParameters_GetPageSize(Src* src, Opt* out) {
 }   // namespace ns_bnet_Entitlements_SearchParameters_GetPageSize
 
 // @f4 0x1426cd180
-namespace ns_bnet_Entitlements_SearchParameters_GetPlatformId {
 struct OptionalValue {
   volatile int value;
   uint64_t reserved1;
@@ -123,10 +120,8 @@ uint32_t * bnet_Entitlements_SearchParameters_GetPlatformId(int64_t argument1,ui
   }
   return argument2;
 }
-}   // namespace ns_bnet_Entitlements_SearchParameters_GetPlatformId
 
 // @f4 0x1426cd1b0
-namespace ns_bnet_Entitlements_SearchParameters_GetProductId {
 class Optional
 {
 public:
@@ -153,4 +148,3 @@ Optional* bnet_Entitlements_SearchParameters_GetProductId(Optional* source, Opti
     }
     return target;
 }
-}   // namespace ns_bnet_Entitlements_SearchParameters_GetProductId

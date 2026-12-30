@@ -2574,12 +2574,10 @@ void* Object::bhkCharacterController_GetBSReference(uint32_t id)
 }   // namespace ns_bhkCharacterController_GetBSReference
 
 // @f4 0x141d99810
-namespace ns_bhkCharacterController_DisableLODDistanceCheck {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt37CToBF800000(uint32_t* fields) {
     fields[223] = 0xbf800000;
 }
-}   // namespace ns_bhkCharacterController_DisableLODDistanceCheck
 
 // @f4 0x141d9a530
 namespace ns_bhkCharacterController_MoveImmobile {
@@ -3706,7 +3704,6 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* wor
 }   // namespace ns_bhkCharacterController_IsShapeConsideredPenetrating
 
 // @f4 0x141d9dd30
-namespace ns_bhkCharacterController_CheckLayerPenetration {
 bool bhkCharacterController_CheckLayerPenetration(int type)
 {
     if (type == 4 || type == 5 || type == 6 || type == 7 ||
@@ -3718,7 +3715,6 @@ bool bhkCharacterController_CheckLayerPenetration(int type)
     }
     return true;
 }
-}   // namespace ns_bhkCharacterController_CheckLayerPenetration
 
 // @f4 0x141d9dda0
 namespace ns_notImplementedClosestPoints_bhkCharacterController {
@@ -3745,12 +3741,10 @@ void notImplementedShapeCast_bhkCharacterController()
 }   // namespace ns_notImplementedShapeCast_bhkCharacterController
 
 // @f4 0x141d9ddd0
-namespace ns_nopShapeCast_bhkCharacterController {
 // Does nothing (an empty override or callback).
 void nopShapeCast_bhkCharacterController()
 {
 }
-}   // namespace ns_nopShapeCast_bhkCharacterController
 
 // @f4 0x141d9dde0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_bhkCharacterController {
@@ -6688,7 +6682,6 @@ void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
 }   // namespace ns_hkRefPtr_bhkCharacterState_dtor
 
 // @f4 0x141da1f10
-namespace ns_hkRefPtr_hknpCapsuleShape_dtor {
 struct hkRefPtr_hknpCapsuleShape_dtor_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -6714,7 +6707,6 @@ void hkRefPtr_hknpCapsuleShape_dtor(hkRefPtr_hknpCapsuleShape_dtor_Object** poin
     }
     *pointer = 0;
 }
-}   // namespace ns_hkRefPtr_hknpCapsuleShape_dtor
 
 // @f4 0x141da1f70
 namespace ns_hkRefPtr_hknpCharacterStateManager_dtor {
@@ -7260,7 +7252,6 @@ void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject
 }   // namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign
 
 // @f4 0x141da24b0
-namespace ns_hkRefPtr_hknpCharacterStateManager_operator_assign {
 void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7284,7 +7275,6 @@ void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, Sha
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpCharacterStateManager_operator_assign
 
 // @f4 0x141da2540
 namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController {
@@ -8916,7 +8906,6 @@ float bhkCharacterController_QActorHeight(Object* apArg1)
 }   // namespace ns_bhkCharacterController_QActorHeight
 
 // @f4 0x141da4af0
-namespace ns_bhkCharacterControllerCinfo_QActorHeight {
 struct Record
 {
     unsigned __int64 unk00;
@@ -8937,7 +8926,6 @@ float bhkCharacterControllerCinfo_QActorHeight(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_bhkCharacterControllerCinfo_QActorHeight
 
 // @f4 0x141da4b00
 namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer {
@@ -9609,11 +9597,9 @@ HashSlot* hkArrayBase_hknpShapeInstance_reserve(HashTable* table, HashSlot* slot
 }   // namespace ns_hkArrayBase_hknpShapeInstance_reserve
 
 // @f4 0x141da5510
-namespace ns_hknpCharacterState_enterState {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterState_enterState() {
 }
-}   // namespace ns_hknpCharacterState_enterState
 
 // @f4 0x141da5520
 namespace ns_NiPointer_bhkNPCollisionObject_getPtr {
@@ -9918,7 +9904,6 @@ void init_bhkCharacterControllerCinfo_spDefaultConvexShape()
 }   // namespace ns_init_bhkCharacterControllerCinfo_spDefaultConvexShape
 
 // @f4 0x142af7c20
-namespace ns_init_CharNonVertSC {
 extern __m128 xmm_00000000000000003f8000003f800000;
 extern __m128 CharNonVertSC;
 
@@ -9926,7 +9911,6 @@ extern __m128 CharNonVertSC;
 void init_CharNonVertSC() {
     CharNonVertSC = xmm_00000000000000003f8000003f800000;
 }
-}   // namespace ns_init_CharNonVertSC
 
 // @f4 0x142af7c30
 namespace ns_init_bAllowCharacterBumper {

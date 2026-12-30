@@ -51,7 +51,6 @@ void* getVtablehkxSparselyAnimatedBool()
 }
 
 // @f4 0x141ab8660
-namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ab8660  hkArrayBase<hkBool>::hkArrayBase<hkBool>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 {
@@ -61,10 +60,8 @@ struct hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag::hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ab8670
-namespace ns_hkArrayBase_hkBool_ctor {
 // src: PC_PDB_2019 0x141ab8670  hkArrayBase<hkBool>::hkArrayBase<hkBool>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkBool_ctor
 {
@@ -74,7 +71,6 @@ struct hkArrayBase_hkBool_ctor
 hkArrayBase_hkBool_ctor::hkArrayBase_hkBool_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkBool_ctor
 
 // @f4 0x141ab8680
 namespace ns_hkxSparselyAnimatedBool_ctor {

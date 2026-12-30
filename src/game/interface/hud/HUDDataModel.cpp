@@ -218,7 +218,6 @@ GameUIModel::~GameUIModel()
 }   // namespace ns_GameUIModel_dtor
 
 // @f4 0x140a510c0
-namespace ns_GameUIModel_GetFaderColor {
 
 struct GameUIModelLayout
 {
@@ -252,7 +251,6 @@ bool GameUIModel_GetFaderColor(const GameUIModelLayout* self, NiColorA& arFaderC
         arFaderColor = p->color;
     return p->valid;
 }
-}   // namespace ns_GameUIModel_GetFaderColor
 
 // @f4 0x140a51170
 namespace ns_GameUIModel_OnIdle_PollControls {
@@ -499,7 +497,6 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
 }   // namespace ns_GameUIModel_ProcessEvent_SaveLoadMessageTypeEvent
 
 // @f4 0x140a514c0
-namespace ns_GameUIModel_ProcessEvent_ColorUpdateEvent {
 void GameUIModel_SetGameColors();
 
 int GameUIModel_ProcessEvent_ColorUpdateEvent()
@@ -507,7 +504,6 @@ int GameUIModel_ProcessEvent_ColorUpdateEvent()
     GameUIModel_SetGameColors();
     return 0;
 }
-}   // namespace ns_GameUIModel_ProcessEvent_ColorUpdateEvent
 
 // @f4 0x140a514e0
 namespace ns_GameUIModel_ProcessEvent_RevertPlayerCharacterEvent {
@@ -1589,7 +1585,6 @@ int32_t Find_ConditionBoyEvent_ArrayEqualFunctor(BSTPointerArray* array, void* c
 }   // namespace ns_Find_ConditionBoyEvent_ArrayEqualFunctor
 
 // @f4 0x140a52c00
-namespace ns_Find_BSTEventSink_ConditionBoyEvent {
 struct HandleArray
 {
     uint64_t* entries;
@@ -1612,7 +1607,6 @@ int32_t HandleArray::Find_BSTEventSink_ConditionBoyEvent(const uint64_t* value)
     }
     return result;
 }
-}   // namespace ns_Find_BSTEventSink_ConditionBoyEvent
 
 // @f4 0x140a52c50
 namespace ns_Find_FaderMenuDisplayState_ArrayEqualFunctor {
@@ -5577,7 +5571,6 @@ EventSource::EventSource()
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ctor
 
 // @f4 0x140a57b50
-namespace ns_HUDAmmoCountModel_ctor {
 void BSTValueEventSource_PlayerAmmoCountEvent_ctor(void* apThis);
 
 void* HUDAmmoCountModel_ctor(void* apThis)
@@ -5585,7 +5578,6 @@ void* HUDAmmoCountModel_ctor(void* apThis)
 	BSTValueEventSource_PlayerAmmoCountEvent_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_HUDAmmoCountModel_ctor
 
 // @f4 0x140a57b70
 namespace ns_HUDEnemyHealthDisplayEvent_ctor {
@@ -11134,7 +11126,6 @@ void BSTSingletonSDMBase_InitSDM_HUDDataModel()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDDataModel
 
 // @f4 0x140a5cf20
-namespace ns_BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_IsEqualValue {
 // src: reasoned name. An object with an enabled flag at +0x8.
 struct EnabledAt8 {
     char unk00[0x8];
@@ -11151,7 +11142,6 @@ bool BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_IsEqualValue(EnabledAt8* o
     }
     return false;
 }
-}   // namespace ns_BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_IsEqualValue
 
 // @f4 0x140a5cf50
 namespace ns_BSTSingletonSDM_KillSDM_ColorUpdateEvent {

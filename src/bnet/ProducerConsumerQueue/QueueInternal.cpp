@@ -42,7 +42,6 @@ void bnet_ProducerConsumerQueue_QueueInternal_dtor(void)
 }
 
 // @f4 0x1425fc920
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_Enqueue {
 extern "C" void std_vector_Reserve_Job(void* self, int32_t flag);
 
 struct Container {
@@ -78,7 +77,6 @@ extern "C" void bnet_ProducerConsumerQueue_QueueInternal_Enqueue(Container* self
     }
     self->unk08 += 0x10;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_Enqueue
 
 // @f4 0x1425fcbb0
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_IsEmpty {

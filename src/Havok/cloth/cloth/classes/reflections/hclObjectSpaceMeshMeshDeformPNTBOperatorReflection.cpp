@@ -183,7 +183,6 @@ void* DeletehclObjectSpaceMeshMeshDeformPNTBOperator(void* object, uint32_t flag
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_scalar_deleting_dtor
 
 // @f4 0x141dfde70
-namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate {
 // Memory allocator interface; slot 4 frees a buffer of a given size.
 class BufferAllocator
 {
@@ -220,10 +219,8 @@ void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearA
     data = 0;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate
 
 // @f4 0x141dfded0
-namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkDataAllocator
 {
 public:
@@ -258,7 +255,6 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUn
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141dfdf50
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB {

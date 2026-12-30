@@ -6,7 +6,6 @@
 #include "types/bhkWorld.h"
 
 // @f4 0x14007f160
-namespace ns_ExtraHavok_dtor {
 // src: RTTI (the listing's vtable symbols ??_7ExtraHavok@@6B@ and ??_7BSExtraData@@6B@ name the class).
 
 
@@ -41,4 +40,3 @@ ExtraHavok::~ExtraHavok()
     body = nullptr;
     world = nullptr;
 }
-}   // namespace ns_ExtraHavok_dtor

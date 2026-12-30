@@ -54,7 +54,6 @@ bool TESProduceForm_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_TESProduceForm_lambda_4b841932_operator_call
 
 // @f4 0x140161e80
-namespace ns_TESProduceForm_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -78,7 +77,6 @@ int TESProduceForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     }
     return true;
 }
-}   // namespace ns_TESProduceForm_lambda_b4f61d57_operator_call
 
 // @f4 0x140161ee0
 namespace ns_TESProduceForm_lambda_8070c6ed_operator_call {
@@ -191,15 +189,12 @@ void TESProduceForm::InitializeDataComponent()
 }   // namespace ns_TESProduceForm_InitializeDataComponent
 
 // @f4 0x140161fd0
-namespace ns_TESProduceForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESProduceForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESProduceForm_ClearDataComponent
 
 // @f4 0x140161fe0
-namespace ns_TESProduceForm_CopyComponent {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char TESProduceForm_RTTI_Type_Descriptor[];
@@ -222,7 +217,6 @@ void TESProduceForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     *reinterpret_cast<uint32_t*>(self + 0x18) = value6;
     return;
 }
-}   // namespace ns_TESProduceForm_CopyComponent
 
 // @f4 0x140162040
 namespace ns_TESProduceForm_InitComponent {
@@ -692,7 +686,6 @@ void TESHarvestEvent_NotifyOfHarvest(uint64_t first, uint64_t second, uint64_t t
 }   // namespace ns_TESHarvestEvent_NotifyOfHarvest
 
 // @f4 0x140162a40
-namespace ns_TESProduceForm_lambda_1649b116_operator_call {
 // src: reasoned callback enabling an object with a nonempty virtual query.
 uint32_t EnableQueriedObject(void *, void *object) {
   typedef void *(*Query)(void *);
@@ -703,7 +696,6 @@ uint32_t EnableQueriedObject(void *, void *object) {
   }
   return 0;
 }
-}   // namespace ns_TESProduceForm_lambda_1649b116_operator_call
 
 // @f4 0x140162a80
 namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl {
@@ -767,7 +759,6 @@ int TESProduceForm_lambda_1649b116_helper_func_cdecl(Object* object)
 }   // namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl
 
 // @f4 0x140162ad0
-namespace ns_TESProduceForm_lambda_71105d9a_operator_call {
 // src: reasoned callback disabling an object with a nonempty virtual query.
 uint32_t DisableQueriedObject(void *, void *object) {
   typedef void *(*Query)(void *);
@@ -778,7 +769,6 @@ uint32_t DisableQueriedObject(void *, void *object) {
   }
   return 0;
 }
-}   // namespace ns_TESProduceForm_lambda_71105d9a_operator_call
 
 // @f4 0x140162b10
 namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl {
@@ -939,7 +929,6 @@ bool TESProduceForm_lambda_24aa363e_helper_func_cdecl(void** handle)
 }   // namespace ns_TESProduceForm_lambda_24aa363e_helper_func_cdecl
 
 // @f4 0x140162e10
-namespace ns_Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -954,7 +943,6 @@ int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* ar
     }
     return index;
 }
-}   // namespace ns_Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor
 
 // @f4 0x140162e60
 namespace ns_Find_BSTEventSink_TESHarvestEvent_ItemHarvested {
@@ -1956,7 +1944,6 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESProduceForm_scalar_deleting_dtor
 
 // @f4 0x140163c50
-namespace ns_BSTArray_Add_TESHarvestEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1976,7 +1963,6 @@ uint32_t BSTArray_Add_TESHarvestEvent(PointerArray* array, void* const& item) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESHarvestEvent
 
 // @f4 0x140163cb0
 namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add {
@@ -2086,15 +2072,12 @@ void BSTArray_DestructItems_TESHarvestEvent()
 }   // namespace ns_BSTArray_DestructItems_TESHarvestEvent
 
 // @f4 0x140163e60
-namespace ns_BSTArray_DestructItems_PickRefStateChangedEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PickRefStateChangedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_PickRefStateChangedEvent
 
 // @f4 0x140163e70
-namespace ns_BSTOptional_bool_DestructValue {
 struct UnkObject {
     uint8_t unk00;
     uint8_t unk01;
@@ -2103,7 +2086,6 @@ struct UnkObject {
 void BSTOptional_bool_DestructValue(UnkObject* self) {
     self->unk01 = 0;
 }
-}   // namespace ns_BSTOptional_bool_DestructValue
 
 // @f4 0x140163f60
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PickRefStateChangedEvent {
@@ -2796,7 +2778,6 @@ void init_DEG_1_TESProduceForm()
 }   // namespace ns_init_DEG_1_TESProduceForm
 
 // @f4 0x1429aca70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESProduceForm {
 extern unsigned char EmptyIdentifierSC_TESProduceForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2804,7 +2785,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESProduceForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESProduceForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESProduceForm
 
 // @f4 0x1429aca80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESProduceForm {
@@ -2938,7 +2918,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESProduceForm()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESProduceForm
 
 // @f4 0x142b581f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESProduceForm {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -2968,7 +2947,6 @@ void ReleaseObjectHandleTable()
         }
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESProduceForm
 
 // @f4 0x142b58280
 namespace ns_atexit_TESHarvestEvent_anonymous_namespace_QEventSource_evtSource {

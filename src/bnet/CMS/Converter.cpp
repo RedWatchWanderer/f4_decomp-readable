@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x1426d3be0
-namespace ns_bnet_CMS_Converter_ConvertMessage {
 struct JsonObject;
 struct ErrorMessage;
 struct EscapedStringView {
@@ -139,4 +138,3 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   *status = 0;
   return true;
 }
-}   // namespace ns_bnet_CMS_Converter_ConvertMessage

@@ -149,7 +149,6 @@ void BGSMusicTrack_dtor(Object* apThis)
 }   // namespace ns_BGSMusicTrack_dtor
 
 // @f4 0x1404ba280
-namespace ns_BGSMusicTrack_InitItem {
 struct Part;
 void TESCondition_InitItem(Part* part);
 
@@ -167,15 +166,12 @@ void Owner::BGSMusicTrack_InitItem()
     if (part)
         TESCondition_InitItem(part);
 }
-}   // namespace ns_BGSMusicTrack_InitItem
 
 // @f4 0x1404ba2a0
-namespace ns_BGSMusicTrack_IsConditionChunk {
 bool BGSMusicTrack_IsConditionChunk(void*, uint32_t value2)
 {
     return value2 == 0x43544943;
 }
-}   // namespace ns_BGSMusicTrack_IsConditionChunk
 
 // @f4 0x1404ba2b0
 namespace ns_BGSMusicTrack_LoadConditions {
@@ -412,7 +408,6 @@ void init_DEG_1_BGSMusicTrack()
 }   // namespace ns_init_DEG_1_BGSMusicTrack
 
 // @f4 0x1429d0540
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack {
 extern unsigned char EmptyIdentifierSC_BGSMusicTrack[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -420,7 +415,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMusicTrack, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack
 
 // @f4 0x1429d0550
 extern float fHk2BSScaleSC_BGSMusicTrack;
@@ -498,7 +492,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack
 
 // @f4 0x142b6bd90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMusicTrack {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -513,4 +506,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMusicTrack

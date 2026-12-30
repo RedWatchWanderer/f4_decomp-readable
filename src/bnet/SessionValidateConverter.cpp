@@ -8,7 +8,6 @@
 #include <chrono>
 
 // @f4 0x1426c5510
-namespace ns_bnet_SessionValidateConverter_CreateValidateSessionData {
 // The SDK's free hook (StdAllocator::deallocate calls through it).
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -375,4 +374,3 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
         }
     }
 }
-}   // namespace ns_bnet_SessionValidateConverter_CreateValidateSessionData

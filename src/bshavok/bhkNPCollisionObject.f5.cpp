@@ -9,7 +9,6 @@
 #include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x141d815a0
-namespace ns_bhkNPCollisionObject_ForceNewDynamicMotion {
 
 
 
@@ -128,4 +127,3 @@ void bhkNPCollisionObject::ForceNewDynamicMotion(float afMassOrDensity)
     hknpMotionId kMotionId = spSystem->accessWorld()->createMotion(kMotionCinfo);
     spSystem->accessWorld()->setBodyMotion(GetBodyId(), kMotionId, hknpWorld::REBUILD_CACHES);
 }
-}   // namespace ns_bhkNPCollisionObject_ForceNewDynamicMotion

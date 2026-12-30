@@ -2006,7 +2006,6 @@ uint32_t CombatMagicCasterOffensive_GetObjectType() {
 }
 
 // @f4 0x141055460
-namespace ns_CombatMagicCasterWard_GetCategory {
 extern float fCombatMagicBuffDuration_uValue_str; // the threshold
 
 struct CombatMagicCasterWard_GetCategory_Data
@@ -2028,7 +2027,6 @@ int32_t CombatMagicCasterWard_GetCategory_Owner::CombatMagicCasterWard_GetCatego
 {
     return (fCombatMagicBuffDuration_uValue_str > data->value) + 2;
 }
-}   // namespace ns_CombatMagicCasterWard_GetCategory
 
 // @f4 0x141055480
 namespace ns_CombatMagicCasterWard_CheckShouldEquip {

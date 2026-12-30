@@ -170,7 +170,6 @@ unsigned __int64 bnet_GlobalInfo_GetProduct()
 }
 
 // @f4 0x14264bc50
-namespace ns_bnet_GlobalInfo_GetServerToken {
 extern char str_empty;
 
 class BGSProcedureRangeExecState
@@ -183,7 +182,6 @@ const void* BGSProcedureRangeExecState::bnet_GlobalInfo_GetServerToken() const
 {
     return &str_empty;
 }
-}   // namespace ns_bnet_GlobalInfo_GetServerToken
 
 // @f4 0x14264bc60
 namespace ns_bnet_GlobalInfo_GetSuspendTimePoint {

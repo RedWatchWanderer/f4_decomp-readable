@@ -97,7 +97,6 @@ void WorkshopMenu_PreDisplay(Object* apArg1)
 }   // namespace ns_WorkshopMenu_PreDisplay
 
 // @f4 0x140befe30
-namespace ns_WorkshopMenu_CloseWorkshop {
 void Workshop_RequestExitWorkshop();
 
 void WorkshopMenu_CloseWorkshop(void)
@@ -105,7 +104,6 @@ void WorkshopMenu_CloseWorkshop(void)
     Workshop_RequestExitWorkshop();
     return;
 }
-}   // namespace ns_WorkshopMenu_CloseWorkshop
 
 // @f4 0x140befe40
 namespace ns_WorkshopMenu_ShouldHandleEvent {
@@ -1065,7 +1063,6 @@ FXWorkshopMenu* WorkshopMenu_FXWorkshopMenu_ctor(FXWorkshopMenu* menu) {
 }   // namespace ns_WorkshopMenu_FXWorkshopMenu_ctor
 
 // @f4 0x140bf79b0
-namespace ns_DisplayItemModel_ctor_TESForm {
 extern void BaseLoadedInventoryModel_ctor_TESForm(void *object, void *first, void *second, void *third,
                           float scale);
 // src: reasoned — initializes a base object and its trailing identifier and
@@ -1083,7 +1080,6 @@ void *InitializeTrailingWordRecord(void *object, void *first, void *second,
   *reinterpret_cast<uint16_t *>(data + 0x4C) = high;
   return object;
 }
-}   // namespace ns_DisplayItemModel_ctor_TESForm
 
 // @f4 0x140bf7a10
 namespace ns_Workshop_GetWorkshopMenuNodeOriginFileIndex {
@@ -7106,7 +7102,6 @@ void WorkshopMenuGeometry_dtor(char* self)
 }   // namespace ns_WorkshopMenuGeometry_dtor
 
 // @f4 0x140bff150
-namespace ns_BSTSmartPointer_operator_assign_WorkshopMenuGeometry {
 // A reference-counted object with a virtual destructor; the count lives at +0x18.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -7134,7 +7129,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* 
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_WorkshopMenuGeometry
 
 // @f4 0x140bff190
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemLoadTask {
@@ -7161,7 +7155,6 @@ RefCounted** NiPointer_operator_assign_NewInventoryMenuItemLoadTask(RefCounted**
 }   // namespace ns_NiPointer_operator_assign_NewInventoryMenuItemLoadTask
 
 // @f4 0x140bff1d0
-namespace ns_std_unique_ptr_operator_assign_WorkshopMenu {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -7187,7 +7180,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_WorkshopMenu
 
 // @f4 0x140bff450
 namespace ns_BSTEventSink_Workshop_BuildableAreaEvent_scalar_deleting_dtor {
@@ -7316,7 +7308,6 @@ void* BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor(void* apArg1,
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor
 
 // @f4 0x140bff5a0
-namespace ns_BSTTuple_scalar_deleting_dtor_nsInventory3DManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7342,7 +7333,6 @@ void* BSTTuple_scalar_deleting_dtor_nsInventory3DManager(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_BSTTuple_scalar_deleting_dtor_nsInventory3DManager
 
 // @f4 0x140bff610
 namespace ns_WorkshopMenu_FXWorkshopMenu_scalar_deleting_dtor {
@@ -7396,7 +7386,6 @@ void* ScalarDeletingDestructor(nsInventory3DManager::NewInventoryMenuItemLoadTas
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_scalar_deleting_dtor
 
 // @f4 0x140bff6d0
-namespace ns_WorkshopMenu_scalar_deleting_dtor {
 extern "C" void WorkshopMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -7416,7 +7405,6 @@ void *ObjectStub::WorkshopMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_WorkshopMenu_scalar_deleting_dtor
 
 // @f4 0x140bff710
 namespace ns_WorkshopMenuGeometry_scalar_deleting_dtor {
@@ -7711,7 +7699,6 @@ uint32_t BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoi
 }   // namespace ns_BSTArray_AddUninitialized_nsInventory3DManager
 
 // @f4 0x140bffb40
-namespace ns_WorkshopMenuGeometry_BackgroundTaskFinishedLoading {
 // Reasoned: hands the object at 0x20 to IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject (with the flag set) when there is one.
 struct WorkshopMenuGeometry_BackgroundTaskFinishedLoading_Owner
 {
@@ -7727,7 +7714,6 @@ void WorkshopMenuGeometry_BackgroundTaskFinishedLoading_Owner::WorkshopMenuGeome
     if (object)
         IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(object, true);
 }
-}   // namespace ns_WorkshopMenuGeometry_BackgroundTaskFinishedLoading
 
 // @f4 0x140bffb60
 namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Clear {
@@ -7958,7 +7944,6 @@ void ReleaseRange(ElementArray* self, uint32_t index, uint32_t count)
 }   // namespace ns_BSTArray_DestructItems_nsInventory3DManager
 
 // @f4 0x140bffde0
-namespace ns_BSTInterpolator_GetCurrent_float {
 extern "C" float BSTInterpolator_GetInterpolationValue_float(void* self);
 
 extern "C" void BSTInterpolator_GetCurrent(void* self, float* out)
@@ -7968,7 +7953,6 @@ extern "C" void BSTInterpolator_GetCurrent(void* self, float* out)
     float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
     *out = lo + (hi - lo) * t;
 }
-}   // namespace ns_BSTInterpolator_GetCurrent_float
 
 // @f4 0x140bffe60
 namespace ns_BSTInterpolator_GetInterpolationValue_float {
@@ -8503,15 +8487,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu
 
 // @f4 0x142a8dbc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_WorkshopMenu {
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void BSReadWriteLock_ctor(void *object);
 
 void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_WorkshopMenu() { BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock); }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_WorkshopMenu
 
 // @f4 0x142a8dbd0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_WorkshopMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8524,7 +8505,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_WorkshopMenu
 
 // @f4 0x142a8dc20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMenu {
@@ -8616,7 +8596,6 @@ void init_DEG_1_WorkshopMenu()
 }   // namespace ns_init_DEG_1_WorkshopMenu
 
 // @f4 0x142a8dcc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkshopMenu {
 extern unsigned char EmptyIdentifierSC_WorkshopMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8624,7 +8603,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_WorkshopMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WorkshopMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkshopMenu
 
 // @f4 0x142a8dd30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_WorkshopMenu {

@@ -180,7 +180,6 @@ namespace Umbra
 }   // namespace ns_Umbra_UnionFind_unsigned_int_dtor
 
 // @f4 0x1428e7620
-namespace ns_Umbra_UnionFind_unsigned_int_clear {
 // A block allocator whose third vtable slot releases a block.
 class BlockAllocator
 {
@@ -211,7 +210,6 @@ void Umbra_UnionFind_unsigned_int_clear(unsigned char* self)
     Umbra_Array_int_reset(self + 0x30, 0);
     Umbra_Array_int_reset(self + 0x48, 0);
 }
-}   // namespace ns_Umbra_UnionFind_unsigned_int_clear
 
 // @f4 0x1428ea240
 namespace ns_Umbra_UnionFind_unsigned_int_findSet {

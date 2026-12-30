@@ -85,12 +85,10 @@ void* BSTextureDB_NameContext_ctor(char* apThis, const char* apName)
 }   // namespace ns_BSTextureDB_NameContext_ctor
 
 // @f4 0x141c95d50
-namespace ns_BSTextureDB_NameContext_dtor {
 // Does nothing (an empty override or callback).
 void BSTextureDB_NameContext_dtor()
 {
 }
-}   // namespace ns_BSTextureDB_NameContext_dtor
 
 // @f4 0x141c95e90
 namespace ns_BSTextureDB_KillSDM {
@@ -1065,7 +1063,6 @@ void BSTextureDB::SetTexture(NiTexture* apTexture)
 }   // namespace ns_BSTextureDB_SetTexture
 
 // @f4 0x141c97800
-namespace ns_BSTextureDB_GetTexture_BSFileEntry {
 class Counted {
 public:
     virtual void Slot00();
@@ -1085,7 +1082,6 @@ bool BSTextureDB_GetTexture_BSFileEntry(void* unused, Counted** pointer)
     }
     return false;
 }
-}   // namespace ns_BSTextureDB_GetTexture_BSFileEntry
 
 // @f4 0x141c97840
 namespace ns_BSTextureDB_PurgeUnusedTextures {
@@ -1193,7 +1189,6 @@ int BSTextureDB_CreateNullTexture(void* apArg1, Object* apArg2)
 }   // namespace ns_BSTextureDB_CreateNullTexture
 
 // @f4 0x141c979c0
-namespace ns_BSTextureDB_GetTextureFromHandle {
 // src: PC_PDB_2019 0x141c979c0 (declaration types; members are read and written at byte offsets)
 
 struct Vol_c_uint32_t
@@ -1243,7 +1238,6 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
         }
     }
 }
-}   // namespace ns_BSTextureDB_GetTextureFromHandle
 
 // @f4 0x141c97a50
 namespace ns_BSTextureDB_QueuedHandles_ctor {
@@ -1351,7 +1345,6 @@ void BSTextureDB_QueuedHandles_dtor(QueuedHandles* self)
 }   // namespace ns_BSTextureDB_QueuedHandles_dtor
 
 // @f4 0x141c98170
-namespace ns_BSTextureDB_QueuedHandles_GetDescription {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // A task queue whose queued count sits at +0xc0.  src: STRING "Queued %u queued Textures."
@@ -1368,7 +1361,6 @@ bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsign
     FormatTextBuffer(buffer, bufferSize, "Queued %u queued Textures.", queuedCount);
     return true;
 }
-}   // namespace ns_BSTextureDB_QueuedHandles_GetDescription
 
 // @f4 0x141c981a0
 namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue {
@@ -1388,7 +1380,6 @@ void BSTextureDB_QueuedHandles_OnErrorImpl()
 }
 
 // @f4 0x141c981d0
-namespace ns_BSTextureDB_QueuedHandles_TryCompleteTask {
 void BSQueuedResourceCollectionBase_RunRequeueOrPoll();
 
 void BSTextureDB_QueuedHandles_TryCompleteTask(void)
@@ -1396,7 +1387,6 @@ void BSTextureDB_QueuedHandles_TryCompleteTask(void)
     BSQueuedResourceCollectionBase_RunRequeueOrPoll();
     return;
 }
-}   // namespace ns_BSTextureDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c981e0
 namespace ns_BSTextureDB_InitNullTextures {
@@ -2225,7 +2215,6 @@ void CacheOwner_141c98b80::CachedForEach(void* apArg) {
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BSTextureDB
 
 // @f4 0x141c98c00
-namespace ns_BSResource_REntryCache_ForEach_NiTexture {
 struct _141c98c00_VolInt {
     volatile long v;
     _141c98c00_VolInt() {}
@@ -2280,7 +2269,6 @@ void _141c98c00_Lock::WithReadLock_141c98c00(void* arg) {
     BSResource_REntryCache_ForEachImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_ForEach_NiTexture
 
 // @f4 0x141c98cb0
 namespace ns_BSResource_REntryCache_ForEachImpl_NiTexture {
@@ -2901,7 +2889,6 @@ SlotOwner* SlotOwner::BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor
 }   // namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor_BSTextureDB
 
 // @f4 0x141c995c0
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_NiTexture {
 void BSTLocklessQueue_ObjQueueBase_ctor_NiTexture(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiTexture(void* apThis)
@@ -2909,7 +2896,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiTexture(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_NiTexture(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_NiTexture
 
 // @f4 0x141c995e0
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiTexture {
@@ -2967,7 +2953,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiTexture
 
 // @f4 0x141c997c0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_NiTexture {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x4000];
@@ -2992,7 +2977,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_NiTexture()
     count4180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_NiTexture
 
 // @f4 0x141c99800
 namespace ns_BSResource_REntryCache_ctor_NiTexture {

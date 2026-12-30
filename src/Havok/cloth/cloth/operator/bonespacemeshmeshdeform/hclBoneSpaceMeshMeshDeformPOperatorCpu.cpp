@@ -9,7 +9,6 @@
 #include "havok_base.h"
 
 // @f4 0x141eb42e0
-namespace ns_hclBoneSpaceMeshMeshDeformPOperator_ctor_hclBoneSpaceMeshMeshDeformPOperatorCpu {
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -48,7 +47,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x1a) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (P)");
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_ctor_hclBoneSpaceMeshMeshDeformPOperatorCpu
 
 // @f4 0x141eb4350
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_dtor {

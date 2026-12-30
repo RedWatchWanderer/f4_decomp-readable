@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x142915500
-namespace ns_Umbra_Portal_getQuad_m128 {
 struct PackedBounds
 {
     uint32_t uiHeader;   // bits 30-31: axis stored in uiAxisWord (field names are guesses)
@@ -41,4 +40,3 @@ void Umbra_Portal_getQuad_m128(const PackedBounds* pNode, hkVector4f* pOutMin, h
     pOutMin->setAddMul(vMin, vMinQ, *pScale);
     pOutMax->setAddMul(vMax, vMaxQ, *pScale);
 }
-}   // namespace ns_Umbra_Portal_getQuad_m128

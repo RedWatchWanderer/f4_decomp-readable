@@ -9,7 +9,6 @@
 
 // @f4 0x141f95270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpVehicleData_init {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hknpMotion
@@ -200,7 +199,6 @@ void hknpVehicleData::init(const hkArray<hknpVehicleSuspension::SuspensionWheelP
 
     hkVehicleFrictionDescriptionInitValues(ci, m_frictionDescription);
 }
-}   // namespace ns_hknpVehicleData_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f95650

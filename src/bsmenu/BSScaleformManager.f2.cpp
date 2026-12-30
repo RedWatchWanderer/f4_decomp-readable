@@ -5,7 +5,6 @@
 #include <cmath>
 
 // @f4 0x142111210
-namespace ns_BSScaleformManager_InitMovieViewport {
 namespace Scaleform {
 template <class T> struct Rect {
   T Left, Top, Right, Bottom;
@@ -111,10 +110,8 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
   Scaleform::GFx::Viewport viewDesc(iWidth, iHeight, 0, uiTop, iWidth, iHeight);
   arMovie.SetViewport(viewDesc);
 }
-}   // namespace ns_BSScaleformManager_InitMovieViewport
 
 // @f4 0x142113480
-namespace ns_Scaleform_Render_Matrix2x4_float_GetXScale {
 // Reasoned: the length of the (x, z) part of a vector (x at 0x00, z at 0x10).
 struct Scaleform_Render_Matrix2x4_float_GetXScale_Vector
 {
@@ -129,10 +126,8 @@ float Scaleform_Render_Matrix2x4_float_GetXScale_Vector::Scaleform_Render_Matrix
 {
     return sqrtf(x * x + z * z);
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_GetXScale
 
 // @f4 0x1421134a0
-namespace ns_Scaleform_Render_Matrix2x4_float_GetYScale {
 struct Scaleform_Render_Matrix2x4_float_GetYScale_Struct {
     float val0;
     float val1;
@@ -148,7 +143,6 @@ float Scaleform_Render_Matrix2x4_float_GetYScale(Scaleform_Render_Matrix2x4_floa
     float b = self->val2 * self->val2;
     return sqrtf(a + b);
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_GetYScale
 
 // @f4 0x142b154f0
 extern "C" float real_3f758559;

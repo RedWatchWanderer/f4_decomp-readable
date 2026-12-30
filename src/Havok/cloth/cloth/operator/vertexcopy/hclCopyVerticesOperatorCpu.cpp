@@ -46,7 +46,6 @@ unsigned char* hclCopyVerticesOperator_spuSupported(const void* context, unsigne
 }
 
 // @f4 0x141e272c0
-namespace ns_hclCopyVerticesOperator_getBufferUsage {
 // Each call copies one vertex attribute: the destination object, a source
 // attribute index, a running vertex index and a flag selecting the direction.
 void hclBufferUsageTracker_flagVertexRead(void* dest, uint32_t srcIndex, uint32_t vertexIndex, uint32_t reverse);
@@ -75,7 +74,6 @@ void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* de
         }
     }
 }
-}   // namespace ns_hclCopyVerticesOperator_getBufferUsage
 
 // @f4 0x141e27360
 class hclCopyVerticesOperator;
@@ -431,7 +429,6 @@ hkResult hclCopyVerticesOperator::_execute_float_PN(const hclBuffer& meshIn, con
 }   // namespace ns_hclCopyVerticesOperator_execute_float_PN
 
 // @f4 0x141e27c70
-namespace ns_hclCopyVerticesOperator_copyVertices_simd_P {
 // The strided-buffer job this Havok Cloth helper works on; only the fields it reads are known.
 struct PositionTransformJob {
     void TransformPositions();
@@ -474,4 +471,3 @@ void PositionTransformJob::TransformPositions()
         dst += dstStride;
     }
 }
-}   // namespace ns_hclCopyVerticesOperator_copyVertices_simd_P

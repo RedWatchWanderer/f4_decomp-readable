@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141c02240
-namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -122,4 +121,3 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
     }
     return best;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram

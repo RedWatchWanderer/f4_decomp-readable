@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x140bc4c60
-namespace ns_nsStatsMenuUtils_GetEffectDisplayInfo {
 class TESForm {};
 class MagicItem : public TESForm {};
 class ActorValueInfo;
@@ -115,4 +114,3 @@ void GetEffectDisplayInfo(MagicItem *apEffectSource, EffectItem *apEffectInfo,
   }
 }
 } // namespace nsStatsMenuUtils
-}   // namespace ns_nsStatsMenuUtils_GetEffectDisplayInfo

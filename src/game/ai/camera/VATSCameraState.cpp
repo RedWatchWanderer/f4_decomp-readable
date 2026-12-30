@@ -51,7 +51,6 @@ bool VATSCameraState_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_VATSCameraState_lambda_4b841932_operator_call
 
 // @f4 0x141256410
-namespace ns_VATSCameraState_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -75,10 +74,8 @@ int VATSCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_VATSCameraState_lambda_b4f61d57_operator_call
 
 // @f4 0x141256470
-namespace ns_VATSCameraState_lambda_8070c6ed_operator_call {
 // VATSCameraState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -108,7 +105,6 @@ uint32_t Callback::VATSCameraState_lambda_8070c6ed_operator_call(void* a_key, It
     }
     return 1;
 }
-}   // namespace ns_VATSCameraState_lambda_8070c6ed_operator_call
 
 // @f4 0x141256530
 namespace ns_VATSCameraState_dtor {
@@ -127,7 +123,6 @@ void VATSCameraState_dtor(void** object)
 }   // namespace ns_VATSCameraState_dtor
 
 // @f4 0x141256570
-namespace ns_VATSCameraState_Begin {
 struct CameraContext;
 struct CameraTransition {
     char fields[0x20];
@@ -152,7 +147,6 @@ void VATSCameraState_Begin(VatsCameraState* state)
         state->blend[i] = 0.0f;
     state->speed = 1.0f;
 }
-}   // namespace ns_VATSCameraState_Begin
 
 // @f4 0x1412565b0
 namespace ns_VATSCameraState_End {
@@ -185,7 +179,6 @@ void CopyDword3CTo0And40To4And44To8(const uint32_t* src, uint32_t* dest) {
 }
 
 // @f4 0x1412571d0
-namespace ns_VATSCameraState_SetCameraRotation {
 struct VATSCameraState_SetCameraRotation_Param
 {
     uint64_t unk00[6];
@@ -198,22 +191,17 @@ void VATSCameraState_SetCameraRotation(VATSCameraState_SetCameraRotation_Param* 
     out[1] = val2;
     out[2] = val3;
 }
-}   // namespace ns_VATSCameraState_SetCameraRotation
 
 // @f4 0x1412571f0
-namespace ns_VATSCameraState_SetCameraTranslation {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
     dest[15] = src[0];
     dest[16] = src[1];
     dest[17] = src[2];
 }
-}   // namespace ns_VATSCameraState_SetCameraTranslation
 
 // @f4 0x141257210
-namespace ns_VATSCameraState_lambda_41e5d599_ctor {
 void* VATSCameraState_lambda_41e5d599_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_VATSCameraState_lambda_41e5d599_ctor
 
 // @f4 0x141257220
 namespace ns_VATSCameraState_lambda_41e5d599_operator_call {
@@ -452,7 +440,6 @@ void init_DEG_1_VATSCameraState()
 }   // namespace ns_init_DEG_1_VATSCameraState
 
 // @f4 0x142ac6290
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState {
 extern unsigned char EmptyIdentifierSC_VATSCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -460,7 +447,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSCameraState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState
 
 // @f4 0x142ac62a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState {
@@ -545,7 +531,6 @@ void init_bhkConvert_vHk2BSScaleSC_VATSCameraState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraState
 
 // @f4 0x142bf0260
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraState {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -564,10 +549,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraState
 
 // @f4 0x142bf0300
-namespace ns_atexit_fCameraCasterMinTargetHeight_G {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -584,4 +567,3 @@ void DestroyINISetting_fCameraCasterMinTargetHeight_Camera()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fCameraCasterMinTargetHeight_G));
 	Setting_dtor(&fCameraCasterMinTargetHeight_G);
 }
-}   // namespace ns_atexit_fCameraCasterMinTargetHeight_G

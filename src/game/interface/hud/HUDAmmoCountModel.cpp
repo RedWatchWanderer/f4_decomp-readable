@@ -70,7 +70,6 @@ bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** item
 }   // namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call
 
 // @f4 0x140a19bf0
-namespace ns_HUDAmmoCountModel_UpdateHUDModel {
 void HUDAmmoCountModel_UpdateAmmoCount();
 
 void HUDAmmoCountModel_UpdateHUDModel(void)
@@ -78,7 +77,6 @@ void HUDAmmoCountModel_UpdateHUDModel(void)
     HUDAmmoCountModel_UpdateAmmoCount();
     return;
 }
-}   // namespace ns_HUDAmmoCountModel_UpdateHUDModel
 
 // @f4 0x140a19ee0
 namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call {

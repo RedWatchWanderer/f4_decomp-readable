@@ -250,7 +250,6 @@ void* DeletehclConstraintSet(void* object, uint32_t flags) {
 }   // namespace ns_hclConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4220
-namespace ns_hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate {
 
 // One entry of the anti-pinch per-particle constraint data (4 bytes).
 struct hclAntiPinchConstraintSet_Particle { // src: PDB 1.10.155
@@ -279,7 +278,6 @@ void hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate(hkArra
 		array->m_capacityAndFlags = 0x80000000;
 	}
 }
-}   // namespace ns_hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate
 
 // @f4 0x141df4290
 namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet {

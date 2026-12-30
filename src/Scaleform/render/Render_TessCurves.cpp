@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x142394ef0
-namespace ns_Scaleform_Render_TessellateCubicCurve {
 // Queries the object's two virtual extents and forwards them, with the squared scaled radius of the shape and the
 // caller's values, to the full routine.
 
@@ -36,7 +35,6 @@ void ExtentSource::Scaleform_Render_TessellateCubicCurve(const ScaledShape* a_sh
 	Scaleform_Render_TessellateCubicRecursively(scaledRadius * scaledRadius, firstExtent, secondExtent, a_value0, a_value1, a_value2, a_value3,
 		a_value4, a_value5, 0);
 }
-}   // namespace ns_Scaleform_Render_TessellateCubicCurve
 
 // @f4 0x142394fc0
 namespace ns_Scaleform_Render_TessellateCubicRecursively {

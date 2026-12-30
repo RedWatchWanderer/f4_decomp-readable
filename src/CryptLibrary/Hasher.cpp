@@ -77,7 +77,6 @@ void CryptLibrary_Hasher_160_dtor(void** holder)
 }
 
 // @f4 0x1425e6dc0
-namespace ns_CryptLibrary_Hasher_224_dtor {
 extern void (*CryptLibrary_Hasher_256_dtor_data)(void* handle); // an imported function, called through its pointer
 
 // Reasoned: releases the handle this wrapper holds.
@@ -91,7 +90,6 @@ void CryptLibrary_Hasher_224_dtor_Wrapper::CryptLibrary_Hasher_224_dtor()
 {
     CryptLibrary_Hasher_256_dtor_data(handle);
 }
-}   // namespace ns_CryptLibrary_Hasher_224_dtor
 
 // @f4 0x1425e6dd0
 void sha256_process(void*);

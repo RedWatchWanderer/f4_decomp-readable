@@ -7,7 +7,6 @@
 #include "shared/HandleManager.h"
 
 // @f4 0x1407932e0
-namespace ns_PathingRequestFlyAction_Write {
 class BSPathingStreamWrite {
 public:
     virtual ~BSPathingStreamWrite();
@@ -154,4 +153,3 @@ void PathingRequestFlyAction::Write(BSPathingStreamWrite &arStream) const {
     arStream.WriteBool(bDisableCollisionChecks);
     arStream.WriteUInt(uiTargetCollisionGroup);
 }
-}   // namespace ns_PathingRequestFlyAction_Write

@@ -17,7 +17,6 @@ void cleanupLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData() {
 }
 
 // @f4 0x141ddf560
-namespace ns_hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor {
 // src: PC_PDB_2019 0x141ddf560
 struct hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor
 {
@@ -27,7 +26,6 @@ struct hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor
 hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor::hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor()
 {
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor
 
 // @f4 0x141ddf570
 // src: PC_PDB_2019 0x141ddf570  static void* hknpRagdollKeyFrameHierarchyUtility::ControlData::operator new(unsigned __int64, void* p)

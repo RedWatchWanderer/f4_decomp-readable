@@ -483,7 +483,6 @@ void hkMultipleVertexBuffer::setElementIntArray(const hkMeshVertexBuffer::Locked
 }   // namespace ns_hkMultipleVertexBuffer_setElementIntArray
 
 // @f4 0x141f5fd00
-namespace ns_hkMultipleVertexBuffer_unlock {
 typedef uint64_t code_t(...);
 
 void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t a1,int a2,int64_t *a3);
@@ -555,7 +554,6 @@ void hkMultipleVertexBuffer_unlock(int64_t self)
   }
   return;
 }
-}   // namespace ns_hkMultipleVertexBuffer_unlock
 
 // @f4 0x141f5fe60
 namespace ns_hkMultipleVertexBuffer_addElement {
@@ -2798,7 +2796,6 @@ void* hkMultipleVertexBuffer_getClassType()
 }
 
 // @f4 0x141f62040
-namespace ns_hkMultipleVertexBuffer_getNumVertices {
 struct Record
 {
     unsigned __int64 unk00;
@@ -2849,7 +2846,6 @@ int hkMultipleVertexBuffer_getNumVertices(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkMultipleVertexBuffer_getNumVertices
 
 // @f4 0x141f62050
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_getSize {

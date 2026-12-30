@@ -578,7 +578,6 @@ Object* Object::Scaleform_Render_GlyphSlot_ctor()
 }   // namespace ns_Scaleform_Render_GlyphSlot_ctor
 
 // @f4 0x1424731f0
-namespace ns_Scaleform_HashSetBase_Iterator_ctor_Render {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -592,7 +591,6 @@ PairB220* Scaleform_HashSetBase_Iterator_ctor_Render(PairB220* self, void* first
     self->second = second;
     return self;
 }
-}   // namespace ns_Scaleform_HashSetBase_Iterator_ctor_Render
 
 // @f4 0x142473200
 TwoPointers* Scaleform_HashNode_NodeRef_ctor_Render(TwoPointers* ptr, void* first, void* second)
@@ -716,7 +714,6 @@ Object* Scaleform_Render_GlyphNode_operator_assign(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Scaleform_Render_GlyphNode_operator_assign
 
 // @f4 0x1424732b0
-namespace ns_Scaleform_HashSetBase_ConstIterator_operator_eq {
 // src: PC_PDB_2019 0x1424732b0
 
 struct ChainNode
@@ -746,10 +743,8 @@ bool Scaleform_HashSetBase_ConstIterator_operator_eq(const Iter* self, const Ite
     }
     return a == other->holder && self->index == other->index;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_operator_eq
 
 // @f4 0x142473300
-namespace ns_Scaleform_Render_GlyphParamHash_operator_eq {
 struct KeyData {
     uint64_t unk00;
     uint16_t unk08;
@@ -773,10 +768,8 @@ bool Scaleform_Render_GlyphParamHash_operator_eq(KeyData** lhs, KeyData** rhs)
         && a->unk10 == b->unk10
         && a->unk12 == b->unk12;
 }
-}   // namespace ns_Scaleform_Render_GlyphParamHash_operator_eq
 
 // @f4 0x142473360
-namespace ns_Scaleform_HashSetBase_ConstIterator_operator_ne {
 struct Block
 {
     char pad00[8];
@@ -805,7 +798,6 @@ bool Scaleform_HashSetBase_ConstIterator_operator_ne(const Iterator* a, const It
 {
     return !(*a == *b);
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_operator_ne
 
 // @f4 0x1424733c0
 namespace ns_Scaleform_ArrayUnsafeBase_operator_index {
@@ -2585,7 +2577,6 @@ void GlyphQueue::MergeEmptySlots()
 }   // namespace ns_Scaleform_Render_GlyphQueue_MergeEmptySlots
 
 // @f4 0x142474870
-namespace ns_Scaleform_Render_GlyphQueue_PinSlot {
 struct Record
 {
     int unk00;
@@ -2612,7 +2603,6 @@ void Scaleform_Render_GlyphQueue_PinSlot(Record* record)
 {
     ++record->unk48;
 }
-}   // namespace ns_Scaleform_Render_GlyphQueue_PinSlot
 
 // @f4 0x142474880
 // Does nothing (an empty override or callback).
@@ -2743,7 +2733,6 @@ void Scaleform_List_Remove(uint64_t p)
 }
 
 // @f4 0x1424749a0
-namespace ns_Scaleform_ListNode_Scaleform_Render_TextNotifier_RemoveNode {
 struct ListLink
 {
     ListLink* previous;
@@ -2759,7 +2748,6 @@ void Scaleform_ListNode_Scaleform_Render_TextNotifier_RemoveNode(ListLink* link)
     link->previous = detached;
     link->next = detached;
 }
-}   // namespace ns_Scaleform_ListNode_Scaleform_Render_TextNotifier_RemoveNode
 
 // @f4 0x1424749d0
 namespace ns_Scaleform_Render_GlyphQueue_RemoveNotifier {
@@ -2850,7 +2838,6 @@ void ArrayUnsafeBase<Render::GlyphBand, AllocatorLH_POD<Render::GlyphBand, 75> >
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_GlyphBand
 
 // @f4 0x142474ac0
-namespace ns_Scaleform_ArrayUnsafeBase_Resize_GlyphBand {
 struct ArrayEntry;
 struct EntryBuffer
 {
@@ -2866,7 +2853,6 @@ void Scaleform_ArrayUnsafeBase_Resize_GlyphBand(EntryBuffer* buffer, size_t coun
     Scaleform_ArrayUnsafeBase_Reserve_GlyphBand(buffer, count, spareCapacity);
     buffer->count = count;
 }
-}   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_GlyphBand
 
 // @f4 0x142474be0
 uint64_t Scaleform_Render_Fence_Release(uint64_t);

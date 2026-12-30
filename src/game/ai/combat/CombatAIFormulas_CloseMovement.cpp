@@ -600,7 +600,6 @@ float CombatAIFormulas_CalcFlankDistance()
 }   // namespace ns_CombatAIFormulas_CalcFlankDistance
 
 // @f4 0x14123c4d0
-namespace ns_CombatAIFormulas_CalcDistractChance {
 extern "C" const float fCombatFlankingDistractChanceMax_uValue_str;
 extern "C" const float fCombatFlankingDistractChanceMin_uValue_str;
 extern "C" const float fCombatFlankingDistractTargetLifeTimeMax_uValue_str;
@@ -672,7 +671,6 @@ float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
     float value = target->source.GetValue(ctx->current);
     return MapRangeClamped(value / scale, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcDistractChance
 
 // @f4 0x14123c540
 class TESCombatStyle
@@ -1008,7 +1006,6 @@ void init_DEG_1_CombatAIFormulas_CloseMovement()
 }   // namespace ns_init_DEG_1_CombatAIFormulas_CloseMovement
 
 // @f4 0x142ac19b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_CloseMovement {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_CloseMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1016,7 +1013,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_CloseMovement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_CloseMovement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_CloseMovement
 
 // @f4 0x142ac19c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement {
@@ -1090,7 +1086,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_CloseMovement()
 }
 
 // @f4 0x142bedfc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_CloseMovement {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1105,7 +1100,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_CloseMovement
 
 // @f4 0x142bee020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement {

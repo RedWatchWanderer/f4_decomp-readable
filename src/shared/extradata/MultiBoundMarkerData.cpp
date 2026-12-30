@@ -7,7 +7,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x1400ded90
-namespace ns_MultiBoundMarkerData_ctor {
 extern float MultiBoundMarkerData_DefHalfExtents;
 extern float MultiBoundMarkerData_DefHalfExtents_y;
 extern float MultiBoundMarkerData_DefHalfExtents_z;
@@ -22,10 +21,8 @@ uint64_t MultiBoundMarkerData_ctor(uint64_t self)
     *reinterpret_cast<float*>(self + 0x8) = value5;
     return self;
 }
-}   // namespace ns_MultiBoundMarkerData_ctor
 
 // @f4 0x1400dedc0
-namespace ns_MultiBoundMarkerData_Load {
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
@@ -39,10 +36,8 @@ bool MultiBoundMarkerData_Load(void* object, void* object2)
     }
     return false;
 }
-}   // namespace ns_MultiBoundMarkerData_Load
 
 // @f4 0x1400dee50
-namespace ns_MultiBoundMarkerData_Copy {
 struct Point {
     float x;
     float y;
@@ -58,16 +53,13 @@ void MultiBoundMarkerData_Copy(Point* destination, const Point* source)
         destination->z = source->z;
     }
 }
-}   // namespace ns_MultiBoundMarkerData_Copy
 
 // @f4 0x1400deeb0
-namespace ns_MultiBoundMarkerData_DrawMultiBound {
 // Returns zero.
 int MultiBoundMarkerData_DrawMultiBound()
 {
     return 0;
 }
-}   // namespace ns_MultiBoundMarkerData_DrawMultiBound
 
 // @f4 0x1400df9f0
 namespace ns_MultiBoundMarkerData_lambda_16439753_operator_call {
@@ -181,7 +173,6 @@ void* BSMultiBoundAABB_operator_new(uint64_t size)
 }
 
 // @f4 0x1400dfc70
-namespace ns_NiPointer_BSMultiBoundShape_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -215,10 +206,8 @@ RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, RefCou
 
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiBoundShape_operator_assign
 
 // @f4 0x1400dfdc0
-namespace ns_BSMultiBoundNode_SetMultiBound {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -246,10 +235,8 @@ void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* object)
             old->DeleteThis();
     }
 }
-}   // namespace ns_BSMultiBoundNode_SetMultiBound
 
 // @f4 0x1400dfe00
-namespace ns_BSMultiBound_SetShape {
 struct RefCounted
 {
     virtual void unknown000();
@@ -278,7 +265,6 @@ void BSMultiBound_SetShape(Holder* holder, RefCounted* object)
         }
     }
 }
-}   // namespace ns_BSMultiBound_SetShape
 
 // @f4 0x1429a7710
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MultiBoundMarkerData {

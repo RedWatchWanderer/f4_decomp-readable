@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x14138a330
-namespace ns_GameScript_mem_Actor_RemoveFromAllFactions {
 class BSExtraData;
 class ExtraDataList;
 class TESFaction;
@@ -207,4 +206,3 @@ void GameScript_mem_Actor_RemoveFromAllFactions(void* unused1, void* unused2, Ga
     }
     return Actor_UpdateCachedFactionData(actor);
 }
-}   // namespace ns_GameScript_mem_Actor_RemoveFromAllFactions

@@ -6,7 +6,6 @@
 
 // @f4 0x1418313c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkGeometryUtils_removeDuplicateTrianglesFast {
 // src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:418 + PC_PDB_2019 0x1418313c0
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
@@ -193,5 +192,4 @@ hkResult hkGeometryUtils::removeDuplicateTrianglesFast(struct hkGeometry& meshGe
     return HK_SUCCESS;
 }
 
-}   // namespace ns_hkGeometryUtils_removeDuplicateTrianglesFast
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

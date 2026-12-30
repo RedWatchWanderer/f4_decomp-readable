@@ -1371,12 +1371,10 @@ void BSDFCompositeShader::RestoreGeometry()
 }
 
 // @f4 0x1428781b0
-namespace ns_BSDFCompositeShader_GetShaderDeclFromID {
 unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsigned int value)
 {
     return value & 0x7u;
 }
-}   // namespace ns_BSDFCompositeShader_GetShaderDeclFromID
 
 // @f4 0x1428781c0
 namespace ns_BSDFCompositeShader_GetTechniqueName {
@@ -1424,14 +1422,12 @@ unsigned int BSDFCompositeShader_GetBonesVertexConstant(const BSDFCompositeShade
 }   // namespace ns_BSDFCompositeShader_GetBonesVertexConstant
 
 // @f4 0x142878300
-namespace ns_BSDFCompositeShader_lambda_6a905d2e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSDFCompositeShader_lambda_6a905d2e_ctor
 
 // @f4 0x142878310
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;

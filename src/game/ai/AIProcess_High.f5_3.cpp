@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_AIProcess_ProcessClearMountPosition_High {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -271,7 +270,6 @@ void AIProcess::ProcessClearMountPosition_High(Actor* apActor)
         AddToProcedureIndexRunning(apActor, 1);
     }
 }
-}   // namespace ns_AIProcess_ProcessClearMountPosition_High
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

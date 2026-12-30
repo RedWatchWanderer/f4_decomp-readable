@@ -7,7 +7,6 @@
 #include "shared/NiFrustum.h"
 
 // @f4 0x141d216f0
-namespace ns_BSGraphics_State_CalculateCameraViewProj {
 
 namespace DirectX {
 struct __declspec(align(16)) XMMATRIX {
@@ -109,7 +108,6 @@ void State::CalculateCameraViewProj(DirectX::XMMATRIX &aViewMat, DirectX::XMMATR
     aViewProjMat = DirectX::XMMatrixMultiply(aViewMat, aProjMat);
 }
 }
-}   // namespace ns_BSGraphics_State_CalculateCameraViewProj
 
 // @f4 0x141d22af0
 // Radical inverse (van der Corput) of index in the given base.
@@ -128,7 +126,6 @@ float BSGraphics_State_Halton(float base, float index)
 }
 
 // @f4 0x141d22bd0
-namespace ns_BSGraphics_State_BuildCameraStateData {
 struct CameraPoint {
     float x, y, z;
     CameraPoint& operator=(const CameraPoint& other) {
@@ -211,7 +208,6 @@ void UpdateCameraState(GraphicsState* state, CameraState& output, const Camera& 
     output.referenceCamera = &camera;
     output.useJitter = useJitter;
 }
-}   // namespace ns_BSGraphics_State_BuildCameraStateData
 
 // @f4 0x142af67e0
 extern "C" float real_3f758559;

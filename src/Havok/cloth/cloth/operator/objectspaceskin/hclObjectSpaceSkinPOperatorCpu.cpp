@@ -17,7 +17,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e84770
-namespace ns_hclObjectSpaceSkinPOperator_ctor_hclObjectSpaceSkinPOperatorCpu {
 extern "C" {
     extern void* hclObjectSpaceSkinPOperator_vftable[];
     void __fastcall hclObjectSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -56,7 +55,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x16) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Skin Operator (P)");
 }
-}   // namespace ns_hclObjectSpaceSkinPOperator_ctor_hclObjectSpaceSkinPOperatorCpu
 
 // @f4 0x141e848a0
 class hclObjectSpaceSkinPOperator;

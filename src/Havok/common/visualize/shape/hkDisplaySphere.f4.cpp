@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141928280
-namespace ns_hkDisplaySphere_getWireframeGeometry {
 // hkGeometry is not in the shared headers. // src: PDB 1.10.155
 struct hkGeometryTriangle
 {
@@ -71,4 +70,3 @@ void hkDisplaySphere::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMem
 		}
 	}
 }
-}   // namespace ns_hkDisplaySphere_getWireframeGeometry

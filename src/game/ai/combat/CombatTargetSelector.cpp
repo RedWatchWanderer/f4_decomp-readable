@@ -136,12 +136,10 @@ void CombatTargetSelector_dtor(SelectorData* object)
 }   // namespace ns_CombatTargetSelector_dtor
 
 // @f4 0x1410a2b20
-namespace ns_CombatTargetSelector_Update {
 // Does nothing (an empty override or callback).
 void CombatTargetSelector_Update()
 {
 }
-}   // namespace ns_CombatTargetSelector_Update
 
 // @f4 0x1410a2b30
 namespace ns_CombatTargetSelector_IsValidTarget {
@@ -333,12 +331,10 @@ void CombatTargetSelector_LoadGame(SavedTargetData* data, BGSLoadFormBuffer* buf
 }   // namespace ns_CombatTargetSelector_LoadGame
 
 // @f4 0x1410a2cf0
-namespace ns_CombatTargetSelector_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void CombatTargetSelector_FinishLoadGame()
 {
 }
-}   // namespace ns_CombatTargetSelector_FinishLoadGame
 
 // @f4 0x1410a2d00
 namespace ns_CombatTargetSelector_GetObjectType {
@@ -1090,7 +1086,6 @@ void CombatTargetSelectorFixed::Update()
 }   // namespace ns_CombatTargetSelectorFixed_Update
 
 // @f4 0x1410a4090
-namespace ns_CombatTargetSelectorFixed_SelectTarget {
 struct Out { int value; };
 
 Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
@@ -1098,7 +1093,6 @@ Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
     out->value = *(int*)((char*)self + 0x18);
     return out;
 }
-}   // namespace ns_CombatTargetSelectorFixed_SelectTarget
 
 // @f4 0x1410a40a0
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
@@ -1900,7 +1894,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObject
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard
 
 // @f4 0x1410a4fe0
-namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector {
 extern "C" {
     void CombatPtr_ctor(void* param);
 }
@@ -1917,7 +1910,6 @@ TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_C
     ((TargetObject*)self)->unk_field_2 = unk_arg2;
     return self;
 }
-}   // namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector
 
 // @f4 0x1410a5480
 namespace ns_CombatTargetSelectorFixed_dtor {
@@ -3168,7 +3160,6 @@ void* CombatTargetSelectorStandard::CombatTargetSelectorStandard_scalar_deleting
 }   // namespace ns_CombatTargetSelectorStandard_scalar_deleting_dtor
 
 // @f4 0x1410a5d50
-namespace ns_CombatTargetSelector_ClearCombatController {
 struct Self {
     void* f0;
     void* f1;
@@ -3179,7 +3170,6 @@ void CombatTargetSelector_ClearCombatController(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_CombatTargetSelector_ClearCombatController
 
 // @f4 0x1410a5d60
 namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create {
@@ -3437,7 +3427,6 @@ CombatTargetSelectorStandard* BSTDerivedCreator_CombatTargetSelectorStandard_Com
 
 // @f4 0x1410a5f60
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3448,7 +3437,6 @@ void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410a5f80
@@ -3467,7 +3455,6 @@ void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(vo
 
 // @f4 0x1410a5fa0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3478,12 +3465,10 @@ void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410a5fc0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3494,11 +3479,9 @@ void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410a5fe0
-namespace ns_CombatTargetSelector_Disable {
 // Object whose flag word lives at offset 0x20; earlier fields are not known yet.
 struct Unk {
     void* unk00;
@@ -3512,7 +3495,6 @@ struct Unk {
 void CombatTargetSelector_Disable(Unk* obj) {
     obj->flags |= 2;
 }
-}   // namespace ns_CombatTargetSelector_Disable
 
 // @f4 0x1410a5ff0
 namespace ns_CombatTargetSelector_GetClassType {
@@ -3651,7 +3633,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 
 // @f4 0x142abad50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetSelector {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3659,7 +3640,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetSelector
 
 // @f4 0x142abad60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
@@ -3756,7 +3736,6 @@ void init_DEG_90_CombatTargetSelector()
 }   // namespace ns_init_DEG_90_CombatTargetSelector
 
 // @f4 0x142abae30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector {
 extern unsigned char EmptyIdentifierSC_CombatTargetSelector[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3764,7 +3743,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetSelector, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector
 
 // @f4 0x142abaea0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTargetSelector {
@@ -3904,7 +3882,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector
 
 // @f4 0x142beadf0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3919,7 +3896,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector
 
 // @f4 0x142beae50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {

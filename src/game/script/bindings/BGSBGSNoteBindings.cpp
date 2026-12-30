@@ -10,7 +10,6 @@
 #include "shared/HandleOwner.h"
 
 // @f4 0x1413b1750
-namespace ns_GameScript_BindBGSNoteTypeToScript {
 // Item-category registry; slot 7 registers a form type under a display name.
 class CategoryRegistry
 {
@@ -37,17 +36,14 @@ void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
 {
     registry->Register(0x32, "Holotape");
 }
-}   // namespace ns_GameScript_BindBGSNoteTypeToScript
 
 // @f4 0x1413b1770
-namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_ctor
 
 // @f4 0x1413b1780
 namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call {

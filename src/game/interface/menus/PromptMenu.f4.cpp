@@ -1054,7 +1054,6 @@ void ShowMenu(IPromptMenuRequest* apRequestObj)
 }   // namespace ns_nsPromptMenu_ShowMenu
 
 // @f4 0x140ba9840
-namespace ns_UIMessageQueue_AddMessage_UIMessage {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -1111,7 +1110,6 @@ void UIMessageQueue_AddMessage_UIMessage(Container* self, void* source, int coun
     else if (object)
         delete object;
 }
-}   // namespace ns_UIMessageQueue_AddMessage_UIMessage
 
 // @f4 0x140ba9db0
 namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu {

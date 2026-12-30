@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141f676b0
-namespace ns_BSEventOnFalseToTrueModifier_ctor_2 {
 // BSEventOnFalseToTrueModifier copy constructor (src: RTTI vtable names stored). Copies the
 // three event slots (enable flag, test flag, event id and payload) and clears the
 // per-slot "active last frame" flags.
@@ -143,4 +142,3 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(const BSEventOnFalseT
     slot2ActivatedLastFrame = false;
     slot3ActivatedLastFrame = false;
 }
-}   // namespace ns_BSEventOnFalseToTrueModifier_ctor_2

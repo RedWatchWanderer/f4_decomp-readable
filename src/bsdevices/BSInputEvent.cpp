@@ -402,7 +402,6 @@ extern "C" void BSInputEventQueue_AddMouseMoveEvent(void* self, uint32_t aDevice
 }   // namespace ns_BSInputEventQueue_AddMouseMoveEvent
 
 // @f4 0x141b2d560
-namespace ns_BSInputEventQueue_AddCursorMoveEvent {
 struct BSInputEventQueue_AddCursorMoveEvent_Entry
 {
     void CursorMoveEvent_Init(int32_t a, int32_t b, int32_t c); // sets the entry's values
@@ -428,7 +427,6 @@ void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMove
         BSInputEventQueue_PushOntoInputQueue(entry);
     }
 }
-}   // namespace ns_BSInputEventQueue_AddCursorMoveEvent
 
 // @f4 0x141b2d5e0
 namespace ns_BSInputEventQueue_AddThumbstickEvent {

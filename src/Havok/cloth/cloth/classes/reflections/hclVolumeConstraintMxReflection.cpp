@@ -13,28 +13,22 @@
 #include "havok_base.h"
 
 // @f4 0x141e050d0
-namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData
 
 // @f4 0x141e050e0
-namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameSingleData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxFrameSingleData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameSingleData
 
 // @f4 0x141e050f0
-namespace ns_cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData
 
 // @f4 0x141e05100
 // Does nothing (an empty override or callback).

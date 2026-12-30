@@ -6,7 +6,6 @@
 
 // @f4 0x1415165b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdGskBase_processEdgeTriangle {
 // src: PC_PDB_2019 0x1415165b0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -328,5 +327,4 @@ hkcdGskBase::NextCase hkcdGskBase::_processEdgeTriangle(hkVector4f* __restrict v
 {
     return classifyEdgeTriangle(vertexA, vertexB, comingFromEdgeEdge, supportOut);
 }
-}   // namespace ns_hkcdGskBase_processEdgeTriangle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

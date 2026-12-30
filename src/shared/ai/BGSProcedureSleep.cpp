@@ -42,7 +42,6 @@
 #include "types/PathingStreamLoadGame.h"
 
 // @f4 0x1406febf0
-namespace ns_BGSProcedureSleep_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -56,10 +55,8 @@ PairB220* BGSProcedureSleep_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureSleep_lambda_3763db3e_ctor
 
 // @f4 0x1406fec10
-namespace ns_BGSProcedureSleep_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -82,17 +79,14 @@ bool HolderStub::BGSProcedureSleep_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureSleep_lambda_3763db3e_operator_call
 
 // @f4 0x1406fec50
-namespace ns_BGSProcedureSleep_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureSleep_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureSleep_lambda_3917b636_ctor
 
 // @f4 0x1406fec60
 namespace ns_BGSProcedureSleep_lambda_3917b636_operator_call {
@@ -2866,7 +2860,6 @@ void* BGSProcedureSleep::BGSProcedureSleep_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140701e70
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2877,7 +2870,6 @@ void BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy(void*, IProcedure* pro
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140701e90
@@ -2926,17 +2918,14 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes(void*
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes
 
 // @f4 0x140701ef0
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes {
 extern const BGSProcedureParamInfo kProcedureSitParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes(const void*, uint32_t index)
 {
     return kProcedureSitParamTypes_2[index].name;
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes
 
 // @f4 0x140701f10
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes {
 
 extern const BGSProcedureParamInfo kProcedureSleepParamTypes_2[];
 
@@ -2946,10 +2935,8 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes(const
 {
     return kProcedureSleepParamTypes_2[index].name;
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes
 
 // @f4 0x140701f30
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSitParamTypes {
 extern "C" {
     extern void* kProcedureSitParamTypes_0_pTypeCheck[];
 }
@@ -2958,10 +2945,8 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSitParamTypes(vo
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureSitParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSitParamTypes
 
 // @f4 0x140701f50
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes {
 extern "C" {
     extern void* kProcedureSleepParamTypes_0_pTypeCheck[];
 }
@@ -2970,7 +2955,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes(
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureSleepParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes
 
 // @f4 0x140701f70
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes {
@@ -3161,14 +3145,12 @@ void Object::PathingRequestFlyLand_SetLandingRef(const uint32_t& value)
 }   // namespace ns_PathingRequestFlyLand_SetLandingRef
 
 // @f4 0x140702030
-namespace ns_PathingRequestFlyLand_SetLandingType {
 struct Obj {
     char m_pad[0x170];
     int m_value;
 };
 
 void PathingRequestFlyLand_SetLandingType(Obj* self, int v) { self->m_value = v; }
-}   // namespace ns_PathingRequestFlyLand_SetLandingType
 
 // @f4 0x142a5f9a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep {
@@ -3191,7 +3173,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep
 
 // @f4 0x142a5f9d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSleep {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3199,7 +3180,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSleep
 
 // @f4 0x142a5f9e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSleep {
@@ -3531,7 +3511,6 @@ void init_DEG_1_BGSProcedureSleep()
 }   // namespace ns_init_DEG_1_BGSProcedureSleep
 
 // @f4 0x142a5fca0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSleep {
 extern unsigned char EmptyIdentifierSC_BGSProcedureSleep[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3539,7 +3518,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSleep()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureSleep, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSleep
 
 // @f4 0x142a5fcb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSleep {

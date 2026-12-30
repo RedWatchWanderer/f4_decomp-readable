@@ -5,7 +5,6 @@
 
 // @f4 0x142002a00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkMeshVertexBufferUtil_concatVertexBuffers {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Havok mesh types this file uses (layouts from the PC_PDB_2019 records), private stand-ins until the
@@ -320,5 +319,4 @@ hkMeshVertexBuffer* hkMeshVertexBufferUtil::concatVertexBuffers(hkMeshSystem* sy
 	outputBuffer->unlock(dstAllLocked);
 	return outputBuffer;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_concatVertexBuffers
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

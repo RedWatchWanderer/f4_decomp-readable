@@ -375,7 +375,6 @@ void BGSLocation::InitializeData()
 }   // namespace ns_BGSLocation_InitializeData
 
 // @f4 0x14037eb00
-namespace ns_BGSLocation_LoadPartial {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -397,7 +396,6 @@ uint64_t BGSLocation_LoadPartial(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return callResult1;
 }
-}   // namespace ns_BGSLocation_LoadPartial
 
 // @f4 0x14037eff0
 namespace ns_BGSLocation_FindInFileFast {
@@ -439,7 +437,6 @@ unsigned __int8 __fastcall BGSLocation_FindInFileFast(BGSLocation *thisPtr, TESF
 }   // namespace ns_BGSLocation_FindInFileFast
 
 // @f4 0x14037f080
-namespace ns_BGSLocation_GetEncounterZone {
 // name: solver name (callers: location conditions, LocationAllowsReset)
 
 struct LazyChildNode {
@@ -460,10 +457,8 @@ LazyChildNode* LazyChildNode::GetChild(bool create)
     }
     return result;
 }
-}   // namespace ns_BGSLocation_GetEncounterZone
 
 // @f4 0x14037f0b0
-namespace ns_BGSLocation_FindLocationWithKeyword {
 struct MatchKey;
 
 // Embedded matcher: slot 1 tests a key.
@@ -499,7 +494,6 @@ MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, MatchKey* ke
     }
     return node;
 }
-}   // namespace ns_BGSLocation_FindLocationWithKeyword
 
 // @f4 0x14037f130
 namespace ns_BGSLocation_SetLocationCleared {
@@ -787,7 +781,6 @@ unsigned int BGSLocation_GetBossCount(void* a_key)
 }   // namespace ns_BGSLocation_GetBossCount
 
 // @f4 0x14037f3b0
-namespace ns_BGSLocation_GetMusicType {
 // src: reasoned — resolves the first available data pointer in an object's
 // parent chain.
 void *FindInheritedObjectData(const void *object) {
@@ -798,7 +791,6 @@ void *FindInheritedObjectData(const void *object) {
   const void *parent = *reinterpret_cast<void *const *>(data + 0x50);
   return parent ? FindInheritedObjectData(parent) : 0;
 }
-}   // namespace ns_BGSLocation_GetMusicType
 
 // @f4 0x14037f750
 namespace ns_BGSLocation_LoadLocation {
@@ -2754,7 +2746,6 @@ void BGSLocation::SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer) {
 }   // namespace ns_BGSLocation_SaveGameStaticData
 
 // @f4 0x140381ef0
-namespace ns_BGSLocation_RevertStaticData {
 void BGSLocation_KillSDM();
 
 void BGSLocation_RevertStaticData(void)
@@ -2762,7 +2753,6 @@ void BGSLocation_RevertStaticData(void)
     BGSLocation_KillSDM();
     return;
 }
-}   // namespace ns_BGSLocation_RevertStaticData
 
 // @f4 0x140381f00
 namespace ns_BGSLocation_KillSDM {
@@ -3157,7 +3147,6 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSLocation_LoadGame
 
 // @f4 0x1403825c0
-namespace ns_BGSLocation_lambda_78a43bf7_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -3177,10 +3166,8 @@ int BGSLocation_lambda_78a43bf7_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_BGSLocation_lambda_78a43bf7_operator_call
 
 // @f4 0x1403825f0
-namespace ns_BGSLocation_lambda_78a43bf7_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -3200,7 +3187,6 @@ int BGSLocation_lambda_78a43bf7_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSLocation_lambda_78a43bf7_helper_func_cdecl
 
 // @f4 0x140382620
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -3805,7 +3791,6 @@ int BGSLocation_lambda_b6e3d904_operator_call(void* capture, SpecialRefData* arD
 }   // namespace ns_BGSLocation_lambda_b6e3d904_operator_call
 
 // @f4 0x140382f30
-namespace ns_BGSLocation_lambda_870b8723_operator_call {
 struct BGSLocation_lambda_870b8723_operator_call_Ref
 {
     uint8_t unk00[0x28];
@@ -3827,7 +3812,6 @@ int32_t BGSLocation_lambda_870b8723_operator_call_Functor::BGSLocation_lambda_87
         BGSEncounterZone_SetDetachTime(ref, -1);
     return 1;
 }
-}   // namespace ns_BGSLocation_lambda_870b8723_operator_call
 
 // @f4 0x140382f70
 namespace ns_BGSLocation_lambda_cc98261c_operator_call {
@@ -3942,7 +3926,6 @@ uint32_t FormCollector::BGSLocation_lambda_af5c56db_operator_call(uint32_t formI
 }   // namespace ns_BGSLocation_lambda_af5c56db_operator_call
 
 // @f4 0x140383190
-namespace ns_BGSLocation_lambda_b76d3fb3_operator_call {
 // The referenced object: its first word is the target of the two calls.  src: reasoned name
 struct ObjectRef {
     void* m_pObject;            // 0x00
@@ -3963,7 +3946,6 @@ int32_t BGSLocation_lambda_b76d3fb3_operator_call(ObjectRef** self, const int32_
     BGSSaveGameBuffer_SaveDataEndian((*self)->m_pObject, data, 8, 1, 0);
     return 1;
 }
-}   // namespace ns_BGSLocation_lambda_b76d3fb3_operator_call
 
 // @f4 0x140383440
 namespace ns_BGSLocation_lambda_04fb77c5_operator_call {
@@ -6754,7 +6736,6 @@ bool BSTScatterTableKernel_GetAt_BGSLocation_2(HashTable* table, HashEntry* buck
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocation_2
 
 // @f4 0x140385ba0
-namespace ns_TESFile_GetChunkDataStructArrayStream_SpecialRefData {
 struct PluginFile;
 
 struct ScratchBuffer
@@ -6835,7 +6816,6 @@ bool TESFile_GetChunkDataStructArrayStream_SpecialRefData(PluginFile* file, Load
     BSStreamer_ScrapAllocator_Free(&buffer);
     return loaded;
 }
-}   // namespace ns_TESFile_GetChunkDataStructArrayStream_SpecialRefData
 
 // @f4 0x140385d30
 namespace ns_TESFile_GetChunkDataStructArrayStream_UniqueNPCData {
@@ -7359,7 +7339,6 @@ void BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer(Table* table, i
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer
 
 // @f4 0x1403865e0
-namespace ns_RemoveFirstEqual_uint_ArrayEqualFunctor {
 // RemoveFirstEqual_uint_ArrayEqualFunctor: removes the given value from an array of 32-bit values and says whether it was there: the first
 // equal element is found, and the elements after it move down one place (an array of one element is just emptied).
 // The array uses include/ BSTArray.h; the owning struct is a private stand-in in own words.
@@ -7408,7 +7387,6 @@ bool ValueArray::RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value)
         RemoveAt(index);
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_uint_ArrayEqualFunctor
 
 // @f4 0x140386680
 namespace ns_RemoveFirstEqual_unsigned_int_BSTArrayHeapAllocator_unsigned_int {
@@ -8922,7 +8900,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_EnableParentData(OwnedObject* ob
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_EnableParentData
 
 // @f4 0x140388d00
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SpecialRefMetaData {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -8944,7 +8921,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SpecialRefMetaData(void** self, 
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SpecialRefMetaData
 
 // @f4 0x140388d50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation {
@@ -9794,7 +9770,6 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple(void *destination, v
 }
 
 // @f4 0x140389970
-namespace ns_BSTScatterTableKernel_ConstructEntry_EnableParentData {
 // The second part of the record: a word and a flag.
 struct BSTScatterTableKernel_ConstructEntry_EnableParentData_Info
 {
@@ -9821,7 +9796,6 @@ void BSTScatterTableKernel_ConstructEntry_EnableParentData(BSTScatterTableKernel
 {
     new (record) BSTScatterTableKernel_ConstructEntry_EnableParentData_Record(owner, id, info);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_EnableParentData
 
 // @f4 0x140389990
 namespace ns_BSTScatterTableKernel_ConstructEntry_SpecialRefMetaData {
@@ -9985,46 +9959,35 @@ void BSTArray_DestructItems_LocationLinked()
 }   // namespace ns_BSTArray_DestructItems_LocationLinked
 
 // @f4 0x140389b80
-namespace ns_BSTArray_DestructItems_BGSLocation {
 void BSTArray_DestructItems_BGSLocation()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSLocation
 
 // @f4 0x140389b90
-namespace ns_BSTArray_DestructItems_BGSLocationRefType {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSLocationRefType()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSLocationRefType
 
 // @f4 0x140389ba0
-namespace ns_BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140389bb0
-namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_SpecialRefData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140389bc0
-namespace ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_UniqueNPCData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140389bd0
-namespace ns_BSTHashMapBase_End_BSTArray {
 void** BSTHashMapBase_End_BSTArray(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -10039,7 +10002,6 @@ void** BSTHashMapBase_End_BSTArray(char* apThis, void** apOut)
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_End_BSTArray
 
 // @f4 0x140389c00
 namespace ns_BSTScatterTableBase_EndImpl_BSTArray {
@@ -10534,7 +10496,6 @@ ENUM_FORM_ID GetBGSLocationFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSLocation_107_GetFormID
 
 // @f4 0x14038a190
-namespace ns_ConcreteFormFactory_BGSLocation_107_GetFormName {
 class BGSLocationFactory
 {
 public:
@@ -10549,7 +10510,6 @@ const char* BGSLocationFactory::ConcreteFormFactory_BGSLocation_107_GetFormName(
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_BGSLocation_107_GetFormName
 
 // @f4 0x14038a1a0
 namespace ns_BSTArray_GetIndex_BSTTuple {
@@ -10805,7 +10765,6 @@ void* QueuedPromoteReferencesTask_GetPromotedRefsArray(UnkObject* self) {
 }   // namespace ns_QueuedPromoteReferencesTask_GetPromotedRefsArray
 
 // @f4 0x14038a3d0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10816,10 +10775,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTA
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation
 
 // @f4 0x14038a3f0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10830,10 +10787,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTA
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2
 
 // @f4 0x14038a410
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10844,10 +10799,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation(void* rcx, uin
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation
 
 // @f4 0x14038a430
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10858,10 +10811,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_2(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_2
 
 // @f4 0x14038a450
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_3 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_3(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10872,10 +10823,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_3(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_3
 
 // @f4 0x14038a470
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_4 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_4(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -10886,10 +10835,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_4(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_4
 
 // @f4 0x14038a490
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_5 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_5(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -10900,10 +10847,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_5(void* rcx, u
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_5
 
 // @f4 0x14038a4b0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_6 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_6(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -10914,37 +10859,29 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_6(void* rcx, u
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSLocation_6
 
 // @f4 0x14038a4d0
-namespace ns_BSTScatterTableKernel_HashToIndex_BSTArray {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSTArray(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTArray
 
 // @f4 0x14038a4e0
-namespace ns_BSTScatterTableKernel_HashToIndex_EnableParentData {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_EnableParentData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_EnableParentData
 
 // @f4 0x14038a4f0
-namespace ns_BSTScatterTableKernel_HashToIndex_SpecialRefMetaData {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_SpecialRefMetaData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_SpecialRefMetaData
 
 // @f4 0x14038a500
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation {
 class DecrementAndMask {
 public:
     uint32_t BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_t mask) const;
@@ -10957,7 +10894,6 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_
 {
     return (count - 1) & mask;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation
 
 // @f4 0x14038a510
 namespace ns_BSTScatterTableKernel_InitializeTable_BSTArray_BSTTuple {
@@ -11039,7 +10975,6 @@ void Table::BSTScatterTableKernel_InitializeTable_SpecialRefMetaData(Entry* a_en
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_SpecialRefMetaData
 
 // @f4 0x14038a570
-namespace ns_BSTScatterTableKernel_InitializeTable_BSPointerHandle_TESObjectREFR {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -11062,7 +10997,6 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
             slots->next = 0;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14038a590
 namespace ns_BSTArray_MoveItems_LocationCleared {
@@ -11936,7 +11870,6 @@ void BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Remove(vo
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14038b7f0
-namespace ns_BSTArray_Remove_BGSLocationRefType {
 void BSTArray_Remove_BGSLocationRefType(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11954,10 +11887,8 @@ void BSTArray_Remove_BGSLocationRefType(void* storage, uint32_t first, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BGSLocationRefType
 
 // @f4 0x14038b850
-namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_Remove {
 void BSTArray_SpecialRefData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11975,10 +11906,8 @@ void BSTArray_SpecialRefData_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14038b8b0
-namespace ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Remove {
 void BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11996,7 +11925,6 @@ void BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14038b910
 namespace ns_BSTHashMapBase_Remove_BSTArray_BSTTuple {
@@ -13502,7 +13430,6 @@ void init_DEG_1_BGSLocation()
 }   // namespace ns_init_DEG_1_BGSLocation
 
 // @f4 0x1429caed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLocation {
 extern unsigned char EmptyIdentifierSC_BGSLocation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -13510,7 +13437,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLocation()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLocation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLocation
 
 // @f4 0x1429caee0
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
@@ -13649,7 +13575,6 @@ void atexit_BGSLocation_EnableParentMap() { BSTScatterTableBase_dtor_EnableParen
 }   // namespace ns_atexit_BGSLocation_EnableParentMap
 
 // @f4 0x142b68250
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -13664,7 +13589,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation
 
 // @f4 0x142b682b0
 namespace ns_atexit_BGSLocation_InitDisableMap {

@@ -496,7 +496,6 @@ void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ConeProjectile_SaveGame
 
 // @f4 0x140fa7e10
-namespace ns_ConeProjectile_LoadGame {
 class ConeProjectileLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
@@ -523,10 +522,8 @@ void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileL
     BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk274, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->unk280, sizeof(projectile->unk280), 4);
 }
-}   // namespace ns_ConeProjectile_LoadGame
 
 // @f4 0x140fa7eb0
-namespace ns_ConeProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void ConeProjectile_InitLoadGame(void)
@@ -534,10 +531,8 @@ void ConeProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_ConeProjectile_InitLoadGame
 
 // @f4 0x140fa7ec0
-namespace ns_ConeProjectile_FinishLoadGame {
 void Projectile_FinishLoadGame();
 
 void ConeProjectile_FinishLoadGame(void)
@@ -545,7 +540,6 @@ void ConeProjectile_FinishLoadGame(void)
     Projectile_FinishLoadGame();
     return;
 }
-}   // namespace ns_ConeProjectile_FinishLoadGame
 
 // @f4 0x140fa7ed0
 namespace ns_ConeProjectile_Revert {
@@ -1116,7 +1110,6 @@ int UInt32Array_Find(UInt32Array* array, const uint32_t& item, uint32_t startInd
 }   // namespace ns_Find_hknpBodyId_ArrayEqualFunctor
 
 // @f4 0x140fa98c0
-namespace ns_Find_hknpBodyId_BSTArrayHeapAllocator_hknpBodyId {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -1129,7 +1122,6 @@ uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_hknpBodyId_BSTArrayHeapAllocator_hknpBodyId
 
 // @f4 0x140fa9914
 namespace ns_ConeProjectile_vector_deleting_dtor {
@@ -1398,7 +1390,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConePr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile
 
 // @f4 0x142ab4ac0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1406,7 +1397,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile
 
 // @f4 0x142ab4ad0
 void atexit_atonexit(void (*)());
@@ -1485,7 +1475,6 @@ void init_DEG_1_ConeProjectile()
 }   // namespace ns_init_DEG_1_ConeProjectile
 
 // @f4 0x142ab4b60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile {
 extern unsigned char EmptyIdentifierSC_ConeProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1493,7 +1482,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ConeProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile
 
 // @f4 0x142ab4b70
 extern float fHk2BSScaleSC_ConeProjectile;

@@ -92,12 +92,10 @@ void BGSKeywordForm_dtor(Object* apThis)
 }   // namespace ns_BGSKeywordForm_dtor
 
 // @f4 0x140140fb0
-namespace ns_BGSKeywordForm_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSKeywordForm_InitializeDataComponent()
 {
 }
-}   // namespace ns_BGSKeywordForm_InitializeDataComponent
 
 // @f4 0x140140fc0
 
@@ -109,15 +107,12 @@ void BGSKeywordForm::ClearDataComponent()
 }
 
 // @f4 0x1401412d0
-namespace ns_BGSKeywordForm_InitComponent {
 // Does nothing (an empty override or callback).
 void BGSKeywordForm_InitComponent()
 {
 }
-}   // namespace ns_BGSKeywordForm_InitComponent
 
 // @f4 0x1401412e0
-namespace ns_BGSKeywordForm_GetInstanceKeywordData {
 inline void *QueryOptionalObject(void *object) {
   if (object) {
     typedef void *(*Query)(void *);
@@ -131,7 +126,6 @@ void *QueryObjectOrFallback(void *fallback, void *object) {
   void *value = QueryOptionalObject(object);
   return value ? value : fallback;
 }
-}   // namespace ns_BGSKeywordForm_GetInstanceKeywordData
 
 // @f4 0x1401413c0
 namespace ns_BGSKeywordForm_CollectAllKeywords {
@@ -215,7 +209,6 @@ void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKe
 }   // namespace ns_BGSKeywordForm_CollectAllKeywords
 
 // @f4 0x1401414e0
-namespace ns_BGSKeywordForm_GetFormAsKeywordFormConst {
 struct BGSKeywordForm_1414e0 {
     uint8_t unk00[0x18];
 };
@@ -289,7 +282,6 @@ const BGSKeywordForm_1414e0* TESForm_1414e0::GetFormAsKeywordFormConst(const TES
     }
     return ret;
 }
-}   // namespace ns_BGSKeywordForm_GetFormAsKeywordFormConst
 
 // @f4 0x140141640
 namespace ns_BGSKeywordForm_ClearAllKeywords {
@@ -789,7 +781,6 @@ void FormGroup::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* cont
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_2134234a
 
 // @f4 0x140141f68
-namespace ns_BGSKeywordForm_vector_deleting_dtor {
 struct BGSKeywordFormPrimaryBase_140141f68 {
     virtual ~BGSKeywordFormPrimaryBase_140141f68();
 };
@@ -807,7 +798,6 @@ void InstantiateVtable_140141f68() {
 }
 
 template void InstantiateVtable_140141f68<BGSKeywordForm>();
-}   // namespace ns_BGSKeywordForm_vector_deleting_dtor
 
 // @f4 0x140141f80
 namespace ns_BGSKeywordForm_scalar_deleting_dtor {
@@ -942,7 +932,6 @@ void init_DEG_1_BGSKeywordForm()
 }   // namespace ns_init_DEG_1_BGSKeywordForm
 
 // @f4 0x1429aad80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm {
 extern unsigned char EmptyIdentifierSC_BGSKeywordForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -950,7 +939,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSKeywordForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm
 
 // @f4 0x1429aad90
 extern float DEG_15_BGSKeywordForm;

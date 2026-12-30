@@ -304,7 +304,6 @@ Scaleform::Render::StrokeSorter::StrokeSorter(Scaleform::Render::LinearHeap* hea
 }   // namespace ns_Scaleform_Render_StrokeSorter_ctor
 
 // @f4 0x142385d40
-namespace ns_Scaleform_Render_StrokeVertex_ctor {
 // A small aggregate: two floats followed by a zeroed int.
 struct FloatPair
 {
@@ -322,7 +321,6 @@ FloatPair* Scaleform_Render_StrokeVertex_ctor(FloatPair* self, float a, float b)
     self->zero = 0;
     return self;
 }
-}   // namespace ns_Scaleform_Render_StrokeVertex_ctor
 
 // @f4 0x142385d60
 namespace ns_Scaleform_Render_Stroker_ctor {
@@ -371,7 +369,6 @@ Object* Scaleform_Render_Stroker_ctor(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_Render_Stroker_ctor
 
 // @f4 0x142385dc0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType {
 struct PathEntry;
 
 struct PathSlot {
@@ -392,7 +389,6 @@ PathSlot* Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType(const
     const size_t offset = index % 16;
     return &array->pages[page][offset];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType
 
 // @f4 0x142385de0
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker {
@@ -417,7 +413,6 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Re
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker
 
 // @f4 0x142385e00
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2 {
 struct Entry12
 {
 	int iA;
@@ -429,7 +424,6 @@ Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Strok
 {
 	return &(*reinterpret_cast<Entry12***>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2
 
 // @f4 0x142385e20
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType(void* rcx, uint64_t rdx, uint32_t r8)
@@ -520,7 +514,6 @@ void** Scaleform_Render_Stroker_scalar_deleting_dtor(void** apThis, unsigned int
 }
 
 // @f4 0x142385ec0
-namespace ns_Scaleform_Render_StrokeSorter_AddCubic {
 struct Grad {
     void Scaleform_Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
     void Scaleform_Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2);
@@ -530,7 +523,6 @@ void Grad::Scaleform_Render_StrokeSorter_AddCubic(float self, float y0, float x1
     Scaleform_Render_StrokeSorter_AddVertexNV(x1, y1, 3);
     Scaleform_Render_StrokeSorter_AddVertexNV(y3, y2, 3);
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_AddCubic
 
 // @f4 0x142385f20
 namespace ns_Scaleform_Render_StrokeSorter_AddOffset {
@@ -1800,7 +1792,6 @@ void Stroker::GenerateStroke(TessBase* tess)
 }   // namespace ns_Scaleform_Render_Stroker_GenerateStroke
 
 // @f4 0x142387730
-namespace ns_Scaleform_Render_StrokeSorter_GetLastX {
 struct Scaleform_Render_StrokeSorter_GetLastX_Entry
 {
     float    value;
@@ -1823,10 +1814,8 @@ float Scaleform_Render_StrokeSorter_GetLastX_Deque::Scaleform_Render_StrokeSorte
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetLastX
 
 // @f4 0x142387760
-namespace ns_Scaleform_Render_Stroker_GetLastX {
 // One 12-byte item of a block; the value read here is its first float.  src: reasoned name
 struct Item12
 {
@@ -1855,10 +1844,8 @@ float GetLastValue(ItemGrid* pGrid)
     uint64_t i = pGrid->m_uiCount - 1;
     return pGrid->m_ppBlocks[i >> 4]->m_kItems[i & 0xF].m_fValue;
 }
-}   // namespace ns_Scaleform_Render_Stroker_GetLastX
 
 // @f4 0x142387790
-namespace ns_Scaleform_Render_StrokePath_GetLastY {
 struct Scaleform_Render_StrokePath_GetLastY_Entry
 {
     float    first;
@@ -1882,10 +1869,8 @@ float Scaleform_Render_StrokePath_GetLastY_Deque::Scaleform_Render_StrokePath_Ge
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_StrokePath_GetLastY
 
 // @f4 0x1423877c0
-namespace ns_Scaleform_Render_StrokeSorter_GetLastY {
 struct Scaleform_Render_StrokeSorter_GetLastY_Entry
 {
     float    first;
@@ -1909,10 +1894,8 @@ float Scaleform_Render_StrokeSorter_GetLastY_Deque::Scaleform_Render_StrokeSorte
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetLastY
 
 // @f4 0x1423877f0
-namespace ns_Scaleform_Render_Stroker_GetLastY {
 struct Scaleform_Render_Stroker_GetLastY_Entry
 {
     float    first;
@@ -1936,7 +1919,6 @@ float Scaleform_Render_Stroker_GetLastY_Deque::Scaleform_Render_Stroker_GetLastY
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_Stroker_GetLastY
 
 // @f4 0x142387820
 // Does nothing (an empty override or callback).
@@ -2258,7 +2240,6 @@ uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 }
 
 // @f4 0x142387ba0
-namespace ns_Scaleform_Render_ArrayPaged_PopBack {
 // Stack-like container: storage and element count.
 struct ValueStack
 {
@@ -2274,10 +2255,8 @@ void ValueStack::Scaleform_Render_ArrayPaged_PopBack()
     if (count)
         --count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PopBack
 
 // @f4 0x142387bc0
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PopBack {
 struct Counter
 {
     uint8_t unknown000[8];
@@ -2289,7 +2268,6 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PopBack(Coun
     if (object->unknown008 != 0)
         --object->unknown008;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PopBack
 
 // @f4 0x142387be0
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType {
@@ -3551,7 +3529,6 @@ Element* Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr(
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr
 
 // @f4 0x142389670
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_VertexType {
 class MemoryHeap;
 
 // A 16-byte element of the paged array (16 elements per 256-byte page).
@@ -3584,7 +3561,6 @@ PagedArrayItem* PagedItemArray::GetNextFreeItem()
     }
     return pages[pageIndex] + (size & 15);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_VertexType
 
 // @f4 0x1423896b0
 namespace ns_Scaleform_Render_StrokeSorter_findNext {

@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89c80
-namespace ns_hclShadowBufferDefinition_ctor {
 struct Object
 {
 	void** pVtable;
@@ -35,7 +34,6 @@ Object* hclShadowBufferDefinition_ctor(Object* apThis)
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_hclShadowBufferDefinition_ctor
 
 // @f4 0x141f89cd0
 void hclBufferDefinition_checkBufferValidity(void*, void*);

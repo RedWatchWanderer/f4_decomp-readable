@@ -8,7 +8,6 @@
 #include "types/HighProcessData.h"
 
 // @f4 0x140d81990
-namespace ns_Actor_InitiateKeepAnEyeOnPackage {
 class TESCustomPackageData;
 
 enum PTYPE { PTYPE_KEEP_AN_EYE_ON = 0x12 };
@@ -166,4 +165,3 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* apActorToPursue, const IPackageDat
         pProcess->SetActionHeadTrackTarget(this, apActorToPursue);
 
 }
-}   // namespace ns_Actor_InitiateKeepAnEyeOnPackage

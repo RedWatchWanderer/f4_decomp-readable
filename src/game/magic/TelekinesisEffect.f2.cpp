@@ -3,7 +3,6 @@
 #include <cstdint>
 
 // @f4 0x140c89a80
-namespace ns_TelekinesisEffect_AdjustMoveVelocity {
 extern float fMagicTelekinesisThrowMax_uValue_str;
 extern float fMagicTelekinesisThrowAccelerate_uValue_str;
 extern float fMagicTelekinesisMoveBase_uValue_str;
@@ -43,10 +42,8 @@ void State::TelekinesisEffect_AdjustMoveVelocity(float dt)
     }
     }
 }
-}   // namespace ns_TelekinesisEffect_AdjustMoveVelocity
 
 // @f4 0x140c89b30
-namespace ns_TelekinesisEffect_CheckCastFunction {
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* pPlayer_2;
 extern "C" int uiTelekinesisNoRecastReason;
@@ -85,10 +82,8 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* self, uint32_t a2, uint
     *out = eax;
     return false;
 }
-}   // namespace ns_TelekinesisEffect_CheckCastFunction
 
 // @f4 0x140c8a230
-namespace ns_MagicCaster_GetIsReRelease {
 struct Object
 {
     bool MagicCaster_GetIsReRelease() const;
@@ -102,4 +97,3 @@ bool Object::MagicCaster_GetIsReRelease() const
 {
     return value != 0.0f;
 }
-}   // namespace ns_MagicCaster_GetIsReRelease

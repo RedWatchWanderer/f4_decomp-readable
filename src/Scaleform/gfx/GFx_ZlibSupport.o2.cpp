@@ -10,7 +10,6 @@
 #include <string.h>
 
 // @f4 0x1422e5810
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogError {
 struct LogMessageId { unsigned int Id; LogMessageId(unsigned int i) : Id(i) {} };
 
 class Log
@@ -38,4 +37,3 @@ void LogBase_Stream::Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogError(const c
         log->LogMessageVarg(LogMessageId(0x31000), pfmt, argList);
     va_end(argList);
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogError

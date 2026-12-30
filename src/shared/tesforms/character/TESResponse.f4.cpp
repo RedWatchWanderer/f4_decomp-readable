@@ -600,7 +600,6 @@ bool TESResponse::GetStopOnSceneEnd() const
 }   // namespace ns_TESResponse_GetStopOnSceneEnd
 
 // @f4 0x140614600
-namespace ns_TESFile_GetChunkDataStructStream_RESPONSE_DATA_FILE {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -644,4 +643,3 @@ bool TESFile_GetChunkDataStructStream_RESPONSE_DATA_FILE(SaveSource* a_source, v
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_RESPONSE_DATA_FILE

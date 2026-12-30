@@ -25,7 +25,6 @@
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("VF1")
-namespace ns_BGSProcedureTravelExecState_ProcessHigh {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -532,7 +531,6 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   }
   BGSProcessContext_SetNodeSucceeded(&arContext);
 }
-}   // namespace ns_BGSProcedureTravelExecState_ProcessHigh
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

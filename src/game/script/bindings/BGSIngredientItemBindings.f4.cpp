@@ -7,7 +7,6 @@
 #include "TESForm.h"
 
 // @f4 0x1413cf680
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings {
 // src: PC_PDB_2019 0x1413cf680
 
 
@@ -452,4 +451,3 @@ public:
 template bool NativeFunction0<IngredientItem, unsigned int>::StubHandler<unsigned int, false, NativeFunction0<IngredientItem, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, IngredientItem*), Internal::VirtualMachine*, unsigned int, Variable&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings

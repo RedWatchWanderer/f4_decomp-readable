@@ -34,7 +34,6 @@ bnet_NewGameSessionFlow_dtor::~bnet_NewGameSessionFlow_dtor(){bnet_impl_Observab
 }   // namespace ns_bnet_NewGameSessionFlow_dtor
 
 // @f4 0x14266fb50
-namespace ns_bnet_NewGameSessionFlow_Cancel {
 // The record that holds this part at 0x120 (virtual 0x20).
 class bnet_NewGameSessionFlow_Cancel_Outer
 {
@@ -53,10 +52,8 @@ void bnet_NewGameSessionFlow_Cancel_Inner::bnet_NewGameSessionFlow_Cancel()
 {
     reinterpret_cast<bnet_NewGameSessionFlow_Cancel_Outer*>(reinterpret_cast<char*>(this) - 0x120)->Send(0x3000000000008ull);
 }
-}   // namespace ns_bnet_NewGameSessionFlow_Cancel
 
 // @f4 0x14266fbd0
-namespace ns_bnet_NewGameSessionFlow_DoIsCompleted {
 extern "C" {
     bool bnet_detail_Composite_DoIsCompleted(void* param);
 }
@@ -114,7 +111,6 @@ bool bnet_NewGameSessionFlow_DoIsCompleted(TargetObject* self) {
     }
     return false;
 }
-}   // namespace ns_bnet_NewGameSessionFlow_DoIsCompleted
 
 // @f4 0x14266fc00
 namespace ns_bnet_NewGameSessionFlow_DoPump {
@@ -209,7 +205,6 @@ void NewGameSessionFlow::DoPump()
 }   // namespace ns_bnet_NewGameSessionFlow_DoPump
 
 // @f4 0x14266fcf0
-namespace ns_bnet_NewGameSessionFlow_GetProgress {
 extern "C" float real_3f7d70a4;
 extern "C" float real_3f800000;
 
@@ -238,7 +233,6 @@ extern "C" float bnet_NewGameSessionFlow_GetProgress(TargetStruct* self)
 
     return val;
 }
-}   // namespace ns_bnet_NewGameSessionFlow_GetProgress
 
 // @f4 0x14266fd70
 namespace ns_bnet_NewGameSessionFlow_OnEventLogged {

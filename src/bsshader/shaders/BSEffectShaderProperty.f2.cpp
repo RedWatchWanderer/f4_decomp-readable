@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1427cc150
-namespace ns_BSEffectShaderProperty_SetMaterialAlpha {
 struct BSEffectShaderProperty_SetMaterialAlpha_Data
 {
     uint8_t unk00[0x54];
@@ -24,4 +23,3 @@ void BSEffectShaderProperty_SetMaterialAlpha_Owner::BSEffectShaderProperty_SetMa
 {
     data->value = value < 0.0f ? 0.0f : value;
 }
-}   // namespace ns_BSEffectShaderProperty_SetMaterialAlpha

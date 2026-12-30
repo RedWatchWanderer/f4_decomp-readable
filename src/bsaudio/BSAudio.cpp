@@ -25,7 +25,6 @@ void BSAudio::BSAudio_dtor()
 }   // namespace ns_BSAudio_dtor
 
 // @f4 0x141aee3f0
-namespace ns_BSAudio_Init {
 struct Record
 {
     unsigned char unk00;
@@ -55,10 +54,8 @@ bool BSAudio_Init(Record* record)
     record->value = 0x1u;
     return true;
 }
-}   // namespace ns_BSAudio_Init
 
 // @f4 0x141aee400
-namespace ns_BSAudio_Shutdown {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -69,7 +66,6 @@ struct UnkObject {
 void BSAudio_Shutdown(UnkObject* self) {
     self->unk14 = 0;
 }
-}   // namespace ns_BSAudio_Shutdown
 
 // @f4 0x141aee410
 namespace ns_BSAudio_GetListenerPosition {
@@ -130,7 +126,6 @@ Member* Owner::BSAudio_GetListenerFront() const
 }   // namespace ns_BSAudio_GetListenerFront
 
 // @f4 0x141aee450
-namespace ns_BSAudio_GetListenerTop {
 struct Data
 {
     char pad00[0x20];
@@ -150,7 +145,6 @@ void* BSAudio_GetListenerTop(Holder* holder)
 {
     return holder->data ? (void*)holder->data->payload : (void*)&NiPoint3_UNIT_Z;
 }
-}   // namespace ns_BSAudio_GetListenerTop
 
 // @f4 0x141aee470
 class BSNullImplAudio;
@@ -181,7 +175,6 @@ void BSAudio_GetDeviceInfo(BSNullImplAudio*)
 }
 
 // @f4 0x141aee4b0
-namespace ns_BSAudio_ctor {
 struct Object
 {
 	void** pVtable;
@@ -199,7 +192,6 @@ Object* BSAudio_ctor(Object* apThis)
 	apThis->u14 = 0;
 	return apThis;
 }
-}   // namespace ns_BSAudio_ctor
 
 // @f4 0x141aee4d0
 unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, unsigned __int64 value)

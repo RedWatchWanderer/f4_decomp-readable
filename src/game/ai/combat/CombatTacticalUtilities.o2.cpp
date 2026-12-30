@@ -43,7 +43,6 @@
 #include "types/CombatSuppressiveFireRequest.h"
 
 // @f4 0x1409b5490
-namespace ns_CombatSuppressiveFireBehavior_LoadGame {
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
@@ -60,7 +59,6 @@ uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGa
     CombatFlagsT_int_LoadGame(self + 0x30, apLoadGameBuffer);
     return AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
 }
-}   // namespace ns_CombatSuppressiveFireBehavior_LoadGame
 
 // @f4 0x1409b5510
 namespace ns_CombatSuppressiveFireBehavior_GetObjectType {
@@ -3643,7 +3641,6 @@ CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectB
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create
 
 // @f4 0x1409b8ff0
-namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities {
 // src: reasoned name. A pointer-sized item.
 struct PlacedPointerItem {
     void* value;
@@ -3655,20 +3652,16 @@ void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, Pl
 {
     new (slot) PlacedPointerItem(*value);
 }
-}   // namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities
 
 // @f4 0x1409b9000
-namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2 {
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Puts a null
 // pointer in the slot when there is one (placement new).
 void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** slot)
 {
     new (slot) void*(0);
 }
-}   // namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2
 
 // @f4 0x1409b9010
-namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -3678,31 +3671,24 @@ void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObject
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy
 
 // @f4 0x1409b9030
-namespace ns_CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior {
 // Does nothing (an empty override or callback).
 void CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior()
 {
 }
-}   // namespace ns_CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b9040
-namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1409b9050
-namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor
 
 // @f4 0x1409b9060
 namespace ns_CombatSuppressiveFireBehavior_GetClassType {
@@ -3722,13 +3708,11 @@ uint32_t CombatSuppressiveFireBehavior_GetClassType()
 }   // namespace ns_CombatSuppressiveFireBehavior_GetClassType
 
 // @f4 0x1409b90b0
-namespace ns_CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior {
 // src: reasoned — constant 8
 int CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior()
 {
     return 8;
 }
-}   // namespace ns_CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b90c0
 namespace ns_Actor_GetSearchingInCombat {
@@ -3818,7 +3802,6 @@ void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner
 }
 
 // @f4 0x1409b91b0
-namespace ns_CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior {
 void CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x1409b91c0 with what both handles hold (the owner is unused).
@@ -3826,19 +3809,15 @@ void CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior(void* own
 {
     CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(*first, *second);
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b91c0
-namespace ns_CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities {
 // src: reasoned name (variadic callback stub that always fails)
 bool AlwaysFalseVariadic(...)
 {
     return false;
 }
-}   // namespace ns_CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities
 
 // @f4 0x1409b91e0
-namespace ns_BSTArray_QAllocSize_Actor {
 // src: reasoned name. An object with a uint32_t field at +0x8.
 struct FieldHolder_u32_8 {
     char unk00[0x8];
@@ -3850,10 +3829,8 @@ uint32_t BSTArray_QAllocSize_Actor(const FieldHolder_u32_8* holder)
 {
     return holder->field;
 }
-}   // namespace ns_BSTArray_QAllocSize_Actor
 
 // @f4 0x1409b91f0
-namespace ns_CombatController_QCombatBehaviorController {
 // src: reasoned name. An object with a void* field at +0x60.
 struct FieldHolder_ptr_60 {
     char unk00[0x60];
@@ -3865,10 +3842,8 @@ void* CombatController_QCombatBehaviorController(const FieldHolder_ptr_60* holde
 {
     return holder->field;
 }
-}   // namespace ns_CombatController_QCombatBehaviorController
 
 // @f4 0x1409b9200
-namespace ns_BGSAttractionRule_QCombatTarget {
 // src: reasoned name. An object with a uint8_t field at +0x2d.
 struct FieldHolder_u8_2d {
     char unk00[0x2d];
@@ -3880,15 +3855,12 @@ uint8_t BGSAttractionRule_QCombatTarget(const FieldHolder_u8_2d* holder)
 {
     return holder->field;
 }
-}   // namespace ns_BGSAttractionRule_QCombatTarget
 
 // @f4 0x1409b9210
-namespace ns_CombatSuppressiveFireBehavior_QFlag {
 bool CombatSuppressiveFireBehavior_QFlag(unsigned* flags, uint32_t mask)
 {
     return (flags[12] & mask) != 0;
 }
-}   // namespace ns_CombatSuppressiveFireBehavior_QFlag
 
 // @f4 0x1409b9220
 namespace ns_CombatSuppressiveFireBehavior_QRequester {
@@ -3917,7 +3889,6 @@ Handle Object::CombatSuppressiveFireBehavior_QRequester()
 }   // namespace ns_CombatSuppressiveFireBehavior_QRequester
 
 // @f4 0x1409b9230
-namespace ns_CombatSuppressiveFireRequest_QSuppressiveFireBehavior {
 // src: reasoned name. An owner with an embedded member at +0x40.
 struct MemberOwner40 {
     char unk00[0x40];
@@ -3929,7 +3900,6 @@ void* CombatSuppressiveFireRequest_QSuppressiveFireBehavior(MemberOwner40* owner
 {
     return owner->member;
 }
-}   // namespace ns_CombatSuppressiveFireRequest_QSuppressiveFireBehavior
 
 // @f4 0x1409b9240
 namespace ns_CombatSuppressiveFireBehavior_QSuppressor {
@@ -3958,7 +3928,6 @@ Handle Object::CombatSuppressiveFireBehavior_QSuppressor()
 }   // namespace ns_CombatSuppressiveFireBehavior_QSuppressor
 
 // @f4 0x1409b9250
-namespace ns_CombatSuppressiveFireRequest_QSuppressorArray {
 // Returns the object itself so callers can use the instance as the result.
 struct PlacedObject;
 
@@ -3966,10 +3935,8 @@ PlacedObject* CombatSuppressiveFireRequest_QSuppressorArray(PlacedObject* object
 {
     return object;
 }
-}   // namespace ns_CombatSuppressiveFireRequest_QSuppressorArray
 
 // @f4 0x1409b9260
-namespace ns_CombatSuppressiveFireBehavior_QType {
 // src: reasoned name. An object with a uint32_t field at +0x2c.
 struct FieldHolder_u32_2c {
     char unk00[0x2c];
@@ -3981,10 +3948,8 @@ uint32_t CombatSuppressiveFireBehavior_QType(const FieldHolder_u32_2c* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatSuppressiveFireBehavior_QType
 
 // @f4 0x1409b9270
-namespace ns_CombatSuppressiveFireBehavior_QUseDialogue {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x1c];
@@ -3997,10 +3962,8 @@ bool CombatSuppressiveFireBehavior_QUseDialogue(const Record* record)
 {
     return record->first != record->second;
 }
-}   // namespace ns_CombatSuppressiveFireBehavior_QUseDialogue
 
 // @f4 0x1409b9280
-namespace ns_CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior {
 void CombatObjectT_Save_CombatSharedObject(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x14108bd10 with the first argument and what the handle holds (the owner is unused).
@@ -4008,7 +3971,6 @@ void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner
 {
     CombatObjectT_Save_CombatSharedObject(first, *second);
 }
-}   // namespace ns_CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b9290
 namespace ns_BSTArray_SetAllocSize_Actor {
@@ -4089,7 +4051,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities
 
 // @f4 0x142a732a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTacticalUtilities {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -4097,7 +4058,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTacticalUtilities
 
 // @f4 0x142a732b0
 void atexit_atonexit(void* object);
@@ -4227,7 +4187,6 @@ void init_DEG_45_CombatTacticalUtilities()
 }   // namespace ns_init_DEG_45_CombatTacticalUtilities
 
 // @f4 0x142a73420
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities {
 extern unsigned char EmptyIdentifierSC_CombatTacticalUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4235,7 +4194,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTacticalUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities
 
 // @f4 0x142a73430
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities {

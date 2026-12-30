@@ -8,7 +8,6 @@
 
 // @f4 0x141f8bc20
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
-namespace ns_hknpFirstPersonGun_sweepSphere {
 #define HKVOLATILE_SPECIAL_MEMBERS
 
 extern const float real_7f7fffee;
@@ -248,5 +247,4 @@ hkResult hknpFirstPersonGun::sweepSphere(const hknpWorld *npWorld, const hkVecto
     out.m_shapeKey = 0xffffffff;
     return HK_FAILURE;
 }
-}   // namespace ns_hknpFirstPersonGun_sweepSphere
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

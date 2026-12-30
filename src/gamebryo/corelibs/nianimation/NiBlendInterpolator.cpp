@@ -595,7 +595,6 @@ void NiBlendInterpolator::RemoveInterpInfo(unsigned char ucIndex)
 }   // namespace ns_NiBlendInterpolator_RemoveInterpInfo
 
 // @f4 0x141c2a450
-namespace ns_NiBlendInterpolator_Collapse {
 class NiControllerTarget {
 public:
     virtual void v00();
@@ -685,10 +684,8 @@ void ChildGroup::NiBlendInterpolator_Collapse() {
         UpdateEntry(children[i]);
     }
 }
-}   // namespace ns_NiBlendInterpolator_Collapse
 
 // @f4 0x141c2a710
-namespace ns_NiBlendInterpolator_GetHighestWeightedIndex {
 struct WeightedEntry
 {
 	void*   object;  // 00
@@ -726,7 +723,6 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 		return 0xFF;
 	return best;
 }
-}   // namespace ns_NiBlendInterpolator_GetHighestWeightedIndex
 
 // @f4 0x141c2a770
 namespace ns_NiBlendInterpolator_ProcessClone {
@@ -977,7 +973,6 @@ void NiBlendInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
 }   // namespace ns_NiBlendInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c2aaa0
-namespace ns_NiBlendInterpolator_ctor {
 // The base interpolator constructor and the blend interpolator's vtable.
 extern "C" void NiInterpolator_ctor(void* self);
 extern "C" char NiBlendInterpolator_vftable;
@@ -1019,7 +1014,6 @@ BlendLayout* NiBlendInterpolator_ctor(BlendLayout* self)
     self->highEaseSpinner = -FLT_MAX;
     return self;
 }
-}   // namespace ns_NiBlendInterpolator_ctor
 
 // @f4 0x141c2aef0
 namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary {

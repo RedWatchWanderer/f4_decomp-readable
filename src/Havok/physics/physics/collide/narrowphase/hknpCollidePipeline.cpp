@@ -30,7 +30,6 @@ int hkMath_min2_int_int_hknpCollidePipeline(int apArg1, int apArg2)
 }
 
 // @f4 0x1418f3330
-namespace ns_hknpCvxCvxCdDetector_buildJacobians {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef void (*Callback9V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -52,7 +51,6 @@ void hknpCvxCvxCdDetector_buildJacobians(int64_t tl,int64_t sharedData,uint64_t 
   } while (index < numManifoldCreated);
   return;
 }
-}   // namespace ns_hknpCvxCvxCdDetector_buildJacobians
 
 // @f4 0x1418f3480
 namespace ns_hkBlockStreamBase_RandomAccessConsumer_dtor {

@@ -12,7 +12,6 @@
 #include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c376a0
-namespace ns_NiBSplineCompPoint3Interpolator_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -69,4 +68,3 @@ NiObject* NiBSplineCompPoint3Interpolator::CreateClone(NiCloningProcess& kClonin
     clone->m_afCompScalars[1] = m_afCompScalars[1];
     return clone;
 }
-}   // namespace ns_NiBSplineCompPoint3Interpolator_CreateClone

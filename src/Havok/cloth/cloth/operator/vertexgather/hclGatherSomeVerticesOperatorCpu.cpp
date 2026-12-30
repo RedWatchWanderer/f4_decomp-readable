@@ -9,7 +9,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e267b0
-namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu {
 struct Object;
 
 struct Object
@@ -47,7 +46,6 @@ void* hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu(Object
     apArg1->m38 = 0;
     return apArg1;
 }
-}   // namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu
 
 // @f4 0x141e26830
 class hclGatherSomeVerticesOperator;
@@ -58,7 +56,6 @@ unsigned int hclGatherSomeVerticesOperator_spuElfsSupported(const hclGatherSomeV
 }
 
 // @f4 0x141e26840
-namespace ns_hclGatherSomeVerticesOperator_spuSupported {
 // A small object whose first byte is a flag.
 struct FlagByte
 {
@@ -71,7 +68,6 @@ FlagByte* hclGatherSomeVerticesOperator_spuSupported(void* unused, FlagByte* tar
     target->flag = 1;
     return target;
 }
-}   // namespace ns_hclGatherSomeVerticesOperator_spuSupported
 
 // @f4 0x141e26850
 namespace ns_hclGatherSomeVerticesOperator_getBufferUsage {

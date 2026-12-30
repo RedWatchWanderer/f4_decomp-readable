@@ -59,7 +59,6 @@ bool CheckFastTravelCommand_lambda_4b841932_operator_call(void* context, Entry**
 }   // namespace ns_CheckFastTravelCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409f78e0
-namespace ns_CheckFastTravelCommand_ctor {
 extern char CheckFastTravelCommand_vftable;
 
 void PipboyCommand_ctor(VtableObject* object);
@@ -71,7 +70,6 @@ VtableObject* CheckFastTravelCommand_ctor(VtableObject* object)
     object->vtable = &CheckFastTravelCommand_vftable;
     return object;
 }
-}   // namespace ns_CheckFastTravelCommand_ctor
 
 // @f4 0x1409f7910
 namespace ns_CheckFastTravelCommand_DoExecute {
@@ -260,12 +258,10 @@ void* CheckFastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_CheckFastTravelCommand_scalar_deleting_dtor
 
 // @f4 0x1409f7ca0
-namespace ns_PipboyCommand_Init {
 // Does nothing (an empty override or callback).
 void PipboyCommand_Init()
 {
 }
-}   // namespace ns_PipboyCommand_Init
 
 // @f4 0x142a75bf0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand {
@@ -288,7 +284,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckF
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand
 
 // @f4 0x142a75c20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CheckFastTravelCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -296,7 +291,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CheckFastTravelCommand
 
 // @f4 0x142a75c30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CheckFastTravelCommand {
@@ -353,7 +347,6 @@ void init_DEG_1_CheckFastTravelCommand()
 }   // namespace ns_init_DEG_1_CheckFastTravelCommand
 
 // @f4 0x142a75ca0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CheckFastTravelCommand {
 extern unsigned char EmptyIdentifierSC_CheckFastTravelCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -361,7 +354,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CheckFastTravelCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CheckFastTravelCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CheckFastTravelCommand
 
 // @f4 0x142a75cb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CheckFastTravelCommand {
@@ -437,7 +429,6 @@ void init_bhkConvert_vHk2BSScaleSC_CheckFastTravelCommand()
 }
 
 // @f4 0x142bc71f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -452,7 +443,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand
 
 // @f4 0x142bc7250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CheckFastTravelCommand {

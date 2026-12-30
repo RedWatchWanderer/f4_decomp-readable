@@ -1726,7 +1726,6 @@ int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search
 }   // namespace ns_BSDismemberUtils_lambda_db6fec29_operator_call
 
 // @f4 0x14029c980
-namespace ns_BSDismemberUtils_lambda_96ea360c_operator_call {
 struct Target
 {
 	void BSDismember_CalculateBoneOriginOffset_BSGeometry();
@@ -1745,7 +1744,6 @@ uint32_t DeferredCall::BSDismemberUtils_lambda_96ea360c_operator_call()
 	(*target)->BSDismember_CalculateBoneOriginOffset_BSGeometry();
 	return 0;
 }
-}   // namespace ns_BSDismemberUtils_lambda_96ea360c_operator_call
 
 // @f4 0x14029d840
 namespace ns_BSDismemberUtils_lambda_fd9da5dd_operator_call {
@@ -3556,7 +3554,6 @@ Cls* Cls::BSScrapArray_BSDismember_SortedBoneData_ctor()
 }   // namespace ns_BSScrapArray_BSDismember_SortedBoneData_ctor
 
 // @f4 0x14029f670
-namespace ns_BSStaticStringT_4096_ctor {
 struct S {
     char pad00[0x1000];
     uint64_t a1000;
@@ -3569,7 +3566,6 @@ S* BSStaticStringT_4096_ctor(S* self)
     self->a1008 = 0;
     return self;
 }
-}   // namespace ns_BSStaticStringT_4096_ctor
 
 // @f4 0x14029f690
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_ctor {
@@ -3893,10 +3889,8 @@ Dst* std_Func_impl_ctor_BSFlattenedBoneTree(Dst* self, Src* src)
 }   // namespace ns_std_Func_impl_ctor_BSFlattenedBoneTree
 
 // @f4 0x14029f9c0
-namespace ns_std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemberUtils {
 // Returns the object itself.
 void* std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemberUtils(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemberUtils
 
 // @f4 0x14029f9d0
 namespace ns_std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemberUtils_2 {
@@ -3905,10 +3899,8 @@ void* std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemb
 }   // namespace ns_std_allocator_ctor_BSContainer_ForEachResult_BSFlattenedBoneTree_BSDismemberUtils_2
 
 // @f4 0x14029f9e0
-namespace ns_std_allocator_ctor_Func_impl_Callable_obj_0_BSDismemberUtils {
 // Returns the object itself.
 void* std_allocator_ctor_Func_impl_Callable_obj_0_BSDismemberUtils(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_Func_impl_Callable_obj_0_BSDismemberUtils
 
 // @f4 0x14029f9f0
 namespace ns_std_allocator_ctor_Func_impl_Callable_obj_0_BSDismemberUtils_2 {
@@ -4649,7 +4641,6 @@ void std_Func_class_dtor_BSFlattenedBoneTree(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_dtor_BSFlattenedBoneTree
 
 // @f4 0x1402a0370
-namespace ns_std_function_dtor_BSFlattenedBoneTree {
 struct ObjectStub
 {
     void *unk00;
@@ -4675,7 +4666,6 @@ void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_BSFlattenedBoneTree
 
 // @f4 0x1402a03c0
 namespace ns_BSDismember_ConnectedTRI_dtor {
@@ -4782,7 +4772,6 @@ uint64_t NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape(Owner* p)
 }   // namespace ns_NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape
 
 // @f4 0x1402a0570
-namespace ns_DirectX_XMVECTORU32_operator_cast_m128 {
 // Four floats held as one 16-byte vector.
 struct Quad
 {
@@ -4798,7 +4787,6 @@ Quad Quad::DirectX_XMVECTORU32_operator_cast_m128() const
 	result.m_value = m_value;
 	return result;
 }
-}   // namespace ns_DirectX_XMVECTORU32_operator_cast_m128
 
 // @f4 0x1402a0580
 namespace ns_BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData {
@@ -4867,7 +4855,6 @@ LocalV4* operator_mul_NiColorA(LocalV4* self, float s, LocalV4* src)
 }   // namespace ns_operator_mul_NiColorA
 
 // @f4 0x1402a0620
-namespace ns_operator_mul_NiPoint2 {
 struct LocalV2 { float x, y; };
 LocalV2* operator_mul_NiPoint2(LocalV2* self, float s, LocalV2* src)
 {
@@ -4876,7 +4863,6 @@ LocalV2* operator_mul_NiPoint2(LocalV2* self, float s, LocalV2* src)
     self->y *= s;
     return self;
 }
-}   // namespace ns_operator_mul_NiPoint2
 
 // @f4 0x1402a0640
 namespace ns_operator_mul_NiPoint3A {
@@ -5733,7 +5719,6 @@ void LocalBSTObjectArena::BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlig
 }   // namespace ns_BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlignAlloc
 
 // @f4 0x1402a1200
-namespace ns_BSTObjectArena_ClearFront_BSSubIndexTriShape {
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(SmartPointerQueue* a_queue, bool a_flag);
@@ -5766,7 +5751,6 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag
 		BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(this, a_flag);
 	--m_count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSSubIndexTriShape
 
 // @f4 0x1402a1260
 namespace ns_BSTObjectArena_ClearFront_BSDismember {
@@ -6095,13 +6079,11 @@ void* BSTObjectArena_PageEndT_BSSubIndexTriShape(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEndT_BSSubIndexTriShape
 
 // @f4 0x1402a18a0
-namespace ns_DirectX_Internal_PermuteHelper_68_0_0_1_1_Permute {
 __m128 DirectX_Internal_PermuteHelper_68_0_0_1_1_Permute(const __m128* left, const __m128* right)
 {
     __m128 first = *left;
     return _mm_shuffle_ps(first, *right, _MM_SHUFFLE(1, 0, 1, 0));
 }
-}   // namespace ns_DirectX_Internal_PermuteHelper_68_0_0_1_1_Permute
 
 // @f4 0x1402a18b0
 namespace ns_DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute {
@@ -6226,12 +6208,10 @@ uint16_t BSDismember_DismembermentData_QIndex_Object::BSDismember_DismembermentD
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
 // @f4 0x1402a1950
-namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QMaxLength {
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAt100A(const uint16_t* fields) {
     return fields[2053];
 }
-}   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QMaxLength
 
 // @f4 0x1402a1960
 namespace ns_BSDismember_DismembermentData_QMeatCapData {
@@ -6355,12 +6335,10 @@ int BSTObjectArena_QSize_BSSubIndexTriShape(Owner* p) { return p->value; }
 }   // namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape
 
 // @f4 0x1402a1a00
-namespace ns_BSDismember_DismembermentData_QStride {
 unsigned int BSDismember_DismembermentData_QStride(void* self)
 {
     return *(unsigned int*)((char*)self + 0x347150);
 }
-}   // namespace ns_BSDismember_DismembermentData_QStride
 
 // @f4 0x1402a1a10
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QString {
@@ -7065,7 +7043,6 @@ Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* apWhere)
 }   // namespace ns_std_Func_impl_Move_BSFlattenedBoneTree
 
 // @f4 0x1402a2430
-namespace ns_std_Func_impl_Target_type_BSFlattenedBoneTree {
 // src: reasoned name
 
 extern unsigned char lambda_df3f751e_RTTI_Type_Descriptor[];
@@ -7074,7 +7051,6 @@ void* std_Func_impl_Target_type_BSFlattenedBoneTree()
 {
     return lambda_df3f751e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSFlattenedBoneTree
 
 // @f4 0x1402a2440
 namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree {
@@ -7261,14 +7237,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils
 
 // @f4 0x1429bf7d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils
 
 // @f4 0x1429bf7e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils {

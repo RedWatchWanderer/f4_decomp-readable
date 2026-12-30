@@ -61,7 +61,6 @@ void* getVtablehkbVariableBindingSet()
 }
 
 // @f4 0x141a95db0
-namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141a95db0  hkEnum<hkbVariableBindingSet::Binding::BindingType,signed char>::hkEnum<hkbVariableBindingSet::Binding::BindingType,signed char>()
 struct hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 {
@@ -71,10 +70,8 @@ struct hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFin
 hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag::hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a95dc0
-namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141a95dc0  hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase<hkbVariableBindingSet::Binding>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 {
@@ -84,10 +81,8 @@ struct hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag::hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a95dd0
-namespace ns_hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor {
 // src: PC_PDB_2019 0x141a95dd0  hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags,signed char>::hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags,signed char>()
 struct hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor
 {
@@ -97,10 +92,8 @@ struct hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor
 hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor::hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor
 
 // @f4 0x141a95de0
-namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection {
 // src: PC_PDB_2019 0x141a95de0  hkEnum<hkClassMember::Type,unsigned char>::hkEnum<hkClassMember::Type,unsigned char>()
 struct hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection
 {
@@ -110,10 +103,8 @@ struct hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflect
 hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection::hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection()
 {
 }
-}   // namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection
 
 // @f4 0x141a95df0
-namespace ns_hkFlags_ctor {
 // src: PC_PDB_2019 0x141a95df0
 struct hkFlags_ctor
 {
@@ -123,7 +114,6 @@ struct hkFlags_ctor
 hkFlags_ctor::hkFlags_ctor()
 {
 }
-}   // namespace ns_hkFlags_ctor
 
 // @f4 0x141a95e00
 namespace ns_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag {

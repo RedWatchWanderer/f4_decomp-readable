@@ -36,7 +36,6 @@ PairB220* BGSMessage_lambda_b4f61d57_ctor(PairB220* self, void* first, void* sec
 }   // namespace ns_BGSMessage_lambda_b4f61d57_ctor
 
 // @f4 0x1404b4d50
-namespace ns_BGSMessage_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -60,7 +59,6 @@ int BGSMessage_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_BGSMessage_lambda_b4f61d57_operator_call
 
 // @f4 0x1404b4db0
 namespace ns_BGSMessage_lambda_8070c6ed_operator_call {
@@ -709,7 +707,6 @@ void BGSMessage_RemoveButton(__int64 self, __int64 apItem)
 }   // namespace ns_BGSMessage_RemoveButton
 
 // @f4 0x1404b5cf0
-namespace ns_BGSMessage_IsValidMessageText {
 extern "C" __declspec(dllimport) int isdigit(int c);
 
 // src: PC_PDB_2019 0x1404b5cf0
@@ -816,7 +813,6 @@ falseReturn:
 trueReturn:
     return true;
 }
-}   // namespace ns_BGSMessage_IsValidMessageText
 
 // @f4 0x1404b5e30
 namespace ns_BGSMessage_lambda_8117d819_operator_call {
@@ -842,7 +838,6 @@ int BGSMessage_lambda_8117d819_operator_call(void* self, Closable21e* target)
 }   // namespace ns_BGSMessage_lambda_8117d819_operator_call
 
 // @f4 0x1404b5e60
-namespace ns_BGSMessage_lambda_8117d819_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -862,7 +857,6 @@ int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSMessage_lambda_8117d819_helper_func_cdecl
 
 // @f4 0x1404b5ee0
 class TESFile;
@@ -1371,7 +1365,6 @@ unsigned ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectType() cons
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectType
 
 // @f4 0x1404b65e0
-namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty {
 
 extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
 {
@@ -1381,7 +1374,6 @@ extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
     }
     return true;
 }
-}   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty
 
 // @f4 0x1404b6600
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QByteLengthWithNull {

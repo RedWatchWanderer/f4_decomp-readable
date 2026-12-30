@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae6990
-namespace ns_init_hkClassMemberVersion3_Members {
 extern void* hkClassMemberVersion3TypeEnum;
 extern void* hkClassMemberVersion3FlagValuesEnum;
 extern void* hkClassMemberVersion3_Members_3_m_enum;
@@ -17,10 +16,8 @@ void* init_hkClassMemberVersion3_Members()
     hkClassMemberVersion3_Members_6_m_enum = hkClassMemberVersion3FlagValuesEnum;
     return hkClassMemberVersion3FlagValuesEnum;
 }
-}   // namespace ns_init_hkClassMemberVersion3_Members
 
 // @f4 0x142ae69c0
-namespace ns_init_hkClassVersion3_Members {
 extern uint64_t hkClassVersion3FlagValuesEnum;
 extern uint64_t hkClassVersion3_Members_8_m_enum;
 
@@ -28,7 +25,6 @@ void init_hkClassVersion3_Members()
 {
     hkClassVersion3_Members_8_m_enum = hkClassVersion3FlagValuesEnum;
 }
-}   // namespace ns_init_hkClassVersion3_Members
 
 // @f4 0x142ae69d0
 extern unsigned char hkClassEnumVersion1_Item_Members[];
@@ -67,7 +63,6 @@ void init_hkClassMemberVersion1Class()
 }
 
 // @f4 0x142ae6b00
-namespace ns_init_hkClassMemberVersion1Class_Members {
 extern void* hkClassMemberVersion1TypeEnum;
 extern void* hkClassMemberVersion1Class_Members_3_m_enum;
 extern void* hkClassMemberVersion1Class_Members_4_m_enum;
@@ -78,7 +73,6 @@ void* init_hkClassMemberVersion1Class_Members()
     hkClassMemberVersion1Class_Members_4_m_enum = hkClassMemberVersion1TypeEnum;
     return hkClassMemberVersion1TypeEnum;
 }
-}   // namespace ns_init_hkClassMemberVersion1Class_Members
 
 // @f4 0x142ae6b20
 extern unsigned char hkClassMemberVersion3Enums[];

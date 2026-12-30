@@ -1989,7 +1989,6 @@ bool PipboyStatsData_lambda_bc9b805d_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_PipboyStatsData_lambda_bc9b805d_helper_func_cdecl
 
 // @f4 0x140c426a0
-namespace ns_BSCRC32_CRC_MagicItem_PipboyStatsData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2001,7 +2000,6 @@ uint32_t BSCRC32_CRC_MagicItem_PipboyStatsData(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_MagicItem_PipboyStatsData
 
 // @f4 0x140c426c0
 namespace ns_BSCRC32_CRC_MagicItem_BSIntToType {
@@ -2025,7 +2023,6 @@ uint32_t BSCRC32_CRC_MagicItem_BSIntToType(Key** key, int flags, Context* contex
 }   // namespace ns_BSCRC32_CRC_MagicItem_BSIntToType
 
 // @f4 0x140c426e0
-namespace ns_BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2037,7 +2034,6 @@ uint32_t BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCou
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x140c42700
 namespace ns_BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_8 {
@@ -4282,7 +4278,6 @@ void init_DEG_1_PipboyStatsData()
 }   // namespace ns_init_DEG_1_PipboyStatsData
 
 // @f4 0x142a935a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsData {
 extern unsigned char EmptyIdentifierSC_PipboyStatsData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4290,7 +4285,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyStatsData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsData
 
 // @f4 0x142a935b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatsData {
@@ -4486,7 +4480,6 @@ void atexit_PipboyStatsData_DefaultConditionKeySC() { BSFixedString_dtor(&Pipboy
 }   // namespace ns_atexit_PipboyStatsData_DefaultConditionKeySC
 
 // @f4 0x142bd4270
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatsData {
 struct HandleRefObject
 {
     virtual void Destroy();
@@ -4521,7 +4514,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
             object->Release();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatsData
 
 // @f4 0x142bd42d0
 namespace ns_atexit_PipboyStatsData_HeadConditionKeySC {

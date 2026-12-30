@@ -5713,7 +5713,6 @@ bool ScatterTableState::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixe
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph
 
 // @f4 0x14162af60
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2 {
 struct HashEntry5 {
     void* key;
     uint32_t unk08;
@@ -5766,7 +5765,6 @@ bool BSTScatterTableKernel_GetAt_SavedPoseMatchingGenData(HashTable5* table, Has
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2
 
 // @f4 0x14162aff0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_3 {
@@ -14774,7 +14772,6 @@ hkLocalBuffer<hkbGeneratorOutputUtils::TrackInfo>::hkLocalBuffer(int numElements
 }   // namespace ns_hkLocalBuffer_hkbGeneratorOutputUtils_TrackInfo_ctor
 
 // @f4 0x141632c80
-namespace ns_hkQueue_hkbEvent_ctor {
 extern "C" TargetStruct* hkQueue_hkbEvent_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -14783,7 +14780,6 @@ extern "C" TargetStruct* hkQueue_hkbEvent_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_hkQueue_hkbEvent_ctor
 
 // @f4 0x141632ca0
 namespace ns_hkRefPtr_hkaSkeleton_ctor_BShkbAnimationGraph {

@@ -128,13 +128,10 @@ Object* bnet_HttpResponseInfo_ctor_FixedString(Object* apArg1, int apArg2, int a
 }   // namespace ns_bnet_HttpResponseInfo_ctor_FixedString
 
 // @f4 0x14260e800
-namespace ns_bnet_HttpResponseInfo_GetAdditionalInformation {
 struct Obj { char m_pad[1]; };
 Obj* bnet_HttpResponseInfo_GetAdditionalInformation(Obj* self) { return (Obj*)((char*)self + 0x228); }
-}   // namespace ns_bnet_HttpResponseInfo_GetAdditionalInformation
 
 // @f4 0x14261d5b0
-namespace ns_bnet_HttpResponseInfo_GetServerMessage {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -145,7 +142,6 @@ struct UnkObject {
 void* bnet_HttpResponseInfo_GetServerMessage(UnkObject* self) {
     return &self->unk18;
 }
-}   // namespace ns_bnet_HttpResponseInfo_GetServerMessage
 
 // @f4 0x142652750
 namespace ns_bnet_HttpResponseInfo_ctor {

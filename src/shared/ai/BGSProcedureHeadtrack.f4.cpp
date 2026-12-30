@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x140010cf0
-namespace ns_BGSProcedureBase_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -62,4 +61,3 @@ BGSProcedureBase::~BGSProcedureBase()
 {
     FreeMemory(pFlagOverrides);
 }
-}   // namespace ns_BGSProcedureBase_dtor

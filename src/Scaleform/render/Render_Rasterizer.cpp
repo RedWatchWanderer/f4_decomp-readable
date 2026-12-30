@@ -481,7 +481,6 @@ void PositionedObject::Scaleform_Render_Rasterizer_LineTo(float x, float y)
 }   // namespace ns_Scaleform_Render_Rasterizer_LineTo
 
 // @f4 0x142452450
-namespace ns_Scaleform_Render_Rasterizer_MoveTo {
 extern "C" float real_43800000;
 
 struct Scaleform_Render_Rasterizer_MoveTo_Struct
@@ -508,7 +507,6 @@ extern "C" void Scaleform_Render_Rasterizer_MoveTo(Scaleform_Render_Rasterizer_M
     self->unk2c4 = iy;
     self->unk2bc = iy;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_MoveTo
 
 // @f4 0x1424524a0
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Rasterizer {
@@ -578,7 +576,6 @@ void ArenaArray::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_R
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize
 
 // @f4 0x1424525b0
-namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Resize {
 // Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Resize: sets the length of an array of pointers. Growing takes a new block from the array's heap
 // (Scaleform_Render_LinearHeap_Alloc), clears it, copies the old pointers into it and keeps it (the old block is left as it is); shrinking
 // only changes the length. The array and its heap are private stand-ins in own words.
@@ -612,7 +609,6 @@ void PointerArray::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Sort
     }
     count = length;
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Resize
 
 // @f4 0x142452650
 namespace ns_Scaleform_Render_Rasterizer_SetGamma1 {
@@ -853,7 +849,6 @@ bool Rasterizer::SortCells()
 }   // namespace ns_Scaleform_Render_Rasterizer_SortCells
 
 // @f4 0x1424528c0
-namespace ns_Scaleform_Render_Rasterizer_StretchTo {
 struct Arg1;
 
 #pragma pack(push, 1)
@@ -876,7 +871,6 @@ Arg1* Scaleform_Render_Rasterizer_StretchTo(void*, Arg1* apArg1)
 	apArg1->u1c = 0;
 	return apArg1;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_StretchTo
 
 // @f4 0x1424528e0
 namespace ns_Scaleform_Render_Rasterizer_SweepScanline {

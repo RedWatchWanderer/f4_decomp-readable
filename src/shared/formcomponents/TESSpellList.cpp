@@ -103,12 +103,10 @@ void TESSpellList_dtor(TESSpellList* list)
 }   // namespace ns_TESSpellList_dtor
 
 // @f4 0x140166880
-namespace ns_TESSpellList_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void TESSpellList_InitializeDataComponent()
 {
 }
-}   // namespace ns_TESSpellList_InitializeDataComponent
 
 // @f4 0x140166890
 namespace ns_TESSpellList_ClearDataComponent {
@@ -1251,7 +1249,6 @@ uint32_t BSTArray_TESLevSpell_BSScrapArrayAllocator_Add(ScrapPointerArray* array
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add
 
 // @f4 0x140168d80
-namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -1270,7 +1267,6 @@ uint32_t BSTArray_TESShout_BSScrapArrayAllocator_Add(ScrapArray* array, void** e
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_Add
 
 // @f4 0x140168de0
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_AddUninitialized {
@@ -1533,7 +1529,6 @@ void init_DEG_1_TESSpellList()
 }   // namespace ns_init_DEG_1_TESSpellList
 
 // @f4 0x1429acdb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList {
 extern unsigned char EmptyIdentifierSC_TESSpellList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1541,7 +1536,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESSpellList, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList
 
 // @f4 0x1429acdc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESSpellList {

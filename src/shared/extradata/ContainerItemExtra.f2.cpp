@@ -7,7 +7,6 @@
 #include "types/ContainerItemExtra.h"
 
 // @f4 0x14007ea90
-namespace ns_ContainerItemExtra_Compare {
 struct SEA90 { void* a; void* b; float c; };
 
 bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
@@ -18,7 +17,6 @@ bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
     if (x->c != y->c) return true;
     return false;
 }
-}   // namespace ns_ContainerItemExtra_Compare
 
 // @f4 0x14007eaf0
 namespace ns_ContainerItemExtra_IsDefault {

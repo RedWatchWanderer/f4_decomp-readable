@@ -664,13 +664,11 @@ bool BGSCompoundSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolu
 }   // namespace ns_BGSCompoundSoundDef_DoMultiResolve
 
 // @f4 0x1402ce6a0
-namespace ns_BGSCompoundSoundDef_DoGetMultiResolves {
 // Always true (a trivial override).
 bool BGSCompoundSoundDef_DoGetMultiResolves()
 {
     return true;
 }
-}   // namespace ns_BGSCompoundSoundDef_DoGetMultiResolves
 
 // @f4 0x1402ce6b0
 namespace ns_BGSCompoundSoundDef_DoHasChildForm {
@@ -2816,7 +2814,6 @@ BGSSoundDescriptorFormSetEntry* BGSSoundDescriptorFormSetEntry::BSTScatterTableE
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d01c0
-namespace ns_BGSCompoundSoundDef_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2843,7 +2840,6 @@ void* BGSCompoundSoundDef_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BGSCompoundSoundDef_scalar_deleting_dtor
 
 // @f4 0x1402d0230
 namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add {
@@ -3027,7 +3023,6 @@ void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::Construc
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSAudioMonitor
 
 // @f4 0x1402d0490
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 struct BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_Pair
 {
     void* key;   // 0x00
@@ -3044,7 +3039,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValueP
         pair->key = k;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d04b0
 namespace ns_BSISoundDescriptor_Resolution_CopyTo {
@@ -3224,12 +3218,10 @@ void BGSCompoundSoundDefCreator::BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundD
 }   // namespace ns_BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundDescriptor_Destroy
 
 // @f4 0x1402d0600
-namespace ns_BSTScatterTableKernel_DestructEntry_BGSSoundDescriptorForm {
 void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptorForm(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSSoundDescriptorForm
 
 // @f4 0x1402d0610
 namespace ns_BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm {
@@ -3268,7 +3260,6 @@ OutputRange* BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm(Object* object, 
 }   // namespace ns_BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm
 
 // @f4 0x1402d0640
-namespace ns_BSISoundOutputModel_GetAttenuation {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -3289,7 +3280,6 @@ void BSISoundOutputModel_GetAttenuation(__int64 self)
     ((vc0*)((__int64)(self)))->s9();
     return;
 }
-}   // namespace ns_BSISoundOutputModel_GetAttenuation
 
 // @f4 0x1402d0650
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
@@ -3370,18 +3360,14 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePoli
 }
 
 // @f4 0x1402d0740
-namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize {
 unsigned BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {
     return *value & 0x7FFFFFFFu;
 }
-}   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize
 
 // @f4 0x1402d0750
-namespace ns_BSTSmallArrayHeapAllocator_24_QAllocSize {
 unsigned BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {
     return *value & 0x7FFFFFFFu;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_24_QAllocSize
 
 // @f4 0x1402d0760
 namespace ns_AudibilityTestFunctor_QAudible {
@@ -3396,7 +3382,6 @@ unsigned int AudibilityTestFunctor_QAudible(UnkObject* self) {
 }   // namespace ns_AudibilityTestFunctor_QAudible
 
 // @f4 0x1402d0770
-namespace ns_BSTSmallArrayHeapAllocator_24_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -3414,7 +3399,6 @@ void* Cls::BSTSmallArrayHeapAllocator_24_QBuffer()
     }
     return f08;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_24_QBuffer
 
 // @f4 0x1402d0790
 namespace ns_HasChildFormFunctor_QHasChildForm {
@@ -3432,10 +3416,8 @@ uint32_t HasChildFormFunctor_QHasChildForm(const Object* object)
 }   // namespace ns_HasChildFormFunctor_QHasChildForm
 
 // @f4 0x1402d07a0
-namespace ns_BSTScatterTableEntry_QKey_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d07b0
 // Returns the object itself.
@@ -3453,16 +3435,13 @@ float MaxAudibleDistanceFunctor_QMaxDistance(UnkObject* self) {
 }   // namespace ns_MaxAudibleDistanceFunctor_QMaxDistance
 
 // @f4 0x1402d07d0
-namespace ns_BSTSetBase_QSize_BGSSoundDescriptorForm {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_BGSSoundDescriptorForm(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTSetBase_QSize_BGSSoundDescriptorForm
 
 // @f4 0x1402d07e0
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 struct Record
 {
     unsigned int unk00;
@@ -3473,7 +3452,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSSoundDescriptorForm_BSTSetKeyValue
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d07f0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
@@ -3488,10 +3466,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSSoundDescriptorForm_BSTSetKeyValu
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d0800
-namespace ns_BSTScatterTableEntry_QValue_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 // Returns the object itself.
 void* BSTScatterTableEntry_QValue_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d0810
 // Returns the object itself.
@@ -3559,7 +3535,6 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(unsi
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1402d0990
-namespace ns_BSTArray_SetAllocSize_BSAudioMonitor {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];
@@ -3577,7 +3552,6 @@ uint64_t BSTArray_SetAllocSize_BSAudioMonitor(uint64_t self, uint64_t aiAllocSiz
     const uint64_t callResult1 = BSTArrayBase_SetAllocSize((self + 0x20), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), static_cast<uint32_t>(aiAllocSize), 8);
     return callResult1;
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSAudioMonitor
 
 // @f4 0x1402d09d0
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -3666,7 +3640,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSSoundDescriptorForm(
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSSoundDescriptorForm
 
 // @f4 0x1402d0c00
-namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize {
 struct SmallArray {
     unsigned int flags; char pad[4]; union { void* heap; char local[0x18]; }; unsigned int size;
     void* Data() { return (flags & 0x80000000) ? (void*)local : heap; }
@@ -3696,7 +3669,6 @@ bool SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_S
 done:
     return ok;
 }
-}   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize
 
 // @f4 0x1429c0af0
 namespace ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef {

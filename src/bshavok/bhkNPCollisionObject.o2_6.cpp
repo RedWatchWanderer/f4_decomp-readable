@@ -6,7 +6,6 @@
 
 // @f4 0x141d807d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_bhkNPCollisionObject_GetCenterOfMassInWorld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpMotionId
@@ -83,5 +82,4 @@ bool bhkNPCollisionObject::GetCenterOfMassInWorld(hkVector4f& arCenterOfMass) co
     }
     return bResult;
 }
-}   // namespace ns_bhkNPCollisionObject_GetCenterOfMassInWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

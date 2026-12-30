@@ -3,7 +3,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x140da9970
-namespace ns_Actor_DialogueConversationCallBack {
 class TESForm
 {
 public:
@@ -58,4 +57,3 @@ void Actor::DialogueConversationCallBack(void* apContext, bool abSucceeded)
         pActor->m_uFlags.SetBit(0x10000000, abSucceeded);
     }
 }
-}   // namespace ns_Actor_DialogueConversationCallBack

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14289c2b0
-namespace ns_BSShaderSDM_InitSDM {
 extern __declspec(thread) int etMemContextS;
 extern unsigned char gShaderResourceManagerInstance[];
 extern unsigned char bShaderInitialized;
@@ -63,4 +62,3 @@ void BSShaderSDM_InitSDM()
         BSDFCompositeShaderEnvmapAccumulator_Init();
     }
 }
-}   // namespace ns_BSShaderSDM_InitSDM

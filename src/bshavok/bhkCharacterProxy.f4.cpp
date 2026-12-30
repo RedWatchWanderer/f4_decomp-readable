@@ -8,7 +8,6 @@
 #include "Setting.h"
 
 // @f4 0x141e1cf30
-namespace ns_bhkCharacterProxy_Init {
 // src: PC_PDB_2019 0x141e1cf30
 
 // Files the allocations of a scope under one memory context.
@@ -59,4 +58,3 @@ void bhkCharacterProxy::Init(const hknpCharacterProxyCinfo& arInfo)
     pProxy->pOwner = this;
     spProxyNP.setAndDontIncrementRefCount(pProxy);
 }
-}   // namespace ns_bhkCharacterProxy_Init

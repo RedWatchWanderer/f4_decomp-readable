@@ -57,7 +57,6 @@ uint32_t utf8_isNmstrt2(const void* unused, const uint8_t* input)
 }
 
 // @f4 0x142440460
-namespace ns_utf8_isInvalid2 {
 // Reasoned: 0 for the start of a valid two-byte UTF-8 sequence, else 1 (the decoder itself is not used).
 struct utf8_isInvalid2_Decoder
 {
@@ -70,7 +69,6 @@ int32_t utf8_isInvalid2_Decoder::utf8_isInvalid2(const uint8_t* text) const
         return 1;
     return 0;
 }
-}   // namespace ns_utf8_isInvalid2
 
 // @f4 0x142440500
 // Validates the three trail bytes of a four-byte UTF-8 character.
@@ -295,7 +293,6 @@ uint32_t Object::unknown_isInvalid()
 }   // namespace ns_unknown_isInvalid
 
 // @f4 0x14244c690
-namespace ns_XmlInitUnknownEncodingNS {
 struct UnkStruct {
     uint8_t unk00[0xca];
     uint8_t unkca;
@@ -312,4 +309,3 @@ void XmlInitUnknownEncodingNS()
         ptr->unkca = 0x17;
     }
 }
-}   // namespace ns_XmlInitUnknownEncodingNS

@@ -255,7 +255,6 @@ void BSStripPSysData_RegisterStreamables(void)
 }
 
 // @f4 0x141c7d3f0
-namespace ns_BSStripPSysData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -336,7 +335,6 @@ void SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->valueBC);
     PairSaveBinary(stream, object->valueC6);
 }
-}   // namespace ns_BSStripPSysData_SaveBinary
 
 // @f4 0x141c7d750
 namespace ns_BSStripPSysData_dtor {
@@ -434,7 +432,6 @@ void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t index) {
 }   // namespace ns_BSStripPSysData_RemoveParticle
 
 // @f4 0x141c7d8b0
-namespace ns_BSStripPSysData_InitializePoint {
 struct Cls {
     uint8_t unk00[0xb0];
     uint8_t* unk_b0;
@@ -462,7 +459,6 @@ extern "C" void BSStripPSysData_InitializePoint(Cls* self, uint16_t index)
     rax = self->unk_b0;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x20) = r9d;
 }
-}   // namespace ns_BSStripPSysData_InitializePoint
 
 // @f4 0x141c7dee0
 namespace ns_BSStripPSysData_GetPointCount {
@@ -487,7 +483,6 @@ unsigned short BSStripPSysData_GetPointCount(const Object* object, unsigned shor
 }   // namespace ns_BSStripPSysData_GetPointCount
 
 // @f4 0x141c7df00
-namespace ns_BSStripPSysData_GetTexCoordDelta {
 // One record in the bound list; the float source is the dword at +0x0c.
 // src: reasoned name
 struct SubBound {
@@ -508,7 +503,6 @@ float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t index)
     float scale = 1.0f;
     return scale / ((float)self->bounds[index].value - scale);
 }
-}   // namespace ns_BSStripPSysData_GetTexCoordDelta
 
 // @f4 0x141c7df30
 namespace ns_BSStripPSysData_GetMaxPointCount {
@@ -659,7 +653,6 @@ float BSStripPSysData_GetPointSize(Object* object, uint16_t firstIndex, uint16_t
 }   // namespace ns_BSStripPSysData_GetPointSize
 
 // @f4 0x141c7e030
-namespace ns_BSStripPSysData_GetPointRadii {
 struct Inner
 {
     uint8_t unknown000[0xb0];
@@ -677,7 +670,6 @@ float BSStripPSysData_GetPointRadii(const Outer* object, uint16_t firstIndex, ui
 {
     return object->unknown0b0[firstIndex * 5][secondIndex].unknown0b0;
 }
-}   // namespace ns_BSStripPSysData_GetPointRadii
 
 // @f4 0x141c7e060
 namespace ns_BSStripPSysData_GetPointVerts {
@@ -703,7 +695,6 @@ unsigned __int64 BSStripPSysData_GetPointVerts(Object* apThis, unsigned short au
 }   // namespace ns_BSStripPSysData_GetPointVerts
 
 // @f4 0x141c7e090
-namespace ns_BSStripPSysData_GetPointNorms {
 struct Element_141c7e090 {
     char unk00[0x78];
     char data[0x40];  // 78
@@ -724,10 +715,8 @@ void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short group
 {
     return owner->groups[group].elements[element].data;
 }
-}   // namespace ns_BSStripPSysData_GetPointNorms
 
 // @f4 0x141c7e0c0
-namespace ns_BSStripPSysData_ctor {
 extern "C" void NiPSysData_ctor(void* self);
 extern "C" void* BSStripPSysData_vftable;
 
@@ -752,7 +741,6 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
     self->unk0c6 = 0;
     return self;
 }
-}   // namespace ns_BSStripPSysData_ctor
 
 // @f4 0x141c7e110
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -786,7 +774,6 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141c7e940
-namespace ns_BSStripPSysData_CreatePointData {
 void* NiMalloc_uint64(uint64_t bytes);
 
 struct Block_141c7e940 {
@@ -821,7 +808,6 @@ void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t count)
         self->blocks[i].unk20 = 0;
     }
 }
-}   // namespace ns_BSStripPSysData_CreatePointData
 
 // @f4 0x141c7ea40
 namespace ns_BSStripPSysData_GetRTTI {
@@ -841,7 +827,6 @@ const NiRTTI* BSStripPSysData::GetRTTI() const
 }   // namespace ns_BSStripPSysData_GetRTTI
 
 // @f4 0x141c7ea50
-namespace ns_BSStripPSysData_StripData_IncFirstIndex {
 // Reasoned: a ring index (size at 0x10, index at 0x14); advances it.
 struct BSStripPSysData_StripData_IncFirstIndex_Ring
 {
@@ -859,10 +844,8 @@ void BSStripPSysData_StripData_IncFirstIndex_Ring::BSStripPSysData_StripData_Inc
         next += size;
     index = next;
 }
-}   // namespace ns_BSStripPSysData_StripData_IncFirstIndex
 
 // @f4 0x141c7ea70
-namespace ns_BSStripPSysData_StripData_IncLastIndex {
 struct Ring_141c7ea70 {
     char unk00[0x10];
     int count;    // 10
@@ -879,10 +862,8 @@ void BSStripPSysData_StripData_IncLastIndex(Ring_141c7ea70* ring)
     }
     ring->current = next;
 }
-}   // namespace ns_BSStripPSysData_StripData_IncLastIndex
 
 // @f4 0x141c7ea90
-namespace ns_BSStripPSysData_StripData_PrevIndex {
 struct Ring_141c7ea90 {
     char unk00[0x10];
     int count;  // 10
@@ -897,7 +878,6 @@ int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int index)
     }
     return previous;
 }
-}   // namespace ns_BSStripPSysData_StripData_PrevIndex
 
 // @f4 0x142af3ef0
 extern "C" {

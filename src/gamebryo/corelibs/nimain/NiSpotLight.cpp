@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x141bd4700
-namespace ns_NiSpotLight_CopyMembers {
 // The two objects carry these six counters after the shared 0x190-byte prefix.
 struct CopyTail {
     char prefix[0x190];
@@ -32,7 +31,6 @@ void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* dst)
     dst->counter4 = src->counter4;
     dst->counter5 = src->counter5;
 }
-}   // namespace ns_NiSpotLight_CopyMembers
 
 // @f4 0x141bd4770
 namespace ns_NiSpotLight_LoadBinary {
@@ -354,7 +352,6 @@ NiSpotLight::NiSpotLight() throw()
 }   // namespace ns_NiSpotLight_ctor
 
 // @f4 0x141bd4a40
-namespace ns_NiSpotLight_UpdateWorldData {
 struct Object;
 
 struct Object
@@ -379,7 +376,6 @@ void NiSpotLight_UpdateWorldData(Object* apThis)
 	unsigned int u782 = apThis->u78;
 	apThis->u198 = u782;
 }
-}   // namespace ns_NiSpotLight_UpdateWorldData
 
 // @f4 0x141bd4aa0
 extern int MemoryManager_Instance_uiinitFence;

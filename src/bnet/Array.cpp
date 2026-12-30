@@ -286,7 +286,6 @@ void Holder::SetCount(uint64_t n)
 }   // namespace ns_bnet_impl_Array_clear_Thread
 
 // @f4 0x142681d20
-namespace ns_bnet_impl_Array_dtor_ElementNode {
 extern "C" void bnet_impl_Array_dtor_ElementNode_28(void* self);
 
 struct Cls {
@@ -318,7 +317,6 @@ extern "C" void bnet_impl_Array_dtor_ElementNode(Cls* self)
     self->data = nullptr;
     self->count = 0;
 }
-}   // namespace ns_bnet_impl_Array_dtor_ElementNode
 
 // @f4 0x142683910
 namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator {
@@ -432,7 +430,6 @@ void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2(Container* contain
 }   // namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2
 
 // @f4 0x1426d73d0
-namespace ns_bnet_impl_Array_cbegin {
 struct C {
     long long unk00;
     long long unk08;
@@ -443,7 +440,6 @@ void* bnet_impl_Array_cbegin(C* self)
 {
     return self->unk10;
 }
-}   // namespace ns_bnet_impl_Array_cbegin
 
 // @f4 0x1426d73e0
 namespace ns_bnet_impl_Array_cend {

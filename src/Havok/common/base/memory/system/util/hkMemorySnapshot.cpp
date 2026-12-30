@@ -164,7 +164,6 @@ void hkMemorySnapshot_setAllocator(Object* apArg1, void* apArg2)
 }   // namespace ns_hkMemorySnapshot_setAllocator
 
 // @f4 0x141a7c7d0
-namespace ns_hkMemorySnapshot_swap {
 void hkStackTracer_CallTree_swap(void* destination, void* source);
 void hkString_memCpy(void* destination, void* source, uint32_t size);
 
@@ -216,7 +215,6 @@ void hkMemorySnapshot_swap(State* dest, State* source)
     uint8_t* dstArray = dest->unk28;
     hkString_memCpy(dstArray, srcArray, 0x14);
 }
-}   // namespace ns_hkMemorySnapshot_swap
 
 // @f4 0x141a7c870
 namespace ns_hkMemorySnapshot_clear {
@@ -945,7 +943,6 @@ void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apAr
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack
 
 // @f4 0x141a7d780
-namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
@@ -974,7 +971,6 @@ HashSlot* hkArrayBase_hkMemorySnapshot_Allocation_reserve(HashTable* table, Hash
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_reserve
 
 // @f4 0x141a7d8b0
 namespace ns_hkArray_hkMemorySnapshot_Allocation_hkContainerHeapAllocator_pushBack {

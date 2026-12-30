@@ -24012,7 +24012,6 @@ void Array::hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(Allocator& al
 }   // namespace ns_hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate
 
 // @f4 0x14153bc20
-namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage16_NodeContext {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -24027,7 +24026,6 @@ void Buffer::hkArrayBase_clearAndDeallocate_DynamicStorage16_NodeContext(MemoryI
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage16_NodeContext
 
 // @f4 0x14153bc70
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage16_SAHBin {
@@ -25448,7 +25446,6 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpD
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d020
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getIndex {
 struct Unk14153D020 {
     int unk00;
 };
@@ -25458,7 +25455,6 @@ unsigned short hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getIndex(Un
     __int64 d = (int)key - table->unk00;
     return (unsigned short)(d >> 5);
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getIndex
 
 // @f4 0x14153d030
 namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals {
@@ -25488,7 +25484,6 @@ Entry* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShap
 int hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpDynamicCompoundShapeInternals() { return 0; }
 
 // @f4 0x14153d050
-namespace ns_hknpCompoundShapeInternalsKeyMask_getInstanceMask {
 // src: reasoned layout: a pointer array at +0x10
 struct List {
     void* unk00;    // 00
@@ -25501,7 +25496,6 @@ void* hknpCompoundShapeInternalsKeyMask_getInstanceMask(const List* list, int i)
 {
     return list->items[i];
 }
-}   // namespace ns_hknpCompoundShapeInternalsKeyMask_getInstanceMask
 
 // @f4 0x14153d060
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -27885,7 +27879,6 @@ void hknpShapeInstance_setLeafIndex(Object* apThis, unsigned int auiArg1)
 }   // namespace ns_hknpShapeInstance_setLeafIndex
 
 // @f4 0x141541bb0
-namespace ns_hkcdDynamicTree_Codec32_setParent {
 // src: reasoned layout: a packed 32-bit value at +0xc
 struct Packed {
     void* unk00;          // 00
@@ -27898,7 +27891,6 @@ void hkcdDynamicTree_Codec32_setParent(Packed* object, unsigned short value)
 {
     object->packed = value | 0x3f000000;
 }
-}   // namespace ns_hkcdDynamicTree_Codec32_setParent
 
 // @f4 0x141541bc0
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpDynamicCompoundShape {
@@ -28004,7 +27996,6 @@ template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int n, 
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpDynamicCompoundShape
 
 // @f4 0x141541d60
-namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_swap {
 struct Data
 {
     uint64_t unknown000;
@@ -28029,7 +28020,6 @@ void hkArray_unsigned_short_hkContainerHeapAllocator_swap(Data* firstObject, Dat
     firstObject->unknown00c = savedDwordCFromSecond;
     secondObject->unknown00c = savedDwordCFromFirst;
 }
-}   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_swap
 
 // @f4 0x141541d90
 namespace ns_hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap {

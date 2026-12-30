@@ -8,7 +8,6 @@
 #include "types/BSNavmeshGrid.h"
 
 // @f4 0x1424aca20
-namespace ns_BSNavmesh_dtor {
 extern __declspec(thread) unsigned etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -194,4 +193,3 @@ BSNavmesh::~BSNavmesh() {
     DisabledLinksA.Clear();
     BSNavmesh_ClearPrecuts(this);
 }
-}   // namespace ns_BSNavmesh_dtor

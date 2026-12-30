@@ -5,7 +5,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x142010e50
-namespace ns_hclStretchLinkConstraintSetMx_solveSingles {
 // hkMonitorStream thread-local slot and the shared timer-end marker string.
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -96,4 +95,3 @@ void hclStretchLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const h
 
     monitor->timerCommand(str_Et);
 }
-}   // namespace ns_hclStretchLinkConstraintSetMx_solveSingles

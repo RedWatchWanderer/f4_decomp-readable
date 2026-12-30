@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1421cb6b0
-namespace ns_Scaleform_LogDebugMessage {
 namespace Scaleform {
 
 class LogMessageId
@@ -40,4 +39,3 @@ void Scaleform::LogDebugMessage(LogMessageId id, char const* fmt, ...)
     else
         Scaleform::Log::DefaultLogMessageVarg(id, fmt, args);
 }
-}   // namespace ns_Scaleform_LogDebugMessage

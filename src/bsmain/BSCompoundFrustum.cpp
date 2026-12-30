@@ -576,7 +576,6 @@ bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* query){Frustum* result=0;
 }   // namespace ns_BSCompoundFrustum_ProcessPlane
 
 // @f4 0x141cf1150
-namespace ns_BSCompoundFrustum_ProcessMultiBound {
 // One node of the condition tree: a type and the next node for each outcome.
 struct TreeNode
 {
@@ -657,7 +656,6 @@ bool ConditionTree::WalkToLeaf(TreeContext* context)
 	}
 	return true;
 }
-}   // namespace ns_BSCompoundFrustum_ProcessMultiBound
 
 // @f4 0x141cf1260
 namespace ns_BSCompoundFrustum_ProcessOcclusionShape {
@@ -1974,7 +1972,6 @@ void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x141cf3270
-namespace ns_BSOcclusionPlane_GetChildSide {
 struct BSOcclusionPlane_GetChildSide_Struct
 {
     uint8_t unk00[0x118];
@@ -1990,7 +1987,6 @@ extern "C" uint32_t BSOcclusionPlane_GetChildSide(BSOcclusionPlane_GetChildSide_
     }
     return result;
 }
-}   // namespace ns_BSOcclusionPlane_GetChildSide
 
 // @f4 0x141cf3290
 namespace ns_BSOcclusionPlane_GetLinkedPlane {
@@ -2010,7 +2006,6 @@ void* Object::BSOcclusionPlane_GetLinkedPlane(int32_t index) const
 }   // namespace ns_BSOcclusionPlane_GetLinkedPlane
 
 // @f4 0x141cf32a0
-namespace ns_BSOcclusionPlane_GetParentSide {
 // Reasoned: 2 while the object at 0x110 is missing, else 0.
 struct BSOcclusionPlane_GetParentSide_Object
 {
@@ -2024,10 +2019,8 @@ uint32_t BSOcclusionPlane_GetParentSide_Object::BSOcclusionPlane_GetParentSide()
 {
     return object ? 0 : 2;
 }
-}   // namespace ns_BSOcclusionPlane_GetParentSide
 
 // @f4 0x141cf32c0
-namespace ns_BSOcclusionPlane_QEdgeVisibleState {
 struct FlagsObject {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018;
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
@@ -2054,7 +2047,6 @@ int FlagsObject::GetMask() const {
     mask = (mask << 1) | (f108 == 0);
     return mask;
 }
-}   // namespace ns_BSOcclusionPlane_QEdgeVisibleState
 
 // @f4 0x141cf3310
 namespace ns_BSOcclusionBox_QMBShape {

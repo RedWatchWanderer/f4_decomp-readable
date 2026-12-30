@@ -16,7 +16,6 @@ void cleanupLoadedObjecthkcdFourAabb() {
 }
 
 // @f4 0x141dee330
-namespace ns_hkcdFourAabb_operator_new {
 // src: PC_PDB_2019 0x141dee330
 class hkcdFourAabb {
 public:
@@ -27,7 +26,6 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkcdFourAabb_operator_new
 
 // @f4 0x142b046e0
 extern unsigned char hkcdFourAabbEnums[];

@@ -8,7 +8,6 @@
 #include <memory>
 
 // @f4 0x14262fa10
-namespace ns_bnet_UgcListCategoriesRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -34,10 +33,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcListCategoriesRequest_dtor
 
 // @f4 0x142630230
-namespace ns_bnet_UgcListCategoriesRequest_GenerateUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -85,4 +82,3 @@ Url bnet::UgcListCategoriesRequest::GenerateUrl(const GlobalInfo& info, bool ccM
         bnet_Url_AppendQuery(&url, "cc_mod", "true");
     return url;
 }
-}   // namespace ns_bnet_UgcListCategoriesRequest_GenerateUrl

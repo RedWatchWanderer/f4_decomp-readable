@@ -6,7 +6,6 @@
 #include <vector>
 
 // @f4 0x14269d2e0
-namespace ns_bnet_CdpKeyRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -32,10 +31,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_CdpKeyRequest_dtor
 
 // @f4 0x14269dd20
-namespace ns_bnet_CdpKeyRequest_GetEndpoint {
 namespace bnet
 {
     // bnet's free hook (set at startup).
@@ -131,4 +128,3 @@ FixedString256 bnet::CdpKeyRequest::GetEndpoint(const FixedString32& project, co
     path += "/depots/.json";
     return path;
 }
-}   // namespace ns_bnet_CdpKeyRequest_GetEndpoint

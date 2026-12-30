@@ -35,7 +35,6 @@ TESDescription::TESDescription() {
 }
 
 // @f4 0x14014fa40
-namespace ns_TESDescription_InitializeDataComponent {
 // AlchemyItem virtual slot 2 (RTTI). The form keeps its source-file list at
 // offset 0x08 (the pointer TESForm::GetFile walks); this override detaches the
 // form from that list by clearing the pointer.
@@ -48,15 +47,12 @@ void TESDescription_InitializeDataComponent(Self* self)
 {
     memset(&self->fileList, 0, sizeof(self->fileList));
 }
-}   // namespace ns_TESDescription_InitializeDataComponent
 
 // @f4 0x14014fa50
-namespace ns_TESDescription_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESDescription_ClearDataComponent()
 {
 }
-}   // namespace ns_TESDescription_ClearDataComponent
 
 // @f4 0x14014faf0
 namespace ns_TESDescription_GetDescription {

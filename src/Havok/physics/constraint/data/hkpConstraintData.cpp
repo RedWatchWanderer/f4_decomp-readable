@@ -728,7 +728,6 @@ char* hkAddByteOffsetConst_hkpConstraintAtom(char* a, size_t b) {
 }
 
 // @f4 0x1419c8720
-namespace ns_hkEnum_operator_enum_hkpConstraintAtom_AtomType {
 // src: PC_PDB_2019 0x1419c8720  hkEnum<hkpConstraintAtom::AtomType,unsigned short>::operator hkpConstraintAtom::AtomType() const
 struct hkEnum_operator_enum_hkpConstraintAtom_AtomType
 {
@@ -740,10 +739,8 @@ unsigned int hkEnum_operator_enum_hkpConstraintAtom_AtomType::get() const
 {
     return value;
 }
-}   // namespace ns_hkEnum_operator_enum_hkpConstraintAtom_AtomType
 
 // @f4 0x1419c8730
-namespace ns_hkp2dAngConstraintAtom_addToConstraintInfo {
 struct AllocationStats {
     uint32_t pad0;
     uint32_t bytes;
@@ -756,7 +753,6 @@ void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
     stats->countA += 2;
     stats->countB += 2;
 }
-}   // namespace ns_hkp2dAngConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8740
 namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo {
@@ -935,7 +931,6 @@ void hkpDeformableAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
 }
 
 // @f4 0x1419c87f0
-namespace ns_hkpDeformableLinConstraintAtom_addToConstraintInfo {
 // The counter block the update touches: three words at +0x04, +0x08 and +0x0c.
 struct CounterBlock {
     int m_reserved;   // +0x00
@@ -951,7 +946,6 @@ void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBloc
     counters->m_b += 3;
     counters->m_c += 3;
 }
-}   // namespace ns_hkpDeformableLinConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8800
 void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
@@ -1345,7 +1339,6 @@ struct hkpConstraintAtom * hkpRagdollMotorConstraintAtom::next() const
 }
 
 // @f4 0x1419c89d0
-namespace ns_hkpSetLocalRotationsConstraintAtom_next {
 // Object whose data member begins at byte offset 0x70.
 struct Container {
     char prefix[0x70];
@@ -1356,7 +1349,6 @@ struct Container {
 int* hkpSetLocalRotationsConstraintAtom_next(Container* container) {
     return &container->value;
 }
-}   // namespace ns_hkpSetLocalRotationsConstraintAtom_next
 
 // @f4 0x1419c89e0
 namespace ns_hkpSetLocalTransformsConstraintAtom_next {

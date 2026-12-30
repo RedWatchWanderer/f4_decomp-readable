@@ -13,7 +13,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x140646eb0
-namespace ns_Moon_UpdatePhase {
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" uint32_t Moon_eCurrentPhase;
@@ -42,7 +41,6 @@ extern "C" bool Moon_UpdatePhase(Cls* self)
     }
     return false;
 }
-}   // namespace ns_Moon_UpdatePhase
 
 // @f4 0x140646f20
 namespace ns_Moon_ctor {
@@ -739,7 +737,6 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }
 
 // @f4 0x140648a40
-namespace ns_Sky_GetStars {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -762,7 +759,6 @@ struct UnkObject {
 void* Sky_GetStars(UnkObject* self) {
     return self->unk78;
 }
-}   // namespace ns_Sky_GetStars
 
 // @f4 0x140648a50
 namespace ns_Sky_GetSunriseBegin {
@@ -791,7 +787,6 @@ extern "C" float Sky_GetSunriseBegin(Sky_GetSunriseBegin_Struct* self)
 }   // namespace ns_Sky_GetSunriseBegin
 
 // @f4 0x140648aa0
-namespace ns_Sky_GetSunriseEnd {
 // Settings block whose byte at 0x81 holds a level in sixths.
 struct LevelSource
 {
@@ -822,10 +817,8 @@ float LevelOwner::Sky_GetSunriseEnd()
     }
     return Sky_GetSunriseEnd_fcache;
 }
-}   // namespace ns_Sky_GetSunriseEnd
 
 // @f4 0x140648af0
-namespace ns_Sky_GetSunsetBegin {
 // Settings record; the level byte sits at 0x82.
 struct LevelSettings
 {
@@ -854,7 +847,6 @@ float Sky_GetSunsetBegin(SettingsOwner* owner)
     }
     return Sky_GetSunsetBegin_fcache;
 }
-}   // namespace ns_Sky_GetSunsetBegin
 
 // @f4 0x140648b40
 namespace ns_Sky_GetSunsetEnd {
@@ -883,7 +875,6 @@ float Sky_GetSunsetEnd(ActorState* state)
 }   // namespace ns_Sky_GetSunsetEnd
 
 // @f4 0x140648b90
-namespace ns_TESClimate_GetTransTime {
 // Reasoned: byte i of the four at 0x80 (0 out of range).
 struct TESClimate_GetTransTime_Object
 {
@@ -899,10 +890,8 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
         return values[index];
     return 0;
 }
-}   // namespace ns_TESClimate_GetTransTime
 
 // @f4 0x140648bb0
-namespace ns_Stars_GetVisibility {
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
 struct UnkFloatSource
@@ -917,7 +906,6 @@ float Stars_GetVisibility(UnkFloatSource* self)
 {
     return self->unk18;
 }
-}   // namespace ns_Stars_GetVisibility
 
 // @f4 0x140648bc0
 extern float Sun_fSunAlphaTransTime_uValue_str;
@@ -928,14 +916,12 @@ float Sun_QSunAlphaTransTime()
 }
 
 // @f4 0x140648bd0
-namespace ns_Sun_QSunXExtreme {
 extern float Sun_fSunXExtreme_uValue_str;
 
 float Sun_QSunXExtreme()
 {
     return Sun_fSunXExtreme_uValue_str;
 }
-}   // namespace ns_Sun_QSunXExtreme
 
 // @f4 0x140648be0
 extern float Sun_fSunYExtreme_uValue_str;
@@ -973,7 +959,6 @@ void Object::NiPointer_NiBillboardNode_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiBillboardNode_Release
 
 // @f4 0x140648c10
-namespace ns_NiAVObject_SetDisplayObject {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
     if (enabled) {
@@ -982,10 +967,8 @@ void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
         fields[33] &= ~0x20;
     }
 }
-}   // namespace ns_NiAVObject_SetDisplayObject
 
 // @f4 0x140648c30
-namespace ns_NiTFlags_unsigned_short_NiBillboardNode_SetField {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -1004,7 +987,6 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     m_field = (unsigned short)((m_field & ~clear) | (value << shift));
     return this;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiBillboardNode_SetField
 
 // @f4 0x140648c50
 uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
@@ -1057,17 +1039,14 @@ void Object::NiAlphaProperty_SetNoSorter(bool a_set)
 }   // namespace ns_NiAlphaProperty_SetNoSorter
 
 // @f4 0x140648cc0
-namespace ns_BSSkyShaderProperty_SetSkyObjectType {
 struct Obj {
     char m_pad[0xa8];
     int m_value;
 };
 
 void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int v) { self->m_value = v; }
-}   // namespace ns_BSSkyShaderProperty_SetSkyObjectType
 
 // @f4 0x1429da370
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Moon {
 extern unsigned char EmptyIdentifierSC_Moon[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1075,7 +1054,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Moon, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Moon
 
 // @f4 0x142b70950
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

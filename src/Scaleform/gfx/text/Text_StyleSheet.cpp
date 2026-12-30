@@ -1468,7 +1468,6 @@ extern "C" void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelect
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock
 
 // @f4 0x142454c50
-namespace ns_Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet {
 struct EntryKey {
     uint32_t type;
     const void* object;
@@ -1513,7 +1512,6 @@ EntryValue* EntryMap::Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet(const
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet
 
 // @f4 0x142454ca0
 namespace ns_Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2 {

@@ -17,7 +17,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
 }
 
 // @f4 0x141a7b480
-namespace ns_hknpSubIntegrateProcess {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 
@@ -233,4 +232,3 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     monitorStream->timerAt(str_Et, cursor, cap);
     monitorStream->timerAt(str_Et, monitorStream->end, cap);
 }
-}   // namespace ns_hknpSubIntegrateProcess

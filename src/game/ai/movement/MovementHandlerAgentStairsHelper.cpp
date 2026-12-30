@@ -17,17 +17,14 @@
 #include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f3a780
-namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor {
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor
 
 // @f4 0x140f3a7a0
-namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +47,6 @@ bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(
 
     return *this->slot == 0;
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call
 
 // @f4 0x140f3a7e0
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_ctor {
@@ -164,23 +160,18 @@ void* MovementHandlerAgentStairsHelper_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentStairsHelper_QClassAgentType
 
 // @f4 0x140f3a9b0
-namespace ns_MovementHandlerAgentStairsHelper_GetAgentSaveType {
 uint8_t MovementHandlerAgentStairsHelper_GetAgentSaveType()
 {
     return 0x87;
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_GetAgentSaveType
 
 // @f4 0x140f3a9c0
-namespace ns_MovementHandlerAgentStairsHelper_QClassAgentSaveType {
 uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
 {
     return 0x87;
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_QClassAgentSaveType
 
 // @f4 0x140f3a9d0
-namespace ns_MovementHandlerAgentStairsHelper_RegisterWithController {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -193,7 +184,6 @@ struct UnkObject {
 void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* value) {
     self->unk28 = value;
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_RegisterWithController
 
 // @f4 0x140f3a9e0
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
@@ -210,7 +200,6 @@ void MovementHandlerAgentStairsHelper_UnregisterWithController(Self* self)
 }   // namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController
 
 // @f4 0x140f3a9f0
-namespace ns_MovementHandlerAgentStairsHelper_Activate {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
 struct Cls {
@@ -233,7 +222,6 @@ extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
         self->result20 = nullptr;
     }
 }
-}   // namespace ns_MovementHandlerAgentStairsHelper_Activate
 
 // @f4 0x140f3aa40
 namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta {
@@ -985,7 +973,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
 
 // @f4 0x142aaf360
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentStairsHelper {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -993,7 +980,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentStairsHelper
 
 // @f4 0x142aaf370
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper {
@@ -1052,7 +1038,6 @@ void init_DEG_1_MovementHandlerAgentStairsHelper()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentStairsHelper
 
 // @f4 0x142aaf3e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper {
 extern unsigned char EmptyIdentifierSC_MovementHandlerAgentStairsHelper[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1060,7 +1045,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentStairsHelper, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper
 
 // @f4 0x142aaf510
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper {
@@ -1181,7 +1165,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper
 
 // @f4 0x142be5450
-namespace ns_atexit_autoRegisterMovementHandlerAgentStairsHelper {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1191,7 +1174,6 @@ void atexit_autoRegisterMovementHandlerAgentStairsHelper()
 {
     autoRegisterMovementHandlerAgentStairsHelper = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentStairsHelper
 
 // @f4 0x142be54a0
 namespace ns_atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString {

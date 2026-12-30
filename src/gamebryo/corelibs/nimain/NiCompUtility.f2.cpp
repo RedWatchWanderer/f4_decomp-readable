@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142971ef0
-namespace ns_NiCompUtility_CompressFloatArray {
 void* NiMalloc(size_t stSizeInBytes);
 
 class NiCompUtility
@@ -50,4 +49,3 @@ NiCompUtility::NiCompArray NiCompUtility::CompressFloatArray(const float* pfSrcA
 
     return kArray;
 }
-}   // namespace ns_NiCompUtility_CompressFloatArray

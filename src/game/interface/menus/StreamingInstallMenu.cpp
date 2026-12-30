@@ -523,7 +523,6 @@ void StreamingInstallMenu_AdvanceMovie(Menu* menu, float elapsed, uint32_t count
 }   // namespace ns_StreamingInstallMenu_AdvanceMovie
 
 // @f4 0x140bc5e90
-namespace ns_StreamingInstallMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "RequestRefreshInstallProgress" and 0.  src: STRING "RequestRefreshInstallProgress"
@@ -531,7 +530,6 @@ void CallRequestRefreshInstallProgress(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "RequestRefreshInstallProgress", 0);
 }
-}   // namespace ns_StreamingInstallMenu_MapCodeObjectFunctions
 
 // @f4 0x140bc5fb0
 namespace ns_StreamingInstallMenu_OpenStreamingInstallMenu {
@@ -885,7 +883,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stream
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu
 
 // @f4 0x142a8be30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StreamingInstallMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -893,10 +890,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StreamingInstallMenu
 
 // @f4 0x142a8be40
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StreamingInstallMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -909,7 +904,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StreamingInstallMenu
 
 // @f4 0x142a8be90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu {
@@ -981,7 +975,6 @@ void init_StreamingInstallMenu_VideoToPlaySuffixToTry()
 }   // namespace ns_init_StreamingInstallMenu_VideoToPlaySuffixToTry
 
 // @f4 0x142a8bf40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StreamingInstallMenu {
 extern unsigned char EmptyIdentifierSC_StreamingInstallMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -989,7 +982,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StreamingInstallMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StreamingInstallMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StreamingInstallMenu
 
 // @f4 0x142a8bfb0
 namespace ns_init_g_StreamingInstallMenuFactory {
@@ -1011,7 +1003,6 @@ uint64_t init_g_StreamingInstallMenuFactory()
 }   // namespace ns_init_g_StreamingInstallMenuFactory
 
 // @f4 0x142bd0b50
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1026,7 +1017,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu
 
 // @f4 0x142bd0bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu {

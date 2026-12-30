@@ -20,7 +20,6 @@ void Umbra_MemInputStream_dtor(void* self)
 }
 
 // @f4 0x1428f6f30
-namespace ns_Umbra_MemInputStream_read {
 extern "C" void* memcpy_2(void* dst, const void* src, size_t count);
 
 struct Cls {
@@ -44,4 +43,3 @@ extern "C" uint32_t Umbra_MemInputStream_read(Cls* self, void* dst, uint32_t cou
     self->size -= n;
     return n;
 }
-}   // namespace ns_Umbra_MemInputStream_read

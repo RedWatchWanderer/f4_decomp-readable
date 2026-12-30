@@ -1157,7 +1157,6 @@ const hkQsTransformf& hkaPose::calculateBoneModelSpace(int theBoneIdx) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1418bdfa0
-namespace ns_hkaPose_checkPoseValidity {
 struct Flags {
     uint32_t unk00;
     uint32_t unk04;
@@ -1230,7 +1229,6 @@ Result* hkaPose_checkPoseValidity(Flags* obj, Result* result)
     result->value = 1;
     return result;
 }
-}   // namespace ns_hkaPose_checkPoseValidity
 
 // @f4 0x1418be050
 namespace ns_hkaPose_checkPoseTransformsValidity {

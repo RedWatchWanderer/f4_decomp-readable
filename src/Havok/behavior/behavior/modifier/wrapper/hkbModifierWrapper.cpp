@@ -156,7 +156,6 @@ uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t erro
 }
 
 // @f4 0x141ef10f0
-namespace ns_hkbModifierWrapper_cloneNode {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -166,7 +165,6 @@ public:
 int BGSActionData::hkbModifierWrapper_cloneNode() {
     return 0;
 }
-}   // namespace ns_hkbModifierWrapper_cloneNode
 
 // @f4 0x141ef1100
 typedef uint16_t hkUint16;

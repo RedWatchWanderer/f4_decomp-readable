@@ -867,7 +867,6 @@ void CombatMathUtilities_LoadShape_Sphere(BGSLoadGameBuffer* buffer, unsigned* r
 
 // @f4 0x140987d00
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_AABB_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -876,7 +875,6 @@ void CombatMathUtilities_LoadShape_AABB_2(BGSLoadGameBuffer* buffer, unsigned* r
 {
     buffer->LoadDataEndian(record + 1, 40, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_AABB_2
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987d20
@@ -965,7 +963,6 @@ void CombatMathUtilities_LoadShape_Sphere_2(BGSLoadGameBuffer* buffer, unsigned*
 
 // @f4 0x140987de0
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_AABB {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -974,12 +971,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* b
 {
     buffer->LoadDataEndian(record + 1, 24, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_AABB
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987e00
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Box {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -988,12 +983,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* bu
 {
     buffer->LoadDataEndian(record + 1, 92, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Box
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987e20
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -1002,12 +995,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer
 {
     buffer->LoadDataEndian(record + 1, 32, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987e40
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Cone {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -1016,12 +1007,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* b
 {
     buffer->LoadDataEndian(record + 1, 36, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Cone
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987e60
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -1030,12 +1019,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuff
 {
     buffer->LoadDataEndian(record + 1, 28, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987e80
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Point {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -1044,12 +1031,10 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* 
 {
     buffer->LoadDataEndian(record + 1, 12, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Point
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987ea0
 #pragma push_macro("F4_BGSLOADGAMEBUFFER_DECL")
-namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
@@ -1058,7 +1043,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere(BGSLoadGameBuffer*
 {
     buffer->LoadDataEndian(record + 1, 16, sizeof(unsigned));
 }
-}   // namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
 // @f4 0x140987ec0
@@ -2514,7 +2498,6 @@ HalfSpace::HalfSpace(const NiPoint3& arPoint, const NiPoint3& arVector)
 }   // namespace ns_CombatMathUtilities_HalfSpace_ctor
 
 // @f4 0x140989800
-namespace ns_CombatMathUtilities_Plane_ctor {
 void NiPoint3_Unitize(void* self, const void* source);
 
 struct Vector3Plane {
@@ -2548,7 +2531,6 @@ Plane4* Plane4::CombatMathUtilities_Plane_ctor(const Vector3Pair* point, const V
     this->d = point->y * this->y + point->x * this->x + point->z * this->z;
     return this;
 }
-}   // namespace ns_CombatMathUtilities_Plane_ctor
 
 // @f4 0x1409898c0
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_dtor {

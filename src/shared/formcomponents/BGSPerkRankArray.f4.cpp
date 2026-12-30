@@ -9,7 +9,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x140146630
-namespace ns_BGSPerkRankArray_InitComponent {
 
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -177,10 +176,8 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
         }
     }
 }
-}   // namespace ns_BGSPerkRankArray_InitComponent
 
 // @f4 0x140146c50
-namespace ns_TESFile_GetChunkDataStructStream_PerkRankData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -224,4 +221,3 @@ bool TESFile_GetChunkDataStructStream_PerkRankData(SaveSource* a_source, void* a
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_PerkRankData

@@ -524,7 +524,6 @@ CompareKey* orderBlocks(CompareKey* a,
 }   // namespace ns_orderBlocks
 
 // @f4 0x141abab00
-namespace ns_hkPointerMap_LoadCast_hkTrackerScanSnapshot {
 // src: PC_PDB_2019 0x141abab00  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<void const*>(void const* t)
 struct hkPointerMap_LoadCast_hkTrackerScanSnapshot
 {
@@ -534,10 +533,8 @@ struct hkPointerMap_LoadCast_hkTrackerScanSnapshot
 hkPointerMap_LoadCast_hkTrackerScanSnapshot::hkPointerMap_LoadCast_hkTrackerScanSnapshot()
 {
 }
-}   // namespace ns_hkPointerMap_LoadCast_hkTrackerScanSnapshot
 
 // @f4 0x141abab10
-namespace ns_hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot {
 // src: PC_PDB_2019 0x141abab10  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<hkTrackerScanSnapshot::Block*>(hkTrackerScanSnapshot::Block* t)
 struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot
 {
@@ -547,10 +544,8 @@ struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot
 hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot::hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot
 
 // @f4 0x141abab20
-namespace ns_hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2 {
 // src: PC_PDB_2019 0x141abab20  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<void const*>(void const* t)
 struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2
 {
@@ -560,7 +555,6 @@ struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_
 hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2::hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2
 
 // @f4 0x141abab30
 // Empty stub: returns immediately without touching any state.
@@ -1068,7 +1062,6 @@ template void hkArrayBase<hkTrackerScanSnapshot::Block*>::_pushBack(hkMemoryAllo
 }   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_pushBack
 
 // @f4 0x141abb3d0
-namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -1102,7 +1095,6 @@ LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* t
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_reserve
 
 // @f4 0x141abb420
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_setSize {

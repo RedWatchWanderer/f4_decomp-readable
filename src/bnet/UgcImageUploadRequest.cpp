@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142628cf0
-namespace ns_bnet_UgcImageUploadRequest_ctor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct CbBase;
@@ -64,4 +63,3 @@ UgcImageUploadRequest::UgcImageUploadRequest(const void* a1, const void* a2, con
 }
 
 }
-}   // namespace ns_bnet_UgcImageUploadRequest_ctor

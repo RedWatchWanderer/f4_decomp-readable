@@ -16,7 +16,6 @@ int Umbra_SerializedTreeData_getNodeCount(LocalS* self) { return self->v00 >> 5;
 }   // namespace ns_Umbra_SerializedTreeData_getNodeCount
 
 // @f4 0x1428ed7b0
-namespace ns_Umbra_SerializedTreeData_getTreeData {
 namespace Umbra
 {
 int Umbra_KDTree_getLUTSize(int numNodes);
@@ -64,4 +63,3 @@ DataArray SerializedTreeData::getTreeData(const void* base) const
     return DataArray(base, m_data, 4, getTreeDataDwords());
 }
 }
-}   // namespace ns_Umbra_SerializedTreeData_getTreeData

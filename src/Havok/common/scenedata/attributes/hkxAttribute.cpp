@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141ab8490
-namespace ns_hkxAttribute_ctor {
 struct Object;
 
 struct Object
@@ -22,7 +21,6 @@ void* hkxAttribute_ctor(Object* apArg1)
     apArg1->m8 = 0;
     return apArg1;
 }
-}   // namespace ns_hkxAttribute_ctor
 
 // @f4 0x141ab84c0
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);

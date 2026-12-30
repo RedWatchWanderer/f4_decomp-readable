@@ -8,7 +8,6 @@
 
 // @f4 0x1414ca660
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_unwrapScaledConvexShapeShapeCastFunc_2_hknpWorld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
@@ -257,5 +256,4 @@ void unwrapScaledConvexShapeShapeCastFunc<2>(
         targetShapeInfoWithScale, queryToTarget, queryAndTargetSwapped, collector, startCollector);
 }
 }
-}   // namespace ns_unwrapScaledConvexShapeShapeCastFunc_2_hknpWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

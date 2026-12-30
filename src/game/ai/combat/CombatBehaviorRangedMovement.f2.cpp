@@ -780,7 +780,6 @@ void CombatBehaviorAcquireOptimalRange::Update() throw() {
 }   // namespace ns_CombatBehaviorAcquireOptimalRange_Update
 
 // @f4 0x141193f30
-namespace ns_CombatRange_ClampDistance {
 // Reasoned: a range (min at 0x00, max at 0x04); clamps a value into it.
 struct CombatRange_ClampDistance_Range
 {
@@ -799,4 +798,3 @@ float CombatRange_ClampDistance_Range::CombatRange_ClampDistance(float value) co
         return lo;
     return value;
 }
-}   // namespace ns_CombatRange_ClampDistance

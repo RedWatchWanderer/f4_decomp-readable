@@ -1849,7 +1849,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries(
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries
 
 // @f4 0x141521ec0
-namespace ns_hkInplaceArray_hknpBodyId_256_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -1876,7 +1875,6 @@ void hkInplaceArray_hknpBodyId_256_hkContainerHeapAllocator_dtor(ValueBuffer* bu
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkInplaceArray_hknpBodyId_256_hkContainerHeapAllocator_dtor
 
 // @f4 0x141521f30
 namespace ns_hknpShapeQueryInterface_queryAabb {
@@ -2024,7 +2022,6 @@ void hknpShapeQueryInterface::queryAabb(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x141522060
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkAabbUtil_transformAabbIntoLocalSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace hkAabbUtil {
@@ -2053,5 +2050,4 @@ void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb&
     aabbOut.m_min.setAdd(localHalfExtents, localCenter);
 }
 }
-}   // namespace ns_hkAabbUtil_transformAabbIntoLocalSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

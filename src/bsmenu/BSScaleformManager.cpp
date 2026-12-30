@@ -587,7 +587,6 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
 }   // namespace ns_BSScaleformAllocatorPaged_ctor
 
 // @f4 0x142112360
-namespace ns_BSStreamParser_char_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSStreamParser_char_dtor(char* self)
 {
@@ -598,7 +597,6 @@ void BSStreamParser_char_dtor(char* self)
     }
     *reinterpret_cast<char**>((self + 0x108)) = 0;
 }
-}   // namespace ns_BSStreamParser_char_dtor
 
 // @f4 0x142112390
 namespace ns_BSStreamParser_wchar_t_dtor {
@@ -1702,7 +1700,6 @@ void BSScaleformAllocatorPaged_Free(Object* apArg1)
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
 // @f4 0x142113150
-namespace ns_Scaleform_GFx_Translator_GetCaps {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1712,7 +1709,6 @@ public:
 int BGSActionData::Scaleform_GFx_Translator_GetCaps() {
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_Translator_GetCaps
 
 // @f4 0x142113160
 namespace ns_BSStreamParser_char_GetDelimiterBit {
@@ -1852,14 +1848,12 @@ void BSScaleformAllocatorPaged_GetInfo(Object* apArg1)
 }   // namespace ns_BSScaleformAllocatorPaged_GetInfo
 
 // @f4 0x142113200
-namespace ns_BSScaleformSysMemMapper_GetPageSize {
 // src: PC_PDB_2019 0x142113200
 // `anonymous namespace'::BSScaleformSysMemMapper::GetPageSize() const
 unsigned __int64 BSScaleformSysMemMapper_GetPageSize()
 {
     return 0x10000;
 }
-}   // namespace ns_BSScaleformSysMemMapper_GetPageSize
 
 // @f4 0x142113210
 namespace ns_BSStreamParser_char_GetToken {
@@ -2122,15 +2116,12 @@ void Anonymous_namespace_BSScaleformAllocatorPagedSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformAllocatorPaged
 
 // @f4 0x142113580
-namespace ns_LoggingDisabler_LogMessageVarg {
 // Does nothing (an empty override or callback).
 void LoggingDisabler_LogMessageVarg()
 {
 }
-}   // namespace ns_LoggingDisabler_LogMessageVarg
 
 // @f4 0x142113590
-namespace ns_BSScaleformSysMemMapper_MapPages {
 extern void* imp_VirtualAlloc;
 
 void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
@@ -2138,7 +2129,6 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
     void* result = ((void* (*)(void*, SIZE_T, DWORD, DWORD))imp_VirtualAlloc)(address, size, 0x1000, 4);
     return (result != 0) ? address : 0;
 }
-}   // namespace ns_BSScaleformSysMemMapper_MapPages
 
 // @f4 0x1421135d0
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -2256,21 +2246,17 @@ void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRen
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink
 
 // @f4 0x142113830
-namespace ns_BSScaleformSysMemMapper_ReleaseAddrSpace {
 bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* address)
 {
     VirtualFree(address, 0, MEM_RELEASE);
     return true;
 }
-}   // namespace ns_BSScaleformSysMemMapper_ReleaseAddrSpace
 
 // @f4 0x142113850
-namespace ns_BSScaleformSysMemMapper_ReserveAddrSpace {
 void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t size)
 {
     return VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_READWRITE);
 }
-}   // namespace ns_BSScaleformSysMemMapper_ReserveAddrSpace
 
 // @f4 0x142113870
 namespace ns_Scaleform_GFx_StateBag_SetAS3Support {
@@ -2416,11 +2402,9 @@ void Scaleform_GFx_StateBag_SetTranslator(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_GFx_StateBag_SetTranslator
 
 // @f4 0x142113910
-namespace ns_Scaleform_GFx_Translator_Translate {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Translator_Translate() {
 }
-}   // namespace ns_Scaleform_GFx_Translator_Translate
 
 // @f4 0x142113920
 bool BSScaleformSysMemMapper_UnmapPages(void* object, void* address, SIZE_T size)

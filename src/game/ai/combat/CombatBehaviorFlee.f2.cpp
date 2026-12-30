@@ -402,7 +402,6 @@ int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TES
 }   // namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call
 
 // @f4 0x141142710
-namespace ns_CombatBlackboardUtilities_MergeObjects_BSTTuple {
 extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* a, void* b);
 
 struct Pair {
@@ -420,7 +419,6 @@ extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_BSTTuple(Pair* self, 
     uint32_t result = CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(self->unk00, other->unk00);
     return result | (uint32_t)less;
 }
-}   // namespace ns_CombatBlackboardUtilities_MergeObjects_BSTTuple
 
 // @f4 0x1411472e0
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
@@ -1959,7 +1957,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFlee
 
 // @f4 0x14114d070
-namespace ns_CombatBlackboardMember_MergeObjects_BSTTuple {
 inline const float& CombatBlackboardMember_MergeObjects_BSTTuple_Max(const float& a, const float& b)
 {
     return a < b ? b : a;
@@ -1981,7 +1978,6 @@ void CombatBlackboardMember_MergeObjects_BSTTuple_Owner::CombatBlackboardMember_
 {
     target->value = CombatBlackboardMember_MergeObjects_BSTTuple_Max(target->value, other->value);
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_BSTTuple
 
 // @f4 0x14114df00
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFlee {

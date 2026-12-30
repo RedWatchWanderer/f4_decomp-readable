@@ -18,14 +18,11 @@ void finishLoadedObjecthkbDefaultMessageLog() {
 }
 
 // @f4 0x141de8c70
-namespace ns_cleanupLoadedObjecthkbDefaultMessageLog {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbDefaultMessageLog() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbDefaultMessageLog
 
 // @f4 0x141de8c80
-namespace ns_hkbDefaultMessageLog_ctor {
 struct Obj
 {
     void* hkbDefaultMessageLog_ctor();
@@ -35,10 +32,8 @@ void* Obj::hkbDefaultMessageLog_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbDefaultMessageLog_ctor
 
 // @f4 0x141de8c90
-namespace ns_hkbDefaultMessageLog_operator_new {
 // src: PC_PDB_2019 0x141de8c90
 class hkbDefaultMessageLog {
 public:
@@ -49,7 +44,6 @@ void * hkbDefaultMessageLog::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbDefaultMessageLog_operator_new
 
 // @f4 0x142b00aa0
 struct hkClass;

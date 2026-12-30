@@ -119,7 +119,6 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
 }   // namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers
 
 // @f4 0x1428dd920
-namespace ns_BSDecalStructuredBufferManager_ctor {
 uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 
 {
@@ -139,7 +138,6 @@ uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
   return self;
 
 }
-}   // namespace ns_BSDecalStructuredBufferManager_ctor
 
 // @f4 0x1428dd950
 void BSDecalStructuredBufferManager_InvalidateBuffers();

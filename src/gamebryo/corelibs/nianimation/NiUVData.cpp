@@ -347,7 +347,6 @@ bool NiUVData::IsEqual(NiObject* pkObject)
 }
 
 // @f4 0x141c476d0
-namespace ns_NiUVData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -387,7 +386,6 @@ Object* NiUVData_ctor(Object* apThis)
 	apThis->u60 = 0x3f800000;
 	return apThis;
 }
-}   // namespace ns_NiUVData_ctor
 
 // @f4 0x141c47730
 namespace ns_NiUVData_dtor {
@@ -694,7 +692,6 @@ void NiUVData_ReplaceVTilingAnim(
 }   // namespace ns_NiUVData_ReplaceVTilingAnim
 
 // @f4 0x141c47af0
-namespace ns_NiUVData_GuaranteeKeysAtStartAndEnd {
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 struct ObservedLayout1 {
@@ -754,7 +751,6 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         typed1->field48 = value2361;
     }
 }
-}   // namespace ns_NiUVData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c47c00
 // Same code as 0x14019c020 (matched). Original name unknown.

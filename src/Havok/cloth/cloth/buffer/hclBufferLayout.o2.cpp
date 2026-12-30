@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142010160
-namespace ns_hclBufferLayout_ctor {
 struct hclBufferLayout
 {
     uint8_t m_elementsLayout[16];
@@ -24,4 +23,3 @@ hclBufferLayout* hclBufferLayout_ctor(hclBufferLayout* apArg1)
     apArg1->m_slots[5] = 0x0;
     return apArg1;
 }
-}   // namespace ns_hclBufferLayout_ctor

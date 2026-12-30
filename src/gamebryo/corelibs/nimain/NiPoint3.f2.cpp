@@ -24,7 +24,6 @@ bool NiPoint3::IsOk() const
 }
 
 // @f4 0x141b8f780
-namespace ns_NiPoint3_GetZAngleFromVector {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern float DEG_360_NiPoint3;
@@ -40,7 +39,6 @@ float NiPoint3_GetZAngleFromVector(NiPoint3* object)
     }
     return angle;
 }
-}   // namespace ns_NiPoint3_GetZAngleFromVector
 
 // @f4 0x141b8f7d0
 

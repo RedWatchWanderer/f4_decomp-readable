@@ -314,7 +314,6 @@ bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMesh
 }   // namespace ns_NiPSysMeshUpdateModifier_IsEqual
 
 // @f4 0x141c65d00
-namespace ns_NiPSysMeshUpdateModifier_ProcessClone {
 uint64_t NiPSysModifier_ProcessClone();
 class DispatchInterface_35 {
 public:
@@ -379,7 +378,6 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
         }
     }
 }
-}   // namespace ns_NiPSysMeshUpdateModifier_ProcessClone
 
 // @f4 0x141c65d60
 namespace ns_NiPSysMeshUpdateModifier_PostLinkObject {
@@ -775,7 +773,6 @@ void* NiParticlesData_GetRotationAngles(C* self)
 }   // namespace ns_NiParticlesData_GetRotationAngles
 
 // @f4 0x141c65fa0
-namespace ns_NiTArray_GetSize_NiTObjectArray {
 struct C {
     long long unk00;
     long long unk08;
@@ -788,7 +785,6 @@ unsigned short NiTArray_GetSize_NiTObjectArray(C* self)
 {
     return self->unk12;
 }
-}   // namespace ns_NiTArray_GetSize_NiTObjectArray
 
 // @f4 0x141c65fb0
 namespace ns_NiTArray_RemoveEnd_NiTNewInterface {

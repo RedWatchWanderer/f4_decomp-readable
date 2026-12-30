@@ -118,7 +118,6 @@ void MovementAgentSaveLoadCompatibility_InitSDM() {
 }   // namespace ns_MovementAgentSaveLoadCompatibility_InitSDM
 
 // @f4 0x14252fb10
-namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper {
 struct Self_14252fb10 {
     virtual void Unused0();
     virtual void Unused1();
@@ -135,10 +134,8 @@ uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper
     *out = value;
     return result;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper
 
 // @f4 0x14252fb30
-namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source14252fb30 {
     virtual void Slot0();
@@ -156,7 +153,6 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoad
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper
 
 // @f4 0x14252fb50
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper {
@@ -1042,7 +1038,6 @@ Result1* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadS
 
 // @f4 0x142530660
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1053,7 +1048,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142530680
@@ -1072,7 +1066,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*,
 
 // @f4 0x1425306a0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScrapper {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1083,26 +1076,21 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScra
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScrapper
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1425306c0
-namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_GetAgentSaveType {
 // Reports the object's type tag.
 char MovementHandlerAgentAngleControllerLoadScrapper_GetAgentSaveType()
 {
     return 2;
 }
-}   // namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_GetAgentSaveType
 
 // @f4 0x1425306d0
-namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentSaveType {
 // Virtual slot returning the handler's delta kind: a large-delta load scrapper.
 unsigned char MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentSaveType()
 {
     return 6;
 }
-}   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentSaveType
 
 // @f4 0x1425306e0
 // Virtual slot returning the handler's delta kind: a translation-controller load scrapper.
@@ -1179,30 +1167,24 @@ int MovementHandlerAgentAngleControllerLoadScrapper_GetPipelineStageInterface()
 }
 
 // @f4 0x142530820
-namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetPipelineStageInterface {
 // Virtual slot 3: the large-delta load scrapper reports no extra value.
 int MovementHandlerAgentLargeDeltaLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
-}   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetPipelineStageInterface
 
 // @f4 0x142530830
-namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_GetPipelineStageInterface {
 // Virtual slot 3: the translation-controller load scrapper reports no extra value.
 int MovementHandlerAgentTranslationControllerLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
-}   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_GetPipelineStageInterface
 
 // @f4 0x142530840
-namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_LoadGame {
 // Does nothing (an empty override or callback).
 void MovementHandlerAgentAngleControllerLoadScrapper_LoadGame()
 {
 }
-}   // namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_LoadGame
 
 // @f4 0x142530850
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame {

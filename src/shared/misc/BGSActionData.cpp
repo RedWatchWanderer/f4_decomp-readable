@@ -127,7 +127,6 @@ void ActionInput_SetTargetRef(RefPtr* reference, Object* object)
 }   // namespace ns_ActionInput_SetTargetRef
 
 // @f4 0x14016a990
-namespace ns_ActionInput_ctor {
 extern uint8_t ActionInput_vftable[];
 
 uint64_t *
@@ -149,7 +148,6 @@ ActionInput_ctor(uint64_t *self,uint32_t aePriority,int64_t apRef,uint64_t apAct
   ((fields::ActionInput *)self)->ActionData_uiData = aActionData;
   return self;
 }
-}   // namespace ns_ActionInput_ctor
 
 // @f4 0x14016a9e0
 namespace ns_ActionInput_CopyTo {
@@ -368,7 +366,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData
 
 // @f4 0x1429ad0b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActionData {
 extern unsigned char EmptyIdentifierSC_BGSActionData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -376,7 +373,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSActionData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSActionData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActionData
 
 // @f4 0x142b58580
 // Same code as 0x140043a30 (matched). Original name unknown.

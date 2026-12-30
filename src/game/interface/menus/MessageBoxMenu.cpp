@@ -323,7 +323,6 @@ void MessageBoxMenu_dtor(char* self)
 }   // namespace ns_MessageBoxMenu_dtor
 
 // @f4 0x1412ade40
-namespace ns_MessageBoxMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void MessageBoxMenu_MapCodeObjectFunctions(void* apArg1)
@@ -331,10 +330,8 @@ void MessageBoxMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonPress", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlayFocusSound", 1);
 }
-}   // namespace ns_MessageBoxMenu_MapCodeObjectFunctions
 
 // @f4 0x1412ade80
-namespace ns_MessageBoxMenu_Call {
 // src: PC_PDB_2019 0x1412ade80 (Scaleform::GFx::Value, layout reduced to the fields read)
 struct GFxValue {
     void* pObjectInterface;  // src: reasoned
@@ -385,7 +382,6 @@ void LocalMessageBoxMenu::MessageBoxMenu_Call(const LocalParams& params) {
         break;
     }
 }
-}   // namespace ns_MessageBoxMenu_Call
 
 // @f4 0x1412adee0
 namespace ns_MessageBoxMenu_ProcessMessage {
@@ -542,7 +538,6 @@ uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuInvalidatio
 }   // namespace ns_MessageBoxMenu_ProcessEvent
 
 // @f4 0x1412ae720
-namespace ns_nsMessageBoxMenu_MessageDataCompare {
 struct nsMessageBoxMenu_MessageDataCompare_Item
 {
     uint8_t unk00[0x60];
@@ -556,7 +551,6 @@ int32_t nsMessageBoxMenu_MessageDataCompare(const nsMessageBoxMenu_MessageDataCo
         return 1;
     return b->order > a->order ? -1 : 0;
 }
-}   // namespace ns_nsMessageBoxMenu_MessageDataCompare
 
 // @f4 0x1412ae750
 namespace ns_GetMenuModeMenuNames {
@@ -1056,7 +1050,6 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
 }   // namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu
 
 // @f4 0x1412af200
-namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1069,7 +1062,6 @@ void* BSTArray_MessageBoxData_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412af2c0
 namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor {
@@ -1281,7 +1273,6 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 }   // namespace ns_MessageBoxData_dtor
 
 // @f4 0x1412af590
-namespace ns_BSTSmartPointer_operator_assign_IMessageBoxCallback {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -1314,10 +1305,8 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_IMessageBoxCallback
 
 // @f4 0x1412af650
-namespace ns_BSContainer_ArrayElementDeleter_MessageBoxData_operator_call {
 int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -1326,7 +1315,6 @@ int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, In
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_MessageBoxData_operator_call
 
 // @f4 0x1412af674
 namespace ns_MessageBoxMenu_FXMessageBoxMenu_vector_deleting_dtor {
@@ -1600,7 +1588,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 
 // @f4 0x142ace930
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu {
 extern unsigned char EmptyIdentifierSC_MessageBoxMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1608,7 +1595,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MessageBoxMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu
 
 // @f4 0x142ace940
 namespace ns_init_g_MessageBoxMenuFactory {
@@ -1631,7 +1617,6 @@ void init_g_MessageBoxMenuFactory()
 }   // namespace ns_init_g_MessageBoxMenuFactory
 
 // @f4 0x142bf51d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1646,7 +1631,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu
 
 // @f4 0x142bf5230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {

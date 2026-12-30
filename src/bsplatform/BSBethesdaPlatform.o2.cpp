@@ -473,7 +473,6 @@ void BSPlatform_BSBethesdaPlatform_Update(Object* apThis)
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Update
 
 // @f4 0x142572960
-namespace ns_BSPlatform_BSBethesdaPlatform_IsLoggedIn {
 struct UpdateHandler;
 
 struct UpdateState
@@ -500,7 +499,6 @@ bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(const UpdateState* state, bool adv
     }
     return false;
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_IsLoggedIn
 
 // @f4 0x142572990
 namespace ns_BSPlatform_BSBethesdaPlatform_Login {
@@ -2068,7 +2066,6 @@ uint64_t Platform::SearchContentAsync(const void* apArg, Fn_t cb) {
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x142574e70
-namespace ns_BSPlatform_BSBethesdaPlatform_GetCategoriesList {
 struct BSPlatform_BSBethesdaPlatform_GetCategoriesList_Part;
 int32_t BSPlatform_BSModsManager_GetCategoriesList(BSPlatform_BSBethesdaPlatform_GetCategoriesList_Part* part);
 
@@ -2093,7 +2090,6 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCategoriesList_Object::BSPlatform_BSBet
     }
     return 5;
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCategoriesList
 
 // @f4 0x142574ea0
 #pragma push_macro("_VARIADIC_MAX")
@@ -2711,7 +2707,6 @@ extern "C" uint32_t BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListC
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached
 
 // @f4 0x142575b70
-namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements {
 struct BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Part;
 int32_t BSPlatform_BSCreationClubManager_GetCreationsListFromVccsEntitlements(BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Part* part);
 
@@ -2736,7 +2731,6 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Objec
     }
     return 5;
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements
 
 // @f4 0x142575ba0
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlementsAsync {
@@ -3553,7 +3547,6 @@ void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
 }
 
 // @f4 0x142576d80
-namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage {
 void BSPlatform_GetBNetResultUserMessage();
 
 void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
@@ -3561,7 +3554,6 @@ void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
     BSPlatform_GetBNetResultUserMessage();
     return;
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage
 
 // @f4 0x142576d90
 namespace ns_BSPlatform_BSBethesdaPlatform_SetCountryCode {

@@ -116,7 +116,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSDecomposeVectorModifier_cloneNode
 
 // @f4 0x141f65080
-namespace ns_BSDecomposeVectorModifier_update {
 // Four floats (a colour or a vector of four).
 struct Float4
 {
@@ -152,7 +151,6 @@ void Float4History::BSDecomposeVectorModifier_update()
 {
 	m_previous = m_current;
 }
-}   // namespace ns_BSDecomposeVectorModifier_update
 
 // @f4 0x141f650a0
 uint64_t hkbNode_ctor();

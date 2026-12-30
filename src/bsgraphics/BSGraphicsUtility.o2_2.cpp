@@ -9,7 +9,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141d2ed10
-namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4716c5ec {
 namespace BSVisit {
 enum BSVisitControl { Continue = 0, Stop = 1 };
 }
@@ -63,4 +62,3 @@ BSVisit::BSVisitControl Visitor::operator()(BSGeometry* geom) {
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4716c5ec

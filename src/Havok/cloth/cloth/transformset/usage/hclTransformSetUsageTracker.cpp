@@ -86,7 +86,6 @@ void Grid::hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b)
 }   // namespace ns_hclTransformSetUsageTracker_flagAllTransformsWritten
 
 // @f4 0x141fb1620
-namespace ns_hclTransformSetUsageTracker_flagTransformRead {
 // Stand-in layout for the owning table: entries follow a pointer at +0x08.
 struct BitTableEntry {
     uint32_t* bitsA;     // +0x00
@@ -116,7 +115,6 @@ void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bi
         e->bitsB[word] |= mask;
     }
 }
-}   // namespace ns_hclTransformSetUsageTracker_flagTransformRead
 
 // @f4 0x141fb1680
 void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transformSetIndex,int transformIndex,int component)
@@ -220,7 +218,6 @@ void hclTransformSetUsageTracker::getTransformSetUsageResult(unsigned int transf
 }
 
 // @f4 0x141fb1a00
-namespace ns_hclTransformSetUsageTracker_isRead {
 // hclTransformSetUsageTracker_isRead: reports whether any bit is set in the bit set for (a_row, a_column) (two
 // columns per row).
 
@@ -258,7 +255,6 @@ AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int a_row, int a_column
     result.any = false;
     return result;
 }
-}   // namespace ns_hclTransformSetUsageTracker_isRead
 
 // @f4 0x141fb1a70
 namespace ns_hclTransformSetUsageTracker_isReadBeforeWrite {
@@ -358,7 +354,6 @@ Result Grid::hclTransformSetUsageTracker_isFullyWritten(int a, int b)
 }   // namespace ns_hclTransformSetUsageTracker_isFullyWritten
 
 // @f4 0x141fb1bb0
-namespace ns_hkArrayUtil_construct_hclTransformSetUsageTracker {
 struct Element
 {
     uint64_t unk00;
@@ -409,7 +404,6 @@ void hkArrayUtil_construct_hclTransformSetUsageTracker(Element* elements, int co
         elements = (Element*)((uint8_t*)elements + 0x90);
     } while (--n != 0);
 }
-}   // namespace ns_hkArrayUtil_construct_hclTransformSetUsageTracker
 
 // @f4 0x141fb1d30
 namespace ns_hkArray_dtor_hclTransformSetUsageTracker {

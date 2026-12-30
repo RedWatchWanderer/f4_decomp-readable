@@ -73,7 +73,6 @@ void BSSteamAwardsSystemUtility_DoDestroy(BSSteamAwardsSystemUtility*)
 }
 
 // @f4 0x141482130
-namespace ns_BSSteamAwardsSystemUtility_DoUnlockAward {
 struct SteamUserStatsInterface {
     virtual void unk00();
     virtual void unk08();
@@ -108,7 +107,6 @@ void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
         }
     }
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_DoUnlockAward
 
 // @f4 0x141482190
 class BSSteamAwardsSystemUtility;

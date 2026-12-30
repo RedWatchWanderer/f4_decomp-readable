@@ -29,11 +29,9 @@ hkbMoveCharacterModifierInternalState* hkbMoveCharacterModifier_createInternalSt
 }   // namespace ns_hkbMoveCharacterModifier_createInternalState
 
 // @f4 0x141fd34c0
-namespace ns_hkbMoveCharacterModifier_getInternalState {
 struct Source { unsigned __int64 prefix[14]; unsigned int value; };
 struct Destination { unsigned __int64 prefix[2]; unsigned int value; };
 void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* destination) { destination->value = source->value; }
-}   // namespace ns_hkbMoveCharacterModifier_getInternalState
 
 // @f4 0x141fd34d0
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };
@@ -44,7 +42,6 @@ void hkbMoveCharacterModifier::setInternalState(const hkReferencedObject& intern
 }
 
 // @f4 0x141fd34e0
-namespace ns_hkbMoveCharacterModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -61,7 +58,6 @@ Object* hkbMoveCharacterModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbMoveCharacterModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbMoveCharacterModifierInternalState_ctor
 
 // @f4 0x141fd3500
 namespace ns_hkbMoveCharacterModifierInternalState_operator_new {

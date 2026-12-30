@@ -4,7 +4,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141eb1c30
-namespace ns_hclMoveParticlesOperator_execute_simd {
 extern unsigned hkMonitorStream_m_instance;   // the TLS slot holding this thread's hkMonitorStream
 
 // --- Havok cloth types of the operator (layouts from the game's PDB, 1.10.155) ---
@@ -175,4 +174,3 @@ void hclMoveParticlesOperator::_execute_simd(hclSimClothInstance* simClothInstan
         }
     }
 }
-}   // namespace ns_hclMoveParticlesOperator_execute_simd

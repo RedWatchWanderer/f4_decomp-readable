@@ -210,7 +210,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor
 
 // @f4 0x141c67c80
-namespace ns_NiPSysAirFieldAirFrictionCtlr_InterpTargetIsCorrectType {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -353,7 +352,6 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldAirFrictionCtlrView* controller, PS
     }
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c67d20
 namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue {

@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x14213ca30
-namespace ns_Scaleform_Render_Texture_Update {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(_RTL_CRITICAL_SECTION *);
@@ -400,4 +399,3 @@ bool Texture::Update() {
 }
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Texture_Update

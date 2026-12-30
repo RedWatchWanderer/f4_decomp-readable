@@ -10,7 +10,6 @@
 #include "types/hkpLinLimitConstraintAtom.h"
 
 // @f4 0x141f730b0
-namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
     char pad00[0x94];
@@ -29,7 +28,6 @@ Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* s
     }
     return self;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f730e0
 namespace ns_hkpLinearClearanceConstraintData_ctor {
@@ -391,7 +389,6 @@ void hkpLinearClearanceConstraintData::setInBodySpace(Type type, hkVector4f cons
 #pragma pop_macro("hkSse_signMask")
 
 // @f4 0x141f73750
-namespace ns_hkpLinearClearanceConstraintData_setMotor {
 class Shared
 {
 public:
@@ -454,7 +451,6 @@ void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* incoming)
         old->Release();
     self->ptr = incoming;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_setMotor
 
 // @f4 0x141f73820
 // Returns the constraint-data type identifier for this constraint.
@@ -511,7 +507,6 @@ void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void
 }
 
 // @f4 0x141f738f0
-namespace ns_hkpLinearClearanceConstraintData_getRuntimeInfo {
 struct Object;
 
 struct Object
@@ -526,10 +521,8 @@ void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2,
     apArg3->m4 = 0xe;
     apArg3->m0 = 0x78;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_getRuntimeInfo
 
 // @f4 0x141f73900
-namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor {
 // The numbers registered on the object: a kind word and a table of small
 // 0x10-byte parameter slots.  The slots are volatile: each one is published as
 // it is written and read back without further synchronisation.
@@ -583,7 +576,6 @@ InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
     self->slot108Value = 9;
     return self;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor
 
 // @f4 0x141f73990
 // Returns its argument unchanged.

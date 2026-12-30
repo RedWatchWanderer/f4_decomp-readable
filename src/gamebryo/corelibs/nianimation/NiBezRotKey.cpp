@@ -57,7 +57,6 @@ extern void* NiAnimationKey_ms_interps[6][6]; extern void* NiAnimationKey_ms_cur
 void RegisterHandlerTable(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert; }
 
 // @f4 0x141c4c840
-namespace ns_NiBezRotKey_SaveToStream {
 struct Entry36
 {
     uint8_t unk00[0x24];
@@ -79,10 +78,8 @@ void NiBezRotKey_SaveToStream(void* target, Entry36* entries, uint32_t count)
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_NiBezRotKey_SaveToStream
 
 // @f4 0x141c4c8a0
-namespace ns_NiBezRotKey_Copy {
 // Same code as 0x1402a2c30 (matched). Original name unknown.
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
 void NiBezRotKey_Copy(LocalS* self, LocalS* src)
@@ -91,7 +88,6 @@ void NiBezRotKey_Copy(LocalS* self, LocalS* src)
     self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;
     self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
 }
-}   // namespace ns_NiBezRotKey_Copy
 
 // @f4 0x141c4c9b0
 extern int MemoryManager_Instance_uiinitFence;
@@ -160,7 +156,6 @@ void NiBezRotKey_Interpolate(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned 
 }   // namespace ns_NiBezRotKey_Interpolate
 
 // @f4 0x141c4cd10
-namespace ns_NiBezRotKey_FillDerivedVals {
 // src: PC_PDB_2019 0x141ba8f50
 class NiQuaternion {
 public:
@@ -212,7 +207,6 @@ void NiBezRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 
     pkBezKeys[uiLast].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[uiNumKeys - 2].m_quat, pkBezKeys[uiLast].m_quat, pkBezKeys[uiLast].m_quat));
 }
-}   // namespace ns_NiBezRotKey_FillDerivedVals
 
 // @f4 0x141c4ce40
 namespace ns_NiBezRotKey_ctor {

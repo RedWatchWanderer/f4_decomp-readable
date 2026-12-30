@@ -17,7 +17,6 @@
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_CameraCaster_CastRay {
 // src: PC_PDB_2019 0x140822d90
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_CameraCaster
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -322,7 +321,6 @@ namespace CameraCaster
         return bHit;
     }
 }
-}   // namespace ns_CameraCaster_CastRay
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

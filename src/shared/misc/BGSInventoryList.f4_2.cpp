@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x1401ab1c0
-namespace ns_BGSInventoryList_dtor {
 // src: PC_PDB_2019 0x1401ab1c0
 
 namespace BGSInventoryListEvent {
@@ -66,4 +65,3 @@ public:
 BGSInventoryList::~BGSInventoryList() {
     Clear();
 }
-}   // namespace ns_BGSInventoryList_dtor

@@ -2752,14 +2752,12 @@ void init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage
 
 // @f4 0x142a81f90
-namespace ns_init_HUDMenuUtils_slHUDCameraLock {
 extern uint32_t HUDMenuUtils_slHUDCameraLock_uiLockCount;
 
 void init_HUDMenuUtils_slHUDCameraLock()
 {
     HUDMenuUtils_slHUDCameraLock_uiLockCount = 0;
 }
-}   // namespace ns_init_HUDMenuUtils_slHUDCameraLock
 
 // @f4 0x142a81fa0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage {

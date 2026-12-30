@@ -1011,7 +1011,6 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& config,
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1416e2a40
-namespace ns_hknpScaledConvexShapeBase_buildSurfaceGeometry {
 struct BuildConfig {
     unsigned int flags;
 };
@@ -1034,7 +1033,6 @@ BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(SurfaceShape* self, 
     hknpShapeUtil_createConvexHullGeometry(config, self, geometryOut->version, extra, 0xffff);
     return (BuildConfig*)config;
 }
-}   // namespace ns_hknpScaledConvexShapeBase_buildSurfaceGeometry
 
 // @f4 0x1416e2a70
 namespace ns_hknpScaledConvexShape_ctor_hknpConvexShape {
@@ -1839,7 +1837,6 @@ void hknpScaledConvexShapeScaleAndTransformCollector_reset(Object* apArg1)
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset
 
 // @f4 0x1416e35a0
-namespace ns_hknpScaledConvexShapeBase_setScale {
 struct ItemHeader
 {
     uint16_t count;
@@ -1920,4 +1917,3 @@ void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uin
     if (GetBody())
         hkSignal1_unsigned_char_fire(GetBody(), 3);
 }
-}   // namespace ns_hknpScaledConvexShapeBase_setScale

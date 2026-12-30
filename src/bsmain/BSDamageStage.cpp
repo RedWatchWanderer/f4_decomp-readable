@@ -142,7 +142,6 @@ void BSDamageStage_UpdateDownwardPass(Object* object)
 }   // namespace ns_BSDamageStage_UpdateDownwardPass
 
 // @f4 0x141cc0930
-namespace ns_BSDamageStage_UpdateSelectedDownwardPass {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
@@ -156,7 +155,6 @@ void UpdateWhenFirstFlagClear(Record* record, void* context, unsigned int mode)
     if (!(record->flags & 1))
         NiNode_UpdateSelectedDownwardPass(record, context, mode);
 }
-}   // namespace ns_BSDamageStage_UpdateSelectedDownwardPass
 
 // @f4 0x141cc0950
 namespace ns_BSDamageStage_UpdateRigidDownwardPass {

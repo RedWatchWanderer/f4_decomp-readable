@@ -11,7 +11,6 @@
 
 // @f4 0x140fa3000
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_BarrierProjectile_Load3D {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 extern unsigned NiObjectNET_ms_eCopyType;        // NiObjectNET::ms_eCopyType
@@ -290,5 +289,4 @@ NiAVObject* BarrierProjectile::Load3D(bool abBackgroundLoading)
 	}
 	return p3D;
 }
-}   // namespace ns_BarrierProjectile_Load3D
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418e1750
-namespace ns_hkDeepCopier_freeDeepCopy {
 // hkMemoryRouter::getEasyAllocSize (not bound in the symbol map)
 hk_size_t hkMemoryRouter_getEasyAllocSize(hkMemoryAllocator& b, const void* ptr);
 
@@ -49,7 +48,6 @@ hkResult hkDeepCopier::freeDeepCopy(void* data)
 	hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), data);
 	return HK_SUCCESS;
 }
-}   // namespace ns_hkDeepCopier_freeDeepCopy
 
 // @f4 0x1418e18f0
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_dtor {

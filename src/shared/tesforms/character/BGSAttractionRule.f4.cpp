@@ -79,7 +79,6 @@ template void ConcreteFormFactory<BGSAttractionRule, 151>::ConcreteObjectFormFac
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_dtor
 
 // @f4 0x1402a2bf0
-namespace ns_BGSAttractionRule_SetFormEditorID {
 struct Object;
 
 class BSFixedString
@@ -109,7 +108,6 @@ unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apAr
 	BSFixedString_operator_assign_2(&apThis->k30, BSFixedString(apArg1));
 	return 1;
 }
-}   // namespace ns_BGSAttractionRule_SetFormEditorID
 
 // @f4 0x142b61e60
 namespace ns_atexit_sAttractionRuleFactory {

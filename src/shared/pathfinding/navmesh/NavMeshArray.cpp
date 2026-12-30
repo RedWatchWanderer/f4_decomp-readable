@@ -578,7 +578,6 @@ unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* apThis)
 }   // namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl
 
 // @f4 0x14074bde0
-namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -593,10 +592,8 @@ int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqual
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x14074be30
-namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -613,7 +610,6 @@ int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray(P
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x14074be80
 namespace ns_BSTArray_ForEach_lambda_6350d609 {

@@ -111,7 +111,6 @@ bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTable
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
 
 // @f4 0x140370a10
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet {
 struct TreeNode {
     uint64_t keys[6];
     TreeNode* children[7];
@@ -179,7 +178,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
     tree->count += position.added;
     return inserted;
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet
 
 // @f4 0x140370b30
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -461,7 +459,6 @@ namespace BGSCombinedCellGeometryDB
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_StoreClone
 
 // @f4 0x140371340
-namespace ns_BSSemaphore_Test {
 extern "C" {
     typedef uint32_t (__stdcall *PFN_WaitForSingleObject)(void* hHandle, uint32_t dwMilliseconds);
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
@@ -474,10 +471,8 @@ bool BSSemaphore_Test(void* self)
 
     return (result == 0x102);
 }
-}   // namespace ns_BSSemaphore_Test
 
 // @f4 0x140371360
-namespace ns_BSSemaphoreBase_Test {
 extern "C" {
     typedef uint32_t (__stdcall *PFN_WaitForSingleObject)(void* hHandle, uint32_t dwMilliseconds);
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
@@ -490,7 +485,6 @@ bool BSSemaphoreBase_Test(void* self)
 
     return (result == 0x102);
 }
-}   // namespace ns_BSSemaphoreBase_Test
 
 // @f4 0x140371600
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_Data {
@@ -1229,7 +1223,6 @@ unsigned int BGSCombinedCellGeometryDB::CDXInfoKey::TypeToExt(unsigned int aType
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_TypeToExt
 
 // @f4 0x140372270
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry {
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(void* self, void** out);
 
 struct BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct
@@ -1248,10 +1241,8 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCel
     _InterlockedIncrement(&self->counter);
     _InterlockedDecrement(&self->refCount);
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry
 
 // @f4 0x1403722b0
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_UnpackVisit {
 extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, void* arg);
 
 struct VTable {
@@ -1280,7 +1271,6 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     }
     return result;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_UnpackVisit
 
 // @f4 0x140372320
 namespace ns_BSResource_Streamer_UnscheduleRequest_Data {
@@ -1314,16 +1304,13 @@ int BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_UserFlush()
 }
 
 // @f4 0x1403724e0
-namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush {
 // Reports that this object has no value to give: zero.
 int BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush()
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush
 
 // @f4 0x1403724f0
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1341,7 +1328,6 @@ void* ConditionalCopy(Source* self, void* out)
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_begin
 
 // @f4 0x140372510
 namespace ns_BSTArray_begin_BSQueuedResourceCollection {
@@ -1397,7 +1383,6 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1403725b0
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_end {
 // BSTArray_unsigned_int_BSTArrayHeapAllocator_end: end iterator of an array of 32-bit values; null for an empty array.
 
 struct UIntIterator
@@ -1424,10 +1409,8 @@ UIntIterator UIntArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const
     }
     return UIntIterator(data + size);
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_end
 
 // @f4 0x1403725e0
-namespace ns_BSTArray_end_BSQueuedResourceCollection {
 struct BSTArray_end_BSQueuedResourceCollection_Array {
     uint32_t flags;
     uint32_t pad04;
@@ -1461,10 +1444,8 @@ extern "C" void** BSTArray_end_BSQueuedResourceCollection(BSTArray_end_BSQueuedR
     *out = base + static_cast<uint64_t>(size) * 24;
     return out;
 }
-}   // namespace ns_BSTArray_end_BSQueuedResourceCollection
 
 // @f4 0x140372620
-namespace ns_BSTObjectArena_end {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -1477,7 +1458,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr
     result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_end
 
 // @f4 0x140372660
 // Returns the first field of the object it is given.
@@ -1520,7 +1500,6 @@ uint64_t NiPointer_QueuedFile_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_QueuedFile_getPtr
 
 // @f4 0x1429ca830
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB {
 extern unsigned char EmptyIdentifierSC_BGSCombinedCellGeometryDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1528,7 +1507,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCombinedCellGeometryDB, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB
 
 // @f4 0x1429ca840
 

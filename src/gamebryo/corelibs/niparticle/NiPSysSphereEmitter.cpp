@@ -6,7 +6,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c794f0
-namespace ns_NiPSysSphereEmitter_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -30,7 +29,6 @@ void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u782 = apThis->u78;
 	apArg1->u78 = u782;
 }
-}   // namespace ns_NiPSysSphereEmitter_CopyMembers
 
 // @f4 0x141c79520
 namespace ns_NiPSysSphereEmitter_LoadBinary {
@@ -98,7 +96,6 @@ void NiPSysSphereEmitter_RegisterStreamables(void)
 }
 
 // @f4 0x141c79590
-namespace ns_NiPSysSphereEmitter_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -134,7 +131,6 @@ void Record::NiPSysSphereEmitter_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_NiPSysSphereEmitter_SaveBinary
 
 // @f4 0x141c796e0
 class NiAVObject;

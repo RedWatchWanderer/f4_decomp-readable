@@ -93,7 +93,6 @@ void hkFreeList_freeAllMemory(Object* apArg1)
 }   // namespace ns_hkFreeList_freeAllMemory
 
 // @f4 0x1419e8e30
-namespace ns_hkFreeList_freeAll {
 void hkFreeList_freeAll(uint64_t *self)
 {
   int64_t *value1;
@@ -119,10 +118,8 @@ void hkFreeList_freeAll(uint64_t *self)
   }
   return;
 }
-}   // namespace ns_hkFreeList_freeAll
 
 // @f4 0x1419e8e80
-namespace ns_hkFreeList_getMemoryStatistics {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
@@ -166,7 +163,6 @@ void hkFreeList_getMemoryStatistics(Source* source, Result* result)
     result->unk20 = product;
     result->unk28 = finalScale;
 }
-}   // namespace ns_hkFreeList_getMemoryStatistics
 
 // @f4 0x1419e8f00
 namespace ns_hkFreeList_findGarbage {
@@ -283,7 +279,6 @@ int hkFreeList::findGarbage()
 }   // namespace ns_hkFreeList_findGarbage
 
 // @f4 0x1419e9010
-namespace ns_hkFreeList_incrementalFindGarbage {
 struct Item {
     Item* next;
 };
@@ -344,7 +339,6 @@ bool* hkFreeList_incrementalFindGarbage(Queue* queue, bool* empty, int maxCount,
     *empty = queue->headSlot == 0;
     return empty;
 }
-}   // namespace ns_hkFreeList_incrementalFindGarbage
 
 // @f4 0x1419e9100
 namespace ns_hkFreeList_freeAllFreeBlocks {
@@ -567,17 +561,14 @@ void hkFreeList::walkMemory(hkMemoryWalkCallback callback, int pool, void* param
 }   // namespace ns_hkFreeList_walkMemory
 
 // @f4 0x1419e93a0
-namespace ns_hkFreeList_bestBlockSize {
 void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 {
     if (index <= 0x10)
         return (uint8_t*)base + 0x20;
     return (uint8_t*)base + index + 0x10;
 }
-}   // namespace ns_hkFreeList_bestBlockSize
 
 // @f4 0x1419e93c0
-namespace ns_hkFreeList_calcNumBlocks {
 int hkFreeList_calcNumBlocks(uint64_t *blocks)
 {
   int value1;
@@ -588,7 +579,6 @@ int hkFreeList_calcNumBlocks(uint64_t *blocks)
   }
   return value1;
 }
-}   // namespace ns_hkFreeList_calcNumBlocks
 
 // @f4 0x1419e93f0
 namespace ns_hkFreeList_getSortedBlockHeads {
@@ -819,7 +809,6 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 }   // namespace ns_hkFreeList_calcTotalNumElements
 
 // @f4 0x1419e96d0
-namespace ns_hkFreeList_calcTotalNumElements_Block {
 int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
 {
   int64_t value1;
@@ -830,7 +819,6 @@ int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
   }
   return value1;
 }
-}   // namespace ns_hkFreeList_calcTotalNumElements_Block
 
 // @f4 0x1419e9700
 namespace ns_hkFreeList_freeBlocks {
@@ -976,7 +964,6 @@ void hkFreeList_init(Allocator* allocator, uint64_t start, uint64_t end, uint64_
 }   // namespace ns_hkFreeList_init_2
 
 // @f4 0x1419e9920
-namespace ns_hkFreeList_walkMemoryBlockList {
 struct RangeNode {
     RangeNode* next;
     uint8_t pad[8];
@@ -1008,7 +995,6 @@ void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*cal
         node = node->next;
     } while (node);
 }
-}   // namespace ns_hkFreeList_walkMemoryBlockList
 
 // @f4 0x1419e99d0
 
@@ -1089,7 +1075,6 @@ hkBool hkFreeList::_checkFreeBlocks()
 }
 
 // @f4 0x1419e9c50
-namespace ns_hkFreeList_moveTopToFree {
 struct FreeList
 {
     void* head;
@@ -1123,7 +1108,6 @@ void hkFreeList_moveTopToFree(FreeList* list)
     list->limit = 0;
     list->cursor = 0;
 }
-}   // namespace ns_hkFreeList_moveTopToFree
 
 // @f4 0x1419e9c90
 namespace ns_sortByAllocationAddress {
@@ -1377,7 +1361,6 @@ hkEnumStorage* hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor(hkEnumStorage
 }   // namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor
 
 // @f4 0x1419ea060
-namespace ns_hkFixedArray_hkFreeList_Element_ctor {
 // src: PC_PDB_2019 0x1419ea060  hkFixedArray<hkFreeList::Element*>::hkFixedArray<hkFreeList::Element*>()
 struct hkFixedArray_hkFreeList_Element_ctor
 {
@@ -1387,7 +1370,6 @@ struct hkFixedArray_hkFreeList_Element_ctor
 hkFixedArray_hkFreeList_Element_ctor::hkFixedArray_hkFreeList_Element_ctor()
 {
 }
-}   // namespace ns_hkFixedArray_hkFreeList_Element_ctor
 
 // @f4 0x1419ea070
 namespace ns_hkLocalBuffer_hkFreeList_Element_ctor {
@@ -1496,10 +1478,8 @@ template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkFreeList_Element_dtor
 
 // @f4 0x1419ea1b0
-namespace ns_hkFreeList_compareElements {
 bool* hkFreeList_compareElements(bool* result, uint64_t left, uint64_t right)
 {
     *result = left < right;
     return result;
 }
-}   // namespace ns_hkFreeList_compareElements

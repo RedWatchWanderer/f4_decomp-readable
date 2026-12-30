@@ -371,11 +371,9 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
 // @f4 0x14113a4a0
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a4b0
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
@@ -615,7 +613,6 @@ void init_DEG_90_CombatBehaviorFlankingMovement()
 }
 
 // @f4 0x142abd750
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlankingMovement {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlankingMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -623,7 +620,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlankingMovement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlankingMovement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd760
 namespace ns_init_FlankingMovementTree {
@@ -1009,7 +1005,6 @@ void atexit_autoRegisterCombatPathingGoalPolicyFlankDistant()
 }   // namespace ns_atexit_autoRegisterCombatPathingGoalPolicyFlankDistant
 
 // @f4 0x142bec300
-namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFlankingMovement {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)
 struct GlobalArray {
     BSTArrayHeapAllocator heap;
@@ -1033,7 +1028,6 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFlankingMovement(
     BSTArrayBase_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextFlankingMovement.base);
     BSTArrayHeapAllocator_dtor(&BSTSingletonImplicit_instance_CombatBehaviorContextFlankingMovement.heap);
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFlankingMovement
 
 // @f4 0x142bec360
 namespace ns_atexit_registerCombatFlankingSearchData {

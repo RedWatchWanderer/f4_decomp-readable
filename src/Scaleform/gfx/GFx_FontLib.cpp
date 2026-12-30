@@ -746,7 +746,6 @@ Object* Scaleform_GFx_DefaultFontLibNameState_ctor(Object* self)
 }   // namespace ns_Scaleform_GFx_DefaultFontLibNameState_ctor
 
 // @f4 0x1422e85d0
-namespace ns_Scaleform_GFx_FontLibImpl_ctor {
 // src: PC_PDB_2019 0x1422e85d0
 struct StringStub
 {
@@ -771,7 +770,6 @@ FontLibStub* Scaleform_GFx_FontLibImpl_ctor(FontLibStub* self)
     Scaleform_String_ctor_SF_String_2(&self->file);
     return self;
 }
-}   // namespace ns_Scaleform_GFx_FontLibImpl_ctor
 
 // @f4 0x1422e8610
 namespace ns_Scaleform_HashNode_dtor_String {
@@ -1893,7 +1891,6 @@ template void ArrayDataBase<Ptr<GFx::MovieDataDef>, AllocatorGH<Ptr<GFx::MovieDa
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef
 
 // @f4 0x1422e97a0
-namespace ns_Scaleform_Hash_Set_String {
 struct StackObj20
 {
     void* m0; // +0x0
@@ -1909,7 +1906,6 @@ void Scaleform_Hash_Set_String(void* apArg1, void* apArg2, void* apArg3)
     tmp.m0 = apArg2;
     Scaleform_HashSetBase_Set_String_AllocatorGH(apArg1, apArg1, &tmp);
 }
-}   // namespace ns_Scaleform_Hash_Set_String
 
 // @f4 0x1422e97d0
 namespace ns_Scaleform_GFx_StateBag_SetDefaultFontLibName {
@@ -2007,7 +2003,6 @@ void FontLib::FontResult::SetResult(MovieDef* pmovieDef, FontResource* pfont)
 }   // namespace ns_Scaleform_GFx_FontLib_FontResult_SetResult
 
 // @f4 0x142b243a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontLib {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -2023,4 +2018,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontLib()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontLib

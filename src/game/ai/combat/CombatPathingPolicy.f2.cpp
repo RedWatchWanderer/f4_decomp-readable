@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1411ec8d0
-namespace ns_CombatPathingSearchPolicyStandard_CalculateCost {
 struct PathPoint
 {
     float x, y, z;
@@ -200,4 +199,3 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
     }
     return cost;
 }
-}   // namespace ns_CombatPathingSearchPolicyStandard_CalculateCost

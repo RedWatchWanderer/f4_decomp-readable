@@ -217,12 +217,10 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
 }   // namespace ns_HUDActiveEffectsDisplay_UpdateDisplayObject
 
 // @f4 0x140a07190
-namespace ns_HUDActiveEffectsDisplay_SetColor {
 // Does nothing (an empty override or callback).
 void HUDActiveEffectsDisplay_SetColor()
 {
 }
-}   // namespace ns_HUDActiveEffectsDisplay_SetColor
 
 // @f4 0x140a071a0
 namespace ns_HUDActiveEffectsDisplay_SetIconColor {
@@ -2477,7 +2475,6 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_N
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify
 
 // @f4 0x140a09530
-namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent {
 void BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived();
 
 int BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent()
@@ -2485,7 +2482,6 @@ int BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent()
     BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent
 
 // @f4 0x140a09540
 namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent {
@@ -2569,24 +2565,20 @@ bool HUDComponentBase_ProcessHUDMessage(const HUDActiveEffectsDisplay*)
 }   // namespace ns_HUDComponentBase_ProcessHUDMessage
 
 // @f4 0x140a095d0
-namespace ns_BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay {
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay
 
 // @f4 0x140a095e0
-namespace ns_BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay_2 {
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay_2(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay_2
 
 // @f4 0x140a095f0
 namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource {
@@ -2613,7 +2605,6 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent()
 }
 
 // @f4 0x140a09610
-namespace ns_BSTValueEventSink_BSTEventValueData_QEventReceived {
 // src: reasoned name. An object with a uint8_t field at +0x28.
 struct FieldHolder_u8_28 {
     char unk00[0x28];
@@ -2625,17 +2616,14 @@ uint8_t BSTValueEventSink_BSTEventValueData_QEventReceived(const FieldHolder_u8_
 {
     return holder->field;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_QEventReceived
 
 // @f4 0x140a09620
-namespace ns_BSTValueEvent_PlayerActiveEffectIcons_QEventValue {
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTValueEvent_PlayerActiveEffectIcons_QEventValue(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTValueEvent_PlayerActiveEffectIcons_QEventValue
 
 // @f4 0x140a09630
 namespace ns_BSTOptional_PlayerActiveEffectIcons_QHasValue {
@@ -2756,31 +2744,25 @@ StaticObject* BSTSingletonSDMBase_QInstancePtr_BSTValueRequestEvent()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BSTValueRequestEvent
 
 // @f4 0x140a096d0
-namespace ns_BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay {
 // Returns the object it was handed unchanged.
 void* BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay
 
 // @f4 0x140a096e0
-namespace ns_BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay_2 {
 // Returns the object it was called on unchanged.
 void* BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay_2(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay_2
 
 // @f4 0x140a096f0
-namespace ns_BSTValueEventSink_BSTEventValueData_QValue {
 // Returns the object pointer it is given.
 void* BSTValueEventSink_BSTEventValueData_QValue(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_QValue
 
 // @f4 0x140a09700
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink {
@@ -2880,7 +2862,6 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent(void* storage
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent
 
 // @f4 0x140a09930
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2894,7 +2875,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(void*
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
 // @f4 0x140a099b0
 namespace ns_BSTOptional_PlayerActiveEffectIcons_SetValue {
@@ -3051,7 +3031,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }
 
 // @f4 0x142a77eb0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActiveEffectsDisplay {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3064,7 +3043,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActiveEffectsDisplay
 
 // @f4 0x142a77f00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay {
@@ -3123,7 +3101,6 @@ void init_DEG_1_HUDActiveEffectsDisplay()
 }   // namespace ns_init_DEG_1_HUDActiveEffectsDisplay
 
 // @f4 0x142a77f70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsDisplay {
 extern unsigned char EmptyIdentifierSC_HUDActiveEffectsDisplay[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3131,7 +3108,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsDisplay()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActiveEffectsDisplay, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsDisplay
 
 // @f4 0x142a77f80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsDisplay {
@@ -3209,7 +3185,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsDisplay()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsDisplay
 
 // @f4 0x142bc7e40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3224,7 +3199,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay
 
 // @f4 0x142bc7ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay {

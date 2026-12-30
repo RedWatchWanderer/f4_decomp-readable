@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1413bf410
-namespace ns_GameScript_BindEnchantmentItemToScript {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
 extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
@@ -173,4 +172,3 @@ namespace GameScript
 		apVM->BindNativeMethod(new BSScript::NativeFunction0<EnchantmentItem, bool>("IsHostile", "Enchantment", GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantment_IsHostile));
 	}
 }
-}   // namespace ns_GameScript_BindEnchantmentItemToScript

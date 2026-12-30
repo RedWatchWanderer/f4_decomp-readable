@@ -927,7 +927,6 @@ bool BSPathing::BuildStraightPath(BSPathingLocation &arStart,
 }   // namespace ns_BSPathing_BuildStraightPath
 
 // @f4 0x142494d50
-namespace ns_EdgeSortFunction {
 // a navmesh edge near a location, sorted by BSPathing's search for the closest edges
 struct ClosestEdge
 {
@@ -953,7 +952,6 @@ int EdgeSortFunction(const void* left, const void* right)
         return -1;
     return a->distance > b->distance ? 1 : 0;
 }
-}   // namespace ns_EdgeSortFunction
 
 // @f4 0x14249a060
 namespace ns_FindClosestOpenEdgeFunctor_operator_call {
@@ -1120,7 +1118,6 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
 }   // namespace ns_SortIntersectingEdgesFunctor_operator_call
 
 // @f4 0x14249c1c0
-namespace ns_AngleSinCosArc_WithinRange {
 // AngleSinCosArc::WithinRange: whether arAngle lies on the arc from Start to End (going in Dir).
 
 // src: PC_PDB_2019 (layout)
@@ -1177,4 +1174,3 @@ bool AngleSinCosArc::WithinRange(const AngleSinCos& arAngle) const
             && (((iAngleQuadrant == 0 || iAngleQuadrant == 3) && kAngle.fSin <= kArc.fSin)
                 || ((iAngleQuadrant == 1 || iAngleQuadrant == 2) && kAngle.fSin >= kArc.fSin)));
 }
-}   // namespace ns_AngleSinCosArc_WithinRange

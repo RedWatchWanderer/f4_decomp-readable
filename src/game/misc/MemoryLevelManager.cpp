@@ -57,7 +57,6 @@ bool MemoryLevelManager_lambda_4b841932_operator_call(void* context, ManagedObje
 }   // namespace ns_MemoryLevelManager_lambda_4b841932_operator_call
 
 // @f4 0x140d54140
-namespace ns_MemoryLevelManager_ctor {
 // The four default values.  src: reasoned name
 extern "C" unsigned int uiMemoryLevelLoading_uValue_str;
 extern "C" unsigned int uiMemoryLevelIdle_uValue_str;
@@ -89,7 +88,6 @@ Self* MemoryLevelManager_ctor(Self* self)
     self->m_b12 = 0;
     return self;
 }
-}   // namespace ns_MemoryLevelManager_ctor
 
 // @f4 0x140d54180
 namespace ns_MemoryLevelManager_CheckMemoryLevel {
@@ -1331,7 +1329,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager()
 }
 
 // @f4 0x142aa3440
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MemoryLevelManager {
 extern unsigned char EmptyIdentifierSC_MemoryLevelManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1339,7 +1336,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MemoryLevelManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MemoryLevelManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MemoryLevelManager
 
 // @f4 0x142aa34b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager {

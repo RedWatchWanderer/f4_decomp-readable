@@ -182,12 +182,10 @@ void BSRagdollContactListenerModifierInterface::KillSDM()
 }   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM
 
 // @f4 0x140f9bdb0
-namespace ns_BSRagdollContactListenerModifierInterface_ProcessQueue {
 // Does nothing (an empty override or callback).
 void BSRagdollContactListenerModifierInterface_ProcessQueue()
 {
 }
-}   // namespace ns_BSRagdollContactListenerModifierInterface_ProcessQueue
 
 // @f4 0x140f9bdc0
 namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll {
@@ -300,7 +298,6 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
 }   // namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll
 
 // @f4 0x140f9c370
-namespace ns_BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl {
 // Reasoned: whether two ids differ in their high 16 bits (the owner is not used).
 struct BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner
 {
@@ -311,7 +308,6 @@ bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BS
 {
     return ((a ^ b) & 0xFFFF0000) != 0;
 }
-}   // namespace ns_BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl
 
 // @f4 0x140f9c390
 namespace ns_ShouldBodiesCollide {
@@ -1845,7 +1841,6 @@ bool BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_helper_func_cdecl(
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_helper_func_cdecl
 
 // @f4 0x140f9d220
-namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1857,7 +1852,6 @@ uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifier
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140f9d240
 namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSIntToType {
@@ -3427,7 +3421,6 @@ void hkBitField_dtor(PhysicsArrayStorage* array) {
 }   // namespace ns_hkBitField_dtor
 
 // @f4 0x140f9f0c0
-namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3443,10 +3436,8 @@ OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerMo
     }
     return destination;
 }
-}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140f9f110
-namespace ns_hkRefPtr_BSRagdollContactListenerModifier_operator_assign {
 void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3470,10 +3461,8 @@ void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** sl
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_BSRagdollContactListenerModifier_operator_assign
 
 // @f4 0x140f9f1a0
-namespace ns_hkRefPtr_hknpRagdoll_operator_assign {
 void hkRefPtr_hknpRagdoll_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3497,7 +3486,6 @@ void hkRefPtr_hknpRagdoll_operator_assign(SharedObject** slot, SharedObject* obj
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpRagdoll_operator_assign
 
 // @f4 0x140f9f3c0
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call {
@@ -3518,7 +3506,6 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call
 
 // @f4 0x140f9f400
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3541,7 +3528,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760
 
 // @f4 0x140f9f450
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem {
@@ -4214,15 +4200,12 @@ void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem()
 }
 
 // @f4 0x140f9fed0
-namespace ns_BSTSmallArrayHeapAllocator_1760_QAllocSize {
 unsigned int BSTSmallArrayHeapAllocator_1760_QAllocSize(const unsigned int* value)
 {
     return *value & 0x7fffffff;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_1760_QAllocSize
 
 // @f4 0x140f9fee0
-namespace ns_BSTSmallArrayHeapAllocator_1760_QBuffer {
 struct TaggedPointer
 {
     uint32_t flags;
@@ -4236,44 +4219,34 @@ void* BSTSmallArrayHeapAllocator_1760_QBuffer(TaggedPointer* object)
         return &object->value;
     return object->value;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_1760_QBuffer
 
 // @f4 0x140f9ff00
-namespace ns_BSTScatterTableEntry_QKey_bhkPhysicsSystem {
 // Hands the object back unchanged; used where a predicate wants the pointer.
 void* BSTScatterTableEntry_QKey_bhkPhysicsSystem(void* apObject)
 {
     return apObject;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff10
-namespace ns_BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem {
 void* BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff20
-namespace ns_BSTScrapSet_Entry_QKey_bhkPhysicsSystem {
 void* BSTScrapSet_Entry_QKey_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff30
-namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem {
 // BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem: indexed qword field getter, table at 0x30.
 // src: reasoned â€” unsigned index keeps the zero-extend + scaled load (L37).
 long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int index) {
     return *(long long*)((char*)self + 0x30 + (size_t)index * 8);
 }
-}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem
 
 // @f4 0x140f9ff40
-namespace ns_BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem {
 struct Self {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     void* f28;
@@ -4285,7 +4258,6 @@ void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned 
 {
     return (&self->value)[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem
 
 // @f4 0x140f9ff50
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem {
@@ -4304,31 +4276,24 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bh
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem
 
 // @f4 0x140f9ff60
-namespace ns_BSTScatterTableEntry_QValue_bhkPhysicsSystem {
 void* BSTScatterTableEntry_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff70
-namespace ns_BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem {
 void* BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff80
-namespace ns_BSTScrapSet_Entry_QValue_bhkPhysicsSystem {
 void* BSTScrapSet_Entry_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff90
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x6E0>>::Reallocate (vtable slot 1).  src: RTTI
 // The shared template cannot take a member named BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate, so this stand-in repeats its layout.
 // BSTSmallArrayHeapAllocatorCore_Reallocate: the small-array allocator's Reallocate, given the size of its inline buffer last.
@@ -4346,7 +4311,6 @@ bool BSTSmallArrayAllocatorFunctor6E0::BSTArrayAllocatorFunctor_BSTSmallArrayHea
 {
     return BSTSmallArrayHeapAllocatorCore_Reallocate(allocator, minCount, frontCount, shiftCount, backCount, itemSize, 0x6E0);
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate
 
 // @f4 0x140f9fff0
 namespace ns_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem {
@@ -4904,14 +4868,12 @@ template void hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeap
 }   // namespace ns_hkBitFieldBase_assignRange
 
 // @f4 0x140fa0bf0
-namespace ns_hkString_memSet4 {
 // Reasoned: fills count 32-bit values.
 void hkString_memSet4(uint32_t* values, uint32_t value, int32_t count)
 {
     for (int32_t i = count - 1; i >= 0; --i)
         *values++ = value;
 }
-}   // namespace ns_hkString_memSet4
 
 // @f4 0x140fa0c10
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve {
@@ -5183,7 +5145,6 @@ int init_ContactListenerDataA()
 }   // namespace ns_init_ContactListenerDataA
 
 // @f4 0x142ab4220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac {
 extern unsigned char EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5191,17 +5152,14 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierIn
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142ab4230
-namespace ns_init_QueueLock {
 extern uint32_t QueueLock_uiLockCount;
 
 void init_QueueLock()
 {
     QueueLock_uiLockCount = 0;
 }
-}   // namespace ns_init_QueueLock
 
 // @f4 0x142ab4240
 extern float fHk2BSScaleSC_BSRagdollContactListenerModifierInterfac;

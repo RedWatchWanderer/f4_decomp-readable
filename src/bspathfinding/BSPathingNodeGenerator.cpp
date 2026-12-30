@@ -1398,7 +1398,6 @@ template bool IterateOverArc(WaterNodeAndTangentFunctor&, const BSPathSmootherPO
 }   // namespace ns_IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor
 
 // @f4 0x14255a450
-namespace ns_PathSmootherAddNodeForWaterPath_dtor {
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1421,7 +1420,6 @@ void AllocatorArray::PathSmootherAddNodeForWaterPath_dtor()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_PathSmootherAddNodeForWaterPath_dtor
 
 // @f4 0x14255a7c0
 namespace ns_GroundPathPathingNodeGenerator_scalar_deleting_dtor {
@@ -1674,7 +1672,6 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(Object* apAr
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert
 
 // @f4 0x14255aae0
-namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast {
 void BSPathingNode_dtor(void* item);  // destroys one 0x48-byte item
 
 struct Item {
@@ -1694,7 +1691,6 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast(Array* array)
     BSPathingNode_dtor(&array->data[array->count - 1]);
     --array->count;
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast
 
 // @f4 0x142b3fff0
 extern float DEG_1_BSPathingNodeGenerator;

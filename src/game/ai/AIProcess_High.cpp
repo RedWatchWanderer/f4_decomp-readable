@@ -77,7 +77,6 @@ bool AIProcess_High_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_AIProcess_High_lambda_4b841932_operator_call
 
 // @f4 0x140e34ac0
-namespace ns_AIProcessUtils_ClearWanderStarted {
 // src: reasoned - clear the global flag byte at bWanderStarted
 extern "C" char bWanderStarted;
 
@@ -85,10 +84,8 @@ void AIProcessUtils_ClearWanderStarted()
 {
     bWanderStarted = 0;
 }
-}   // namespace ns_AIProcessUtils_ClearWanderStarted
 
 // @f4 0x140e34ad0
-namespace ns_AIProcessUtils_UpdateGreetingIdleChatterTickets {
 // The "was empty" flag.  src: reasoned name
 extern "C" uint8_t AIProcessUtils_GreetingIdleChatterTicket_bDeniedAnyRequests;
 
@@ -107,7 +104,6 @@ void AIProcessUtils_UpdateGreetingIdleChatterTickets()
     AIProcessUtils_GreetingIdleChatterTicket_NumQueriesAllowed = 0;
     AIProcessUtils_GreetingIdleChatterTicket_bDeniedAnyRequests = 0;
 }
-}   // namespace ns_AIProcessUtils_UpdateGreetingIdleChatterTickets
 
 // @f4 0x140e34b00
 namespace ns_AIProcess_dtor {
@@ -475,7 +471,6 @@ void AIProcess_SetActivateReady(Obj* self, unsigned char v) { if (self->m_value)
 }   // namespace ns_AIProcess_SetActivateReady
 
 // @f4 0x140e35290
-namespace ns_AIProcess_QActivateReady {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset57C(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -484,7 +479,6 @@ bool HasOptionalByteAt10Offset57C(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_QActivateReady
 
 // @f4 0x140e352b0
 namespace ns_AIProcess_GetReplayDelayArray {
@@ -515,7 +509,6 @@ Member* Owner::AIProcess_GetReplayDelayArray() const
 }   // namespace ns_AIProcess_GetReplayDelayArray
 
 // @f4 0x140e35d50
-namespace ns_AIProcess_SetPickNewIdle {
 void AIProcess_SetPickNewIdle(uint64_t self, uint64_t abNew)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -533,7 +526,6 @@ void AIProcess_SetPickNewIdle(uint64_t self, uint64_t abNew)
     *reinterpret_cast<uint8_t*>(value3 + 0x596) = 1;
     return;
 }
-}   // namespace ns_AIProcess_SetPickNewIdle
 
 // @f4 0x140e35d80
 namespace ns_AIProcess_GetPickNewIdle {
@@ -564,7 +556,6 @@ bool Owner::AIProcess_GetPickNewIdle() const
 }   // namespace ns_AIProcess_GetPickNewIdle
 
 // @f4 0x140e35da0
-namespace ns_AIProcess_ToggleDonotInterruptAnimation {
 struct AIProcess_ToggleDonotInterruptAnimation_Target
 {
     uint8_t unk00[0x10];
@@ -585,7 +576,6 @@ extern "C" void AIProcess_ToggleDonotInterruptAnimation(AIProcess_ToggleDonotInt
         data->flag = (data->flag == 0);
     }
 }
-}   // namespace ns_AIProcess_ToggleDonotInterruptAnimation
 
 // @f4 0x140e35dd0
 namespace ns_AIProcess_GetDonotInterruptAnimation {
@@ -932,7 +922,6 @@ void Object::AIProcess_SetReturnFaceTimer(float a_value)
 }   // namespace ns_AIProcess_SetReturnFaceTimer
 
 // @f4 0x140e35ed0
-namespace ns_AIProcess_GetReturnFaceTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset544(const float* const* pointers) {
     const float* values = pointers[2];
@@ -941,7 +930,6 @@ float ReadOptionalFloatAt10Offset544(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetReturnFaceTimer
 
 // @f4 0x140e35ef0
 namespace ns_AIProcess_UpdateHoldFaceTimer {
@@ -1201,7 +1189,6 @@ float Owner::AIProcess_GetTryTalkTimer() const
 }   // namespace ns_AIProcess_GetTryTalkTimer
 
 // @f4 0x140e35fb0
-namespace ns_AIProcess_SetTryTalkAmount {
 struct AIProcess_SetTryTalkAmount_Data
 {
     uint8_t  unk000[0x54c];
@@ -1222,10 +1209,8 @@ void AIProcess_SetTryTalkAmount_Owner::AIProcess_SetTryTalkAmount(uint16_t v)
     if (data)
         data->value = v;
 }
-}   // namespace ns_AIProcess_SetTryTalkAmount
 
 // @f4 0x140e35fd0
-namespace ns_AIProcess_GetTryTalkAmount {
 struct AIProcess_GetTryTalkAmount_Data
 {
     uint8_t  unk000[0x54c];
@@ -1248,7 +1233,6 @@ uint16_t AIProcess_GetTryTalkAmount_Owner::AIProcess_GetTryTalkAmount() const
         result = data->value;
     return result;
 }
-}   // namespace ns_AIProcess_GetTryTalkAmount
 
 // @f4 0x140e36080
 void AIProcess_SetLastSeenLocation(uint64_t self, uint64_t loc)
@@ -1266,7 +1250,6 @@ void AIProcess_SetLastSeenLocation(uint64_t self, uint64_t loc)
 }
 
 // @f4 0x140e360b0
-namespace ns_AIProcess_GetLastSeenLocation {
 
 extern "C" uint64_t AIProcess_GetLastSeenLocation(TargetStruct* self)
 {
@@ -1277,7 +1260,6 @@ extern "C" uint64_t AIProcess_GetLastSeenLocation(TargetStruct* self)
 
     return 0;
 }
-}   // namespace ns_AIProcess_GetLastSeenLocation
 
 // @f4 0x140e368f0
 namespace ns_AIProcess_SetDoingSayTo {
@@ -1575,7 +1557,6 @@ void AIProcess::ProcessCannibal(Actor *apActor) throw() {
 }   // namespace ns_AIProcess_ProcessCannibal
 
 // @f4 0x140e37830
-namespace ns_AIProcess_ClearDialogTarget {
 extern "C" {
     extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 }
@@ -1597,10 +1578,8 @@ extern "C" void AIProcess_ClearDialogTarget(AIProcess_ClearDialogTarget_Struct* 
         target[0x440 / 4] = val;
     }
 }
-}   // namespace ns_AIProcess_ClearDialogTarget
 
 // @f4 0x140e37850
-namespace ns_AIProcess_GetSandboxLocation {
 // AIProcess_GetSandboxLocation: returns the value at +0x70 of the linked object, or null without one.
 
 struct LinkedObject
@@ -1625,7 +1604,6 @@ void* LinkHolder::AIProcess_GetSandboxLocation() const
     }
     return object;
 }
-}   // namespace ns_AIProcess_GetSandboxLocation
 
 // @f4 0x140e37870
 namespace ns_AIProcess_SetSandboxLocation {
@@ -1652,7 +1630,6 @@ void Owner::AIProcess_SetSandboxLocation(void* value)
 }   // namespace ns_AIProcess_SetSandboxLocation
 
 // @f4 0x140e37890
-namespace ns_AIProcess_GetSocialTalkTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset384(const float* const* pointers) {
     const float* values = pointers[2];
@@ -1661,7 +1638,6 @@ float ReadOptionalFloatAt10Offset384(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetSocialTalkTimer
 
 // @f4 0x140e378b0
 namespace ns_AIProcess_SetSocialTalkTimer {
@@ -1801,7 +1777,6 @@ void Object::AIProcess_SetSocialTalkTimer(float a_value)
 }   // namespace ns_AIProcess_SetSocialTalkTimer
 
 // @f4 0x140e378d0
-namespace ns_AIProcess_GetDetectAlert {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset573(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -1810,7 +1785,6 @@ bool HasOptionalByteAt10Offset573(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetDetectAlert
 
 // @f4 0x140e378f0
 namespace ns_AIProcess_SetDetectAlert {
@@ -1974,7 +1948,6 @@ void Owner::AIProcess_ResetDelayTimer()
 }   // namespace ns_AIProcess_ResetDelayTimer
 
 // @f4 0x140e380d0
-namespace ns_AIProcess_ResetTalkTimer {
 extern "C" {
     extern float fAItalktoNPCtimer_uValue_str;
 }
@@ -1992,7 +1965,6 @@ extern "C" void AIProcess_ResetTalkTimer(AIProcess_ResetTalkTimer_Object* self) 
         *reinterpret_cast<float*>(static_cast<uint8_t*>(target) + 0x364) = val;
     }
 }
-}   // namespace ns_AIProcess_ResetTalkTimer
 
 // @f4 0x140e38100
 namespace ns_AIProcess_ClearSubGraphs {
@@ -2321,7 +2293,6 @@ bool LocalAIProcess::AIProcess_LoadInstantInteractionAnimations(LocalActor& arAc
 }   // namespace ns_AIProcess_LoadInstantInteractionAnimations
 
 // @f4 0x140e38a80
-namespace ns_AIProcess_IsInstantInteractionInProgress {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B8(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -2330,7 +2301,6 @@ bool HasOptionalByteAt8Offset4B8(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_IsInstantInteractionInProgress
 
 // @f4 0x140e38aa0
 namespace ns_AIProcess_IsCurrentFurnitureSubgraphFinishedLoading {
@@ -2624,7 +2594,6 @@ unsigned char AIProcess_HasDefaultAnimationSet(Object* apThis)
 }   // namespace ns_AIProcess_HasDefaultAnimationSet
 
 // @f4 0x140e38d20
-namespace ns_AIProcess_CurrentlyLoadingDefaultSet {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalDwordAt8Offset308(const uint32_t* const* fields) {
     const uint32_t* values = fields[1];
@@ -2633,7 +2602,6 @@ bool HasOptionalDwordAt8Offset308(const uint32_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_CurrentlyLoadingDefaultSet
 
 // @f4 0x140e38d40
 namespace ns_AIProcess_IsWeaponSubgraphFinishedLoading {
@@ -2845,7 +2813,6 @@ void AIProcess_ClearUnusedWeaponAnimationSet(uint64_t self, uint64_t arActor)
 }
 
 // @f4 0x140e38f20
-namespace ns_AIProcess_CurrentlyLoadingWeaponSet {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalDwordAt8Offset348(const uint32_t* const* fields) {
     const uint32_t* values = fields[1];
@@ -2854,7 +2821,6 @@ bool HasOptionalDwordAt8Offset348(const uint32_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_CurrentlyLoadingWeaponSet
 
 // @f4 0x140e38f40
 namespace ns_AIProcess_GetWeaponSubgraphID {
@@ -2920,7 +2886,6 @@ extern "C" bool AIProcess_QueueItemEquip(Obj* self)
 }   // namespace ns_AIProcess_QueueItemEquip
 
 // @f4 0x140e38ff0
-namespace ns_AIProcess_IsItemEquipQueued {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset594(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -2929,7 +2894,6 @@ bool HasOptionalByteAt10Offset594(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_IsItemEquipQueued
 
 // @f4 0x140e39010
 namespace ns_AIProcess_ClearItemEquipQueued {
@@ -2966,7 +2930,6 @@ void AIProcess_SetProcessingForceEquip(Obj* self, unsigned char v) { if (self->m
 }   // namespace ns_AIProcess_SetProcessingForceEquip
 
 // @f4 0x140e39050
-namespace ns_AIProcess_IsProcessingForceEquip {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset599(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -2975,10 +2938,8 @@ bool HasOptionalByteAt10Offset599(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_IsProcessingForceEquip
 
 // @f4 0x140e39070
-namespace ns_AIProcess_IsDoingCommand {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset595(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -2987,7 +2948,6 @@ bool HasOptionalByteAt10Offset595(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_IsDoingCommand
 
 // @f4 0x140e39090
 namespace ns_AIProcess_SetDoingCommand {
@@ -3190,7 +3150,6 @@ void LocalAIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESOb
 }   // namespace ns_AIProcess_LoadFurnitureSubGraph
 
 // @f4 0x140e39250
-namespace ns_AIProcess_SwapFurnitureSubGraphs {
 uint64_t BGSAnimationSystemUtils_SwapSubGraphContainers(uint64_t, uint64_t);
 
 void AIProcess_SwapFurnitureSubGraphs(uint64_t self)
@@ -3203,7 +3162,6 @@ void AIProcess_SwapFurnitureSubGraphs(uint64_t self)
     BGSAnimationSystemUtils_SwapSubGraphContainers((value2 + 0xa0), value2 + 0xc0);
     return;
 }
-}   // namespace ns_AIProcess_SwapFurnitureSubGraphs
 
 // @f4 0x140e39280
 namespace ns_AIProcess_ReleaseFurnitureSubGraphs {
@@ -3244,7 +3202,6 @@ void AIProcess_ReleaseFurnitureSubGraphs(AttachOwner* self, void* aObject, bool 
 }   // namespace ns_AIProcess_ReleaseFurnitureSubGraphs
 
 // @f4 0x140e39300
-namespace ns_AIProcess_QueueAnimationAction {
 extern "C" {
     extern void BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add(void* rcx);
 }
@@ -3259,7 +3216,6 @@ extern "C" void AIProcess_QueueAnimationAction(void* rcx)
         BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add(adjusted_ptr);
     }
 }
-}   // namespace ns_AIProcess_QueueAnimationAction
 
 // @f4 0x140e39320
 namespace ns_AIProcess_QueueAnimationGraphAdjustments {
@@ -3285,7 +3241,6 @@ void Holder::AIProcess_QueueAnimationGraphAdjustments(void* a_out)
 }   // namespace ns_AIProcess_QueueAnimationGraphAdjustments
 
 // @f4 0x140e39350
-namespace ns_AIProcess_GetLastQueuedAnimationGraphAdjustments {
 extern "C" {
     extern void BSTArray_CopyTo_AnimationStateAdjustment(void* rcx);
 }
@@ -3300,7 +3255,6 @@ extern "C" void AIProcess_GetLastQueuedAnimationGraphAdjustments(void* rcx)
         BSTArray_CopyTo_AnimationStateAdjustment(adjusted_ptr);
     }
 }
-}   // namespace ns_AIProcess_GetLastQueuedAnimationGraphAdjustments
 
 // @f4 0x140e39370
 namespace ns_AIProcess_RunQueuedAnimationActionAndAdjustments {
@@ -3473,7 +3427,6 @@ float ReadOptionalFloatAt10Offset3F8(const float* const* pointers) {
 }
 
 // @f4 0x140e398e0
-namespace ns_AIProcess_ModAwarePlayerTimer {
 void AIProcess_ModAwarePlayerTimer(uint64_t self, float afTimer)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -3482,7 +3435,6 @@ void AIProcess_ModAwarePlayerTimer(uint64_t self, float afTimer)
         *reinterpret_cast<float*>(value1 + 0x3f8) = (afTimer + value2);
     }
 }
-}   // namespace ns_AIProcess_ModAwarePlayerTimer
 
 // @f4 0x140e39910
 namespace ns_AIProcess_SetAwarePlayerTimer {
@@ -3636,7 +3588,6 @@ void Object::AIProcess_SetAwarePlayerTimer(float a_value)
 }   // namespace ns_AIProcess_SetAwarePlayerTimer
 
 // @f4 0x140e39930
-namespace ns_AIProcess_GetHelloTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset3FC(const float* const* pointers) {
     const float* values = pointers[2];
@@ -3645,10 +3596,8 @@ float ReadOptionalFloatAt10Offset3FC(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetHelloTimer
 
 // @f4 0x140e39950
-namespace ns_AIProcess_ModHelloTimer {
 struct AIProcess_ModHelloTimer_Target
 {
     uint8_t unk00[0x10];
@@ -3664,7 +3613,6 @@ extern "C" void AIProcess_ModHelloTimer(AIProcess_ModHelloTimer_Target* self, fl
         *offset_ptr += value;
     }
 }
-}   // namespace ns_AIProcess_ModHelloTimer
 
 // @f4 0x140e39980
 namespace ns_AIProcess_SetHelloTimer {
@@ -4801,7 +4749,6 @@ void AIProcess::SendRandomDialogue(Actor*apActor){
 }   // namespace ns_AIProcess_SendRandomDialogue
 
 // @f4 0x140e39fa0
-namespace ns_AIProcess_ClearGreetingInfoData {
 struct AIProcess_ClearGreetingInfoData_State
 {
     uint8_t unk000[0x438];
@@ -4826,7 +4773,6 @@ void AIProcess_ClearGreetingInfoData_Owner::AIProcess_ClearGreetingInfoData()
         AIProcess_ClearSubtitleItem();
     }
 }
-}   // namespace ns_AIProcess_ClearGreetingInfoData
 
 // @f4 0x140e39fd0
 namespace ns_AIProcess_SetupNewPackage {
@@ -5130,7 +5076,6 @@ float Owner::AIProcess_GetHeadTrackChangeTimer() const
 }   // namespace ns_AIProcess_GetHeadTrackChangeTimer
 
 // @f4 0x140e3a450
-namespace ns_AIProcess_SetHeadTrackChangeTimer {
 // The object whose field is written; the written float lives at offset 0x254.
 struct TargetObject {
     char pad00[0x254];
@@ -5148,10 +5093,8 @@ void AIProcess_SetHeadTrackChangeTimer(Container* self, float value) {
     if (target)
         target->value = value;
 }
-}   // namespace ns_AIProcess_SetHeadTrackChangeTimer
 
 // @f4 0x140e3a470
-namespace ns_AIProcess_GetActivationHeight {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset17C(const float* const* pointers) {
     const float* values = pointers[2];
@@ -5160,7 +5103,6 @@ float ReadOptionalFloatAt10Offset17C(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetActivationHeight
 
 // @f4 0x140e3a490
 namespace ns_AIProcess_SetActivationHeight {
@@ -5235,7 +5177,6 @@ void Object::AIProcess_SetActivationHeight(float a_value)
 }   // namespace ns_AIProcess_SetActivationHeight
 
 // @f4 0x140e3a4b0
-namespace ns_AIProcess_ClearLastHeadTrackTarget {
 extern "C" {
     extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 }
@@ -5257,7 +5198,6 @@ extern "C" void AIProcess_ClearLastHeadTrackTarget(AIProcess_ClearLastHeadTrackT
         target[0x270 / 4] = val;
     }
 }
-}   // namespace ns_AIProcess_ClearLastHeadTrackTarget
 
 // @f4 0x140e3a690
 namespace ns_AIProcess_CleanUpGreetingInfo {
@@ -5497,7 +5437,6 @@ void AIProcess_PlayQueuedGreeting(Object* apArg1, Object2* apArg2)
 }   // namespace ns_AIProcess_PlayQueuedGreeting
 
 // @f4 0x140e3aaf0
-namespace ns_AIProcess_ClearQueueofGreetings {
 extern "C" {
     extern void ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(void* rcx, uint8_t dl);
 }
@@ -5518,10 +5457,8 @@ extern "C" void AIProcess_ClearQueueofGreetings(AIProcess_ClearQueueofGreetings_
         ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(adjusted_ptr, 1);
     }
 }
-}   // namespace ns_AIProcess_ClearQueueofGreetings
 
 // @f4 0x140e3ab10
-namespace ns_AIProcess_GetGreetingsQueued {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalDwordAt10Offset318(const uint32_t* const* fields) {
     const uint32_t* values = fields[2];
@@ -5530,7 +5467,6 @@ bool HasOptionalDwordAt10Offset318(const uint32_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetGreetingsQueued
 
 // @f4 0x140e3ab30
 namespace ns_AIProcess_GetGreetingInfo {
@@ -5574,7 +5510,6 @@ Object* AIProcess_GetGreetingInfo(Self* self)
 }   // namespace ns_AIProcess_GetGreetingInfo
 
 // @f4 0x140e3ab70
-namespace ns_AIProcess_SkipRestofGreeting {
 struct AIProcess_SkipRestofGreeting_Input
 {
     uint8_t unk00[0x10];
@@ -5601,7 +5536,6 @@ extern "C" void AIProcess_SkipRestofGreeting(AIProcess_SkipRestofGreeting_Input*
         }
     }
 }
-}   // namespace ns_AIProcess_SkipRestofGreeting
 
 // @f4 0x140e3aba0
 namespace ns_AIProcess_GetSkippingRestofGreeting {
@@ -5919,7 +5853,6 @@ bool HasOptionalByteAt10Offset575(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e3b030
-namespace ns_AIProcess_GetCommandWorkShopState {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset576(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -5928,7 +5861,6 @@ bool HasOptionalByteAt10Offset576(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetCommandWorkShopState
 
 // @f4 0x140e3b050
 namespace ns_AIProcess_GetCommandPackage {
@@ -6163,7 +6095,6 @@ void Owner::AIProcess_SetCommandType(uint32_t value)
 }   // namespace ns_AIProcess_SetCommandType
 
 // @f4 0x140e3b0f0
-namespace ns_AIProcess_QBlockPackageEvalForCompanionCommand {
 unsigned char AIProcess_IsPackageDone(__int64, __int64, int);
 
 unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int64 value)
@@ -6188,7 +6119,6 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
     done2:
     return 0;
 }
-}   // namespace ns_AIProcess_QBlockPackageEvalForCompanionCommand
 
 // @f4 0x140e3b150
 namespace ns_AIProcess_GetCurrentRetrieveTarget {
@@ -6214,7 +6144,6 @@ void* Owner::AIProcess_GetCurrentRetrieveTarget() const
 }   // namespace ns_AIProcess_GetCurrentRetrieveTarget
 
 // @f4 0x140e3b170
-namespace ns_AIProcess_SetCurrentRetrieveTarget {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -6413,7 +6342,6 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
         }
     }
 }
-}   // namespace ns_AIProcess_SetCurrentRetrieveTarget
 
 // @f4 0x140e3b250
 namespace ns_AIProcess_SetQueuedDialogueTarget {
@@ -6459,7 +6387,6 @@ void AIProcess::SetQueuedDialogueTarget(BSPointerHandle<Actor> handle)
 }   // namespace ns_AIProcess_SetQueuedDialogueTarget
 
 // @f4 0x140e3b270
-namespace ns_AIProcess_QTalkingtoPC {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset574(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -6468,7 +6395,6 @@ bool HasOptionalByteAt10Offset574(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_QTalkingtoPC
 
 // @f4 0x140e3b290
 namespace ns_AIProcess_SetTalkingtoPC {
@@ -6659,7 +6585,6 @@ float Owner::AIProcess_GetBreathTimer() const
 }   // namespace ns_AIProcess_GetBreathTimer
 
 // @f4 0x140e3b300
-namespace ns_AIProcess_GetGreetingFlag {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset570(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -6668,7 +6593,6 @@ bool HasOptionalByteAt10Offset570(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetGreetingFlag
 
 // @f4 0x140e3b320
 namespace ns_AIProcess_SetGreetingFlag {
@@ -6681,7 +6605,6 @@ void AIProcess_SetGreetingFlag(Obj* self, unsigned char v) { if (self->m_value) 
 }   // namespace ns_AIProcess_SetGreetingFlag
 
 // @f4 0x140e3b340
-namespace ns_AIProcess_GetSoundDelay {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset3C8(const float* const* pointers) {
     const float* values = pointers[2];
@@ -6690,7 +6613,6 @@ float ReadOptionalFloatAt10Offset3C8(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetSoundDelay
 
 // @f4 0x140e3b360
 namespace ns_AIProcess_SetSoundDelay {
@@ -6838,7 +6760,6 @@ void Object::AIProcess_SetSoundDelay(float a_value)
 }   // namespace ns_AIProcess_SetSoundDelay
 
 // @f4 0x140e3b380
-namespace ns_AIProcess_AddDynamicIdleCRCImpl {
 struct SomeData
 {
     char pad00[0x190];
@@ -6864,7 +6785,6 @@ void AIProcess_AddDynamicIdleCRCImpl(SomeOwner* owner, uint32_t value)
         owner->data->field190 = value;
     }
 }
-}   // namespace ns_AIProcess_AddDynamicIdleCRCImpl
 
 // @f4 0x140e3b3c0
 namespace ns_AIProcess_GetPreviousDynamicIdleCRCSImpl {
@@ -7162,7 +7082,6 @@ finished:
 }   // namespace ns_AIProcess_StartCombatFleePackage
 
 // @f4 0x140e3b8d0
-namespace ns_AIProcess_CallforHelp {
 extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueCallForHelp(void*);
@@ -7173,7 +7092,6 @@ void AIProcess_CallforHelp(void*, void*, void* value3)
         TaskQueueInterface_QueueCallForHelp(TaskQueueInterface_pInstance);
     }
 }
-}   // namespace ns_AIProcess_CallforHelp
 
 // @f4 0x140e3ba60
 namespace ns_AIProcess_SetStaggerDirection {
@@ -7307,7 +7225,6 @@ void Object::AIProcess_SetStaggerDirection(float a_value)
 }   // namespace ns_AIProcess_SetStaggerDirection
 
 // @f4 0x140e3ba80
-namespace ns_AIProcess_GetStaggerDirection {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset358(const float* const* pointers) {
     const float* values = pointers[2];
@@ -7316,7 +7233,6 @@ float ReadOptionalFloatAt10Offset358(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetStaggerDirection
 
 // @f4 0x140e3baa0
 namespace ns_AIProcess_SetStaggerMagnitude {
@@ -7623,7 +7539,6 @@ int AIProcess::CalculateMoveMode(Actor* apActor, float afDistanceSq, float afSho
 }   // namespace ns_AIProcess_CalculateMoveMode
 
 // @f4 0x140e3bf50
-namespace ns_AIProcess_SetEvalTimer {
 struct ControlledObjectData
 {
     char unk000[0x378];
@@ -7643,10 +7558,8 @@ void AIProcess_SetEvalTimer(ControlledObjectOwner* owner, float value)
     if (owner->data)
         owner->data->value = value;
 }
-}   // namespace ns_AIProcess_SetEvalTimer
 
 // @f4 0x140e3bfc0
-namespace ns_AIProcess_GetProcedureEvalTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset380(const float* const* pointers) {
     const float* values = pointers[2];
@@ -7655,7 +7568,6 @@ float ReadOptionalFloatAt10Offset380(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetProcedureEvalTimer
 
 // @f4 0x140e3bfe0
 namespace ns_AIProcess_SetProcedureEvalTimer {
@@ -7975,7 +7887,6 @@ bool AIProcess::GetLipQueued() const
 }   // namespace ns_AIProcess_GetLipQueued
 
 // @f4 0x140e3c1c0
-namespace ns_AIProcess_GetLipFileFailed {
 // The wrapper reached through the owner: the pointer at +0x4a0.  src: reasoned name
 struct KindHolder {
     char pad00[0x0c];
@@ -8007,7 +7918,6 @@ bool AIProcess_GetLipFileFailed(KindOwner* pOwner)
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetLipFileFailed
 
 // @f4 0x140e3c200
 namespace ns_AIProcess_GetLipAnim {
@@ -8092,7 +8002,6 @@ Member* Owner::AIProcess_GetLipAnimHandle() const
 }   // namespace ns_AIProcess_GetLipAnimHandle
 
 // @f4 0x140e3c270
-namespace ns_AIProcess_SetLipAnim {
 extern "C" void BSResource_RHandleType_operator_assign_TESObjectREFR(void* self);
 
 extern "C" void AIProcess_SetLipAnim(void* self)
@@ -8105,7 +8014,6 @@ extern "C" void AIProcess_SetLipAnim(void* self)
         *reinterpret_cast<uint32_t*>(q + 0x4A8) = 0;
     }
 }
-}   // namespace ns_AIProcess_SetLipAnim
 
 // @f4 0x140e3c2b0
 namespace ns_AIProcess_ClearLipAnim {
@@ -8317,7 +8225,6 @@ void AIProcess_SetPlantedExplosive(Obj* self, unsigned char v) { if (self->m_val
 }   // namespace ns_AIProcess_SetPlantedExplosive
 
 // @f4 0x140e3c420
-namespace ns_AIProcess_GetPlantedExplosive {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset57E(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -8326,7 +8233,6 @@ bool HasOptionalByteAt10Offset57E(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetPlantedExplosive
 
 // @f4 0x140e3c440
 namespace ns_AIProcess_QAggroRadiusStarted {
@@ -8414,7 +8320,6 @@ void Owner::AIProcess_SetSoundOutPutModel(void* value)
 }   // namespace ns_AIProcess_SetSoundOutPutModel
 
 // @f4 0x140e3c4c0
-namespace ns_AIProcess_GetIsDualCasting {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset57D(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -8423,7 +8328,6 @@ bool HasOptionalByteAt10Offset57D(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetIsDualCasting
 
 // @f4 0x140e3c4e0
 namespace ns_AIProcess_SetDualCasting {
@@ -8483,7 +8387,6 @@ extern "C" void AIProcess_SetLookAt(Cls* self, void* a, void* b)
 }   // namespace ns_AIProcess_SetLookAt
 
 // @f4 0x140e3c5b0
-namespace ns_AIProcess_GetLookAt {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4AA(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -8492,7 +8395,6 @@ bool HasOptionalByteAt8Offset4AA(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetLookAt
 
 // @f4 0x140e3c5d0
 namespace ns_AIProcess_GetLookAtLocation {
@@ -8659,7 +8561,6 @@ bool HasOptionalByteAt8Offset4BB(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e3c730
-namespace ns_AIProcess_GetAutomaticFireAtLeastOnce {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset56F(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -8668,7 +8569,6 @@ bool HasOptionalByteAt10Offset56F(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetAutomaticFireAtLeastOnce
 
 // @f4 0x140e3c750
 namespace ns_AIProcess_SetAutomaticFireAtLeastOnce {
@@ -9048,7 +8948,6 @@ AIProcess_GetSoundHandle_Entry* AIProcess_GetSoundHandle_Object::AIProcess_GetSo
 }   // namespace ns_AIProcess_GetSoundHandle
 
 // @f4 0x140e3cb40
-namespace ns_AIProcess_SetSoundHandle {
 extern "C" {
     void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t edx_val, void* r8_ptr);
 }
@@ -9071,7 +8970,6 @@ extern "C" void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t edx_val, void* r
         target[0] = rax_val;
     }
 }
-}   // namespace ns_AIProcess_SetSoundHandle
 
 // @f4 0x140e3cb60
 namespace ns_AIProcess_StopSoundHandle {
@@ -9141,7 +9039,6 @@ extern "C" void AIProcess_StartTorchSound(Cls* self, void* arg)
 }   // namespace ns_AIProcess_StartTorchSound
 
 // @f4 0x140e3cc50
-namespace ns_AIProcess_GetMovementStopped {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset579(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -9150,7 +9047,6 @@ bool HasOptionalByteAt10Offset579(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetMovementStopped
 
 // @f4 0x140e3cc70
 namespace ns_AIProcess_ClearMovementStopped {
@@ -9198,7 +9094,6 @@ uint32_t* AIProcess_GetHighRefHandle(void* self, uint32_t* out)
 }   // namespace ns_AIProcess_GetDoorActivated
 
 // @f4 0x140e3ccc0
-namespace ns_AIProcess_SetDoorActivated {
 extern float fActivateDoorFailedTimer_uValue_str;
 
 void AIProcess_SetDoorActivated(uint64_t self, uint64_t ahDoor, uint64_t abWithoutAnimation)
@@ -9214,10 +9109,8 @@ void AIProcess_SetDoorActivated(uint64_t self, uint64_t ahDoor, uint64_t abWitho
         *reinterpret_cast<uint8_t*>(value7 + 0x590) = static_cast<uint8_t>(abWithoutAnimation);
     }
 }
-}   // namespace ns_AIProcess_SetDoorActivated
 
 // @f4 0x140e3ce00
-namespace ns_AIProcess_SetDetectionModifier {
 extern float fDetectionActionTimer_uValue_str;
 
 void AIProcess_SetDetectionModifier(uint64_t self, float afvalue)
@@ -9230,10 +9123,8 @@ void AIProcess_SetDetectionModifier(uint64_t self, float afvalue)
         *reinterpret_cast<float*>(value4 + 0x488) = afvalue;
     }
 }
-}   // namespace ns_AIProcess_SetDetectionModifier
 
 // @f4 0x140e3ce30
-namespace ns_AIProcess_GetDetectionModifier {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset488(const float* const* pointers) {
     const float* values = pointers[2];
@@ -9242,7 +9133,6 @@ float ReadOptionalFloatAt10Offset488(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetDetectionModifier
 
 // @f4 0x140e3ce50
 namespace ns_AIProcess_ForceDetectionUpdate {
@@ -9521,7 +9411,6 @@ void Owner::AIProcess_SetNextGreeting(void* value)
 }   // namespace ns_AIProcess_SetNextGreeting
 
 // @f4 0x140e3cf30
-namespace ns_AIProcess_GetExclusiveTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset3E0(const float* const* pointers) {
     const float* values = pointers[2];
@@ -9530,7 +9419,6 @@ float ReadOptionalFloatAt10Offset3E0(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetExclusiveTimer
 
 // @f4 0x140e3cf50
 namespace ns_AIProcess_SetExclusiveTimer {
@@ -9681,7 +9569,6 @@ void Object::AIProcess_SetExclusiveTimer(float a_value)
 }   // namespace ns_AIProcess_SetExclusiveTimer
 
 // @f4 0x140e3cf70
-namespace ns_AIProcess_GetDyingTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset3F4(const float* const* pointers) {
     const float* values = pointers[2];
@@ -9690,7 +9577,6 @@ float ReadOptionalFloatAt10Offset3F4(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetDyingTimer
 
 // @f4 0x140e3cf90
 namespace ns_AIProcess_SetDyingTimer {
@@ -9844,7 +9730,6 @@ void Object::AIProcess_SetDyingTimer(float a_value)
 }   // namespace ns_AIProcess_SetDyingTimer
 
 // @f4 0x140e3d0a0
-namespace ns_AIProcess_ContinuingPackageforPC {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset577(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -9853,7 +9738,6 @@ bool HasOptionalByteAt10Offset577(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_ContinuingPackageforPC
 
 // @f4 0x140e3d0c0
 namespace ns_AIProcess_SetContinuingPackage {
@@ -10075,7 +9959,6 @@ void Object::AIProcess_SetPackageEndTimerValue(float a_value)
 }   // namespace ns_AIProcess_SetPackageEndTimerValue
 
 // @f4 0x140e3d160
-namespace ns_AIProcess_GetPackageEndTimerValue {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset450(const float* const* pointers) {
     const float* values = pointers[2];
@@ -10084,7 +9967,6 @@ float ReadOptionalFloatAt10Offset450(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetPackageEndTimerValue
 
 // @f4 0x140e3d180
 namespace ns_AIProcess_GetStartedConversation {
@@ -12387,7 +12269,6 @@ void Process::AIProcess_ChangePackage(Actor* apActor, Package* apPack)
 }   // namespace ns_AIProcess_ChangePackage
 
 // @f4 0x140e43eb0
-namespace ns_AIProcess_GetSceneHeadTrackTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset494(const float* const* pointers) {
     const float* values = pointers[2];
@@ -12396,10 +12277,8 @@ float ReadOptionalFloatAt10Offset494(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetSceneHeadTrackTimer
 
 // @f4 0x140e43ed0
-namespace ns_AIProcess_SetSceneHeadTrackTimer {
 void AIProcess_SetSceneHeadTrackTimer(uint64_t self, float afTime)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -12407,10 +12286,8 @@ void AIProcess_SetSceneHeadTrackTimer(uint64_t self, float afTime)
         *reinterpret_cast<float*>(value1 + 0x494) = afTime;
     }
 }
-}   // namespace ns_AIProcess_SetSceneHeadTrackTimer
 
 // @f4 0x140e43ef0
-namespace ns_AIProcess_GetPCapVoiceFailsafeTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset498(const float* const* pointers) {
     const float* values = pointers[2];
@@ -12419,7 +12296,6 @@ float ReadOptionalFloatAt10Offset498(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetPCapVoiceFailsafeTimer
 
 // @f4 0x140e43f10
 namespace ns_AIProcess_SetPCapVoiceFailsafeTimer {
@@ -12603,7 +12479,6 @@ int AIProcess_GetNumberGuardsArresting(Obj* self) { return self->m_value ? *(int
 }   // namespace ns_AIProcess_GetNumberGuardsArresting
 
 // @f4 0x140e43f50
-namespace ns_AIProcess_ModNumberGuardsArresting {
 struct AIProcess_ModNumberGuardsArresting_Data
 {
     uint8_t unk000[0x478];
@@ -12624,7 +12499,6 @@ void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArrestin
     if (data)
         data->total += amount;
 }
-}   // namespace ns_AIProcess_ModNumberGuardsArresting
 
 // @f4 0x140e43f70
 namespace ns_AIProcess_SetNumberGuardsArresting {
@@ -12752,7 +12626,6 @@ void AIProcess_FillBumpTimer_Object::AIProcess_FillBumpTimer()
 }   // namespace ns_AIProcess_FillBumpTimer
 
 // @f4 0x140e44900
-namespace ns_AIProcess_ClearBumpTimer {
 extern "C" {
     extern float real_ff7fffff;
 }
@@ -12772,7 +12645,6 @@ extern "C" void AIProcess_ClearBumpTimer(AIProcess_ClearBumpTimer_Object* self) 
         target[0x2c4 / 4] = *reinterpret_cast<uint32_t*>(&val);
     }
 }
-}   // namespace ns_AIProcess_ClearBumpTimer
 
 // @f4 0x140e44ad0
 namespace ns_AIProcess_GetFadeState {
@@ -12876,7 +12748,6 @@ float Owner::AIProcess_GetFadeAlpha() const
 }   // namespace ns_AIProcess_GetFadeAlpha
 
 // @f4 0x140e45120
-namespace ns_AIProcess_SkipFadeIn {
 struct AIProcess_SkipFadeIn_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -12902,7 +12773,6 @@ extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* ob
     Func f = reinterpret_cast<Func>(vtable[0x7D8 / 8]);
     f(obj);
 }
-}   // namespace ns_AIProcess_SkipFadeIn
 
 // @f4 0x140e45170
 namespace ns_AIProcess_ForceFadeToNormal {
@@ -13187,7 +13057,6 @@ void AIProcess_ForceFadeToNormal(Target* object, Source* source)
 }   // namespace ns_AIProcess_ForceFadeToNormal
 
 // @f4 0x140e451b0
-namespace ns_AIProcess_GetElevatorFadeTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset230(const float* const* pointers) {
     const float* values = pointers[2];
@@ -13196,7 +13065,6 @@ float ReadOptionalFloatAt10Offset230(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetElevatorFadeTimer
 
 // @f4 0x140e451d0
 namespace ns_AIProcess_SetElevatorFadeTimer {
@@ -13890,7 +13758,6 @@ void AIProcess::RemoveHeadTrackTarget(Actor* actor, TESObjectREFR* target)
 }   // namespace ns_AIProcess_RemoveHeadTrackTarget
 
 // @f4 0x140e45cc0
-namespace ns_AIProcess_CanSetDefaultHeadTrackTarget {
 // State block: per-slot flags (slot 0 unused) and a signed level.
 struct SlotState
 {
@@ -13918,7 +13785,6 @@ bool AIProcess_CanSetDefaultHeadTrackTarget(SlotOwner* owner)
         return true;
     return false;
 }
-}   // namespace ns_AIProcess_CanSetDefaultHeadTrackTarget
 
 // @f4 0x140e45d00
 namespace ns_AIProcess_CanSetActionHeadTrackTarget {
@@ -14118,7 +13984,6 @@ int Owner::AIProcess_GetCurrentHeadTrackType()
 }   // namespace ns_AIProcess_GetCurrentHeadTrackType
 
 // @f4 0x140e45e30
-namespace ns_AIProcess_GetCurrentHeadTrackTypeString {
 struct ProcessData {
     uint8_t unk000[0x24c];
     uint8_t priorities[6];
@@ -14157,7 +14022,6 @@ const char* ProcessHolder::AIProcess_GetCurrentHeadTrackTypeString() const {
         return "NONE";
     }
 }
-}   // namespace ns_AIProcess_GetCurrentHeadTrackTypeString
 
 // @f4 0x140e45ec0
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
@@ -14350,7 +14214,6 @@ void Object::AIProcess_SetDeathForce(float a_value)
 }   // namespace ns_AIProcess_SetDeathForce
 
 // @f4 0x140e45f60
-namespace ns_AIProcess_ClearDeathForce {
 extern "C" {
     extern float fDeathForceCleared_uValue_str;
 }
@@ -14368,7 +14231,6 @@ extern "C" void AIProcess_ClearDeathForce(AIProcess_ClearDeathForce_Object* self
         *reinterpret_cast<float*>(static_cast<uint8_t*>(target) + 0x354) = val;
     }
 }
-}   // namespace ns_AIProcess_ClearDeathForce
 
 // @f4 0x140e45f90
 namespace ns_AIProcess_GetDeathForceDirection {
@@ -14489,7 +14351,6 @@ void* Owner::AIProcess_GetCurrentProcessIdle() const
 }   // namespace ns_AIProcess_GetCurrentProcessIdle
 
 // @f4 0x140e46050
-namespace ns_AIProcess_SetCurrentProcessIdle {
 struct HandlerTarget
 {
     char pad000[0x410];
@@ -14508,7 +14369,6 @@ void SetTargetHandler(HandlerOwner* owner, void* handler)
     if (owner->target)
         owner->target->handler = handler;
 }
-}   // namespace ns_AIProcess_SetCurrentProcessIdle
 
 // @f4 0x140e46070
 namespace ns_AIProcess_GetCurrentProcessIdleTarget {
@@ -14538,7 +14398,6 @@ Handle Owner::AIProcess_GetCurrentProcessIdleTarget() const
 }   // namespace ns_AIProcess_GetCurrentProcessIdleTarget
 
 // @f4 0x140e460a0
-namespace ns_AIProcess_SetCurrentProcessIdleTarget {
 struct AIProcess_SetCurrentProcessIdleTarget_Target
 {
     uint64_t unk00;
@@ -14557,10 +14416,8 @@ extern "C" void AIProcess_SetCurrentProcessIdleTarget(AIProcess_SetCurrentProces
         target[0x428 / 4] = rdx_val;
     }
 }
-}   // namespace ns_AIProcess_SetCurrentProcessIdleTarget
 
 // @f4 0x140e460c0
-namespace ns_AIProcess_GetActorLightLevel {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset490(const float* const* pointers) {
     const float* values = pointers[2];
@@ -14569,7 +14426,6 @@ float ReadOptionalFloatAt10Offset490(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetActorLightLevel
 
 // @f4 0x140e460e0
 namespace ns_AIProcess_SetActorLightLevel {
@@ -15273,7 +15129,6 @@ void Owner::AIProcess_SetCurrentShoutVariation(uint32_t value)
 }   // namespace ns_AIProcess_SetCurrentShoutVariation
 
 // @f4 0x140e46f00
-namespace ns_AIProcess_GetVoiceTimeElapsed {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset54(const float* const* pointers) {
     const float* values = pointers[2];
@@ -15282,7 +15137,6 @@ float ReadOptionalFloatAt10Offset54(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetVoiceTimeElapsed
 
 // @f4 0x140e46f20
 namespace ns_AIProcess_SetVoiceTimeElapsed {
@@ -15320,7 +15174,6 @@ void Object::AIProcess_SetVoiceTimeElapsed(float a_value)
 }   // namespace ns_AIProcess_SetVoiceTimeElapsed
 
 // @f4 0x140e46f40
-namespace ns_AIProcess_GetVoiceRecoveryTime {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset58(const float* const* pointers) {
     const float* values = pointers[2];
@@ -15329,7 +15182,6 @@ float ReadOptionalFloatAt10Offset58(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetVoiceRecoveryTime
 
 // @f4 0x140e46f60
 namespace ns_AIProcess_SetVoiceRecoveryTime {
@@ -15585,7 +15437,6 @@ void AIProcess_ClearAttackData(Owner* owner)
 }   // namespace ns_AIProcess_ClearAttackData
 
 // @f4 0x140e47430
-namespace ns_AIProcess_QAllowForceReadyWeapon {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset57B(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -15594,7 +15445,6 @@ bool HasOptionalByteAt10Offset57B(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_QAllowForceReadyWeapon
 
 // @f4 0x140e47450
 namespace ns_AIProcess_SetAllowForceReadyWeapon {
@@ -15607,7 +15457,6 @@ void AIProcess_SetAllowForceReadyWeapon(Obj* self, unsigned char v) { if (self->
 }   // namespace ns_AIProcess_SetAllowForceReadyWeapon
 
 // @f4 0x140e47470
-namespace ns_AIProcess_QProcedureDoesEquip {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset588(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -15616,7 +15465,6 @@ bool HasOptionalByteAt10Offset588(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_QProcedureDoesEquip
 
 // @f4 0x140e47490
 namespace ns_AIProcess_SetProcedureDoesEquip {
@@ -15629,7 +15477,6 @@ void AIProcess_SetProcedureDoesEquip(Obj* self, unsigned char v) { if (self->m_v
 }   // namespace ns_AIProcess_SetProcedureDoesEquip
 
 // @f4 0x140e474b0
-namespace ns_AIProcess_GetDialogueQueueEmpty {
 struct AIProcess_GetDialogueQueueEmpty_Data
 {
     uint8_t  unk000[0x318];
@@ -15651,7 +15498,6 @@ bool AIProcess_GetDialogueQueueEmpty_Owner::AIProcess_GetDialogueQueueEmpty() co
         return true;
     return false;
 }
-}   // namespace ns_AIProcess_GetDialogueQueueEmpty
 
 // @f4 0x140e474d0
 extern void IMovementState_GetDirectionVector(void *component, NiPoint3 *point, bool alternate);
@@ -15782,7 +15628,6 @@ void Object::AIProcess_SetLastBumpDirection(float a_value)
 }   // namespace ns_AIProcess_SetLastBumpDirection
 
 // @f4 0x140e47920
-namespace ns_AIProcess_GetLastBumpDirection {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset174(const float* const* pointers) {
     const float* values = pointers[2];
@@ -15791,7 +15636,6 @@ float ReadOptionalFloatAt10Offset174(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetLastBumpDirection
 
 // @f4 0x140e47940
 namespace ns_AIProcess_QueueUpdateMovmentTypeCache {
@@ -15804,7 +15648,6 @@ void AIProcess_QueueUpdateMovmentTypeCache(Obj* self, unsigned char v) { if (sel
 }   // namespace ns_AIProcess_QueueUpdateMovmentTypeCache
 
 // @f4 0x140e47960
-namespace ns_AIProcess_ShouldPerformQueuedMovmentTypeCache {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset597(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -15813,7 +15656,6 @@ bool HasOptionalByteAt10Offset597(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_ShouldPerformQueuedMovmentTypeCache
 
 // @f4 0x140e47980
 namespace ns_AIProcess_GetCachedMovementType {
@@ -15993,7 +15835,6 @@ void* Owner::AIProcess_GetCrimeReaction() const
 }   // namespace ns_AIProcess_GetCrimeReaction
 
 // @f4 0x140e47ab0
-namespace ns_AIProcess_GetFreezeGraphLocomotionChannel {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset58C(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -16002,7 +15843,6 @@ bool HasOptionalByteAt10Offset58C(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetFreezeGraphLocomotionChannel
 
 // @f4 0x140e47ad0
 namespace ns_AIProcess_FreezeGraphLocomotionChannel {
@@ -16015,7 +15855,6 @@ void AIProcess_FreezeGraphLocomotionChannel(Obj* self, unsigned char v) { if (se
 }   // namespace ns_AIProcess_FreezeGraphLocomotionChannel
 
 // @f4 0x140e47af0
-namespace ns_AIProcess_GetFreezeGraphLocomotionEvents {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset58D(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -16024,7 +15863,6 @@ bool HasOptionalByteAt10Offset58D(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetFreezeGraphLocomotionEvents
 
 // @f4 0x140e47b10
 namespace ns_AIProcess_FreezeGraphLocomotionEvents {
@@ -16037,7 +15875,6 @@ void AIProcess_FreezeGraphLocomotionEvents(Obj* self, unsigned char v) { if (sel
 }   // namespace ns_AIProcess_FreezeGraphLocomotionEvents
 
 // @f4 0x140e47b30
-namespace ns_AIProcess_GetLastGraphMotionVariables {
 // Object probed by the two flags.  src: reasoned name
 struct FlagObject {
     char pad000[0x58e];
@@ -16063,10 +15900,8 @@ void AIProcess_GetLastGraphMotionVariables(FlagHolder* self, bool* first, bool* 
     else
         *second = false;
 }
-}   // namespace ns_AIProcess_GetLastGraphMotionVariables
 
 // @f4 0x140e47b70
-namespace ns_AIProcess_SetLastGraphMotionVariables {
 struct AIProcess_SetLastGraphMotionVariables_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -16084,10 +15919,8 @@ extern "C" void AIProcess_SetLastGraphMotionVariables(AIProcess_SetLastGraphMoti
         p[0x58f] = val_r8b;
     }
 }
-}   // namespace ns_AIProcess_SetLastGraphMotionVariables
 
 // @f4 0x140e47ba0
-namespace ns_AIProcess_GetAbsorbTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset53C(const float* const* pointers) {
     const float* values = pointers[2];
@@ -16096,10 +15929,8 @@ float ReadOptionalFloatAt10Offset53C(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetAbsorbTimer
 
 // @f4 0x140e47bc0
-namespace ns_AIProcess_SetAbsorbTimer {
 // name: clamp >= 0 store
 
 // src: reasoned name (stores a clamped-to-nonnegative float into a node's field when the node exists)
@@ -16112,7 +15943,6 @@ void SetNonNegativeFloat(void* self, float value)
         *(float*)((char*)node + 0x53c) = value;
     }
 }
-}   // namespace ns_AIProcess_SetAbsorbTimer
 
 // @f4 0x140e47bf0
 namespace ns_AIProcess_SetFaceGenGeomHandle {
@@ -16363,7 +16193,6 @@ void AIProcess::SetDialogueTarget(BSPointerHandle<Actor> handle)
 }   // namespace ns_AIProcess_SetDialogueTarget
 
 // @f4 0x140e47c70
-namespace ns_AIProcess_InvalidateReanimateData {
 extern "C" {
     extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 }
@@ -16390,7 +16219,6 @@ extern "C" void AIProcess_InvalidateReanimateData(AIProcess_InvalidateReanimateD
         target_u64[0x188 / 8] = 0;
     }
 }
-}   // namespace ns_AIProcess_InvalidateReanimateData
 
 // @f4 0x140e47ca0
 namespace ns_AIProcess_GetReanimateCaster {
@@ -16500,7 +16328,6 @@ void AIProcess_SetFarGeometry(Obj* self, unsigned char v) { if (self->m_value) s
 }   // namespace ns_AIProcess_SetFarGeometry
 
 // @f4 0x140e48330
-namespace ns_AIProcess_QFarGeometry {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset587(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -16509,7 +16336,6 @@ bool HasOptionalByteAt10Offset587(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_QFarGeometry
 
 // @f4 0x140e48350
 namespace ns_AIProcess_GetActorHeight {
@@ -16912,7 +16738,6 @@ void Object::AIProcess_SetAnimationHeadingMod(float a_value)
 }   // namespace ns_AIProcess_SetAnimationHeadingMod
 
 // @f4 0x140e48470
-namespace ns_AIProcess_QAnimationPitchMod {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset52C(const float* const* pointers) {
     const float* values = pointers[2];
@@ -16921,7 +16746,6 @@ float ReadOptionalFloatAt10Offset52C(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_QAnimationPitchMod
 
 // @f4 0x140e48490
 namespace ns_AIProcess_SetAnimationPitchMod {
@@ -17114,7 +16938,6 @@ void Object::AIProcess_SetAnimationPitchMod(float a_value)
 }   // namespace ns_AIProcess_SetAnimationPitchMod
 
 // @f4 0x140e484b0
-namespace ns_AIProcess_QAnimationRollMod {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset530(const float* const* pointers) {
     const float* values = pointers[2];
@@ -17123,7 +16946,6 @@ float ReadOptionalFloatAt10Offset530(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_QAnimationRollMod
 
 // @f4 0x140e484d0
 namespace ns_AIProcess_SetAnimationRollMod {
@@ -17598,7 +17420,6 @@ void AIProcess_ResetBumpTimer(ValueOwner* self)
 }   // namespace ns_AIProcess_ResetBumpTimer
 
 // @f4 0x140e485a0
-namespace ns_AIProcess_SetCachedMovementType {
 extern "C" {
     extern void Movement_TypeData_operator_assign(void* rcx);
 }
@@ -17613,7 +17434,6 @@ extern "C" void AIProcess_SetCachedMovementType(void* rcx)
         Movement_TypeData_operator_assign(adjusted_ptr);
     }
 }
-}   // namespace ns_AIProcess_SetCachedMovementType
 
 // @f4 0x140e485c0
 namespace ns_AIProcess_SetVoiceTimer {
@@ -17766,7 +17586,6 @@ void Object::AIProcess_SetVoiceTimer(float a_value)
 }   // namespace ns_AIProcess_SetVoiceTimer
 
 // @f4 0x140e485e0
-namespace ns_AIProcess_GetVoiceTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset3F0(const float* const* pointers) {
     const float* values = pointers[2];
@@ -17775,7 +17594,6 @@ float ReadOptionalFloatAt10Offset3F0(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetVoiceTimer
 
 // @f4 0x140e48600
 namespace ns_AIProcess_SetHitReactionTimer {
@@ -17970,7 +17788,6 @@ void Object::AIProcess_SetHitReactionTimer(float a_value)
 }   // namespace ns_AIProcess_SetHitReactionTimer
 
 // @f4 0x140e48620
-namespace ns_AIProcess_GetHitReactionTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset540(const float* const* pointers) {
     const float* values = pointers[2];
@@ -17979,10 +17796,8 @@ float ReadOptionalFloatAt10Offset540(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetHitReactionTimer
 
 // @f4 0x140e48640
-namespace ns_AIProcess_GetSkippedLastUpdate {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset56E(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -17991,7 +17806,6 @@ bool HasOptionalByteAt10Offset56E(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetSkippedLastUpdate
 
 // @f4 0x140e48660
 namespace ns_AIProcess_SetSkippedLastUpdate {
@@ -18004,7 +17818,6 @@ void AIProcess_SetSkippedLastUpdate(Obj* self, unsigned char v) { if (self->m_va
 }   // namespace ns_AIProcess_SetSkippedLastUpdate
 
 // @f4 0x140e48680
-namespace ns_AIProcess_QueuePlayerActivation {
 // Sets a flag and optionally copies a dword value from a source structure.
 // src: reasoned name
 void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
@@ -18023,7 +17836,6 @@ void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
     *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x582) = flag;
     *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x583) = 1;
 }
-}   // namespace ns_AIProcess_QueuePlayerActivation
 
 // @f4 0x140e486c0
 namespace ns_AIProcess_QPlayerActivationQueued {
@@ -19016,7 +18828,6 @@ bool HasOptionalByteAt10Offset59F(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e49230
-namespace ns_AIProcess_ClearCachedPathingLocation {
 // AIProcess_ClearCachedPathingLocation: 142 bytes.
 
 struct UnkSettings278 {
@@ -19063,10 +18874,8 @@ void AIProcess_ClearCachedPathingLocation(Outer* self)
         ((BSSpinLock*)lock)->Unlock();
     }
 }
-}   // namespace ns_AIProcess_ClearCachedPathingLocation
 
 // @f4 0x140e492d0
-namespace ns_AIProcess_GetApproachingAutoTeleportDoor {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt10Offset57F(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
@@ -19075,7 +18884,6 @@ bool HasOptionalByteAt10Offset57F(const uint8_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_AIProcess_GetApproachingAutoTeleportDoor
 
 // @f4 0x140e492f0
 namespace ns_AIProcess_SetApproachingAutoTeleportDoor {
@@ -19123,7 +18931,6 @@ static_assert(sizeof(ActorMovementData)==80,"Actor movement layout");
 }   // namespace ns_AIProcess_GetMovementOutputData
 
 // @f4 0x140e49390
-namespace ns_AIProcess_SetMovementOutputData {
 void AIProcess_SetMovementOutputData(uint64_t self, uint64_t arOutputData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -19150,7 +18957,6 @@ void AIProcess_SetMovementOutputData(uint64_t self, uint64_t arOutputData)
     *reinterpret_cast<uint32_t*>(value1 + 0x164) = value18;
     return;
 }
-}   // namespace ns_AIProcess_SetMovementOutputData
 
 // @f4 0x140e49400
 namespace ns_AIProcess_NotifyGunStateChanged {
@@ -19201,7 +19007,6 @@ void* Owner::AIProcess_GetTalkIdle() const
 }   // namespace ns_AIProcess_GetTalkIdle
 
 // @f4 0x140e49450
-namespace ns_AIProcess_SetTalkIdle {
 class DispatchInterface_2d {
 public:
 
@@ -19221,7 +19026,6 @@ void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
         *reinterpret_cast<uint64_t*>(value471 + 0x418) = apIdle;
     }
 }
-}   // namespace ns_AIProcess_SetTalkIdle
 
 // @f4 0x140e49510
 namespace ns_AIProcess_SetEyeTrackingState {
@@ -19601,7 +19405,6 @@ void Object::AIProcess_SetIdleChatterTimer(float a_value)
 }   // namespace ns_AIProcess_SetIdleChatterTimer
 
 // @f4 0x140e49fe0
-namespace ns_AIProcess_GetIdleChatterTimer {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt10Offset36C(const float* const* pointers) {
     const float* values = pointers[2];
@@ -19610,7 +19413,6 @@ float ReadOptionalFloatAt10Offset36C(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetIdleChatterTimer
 
 // @f4 0x140e4a000
 namespace ns_AIProcess_SetAnimationActiveFlag {
@@ -19932,7 +19734,6 @@ Part* Object::AIProcess_QKnowledgeArray()
 }   // namespace ns_AIProcess_QKnowledgeArray
 
 // @f4 0x140e4ba80
-namespace ns_AIProcess_UpdateHitReactionTimer {
 void AIProcess_UpdateHitReactionTimer(uint64_t self, float afDelta)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -19946,7 +19747,6 @@ void AIProcess_UpdateHitReactionTimer(uint64_t self, float afDelta)
     *reinterpret_cast<float*>(value1 + 0x540) = (value2 - afDelta);
     return;
 }
-}   // namespace ns_AIProcess_UpdateHitReactionTimer
 
 // @f4 0x140e51c30
 namespace ns_AIProcess_ProcessGreet_High {

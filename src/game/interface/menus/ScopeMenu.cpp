@@ -1349,7 +1349,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }
 
 // @f4 0x142a8a5b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ScopeMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1362,7 +1361,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ScopeMenu
 
 // @f4 0x142a8a600
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu {
@@ -1421,7 +1419,6 @@ void init_DEG_1_ScopeMenu()
 }   // namespace ns_init_DEG_1_ScopeMenu
 
 // @f4 0x142a8a670
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu {
 extern unsigned char EmptyIdentifierSC_ScopeMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1429,7 +1426,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ScopeMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu
 
 // @f4 0x142a8a680
 extern float fHk2BSScaleSC_ScopeMenu;
@@ -1526,7 +1522,6 @@ void init_bhkConvert_vHk2BSScaleSC_ScopeMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ScopeMenu
 
 // @f4 0x142bcfe10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1541,7 +1536,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu
 
 // @f4 0x142bcfe70
 // Same code as 0x140043a30 (matched). Original name unknown.

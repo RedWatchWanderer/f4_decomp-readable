@@ -39,7 +39,6 @@ void init_std_Error_objects_int_System_object_BSSystemMonitorPCH()
 }   // namespace ns_init_std_Error_objects_int_System_object_BSSystemMonitorPCH
 
 // @f4 0x142b50620
-namespace ns_init_std_num_put_id_char_BSSystemMonitorPCH {
 // std::locale::id with dllimport constructor to force DLL import calls.
 // src: PDB 1.10.155
 namespace std {
@@ -63,7 +62,6 @@ void init_std_num_put_id_char_BSSystemMonitorPCH()
 {
     new (static_cast<void*>(std_num_put_id_char)) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_char_BSSystemMonitorPCH
 
 // @f4 0x142b50640
 extern float DEG_1_BSSystemMonitorPCH;

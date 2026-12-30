@@ -311,7 +311,6 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
 }   // namespace ns_BSScript_Stack_ConvertToStackTrace
 
 // @f4 0x142704440
-namespace ns_BSScript_Stack_PreSave {
 struct RefObj
 {
     virtual ~RefObj() {}
@@ -388,7 +387,6 @@ void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
     for (Node* n = self->head; n; n = n->next)
         BSScript_StackFrame_PreSave(n, v, c);
 }
-}   // namespace ns_BSScript_Stack_PreSave
 
 // @f4 0x142704a50
 namespace ns_BSScript_Stack_SaveEmptyStack {

@@ -213,7 +213,6 @@ void* DeletehclLocalRangeConstraintSet(void* object, uint32_t flags) {
 }   // namespace ns_hclLocalRangeConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141dfc210
-namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet {
 struct Element { void* agent; void* collidable; };
 
 struct Allocator
@@ -240,7 +239,6 @@ void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator&
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet
 
 // @f4 0x141dfc280
 namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet {

@@ -10,7 +10,6 @@
 #include "shared/Member8_Object.h"
 
 // @f4 0x1401e10c0
-namespace ns_MiscStats_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -24,10 +23,8 @@ PairB220* MiscStats_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_MiscStats_lambda_3763db3e_ctor
 
 // @f4 0x1401e10e0
-namespace ns_MiscStats_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +47,6 @@ bool HolderStub::MiscStats_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_MiscStats_lambda_3763db3e_operator_call
 
 // @f4 0x1401e1120
 namespace ns_MiscStatManager_InitSDM {

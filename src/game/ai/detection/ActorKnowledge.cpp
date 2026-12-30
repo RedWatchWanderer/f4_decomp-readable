@@ -159,7 +159,6 @@ void ActorKnowledge_RemoveDetectionListener(Owner* pOwner, RefObject* pObject)
 }   // namespace ns_ActorKnowledge_RemoveDetectionListener
 
 // @f4 0x140f5d770
-namespace ns_ActorKnowledge_CheckUpdateDetectionState {
 extern float AITimer_fTimer;
 
 struct Timestamp
@@ -191,7 +190,6 @@ bool TimedOwner::ActorKnowledge_CheckUpdateDetectionState()
     }
     return true;
 }
-}   // namespace ns_ActorKnowledge_CheckUpdateDetectionState
 
 // @f4 0x140f5d7b0
 namespace ns_ActorKnowledge_UpdateDetectionState {
@@ -279,7 +277,6 @@ void ActorKnowledge_SetDetectionState(CountedPointerOwner* owner, RefCountedObje
 }   // namespace ns_ActorKnowledge_SetDetectionState
 
 // @f4 0x140f5d870
-namespace ns_ActorKnowledge_ClearDetectionState {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedObject {
 public:
@@ -306,7 +303,6 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
         }
     }
 }
-}   // namespace ns_ActorKnowledge_ClearDetectionState
 
 // @f4 0x140f5d9e0
 namespace ns_ActorKnowledge_LoadGame {
@@ -408,7 +404,6 @@ void SavedRecord::ActorKnowledge_LoadGame(SaveStream* stream)
 }   // namespace ns_ActorKnowledge_LoadGame
 
 // @f4 0x140f5de00
-namespace ns_ActorKnowledge_QueueDetectionRequest {
 struct Arg {
     void* p;
 };
@@ -421,7 +416,6 @@ bool ActorKnowledge_QueueDetectionRequest(Arg a, uint32_t b)
 {
     return DetectionManager_QueueDetectionRequest(pDetectionManager, a, b);
 }
-}   // namespace ns_ActorKnowledge_QueueDetectionRequest
 
 // @f4 0x140f5e030
 namespace ns_ActorKnowledge_QueueDetectionListenerUpdate {
@@ -1055,7 +1049,6 @@ extern "C" void ActorKnowledge_dtor(Cls* self)
 }   // namespace ns_ActorKnowledge_dtor
 
 // @f4 0x140f5ec40
-namespace ns_NiPointer_DetectionState_operator_assign_ActorKnowledge {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1089,7 +1082,6 @@ RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* 
 
     return self;
 }
-}   // namespace ns_NiPointer_DetectionState_operator_assign_ActorKnowledge
 
 // @f4 0x140f5ed30
 namespace ns_NiPointer_ActorKnowledge_scalar_deleting_dtor {
@@ -1204,7 +1196,6 @@ void* ActorKnowledge_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_ActorKnowledge_scalar_deleting_dtor
 
 // @f4 0x140f5eea0
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1221,7 +1212,6 @@ uint32_t BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialize
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140f5eee0
 namespace ns_BSTArray_AddUninitialized_DetectionListener {
@@ -1472,7 +1462,6 @@ template BSTArrayIterator<NiPointer<DetectionListener> > BSTArray<NiPointer<Dete
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140f5f290
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class BSIntrusiveRefCounted {
 public:
     virtual ~BSIntrusiveRefCounted();
@@ -1526,7 +1515,6 @@ Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocat
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140f5f350
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint {
@@ -1585,7 +1573,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorK
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge
 
 // @f4 0x142ab26b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorKnowledge {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1593,7 +1580,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorKnowledge
 
 // @f4 0x142ab26c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge {
@@ -1688,7 +1674,6 @@ void init_DEG_1_ActorKnowledge()
 }   // namespace ns_init_DEG_1_ActorKnowledge
 
 // @f4 0x142ab2780
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge {
 extern unsigned char EmptyIdentifierSC_ActorKnowledge[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1696,7 +1681,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorKnowledge, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge
 
 // @f4 0x142ab2790
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorKnowledge {

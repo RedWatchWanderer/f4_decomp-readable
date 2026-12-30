@@ -29,7 +29,6 @@ bool CombatPtr_lambda_3917b636_operator_call(const RegistryKey* key, RegistryIte
 }   // namespace ns_CombatPtr_lambda_3917b636_operator_call
 
 // @f4 0x1409b3b90
-namespace ns_CombatPtr_lambda_4b841932_operator_call {
 // CombatPtr_lambda_4b841932_operator_call: no real name for this routine is known from the available
 // symbols. Its second argument is a handle to an object whose 32-bit state
 // word begins at offset 0x0c.
@@ -57,7 +56,6 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
     }
     return true;
 }
-}   // namespace ns_CombatPtr_lambda_4b841932_operator_call
 
 // @f4 0x1409b3be0
 namespace ns_CombatPtr_ctor {
@@ -94,7 +92,6 @@ Record* CombatPtr_ctor_CombatBehaviorThread(Record* record, const uint32_t* base
 }   // namespace ns_CombatPtr_ctor_CombatBehaviorThread
 
 // @f4 0x1409b3c20
-namespace ns_CombatPtr_GetObjectA {
 // src: reasoned name. A position: a pointer to a base and an offset from it (-1 when the base itself is meant).
 struct BasedPosition {
     char* const* base;  // 00
@@ -110,7 +107,6 @@ char* CombatPtr_GetObjectA(const BasedPosition* position)
     }
     return *position->base + offset;
 }
-}   // namespace ns_CombatPtr_GetObjectA
 
 // @f4 0x1409b3c40
 namespace ns_AutoSetCurrentCombatBehaviorThread_ctor {
@@ -155,7 +151,6 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ThreadStateGuard* guard)
 }   // namespace ns_AutoSetCurrentCombatBehaviorThread_dtor
 
 // @f4 0x1409b3ca0
-namespace ns_CombatPtr_lambda_13c8b9a4_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other);
@@ -169,7 +164,6 @@ Handle32& Handle32::CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_CombatPtr_lambda_13c8b9a4_ctor
 
 // @f4 0x1409b3cb0
 namespace ns_CombatPtr_lambda_13c8b9a4_operator_call {
@@ -296,7 +290,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr
 
 // @f4 0x142a72f40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPtr {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -304,7 +297,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPtr
 
 // @f4 0x142a72f50
 void atexit_atonexit(void* object);
@@ -359,7 +351,6 @@ void init_DEG_1_CombatPtr()
 }
 
 // @f4 0x142a72fc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPtr {
 extern unsigned char EmptyIdentifierSC_CombatPtr[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -367,7 +358,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPtr()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPtr, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPtr
 
 // @f4 0x142a72fd0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPtr {

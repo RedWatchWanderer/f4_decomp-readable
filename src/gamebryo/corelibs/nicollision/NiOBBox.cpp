@@ -1914,7 +1914,6 @@ int NiOBBox::TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 }   // namespace ns_NiOBBox_TestIntersection_NiPoint3
 
 // @f4 0x141c0bdf0
-namespace ns_NiOBBox_FindIntersection_2 {
 struct BoxVector
 {
     float x, y, z;
@@ -1994,4 +1993,3 @@ int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const
     }
     return 1;
 }
-}   // namespace ns_NiOBBox_FindIntersection_2

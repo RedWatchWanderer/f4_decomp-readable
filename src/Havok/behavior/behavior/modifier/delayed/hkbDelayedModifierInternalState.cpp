@@ -106,7 +106,6 @@ void hkbDelayedModifier_setInternalState(Dest* dest, const Source* source)
 }   // namespace ns_hkbDelayedModifier_setInternalState
 
 // @f4 0x141fcb320
-namespace ns_hkbDelayedModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -123,7 +122,6 @@ Object* hkbDelayedModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbDelayedModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbDelayedModifierInternalState_ctor
 
 // @f4 0x141fcb340
 namespace ns_hkbDelayedModifierInternalState_operator_new {

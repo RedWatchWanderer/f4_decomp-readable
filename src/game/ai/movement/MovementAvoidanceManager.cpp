@@ -2186,7 +2186,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }
 
 // @f4 0x142aae5f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementAvoidanceManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2194,7 +2193,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementAvoidanceManager
 
 // @f4 0x142aae600
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager {
@@ -2253,7 +2251,6 @@ void init_DEG_1_MovementAvoidanceManager()
 }   // namespace ns_init_DEG_1_MovementAvoidanceManager
 
 // @f4 0x142aae670
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager {
 extern unsigned char EmptyIdentifierSC_MovementAvoidanceManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2261,7 +2258,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementAvoidanceManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager
 
 // @f4 0x142aae6f0
 extern float fHk2BSScaleSC_MovementAvoidanceManager;
@@ -2337,7 +2333,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager
 
 // @f4 0x142be4fc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2352,7 +2347,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager
 
 // @f4 0x142be5020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager {

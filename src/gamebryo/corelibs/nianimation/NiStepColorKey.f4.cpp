@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x141c50840
-namespace ns_NiStepColorKey_CreateArray {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -54,4 +53,3 @@ NiAnimationKey* NiStepColorKey::CreateArray(unsigned int uiNumKeys)
 {
     return new NiStepColorKey[uiNumKeys];
 }
-}   // namespace ns_NiStepColorKey_CreateArray

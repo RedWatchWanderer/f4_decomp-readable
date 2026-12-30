@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1426b9ec0
-namespace ns_bnet_SessionResumeRequest_ctor {
 extern unsigned char str_token[];
 extern unsigned char str_client_id[];
 extern unsigned char str_login_token_login[];
@@ -50,10 +49,8 @@ C_1426b9ec0::C_1426b9ec0(__int64 value, __int64 value2)
     __int64 value6 = self + 136664;
     bnet_impl_JsonBuilder_ObjectEnd(value6);
 }
-}   // namespace ns_bnet_SessionResumeRequest_ctor
 
 // @f4 0x1426b9f90
-namespace ns_bnet_SessionResumeRequest_dtor {
 struct Member_1426b9f90 {
     ~Member_1426b9f90();   // 0x14260c2a0
 };
@@ -79,4 +76,3 @@ HttpRequest_1426b9f90::~HttpRequest_1426b9f90() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionResumeRequest_dtor

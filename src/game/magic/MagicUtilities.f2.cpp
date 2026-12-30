@@ -514,7 +514,6 @@ bool MagicUtilities::UsesResourceOnRelease(const MagicItem* apSpell, MagicSystem
 }   // namespace ns_MagicUtilities_UsesResourceOnRelease
 
 // @f4 0x140c73f10
-namespace ns_MagicUtilities_lambda_676bdbe2_operator_call {
 typedef BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ActiveEffectArray;
 
 // src: PC_PDB_2019 list type and array base, with the traversal depth inferred from its use.
@@ -597,4 +596,3 @@ BSContainer::ForEachResult lambda_676bdbe26358cb721b8ba65552e2eb11::operator()(c
     actor.ModActorValue(kTemporaryModifier, arInfo, -modifiers->fModifiers[kTemporaryModifier]);
     return BSContainer::kContinue;
 }
-}   // namespace ns_MagicUtilities_lambda_676bdbe2_operator_call

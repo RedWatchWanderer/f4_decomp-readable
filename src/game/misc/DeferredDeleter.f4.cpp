@@ -5166,7 +5166,6 @@ bool TempEffectCleanupQueue::CleanupQueue_PumpQueue_TempEffectQueuePolicy()
 }   // namespace ns_CleanupQueue_PumpQueue_TempEffectQueuePolicy
 
 // @f4 0x140d33950
-namespace ns_QueueWithOverflow_MuzzleFlash_32_Push {
 extern void* BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(void*);
 extern void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void*, void*);
 extern void* BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve(void*);
@@ -5200,7 +5199,6 @@ void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* self) {
         *item = *self;
     }
 }
-}   // namespace ns_QueueWithOverflow_MuzzleFlash_32_Push
 
 // @f4 0x140d33a00
 namespace ns_QueueWithOverflow_MovieResource_4_Push {
@@ -5262,7 +5260,6 @@ void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const S140d33a00No
 }   // namespace ns_QueueWithOverflow_MovieResource_4_Push
 
 // @f4 0x140d33b70
-namespace ns_QueueWithOverflow_Push_BSPointerHandle_2048 {
 extern uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr);
 extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr, uint32_t* a_val);
 extern uint32_t* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(void* a_ptr);
@@ -5298,7 +5295,6 @@ void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* 
         *fallback = *a_val;
     }
 }
-}   // namespace ns_QueueWithOverflow_Push_BSPointerHandle_2048
 
 // @f4 0x142bd9670
 // src: PC_PDB_2019 0x142a9f0f0: fDDUpdateBudgetMS. One definition, two functions: its dynamic initializer 0x142a9f0f0 and its atexit

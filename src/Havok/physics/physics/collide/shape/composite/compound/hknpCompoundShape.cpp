@@ -83,7 +83,6 @@ Object* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(Object* apArg1, void* apAr
 }   // namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance
 
 // @f4 0x141659fd0
-namespace ns_hknpCompoundShape_setInstanceEnabled {
 typedef uint64_t vfunc_t(...);
 
 void hkSignal1_unsigned_char_fire(uint8_t *, uint8_t);
@@ -114,7 +113,6 @@ void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t
     }
     return;
 }
-}   // namespace ns_hknpCompoundShape_setInstanceEnabled
 
 // @f4 0x14165a050
 namespace ns_hknpCompoundShape_setInstanceShapeTag {
@@ -1390,7 +1388,6 @@ HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(Ha
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly
 
 // @f4 0x14165bc50
-namespace ns_hkFreeListArray_allocate_hknpCompoundShape {
 struct Node
 {
     uint64_t unk00;
@@ -1430,7 +1427,6 @@ uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIn
     *outIndex = (uint16_t)index;
     return outIndex;
 }
-}   // namespace ns_hkFreeListArray_allocate_hknpCompoundShape
 
 // @f4 0x14165bcc0
 struct hkGeometry
@@ -1550,7 +1546,6 @@ Object* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, u
 }   // namespace ns_hknpScaledConvexShapeBase_createInPlace
 
 // @f4 0x14165bf20
-namespace ns_hkSignal1_unsigned_char_fire_hknpCompoundShape_2 {
 struct SignalSlot {
     union {
         uintptr_t next;
@@ -1593,7 +1588,6 @@ void Signal::Fire(bool arg) {
     }
     slots &= ~3ull;
 }
-}   // namespace ns_hkSignal1_unsigned_char_fire_hknpCompoundShape_2
 
 // @f4 0x14165bff0
 namespace ns_hkSignal0_fire_hknpCompoundShape_2 {

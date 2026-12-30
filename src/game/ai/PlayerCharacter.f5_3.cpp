@@ -27,7 +27,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("V16")
 #pragma push_macro("V4")
-namespace ns_PlayerCharacter_PositionPlayer {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -551,7 +550,6 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
         Actor_WarpFollowers(pPlayer, pPlayer->kLocation, pPlayer->GetHeading(), 0.0f, apCell, pWorldSpace, true, true);
     }
 }
-}   // namespace ns_PlayerCharacter_PositionPlayer
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("V16")

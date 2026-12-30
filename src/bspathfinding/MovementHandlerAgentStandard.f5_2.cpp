@@ -20,7 +20,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MovementHandlerAgentStandard_UpdateSmallDelta {
 // MovementHandlerAgentStandard::UpdateSmallDelta: one small time step of the standard movement handler.
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1062,7 +1061,6 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         break;
     }
 }
-}   // namespace ns_MovementHandlerAgentStandard_UpdateSmallDelta
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

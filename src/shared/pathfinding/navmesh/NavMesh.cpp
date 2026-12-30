@@ -186,7 +186,6 @@ uint64_t NavMesh_GetParentSpace(uint64_t self)
 }   // namespace ns_NavMesh_GetParentSpace
 
 // @f4 0x14073db80
-namespace ns_NavMesh_QNavmeshID {
 // Stand-in for the 0x14 bytes of object state that precede the field handed in.
 struct NavMeshTrailingField {
     int unk00;
@@ -196,19 +195,15 @@ int NavMesh_QNavmeshID(int* field)
 {
     return field[-5];
 }
-}   // namespace ns_NavMesh_QNavmeshID
 
 // @f4 0x14073db90
-namespace ns_NavMesh_CanChangeNavmesh {
 // Always true (a trivial override).
 bool NavMesh_CanChangeNavmesh()
 {
     return true;
 }
-}   // namespace ns_NavMesh_CanChangeNavmesh
 
 // @f4 0x14073dba0
-namespace ns_NavMesh_OnNavmeshChanged {
 // Reasoned: calls virtual 0x148 with true.
 class NavMesh_OnNavmeshChanged_Object
 {
@@ -262,15 +257,12 @@ void NavMesh_OnNavmeshChanged_Object::NavMesh_OnNavmeshChanged()
 {
     Set(true);
 }
-}   // namespace ns_NavMesh_OnNavmeshChanged
 
 // @f4 0x14073dbc0
-namespace ns_NavMesh_OnNavmeshErrorDetected {
 // Does nothing (an empty override or callback).
 void NavMesh_OnNavmeshErrorDetected()
 {
 }
-}   // namespace ns_NavMesh_OnNavmeshErrorDetected
 
 // @f4 0x14073dbd0
 namespace ns_NavMesh_ClearNavMesh {
@@ -301,12 +293,10 @@ extern "C" void NavMesh_ClearNavMesh(Cls* self)
 }   // namespace ns_NavMesh_ClearNavMesh
 
 // @f4 0x14073e230
-namespace ns_NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR {
 // Does nothing (an empty override or callback).
 void NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR()
 {
 }
-}   // namespace ns_NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR
 
 // @f4 0x14073e240
 namespace ns_NavMesh_DeleteDoorPortalFromTriangle_ushort {
@@ -343,7 +333,6 @@ void NavMesh_SetNavMeshInfo(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_NavMesh_SetNavMeshInfo
 
 // @f4 0x14073e8d0
-namespace ns_NavMesh_CreateDoorConnectionsFromNavmesh {
 // addr: 0x14073e8d0
 // src: PC_PDB_2019 0x14073e8d0
 // src: public symbol name, PC_PDB_2019 0x14073e8d0
@@ -476,7 +465,6 @@ void LocalNavMesh::NavMesh_CreateDoorConnectionsFromNavmesh()
             ref->DeleteThis();
     }
 }
-}   // namespace ns_NavMesh_CreateDoorConnectionsFromNavmesh
 
 // @f4 0x14073e9e0
 namespace ns_NavMesh_LinkSingleTriangle {
@@ -537,7 +525,6 @@ void NavMesh::LinkSingleTriangle(unsigned short aiTriIndex) {
 }   // namespace ns_NavMesh_LinkSingleTriangle
 
 // @f4 0x14073ebb0
-namespace ns_NavMesh_TryFixPortalEdgeIndices {
 namespace Navigation {
 
 struct BSNavmeshTriangle {
@@ -654,7 +641,6 @@ bool NavMesh::TryFixPortalEdgeIndices() {
   return valid;
 }
 } // namespace Navigation
-}   // namespace ns_NavMesh_TryFixPortalEdgeIndices
 
 // @f4 0x14073f0e0
 namespace ns_NavMesh_FixPortalsFromNavMeshDeletion_BSTSmartPointer {
@@ -3422,7 +3408,6 @@ bool BSTArray_CopyTo_BSNavmeshCoverEdge(const Unknown_Array* source, Unknown_Arr
 }   // namespace ns_BSTArray_CopyTo_BSNavmeshCoverEdge
 
 // @f4 0x140743d70
-namespace ns_Find_ushort_ArrayEqualFunctor_BSTArray_uint {
 struct ShortIndexArray
 {
     uint16_t* entries;
@@ -3443,10 +3428,8 @@ uint32_t ShortIndexArray::Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint
     }
     return found;
 }
-}   // namespace ns_Find_ushort_ArrayEqualFunctor_BSTArray_uint
 
 // @f4 0x140743dc0
-namespace ns_Find_ushort_ArrayEqualFunctor_uint_BSTArray {
 struct SearchKey
 {
     uint32_t value;
@@ -3475,10 +3458,8 @@ int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey*
     }
     return result;
 }
-}   // namespace ns_Find_ushort_ArrayEqualFunctor_uint_BSTArray
 
 // @f4 0x140743e10
-namespace ns_Find_unsigned_short_BSTArrayHeapAllocator_unsigned_short {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3491,7 +3472,6 @@ uint32_t FindWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint1
     }
     return result;
 }
-}   // namespace ns_Find_unsigned_short_BSTArrayHeapAllocator_unsigned_short
 
 // @f4 0x140743e60
 namespace ns_Find_unsigned_short_BSTArrayHeapAllocator_unsigned_int {
@@ -4626,7 +4606,6 @@ RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operato
 }   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign
 
 // @f4 0x140745670
-namespace ns_NiPointer_BSNavmeshObstacleData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4642,7 +4621,6 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSNavmeshObstacleData_operator_assign
 
 // @f4 0x1407456b0
 // src: REASONED; Retains the new reference before releasing the old one.
@@ -4743,7 +4721,6 @@ int BSTHashMapBase_CopyKV_operator_call_ushort(void* apArg1)
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_ushort
 
 // @f4 0x140745c40
-namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSTDefaultScatterTable {
 void BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_uint_BSTDefaultScatterTable(void* apArg1)
@@ -4753,7 +4730,6 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSTDefaultScatterTable(void* apArg1
     BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSTDefaultScatterTable
 
 // @f4 0x140745c60
 namespace ns_BSTSetBase_CopyValues_operator_call_uint {
@@ -5113,7 +5089,6 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add
 
 // @f4 0x140746130
-namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_Add {
 // One stored element: two words, a half word and a byte.  src: reasoned name
 struct Element {
     uint32_t field00;  // +0x00
@@ -5152,7 +5127,6 @@ uint32_t AddElement(ElementArray* self, const Element* value)
 
     return index;
 }
-}   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_Add
 
 // @f4 0x1407461b0
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_Add {
@@ -5986,7 +5960,6 @@ void BSNavmesh_DisabledLinkArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140746d20
-namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
 };
@@ -6024,7 +5997,6 @@ void ScrapArr::BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocato
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140746da0
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Clear {
@@ -6121,12 +6093,10 @@ void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *self,uint64_
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo
 
 // @f4 0x140746f00
-namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140746f10
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal {
@@ -6165,28 +6135,22 @@ void DoorPortalArray::BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal
 
 // @f4 0x140746f50
-namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140746f60
-namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140746f70
-namespace ns_BSTArray_ConstructDefaultItems_DisabledLink {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_DisabledLink()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_DisabledLink
 
 // @f4 0x140746f80
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshObstacleUndoData {
@@ -6216,15 +6180,12 @@ void PointerArray::BSTArray_ConstructDefaultItems_BSNavmeshObstacleUndoData(uint
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshObstacleUndoData
 
 // @f4 0x140746fb0
-namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140746fc0
-namespace ns_BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator {
 struct BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_Target
 {
     uint16_t unk00;
@@ -6243,7 +6204,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapA
         self->unk02 = r9_val;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x140746fe0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData {
@@ -6730,15 +6690,12 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x140747950
-namespace ns_BSTObjectArena_PageEnd_NavMesh {
 void* BSTObjectArena_PageEnd_NavMesh(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_NavMesh
 
 // @f4 0x140747960
-namespace ns_BSNavmeshInfo_QAdjacentMesh {
 struct IndexedTable
 {
     char pad00[0x18];
@@ -6767,7 +6724,6 @@ uint32_t BSNavmeshInfo_QAdjacentMesh(IndexedTable* table, uint16_t index)
     }
     return 0;
 }
-}   // namespace ns_BSNavmeshInfo_QAdjacentMesh
 
 // @f4 0x1407479a0
 namespace ns_BSNavmeshInfo_QAdjacentMeshCount {
@@ -6968,59 +6924,46 @@ void* BSTSingletonExplicit_BSNavmeshInfoMap_QInstance()
 }   // namespace ns_BSTSingletonExplicit_BSNavmeshInfoMap_QInstance
 
 // @f4 0x140747a80
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QKey {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QKey(void* object) {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QKey
 
 // @f4 0x140747a90
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshObstacleData {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BSNavmeshObstacleData(void* object) {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshObstacleData
 
 // @f4 0x140747aa0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSTArray_ushort {
 // Returns the object it is given unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSTArray_ushort(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSTArray_ushort
 
 // @f4 0x140747ab0
-namespace ns_BSTScatterTableEntry_QKey_ushort_BSTScatterTableDefaultKVStorage {
 // Returns the object pointer it is given.
 void* BSTScatterTableEntry_QKey_ushort_BSTScatterTableDefaultKVStorage(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ushort_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140747ac0
-namespace ns_BSTScatterTableEntry_QKey_BSNavmeshObstacleData {
 // Returns the object it is given unchanged.
 void* BSTScatterTableEntry_QKey_BSNavmeshObstacleData(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSNavmeshObstacleData
 
 // @f4 0x140747ad0
-namespace ns_BSTScatterTableEntry_QKey_BSTArray_ushort {
 // Returns the object pointer it is given.
 void* BSTScatterTableEntry_QKey_BSTArray_ushort(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSTArray_ushort
 
 // @f4 0x140747ae0
-namespace ns_BSTObjectArena_QSize_NavMesh {
 // An object with a 32-bit field at 0x38; the words below it are not read here.
 struct Word38Holder
 {
@@ -7039,7 +6982,6 @@ uint32_t BSTObjectArena_QSize_NavMesh(Word38Holder* target)
 {
     return target->word38;
 }
-}   // namespace ns_BSTObjectArena_QSize_NavMesh
 
 // @f4 0x140747af0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QValue {
@@ -7106,7 +7048,6 @@ void* BSTScatterTableEntry_QValue_BSNavmeshObstacleData(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BSNavmeshObstacleData
 
 // @f4 0x140747b40
-namespace ns_BSTScatterTableEntry_QValue_BSTArray_ushort {
 // An object whose word at 0x08 is handed out by address.
 struct Word08Target
 {
@@ -7118,7 +7059,6 @@ uint64_t* BSTScatterTableEntry_QValue_BSTArray_ushort(Word08Target* object)
 {
     return &object->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSTArray_ushort
 
 // @f4 0x140747b50
 // src: reasoned name
@@ -7454,7 +7394,6 @@ extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(void* self, uint16_t* ke
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ushort
 
 // @f4 0x140747fe0
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7468,10 +7407,8 @@ void BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast(void* storage, uin
                               moved, 2);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140748040
-namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7485,10 +7422,8 @@ void BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast(void* stor
                               moved, 12);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1407480a0
-namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7502,10 +7437,8 @@ void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast(void* storage, 
                               moved, 24);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140748100
-namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast {
 // BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast: removes a run of 16-byte records from an array without keeping the order: each record in the run
 // is destroyed (its counted pointer at +0 releases its object, the last release deletes it), the gap is filled from
 // the end of the array (as many records as the run has, or the tail after it when that is shorter), and the size
@@ -7558,7 +7491,6 @@ void CountedRecordArray::BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAlloca
     base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(CountedRecord));
     base.size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1407481c0
 namespace ns_BSTObjectArena_Reserve_NavMesh {
@@ -8706,7 +8638,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh
 
 // @f4 0x142a64710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh {
 extern unsigned char EmptyIdentifierSC_NavMesh[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8714,7 +8645,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMesh, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh
 
 // @f4 0x142a64780
 namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMesh {

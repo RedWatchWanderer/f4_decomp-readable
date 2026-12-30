@@ -677,7 +677,6 @@ void atexit_autoRegisterMovementMessagePlayIdle()
 }
 
 // @f4 0x142537ff0
-namespace ns_MovementMessagePlayIdle_Write {
 extern "C" void MovementCorrection_Write(void* self, void* arg);
 
 struct Cls_142537ff0 {
@@ -703,4 +702,3 @@ extern "C" void MovementMessagePlayIdle_Write(Cls_142537ff0* self, void* obj)
     typedef void (*Fn0)(void*, uint32_t*);
     reinterpret_cast<Fn0>(vtable[0])(obj, &self->unkA0);
 }
-}   // namespace ns_MovementMessagePlayIdle_Write

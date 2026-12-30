@@ -268,7 +268,6 @@ float GetTotalBuoyancy(const hknpBody& arBody)
 }   // namespace ns_TESHavokUtilities_GetTotalBuoyancy
 
 // @f4 0x14063bac0
-namespace ns_TESHavokUtilities_GetMaterialBuoyancy {
 struct Result0;
 
 struct Result0
@@ -289,7 +288,6 @@ float TESHavokUtilities_GetMaterialBuoyancy()
 	}
 	return 0.0f;
 }
-}   // namespace ns_TESHavokUtilities_GetMaterialBuoyancy
 
 // @f4 0x14063baf0
 namespace ns_TESHavokUtilities_FindBodyIdRef {
@@ -466,7 +464,6 @@ bool TESHavokUtilities_CheckTransChangeCallback(Task* task)
 }   // namespace ns_TESHavokUtilities_CheckTransChangeCallback
 
 // @f4 0x14063bd30
-namespace ns_TESHavokUtilities_InspectHavokObjects {
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(void* owner, void* value);
 
@@ -475,7 +472,6 @@ void TESHavokUtilities_InspectHavokObjects(void* owner, void* value)
     void* saved = value;
     BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(owner, &saved);
 }
-}   // namespace ns_TESHavokUtilities_InspectHavokObjects
 
 // @f4 0x14063bdc0
 namespace ns_TESHavokUtilities_Should3DRagDoll {
@@ -4071,14 +4067,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShav
 }
 
 // @f4 0x1429d9c10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities
 
 // @f4 0x1429d9c20
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities;
@@ -4128,7 +4122,6 @@ void init_DEG_1_TEShavokUtilities()
 }
 
 // @f4 0x1429d9c90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities {
 extern unsigned char EmptyIdentifierSC_TEShavokUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4136,7 +4129,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TEShavokUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities
 
 // @f4 0x1429d9ca0
 extern float fHk2BSScaleSC_TEShavokUtilities;

@@ -379,7 +379,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple
 
 // @f4 0x1425361e0
-namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -392,7 +391,6 @@ void* BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_ctor(void* ar
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142536240
 namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor {
@@ -612,7 +610,6 @@ uint32_t MovementMessageWarpToLocationArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation
 
 // @f4 0x1425364c0
-namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear {
 // Clears an array of 0x50-byte polymorphic elements: destroys each element in place and, when asked to, frees the
 // array's block.
 
@@ -654,7 +651,6 @@ void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocato
 		allocator.Deallocate();
 	base.size = 0;
 }
-}   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142536530
 namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation {
@@ -686,7 +682,6 @@ void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t start, u
 
 // @f4 0x142536600
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -697,7 +692,6 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142536620

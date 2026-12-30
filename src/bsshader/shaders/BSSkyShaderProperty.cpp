@@ -147,7 +147,6 @@ void LoadBinary(BSSkyShaderPropertyView* property, SkyShaderStream& stream)
 }   // namespace ns_BSSkyShaderProperty_LoadBinary
 
 // @f4 0x14287c090
-namespace ns_BSSkyShaderProperty_LinkObject {
 void BSShaderProperty_LinkObject();
 
 void BSSkyShaderProperty_LinkObject(void)
@@ -155,7 +154,6 @@ void BSSkyShaderProperty_LinkObject(void)
     BSShaderProperty_LinkObject();
     return;
 }
-}   // namespace ns_BSSkyShaderProperty_LinkObject
 
 // @f4 0x14287c0a0
 void BSShaderProperty_RegisterStreamables();
@@ -208,7 +206,6 @@ void BSSkyShaderProperty::SaveBinary(SkyPropertyStream* stream)
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
 // @f4 0x14287c110
-namespace ns_BSSkyShaderProperty_IsEqual {
 void BSShaderProperty_IsEqual();
 
 void BSSkyShaderProperty_IsEqual(void)
@@ -216,7 +213,6 @@ void BSSkyShaderProperty_IsEqual(void)
     BSShaderProperty_IsEqual();
     return;
 }
-}   // namespace ns_BSSkyShaderProperty_IsEqual
 
 // @f4 0x14287c120
 namespace ns_BSSkyShaderProperty_CreateObject {
@@ -446,7 +442,6 @@ unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
 }
 
 // @f4 0x14287c620
-namespace ns_BSSkyShaderProperty_ForEachTexture {
 struct SkyTexture;
 class SkyTextureVisitor {
 public:
@@ -469,10 +464,8 @@ int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVi
     }
     return status;
 }
-}   // namespace ns_BSSkyShaderProperty_ForEachTexture
 
 // @f4 0x14287c680
-namespace ns_CreateNS_BSSkyShaderProperty_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSSkyShaderProperty_CreateObject();
 
@@ -481,7 +474,6 @@ void CreateNS_BSSkyShaderProperty_Create(void)
     BSSkyShaderProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSSkyShaderProperty_Create
 
 // @f4 0x14287c690
 extern int MemoryManager_Instance_uiinitFence;

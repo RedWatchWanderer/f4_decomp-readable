@@ -15,7 +15,6 @@
 // @f4 0x140c853d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_SummonCreatureEffect_Start {
 // SummonCreatureEffect::Start: picks where the summoned creature appears and starts the placement visual there.
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -248,6 +247,5 @@ void SummonCreatureEffect::Start()
         }
     }
 }
-}   // namespace ns_SummonCreatureEffect_Start
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -12,7 +12,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141cfdb20
-namespace ns_BSPSysSubTexModifier_CopyMembers {
 struct CopyableRecord
 {
     char base[0x30];
@@ -33,7 +32,6 @@ void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* de
     dest->values[5] = source->values[5];
     dest->values[6] = source->values[6];
 }
-}   // namespace ns_BSPSysSubTexModifier_CopyMembers
 
 // @f4 0x141cfdb70
 namespace ns_BSPSysSubTexModifier_LoadBinary {

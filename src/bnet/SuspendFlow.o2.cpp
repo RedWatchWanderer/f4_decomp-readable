@@ -8,7 +8,6 @@
 #include "shared/QueueEntry.h"
 
 // @f4 0x1425fc040
-namespace ns_bnet_SuspendFlow_dtor {
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
 extern void bnet_ProducerConsumerQueue_QueueInternal_dtor(void*);
 extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
@@ -29,4 +28,3 @@ struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){
 class bnet_SuspendFlow_dtor : public ImplStorage, public ObservableStorage { public: CallbackHandle callback; virtual ~bnet_SuspendFlow_dtor(); };
 // src: RTTI SuspendFlow destructor and its Job, IJobCollection and operation vtables, 0x1425fc040
 bnet_SuspendFlow_dtor::~bnet_SuspendFlow_dtor(){bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(static_cast<ObservableStorage*>(this));}
-}   // namespace ns_bnet_SuspendFlow_dtor

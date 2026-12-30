@@ -97,7 +97,6 @@ void CombatAnimation_Check(Object* apThis)
 }   // namespace ns_CombatAnimation_Check
 
 // @f4 0x140ff98d0
-namespace ns_CombatAnimation_Execute {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -114,7 +113,6 @@ void CombatAnimation_Execute(__int64 self)
     ((vc0*)((__int64)(self)))->s5();
     return;
 }
-}   // namespace ns_CombatAnimation_Execute
 
 // @f4 0x140ff98e0
 namespace ns_CombatAnimation_ExecuteTween_NiPoint3 {
@@ -1937,7 +1935,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAnimation()
 }
 
 // @f4 0x142be9df0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1952,7 +1949,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation
 
 // @f4 0x142be9e50
 // Same code as 0x140043a30 (matched). Original name unknown.

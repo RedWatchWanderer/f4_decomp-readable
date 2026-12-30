@@ -18,7 +18,6 @@
 #include "types/BGSLocation.h"
 
 // @f4 0x1403726a0
-namespace ns_BGSEncounterZone_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -32,10 +31,8 @@ PairB220* BGSEncounterZone_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSEncounterZone_lambda_3763db3e_ctor
 
 // @f4 0x1403726c0
-namespace ns_BGSEncounterZone_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -58,17 +55,14 @@ bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSEncounterZone_lambda_3763db3e_operator_call
 
 // @f4 0x140372700
-namespace ns_BGSEncounterZone_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSEncounterZone_lambda_3917b636_ctor
 
 // @f4 0x140372710
 namespace ns_BGSEncounterZone_lambda_3917b636_operator_call {
@@ -115,7 +109,6 @@ bool BGSEncounterZone_lambda_4b841932_operator_call(void* unused, Record** recor
 }   // namespace ns_BGSEncounterZone_lambda_4b841932_operator_call
 
 // @f4 0x1403727d0
-namespace ns_BGSEncounterZone_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -139,10 +132,8 @@ int BGSEncounterZone_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_BGSEncounterZone_lambda_b4f61d57_operator_call
 
 // @f4 0x140372830
-namespace ns_BGSEncounterZone_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -167,7 +158,6 @@ int BGSEncounterZone_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unus
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSEncounterZone_lambda_8070c6ed_operator_call
 
 // @f4 0x140372950
 namespace ns_BGSEncounterZone_ctor {
@@ -507,7 +497,6 @@ void BGSEncounterZone_SetAttachTime(DisplayState* display, uint32_t value)
 }   // namespace ns_BGSEncounterZone_SetAttachTime
 
 // @f4 0x140372d10
-namespace ns_BGSEncounterZone_ShouldCellRecalc {
 uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
 bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
@@ -520,7 +509,6 @@ bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     return static_cast<uint32_t>(callResult1) < value3;
 }
-}   // namespace ns_BGSEncounterZone_ShouldCellRecalc
 
 // @f4 0x140372d50
 namespace ns_BGSEncounterZone_SetZoneLevel {
@@ -600,7 +588,6 @@ uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
 }   // namespace ns_BGSEncounterZone_GetCalcedZoneLevel
 
 // @f4 0x140372df0
-namespace ns_BGSEncounterZone_DetermineLevel {
 extern "C" uint16_t BGSEncounterZone_GetCalcedZoneLevel(void* self);
 
 extern "C" void BGSEncounterZone_DetermineLevel(void* self)
@@ -615,7 +602,6 @@ extern "C" void BGSEncounterZone_DetermineLevel(void* self)
         func(self, 0x80000000U);
     }
 }
-}   // namespace ns_BGSEncounterZone_DetermineLevel
 
 // @f4 0x140372e30
 namespace ns_BGSEncounterZone_ShouldReset {
@@ -1280,7 +1266,6 @@ void* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName(UnkObjec
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName
 
 // @f4 0x1403738e0
-namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType {
 class EncounterZoneFormFactory
 {
 public:
@@ -1292,10 +1277,8 @@ unsigned int EncounterZoneFormFactory::ConcreteObjectFormFactory_BGSEncounterZon
 {
     return 61;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType
 
 // @f4 0x1403738f0
-namespace ns_BGSEncounterZone_QDetachTime {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1304,17 +1287,14 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BGSEncounterZone_QDetachTime(Owner* p) { return p->value; }
-}   // namespace ns_BGSEncounterZone_QDetachTime
 
 // @f4 0x140373900
-namespace ns_BGSLocation_QLocationCleared {
 // movzx eax, byte ptr [rcx + 0x134]. // src: reasoned name
 
 unsigned char BGSLocation_QLocationCleared(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BGSLocation *)self)->bCleared;
 }
-}   // namespace ns_BGSLocation_QLocationCleared
 
 // @f4 0x140373910
 namespace ns_BGSEncounterZone_QMatchPCBelowMin {
@@ -1477,7 +1457,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnc
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
 
 // @f4 0x1429ca8e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1485,7 +1464,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone
 
 // @f4 0x1429ca8f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone {
@@ -1569,7 +1547,6 @@ void init_DEG_1_BGSEncounterZone()
 }   // namespace ns_init_DEG_1_BGSEncounterZone
 
 // @f4 0x1429ca980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone {
 extern unsigned char EmptyIdentifierSC_BGSEncounterZone[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1577,7 +1554,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEncounterZone, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone
 
 // @f4 0x1429ca990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone {

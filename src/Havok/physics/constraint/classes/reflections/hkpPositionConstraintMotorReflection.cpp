@@ -59,7 +59,6 @@ void* getVtablehkpPositionConstraintMotor()
 }   // namespace ns_getVtablehkpPositionConstraintMotor
 
 // @f4 0x141ddf5d0
-namespace ns_hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor {
 // src: PC_PDB_2019 0x141ddf5d0  hkEnum<hkpConstraintMotor::MotorType,signed char>::hkEnum<hkpConstraintMotor::MotorType,signed char>()
 struct hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor
 {
@@ -69,7 +68,6 @@ struct hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor
 hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor::hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor
 
 // @f4 0x141ddf5e0
 namespace ns_hkpConstraintMotor_ctor {

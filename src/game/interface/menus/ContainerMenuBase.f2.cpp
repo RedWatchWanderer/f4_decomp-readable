@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x140b0aa80
-namespace ns_ContainerMenuBase_HandleEvent {
 // src: PC_PDB_2019 0x140b0aa80
 extern const float fContainerMenu_ThumbstickAxisMin_uValue_str; // thumbstick dead zone (0.35)
 extern const float fContainerMenu_MaxZoomDistance_uValue_str; // maximum zoom (40.0)
@@ -66,4 +65,3 @@ void ContainerMenuBase::HandleEvent(const ThumbstickEvent* apEvent)
         }
     }
 }
-}   // namespace ns_ContainerMenuBase_HandleEvent

@@ -462,7 +462,6 @@ void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, LoadContext* context)
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 
 // @f4 0x141c35210
-namespace ns_NiBSplineBasis_float_3_SaveBinary {
 class DispatchInterface_1c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -481,7 +480,6 @@ uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiBSplineBasis_float_3_SaveBinary
 
 // @f4 0x142af15d0
 namespace ns_init_NiBSplineBasisData_ms_RTTI {

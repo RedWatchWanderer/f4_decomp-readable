@@ -8,11 +8,9 @@
 #include "shared/hkArr.h"
 
 // @f4 0x141a5e840
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage {
 void finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage
 
 // @f4 0x141a5e850
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree32Storage {
@@ -53,11 +51,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree32Storage
 
 // @f4 0x141a5e8c0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree48Storage {
 void finishLoadedObjecthkcdDynamicTreeDefaultTree48Storage()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree48Storage
 
 // @f4 0x141a5e8d0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree48Storage {
@@ -98,11 +94,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree48Storage
 
 // @f4 0x141a5e940
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage {
 void finishLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage
 
 // @f4 0x141a5e950
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage {
@@ -143,7 +137,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage
 
 // @f4 0x141a5e9c0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage {
 // src: PC_PDB_2019 0x141a5e9c0
 class hkBaseObject {
 public:
@@ -151,7 +144,6 @@ public:
 };
 
 void hkBaseObject::finishLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage() {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage
 
 // @f4 0x141a5e9d0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage {
@@ -192,11 +184,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage
 
 // @f4 0x141a5ea40
-namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16 {
 void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16
 
 // @f4 0x141a5ea50
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16 {
@@ -237,11 +227,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16
 
 // @f4 0x141a5eac0
-namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32 {
 void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32
 
 // @f4 0x141a5ead0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32 {
@@ -282,7 +270,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32
 
 // @f4 0x141a5eb40
-namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16 {
 // src: PC_PDB_2019 0x141a5eb40
 // Havok reflection "finish loaded object" hook for the dynamic tree storage
 // type. The reflection metadata needs no post-load fixup for this type, so
@@ -291,7 +278,6 @@ void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16(
     void* p, void* finishing)
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16
 
 // @f4 0x141a5eb50
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16 {
@@ -332,7 +318,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16
 
 // @f4 0x141a5ebc0
-namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr {
 // src: PC_PDB_2019 0x141a5ebc0
 // Havok reflection "finish loaded object" hook for the dynamic tree storage
 // type. The reflection metadata needs no post-load fixup for this type, so
@@ -341,7 +326,6 @@ void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr(
     void* p, void* finishing)
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr
 
 // @f4 0x141a5ebd0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr {

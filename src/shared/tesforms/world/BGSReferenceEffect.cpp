@@ -339,14 +339,12 @@ void BGSReferenceEffect::InitializeData()
 }
 
 // @f4 0x14038d9e0
-namespace ns_BGSReferenceEffect_Data_Clear {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
 }
-}   // namespace ns_BGSReferenceEffect_Data_Clear
 
 // @f4 0x14038da00
 namespace ns_BGSReferenceEffect_Data_LoadFrom {
@@ -418,14 +416,12 @@ void BGSReferenceEffect::Data::LoadFrom(const BSStreamer::ScrapStreamer& arStrea
 }   // namespace ns_BGSReferenceEffect_Data_LoadFrom
 
 // @f4 0x14038dae0
-namespace ns_BGSReferenceEffect_lambda_4a57735c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSReferenceEffect_lambda_4a57735c_ctor
 
 // @f4 0x14038daf0
 namespace ns_BGSReferenceEffect_lambda_4a57735c_operator_call {
@@ -777,7 +773,6 @@ void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName(UnkObje
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName
 
 // @f4 0x14038e030
-namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectType {
 class ReferenceEffectFormFactory
 {
 public:
@@ -789,10 +784,8 @@ unsigned int ReferenceEffectFormFactory::ConcreteObjectFormFactory_BGSReferenceE
 {
     return 89;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectType
 
 // @f4 0x1429cb040
-namespace ns_init_sRefEffectFactory {
 extern void* sRefEffectFactory;
 extern void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -805,4 +798,3 @@ void init_sRefEffectFactory()
 	sRefEffectFactory = ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_vftable;
 	atexit_atonexit(atexit_sRefEffectFactory);
 }
-}   // namespace ns_init_sRefEffectFactory

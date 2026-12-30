@@ -163,7 +163,6 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
 }   // namespace ns_BGSProcedureRange_UpdateSpeed
 
 // @f4 0x140018920
-namespace ns_BGSProcedureRangeExecState_IsWaypointInvalid {
 extern float real_3c23d70a;
 
 struct Element {
@@ -229,7 +228,6 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
     } while (reinterpret_cast<Element*>(f - 3) != end);
     return false;
 }
-}   // namespace ns_BGSProcedureRangeExecState_IsWaypointInvalid
 
 // @f4 0x140018da0
 namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor {
@@ -837,7 +835,6 @@ float CalculateRangingSpeed(RangeActor *actor, RangeActor *other, float deltaTim
 }   // namespace ns_CalculateRangingSpeed
 
 // @f4 0x140024de0
-namespace ns_MovementParameters_Read {
 class MovementParameterStream
 {
 public:
@@ -887,7 +884,6 @@ void MovementParameters::Read(MovementParameterStream& stream)
     ClampBlendWeight(blendWeights[2]);
     return stream.Serialize(turnRate);
 }
-}   // namespace ns_MovementParameters_Read
 
 // @f4 0x1400269b0
 namespace ns_NiPoint3_Unitize {

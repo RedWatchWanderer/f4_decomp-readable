@@ -6,7 +6,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x141f799f0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_solveBendLinkBatch {
 // This unit's float comparison mask table, declared 16-byte aligned.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclBendLinkConstraintSet
 
@@ -100,5 +99,4 @@ void solveBendLinkBatch(int batchSize, hkVector4f* positions, hclSimClothData::P
         positions[particleB].subMul(correction, invMassB);
     }
 }
-}   // namespace ns_solveBendLinkBatch
 #pragma pop_macro("HK_MASKTOCMP_F")

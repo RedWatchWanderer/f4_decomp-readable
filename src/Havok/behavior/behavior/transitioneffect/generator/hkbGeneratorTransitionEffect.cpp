@@ -637,7 +637,6 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(hkFinishLoadedObjectF
 }   // namespace ns_hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418d3e00
-namespace ns_hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 struct HkbGeneratorSub
 {
     uint64_t unk00;
@@ -684,7 +683,6 @@ HkbTransitionEffect* hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag(HkbTransi
     object->unk90 = 0;
     return object;
 }
-}   // namespace ns_hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418d3e40
 namespace ns_hkbTransitionEffect_dtor {

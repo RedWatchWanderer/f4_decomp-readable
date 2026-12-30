@@ -659,7 +659,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_38()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_38
 
 // @f4 0x142b18aa0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39 {
 // Handler options; only the bit set is initialised.
 struct HandlerFlags
 {
@@ -687,7 +686,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39()
 {
     Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCSeconds);
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39
 
 // @f4 0x142b18ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_40 {
@@ -1391,7 +1389,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15
 
 // @f4 0x142b19160
-namespace ns_init_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers {
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_4;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_5;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_6;
@@ -1412,7 +1409,6 @@ void init_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers()
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_7 = real_3ff0000000000000;
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_8 = real_4008000000000000;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers
 
 // @f4 0x142b191b0
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_Function_f {

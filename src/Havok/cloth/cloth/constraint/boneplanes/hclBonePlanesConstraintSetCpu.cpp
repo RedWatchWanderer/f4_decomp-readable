@@ -103,7 +103,6 @@ hclBonePlanesConstraintSet::~hclBonePlanesConstraintSet() throw()
 }   // namespace ns_hclBonePlanesConstraintSet_dtor
 
 // @f4 0x141f7e9d0
-namespace ns_hclBonePlanesConstraintSet_spuSupported {
 // A one-byte result returned through memory.
 struct Result
 {
@@ -122,7 +121,6 @@ Result Object::hclBonePlanesConstraintSet_spuSupported()
 {
     return Result(1);
 }
-}   // namespace ns_hclBonePlanesConstraintSet_spuSupported
 
 // @f4 0x141f7e9e0
 class hclBonePlanesConstraintSet;
@@ -133,7 +131,6 @@ unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesCons
 }
 
 // @f4 0x141f7e9f0
-namespace ns_hclBonePlanesConstraintSet_getTransformSetUsage {
 struct hclTransformSetUsage {
     enum Component {
         COMPONENT_TRANSLATION = 0,
@@ -163,7 +160,6 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
         tracker->flagTransformRead(m_setIdx, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
     }
 }
-}   // namespace ns_hclBonePlanesConstraintSet_getTransformSetUsage
 
 // @f4 0x141f7ea60
 // When a_amount is positive, forwards to hclBonePlanesConstraintSet_applyBonePlanes (a_alternate set) or hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor with the same arguments.

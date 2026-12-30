@@ -17,7 +17,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x140560bf0
-namespace ns_BGSEntryPoint_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,10 +30,8 @@ PairB220* BGSEntryPoint_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSEntryPoint_lambda_3763db3e_ctor
 
 // @f4 0x140560c10
-namespace ns_BGSEntryPoint_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,17 +54,14 @@ bool HolderStub::BGSEntryPoint_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSEntryPoint_lambda_3763db3e_operator_call
 
 // @f4 0x140560c50
-namespace ns_BGSEntryPoint_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSEntryPoint_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSEntryPoint_lambda_3917b636_ctor
 
 // @f4 0x140560c60
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -960,7 +954,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSEntryPoint()
 }
 
 // @f4 0x142b6d1b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPoint {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -975,4 +968,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPoint

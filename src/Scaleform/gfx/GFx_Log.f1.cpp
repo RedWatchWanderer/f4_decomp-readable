@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142129e50
-namespace ns_Scaleform_GFx_Format_Color {
 namespace Scaleform {
 
 namespace Render {
@@ -61,4 +60,3 @@ char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
 
 }
 }
-}   // namespace ns_Scaleform_GFx_Format_Color

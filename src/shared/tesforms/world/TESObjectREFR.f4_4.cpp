@@ -13,7 +13,6 @@
 #include "types/BGSObjectInstanceExtra.h"
 
 // @f4 0x140402d50
-namespace ns_TESObjectREFR_InitModHavok_bhkWorld {
 
 class bhkNPWorld;
 class hknpBSWorld;
@@ -279,4 +278,3 @@ void TESObjectREFR::InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSOb
     }
     UnlockWorld(lockedWorld, mode);
 }
-}   // namespace ns_TESObjectREFR_InitModHavok_bhkWorld

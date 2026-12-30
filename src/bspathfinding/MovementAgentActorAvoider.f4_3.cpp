@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b3da80
-namespace ns_init_fAvoidNodeRadiusAddSC {
 // dynamic initializer for 'fAvoidNodeRadiusAddSC'  // src: PDB 1.10.155
 
 extern unsigned tls_index;                        // _tls_index
@@ -31,4 +30,3 @@ __int64 init_fAvoidNodeRadiusAddSC()
 
     return atexit_atonexit((__int64)atexit_fAvoidNodeRadiusAddSC);
 }
-}   // namespace ns_init_fAvoidNodeRadiusAddSC

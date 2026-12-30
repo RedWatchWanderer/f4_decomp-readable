@@ -12,14 +12,11 @@
 #include "types/NiBSplineTransformInterpolator.h"
 
 // @f4 0x141c393a0
-namespace ns_NiBSplineTransformInterpolator_CopyMembers {
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
 struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned field44;unsigned field48;unsigned field4c;unsigned field50;unsigned field54;unsigned field58;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
 void Object::NiBSplineTransformInterpolator_CopyMembers(Object* destination,Clone& clone){NiBSplineInterpolator_CopyMembers(destination,clone);destination->field30=field30;destination->field34=field34;destination->field38=field38;destination->field3c=field3c;destination->field40=field40;destination->field44=field44;destination->field48=field48;destination->field4c=field4c;destination->field50=field50;destination->field54=field54;destination->field58=field58;}
-}   // namespace ns_NiBSplineTransformInterpolator_CopyMembers
 
 // @f4 0x141c39410
-namespace ns_NiBSplineTransformInterpolator_LoadBinary {
 extern "C" void NiBSplineInterpolator_LoadBinary(void* self);
 extern "C" void NiQuatTransform_LoadBinary(void* self, void* param);
 
@@ -70,7 +67,6 @@ extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* 
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 }
-}   // namespace ns_NiBSplineTransformInterpolator_LoadBinary
 
 // @f4 0x141c394b0
 void NiBSplineInterpolator_LinkObject();
@@ -91,7 +87,6 @@ bool NiBSplineTransformInterpolator_RegisterStreamables()
 }
 
 // @f4 0x141c394e0
-namespace ns_NiBSplineTransformInterpolator_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class SplineBinaryStream {
 public:
@@ -150,7 +145,6 @@ void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineSt
     SplineSaveBinary(stream, interpolator->rotationHandle);
     SplineSaveBinary(stream, interpolator->scaleHandle);
 }
-}   // namespace ns_NiBSplineTransformInterpolator_SaveBinary
 
 // @f4 0x141c39580
 namespace ns_NiBSplineTransformInterpolator_IsEqual {
@@ -404,7 +398,6 @@ void NiBSplineTransformInterpolator_SetPoseRotate(Interpolator* interpolator, co
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseRotate
 
 // @f4 0x141c39a70
-namespace ns_NiBSplineTransformInterpolator_SetPoseScale {
 struct StandInStruct {
     uint8_t pad0[0x20];
     uint64_t field20;
@@ -423,7 +416,6 @@ void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value
         obj->field58 = 0xffff;
     }
 }
-}   // namespace ns_NiBSplineTransformInterpolator_SetPoseScale
 
 // @f4 0x141c39a90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

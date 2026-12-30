@@ -284,7 +284,6 @@ void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(RefCounte
 }   // namespace ns_hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount
 
 // @f4 0x142ae2240
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils {
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -292,4 +291,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSiStateTaggingUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils

@@ -61,7 +61,6 @@ uint32_t NiTCBRotKey_RegisterLoader()
 }   // namespace ns_NiTCBRotKey_RegisterLoader
 
 // @f4 0x141c54080
-namespace ns_NiTCBRotKey_RegisterSupportedFunctions {
 extern "C" {
 void NiTCBRotKey_Interpolate(void);
 void NiTCBRotKey_Equal(void);
@@ -88,10 +87,8 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_interpd2s[idx] = 0;
     NiAnimationKey_ms_inserts[idx] = (void*)&NiTCBRotKey_Insert;
 }
-}   // namespace ns_NiTCBRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c54260
-namespace ns_NiTCBRotKey_LoadBinary {
 struct SaveStream
 {
     virtual void Close();
@@ -133,7 +130,6 @@ void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer)
     writer->stream->WriteValue(record->secondValue);
     writer->stream->WriteValue(record->thirdValue);
 }
-}   // namespace ns_NiTCBRotKey_LoadBinary
 
 // @f4 0x141c542f0
 namespace ns_NiTCBRotKey_SaveToStream {
@@ -499,7 +495,6 @@ void NiTCBRotKey::CalculateDVals(const NiTCBRotKey* pPrev, const NiTCBRotKey* pN
 }   // namespace ns_NiTCBRotKey_CalculateDVals
 
 // @f4 0x141c54e10
-namespace ns_NiTCBRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
 struct Object
@@ -514,7 +509,6 @@ Object* NiTCBRotKey_ctor(Object* object)
     NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }
-}   // namespace ns_NiTCBRotKey_ctor
 
 // @f4 0x141c54e40
 extern int NiTCBRotKeyautoloaderresult;

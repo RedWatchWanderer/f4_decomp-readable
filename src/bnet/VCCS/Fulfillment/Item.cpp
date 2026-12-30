@@ -7,7 +7,6 @@
 #include <type_traits>
 
 // @f4 0x14268c140
-namespace ns_bnet_VCCS_Fulfillment_Item_dtor {
 extern "C" void bnet_VCCS_Fulfillment_Details_dtor(void*) throw(...);
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -48,7 +47,6 @@ LocalS::~LocalS() {
         flag = 0;
     }
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_Item_dtor
 
 // @f4 0x14268f020
 namespace ns_bnet_VCCS_Fulfillment_Item_ctor {

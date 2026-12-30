@@ -504,7 +504,6 @@ void UnitTestMemoryHeap::DeallocateWithoutDefragment(HeapBlock* apPointer)
 }   // namespace ns_UnitTestMemoryHeap_DeallocateWithoutDefragment
 
 // @f4 0x141b1a7a0
-namespace ns_UnitTestMemoryHeap_QLargeBlockTree {
 unsigned long long AbstractHeap_GetLargeFreeTreeForSize(unsigned int size);
 
 // src: reasoned layout: a table of pointers at +0x1a8
@@ -518,7 +517,6 @@ void* UnitTestMemoryHeap_QLargeBlockTree(const Heap_141b1a7a0* heap, unsigned in
 {
     return heap->bins[AbstractHeap_GetLargeFreeTreeForSize(size)];
 }
-}   // namespace ns_UnitTestMemoryHeap_QLargeBlockTree
 
 // @f4 0x141b1a820
 namespace ns_MemoryHeap_scalar_deleting_dtor {
@@ -585,7 +583,6 @@ extern "C" MemoryHeap_141b1a820* UnitTestMemoryHeap_scalar_deleting_dtor(MemoryH
 }   // namespace ns_UnitTestMemoryHeap_scalar_deleting_dtor
 
 // @f4 0x141b1a9c0
-namespace ns_AbstractHeap_PointerInHeap {
 // src: reasoned layout: a block base at +0x80 and its size at +0x48
 struct Heap_141b1a9c0 {
     char unk00[0x48];
@@ -599,10 +596,8 @@ bool AbstractHeap_PointerInHeap(const Heap_141b1a9c0* heap, const char* address)
 {
     return address >= heap->base && address < heap->base + heap->size;
 }
-}   // namespace ns_AbstractHeap_PointerInHeap
 
 // @f4 0x141b1a9e0
-namespace ns_HeapBlock_Prev {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -611,7 +606,6 @@ struct UnkObject {
 void* HeapBlock_Prev(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_HeapBlock_Prev
 
 // @f4 0x141b1a9f0
 // src: reasoned; sets bit 61 of the word. Name unknown.

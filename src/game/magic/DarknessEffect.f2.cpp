@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140c5a150
-namespace ns_DarknessEffect_Start {
 class MagicTarget;
 class NiAVObject;
 
@@ -192,4 +191,3 @@ void DarknessEffect_Start(DarknessEffectView* effect)
         BSShaderManager_RecursiveSetForcedDarkness(actor->v140(), value);
     }
 }
-}   // namespace ns_DarknessEffect_Start

@@ -303,12 +303,10 @@ bool hknpSolverScheduler::executeTask(const hknpSimulationThreadContext& threadC
 }   // namespace ns_hknpSolverScheduler_executeTask
 
 // @f4 0x1419e19b0
-namespace ns_hasMoreElements {
 bool hasMoreElements(const int* left, const int* right)
 {
     return *left > *right;
 }
-}   // namespace ns_hasMoreElements
 
 // @f4 0x1419e19c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -692,7 +692,6 @@ bool BSFadeNode::ShouldUpdate(NiCamera* apCamera, float afDistMult)
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1427d1cf0
-namespace ns_BSFadeNode_SetRange {
 extern int32_t BSFadeNode_iMinNearDistance_uValue_str;
 
 struct Object
@@ -724,7 +723,6 @@ void Object::BSFadeNode_SetRange(float afNearDist, float afFarDist)
         this->fFarDistSqr = afFarDist;
     }
 }
-}   // namespace ns_BSFadeNode_SetRange
 
 // @f4 0x1427d1d50
 namespace ns_BSFadeNode_CheckFadeRadius {
@@ -979,7 +977,6 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
 }   // namespace ns_BSFadeNode_ComputeFadeAmount
 
 // @f4 0x1427d32d0
-namespace ns_BSFadeNode_QFading {
 extern "C" {
     extern float real_3f800000;
 }
@@ -999,4 +996,3 @@ extern "C" bool BSFadeNode_QFading(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_BSFadeNode_QFading

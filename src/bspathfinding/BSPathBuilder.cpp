@@ -108,7 +108,6 @@ void IPathBuilder_dtor(void* self)
 }   // namespace ns_IPathBuilder_dtor
 
 // @f4 0x142520460
-namespace ns_IPathBuilderTracker_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -119,7 +118,6 @@ void IPathBuilderTracker_dtor(void* self)
 {
     *(void**)self = IPathBuilderTracker_vftable;
 }
-}   // namespace ns_IPathBuilderTracker_dtor
 
 // @f4 0x142520480
 namespace ns_IPathBuilderTracker_Message {
@@ -1885,7 +1883,6 @@ void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocati
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
 
 // @f4 0x142528200
-namespace ns_Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool {
 struct Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct {
     uint64_t unk00;
     uint8_t* data;
@@ -1914,7 +1911,6 @@ extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_
     }
     return idx;
 }
-}   // namespace ns_Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool
 
 // @f4 0x142528250
 namespace ns_Find_bool_BSScrapArrayAllocator_bool {
@@ -2132,7 +2128,6 @@ PointerListB* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationDat
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_ctor
 
 // @f4 0x142528500
-namespace ns_BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor {
 void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis)
@@ -2140,7 +2135,6 @@ void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis)
 	BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor
 
 // @f4 0x142528520
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor {
@@ -3614,12 +3608,10 @@ uint32_t Object::BSVirtualPathingNode_HasActualLocation() const
 }   // namespace ns_BSVirtualPathingNode_HasActualLocation
 
 // @f4 0x142529ac0
-namespace ns_BSVirtualPathingNode_HasNavMesh {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskByteAt2BBy1(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[43]) & 0x1;
 }
-}   // namespace ns_BSVirtualPathingNode_HasNavMesh
 
 // @f4 0x142529ad0
 // Answers whether the 16-bit count at offset 0x58 is below the 16-bit limit at offset 0x3A.
@@ -3799,10 +3791,8 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmesh()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmesh
 
 // @f4 0x142529d70
-namespace ns_BSPathingRequest_QActorAttributes {
 struct Obj { char m_pad[1]; };
 Obj* BSPathingRequest_QActorAttributes(Obj* self) { return (Obj*)((char*)self + 0xc0); }
-}   // namespace ns_BSPathingRequest_QActorAttributes
 
 // @f4 0x142529d80
 namespace ns_BSPathingRequest_QAllowUnattachedCell {
@@ -3932,7 +3922,6 @@ bool BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(HashTable* table, const uint
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSNavmesh
 
 // @f4 0x142529ed0
-namespace ns_BSTArray_Remove_BSPathBuilder {
 void BSTArray_Remove_BSPathBuilder(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -3946,7 +3935,6 @@ void BSTArray_Remove_BSPathBuilder(void* self, uint32_t index, uint32_t count)
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BSPathBuilder
 
 // @f4 0x142529f40
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_RemoveLast {

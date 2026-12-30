@@ -5,7 +5,6 @@
 #include <wchar.h>
 
 // @f4 0x14210fc30
-namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641 {
 extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
@@ -29,10 +28,8 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641(void* bas
     }
     return pos;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641
 
 // @f4 0x14210fcd0
-namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677 {
 extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
@@ -56,7 +53,6 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* bas
     }
     return pos;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677
 
 // @f4 0x14210fd80
 void strcpy_s_2(void* object);

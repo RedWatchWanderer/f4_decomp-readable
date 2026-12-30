@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142650640
-namespace ns_bnet_AccountLinkingRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -29,10 +28,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AccountLinkingRequest_dtor
 
 // @f4 0x142650e60
-namespace ns_bnet_AccountLinkingRequest_GetAdditionalInfo {
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(void* a, int b, int c);
 
 extern const char str_Possible_causes_Empty_or_malformed_JSON[];
@@ -72,10 +69,8 @@ const char* bnet_AccountLinkingRequest_GetAdditionalInfo(DataOwner* self, int a,
         return (const char*)(self->sub->body + 0x258);
     return (const char*)bnet_BaseHttpRequest_GetAdditionalInfo(self, a, b);
 }
-}   // namespace ns_bnet_AccountLinkingRequest_GetAdditionalInfo
 
 // @f4 0x142650f90
-namespace ns_bnet_AccountLinkingRequest_SetBody {
 struct Writer
 {
     void bnet_impl_JsonBuilder_ObjectBegin() throw();
@@ -100,4 +95,3 @@ void Owner::bnet_AccountLinkingRequest_SetBody(void* token)
     writer.bnet_impl_JsonBuilder_ObjectEnd();
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }
-}   // namespace ns_bnet_AccountLinkingRequest_SetBody

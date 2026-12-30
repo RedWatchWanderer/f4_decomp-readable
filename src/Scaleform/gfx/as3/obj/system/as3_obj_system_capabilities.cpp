@@ -222,7 +222,6 @@ Scaleform::GFx::AS3::ClassTraits::fl_system::Capabilities::MakeClassTraits(VM& v
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities_MakeClassTraits
 
 // @f4 0x1422a73b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_3 {
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -242,7 +241,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_system_IME(void* object, Condi
     if (condition->unknown0a8 == 0)
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3(target + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3_at_8, context, flag);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_3
 
 // @f4 0x1422a7480
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_4 {
@@ -4799,7 +4797,6 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_versionGet(void*, Scalefor
 #pragma pop_macro("F4_ASSTRING_DECL")
 
 // @f4 0x142b22020
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_System_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4815,7 +4812,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_System_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_System_All
 
 // @f4 0x142b22060
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_ApplicationDomain {
@@ -4896,7 +4892,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3
 
 // @f4 0x142b22150
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4 {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasEmbeddedVideoGet();
 
 struct __declspec(align(8)) CallbackState
@@ -4919,7 +4914,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4()
     binding.invoke = Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasEmbeddedVideoGet;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4 = binding;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4
 
 // @f4 0x142b22180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5 {
@@ -4954,7 +4948,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6
 
 // @f4 0x142b221e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet(void* event);
@@ -4966,7 +4959,6 @@ extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabi
 void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7() {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7
 
 // @f4 0x142b22210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8 {
@@ -5039,7 +5031,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16
 
 // @f4 0x142b22300
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17 {
 struct HavokCreateFlags
 {
     HavokCreateFlags() : value(0) {}
@@ -5063,7 +5054,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17()
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Classes_fl_system_Capabilities_manufacturerGet, HavokCreateFlags()};
     Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17 = entry;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17
 
 // @f4 0x142b22330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_18 {

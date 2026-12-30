@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x14292cb10
-namespace ns_BSWin32GameDataSystemUtility_EnumerateDLCPackages {
 typedef void *HANDLE;
 struct FILETIME {
   unsigned long low, high;
@@ -96,4 +95,3 @@ void BSWin32GameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC) {
     if (BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(&closure, &*it) != 1)
       break;
 }
-}   // namespace ns_BSWin32GameDataSystemUtility_EnumerateDLCPackages

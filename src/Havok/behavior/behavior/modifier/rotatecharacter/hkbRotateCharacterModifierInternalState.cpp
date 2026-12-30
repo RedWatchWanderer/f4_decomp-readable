@@ -63,7 +63,6 @@ void hkbRotateCharacterModifier::setInternalState(hkReferencedObject const& inte
 }
 
 // @f4 0x141fd3610
-namespace ns_hkbRotateCharacterModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -80,7 +79,6 @@ Object* hkbRotateCharacterModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbRotateCharacterModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbRotateCharacterModifierInternalState_ctor
 
 // @f4 0x141fd3630
 namespace ns_hkbRotateCharacterModifierInternalState_operator_new {

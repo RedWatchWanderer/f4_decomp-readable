@@ -657,7 +657,6 @@ void init_DEG_45_BleedoutCameraState()
 }
 
 // @f4 0x142ac2a10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BleedoutCameraState {
 extern unsigned char EmptyIdentifierSC_BleedoutCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -665,7 +664,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BleedoutCameraState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BleedoutCameraState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BleedoutCameraState
 
 // @f4 0x142ac2a20
 extern float fHk2BSScaleSC_BleedoutCameraState;

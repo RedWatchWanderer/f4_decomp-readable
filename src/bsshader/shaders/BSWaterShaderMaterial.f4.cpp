@@ -4,7 +4,6 @@
 #include "types/BSShaderMaterial.h"
 
 // @f4 0x142889ef0
-namespace ns_BSWaterShaderMaterial_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class NiTexture
@@ -55,4 +54,3 @@ BSWaterShaderMaterial::~BSWaterShaderMaterial()
     spNormalMap02.Reset();
     spNormalMap03.Reset();
 }
-}   // namespace ns_BSWaterShaderMaterial_dtor

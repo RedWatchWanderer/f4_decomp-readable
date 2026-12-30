@@ -91,7 +91,6 @@ void NiRotData_RegisterStreamables(void)
 }
 
 // @f4 0x141c446f0
-namespace ns_NiRotData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -157,10 +156,8 @@ void SaveBinary(NiRotDataSaveView* data, PairStream& stream)
         NiAnimationKey_ms_saves_12[data->keyType](stream, data->keys, data->numKeys);
     }
 }
-}   // namespace ns_NiRotData_SaveBinary
 
 // @f4 0x141c447a0
-namespace ns_NiRotData_IsEqual {
 // src: modding community (Gamebryo NiAnimationKey: keys of one type compared through a per-type function)
 struct NiRotDataKey;
 typedef bool (*NiRotDataKeyEqual)(const NiRotDataKey& key, const NiRotDataKey& other);
@@ -204,7 +201,6 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
     }
     return true;
 }
-}   // namespace ns_NiRotData_IsEqual
 
 // @f4 0x141c44900
 namespace ns_NiRotData_ctor {
@@ -267,7 +263,6 @@ NiRotData::~NiRotData() throw()
 }   // namespace ns_NiRotData_dtor
 
 // @f4 0x141c44990
-namespace ns_NiRotData_ReplaceAnim {
 extern "C" unsigned char __ImageBase[];
 
 typedef void (*Handler)(void*);
@@ -302,7 +297,6 @@ void TypedValue::assign(void* a_data, int a_count, int a_type) {
         flag = 0;
     }
 }
-}   // namespace ns_NiRotData_ReplaceAnim
 
 // @f4 0x141c44a60
 

@@ -5,7 +5,6 @@
 
 // @f4 0x141b80c00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSResource_GlobalPaths_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
@@ -92,5 +91,4 @@ namespace BSResource
         }
     }
 }
-}   // namespace ns_BSResource_GlobalPaths_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

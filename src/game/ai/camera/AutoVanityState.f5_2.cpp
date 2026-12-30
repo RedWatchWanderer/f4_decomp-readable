@@ -12,7 +12,6 @@
 
 // @f4 0x141241c90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_AutoVanityState_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -247,5 +246,4 @@ void AutoVanityState::Update(BSTSmartPointer<TESCameraState>&)
         fAutoVanityRot -= fDelta;
     }
 }
-}   // namespace ns_AutoVanityState_Update
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

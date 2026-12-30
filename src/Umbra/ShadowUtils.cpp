@@ -206,7 +206,6 @@ void ExtractCameraFrustumPlanes(const FrustumMatrix &matrix, Plane *planes, bool
 }   // namespace ns_Umbra_ShadowUtils_getClipPlanes
 
 // @f4 0x142919450
-namespace ns_Umbra_ShadowUtils_getFrustumVertices {
 struct FrustumPoint {
     float x, y, z;
     FrustumPoint(const FrustumPoint &v) : x(v.x), y(v.y), z(v.z) {}
@@ -261,10 +260,8 @@ void ComputeFrustumCorners(FrustumPoint *corners, const FrustumPlane *planes) {
     swapCorners(corners[0], corners[1]);
     swapCorners(corners[4], corners[5]);
 }
-}   // namespace ns_Umbra_ShadowUtils_getFrustumVertices
 
 // @f4 0x14291a080
-namespace ns_Umbra_ShadowUtils_getOrthoProjection_Vector3 {
 struct Vector {
     float x;
     float y;
@@ -277,7 +274,6 @@ void Umbra_ShadowUtils_getOrthoProjection_Vector3(void* object, const Vector& a,
 {
     Umbra_ShadowUtils_getOrthoProjection_float(object, a.x, b.x, a.y, b.y, a.z, b.z);
 }
-}   // namespace ns_Umbra_ShadowUtils_getOrthoProjection_Vector3
 
 // @f4 0x14291a0c0
 namespace ns_Umbra_ShadowUtils_getOrthoProjection_float {

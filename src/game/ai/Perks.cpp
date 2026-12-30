@@ -1058,7 +1058,6 @@ bool FindReferenceCountedPerk(void** slot, void* value)
 }
 
 // @f4 0x1409c98d0
-namespace ns_Perks_lambda_fd7265fe_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& Perks_lambda_fd7265fe_ctor(const Handle32& other);
@@ -1072,7 +1071,6 @@ Handle32& Handle32::Perks_lambda_fd7265fe_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_Perks_lambda_fd7265fe_ctor
 
 // @f4 0x1409c98e0
 namespace ns_Perks_lambda_fd7265fe_operator_call {
@@ -1183,7 +1181,6 @@ bool Perks_lambda_57839150_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_Perks_lambda_57839150_helper_func_cdecl
 
 // @f4 0x1409c9b10
-namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk {
 struct Object;
 struct Elem1_0;
 
@@ -1216,7 +1213,6 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk
 
 // @f4 0x1409c9b70
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2076,7 +2072,6 @@ void BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
 }
 
 // @f4 0x1409cacc0
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2090,7 +2085,6 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1409cad20
 void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)

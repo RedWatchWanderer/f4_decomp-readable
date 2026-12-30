@@ -964,7 +964,6 @@ namespace
 }   // namespace ns_GetDescriptorForTag
 
 // @f4 0x14016ec10
-namespace ns_BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1044,10 +1043,8 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
         arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
     }
 }
-}   // namespace ns_BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator
 
 // @f4 0x14016ff00
-namespace ns_BSTScatterTableKernel_ConstructEntry_AnimSoundEntry {
 
 // A reference counted object whose count is its first field.  src: reasoned name
 struct RefCountedObject {
@@ -1084,4 +1081,3 @@ void InitTarget_Construct(InitTarget* self, void* value, const BSFixedString& na
 {
     new (self) InitTarget(value, name, pointer);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_AnimSoundEntry

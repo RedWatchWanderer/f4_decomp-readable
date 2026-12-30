@@ -511,7 +511,6 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray(BitFieldWords* ret, const BitF
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray
 
 // @f4 0x141872f30
-namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll_0 {
 struct DataBuffer
 {
     uint32_t* data;
@@ -525,7 +524,6 @@ void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll_0(Data
     for (int32_t i = count - 1; i >= 0; --i)
         *data++ = 0;
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll_0
 
 // @f4 0x141873070
 namespace ns_hkLocalBuffer_short_ctor {

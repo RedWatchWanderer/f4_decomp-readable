@@ -978,12 +978,10 @@ bool EventDispatcher::BSNavmesh_GetEdgeForCoverEdge(uint16_t eventId, EventArg* 
 }   // namespace ns_BSNavmesh_GetEdgeForCoverEdge
 
 // @f4 0x1424aec40
-namespace ns_BSNavmesh_QCoverEdgeCount {
 uint32_t BSNavmesh_QCoverEdgeCount(const void* self)
 {
     return *reinterpret_cast<const uint16_t*>(static_cast<const unsigned char*>(self) + 0x98);
 }
-}   // namespace ns_BSNavmesh_QCoverEdgeCount
 
 // @f4 0x1424aec50
 namespace ns_BSNavmesh_QCoverEdge {
@@ -1074,7 +1072,6 @@ bool BSNavmesh_IsCoverEdgeDynamic(Holder* holder, uint16_t value)
 }   // namespace ns_BSNavmesh_IsCoverEdgeDynamic
 
 // @f4 0x1424aecb0
-namespace ns_BSNavmesh_GetEdgeVertices {
 bool BSNavmesh_GetEdgeVertices(void *object, uint16_t element, uint32_t index,
                    uint16_t *first, uint16_t *second) {
   char *base = *reinterpret_cast<char **>(static_cast<char *>(object) + 0x28);
@@ -1087,7 +1084,6 @@ bool BSNavmesh_GetEdgeVertices(void *object, uint16_t element, uint32_t index,
   }
   return entry != nullptr;
 }
-}   // namespace ns_BSNavmesh_GetEdgeVertices
 
 // @f4 0x1424aed10
 namespace ns_BSNavmesh_GetEdge {
@@ -3676,7 +3672,6 @@ void BSNavmesh::ClearAllClosedDoors() {
 }   // namespace ns_BSNavmesh_ClearAllClosedDoors
 
 // @f4 0x1424b6280
-namespace ns_BSNavmesh_GetOverlappedTriangleList {
 void BSNavmesh_GetOverlappedTriangleList_Priv_BSTArrayHeapAllocator();
 
 void BSNavmesh_GetOverlappedTriangleList(void)
@@ -3684,7 +3679,6 @@ void BSNavmesh_GetOverlappedTriangleList(void)
     BSNavmesh_GetOverlappedTriangleList_Priv_BSTArrayHeapAllocator();
     return;
 }
-}   // namespace ns_BSNavmesh_GetOverlappedTriangleList
 
 // @f4 0x1424b6420
 namespace ns_BSNavmesh_GetUndoDataIndexForObstacle {
@@ -5219,7 +5213,6 @@ void BSNavmesh::ReenablePortal(unsigned short aTriangleIndex, int aEdgeIndex)
 }   // namespace ns_BSNavmesh_ReenablePortal
 
 // @f4 0x1424b8b60
-namespace ns_BSNavmesh_ClearPortalSwapsForTriangleRange {
 uint64_t BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSNavmesh_ClearPortalSwapsForTriangleRange(uint64_t self, uint16_t aStartingTriIndex, uint64_t aEndingTriIndex, uint64_t arg4)
@@ -5234,7 +5227,6 @@ void BSNavmesh_ClearPortalSwapsForTriangleRange(uint64_t self, uint16_t aStartin
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c((self + 0x1a0), reinterpret_cast<uintptr_t>(&localState1), aEndingTriIndex, arg4);
     return;
 }
-}   // namespace ns_BSNavmesh_ClearPortalSwapsForTriangleRange
 
 // @f4 0x1424b8b90
 namespace ns_BSNavmesh_IsWaterTriangle {
@@ -8126,7 +8118,6 @@ extern "C" bool BSPathingStreamRead_Read_BSNavmeshCoverEdge(Cls* self, void* lis
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshCoverEdge
 
 // @f4 0x1424bcae0
-namespace ns_BSTBTreePolicy_Search_ushort {
 
 // BSTBTreePolicy<unsigned short,unsigned short,BSTScrapSet<unsigned short>::Entry,
 //   BSTObjectArenaScrapAlloc,128,0>::Search<NoOpFunctor>
@@ -8181,7 +8172,6 @@ bool BSTBTreePolicy_ush::BSTBTreePolicy_Search_ushort(const Node *apNode, const 
 			return false;									// 998
 	}
 }
-}   // namespace ns_BSTBTreePolicy_Search_ushort
 
 // @f4 0x1424bcb60
 namespace ns_BSTScatterTableKernel_SetAt_ushort_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
@@ -8570,7 +8560,6 @@ void* BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd1a0
-namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8583,7 +8572,6 @@ void* BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd1c0
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_ctor {
@@ -8648,7 +8636,6 @@ void* BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ctor(void* array)
 }
 
 // @f4 0x1424bd220
-namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8661,7 +8648,6 @@ void* BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd240
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor {
@@ -8680,7 +8666,6 @@ void* BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor(vo
 }   // namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd260
-namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8693,7 +8678,6 @@ void* BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd280
 namespace ns_BSTBTree_ctor_ushort_BSTScrapSet {
@@ -10300,7 +10284,6 @@ uint32_t UshortArray::Add(uint16_t&& item)
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh
 
 // @f4 0x1424bef40
-namespace ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_Add {
 struct IndexArray
 {
     BSTArrayHeapAllocator storage;
@@ -10322,7 +10305,6 @@ uint32_t IndexArray::BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_Add(const uint
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_Add
 
 // @f4 0x1424befa0
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add_2 {
@@ -11081,7 +11063,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ushort_uint_BSTScatterTableScrapAll
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1424bfe30
-namespace ns_BSNavmeshTriangle_GetObjectCount {
 // An object with packed flags at +0x10.  src: reasoned name
 struct Flags {
     char unknown000[0x10];
@@ -11095,7 +11076,6 @@ uint32_t Flags::BSNavmeshTriangle_GetObjectCount() const
 {
     return (bits >> 13) & 7;
 }
-}   // namespace ns_BSNavmeshTriangle_GetObjectCount
 
 // @f4 0x1424bfe40
 namespace ns_BSTScatterTableKernel_GetOccupied_ushort_BSTSetKeyValuePolicy {
@@ -11250,7 +11230,6 @@ int BSNavmeshTriangle_GetTriangleFlags(const Record* record)
 }   // namespace ns_BSNavmeshTriangle_GetTriangleFlags
 
 // @f4 0x1424bff10
-namespace ns_BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -11261,7 +11240,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeap
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x1424bff30
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
@@ -11290,7 +11268,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_2(void* rcx, uin
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh_2
 
 // @f4 0x1424bff70
-namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh_3 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_3(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -11301,7 +11278,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_3(void* rcx, uin
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh_3
 
 // @f4 0x1424bff90
 namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData {
@@ -11330,13 +11306,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx,
 }
 
 // @f4 0x1424bffd0
-namespace ns_BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy
 
 // @f4 0x1424bffe0
 namespace ns_BSTScatterTableKernel_HashToIndex_BSNavmesh {
@@ -11400,7 +11374,6 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ushort_BSTScatterTableScrapAllocator
 
 // @f4 0x1424c0030
-namespace ns_BSNavmeshGrid_IsTriangleInGridCell {
 void BSNavmeshGrid_IsTriangleInGridCell_2(const unsigned int* grid, void* context, unsigned int index);
 
 // Converts a column/row pair into a cell index with the grid's width (its first field) and hands it to BSNavmeshGrid_IsTriangleInGridCell_2.
@@ -11408,7 +11381,6 @@ void BSNavmeshGrid_IsTriangleInGridCell(const unsigned int* grid, void* context,
 {
     BSNavmeshGrid_IsTriangleInGridCell_2(grid, context, *grid * row + column);
 }
-}   // namespace ns_BSNavmeshGrid_IsTriangleInGridCell
 
 // @f4 0x1424c0070
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_MoveItems {
@@ -11526,12 +11498,10 @@ void* BSTObjectArena_PageEnd_BSNavmeshObstacleData(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEnd_BSNavmeshObstacleData
 
 // @f4 0x1424c0220
-namespace ns_BSTObjectArena_PageEndT_BSNavmeshObstacleData {
 void* BSTObjectArena_PageEndT_BSNavmeshObstacleData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSNavmeshObstacleData
 
 // @f4 0x1424c0230
 namespace ns_BSTHashMapBase_QContainsKey_ushort_BSTScrapSet {
@@ -11744,7 +11714,6 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read
 
 // @f4 0x1424c0520
-namespace ns_BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read {
 extern "C" void BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
 struct BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read_Struct {
@@ -11774,7 +11743,6 @@ extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAlloca
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read
 
 // @f4 0x1424c0590
 namespace ns_BSPathingStream_Trait_Read_BSNavmeshEdgeExtraInfo {
@@ -12476,7 +12444,6 @@ void BSTSetBase_RemoveElement_ushort(Object2* apArg1, Object* apArg2)
 }   // namespace ns_BSTSetBase_RemoveElement_ushort
 
 // @f4 0x1424c0de0
-namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast {
 struct SharedObject
 {
     virtual ~SharedObject();
@@ -12528,7 +12495,6 @@ void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast(ResourceA
         array->size - moveCount, moveCount, sizeof(ResourceEntry));
     array->size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1424c0ea0
 void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)

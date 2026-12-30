@@ -17,7 +17,6 @@
 
 // @f4 0x14016cc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_PlayAnimSound {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class TESObjectREFR;
@@ -406,5 +405,4 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
 }
 
 } // namespace
-}   // namespace ns_PlayAnimSound
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

@@ -31,7 +31,6 @@ void bnet_impl_detail_ToValue_dtor(Object* apArg1)
 }   // namespace ns_bnet_impl_detail_ToValue_dtor
 
 // @f4 0x142606ee0
-namespace ns_bnet_impl_detail_ToValue_operator_assign {
 // A text buffer with 1800 bytes of inline storage; a heap block replaces it when the text outgrows it.
 struct TextBuffer
 {
@@ -61,7 +60,6 @@ TextBuffer* TextBuffer::bnet_impl_detail_ToValue_operator_assign(const TextBuffe
 	bnet_impl_detail_FixedString_Append_1800_0_uint64(a_other.Text(), a_other.Length());
 	return this;
 }
-}   // namespace ns_bnet_impl_detail_ToValue_operator_assign
 
 // @f4 0x142674cd0
 namespace ns_bnet_impl_detail_ToValue_ctor_nullptr_t {

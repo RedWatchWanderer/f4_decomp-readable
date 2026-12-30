@@ -4,7 +4,6 @@
 #include "TESForm.h"
 
 // @f4 0x14028fc50
-namespace ns_TESRegionDataSound_BlendInto {
 class BGSMusicType;
 enum REGION_DATA_ID { kSound = 7 };
 
@@ -78,4 +77,3 @@ void TESRegionDataSound::BlendInto(const TESRegionData* apRegionData, unsigned i
         }
     }
 }
-}   // namespace ns_TESRegionDataSound_BlendInto

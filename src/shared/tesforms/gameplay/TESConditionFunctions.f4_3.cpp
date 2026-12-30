@@ -4,7 +4,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1404d66a0
-namespace ns_Script_IsLastHostileActorConditionFunction {
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
 class BSScrapArrayAllocator {
 public:
@@ -124,4 +123,3 @@ bool Script::IsLastHostileActorConditionFunction(ConditionCheckParams& arData, v
     }
     return true;
 }
-}   // namespace ns_Script_IsLastHostileActorConditionFunction

@@ -12,7 +12,6 @@
 // @f4 0x141e15890
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterStateOnGround_Update {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterStateOnGround
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
@@ -557,6 +556,5 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
         arInput.UpdateState();
     }
 }
-}   // namespace ns_bhkCharacterStateOnGround_Update
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

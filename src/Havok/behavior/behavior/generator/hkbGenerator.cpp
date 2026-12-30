@@ -97,7 +97,6 @@ void* hkbGenerator_updateSync(Object* apArg1)
 }   // namespace ns_hkbGenerator_updateSync
 
 // @f4 0x1418a4eb0
-namespace ns_hkbGenerator_setLocalTime {
 struct Obj
 {
     void hkbGenerator_setLocalTime();
@@ -106,7 +105,6 @@ struct Obj
 void Obj::hkbGenerator_setLocalTime()
 {
 }
-}   // namespace ns_hkbGenerator_setLocalTime
 
 // @f4 0x1418a4ec0
 namespace ns_hkbGenerator_computePartitionInfo {

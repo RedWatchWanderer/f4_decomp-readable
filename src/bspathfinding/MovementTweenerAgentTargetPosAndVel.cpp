@@ -334,10 +334,8 @@ void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_QClassAgentType
 
 // @f4 0x14254f940
-namespace ns_MovementTweenerAgentTargetPosAndVel_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementTweenerAgentTargetPosAndVel_GetAgentSaveType() { return 20; }
-}   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetAgentSaveType
 
 // @f4 0x14254f950
 // Returns a fixed byte-sized constant.
@@ -1100,7 +1098,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, Mov
 
 // @f4 0x142550930
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1111,7 +1108,6 @@ void BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel(void*, Moveme
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142550950
@@ -1203,7 +1199,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTar
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142b3f420
-namespace ns_init_fMaxTweeningRotSpeedSC {
 extern float TWOPI_MovementTweenerAgentTargetPosAndVel;
 extern float fMaxTweeningRotSpeedSC;
 
@@ -1211,7 +1206,6 @@ void init_fMaxTweeningRotSpeedSC()
 {
     fMaxTweeningRotSpeedSC = TWOPI_MovementTweenerAgentTargetPosAndVel;
 }
-}   // namespace ns_init_fMaxTweeningRotSpeedSC
 
 // @f4 0x142b3f440
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel {

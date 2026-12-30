@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140623580
-namespace ns_TESTopicInfo_SetAllSaidTrackingData {
 class TESTopicInfo;
 class PlayerCharacter;
 
@@ -86,4 +85,3 @@ void TESTopicInfo::SetAllSaidTrackingData()
         }
     }
 }
-}   // namespace ns_TESTopicInfo_SetAllSaidTrackingData

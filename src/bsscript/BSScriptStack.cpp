@@ -20,7 +20,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x142701ac0
-namespace ns_BSScript_IStackCallbackFunctor_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -31,7 +30,6 @@ void BSScript_IStackCallbackFunctor_dtor(void* self)
 {
     *(void**)self = BSScript_IStackCallbackFunctor_vftable;
 }
-}   // namespace ns_BSScript_IStackCallbackFunctor_dtor
 
 // @f4 0x142701ae0
 namespace ns_BSScript_IStackCallbackFunctor_CanSave {
@@ -47,7 +45,6 @@ bool CanSave(const IStackCallbackFunctor*)
 }   // namespace ns_BSScript_IStackCallbackFunctor_CanSave
 
 // @f4 0x142701af0
-namespace ns_BSScript_IProfilePolicy_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -58,7 +55,6 @@ void BSScript_IProfilePolicy_dtor(void* self)
 {
     *(void**)self = BSScript_IProfilePolicy_vftable;
 }
-}   // namespace ns_BSScript_IProfilePolicy_dtor
 
 // @f4 0x142701b10
 namespace ns_BSScript_StackFrame_ctor {
@@ -1153,7 +1149,6 @@ void EntryOwner::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BS
 }   // namespace ns_BSScript_Stack_GetStackTraceFrame
 
 // @f4 0x142705370
-namespace ns_BSScript_Stack_DumpDebugInfo_BSScriptStack {
 uint64_t BSScript_Stack_DumpBaseDebugInfo();
 uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -1179,7 +1174,6 @@ uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkE
         }
     }
 }
-}   // namespace ns_BSScript_Stack_DumpDebugInfo_BSScriptStack
 
 // @f4 0x142705c00
 namespace ns_BSScript_Stack_CalculateVariablePosition {
@@ -1536,7 +1530,6 @@ void BSScript_Stack_MemoryPageData_dtor(void** holder)
 }   // namespace ns_BSScript_Stack_MemoryPageData_dtor
 
 // @f4 0x142707040
-namespace ns_BSScript_StackStateToString {
 
 // src: REASONED 0x142707040
 //
@@ -1578,10 +1571,8 @@ const char* BSScript_StackStateToString(int iState)
 	return pcName;
 }
 
-}   // namespace ns_BSScript_StackStateToString
 
 // @f4 0x142707100
-namespace ns_BSScript_StackFreezeStateToString {
 // Returns the display name of a freeze state.
 const char* BSScript_StackFreezeStateToString(int state)
 {
@@ -1593,10 +1584,8 @@ const char* BSScript_StackFreezeStateToString(int state)
 	}
 	return result;
 }
-}   // namespace ns_BSScript_StackFreezeStateToString
 
 // @f4 0x142707140
-namespace ns_BSScript_StackTypeToString {
 extern unsigned __int64 sInitEventC;
 extern unsigned __int64 sInvalidC;
 extern unsigned __int64 sPropInitC;
@@ -1619,10 +1608,8 @@ unsigned __int64 BSScript_StackTypeToString(unsigned int auiArg0)
 	}
 	return uResult;
 }
-}   // namespace ns_BSScript_StackTypeToString
 
 // @f4 0x142707860
-namespace ns_BSScriptStack_lambda_95c1f664_operator_call {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -1631,10 +1618,8 @@ bool BSScriptStack_lambda_95c1f664_operator_call(void* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == *(uint64_t*)self;
 }
-}   // namespace ns_BSScriptStack_lambda_95c1f664_operator_call
 
 // @f4 0x142707970
-namespace ns_BSTThreadScrapFunction_void_cdecl_BSFixedString_ctor_lambda_299489c7 {
 void BSCore_CreateThreadScrapFunction_lambda_299489c7(void* apThis);
 
 void* BSTThreadScrapFunction_void_cdecl_BSFixedString_ctor_lambda_299489c7(void* apThis)
@@ -1642,7 +1627,6 @@ void* BSTThreadScrapFunction_void_cdecl_BSFixedString_ctor_lambda_299489c7(void*
 	BSCore_CreateThreadScrapFunction_lambda_299489c7(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_void_cdecl_BSFixedString_ctor_lambda_299489c7
 
 // @f4 0x142707b90
 namespace ns_std_function_void_cdecl_BSFixedString_ctor_lambda_299489c7 {
@@ -1749,7 +1733,6 @@ void BSScript_ErrorLogger_PostError_char_14(void* logger, void* lambda, uint32_t
 }   // namespace ns_BSScript_ErrorLogger_PostError_char_14
 
 // @f4 0x142707e70
-namespace ns_std_Callable_obj_lambda_95c1f664_0_ApplyX_bool_BSScript_Object {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -1758,7 +1741,6 @@ bool std_Callable_obj_lambda_95c1f664_0_ApplyX_bool_BSScript_Object(void* self, 
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == *(uint64_t*)self;
 }
-}   // namespace ns_std_Callable_obj_lambda_95c1f664_0_ApplyX_bool_BSScript_Object
 
 // @f4 0x142708140
 namespace ns_BSScrapArray_BSScript_StackFrame_ctor {
@@ -3429,7 +3411,6 @@ void Lambda95c1f664FuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_lambda_95c1f664
 
 // @f4 0x142709c20
-namespace ns_std_Func_impl_Do_call_lambda_07eb95b2 {
 struct Obj {
     char m_pad_0[0x8];
     void* m_v;
@@ -3437,7 +3418,6 @@ struct Obj {
 
 extern "C" void BSScript_StringAsType(unsigned __int64, void*);
 void std_Func_impl_Do_call_lambda_07eb95b2(Obj* self, unsigned __int64 a) { BSScript_StringAsType(a, self->m_v); }
-}   // namespace ns_std_Func_impl_Do_call_lambda_07eb95b2
 
 // @f4 0x142709c30
 namespace ns_std_Func_impl_Do_call_lambda_299489c7 {
@@ -3458,7 +3438,6 @@ void std_Func_impl_Do_call_lambda_299489c7(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_299489c7
 
 // @f4 0x142709c40
-namespace ns_std_Func_impl_Do_call_lambda_95c1f664 {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -3472,7 +3451,6 @@ bool std_Func_impl_Do_call_lambda_95c1f664(TargetObject* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == self->unk_field_2;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_95c1f664
 
 // @f4 0x142709cc0
 namespace ns_std_Func_impl_Get_lambda_07eb95b2 {
@@ -3511,7 +3489,6 @@ void* std_Func_impl_Get_lambda_95c1f664(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_95c1f664
 
 // @f4 0x142709cf0
-namespace ns_std_Func_class_Local_TypeInfo {
 class NiPointer {
 public:
     bool std_Func_class_Local_TypeInfo();
@@ -3525,7 +3502,6 @@ bool NiPointer::std_Func_class_Local_TypeInfo()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_TypeInfo
 
 // @f4 0x142709d00
 namespace ns_std_Func_impl_Move_lambda_07eb95b2 {
@@ -3686,7 +3662,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_95c1f664_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_95c1f664
 
 // @f4 0x142709eb0
-namespace ns_std_Func_impl_Target_type_lambda_07eb95b2 {
 // src: reasoned name
 
 extern unsigned char lambda_07eb95b2_RTTI_Type_Descriptor[];
@@ -3695,10 +3670,8 @@ void* std_Func_impl_Target_type_lambda_07eb95b2()
 {
     return lambda_07eb95b2_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_07eb95b2
 
 // @f4 0x142709ec0
-namespace ns_std_Func_impl_Target_type_lambda_299489c7 {
 // src: reasoned name
 
 extern unsigned char lambda_299489c7_RTTI_Type_Descriptor[];
@@ -3707,10 +3680,8 @@ void* std_Func_impl_Target_type_lambda_299489c7()
 {
     return lambda_299489c7_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_299489c7
 
 // @f4 0x142709ed0
-namespace ns_std_Func_impl_Target_type_lambda_95c1f664 {
 // src: reasoned name
 
 extern unsigned char lambda_95c1f664_RTTI_Type_Descriptor[];
@@ -3719,7 +3690,6 @@ void* std_Func_impl_Target_type_lambda_95c1f664()
 {
     return lambda_95c1f664_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_95c1f664
 
 // @f4 0x142709ee0
 namespace ns_std_Func_class_Tidy_TypeInfo {

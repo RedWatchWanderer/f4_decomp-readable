@@ -64,7 +64,6 @@ void SkyObject_dtor(uint64_t self)
 }   // namespace ns_SkyObject_dtor
 
 // @f4 0x140658c00
-namespace ns_SkyObject_GetRoot {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -73,7 +72,6 @@ struct UnkObject {
 void* SkyObject_GetRoot(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_SkyObject_GetRoot
 
 // @f4 0x140658c10
 namespace ns_SkyObject_InitSkyObj {

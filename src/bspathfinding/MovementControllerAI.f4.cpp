@@ -1667,7 +1667,6 @@ bool MovementControllerAI::BuildDescriptionDeltas(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1424ef460
-namespace ns_BSTArray_Add_MovementAgent {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1768,7 +1767,6 @@ uint32_t Unknown::BSTArray_Add_MovementAgent(Unknown_Ref ref, bool flag)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_MovementAgent
 
 // @f4 0x1424ef7e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

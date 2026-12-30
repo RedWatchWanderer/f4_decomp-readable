@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140723550
-namespace ns_TESFollowPackageData_dtor {
 // An object a package data owns and deletes through its virtual destructor.  src: reasoned
 class PackageDataOwnedObject {
 public:
@@ -28,4 +27,3 @@ TESFollowPackageData::~TESFollowPackageData()
 {
     delete owned;
 }
-}   // namespace ns_TESFollowPackageData_dtor

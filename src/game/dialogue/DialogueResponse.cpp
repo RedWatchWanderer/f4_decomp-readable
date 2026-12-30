@@ -59,7 +59,6 @@ bool DialogueResponse_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_DialogueResponse_lambda_4b841932_operator_call
 
 // @f4 0x140ca1ba0
-namespace ns_DialogueResponse_ctor {
 extern "C" void BSFixedStringCS_ctor(void* self);
 extern "C" void BSFixedString_ctor(void* self);
 
@@ -89,7 +88,6 @@ extern "C" Cls* DialogueResponse_ctor(Cls* self)
     self->unk39 = 0;
     return self;
 }
-}   // namespace ns_DialogueResponse_ctor
 
 // @f4 0x140ca1e80
 namespace ns_DialogueResponse_SaveGame {
@@ -268,7 +266,6 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueResponse_LoadGame
 
 // @f4 0x140ca2190
-namespace ns_DialogueResponse_lambda_d57affb0_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -285,10 +282,8 @@ int DialogueResponse_lambda_d57affb0_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_DialogueResponse_lambda_d57affb0_operator_call
 
 // @f4 0x140ca21c0
-namespace ns_DialogueResponse_lambda_d57affb0_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -308,7 +303,6 @@ int DialogueResponse_lambda_d57affb0_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_DialogueResponse_lambda_d57affb0_helper_func_cdecl
 
 // @f4 0x140ca2200
 namespace ns_DialogueResponse_lambda_d4c65ae5_operator_call {
@@ -441,7 +435,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
 
 // @f4 0x142a9a8c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -449,7 +442,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse
 
 // @f4 0x142a9a8d0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse();
@@ -507,7 +499,6 @@ void init_DEG_1_DialogueResponse()
 }
 
 // @f4 0x142a9a940
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse {
 extern unsigned char EmptyIdentifierSC_DialogueResponse[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -515,7 +506,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueResponse, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse
 
 // @f4 0x142a9a950
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueResponse {

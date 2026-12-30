@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x140046f80
-namespace ns_BGSAttachParentArray_SetParentGroupNumber {
 class BGSKeyword;
 class BGSAttachParentArray {
 public:
@@ -191,4 +190,3 @@ void BGSAttachParentArray::SetParentGroupNumber(BGSKeyword *apParent,
     }
   }
 }
-}   // namespace ns_BGSAttachParentArray_SetParentGroupNumber

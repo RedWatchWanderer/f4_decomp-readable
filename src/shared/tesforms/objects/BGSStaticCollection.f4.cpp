@@ -1610,7 +1610,6 @@ template void ConcreteFormFactory<BGSStaticCollection, 37>::ConcreteObjectFormFa
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor
 
 // @f4 0x140302950
-namespace ns_hkLocalArray_hknpBodyCinfo_dtor {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
     __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -1643,7 +1642,6 @@ template <class T> hkLocalArray<T>::~hkLocalArray() {
 }
 
 template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
-}   // namespace ns_hkLocalArray_hknpBodyCinfo_dtor
 
 // @f4 0x140302c50
 namespace ns_QueuedBGSStaticCollection_dtor {

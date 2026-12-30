@@ -2732,7 +2732,6 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(int64_t self,int64_t 
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_CallStack
 
 // @f4 0x141a5bb50
-namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector {
 void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(int64_t self,int64_t obj)
 {
   int64_t value1;
@@ -2744,7 +2743,6 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(int64_t self,i
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector
 
 // @f4 0x141a5bb70
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_StringTable {
@@ -3018,7 +3016,6 @@ void Obj::hkbInternal_hks_Visitor_pre_hksInstruction()
 }   // namespace ns_hkbInternal_hks_Visitor_pre_hksInstruction
 
 // @f4 0x141a5bdd0
-namespace ns_hkbInternal_hks_Visitor_pre_uint {
 class hkVisitorTag
 {
 public:
@@ -3029,7 +3026,6 @@ public:
 void hkVisitorTag::hkbInternal_hks_Visitor_pre_uint()
 {
 }
-}   // namespace ns_hkbInternal_hks_Visitor_pre_uint
 
 // @f4 0x141a5bde0
 namespace ns_hkbInternal_hks_Visitor_pre_Method_Array {
@@ -5222,7 +5218,6 @@ void hkbInternal_hks_HashTable_Node_setValue(hkbInternal::hks::HashTable::Node* 
 }   // namespace ns_hkbInternal_hks_HashTable_Node_setValue
 
 // @f4 0x141a5cc60
-namespace ns_hkbInternal_hks_StructInst_setValue {
 struct SlotTable
 {
     uint64_t unk00;
@@ -5240,7 +5235,6 @@ void hkbInternal_hks_StructInst_setValue(SlotTable* table, SlotIndex* key, uint6
 {
     table->slots[key->index] = value;
 }
-}   // namespace ns_hkbInternal_hks_StructInst_setValue
 
 // @f4 0x141a5cc70
 namespace ns_hkbInternal_hks_HashTable_Node_setValueObject {
@@ -6912,7 +6906,6 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_Metatable_toStruct
 
 // @f4 0x141a5d580
-namespace ns_hkbInternal_hks_Metatable_toTable {
 // src: PC_PDB_2019 0x141a5d580  hkbInternal::hks::HashTable* hkbInternal::hks::Metatable::toTable() const
 struct hkbInternal_hks_Metatable_toTable
 {
@@ -6922,7 +6915,6 @@ struct hkbInternal_hks_Metatable_toTable
 hkbInternal_hks_Metatable_toTable::hkbInternal_hks_Metatable_toTable()
 {
 }
-}   // namespace ns_hkbInternal_hks_Metatable_toTable
 
 // @f4 0x141a5d590
 namespace ns_hkbInternal_hks_toboolean_reg {

@@ -15,24 +15,20 @@
 #include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140e257e0
-namespace ns_Modifiers_ctor_ActorValueStorage {
 void** Modifiers_ctor_ActorValueStorage(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_Modifiers_ctor_ActorValueStorage
 
 // @f4 0x140e25800
-namespace ns_Modifiers_ctor_ActorValueStorage_2 {
 uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32_t *source) {
   destination[0] = source[0];
   destination[1] = source[1];
   destination[2] = source[2];
   return destination;
 }
-}   // namespace ns_Modifiers_ctor_ActorValueStorage_2
 
 // @f4 0x140e25820
 namespace ns_Modifiers_operator_assign {
@@ -54,7 +50,6 @@ extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStr
 }   // namespace ns_Modifiers_operator_assign
 
 // @f4 0x140e25880
-namespace ns_Modifiers_GetSum {
 // src: reasoned - sums the first three scalar float components in order.
 float SumThreeFloatComponents(const float* values)
 {
@@ -63,10 +58,8 @@ float SumThreeFloatComponents(const float* values)
     sum = _mm_add_ss(sum, _mm_load_ss(values + 2));
     return _mm_cvtss_f32(sum);
 }
-}   // namespace ns_Modifiers_GetSum
 
 // @f4 0x140e258d0
-namespace ns_Modifiers_SaveGame {
 // addr: 0x140e258d0
 // src: public symbol name, PC_PDB_2019 0x140e258d0 Modifiers::SaveGame
 
@@ -138,7 +131,6 @@ void LocalModifiers::Modifiers_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     for (unsigned int i = 0; i < 3; ++i)
         apSaveGameBuffer->SaveData(&fModifiers[i], sizeof(float), 1, 0);
 }
-}   // namespace ns_Modifiers_SaveGame
 
 // @f4 0x140e25980
 namespace ns_Modifiers_LoadGame {
@@ -168,7 +160,6 @@ void Modifiers::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_Modifiers_LoadGame
 
 // @f4 0x140e25a10
-namespace ns_Modifiers_Revert {
 struct Self {
     void* f00;
     int f08;
@@ -180,7 +171,6 @@ void Modifiers_Revert(Self* self)
     self->f00 = 0;
     self->f08 = 0;
 }
-}   // namespace ns_Modifiers_Revert
 
 // @f4 0x140e25a20
 namespace ns_ActorValueStorage_ctor {
@@ -1236,7 +1226,6 @@ void BSTTupleUintModifiersArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140e27740
-namespace ns_LoadValueData {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
 
 extern "C" void LoadValueData(void* self, uint8_t* src)
@@ -1247,7 +1236,6 @@ extern "C" void LoadValueData(void* self, uint8_t* src)
         src += 4;
     } while (--count);
 }
-}   // namespace ns_LoadValueData
 
 // @f4 0x140e27790
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems {
@@ -1266,7 +1254,6 @@ void BSTTupleUintModifiersArray::MoveItems(uint32_t destIndex, uint32_t srcIndex
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140e277e0
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1284,7 +1271,6 @@ void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove(void* sto
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140e27840
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove {
@@ -1478,7 +1464,6 @@ ModifierEntryIterator ModifierEntryArray::RemoveFast(ModifierEntryIterator aWher
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_Modifiers_BSTArrayIterator
 
 // @f4 0x140e27b00
-namespace ns_BSTArray_RemoveFast_BSTTuple_uint_Modifiers {
 void BSTArray_RemoveFast_Modifiers(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1492,7 +1477,6 @@ void BSTArray_RemoveFast_Modifiers(void* storage, uint32_t first, uint32_t count
                               moved, 16);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTTuple_uint_Modifiers
 
 // @f4 0x140e27b80
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize {

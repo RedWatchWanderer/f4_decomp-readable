@@ -36,7 +36,6 @@
 #include "types/AttractionObjectLOSManager.h"
 
 // @f4 0x140e3bf70
-namespace ns_AIProcess_DelayPackAndProcEval {
 struct Node
 {
     uint8_t unknown000[0x378];
@@ -66,7 +65,6 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
         object->node->unknown380 = second;
     }
 }
-}   // namespace ns_AIProcess_DelayPackAndProcEval
 
 // @f4 0x140e44810
 namespace ns_AIProcess_RespondToSmallBump {
@@ -632,7 +630,6 @@ void AIProcess::SetRegenDelay(const ActorValueInfo& arInfo, float afValue)
 }   // namespace ns_AIProcess_SetRegenDelay
 
 // @f4 0x140e47570
-namespace ns_AIProcess_ComputeMotionFeedbackSpeedAndDirection {
 extern const float real_40490fdb;
 
 struct MotionStep {
@@ -746,7 +743,6 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
   }
   return success;
 }
-}   // namespace ns_AIProcess_ComputeMotionFeedbackSpeedAndDirection
 
 // @f4 0x140e5ebc0
 namespace ns_AIProcess_ProcessCreateFollow_High {
@@ -937,7 +933,6 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
 }   // namespace ns_AIProcess_ProcessCreateFollow_High
 
 // @f4 0x140e62470
-namespace ns_ComputeRandomPoint {
 extern "C" float BSRandom_Float0To1();
 extern "C" void NiPoint3_Unitize(void* self);
 
@@ -973,7 +968,6 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* other, float a, floa
     self->y = sy;
     return self;
 }
-}   // namespace ns_ComputeRandomPoint
 
 // @f4 0x140e626f0
 namespace ns_CalcRandomIdleChatterTime {

@@ -8,7 +8,6 @@
 #include <windows.h>
 
 // @f4 0x1425ad8e0
-namespace ns_bnet_impl_ConstLockedPtr_ctor {
 // Thunk that enters the critical section at the given address (src: shared symbol map).
 void bnet_impl_Mutex_lock(void* section);
 
@@ -32,7 +31,6 @@ LockGuard* bnet_impl_ConstLockedPtr_ctor(LockGuard* self, void* object, LockOwne
         bnet_impl_Mutex_lock(&owner->criticalSection);
     return self;
 }
-}   // namespace ns_bnet_impl_ConstLockedPtr_ctor
 
 // @f4 0x1425adb00
 extern "C" {

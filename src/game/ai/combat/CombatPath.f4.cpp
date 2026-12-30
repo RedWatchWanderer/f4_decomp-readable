@@ -5939,7 +5939,6 @@ uint32_t Unknown_Array::BSTArray_Add_CombatPathingLocationWeightedGoal(BSPathing
 }   // namespace ns_BSTArray_Add_CombatPathingLocationWeightedGoal
 
 // @f4 0x1411e0240
-namespace ns_CombatEventSource_IsRegistered_CombatPathStateChangeEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 // Computes the hash of a 32-bit key.
@@ -6020,7 +6019,6 @@ bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* 
     }
     return result;
 }
-}   // namespace ns_CombatEventSource_IsRegistered_CombatPathStateChangeEvent
 
 // @f4 0x1411e1d30
 namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame {

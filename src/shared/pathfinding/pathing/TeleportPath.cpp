@@ -122,7 +122,6 @@ void TeleportPath_dtor(TeleportPath_dtor_ArrayPair* pair)
 }   // namespace ns_TeleportPath_dtor
 
 // @f4 0x1407800a0
-namespace ns_TeleportPath_operator_assign {
 struct Part
 {
     void BSTArray_CopyTo_TeleportLink(Part* target) const; // copies into the target
@@ -159,10 +158,8 @@ Record* Record::TeleportPath_operator_assign(const Record* source)
     flag = source->flag;
     return this;
 }
-}   // namespace ns_TeleportPath_operator_assign
 
 // @f4 0x140780110
-namespace ns_TeleportPath_Clear {
 // A BSTArray: allocator then base.
 struct Array
 {
@@ -187,7 +184,6 @@ void Object::TeleportPath_Clear()
     second.Free();
     unk48 = false;
 }
-}   // namespace ns_TeleportPath_Clear
 
 // @f4 0x140780300
 namespace ns_TeleportPath_lambda_c140cca9_operator_call {
@@ -657,7 +653,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
 }
 
 // @f4 0x142a65bc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath {
 extern unsigned char EmptyIdentifierSC_TeleportPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -665,7 +660,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TeleportPath, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath
 
 // @f4 0x142bbe320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {

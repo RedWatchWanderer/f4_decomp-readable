@@ -9,7 +9,6 @@
 #include "shared/ConstructedObject.h"
 
 // @f4 0x141b67250
-namespace ns_BSSearchPath_GetNextSearchPath {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 struct Lookup {
@@ -28,7 +27,6 @@ bool BSSearchPath_GetNextSearchPath(Lookup* lookup, char* destination)
     ++lookup->found;
     return true;
 }
-}   // namespace ns_BSSearchPath_GetNextSearchPath
 
 // @f4 0x141b67290
 class BSSearchPath;

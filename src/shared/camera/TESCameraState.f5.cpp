@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x14082eca0
-namespace ns_TransitionState_Update {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &o) {
@@ -141,4 +140,3 @@ void TransitionState::Update(StatePtr &aspNextState) {
   if (1.0f == fProgress)
     aspNextState = spTargetState;
 }
-}   // namespace ns_TransitionState_Update

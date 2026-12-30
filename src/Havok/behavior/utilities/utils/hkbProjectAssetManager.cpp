@@ -221,7 +221,6 @@ void hkbProjectAssetManager::linkAll(hkbSymbolLinker *eventLinker, hkbSymbolLink
 }   // namespace ns_hkbProjectAssetManager_linkAll_hkbSymbolLinker
 
 // @f4 0x141991730
-namespace ns_hkbProjectAssetManager_linkAll_hkbWorld {
 extern void hkbProjectAssetManager_linkAll_hkbSymbolLinker(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
@@ -229,7 +228,6 @@ void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
   hkbProjectAssetManager_linkAll_hkbSymbolLinker((uint64_t)(self), (uint64_t)(world + 0x40), (uint64_t)(world + 0x68), (uint64_t)(world + 0x90), (uint64_t)(world + 0xb8));
   return;
 }
-}   // namespace ns_hkbProjectAssetManager_linkAll_hkbWorld
 
 // @f4 0x141991c20
 namespace ns_hkbProjectAssetManager_createCharacter_2 {
@@ -1263,15 +1261,12 @@ void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTem
 }
 
 // @f4 0x141993230
-namespace ns_hkMath_max2_int_int_hkbProjectAssetManager {
 int hkMath_max2_int_int_hkbProjectAssetManager(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkbProjectAssetManager
 
 // @f4 0x141993240
-namespace ns_hkPointerMap_LoadCast_hkbProjectAssetManager {
 // src: PC_PDB_2019 0x141993240  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbProjectAssetManager::AnimationBindingSetInfo*>(hkbProjectAssetManager::AnimationBindingSetInfo* t)
 struct hkPointerMap_LoadCast_hkbProjectAssetManager
 {
@@ -1281,10 +1276,8 @@ struct hkPointerMap_LoadCast_hkbProjectAssetManager
 hkPointerMap_LoadCast_hkbProjectAssetManager::hkPointerMap_LoadCast_hkbProjectAssetManager()
 {
 }
-}   // namespace ns_hkPointerMap_LoadCast_hkbProjectAssetManager
 
 // @f4 0x141993250
-namespace ns_hkPointerMap_LoadCast_hkbProjectAssetManager_2 {
 // src: PC_PDB_2019 0x141993250  static hkbAnimationBindingSet const* hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::LoadCast<hkbAnimationBindingSet const*>(unsigned __int64 s)
 struct hkPointerMap_LoadCast_hkbProjectAssetManager_2
 {
@@ -1294,10 +1287,8 @@ struct hkPointerMap_LoadCast_hkbProjectAssetManager_2
 hkPointerMap_LoadCast_hkbProjectAssetManager_2::hkPointerMap_LoadCast_hkbProjectAssetManager_2()
 {
 }
-}   // namespace ns_hkPointerMap_LoadCast_hkbProjectAssetManager_2
 
 // @f4 0x141993260
-namespace ns_hkPointerMap_StoreCast_hkbProjectAssetManager {
 // src: PC_PDB_2019 0x141993260  hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>::hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>()
 struct hkPointerMap_StoreCast_hkbProjectAssetManager
 {
@@ -1307,10 +1298,8 @@ struct hkPointerMap_StoreCast_hkbProjectAssetManager
 hkPointerMap_StoreCast_hkbProjectAssetManager::hkPointerMap_StoreCast_hkbProjectAssetManager()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkbProjectAssetManager
 
 // @f4 0x141993270
-namespace ns_hkPointerMap_StoreCast_hkbProjectAssetManager_2 {
 // src: PC_PDB_2019 0x141993270  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbAnimationBindingSet const*>(hkbAnimationBindingSet const* t)
 struct hkPointerMap_StoreCast_hkbProjectAssetManager_2
 {
@@ -1320,10 +1309,8 @@ struct hkPointerMap_StoreCast_hkbProjectAssetManager_2
 hkPointerMap_StoreCast_hkbProjectAssetManager_2::hkPointerMap_StoreCast_hkbProjectAssetManager_2()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hkbProjectAssetManager_2
 
 // @f4 0x141993280
-namespace ns_hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor {
 // src: PC_PDB_2019 0x141993280  hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>::hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>()
 struct hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor
 {
@@ -1333,7 +1320,6 @@ struct hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor
 hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor::hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor
 
 // @f4 0x141993290
 namespace ns_hkPointerMap_ctor {
@@ -2747,7 +2733,6 @@ void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, 
 }
 
 // @f4 0x141994570
-namespace ns_hkPointerMap_remove_hkbAnimationBindingSet {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
@@ -2755,7 +2740,6 @@ void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_remove_hkbAnimationBindingSet
 
 // @f4 0x141994590
 namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager {

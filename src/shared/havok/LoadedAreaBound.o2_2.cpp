@@ -11,7 +11,6 @@
 #include "shared/PointerEntry.h"
 
 // @f4 0x140639d60
-namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_ctor {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -32,4 +31,3 @@ PointerEntryArray* BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_ctor

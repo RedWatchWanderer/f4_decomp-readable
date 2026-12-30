@@ -56,7 +56,6 @@ NiAnimationKey* NiLinFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 }   // namespace ns_NiLinFloatKey_CreateFromStream
 
 // @f4 0x141c4ece0
-namespace ns_NiLinFloatKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -87,7 +86,6 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiLinFloatKey_CreateArray
 
 // @f4 0x141c4ede0
 namespace ns_NiLinFloatKey_Insert {

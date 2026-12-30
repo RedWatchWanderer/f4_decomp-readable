@@ -2092,7 +2092,6 @@ int hkIArchive_read8u(void* apArg1)
 }
 
 // @f4 0x1417e63b0
-namespace ns_Reader_readBitfield {
 struct HkArrU8 {
     uint8_t* data;
     int32_t size;
@@ -2155,7 +2154,6 @@ void ReadBits17E63B0(BitStream_17E63B0* bs, int32_t numBits, HkArrU8* out) {
     }
     out->size = numBits;
 }
-}   // namespace ns_Reader_readBitfield
 
 // @f4 0x1417e6930
 namespace ns_hkIArchive_readFloat32 {

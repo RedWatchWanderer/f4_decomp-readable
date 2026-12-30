@@ -1110,7 +1110,6 @@ void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141afdbf0
-namespace ns_IsCenterOnly {
 // src: reasoned; three floats
 struct Point {
     float x;
@@ -1123,4 +1122,3 @@ bool IsCenterOnly(const Point* point)
 {
     return point->x == 0.0f && point->y == 0.0f && point->z != 0.0f;
 }
-}   // namespace ns_IsCenterOnly

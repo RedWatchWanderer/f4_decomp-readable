@@ -10,7 +10,6 @@
 #include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x1402a3480
-namespace ns_BGSCharacterMorph_FacialBoneRegion_AddBone {
 // BGSCharacterMorph::FacialBoneRegion::AddBone (0x1402a3480): gives a bone a min/max transform entry in the region
 // unless it already has one.
 
@@ -335,4 +334,3 @@ void BGSCharacterMorph::FacialBoneRegion::AddBone(const BSFixedString& arcBone)
         BoneMinMaxMap.SetAt(*rpBone, pminMax);
     }
 }
-}   // namespace ns_BGSCharacterMorph_FacialBoneRegion_AddBone

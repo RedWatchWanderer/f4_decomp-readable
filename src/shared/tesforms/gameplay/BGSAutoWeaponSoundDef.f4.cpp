@@ -9,7 +9,6 @@
 // @f4 0x1402cb540
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSAutoWeaponSoundDef_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -136,6 +135,5 @@ void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
       break;
   }
 }
-}   // namespace ns_BGSAutoWeaponSoundDef_Load
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

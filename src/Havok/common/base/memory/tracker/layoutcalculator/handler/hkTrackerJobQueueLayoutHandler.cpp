@@ -124,7 +124,6 @@ unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler_getSize()
 }
 
 // @f4 0x141ac6170
-namespace ns_hkTrackerTypeTreeNode_operator_assign {
 struct Object;
 struct Object2;
 
@@ -163,4 +162,3 @@ Object2* hkTrackerTypeTreeNode_operator_assign(Object2* apArg1, Object* apArg2)
     apArg1->m28 = apArg2->m28;
     return apArg1;
 }
-}   // namespace ns_hkTrackerTypeTreeNode_operator_assign

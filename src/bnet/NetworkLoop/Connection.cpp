@@ -7,7 +7,6 @@
 #include <atomic>
 
 // @f4 0x1426462f0
-namespace ns_bnet_NetworkLoop_Connection_ctor {
 namespace bnet
 {
     // First member (0xA68 bytes), moved by its own move constructor.
@@ -51,10 +50,8 @@ namespace bnet
     {
     }
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_ctor
 
 // @f4 0x142646340
-namespace ns_bnet_NetworkLoop_Connection_ctor_ConnectionInfo {
 unsigned char* InitializeFields0And8And10(unsigned char* p);
 
 struct Base_bnet_ConnectionInfo_Server_ctor_2
@@ -74,10 +71,8 @@ Derived_bnet_NetworkLoop_Connection_ctor::Derived_bnet_NetworkLoop_Connection_ct
 {
     InitializeFields0And8And10(fields);
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_ctor_ConnectionInfo
 
 // @f4 0x142646530
-namespace ns_bnet_NetworkLoop_Connection_dtor {
 void bnet_HttpConnection_dtor(void*);
 void bnet_ConnectionInfo_Server_dtor(void*);
 
@@ -112,4 +107,3 @@ void bnet_NetworkLoop_Connection_dtor(Connection* connection)
 {
     connection->~Connection();
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_dtor

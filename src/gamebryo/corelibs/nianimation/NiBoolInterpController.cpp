@@ -165,7 +165,6 @@ void NiBoolInterpController_CreateBlendInterpolator(void* object, uint32_t index
 }   // namespace ns_NiBoolInterpController_CreateBlendInterpolator
 
 // @f4 0x141c55830
-namespace ns_NiBoolInterpController_ctor {
 // Base constructor of the object.
 void NiSingleInterpController_ctor(ConstructedObject* object);
 
@@ -178,10 +177,8 @@ ConstructedObject* NiBoolInterpController_ctor(ConstructedObject* object)
     object->vtable = &NiBoolInterpController_vftable;
     return object;
 }
-}   // namespace ns_NiBoolInterpController_ctor
 
 // @f4 0x141c55860
-namespace ns_NiBoolInterpController_InterpolatorIsCorrectType {
 // NiBoolInterpController_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -245,7 +242,6 @@ void Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
     a_object->Unk2E();
 }
-}   // namespace ns_NiBoolInterpController_InterpolatorIsCorrectType
 
 // @f4 0x141c55870
 namespace ns_NiBoolInterpController_scalar_deleting_dtor {

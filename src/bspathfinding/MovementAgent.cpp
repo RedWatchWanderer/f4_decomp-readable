@@ -48,7 +48,6 @@ MovementAgent::MovementAgent()
 }   // namespace ns_MovementAgent_ctor
 
 // @f4 0x1424e6d00
-namespace ns_MovementAgent_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -59,7 +58,6 @@ void MovementAgent_dtor(void* self)
 {
     *(void**)self = MovementAgent_vftable;
 }
-}   // namespace ns_MovementAgent_dtor
 
 // @f4 0x1424e6d20
 namespace ns_MovementAgent_RegisterWithController {
@@ -108,13 +106,11 @@ void MovementAgent_Kill(MovementHandlerAgentAnimationDriven*)
 }   // namespace ns_MovementAgent_Kill
 
 // @f4 0x1424e6d70
-namespace ns_MovementAgent_Deactivate {
 class MovementHandlerAgentPlayerControls;
 
 void MovementAgent_Deactivate(MovementHandlerAgentPlayerControls*)
 {
 }
-}   // namespace ns_MovementAgent_Deactivate
 
 // @f4 0x1424e6d80
 class MovementAgent;
@@ -133,13 +129,11 @@ void MovementAgent_SaveGame(MovementAgent*)
 }   // namespace ns_MovementAgent_SaveGame
 
 // @f4 0x1424e6da0
-namespace ns_MovementAgent_LoadGame {
 class MovementHandlerAgentDirectControl;
 
 void MovementAgent_LoadGame(MovementHandlerAgentDirectControl*)
 {
 }
-}   // namespace ns_MovementAgent_LoadGame
 
 // @f4 0x1424e6db0
 namespace ns_MovementAgent_FinishLoadGame {
@@ -860,7 +854,6 @@ bool BSTScatterTableBase_GetAtImpl_uchar_64(HashTable* table, const uint8_t* key
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uchar_64
 
 // @f4 0x1424e7850
-namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_64 {
 // BSTScatterTableEntry<uchar, BSFixedString>: one slot of the hash table.
 struct UcharBSFixedStringEntry {
     uint8_t key;
@@ -895,7 +888,6 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixed
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_64
 
 // @f4 0x1424e78b0
 void BSCRC32_GenerateCRC(uint32_t* result, void* source, uint32_t first, uint32_t second);
@@ -909,12 +901,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void*
 }
 
 // @f4 0x1424e7940
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_64 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uchar_64()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_64
 
 // @f4 0x1424e7950
 namespace ns_BSTSingletonImplicit_NullMovementState_QInstance {

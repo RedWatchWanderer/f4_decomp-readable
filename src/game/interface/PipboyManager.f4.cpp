@@ -702,18 +702,14 @@ SettingT<INISettingCollection> bPipboyDisableFX("bPipboyDisableFX:Pipboy", false
 }   // namespace ns_atexit_bPipboyDisableFX
 
 // @f4 0x142bd2c60
-namespace ns_atexit_fPipboy3DItemPAScale {
 // src: PC_PDB_2019 0x142a8ff10: fPipboy3DItemPAScale. One definition, two functions: its dynamic initializer 0x142a8ff10 and its atexit
 // destructor 0x142bd2c60.
 SettingT<INISettingCollection> fPipboy3DItemPAScale("fPipboy3DItemScreenScale:Interface", 0.5f);
-}   // namespace ns_atexit_fPipboy3DItemPAScale
 
 // @f4 0x142bd2ca0
-namespace ns_atexit_fPipboy3DItemPAScreenPosX {
 // src: PC_PDB_2019 0x142a8ff80: fPipboy3DItemPAScreenPosX. One definition, two functions: its dynamic initializer 0x142a8ff80 and its atexit
 // destructor 0x142bd2ca0.
 SettingT<INISettingCollection> fPipboy3DItemPAScreenPosX("fPipboy3DItemScreenPosX:Interface", 0.7f);
-}   // namespace ns_atexit_fPipboy3DItemPAScreenPosX
 
 // @f4 0x142bd2ce0
 // src: PC_PDB_2019 0x142a8fff0: fPipboy3DItemPAScreenPosY. One definition, two functions: its dynamic initializer 0x142a8fff0 and its atexit
@@ -721,53 +717,39 @@ SettingT<INISettingCollection> fPipboy3DItemPAScreenPosX("fPipboy3DItemScreenPos
 SettingT<INISettingCollection> fPipboy3DItemPAScreenPosY("fPipboy3DItemScreenPosY:Interface", 0.4f);
 
 // @f4 0x142bd2d20
-namespace ns_atexit_fPipboy3DItemScale {
 // src: PC_PDB_2019 0x142a90060: fPipboy3DItemScale. One definition, two functions: its dynamic initializer 0x142a90060 and its atexit
 // destructor 0x142bd2d20.
 SettingT<INISettingCollection> fPipboy3DItemScale("fPipboy3DItemScreenScale:Interface", 0.6f);
-}   // namespace ns_atexit_fPipboy3DItemScale
 
 // @f4 0x142bd2d60
-namespace ns_atexit_fPipboy3DItemScreenPosX {
 // src: PC_PDB_2019 0x142a900d0: fPipboy3DItemScreenPosX. One definition, two functions: its dynamic initializer 0x142a900d0 and its atexit
 // destructor 0x142bd2d60.
 SettingT<INISettingCollection> fPipboy3DItemScreenPosX("fPipboy3DItemScreenPosX:Interface", 0.72f);
-}   // namespace ns_atexit_fPipboy3DItemScreenPosX
 
 // @f4 0x142bd2da0
-namespace ns_atexit_fPipboy3DItemScreenPosY {
 // src: PC_PDB_2019 0x142a90140: fPipboy3DItemScreenPosY. One definition, two functions: its dynamic initializer 0x142a90140 and its atexit
 // destructor 0x142bd2da0.
 SettingT<INISettingCollection> fPipboy3DItemScreenPosY("fPipboy3DItemScreenPosY:Interface", 0.35f);
-}   // namespace ns_atexit_fPipboy3DItemScreenPosY
 
 // @f4 0x142bd2de0
-namespace ns_atexit_fPipboyFlickerBrightness {
 // src: PC_PDB_2019 0x142a901b0: fPipboyFlickerBrightness. One definition, two functions: its dynamic initializer 0x142a901b0 and its atexit
 // destructor 0x142bd2de0.
 SettingT<INISettingCollection> fPipboyFlickerBrightness("fPipboyFlickerBrightness:Pipboy", -0.1f);
-}   // namespace ns_atexit_fPipboyFlickerBrightness
 
 // @f4 0x142bd2e20
-namespace ns_atexit_fPipboyFlickerDelayMax {
 // src: PC_PDB_2019 0x142a90220: fPipboyFlickerDelayMax. One definition, two functions: its dynamic initializer 0x142a90220 and its atexit
 // destructor 0x142bd2e20.
 SettingT<INISettingCollection> fPipboyFlickerDelayMax("fPipboyFlickerDelayMax:Pipboy", 25.0f);
-}   // namespace ns_atexit_fPipboyFlickerDelayMax
 
 // @f4 0x142bd2e60
-namespace ns_atexit_fPipboyFlickerDelayMin {
 // src: PC_PDB_2019 0x142a90290: fPipboyFlickerDelayMin. One definition, two functions: its dynamic initializer 0x142a90290 and its atexit
 // destructor 0x142bd2e60.
 SettingT<INISettingCollection> fPipboyFlickerDelayMin("fPipboyFlickerDelayMin:Pipboy", 15.0f);
-}   // namespace ns_atexit_fPipboyFlickerDelayMin
 
 // @f4 0x142bd2ea0
-namespace ns_atexit_fPipboyFlickerDurationMax {
 // src: PC_PDB_2019 0x142a90300: fPipboyFlickerDurationMax. One definition, two functions: its dynamic initializer 0x142a90300 and its atexit
 // destructor 0x142bd2ea0.
 SettingT<INISettingCollection> fPipboyFlickerDurationMax("fPipboyFlickerDurationMax:Pipboy", 0.6f);
-}   // namespace ns_atexit_fPipboyFlickerDurationMax
 
 // @f4 0x142bd2ee0
 // src: PC_PDB_2019 0x142a90370: fPipboyFlickerDurationMin. One definition, two functions: its dynamic initializer 0x142a90370 and its atexit
@@ -782,39 +764,29 @@ SettingT<INISettingCollection> fPipboyFlickerFrequency("fPipboyFlickerFrequency:
 }   // namespace ns_atexit_fPipboyFlickerFrequency
 
 // @f4 0x142bd2f60
-namespace ns_atexit_fPipboyLargeBurstFadeRate {
 // src: PC_PDB_2019 0x142a90450: fPipboyLargeBurstFadeRate. One definition, two functions: its dynamic initializer 0x142a90450 and its atexit
 // destructor 0x142bd2f60.
 SettingT<INISettingCollection> fPipboyLargeBurstFadeRate("fPipboyLargeBurstFadeRate:Pipboy", 4.0f);
-}   // namespace ns_atexit_fPipboyLargeBurstFadeRate
 
 // @f4 0x142bd2fa0
-namespace ns_atexit_fPipboyLargeBurstIntensity {
 // src: PC_PDB_2019 0x142a904c0: fPipboyLargeBurstIntensity. One definition, two functions: its dynamic initializer 0x142a904c0 and its atexit
 // destructor 0x142bd2fa0.
 SettingT<INISettingCollection> fPipboyLargeBurstIntensity("fPipboyLargeBurstIntensity:Pipboy", 1.0f);
-}   // namespace ns_atexit_fPipboyLargeBurstIntensity
 
 // @f4 0x142bd2fe0
-namespace ns_atexit_fPipboyLoopFadeTimeSeconds {
 // src: PC_PDB_2019 0x142a90530: fPipboyLoopFadeTimeSeconds. One definition, two functions: its dynamic initializer 0x142a90530 and its atexit
 // destructor 0x142bd2fe0.
 SettingT<INISettingCollection> fPipboyLoopFadeTimeSeconds("fPipboyLoopFadeTimeSeconds:Pipboy", 0.5f);
-}   // namespace ns_atexit_fPipboyLoopFadeTimeSeconds
 
 // @f4 0x142bd3020
-namespace ns_atexit_fPipboyMouseAdjust {
 // src: PC_PDB_2019 0x142a905a0: fPipboyMouseAdjust. One definition, two functions: its dynamic initializer 0x142a905a0 and its atexit
 // destructor 0x142bd3020.
 SettingT<INISettingCollection> fPipboyMouseAdjust("fPipboyMouseAdjust:Pipboy", 0.1f);
-}   // namespace ns_atexit_fPipboyMouseAdjust
 
 // @f4 0x142bd3060
-namespace ns_atexit_fPipboyMouseRotateSpeed {
 // src: PC_PDB_2019 0x142a90610: fPipboyMouseRotateSpeed. One definition, two functions: its dynamic initializer 0x142a90610 and its atexit
 // destructor 0x142bd3060.
 SettingT<INISettingCollection> fPipboyMouseRotateSpeed("fPipboyMouseRotateSpeed:Pipboy", 0.000125f);
-}   // namespace ns_atexit_fPipboyMouseRotateSpeed
 
 // @f4 0x142bd30a0
 namespace ns_atexit_fPipboyPulseIntensity {
@@ -829,53 +801,39 @@ SettingT<INISettingCollection> fPipboyPulseIntensity("fPipboyPulseIntensity:Pipb
 SettingT<INISettingCollection> fPipboyPulseRate("fPipboyPulseRate:Pipboy", 0.5f);
 
 // @f4 0x142bd3120
-namespace ns_atexit_fPipboyRotateFollowSpeed {
 // src: PC_PDB_2019 0x142a90760: fPipboyRotateFollowSpeed. One definition, two functions: its dynamic initializer 0x142a90760 and its atexit
 // destructor 0x142bd3120.
 SettingT<INISettingCollection> fPipboyRotateFollowSpeed("fPipboyRotateFollowSpeed:Pipboy", 1.1f);
-}   // namespace ns_atexit_fPipboyRotateFollowSpeed
 
 // @f4 0x142bd3160
-namespace ns_atexit_fPipboyRotateSpeed {
 // src: PC_PDB_2019 0x142a907d0: fPipboyRotateSpeed. One definition, two functions: its dynamic initializer 0x142a907d0 and its atexit
 // destructor 0x142bd3160.
 SettingT<INISettingCollection> fPipboyRotateSpeed("fPipboyRotateSpeed:Pipboy", 0.5f);
-}   // namespace ns_atexit_fPipboyRotateSpeed
 
 // @f4 0x142bd31a0
-namespace ns_atexit_fPipboyScanlineFrequency {
 // src: PC_PDB_2019 0x142a90840: fPipboyScanlineFrequency. One definition, two functions: its dynamic initializer 0x142a90840 and its atexit
 // destructor 0x142bd31a0.
 SettingT<INISettingCollection> fPipboyScanlineFrequency("fScanlineFrequency:Pipboy", 200.0f);
-}   // namespace ns_atexit_fPipboyScanlineFrequency
 
 // @f4 0x142bd31e0
-namespace ns_atexit_fPipboyScreenDiffuseIntensity {
 // src: PC_PDB_2019 0x142a908b0: fPipboyScreenDiffuseIntensity. One definition, two functions: its dynamic initializer 0x142a908b0 and its atexit
 // destructor 0x142bd31e0.
 SettingT<INISettingCollection> fPipboyScreenDiffuseIntensity("fPipboyScreenDiffuseIntensity:Display", 0.15f);
-}   // namespace ns_atexit_fPipboyScreenDiffuseIntensity
 
 // @f4 0x142bd3220
-namespace ns_atexit_fPipboyScreenDiffuseIntensityPA {
 // src: PC_PDB_2019 0x142a90920: fPipboyScreenDiffuseIntensityPA. One definition, two functions: its dynamic initializer 0x142a90920 and its atexit
 // destructor 0x142bd3220.
 SettingT<INISettingCollection> fPipboyScreenDiffuseIntensityPA("fPipboyScreenDiffuseIntensityPA:Display", 1.0f);
-}   // namespace ns_atexit_fPipboyScreenDiffuseIntensityPA
 
 // @f4 0x142bd3260
-namespace ns_atexit_fPipboyScreenEmitIntensity {
 // src: PC_PDB_2019 0x142a90990: fPipboyScreenEmitIntensity. One definition, two functions: its dynamic initializer 0x142a90990 and its atexit
 // destructor 0x142bd3260.
 SettingT<INISettingCollection> fPipboyScreenEmitIntensity("fPipboyScreenEmitIntensity:Display", 1.25f);
-}   // namespace ns_atexit_fPipboyScreenEmitIntensity
 
 // @f4 0x142bd32a0
-namespace ns_atexit_fPipboyScreenEmitIntensityPA {
 // src: PC_PDB_2019 0x142a90a00: fPipboyScreenEmitIntensityPA. One definition, two functions: its dynamic initializer 0x142a90a00 and its atexit
 // destructor 0x142bd32a0.
 SettingT<INISettingCollection> fPipboyScreenEmitIntensityPA("fPipboyScreenEmitIntensityPA:Display", 3.0f);
-}   // namespace ns_atexit_fPipboyScreenEmitIntensityPA
 
 // @f4 0x142bd32e0
 // src: PC_PDB_2019 0x142a90a70: fPipboyShudderDuration. One definition, two functions: its dynamic initializer 0x142a90a70 and its atexit
@@ -883,11 +841,9 @@ SettingT<INISettingCollection> fPipboyScreenEmitIntensityPA("fPipboyScreenEmitIn
 SettingT<INISettingCollection> fPipboyShudderDuration("fPipboyShudderDuration:Pipboy", 16.0f);
 
 // @f4 0x142bd3320
-namespace ns_atexit_fPipboyShudderIntensity {
 // src: PC_PDB_2019 0x142a90ae0: fPipboyShudderIntensity. One definition, two functions: its dynamic initializer 0x142a90ae0 and its atexit
 // destructor 0x142bd3320.
 SettingT<INISettingCollection> fPipboyShudderIntensity("fPipboyShudderIntensity:Pipboy", 0.2f);
-}   // namespace ns_atexit_fPipboyShudderIntensity
 
 // @f4 0x142bd3360
 namespace ns_atexit_fPipboySmallBurstFadeRate {
@@ -897,39 +853,29 @@ SettingT<INISettingCollection> fPipboySmallBurstFadeRate("fPipboySmallBurstFadeR
 }   // namespace ns_atexit_fPipboySmallBurstFadeRate
 
 // @f4 0x142bd33a0
-namespace ns_atexit_fPipboySmallBurstIntensity {
 // src: PC_PDB_2019 0x142a90bc0: fPipboySmallBurstIntensity. One definition, two functions: its dynamic initializer 0x142a90bc0 and its atexit
 // destructor 0x142bd33a0.
 SettingT<INISettingCollection> fPipboySmallBurstIntensity("fPipboySmallBurstIntensity:Pipboy", 0.25f);
-}   // namespace ns_atexit_fPipboySmallBurstIntensity
 
 // @f4 0x142bd33e0
-namespace ns_atexit_fPipboyVerticalHoldCount {
 // src: PC_PDB_2019 0x142a90c30: fPipboyVerticalHoldCount. One definition, two functions: its dynamic initializer 0x142a90c30 and its atexit
 // destructor 0x142bd33e0.
 SettingT<INISettingCollection> fPipboyVerticalHoldCount("fPipboyVerticalHoldCount:Pipboy", 3.0f);
-}   // namespace ns_atexit_fPipboyVerticalHoldCount
 
 // @f4 0x142bd3420
-namespace ns_atexit_fPipboyVerticalHoldRate {
 // src: PC_PDB_2019 0x142a90ca0: fPipboyVerticalHoldRate. One definition, two functions: its dynamic initializer 0x142a90ca0 and its atexit
 // destructor 0x142bd3420.
 SettingT<INISettingCollection> fPipboyVerticalHoldRate("fPipboyVerticalHoldRate:Pipboy", 8.0f);
-}   // namespace ns_atexit_fPipboyVerticalHoldRate
 
 // @f4 0x142bd3460
-namespace ns_atexit_fPipboyVerticalScanDelayMax {
 // src: PC_PDB_2019 0x142a90d10: fPipboyVerticalScanDelayMax. One definition, two functions: its dynamic initializer 0x142a90d10 and its atexit
 // destructor 0x142bd3460.
 SettingT<INISettingCollection> fPipboyVerticalScanDelayMax("fPipboyVerticalScanDelayMax:Pipboy", 10.0f);
-}   // namespace ns_atexit_fPipboyVerticalScanDelayMax
 
 // @f4 0x142bd34a0
-namespace ns_atexit_fPipboyVerticalScanDelayMin {
 // src: PC_PDB_2019 0x142a90d80: fPipboyVerticalScanDelayMin. One definition, two functions: its dynamic initializer 0x142a90d80 and its atexit
 // destructor 0x142bd34a0.
 SettingT<INISettingCollection> fPipboyVerticalScanDelayMin("fPipboyVerticalScanDelayMin:Pipboy", 3.0f);
-}   // namespace ns_atexit_fPipboyVerticalScanDelayMin
 
 // @f4 0x142bd34e0
 // src: PC_PDB_2019 0x142a90df0: fPipboyVerticalScanRate. One definition, two functions: its dynamic initializer 0x142a90df0 and its atexit

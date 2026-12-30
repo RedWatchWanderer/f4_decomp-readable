@@ -528,7 +528,6 @@ bool NiControllerSequence::StartBlend(NiControllerSequence *pkDestSequence, floa
 }   // namespace ns_NiControllerSequence_StartBlend
 
 // @f4 0x141c16020
-namespace ns_NiControllerSequence_FindCorrespondingMorphFrame {
 struct KeyString {
   const char *entry;
 };
@@ -632,7 +631,6 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
     mapped -= target->end - target->start;
   return mapped;
 }
-}   // namespace ns_NiControllerSequence_FindCorrespondingMorphFrame
 
 // @f4 0x141c16330
 namespace ns_NiControllerSequence_ComputeScaledTime {

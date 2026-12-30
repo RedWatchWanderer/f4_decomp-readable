@@ -27,7 +27,6 @@ void BGSPropertySheet_dtor(S* self)
 }   // namespace ns_BGSPropertySheet_dtor
 
 // @f4 0x140054d70
-namespace ns_BGSPropertySheet_GetPropertyValue {
 float BGSTypedFormValuePair_GetFormValueFloat(void* p);
 
 float BGSPropertySheet_GetPropertyValue(char* self) {
@@ -36,7 +35,6 @@ float BGSPropertySheet_GetPropertyValue(char* self) {
         return BGSTypedFormValuePair_GetFormValueFloat(p);
     return 0.0f;
 }
-}   // namespace ns_BGSPropertySheet_GetPropertyValue
 
 // @f4 0x140054d90
 namespace ns_BGSPropertySheet_SetPropertyValue {
@@ -81,7 +79,6 @@ void BGSPropertySheet_ClearDataComponent(Object* apArg1)
 }   // namespace ns_BGSPropertySheet_ClearDataComponent
 
 // @f4 0x140054dc0
-namespace ns_BGSPropertySheet_CopyComponent_TESForm {
 struct V { char pad[8]; int (*fn)(void*); };
 struct Obj { V* vt; void* f8; };
 
@@ -96,10 +93,8 @@ void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* b)
     if (x == y)
         BGSTypedFormValuePair_Copy((char*)a + 8, b->f8);
 }
-}   // namespace ns_BGSPropertySheet_CopyComponent_TESForm
 
 // @f4 0x140054e20
-namespace ns_BGSPropertySheet_Load {
 struct Arg { char pad[0x2b0]; uint16_t f2b0; };
 extern "C" void BGSTypedFormValuePair_Load(void*);
 extern "C" void BGSTypedFormValuePair_ChangeIntToFloat(void*);
@@ -113,7 +108,6 @@ void BGSPropertySheet_Load(void* self, Arg* arg)
     if (arg->f2b0 < 0x5e)
         BGSTypedFormValuePair_ChangeIntToFloat(p);
 }
-}   // namespace ns_BGSPropertySheet_Load
 
 // @f4 0x140054e70
 namespace ns_BGSPropertySheet_InitComponent {
@@ -134,7 +128,6 @@ void BGSPropertySheet_InitComponent(Object* apArg1)
 }   // namespace ns_BGSPropertySheet_InitComponent
 
 // @f4 0x140054e80
-namespace ns_BGSPropertySheet_lambda_87bab08d_ctor {
 // A 32-bit value wrapper.
 struct Value {
     uint32_t value;
@@ -148,7 +141,6 @@ Value& Value::BGSPropertySheet_lambda_87bab08d_ctor(const Value& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_BGSPropertySheet_lambda_87bab08d_ctor
 
 // @f4 0x140054e90
 namespace ns_BGSPropertySheet_lambda_87bab08d_operator_call {

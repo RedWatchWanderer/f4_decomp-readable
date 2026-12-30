@@ -257,7 +257,6 @@ Object* hkStringBuf_operator_assign_char(Object* object, void* argument)
 }   // namespace ns_hkStringBuf_operator_assign_char
 
 // @f4 0x14175bc20
-namespace ns_hkStringBuf_indexOf {
 struct ByteBuffer {
     uint8_t* data;
     int32_t count;
@@ -273,7 +272,6 @@ int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, in
     }
     return -1;
 }
-}   // namespace ns_hkStringBuf_indexOf
 
 // @f4 0x14175bc60
 namespace ns_hkStringBuf_indexOf_2 {
@@ -1123,7 +1121,6 @@ hkBool32 hkStringBuf::replace(char from, char to, ReplaceType rt)
 }   // namespace ns_hkStringBuf_replace
 
 // @f4 0x14175d180
-namespace ns_hkStringBuf_lowerCase {
 struct AsciiString {
     char* data;
     int32_t length;
@@ -1138,7 +1135,6 @@ void hkStringBuf_lowerCase(AsciiString* str)
         data[i] = (c >= 'A' && c <= 'Z') ? c + 0x20 : c;
     }
 }
-}   // namespace ns_hkStringBuf_lowerCase
 
 // @f4 0x14175d1d0
 namespace ns_hkStringBuf_upperCase {
@@ -1174,7 +1170,6 @@ void hkStringBuf::upperCase()
 }   // namespace ns_hkStringBuf_upperCase
 
 // @f4 0x14175d220
-namespace ns_hkStringBuf_getArray {
 // src: PC_PDB_2019 0x14175d220  hkArray<char,hkContainerTempAllocator>& hkStringBuf::getArray()
 struct hkStringBuf_getArray
 {
@@ -1184,7 +1179,6 @@ struct hkStringBuf_getArray
 hkStringBuf_getArray::hkStringBuf_getArray()
 {
 }
-}   // namespace ns_hkStringBuf_getArray
 
 // @f4 0x14175d230
 char tolower(char i)

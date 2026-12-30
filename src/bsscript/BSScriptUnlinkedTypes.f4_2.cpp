@@ -6,7 +6,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1427902a0
-namespace ns_BSTArray_ForEach_FunctionDebugInfo {
 namespace BSContainer {
     enum ForEachResult {
         Stop,
@@ -118,4 +117,3 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 }
 
 template BSContainer::ForEachResult BSTArray<BSScript::UnlinkedTypes::FunctionDebugInfo*, BSScrapArrayAllocator>::ForEach(BSContainer::ArrayElementDeleter<BSScript::UnlinkedTypes::FunctionDebugInfo>&);
-}   // namespace ns_BSTArray_ForEach_FunctionDebugInfo

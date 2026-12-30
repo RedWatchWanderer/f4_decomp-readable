@@ -358,7 +358,6 @@ float CombatFormulas::GetDeathForce(float afDamage, bool abRanged)
 }   // namespace ns_CombatFormulas_GetDeathForce
 
 // @f4 0x1406609c0
-namespace ns_CombatFormulas_CheckDismemberOrExplode {
 // The actor whose mode can override the roll: its mode at +0x2B0.
 struct R09C0Actor {
     char unk000[0x2B0];   // 000
@@ -416,7 +415,6 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
         }
     }
 }
-}   // namespace ns_CombatFormulas_CheckDismemberOrExplode
 
 // @f4 0x140660b30
 extern float real_3f800000;

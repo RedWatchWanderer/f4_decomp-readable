@@ -13,7 +13,6 @@
 #include "types/hkbEventPayload.h"
 
 // @f4 0x1414d7350
-namespace ns_hkRefCountedProperties_ctor {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -31,7 +30,6 @@ extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_hkRefCountedProperties_ctor
 
 // @f4 0x1414d7370
 namespace ns_hkRefCountedProperties_ctor_2 {
@@ -199,7 +197,6 @@ void hkRefCountedProperties::removeProperty(PropertyKey key)
 }   // namespace ns_hkRefCountedProperties_removeProperty
 
 // @f4 0x1414d75a0
-namespace ns_hkRefCountedProperties_replaceProperty {
 typedef uint64_t code_t(...);
 
 void hkError_messageWarning(uint32_t a1,uint64_t a2,uint64_t a3,uint32_t a4);
@@ -282,7 +279,6 @@ void hkRefCountedProperties_replaceProperty(int64_t *self,short propertyKey,int6
 
   hkErrStream_dtor((uint64_t *)(s238));
 }
-}   // namespace ns_hkRefCountedProperties_replaceProperty
 
 // @f4 0x1414d7700
 namespace ns_hkRefCountedProperties_accessProperty {
@@ -408,7 +404,6 @@ void hkRefCountedProperties::addPropertyInternal(PropertyKey propertyKey, hkRefe
 }   // namespace ns_hkRefCountedProperties_addPropertyInternal
 
 // @f4 0x1414d79a0
-namespace ns_hkArrayUtil_constructWithArray_hkRefCountedProperties_Entry {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -437,10 +432,8 @@ void CopyConstructHavokReferences(hkRefPtrWithValues* destination, int count, co
     for (int i = 0; i < count; i++)
         new (&destination[i]) hkRefPtrWithValues(source[i]);
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_hkRefCountedProperties_Entry
 
 // @f4 0x1414d7a20
-namespace ns_hkArrayUtil_destruct_hkRefCountedProperties_Entry {
 struct HavokClass;
 struct StatisticsCollector;
 
@@ -511,7 +504,6 @@ void hkArrayUtil_destruct_hkRefCountedProperties_Entry(PhysicsEntry* entries, in
         while (--index >= 0);
     }
 }
-}   // namespace ns_hkArrayUtil_destruct_hkRefCountedProperties_Entry
 
 // @f4 0x1414d7c00
 namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_dtor {
@@ -829,7 +821,6 @@ template hkRefCountedProperties::Entry& hkArrayBase<hkRefCountedProperties::Entr
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne
 
 // @f4 0x1414d8040
-namespace ns_hkArrayBase_hkRefCountedProperties_Entry_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
 struct hkArray16 {
@@ -848,7 +839,6 @@ int32_t* hkArrayBase_hkRefCountedProperties_Entry_reserve(hkArray16* self, int32
     *res = 0;
     return res;
 }
-}   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_reserve
 
 // @f4 0x1414d80c0
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clear {
@@ -1249,7 +1239,6 @@ template void hkArrayBase<hkRefCountedProperties::Entry>::removeAt(int index);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt
 
 // @f4 0x1414d8390
-namespace ns_hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount {
 // Replaces the held object pointer without adding a reference to the new one; the old object loses a reference
 // (the low 16 bits of its count word) and deletes itself when that reaches zero.
 
@@ -1287,4 +1276,3 @@ void CountedObjectPtr::hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount(C
 	}
 	object = a_object;
 }
-}   // namespace ns_hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount

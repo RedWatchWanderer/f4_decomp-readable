@@ -47,7 +47,6 @@ void* getVtablehkbCharacterData()
 }   // namespace ns_getVtablehkbCharacterData
 
 // @f4 0x142ae25d0
-namespace ns_init_hkbCharacterDataClass {
 extern unsigned char hkbCharacterData_Default[];
 extern unsigned char hkbCharacterDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -59,7 +58,6 @@ void init_hkbCharacterDataClass()
 {
     hkClass_ctor(hkbCharacterDataClass, "hkbCharacterData", hkReferencedObjectClass_2, 240, 0, 0, 0, 0, hkbCharacterDataClass_Members, 17, hkbCharacterData_Default, 0, 0, 10);
 }
-}   // namespace ns_init_hkbCharacterDataClass
 
 // @f4 0x142ae2640
 namespace ns_init_hkbCharacterDataTypeInfo {

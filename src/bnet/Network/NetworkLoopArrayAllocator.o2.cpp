@@ -20,7 +20,6 @@ void bnet_Network_NetworkLoopArrayAllocator_dtor(void* apArg1)
 }
 
 // @f4 0x1425f3e70
-namespace ns_bnet_Network_NetworkLoopArrayAllocator_DeleteArray {
 class LargeArrayElement
 {
 public:
@@ -44,4 +43,3 @@ void LargeArray_DestroyAndFree(void* owner, LargeArrayElement* elements, size_t 
     }
     bnet_impl_detail_ToValue_ctor_helper(elements);
 }
-}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_DeleteArray

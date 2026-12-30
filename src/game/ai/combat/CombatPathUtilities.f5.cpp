@@ -6,7 +6,6 @@
 #include "NiPointer.h"
 
 // @f4 0x1411fbe80
-namespace ns_CombatPathingTweener_Update {
 
 class NiRefObject
 {
@@ -428,4 +427,3 @@ void CombatPathingTweener::Update()
     }
     fCurrentTime = fNewTime;
 }
-}   // namespace ns_CombatPathingTweener_Update

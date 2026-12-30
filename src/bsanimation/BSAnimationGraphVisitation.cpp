@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x1416a5670
-namespace ns_BSAnimGraphVisit_BShkbVisitor_dtor {
 struct BehaviorGraph
 {
     void** dispatch;
@@ -57,10 +56,8 @@ void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor)
     if (graph)
         graph->Release();
 }
-}   // namespace ns_BSAnimGraphVisit_BShkbVisitor_dtor
 
 // @f4 0x1416a56c0
-namespace ns_BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph {
 // The part's value at +0x80.  src: reasoned name
 struct Part {
     char unknown000[0x80];
@@ -80,10 +77,8 @@ void* Owner::BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const
 {
     return part ? part->value : 0;
 }
-}   // namespace ns_BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph
 
 // @f4 0x1416a56e0
-namespace ns_BSAnimGraphVisit_BShkbVisitor_SetCharacter {
 
 // An object holding a reference-counted Havok object at +8.  src: reasoned
 struct HavokReferenceOwner {
@@ -101,7 +96,6 @@ void HavokReferenceOwner::SetReference(hkReferencedObject& replacement)
     object = &replacement;
     replacement.addReference();
 }
-}   // namespace ns_BSAnimGraphVisit_BShkbVisitor_SetCharacter
 
 // @f4 0x1416a59a0
 namespace ns_hkAllocateStack_hkbNodeChildInfo {
@@ -380,7 +374,6 @@ template class LocalHkLocalArray<Element>;
 }   // namespace ns_hkLocalArray_hkbNodeChildInfo_dtor
 
 // @f4 0x1416a5c90
-namespace ns_hkArrayBase_hkbNodeChildInfo_clearAndDeallocate {
 
 // A 24-byte array element; its fields are not used here.
 struct hkArrayElement {
@@ -395,7 +388,6 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array, hkMemoryAllocato
 {
     array->_clearAndDeallocate(alloc);
 }
-}   // namespace ns_hkArrayBase_hkbNodeChildInfo_clearAndDeallocate
 
 // @f4 0x1416a5cf0
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_clearAndDeallocate {

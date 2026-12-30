@@ -358,7 +358,6 @@ void bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(void* self, void* a, i
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id
 
 // @f4 0x1426c3b50
-namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_SecretQuestion {
 // A bnet HTTP request set-up step: prepares the request, attaches the session, then builds a URL string from an id and
 // hands it to the request.  Real names unknown (neighbours are bnet HttpRequest code); reasoned names.
 
@@ -412,4 +411,3 @@ namespace bnet
         bnet_impl_detail_FixedString_Append_char_4096(this, bnet_impl_detail_ToValue_ctor_SecretQuestion(aiId, 0).c_str());
     }
 }
-}   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_SecretQuestion

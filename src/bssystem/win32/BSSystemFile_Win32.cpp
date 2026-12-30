@@ -97,7 +97,6 @@ extern "C" Handle* BSSystemFile_operator_assign_BSSystemFile_Win32(Handle* self,
 }   // namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32
 
 // @f4 0x141b47470
-namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32_2 {
 // Reasoned: swaps the contents with another (id, pointer); returns this.
 struct BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle
 {
@@ -113,7 +112,6 @@ BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_
     std::swap(value, other->value);
     return this;
 }
-}   // namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32_2
 
 // @f4 0x141b474a0
 namespace ns_operator_eq_BSSystemFile {
@@ -780,7 +778,6 @@ void SetQwordAt8ToFFFFFFFFFFFFFFFF(uint64_t* fields) {
 }
 
 // @f4 0x141b47d90
-namespace ns_BSSystemFileAsyncFunctor_ExecuteUserCB {
 class Object {
 public:
     virtual void Slot00();
@@ -794,7 +791,6 @@ void BSSystemFileAsyncFunctor_ExecuteUserCB(Object* object)
     object->Slot01();
     object->state = 1;
 }
-}   // namespace ns_BSSystemFileAsyncFunctor_ExecuteUserCB
 
 // @f4 0x141b47dc0
 namespace ns_BSSystemFileAsyncFunctor_Wait {

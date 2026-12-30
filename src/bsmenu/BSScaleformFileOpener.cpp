@@ -24,7 +24,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142114650
-namespace ns_BSScaleformFileOpener_ctor {
 extern "C" void* Scaleform_RefCountImplCore_vftable;
 extern "C" void* BSScaleformFileOpener_vftable;
 extern "C" uint32_t GFx_Compile_with_SF_BUILD_DEBUG;
@@ -48,7 +47,6 @@ extern "C" Cls* BSScaleformFileOpener_ctor(Cls* self)
     self->vtable = vt2;
     return self;
 }
-}   // namespace ns_BSScaleformFileOpener_ctor
 
 // @f4 0x142114690
 namespace ns_BSScaleformFileOpener_dtor {
@@ -1542,7 +1540,6 @@ template<> EntryDBBase<EntryDBTraits<ScaleformFile::DBTraits,EntryDB<ScaleformFi
 }   // namespace ns_BSResource_EntryDBBase_ctor_ScaleformFile
 
 // @f4 0x142115f00
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_ScaleformFile {
 void BSTLocklessQueue_ObjQueueBase_ctor_ScaleformFile(void*);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_ScaleformFile(void* apArg1)
@@ -1550,7 +1547,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_ScaleformFile(void* apArg1)
     BSTLocklessQueue_ObjQueueBase_ctor_ScaleformFile(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_ScaleformFile
 
 // @f4 0x142115f20
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ScaleformFile {
@@ -4119,13 +4115,11 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_DoMergeLoadsFromTo(Object* apArg1
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoMergeLoadsFromTo
 
 // @f4 0x1421180c0
-namespace ns_Scaleform_MemoryFile_Flush {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_MemoryFile_Flush()
 {
     return true;
 }
-}   // namespace ns_Scaleform_MemoryFile_Flush
 
 // @f4 0x1421180d0
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_ScaleformFile {
@@ -4545,13 +4539,11 @@ unsigned char Obj::Scaleform_MemoryFile_IsValid()
 }   // namespace ns_Scaleform_MemoryFile_IsValid
 
 // @f4 0x142118530
-namespace ns_Scaleform_MemoryFile_IsWritable {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_MemoryFile_IsWritable()
 {
     return false;
 }
-}   // namespace ns_Scaleform_MemoryFile_IsWritable
 
 // @f4 0x142118540
 namespace ns_Scaleform_MemoryFile_LGetLength {
@@ -6145,7 +6137,6 @@ void Scaleform_File_SeekToBegin(Object* apArg1)
 }   // namespace ns_Scaleform_File_SeekToBegin
 
 // @f4 0x14211a2e0
-namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetBlack {
 struct FlagHolder {
     uint64_t unk00;
     uint64_t unk08;
@@ -6162,7 +6153,6 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetBlack(FlagHolder* apObj, bool ab
     else
         apObj->uiFlags &= ~static_cast<uint64_t>(1);
 }
-}   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetBlack
 
 // @f4 0x14211a2f0
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild {
@@ -6292,7 +6282,6 @@ void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<Scalef
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_ScaleformFile
 
 // @f4 0x14211a350
-namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRed_ScaleformFile {
 // src: REASONED 0x14211a350
 //
 // Sets or clears bit 0 of the 64-bit word at +0x28 according to the argument.
@@ -6316,7 +6305,6 @@ void FlagWord::SetFlag(bool a_bValue)
 	else
 		m_flags |= 1ull;
 }
-}   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRed_ScaleformFile
 
 // @f4 0x14211a360
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile {
@@ -6399,7 +6387,6 @@ void RefPtrHandle::BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile(void* 
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile
 
 // @f4 0x14211a3b0
-namespace ns_Scaleform_MemoryFile_SkipBytes {
 struct BufferState {
     uint64_t unk00;
     uint64_t unk08;
@@ -6420,17 +6407,13 @@ uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t count)
     state->size = size + count;
     return count;
 }
-}   // namespace ns_Scaleform_MemoryFile_SkipBytes
 
 // @f4 0x14211a3e0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Sync_ScaleformFile {
 // Empty stub: returns immediately without touching any state.
 void BSTLocklessQueue_PtrMultiProdCons_Sync_ScaleformFile() {
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Sync_ScaleformFile
 
 // @f4 0x14211a3f0
-namespace ns_BSResource_Streamer_TableInsert_ScaleformFile {
 struct StreamEntry
 {
     uint8_t unknown000[0x30];
@@ -6464,7 +6447,6 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
     *slot = entry;
     ++object->count;
 }
-}   // namespace ns_BSResource_Streamer_TableInsert_ScaleformFile
 
 // @f4 0x14211a450
 void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)

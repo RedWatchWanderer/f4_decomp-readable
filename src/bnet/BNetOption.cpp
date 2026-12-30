@@ -170,7 +170,6 @@ bnet_BNetOption_ctor_Client::bnet_BNetOption_ctor_Client()
 }   // namespace ns_bnet_BNetOption_ctor
 
 // @f4 0x1425ae510
-namespace ns_bnet_BNetOption_IsAnySystemEnabled {
 // src: bitset<20> scan; reports whether any flag bit is set.
 struct FlagSet20 {
     unsigned int unk00;
@@ -190,7 +189,6 @@ bool FlagSet20::bnet_BNetOption_IsAnySystemEnabled()
         found = flags.test(i);
     return found;
 }
-}   // namespace ns_bnet_BNetOption_IsAnySystemEnabled
 
 // @f4 0x1425ae590
 namespace ns_bnet_BNetOption_IsSystemEnabled {
@@ -264,7 +262,6 @@ BitsetOwner* BitsetOwner::bnet_BNetOption_SetSystemEnabled(int aIndex, bool abVa
 }   // namespace ns_bnet_BNetOption_SetSystemEnabled
 
 // @f4 0x1425ae720
-namespace ns_bnet_BNetOption_UpdateArraySizes {
 extern uint64_t bnet_BNetOption_THREAD_DEFAULT_AFFINITY;
 extern uint32_t bnet_BNetOption_THREAD_DEFAULT_PRIORITY;
 
@@ -323,7 +320,6 @@ void Table::ResizeArraysToCount()
     kArray8.Resize(uiCount);
     kArray4.Resize(uiCount);
 }
-}   // namespace ns_bnet_BNetOption_UpdateArraySizes
 
 // @f4 0x1425ae7c0
 namespace ns_bnet_BNetOption_UpdateSystemDependencies {
@@ -357,7 +353,6 @@ void Target::bnet_BNetOption_UpdateSystemDependencies(uint32_t)
 }   // namespace ns_bnet_BNetOption_UpdateSystemDependencies
 
 // @f4 0x1425b0300
-namespace ns_bnet_BNetOption_GetLogFct {
 // A block whose third pointer slot sits at offset 0x18.
 struct OwnedBlockC {
     void* unk00;
@@ -371,7 +366,6 @@ void* bnet_BNetOption_GetLogFct(OwnedBlockC* self)
 {
     return self->unk18;
 }
-}   // namespace ns_bnet_BNetOption_GetLogFct
 
 // @f4 0x1425b0310
 namespace ns_bnet_BNetOption_GetLogMinSeverity {
@@ -394,7 +388,6 @@ int bnet_BNetOption_GetLogMinSeverity(const Record* record)
 }   // namespace ns_bnet_BNetOption_GetLogMinSeverity
 
 // @f4 0x1425f44a0
-namespace ns_bnet_BNetOption_GetHttpRequestTimeout {
 // bnet::Optional<std::chrono::milliseconds, 1>  // src: PDB 1.10.155
 struct HttpRequestTimeout
 {
@@ -426,7 +419,6 @@ HttpRequestTimeout* bnet_BNetOption_GetHttpRequestTimeout(BNetOption* option, Ht
         out->value = option->m_timeout.value;
     return out;
 }
-}   // namespace ns_bnet_BNetOption_GetHttpRequestTimeout
 
 // @f4 0x1425f45a0
 namespace ns_bnet_BNetOption_GetPlatformOptions {
@@ -664,7 +656,6 @@ double bnet_BNetOption_GetRequestFailureRate(const Record* record)
 }   // namespace ns_bnet_BNetOption_GetRequestFailureRate
 
 // @f4 0x1425f4780
-namespace ns_bnet_BNetOption_GetSystemActivationSettings {
 // The node whose 32-bit field at offset 0x14 this accessor addresses.
 struct LinkedNode {
     void* unk00;
@@ -678,7 +669,6 @@ int* bnet_BNetOption_GetSystemActivationSettings(LinkedNode* self)
 {
     return &self->unk14;
 }
-}   // namespace ns_bnet_BNetOption_GetSystemActivationSettings
 
 // @f4 0x1425fadd0
 namespace ns_bnet_BNetOption_GetPlatform {

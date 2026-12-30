@@ -12,7 +12,6 @@
 #include "types/BSIMusicTrack.h"
 
 // @f4 0x140832510
-namespace ns_BGSMusicUtil_QualifyTracks {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -85,4 +84,3 @@ bool BGSMusicUtil::QualifyTracks(const BSTArray<BSIMusicTrack*>& arSourceTracksA
     }
     return bResult;
 }
-}   // namespace ns_BGSMusicUtil_QualifyTracks

@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x141e230e0
-namespace ns_bhkThreadMemorySource_ExtendUsedSpace {
 struct CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -150,10 +149,8 @@ HeapBlock* bhkThreadMemorySource::ExtendUsedSpace(uint64_t ainBytes)
 done:
     return result;
 }
-}   // namespace ns_bhkThreadMemorySource_ExtendUsedSpace
 
 // @f4 0x141e23a60
-namespace ns_bhkThreadMemorySource_AddFreeBlock {
 struct FreeNode
 {
     char pad00[0x10];
@@ -207,4 +204,3 @@ void FreeLists::bhkThreadMemorySource_AddFreeBlock(FreeNode* node, uint64_t size
     }
     ++count;
 }
-}   // namespace ns_bhkThreadMemorySource_AddFreeBlock

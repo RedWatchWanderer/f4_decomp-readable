@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418d12f0
-namespace ns_hkbBlenderGeneratorUtils_getGeneratorWeight {
 extern const float real_3f800000;   // 1.0f
 extern const float real_40400000;   // 3.0f
 extern const float real_40000000;   // 2.0f
@@ -77,4 +76,3 @@ float hkbBlenderGeneratorUtils::getGeneratorWeight(const hkbBlenderGenerator& ge
         return (w * w) * (real_40400000 - (w + w));
     return w;
 }
-}   // namespace ns_hkbBlenderGeneratorUtils_getGeneratorWeight

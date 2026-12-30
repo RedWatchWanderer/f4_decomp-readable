@@ -173,7 +173,6 @@ struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,un
 }   // namespace ns_hclStretchLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e03160
-namespace ns_hkArrayBase_hclStretchLinkConstraintSet_Link_clearAndDeallocate {
 // Allocator interface that frees a block of a known size.
 class SizedBlockAllocator {
 public:
@@ -207,7 +206,6 @@ void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
     array->data = nullptr;
     array->capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclStretchLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141e031c0
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet {

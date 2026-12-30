@@ -202,7 +202,6 @@ void NiPSysDragModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6f180
-namespace ns_NiPSysDragModifier_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -268,7 +267,6 @@ uint64_t NiPSysDragModifier_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult6);
     return callResult6;
 }
-}   // namespace ns_NiPSysDragModifier_SaveBinary
 
 // @f4 0x141c6f380
 namespace ns_NiPSysDragModifier_ctor_char {

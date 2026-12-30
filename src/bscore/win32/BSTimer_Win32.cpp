@@ -10,7 +10,6 @@
 #include "fields/BSTimer.h"
 
 // @f4 0x141b1a0f0
-namespace ns_BSTimer_Init {
 extern uint64_t BSTimer_uiFrequency;
 
 void BSTimer_Init(uint64_t *self,uint32_t auiTime)
@@ -62,7 +61,6 @@ void BSTimer_Init(uint64_t *self,uint32_t auiTime)
   return;
 
 }
-}   // namespace ns_BSTimer_Init
 
 // @f4 0x141b1a1a0
 namespace ns_BSTimer_GetHighPrecisionTime {

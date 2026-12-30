@@ -277,7 +277,6 @@ void AnimationSpeedInformationConcreteClasses::InitSDM()
 
 // @f4 0x1416f0dd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_AppendTo_float {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace AnimationSpeedInformationTypes {
@@ -345,5 +344,4 @@ bool BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, B
     }
     return reserved;
 }
-}   // namespace ns_BSTArray_AppendTo_float
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

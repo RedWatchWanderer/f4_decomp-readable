@@ -5,7 +5,6 @@
 
 // @f4 0x1419cff30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkDebugDisplayHandler_displayModelSpacePose {
 // 0x1419cff30 (1054 B) - hkDebugDisplayHandler::displayModelSpacePose (PDB 1.10.155)
 // src: havok2013 Common\Visualize\hkDebugDisplayHandler.cpp:124
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -98,5 +97,4 @@ void hkDebugDisplayHandler::displayModelSpacePose(int numTransforms, const hkInt
 		}
 	}
 }
-}   // namespace ns_hkDebugDisplayHandler_displayModelSpacePose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

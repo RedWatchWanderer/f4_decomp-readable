@@ -80,7 +80,6 @@ SessionLogoutRequest::SessionLogoutRequest(const Session& session, const Request
 }   // namespace ns_bnet_SessionLogoutRequest_ctor
 
 // @f4 0x142697390
-namespace ns_bnet_SessionLogoutRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -106,7 +105,6 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionLogoutRequest_dtor
 
 // @f4 0x142697470
 namespace ns_bnet_SessionLogoutRequest_ApplyResponse {

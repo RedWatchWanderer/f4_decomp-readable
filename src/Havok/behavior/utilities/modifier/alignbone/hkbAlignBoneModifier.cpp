@@ -63,7 +63,6 @@ BoneModifier* hkbAlignBoneModifier_ctor(BoneModifier* object)
 }   // namespace ns_hkbAlignBoneModifier_ctor
 
 // @f4 0x141f42c30
-namespace ns_hkbAlignBoneModifier_activate {
 struct UnkHolder
 {
     uint32_t unk00[0x27];
@@ -76,7 +75,6 @@ void hkbAlignBoneModifier_activate(UnkHolder* self)
     self->unk9c_lo = 0;
     self->unk9c_hi = 0;
 }
-}   // namespace ns_hkbAlignBoneModifier_activate
 
 // @f4 0x141f42c40
 // src: PC_PDB_2019 0x141f42c40

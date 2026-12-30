@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x141fafb60
-namespace ns_hkbCpuBehaviorJob_computeChildren {
 template <class T>
 class hkLocalBuffer
 {
@@ -267,7 +266,6 @@ void hkbCpuBehaviorJob::computeChildren(hkbGenerateNodesJob& job, hkbBehaviorGra
 
     outsideChildIndexMap.clearAndDeallocate();
 }
-}   // namespace ns_hkbCpuBehaviorJob_computeChildren
 
 // @f4 0x141fb0130
 namespace ns_hkLocalArray_hkbModifier_dtor {

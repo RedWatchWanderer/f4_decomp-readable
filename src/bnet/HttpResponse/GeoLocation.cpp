@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x142681a70
-namespace ns_bnet_HttpResponse_GeoLocation_ctor {
 // src: reasoned name (no PDB entry). Copy constructor of a Bethesda.net record made of fixed-size strings: five small
 // strings and two growable FixedString<char,32>/<char,64> fields, each copied by Append(source text, length).
 
@@ -99,10 +98,8 @@ bnet_HttpResponse_GeoLocation_ctor::StringRecord::StringRecord(const StringRecor
       sField88(other.sField88), sFieldA0(other.sFieldA0), sField100(other.sField100)
 {
 }
-}   // namespace ns_bnet_HttpResponse_GeoLocation_ctor
 
 // @f4 0x142681ef0
-namespace ns_bnet_HttpResponse_GeoLocation_dtor {
 // src: reasoned name -- releases two three-pointer blocks held by the object
 // through the registered cleanup callback, clearing each block afterwards.
 typedef void (*CleanupFn)(void*);
@@ -151,4 +148,3 @@ void Holder::bnet_HttpResponse_GeoLocation_dtor()
         this->block28 = nullptr;
     }
 }
-}   // namespace ns_bnet_HttpResponse_GeoLocation_dtor

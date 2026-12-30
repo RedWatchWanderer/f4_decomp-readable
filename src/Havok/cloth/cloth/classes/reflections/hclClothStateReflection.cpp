@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df9800
-namespace ns_cleanupLoadedObjecthclClothStateBufferAccess {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclClothStateBufferAccess()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclClothStateBufferAccess
 
 // @f4 0x141df9810
 // Does nothing (an empty override or callback).

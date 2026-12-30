@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bfe440
-namespace ns_NiCapsuleCapsuleIntersector_ctor {
 struct Arg2;
 struct Arg1;
 struct Object;
@@ -46,10 +45,8 @@ Object* NiCapsuleCapsuleIntersector_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 	apThis->f50 = 1.0f / (f3c2 * f3c2);
 	return apThis;
 }
-}   // namespace ns_NiCapsuleCapsuleIntersector_ctor
 
 // @f4 0x141bfe4d0
-namespace ns_NiCapsuleCapsuleIntersector_Pseudodistance {
 struct S_00eaee50_Point3
 {
     float x, y, z;
@@ -134,7 +131,6 @@ float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const S_00eaee50_Po
     return NiSqrDistance_Compute_NiSegment(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0f;
 
 }
-}   // namespace ns_NiCapsuleCapsuleIntersector_Pseudodistance
 
 // @f4 0x141bfe880
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

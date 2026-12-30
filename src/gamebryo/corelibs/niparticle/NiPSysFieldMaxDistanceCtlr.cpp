@@ -126,7 +126,6 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c725e0
-namespace ns_NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -179,10 +178,8 @@ bool NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTa
     }
     return false;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c72680
-namespace ns_NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue {
 struct Inner
 {
     uint8_t unk00[0x44];
@@ -202,7 +199,6 @@ void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* value) con
 {
     *value = inner->value;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue
 
 // @f4 0x141c72690
 namespace ns_NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue {
@@ -301,7 +297,6 @@ const NiRTTI* NiPSysFieldMaxDistanceCtlr::GetRTTI() const
 }   // namespace ns_NiPSysFieldMaxDistanceCtlr_GetRTTI
 
 // @f4 0x141c72750
-namespace ns_NiPSysFieldModifier_SetMaxDistance {
 // Stand-in for the object whose tracked value and its square are cached.
 // src: reasoned from the accessed field offsets (0x44 / 0x48).
 struct ValueCache {
@@ -317,7 +312,6 @@ void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float value)
     self->value = value;
     self->squared = value * value;
 }
-}   // namespace ns_NiPSysFieldModifier_SetMaxDistance
 
 // @f4 0x142af36a0
 struct TypeRegistration;

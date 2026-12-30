@@ -6,7 +6,6 @@
 #include "types/BSSpringState.h"
 
 // @f4 0x141f740e0
-namespace ns_BSReverseSpineTwistModifier_update {
 
 
 float BSSpringState_Update(BSSpringState* spring, float timestep, float maxZRotation, float maxTurnDelta);
@@ -42,4 +41,3 @@ void BSReverseSpineTwistModifier_update(BSReverseSpineTwistModifier* self, const
         BSSpringState_Update(&self->m_SpringZ, timestep, maxZRotation, maxTurnDelta);
     }
 }
-}   // namespace ns_BSReverseSpineTwistModifier_update

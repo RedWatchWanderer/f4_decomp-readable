@@ -5,7 +5,6 @@
 #include "BSTArray.h"
 
 // @f4 0x141cf0400
-namespace ns_BSTextureArray_MasterTextureDB_UpdateMappings {
 // Takes the textures whose mappings are waiting for an update out of the pending list (under its lock) and
 // updates the mapping of each one.
 
@@ -169,4 +168,3 @@ namespace BSTextureArray {
         }
     }
 }
-}   // namespace ns_BSTextureArray_MasterTextureDB_UpdateMappings

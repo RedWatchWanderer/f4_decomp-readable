@@ -9,7 +9,6 @@
 #include <stddef.h>
 
 // @f4 0x1413e6bc0
-namespace ns_GameScript_BindEverythingToScript {
 struct ScriptVirtualMachine;
 
 extern void GameScript_BindTESFormTypeToScript(ScriptVirtualMachine** vm);
@@ -295,10 +294,8 @@ void GameScript_BindEverythingToScript(ScriptVirtualMachine** vm) {
     GameScript_BindBSInputEnableLayerToScript(vm);
     GameScript_BindActorValueToScript(vm);
 }
-}   // namespace ns_GameScript_BindEverythingToScript
 
 // @f4 0x1413e7040
-namespace ns_GameScript_CleanupAllBindings {
 void GameScript_CleanupActorBindings(void*);
 void GameScript_CleanupDebugBindings(void*);
 void GameScript_CleanupTESObjectREFRBindings(void*);
@@ -313,10 +310,8 @@ void GameScript_CleanupAllBindings(void* apArg1)
     GameScript_CleanupBGSSoundDescriptorFormBindings(apArg1);
     GameScript_CleanupDebugBindings(apArg1);
 }
-}   // namespace ns_GameScript_CleanupAllBindings
 
 // @f4 0x1413e7080
-namespace ns_GameScript_ClearAllBindingData {
 void GameScript_ClearTESObjectREFRBindingData();
 
 void GameScript_ClearAllBindingData(void)
@@ -324,10 +319,8 @@ void GameScript_ClearAllBindingData(void)
     GameScript_ClearTESObjectREFRBindingData();
     return;
 }
-}   // namespace ns_GameScript_ClearAllBindingData
 
 // @f4 0x1413e7090
-namespace ns_GameScript_SaveAllBindingData {
 void GameScript_SaveTESObjectREFRBindingData();
 
 void GameScript_SaveAllBindingData(void)
@@ -335,7 +328,6 @@ void GameScript_SaveAllBindingData(void)
     GameScript_SaveTESObjectREFRBindingData();
     return;
 }
-}   // namespace ns_GameScript_SaveAllBindingData
 
 // @f4 0x1413e70a0
 void GameScript_LoadTESObjectREFRBindingData();

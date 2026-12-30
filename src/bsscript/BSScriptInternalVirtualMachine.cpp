@@ -46,7 +46,6 @@ Handle* BSScript_Internal_AttachedScript_ctor_BSTSmartPointer(Handle* handle, co
 }   // namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer
 
 // @f4 0x14275a0a0
-namespace ns_BSScript_Internal_BuildReloadListFunctor_ctor {
 uint64_t BSTObjectArenaScrapAllocBase_ctor(uint64_t);
 uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint32_t);
 uint64_t BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(uint64_t);
@@ -74,7 +73,6 @@ uint64_t BSScript_Internal_BuildReloadListFunctor_ctor(uint64_t self, uint64_t a
     BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(self);
     return self;
 }
-}   // namespace ns_BSScript_Internal_BuildReloadListFunctor_ctor
 
 // @f4 0x14275a210
 namespace ns_BSScript_Internal_DeadlockedStacksCollectionFunctor_ctor {
@@ -3736,7 +3734,6 @@ extern "C" Cls* BSScript_Internal_SuspendedStack_operator_assign(Cls* self, Cls*
 }   // namespace ns_BSScript_Internal_SuspendedStack_operator_assign
 
 // @f4 0x14275de00
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BSScript {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_4(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_BSScript(void* apArg1)
@@ -3746,7 +3743,6 @@ int BSTHashMapBase_CopyKV_operator_call_BSScript(void* apArg1)
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_4(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSScript
 
 // @f4 0x14275de20
 namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_51394d9e_operator_call {
@@ -3804,7 +3800,6 @@ int32_t BSTSetBase_SetForEachShimFunctor_operator_call_BSFixedString(void** owne
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_operator_call_BSFixedString
 
 // @f4 0x14275de70
-namespace ns_std_Func_class_operator_call_BSContainer_ForEachResult {
 // The callable behind a std::function: slot 2 invokes it with the argument by reference.
 struct Callable
 {
@@ -3830,7 +3825,6 @@ void Function::std_Func_class_operator_call_BSContainer_ForEachResult(void* argu
     }
     impl->Invoke(argument);
 }
-}   // namespace ns_std_Func_class_operator_call_BSContainer_ForEachResult
 
 // @f4 0x14275dea0
 namespace ns_std_Func_class_operator_call_BSTSmartPointer_Object {
@@ -4300,7 +4294,6 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_SuspendedStack(void** va
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_SuspendedStack
 
 // @f4 0x14275e4a0
-namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Array {
 uint64_t BSScript_Array_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uint64_t arg2)
@@ -4314,7 +4307,6 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uin
     BSScript_Array_PreSave(value2, value3);
     return 1;
 }
-}   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Array
 
 // @f4 0x14275e4d0
 namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Object {
@@ -4333,7 +4325,6 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Object(uint64_t arg1, ui
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Object
 
 // @f4 0x14275e500
-namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Struct {
 uint64_t BSScript_Struct_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, uint64_t arg2)
@@ -4347,7 +4338,6 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, ui
     BSScript_Struct_PreSave(value2, value3);
     return 1;
 }
-}   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Struct
 
 // @f4 0x14275e530
 namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript {
@@ -4474,7 +4464,6 @@ namespace BSScript
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_BSTSmallSharedArray
 
 // @f4 0x14275e600
-namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_EventRelay {
 uint64_t BSScript_Internal_EventRelay_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -4487,7 +4476,6 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, ui
     BSScript_Internal_EventRelay_PreSave(value1, value2);
     return 1;
 }
-}   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_EventRelay
 
 // @f4 0x14275e630
 namespace ns_BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call {
@@ -4927,7 +4915,6 @@ VisitResult RecordWriter::BSScript_Internal_WriteFunctionMsgFunctor_operator_cal
 }   // namespace ns_BSScript_Internal_WriteFunctionMsgFunctor_operator_call
 
 // @f4 0x14275f150
-namespace ns_BSScript_Internal_WriteObjectTableFunctor_operator_call {
 // The five captured quadwords shared by the visitor and its copy.  src: reasoned name
 struct VisitorBase
 {
@@ -4988,7 +4975,6 @@ int32_t BSScript_Internal_WriteObjectTableFunctor_operator_call(Visitor* pVisito
     int32_t iReturn = pVisitor->m_bResult != 0;
     return iReturn;
 }
-}   // namespace ns_BSScript_Internal_WriteObjectTableFunctor_operator_call
 
 // @f4 0x14275f220
 namespace ns_BSScript_Internal_WriteObjectsFunctor_operator_call {
@@ -8295,7 +8281,6 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* s
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
 // @f4 0x142761e40
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
 int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine(void* apArg1, void* apArg2)
@@ -8309,7 +8294,6 @@ int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternal
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine
 
 // @f4 0x142761e70
 namespace ns_BSTObjectArena_Add_FunctionMessage {
@@ -8362,7 +8346,6 @@ extern "C" uint32_t BSTObjectArena_Add_FunctionMessage(Cls* self, Src* src)
 }   // namespace ns_BSTObjectArena_Add_FunctionMessage
 
 // @f4 0x142761ed0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSScript {
 struct QueueItem;
 
 struct RingCursor
@@ -8409,7 +8392,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(ConcurrentRing* queue, Queue
         slot = published & 0xff;
     }
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSScript
 
 // @f4 0x142761f90
 namespace ns_BSScript_Internal_BuildReloadListFunctor_AddNodeAndChildrenToList {
@@ -8952,7 +8934,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine(Array
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine
 
 // @f4 0x1427627c0
-namespace ns_BSTObjectArena_Begin_Internal {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -8978,7 +8959,6 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_Internal
 
 // @f4 0x142762ba0
 namespace ns_BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Clear {
@@ -10413,7 +10393,6 @@ void BSTArray_DestructItems_Array(Unknown_Buffer* buffer, uint32_t index, uint32
 }   // namespace ns_BSTArray_DestructItems_Array
 
 // @f4 0x1427641a0
-namespace ns_BSTArray_DestructItems_ObjectTypeInfo {
 class NiRefObject
 {
 public:
@@ -10444,7 +10423,6 @@ void BSTArray_DestructItems_ObjectTypeInfo(RefObjectPtrArray* a_array, uint32_t 
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_ObjectTypeInfo
 
 // @f4 0x1427641f0
 namespace ns_BSTArray_DestructItems_ScriptNode {
@@ -10668,13 +10646,11 @@ bool BSTCommonLLMessageQueueFunctionMessage::DoTryPop(BSScript::Internal::Functi
 }   // namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_DoTryPop
 
 // @f4 0x1427644b0
-namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPop {
 // Always false (a trivial override).
 bool BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPop()
 {
     return false;
 }
-}   // namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPop
 
 // @f4 0x1427644c0
 namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_DoTryPush {
@@ -10789,13 +10765,11 @@ bool BSTCommonLLMessageQueue<FunctionMessage>::DoTryPush(const FunctionMessage& 
 }   // namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_DoTryPush
 
 // @f4 0x142764560
-namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPush {
 // Always false (a trivial override).
 bool BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPush()
 {
     return false;
 }
-}   // namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_DoTryPush
 
 // @f4 0x142764570
 namespace ns_BSTFreeListElem_BSScript_Internal_FunctionMessage_Elem {
@@ -10811,7 +10785,6 @@ Holder* BSTFreeListElem_BSScript_Internal_FunctionMessage_Elem(Holder* self)
 }   // namespace ns_BSTFreeListElem_BSScript_Internal_FunctionMessage_Elem
 
 // @f4 0x142764580
-namespace ns_BSTHashMapBase_End_Stack_BSTSmartPointerIntrusiveRefCount {
 void** BSTHashMapBase_End_Stack_BSTSmartPointerIntrusiveRefCount(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -10826,10 +10799,8 @@ void** BSTHashMapBase_End_Stack_BSTSmartPointerIntrusiveRefCount(char* apThis, v
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_End_Stack_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1427645b0
-namespace ns_BSTHashMapBase_End_BSTDefaultScrapScatterTable {
 void** BSTHashMapBase_End_BSTDefaultScrapScatterTable(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -10844,7 +10815,6 @@ void** BSTHashMapBase_End_BSTDefaultScrapScatterTable(char* apThis, void** apOut
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_End_BSTDefaultScrapScatterTable
 
 // @f4 0x1427645e0
 namespace ns_BSTHashMapBase_End_uint64 {
@@ -10879,7 +10849,6 @@ Range* BSTHashMapBase_End_uint64(Object* object, Range* range)
 }   // namespace ns_BSTHashMapBase_End_uint64
 
 // @f4 0x142764610
-namespace ns_BSTObjectArena_End_Internal {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -10892,7 +10861,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr
     result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_End_Internal
 
 // @f4 0x142764650
 namespace ns_BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine {
@@ -11086,7 +11054,6 @@ Iterator ScatterTable::BSTScatterTableBase_EndImpl_StructTypeInfo()
 }   // namespace ns_BSTScatterTableBase_EndImpl_StructTypeInfo
 
 // @f4 0x142764770
-namespace ns_BSTScatterTableBase_EndImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine {
 // A 32-byte element stored in the container's array.
 struct RangeEntry {
     uint64_t slots[4];
@@ -11116,7 +11083,6 @@ EntryPointerPair* BSTScatterTableBase_EndImpl_uint64_BSTSmallSharedArray_BSScrip
     result->second = end;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine
 
 // @f4 0x1427647a0
 namespace ns_BSTScatterTableBase_EndImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine_2 {
@@ -11564,7 +11530,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4
 
 // @f4 0x142764e10
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5 {
 struct ScatterTableEntry64 {
     uint64_t key;
     uint64_t value;
@@ -11596,7 +11561,6 @@ ScatterTableEntry64* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BS
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5
 
 // @f4 0x142764e70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6 {
@@ -13804,7 +13768,6 @@ UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* UintBSTS
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator
 
 // @f4 0x142766f30
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -13839,4 +13802,3 @@ BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCo
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount

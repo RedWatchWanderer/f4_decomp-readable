@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSUtilities_ReflectCameraAboutArbitraryPlane {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -124,7 +123,6 @@ void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &source, const 
   NiUpdateData update;
   NiAVObject_Update(&mirror, update);
 }
-}   // namespace ns_BSUtilities_ReflectCameraAboutArbitraryPlane
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

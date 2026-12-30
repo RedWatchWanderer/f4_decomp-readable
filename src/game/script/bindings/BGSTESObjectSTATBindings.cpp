@@ -5,7 +5,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1414467d0
-namespace ns_GameScript_BindTESObjectSTATTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -15,7 +14,6 @@ void GameScript_BindTESObjectSTATTypeToScript(Holder* holder)
 {
     holder->sink->Report(36, "Static");
 }
-}   // namespace ns_GameScript_BindTESObjectSTATTypeToScript
 
 // @f4 0x142adc440
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectSTATBindings {

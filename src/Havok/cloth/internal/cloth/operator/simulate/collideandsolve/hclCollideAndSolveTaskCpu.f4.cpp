@@ -10,7 +10,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("s_kEpsilon")
-namespace ns_collideAndSolveSingleCollidable_hclCapsuleShape_hclRegularContactHandler {
 // src: PC_PDB_2019 0x142026b80
 #define s_kEpsilon hclShape_s_kEpsilon
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -280,7 +279,6 @@ static void _collideAndSolveSingleCollidable(const hclCollidable* pCollidable, c
 }
 
 template void _collideAndSolveSingleCollidable<hclCapsuleShape, hclRegularContactHandler>(const hclCollidable*, const hkLocalArray<hkUint16>&, const hkLocalArray<hkReal>&, const hkLocalArray<hkReal>&, hclSimClothInstance*, hkReal, hclRegularContactHandler&);
-}   // namespace ns_collideAndSolveSingleCollidable_hclCapsuleShape_hclRegularContactHandler
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

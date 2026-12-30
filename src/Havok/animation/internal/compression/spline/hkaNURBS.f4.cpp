@@ -323,7 +323,6 @@ void __cdecl hkaNURBS::UpdateFit(
 }   // namespace ns_hkaNURBS_GlobalCurveApproxErrBnd_hkBool
 
 // @f4 0x141fc7150
-namespace ns_hkArrayUtil_construct_hkaNURBS_Point {
 struct Type
 {
     Type(float x, float y, float z, float w);
@@ -336,10 +335,8 @@ void hkArrayUtil_construct_hkaNURBS_Point(Type* items, int count)
     for (int i = 0; i < count; ++i)
         new (&items[i]) Type(0.0f, 0.0f, 0.0f, 0.0f);
 }
-}   // namespace ns_hkArrayUtil_construct_hkaNURBS_Point
 
 // @f4 0x141fc8170
-namespace ns_hkaCGSolver_float_SolveOneColumn {
 
 template <typename FT>
 class hkaMatrix
@@ -422,4 +419,3 @@ hkBool hkaCGSolver<float>::SolveOneColumn(const hkaSparseLSQMatrix<float>& A, hk
 	}
 	return false;
 }
-}   // namespace ns_hkaCGSolver_float_SolveOneColumn

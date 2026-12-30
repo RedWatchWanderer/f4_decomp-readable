@@ -184,7 +184,6 @@ void bnet_detail_Optional_bnet_EntitlementsType_Status_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_detail_Optional_bnet_EntitlementsType_Status_dtor
 
 // @f4 0x14260be70
-namespace ns_bnet_detail_Optional_dtor {
 typedef void (*DataReleaser)(void* data);
 
 extern DataReleaser bnet_impl_detail_ToValue_ctor_helper_address;
@@ -212,7 +211,6 @@ void bnet_detail_Optional_dtor(Buffer* buffer)
         buffer->active = 0;
     }
 }
-}   // namespace ns_bnet_detail_Optional_dtor
 
 // @f4 0x14260bec0
 namespace ns_bnet_detail_Optional_bnet_BNetServer_dtor {
@@ -339,7 +337,6 @@ void* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData(void* value)
 }
 
 // @f4 0x14262b4f0
-namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_ctor {
 void bnet_Ugc_CreationClubAuthorData_ctor(void* dest, const void* src);
 
 struct MetadataSlot {
@@ -359,7 +356,6 @@ OptionalMetadata* OptionalMetadata::bnet_detail_Optional_bnet_Ugc_CreationClubAu
     ::new (dest) MetadataSlot(src);
     return this;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_ctor
 
 // @f4 0x14262d000
 namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_DestroyData {
@@ -414,7 +410,6 @@ uint32_t bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_HasData(const void
 }
 
 // @f4 0x1426597d0
-namespace ns_bnet_detail_Optional_bnet_Language_dtor {
 struct DeferredState
 {
     uint32_t status;
@@ -428,7 +423,6 @@ void DeferredState::bnet_detail_Optional_bnet_Language_dtor()
     if (pending)
         pending = false;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Language_dtor
 
 // @f4 0x14267d3f0
 namespace ns_bnet_detail_Optional_ctor {
@@ -803,7 +797,6 @@ Optional& Optional::assign(const LocalStringRecord& other)
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_operator_assign_2
 
 // @f4 0x1426e1a20
-namespace ns_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_ctor {
 struct FlagValue
 {
     uint32_t unknown000;
@@ -820,7 +813,6 @@ FlagValue* bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_ctor(FlagValue
     }
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_ctor
 
 // @f4 0x1426e1a40
 namespace ns_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_ctor_NullOptT {

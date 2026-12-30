@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x14265eb00
-namespace ns_bnet_RecoverUsernameRequest_ctor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 namespace bnet_HttpRequest_ctor_bnet_std {
@@ -57,10 +56,8 @@ RecoverUsernameRequest::RecoverUsernameRequest(
 }
 
 }  // namespace bnet
-}   // namespace ns_bnet_RecoverUsernameRequest_ctor
 
 // @f4 0x14265ec10
-namespace ns_bnet_RecoverUsernameRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -86,10 +83,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_RecoverUsernameRequest_dtor
 
 // @f4 0x14265ee30
-namespace ns_bnet_RecoverUsernameRequest_ApplyResponse {
 // src: RTTI (bnet::RecoverPasswordRequest, virtual function slot 3)
 
 struct bnet_RecoverPasswordResult {
@@ -149,4 +144,3 @@ bnet_RecoverPasswordResult* bnet_RecoverUsernameRequest_ApplyResponse(bnet_Recov
 
     return result;
 }
-}   // namespace ns_bnet_RecoverUsernameRequest_ApplyResponse

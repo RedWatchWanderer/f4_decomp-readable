@@ -95,7 +95,6 @@ BGSPrimitiveSphere* BGSPrimitive::CreateSphere(float afRadius, const NiColorA& a
 }   // namespace ns_BGSPrimitive_CreateSphere
 
 // @f4 0x1401bc2b0
-namespace ns_BGSPrimitive_Compare {
 // addr: 0x1401bc2b0
 // src: reasoned name
 
@@ -117,10 +116,8 @@ bool BGSPrimitive_Compare(Source* a, Source* b)
     if (d0 != d1) return true;
     return false;
 }
-}   // namespace ns_BGSPrimitive_Compare
 
 // @f4 0x1401bc370
-namespace ns_BGSPrimitivePlane_SetRadii {
 // Stand-in for the source record; the function reads two floats, at +0 and +8.
 struct SourcePair
 {
@@ -150,7 +147,6 @@ void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* 
     destination->firstAbs = aa;
     destination->secondAbs = bb;
 }
-}   // namespace ns_BGSPrimitivePlane_SetRadii
 
 // @f4 0x1401bc3a0
 

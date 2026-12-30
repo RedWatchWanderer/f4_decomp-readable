@@ -16,7 +16,6 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142acf2e0
-namespace ns_init_g_TitleSequenceMenuFactory {
 // dynamic initializer for 'g_TitleSequenceMenuFactory'  // src: PDB 1.10.155
 
 extern const char g_pTitleSequenceMenuNameA[];     // g_pTitleSequenceMenuNameA  // src: STRING "TitleSequenceMenu"
@@ -42,4 +41,3 @@ void init_g_TitleSequenceMenuFactory()
     }
     UI_RegisterMenu(ui, g_pTitleSequenceMenuNameA, TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, NULL);
 }
-}   // namespace ns_init_g_TitleSequenceMenuFactory

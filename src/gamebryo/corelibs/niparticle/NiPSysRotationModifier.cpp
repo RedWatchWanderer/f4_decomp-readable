@@ -497,7 +497,6 @@ void CreateNS_NiPSysRotationModifier_Create(void)
 }
 
 // @f4 0x141c78c50
-namespace ns_NiPSysRotationModifier_scalar_deleting_dtor {
 extern "C" void NiPSysModifier_dtor(void *obj);
 extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
 extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
@@ -522,7 +521,6 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
 
     return this;
 }
-}   // namespace ns_NiPSysRotationModifier_scalar_deleting_dtor
 
 // @f4 0x141c78cc0
 namespace ns_NiPSysRotationModifier_GetRTTI {

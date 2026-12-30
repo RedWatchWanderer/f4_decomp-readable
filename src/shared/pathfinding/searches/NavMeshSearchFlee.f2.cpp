@@ -11,7 +11,6 @@
 
 // @f4 0x1407894c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_NavMeshSearchFlee_SetNodeData {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class BSNavmesh;
@@ -84,5 +83,4 @@ void NavMeshSearchFlee::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNa
     const float fDistance = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z);
     apNode->fHeuristic = Clamp(fDistanceUpperBound - fDistance, 0.0f, fDistanceUpperBound);
 }
-}   // namespace ns_NavMeshSearchFlee_SetNodeData
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

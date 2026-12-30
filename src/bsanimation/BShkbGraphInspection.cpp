@@ -28,13 +28,11 @@
 #include "hkbGeneratorOutput.h"
 
 // @f4 0x14172a9b0
-namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine {
 // Always false (a trivial override).
 bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine()
 {
     return false;
 }
-}   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine
 
 // @f4 0x14172a9c0
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_float {
@@ -284,7 +282,6 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
 }   // namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call
 
 // @f4 0x14172ab60
-namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo {
 uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t self,int64_t arStateMachine,int aStateIndex)
 {
   uint64_t result = 0;
@@ -293,7 +290,6 @@ uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t
   }
   return result;
 }
-}   // namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo
 
 // @f4 0x14172ab90
 namespace ns_BShkbUtils_CopyVariablesToMembersToNode {
@@ -448,7 +444,6 @@ void BShkbUtils::CopyVariablesToMembersToNode(
 }   // namespace ns_BShkbUtils_CopyVariablesToMembersToNode
 
 // @f4 0x14172aff0
-namespace ns_BShkbUtils_GraphInspection {
 struct CollisionWorld;
 struct CollisionConfig;
 struct CollisionFilter;
@@ -483,7 +478,6 @@ bool BShkbUtils_GraphInspection(const Query* query, WorldObject* object, QueryRe
     hkbContext_dtor(&context);
     return hit;
 }
-}   // namespace ns_BShkbUtils_GraphInspection
 
 // @f4 0x14172b210
 namespace ns_FindClipInStateMachine {
@@ -931,7 +925,6 @@ void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t count)
 }   // namespace ns_BSTArray_InitialReserve_StateRecursionData
 
 // @f4 0x14172cdd0
-namespace ns_hkbUtils_convertInternalIdToInternalId {
 struct VirtualObject {
   virtual void U00();
   virtual void U08();
@@ -954,10 +947,8 @@ uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObj
   }
   return value;
 }
-}   // namespace ns_hkbUtils_convertInternalIdToInternalId
 
 // @f4 0x14172cf80
-namespace ns_hkArray_int_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -971,10 +962,8 @@ int32_t* hkArray_int_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* 
     *res = 0;
     return res;
 }
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_reserve
 
 // @f4 0x142ae13a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection {
 extern unsigned char EmptyIdentifierSC_BShkbGraphInspection[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -982,4 +971,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbGraphInspection, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection

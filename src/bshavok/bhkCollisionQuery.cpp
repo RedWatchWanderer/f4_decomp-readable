@@ -871,7 +871,6 @@ bool bhkCollisionQueryResult_HasHit(const Array* array)
 }   // namespace ns_bhkCollisionQueryResult_HasHit
 
 // @f4 0x141dbf540
-namespace ns_bhkCollisionQueryResult_GetHitCount {
 struct CountedItem
 {
     char pad00[0x58];
@@ -902,7 +901,6 @@ int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
     }
     return result;
 }
-}   // namespace ns_bhkCollisionQueryResult_GetHitCount
 
 // @f4 0x141dbf580
 namespace ns_bhkCollisionQueryResult_FillCollector_hknpAllHitsCollector {
@@ -1134,7 +1132,6 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
 }   // namespace ns_InitializeCollisionFilter
 
 // @f4 0x141dbf9e0
-namespace ns_hkArrayUtil_destruct_hknpBSCustomCollisionFilter {
 // Stand-in for hknpBSCustomCollisionFilter: a vtable pointer followed by the
 // remaining fields of the 40-byte object.
 struct CollisionFilter {
@@ -1148,7 +1145,6 @@ void hkArrayUtil_destruct_hknpBSCustomCollisionFilter(CollisionFilter* t, int n)
         (t[i].~CollisionFilter)();
     }
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpBSCustomCollisionFilter
 
 // @f4 0x141dbfa60
 namespace ns_hkAllocateStack_hknpShape {

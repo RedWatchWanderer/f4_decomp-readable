@@ -145,7 +145,6 @@ extern "C" NiParticleMeshes* NiParticleMeshes_ctor_NiParticleMeshesData(NiPartic
 }   // namespace ns_NiParticleMeshes_ctor_NiParticleMeshesData
 
 // @f4 0x141bd42f0
-namespace ns_NiParticleMeshes_UpdateDownwardPass {
 extern "C" void BSGeometry_UpdateDownwardPass(void* rcx, void* rdx);
 
 struct TargetData {
@@ -164,10 +163,8 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
 
     BSGeometry_UpdateDownwardPass(rcx, rdx);
 }
-}   // namespace ns_NiParticleMeshes_UpdateDownwardPass
 
 // @f4 0x141bd4310
-namespace ns_NiParticleMeshes_UpdateSelectedDownwardPass {
 void BSGeometry_UpdateSelectedDownwardPass();
 
 struct Mesh
@@ -181,7 +178,6 @@ void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& f
     object->flags = flags;
     BSGeometry_UpdateSelectedDownwardPass();
 }
-}   // namespace ns_NiParticleMeshes_UpdateSelectedDownwardPass
 
 // @f4 0x141bd4330
 void BSGeometry_UpdateRigidDownwardPass(void *object);

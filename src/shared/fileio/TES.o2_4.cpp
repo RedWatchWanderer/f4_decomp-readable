@@ -11,7 +11,6 @@
 #include "types/ExtraDataList.h"
 
 // @f4 0x1400f41d0
-namespace ns_TES_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -25,10 +24,8 @@ PairB220* TES_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
     self->second = second;
     return self;
 }
-}   // namespace ns_TES_lambda_3763db3e_ctor
 
 // @f4 0x1400f41f0
-namespace ns_TES_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,10 +48,8 @@ bool HolderStub::TES_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TES_lambda_3763db3e_operator_call
 
 // @f4 0x1400f4230
-namespace ns_hkMath_quadReciprocal_TES {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_TES(const __m128* values)
 {
@@ -62,17 +57,14 @@ __m128 hkMath_quadReciprocal_TES(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_TES
 
 // @f4 0x1400f4250
-namespace ns_TES_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TES_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TES_lambda_3917b636_ctor
 
 // @f4 0x1400f4260
 namespace ns_TES_lambda_3917b636_operator_call {
@@ -111,7 +103,6 @@ bool TES_lambda_4b841932_operator_call(void* context, ManagedObject* const& obje
 }   // namespace ns_TES_lambda_4b841932_operator_call
 
 // @f4 0x1400f4320
-namespace ns_TES_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -135,10 +126,8 @@ int TES_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     }
     return true;
 }
-}   // namespace ns_TES_lambda_b4f61d57_operator_call
 
 // @f4 0x1400f4380
-namespace ns_TES_lambda_8070c6ed_operator_call {
 // TES_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -168,7 +157,6 @@ uint32_t Callback::TES_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
     }
     return 1;
 }
-}   // namespace ns_TES_lambda_8070c6ed_operator_call
 
 // @f4 0x1400f43c0
 namespace ns_AddCellGrassTask_ctor {
@@ -237,7 +225,6 @@ void LoadingStatusChanged_UnregisterForEvent(Object* object)
 }   // namespace ns_LoadingStatusChanged_UnregisterForEvent
 
 // @f4 0x1401082e0
-namespace ns_CollectReferences_operator_call {
 struct Target;
 void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(Target* target);
 
@@ -247,7 +234,6 @@ int CollectReferences_operator_call(Target** slot)
     BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_CollectReferences_operator_call
 
 // @f4 0x140108300
 namespace ns_FindClosestReference_operator_call {
@@ -408,7 +394,6 @@ BSContainer::ForEachResult FindClosestReference::FindClosestReference_operator_c
 }   // namespace ns_FindClosestReference_operator_call
 
 // @f4 0x1401083b0
-namespace ns_GatherQueuedRefFunctor_operator_call {
 struct Entry;
 
 // src: reasoned name from the eligibility check and pointer append.
@@ -424,7 +409,6 @@ int CollectEligibleEntry(BSTArrayHeapAllocator* allocator, Entry* entry)
     }
     return 1;
 }
-}   // namespace ns_GatherQueuedRefFunctor_operator_call
 
 // @f4 0x140108430
 namespace ns_RunCellTestFunctor_operator_call {
@@ -495,7 +479,6 @@ BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
 }   // namespace ns_RunCellTestFunctor_operator_call
 
 // @f4 0x140108650
-namespace ns_SetCullMarkersFunctor_operator_call {
 struct SceneObject;
 struct WorldReference;
 struct LinkedReference;
@@ -607,10 +590,8 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
     }
     return 1;
 }
-}   // namespace ns_SetCullMarkersFunctor_operator_call
 
 // @f4 0x140108730
-namespace ns_SetCullMarkersMultiBoundFunctor_operator_call {
 // addr: 0x140108730
 // src: PC_PDB_2019 0x140108730
 // src: public symbol name, PC_PDB_2019 0x140108730
@@ -643,7 +624,6 @@ int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
     }
     return 1;
 }
-}   // namespace ns_SetCullMarkersMultiBoundFunctor_operator_call
 
 // @f4 0x1401087a0
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB {

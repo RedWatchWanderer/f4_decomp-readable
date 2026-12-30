@@ -241,7 +241,6 @@ uint32_t ExamineConfirmMenu_QLastResult()
 }   // namespace ns_ExamineConfirmMenu_QLastResult
 
 // @f4 0x140b14ee0
-namespace ns_ExamineConfirmMenu_SetConfirmCallback {
 extern "C" void* ExamineConfirmMenu_pConfirmCallback;
 extern "C" uint8_t ExamineConfirmMenu_ConfirmDebounce;
 
@@ -255,7 +254,6 @@ extern "C" void ExamineConfirmMenu_SetConfirmCallback(void* obj)
     ExamineConfirmMenu_pConfirmCallback = obj;
     ExamineConfirmMenu_ConfirmDebounce = (obj != nullptr) ? 1 : 0;
 }
-}   // namespace ns_ExamineConfirmMenu_SetConfirmCallback
 
 // @f4 0x140b14f20
 namespace ns_ExamineConfirmMenu_AdvanceMovie {
@@ -329,7 +327,6 @@ void ExamineConfirmMenu_Call(void* unused, MenuEvent* event)
 }   // namespace ns_ExamineConfirmMenu_Call
 
 // @f4 0x140b14f90
-namespace ns_ExamineConfirmMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void ExamineConfirmMenu_MapCodeObjectFunctions(void* apArg1)
@@ -337,7 +334,6 @@ void ExamineConfirmMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onAcceptPress", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onCancelPress", 1);
 }
-}   // namespace ns_ExamineConfirmMenu_MapCodeObjectFunctions
 
 // @f4 0x140b14fd0
 namespace ns_ExamineConfirmMenu_ProcessMessage {
@@ -1972,7 +1968,6 @@ void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* blo
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu
 
 // @f4 0x140b17300
-namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1999,10 +1994,8 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEnt
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2
 
 // @f4 0x140b17360
-namespace ns_BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -2032,7 +2025,6 @@ bool BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu(uint8_t* self, const uint6
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu
 
 // @f4 0x140b17450
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu {
@@ -2112,7 +2104,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }
 
 // @f4 0x142a835f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ExamineConfirmMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2125,7 +2116,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ExamineConfirmMenu
 
 // @f4 0x142a83640
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
@@ -2150,7 +2140,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirm
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu
 
 // @f4 0x142a83660
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu {
 extern unsigned char EmptyIdentifierSC_ExamineConfirmMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2158,7 +2147,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExamineConfirmMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu
 
 // @f4 0x142a83670
 namespace ns_init_g_ExamineConfirmMenuFactory {

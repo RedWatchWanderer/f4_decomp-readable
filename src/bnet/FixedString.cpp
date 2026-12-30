@@ -411,7 +411,6 @@ void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg
 }
 
 // @f4 0x1425f9400
-namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor {
 // Small-buffer string: header, length, then the inline characters.
 struct InlineString
 {
@@ -430,7 +429,6 @@ InlineString* bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor(Inli
     bnet_impl_detail_FixedString_Append_33_0_uint64(string, other->buffer, other->length);
     return string;
 }
-}   // namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f9430
 void bnet_impl_detail_FixedString_Append_37_0(void*, void*, void*);
@@ -468,7 +466,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 }   // namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f94a0
-namespace ns_bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor {
 // Buffer of a fixed-capacity string: an allocator pointer, the current
 // length and the character data. src: reasoned
 struct BNetFixedBuffer {
@@ -488,7 +485,6 @@ BNetFixedBuffer* bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor(
 	bnet_impl_detail_FixedString_Append_129_0_uint64(target, &source->data, source->length);
 	return target;
 }
-}   // namespace ns_bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f9d80
 namespace ns_bnet_impl_FixedString_operator_assign_257_0 {
@@ -774,7 +770,6 @@ TextBuffer* TextBuffer::bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char
 }   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x1425ff230
-namespace ns_bnet_impl_FixedString_operator_assign_2000_1 {
 struct StringBuffer
 {
     char* first;
@@ -797,7 +792,6 @@ StringBuffer* StringBuffer::bnet_impl_FixedString_operator_assign_2000_1(const S
     bnet_impl_detail_FixedString_Append_2000_uint64(other.Data(), len);
     return this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_2000_1
 
 // @f4 0x142606db0
 namespace ns_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char_dtor {
@@ -1008,7 +1002,6 @@ void bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_dtor(Object* apAr
 }   // namespace ns_bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x14260b950
-namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_dtor {
 struct RawVectorStorage
 {
     void* begin;
@@ -1028,7 +1021,6 @@ void ReleaseRawVectorAllocation(RawVectorStorage* vector)
         vector->capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142611b90
 namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_ctor {
@@ -1085,7 +1077,6 @@ InlineString80::InlineString80(const InlineString80& other) : length(0) {
 }   // namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142612020
-namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor {
 struct BufferRange
 {
     char* begin;
@@ -1105,7 +1096,6 @@ void bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor(BufferRange* 
         range->capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142612050
 namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_dtor {

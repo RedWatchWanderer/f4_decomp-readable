@@ -1978,7 +1978,6 @@ void DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls()
 }   // namespace ns_atexit_fPlayerThirdPowerArmorDecelerationDampenTimeS
 
 // @f4 0x142be37a0
-namespace ns_atexit_hPipBoyLightGoboTexture {
 struct EntryQueue {
     void BSResource_EntryQueue_Push_NiTexture(void* apEntry);
 };
@@ -2005,7 +2004,6 @@ void atexit_hPipBoyLightGoboTexture()
         }
     }
 }
-}   // namespace ns_atexit_hPipBoyLightGoboTexture
 
 // @f4 0x142be3800
 namespace ns_atexit_iActorsDismemberedPerFrame {
@@ -2056,7 +2054,6 @@ void DestroyINISetting_iActorsDismemberedPerFrame_GamePlay()
 }   // namespace ns_atexit_iActorsDismemberedPerFrame
 
 // @f4 0x142be3980
-namespace ns_atexit_spContainerOwner {
 // The form part of a game object, in front of its reference count.
 class FormPart
 {
@@ -2076,10 +2073,8 @@ void atexit_spContainerOwner()
 {
     spContainerOwner.~NiPointer<ReferenceObject>();
 }
-}   // namespace ns_atexit_spContainerOwner
 
 // @f4 0x142be39b0
-namespace ns_atexit_PerkUtilities_spGrenadeTrajectoryEffect {
 struct RefObject
 {
     virtual ~RefObject();
@@ -2094,10 +2089,8 @@ void atexit_PerkUtilities_spGrenadeTrajectoryEffect()
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
-}   // namespace ns_atexit_PerkUtilities_spGrenadeTrajectoryEffect
 
 // @f4 0x142be39d0
-namespace ns_atexit_PerkUtilities_spGrenadeTrajectoryPreload {
 struct Object
 {
     virtual ~Object();
@@ -2112,7 +2105,6 @@ void atexit_PerkUtilities_spGrenadeTrajectoryPreload()
     if (object && _InterlockedDecrement(&object->refs) == 0)
         delete object;
 }
-}   // namespace ns_atexit_PerkUtilities_spGrenadeTrajectoryPreload
 
 // @f4 0x142be3a30
 // Same code as 0x142a62da0 (matched). Original name unknown.

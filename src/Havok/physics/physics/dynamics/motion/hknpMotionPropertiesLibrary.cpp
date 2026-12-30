@@ -1130,7 +1130,6 @@ void hkArray_clearAndDeallocate_hkFreeListArrayElement(PhysicsArrayStorage* arra
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMotionProperties
 
 // @f4 0x1416e8370
-namespace ns_hknpWorld_getSolverInfo {
 struct Object;
 
 struct Member330_Object
@@ -1159,7 +1158,6 @@ void* hknpWorld_getSolverInfo(Object* apThis)
 	hknpThreadSafetyCheck_releaseReadAccess(&apThis->k690);
 	return &apThis->k330;
 }
-}   // namespace ns_hknpWorld_getSolverInfo
 
 // @f4 0x1416e84d0
 namespace ns_hkArrayBase_hknpMotionProperties_indexOf {

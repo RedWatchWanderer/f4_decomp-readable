@@ -963,7 +963,6 @@ NiFormArray* FormArrayOwner::BGSCameraPath_CreateChildArray()
 }   // namespace ns_BGSCameraPath_CreateChildArray
 
 // @f4 0x1404a0340
-namespace ns_BGSCameraPath_GetAllowNoShots {
 struct RecordFlags
 {
     bool : 7;
@@ -976,10 +975,8 @@ bool BGSCameraPath_GetAllowNoShots(const void* record)
     const RecordFlags* flags = reinterpret_cast<const RecordFlags*>(data + 0x38);
     return flags->highFlag;
 }
-}   // namespace ns_BGSCameraPath_GetAllowNoShots
 
 // @f4 0x1404a0350
-namespace ns_BGSCameraPath_SetAllowNoShots {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -988,7 +985,6 @@ void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
         fields[56] &= ~0x80;
     }
 }
-}   // namespace ns_BGSCameraPath_SetAllowNoShots
 
 // @f4 0x1404a0370
 namespace ns_BGSCameraPath_GetRandomPaths {
@@ -1006,7 +1002,6 @@ bool BGSCameraPath_GetRandomPaths(const Flags* apThis)
 }   // namespace ns_BGSCameraPath_GetRandomPaths
 
 // @f4 0x1404a0380
-namespace ns_BGSCameraPath_SetRandomPaths {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1015,7 +1010,6 @@ void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
         fields[56] &= ~0x40;
     }
 }
-}   // namespace ns_BGSCameraPath_SetRandomPaths
 
 // @f4 0x1404a03a0
 namespace ns_BGSCameraPath_GetZoomDefault {
@@ -1032,14 +1026,12 @@ bool BGSCameraPath_GetZoomDefault(Object* object)
 }   // namespace ns_BGSCameraPath_GetZoomDefault
 
 // @f4 0x1404a03c0
-namespace ns_BGSCameraPath_SetZoomDefault {
 // Clears two flag bits in a byte field. // src: reasoned name
 
 void BGSCameraPath_SetZoomDefault(void* self)
 {
     ((fields::BGSCameraPath *)self)->data_cFlags &= 0xfc;
 }
-}   // namespace ns_BGSCameraPath_SetZoomDefault
 
 // @f4 0x1404a03d0
 namespace ns_BGSCameraPath_GetZoomDisable {
@@ -1110,7 +1102,6 @@ bool BGSCameraPath_GetZoomDisable(const Record* record)
 }   // namespace ns_BGSCameraPath_GetZoomDisable
 
 // @f4 0x1404a03e0
-namespace ns_BGSCameraPath_SetZoomDisable {
 // Reasoned: two flags in the byte at 0x38: sets bit 0, clears bit 1.
 struct BGSCameraPath_SetZoomDisable_Object
 {
@@ -1127,7 +1118,6 @@ void BGSCameraPath_SetZoomDisable_Object::BGSCameraPath_SetZoomDisable()
     enabled = 1;
     pending = 0;
 }
-}   // namespace ns_BGSCameraPath_SetZoomDisable
 
 // @f4 0x1404a0400
 namespace ns_BGSCameraPath_GetZoomShotList {
@@ -2302,7 +2292,6 @@ ENUM_FORM_ID GetBGSCameraPathFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID
 
 // @f4 0x1404a18d0
-namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormName {
 class BGSCameraPathFactory
 {
 public:
@@ -2317,13 +2306,10 @@ const char* BGSCameraPathFactory::ConcreteFormFactory_BGSCameraPath_100_GetFormN
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormName
 
 // @f4 0x1404a18e0
-namespace ns_BSSimpleList_BGSCameraShot_GetItem {
 // Returns the object itself.
 void* BSSimpleList_BGSCameraShot_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_BGSCameraShot_GetItem
 
 // @f4 0x1404a18f0
 namespace ns_BSSimpleList_BGSCameraShot_GetNext {
@@ -2407,7 +2393,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, u
 }
 
 // @f4 0x1404a1950
-namespace ns_BSSimpleList_BGSCameraShot_IsEmpty {
 
 extern "C" bool BSSimpleList_BGSCameraShot_IsEmpty(TargetStruct* self)
 {
@@ -2417,7 +2402,6 @@ extern "C" bool BSSimpleList_BGSCameraShot_IsEmpty(TargetStruct* self)
     }
     return true;
 }
-}   // namespace ns_BSSimpleList_BGSCameraShot_IsEmpty
 
 // @f4 0x1404a1970
 namespace ns_BSSimpleList_BGSCameraShot_Remove {
@@ -2530,7 +2514,6 @@ void BSSimpleList_BGSCameraShot_RemoveAll(void** self, void (*fn)(void*, void*),
 }   // namespace ns_BSSimpleList_BGSCameraShot_RemoveAll
 
 // @f4 0x1404a1b70
-namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt {
 struct Container {
     uint64_t unk00;
     void** data;
@@ -2557,7 +2540,6 @@ extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(Conta
     }
     return value;
 }
-}   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt
 
 // @f4 0x1404a1bb0
 namespace ns_BSSimpleList_BGSCameraShot_RemoveHead {
@@ -2606,7 +2588,6 @@ void BSSimpleList_BGSCameraShot_RemoveHead(ListNode* head, NodeDisposer dispose,
 }   // namespace ns_BSSimpleList_BGSCameraShot_RemoveHead
 
 // @f4 0x1429cf640
-namespace ns_init_sCameraPathFactory {
 extern unsigned char sCameraPathFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());
@@ -2617,4 +2598,3 @@ void init_sCameraPathFactory()
     IFormFactory_RegisterFormFactory(0x64, sCameraPathFactory);
     atexit_atonexit(atexit_sCameraPathFactory);
 }
-}   // namespace ns_init_sCameraPathFactory

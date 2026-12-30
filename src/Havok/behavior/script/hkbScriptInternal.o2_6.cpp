@@ -13,7 +13,6 @@
 #include <stdlib.h>
 
 // @f4 0x141a130a0
-namespace ns_hkbInternal_hks_Debugger_OnRuntimeProfileStats {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -37,7 +36,6 @@ void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
     ((vc0*)((__int64)(self)))->s12();
     return;
 }
-}   // namespace ns_hkbInternal_hks_Debugger_OnRuntimeProfileStats
 
 // @f4 0x141a130b0
 namespace ns_hkbInternal_hks_Debugger_OnLuaAssertion {
@@ -276,14 +274,12 @@ void hkbInternal_hks_Debugger_HandleCallBackAction(Output* output, Source* sourc
 }   // namespace ns_hkbInternal_hks_Debugger_HandleCallBackAction
 
 // @f4 0x141a13270
-namespace ns_hkbInternal_hks_as_lower {
 char hkbInternal_hks_as_lower(const char c)
 {
     if (c >= 'A' && c <= 'Z')
         return c + 0x20;
     return c;
 }
-}   // namespace ns_hkbInternal_hks_as_lower
 
 // @f4 0x141a133d0
 namespace ns_hkbInternal_hks_debug_checkLineAndCountImpl {
@@ -402,7 +398,6 @@ uint64_t hkbInternal_hks_getPerfCounter()
 }
 
 // @f4 0x141a13550
-namespace ns_hkbInternal_hks_getPerfCounterFreq {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 double hkbInternal_hks_getPerfCounterFreq(void)
@@ -411,7 +406,6 @@ double hkbInternal_hks_getPerfCounterFreq(void)
     QueryPerformanceFrequency(&freq);
     return (double)freq.QuadPart;
 }
-}   // namespace ns_hkbInternal_hks_getPerfCounterFreq
 
 // @f4 0x141a138a0
 namespace ns_hkbInternal_hks_createEnvironment {
@@ -3711,12 +3705,10 @@ long hksf_ftell(HksFile* file)
 }   // namespace ns_hkbInternal_hksf_ftell
 
 // @f4 0x141a16dd0
-namespace ns_hkbInternal_hksf_ungetc {
 int hkbInternal_hksf_ungetc(int c, FILE** stream)
 {
     return ungetc(c, *stream);
 }
-}   // namespace ns_hkbInternal_hksf_ungetc
 
 // @f4 0x141a16de0
 // Reads a line into buf from the stream held by the given handle.
@@ -3835,7 +3827,6 @@ int hkbInternal_hksf_fclose(FileObject* object, uint8_t closeFile)
 }   // namespace ns_hkbInternal_hksf_fclose
 
 // @f4 0x141a16ee0
-namespace ns_hkbInternal_hksf_remove {
 extern void (*imp_remove)(void);
 
 void hkbInternal_hksf_remove(void)
@@ -3843,7 +3834,6 @@ void hkbInternal_hksf_remove(void)
     imp_remove();
     return;
 }
-}   // namespace ns_hkbInternal_hksf_remove
 
 // @f4 0x141a16ef0
 extern void (*imp_rename)(void);
@@ -3914,7 +3904,6 @@ int hksf_patchFilename(char* outbuffer, const char* filename)
 }   // namespace ns_hkbInternal_hksf_patchFilename
 
 // @f4 0x141a16f90
-namespace ns_hkbInternal_replace_with_slash {
 void hkbInternal_replace_with_slash(char *pname,char oldchar,char newchar)
 {
   char value1;
@@ -3929,7 +3918,6 @@ void hkbInternal_replace_with_slash(char *pname,char oldchar,char newchar)
   }
   return;
 }
-}   // namespace ns_hkbInternal_replace_with_slash
 
 // @f4 0x141a16fb0
 extern void (*imp_mkdir)(void);
@@ -3941,7 +3929,6 @@ void hkbInternal_hksf_mkdir(void)
 }
 
 // @f4 0x141a16fc0
-namespace ns_hkbInternal_hksf_rmdir {
 extern void (*imp_rmdir)(void);
 
 void hkbInternal_hksf_rmdir(void)
@@ -3949,7 +3936,6 @@ void hkbInternal_hksf_rmdir(void)
     imp_rmdir();
     return;
 }
-}   // namespace ns_hkbInternal_hksf_rmdir
 
 // @f4 0x141a16fd0
 void hkbInternal_hksf_debugvprintf(void* owner, void* args);
@@ -4322,7 +4308,6 @@ void WriteKey(LuaStateOutFile* file, LuaObject* key)
 }   // namespace ns_hkbInternal_LuaPlus_WriteKey
 
 // @f4 0x141a17560
-namespace ns_hkbInternal_hksDefaultErrorFunction {
 extern const char str_Havok_Script_Assertion_r_build_0x_08X_fa[];
 
 // src: PC_PDB_2019 0x141a17560 hkbInternal::hksDefaultErrorFunction
@@ -4331,7 +4316,6 @@ int hkbInternal_hksDefaultErrorFunction(void* a, int b, void* c, int e, void* f,
   printf(str_Havok_Script_Assertion_r_build_0x_08X_fa, e, f, c, g, a, b);
   return 1;
 }
-}   // namespace ns_hkbInternal_hksDefaultErrorFunction
 
 // @f4 0x141a175b0
 void* hkbInternal_hks_defaultAllocator(void* unused, void* source, size_t size, size_t alignment)

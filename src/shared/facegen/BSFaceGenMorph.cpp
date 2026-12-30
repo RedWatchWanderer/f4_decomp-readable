@@ -139,7 +139,6 @@ void ApplyStatisticalMorphToGeometry(
 }   // namespace ns_ApplyStatisticalMorphToGeometry
 
 // @f4 0x1406827a0
-namespace ns_ApplyStatisticalMorphToBase {
 struct MorphPoint {
   float v[3];
   MorphPoint operator-(const MorphPoint &other) const {
@@ -189,7 +188,6 @@ void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoin
     CompactingStore_Accessor_dtor(&access);
   }
 }
-}   // namespace ns_ApplyStatisticalMorphToBase
 
 // @f4 0x140682f50
 namespace ns_ApplyWrinkleWeightsToGeometry {

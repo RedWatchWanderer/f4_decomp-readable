@@ -259,7 +259,6 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
 }   // namespace ns_BGSIdleMarker_Clone3D
 
 // @f4 0x140568140
-namespace ns_BGSIdleMarker_UnClone3D {
 void TESObject_ClearRequesterHandle();
 
 void BGSIdleMarker_UnClone3D(void)
@@ -267,7 +266,6 @@ void BGSIdleMarker_UnClone3D(void)
     TESObject_ClearRequesterHandle();
     return;
 }
-}   // namespace ns_BGSIdleMarker_UnClone3D
 
 // @f4 0x140568150
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_ctor {
@@ -481,7 +479,6 @@ uint32_t BGSIdleMarker::GetIgnoredBySandbox()
 }   // namespace ns_BGSIdleMarker_GetIgnoredBySandbox
 
 // @f4 0x140568420
-namespace ns_BGSIdleCollection_GetNoSandboxAllowed {
 struct Object;
 
 struct Object
@@ -495,7 +492,6 @@ unsigned int BGSIdleCollection_GetNoSandboxAllowed(Object* apThis)
 
 	return (apThis->u8 >> 4) & 1;
 }
-}   // namespace ns_BGSIdleCollection_GetNoSandboxAllowed
 
 // @f4 0x140568430
 namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectCategory {
@@ -552,7 +548,6 @@ OBJECT_TYPE GetObjectType(const BGSIdleMarkerObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectType
 
 // @f4 0x1429d3bf0
-namespace ns_init_sIdleMarkerFactory {
 extern void* sIdleMarkerFactory;
 extern void* ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -565,4 +560,3 @@ void init_sIdleMarkerFactory()
 	sIdleMarkerFactory = ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_vftable;
 	atexit_atonexit(atexit_sIdleMarkerFactory);
 }
-}   // namespace ns_init_sIdleMarkerFactory

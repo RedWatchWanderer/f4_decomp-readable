@@ -12,7 +12,6 @@
 #include "havok_base.h"
 
 // @f4 0x141db8ff0
-namespace ns_bhkMultithreadedSystem_dtor {
 uint64_t bhkMultithreadedSystem_QuitMTSystem();
 uint64_t SettingT_INISettingCollection_InitCollection();
 class DispatchInterface_36 {
@@ -40,7 +39,6 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
     BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = 0;
     return callResult5;
 }
-}   // namespace ns_bhkMultithreadedSystem_dtor
 
 // @f4 0x141db9050
 namespace ns_bhkMultithreadedSystem_AcquireMTResources {
@@ -392,7 +390,6 @@ void bhkThreadPool_ProcessJobQueueFn(void* context)
 }
 
 // @f4 0x141db9710
-namespace ns_bhkThreadPool_ProcessTaskQueueFn {
 class hkTaskQueue { public: enum WaitingMode : int; void processTasks(WaitingMode); };
 struct QueueOptions { hkTaskQueue* queue; hkTaskQueue::WaitingMode mode; };
 
@@ -400,7 +397,6 @@ void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
 {
     options->queue->processTasks(options->mode);
 }
-}   // namespace ns_bhkThreadPool_ProcessTaskQueueFn
 
 // @f4 0x141db9720
 class bhkThreadPool;

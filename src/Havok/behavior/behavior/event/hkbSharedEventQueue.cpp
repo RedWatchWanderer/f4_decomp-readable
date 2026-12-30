@@ -133,7 +133,6 @@ void hkbSharedEventQueue::sortDeterministically(const hkbEventQueueMap& m)
 }   // namespace ns_hkbSharedEventQueue_sortDeterministically
 
 // @f4 0x1419b7200
-namespace ns_hkbSharedEventQueue_compareQueueEntries {
 struct Entry { int index; unsigned char unknown[28]; int key; };
 
 bool* hkbSharedEventQueue_compareQueueEntries(bool* result, const Entry* left, const Entry* right)
@@ -141,7 +140,6 @@ bool* hkbSharedEventQueue_compareQueueEntries(bool* result, const Entry* left, c
     bool less; if (left->key != right->key) less = left->key < right->key; else less = left->index < right->index; *result = less;
     return result;
 }
-}   // namespace ns_hkbSharedEventQueue_compareQueueEntries
 
 // @f4 0x1419b7290
 namespace ns_hkAlgorithm_quickSortRecursive_hkbSharedEventQueue {
@@ -213,7 +211,6 @@ namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkbSharedEventQueue
 
 // @f4 0x1419b7500
-namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -247,7 +244,6 @@ LocalHashSlot* hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve(LocalHashTable
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve
 
 // @f4 0x1419b7550
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize {

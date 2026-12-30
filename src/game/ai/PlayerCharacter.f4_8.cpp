@@ -7,7 +7,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x140eaff80
-namespace ns_PlayerCharacter_DestroyMouseSprings {
 extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct MemoryContext {
@@ -179,4 +178,3 @@ void PlayerCharacter::DestroyMouseSprings() {
   NotifyPickChanged(PickRefStateChangedEvent(true));
   Actor_ForceUpdateCachedMovementType(this);
 }
-}   // namespace ns_PlayerCharacter_DestroyMouseSprings

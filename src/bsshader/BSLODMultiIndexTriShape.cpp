@@ -107,7 +107,6 @@ void BSLODMultiIndexTriShape_GetRenderableTris(void* apArg1, void* apArg2)
 }   // namespace ns_BSLODMultiIndexTriShape_GetRenderableTris
 
 // @f4 0x1428dd410
-namespace ns_BSLODMultiIndexTriShape_GetRenderable {
 struct ChannelSet {
     uint32_t BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(uint32_t channel, uint32_t mask);
     bool BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t second, uint32_t mask, bool checkSecond);
@@ -122,7 +121,6 @@ bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t 
     }
     return firstMatch || secondMatch;
 }
-}   // namespace ns_BSLODMultiIndexTriShape_GetRenderable
 
 // @f4 0x1428dd5a0
 int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
@@ -215,7 +213,6 @@ unsigned int BSLODMultiIndexTriShape::GetNumPrimitivesAtLodMode(unsigned int aui
 }   // namespace ns_BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode
 
 // @f4 0x1428dd700
-namespace ns_BSLODMultiIndexTriShape_scalar_deleting_dtor {
 struct AlignedResource;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -236,7 +233,6 @@ AlignedResource* BSLODMultiIndexTriShape_scalar_deleting_dtor(AlignedResource* r
     }
     return resource;
 }
-}   // namespace ns_BSLODMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428dd760
 class NiRTTI;

@@ -892,7 +892,6 @@ void NiMatrix3::LoadBinary(NiStream& stream)
 }   // namespace ns_NiMatrix3_LoadBinary
 
 // @f4 0x141b92bf0
-namespace ns_NiMatrix3_SaveBinary {
 struct Cls {
     uint8_t unk00[0x3a0];
     void* unk3a0;
@@ -912,7 +911,6 @@ extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
         }
     }
 }
-}   // namespace ns_NiMatrix3_SaveBinary
 
 // @f4 0x141b92c90
 // NiPoint4 and NiMatrix3 (Gamebryo/CoreLibs/NiMain): PC_PDB_2019 layouts. NiMatrix3 is 48 bytes: three rows of four
@@ -943,7 +941,6 @@ float NiMatrix3::Determinant()
 }
 
 // @f4 0x141b93590
-namespace ns_NiMatrix3_lambda_a1d1594f_operator_call {
 extern "C" void NiPoint3_IsOk(float* out);
 
 struct NiMatrix3_lambda_a1d1594f_operator_call_Struct {
@@ -963,4 +960,3 @@ extern "C" void NiMatrix3_lambda_a1d1594f_operator_call(NiMatrix3_lambda_a1d1594
     out[2] = z;
     NiPoint3_IsOk(out);
 }
-}   // namespace ns_NiMatrix3_lambda_a1d1594f_operator_call

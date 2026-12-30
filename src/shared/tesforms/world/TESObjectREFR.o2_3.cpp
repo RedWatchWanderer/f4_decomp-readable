@@ -15,7 +15,6 @@
 #include "shared/HandleEntry.h"
 
 // @f4 0x14042fcd0
-namespace ns_hkVector4fComparison_setAnd {
 // src: Havok hkVector4
 struct hkVector4_14042fcd0
 {
@@ -27,15 +26,12 @@ void hkVector4_14042fcd0::hkVector4fComparison_setAnd(const hkVector4_14042fcd0&
 {
     quad = _mm_and_ps(a.quad, b.quad);
 }
-}   // namespace ns_hkVector4fComparison_setAnd
 
 // @f4 0x14042fce0
-namespace ns_hkVector4f_setMul4 {
 void hkVector4f_setMul4(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_mul_ps(*a, *b);
 }
-}   // namespace ns_hkVector4f_setMul4
 
 // @f4 0x14042fcf0
 #pragma push_macro("g_vectorfConstants")
@@ -94,7 +90,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR
 
 // @f4 0x1429cce00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectREFR {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -102,10 +97,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectREFR
 
 // @f4 0x1429cce10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectREFR {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -118,7 +111,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectREFR
 
 // @f4 0x1429cce60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR {
@@ -358,7 +350,6 @@ void init_DogmeatKeyword()
 }   // namespace ns_init_DogmeatKeyword
 
 // @f4 0x1429cd110
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR {
 extern unsigned char EmptyIdentifierSC_TESObjectREFR[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -366,7 +357,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectREFR, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR
 
 // @f4 0x1429cd120
 extern unsigned char FeaturedItem_DO[];
@@ -487,14 +477,12 @@ void init_RefActivateLock()
 }
 
 // @f4 0x1429cd330
-namespace ns_init_RefrAudioUtils_RefrLoopLock {
 extern int RefrAudioUtils_RefrLoopLock_uiLockCount;
 
 void init_RefrAudioUtils_RefrLoopLock()
 {
     RefrAudioUtils_RefrLoopLock_uiLockCount = 0;
 }
-}   // namespace ns_init_RefrAudioUtils_RefrLoopLock
 
 // @f4 0x1429cd340
 namespace ns_init_RefrAudioUtils_RefrLoopingSoundMap {
@@ -1293,7 +1281,6 @@ void atexit_cWaterfallCollisionNodeName() { BSFixedString_dtor(&cWaterfallCollis
 }   // namespace ns_atexit_cWaterfallCollisionNodeName
 
 // @f4 0x142b69cf0
-namespace ns_atexit_Activation_anonymous_namespace_QEventSource_evtSource {
 struct ElementArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1324,7 +1311,6 @@ void atexit_Activation_anonymous_namespace_QEventSource_evtSource() {
     DestroyArray(&evtSource_pPendingRegistersA_pBuffer_TESObjectREFR);
     DestroyArray(&evtSource_pSinksA_pBuffer_TESObjectREFR);
 }
-}   // namespace ns_atexit_Activation_anonymous_namespace_QEventSource_evtSource
 
 // @f4 0x142b69de0
 namespace ns_atexit_fDefaultWaterfallCurrentVelocity {
@@ -1390,7 +1376,6 @@ void __cdecl atexit_sReferenceFactory(void)
 }
 
 // @f4 0x142b6a250
-namespace ns_atexit_TESObjectREFR_GetBiped_spanim {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1413,7 +1398,6 @@ void atexit_TESObjectREFR_GetBiped_spanim()
         MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
 }
-}   // namespace ns_atexit_TESObjectREFR_GetBiped_spanim
 
 // @f4 0x142b6a2b0
 namespace ns_atexit_TESObjectREFR_LoadControllerManager_tempNameSC {

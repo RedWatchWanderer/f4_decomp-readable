@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x14078cd80
-namespace ns_NavMeshSearchMultipleGoals_ctor {
 // Stand-in for the search base class; its constructor is BSNavmeshSearch_ctor.
 class NavMeshSearchBase_BSNavmeshSearch_ctor
 {
@@ -45,10 +44,8 @@ NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals() throw()
 {
     iFirstGoalNodeFound = -1;
 }
-}   // namespace ns_NavMeshSearchMultipleGoals_ctor
 
 // @f4 0x14078d2d0
-namespace ns_NavMeshSearchMultipleGoals_IsGoalNode {
 // The lookup key.  src: reasoned name
 struct Key {
     uint8_t m_pad000[0x40];
@@ -84,10 +81,8 @@ bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* key)
 
     return found;
 }
-}   // namespace ns_NavMeshSearchMultipleGoals_IsGoalNode
 
 // @f4 0x14078d320
-namespace ns_NavMeshSearchMultipleGoals_scalar_deleting_dtor {
 extern "C" {
 extern const void* const NavMeshSearchMultipleGoals_vftable[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -137,4 +132,3 @@ void* LocalNavMeshSearchMultipleGoals::ScalarDtor(uint32_t flags) {
     }
     return this;
 }
-}   // namespace ns_NavMeshSearchMultipleGoals_scalar_deleting_dtor

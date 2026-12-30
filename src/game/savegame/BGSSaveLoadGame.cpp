@@ -427,7 +427,6 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
 }   // namespace ns_BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer
 
 // @f4 0x140cdc9b0
-namespace ns_BGSSaveLoadGame_LoadCreatedReference {
 void BGSSaveLoadReferencesMap_LoadChangedReference(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -435,7 +434,6 @@ void BGSSaveLoadGame_LoadCreatedReference(char* self, void* auiRefID)
 {
     BGSSaveLoadReferencesMap_LoadChangedReference((self + 0xE0), auiRefID, 0);
 }
-}   // namespace ns_BGSSaveLoadGame_LoadCreatedReference
 
 // @f4 0x140cdccb0
 namespace ns_BGSSaveLoadGame_ShouldUnloadForm {
@@ -1256,7 +1254,6 @@ void BGSSaveLoadGame_QueueSubBuffer(Object* apArg1)
 }   // namespace ns_BGSSaveLoadGame_QueueSubBuffer
 
 // @f4 0x140cde0b0
-namespace ns_BGSSaveLoadGame_ClearFormID {
 extern "C" {
     void* TESForm_GetFormByNumericID(int32_t param_ecx, int32_t param_edx);
     void BGSSaveLoadGame_ClearForm(void* param_rcx, void* param_rdx);
@@ -1266,7 +1263,6 @@ void BGSSaveLoadGame_ClearFormID(void* self, int32_t param_edx) {
     void* result = TESForm_GetFormByNumericID(param_edx, param_edx);
     BGSSaveLoadGame_ClearForm(self, result);
 }
-}   // namespace ns_BGSSaveLoadGame_ClearFormID
 
 // @f4 0x140cde0e0
 namespace ns_BGSSaveLoadGame_DeleteForm {
@@ -1876,7 +1872,6 @@ void Object::BGSSaveLoadGame_IsFormIDInUse()
 }   // namespace ns_BGSSaveLoadGame_IsFormIDInUse
 
 // @f4 0x140cde3a0
-namespace ns_BGSSaveLoadGame_IsFormUnloaded {
 char* BGSSaveLoadChangesMap_GetChangeBuffer(char*, uint64_t*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1889,7 +1884,6 @@ bool BGSSaveLoadGame_IsFormUnloaded(char* self, uint32_t aiFormID)
     bool value4 = value3 != 0;
     return value4;
 }
-}   // namespace ns_BGSSaveLoadGame_IsFormUnloaded
 
 // @f4 0x140cde3d0
 namespace ns_BGSSaveLoadGame_SaveGameWarningFunction {
@@ -1910,22 +1904,17 @@ void BGSSaveLoadGame_SaveGameWarningFunction(Object* apArg1)
 }   // namespace ns_BGSSaveLoadGame_SaveGameWarningFunction
 
 // @f4 0x140cde3f0
-namespace ns_BGSSaveLoadGame_DisplayReferenceDebugText {
 void BGSSaveLoadGame_DisplayReferenceDebugText(void* self)
 {
 }
-}   // namespace ns_BGSSaveLoadGame_DisplayReferenceDebugText
 
 // @f4 0x140cde400
-namespace ns_BGSSaveLoadGame_DisplayCellDebugText {
 // Does nothing (an empty override or callback).
 void BGSSaveLoadGame_DisplayCellDebugText()
 {
 }
-}   // namespace ns_BGSSaveLoadGame_DisplayCellDebugText
 
 // @f4 0x140cde410
-namespace ns_BGSSaveLoadGame_GetConvertedFormID {
 // Resolves a form id through the two-level table.  src: reasoned name
 void TESFile_AdjustFormIDFileIndex(void* entry, uint32_t* value);
 
@@ -1968,17 +1957,14 @@ uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t key)
 fail:
     return 0;
 }
-}   // namespace ns_BGSSaveLoadGame_GetConvertedFormID
 
 // @f4 0x140cde480
-namespace ns_BGSSaveLoadGame_GetCurrentMinorVersion {
 // movzx eax, byte ptr [rcx + 0x364]. // src: reasoned name
 
 unsigned char BGSSaveLoadGame_GetCurrentMinorVersion(void* self, void* a2)
 {
     return ((fields::BGSSaveLoadGame *)self)->cCurrentMinorVersion;
 }
-}   // namespace ns_BGSSaveLoadGame_GetCurrentMinorVersion
 
 // @f4 0x140cde490
 namespace ns_BGSSaveLoadGame_ClearSubBuffersForForm {
@@ -3750,7 +3736,6 @@ void QuickSort_SaveForm(SortList* list, void* context)
 }   // namespace ns_QuickSort_SaveForm
 
 // @f4 0x140ce1a00
-namespace ns_BSTBTreePolicy_Search_int64 {
 // addr: 0x140ce1a00
 // src: reasoned; PC_PDB_2019 0x140ce1a00 (BSTBTreePolicy Search with ExtractValueFunctor, params apNode arKey arFunctor)
 
@@ -3810,7 +3795,6 @@ bool BSTBTreePolicy_Search_int64(ExpiredCellNode * apNode, const __int64 & arKey
     }
     return bResult;
 }
-}   // namespace ns_BSTBTreePolicy_Search_int64
 
 // @f4 0x140ce1c10
 struct Arg;
@@ -4245,7 +4229,6 @@ SaveForm::SaveForm(unsigned int aiFormID, const BGSFormChanges& arChanges)
 }   // namespace ns_SaveForm_ctor
 
 // @f4 0x140ce2350
-namespace ns_SaveGameFormInfo_ctor {
 
 struct SaveGameFormInfo_ctor_Struct {
     uint8_t unk00[0x64];
@@ -4256,7 +4239,6 @@ extern "C" void* SaveGameFormInfo_ctor(SaveGameFormInfo_ctor_Struct* self)
     memset(self, 0, 0x64);
     return self;
 }
-}   // namespace ns_SaveGameFormInfo_ctor
 
 // @f4 0x140ce2370
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_dtor {
@@ -4876,7 +4858,6 @@ void* ExpiredCellMapEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg
 }   // namespace ns_ExpiredCellMapEntry_scalar_deleting_dtor
 
 // @f4 0x140ce2be0
-namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -4896,10 +4877,8 @@ uint32_t BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame(Keyw
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame
 
 // @f4 0x140ce2c40
-namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame_2 {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -4919,10 +4898,8 @@ uint32_t BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame_2(Po
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame_2
 
 // @f4 0x140ce2de0
-namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -4939,7 +4916,6 @@ uint32_t BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_AddUninitialized(BhkNPCo
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140ce2e20
 namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_AddUninitialized {
@@ -5278,7 +5254,6 @@ bool ExpiredCellTree::BSTBTreePolicy_GetAtImpl_int64(const __int64& arKey, int& 
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_int64
 
 // @f4 0x140ce35d0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -5310,10 +5285,8 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointe
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor
 
 // @f4 0x140ce3620
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSFormChanges {
 // A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
 struct Element {
     uint8_t m_pad00[0x18];
@@ -5332,16 +5305,13 @@ Element* FindEmptyElement(Element* begin, Element* end)
     }
     return begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSFormChanges
 
 // @f4 0x140ce3640
-namespace ns_BGSSaveLoadFile_GetSaveFileName {
 // Identity accessor: hands the object pointer back unchanged.
 void* BGSSaveLoadFile_GetSaveFileName(void* object)
 {
     return object;
 }
-}   // namespace ns_BGSSaveLoadFile_GetSaveFileName
 
 // @f4 0x140ce3650
 namespace ns_BGSLoadFormData_GetSkipForm {
@@ -5410,7 +5380,6 @@ void* Object::TESFileCollection_GetSmallFile(uint32_t a_index)
 }   // namespace ns_TESFileCollection_GetSmallFile
 
 // @f4 0x140ce3680
-namespace ns_BGSUnloadedFormBuffer_GetVersion {
 // The record an entry points to: its second byte is read.
 struct EntryData
 {
@@ -5431,10 +5400,8 @@ unsigned char DataEntry::BGSUnloadedFormBuffer_GetVersion() const
 {
 	return m_data->m_value;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_GetVersion
 
 // @f4 0x140ce3690
-namespace ns_BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -5445,16 +5412,13 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor(void
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor
 
 // @f4 0x140ce36b0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame
 
 // @f4 0x140ce36c0
 namespace ns_BGSSaveLoadGlobalData_InitInitialGlobalData {
@@ -5582,13 +5546,11 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandl
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor
 
 // @f4 0x140ce3880
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_Actor {
 // Identity accessor: hands the object pointer back unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_Actor(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_Actor
 
 // @f4 0x140ce3890
 namespace ns_BSTScatterTableEntry_QKey_BSPointerHandle_Actor {
@@ -5674,7 +5636,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSFormChanges(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSFormChanges
 
 // @f4 0x140ce38f0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_Actor {
 extern char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;
 
 class BGSProcedureRangeExecState
@@ -5687,7 +5648,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 {
     return &BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_Actor
 
 // @f4 0x140ce3900
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSPointerHandle_Actor {
@@ -6216,7 +6176,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame
 
 // @f4 0x142a9c390
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadGame {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6224,7 +6183,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadGame
 
 // @f4 0x142a9c3a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGame {
@@ -6308,7 +6266,6 @@ void init_DEG_1_BGSSaveLoadGame()
 }   // namespace ns_init_DEG_1_BGSSaveLoadGame
 
 // @f4 0x142a9c430
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGame {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadGame[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6316,7 +6273,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGame()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadGame, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGame
 
 // @f4 0x142a9c440
 namespace ns_init_SaveLoadInitFormsLock {
@@ -6420,7 +6376,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame
 
 // @f4 0x142bd7f10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6435,7 +6390,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame
 
 // @f4 0x142bd7f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGame {

@@ -806,7 +806,6 @@ void TESParameters_SetParameter(ConditionData* condition, uint32_t index, void* 
 }   // namespace ns_TESParameters_SetParameter
 
 // @f4 0x14072e040
-namespace ns_TESParameters_SplitParameter {
 struct Arg1;
 struct Arg2;
 
@@ -825,17 +824,14 @@ void TESParameters_SplitParameter(unsigned int auiArg0, Arg1* apArg1, Arg2* apAr
 	apArg1->u0 = (unsigned short)auiArg0;
 	apArg2->u0 = (unsigned short)((unsigned int)auiArg0 >> 0x10);
 }
-}   // namespace ns_TESParameters_SplitParameter
 
 // @f4 0x14072e060
-namespace ns_TESParameters_lambda_9e2c02ee_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESParameters_lambda_9e2c02ee_ctor
 
 // @f4 0x14072e070
 namespace ns_TESParameters_lambda_9e2c02ee_operator_call {
@@ -1073,7 +1069,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters
 
 // @f4 0x142a63a70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters {
 extern unsigned char EmptyIdentifierSC_TESParameters[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1081,7 +1076,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESParameters, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters
 
 // @f4 0x142a63a80
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESParameters {

@@ -293,7 +293,6 @@ void Scaleform_Render_GradientImage_dtor(Object* apThis)
 }   // namespace ns_Scaleform_Render_GradientImage_dtor
 
 // @f4 0x142367030
-namespace ns_Scaleform_Render_GradientData_operator_eq {
 struct FilterStage
 {
     uint8_t operation;
@@ -335,7 +334,6 @@ bool Scaleform_Render_GradientData_operator_eq(const FilterDescription* filter, 
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_GradientData_operator_eq
 
 // @f4 0x1423670b0
 namespace ns_Scaleform_Render_GradientRecord_operator_eq {
@@ -355,7 +353,6 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Obje
 }   // namespace ns_Scaleform_Render_GradientRecord_operator_eq
 
 // @f4 0x1423670d0
-namespace ns_Scaleform_Render_GradientRecord_operator_ne {
 struct ActionKey {
     bool operator==(const ActionKey& other) const { return type == other.type && id == other.id; }
     bool operator!=(const ActionKey& other) const;
@@ -367,7 +364,6 @@ struct ActionKey {
 bool ActionKey::operator!=(const ActionKey& other) const {
     return !(*this == other);
 }
-}   // namespace ns_Scaleform_Render_GradientRecord_operator_ne
 
 // @f4 0x1423670f0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GradientData {
@@ -692,14 +688,12 @@ void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 }
 
 // @f4 0x142367d00
-namespace ns_Scaleform_Render_GradientData_GetFocalRatio {
 struct Obj {
     char m_pad[0x20];
     float m_value;
 };
 
 float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->m_value; }
-}   // namespace ns_Scaleform_Render_GradientData_GetFocalRatio
 
 // @f4 0x142367d10
 // Returns the fixed value 0x1; what the value means is not known yet.
@@ -794,7 +788,6 @@ UPInt GradientData::GetHashValue(float morphRatio) const
 }   // namespace ns_Scaleform_Render_GradientData_GetHashValue
 
 // @f4 0x142367d90
-namespace ns_Scaleform_Render_GradientRecord_GetHashValue {
 // A key of a byte and a 32-bit value.
 struct ByteAndValueKey
 {
@@ -809,7 +802,6 @@ unsigned int ByteAndValueKey::Scaleform_Render_GradientRecord_GetHashValue() con
 {
 	return (m_value >> 16) ^ m_byte ^ m_value;
 }
-}   // namespace ns_Scaleform_Render_GradientRecord_GetHashValue
 
 // @f4 0x142367da0
 // Returns the fixed value 0x3; what the value means is not known yet.

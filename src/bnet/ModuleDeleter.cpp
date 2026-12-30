@@ -7,7 +7,6 @@
 #include <xutility>
 
 // @f4 0x1425f3040
-namespace ns_bnet_ModuleDeleter_operator_call {
 extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* module);
 
 struct LoadedModule {
@@ -24,4 +23,3 @@ void bnet_ModuleDeleter_operator_call(void* unused, LoadedModule* module)
         bnet_impl_detail_ToValue_ctor_helper(module);
     }
 }
-}   // namespace ns_bnet_ModuleDeleter_operator_call

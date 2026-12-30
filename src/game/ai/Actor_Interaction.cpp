@@ -393,7 +393,6 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
 }   // namespace ns_Actor_GetControllingActor_Actor_Interaction
 
 // @f4 0x140e0f990
-namespace ns_Actor_GetInteractionHandle {
 // src: Bethesda's BSPointerHandle (a 32-bit handle; copying is not trivial, so it is returned through memory)
 struct ObjectRefHandle
 {
@@ -462,7 +461,6 @@ ObjectRefHandle Actor_GetInteractionHandle_Actor::Actor_GetInteractionHandle()
     }
     return result;
 }
-}   // namespace ns_Actor_GetInteractionHandle
 
 // @f4 0x140e0fa30
 namespace ns_Actor_SeatAvailableOnMount {
@@ -862,7 +860,6 @@ void ExtraInteraction_ForEach_lambda_7d285814(LockedPartOwner* owner, void* argu
 }   // namespace ns_ExtraInteraction_ForEach_lambda_7d285814
 
 // @f4 0x140e10530
-namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_1947092a {
 extern "C" {
 extern BSSpinLock ExtraInteraction_Lock;
 void* __fastcall PassengerInteraction_GetInteractionExtra(const void* mount);
@@ -878,10 +875,8 @@ void __fastcall ForEachPassengerInteraction(const void* arMount, const void* arF
         BSTArray_ForEach_lambda_7d285814((char*)mgr + 0x18, &fn);
     }
 }
-}   // namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_1947092a
 
 // @f4 0x140e105b0
-namespace ns_BSTSmartPointer_operator_assign_Actor_Interaction {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -902,7 +897,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* oth
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_Actor_Interaction
 
 // @f4 0x140e105f0
 extern "C" void* PlayerCamera_PopState(void* param);
@@ -944,7 +938,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }
 
 // @f4 0x142aa6fd0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Interaction {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -957,7 +950,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Interaction
 
 // @f4 0x142aa7020
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Interaction();

@@ -422,7 +422,6 @@ bool NiColorInterpolator_IsColorAValueSupported()
 }
 
 // @f4 0x141c1f260
-namespace ns_NiColorInterpolator_SetPoseValue {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -454,7 +453,6 @@ uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
     *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
     return value621;
 }
-}   // namespace ns_NiColorInterpolator_SetPoseValue
 
 // @f4 0x141c1f2c0
 namespace ns_NiColorInterpolator_GetKeyChannelCount {
@@ -693,7 +691,6 @@ void NiColorInterpolator_dtor(RefOwner* self)
 }   // namespace ns_NiColorInterpolator_dtor
 
 // @f4 0x141c1f630
-namespace ns_NiPointer_NiColorData_operator_assign_NiColorInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -727,7 +724,6 @@ RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a
 
     return self;
 }
-}   // namespace ns_NiPointer_NiColorData_operator_assign_NiColorInterpolator
 
 // @f4 0x141c1f680
 namespace ns_NiColorInterpolator_scalar_deleting_dtor {
@@ -795,7 +791,6 @@ const NiRTTI* NiColorInterpolator::GetRTTI() const
 }   // namespace ns_NiColorInterpolator_GetRTTI
 
 // @f4 0x141c1f760
-namespace ns_NiColorInterpolator_SetColorData {
 struct RefObject_141c1f760 {
     void* vtable;
     long refCount;
@@ -821,7 +816,6 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
         }
     }
 }
-}   // namespace ns_NiColorInterpolator_SetColorData
 
 // @f4 0x141c1f790
 extern "C" bool NiInterpolator_Update(void* self, float time, void* target, float& value);

@@ -101,7 +101,6 @@ UgcFlagRequest::UgcFlagRequest(const void* auth, const void* host, const void* c
 }   // namespace ns_bnet_UgcFlagRequest_ctor_2
 
 // @f4 0x14262e230
-namespace ns_bnet_UgcFlagRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -127,10 +126,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcFlagRequest_dtor
 
 // @f4 0x14262e310
-namespace ns_bnet_UgcFlagRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -172,4 +169,3 @@ void* bnet_UgcFlagRequest_ApplyResponse(Owner* owner, void* output, Input* input
     }
     return output;
 }
-}   // namespace ns_bnet_UgcFlagRequest_ApplyResponse

@@ -230,7 +230,6 @@ void BSFurnitureMarkerNode_LinkObject(void)
 }
 
 // @f4 0x141cc6b00
-namespace ns_BSFurnitureMarkerNode_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSFurnitureMarkerNode_RegisterStreamables(void)
@@ -238,7 +237,6 @@ void BSFurnitureMarkerNode_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSFurnitureMarkerNode_RegisterStreamables
 
 // @f4 0x141cc6b10
 namespace ns_BSFurnitureMarkerNode_SaveBinary {
@@ -342,7 +340,6 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream* stream)
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary
 
 // @f4 0x141cc6be0
-namespace ns_BSFurnitureMarkerNode_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSFurnitureMarkerNode_IsEqual(void)
@@ -350,7 +347,6 @@ void BSFurnitureMarkerNode_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSFurnitureMarkerNode_IsEqual
 
 // @f4 0x141cc6d00
 namespace ns_BSFurnitureMarkerNode_FindBSFurnitureMarkerNode {
@@ -619,7 +615,6 @@ bool BSFurnitureMarkerNode_KeepForExport(const BSFurnitureMarkerNode*)
 }   // namespace ns_BSFurnitureMarkerNode_KeepForExport
 
 // @f4 0x141cc71d0
-namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
     int unk00;
@@ -630,10 +625,8 @@ int BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_QAllocSize(const UnknownRec
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x141cc71e0
-namespace ns_BSFurnitureMarkerNode_QNumMarkers {
 struct Object
 {
     uint8_t unk00[0x28];
@@ -645,7 +638,6 @@ uint32_t BSFurnitureMarkerNode_QNumMarkers(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_BSFurnitureMarkerNode_QNumMarkers
 
 // @f4 0x141cc71f0
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize {

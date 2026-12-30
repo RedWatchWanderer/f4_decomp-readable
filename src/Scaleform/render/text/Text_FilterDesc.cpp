@@ -518,7 +518,6 @@ void TextFilter::SetDefaultShadow()
 }   // namespace ns_Scaleform_Render_Text_TextFilter_SetDefaultShadow
 
 // @f4 0x1423e5b80
-namespace ns_Scaleform_Render_Text_TextFilter_UpdateShadowOffset {
 struct Offset2
 {
     float x;
@@ -546,4 +545,3 @@ void Scaleform_Render_Text_TextFilter_UpdateShadowOffset(OrbitPoint* point)
     const float y = sinf(point->phase) * point->radius;
     point->offset.Set(x, y);
 }
-}   // namespace ns_Scaleform_Render_Text_TextFilter_UpdateShadowOffset

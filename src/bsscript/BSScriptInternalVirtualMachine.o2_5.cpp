@@ -8,7 +8,6 @@
 
 // @f4 0x14274baa0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSScript_Internal_BuildReloadListFunctor_ProcessType {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSCRC32 {
@@ -166,5 +165,4 @@ void BuildReloadListFunctor::ProcessType(const BSFixedString &akScriptName) thro
 }
 }
 }
-}   // namespace ns_BSScript_Internal_BuildReloadListFunctor_ProcessType
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

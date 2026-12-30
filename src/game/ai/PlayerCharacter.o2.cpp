@@ -1137,7 +1137,6 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(Table* 
 }   // namespace ns_BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer
 
 // @f4 0x140ed3bc0
-namespace ns_BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter {
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -1151,7 +1150,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter(Reader* reader, TES
     *out = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(formID));
     return result;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter
 
 // @f4 0x140ed3c20
 namespace ns_BSTGlobalEvent_Notify_PerkPointIncreaseEvent {
@@ -9638,12 +9636,10 @@ void BSTScatterTableEntry_dtor_VatsEffectTarget(Reference* reference)
 }   // namespace ns_BSTScatterTableEntry_dtor_VatsEffectTarget
 
 // @f4 0x140edc450
-namespace ns_BSTScatterTableKernel_dtor_BSPointerHandle_VatsEffectTarget {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_BSPointerHandle_VatsEffectTarget()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_BSPointerHandle_VatsEffectTarget
 
 // @f4 0x140edc460
 namespace ns_BSTScatterTableKernel_dtor_BSTScatterTableScrapAllocator {
@@ -10077,7 +10073,6 @@ void PlayerCharacter_operator_delete(void* block)
 }   // namespace ns_PlayerCharacter_operator_delete
 
 // @f4 0x140edc9f0
-namespace ns_NiPointer_ShaderReferenceEffect_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -10111,7 +10106,6 @@ RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_ShaderReferenceEffect_operator_assign
 
 // @f4 0x140edcac0
 namespace ns_PLAYER_TARGET_LOC_operator_assign {
@@ -10375,7 +10369,6 @@ BSContainer::ForEachResult AnimationSystemUtils_VisithkbGraphFunctor_operator_ca
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetIsFirstPersonActiveVarFunctor
 
 // @f4 0x140eddf40
-namespace ns_AdjustFirstPersonLightMagicCasterVisitor_operator_call {
 void ActorMagicCaster_AdjustLight(void*, void*);
 
 bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* object2)
@@ -10385,7 +10378,6 @@ bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* 
     }
     return true;
 }
-}   // namespace ns_AdjustFirstPersonLightMagicCasterVisitor_operator_call
 
 // @f4 0x140eddfa0
 namespace ns_CheckForQuestTargetsUpdateFunctor_operator_call {
@@ -10781,7 +10773,6 @@ bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* object)
 }
 
 // @f4 0x140ede270
-namespace ns_StatInventoryVisitor_operator_call {
 uint64_t InventoryInterface_Handle_ctor_TESBoundObject(uint64_t, uint64_t, uint64_t);
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 uint64_t BSTEventSource_InventoryInterface_CountChangedEvent_Notify(uint64_t, uint64_t);
@@ -10819,7 +10810,6 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     InventoryInterface_Handle_dtor(reinterpret_cast<uintptr_t>(&localState2));
     return 1;
 }
-}   // namespace ns_StatInventoryVisitor_operator_call
 
 // @f4 0x140ede440
 namespace ns_BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControllerXRawChannel {
@@ -12760,7 +12750,6 @@ uint32_t BSTEventSinkBounty_EventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_Bounty
 
 // @f4 0x140ee01b0
-namespace ns_BSTArray_AddUninitialized_ChestLooted {
 // Element type of the array; only its pointer is ever stored.
 struct ArrayEntry;
 
@@ -12777,7 +12766,6 @@ uint32_t BSTArray_AddUninitialized_ChestLooted(ArrayEntryPtrArray* array)
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(ArrayEntry*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ChestLooted
 
 // @f4 0x140ee01f0
 namespace ns_BSTArray_AddUninitialized_CorpseEaten {

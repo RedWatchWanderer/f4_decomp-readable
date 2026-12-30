@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142417230
-namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_visibleRectGet {
 // src: PC_PDB_2019 0x142417230 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
 namespace Scaleform
@@ -355,4 +354,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_visibleRectGet

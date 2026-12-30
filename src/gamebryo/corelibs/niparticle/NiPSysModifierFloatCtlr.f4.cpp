@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x141c80080
-namespace ns_NiPSysModifierFloatCtlr_CreatePoseInterpolator {
 // src: PC_PDB_2019 0x141c80080
 
 class MemoryManager
@@ -114,4 +113,3 @@ NiInterpolator* NiPSysModifierFloatCtlr::CreatePoseInterpolator(unsigned short u
     GetTargetFloatValue(fValue);
     return (NiInterpolator*)new NiFloatInterpolator(fValue);
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_CreatePoseInterpolator

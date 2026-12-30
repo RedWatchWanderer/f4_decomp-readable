@@ -353,7 +353,6 @@ extern "C" void* hclOperator_scalar_deleting_dtor(hclOperator* self, uint32_t fl
 }   // namespace ns_hclOperator_scalar_deleting_dtor
 
 // @f4 0x141df5a20
-namespace ns_hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDeallocate {
 typedef void* Element;
 struct Allocator {
     virtual void slot0();
@@ -376,7 +375,6 @@ void Array::hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDealloca
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDeallocate
 
 // @f4 0x141df5a90
 namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator {

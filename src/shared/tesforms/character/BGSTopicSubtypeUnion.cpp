@@ -17,7 +17,6 @@
 #include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x1405a0e50
-namespace ns_BGSTopicSubtypeUnion_ctor {
 struct Record
 {
     unsigned int first;
@@ -31,10 +30,8 @@ Record* ClearRecordFields(Record* record)
     record->second = 0;
     return record;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_ctor
 
 // @f4 0x1405a0e60
-namespace ns_BGSTopicSubtypeUnion_dtor {
 // The object whose leading two 32-bit fields this function clears.
 struct UnkPairHolder
 {
@@ -47,7 +44,6 @@ void BGSTopicSubtypeUnion_dtor(UnkPairHolder* self)
     self->unk00 = 0;
     self->unk04 = 0;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_dtor
 
 // @f4 0x1405a0e70
 namespace ns_BGSTopicSubtypeUnion_GetTopicInfo {
@@ -147,7 +143,6 @@ uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
 }
 
 // @f4 0x1405a0f70
-namespace ns_BGSTopicSubtypeUnion_SetTopicSubtype {
 // A 32-bit kind at +0x0 and a 32-bit value at +0x4.
 struct KindAndValue
 {
@@ -163,7 +158,6 @@ void KindAndValue::BGSTopicSubtypeUnion_SetTopicSubtype(int a_value)
 	m_kind = 1;
 	m_value = a_value;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_SetTopicSubtype
 
 // @f4 0x1405a0f80
 namespace ns_BGSTopicSubtypeUnion_GetDescription {
@@ -270,7 +264,6 @@ void BGSTopicSubtypeUnion_InitItem()
 }
 
 // @f4 0x1405a1020
-namespace ns_BGSTopicSubtypeUnion_Load {
 struct LoadBuffer;
 
 struct SerializedReference
@@ -313,7 +306,6 @@ void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
         }
     }
 }
-}   // namespace ns_BGSTopicSubtypeUnion_Load
 
 // @f4 0x1405a10a0
 namespace ns_BGSTopicSubtypeUnion_Copy {

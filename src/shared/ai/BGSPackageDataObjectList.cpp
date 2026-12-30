@@ -32,7 +32,6 @@
 #include "types/ObjectListItem.h"
 
 // @f4 0x1406ae3c0
-namespace ns_BGSPackageDataObjectList_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -46,10 +45,8 @@ PairB220* BGSPackageDataObjectList_lambda_3763db3e_ctor(PairB220* self, void* fi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSPackageDataObjectList_lambda_3763db3e_ctor
 
 // @f4 0x1406ae3e0
-namespace ns_BGSPackageDataObjectList_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -72,17 +69,14 @@ bool HolderStub::BGSPackageDataObjectList_lambda_3763db3e_operator_call(void **i
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSPackageDataObjectList_lambda_3763db3e_operator_call
 
 // @f4 0x1406ae420
-namespace ns_BGSPackageDataObjectList_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSPackageDataObjectList_lambda_3917b636_ctor
 
 // @f4 0x1406ae430
 namespace ns_BGSPackageDataObjectList_lambda_3917b636_operator_call {
@@ -404,7 +398,6 @@ int ObjectListItem_GetAcquireType(Owner* p) { return p->value; }
 }   // namespace ns_ObjectListItem_GetAcquireType
 
 // @f4 0x1406ae870
-namespace ns_ObjectListItem_IsValidTarget {
 class DispatchInterface_10 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -421,24 +414,19 @@ bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, uint64_
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
     return value2 == callResult1;
 }
-}   // namespace ns_ObjectListItem_IsValidTarget
 
 // @f4 0x1406ae8a0
-namespace ns_ObjectListItem_GetHasFurtherTargets {
 // Always false (a trivial override).
 bool ObjectListItem_GetHasFurtherTargets()
 {
     return false;
 }
-}   // namespace ns_ObjectListItem_GetHasFurtherTargets
 
 // @f4 0x1406ae8b0
-namespace ns_ObjectListItem_AdvanceToNextTarget {
 // Does nothing (an empty override or callback).
 void ObjectListItem_AdvanceToNextTarget()
 {
 }
-}   // namespace ns_ObjectListItem_AdvanceToNextTarget
 
 // @f4 0x1406ae8c0
 namespace ns_ObjectListItem_GetCount {
@@ -811,15 +799,12 @@ void PlacedObjectData::ObjectListItem_LoadGame(SaveStream* stream) {
 }   // namespace ns_ObjectListItem_LoadGame
 
 // @f4 0x1406aed60
-namespace ns_ObjectListItem_InitLoadGame {
 // Does nothing (an empty override or callback).
 void ObjectListItem_InitLoadGame()
 {
 }
-}   // namespace ns_ObjectListItem_InitLoadGame
 
 // @f4 0x1406aed70
-namespace ns_ObjectListIterInterface_Begin {
 struct SourceObject
 {
     uint8_t unk00[0x20];
@@ -846,7 +831,6 @@ extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64
     }
     return dest;
 }
-}   // namespace ns_ObjectListIterInterface_Begin
 
 // @f4 0x1406aeda0
 namespace ns_ObjectListIterInterface_End {
@@ -1098,7 +1082,6 @@ int32_t* BGSPackageDataObjectList_GetRefOrContainer(Object* object, int32_t* res
 }   // namespace ns_BGSPackageDataObjectList_GetRefOrContainer
 
 // @f4 0x1406af410
-namespace ns_BGSPackageDataObjectList_GetAcquireType {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -1131,7 +1114,6 @@ extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
     SubStruct* sub = (SubStruct*)self->unk20;
     return (int32_t)sub->unk24;
 }
-}   // namespace ns_BGSPackageDataObjectList_GetAcquireType
 
 // @f4 0x1406af430
 namespace ns_BGSPackageDataObjectList_IsValidTarget {
@@ -2588,13 +2570,11 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self,
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1406b0b00
-namespace ns_ObjectListItem_Compare {
 // Always true (a trivial override).
 bool ObjectListItem_Compare()
 {
     return true;
 }
-}   // namespace ns_ObjectListItem_Compare
 
 // @f4 0x1406b0b10
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -2637,12 +2617,10 @@ void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x1406b0b80
-namespace ns_ObjectListItem_Copy {
 // Does nothing (an empty override or callback).
 void ObjectListItem_Copy()
 {
 }
-}   // namespace ns_ObjectListItem_Copy
 
 // @f4 0x1406b0b90
 namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create {
@@ -2670,7 +2648,6 @@ extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create(
 
 // @f4 0x1406b0bf0
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -2681,7 +2658,6 @@ void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPac
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b0c10
@@ -2714,12 +2690,10 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* o
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1406b0c50
-namespace ns_ObjectListItem_GetDescription {
 // Does nothing (an empty override or callback).
 void ObjectListItem_GetDescription()
 {
 }
-}   // namespace ns_ObjectListItem_GetDescription
 
 // @f4 0x1406b0c60
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst {
@@ -2733,7 +2707,6 @@ uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst(Owner* p) { retu
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst
 
 // @f4 0x1406b0c70
-namespace ns_BGSPackageDataObjectList_GetIterInterface {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2744,15 +2717,12 @@ struct UnkObject {
 void* BGSPackageDataObjectList_GetIterInterface(UnkObject* self) {
     return &self->unk18;
 }
-}   // namespace ns_BGSPackageDataObjectList_GetIterInterface
 
 // @f4 0x1406b0c80
-namespace ns_ObjectListItem_InitItem {
 // Does nothing (an empty override or callback).
 void ObjectListItem_InitItem()
 {
 }
-}   // namespace ns_ObjectListItem_InitItem
 
 // @f4 0x1406b0c90
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
@@ -2802,12 +2772,10 @@ void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(ui
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized
 
 // @f4 0x1406b0d80
-namespace ns_ObjectListItem_Load {
 // Does nothing (an empty override or callback).
 void ObjectListItem_Load()
 {
 }
-}   // namespace ns_ObjectListItem_Load
 
 // @f4 0x1406b0d90
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems {
@@ -2903,12 +2871,10 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t ind
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1406b0ec0
-namespace ns_ObjectListItem_Save {
 // Does nothing (an empty override or callback).
 void ObjectListItem_Save()
 {
 }
-}   // namespace ns_ObjectListItem_Save
 
 // @f4 0x1406b0ed0
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize {
@@ -3055,7 +3021,6 @@ void init_DEG_1_BGSPackageDataObjectList()
 }   // namespace ns_init_DEG_1_BGSPackageDataObjectList
 
 // @f4 0x142a56a50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataObjectList {
 extern unsigned char EmptyIdentifierSC_BGSPackageDataObjectList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3063,10 +3028,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataObjectList()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageDataObjectList, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataObjectList
 
 // @f4 0x142a56a60
-namespace ns_init_autoRegBGSPackageDataObjectList {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
     void* entries;
@@ -3112,7 +3075,6 @@ int InitCreator() {
     }
     return atexit(atexit_autoRegBGSPackageDataObjectList);
 }
-}   // namespace ns_init_autoRegBGSPackageDataObjectList
 
 // @f4 0x142a56b30
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataObjectList {
@@ -3142,7 +3104,6 @@ void init_kPackageDataObjectListTypeName()
 }   // namespace ns_init_kPackageDataObjectListTypeName
 
 // @f4 0x142bb85f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataObjectList {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3157,7 +3118,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataObjectList
 
 // @f4 0x142bb8690
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {

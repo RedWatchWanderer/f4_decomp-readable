@@ -3,7 +3,6 @@
 #include "BSReadWriteLock.h"
 
 // @f4 0x140f38550
-namespace ns_MovementHandlerAgentDirectControl_RampToRotationSpeed {
 
 struct BSAutoWriteLock
 {
@@ -53,4 +52,3 @@ void Object::MovementHandlerAgentDirectControl_RampToRotationSpeed(const Vec3* v
         amount = newAmount;
     }
 }
-}   // namespace ns_MovementHandlerAgentDirectControl_RampToRotationSpeed

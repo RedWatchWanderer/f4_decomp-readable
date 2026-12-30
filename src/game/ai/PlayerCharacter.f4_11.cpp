@@ -10,7 +10,6 @@
 
 // @f4 0x140eba720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PlayerCharacter_CanActivateAtADistance {
 // The shared header's own switch: it declares the array base's constructor and destructor, which the game's code
 // calls.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -485,5 +484,4 @@ bool PlayerCharacter::CanActivateAtADistance(TESObjectREFR* apPickRef)
     }
     return false;
 }
-}   // namespace ns_PlayerCharacter_CanActivateAtADistance
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -214,7 +214,6 @@ struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,un
 }   // namespace ns_hclBendStiffnessConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4fe0
-namespace ns_hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate {
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 
 struct Allocator
@@ -241,7 +240,6 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate(Al
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141df5050
 namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet {

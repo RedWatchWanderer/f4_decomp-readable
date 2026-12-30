@@ -21,7 +21,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x140c87da0
-namespace ns_TargetValueModifierEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,10 +34,8 @@ PairB220* TargetValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, void* f
     self->second = second;
     return self;
 }
-}   // namespace ns_TargetValueModifierEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c87dc0
-namespace ns_TargetValueModifierEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,17 +58,14 @@ bool HolderStub::TargetValueModifierEffect_lambda_3763db3e_operator_call(void **
 
     return *this->slot == 0;
 }
-}   // namespace ns_TargetValueModifierEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c87e00
-namespace ns_TargetValueModifierEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TargetValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TargetValueModifierEffect_lambda_3917b636_ctor
 
 // @f4 0x140c87e10
 namespace ns_TargetValueModifierEffect_lambda_3917b636_operator_call {
@@ -376,23 +370,19 @@ void TargetValueModifierEffect::Start()
 }   // namespace ns_TargetValueModifierEffect_Start
 
 // @f4 0x140c88220
-namespace ns_RallyEffect_GetTargetValue {
 extern float real_40800000;
 
 float RallyEffect_GetTargetValue()
 {
     return real_40800000;
 }
-}   // namespace ns_RallyEffect_GetTargetValue
 
 // @f4 0x140c88230
-namespace ns_DemoralizeEffect_GetTargetValue {
 // No result yet, so the value starts at zero.
 float DemoralizeEffect_GetTargetValue()
 {
     return 0.0f;
 }
-}   // namespace ns_DemoralizeEffect_GetTargetValue
 
 // @f4 0x140c88240
 namespace ns_TurnUndeadEffect_CheckTarget {
@@ -449,14 +439,12 @@ extern "C" void BanishEffect_Start(void* self)
 }   // namespace ns_BanishEffect_Start
 
 // @f4 0x140c882e0
-namespace ns_CalmEffect_GetTargetValue {
 extern float real_bf800000;
 
 float CalmEffect_GetTargetValue()
 {
     return real_bf800000;
 }
-}   // namespace ns_CalmEffect_GetTargetValue
 
 // @f4 0x140c882f0
 namespace ns_CalmEffect_Start {
@@ -1783,7 +1771,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Target
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect
 
 // @f4 0x142a98f40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TargetValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1791,7 +1778,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TargetValueModifierEffect
 
 // @f4 0x142a98f50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect {
@@ -1863,7 +1849,6 @@ void init_DEG_1_TargetValueModifierEffect()
 }   // namespace ns_init_DEG_1_TargetValueModifierEffect
 
 // @f4 0x142a98fd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TargetValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_TargetValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1871,7 +1856,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TargetValueModifierEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TargetValueModifierEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TargetValueModifierEffect
 
 // @f4 0x142a98fe0
 namespace ns_init_banishRegistrar {
@@ -1888,7 +1872,6 @@ void init_banishRegistrar()
 }   // namespace ns_init_banishRegistrar
 
 // @f4 0x142a99010
-namespace ns_init_calmRegistrar {
 typedef void (*EffectFn)();
 
 extern "C" {
@@ -1903,7 +1886,6 @@ void* init_calmRegistrar()
 {
     return ActiveEffectFactory_AutoAERegistrar_ctor(calmRegistrar, 6, TargetValueModifierEffect_Instantiate, nullptr, TargetValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_calmRegistrar
 
 // @f4 0x142a99040
 namespace ns_init_demoralizeRegistrar {
@@ -2044,7 +2026,6 @@ void init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect
 
 // @f4 0x142bd6330
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2059,7 +2040,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect
 
 // @f4 0x142bd6390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect {

@@ -8,7 +8,6 @@
 #include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36ab0
-namespace ns_NiBSplineCompColorInterpolator_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -65,4 +64,3 @@ NiObject* NiBSplineCompColorInterpolator::CreateClone(NiCloningProcess& kCloning
     clone->m_afCompScalars[1] = m_afCompScalars[1];
     return clone;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_CreateClone

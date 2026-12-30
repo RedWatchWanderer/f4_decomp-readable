@@ -76,7 +76,6 @@ void cleanupLoadedObjecthkbCharacterControllerModifierControlData() {
 }
 
 // @f4 0x141de0a70
-namespace ns_hkbCharacterControllerModifierControlData_ctor {
 // src: PC_PDB_2019 0x141de0a70
 struct hkbCharacterControllerModifierControlData_ctor
 {
@@ -86,7 +85,6 @@ struct hkbCharacterControllerModifierControlData_ctor
 hkbCharacterControllerModifierControlData_ctor::hkbCharacterControllerModifierControlData_ctor()
 {
 }
-}   // namespace ns_hkbCharacterControllerModifierControlData_ctor
 
 // @f4 0x141de0a80
 // src: PC_PDB_2019 0x141de0a80  static void* hkbCharacterControllerModifier::operator new(unsigned __int64, void* p)

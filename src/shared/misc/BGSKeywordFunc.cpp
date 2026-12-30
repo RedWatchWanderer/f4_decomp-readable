@@ -941,7 +941,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_BGSKeywordFunc(void* apArg1, void* ap
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSKeywordFunc
 
 // @f4 0x1401b1fa0
-namespace ns_BSTScatterTableEntry_ctor_BGSKeywordFunc {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -960,7 +959,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t a, const v
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSKeywordFunc
 
 // @f4 0x1401b2030
 namespace ns_BSConnectPoint_ChildOrigin_ctor {
@@ -1485,7 +1483,6 @@ extern "C" const NiRTTI* BSConnectPoint_ChildOrigin_GetRTTI(const NiObject*)
 }   // namespace ns_BSConnectPoint_ChildOrigin_GetRTTI
 
 // @f4 0x1401b27e0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSKeywordFunc {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1496,10 +1493,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, 
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSKeywordFunc
 
 // @f4 0x1401b2800
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1510,19 +1505,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2
 
 // @f4 0x1401b2820
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeywordFunc {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeywordFunc
 
 // @f4 0x1401b2830
-namespace ns_BSConnectPoint_ChildOrigin_IncOrigin {
 struct BSConnectPoint_ChildOrigin_IncOrigin_Object
 {
     uint64_t      unk00;
@@ -1540,10 +1531,8 @@ void BSConnectPoint_ChildOrigin_IncOrigin_Owner::BSConnectPoint_ChildOrigin_IncO
     if (!alreadyHeld && object)
         _InterlockedIncrement(&object->refCount);
 }
-}   // namespace ns_BSConnectPoint_ChildOrigin_IncOrigin
 
 // @f4 0x1401b2840
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeywordFunc {
 struct ArrayObject
 {
     int32_t unk0;
@@ -1565,7 +1554,6 @@ void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeywordFunc
 
 // @f4 0x1401b2860
 void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc()
@@ -1573,10 +1561,8 @@ void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc()
 }
 
 // @f4 0x1401b2870
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc
 
 // @f4 0x1401b2880
 // Returns the object itself.
@@ -1599,7 +1585,6 @@ void* BSConnectPoint_Parent_QPos(UnkObject* self) {
 }   // namespace ns_BSConnectPoint_Parent_QPos
 
 // @f4 0x1401b28a0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeywordFunc {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSKeywordFunc[];
@@ -1608,7 +1593,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeywordFunc()
 {
     return BSTScatterTableKernel_deadbeef_BGSKeywordFunc;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeywordFunc
 
 // @f4 0x1401b28b0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSKeywordFunc {
@@ -1793,7 +1777,6 @@ void BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2(HashMap* map, void** key, vo
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2
 
 // @f4 0x1401b2c50
-namespace ns_BSConnectPoint_ChildOrigin_SetOrigin {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1825,7 +1808,6 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
     *reinterpret_cast<uint64_t*>(self + 0x20) = apOrigin;
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
 }
-}   // namespace ns_BSConnectPoint_ChildOrigin_SetOrigin
 
 // @f4 0x1429af290
 extern uint8_t atexit_BGSKeywordFunc_Process3DFunctionsM;

@@ -699,7 +699,6 @@ int hkServerProcessHandler_findProcessByTag(ItemList* list, int id)
 }   // namespace ns_hkServerProcessHandler_findProcessByTag
 
 // @f4 0x141a77d80
-namespace ns_hkMemoryAllocator_bufAlloc_hkProcessContext {
 struct Allocator {
     virtual void unk00();
     virtual void unk08();
@@ -714,7 +713,6 @@ void* hkMemoryAllocator_bufAlloc_hkProcessContext(Allocator* allocator, uint32_t
     *size = (int)bytes / 8;
     return result;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkProcessContext
 
 // @f4 0x141a77e00
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
@@ -955,7 +953,6 @@ void* hkCommandRouter::hkCommandRouter_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_hkCommandRouter_scalar_deleting_dtor
 
 // @f4 0x141a78130
-namespace ns_hkProcessHandler_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *hkProcessHandler_vftable;
@@ -972,7 +969,6 @@ UnkObject *hkProcessHandler_scalar_deleting_dtor(UnkObject *object, unsigned cha
         operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_hkProcessHandler_scalar_deleting_dtor
 
 // @f4 0x141a78160
 namespace ns_hkServerProcessHandler_scalar_deleting_dtor {

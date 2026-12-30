@@ -306,7 +306,6 @@ void hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::_clearAndDeallocate
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSetMx_Batch_clearAndDeallocate
 
 // @f4 0x141dfab40
-namespace ns_hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate {
 struct BlockAllocator;
 
 struct AllocationDispatch
@@ -343,7 +342,6 @@ void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAnd
     data = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141dfabb0
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch {

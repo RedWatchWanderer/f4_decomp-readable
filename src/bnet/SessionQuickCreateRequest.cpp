@@ -3,7 +3,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x1426c2910
-namespace ns_bnet_SessionQuickCreateRequest_ctor {
 
 class JsonWriter {
 public:
@@ -216,4 +215,3 @@ bnet::SessionQuickCreateRequest::SessionQuickCreateRequest(
     WriteFixedStr(w, bnet_impl_detail_ToValue_ctor_bool(verifyFirst));
     bnet_impl_JsonBuilder_ObjectEnd(w);
 }
-}   // namespace ns_bnet_SessionQuickCreateRequest_ctor

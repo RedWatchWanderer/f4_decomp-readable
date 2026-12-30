@@ -12,7 +12,6 @@
 
 // @f4 0x14102e5f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatGroup_UpdateCombatStrength {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -299,5 +298,4 @@ void CombatGroup::UpdateCombatStrength() {
         }
     }
 }
-}   // namespace ns_CombatGroup_UpdateCombatStrength
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

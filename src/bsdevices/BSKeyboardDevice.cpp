@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x141b31600
-namespace ns_BSKeyboardDevice_ctor {
 extern "C" __declspec(dllimport) long strtol(const char* str, char** endptr, int base);
 
 extern "C" uint32_t BSTScatterTableKernel_deadbeef_BSInputDevice;
@@ -101,10 +100,8 @@ cleanup:
     NiMemStream_dtor(&local68);
     return device;
 }
-}   // namespace ns_BSKeyboardDevice_ctor
 
 // @f4 0x141b31740
-namespace ns_BSKeyboardDevice_LoadLocaleDiffsFromStream {
 class BSFixedStringCS {
 public:
   BSFixedStringCS() throw();
@@ -205,10 +202,8 @@ void BSKeyboardDevice::LoadLocaleDiffsFromStream(NiBinaryStream &arStream) {
       pbutton->strName = localeButtonName;
   }
 }
-}   // namespace ns_BSKeyboardDevice_LoadLocaleDiffsFromStream
 
 // @f4 0x141b31910
-namespace ns_BSKeyboardDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -240,4 +235,3 @@ Obj* BSKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BSKeyboardDevice_scalar_deleting_dtor

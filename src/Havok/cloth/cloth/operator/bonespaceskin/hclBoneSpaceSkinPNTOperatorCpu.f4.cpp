@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141e69ce0
-namespace ns_hclBoneSpaceSkinPNTOperator_dtor {
 // src: RTTI identifies hclBoneSpaceSkinPNTOperator; own target proves 768/512-byte strides and base destructor 0x141f80330.
 // Reference: FNV hkxattributeholder.cpp and local matched array helper. This target releases 768/512-byte-element arrays then calls its base destructor.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -193,4 +192,3 @@ unsigned __int64 field2f8;
 };
 struct hclBoneSpaceSkinPNTOperator:hclBoneSpaceSkinOperator_dtor_ {Array<Entry512> first;Array<Entry768> second;virtual ~hclBoneSpaceSkinPNTOperator();};
 hclBoneSpaceSkinPNTOperator::~hclBoneSpaceSkinPNTOperator(){second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
-}   // namespace ns_hclBoneSpaceSkinPNTOperator_dtor

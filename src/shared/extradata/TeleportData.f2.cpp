@@ -5,7 +5,6 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x1400e0660
-namespace ns_DoorTeleportData_Compare {
 
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {
@@ -48,4 +47,3 @@ bool DoorTeleportData::Compare(DoorTeleportData* apCompare)
 
     return false;
 }
-}   // namespace ns_DoorTeleportData_Compare

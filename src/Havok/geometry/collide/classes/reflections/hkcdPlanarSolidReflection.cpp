@@ -82,11 +82,9 @@ void finishLoadedObjecthkcdPlanarSolidNode() {
 }
 
 // @f4 0x141de9b70
-namespace ns_cleanupLoadedObjecthkcdPlanarSolidNode {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdPlanarSolidNode() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdPlanarSolidNode
 
 // @f4 0x141de9b80
 void hkcdPlanarSolid_ctor(void* object);

@@ -9,7 +9,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #pragma push_macro("HKCD_CHECK_ERROR")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTree_checkIntegrity {
 // src: PC_PDB_2019 0x141837e80
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -173,7 +172,6 @@ void hkcdSimdTree::checkIntegrity() const
 		}
 	}
 }
-}   // namespace ns_hkcdSimdTree_checkIntegrity
 #pragma pop_macro("HKCD_CHECK_ERROR")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

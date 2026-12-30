@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_Sun_Init {
 // Sun::Init (0x140659d00, 3006 B)
 // src: PC_PDB_2019 0x140659d00 (Sun::Init, TheGame/Sun.obj, Shared/Sky/Sun.cpp; locals sunVertexAlloc ... glareColorAlloc)
 // src: fnv_decomp\src\fallout_shared\sky\sun.cpp:262 (Sun::Init: the same build-up of the sun and glare quads)
@@ -439,7 +438,6 @@ void Sun::Init(NiNode* apSkyRoot)
     NiFree(pSunVertOrder);
     NiFree(pGlareVertOrder);
 }
-}   // namespace ns_Sun_Init
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

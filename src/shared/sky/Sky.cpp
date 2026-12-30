@@ -214,7 +214,6 @@ Sky::Sky() {
 }   // namespace ns_Sky_ctor
 
 // @f4 0x14064c980
-namespace ns_Sky_SetWetnessEnvMap {
 struct Sky_SetWetnessEnvMap_Object;
 void Precipitation_SetWetnessEnvMap(Sky_SetWetnessEnvMap_Object* object);
 
@@ -232,10 +231,8 @@ void Sky_SetWetnessEnvMap_Owner::Sky_SetWetnessEnvMap()
     if (object)
         Precipitation_SetWetnessEnvMap(object);
 }
-}   // namespace ns_Sky_SetWetnessEnvMap
 
 // @f4 0x14064c9a0
-namespace ns_Sky_GetFog {
 struct Sky_GetFog_Object;
 #ifdef __clang__
 void* Atmosphere_GetFog(Sky_GetFog_Object* object)
@@ -266,7 +263,6 @@ uint32_t Sky_GetFog_Owner::Sky_GetFog() const
 {
     return object ? Atmosphere_GetFog(object) : 0;
 }
-}   // namespace ns_Sky_GetFog
 
 // @f4 0x14064c9c0
 namespace ns_Sky_GetWindUpdateData {
@@ -358,7 +354,6 @@ void Sky::GetWindUpdateData(WindUpdateData& arUpdateData) const {
 }   // namespace ns_Sky_GetWindUpdateData
 
 // @f4 0x14064ca90
-namespace ns_Sky_GetVisibilityMult {
 // One side of the blend; only its weight is read here.
 struct BlendSource {
     float GetWeight() const { return *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(this) + 0xfb4); }
@@ -403,7 +398,6 @@ float WeightBlend::Sky_GetVisibilityMult() const
     }
     return result;
 }
-}   // namespace ns_Sky_GetVisibilityMult
 
 // @f4 0x14064e3e0
 namespace ns_Sky_UpdateInterior {
@@ -869,7 +863,6 @@ unsigned int Sky_ForceWeather(Object* apThis, unsigned __int64 auiArg1, unsigned
 }   // namespace ns_Sky_ForceWeather
 
 // @f4 0x140651c80
-namespace ns_Sky_ReleaseWeatherOverride {
 struct Sky_ReleaseWeatherOverride_Target
 {
     uint8_t unk00[0x60];
@@ -886,7 +879,6 @@ extern "C" void Sky_ReleaseWeatherOverride(Sky_ReleaseWeatherOverride_Target* se
         self->unk60 = 0;
     }
 }
-}   // namespace ns_Sky_ReleaseWeatherOverride
 
 // @f4 0x140651cb0
 namespace ns_Sky_DetermineDefaultWeather {
@@ -4135,7 +4127,6 @@ unsigned int BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Add<BSPoint
 }   // namespace ns_BSTArray_Add_Sky
 
 // @f4 0x140656920
-namespace ns_Find_Sky_SkyStaticRefData_ArrayEqualFunctor {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -4148,7 +4139,6 @@ uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_Sky_SkyStaticRefData_ArrayEqualFunctor
 
 // @f4 0x140656970
 namespace ns_Find_Sky_SkyStaticRefData_BSPointerHandle {
@@ -4185,7 +4175,6 @@ uint32_t EntryArray::Find(const Key* wanted) const
 }   // namespace ns_Find_Sky_SkyStaticRefData_BSPointerHandle
 
 // @f4 0x1406569c0
-namespace ns_BSTArray_ForEach_TESWeather {
 class Item;
 
 class Visitor
@@ -4217,7 +4206,6 @@ uint32_t ItemArray::BSTArray_ForEach_TESWeather(Visitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_TESWeather
 
 // @f4 0x140656a30
 namespace ns_BSTScatterTableKernel_GetAt_Sky {
@@ -4394,7 +4382,6 @@ Data::Data() : weather(0), music(0), count(0), changed(false), interior(false)
 }   // namespace ns_PlayerRegionState_Data_ctor
 
 // @f4 0x140656d30
-namespace ns_TempLoadGameBuffer_ctor {
 extern char TempLoadGameBuffer_vftable;
 
 void BGSLoadGameBuffer_ctor(VtableObject* object);
@@ -4406,7 +4393,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
     object->vtable = &TempLoadGameBuffer_vftable;
     return object;
 }
-}   // namespace ns_TempLoadGameBuffer_ctor
 
 // @f4 0x140656d60
 namespace ns_BSSimpleList_ReferenceEffect_dtor {
@@ -4583,7 +4569,6 @@ void PlayerRegionState_Data_dtor(PlayerRegionState_Data_dtor_ArrayPair* pair)
 }   // namespace ns_PlayerRegionState_Data_dtor
 
 // @f4 0x140657030
-namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4599,10 +4584,8 @@ OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination,
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky
 
 // @f4 0x140657070
-namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4636,7 +4619,6 @@ RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky_2
 
 // @f4 0x140657200
 uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t arg2)
@@ -4655,10 +4637,8 @@ uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t arg2)
 }
 
 // @f4 0x140657220
-namespace ns_NiColor_operator_add_assign {
 struct Vector3 { float x,y,z; Vector3& NiColor_operator_add_assign(const Vector3& other); };
 Vector3& Vector3::NiColor_operator_add_assign(const Vector3& other) { x += other.x; y += other.y; z += other.z; return *this; }
-}   // namespace ns_NiColor_operator_add_assign
 
 // @f4 0x140657250
 namespace ns_BSSimpleList_ReferenceEffect_scalar_deleting_dtor {
@@ -5198,7 +5178,6 @@ void BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems(RefCounted
 }   // namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140657f90
-namespace ns_BSTScatterTableKernel_GetAt_Sky_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5239,7 +5218,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_Sky_2(ScatterTable24* table, Scatter
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_Sky_2
 
 // @f4 0x140657ff0
 extern "C" {
@@ -5273,7 +5251,6 @@ bool BSTScatterTableBase_GetAtImpl_BSMultiBoundNode_BSPointerHandle(uint8_t* sel
 }
 
 // @f4 0x140658130
-namespace ns_BGSSaveGameBuffer_GetBuffer {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -5282,7 +5259,6 @@ struct UnkObject {
 void* BGSSaveGameBuffer_GetBuffer(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BGSSaveGameBuffer_GetBuffer
 
 // @f4 0x140658140
 namespace ns_Sky_GetClouds {
@@ -5312,7 +5288,6 @@ void* Object::Clouds_GetCloudsGeo(int32_t index) const
 }   // namespace ns_Clouds_GetCloudsGeo
 
 // @f4 0x140658160
-namespace ns_TESWeather_GetColor {
 // Reasoned: a table of 32-bit values with 8 columns at 0xac8.
 struct TESWeather_GetColor_Object
 {
@@ -5326,7 +5301,6 @@ int32_t TESWeather_GetColor_Object::TESWeather_GetColor(int32_t row, int32_t col
 {
     return values[row][column];
 }
-}   // namespace ns_TESWeather_GetColor
 
 // @f4 0x140658180
 namespace ns_Sky_GetCurrentRoomLightingTemplate {
@@ -5455,7 +5429,6 @@ float TESWeather::GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime)
 }   // namespace ns_TESWeather_GetFogColorScale
 
 // @f4 0x140658300
-namespace ns_TESWeather_GetFogData {
 // Reasoned: value i of the float array at 0xa80.
 struct TESWeather_GetFogData_Object
 {
@@ -5469,10 +5442,8 @@ float TESWeather_GetFogData_Object::TESWeather_GetFogData(int32_t index) const
 {
     return values[index];
 }
-}   // namespace ns_TESWeather_GetFogData
 
 // @f4 0x140658310
-namespace ns_TESWeather_GetGodRays {
 struct TargetStruct
 {
     uint8_t unk00[0xe38];
@@ -5488,10 +5459,8 @@ extern "C" uint64_t TESWeather_GetGodRays(TargetStruct* self, uint32_t index)
 
     return 0;
 }
-}   // namespace ns_TESWeather_GetGodRays
 
 // @f4 0x140658330
-namespace ns_Sky_GetHideSky {
 // An object with packed flags at +0x394.  src: reasoned name
 struct Flags {
     char unknown000[0x394];
@@ -5505,7 +5474,6 @@ uint32_t Flags::Sky_GetHideSky() const
 {
     return (bits >> 7) & 1;
 }
-}   // namespace ns_Sky_GetHideSky
 
 // @f4 0x140658340
 namespace ns_TESWeather_GetImageSpace {
@@ -5528,21 +5496,17 @@ uint64_t TESWeather_GetImageSpace(uint64_t self, uint64_t auiTime)
 }   // namespace ns_TESWeather_GetImageSpace
 
 // @f4 0x140658540
-namespace ns_TempLoadGameBuffer_GetVersion {
 unsigned char TempLoadGameBuffer_GetVersion(void* self)
 {
     return 0xFF;
 }
-}   // namespace ns_TempLoadGameBuffer_GetVersion
 
 // @f4 0x140658550
-namespace ns_TESClimate_GetVolatilityIndex {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x84.
 uint8_t TESClimate_GetVolatilityIndex(void* object)
 {
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x84);
 }
-}   // namespace ns_TESClimate_GetVolatilityIndex
 
 // @f4 0x140658560
 namespace ns_TESClimate_GetWeatherOfType {
@@ -5563,7 +5527,6 @@ void TESClimate_GetWeatherOfType(Object* apArg1)
 }   // namespace ns_TESClimate_GetWeatherOfType
 
 // @f4 0x140658570
-namespace ns_BSTScatterTableKernel_HashToEntry_BSMultiBoundNode {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSMultiBoundNode(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -5574,10 +5537,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSMultiBoundNode(void* rcx
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSMultiBoundNode
 
 // @f4 0x140658590
-namespace ns_SkySound_IsFlaggedToBeKilled {
 // Reasoned: the top bit of the word at 0x1c.
 struct SkySound_IsFlaggedToBeKilled_Object
 {
@@ -5591,7 +5552,6 @@ bool SkySound_IsFlaggedToBeKilled_Object::SkySound_IsFlaggedToBeKilled() const
 {
     return (flags & 0x80000000) > 0;
 }
-}   // namespace ns_SkySound_IsFlaggedToBeKilled
 
 // @f4 0x1406585a0
 namespace ns_Sky_SkyStaticRefData_IsValidForCurrentWeather {
@@ -5645,7 +5605,6 @@ void Sky_SkyStaticRefDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex,
 }   // namespace ns_BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140658600
-namespace ns_TESWeather_QAurora {
 extern "C" {
     int32_t BSFixedString_QLength(void* param_rcx);
 }
@@ -5657,7 +5616,6 @@ extern "C" bool TESWeather_QAurora(void* self)
 
     return (result != 0);
 }
-}   // namespace ns_TESWeather_QAurora
 
 // @f4 0x140658790
 namespace ns_BSSimpleList_ReferenceEffect_RemoveAll {
@@ -5729,7 +5687,6 @@ void BSSimpleList_SkySound_RemoveAll(ItemList* list, NodeCallback callback, void
 }   // namespace ns_BSSimpleList_SkySound_RemoveAll
 
 // @f4 0x1406588f0
-namespace ns_BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5743,7 +5700,6 @@ void BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast(void* storag
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140658980
 namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize {
@@ -5790,17 +5746,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() 
 }
 
 // @f4 0x1429da5a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky
 
 // @f4 0x1429da5b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Sky {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5813,7 +5766,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Sky
 
 // @f4 0x1429da600
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky {
@@ -5934,7 +5886,6 @@ void init_DEG_1_Sky()
 }   // namespace ns_init_DEG_1_Sky
 
 // @f4 0x1429da710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sky {
 extern unsigned char EmptyIdentifierSC_Sky[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5942,7 +5893,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Sky()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Sky, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sky
 
 // @f4 0x1429da720
 namespace ns_init_VertibirdWeather_DO {
@@ -5995,7 +5945,6 @@ float init_bhkConvert_fBS2HkScaleSC_Sky()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Sky
 
 // @f4 0x1429daa60
-namespace ns_init_fFullDepthReciprocal {
 extern float fUnderwaterFullDepth_uValue_str;
 extern float fFullDepthReciprocal;
 
@@ -6004,7 +5953,6 @@ float init_fFullDepthReciprocal()
     fFullDepthReciprocal = 1.0f / fUnderwaterFullDepth_uValue_str;
     return 1.0f / fUnderwaterFullDepth_uValue_str;
 }
-}   // namespace ns_init_fFullDepthReciprocal
 
 // @f4 0x1429dad20
 extern float DEG_15_Sky;
@@ -6144,7 +6092,6 @@ void Globals_InitDefaultVector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Sky
 
 // @f4 0x142b70ac0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6159,7 +6106,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky
 
 // @f4 0x142b70b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky {

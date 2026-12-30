@@ -24,17 +24,14 @@
 #include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f3c9d0
-namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor {
 TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor
 
 // @f4 0x140f3c9f0
-namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,10 +54,8 @@ bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **i
 
     return *this->slot == 0;
 }
-}   // namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_operator_call
 
 // @f4 0x140f3ca30
-namespace ns_MovementPlannerAgentWarp_lambda_3917b636_ctor {
 // MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -68,7 +63,6 @@ Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_MovementPlannerAgentWarp_lambda_3917b636_ctor
 
 // @f4 0x140f3ca40
 namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call {
@@ -274,12 +268,10 @@ void MovementPlannerAgentWarp::Init()
 }   // namespace ns_MovementPlannerAgentWarp_Init
 
 // @f4 0x140f3ce00
-namespace ns_MovementPlannerAgentWarp_Kill {
 void MovementPlannerAgentWarp_Kill(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x90) = 0;
 }
-}   // namespace ns_MovementPlannerAgentWarp_Kill
 
 // @f4 0x140f3ce20
 namespace ns_MovementPlannerAgentWarp_GetAgentType {
@@ -322,21 +314,17 @@ void* MovementPlannerAgentWarp_QClassAgentType()
 }   // namespace ns_MovementPlannerAgentWarp_QClassAgentType
 
 // @f4 0x140f3cee0
-namespace ns_MovementPlannerAgentWarp_GetAgentSaveType {
 unsigned char MovementPlannerAgentWarp_GetAgentSaveType()
 {
     return 0x8b;
 }
-}   // namespace ns_MovementPlannerAgentWarp_GetAgentSaveType
 
 // @f4 0x140f3cef0
-namespace ns_MovementPlannerAgentWarp_QClassAgentSaveType {
 // MovementPlannerAgentWarp_QClassAgentSaveType: returns the constant 139 in an 8-bit result.
 unsigned char MovementPlannerAgentWarp_QClassAgentSaveType()
 {
 	return 139;
 }
-}   // namespace ns_MovementPlannerAgentWarp_QClassAgentSaveType
 
 // @f4 0x140f3d7d0
 namespace ns_MovementPlannerAgentWarp_UpdateLargeDelta {
@@ -480,15 +468,12 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarpLockView* a
 }   // namespace ns_MovementPlannerAgentWarp_OnPathComplete
 
 // @f4 0x140f3db70
-namespace ns_MovementPlannerAgentWarp_OnCommandModeTravel {
 void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 {
     *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0x94) = 0;
 }
-}   // namespace ns_MovementPlannerAgentWarp_OnCommandModeTravel
 
 // @f4 0x140f3db90
-namespace ns_MovementPlannerAgentWarp_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
 class WarpSaveStream {
 public:
@@ -538,7 +523,6 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
     stream->WriteUInt32(agent->unkB0);
     stream->WriteUInt32(agent->unkB4);
 }
-}   // namespace ns_MovementPlannerAgentWarp_SaveGame
 
 // @f4 0x140f3dc20
 namespace ns_MovementPlannerAgentWarp_LoadGame {
@@ -1010,7 +994,6 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const N
 }   // namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE
 
 // @f4 0x140f3e8b0
-namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -1028,7 +1011,6 @@ void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE
 
 // @f4 0x140f3e8e0
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp {
@@ -1546,7 +1528,6 @@ void Destroy(BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>* creator
 }   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy
 
 // @f4 0x140f3ed40
-namespace ns_BSPathingSolution_GetFirstLoadedVirtualNode {
 // src: PC_PDB_2019 BSVirtualPathingNode
 class BSVirtualPathingNode
 {
@@ -1591,10 +1572,8 @@ const BSVirtualPathingNode* BSPathingSolution::GetLastLoadedVirtualNode() const
         return &VirtualPathingNodes[iFirstLoadedVirtualNodeIndex];
     return 0;
 }
-}   // namespace ns_BSPathingSolution_GetFirstLoadedVirtualNode
 
 // @f4 0x140f3ed70
-namespace ns_BSPathingSolution_GetLastLoadedVirtualNode {
 struct Elem {
     char data[0x38];
 };
@@ -1633,15 +1612,12 @@ Elem* BSPathingSolution_GetLastLoadedVirtualNode(Holder* self)
 {
     return self->Current();
 }
-}   // namespace ns_BSPathingSolution_GetLastLoadedVirtualNode
 
 // @f4 0x140f3eda0
-namespace ns_BSVirtualPathingNode_GetLocation_MovementPlannerAgentWarp {
 void* BSVirtualPathingNode_GetLocation_MovementPlannerAgentWarp(void* value)
 {
     return value;
 }
-}   // namespace ns_BSVirtualPathingNode_GetLocation_MovementPlannerAgentWarp
 
 // @f4 0x140f3edb0
 namespace ns_BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure {
@@ -1692,7 +1668,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementPlannerAgentWarp {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1700,7 +1675,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
@@ -1776,7 +1750,6 @@ void init_DEG_1_MovementPlannerAgentWarp()
 }   // namespace ns_init_DEG_1_MovementPlannerAgentWarp
 
 // @f4 0x142aaf960
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp {
 extern unsigned char EmptyIdentifierSC_MovementPlannerAgentWarp[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1784,7 +1757,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementPlannerAgentWarp, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp
 
 // @f4 0x142aafa90
 namespace ns_init_bWarpOnConsecutiveFailuresSC {
@@ -1914,7 +1886,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp
 
 // @f4 0x142be54e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1929,7 +1900,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
 // @f4 0x142be5540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
@@ -1969,7 +1939,6 @@ void atexit_IMovementSetWarp_TypeString() { BSFixedString_dtor(&IMovementSetWarp
 }   // namespace ns_atexit_IMovementSetWarp_TypeString
 
 // @f4 0x142be5580
-namespace ns_atexit_autoRegisterMovementPathManagerAgentFailSafeWarp {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1979,7 +1948,6 @@ void atexit_autoRegisterMovementPathManagerAgentFailSafeWarp()
 {
     autoRegisterMovementPathManagerAgentFailSafeWarp = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPathManagerAgentFailSafeWarp
 
 // @f4 0x142be5590
 namespace ns_atexit_bWarpOnConsecutiveFailuresSC {

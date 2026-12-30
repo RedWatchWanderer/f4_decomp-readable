@@ -14,7 +14,6 @@ int NiAnimationKey_CreateFromStream()
 }
 
 // @f4 0x141c2bf90
-namespace ns_NiAnimationKey_LoadBinary {
 // The object reached through the owner has a vtable; its sixth virtual method
 // accumulates a value derived from the two arguments and returns the delta.
 struct AccumTarget {
@@ -34,7 +33,6 @@ void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
     uint64_t delta = target->accum(value, 4);
     target->total += delta;
 }
-}   // namespace ns_NiAnimationKey_LoadBinary
 
 // @f4 0x141c2bfd0
 namespace ns_NiAnimationKey_SaveBinary {

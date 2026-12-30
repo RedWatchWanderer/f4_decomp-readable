@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f808b0
-namespace ns_hclClothContainer_ctor {
 // A small owned handle table used by hclClothContainer: a data pointer, a live
 // count, and an index sentinel that marks the empty table.  src: reasoned name
 // from the layout (two identical tables at 0x10 and 0x20).
@@ -41,7 +40,6 @@ hclClothContainer::hclClothContainer()
     : version(0xffff0001u)
 {
 }
-}   // namespace ns_hclClothContainer_ctor
 
 // @f4 0x141f808f0
 extern const char hclClothContainer_vftable[];
@@ -80,7 +78,6 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hclClothData<hkRefPtr<h
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hclClothData
 
 // @f4 0x141f80980
-namespace ns_hkArrayUtil_destruct_hkRefPtr_hclCollidable {
 struct hclCollidable;
 
 struct hclCollidableVTable
@@ -141,7 +138,6 @@ void hkArrayUtil_destruct_hkRefPtr_hclCollidable(hclCollidableRef* t, int n)
         } while (index >= 0);
     }
 }
-}   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hclCollidable
 
 // @f4 0x141f80ac0
 namespace ns_hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor {
@@ -313,7 +309,6 @@ void hclClothContainer_operator_delete(void* p, hk_size_t nbytes)
 }   // namespace ns_hclClothContainer_operator_delete
 
 // @f4 0x141f80eb0
-namespace ns_hkRefPtr_hclCollidable_scalar_deleting_dtor {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -330,7 +325,6 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
     object = 0;
     return *this;
 }
-}   // namespace ns_hkRefPtr_hclCollidable_scalar_deleting_dtor
 
 // @f4 0x141f80f20
 namespace ns_hclClothContainer_scalar_deleting_dtor {

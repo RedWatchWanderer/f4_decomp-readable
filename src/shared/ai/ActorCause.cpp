@@ -935,7 +935,6 @@ void ActorCause::InitLoadActorCausesList(BGSLoadGameBuffer *) {
 }   // namespace ns_ActorCause_InitLoadActorCausesList
 
 // @f4 0x14069a420
-namespace ns_ActorCause_RevertActorCausesList {
 extern "C" {
     void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 }
@@ -953,7 +952,6 @@ void ActorCause_RevertActorCausesList()
         kCauseList_iSize = 0;
     }
 }
-}   // namespace ns_ActorCause_RevertActorCausesList
 
 // @f4 0x14069a450
 namespace ns_ActorCause_lambda_f3fb1d81_operator_call {
@@ -1186,7 +1184,6 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_ActorCause
 
 // @f4 0x14069a8f0
-namespace ns_Find_ActorCause {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1201,7 +1198,6 @@ int32_t Find_ActorCause(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_ActorCause
 
 // @f4 0x14069a940
 namespace ns_Find_ActorCause_BSTArrayHeapAllocator_ActorCause {
@@ -1359,17 +1355,14 @@ void BSTArray_ActorCause_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14069ac40
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x14069ac50
-namespace ns_ActorCause_GetRefCount {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[20];
@@ -1378,7 +1371,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int ActorCause_GetRefCount(Owner* p) { return p->value; }
-}   // namespace ns_ActorCause_GetRefCount
 
 // @f4 0x14069ac60
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems {
@@ -1500,7 +1492,6 @@ Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTA
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x14069ae20
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1514,7 +1505,6 @@ void BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, ui
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142a553f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorCause {
@@ -1537,14 +1527,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorC
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorCause
 
 // @f4 0x142a55420
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorCause {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorCause(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorCause
 
 // @f4 0x142a55430
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause;
@@ -1596,7 +1584,6 @@ void init_DEG_1_ActorCause()
 }
 
 // @f4 0x142a554a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorCause {
 extern unsigned char EmptyIdentifierSC_ActorCause[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1604,7 +1591,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorCause()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorCause, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorCause
 
 // @f4 0x142a554b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorCause {
@@ -1705,7 +1691,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorCause()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorCause
 
 // @f4 0x142bb7ee0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorCause {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1720,7 +1705,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorCause
 
 // @f4 0x142bb7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause {

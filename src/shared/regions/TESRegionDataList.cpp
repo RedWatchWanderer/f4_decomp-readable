@@ -513,7 +513,6 @@ bool TESRegionDataList_Validate(Container* container)
 }   // namespace ns_TESRegionDataList_Validate
 
 // @f4 0x14028db30
-namespace ns_TESRegionDataList_Initialize {
 struct Context;
 
 // A member of the list; its third virtual function detaches it, which makes the next member the first.
@@ -540,7 +539,6 @@ void TESRegionDataList_Initialize(MemberList* list, Context* context)
         }
     }
 }
-}   // namespace ns_TESRegionDataList_Initialize
 
 // @f4 0x14028dba0
 namespace ns_BSSimpleList_TESRegionData_dtor {

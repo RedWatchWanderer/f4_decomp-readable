@@ -625,7 +625,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void*
 }
 
 // @f4 0x141db5000
-namespace ns_hkArrayBase_hknpCollisionResult_removeAt {
 // hkArrayBase_hknpCollisionResult_removeAt: removes entry a_index (96-byte entries) by moving the last entry into its
 // place.
 
@@ -655,7 +654,6 @@ void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int a_index)
         }
     }
 }
-}   // namespace ns_hkArrayBase_hknpCollisionResult_removeAt
 
 // @f4 0x142af8380
 extern float fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;

@@ -124,7 +124,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSTweenerModifier_cloneNode
 
 // @f4 0x141f76400
-namespace ns_BSTweenerModifier_activate {
 struct BSTweenerModifier_activate_Inner {
     uint8_t unk00[0x14];
     int16_t offset;
@@ -161,7 +160,6 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
     *reinterpret_cast<uint32_t*>(p + 0xC0) = 0;
     *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
 }
-}   // namespace ns_BSTweenerModifier_activate
 
 // @f4 0x141f76450
 // Adds the delta to the float stored at offset 0xC0 of the modifier.

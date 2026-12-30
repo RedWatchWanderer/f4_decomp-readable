@@ -20,7 +20,6 @@ ActorPackageData::~ActorPackageData()
 }
 
 // @f4 0x140e229c0
-namespace ns_ActorPackageData_CreateActorPackageDataFromType {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -79,10 +78,8 @@ Object* ActorPackageData_CreateActorPackageDataFromType(int type)
 
     return result;
 }
-}   // namespace ns_ActorPackageData_CreateActorPackageDataFromType
 
 // @f4 0x140e22b70
-namespace ns_ActorPackageLoadFormBuffer_ctor_ActorPackageData {
 struct Link
 {
     void* target;           // 0x00
@@ -95,10 +92,8 @@ Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* target)
     self->next = 0;
     return self;
 }
-}   // namespace ns_ActorPackageLoadFormBuffer_ctor_ActorPackageData
 
 // @f4 0x140e22b90
-namespace ns_ActorPackageLoadFormBuffer_ctor_TESPackage {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -112,10 +107,8 @@ PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* first
     self->second = second;
     return self;
 }
-}   // namespace ns_ActorPackageLoadFormBuffer_ctor_TESPackage
 
 // @f4 0x140e22bb0
-namespace ns_ActorPackageData_lambda_7a6b16ce_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
 void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
@@ -123,7 +116,6 @@ void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* _AeNewPriority, vo
     *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
-}   // namespace ns_ActorPackageData_lambda_7a6b16ce_ctor
 
 // @f4 0x140e22bc0
 namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call {
@@ -253,7 +245,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
 }
 
 // @f4 0x142aa78c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackageData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -261,7 +252,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackageData
 
 // @f4 0x142aa78d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData {

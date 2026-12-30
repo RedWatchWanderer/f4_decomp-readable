@@ -677,7 +677,6 @@ void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName(UnkObject* 
 }   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName
 
 // @f4 0x1404a8e10
-namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType {
 struct Obj
 {
     int ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType();
@@ -687,7 +686,6 @@ int Obj::ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType()
 {
     return 0x65;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType
 
 // @f4 0x1429cfc10
 extern void* sColorFormFactory;

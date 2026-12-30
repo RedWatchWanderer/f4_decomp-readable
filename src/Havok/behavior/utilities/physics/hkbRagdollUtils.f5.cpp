@@ -4,7 +4,6 @@
 #include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418a8610
-namespace ns_hkbRagdollUtils_computeRagdollSubtreeCenterOfMassFromModelPose {
 extern "C" const float real_3f800000;
 
 struct hkaBone;
@@ -97,4 +96,3 @@ float hkbRagdollUtils::computeRagdollSubtreeCenterOfMassFromModelPose(int subtre
     hkDeallocateStack(visited, numBones);
     return mass;
 }
-}   // namespace ns_hkbRagdollUtils_computeRagdollSubtreeCenterOfMassFromModelPose

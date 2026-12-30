@@ -174,7 +174,6 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
 }   // namespace ns_NiFloatInterpolator_Update
 
 // @f4 0x141c1e130
-namespace ns_NiFloatInterpolator_GetChannelPosed {
 class ScaleHolder {
 public:
     bool IsScaleSet();
@@ -197,7 +196,6 @@ bool ScaleHolder::IsScaleSet()
     }
     return true;
 }
-}   // namespace ns_NiFloatInterpolator_GetChannelPosed
 
 // @f4 0x141c1e160
 namespace ns_NiFloatInterpolator_Collapse {

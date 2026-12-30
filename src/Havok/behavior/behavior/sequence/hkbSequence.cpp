@@ -288,7 +288,6 @@ void hkbSequence::handleEvent(hkbContext const& context, hkbEvent e)
 }   // namespace ns_hkbSequence_handleEvent
 
 // @f4 0x1419cdd40
-namespace ns_hkbSequence_update {
 struct SequenceEvent {
   virtual void reserved0() = 0;
   virtual void reserved1() = 0;
@@ -354,7 +353,6 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
   }
   return;
 }
-}   // namespace ns_hkbSequence_update
 
 // @f4 0x1419cdf70
 namespace ns_hkbSequence_cloneNode {

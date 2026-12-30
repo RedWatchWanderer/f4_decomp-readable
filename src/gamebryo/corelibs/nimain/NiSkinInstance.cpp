@@ -897,7 +897,6 @@ done:
 }   // namespace ns_NiSkinInstance_GetBoneToRootParentTransform
 
 // @f4 0x141bce670
-namespace ns_NiSkinInstance_GetBoneToRPHelper {
 struct Matrix44 {
     uint32_t f0;
     float f1, f2, f3;
@@ -935,10 +934,8 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* node, BoneNode* end
         out->f12 = r->f12; out->f13 = r->f13; out->f14 = r->f14; out->f15 = r->f15;
     }
 }
-}   // namespace ns_NiSkinInstance_GetBoneToRPHelper
 
 // @f4 0x141bce750
-namespace ns_NiSkinInstance_GetLowestCommonAncestor {
 struct Node
 {
     uint8_t unknown000[0x28];
@@ -960,7 +957,6 @@ Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* se
     }
     return 0;
 }
-}   // namespace ns_NiSkinInstance_GetLowestCommonAncestor
 
 // @f4 0x141bce780
 class NiSkinInstance;
@@ -1737,7 +1733,6 @@ void NiSkinInstance_operator_delete(void* block)
 }
 
 // @f4 0x141bcee70
-namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1753,7 +1748,6 @@ OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destin
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance
 
 // @f4 0x141bceeb0
 namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2 {

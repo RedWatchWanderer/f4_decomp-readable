@@ -5,7 +5,6 @@
 #include "types/hkbPhysicsInterface.h"
 
 // @f4 0x14198c0b0
-namespace ns_hkbCharacterControllerDriver_drive {
 class hkbContext;
 class hkbGeneratorOutput;
 
@@ -169,4 +168,3 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
         reset();
     }
 }
-}   // namespace ns_hkbCharacterControllerDriver_drive

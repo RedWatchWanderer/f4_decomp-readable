@@ -104,7 +104,6 @@ void NiParticles_CopyMembers(uint64_t self, uint64_t pDest)
 }   // namespace ns_NiParticles_CopyMembers
 
 // @f4 0x141bb6ac0
-namespace ns_NiParticles_LoadBinary {
 struct Object_141bb6ac0;
 
 struct RefObject_141bb6ac0 {
@@ -249,7 +248,6 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
     if (data->version >= 0x65)
         NiStream_ReadLinkID(data);
 }
-}   // namespace ns_NiParticles_LoadBinary
 
 // @f4 0x141bb6c50
 namespace ns_NiParticles_LinkObject {
@@ -491,7 +489,6 @@ bool NiParticles::NiParticles_RegisterStreamables(NiStream& stream)
 }   // namespace ns_NiParticles_RegisterStreamables
 
 // @f4 0x141bb6d80
-namespace ns_NiParticles_SaveBinary {
 class Stream_141bb6d80 {
 public:
     virtual void Unk00();
@@ -548,7 +545,6 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
     stream->position += stream->Read(&record->value16e, 2);
     loader->Apply(record->unk160);
 }
-}   // namespace ns_NiParticles_SaveBinary
 
 // @f4 0x141bb6e50
 void BSGeometry_IsEqual();
@@ -744,7 +740,6 @@ NiParticles* NiParticles_IsParticlesGeom(NiParticles* self)
 }
 
 // @f4 0x141bb7070
-namespace ns_NiParticles_ShouldSort {
 struct NiParticles_ShouldSort_Data
 {
     uint8_t  unk00[0x28];
@@ -772,7 +767,6 @@ bool NiParticles_ShouldSort_Object::NiParticles_ShouldSort() const
 {
     return data && data->enabled && (data->flags & 0x1e0);
 }
-}   // namespace ns_NiParticles_ShouldSort
 
 // @f4 0x141bb70a0
 extern long NiParticles_uiParticlesUpdatedThisFrameS;
@@ -997,7 +991,6 @@ void* NiAVObject_QFlags(Obj* self) { return self->m_value; }
 }   // namespace ns_NiAVObject_QFlags
 
 // @f4 0x141bb73f0
-namespace ns_NiPointer_NiParticlesData_Release {
 // NiPointer_NiParticlesData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1021,7 +1014,6 @@ void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* a_obje
         a_object->Unk01();
     }
 }
-}   // namespace ns_NiPointer_NiParticlesData_Release
 
 // @f4 0x141bb7410
 namespace ns_NiAVObject_SetFlags {

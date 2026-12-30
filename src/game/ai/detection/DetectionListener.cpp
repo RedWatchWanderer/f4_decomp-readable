@@ -12,7 +12,6 @@
 #include "NiPointer.h"
 
 // @f4 0x140f5f710
-namespace ns_DetectionCollector_Start {
 struct Object
 {
     virtual void unk00();
@@ -41,7 +40,6 @@ void Object::DetectionCollector_Start()
     }
     flags |= 1;
 }
-}   // namespace ns_DetectionCollector_Start
 
 // @f4 0x140f5f7b0
 namespace ns_DetectionCollector_DetectionUpdated {
@@ -167,7 +165,6 @@ DETECTION_PRIORITY DetectionCollector::DetectionUpdated(ActorKnowledge* apKnowle
 }   // namespace ns_DetectionCollector_DetectionUpdated
 
 // @f4 0x140f5f880
-namespace ns_DetectionCollector_DetectionListenerAdded {
 struct UnknownRecord
 {
     int unk00;
@@ -186,7 +183,6 @@ void DetectionCollector_DetectionListenerAdded(UnknownRecord* record)
 {
     ++record->unk28;
 }
-}   // namespace ns_DetectionCollector_DetectionListenerAdded
 
 // @f4 0x140f5f890
 namespace ns_DetectionCollector_scalar_deleting_dtor {

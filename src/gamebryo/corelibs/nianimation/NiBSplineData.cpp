@@ -948,7 +948,6 @@ const NiRTTI* NiBSplineData::GetRTTI() const
 }   // namespace ns_NiBSplineData_GetRTTI
 
 // @f4 0x141c36300
-namespace ns_NiBSplineBasis_float_3_GetValue {
 struct Floats
 {
     float pad;
@@ -961,7 +960,6 @@ float Floats::NiBSplineBasis_float_3_GetValue(int i) const
 {
     return values[i];
 }
-}   // namespace ns_NiBSplineBasis_float_3_GetValue
 
 // @f4 0x142af15f0
 struct TypeRegistration;

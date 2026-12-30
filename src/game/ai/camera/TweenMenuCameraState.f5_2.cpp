@@ -9,7 +9,6 @@
 #include "types/NiTimeController.h"
 
 // @f4 0x141255de0
-namespace ns_TweenMenuCameraState_Update {
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
@@ -188,4 +187,3 @@ void TweenMenuCameraState::Update(BSTSmartPointer<TESCameraState>&)
         static_cast<PlayerCamera*>(camera)->StopTweenMenuMode();
     }
 }
-}   // namespace ns_TweenMenuCameraState_Update

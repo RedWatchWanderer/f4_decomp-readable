@@ -8,7 +8,6 @@
 #include "types/NiSphere.h"
 
 // @f4 0x141bee5c0
-namespace ns_NiHalfSpaceBV_SetPlane {
 struct PlaneComponents
 {
     float x;
@@ -47,7 +46,6 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
     output->plane.z = z;
     output->plane.distance = distance / length;
 }
-}   // namespace ns_NiHalfSpaceBV_SetPlane
 
 // @f4 0x141bee7e0
 namespace ns_NiHalfSpaceBV_operator_eq {

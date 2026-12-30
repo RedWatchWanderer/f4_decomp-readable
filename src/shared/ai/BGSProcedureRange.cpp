@@ -10041,7 +10041,6 @@ void* Owner::BSTObjectArena_PageEndT_BSNavmesh()
 }   // namespace ns_BSTObjectArena_PageEndT_BSNavmesh
 
 // @f4 0x1400248c0
-namespace ns_BSTArray_QAllocSize_BGSProcedureRangeExecState {
 // A read-only word at offset 8.
 struct DwordAt08
 {
@@ -10053,7 +10052,6 @@ uint32_t BSTArray_QAllocSize_BGSProcedureRangeExecState(DwordAt08* self)
 {
     return self->unk08;
 }
-}   // namespace ns_BSTArray_QAllocSize_BGSProcedureRangeExecState
 
 // @f4 0x1400248d0
 namespace ns_BSTArrayHeapAllocator_QAllocSize {

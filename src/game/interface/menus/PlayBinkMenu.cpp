@@ -36,7 +36,6 @@ void PlayBinkMenu_dtor(char* self)
 }   // namespace ns_PlayBinkMenu_dtor
 
 // @f4 0x140ba1780
-namespace ns_PlayBinkMenu_ShouldHandleEvent {
 // src: modding community (BSFixedString: one pooled string pointer, compared by pointer)
 struct BinkControlName {
     const char* data;
@@ -135,10 +134,8 @@ bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
     }
     return false;
 }
-}   // namespace ns_PlayBinkMenu_ShouldHandleEvent
 
 // @f4 0x140ba18d0
-namespace ns_PlayBinkMenu_ProcessEvent {
 uint64_t InterfaceStrings_QPlayBinkMenu();
 uint64_t UIMessageQueue_AddMessage(uint64_t, uint64_t, uint32_t);
 uint64_t SendUIMessage_SetImmediateWhiteFullFade();
@@ -160,7 +157,6 @@ uint32_t PlayBinkMenu_ProcessEvent(uint64_t self)
     UIMessageQueue_AddMessage(value3, callResult2, 3);
     return 0;
 }
-}   // namespace ns_PlayBinkMenu_ProcessEvent
 
 // @f4 0x140ba1920
 namespace ns_GetSuffixForLanguage {
@@ -321,7 +317,6 @@ bool PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl
 
 // @f4 0x140ba1d60
-namespace ns_Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -336,7 +331,6 @@ int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* arr
     }
     return index;
 }
-}   // namespace ns_Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor
 
 // @f4 0x140ba1db0
 namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent {
@@ -549,7 +543,6 @@ Registration* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor(Registration* 
 }   // namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor
 
 // @f4 0x140ba2200
-namespace ns_nsPlayBinkMenu_InitData_ctor {
 void BSFixedString_ctor_2(void*, void*);
 
 void* nsPlayBinkMenu_InitData_ctor(void* apArg1, void* apArg2)
@@ -559,7 +552,6 @@ void* nsPlayBinkMenu_InitData_ctor(void* apArg1, void* apArg2)
     *(int32_t*)((uint8_t*)apArg1 + 8) = value;
     return apArg1;
 }
-}   // namespace ns_nsPlayBinkMenu_InitData_ctor
 
 // @f4 0x140ba2230
 namespace ns_nsPlayBinkMenu_InitDataMessage_ctor {
@@ -1300,7 +1292,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayB
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu
 
 // @f4 0x142a89d40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayBinkMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1308,7 +1299,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayBinkMenu
 
 // @f4 0x142a89d50
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1347,7 +1337,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu
 
 // @f4 0x142a89dc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu {
 struct GlobalObject;
 
 extern GlobalObject EmptyIdentifierSC_PlayBinkMenu;
@@ -1359,7 +1348,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu()
 {
     SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PlayBinkMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu
 
 // @f4 0x142a89dd0
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

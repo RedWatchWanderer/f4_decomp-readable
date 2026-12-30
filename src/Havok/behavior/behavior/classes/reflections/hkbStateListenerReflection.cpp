@@ -47,13 +47,11 @@ void* getVtablehkbStateListener()
 }
 
 // @f4 0x1419b6fb0
-namespace ns_hkbStateListener_operator_new {
 // src: PC_PDB_2019 0x1419b6fb0  static void* hkbStateListener::operator new(unsigned __int64, void* p)
 void* hkbStateListener_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbStateListener_operator_new
 
 // @f4 0x142ae5910
 class hkClass;

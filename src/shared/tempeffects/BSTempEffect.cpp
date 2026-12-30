@@ -289,12 +289,10 @@ void BSTempEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_BSTempEffect_LoadGame
 
 // @f4 0x14072e7b0
-namespace ns_BSTempEffect_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void BSTempEffect_FinishLoadGame()
 {
 }
-}   // namespace ns_BSTempEffect_FinishLoadGame
 
 // @f4 0x14072e7c0
 namespace ns_BSTempEffect_CreateEffectForLoadGame {
@@ -366,20 +364,16 @@ bool BSTempEffect_GetStackableMatch(const BSTempEffectScreenSpaceDecal*)
 }   // namespace ns_BSTempEffect_GetStackableMatch
 
 // @f4 0x14072e860
-namespace ns_BSTempEffect_Push {
 // Does nothing (an empty override or callback).
 void BSTempEffect_Push()
 {
 }
-}   // namespace ns_BSTempEffect_Push
 
 // @f4 0x14072e870
-namespace ns_BSTempEffect_Pop {
 // Does nothing (an empty override or callback).
 void BSTempEffect_Pop()
 {
 }
-}   // namespace ns_BSTempEffect_Pop
 
 // @f4 0x14072e880
 namespace ns_BSTempEffect_HandleDeferredDelete {
@@ -462,29 +456,23 @@ void BSTempEffect_HandleDeferredDelete(Object* apThis)
 void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x14072e8b0
-namespace ns_BSTempEffect_lambda_36026d71_operator_call {
 void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void*);
 
 void BSTempEffect_lambda_36026d71_operator_call(void* apArg1)
 {
     BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(*(void**)apArg1);
 }
-}   // namespace ns_BSTempEffect_lambda_36026d71_operator_call
 
 // @f4 0x14072e8c0
-namespace ns_BSTempEffect_lambda_d22cca8f_ctor {
 void* BSTempEffect_lambda_d22cca8f_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSTempEffect_lambda_d22cca8f_ctor
 
 // @f4 0x14072e8d0
-namespace ns_BSTempEffect_lambda_d22cca8f_operator_call {
 void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void*);
 
 void BSTempEffect_lambda_d22cca8f_operator_call(void* apArg1)
 {
     BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(*(void**)apArg1);
 }
-}   // namespace ns_BSTempEffect_lambda_d22cca8f_operator_call
 
 // @f4 0x14072e8e0
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_ctor {

@@ -9,7 +9,6 @@
 #include "types/ActorPackageData.h"
 
 // @f4 0x140e30650
-namespace ns_AIProcess_ProcessAmbushWait_Low {
 class ObjectstoAcquire;
 class TESBoundObject;
 
@@ -279,4 +278,3 @@ void AIProcess::ProcessAmbushWait_Low(Actor* apActor)
             AddToProcedureIndexRunning(apActor, iIndex);
     }
 }
-}   // namespace ns_AIProcess_ProcessAmbushWait_Low

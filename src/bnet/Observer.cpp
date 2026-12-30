@@ -11,7 +11,6 @@
 #include "shared/RefBase.h"
 
 // @f4 0x1425ad960
-namespace ns_bnet_impl_Observer_ctor {
 struct Mutex
 {
 	void bnet_impl_Mutex_lock();  // lock
@@ -85,7 +84,6 @@ NodeList* NodeList::bnet_impl_Observer_ctor(NodeList& a_rhs)
 	a_rhs.lock = 0;
 	return this;
 }
-}   // namespace ns_bnet_impl_Observer_ctor
 
 // @f4 0x1425adb40
 namespace ns_bnet_impl_Observer_operator_assign {

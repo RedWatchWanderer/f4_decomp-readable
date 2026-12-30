@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f90cc0
-namespace ns_hknpCircularSurfaceVelocity_calcSurfaceVelocity {
 struct Object
 {
     uint8_t pad0[0x20];
@@ -47,4 +46,3 @@ void* hknpCircularSurfaceVelocity_calcSurfaceVelocity(Object* apArg1, Object2* _
     (&apArg5->m0)[0] = xmm2;
     return apArg5;
 }
-}   // namespace ns_hknpCircularSurfaceVelocity_calcSurfaceVelocity

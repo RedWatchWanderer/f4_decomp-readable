@@ -14,7 +14,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x1413bed90
-namespace ns_GameScript_BindEffectSettingTypeToScript {
 // src: STRING "MagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x15 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindEffectSettingTypeToScript(void** owner)
@@ -23,7 +22,6 @@ void GameScript_BindEffectSettingTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x15, "MagicEffect");
 }
-}   // namespace ns_GameScript_BindEffectSettingTypeToScript
 
 // @f4 0x1413beee0
 namespace ns_BGSEffectSettingBindings_lambda_9b0357a6_operator_call {
@@ -364,7 +362,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool(LocalVaria
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool
 
 // @f4 0x1413bf360
-namespace ns_BSScript_NativeFunction0_EffectSetting_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -376,10 +373,8 @@ bool BSScript_NativeFunction0_EffectSetting_bool_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_EffectSetting_bool_HasStub
 
 // @f4 0x1413bf370
-namespace ns_BSScript_SelfTraits_EffectSetting_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_EffectSetting_IsValid();
@@ -391,7 +386,6 @@ bool NiObject::BSScript_SelfTraits_EffectSetting_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_EffectSetting_IsValid
 
 // @f4 0x1413bf380
 namespace ns_BSScript_NativeFunction0_EffectSetting_bool_MarshallAndDispatch {

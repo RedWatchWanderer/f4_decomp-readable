@@ -187,7 +187,6 @@ extern "C" void BSTBTreePolicy_MoveLeft_TESObjectREFR(void* base, uint32_t dstIn
 }   // namespace ns_BSTBTreePolicy_MoveLeft_TESObjectREFR
 
 // @f4 0x140245370
-namespace ns_BSTBTreePolicy_MoveRight_TESObjectREFR {
 void BSTBTreePolicy_MoveRight_TESObjectREFR(int64_t apNode,uint32_t auiStart,uint32_t auiDest,uint32_t auiCount)
 
 {
@@ -207,31 +206,24 @@ void BSTBTreePolicy_MoveRight_TESObjectREFR(int64_t apNode,uint32_t auiStart,uin
   return;
 
 }
-}   // namespace ns_BSTBTreePolicy_MoveRight_TESObjectREFR
 
 // @f4 0x140245790
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTSet {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTSet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTSet
 
 // @f4 0x1402457a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTTuple3 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTTuple3()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTTuple3
 
 // @f4 0x1402457b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PowerUtils_GridConnection {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_PowerUtils_GridConnection()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PowerUtils_GridConnection
 
 // @f4 0x1402457c0
 namespace ns_BSTEventSource_Workshop_BuildableAreaEvent_Notify {
@@ -2154,7 +2146,6 @@ extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* mod
 }   // namespace ns_Workshop_MainStatusHandler_ProcessEvent
 
 // @f4 0x140247f40
-namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout {
 extern "C" {
     void Workshop_HandleTurretLifeStateChange(void* param);
 }
@@ -2171,7 +2162,6 @@ int32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout(void* self, vo
 
     return 0;
 }
-}   // namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout
 
 // @f4 0x140247f60
 namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_LocationLinked {
@@ -5603,7 +5593,6 @@ void HashSet::BSTScatterTableBase_Rehash_PowerUtils_GridConnection()
 }   // namespace ns_BSTScatterTableBase_Rehash_PowerUtils_GridConnection
 
 // @f4 0x14024a470
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove {
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5621,10 +5610,8 @@ void BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14024a4d0
-namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Remove {
 void BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5642,7 +5629,6 @@ void BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Remove(void* storage, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14024a530
 namespace ns_BSTHashMapBase_Remove_BSTSet {
@@ -5824,7 +5810,6 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(HashTable* table, HashIter
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSTSet
 
 // @f4 0x14024a790
-namespace ns_PowerUtils_PowerGrid_RemoveEdge {
 void PowerUtils_PowerGrid_RemoveEdgeFromNode(void* a, void* b, void* c, void* d);
 
 void PowerUtils_PowerGrid_RemoveEdge(void* a, void* b, void* c, void* d)
@@ -5834,7 +5819,6 @@ void PowerUtils_PowerGrid_RemoveEdge(void* a, void* b, void* c, void* d)
     PowerUtils_PowerGrid_RemoveEdgeFromNode(a, b, c, d);
     PowerUtils_PowerGrid_RemoveEdgeFromNode(a, c, b, d);
 }
-}   // namespace ns_PowerUtils_PowerGrid_RemoveEdge
 
 // @f4 0x14024a7f0
 namespace ns_PowerUtils_PowerGrid_RemoveEdgeFromNode {
@@ -6806,7 +6790,6 @@ void* BSTObjectArena_Reserve_PowerUtils(Queue* q) {
 }   // namespace ns_BSTObjectArena_Reserve_PowerUtils
 
 // @f4 0x14024b590
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve {
 // One 32-entry block of a ChunkedQueue.
 struct ChunkedQueueBlock {
     uint32_t items[32];
@@ -6857,7 +6840,6 @@ uint32_t* ChunkedQueue::AddEntry()
     ++count;
     return writePos++;
 }
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x14024c230
 namespace ns_BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTableHeapAllocator {
@@ -7523,7 +7505,6 @@ bool Arr::SetSize(uint32_t auiNewSize) {
 }   // namespace ns_BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x14024ced0
-namespace ns_BSTBTreePolicy_ShiftLeft_TESObjectREFR {
 // Removes slot a_index from two parallel seven-entry pointer arrays by shifting the slots after it (up to a_count)
 // down by one.
 
@@ -7545,10 +7526,8 @@ void PairedSlots::BSTBTreePolicy_ShiftLeft_TESObjectREFR(uint32_t a_index, uint3
 		memmove_s(&second[index], bytes, &second[index + 1], bytes);
 	}
 }
-}   // namespace ns_BSTBTreePolicy_ShiftLeft_TESObjectREFR
 
 // @f4 0x14024d650
-namespace ns_TESObjectCELL_StaticNode {
 uint64_t TESObjectCELL_Get3D();
 
 uint64_t TESObjectCELL_StaticNode()
@@ -7565,7 +7544,6 @@ uint64_t TESObjectCELL_StaticNode()
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_TESObjectCELL_StaticNode
 
 // @f4 0x14024ea10
 namespace ns_PowerUtils_PowerGrid_UpdateDetectionForWirelessPower {
@@ -9148,140 +9126,96 @@ ForEachResult GridAdjacencyVisitor::std_Func_impl_Do_call_lambda_f84b8c60(GridAd
 }   // namespace ns_std_Func_impl_Do_call_lambda_f84b8c60
 
 // @f4 0x14024f740
-namespace ns_std_Callable_base_lambda_054c0f92_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_054c0f92_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_054c0f92_0_Get_Workshop
 
 // @f4 0x14024f750
-namespace ns_std_Callable_base_lambda_054c0f92_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_054c0f92_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_054c0f92_0_Get_Workshop_2
 
 // @f4 0x14024f760
-namespace ns_std_Callable_base_lambda_0fbe6c20_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_0fbe6c20_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_0fbe6c20_0_Get_Workshop
 
 // @f4 0x14024f770
-namespace ns_std_Callable_base_lambda_0fbe6c20_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_0fbe6c20_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_0fbe6c20_0_Get_Workshop_2
 
 // @f4 0x14024f780
-namespace ns_std_Callable_base_lambda_1e2e2f32_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_1e2e2f32_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_1e2e2f32_0_Get_Workshop
 
 // @f4 0x14024f790
-namespace ns_std_Callable_base_lambda_1e2e2f32_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_1e2e2f32_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_1e2e2f32_0_Get_Workshop_2
 
 // @f4 0x14024f7a0
-namespace ns_std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop
 
 // @f4 0x14024f7b0
 // Returns the object itself.
 void* std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop_2(void* self) { return self; }
 
 // @f4 0x14024f7c0
-namespace ns_std_Callable_base_lambda_929d9fe2_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_929d9fe2_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_929d9fe2_0_Get_Workshop
 
 // @f4 0x14024f7d0
-namespace ns_std_Callable_base_lambda_929d9fe2_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_929d9fe2_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_929d9fe2_0_Get_Workshop_2
 
 // @f4 0x14024f7e0
-namespace ns_std_Callable_base_lambda_9656ec23_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_9656ec23_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_9656ec23_0_Get_Workshop
 
 // @f4 0x14024f7f0
-namespace ns_std_Callable_base_lambda_9656ec23_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_9656ec23_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_9656ec23_0_Get_Workshop_2
 
 // @f4 0x14024f800
-namespace ns_std_Callable_base_lambda_99b9e662_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_99b9e662_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_99b9e662_0_Get_Workshop
 
 // @f4 0x14024f810
-namespace ns_std_Callable_base_lambda_99b9e662_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_99b9e662_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_99b9e662_0_Get_Workshop_2
 
 // @f4 0x14024f820
-namespace ns_std_Callable_base_lambda_a3113fde_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_a3113fde_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_a3113fde_0_Get_Workshop
 
 // @f4 0x14024f830
-namespace ns_std_Callable_base_lambda_a3113fde_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_a3113fde_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_a3113fde_0_Get_Workshop_2
 
 // @f4 0x14024f840
-namespace ns_std_Callable_base_lambda_ad2bacf6_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_ad2bacf6_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_ad2bacf6_0_Get_Workshop
 
 // @f4 0x14024f850
-namespace ns_std_Callable_base_lambda_ad2bacf6_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_ad2bacf6_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_ad2bacf6_0_Get_Workshop_2
 
 // @f4 0x14024f860
-namespace ns_std_Callable_base_lambda_c29ad068_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_c29ad068_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_c29ad068_0_Get_Workshop
 
 // @f4 0x14024f870
-namespace ns_std_Callable_base_lambda_c29ad068_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_c29ad068_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_c29ad068_0_Get_Workshop_2
 
 // @f4 0x14024f880
-namespace ns_std_Callable_base_lambda_e0e04721_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_e0e04721_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_e0e04721_0_Get_Workshop
 
 // @f4 0x14024f890
-namespace ns_std_Callable_base_lambda_e0e04721_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_e0e04721_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_e0e04721_0_Get_Workshop_2
 
 // @f4 0x14024f8a0
-namespace ns_std_Callable_base_lambda_f84b8c60_0_Get_Workshop {
 // Returns the object itself.
 void* std_Callable_base_lambda_f84b8c60_0_Get_Workshop(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_f84b8c60_0_Get_Workshop
 
 // @f4 0x14024f8b0
 // Returns the object itself.
@@ -9903,7 +9837,6 @@ CopyableBlock* std_Func_impl_Move_lambda_f84b8c60(CopyableBlock* source, Copyabl
 }   // namespace ns_std_Func_impl_Move_lambda_f84b8c60
 
 // @f4 0x14024ff70
-namespace ns_std_Func_impl_Target_type_lambda_054c0f92 {
 // src: reasoned name
 
 extern unsigned char lambda_054c0f92_RTTI_Type_Descriptor[];
@@ -9912,10 +9845,8 @@ void* std_Func_impl_Target_type_lambda_054c0f92()
 {
     return lambda_054c0f92_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_054c0f92
 
 // @f4 0x14024ff80
-namespace ns_std_Func_impl_Target_type_lambda_0fbe6c20 {
 // src: reasoned name
 
 extern unsigned char lambda_0fbe6c20_RTTI_Type_Descriptor[];
@@ -9924,10 +9855,8 @@ void* std_Func_impl_Target_type_lambda_0fbe6c20()
 {
     return lambda_0fbe6c20_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_0fbe6c20
 
 // @f4 0x14024ff90
-namespace ns_std_Func_impl_Target_type_lambda_1e2e2f32 {
 // src: reasoned name
 
 extern unsigned char lambda_1e2e2f32_RTTI_Type_Descriptor[];
@@ -9936,10 +9865,8 @@ void* std_Func_impl_Target_type_lambda_1e2e2f32()
 {
     return lambda_1e2e2f32_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_1e2e2f32
 
 // @f4 0x14024ffa0
-namespace ns_std_Func_impl_Target_type_lambda_8ecb0e8b {
 // src: reasoned name
 
 extern unsigned char lambda_8ecb0e8b_RTTI_Type_Descriptor[];
@@ -9948,10 +9875,8 @@ void* std_Func_impl_Target_type_lambda_8ecb0e8b()
 {
     return lambda_8ecb0e8b_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_8ecb0e8b
 
 // @f4 0x14024ffb0
-namespace ns_std_Func_impl_Target_type_lambda_929d9fe2 {
 // src: reasoned name
 
 extern unsigned char lambda_929d9fe2_RTTI_Type_Descriptor[];
@@ -9960,10 +9885,8 @@ void* std_Func_impl_Target_type_lambda_929d9fe2()
 {
     return lambda_929d9fe2_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_929d9fe2
 
 // @f4 0x14024ffc0
-namespace ns_std_Func_impl_Target_type_lambda_9656ec23 {
 // src: reasoned name
 
 extern unsigned char lambda_9656ec23_RTTI_Type_Descriptor[];
@@ -9972,10 +9895,8 @@ void* std_Func_impl_Target_type_lambda_9656ec23()
 {
     return lambda_9656ec23_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_9656ec23
 
 // @f4 0x14024ffd0
-namespace ns_std_Func_impl_Target_type_lambda_99b9e662 {
 // src: reasoned name
 
 extern unsigned char lambda_99b9e662_RTTI_Type_Descriptor[];
@@ -9984,10 +9905,8 @@ void* std_Func_impl_Target_type_lambda_99b9e662()
 {
     return lambda_99b9e662_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_99b9e662
 
 // @f4 0x14024ffe0
-namespace ns_std_Func_impl_Target_type_lambda_a3113fde {
 // src: reasoned name
 
 extern unsigned char lambda_a3113fde_RTTI_Type_Descriptor[];
@@ -9996,10 +9915,8 @@ void* std_Func_impl_Target_type_lambda_a3113fde()
 {
     return lambda_a3113fde_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_a3113fde
 
 // @f4 0x14024fff0
-namespace ns_std_Func_impl_Target_type_lambda_ad2bacf6 {
 // src: reasoned name
 
 extern unsigned char lambda_ad2bacf6_RTTI_Type_Descriptor[];
@@ -10008,10 +9925,8 @@ void* std_Func_impl_Target_type_lambda_ad2bacf6()
 {
     return lambda_ad2bacf6_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_ad2bacf6
 
 // @f4 0x140250000
-namespace ns_std_Func_impl_Target_type_lambda_c29ad068 {
 // src: reasoned name
 
 extern unsigned char lambda_c29ad068_RTTI_Type_Descriptor[];
@@ -10020,10 +9935,8 @@ void* std_Func_impl_Target_type_lambda_c29ad068()
 {
     return lambda_c29ad068_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_c29ad068
 
 // @f4 0x140250010
-namespace ns_std_Func_impl_Target_type_lambda_e0e04721 {
 // src: reasoned name
 
 extern unsigned char lambda_e0e04721_RTTI_Type_Descriptor[];
@@ -10032,10 +9945,8 @@ void* std_Func_impl_Target_type_lambda_e0e04721()
 {
     return lambda_e0e04721_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_e0e04721
 
 // @f4 0x140250020
-namespace ns_std_Func_impl_Target_type_lambda_f84b8c60 {
 // src: reasoned name
 
 extern unsigned char lambda_f84b8c60_RTTI_Type_Descriptor[];
@@ -10044,7 +9955,6 @@ void* std_Func_impl_Target_type_lambda_f84b8c60()
 {
     return lambda_f84b8c60_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_f84b8c60
 
 // @f4 0x140250030
 namespace ns_std_Func_class_Tidy_GridAdjacencyMapNode {
@@ -10194,7 +10104,6 @@ template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAlloca
 }   // namespace ns_hkArrayBase_hknpShapeInstance_clearAndDeallocate
 
 // @f4 0x140250170
-namespace ns_hkArrayBase_hkAabb_clearAndDeallocate {
 // hkArrayBase_hkAabb_clearAndDeallocate: empties an array of 32-byte entries. Unless bit 31 of the capacity word says
 // the storage is not owned, the buffer goes back to a_allocator; the array is then left empty
 // and marked as not owning any storage.
@@ -10230,7 +10139,6 @@ void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator
     a_array->data = 0;
     a_array->capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkAabb_clearAndDeallocate
 
 // @f4 0x1402501d0
 namespace ns_dispatchClosestPointsQuery_Workshop {
@@ -13594,20 +13502,16 @@ void hknpConvexPolytopeShape::getFaceInfo(int faceId, hkVector4f& planeOut, int&
 }   // namespace ns_hknpConvexPolytopeShape_getFaceInfo
 
 // @f4 0x140254230
-namespace ns_hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpClosestPointsQuery {
 void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpClosestPointsQuery(void** table, int row, int col)
 {
     return table[(int64_t)row * 11 + (int64_t)col];
 }
-}   // namespace ns_hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpClosestPointsQuery
 
 // @f4 0x140254250
-namespace ns_hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpShapeCastQuery {
 void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpShapeCastQuery(void** table, int row, int col)
 {
     return table[(int64_t)row * 11 + (int64_t)col];
 }
-}   // namespace ns_hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpShapeCastQuery
 
 // @f4 0x140254270
 namespace ns_hknpClosestPointsQueryResult_getHitBodyId {
@@ -13712,7 +13616,6 @@ void* hknpLodShape_getLodSubShape(Table* table, int index)
 }   // namespace ns_hknpLodShape_getLodSubShape
 
 // @f4 0x1402542d0
-namespace ns_hknpMaskedShape_getMask {
 // Object whose +0x40 slot holds the 64-bit value this accessor returns.
 struct SettingsStorage {
     uint64_t reserved[8];   // +0x00 .. +0x3f
@@ -13722,7 +13625,6 @@ struct SettingsStorage {
 uint64_t hknpMaskedShape_getMask(const SettingsStorage* self) {
     return self->value;
 }
-}   // namespace ns_hknpMaskedShape_getMask
 
 // @f4 0x1402542e0
 namespace ns_hknpFlippedShapeCastQueryCollector_getNumHits {
@@ -13784,7 +13686,6 @@ class hkVector4f const & hknpScaledConvexShapeBase::getScale() const
 }   // namespace ns_hknpScaledConvexShapeBase_getScale
 
 // @f4 0x140254310
-namespace ns_hkVector4f_getSimdAt {
 extern const float hkVector4fComparison_maskToComparison_Workshop[];
 
 __m128* hkVector4f_getSimdAt(const __m128* values, __m128* dest, uint32_t index)
@@ -13799,7 +13700,6 @@ __m128* hkVector4f_getSimdAt(const __m128* values, __m128* dest, uint32_t index)
     *dest = result;
     return dest;
 }
-}   // namespace ns_hkVector4f_getSimdAt
 
 // @f4 0x140254350
 namespace ns_hkArrayBase_hknpShapeInstance_getSize {
@@ -13862,22 +13762,18 @@ unsigned short hkRelArray::getSize() const
 }   // namespace ns_hkRelArray_hknpConvexPolytopeShape_Face_getSize
 
 // @f4 0x140254400
-namespace ns_hknpCapsuleShape_getType {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hknpCapsuleShape_getType()
 {
     return 3;
 }
-}   // namespace ns_hknpCapsuleShape_getType
 
 // @f4 0x140254410
-namespace ns_hknpConvexPolytopeShape_getType {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpConvexPolytopeShape_getType()
 {
     return 1;
 }
-}   // namespace ns_hknpConvexPolytopeShape_getType
 
 // @f4 0x140254420
 namespace ns_hknpFlippedShapeCastQueryCollector_hasHit {
@@ -14770,7 +14666,6 @@ void init_Workshop_MaterialTypeTerrain()
 }   // namespace ns_init_Workshop_MaterialTypeTerrain
 
 // @f4 0x1429b97c0
-namespace ns_init_Workshop_Budget_MaxDraws {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -14781,10 +14676,8 @@ void init_Workshop_Budget_MaxDraws()
 {
     Workshop_Budget_MaxDraws = Workshop_uWorkshopBudgetDrawCount_uValue_str;
 }
-}   // namespace ns_init_Workshop_Budget_MaxDraws
 
 // @f4 0x1429b97d0
-namespace ns_init_Workshop_Budget_MaxTriangles {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -14795,7 +14688,6 @@ void init_Workshop_Budget_MaxTriangles()
 {
     Workshop_Budget_MaxTriangles = Workshop_uWorkshopBudgetTriangleCount_uValue_str;
 }
-}   // namespace ns_init_Workshop_Budget_MaxTriangles
 
 // @f4 0x1429b97e0
 namespace ns_init_Workshop_MovingStackedItemsA {
@@ -14976,14 +14868,12 @@ void init_Workshop_RecalculateResourcesA()
 }   // namespace ns_init_Workshop_RecalculateResourcesA
 
 // @f4 0x1429b9ab0
-namespace ns_init_Workshop_RecalculateResourcesALock {
 extern uint8_t Workshop_RecalculateResourcesALock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_Workshop_RecalculateResourcesALock(void) {
     return BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
 }
-}   // namespace ns_init_Workshop_RecalculateResourcesALock
 
 // @f4 0x1429b9ac0
 namespace ns_init_Workshop_RecalculateResourcesCurrentlyProcessing {
@@ -15081,14 +14971,12 @@ void init_Workshop_StatusHandler() {
 }   // namespace ns_init_Workshop_StatusHandler
 
 // @f4 0x1429b9bc0
-namespace ns_init_Workshop_UnsupportedItemsALock {
 extern int Workshop_UnsupportedItemsALock_uiLockCount;
 
 void init_Workshop_UnsupportedItemsALock()
 {
     Workshop_UnsupportedItemsALock_uiLockCount = 0;
 }
-}   // namespace ns_init_Workshop_UnsupportedItemsALock
 
 // @f4 0x1429b9bd0
 namespace ns_init_Workshop_UpdatePositionAndMakeStaticItemsA {

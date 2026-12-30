@@ -268,7 +268,6 @@ bool hkbCharacterControllerDriver_isSupported(Object* apArg1)
 }   // namespace ns_hkbCharacterControllerDriver_isSupported
 
 // @f4 0x14198c4d0
-namespace ns_hkbCharacterControllerDriver_getSupportingNormal {
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -289,7 +288,6 @@ uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
 {
     return &object->unk50;
 }
-}   // namespace ns_hkbCharacterControllerDriver_getSupportingNormal
 
 // @f4 0x14198c4e0
 namespace ns_hkbCharacterControllerDriver_reset {

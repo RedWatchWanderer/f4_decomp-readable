@@ -16,7 +16,6 @@ void** BGSSkinForm_ctor(void** apThis)
 }
 
 // @f4 0x1401471f0
-namespace ns_BGSSkinForm_InitializeDataComponent {
 struct Self {
     long long unk00;
     long long field08;
@@ -27,7 +26,6 @@ void BGSSkinForm_InitializeDataComponent(Self* self)
 {
     self->field08 = 0;
 }
-}   // namespace ns_BGSSkinForm_InitializeDataComponent
 
 // @f4 0x140147200
 // Does nothing (an empty override or callback).

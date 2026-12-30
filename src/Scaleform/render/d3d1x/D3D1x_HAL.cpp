@@ -3257,7 +3257,6 @@ void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign(Object
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign_D3D1x_HAL_2
 
 // @f4 0x142148860
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_MatrixState_65_operator_assign {
 // src: PC_PDB_2019 0x142148860
 struct Pair { volatile unsigned __int64 a, b; };
 Pair* Scaleform_RefCountBase_Scaleform_Render_MatrixState_65_operator_assign(Pair* self, const Pair* other) {
@@ -3266,7 +3265,6 @@ Pair* Scaleform_RefCountBase_Scaleform_Render_MatrixState_65_operator_assign(Pai
     tmp.a = self->a; tmp.b = self->b;
     return self;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_MatrixState_65_operator_assign
 
 // @f4 0x142148890
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_assign {
@@ -6923,7 +6921,6 @@ void* Scaleform_Render_D3D1x_HAL_GetMeshCache(Object* apArg1)
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetMeshCache
 
 // @f4 0x14214ce10
-namespace ns_Scaleform_Render_Primitive_GetMeshCount {
 // Object whose 32-bit value lives at offset 0x48.
 struct Scaleform_Render_Primitive_GetMeshCount_Object {
     uint8_t reserved[0x48];
@@ -6934,7 +6931,6 @@ struct Scaleform_Render_Primitive_GetMeshCount_Object {
 uint32_t Scaleform_Render_Primitive_GetMeshCount(Scaleform_Render_Primitive_GetMeshCount_Object* object) {
     return object->value;
 }
-}   // namespace ns_Scaleform_Render_Primitive_GetMeshCount
 
 // @f4 0x14214ce20
 namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshCount {
@@ -7947,7 +7943,6 @@ void* Scaleform_Render_D3D1x_HAL_GetTextureManager(Object* apArg1)
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetTextureManager
 
 // @f4 0x14214d2f0
-namespace ns_Scaleform_Render_D3D1x_HALInitParams_GetTextureManager {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -7962,7 +7957,6 @@ public:
 void* Unk::Scaleform_Render_D3D1x_HALInitParams_GetTextureManager() {
     return unk18;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_GetTextureManager
 
 // @f4 0x14214d300
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetTextureMatrix {
@@ -8068,7 +8062,6 @@ int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr(int64_t 
 }
 
 // @f4 0x14214d3f0
-namespace ns_Scaleform_Render_Texture_GetTextureStageCount {
 struct Record
 {
     unsigned __int64 unk00;
@@ -8086,7 +8079,6 @@ unsigned char Scaleform_Render_Texture_GetTextureStageCount(const Record* record
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_Render_Texture_GetTextureStageCount
 
 // @f4 0x14214d400
 namespace ns_Scaleform_Render_PrimitiveFill_GetType {
@@ -10645,7 +10637,6 @@ template bool StaticShaderManager<D3D1x::ShaderDesc, D3D1x::VertexShaderDesc, D3
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCompare
 
 // @f4 0x142150040
-namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCopyPixelsFill {
 struct F4Size
 {
     int Width;
@@ -10696,7 +10687,6 @@ extern "C"
         return Scaleform_Render_StaticShaderManager_DrawableFinish(self, 2 + (tex[2] != nullptr), tex, texgen, &size, mvp, psi, flags);
     }
 }
-}   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCopyPixelsFill
 
 // @f4 0x142150160
 namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCxform {
@@ -12638,7 +12628,6 @@ void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 }
 
 // @f4 0x142152a20
-namespace ns_Scaleform_Render_D3D1x_HAL_applyRasterModeImpl {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
@@ -12646,10 +12635,8 @@ void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
                      ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x158)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
   return;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HAL_applyRasterModeImpl
 
 // @f4 0x142152b50
-namespace ns_Scaleform_Render_HAL_checkState {
 struct FlagsHolder
 {
     uint64_t unk00;
@@ -12668,7 +12655,6 @@ bool Scaleform_Render_HAL_checkState(FlagsHolder* object, uint32_t mask)
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_HAL_checkState
 
 // @f4 0x142153740
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyBlendStates {
@@ -12960,7 +12946,6 @@ void Scaleform_Render_ShaderHAL_drawFilter(Object* apArg1, void* apArg2, void* a
 }   // namespace ns_Scaleform_Render_ShaderHAL_drawFilter
 
 // @f4 0x142154470
-namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedInstanced {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 class ScaleformRenderD3D1xDeviceContext
@@ -13002,10 +12987,8 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
 {
     pDeviceContext->unknown0a0(indexCount, meshCount, (unsigned int)indexPtr, (int)vertexOffset, 0);
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedInstanced
 
 // @f4 0x1421544a0
-namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
@@ -13013,10 +12996,8 @@ void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t index
                      ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x60)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(indexPtr), (uint64_t)(vertexOffset));
   return;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive
 
 // @f4 0x1421548e0
-namespace ns_Scaleform_Render_D3D1x_HAL_drawPrimitive {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
@@ -13024,10 +13005,8 @@ void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
                      ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x68)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(0));
   return;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HAL_drawPrimitive
 
 // @f4 0x142154900
-namespace ns_Scaleform_Render_D3D1x_HAL_drawScreenQuad {
 extern uint32_t stride_D3D1x_HAL_2;
 extern uint32_t offset_D3D1x_HAL_2;
 
@@ -13162,7 +13141,6 @@ void Scaleform_Render_D3D1x_HAL_drawScreenQuad(MainObject* object)
     object->subObject->unk90(0, 1, &current, &stride_D3D1x_HAL_2, &offset_D3D1x_HAL_2);
     object->unk2e8(6, 1);
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HAL_drawScreenQuad
 
 // @f4 0x142155070
 namespace ns_Scaleform_ListAllocBase_freeMem_BeginDisplayData {
@@ -14104,7 +14082,6 @@ template class ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>;
 }   // namespace ns_Scaleform_Render_ShaderHAL_shutdownHAL
 
 // @f4 0x142b160b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_HAL {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -14120,4 +14097,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_HAL()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_HAL

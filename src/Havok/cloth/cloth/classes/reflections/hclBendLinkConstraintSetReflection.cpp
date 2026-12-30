@@ -235,7 +235,6 @@ Owner* Owner::hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned flags){arra
 }   // namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4690
-namespace ns_hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -250,7 +249,6 @@ void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(Memory
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*20);
  storage=0; capacityFlags=0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141df46f0
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet {

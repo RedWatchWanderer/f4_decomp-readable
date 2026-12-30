@@ -445,7 +445,6 @@ void TESObjectLIGH_SwitchLight(Object* object, bool flag)
 }   // namespace ns_TESObjectLIGH_SwitchLight
 
 // @f4 0x140320a00
-namespace ns_TESObjectLIGH_HandleOpenStart {
 void TESObjectREFR_RemoveLight(void* object, void* argument);
 
 void TESObjectLIGH_HandleOpenStart(void* unused, void* object)
@@ -455,7 +454,6 @@ void TESObjectLIGH_HandleOpenStart(void* unused, void* object)
         TESObjectREFR_RemoveLight(object, NULL);
     }
 }
-}   // namespace ns_TESObjectLIGH_HandleOpenStart
 
 // @f4 0x140320a20
 namespace ns_TESObjectLIGH_HandleCloseStart {
@@ -612,7 +610,6 @@ void TESObjectLIGH_FixGravity()
 }
 
 // @f4 0x1403216a0
-namespace ns_TESObjectLIGH_Update_REFR_LIGHT {
 void TESObjectLIGH_Update_NiPointer();
 
 void TESObjectLIGH_Update_REFR_LIGHT(void)
@@ -620,10 +617,8 @@ void TESObjectLIGH_Update_REFR_LIGHT(void)
     TESObjectLIGH_Update_NiPointer();
     return;
 }
-}   // namespace ns_TESObjectLIGH_Update_REFR_LIGHT
 
 // @f4 0x140321b70
-namespace ns_TESObjectLIGH_Activate {
 struct Actor;
 struct Target;
 struct Context;
@@ -648,7 +643,6 @@ bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Cont
     }
     return TESBoundObject_Activate(actor, target, context, flags);
 }
-}   // namespace ns_TESObjectLIGH_Activate
 
 // @f4 0x140321d50
 namespace ns_TESObjectLIGH_SaveGame {
@@ -701,22 +695,18 @@ void TESObjectLIGH_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_TESObjectLIGH_LoadGame
 
 // @f4 0x140321dd0
-namespace ns_TESObjectLIGH_GetEquipSlot {
 extern void* LightEquipSlot_pForm;
 
 void* TESObjectLIGH_GetEquipSlot()
 {
     return LightEquipSlot_pForm;
 }
-}   // namespace ns_TESObjectLIGH_GetEquipSlot
 
 // @f4 0x140321de0
-namespace ns_TESObjectLIGH_SetEquipSlot {
 // Does nothing (an empty override or callback).
 void TESObjectLIGH_SetEquipSlot()
 {
 }
-}   // namespace ns_TESObjectLIGH_SetEquipSlot
 
 // @f4 0x140321df0
 float TESObjectLIGH_GetDesirability()
@@ -725,12 +715,10 @@ float TESObjectLIGH_GetDesirability()
 }
 
 // @f4 0x140321e00
-namespace ns_TESObjectLIGH_FixGravityRecursive {
 // Does nothing (an empty override or callback).
 void TESObjectLIGH_FixGravityRecursive()
 {
 }
-}   // namespace ns_TESObjectLIGH_FixGravityRecursive
 
 // @f4 0x140322280
 namespace ns_GetComponentsTESObjectLIGH {
@@ -1247,7 +1235,6 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_dtor
 
 // @f4 0x140322d60
-namespace ns_NiPointer_BSLight_operator_assign_TESLight {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1281,7 +1268,6 @@ RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCoun
 
     return self;
 }
-}   // namespace ns_NiPointer_BSLight_operator_assign_TESLight
 
 // @f4 0x140322da0
 void SettingHandlerMap_SettingUpdated(void*, int);
@@ -1519,7 +1505,6 @@ ENUM_FORM_ID GetTESObjectLIGHFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_GetFormID
 
 // @f4 0x1403231f0
-namespace ns_ConcreteFormFactory_TESObjectLIGH_34_GetFormName {
 class TESObjectLIGHFactory
 {
 public:
@@ -1534,7 +1519,6 @@ const char* TESObjectLIGHFactory::ConcreteFormFactory_TESObjectLIGH_34_GetFormNa
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_GetFormName
 
 // @f4 0x140323200
 namespace ns_TESObjectLIGH_GetHemiShadow {
@@ -1629,7 +1613,6 @@ OBJECT_CATEGORY_TYPE GetTESObjectLIGHFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectCategory
 
 // @f4 0x140323280
-namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -1638,7 +1621,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectName
 
 // @f4 0x140323290
 class IFormFactory;
@@ -1793,7 +1775,6 @@ void* TESObjectLIGH_QGodRays(Obj* self) { return self->m_value; }
 }   // namespace ns_TESObjectLIGH_QGodRays
 
 // @f4 0x1403233b0
-namespace ns_BGSGodRays_QIntensity {
 // BGSGodRays_QIntensity: float getter at offset 0x44.
 // src: reasoned â€” movss getter shape.
 struct Self {
@@ -1809,10 +1790,8 @@ struct Self {
     float value;
 };
 float BGSGodRays_QIntensity(Self* self) { return self->value; }
-}   // namespace ns_BGSGodRays_QIntensity
 
 // @f4 0x1403233c0
-namespace ns_FixedStrings_QTorchFire {
 // src: reasoned name
 
 extern unsigned char FixedStrings_strTorchFire[];
@@ -1821,7 +1800,6 @@ void* FixedStrings_QTorchFire()
 {
     return FixedStrings_strTorchFire;
 }
-}   // namespace ns_FixedStrings_QTorchFire
 
 // @f4 0x1403233d0
 namespace ns_NiLight_SetAmbientColor {
@@ -2082,7 +2060,6 @@ void Object::TESObjectLIGH_SetDynamic(bool a_set)
 }   // namespace ns_TESObjectLIGH_SetDynamic
 
 // @f4 0x140323470
-namespace ns_NiTexture_SetFlag {
 struct FlagHolder
 {
     char pad00[0x18];
@@ -2099,7 +2076,6 @@ void FlagHolder::NiTexture_SetFlag(uint32_t mask, bool set)
     else
         flags &= ~mask;
 }
-}   // namespace ns_NiTexture_SetFlag
 
 // @f4 0x140323480
 namespace ns_NiPointLight_SetLinearAttenuation {
@@ -2228,7 +2204,6 @@ void Object::NiLight_SetSpecularColor(const Point3& a_point)
 }   // namespace ns_NiLight_SetSpecularColor
 
 // @f4 0x1403234c0
-namespace ns_NiPointer_NiLight_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
@@ -2236,7 +2211,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 uint64_t NiPointer_NiLight_getPtr(Owner* p) { return p->value; }
-}   // namespace ns_NiPointer_NiLight_getPtr
 
 // @f4 0x1429c4230
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -2257,14 +2231,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLig
 }
 
 // @f4 0x1429c4260
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight
 
 // @f4 0x1429c4270
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight {
@@ -2601,7 +2573,6 @@ void init_DEG_1_TESLight()
 }
 
 // @f4 0x1429c4660
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLight {
 extern unsigned char EmptyIdentifierSC_TESLight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2609,7 +2580,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLight()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLight, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLight
 
 // @f4 0x1429c4670
 namespace ns_init_LightBoxLink_DO {
@@ -2640,7 +2610,6 @@ void init_LightEquipSlot()
 }   // namespace ns_init_LightEquipSlot
 
 // @f4 0x1429c46f0
-namespace ns_init_TESObjectLIGHregister {
 extern unsigned char TESObjectLIGHregister[];
 
 typedef void (*GetComponentsFunc)(void*, unsigned int);
@@ -2652,7 +2621,6 @@ void __fastcall init_TESObjectLIGHregister(void)
 {
     RegisterComponentAccessFunction_ctor(TESObjectLIGHregister, 0x22u, (GetComponentsFunc)GetComponentsTESObjectLIGH);
 }
-}   // namespace ns_init_TESObjectLIGHregister
 
 // @f4 0x1429c4710
 extern unsigned char bAttenuationInitialized;

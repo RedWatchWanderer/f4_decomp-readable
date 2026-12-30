@@ -126,7 +126,6 @@ bool PowerArmor_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_PowerArmor_lambda_4b841932_operator_call
 
 // @f4 0x1409cb150
-namespace ns_PowerArmor_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -150,10 +149,8 @@ int PowerArmor_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_PowerArmor_lambda_b4f61d57_operator_call
 
 // @f4 0x1409cb1b0
-namespace ns_PowerArmor_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -181,7 +178,6 @@ uint32_t PowerArmor_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, voi
     }
     return 1;
 }
-}   // namespace ns_PowerArmor_lambda_8070c6ed_operator_call
 
 // @f4 0x1409cb2b0
 namespace ns_PowerArmor_ReferenceHasBattery {
@@ -1782,14 +1778,12 @@ void ResetActorInPowerArmor(Actor &arWearer, bool abRemoveItems) {
 }   // namespace ns_PowerArmor_ResetActorInPowerArmor
 
 // @f4 0x1409cf550
-namespace ns_PowerArmor_HandleFurniture3DLoad {
 void PowerArmor_SyncFurnitureVisualsToInventory(void*, int, int, int);
 
 void PowerArmor_HandleFurniture3DLoad(void* apArg1)
 {
     PowerArmor_SyncFurnitureVisualsToInventory(apArg1, 0, 0, 0);
 }
-}   // namespace ns_PowerArmor_HandleFurniture3DLoad
 
 // @f4 0x1409cfa00
 namespace ns_PowerArmor_GetMobilityCrippled {
@@ -2030,7 +2024,6 @@ float GetArmorDamageResistance(const HitData& arHitData, TESObjectARMO& arArmorO
 }   // namespace ns_GetArmorDamageResistance
 
 // @f4 0x1409d05b0
-namespace ns_PowerArmor_lambda_df568f18_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -2044,10 +2037,8 @@ PairB220* PowerArmor_lambda_df568f18_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_PowerArmor_lambda_df568f18_ctor
 
 // @f4 0x1409d0640
-namespace ns_PowerArmor_lambda_f1e13723_ctor {
 class StandIn {
 public:
     void* ptr1;
@@ -2063,10 +2054,8 @@ void* PowerArmor_lambda_f1e13723_ctor(void* rcx, void* rdx, void* r8, void* r9)
     obj->ptr3 = r9;
     return rcx;
 }
-}   // namespace ns_PowerArmor_lambda_f1e13723_ctor
 
 // @f4 0x1409d0660
-namespace ns_PowerArmor_lambda_f1e13723_operator_call {
 // src: reasoned name. A visitor adding a count to a float total when it meets the wanted object.
 struct CountAdder {
     void** wanted;  // 00
@@ -2084,7 +2073,6 @@ bool PowerArmor_lambda_f1e13723_operator_call(CountAdder* adder, void* object, u
     }
     return *adder->found == false;
 }
-}   // namespace ns_PowerArmor_lambda_f1e13723_operator_call
 
 // @f4 0x1409d0ae0
 namespace ns_PowerArmor_lambda_e1854635_operator_call {
@@ -2196,7 +2184,6 @@ int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 obj2)
 }   // namespace ns_PowerArmor_lambda_24d552ec_operator_call
 
 // @f4 0x1409d13d0
-namespace ns_PowerArmor_InitializePowerArmorRaceExtra {
 class LinkedObject;
 class ComputedValue;
 
@@ -2215,7 +2202,6 @@ void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
     ComputedValue* value = PowerArmor_GetPowerArmorRace(owner);
     return ExtraDataList_SetPowerArmorRace(owner->linked, value);
 }
-}   // namespace ns_PowerArmor_InitializePowerArmorRaceExtra
 
 // @f4 0x1409d1400
 namespace ns_PowerArmor_GetFirstRequiredItem {
@@ -2284,19 +2270,15 @@ TESForm* PowerArmor::GetFirstRequiredItem(BGSConstructibleObject& arConstructObj
 }   // namespace ns_PowerArmor_GetFirstRequiredItem
 
 // @f4 0x1409d1440
-namespace ns_PowerArmor_lambda_0b2ee2bb_ctor {
 void* PowerArmor_lambda_0b2ee2bb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_PowerArmor_lambda_0b2ee2bb_ctor
 
 // @f4 0x1409d1450
-namespace ns_PowerArmor_lambda_0b2ee2bb_operator_call {
 // src: reasoned name. Stores the value through the held pointer and returns 0.
 uint32_t PowerArmor_lambda_0b2ee2bb_operator_call(void*** holder, void* value)
 {
     **holder = value;
     return 0;
 }
-}   // namespace ns_PowerArmor_lambda_0b2ee2bb_operator_call
 
 // @f4 0x1409d1460
 namespace ns_PowerArmor_GetItemRequiredToConstructMod {
@@ -2340,7 +2322,6 @@ TESBoundObject* GetItemRequiredToConstructMod(const BGSMod::Attachment::Mod& mod
 }   // namespace ns_PowerArmor_GetItemRequiredToConstructMod
 
 // @f4 0x1409d1540
-namespace ns_PowerArmor_lambda_af355c13_operator_call {
 uint64_t PowerArmor_GetFirstRequiredItem(uint64_t, uint64_t, uint64_t);
 
 struct ObservedLayout2 {
@@ -2384,7 +2365,6 @@ uint64_t PowerArmor_lambda_af355c13_operator_call(const ObservedLayout1* typed1,
     const uint64_t value771 = *reinterpret_cast<const uint64_t*>(value711);
     return static_cast<uint8_t>(value771 == static_cast<uint64_t>(0));
 }
-}   // namespace ns_PowerArmor_lambda_af355c13_operator_call
 
 // @f4 0x1409d15b0
 namespace ns_PowerArmor_lambda_2bab55ca_operator_call {
@@ -5617,7 +5597,6 @@ unsigned int PowerArmor_lambda_ce0f86c7_operator_call(Object* apThis, unsigned _
 }   // namespace ns_PowerArmor_lambda_ce0f86c7_operator_call
 
 // @f4 0x1409d5220
-namespace ns_RemoveArmorFromBiped {
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5654,7 +5633,6 @@ void RemoveArmorFromBiped(uint64_t arArmor, uint64_t arspBiped)
         }
     }
 }
-}   // namespace ns_RemoveArmorFromBiped
 
 // @f4 0x1409d54e0
 namespace ns_PowerArmor_lambda_9b45627d_operator_call {
@@ -7347,7 +7325,6 @@ void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArra
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor
 
 // @f4 0x1409d7620
-namespace ns_Find_NiAVObject_BSScrapArrayAllocator {
 int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -7361,7 +7338,6 @@ int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* 
     }
     return idx;
 }
-}   // namespace ns_Find_NiAVObject_BSScrapArrayAllocator
 
 // @f4 0x1409d7670
 namespace ns_Find_NiAVObject_BSScrapArrayAllocator_NiAVObject {
@@ -14529,7 +14505,6 @@ void LoadWatcher_dtor(void** apThis)
 }   // namespace ns_LoadWatcher_dtor
 
 // @f4 0x1409dc560
-namespace ns_PowerArmor_CheckOutfitKeywordFunctor_operator_call {
 class FormMatchContext;
 
 // src: reasoned name. The form's matcher at +0x210 (virtual slot 1).
@@ -14562,7 +14537,6 @@ bool PowerArmor_CheckOutfitKeywordFunctor_operator_call(FormMatchVisitor* visito
     }
     return visitor->found == false;
 }
-}   // namespace ns_PowerArmor_CheckOutfitKeywordFunctor_operator_call
 
 // @f4 0x1409dc5a0
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_operator_call {
@@ -14964,7 +14938,6 @@ void* PowerArmor_EventHandler_scalar_deleting_dtor(Object* apArg1, unsigned char
 }   // namespace ns_PowerArmor_EventHandler_scalar_deleting_dtor
 
 // @f4 0x1409dc980
-namespace ns_LoadWatcher_scalar_deleting_dtor {
 // ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -14994,7 +14967,6 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
     }
 }
-}   // namespace ns_LoadWatcher_scalar_deleting_dtor
 
 // @f4 0x1409dc9f0
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add {
@@ -15531,7 +15503,6 @@ bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Unk18* c) {
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 
 // @f4 0x1409dd070
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -15550,10 +15521,8 @@ extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceSt
     }
     return dest;
 }
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin
 
 // @f4 0x1409dd090
-namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -15572,7 +15541,6 @@ extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAl
     }
     return dest;
 }
-}   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin
 
 // @f4 0x1409dd0b0
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin {
@@ -15619,7 +15587,6 @@ void** BSTArray_TESObjectARMO_BSScrapArrayAllocator_end(Container* self, void** 
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_end
 
 // @f4 0x1409dd100
-namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_end {
 // 16-byte array element.
 struct PairEntry
 {
@@ -15652,10 +15619,8 @@ PairIterator PairArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArra
 {
     return PairIterator(size == 0 ? 0 : data + size);
 }
-}   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_end
 
 // @f4 0x1409dd130
-namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -15669,15 +15634,12 @@ extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(S
 
     return dest;
 }
-}   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end
 
 // @f4 0x1409dd160
-namespace ns_std_numeric_limits_unsigned_char_max {
 char std_numeric_limits_unsigned_char_max()
 {
     return -1;
 }
-}   // namespace ns_std_numeric_limits_unsigned_char_max
 
 // @f4 0x142a74240
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor {
@@ -15700,7 +15662,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerA
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor
 
 // @f4 0x142a74270
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PowerArmor {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -15708,10 +15669,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PowerArmor
 
 // @f4 0x142a74280
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PowerArmor {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -15724,7 +15683,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PowerArmor
 
 // @f4 0x142a742d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor {
@@ -15814,7 +15772,6 @@ void init_DEG_1_PowerArmor()
 }   // namespace ns_init_DEG_1_PowerArmor
 
 // @f4 0x142a74370
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmor {
 extern unsigned char EmptyIdentifierSC_PowerArmor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15822,7 +15779,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmor()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PowerArmor, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmor
 
 // @f4 0x142a74380
 namespace ns_init_PowerArmor_EventHandlerInstance {

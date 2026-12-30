@@ -229,7 +229,6 @@ useDefault:
 }   // namespace ns_getOrBuildMassProperties
 
 // @f4 0x141723910
-namespace ns_hkArrayBase_hkMassElement_reserve {
 struct HashTable
 {
     int unk00;
@@ -256,7 +255,6 @@ HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, vo
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMassElement_reserve
 
 // @f4 0x141723960
 namespace ns_hkArrayBase_hkMassElement_setSize {

@@ -4,7 +4,6 @@
 #include "types/hkaAnimation.h"
 
 // @f4 0x1418b9610
-namespace ns_hkaAnimationContainer_dtor {
 class hkaSkeleton : public hkReferencedObject {};
 class hkaAnimationBinding : public hkReferencedObject {};
 class hkaBoneAttachment : public hkReferencedObject {};
@@ -22,4 +21,3 @@ public:
 
 template<class T> void cleanupLoadedObject(void *p) { static_cast<T *>(p)->T::~T(); }
 template void cleanupLoadedObject<hkaAnimationContainer>(void *);
-}   // namespace ns_hkaAnimationContainer_dtor

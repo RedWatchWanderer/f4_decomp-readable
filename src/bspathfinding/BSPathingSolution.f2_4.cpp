@@ -8,7 +8,6 @@
 // @f4 0x1424a1f60
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromVerticalSegmentFunctor {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -148,6 +147,5 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
     }
     return result;
 }
-}   // namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromVerticalSegmentFunctor
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -15330,7 +15330,6 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFlee()
 }   // namespace ns_CombatPathingGoalPolicyFlee_GetClassType
 
 // @f4 0x14114a7d0
-namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
 extern const uint8_t str_CombatPathingGoalPolicyFlee[];
@@ -15355,7 +15354,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFlee_CombatPathi
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14114a850
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {

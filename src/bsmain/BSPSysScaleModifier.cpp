@@ -13,7 +13,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141cfe280
-namespace ns_BSPSysScaleModifier_CopyMembers {
 uint64_t NiPSysModifier_CopyMembers();
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -44,7 +43,6 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
         }
     }
 }
-}   // namespace ns_BSPSysScaleModifier_CopyMembers
 
 // @f4 0x141cfe2e0
 namespace ns_BSPSysScaleModifier_LoadBinary {
@@ -416,7 +414,6 @@ OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef**
 }
 
 // @f4 0x141cfe710
-namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -450,7 +447,6 @@ RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell
 
     return self;
 }
-}   // namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2
 
 // @f4 0x141cfe770
 namespace ns_BSPSysScaleModifier_scalar_deleting_dtor {

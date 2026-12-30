@@ -5389,7 +5389,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList
 
 // @f4 0x1412ce440
-namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR {
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -5446,7 +5445,6 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorO
     }
     return found;
 }
-}   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR
 
 // @f4 0x1412d16b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

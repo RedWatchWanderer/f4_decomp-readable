@@ -8,7 +8,6 @@
 #include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14250fc20
-namespace ns_BSNavmeshTriangle_Write {
 struct Stream
 {
     virtual void v0();
@@ -45,10 +44,8 @@ void Data::BSNavmeshTriangle_Write(Stream* stream)
     stream->WriteUInt8(flag);
     stream->WriteUInt32(id);
 }
-}   // namespace ns_BSNavmeshTriangle_Write
 
 // @f4 0x14250fcd0
-namespace ns_BSNavmeshTriangle_Read {
 // Input stream with typed reads and the data version.
 struct LoadStream {
     virtual void v00();
@@ -108,7 +105,6 @@ void BSNavmeshTriangle_Read(LoadedEntry* entry, LoadStream* stream)
             entry->options |= 8;
     }
 }
-}   // namespace ns_BSNavmeshTriangle_Read
 
 // @f4 0x14250fde0
 

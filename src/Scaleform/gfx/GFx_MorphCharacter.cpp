@@ -459,7 +459,6 @@ unsigned __int64 Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal(Object* apTh
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal
 
 // @f4 0x142320140
-namespace ns_Scaleform_GFx_MorphCharacterDef_GetShape {
 // Owner of an 8-byte pointer at 0x28; the class is not identified yet.
 class Unknown {
 public:
@@ -478,7 +477,6 @@ void* Unknown::Scaleform_GFx_MorphCharacterDef_GetShape()
 {
     return unk28;
 }
-}   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetShape
 
 // @f4 0x142320150
 // Always false (a trivial override).
@@ -593,7 +591,6 @@ void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const Numbe
 }   // namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH
 
 // @f4 0x142321c20
-namespace ns_Scaleform_GFx_Stream_ReadVariableCount {
 // Buffered byte stream reader.
 struct StreamReader
 {
@@ -653,7 +650,6 @@ uint32_t StreamReader::Scaleform_GFx_Stream_ReadVariableCount()
         count = ReadU16();
     return count;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadVariableCount
 
 // @f4 0x142321cb0
 namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH {

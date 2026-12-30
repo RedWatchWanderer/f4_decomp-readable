@@ -125,7 +125,6 @@ bool TESDataHandler_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_TESDataHandler_lambda_4b841932_operator_call
 
 // @f4 0x14010e0a0
-namespace ns_TESDataHandler_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -149,7 +148,6 @@ int TESDataHandler_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     }
     return true;
 }
-}   // namespace ns_TESDataHandler_lambda_b4f61d57_operator_call
 
 // @f4 0x14010e100
 namespace ns_TESDataHandler_lambda_8070c6ed_operator_call {
@@ -657,7 +655,6 @@ void* TESDataHandler_GetFormOfTypeAtIndex(Owner* owner, uint8_t category, uint32
 }   // namespace ns_TESDataHandler_GetFormOfTypeAtIndex
 
 // @f4 0x140112790
-namespace ns_TESDataHandler_GetIndexOfTypeForm {
 struct GroupedReferenceArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase elements;
@@ -681,7 +678,6 @@ uint32_t FindGroupedReferenceIndex(const void *owner, uint8_t group,
   }
   return found;
 }
-}   // namespace ns_TESDataHandler_GetIndexOfTypeForm
 
 // @f4 0x1401127e0
 namespace ns_TESDataHandler_RemoveFastFromFormList {
@@ -731,7 +727,6 @@ void GroupSet::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
 }   // namespace ns_TESDataHandler_RemoveFastFromFormList
 
 // @f4 0x140112890
-namespace ns_TESDataHandler_GetSizeOfFormList {
 struct TESDataHandler_GetSizeOfFormList_Entry
 {
     uint32_t value;
@@ -751,15 +746,12 @@ uint32_t TESDataHandler_GetSizeOfFormList_Table::TESDataHandler_GetSizeOfFormLis
 {
     return entries[index].value;
 }
-}   // namespace ns_TESDataHandler_GetSizeOfFormList
 
 // @f4 0x1401128b0
-namespace ns_TESDataHandler_SortScriptList {
 // Does nothing (an empty override or callback).
 void TESDataHandler_SortScriptList()
 {
 }
-}   // namespace ns_TESDataHandler_SortScriptList
 
 // @f4 0x1401128c0
 namespace ns_TESDataHandler_GetAddonNode {
@@ -3839,13 +3831,11 @@ TESFile* TESDataHandler::GetHighestMasterFile() const
 }   // namespace ns_TESDataHandler_GetHighestMasterFile
 
 // @f4 0x14011b060
-namespace ns_TESDataHandler_IsFormIDCreated {
 // True when the second argument is 0xFF000000 or above; the first argument is not read.
 bool TESDataHandler_IsFormIDCreated(void* a_unused, unsigned int a_value)
 {
 	return a_value >= 0xFF000000u;
 }
-}   // namespace ns_TESDataHandler_IsFormIDCreated
 
 // @f4 0x14011b070
 namespace ns_TESDataHandler_InitAllForms {
@@ -4580,7 +4570,6 @@ unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int auiArg1)
 }   // namespace ns_TESDataHandler_IsFormIDInUse
 
 // @f4 0x14011da20
-namespace ns_TESDataHandler_lambda_936d0afb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -4600,10 +4589,8 @@ int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* target
     }
     return 1;
 }
-}   // namespace ns_TESDataHandler_lambda_936d0afb_operator_call
 
 // @f4 0x14011da50
-namespace ns_TESDataHandler_lambda_936d0afb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -4623,7 +4610,6 @@ int TESDataHandler_lambda_936d0afb_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESDataHandler_lambda_936d0afb_helper_func_cdecl
 
 // @f4 0x14011da90
 namespace ns_TESDataHandler_lambda_a7c0039a_operator_call {
@@ -5017,7 +5003,6 @@ extern "C" int TESDataHandler_lambda_ad328526_operator_call(void* self, void* ob
 }   // namespace ns_TESDataHandler_lambda_ad328526_operator_call
 
 // @f4 0x14011e6a0
-namespace ns_TESDataHandler_lambda_e042c936_operator_call {
 uint64_t TESDataHandler_ConstructObjectList(uint64_t, uint64_t, uint32_t);
 
 uint32_t TESDataHandler_lambda_e042c936_operator_call(uint64_t self, uint64_t apFile)
@@ -5030,7 +5015,6 @@ uint32_t TESDataHandler_lambda_e042c936_operator_call(uint64_t self, uint64_t ap
     *reinterpret_cast<uint8_t*>(value5) = 0;
     return 1;
 }
-}   // namespace ns_TESDataHandler_lambda_e042c936_operator_call
 
 // @f4 0x14011e700
 namespace ns_TESDataHandler_lambda_f8d35099_operator_call {
@@ -5344,7 +5328,6 @@ uint32_t TESDataHandler_lambda_b0b98d44_operator_call(uint64_t self, uint64_t ap
 }   // namespace ns_TESDataHandler_lambda_b0b98d44_operator_call
 
 // @f4 0x14011eae0
-namespace ns_TESDataHandler_lambda_b0b98d44_helper_func_cdecl {
 extern "C" {
     void TESRace_InitializeRootBehaviorGraphNames(void* param_rcx);
 }
@@ -5367,7 +5350,6 @@ int32_t TESDataHandler_lambda_b0b98d44_helper_func_cdecl(void* apRace)
 
     return 1;
 }
-}   // namespace ns_TESDataHandler_lambda_b0b98d44_helper_func_cdecl
 
 // @f4 0x14011eb20
 namespace ns_TESDataHandler_lambda_75764778_operator_call {
@@ -6292,7 +6274,6 @@ int Find_ArrayEqualFunctor_BSScrapArrayAllocator(const Arr* self, const uint32_t
 }   // namespace ns_Find_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14011fde0
-namespace ns_Find_unsigned_int_BSScrapArrayAllocator_unsigned_int {
 uint32_t Find_unsigned_int_BSScrapArrayAllocator_unsigned_int(uint8_t* arr, const uint32_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x18);
@@ -6305,7 +6286,6 @@ uint32_t Find_unsigned_int_BSScrapArrayAllocator_unsigned_int(uint8_t* arr, cons
     }
     return idx;
 }
-}   // namespace ns_Find_unsigned_int_BSScrapArrayAllocator_unsigned_int
 
 // @f4 0x14011fe30
 namespace ns_Find_BGSHotloadCompletedEvent_ArrayEqualFunctor {
@@ -6406,7 +6386,6 @@ uint32_t Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent(BSTEventSinkTESD
 }   // namespace ns_Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent
 
 // @f4 0x14011ff70
-namespace ns_Find_NavMesh_BSScrapArrayAllocator {
 int32_t Find_NavMesh_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -6420,10 +6399,8 @@ int32_t Find_NavMesh_BSScrapArrayAllocator(const void* self, const uint64_t* val
     }
     return idx;
 }
-}   // namespace ns_Find_NavMesh_BSScrapArrayAllocator
 
 // @f4 0x14011ffc0
-namespace ns_Find_NavMesh_BSScrapArrayAllocator_NavMesh {
 // Find_NavMesh_BSScrapArrayAllocator_NavMesh: qword-key linear search, implicit start=0; address-unique stand-in (L11/L45).
 struct ArrQword {
     void* vptr;
@@ -6439,10 +6416,8 @@ int Find_NavMesh_BSScrapArrayAllocator_NavMesh(const ArrQword* self, const uint6
         if (((const uint64_t*)self->data)[i] == *key) index = i;
     return index;
 }
-}   // namespace ns_Find_NavMesh_BSScrapArrayAllocator_NavMesh
 
 // @f4 0x140120010
-namespace ns_Find_TESFile_BSScrapArrayAllocator {
 int32_t Find_TESFile_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -6456,7 +6431,6 @@ int32_t Find_TESFile_BSScrapArrayAllocator(const void* self, const uint64_t* val
     }
     return idx;
 }
-}   // namespace ns_Find_TESFile_BSScrapArrayAllocator
 
 // @f4 0x140120060
 namespace ns_Find_TESFile_ArrayEqualFunctor {
@@ -6486,7 +6460,6 @@ uint32_t Find_TESFile_ArrayEqualFunctor(TESFilePtrArray& array, TESFile*& key, u
 }   // namespace ns_Find_TESFile_ArrayEqualFunctor
 
 // @f4 0x1401200b0
-namespace ns_Find_TESFile_BSScrapArrayAllocator_TESFile {
 struct PointerTable
 {
     void* allocator;
@@ -6513,10 +6486,8 @@ uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* table, c
     }
     return found;
 }
-}   // namespace ns_Find_TESFile_BSScrapArrayAllocator_TESFile
 
 // @f4 0x140120100
-namespace ns_Find_TESForm_BSScrapArrayAllocator {
 int32_t Find_TESForm_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -6530,10 +6501,8 @@ int32_t Find_TESForm_BSScrapArrayAllocator(const void* self, const uint64_t* val
     }
     return idx;
 }
-}   // namespace ns_Find_TESForm_BSScrapArrayAllocator
 
 // @f4 0x140120150
-namespace ns_Find_TESWorldSpace {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6548,7 +6517,6 @@ int32_t Find_TESWorldSpace(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_TESWorldSpace
 
 // @f4 0x1401201a0
 namespace ns_Find_TESDataHandler {
@@ -8682,7 +8650,6 @@ bool BSTScatterTableKernel_GetAt_BSPointerHandle_char(TableHeader* table, TableE
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESDataHandler_2
 
 // @f4 0x140121a00
-namespace ns_BSTScatterTableKernel_GetAt_BSResource_Stream_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
 {
@@ -8712,7 +8679,6 @@ bool BSTScatterTableKernel_GetAt_Stream(HashTableHeader* table, HashEntry* entri
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSResource_Stream_NoOpPreviousValueFunctor
 
 // @f4 0x140121a70
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Insert_TESTopic {
@@ -8903,7 +8869,6 @@ bool IsInArray_TESFile_BSTArrayHeapAllocator_TESFile(TESFilePtrArray& array, TES
 }   // namespace ns_IsInArray_TESFile_BSTArrayHeapAllocator_TESFile
 
 // @f4 0x140121d90
-namespace ns_IsInArray_TESForm_BSScrapArrayAllocator {
 struct SearchArray
 {
     uint8_t unknown000[0x8];
@@ -8923,10 +8888,8 @@ bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* ta
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESForm_BSScrapArrayAllocator
 
 // @f4 0x140121df0
-namespace ns_IsInArray_TESForm_BSScrapArrayAllocator_TESForm {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
@@ -8948,7 +8911,6 @@ bool PointerArrayHolder::Contains(void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESForm_BSScrapArrayAllocator_TESForm
 
 // @f4 0x140121e50
 namespace ns_IsInArray_BSFixedString_ArrayEqualFunctor {
@@ -10643,7 +10605,6 @@ NamedFormRef* NamedFormRef::BSTScatterTableDefaultKVStorage_ctor_BSResource(cons
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResource
 
 // @f4 0x1401239b0
-namespace ns_BSTScatterTableEntry_ctor_BSFixedString_TESForm {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -10662,7 +10623,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSFixedString_TESForm(uint64_t a, 
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_TESForm
 
 // @f4 0x1401239f0
 namespace ns_BSTScatterTableEntry_ctor_BSResource {
@@ -10981,7 +10941,6 @@ BGSStoryManagerTreeForm::BGSStoryManagerTreeForm() : value(0)
 }   // namespace ns_BGSStoryManagerTreeForm_ctor
 
 // @f4 0x140124060
-namespace ns_InitJL_ctor {
 uint64_t BSJobs_JobList_ctor(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
 
 uint64_t InitJL_ctor(uint64_t self, uint64_t arName, uint64_t apHandler)
@@ -10990,7 +10949,6 @@ uint64_t InitJL_ctor(uint64_t self, uint64_t arName, uint64_t apHandler)
     *reinterpret_cast<uint64_t*>(self + 0x8) = apHandler;
     return self;
 }
-}   // namespace ns_InitJL_ctor
 
 // @f4 0x140124190
 namespace ns_NavMeshArray_ctor {
@@ -11714,19 +11672,15 @@ void BSTScatterTableEntry_dtor_Stream(Object* object)
 }   // namespace ns_BSTScatterTableEntry_dtor_Stream
 
 // @f4 0x140124c70
-namespace ns_BSTScatterTableKernel_dtor_BSResource {
 void BSTScatterTableKernel_dtor_BSResource()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_BSResource
 
 // @f4 0x140124c80
-namespace ns_BSTScatterTableScrapAllocator_dtor_char {
 // Does nothing (an empty override or callback).
 void BSTScatterTableScrapAllocator_dtor_char()
 {
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_dtor_char
 
 // @f4 0x140124c90
 namespace ns_BSTScrapHashMap_dtor_char {
@@ -11767,15 +11721,12 @@ void BSTSingletonSDMBase_dtor_TESDataHandler()
 }   // namespace ns_BSTSingletonSDMBase_dtor_TESDataHandler
 
 // @f4 0x140124cc0
-namespace ns_BSTSingletonSDMOpStaticBuffer_TESDataHandler_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_TESDataHandler_dtor()
 {
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_TESDataHandler_dtor
 
 // @f4 0x140124cd0
-namespace ns_BSTSmartPointer_dtor_IVirtualMachine {
 class BSTSmartPointer_dtor_IVirtualMachine_Object
 {
 public:
@@ -11796,7 +11747,6 @@ void BSTSmartPointer_dtor_IVirtualMachine_Ptr::BSTSmartPointer_dtor_IVirtualMach
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->DeleteThis(1);
 }
-}   // namespace ns_BSTSmartPointer_dtor_IVirtualMachine
 
 // @f4 0x140124cf0
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -11876,12 +11826,10 @@ void NiTList_TESForm_dtor(void* self) { NiTPointerListBase_DFALL_NiTListItem_TES
 }   // namespace ns_NiTList_TESForm_dtor
 
 // @f4 0x140124d60
-namespace ns_NiTListBase_DFALL_NiTListItem_TESForm_TESForm_dtor {
 // Does nothing (an empty override or callback).
 void NiTListBase_DFALL_NiTListItem_TESForm_TESForm_dtor()
 {
 }
-}   // namespace ns_NiTListBase_DFALL_NiTListItem_TESForm_TESForm_dtor
 
 // @f4 0x140124d70
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_dtor {
@@ -12513,7 +12461,6 @@ extern "C" std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign_Struc
 }   // namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign
 
 // @f4 0x140125840
-namespace ns_BSContainer_ArrayElementDeleter_TESForm_operator_call {
 int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -12522,10 +12469,8 @@ int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_TESForm_operator_call
 
 // @f4 0x1401258d0
-namespace ns_std_Func_class_operator_call_char {
 struct FuncBase {
     virtual void Copy() = 0;
     virtual void Move() = 0;
@@ -12545,7 +12490,6 @@ void FuncClass::std_Func_class_operator_call_char(const char* apFirst, const cha
     }
     pImpl->DoCall(apFirst, apSecond);
 }
-}   // namespace ns_std_Func_class_operator_call_char
 
 // @f4 0x140125910
 namespace ns_std_default_delete_InitJL_operator_call {
@@ -13665,7 +13609,6 @@ uint32_t BSTArray_TESForm_BSScrapArrayAllocator_Add(ScrapArray* array, void** el
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_Add
 
 // @f4 0x140126820
-namespace ns_BSTArray_Add_BSTSmartPointer_NavMesh {
 // An object with an intrusive reference count at +0x30.
 struct CountedObject {
     void* m_unk00;
@@ -13706,7 +13649,6 @@ uint32_t CountedPointerArray::BSTArray_Add_BSTSmartPointer_NavMesh(const Counted
         new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(a_item);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTSmartPointer_NavMesh
 
 // @f4 0x140126890
 namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add {
@@ -14057,7 +13999,6 @@ void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*crea
 }   // namespace ns_BSSimpleList_TESFile_AddTail
 
 // @f4 0x140126e70
-namespace ns_BSTArray_AddUninitialized_BGSHotloadCompletedEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -14074,7 +14015,6 @@ uint32_t BSTArray_AddUninitialized_BGSHotloadCompletedEvent(BhkNPCollisionObject
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSHotloadCompletedEvent
 
 // @f4 0x140126eb0
 namespace ns_BSTArray_AddUninitialized_TESDataHandlerPostBuildFileListEvent {
@@ -14326,7 +14266,6 @@ void* DFALL_NiTListItem_TESForm_Allocate()
 }   // namespace ns_DFALL_NiTListItem_TESForm_Allocate
 
 // @f4 0x140127220
-namespace ns_BSstristr_TESDataHandler {
 char* BSstristr(char* apString1, const char* apString2);
 
 // src: PC_PDB_2019 0x140127220
@@ -14344,7 +14283,6 @@ char* BSstristr(char* apString1, const char* apString2) {
     }
     return 0;
 }
-}   // namespace ns_BSstristr_TESDataHandler
 
 // @f4 0x140127460
 namespace ns_BSTArray_Clear_BGSHotloadCompletedEvent {
@@ -14690,7 +14628,6 @@ void ArrayPair::Clear() { first.Clear(); second.Clear(); }
 }   // namespace ns_TESFileCollection_Clear
 
 // @f4 0x140127920
-namespace ns_BGSRelationship_ClearRelationshipMap {
 // addr: 0x140127920
 // src: public PDB name BGSRelationship::ClearRelationshipMap, PC_PDB_2019 0x140127920
 
@@ -14733,7 +14670,6 @@ void BGSRelationship_ClearRelationshipMap()
     BGSRelationship_RelationshipMap.free = BGSRelationship_RelationshipMap.capacity;
     BGSRelationship_RelationshipMap.good = BGSRelationship_RelationshipMap.capacity;
 }
-}   // namespace ns_BGSRelationship_ClearRelationshipMap
 
 // @f4 0x1401279c0
 namespace ns_BSLensFlareSpriteRenderData_ClearTexture {

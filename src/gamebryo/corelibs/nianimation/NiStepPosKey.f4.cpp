@@ -80,7 +80,6 @@ NiAnimationKey* NiStepPosKey::CreateFromStream(NiStream& stream, unsigned int ui
 }   // namespace ns_NiStepPosKey_CreateFromStream
 
 // @f4 0x141c515d0
-namespace ns_NiStepPosKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -111,7 +110,6 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiStepPosKey_CreateArray
 
 // @f4 0x141c516d0
 namespace ns_NiStepPosKey_Insert {

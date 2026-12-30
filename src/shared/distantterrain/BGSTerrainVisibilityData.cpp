@@ -13,9 +13,7 @@
 #include "types/BSBitFieldHeapAllocator.h"
 
 // @f4 0x1407cb1a0
-namespace ns_BGSTerrainVisibilityData_ctor_BSBitField {
 void* BGSTerrainVisibilityData_ctor_BSBitField(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSTerrainVisibilityData_ctor_BSBitField
 
 // @f4 0x1407cb1b0
 namespace ns_BGSTerrainVisibilityData_ctor {

@@ -66,7 +66,6 @@ bool BGSCameraShot_lambda_4b841932_operator_call(void* unused, Record** recordSl
 }   // namespace ns_BGSCameraShot_lambda_4b841932_operator_call
 
 // @f4 0x1404a2bf0
-namespace ns_BGSCameraShot_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -90,10 +89,8 @@ int BGSCameraShot_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_BGSCameraShot_lambda_b4f61d57_operator_call
 
 // @f4 0x1404a2c50
-namespace ns_BGSCameraShot_lambda_8070c6ed_operator_call {
 // BGSCameraShot_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -123,7 +120,6 @@ uint32_t Callback::BGSCameraShot_lambda_8070c6ed_operator_call(void* a_key, Item
     }
     return 1;
 }
-}   // namespace ns_BGSCameraShot_lambda_8070c6ed_operator_call
 
 // @f4 0x1404a2c90
 namespace ns_BGSCameraShot_ctor {
@@ -1062,9 +1058,7 @@ void BGSCameraShot_SetEnableFOVChange(unsigned char auiArg0)
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
 // @f4 0x1404a5620
-namespace ns_BGSCameraShot_lambda_26123e6f_ctor {
 void* BGSCameraShot_lambda_26123e6f_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSCameraShot_lambda_26123e6f_ctor
 
 // @f4 0x1404a5630
 namespace ns_BGSCameraShot_lambda_26123e6f_operator_call {
@@ -1833,7 +1827,6 @@ bool BGSCameraShot_GetPosFollowsTarget(const Record* record)
 }   // namespace ns_BGSCameraShot_GetPosFollowsTarget
 
 // @f4 0x1404a6280
-namespace ns_NiTransformData_GetRotAnim {
 // src: reasoned name
 struct Entry {
     char unknown000[0x10];
@@ -1856,10 +1849,8 @@ void* Entry::NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uin
     *outKind = kind;
     return data;
 }
-}   // namespace ns_NiTransformData_GetRotAnim
 
 // @f4 0x1404a62a0
-namespace ns_NiTransformInterpolator_GetRotData {
 uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
@@ -1878,10 +1869,8 @@ uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, u
     *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
     return value1;
 }
-}   // namespace ns_NiTransformInterpolator_GetRotData
 
 // @f4 0x1404a62d0
-namespace ns_BGSCameraShot_GetRotFollowsTarget {
 class Unk4A62D0 {
 public:
     unsigned char BGSCameraShot_GetRotFollowsTarget();
@@ -1920,7 +1909,6 @@ unsigned char Unk4A62D0::BGSCameraShot_GetRotFollowsTarget()
 {
     return (unk6C & 2) != 0;
 }
-}   // namespace ns_BGSCameraShot_GetRotFollowsTarget
 
 // @f4 0x1404a62e0
 namespace ns_BGSCameraShot_GetStartAtTimeZero {
@@ -1950,15 +1938,12 @@ unsigned char BGSCameraShot_GetStartAtTimeZero(const Record* record)
 }   // namespace ns_BGSCameraShot_GetStartAtTimeZero
 
 // @f4 0x1404a62f0
-namespace ns_BGSCameraShot_GetTargetPercentBetweenActors {
 float BGSCameraShot_GetTargetPercentBetweenActors(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x84);
 }
-}   // namespace ns_BGSCameraShot_GetTargetPercentBetweenActors
 
 // @f4 0x1404a6300
-namespace ns_BSSpring_SpringState_float_Reset {
 struct Vector
 {
     float x, y, z;
@@ -1971,7 +1956,6 @@ void InitializeUnitZ(Vector* value)
     value->y = 0.0f;
     value->z = 1.0f;
 }
-}   // namespace ns_BSSpring_SpringState_float_Reset
 
 // @f4 0x1404a6310
 namespace ns_BSSpring_SpringState_NiPoint3_Reset {
@@ -2249,14 +2233,12 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 }   // namespace ns_NiAVObject_SetWorldRotate
 
 // @f4 0x1404a6880
-namespace ns_NiAVObject_SetWorldTranslate {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* src) {
     dest[40] = src[0];
     dest[41] = src[1];
     dest[42] = src[2];
 }
-}   // namespace ns_NiAVObject_SetWorldTranslate
 
 // @f4 0x1429cf6b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot {
@@ -2279,7 +2261,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCam
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot
 
 // @f4 0x1429cf6e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCameraShot {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2287,7 +2268,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCameraShot
 
 // @f4 0x1429cf6f0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot();
@@ -2380,7 +2360,6 @@ void init_DEG_1_BGSCameraShot()
 }   // namespace ns_init_DEG_1_BGSCameraShot
 
 // @f4 0x1429cf790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraShot {
 extern unsigned char EmptyIdentifierSC_BGSCameraShot[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2388,7 +2367,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraShot()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCameraShot, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraShot
 
 // @f4 0x1429cf800
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot {

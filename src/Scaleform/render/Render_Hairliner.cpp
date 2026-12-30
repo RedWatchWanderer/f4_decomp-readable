@@ -383,7 +383,6 @@ void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_PathType(char* apThi
 }
 
 // @f4 0x142390030
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType {
 struct Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item
 {
     uint8_t data[0x18];
@@ -402,7 +401,6 @@ Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item* Scaleform_Render_Ar
 {
     return &pages[index >> 4][index & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType
 
 // @f4 0x142390050
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner(char* apThis, unsigned __int64 auiIndex)
@@ -523,7 +521,6 @@ extern "C" void Scaleform_Render_Hairliner_AddVertex(Cls* self, float a, float b
 }   // namespace ns_Scaleform_Render_Hairliner_AddVertex
 
 // @f4 0x142390220
-namespace ns_Scaleform_Render_Hairliner_Clear {
 extern void Scaleform_Render_LinearHeap_ClearAndRelease(void* owner);
 
 struct BoundsTableEntry {
@@ -577,7 +574,6 @@ void Scaleform_Render_Hairliner_Clear(BoundsTable* set)
     set->maxY = -1e30f;
     Scaleform_Render_LinearHeap_ClearAndRelease(set->owner);
 }
-}   // namespace ns_Scaleform_Render_Hairliner_Clear
 
 // @f4 0x1423903f0
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoChainType_8_Render_Hairliner {
@@ -928,7 +924,6 @@ void Hairliner::FinalizePath(unsigned, unsigned, bool, bool)
 }   // namespace ns_Scaleform_Render_Hairliner_FinalizePath
 
 // @f4 0x142390670
-namespace ns_Scaleform_Render_Hairliner_GetLastX {
 struct Scaleform_Render_Hairliner_GetLastX_Entry
 {
     float    value;
@@ -951,10 +946,8 @@ float Scaleform_Render_Hairliner_GetLastX_Deque::Scaleform_Render_Hairliner_GetL
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_Hairliner_GetLastX
 
 // @f4 0x1423906a0
-namespace ns_Scaleform_Render_Hairliner_GetLastY {
 struct Scaleform_Render_Hairliner_GetLastY_Entry
 {
     float    first;
@@ -977,7 +970,6 @@ float Scaleform_Render_Hairliner_GetLastY_Deque::Scaleform_Render_Hairliner_GetL
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_Hairliner_GetLastY
 
 // @f4 0x1423906d0
 namespace ns_Scaleform_Render_Hairliner_GetMesh {
@@ -1039,7 +1031,6 @@ int Scaleform_Render_Hairliner_GetMeshTriangleCount(Obj* self) { return self->m_
 }   // namespace ns_Scaleform_Render_Hairliner_GetMeshTriangleCount
 
 // @f4 0x142390710
-namespace ns_Scaleform_Render_Hairliner_GetMeshVertexCount {
 struct Record
 {
     int unk00;
@@ -1078,7 +1069,6 @@ int Scaleform_Render_Hairliner_GetMeshVertexCount(const Record* record)
 {
     return record->unk78;
 }
-}   // namespace ns_Scaleform_Render_Hairliner_GetMeshVertexCount
 
 // @f4 0x142390720
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner {

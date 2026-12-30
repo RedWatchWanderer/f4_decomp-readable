@@ -38,7 +38,6 @@ void bnet_AccessToken_dtor(Object* apArg1)
 }   // namespace ns_bnet_AccessToken_dtor
 
 // @f4 0x142650350
-namespace ns_bnet_AccessToken_ctor_int {
 struct Codec {
     void bnet_impl_detail_FixedString_ctor_char_1100(void* source, uint32_t kind);
     Codec* bnet_AccessToken_ctor_int(void* source, uint32_t kind);
@@ -209,7 +208,6 @@ Codec* Codec::bnet_AccessToken_ctor_int(void* source, uint32_t kind)
     }
     return this;
 }
-}   // namespace ns_bnet_AccessToken_ctor_int
 
 // @f4 0x1426503e0
 namespace ns_bnet_AccessToken_ctor {

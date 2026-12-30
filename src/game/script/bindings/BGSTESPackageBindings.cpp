@@ -83,7 +83,6 @@ int BGSTESPackageBindings_lambda_2e5344d4_operator_call(Target** slot)
 }   // namespace ns_BGSTESPackageBindings_lambda_2e5344d4_operator_call
 
 // @f4 0x141447cc0
-namespace ns_BGSTESPackageBindings_lambda_6446c955_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -103,10 +102,8 @@ int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e*
     }
     return 1;
 }
-}   // namespace ns_BGSTESPackageBindings_lambda_6446c955_operator_call
 
 // @f4 0x141447cf0
-namespace ns_BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -126,7 +123,6 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl
 
 // @f4 0x141447d20
 namespace ns_GameScript_mem_Package_GetTemplate {
@@ -147,7 +143,6 @@ void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key
 }   // namespace ns_GameScript_mem_Package_GetTemplate
 
 // @f4 0x141447d50
-namespace ns_GameScript_BindTESPackageTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -157,7 +152,6 @@ void GameScript_BindTESPackageTypeToScript(Holder* holder)
 {
     holder->sink->Report(82, "Package");
 }
-}   // namespace ns_GameScript_BindTESPackageTypeToScript
 
 // @f4 0x141447f40
 namespace ns_GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest {
@@ -202,7 +196,6 @@ int BGSTESPackageBindings_lambda_76b393aa_operator_call(void* apArg1)
 }   // namespace ns_BGSTESPackageBindings_lambda_76b393aa_operator_call
 
 // @f4 0x141448520
-namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings {
 struct RefCounted
 {
     virtual ~RefCounted();
@@ -316,7 +309,6 @@ void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
 }
-}   // namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings
 
 // @f4 0x141448610
 namespace ns_BGSTESPackageBindings_lambda_fcadbb6b_operator_call {
@@ -464,7 +456,6 @@ bool BSScript_NativeFunction0_TESPackage_TESPackage_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_HasStub
 
 // @f4 0x141448b00
-namespace ns_BSScript_SelfTraits_TESPackage_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESPackage_IsValid();
@@ -476,7 +467,6 @@ bool NiObject::BSScript_SelfTraits_TESPackage_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESPackage_IsValid
 
 // @f4 0x141448b10
 namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_MarshallAndDispatch {

@@ -26,7 +26,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x140ad5aa0
-namespace ns_HUDSubtitleText_SetColor {
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
 extern "C" void BSGFxShaderFXTarget_SetUseAlphaForDropshadow(void* self, bool a);
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(void* self, int a, int b, int c, float d);
@@ -49,7 +48,6 @@ extern "C" void HUDSubtitleText_SetColor(Cls* self)
     BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(&self->unk_1a8, uSubtitleR_uValue_str, uSubtitleG_uValue_str, uSubtitleB_uValue_str, f);
     BSGFxShaderFXTarget_SetUseAlphaForDropshadow(&self->unk_1a8, true);
 }
-}   // namespace ns_HUDSubtitleText_SetColor
 
 // @f4 0x140ad5b30
 namespace ns_GetDefaultFontSize {
@@ -3251,7 +3249,6 @@ void BSTEventSource_HUDSubtitleDisplayEvent_RegisterSink(RegistrationLists* list
 }   // namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_RegisterSink
 
 // @f4 0x140ad90c0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDSubtitleDisplayEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDSubtitleDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3265,7 +3262,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDSubtitleDisplayEvent(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDSubtitleDisplayEvent
 
 // @f4 0x140ad9120
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDSubtitleDisplayEvent {
@@ -3677,7 +3673,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSub
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSubtitleText
 
 // @f4 0x142a81740
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDSubtitleText {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3685,10 +3680,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDSubtitleText
 
 // @f4 0x142a81750
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDSubtitleText {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3701,7 +3694,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDSubtitleText
 
 // @f4 0x142a817a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDSubtitleText {
@@ -3726,7 +3718,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDSubtitleTex
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDSubtitleText
 
 // @f4 0x142a817c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDSubtitleText {
 extern unsigned char EmptyIdentifierSC_HUDSubtitleText[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3734,10 +3725,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDSubtitleText()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDSubtitleText, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDSubtitleText
 
 // @f4 0x142bcb0e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSubtitleText {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3752,7 +3741,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSubtitleText
 
 // @f4 0x142bcb140
 // Same code as 0x140043a30 (matched). Original name unknown.

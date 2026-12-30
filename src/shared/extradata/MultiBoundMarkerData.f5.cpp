@@ -8,7 +8,6 @@
 #include "shared/HandleManager.h"
 
 // @f4 0x1400df190
-namespace ns_MultiBoundMarkerData_CreateRoomForRef {
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {
@@ -272,4 +271,3 @@ BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle aRef) {
   }
   return room;
 }
-}   // namespace ns_MultiBoundMarkerData_CreateRoomForRef

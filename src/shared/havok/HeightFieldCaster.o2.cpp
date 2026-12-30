@@ -8,7 +8,6 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x140067af0
-namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?addHit@hknpFlippedGetClosestPointsQueryCollector@@UEAAXAEBUhknpCollisionResult@@@Z
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
@@ -69,4 +68,3 @@ void hknpFlippedGetClosestPointsQueryCollector::addHit(hknpCollisionResult const
 	m_childCollector->addHit(hit);
 	m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
 }
-}   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit

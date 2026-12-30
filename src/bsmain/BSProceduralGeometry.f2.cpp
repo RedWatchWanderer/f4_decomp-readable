@@ -224,7 +224,6 @@ void GetMidpoint(const GenerationParams& arParams, NiPoint3& arMidpoint)
 }   // namespace ns_BSProceduralGeometry_BendableSpline_GetMidpoint
 
 // @f4 0x141cdae20
-namespace ns_BSProceduralGeometry_Lightning_operator_eq_ProcessParams {
 struct Params
 {
     float v0;                           // 0x00
@@ -244,7 +243,6 @@ bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Para
     return v0 == o.v0 && v1 == o.v1 && v2 == o.v2 && v3 == o.v3 && v4 == o.v4
         && flag0 == o.flag0 && flag1 == o.flag1;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_ProcessParams
 
 // @f4 0x141cdc830
 namespace ns_BSProceduralGeometry_Lightning_OffsetHelper {

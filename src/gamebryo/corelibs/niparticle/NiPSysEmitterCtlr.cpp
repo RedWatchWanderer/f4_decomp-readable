@@ -641,7 +641,6 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 }
 
 // @f4 0x141c5e230
-namespace ns_NiPSysEmitterCtlr_ProcessClone {
 uint64_t NiPSysModifierCtlr_ProcessClone();
 class DispatchInterface_24 {
 public:
@@ -690,7 +689,6 @@ uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
     return callResult2;
 }
-}   // namespace ns_NiPSysEmitterCtlr_ProcessClone
 
 // @f4 0x141c5e270
 namespace ns_NiPSysEmitterCtlr_ctor {
@@ -1011,11 +1009,9 @@ void CreateNS_NiPSysEmitterCtlr_Create(void)
 }
 
 // @f4 0x141c5e7c0
-namespace ns_NiPointer_NiPSysEmitterCtlrData_ctor {
 struct RefObj { void* vt; volatile long refCount; };
 struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
 RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
-}   // namespace ns_NiPointer_NiPSysEmitterCtlrData_ctor
 
 // @f4 0x141c5e7e0
 namespace ns_NiPointer_NiPSysEmitterCtlrData_dtor {

@@ -182,7 +182,6 @@ int hkbStateDependentModifier::getMaxNumChildren(int flags)
 }   // namespace ns_hkbStateDependentModifier_getMaxNumChildren
 
 // @f4 0x141f54a10
-namespace ns_hkbStateDependentModifier_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -236,7 +235,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
         }
     }
 }
-}   // namespace ns_hkbStateDependentModifier_getChildren
 
 // @f4 0x141f54af0
 namespace ns_hkbStateDependentModifier_cloneNode {
@@ -289,7 +287,6 @@ void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOu
 }   // namespace ns_hkbStateDependentModifier_modify
 
 // @f4 0x141f54b70
-namespace ns_hkbStateDependentModifier_predictiveModify {
 struct Holder {
     uint8_t unk00[0x70];
     void* ptr;
@@ -302,7 +299,6 @@ void hkbStateDependentModifier_predictiveModify(Holder* holder, void* dest) {
     if (holder->flag != 0 && holder->ptr != 0)
         hkbModifierUtils_modify(dest, holder->ptr);
 }
-}   // namespace ns_hkbStateDependentModifier_predictiveModify
 
 // @f4 0x141f54ba0
 typedef uint16_t hkUint16;

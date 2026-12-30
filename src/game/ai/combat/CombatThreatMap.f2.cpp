@@ -13,7 +13,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1410a6580
-namespace ns_CombatThreat_GetThreatHeading {
 extern "C" float sinf_2(float x);
 extern "C" float cosf_2(float x);
 extern "C" void NiPoint3_Unitize(void* self);
@@ -47,7 +46,6 @@ extern "C" void CombatThreat_GetThreatHeading(Cls* self, float* out)
     out[2] = 0.0f;
     NiPoint3_Unitize(out);
 }
-}   // namespace ns_CombatThreat_GetThreatHeading
 
 // @f4 0x1410a6a90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -149,7 +149,6 @@ void hclTransformSetUsageTracker::trackClothDataTransformSetUsage(hclClothData* 
 }   // namespace ns_hclTransformSetUsageTracker_trackClothDataTransformSetUsage
 
 // @f4 0x141fb1c20
-namespace ns_hkArrayUtil_destruct_hclTransformSetUsageTracker {
 struct Half_hclTransformSetUsage_TransformTracker_dtor
 {
     ~Half_hclTransformSetUsage_TransformTracker_dtor();
@@ -168,7 +167,6 @@ void hkArrayUtil_destruct_hclTransformSetUsageTracker(Pair* elements, int32_t co
     for (int32_t i = count - 1; i >= 0; --i)
         elements[i].~Pair();
 }
-}   // namespace ns_hkArrayUtil_destruct_hclTransformSetUsageTracker
 
 // @f4 0x141fb1e40
 namespace ns_hclTransformSetUsageTracker_dtor {

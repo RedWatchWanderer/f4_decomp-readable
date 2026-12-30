@@ -696,7 +696,6 @@ void Case0(const BoxAxes &box, int i, int j, int k, float point[3], const float 
 }   // namespace ns_Case0
 
 // @f4 0x141bfdc60
-namespace ns_Case00 {
 // Case00: projects a point onto face `axis` of an axis-aligned box (half extents at +0x30), returning the ray
 // parameter for that axis, then clamps the two other axes into the box and adds the squared clamp distance.
 
@@ -732,4 +731,3 @@ void BoxShape::Case00(int axis, int axisB, int axisC, float* point, const float*
     ClampAxis(this, axisB, point, distSq);
     ClampAxis(this, axisC, point, distSq);
 }
-}   // namespace ns_Case00

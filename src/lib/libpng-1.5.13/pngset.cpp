@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x142466ad0
-namespace ns_png_set_bKGD {
 struct PngReadState;
 struct PngPaletteEntry;
 struct PngTextEntry;
@@ -81,7 +80,6 @@ extern "C" void png_set_bKGD(PngReadState* png, PngInfo* info, PngColor* backgro
     info->background = *background;
     info->valid |= kBackgroundValid;
 }
-}   // namespace ns_png_set_bKGD
 
 // @f4 0x142466fc0
 namespace ns_png_set_gAMA_fixed {
@@ -174,7 +172,6 @@ void png_set_sRGB(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 
 // @f4 0x142467960
-namespace ns_png_set_sRGB_gAMA_and_cHRM {
 struct Arg1;
 
 struct Arg1
@@ -201,7 +198,6 @@ void png_set_sRGB_gAMA_and_cHRM(unsigned __int64 auiArg0, Arg1* apArg1, unsigned
 	}
 	}
 }
-}   // namespace ns_png_set_sRGB_gAMA_and_cHRM
 
 // @f4 0x142467df0
 namespace ns_png_set_tIME {

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141c73640
-namespace ns_NiPSysGravityStrengthCtlr_CreateObject {
 struct Object {
     void* vtable;
 };
@@ -40,4 +39,3 @@ Object* NiPSysGravityStrengthCtlr_CreateObject()
     }
     return result;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_CreateObject

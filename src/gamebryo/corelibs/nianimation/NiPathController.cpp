@@ -296,7 +296,6 @@ void NiPathController::CopyMembers(NiPathController* pkDest, NiCloningProcess& k
 }   // namespace ns_NiPathController_CopyMembers
 
 // @f4 0x141c405a0
-namespace ns_NiPathController_LoadBinary {
 // The part of the writer's vtable this function uses.  src: reasoned name
 struct ChunkWriter;
 
@@ -351,7 +350,6 @@ void NiPathController_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
     NiStream_ReadLinkID(aRecord);
     NiStream_ReadLinkID(aRecord);
 }
-}   // namespace ns_NiPathController_LoadBinary
 
 // @f4 0x141c40680
 namespace ns_NiPathController_LinkObject {
@@ -503,7 +501,6 @@ bool NiPathController::NiPathController_RegisterStreamables(NiStream& stream)
 }   // namespace ns_NiPathController_RegisterStreamables
 
 // @f4 0x141c407e0
-namespace ns_NiPathController_SaveBinary {
 uint64_t NiTimeController_SaveBinary();
 class DispatchInterface141c407e0_31 {
 public:
@@ -609,7 +606,6 @@ uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
 }
-}   // namespace ns_NiPathController_SaveBinary
 
 // @f4 0x141c40b60
 namespace ns_NiPathController_dtor {
@@ -1539,7 +1535,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& st
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController
 
 // @f4 0x141c42480
-namespace ns_NiBinaryStreamSaveEnum_NiPathController_BankDir {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1553,7 +1548,6 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_NiPathController_BankDir
 
 // @f4 0x141c424a0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController {

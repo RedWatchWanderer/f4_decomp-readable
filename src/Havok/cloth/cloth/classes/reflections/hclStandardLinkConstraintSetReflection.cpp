@@ -186,7 +186,6 @@ struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,un
 }   // namespace ns_hclStandardLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e02440
-namespace ns_hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate {
 struct Element { unsigned int values[3]; };
 struct Allocator
 {
@@ -213,7 +212,6 @@ void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(All
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141e024a0
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet {

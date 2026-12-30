@@ -227,7 +227,6 @@ void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlanne
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface
 
 // @f4 0x142549230
-namespace ns_MovementPlannerAgentNavmeshBounds_RegisterWithController {
 struct Setter {
     void* f00;
     void* f08;
@@ -241,17 +240,14 @@ struct Setter {
 void MovementPlannerAgentNavmeshBounds_RegisterWithController(Setter* self, void* value) {
     self->value30 = value;
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_RegisterWithController
 
 // @f4 0x142549240
-namespace ns_MovementPlannerAgentNavmeshBounds_UnregisterWithController {
 struct Obj {
     char m_pad_0x0[0x30];
     void* m_value;
 };
 
 void MovementPlannerAgentNavmeshBounds_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_UnregisterWithController
 
 // @f4 0x142549260
 namespace ns_MovementPlannerAgentNavmeshBounds_Activate {
@@ -314,13 +310,10 @@ void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
 unsigned char MovementPlannerAgentNavmeshBounds_GetAgentSaveType() { return 15; }
 
 // @f4 0x142549360
-namespace ns_MovementPlannerAgentNavmeshBounds_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementPlannerAgentNavmeshBounds_QClassAgentSaveType() { return 15; }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_QClassAgentSaveType
 
 // @f4 0x142549370
-namespace ns_MovementPlannerAgentNavmeshBounds_GetPlannerAgentType {
 struct Virtual2
 {
 	virtual void F0();
@@ -331,10 +324,8 @@ void MovementPlannerAgentNavmeshBounds_GetPlannerAgentType(char* apThis)
 {
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPlannerAgentType
 
 // @f4 0x142549390
-namespace ns_MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType {
 struct LocalBSTArray
 {
     void* vftable;
@@ -349,7 +340,6 @@ void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(LocalBSTArray* se
     LocalBSTArray* other = (LocalBSTArray*)((uint8_t*)self - 0x20);
     ((void (**)(LocalBSTArray*))other->vftable)[1](other);
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType
 
 // @f4 0x1425493b0
 namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta {
@@ -400,7 +390,6 @@ void MovementPlannerAgentNavmeshBounds_UpdateLargeDelta(MovementPlannerAgentNavm
 }
 
 // @f4 0x142549400
-namespace ns_MovementPlannerAgentNavmeshBounds_SetNewPath {
 // src: reasoned layout: the agent's movement data (slot 1 and slot 3 give two of its values)
 class NavmeshBoundsData {
 public:
@@ -438,7 +427,6 @@ void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* plan
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, value);
     planner->unk2F0 = (*agent)->data->Slot01();
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_SetNewPath
 
 // @f4 0x142549700
 namespace ns_MovementPlannerAgentNavmeshBounds_AddRestrictionsForRepath {
@@ -1596,7 +1584,6 @@ __int64 BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_mul(cons
 }
 
 // @f4 0x14254a8a0
-namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc {
 struct Entry168 {
     char bytes[0xA8];
 };
@@ -1607,7 +1594,6 @@ Entry168** BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc(E
     ++*iterator;
     return iterator;
 }
-}   // namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc
 
 // @f4 0x14254a8b0
 namespace BSContainer
@@ -1964,7 +1950,6 @@ void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
 
 // @f4 0x14254ad40
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1975,7 +1960,6 @@ void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, Movement
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14254ad60
@@ -2319,7 +2303,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds
 }
 
 // @f4 0x142c03a60
-namespace ns_atexit_autoRegisterMovementPlannerAgentNavmeshBounds {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -2329,7 +2312,6 @@ void atexit_autoRegisterMovementPlannerAgentNavmeshBounds()
 {
     autoRegisterMovementPlannerAgentNavmeshBounds = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPlannerAgentNavmeshBounds
 
 // @f4 0x142c03a70
 

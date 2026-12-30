@@ -42,7 +42,6 @@
 #include "types/IDLE_REPLAY_DELAY.h"
 
 // @f4 0x1405a9f10
-namespace ns_TESIdleManager_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -56,10 +55,8 @@ PairB220* TESIdleManager_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_TESIdleManager_lambda_3763db3e_ctor
 
 // @f4 0x1405a9f30
-namespace ns_TESIdleManager_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -82,17 +79,14 @@ bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESIdleManager_lambda_3763db3e_operator_call
 
 // @f4 0x1405a9f70
-namespace ns_TESIdleManager_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESIdleManager_lambda_3917b636_ctor
 
 // @f4 0x1405a9f80
 namespace ns_TESIdleManager_lambda_3917b636_operator_call {
@@ -154,7 +148,6 @@ Object* EVENT_COLLECT_FILTER_ctor_TESIdleManager(Object* apThis)
 }   // namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager
 
 // @f4 0x1405aa110
-namespace ns_EVENT_COLLECT_FILTER_ctor_uint {
 // A 32-bit value at +0x0 with a flag at +0x4 saying it is set.
 struct OptionalInt
 {
@@ -171,7 +164,6 @@ OptionalInt* OptionalInt::EVENT_COLLECT_FILTER_ctor_uint(int a_value)
 	m_set = true;
 	return this;
 }
-}   // namespace ns_EVENT_COLLECT_FILTER_ctor_uint
 
 // @f4 0x1405aa220
 namespace ns_TESIdleManager_AddLoadedIdle {
@@ -282,7 +274,6 @@ void TESIdleManager_RemoveLoadedIdle(Owner* owner, void* item)
 }   // namespace ns_TESIdleManager_RemoveLoadedIdle
 
 // @f4 0x1405aa330
-namespace ns_TESIdleManager_AddIdleForAction {
 struct TESIdleManager_AddIdleForAction_Source {
     char unknown0[0x28];
     uint32_t index;
@@ -315,7 +306,6 @@ void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_A
         table->slots[index] = value;
     }
 }
-}   // namespace ns_TESIdleManager_AddIdleForAction
 
 // @f4 0x1405aa550
 namespace ns_TESIdleManager_IsRootIdle {
@@ -2066,7 +2056,6 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_eb0f7f22
 
 // @f4 0x1405ac590
-namespace ns_Find_IDLE_ANIM_ROOT {
 int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -2080,7 +2069,6 @@ int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t star
     }
     return idx;
 }
-}   // namespace ns_Find_IDLE_ANIM_ROOT
 
 // @f4 0x1405ac5e0
 namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT {
@@ -2107,7 +2095,6 @@ int Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT(PointerArray* array
 }   // namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT
 
 // @f4 0x1405ac630
-namespace ns_Find_TESIdleForm {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2122,7 +2109,6 @@ int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_TESIdleForm
 
 // @f4 0x1405ac680
 namespace ns_BSTArray_ForEach_TESIdleForm {
@@ -2865,7 +2851,6 @@ extern "C" void IDLE_ANIM_ROOT_dtor(NiTLargeArray* self)
 }   // namespace ns_IDLE_ANIM_ROOT_dtor
 
 // @f4 0x1405ad0d0
-namespace ns_BSContainer_ArrayElementDeleter_TESIdleForm_operator_call {
 int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -2874,7 +2859,6 @@ int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Inter
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_TESIdleForm_operator_call
 
 // @f4 0x1405ad120
 namespace ns_ConditionItemIsTrueForActivateObjectCheck_operator_call {
@@ -3396,12 +3380,10 @@ void TESIdleFormPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1405adae0
-namespace ns_NiTMapBase_ClearValue_IDLE_ANIM_ROOT {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_IDLE_ANIM_ROOT()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_IDLE_ANIM_ROOT
 
 // @f4 0x1405adaf0
 namespace ns_NiTStringTemplateMap_ClearValue_NiTMap {
@@ -3479,7 +3461,6 @@ extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_DeleteItem
 
 // @f4 0x1405adbc0
-namespace ns_NiTMapBase_GetAt_IDLE_ANIM_ROOT {
 struct Cls {
     void** vtable;
     uint8_t unk08[8];
@@ -3502,7 +3483,6 @@ extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** out)
     }
     return false;
 }
-}   // namespace ns_NiTMapBase_GetAt_IDLE_ANIM_ROOT
 
 // @f4 0x1405adc80
 namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT {
@@ -3575,12 +3555,10 @@ bool ScrapPointerArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialRes
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1405add80
-namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual {
 bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual
 
 // @f4 0x1405adda0
 bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* left, const void* right)
@@ -3589,15 +3567,12 @@ bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* left
 }
 
 // @f4 0x1405addb0
-namespace ns_NiTStringTemplateMap_IsKeysEqual_NiTMap {
 bool NiTStringTemplateMap_IsKeysEqual_NiTMap(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_NiTMap
 
 // @f4 0x1405addd0
-namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex {
 struct LookupTable
 {
     uint8_t unknown000[8];
@@ -3611,18 +3586,14 @@ uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* 
         hash = hash * 33 + (char)tolower(*current);
     return hash % object->modulus;
 }
-}   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex
 
 // @f4 0x1405ade30
-namespace ns_NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT {
 unsigned int NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT
 
 // @f4 0x1405ade40
-namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiTMap {
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -3634,7 +3605,6 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, c
 
     return hash % divisor[2];
 }
-}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiTMap
 
 // @f4 0x1405ade70
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems {
@@ -3674,7 +3644,6 @@ NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiT
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem
 
 // @f4 0x1405adf50
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3692,7 +3661,6 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405adfb0
 namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT {
@@ -3821,7 +3789,6 @@ Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BST
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1405ae190
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3835,7 +3802,6 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x1405ae200
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt {
@@ -3953,7 +3919,6 @@ void init_DEG_1_TESIdleManager()
 }
 
 // @f4 0x1429d5ce0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESIdleManager {
 extern unsigned char EmptyIdentifierSC_TESIdleManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3961,7 +3926,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESIdleManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESIdleManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESIdleManager
 
 // @f4 0x1429d5cf0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager {
@@ -4044,7 +4008,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESIdleManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESIdleManager
 
 // @f4 0x142b6e3c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESIdleManager {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -4063,4 +4026,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESIdleManager

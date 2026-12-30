@@ -1223,7 +1223,6 @@ void hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141f9cbf0
-namespace ns_hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit {
 struct TableEntry
 {
     __m128 unk00;
@@ -1325,10 +1324,8 @@ void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused
     (&out->unk34)[0] = 1.0f;
     out->block10.values.value1c = scale;
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit
 
 // @f4 0x141f9d0f0
-namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -1362,7 +1359,6 @@ LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve
 
 // @f4 0x141f9d140
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize {

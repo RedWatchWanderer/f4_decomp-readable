@@ -342,7 +342,6 @@ bool BGSStandardSoundDef::DoAudibilityTest()
 }   // namespace ns_BGSStandardSoundDef_DoAudibilityTest
 
 // @f4 0x1404c23f0
-namespace ns_BGSStandardSoundDef_DoMultiResolve {
 // The argument reset.  src: traced callee
 extern "C" void BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(void* a1, int a2);
 
@@ -371,7 +370,6 @@ bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apD
     void* field8 = arg->m_pField8;
     return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
 }
-}   // namespace ns_BGSStandardSoundDef_DoMultiResolve
 
 // @f4 0x1404c2440
 namespace ns_BGSStandardSoundDef_DoGetMultiResolves {
@@ -751,7 +749,6 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(Poly
 }
 
 // @f4 0x1404c2ad0
-namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_BGSStandardSoundDef {
 // vtable of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>.  src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -799,7 +796,6 @@ uint32_t BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add(IDArray* array, BSReso
     }
     return result;
 }
-}   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_BGSStandardSoundDef
 
 // @f4 0x1404c2b40
 namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef {
@@ -893,7 +889,6 @@ void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundD
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy
 
 // @f4 0x1404c2c20
-namespace ns_BSISoundOutputModel_GetAudibility {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -912,7 +907,6 @@ void BSISoundOutputModel_GetAudibility(__int64 self)
     ((vc0*)((__int64)(self)))->s7();
     return;
 }
-}   // namespace ns_BSISoundOutputModel_GetAudibility
 
 // @f4 0x1404c2c30
 namespace ns_BGSSoundOutput_GetMaxAudibleDistance {
@@ -1215,7 +1209,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 }
 
 // @f4 0x142b6bff0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStandardSoundDef {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1230,7 +1223,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStandardSoundDef
 
 // @f4 0x142b6c080
 // Same code as 0x141b0f540 (matched). Original name unknown.

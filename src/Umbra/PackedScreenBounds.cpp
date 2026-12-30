@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x142924d80
-namespace ns_Umbra_PackedScreenBounds_set {
 struct Arg1;
 struct Object;
 
@@ -35,4 +34,3 @@ void Umbra_PackedScreenBounds_set(Object* apThis, Arg1* apArg1)
 	unsigned char v0 = apArg1->uc;
 	apThis->u3 = (unsigned char)v0;
 }
-}   // namespace ns_Umbra_PackedScreenBounds_set

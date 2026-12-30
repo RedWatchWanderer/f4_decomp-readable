@@ -72,7 +72,6 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, Closable21e*
 }   // namespace ns_TESConditionFunctions_lambda_2fbf3144_operator_call
 
 // @f4 0x1404da6d0
-namespace ns_TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -92,7 +91,6 @@ int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl
 
 // @f4 0x1404da760
 namespace ns_ScriptIsOrExtends {
@@ -697,7 +695,6 @@ int TESConditionFunctions_lambda_5ccdec56_operator_call(TypeMatcher* matcher, Fo
 }   // namespace ns_TESConditionFunctions_lambda_5ccdec56_operator_call
 
 // @f4 0x1404dbd60
-namespace ns_BSTThreadScrapFunction_ctor_lambda_f95be250 {
 void BSCore_CreateThreadScrapFunction_lambda_f95be250(void* apThis);
 
 void* BSTThreadScrapFunction_ctor_lambda_f95be250(void* apThis)
@@ -705,7 +702,6 @@ void* BSTThreadScrapFunction_ctor_lambda_f95be250(void* apThis)
 	BSCore_CreateThreadScrapFunction_lambda_f95be250(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_ctor_lambda_f95be250
 
 // @f4 0x1404dbdb0
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250 {
@@ -720,7 +716,6 @@ void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f95be250
 
 // @f4 0x1404dbec0
-namespace ns_Find_TESConditionFunctions {
 struct SearchArray
 {
     uint32_t unknown000;
@@ -748,7 +743,6 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
     }
     return result;
 }
-}   // namespace ns_Find_TESConditionFunctions
 
 // @f4 0x1404dbf20
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6 {
@@ -1578,7 +1572,6 @@ void BGSListForm::ForEachInList(Unknown_Count& arFunc)
 }   // namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor
 
 // @f4 0x1404dcc70
-namespace ns_IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions {
 bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions(uint8_t* arr, const uint64_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -1593,7 +1586,6 @@ bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_A
     }
     return idx != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions
 
 // @f4 0x1404dcce0
 namespace ns_IsInArray_TESConditionFunctions {
@@ -2154,7 +2146,6 @@ void BSScript_Object_operator_delete(void* memory)
 }   // namespace ns_BSScript_Object_operator_delete
 
 // @f4 0x1404dd520
-namespace ns_BSTSmartPointer_operator_assign_TESConditionFunctions {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -2187,7 +2178,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunction
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESConditionFunctions
 
 // @f4 0x1404dd700
 namespace ns_CheckIfItemIsEquippedFunctor_operator_call {
@@ -3211,12 +3201,10 @@ bool TESObjectREFR_IsInWater(void* self) {
 }   // namespace ns_TESObjectREFR_IsInWater
 
 // @f4 0x1404de5d0
-namespace ns_ActorState_IsRecoiling {
 // src: REASONED tests whether any selected bits of the field are set.
 bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
     return (fields[12] & 0xc0) != 0;
 }
-}   // namespace ns_ActorState_IsRecoiling
 
 // @f4 0x1404de5e0
 namespace ns_Actor_IsSeatedOnMount {
@@ -3309,7 +3297,6 @@ bool StateOwner::TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions()
 }   // namespace ns_TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions
 
 // @f4 0x1404de720
-namespace ns_TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE {
 // Reasoned: whether a value is in 5..7.
 bool TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE(int32_t value)
 {
@@ -3318,7 +3305,6 @@ bool TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE(int32_t value)
         result = true;
     return result;
 }
-}   // namespace ns_TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE
 
 // @f4 0x1404de740
 namespace ns_BSScript_TypeInfo_MakeNone {
@@ -3383,7 +3369,6 @@ void* BGSAttackData_QAttackType(UnkObject* self) {
 }   // namespace ns_BGSAttackData_QAttackType
 
 // @f4 0x1404de7b0
-namespace ns_FixedStrings_QBip01Spine {
 // src: reasoned name
 
 extern unsigned char FixedStrings_strBip01Spine[];
@@ -3392,7 +3377,6 @@ void* FixedStrings_QBip01Spine()
 {
     return FixedStrings_strBip01Spine;
 }
-}   // namespace ns_FixedStrings_QBip01Spine
 
 // @f4 0x1404de7c0
 namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer {
@@ -3911,7 +3895,6 @@ int HitData_QDamageLimb(Obj* self) { return self->m_value; }
 }   // namespace ns_HitData_QDamageLimb
 
 // @f4 0x1404de890
-namespace ns_ActorState_QGunSighted {
 // Reasoned: whether the 4-bit mode in bits 14-17 of the flags at 0x0c is 6 or 8.
 struct ActorState_QGunSighted_Object
 {
@@ -3927,7 +3910,6 @@ bool ActorState_QGunSighted_Object::ActorState_QGunSighted() const
 {
     return mode == 6 || mode == 8;
 }
-}   // namespace ns_ActorState_QGunSighted
 
 // @f4 0x1404de8b0
 namespace ns_ActorState_QGunState {
@@ -4054,7 +4036,6 @@ void* BSTSingletonSDMBase_QInstancePtr_PipboyManager()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_PipboyManager
 
 // @f4 0x1404de950
-namespace ns_BSScript_TypeInfo_QIsArrayType {
 // Reasoned: whether a kind is 11-17, or an odd kind from 18 on.
 struct BSScript_TypeInfo_QIsArrayType_Object
 {
@@ -4069,7 +4050,6 @@ bool BSScript_TypeInfo_QIsArrayType_Object::BSScript_TypeInfo_QIsArrayType() con
         return true;
     return false;
 }
-}   // namespace ns_BSScript_TypeInfo_QIsArrayType
 
 // @f4 0x1404de970
 namespace ns_BSScript_TypeInfo_QIsTypePtr {
@@ -4098,7 +4078,6 @@ unsigned int BGSMod_Template_Item_QKeywordCount(UnkObject* self) {
 }   // namespace ns_BGSMod_Template_Item_QKeywordCount
 
 // @f4 0x1404de990
-namespace ns_BGSLocation_QLoaded {
 // Reasoned: whether the count at 0x108 is positive.
 struct BGSLocation_QLoaded_Object
 {
@@ -4112,7 +4091,6 @@ bool BGSLocation_QLoaded_Object::BGSLocation_QLoaded() const
 {
     return count > 0;
 }
-}   // namespace ns_BGSLocation_QLoaded
 
 // @f4 0x1404de9a0
 namespace ns_BSScript_ObjectTypeInfo_QName {
@@ -4303,12 +4281,10 @@ void AssignCapturedNiPointer(const CapturedNiPointer *capture,
 }   // namespace ns_BSScript_Object_QObjectType
 
 // @f4 0x1404de9f0
-namespace ns_bhkCharacterController_QOutVelocity {
 void* bhkCharacterController_QOutVelocity(void* a)
 {
     return (uint8_t*)a + 0x160;
 }
-}   // namespace ns_bhkCharacterController_QOutVelocity
 
 // @f4 0x1404dea00
 namespace ns_BSScript_ObjectTypeInfo_QParent {
@@ -4615,10 +4591,8 @@ void* TESCustomPackageData_QTemplateParent(UnkObject* self) {
 }   // namespace ns_TESCustomPackageData_QTemplateParent
 
 // @f4 0x1404dead0
-namespace ns_BSScript_Variable_QType {
 // Returns the object itself.
 void* BSScript_Variable_QType(void* self) { return self; }
-}   // namespace ns_BSScript_Variable_QType
 
 // @f4 0x1404deae0
 namespace ns_Actor_QUnderWater {
@@ -4981,7 +4955,6 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* object)
 }
 
 // @f4 0x1404debf0
-namespace ns_PlayerCharacter_ResetLastPlayingTimeUpdate {
 void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
@@ -4992,7 +4965,6 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult1;
     return;
 }
-}   // namespace ns_PlayerCharacter_ResetLastPlayingTimeUpdate
 
 // @f4 0x1404dec20
 namespace ns_PlayerCharacter_UpdateTotalPlayingTime {
@@ -5139,10 +5111,8 @@ void std_Func_impl_Do_call_lambda_f95be250(void* rcx, void* rdx)
 }   // namespace ns_std_Func_impl_Do_call_lambda_f95be250
 
 // @f4 0x1404ded80
-namespace ns_std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions {
 // Returns the object itself.
 void* std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions
 
 // @f4 0x1404ded90
 namespace ns_std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions_2 {
@@ -5163,7 +5133,6 @@ void* std_Func_impl_Get_lambda_f95be250(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_f95be250
 
 // @f4 0x1404dedb0
-namespace ns_std_Func_class_Local_BSContainer_ForEachResult {
 struct ObjectWithPointer18 {
   void *unk00;
   void *unk08;
@@ -5174,7 +5143,6 @@ struct ObjectWithPointer18 {
 bool std_Func_class_Local_BSContainer_ForEachResult(ObjectWithPointer18 *object) {
   return object->pointer18 == static_cast<void *>(object);
 }
-}   // namespace ns_std_Func_class_Local_BSContainer_ForEachResult
 
 // @f4 0x1404dedc0
 namespace ns_std_Func_impl_Move_lambda_f95be250 {
@@ -5343,7 +5311,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions
 
 // @f4 0x1429d0e00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESConditionFunctions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5351,7 +5318,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESConditionFunctions
 
 // @f4 0x1429d0e10
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESConditionFunctions {
@@ -5578,7 +5544,6 @@ void init_DEG_90_TESConditionFunctions()
 }   // namespace ns_init_DEG_90_TESConditionFunctions
 
 // @f4 0x1429d0fd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionFunctions {
 extern unsigned char EmptyIdentifierSC_TESConditionFunctions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5586,7 +5551,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionFunctions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESConditionFunctions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionFunctions
 
 // @f4 0x1429d1040
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions {

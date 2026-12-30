@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x1413a8240
-namespace ns_GameScript_BindBGSExplosionTypeToScript {
 // The interface this object forwards to. Only the slot this code calls is known.
 class EventRegistry {
 public:
@@ -28,7 +27,6 @@ struct ExplosionRegistrar {
 void GameScript_BindBGSExplosionTypeToScript(ExplosionRegistrar* registrar) {
     registrar->registry->Register(0x5A, "Explosion");
 }
-}   // namespace ns_GameScript_BindBGSExplosionTypeToScript
 
 // @f4 0x142ad6a10
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSExplosionBindings {

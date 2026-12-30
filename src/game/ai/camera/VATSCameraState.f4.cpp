@@ -5,7 +5,6 @@
 #include "NiAVObject.h"
 
 // @f4 0x1412564b0
-namespace ns_VATSCameraState_ctor {
 extern const float BSTPoint3_float_BSTPointDefaultOps_float_ZERO[];
 struct BSIntrusiveRefCounted {
     unsigned int uiRefCount;
@@ -45,7 +44,6 @@ public:
 // src: PC_PDB_2019 0x1412564b0
 VATSCameraState::VATSCameraState(TESCamera& arCamera, unsigned int auiID)
     : TESCameraState(arCamera, auiID), VATSRotation(BSTPoint3_float_BSTPointDefaultOps_float_ZERO), pPrevCamLocationObj(0) {}
-}   // namespace ns_VATSCameraState_ctor
 
 // @f4 0x142bf0340
 // src: PC_PDB_2019 0x142ac63b0: fVATSCameraCasterSpringStrength_G. One definition, two functions: its dynamic initializer 0x142ac63b0 and its atexit

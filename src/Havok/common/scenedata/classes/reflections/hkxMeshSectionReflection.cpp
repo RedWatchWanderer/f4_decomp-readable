@@ -27,7 +27,6 @@ void finishLoadedObjecthkxMeshSection(void* p)
 }   // namespace ns_finishLoadedObjecthkxMeshSection
 
 // @f4 0x141a86400
-namespace ns_cleanupLoadedObjecthkxMeshSection {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -41,7 +40,6 @@ void cleanupLoadedObjecthkxMeshSection(Object* apArg1)
 {
     apArg1->vf0(0);
 }
-}   // namespace ns_cleanupLoadedObjecthkxMeshSection
 
 // @f4 0x141a86410
 extern unsigned char hkxMeshSection_vftable[];

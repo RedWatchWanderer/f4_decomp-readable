@@ -8,7 +8,6 @@
 
 // @f4 0x1418d73d0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbnpPhysicsInterface_createConstraintImpl {
 #define g_vectorfConstants g_vectorfConstants_2
 
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> hknpBodyId;
@@ -149,5 +148,4 @@ hkReferencedObject* hkbnpPhysicsInterface::createConstraintImpl(const hkbConstra
     hkReferencedObject_removeReference(data);
     return createHandle(constraint);
 }
-}   // namespace ns_hkbnpPhysicsInterface_createConstraintImpl
 #pragma pop_macro("g_vectorfConstants")

@@ -837,7 +837,6 @@ bool LoadVarsTask::GetData(String* data, int* fileLen, bool* succeeded) const
 }   // namespace ns_Scaleform_GFx_LoadVarsTask_GetData
 
 // @f4 0x142273180
-namespace ns_Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl {
 struct Record
 {
     unsigned __int64 unk00;
@@ -854,7 +853,6 @@ unsigned __int64 Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl(const Record* re
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl
 
 // @f4 0x142273190
 namespace ns_Scaleform_GFx_GetUrlStrGfx {

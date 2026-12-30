@@ -62,7 +62,6 @@
 #include "types/NiNode.h"
 
 // @f4 0x1402f1550
-namespace ns_BGSMod_Object_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -76,10 +75,8 @@ PairB220* BGSMod_Object_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSMod_Object_lambda_3763db3e_ctor
 
 // @f4 0x1402f1570
-namespace ns_BGSMod_Object_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -102,17 +99,14 @@ bool HolderStub::BGSMod_Object_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSMod_Object_lambda_3763db3e_operator_call
 
 // @f4 0x1402f15b0
-namespace ns_BGSMod_Object_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSMod_Object_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSMod_Object_lambda_3917b636_ctor
 
 // @f4 0x1402f15c0
 namespace ns_BGSMod_Object_lambda_3917b636_operator_call {
@@ -151,7 +145,6 @@ bool BGSMod_Object_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_BGSMod_Object_lambda_4b841932_operator_call
 
 // @f4 0x1402f1680
-namespace ns_BGSMod_Object_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -175,7 +168,6 @@ int BGSMod_Object_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_BGSMod_Object_lambda_b4f61d57_operator_call
 
 // @f4 0x1402f16e0
 namespace ns_BGSMod_Object_lambda_8070c6ed_operator_call {
@@ -337,10 +329,8 @@ void Data::Load(BSStreamer::ScrapStreamer& arStream)
 }   // namespace ns_BGSMod_Attachment_Mod_Data_Load
 
 // @f4 0x1402f1830
-namespace ns_BGSMod_Attachment_Mod_Data_GetSaveSize {
 extern "C" void* BGSMod_Container_Data_GetSaveSize();
 void* BGSMod_Attachment_Mod_Data_GetSaveSize() { return (char*)BGSMod_Container_Data_GetSaveSize() + 0x8; }
-}   // namespace ns_BGSMod_Attachment_Mod_Data_GetSaveSize
 
 // @f4 0x1402f1850
 namespace ns_BGSMod_Attachment_Mod_ctor_BGSMod_Object {
@@ -2225,7 +2215,6 @@ unsigned char BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(const TESBo
 }   // namespace ns_BGSMod_Attachment_Mod_CalculateRankForPlayerMadeMod
 
 // @f4 0x1402f2ac0
-namespace ns_BGSMod_Attachment_Mod_FindModsForLooseMod {
 uint64_t TESDataHandler_ForEachFormOfType_lambda_6a926313(uint64_t, uint32_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -2254,7 +2243,6 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, 0x90, reinterpret_cast<uintptr_t>(&localState1));
     return;
 }
-}   // namespace ns_BGSMod_Attachment_Mod_FindModsForLooseMod
 
 // @f4 0x1402f2b10
 namespace ns_BGSMod_Attachment_Mod_CalculateModRank {
@@ -3744,7 +3732,6 @@ int32_t EntryVisitor::BGSMod_Object_lambda_93c84ac3_operator_call(const Entry* e
 }   // namespace ns_BGSMod_Object_lambda_93c84ac3_operator_call
 
 // @f4 0x1402f4400
-namespace ns_BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -3756,7 +3743,6 @@ uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object(uint64_t* value, uint32
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object
 
 // @f4 0x1402f4420
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
@@ -4512,7 +4498,6 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
 }   // namespace ns_BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b
 
 // @f4 0x1402f4da0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4538,10 +4523,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object
 
 // @f4 0x1402f4e10
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2 {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4567,7 +4550,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2
 
 // @f4 0x1402f4e80
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
@@ -5528,7 +5510,6 @@ void* BGSMod_Attachment_Mod_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMod_Attachment_Mod_scalar_deleting_dtor
 
 // @f4 0x1402f5f50
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -5547,7 +5528,6 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object(
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object
 
 // @f4 0x1402f6010
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object {
@@ -6462,36 +6442,28 @@ void BSTScatterTableKernel_NoOpFunctor_TESObjectMISC()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectMISC
 
 // @f4 0x1402f6f20
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSMod {
 void* BSTScatterTableDefaultKVStorage_QKey_BGSMod(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSMod
 
 // @f4 0x1402f6f30
-namespace ns_BSTScatterTableDefaultKVStorage_BGSMod_Attachment_Mod_TESObjectMISC_QKey {
 void* BSTScatterTableDefaultKVStorage_BGSMod_Attachment_Mod_TESObjectMISC_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSMod_Attachment_Mod_TESObjectMISC_QKey
 
 // @f4 0x1402f6f40
-namespace ns_BSTScatterTableEntry_QKey_BGSTypedKeywordValueArray {
 void* BSTScatterTableEntry_QKey_BGSTypedKeywordValueArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSTypedKeywordValueArray
 
 // @f4 0x1402f6f50
-namespace ns_BSTScatterTableEntry_QKey_TESObjectMISC {
 void* BSTScatterTableEntry_QKey_TESObjectMISC(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESObjectMISC
 
 // @f4 0x1402f6f60
 namespace ns_BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset {
@@ -6606,7 +6578,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSMod(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSMod
 
 // @f4 0x1402f6fd0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSTypedKeywordValueArray {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSTypedKeywordValueArray[];
@@ -6615,10 +6586,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSTypedKeywordValueArray()
 {
     return BSTScatterTableKernel_deadbeef_BGSTypedKeywordValueArray;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSTypedKeywordValueArray
 
 // @f4 0x1402f6fe0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectMISC {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectMISC[];
@@ -6627,7 +6596,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESObjectMISC()
 {
     return BSTScatterTableKernel_deadbeef_TESObjectMISC;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectMISC
 
 // @f4 0x1402f6ff0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSTypedKeywordValueArray {
@@ -7107,7 +7075,6 @@ void* init_BGSMod_Attachment_AllModAssociationsMap(void) {
 }
 
 // @f4 0x1429c18d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Object {
 extern unsigned char EmptyIdentifierSC_BGSMod_Object[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7115,7 +7082,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Object()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMod_Object, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Object
 
 // @f4 0x1429c18e0
 namespace ns_init_BGSMod_Attachment_FirstPersonSuffix {
@@ -7192,7 +7158,6 @@ void init_ModCreationSkillKeywordList()
 }   // namespace ns_init_ModCreationSkillKeywordList
 
 // @f4 0x1429c1a00
-namespace ns_init_BGSMod_Attachment_OMODregister {
 extern unsigned char BGSMod_Attachment_OMODregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void BGSMod_Attachment_GetComponentsOMOD();
@@ -7201,7 +7166,6 @@ void init_BGSMod_Attachment_OMODregister()
 {
     RegisterComponentAccessFunction_ctor(BGSMod_Attachment_OMODregister, 0x90, BGSMod_Attachment_GetComponentsOMOD);
 }
-}   // namespace ns_init_BGSMod_Attachment_OMODregister
 
 // @f4 0x1429c1a20
 namespace ns_init_BGSMod_Attachment_iDefaultObjectModKeywordChance {

@@ -3895,7 +3895,6 @@ void inflateInit_2(void* apArg1, void* apArg2, int apArg3)
 }
 
 // @f4 0x141b58830
-namespace ns_inflateMark {
 struct PositionSource
 {
     uint32_t type;
@@ -3937,10 +3936,8 @@ uint32_t inflateMark_2(const PositionOwner* owner)
     }
     return 0xffff0000;
 }
-}   // namespace ns_inflateMark
 
 // @f4 0x141b58890
-namespace ns_inflatePrime {
 // Bit accumulator of a writer: the packed bits and the number of bits used so far.
 struct BitWriter {
     uint8_t prefix[0x40];
@@ -3985,7 +3982,6 @@ int32_t inflatePrime_2(BitSink* sink, int32_t bitCount, uint32_t value)
     }
     return -2;
 }
-}   // namespace ns_inflatePrime
 
 // @f4 0x141b588f0
 int inflateResetKeep(void* owner, int zero);

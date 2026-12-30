@@ -101,7 +101,6 @@
 #include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x141117070
-namespace ns_CombatBehaviorFlankingMovement_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -115,10 +114,8 @@ PairB220* CombatBehaviorFlankingMovement_lambda_3763db3e_ctor(PairB220* self, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorFlankingMovement_lambda_3763db3e_ctor
 
 // @f4 0x141117090
-namespace ns_CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -141,17 +138,14 @@ bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(vo
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call
 
 // @f4 0x1411170d0
-namespace ns_CombatBehaviorFlankingMovement_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorFlankingMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorFlankingMovement_lambda_3917b636_ctor
 
 // @f4 0x1411170e0
 namespace ns_CombatBehaviorFlankingMovement_lambda_3917b636_operator_call {
@@ -1334,7 +1328,6 @@ void PointSetRecord::CombatFlankingSearchData_LoadGame(LoadSource* a_source)
 }   // namespace ns_CombatFlankingSearchData_LoadGame
 
 // @f4 0x14111ae90
-namespace ns_CombatPathingGoalPolicyFlank_SaveGame {
 extern "C" {
     void CombatPathingGoalPolicyFindTargetLocation_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -1354,7 +1347,6 @@ void CombatPathingGoalPolicyFlank_SaveGame(TargetObject* self, void* apSaveGameB
     void* arg_rdx = param_rbx->field_0x30;
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
-}   // namespace ns_CombatPathingGoalPolicyFlank_SaveGame
 
 // @f4 0x14111aed0
 namespace ns_CombatPathingGoalPolicyFlank_LoadGame {
@@ -3738,7 +3730,6 @@ void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorStalk()
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStalk
 
 // @f4 0x14111f420
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWatchTarget {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer at +8
 struct PopStackElementTail16 {
     uint8_t unk00[8];
@@ -3767,7 +3758,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorWatchTarget(PopStackTail16* st
     reinterpret_cast<PopStackElementTail16*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
     stack->size -= sizeof(PopStackElementTail16);
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWatchTarget
 
 // @f4 0x14111f460
 namespace ns_Find_lambda_4da1f2d6 {
@@ -12159,7 +12149,6 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(L
 }   // namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement
 
 // @f4 0x1411241f0
-namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextFlankingMovement {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -12178,7 +12167,6 @@ RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextFlankin
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextFlankingMovement
 
 // @f4 0x141124280
 namespace ns_CombatBehaviorContextFlankingMovement_ctor {
@@ -12197,7 +12185,6 @@ Object* CombatBehaviorContextFlankingMovement_ctor(Object* apThis)
 }   // namespace ns_CombatBehaviorContextFlankingMovement_ctor
 
 // @f4 0x141124310
-namespace ns_CombatBehaviorTreeFlankingMovement_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeFlankingMovement {
     const void* const* vtable;
@@ -12216,7 +12203,6 @@ CombatBehaviorTreeFlankingMovement* ConstructCombatBehaviorTreeFlankingMovement(
     tree->vtable = CombatBehaviorTreeFlankingMovement_vftable;
     return tree;
 }
-}   // namespace ns_CombatBehaviorTreeFlankingMovement_ctor
 
 // @f4 0x141124560
 namespace ns_CombatPathingSearchPolicyDistract_ctor {
@@ -14012,7 +13998,6 @@ void SpacedPointerPair::CombatBehaviorStalk_dtor()
 }   // namespace ns_CombatBehaviorStalk_dtor
 
 // @f4 0x141125c00
-namespace ns_CombatPathingGoalPolicyFlank_dtor {
 // src: reasoned — resource-holder destructor releasing two shared fields (lock dec + virtual release slot 1)
 struct Res141125c00f {
     virtual void slot0() {}
@@ -14039,7 +14024,6 @@ void CombatPathingGoalPolicyFlank_dtor(Holder141125c00f* self)
         if (v == 0) r->slot1();
     }
 }
-}   // namespace ns_CombatPathingGoalPolicyFlank_dtor
 
 // @f4 0x141125c50
 namespace ns_CombatPathingSearchPolicyDistract_dtor {
@@ -14134,7 +14118,6 @@ void MemberAndPointersC::CombatPathingSearchPolicyFlank_dtor()
 }   // namespace ns_CombatPathingSearchPolicyFlank_dtor
 
 // @f4 0x141125cf0
-namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -14150,10 +14133,8 @@ OwnedRef** NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlan
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement
 
 // @f4 0x141125d30
-namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -14187,7 +14168,6 @@ RefCell42a* NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFla
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement_2
 
 // @f4 0x141125d70
 namespace ns_CombatPathingGoalPolicyDistract_operator_assign {
@@ -20689,7 +20669,6 @@ void CombatBehaviorContext<CombatBehaviorContextFlankingMovement>::Abort() {
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort
 
 // @f4 0x141128df0
-namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(void* object);
 
@@ -20704,7 +20683,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 {
     CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement
 
 // @f4 0x141128e00
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Abort {
@@ -20885,7 +20863,6 @@ Obj* BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicyFlank(Obj* 
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicyFlank
 
 // @f4 0x141128f40
-namespace ns_BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicyFlankDistant {
 // Takes a reference on a reference-counted object (count at +8, after the vtable) and returns it; null is passed through.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -20896,7 +20873,6 @@ RefCounted* BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicyFlan
         _InterlockedIncrement(&object->refCount);
     return object;
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicyFlankDistant
 
 // @f4 0x141128f50
 namespace ns_NiPointer_CombatFlankingSearchData_Acquire {

@@ -5,7 +5,6 @@
 #include "shared/hkCachedHashMap.h"
 
 // @f4 0x141ac5710
-namespace ns_hkTrackerPointerMapLayoutHandler_getReferences {
 // Havok 2014.1 hkSubString.h
 
 struct hkSubString
@@ -405,10 +404,8 @@ void hkTrackerPointerMapLayoutHandler::getReferences(
 	}
 
 }
-}   // namespace ns_hkTrackerPointerMapLayoutHandler_getReferences
 
 // @f4 0x141ac5b90
-namespace ns_hkTrackerPointerMapLayoutHandler_getSize {
 struct Object;
 
 struct Object
@@ -425,4 +422,3 @@ int hkTrackerPointerMapLayoutHandler_getSize(void* apArg1, Object* apArg2)
     hkSubString_operator_eq_char(&apArg2->m8, &tmp, "hkPointerMultiMap");
     return 0x10;
 }
-}   // namespace ns_hkTrackerPointerMapLayoutHandler_getSize

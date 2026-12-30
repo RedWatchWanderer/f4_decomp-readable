@@ -52,7 +52,6 @@ void* hkbComputeRotationFromAxisAngleModifier::createInternalState()
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_createInternalState
 
 // @f4 0x141fcaae0
-namespace ns_hkbComputeRotationFromAxisAngleModifier_getInternalState {
 struct Source
 {
     uint8_t unk00[0x60];
@@ -69,10 +68,8 @@ void hkbComputeRotationFromAxisAngleModifier_getInternalState(Source* src, Dest*
 {
     dst->value = src->value;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_getInternalState
 
 // @f4 0x141fcaaf0
-namespace ns_hkbComputeRotationFromAxisAngleModifier_setInternalState {
 struct Target
 {
     uint8_t unk00[0x60];
@@ -83,7 +80,6 @@ void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target* target, co
 {
     target->value = *reinterpret_cast<const __m128*>(source + 0x10);
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_setInternalState
 
 // @f4 0x141fcab00
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor {

@@ -17,7 +17,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140ae0090
-namespace ns_HUDTutorialText_ctor {
 struct Object;
 
 struct Memberf8_Object
@@ -50,7 +49,6 @@ Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned 
 	BSTValueEventSink_HUDTutorialTextEvent_ctor(&apThis->kf8);
 	return apThis;
 }
-}   // namespace ns_HUDTutorialText_ctor
 
 // @f4 0x140ae0240
 namespace ns_HUDTutorialText_lambda_4951d418_operator_call {
@@ -926,7 +924,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTut
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText
 
 // @f4 0x142a81d70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDTutorialText {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -934,10 +931,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDTutorialText
 
 // @f4 0x142a81d80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDTutorialText {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -950,7 +945,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDTutorialText
 
 // @f4 0x142a81dd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText {
@@ -975,7 +969,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialTex
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText
 
 // @f4 0x142a81df0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText {
 extern unsigned char EmptyIdentifierSC_HUDTutorialText[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -983,10 +976,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDTutorialText, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText
 
 // @f4 0x142bcb440
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1001,7 +992,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText
 
 // @f4 0x142bcb4a0
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -9,7 +9,6 @@
 #include <string.h>
 
 // @f4 0x1407fdb60
-namespace ns_BGSLOSManager_dtor {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -36,4 +35,3 @@ void BGSLOSManager_dtor(uint64_t self)
     BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
     return;
 }
-}   // namespace ns_BGSLOSManager_dtor

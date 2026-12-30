@@ -520,7 +520,6 @@ void CombatThreat_CalculateLocationData(Object* apThis, Arg1* apArg1)
 }   // namespace ns_CombatThreat_CalculateLocationData
 
 // @f4 0x1410a76b0
-namespace ns_CombatThreat_CalculateCachedLinearVelocity {
 class CombatThreat_CalculateCachedLinearVelocity_Target
 {
 public:
@@ -711,7 +710,6 @@ void CombatThreat_CalculateCachedLinearVelocity_Owner::CombatThreat_CalculateCac
 {
     target->Handle(data);
 }
-}   // namespace ns_CombatThreat_CalculateCachedLinearVelocity
 
 // @f4 0x1410a76d0
 namespace ns_CombatThreatExplosion_CheckExpired {
@@ -3826,23 +3824,19 @@ bool CombatThreatMap_lambda_2d00aead_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_CombatThreatMap_lambda_2d00aead_helper_func_cdecl
 
 // @f4 0x1410aa340
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap {
 struct Rec { char b[0xa0]; };
 
 Rec* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap(Rec* dst, const Rec* src) {
     memcpy_s(dst, 0xa0, src, 0x44);
     return dst;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap
 
 // @f4 0x1410aa370
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap {
 uint64_t CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap(uint64_t self, uint64_t arShape)
 {
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(self), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x48) + 0x58)), reinterpret_cast<const void*>(arShape), static_cast<size_t>(0x48)));
     return self;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap
 
 // @f4 0x1410aa3a0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat {
@@ -7116,7 +7110,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatProjectile, CombatO
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatProjectile
 
 // @f4 0x1410acc30
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7143,7 +7136,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat(void** self, uint32
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat
 
 // @f4 0x1410acca0
 namespace ns_CombatThreat_scalar_deleting_dtor {
@@ -7601,7 +7593,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatThreat(void*, void* block)
 
 // @f4 0x1410ad2c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -7612,7 +7603,6 @@ void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, Com
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad2e0
@@ -7631,7 +7621,6 @@ void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObj
 
 // @f4 0x1410ad300
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -7642,12 +7631,10 @@ void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatO
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad320
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -7658,7 +7645,6 @@ void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, Co
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad340
@@ -8217,20 +8203,16 @@ bool CombatThreat_QFlag(UnkObject* obj, uint32_t mask)
 }   // namespace ns_CombatThreat_QFlag
 
 // @f4 0x1410ad9a0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiPointer_CombatThreat_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_NiPointer_CombatThreat_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiPointer_CombatThreat_QKey
 
 // @f4 0x1410ad9b0
-namespace ns_BSTScatterTableEntry_QKey_CombatThreat {
 void* BSTScatterTableEntry_QKey_CombatThreat(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatThreat
 
 // @f4 0x1410ad9c0
 namespace ns_CombatThreat_QRadius {
@@ -8247,7 +8229,6 @@ float CombatThreat_QRadius(Self* self)
 }   // namespace ns_CombatThreat_QRadius
 
 // @f4 0x1410ad9d0
-namespace ns_BGSAttackData_QStrikeAngle {
 // Stand-in for the object whose float field at 0x30 this getter returns.
 struct FloatAt30 {
     int unk00;
@@ -8269,7 +8250,6 @@ float BGSAttackData_QStrikeAngle(FloatAt30* self)
 {
     return self->unk30;
 }
-}   // namespace ns_BGSAttackData_QStrikeAngle
 
 // @f4 0x1410ad9e0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreat {
@@ -8704,7 +8684,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap
 
 // @f4 0x142abb030
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatThreatMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8712,7 +8691,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatThreatMap
 
 // @f4 0x142abb040
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap {
@@ -8788,7 +8766,6 @@ void init_DEG_1_CombatThreatMap()
 }   // namespace ns_init_DEG_1_CombatThreatMap
 
 // @f4 0x142abb0d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap {
 extern unsigned char EmptyIdentifierSC_CombatThreatMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8796,7 +8773,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatThreatMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap
 
 // @f4 0x142abb140
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatThreatMap {

@@ -75,7 +75,6 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* self, uint32_t uiId, voi
 }   // namespace ns_GameScript_mem_InstanceNamingRules_MergeWith
 
 // @f4 0x1412c7920
-namespace ns_GameScript_BindBGSInstanceNamingRulesTypeToScript {
 // src: STRING "InstanceNamingRules" (the script object type name it passes); reasoned name. It forwards the type id 0x93 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
@@ -84,7 +83,6 @@ void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x93, "InstanceNamingRules");
 }
-}   // namespace ns_GameScript_BindBGSInstanceNamingRulesTypeToScript
 
 // @f4 0x1412c7a00
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint {
@@ -564,7 +562,6 @@ void* IndexedOwner::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame
 
 // @f4 0x1412c8090
-namespace ns_BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -576,10 +573,8 @@ bool BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules
 
 // @f4 0x1412c80a0
-namespace ns_BSScript_SelfTraits_BGSInstanceNamingRules_IsValid {
 struct Self {
     void* value;
 };
@@ -589,7 +584,6 @@ bool BSScript_SelfTraits_BGSInstanceNamingRules_IsValid(Self* self)
 {
     return self->value != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSInstanceNamingRules_IsValid
 
 // @f4 0x1412c80b0
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSInstanceNamingRules {

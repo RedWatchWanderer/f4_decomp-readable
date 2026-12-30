@@ -7,7 +7,6 @@
 
 // @f4 0x141787460
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpSignedDistanceFieldCollisionDetector_collideWithChildren {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141787460
@@ -324,5 +323,4 @@ void hknpSignedDistanceFieldCollisionDetector::collideWithChildren(const hknpSim
 
     contactStream.clear(tl.m_tempAllocator);
 }
-}   // namespace ns_hknpSignedDistanceFieldCollisionDetector_collideWithChildren
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

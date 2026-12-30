@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141994b40
-namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMaterial {
 struct Object;
 struct Object2;
 struct Object4;
@@ -74,4 +73,3 @@ Object* hkFreeListArray_scalar_deleting_dtor_hknpMaterial(Object* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMaterial

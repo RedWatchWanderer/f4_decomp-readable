@@ -1316,8 +1316,6 @@ SettingT<INIPrefSettingCollection> bDialogueSubtitles_G("bDialogueSubtitles:Inte
 SettingT<INIPrefSettingCollection> bGeneralSubtitles_G("bGeneralSubtitles:Interface", false);
 
 // @f4 0x142bf5660
-namespace ns_atexit_fMaxSubtitleDistance_G {
 // src: PC_PDB_2019 0x142acf180: fMaxSubtitleDistance_G. One definition, two functions: its dynamic initializer 0x142acf180 and its atexit
 // destructor 0x142bf5660.
 SettingT<INISettingCollection> fMaxSubtitleDistance_G("fMaxSubtitleDistance:Interface", 1500.0f);
-}   // namespace ns_atexit_fMaxSubtitleDistance_G

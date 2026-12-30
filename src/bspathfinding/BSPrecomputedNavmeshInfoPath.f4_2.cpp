@@ -10,7 +10,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x142515140
-namespace ns_BSPrecomputedNavmeshInfoPathMap_PrecomputePaths {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -209,4 +208,3 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(
     }
   }
 }
-}   // namespace ns_BSPrecomputedNavmeshInfoPathMap_PrecomputePaths

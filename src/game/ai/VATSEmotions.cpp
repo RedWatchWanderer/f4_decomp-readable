@@ -16,7 +16,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409dd170
-namespace ns_VATSEmotions_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* VATSEmotions_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_VATSEmotions_lambda_3763db3e_ctor
 
 // @f4 0x1409dd190
-namespace ns_VATSEmotions_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,10 +53,8 @@ bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_VATSEmotions_lambda_3763db3e_operator_call
 
 // @f4 0x1409dd1d0
-namespace ns_VATSEmotions_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& VATSEmotions_lambda_3917b636_ctor(const Handle32& other);
@@ -73,7 +68,6 @@ Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_VATSEmotions_lambda_3917b636_ctor
 
 // @f4 0x1409dd1e0
 namespace ns_VATSEmotions_lambda_3917b636_operator_call {
@@ -422,7 +416,6 @@ void* VATSFaceEmotionManager_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_VATSFaceEmotionManager_scalar_deleting_dtor
 
 // @f4 0x1409dd800
-namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents {
 struct Object;
 struct Object2;
 struct Object3;
@@ -488,7 +481,6 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
     }
     return 0;
 }
-}   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents
 
 // @f4 0x142a748a0
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -509,7 +501,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEm
 }
 
 // @f4 0x142a748d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSEmotions {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -517,7 +508,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSEmotions
 
 // @f4 0x142a748e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions {
@@ -725,7 +715,6 @@ void init_bhkConvert_vHk2BSScaleSC_VATSEmotions()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSEmotions
 
 // @f4 0x142bc6750
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -740,7 +729,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions
 
 // @f4 0x142bc67b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions {

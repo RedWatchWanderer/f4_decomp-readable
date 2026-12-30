@@ -82,7 +82,6 @@ template void ConcreteFormFactory<BGSLocationRefType, 5>::ConcreteObjectFormFact
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_dtor
 
 // @f4 0x14038d680
-namespace ns_BGSKeyword_SetFormEditorID {
 // Sets the keyword's editor ID from a text: always succeeds.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -116,4 +115,3 @@ bool BGSKeyword::SetFormEditorID(const char* editorID)
     formEditorID.BSFixedString_operator_assign_2(BSFixedString(editorID));
     return true;
 }
-}   // namespace ns_BGSKeyword_SetFormEditorID

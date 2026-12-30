@@ -17,7 +17,6 @@ void cleanupLoadedObjecthkbHandIkControlData() {
 }
 
 // @f4 0x141de9260
-namespace ns_hkbHandIkControlData_operator_new {
 class hkbHandIkControlData {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -27,7 +26,6 @@ void * hkbHandIkControlData::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbHandIkControlData_operator_new
 
 // @f4 0x142b01260
 extern const char hkbHandIkControlData_Default[];

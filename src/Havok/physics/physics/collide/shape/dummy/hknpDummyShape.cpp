@@ -270,7 +270,6 @@ void hknpDummyShape_castRayImpl() {
 }
 
 // @f4 0x141e25370
-namespace ns_hknpDummyShape_getMutationSignals {
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -291,7 +290,6 @@ uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
 {
     return &object->unk50;
 }
-}   // namespace ns_hknpDummyShape_getMutationSignals
 
 // @f4 0x141e25380
 // hknpDummyShape::getType returns the shape type of a dummy shape.

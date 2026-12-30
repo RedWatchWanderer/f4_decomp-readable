@@ -1968,7 +1968,6 @@ bool IsInArray_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEv
 }   // namespace ns_IsInArray_BSTEventSink_TESConsciousnessEvent
 
 // @f4 0x14043e950
-namespace ns_IsInArray_TESContainerChangedEvent_ArrayEqualFunctor {
 struct HeapAllocator64 // src: reasoned
 {
     uint64_t* data;
@@ -2000,7 +1999,6 @@ bool SmallSetArray64::IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( cons
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESContainerChangedEvent_ArrayEqualFunctor
 
 // @f4 0x14043e9b0
 namespace ns_IsInArray_BSTEventSink_TESContainerChangedEvent {
@@ -3642,7 +3640,6 @@ bool IsInArray_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& arr
 }   // namespace ns_IsInArray_BSTEventSink_TESResetEvent
 
 // @f4 0x1404402d0
-namespace ns_IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor {
 struct ArrayAlloc {  // src: reasoned
     uint64_t* data;
     uint32_t capacity;
@@ -3665,7 +3662,6 @@ bool PtrArray::IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uin
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor
 
 // @f4 0x140440330
 namespace ns_IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent {
@@ -10437,7 +10433,6 @@ EventSourceState* QSource_TESHitEvent()
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
 // @f4 0x140444710
-namespace ns_BSStorage_Read_unsigned_short {
 // A source object whose virtual reader fills a caller-supplied buffer and
 // returns zero on success.
 struct DataSource {
@@ -10456,10 +10451,8 @@ int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* out) {
         *out = value;
     return result;
 }
-}   // namespace ns_BSStorage_Read_unsigned_short
 
 // @f4 0x140444740
-namespace ns_BSStorage_Read_unsigned_int {
 // A vtable-shaped interface whose fifth virtual slot is queried below.
 struct IValueSource {
     virtual void slot0() = 0;
@@ -10480,7 +10473,6 @@ int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* result)
     }
     return ok;
 }
-}   // namespace ns_BSStorage_Read_unsigned_int
 
 // @f4 0x140444770
 namespace ns_BSStorage_Write_unsigned_short {

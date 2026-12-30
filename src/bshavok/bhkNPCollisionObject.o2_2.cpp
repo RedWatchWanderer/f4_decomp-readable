@@ -367,7 +367,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(Stream*
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
 // @f4 0x141d824e0
-namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
 
 // src: RTTI (class key)
 
@@ -417,7 +416,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, bhkNPCollisionObjectBase>>(NiBinarySt
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, bhkNPCollisionObjectBase>);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
 // @f4 0x141d82500
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
@@ -668,7 +666,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* object, Vi
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0
 
 // @f4 0x141d82980
-namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_ctor {
 extern void* bhkNPCollisionObjectUnlinked_LinkExtraData_vftable[]; // ??_7LinkExtraData@bhkNPCollisionObjectUnlinked@@6B@
 extern uint8_t BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked[];
 
@@ -708,7 +705,6 @@ LocalLinkExtraData* LocalLinkExtraData::bhkNPCollisionObjectUnlinked_LinkExtraDa
     link.Init();
     return this;
 }
-}   // namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_ctor
 
 // @f4 0x141d829c0
 // src: PC_PDB_2019 0x141d829c0 (class layout from the same build; stand-in types are named after the
@@ -856,7 +852,6 @@ void bhkNPCollisionProxyObject_dtor(TargetObject* self) {
 }   // namespace ns_bhkNPCollisionProxyObject_dtor
 
 // @f4 0x141d82c20
-namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -890,7 +885,6 @@ RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefC
 
     return self;
 }
-}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject
 
 // @f4 0x141d82d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked {

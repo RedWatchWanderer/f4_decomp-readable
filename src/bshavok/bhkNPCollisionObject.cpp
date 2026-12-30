@@ -1471,7 +1471,6 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*,
 }
 
 // @f4 0x141d830e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -1503,7 +1502,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTa
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83130
 namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked {
@@ -1629,7 +1627,6 @@ void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, Ent
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83210
-namespace ns_bhkNPCollisionObjectBase_LockMotion {
 struct Object;
 
 struct Object
@@ -1686,7 +1683,6 @@ void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
 {
     apArg1->vf44();
 }
-}   // namespace ns_bhkNPCollisionObjectBase_LockMotion
 
 // @f4 0x141d83220
 // Does nothing (an empty override or callback).
@@ -1724,17 +1720,14 @@ void* BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked(void* value)
 }
 
 // @f4 0x141d83270
-namespace ns_BSTSetBase_QSize_NiPointer {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTSetBase_QSize_NiPointer(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTSetBase_QSize_NiPointer
 
 // @f4 0x141d83280
-namespace ns_BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked {
 struct Record
 {
     unsigned int unk00;
@@ -1745,7 +1738,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked(const Re
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83290
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked {

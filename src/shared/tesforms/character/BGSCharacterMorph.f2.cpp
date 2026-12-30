@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x1402a2c70
-namespace ns_BGSCharacterMorph_Transform_operator_eq {
 struct FloatCompareStruct
 {
     float field_00;
@@ -34,10 +33,8 @@ extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct
 
     return false;
 }
-}   // namespace ns_BGSCharacterMorph_Transform_operator_eq
 
 // @f4 0x1402a3060
-namespace ns_BGSCharacterMorph_Transform_LoadFrom {
 struct MorphPoint {
   float x, y, z;
 };
@@ -93,10 +90,8 @@ void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &reader) {
   if (morph.extra[1] == FLT_MAX)
     morph.extra[1] = 0.0f;
 }
-}   // namespace ns_BGSCharacterMorph_Transform_LoadFrom
 
 // @f4 0x1402a3730
-namespace ns_BGSCharacterMorph_lambda_8bf1454f_operator_call {
 struct Arg2;
 struct Object;
 struct Type2_0;
@@ -212,4 +207,3 @@ unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, voi
 	}
 	return 1;
 }
-}   // namespace ns_BGSCharacterMorph_lambda_8bf1454f_operator_call

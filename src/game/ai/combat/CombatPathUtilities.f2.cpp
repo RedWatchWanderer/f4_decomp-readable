@@ -322,7 +322,6 @@ int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, cons
 }   // namespace ns_CombatPathUtilities_lambda_3d75c1ac_operator_call
 
 // @f4 0x1411fd0f0
-namespace ns_CombatUtilities_CalculateDistance {
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b); // squared distance
 
 // Reasoned: the distance between this object's position (0x08) and another's.
@@ -338,7 +337,6 @@ float CombatUtilities_CalculateDistance_Object::CombatUtilities_CalculateDistanc
 {
     return sqrtf(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(position, other->position));
 }
-}   // namespace ns_CombatUtilities_CalculateDistance
 
 // @f4 0x14121b2f0
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {

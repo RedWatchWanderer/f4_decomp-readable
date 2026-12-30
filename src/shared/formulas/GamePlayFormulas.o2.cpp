@@ -54,7 +54,6 @@ bool GamePlayFormulas_lambda_4b841932_operator_call(void* unused, Record** recor
 }   // namespace ns_GamePlayFormulas_lambda_4b841932_operator_call
 
 // @f4 0x140663a90
-namespace ns_GamePlayFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -78,10 +77,8 @@ int GamePlayFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_GamePlayFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x140663af0
-namespace ns_GamePlayFormulas_lambda_8070c6ed_operator_call {
 // GamePlayFormulas_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -111,7 +108,6 @@ uint32_t Callback::GamePlayFormulas_lambda_8070c6ed_operator_call(void* a_key, I
     }
     return 1;
 }
-}   // namespace ns_GamePlayFormulas_lambda_8070c6ed_operator_call
 
 // @f4 0x140663b30
 namespace ns_GamePlayFormulas_GetMovementSpeedBase {
@@ -217,7 +213,6 @@ float GetActorRunSpeed(ActorValueOwner* apActor, float afEquippedWeight, bool ab
 }   // namespace ns_GamePlayFormulas_GetActorRunSpeed
 
 // @f4 0x140663da0
-namespace ns_GamePlayFormulas_GetActorFlyWalkSpeed {
 extern "C" float fMoveFlyWalkMult_uValue_str;
 
 extern "C" float GamePlayFormulas_GetActorWalkSpeed();
@@ -228,10 +223,8 @@ float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
     float factor = fMoveFlyWalkMult_uValue_str;
     return val * factor;
 }
-}   // namespace ns_GamePlayFormulas_GetActorFlyWalkSpeed
 
 // @f4 0x140663dd0
-namespace ns_GamePlayFormulas_GetActorFlyRunSpeed {
 extern "C" float fMoveFlyRunMult_uValue_str;
 
 extern "C" float GamePlayFormulas_GetActorRunSpeed();
@@ -242,34 +235,27 @@ float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
     float factor = fMoveFlyRunMult_uValue_str;
     return val * factor;
 }
-}   // namespace ns_GamePlayFormulas_GetActorFlyRunSpeed
 
 // @f4 0x140663e00
-namespace ns_GamePlayFormulas_GetActorAmmoDesirability {
 // Reasoned: a 16-bit value as a float (SSE2 integer conversion).
 float GamePlayFormulas_GetActorAmmoDesirability(uint16_t value)
 {
     return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(value)));
 }
-}   // namespace ns_GamePlayFormulas_GetActorAmmoDesirability
 
 // @f4 0x140663e20
-namespace ns_GamePlayFormulas_GetActorClothingDesirability {
 // Reasoned: an unsigned 32-bit value as a float.
 float GamePlayFormulas_GetActorClothingDesirability(uint32_t value)
 {
     return (float)value;
 }
-}   // namespace ns_GamePlayFormulas_GetActorClothingDesirability
 
 // @f4 0x140663e40
-namespace ns_GamePlayFormulas_GetActorArmorDesirability {
 // Adds two floats.
 float GamePlayFormulas_GetActorArmorDesirability(float left, float right)
 {
     return left + right;
 }
-}   // namespace ns_GamePlayFormulas_GetActorArmorDesirability
 
 // @f4 0x140663e50
 extern "C" float fActorStrengthEncumbranceMult_uValue_str;
@@ -281,16 +267,13 @@ extern "C" float GamePlayFormulas_GetActorMaxEncumbrance(float a)
 }
 
 // @f4 0x140663e70
-namespace ns_GamePlayFormulas_GetActorObjectDesirability {
 // Reasoned: an unsigned 32-bit value as a float.
 float GamePlayFormulas_GetActorObjectDesirability(uint32_t value)
 {
     return (float)value;
 }
-}   // namespace ns_GamePlayFormulas_GetActorObjectDesirability
 
 // @f4 0x140663e90
-namespace ns_GamePlayFormulas_CalcLowLevelNPCHealthMult {
 extern int iLowLevelNPCMaxLevel_uValue_str;
 extern float fLowLevelNPCBaseHealthMult_uValue_str;
 
@@ -306,10 +289,8 @@ float GamePlayFormulas_CalcLowLevelNPCHealthMult(int index)
     }
     return result;
 }
-}   // namespace ns_GamePlayFormulas_CalcLowLevelNPCHealthMult
 
 // @f4 0x140663ee0
-namespace ns_GamePlayFormulas_CalcPCBaseHealth {
 extern float fPCBaseHealthMult_uValue_str; // 2.0
 
 // Reasoned: scales a count by 2 (the scale is a float constant truncated to an integer).
@@ -322,7 +303,6 @@ int32_t GamePlayFormulas_CalcPCBaseHealth_Owner::GamePlayFormulas_CalcPCBaseHeal
 {
     return (int32_t)fPCBaseHealthMult_uValue_str * count;
 }
-}   // namespace ns_GamePlayFormulas_CalcPCBaseHealth
 
 // @f4 0x140663f40
 namespace ns_GamePlayFormulas_GetRepairedCondition {
@@ -503,7 +483,6 @@ float GamePlayFormulas_SwimBreathTime(FormWithType* form)
 }   // namespace ns_GamePlayFormulas_SwimBreathTime
 
 // @f4 0x140664730
-namespace ns_GamePlayFormulas_SwimBreathDamage {
 extern "C" float fActorSwimBreathDamage_uValue_str;
 
 float GamePlayFormulas_SwimBreathDamage(int32_t scalar)
@@ -512,7 +491,6 @@ float GamePlayFormulas_SwimBreathDamage(int32_t scalar)
     float val = (float)scalar;
     return val * factor;
 }
-}   // namespace ns_GamePlayFormulas_SwimBreathDamage
 
 // @f4 0x140664750
 namespace ns_GamePlayFormulas_CalcImpactShaderAmount {
@@ -534,7 +512,6 @@ extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float x)
 }   // namespace ns_GamePlayFormulas_CalcImpactShaderAmount
 
 // @f4 0x1406647a0
-namespace ns_GamePlayFormulas_GetForceLockChance {
 extern "C" float fLockSkillMult_uValue_str;
 extern "C" float fLockSkillBase_uValue_str;
 extern "C" float fLockMaxChance_uValue_str;
@@ -556,7 +533,6 @@ extern "C" float GamePlayFormulas_GetForceLockChance(float xmm0, int edx)
     }
     return result;
 }
-}   // namespace ns_GamePlayFormulas_GetForceLockChance
 
 // @f4 0x1406647f0
 namespace ns_GamePlayFormulas_CanPickLockGateCheck {
@@ -596,7 +572,6 @@ extern "C" bool GamePlayFormulas_CanHackGateCheck(int value)
 }   // namespace ns_GamePlayFormulas_CanHackGateCheck
 
 // @f4 0x140664940
-namespace ns_GamePlayFormulas_GetLockXPReward {
 float GamePlayFormulas_GetLockXPReward(unsigned int auiArg0)
 {
 	float uResult = 0.0f;
@@ -617,10 +592,8 @@ float GamePlayFormulas_GetLockXPReward(unsigned int auiArg0)
 	}
 	return uResult;
 }
-}   // namespace ns_GamePlayFormulas_GetLockXPReward
 
 // @f4 0x140664980
-namespace ns_GamePlayFormulas_CalcSprintingActionPoints {
 extern "C" float fSprintActionPointsWeightMult_uValue_str;
 extern "C" float fSprintActionPointsWeightBase_uValue_str;
 extern "C" float fSprintActionPointsEndMult_uValue_str;
@@ -634,7 +607,6 @@ extern "C" float GamePlayFormulas_CalcSprintingActionPoints(float x, float y, fl
     float b = fSprintActionPointsEndMult_uValue_str * z + fSprintActionPointsEndBase_uValue_str;
     return a * b * fSprintActionPointsDrainMult_uValue_str;
 }
-}   // namespace ns_GamePlayFormulas_CalcSprintingActionPoints
 
 // @f4 0x1406649d0
 namespace ns_GamePlayFormulas_SetBarterRef {
@@ -648,7 +620,6 @@ void GamePlayFormulas_SetBarterRef(const uint32_t* value)
 }   // namespace ns_GamePlayFormulas_SetBarterRef
 
 // @f4 0x1406649e0
-namespace ns_GamePlayFormulas_SetBarterSelling {
 // mov byte ptr [rip -> nsCalculateItemValue_bSellingItem], cl. // src: reasoned name
 
 extern "C" { extern unsigned char nsCalculateItemValue_bSellingItem; }
@@ -657,10 +628,8 @@ void GamePlayFormulas_SetBarterSelling(char v)
 {
     nsCalculateItemValue_bSellingItem = v;
 }
-}   // namespace ns_GamePlayFormulas_SetBarterSelling
 
 // @f4 0x140664b30
-namespace ns_GamePlayFormulas_GetRequiredExperiencePoints {
 extern int iXPBumpBase_uValue_str;
 extern int iXPBase_uValue_str;
 extern float real_3f000000;
@@ -674,7 +643,6 @@ float GamePlayFormulas_GetRequiredExperiencePoints(unsigned int x) {
     float extra = (float)product;
     return base * real_3f000000 * x1 * x2 + extra;
 }
-}   // namespace ns_GamePlayFormulas_GetRequiredExperiencePoints
 
 // @f4 0x140664c50
 namespace ns_GamePlayFormulas_GetDifficultyMultiplier {
@@ -731,7 +699,6 @@ bool GamePlayFormulas_ShouldRewardExperienceForKill(float val, float scalar)
 }
 
 // @f4 0x140664dd0
-namespace ns_GamePlayFormulas_GetLockPickSkillUsage {
 float GamePlayFormulas_GetLockPickSkillUsage(unsigned int auiArg0)
 {
 	float uResult = 0.0f;
@@ -752,20 +719,16 @@ float GamePlayFormulas_GetLockPickSkillUsage(unsigned int auiArg0)
 	}
 	return uResult;
 }
-}   // namespace ns_GamePlayFormulas_GetLockPickSkillUsage
 
 // @f4 0x140664e10
-namespace ns_GamePlayFormulas_GetLockPickBrokenSkillUsage {
 extern float fSkillUsageLockPickBroken_uValue_str;
 
 float GamePlayFormulas_GetLockPickBrokenSkillUsage()
 {
     return fSkillUsageLockPickBroken_uValue_str;
 }
-}   // namespace ns_GamePlayFormulas_GetLockPickBrokenSkillUsage
 
 // @f4 0x140664e20
-namespace ns_GamePlayFormulas_GetSweetSpotAngle {
 // GamePlayFormulas_GetSweetSpotAngle: computes a scaled value: (rate * a_value + offset) * a_scale times the
 // multiplier for a_kind (0..3, none otherwise), plus a_count times the per-unit bonus.
 
@@ -798,10 +761,8 @@ float GamePlayFormulas_GetSweetSpotAngle(float a_value, int a_kind, unsigned int
     }
     return multiplier * base + bonus;
 }
-}   // namespace ns_GamePlayFormulas_GetSweetSpotAngle
 
 // @f4 0x140664eb0
-namespace ns_GamePlayFormulas_GetPartialPickAngle {
 extern float fLockpickSkillPartialPickBase_uValue_str;  // fLockpickSkillPartialPickBase
 extern float fLockpickSkillPartialPickMult_uValue_str;  // fLockpickSkillPartialPickMult
 extern float fPartialPickEasy_uValue_str;  // fPartialPickEasy
@@ -836,10 +797,8 @@ float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int aui
     }
     return f * v4;
 }
-}   // namespace ns_GamePlayFormulas_GetPartialPickAngle
 
 // @f4 0x140664f20
-namespace ns_GamePlayFormulas_GetPickBreakSeconds {
 extern const float fLockpickBreakSkillBase_uValue_str;
 extern const float fLockpickBreakSkillMult_uValue_str;
 extern const float fLockpickBreakApprentice_uValue_str;
@@ -860,10 +819,8 @@ float GamePlayFormulas_GetPickBreakSeconds(float input, int32_t level, float sca
 
     return (fLockpickBreakSkillMult_uValue_str * input + fLockpickBreakSkillBase_uValue_str) * (levelScale * scale);
 }
-}   // namespace ns_GamePlayFormulas_GetPickBreakSeconds
 
 // @f4 0x140664f80
-namespace ns_GamePlayFormulas_GetSneakPerSecondSkillUsage {
 extern int iSkillUsageSneakFullDetection_uValue_str;
 extern float fSkillUsageSneakPerSecond_uValue_str;
 
@@ -872,10 +829,8 @@ float GamePlayFormulas_GetSneakPerSecondSkillUsage(int aiDetectionLevel) {
         return 0.0f;
     return fSkillUsageSneakPerSecond_uValue_str;
 }
-}   // namespace ns_GamePlayFormulas_GetSneakPerSecondSkillUsage
 
 // @f4 0x140664fb0
-namespace ns_GamePlayFormulas_GetRechargeSkillUsage {
 extern "C" float fSkillUsageRechargeMult_uValue_str;
 
 float GamePlayFormulas_GetRechargeSkillUsage(float scalar)
@@ -883,7 +838,6 @@ float GamePlayFormulas_GetRechargeSkillUsage(float scalar)
     float factor = fSkillUsageRechargeMult_uValue_str;
     return scalar * factor;
 }
-}   // namespace ns_GamePlayFormulas_GetRechargeSkillUsage
 
 // @f4 0x140664fd0
 namespace ns_GamePlayFormulas_CalculateEnchantingPower {
@@ -1335,14 +1289,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePl
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas
 
 // @f4 0x142a29810
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GamePlayFormulas {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GamePlayFormulas(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GamePlayFormulas
 
 // @f4 0x142a29820
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1440,7 +1392,6 @@ void init_DEG_1_GamePlayFormulas()
 }
 
 // @f4 0x142a29910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas {
 extern unsigned char EmptyIdentifierSC_GamePlayFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1448,7 +1399,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GamePlayFormulas, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas
 
 // @f4 0x142a29f40
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GamePlayFormulas {

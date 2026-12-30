@@ -23,7 +23,6 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x140630aa0
-namespace ns_FOCollisionListener_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -37,10 +36,8 @@ PairB220* FOCollisionListener_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_FOCollisionListener_lambda_3763db3e_ctor
 
 // @f4 0x140630ac0
-namespace ns_FOCollisionListener_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -63,10 +60,8 @@ bool HolderStub::FOCollisionListener_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_FOCollisionListener_lambda_3763db3e_operator_call
 
 // @f4 0x140630b00
-namespace ns_hkMath_quadReciprocal_FOCollisionListener {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_FOCollisionListener(const __m128* values)
 {
@@ -74,17 +69,14 @@ __m128 hkMath_quadReciprocal_FOCollisionListener(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_FOCollisionListener
 
 // @f4 0x140630b20
-namespace ns_FOCollisionListener_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_FOCollisionListener_lambda_3917b636_ctor
 
 // @f4 0x140630b30
 namespace ns_FOCollisionListener_lambda_3917b636_operator_call {
@@ -473,7 +465,6 @@ void LocalFOCollisionListener::FOCollisionListener_ClearDamageImpacts()
 }   // namespace ns_FOCollisionListener_ClearDamageImpacts
 
 // @f4 0x1406313c0
-namespace ns_FOCollisionListener_ReportProjectileImpact {
 // src: reasoned (the actor queries used here: slots 182 and 199)
 class Actor
 {
@@ -694,7 +685,6 @@ void Owner::FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, vo
     if (actor && actor->GetProcess() && actor->IsReady())
         GrenadeProjectile_ReportCollision(actor, a, b, c);
 }
-}   // namespace ns_FOCollisionListener_ReportProjectileImpact
 
 // @f4 0x140631430
 // src: PC_PDB_2019 0x140631430
@@ -953,7 +943,6 @@ void BSTArray_dtor_FOCollisionListener(Object* apArg1)
 }   // namespace ns_BSTArray_dtor_FOCollisionListener
 
 // @f4 0x140631aa0
-namespace ns_NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -987,7 +976,6 @@ RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(R
 
     return self;
 }
-}   // namespace ns_NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener
 
 // @f4 0x140631b20
 namespace ns_FOCollisionListener_scalar_deleting_dtor {
@@ -1323,7 +1311,6 @@ void init_DEG_1_FOCollisionListener()
 }   // namespace ns_init_DEG_1_FOCollisionListener
 
 // @f4 0x1429d90a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOCollisionListener {
 extern char EmptyIdentifierSC_FOCollisionListener;
 extern void SubgraphIdentifier_ctor_uint64(void*, int);
 
@@ -1331,7 +1318,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOCollisionListener()
 {
     SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_FOCollisionListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOCollisionListener
 
 // @f4 0x1429d90b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FOCollisionListener {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1421f3dc0
-namespace ns_Scaleform_GFx_MovieBindProcess_dtor {
 struct RefCounted;
 
 struct BindSync
@@ -145,4 +144,3 @@ void MovieBindProcess::Scaleform_GFx_MovieBindProcess_dtor()
 
     Scaleform_GFx_LoaderTask_dtor(this);
 }
-}   // namespace ns_Scaleform_GFx_MovieBindProcess_dtor

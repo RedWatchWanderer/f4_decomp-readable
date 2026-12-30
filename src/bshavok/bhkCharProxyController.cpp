@@ -138,14 +138,12 @@ void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo*
 }   // namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl
 
 // @f4 0x141dc2900
-namespace ns_bhkCharProxyControllerCinfo_GetStepHeightMultiplier {
 extern float real_3f800000;
 
 float bhkCharProxyControllerCinfo_GetStepHeightMultiplier()
 {
     return real_3f800000;
 }
-}   // namespace ns_bhkCharProxyControllerCinfo_GetStepHeightMultiplier
 
 // @f4 0x141dc2910
 namespace ns_bhkCharProxyController_ctor {
@@ -1859,14 +1857,12 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
 }   // namespace ns_bhkCharProxyController_GetWorldImpl
 
 // @f4 0x141dc5600
-namespace ns_bhkCharProxyController_GetVDBAlpha {
 extern float real_3f400000;
 
 float bhkCharProxyController_GetVDBAlpha()
 {
     return real_3f400000;
 }
-}   // namespace ns_bhkCharProxyController_GetVDBAlpha
 
 // @f4 0x141dc5610
 namespace ns_bhkCharProxyController_GetKeepDistanceImpl {
@@ -2736,7 +2732,6 @@ uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& array, BSTEventSink
 }   // namespace ns_Find_BSTEventSink_bhkNonSupportContactEvent
 
 // @f4 0x141dc67c0
-namespace ns_Find_bhkCharProxyController_160 {
 struct SearchArray
 {
     uint32_t unknown000;
@@ -2765,7 +2760,6 @@ int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, ui
     }
     return result;
 }
-}   // namespace ns_Find_bhkCharProxyController_160
 
 // @f4 0x141dc6820
 namespace ns_IsInArray_bhkNonSupportContactEvent_ArrayEqualFunctor {
@@ -4930,11 +4924,9 @@ void hknpBSCharacterProxy::clearOverlappingTriggers()
 }   // namespace ns_hknpBSCharacterProxy_clearOverlappingTriggers
 
 // @f4 0x141dc8d70
-namespace ns_hknpCharacterProxyListener_contactAddedCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_contactAddedCallback() {
 }
-}   // namespace ns_hknpCharacterProxyListener_contactAddedCallback
 
 // @f4 0x141dc8d80
 namespace ns_hknpCharacterProxyListener_contactRemovedCallback {
@@ -5025,7 +5017,6 @@ void hknpBSCharacterProxy_setCollisionFilterInfo::set(int v)
 }   // namespace ns_hknpBSCharacterProxy_setCollisionFilterInfo
 
 // @f4 0x141dc9070
-namespace ns_hkContactPoint_setFlipped {
 struct Quat
 {
     __m128 xyz;
@@ -5044,7 +5035,6 @@ void hkContactPoint_setFlipped(Quat* out, const Quat* in)
     sign = _mm_shuffle_epi32(sign, 0x40);
     out->w = _mm_xor_ps(_mm_castsi128_ps(sign), in->w);
 }
-}   // namespace ns_hkContactPoint_setFlipped
 
 // @f4 0x141dc90a0
 namespace ns_hknpBSCharacterProxy_setMaxCastIterations {

@@ -51,7 +51,6 @@ bool AreDirectionsAligned(float angle, float reference)
 }
 
 // @f4 0x1416ec720
-namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes {
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
     float speed;
@@ -116,4 +115,3 @@ unsigned ArrayPartitionRecursive(BSTArray<SpeedEntry, BSScrapArrayAllocator>& ar
     memcpy(&end, &temp, sizeof(end));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes

@@ -5,7 +5,6 @@
 #include <utility>
 
 // @f4 0x1426d9d30
-namespace ns_bnet_SessionAuthResult_ctor_Session {
 struct Block;
 struct Record;
 struct LocalFixedString;
@@ -74,4 +73,3 @@ CompositeRecord::CompositeRecord(const Block& src, OptionalUInt opt, Record rec,
     : block(src), record(rec), option(opt), first(std::move(a)),
       second(std::move(b)), last(std::move(c))
 {}
-}   // namespace ns_bnet_SessionAuthResult_ctor_Session

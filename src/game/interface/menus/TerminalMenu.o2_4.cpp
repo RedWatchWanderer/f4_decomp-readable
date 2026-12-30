@@ -6,7 +6,6 @@
 
 // @f4 0x140bcdb50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_HackingGame_MoveSelection {
 // src: PC_PDB_2019 0x140bcdb50 (function name and its parameter)
 // src: PDB 1.10.155 (namespace HackingGame, enumeration DIRECTION_VAL, struct WordMapping; class, struct, member and layout names of the stand-in types)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -161,5 +160,4 @@ void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
         HackingGame_uiCurIndex = uiCurIndex;
     }
 }
-}   // namespace ns_HackingGame_MoveSelection
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

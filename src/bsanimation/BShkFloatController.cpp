@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1416e6ee0
-namespace ns_BShkFloatController_GetRawValue {
 struct FloatValueTable {
     uint8_t pad00[0x62];
     int16_t count;
@@ -34,10 +33,8 @@ float BShkFloatController_GetRawValue(const FloatController* controller, const F
     }
     return 0.0f;
 }
-}   // namespace ns_BShkFloatController_GetRawValue
 
 // @f4 0x1416e6f10
-namespace ns_hkbGeneratorOutput_accessTrackHeader {
 // src: reasoned; a 16-byte element
 struct Element {
     void* unk[2];
@@ -52,10 +49,8 @@ Element* hkbGeneratorOutput_accessTrackHeader(const Array* array, int i)
 {
     return array->elements + i + 1;
 }
-}   // namespace ns_hkbGeneratorOutput_accessTrackHeader
 
 // @f4 0x1416e6f20
-namespace ns_hkbGeneratorOutput_getTrackDataReal {
 // src: reasoned; a 16-byte directory entry whose +4 field is a byte offset from the block start
 struct Entry {
     int unk00;       // 00
@@ -81,4 +76,3 @@ char* hkbGeneratorOutput_getTrackDataReal(const Handle* handle, int i)
     Block* block = handle->block;
     return (char*)block + block->entries[i].offset;
 }
-}   // namespace ns_hkbGeneratorOutput_getTrackDataReal

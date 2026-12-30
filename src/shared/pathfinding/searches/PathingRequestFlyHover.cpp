@@ -69,7 +69,6 @@ Object* PathingRequestFlyHover_ctor_2(Object* apThis, Arg1* apArg1)
 }   // namespace ns_PathingRequestFlyHover_ctor_2
 
 // @f4 0x140793d90
-namespace ns_PathingRequestFlyHover_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -82,7 +81,6 @@ void* PathingRequestFlyHover_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlyHover_operator_assign
 
 // @f4 0x140793dc0
 namespace ns_PathingRequestFlyHover_CopyTo {

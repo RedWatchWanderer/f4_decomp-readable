@@ -10,11 +10,9 @@
 #include "types/hkbEventPayload.h"
 
 // @f4 0x141de6e20
-namespace ns_finishLoadedObjecthkbSenseHandleModifierRange {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbSenseHandleModifierRange() {
 }
-}   // namespace ns_finishLoadedObjecthkbSenseHandleModifierRange
 
 // @f4 0x141de6e30
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange {
@@ -205,7 +203,6 @@ hkbSenseHandleModifier::Range* hkbSenseHandleModifier::Range::ScalarDeletingDest
 }   // namespace ns_hkbSenseHandleModifier_Range_scalar_deleting_dtor
 
 // @f4 0x142aff0a0
-namespace ns_init_hkbSenseHandleModifier_Members {
 extern uint64_t hkbSenseHandleModifierSensingModeEnum;
 extern uint64_t hkbSenseHandleModifier_Members_13_m_enum;
 
@@ -213,7 +210,6 @@ void init_hkbSenseHandleModifier_Members()
 {
     hkbSenseHandleModifier_Members_13_m_enum = hkbSenseHandleModifierSensingModeEnum;
 }
-}   // namespace ns_init_hkbSenseHandleModifier_Members
 
 // @f4 0x142aff0b0
 namespace ns_init_hkbSenseHandleModifierClass {

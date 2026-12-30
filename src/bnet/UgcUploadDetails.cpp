@@ -50,7 +50,6 @@ extern "C" Obj* bnet_UgcUploadDetails_ctor(Obj* self)
 }   // namespace ns_bnet_UgcUploadDetails_ctor
 
 // @f4 0x14262a8b0
-namespace ns_bnet_UgcUploadDetails_dtor {
 typedef void (*deleter_t)(void*);
 extern deleter_t bnet_impl_detail_ToValue_ctor_helper;
 
@@ -101,7 +100,6 @@ void bnet_UgcUploadDetails_dtor(UgcUploadDetails* thisPtr) // src: PDB 1.10.155 
         *(void**)((char*)thisPtr + 0x18) = 0;
     }
 }
-}   // namespace ns_bnet_UgcUploadDetails_dtor
 
 // @f4 0x1426b06d0
 namespace ns_bnet_UgcUploadDetails_GetRefBytesUploaded {

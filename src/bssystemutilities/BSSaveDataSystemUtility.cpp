@@ -22,7 +22,6 @@ void BSSaveDataSystemUtility_dtor(uint64_t *self)
 }
 
 // @f4 0x14292c190
-namespace ns_BSSaveDataSystemUtility_Initialize {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -36,7 +35,6 @@ void BSSaveDataSystemUtility_Initialize(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_BSSaveDataSystemUtility_Initialize
 
 // @f4 0x14292c1a0
 namespace ns_BSSaveDataSystemUtility_Destroy {

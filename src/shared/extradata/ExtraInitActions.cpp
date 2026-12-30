@@ -790,7 +790,6 @@ bool ExtraInitActions_lambda_363e0d7d_operator_call(A* a, B* b)
 }   // namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call
 
 // @f4 0x1400452e0
-namespace ns_ExtraInitActions_lambda_6acc13bd_operator_call {
 struct I {
     virtual void vf0();
     virtual void vf1();
@@ -805,7 +804,6 @@ bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* b)
     b->vf3(x);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_6acc13bd_operator_call
 
 // @f4 0x140045320
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -994,7 +992,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_E
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions
 
 // @f4 0x140045790
-namespace ns_BSTScatterTableBase_KillTable_InitActionI {
 struct MapEntry {
     void* key;
     void* value;
@@ -1044,7 +1041,6 @@ void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback c
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_InitActionI
 
 // @f4 0x140045a90
 namespace ns_BSTScatterTableBase_dtor_InitActionI {

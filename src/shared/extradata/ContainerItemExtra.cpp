@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x14007e920
-namespace ns_ContainerItemExtra_ctor {
 struct SE920 { uint64_t z0, z8; float f10; };
 
 SE920* ContainerItemExtra_ctor(SE920* s)
@@ -19,18 +18,14 @@ SE920* ContainerItemExtra_ctor(SE920* s)
     s->f10 = 1.0f;
     return s;
 }
-}   // namespace ns_ContainerItemExtra_ctor
 
 // @f4 0x14007e940
-namespace ns_ContainerItemExtra_dtor {
 // Does nothing (an empty override or callback).
 void ContainerItemExtra_dtor()
 {
 }
-}   // namespace ns_ContainerItemExtra_dtor
 
 // @f4 0x14007e950
-namespace ns_ContainerItemExtra_Load {
 extern "C" uint32_t TESFile_GetTESChunk(void*);
 extern "C" void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 struct Parsed { uint32_t a; uint32_t b; float c; };
@@ -46,7 +41,6 @@ bool ContainerItemExtra_Load(Out* out, void* src)
     out->c = p.c;
     return true;
 }
-}   // namespace ns_ContainerItemExtra_Load
 
 // @f4 0x14007e9c0
 class TESFile;
@@ -107,7 +101,6 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
 }
 
 // @f4 0x14007eac0
-namespace ns_ContainerItemExtra_Copy {
 struct SEAC0 { void* a; void* b; float c; };
 
 void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
@@ -117,7 +110,6 @@ void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
     dst->b = src->b;
     dst->c = src->c;
 }
-}   // namespace ns_ContainerItemExtra_Copy
 
 // @f4 0x14007eb30
 void* ContainerItemExtra_GetOwnerForm(void** slot)
@@ -344,7 +336,6 @@ void ContainerItemExtra_SetOwnerFactionRank(ObjInt* self, int value)
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank
 
 // @f4 0x14007ec60
-namespace ns_ContainerItemExtra_CanFormHaveHealthData {
 int TESHealthForm_GetFormHealth(void* object, void* filter);
 
 // True when the object is non-null and TESHealthForm_GetFormHealth reports a non-zero count for it.
@@ -352,7 +343,6 @@ bool ContainerItemExtra_CanFormHaveHealthData(void* object)
 {
     return object && TESHealthForm_GetFormHealth(object, 0) != 0;
 }
-}   // namespace ns_ContainerItemExtra_CanFormHaveHealthData
 
 // @f4 0x14007ee10
 // Copies the tracked counter into this cell and returns the cell.

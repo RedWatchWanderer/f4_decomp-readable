@@ -204,7 +204,6 @@ bool Umbra_Thread_isFinished(Holder* holder)
 }   // namespace ns_Umbra_Thread_isFinished
 
 // @f4 0x14291ca00
-namespace ns_Umbra_Thread_run {
 struct ThreadInfo
 {
     uintptr_t handle;
@@ -238,4 +237,3 @@ bool Umbra_Thread_run(ThreadManager* manager, void* context)
         SetThreadPriority((HANDLE)handle, thread->priority);
     return true;
 }
-}   // namespace ns_Umbra_Thread_run

@@ -71,7 +71,6 @@ bool BGSTESNPCBindings_lambda_4b841932_operator_call(void* context, Entry** item
 }   // namespace ns_BGSTESNPCBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413f4120
-namespace ns_GameScript_mem_ActorBase_GetDeadCount {
 extern void* tes_2;
 
 uint16_t TES_GetDeadCount(void*, void*);
@@ -80,10 +79,8 @@ uint32_t GameScript_mem_ActorBase_GetDeadCount(void*, void*, void* object)
 {
     return TES_GetDeadCount(tes_2, object);
 }
-}   // namespace ns_GameScript_mem_ActorBase_GetDeadCount
 
 // @f4 0x1413f4150
-namespace ns_GameScript_mem_ActorBase_GetUniqueActor {
 extern uint8_t str_Cannot_GetUniqueActor_for_an_NPC_not_fla;
 uint32_t TESNPC_GetUniqueActor(void *object);
 void GameScript_LogFormError_TESForm(void *object, void *data, void *first, uint32_t second,
@@ -99,7 +96,6 @@ uint32_t GameScript_mem_ActorBase_GetUniqueActor(void *first, uint32_t second, v
   GameScript_LogFormError_TESForm(third, &str_Cannot_GetUniqueActor_for_an_NPC_not_fla, first, second, 2);
   return 0;
 }
-}   // namespace ns_GameScript_mem_ActorBase_GetUniqueActor
 
 // @f4 0x1413f41a0
 namespace ns_GameScript_mem_ActorBase_SetOutfit {
@@ -187,7 +183,6 @@ unsigned __int64 GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_G
 }   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace
 
 // @f4 0x1413f4d50
-namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel {
 class ScriptFormValue;
 class FormValueData;
 
@@ -200,7 +195,6 @@ uint32_t ReadScaledFormValue(void*, void*, const ScriptFormValue* form)
         reinterpret_cast<const unsigned char*>(form) + 0x68);
     return TESActorBaseData_GetLevel(data);
 }
-}   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel
 
 // @f4 0x1413f4d70
 namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact {
@@ -217,7 +211,6 @@ unsigned short GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBa
 }   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact
 
 // @f4 0x1413f4d80
-namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESActorBase_GetSex(void*, void*, void*);
@@ -226,7 +219,6 @@ void GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex(void* a
 {
     TESActorBase_GetSex(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex
 
 // @f4 0x1413f4d90
 namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_IsEssential_ActorBase_IsEssential {
@@ -2096,7 +2088,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_bool(LocalVariable& ar
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_bool
 
 // @f4 0x1413f6e30
-namespace ns_BSScript_TypeTraits_BGSListForm_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSListForm(void* apThis);
 
 void* BSScript_TypeTraits_BGSListForm_CreateVarFromValue(void* apThis)
@@ -2104,7 +2095,6 @@ void* BSScript_TypeTraits_BGSListForm_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_BGSListForm(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSListForm_CreateVarFromValue
 
 // @f4 0x1413f6e50
 namespace ns_BSScript_TypeTraits_TESClass_CreateVarFromValue {
@@ -2317,7 +2307,6 @@ bool TESFile::BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub()
 }   // namespace ns_BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub
 
 // @f4 0x1413f6fc0
-namespace ns_BSScript_SelfTraits_TESNPC_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESNPC_IsValid();
@@ -2329,7 +2318,6 @@ bool NiObject::BSScript_SelfTraits_TESNPC_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESNPC_IsValid
 
 // @f4 0x1413f6fd0
 namespace ns_BSScript_NativeFunction0_TESNPC_int_MarshallAndDispatch {
@@ -3190,7 +3178,6 @@ void init_DEG_1_BGSTESNPCBindings()
 }   // namespace ns_init_DEG_1_BGSTESNPCBindings
 
 // @f4 0x142adb1f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESNPCBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESNPCBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3198,7 +3185,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESNPCBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESNPCBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESNPCBindings
 
 // @f4 0x142adb200
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESNPCBindings {

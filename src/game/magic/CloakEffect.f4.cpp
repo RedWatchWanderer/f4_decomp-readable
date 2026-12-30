@@ -10,7 +10,6 @@
 #include "types/EffectItem.h"
 
 // @f4 0x140c57280
-namespace ns_CloakEffect_FindTargets {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 class TESFileArray;
@@ -429,7 +428,6 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
     }
   }
 }
-}   // namespace ns_CloakEffect_FindTargets
 
 // @f4 0x142a949f0
 namespace ns_init_fCloakEffectUpdateInterval {

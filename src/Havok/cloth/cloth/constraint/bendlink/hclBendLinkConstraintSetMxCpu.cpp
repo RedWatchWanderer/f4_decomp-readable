@@ -289,7 +289,6 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }   // namespace ns_hkLocalArray_hkMxVectorf_4_dtor
 
 // @f4 0x141f7a9c0
-namespace ns_hkArrayBase_hkMxVectorf_4_clearAndDeallocate {
 struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct Allocator {
     virtual void slot0();
@@ -312,7 +311,6 @@ void Array::hkArrayBase_hkMxVectorf_4_clearAndDeallocate(Allocator& allocator) {
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkMxVectorf_4_clearAndDeallocate
 
 // @f4 0x141f7afa0
 namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_clearAndDeallocate {

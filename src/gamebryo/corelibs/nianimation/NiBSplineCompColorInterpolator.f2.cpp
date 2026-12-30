@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141c36cb0
-namespace ns_NiBSplineCompColorInterpolator_IsEqual {
 // Compares a compressed color B-spline interpolator with another: equal when their base data are equal and both
 // compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -67,10 +66,8 @@ bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiOb
     }
     return true;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_IsEqual
 
 // @f4 0x141c36e50
-namespace ns_NiBSplineCompColorInterpolator_Update_NiColorA {
 struct Color {float r,g,b,a;};
 struct Spline {
     void NiBSplineData_GetCompactedValueDegree3(float time,Color* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
@@ -106,4 +103,3 @@ bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float time,voi
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update_NiColorA

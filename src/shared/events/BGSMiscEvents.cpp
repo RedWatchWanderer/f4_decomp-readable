@@ -39,9 +39,7 @@ uint32_t * BGSChangeLocationEvent_ctor(uint32_t * __restrict self,int64_t apActo
 }   // namespace ns_BGSChangeLocationEvent_ctor
 
 // @f4 0x1407e7240
-namespace ns_BGSClearLocationEvent_ctor {
 void* BGSClearLocationEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSClearLocationEvent_ctor
 
 // @f4 0x1407e7250
 namespace ns_BGSScriptEvent_ctor {
@@ -530,9 +528,7 @@ Object* BGSInfectionEvent_ctor(Object* object, const Source* source, void* value
 }   // namespace ns_BGSInfectionEvent_ctor
 
 // @f4 0x1407e7730
-namespace ns_BGSCureEvent_ctor {
 void* BGSCureEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSCureEvent_ctor
 
 // @f4 0x1407e7740
 namespace ns_BGSNewVoicePowerEvent_ctor {
@@ -630,7 +626,6 @@ extern "C" Result* BGSDiscoverDeadBodyEvent_ctor(Result* out, Input* first, Inpu
 }   // namespace ns_BGSDiscoverDeadBodyEvent_ctor
 
 // @f4 0x1407e7830
-namespace ns_BGSIncreaseLevelEvent_ctor {
 struct Self {
     int value;
 };
@@ -641,7 +636,6 @@ Self* BGSIncreaseLevelEvent_ctor(Self* self, int value)
     self->value = value;
     return self;
 }
-}   // namespace ns_BGSIncreaseLevelEvent_ctor
 
 // @f4 0x1407e7840
 namespace ns_BGSRelationshipChangeRankEvent_ctor {
@@ -949,7 +943,6 @@ Object* BGSServedTime_ctor(Object* apThis, unsigned int auiArg1, unsigned __int6
 }   // namespace ns_BGSServedTime_ctor
 
 // @f4 0x1407e7b60
-namespace ns_BGSEscapeJailEvent_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -963,7 +956,6 @@ PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* first, void* second)
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSEscapeJailEvent_ctor
 
 // @f4 0x1407e7b80
 namespace ns_BGSTrespassEvent_ctor {
@@ -1169,14 +1161,10 @@ HandlePair* BGSCastMagicEvent_ctor(HandlePair* out, LocalReference* first,
 }   // namespace ns_BGSCastMagicEvent_ctor
 
 // @f4 0x1407e7e00
-namespace ns_BGSStartQuestEvent_ctor {
 void* BGSStartQuestEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSStartQuestEvent_ctor
 
 // @f4 0x1407e7e10
-namespace ns_BGSLocationLoadedStoryEvent_ctor {
 void* BGSLocationLoadedStoryEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSLocationLoadedStoryEvent_ctor
 
 // @f4 0x1407e7e20
 namespace ns_BGSOnActorAttachEvent_ctor {
@@ -4236,7 +4224,6 @@ void init_BGSTrespassEvent_MemberArray()
 }
 
 // @f4 0x142a69f60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents {
 extern unsigned char EmptyIdentifierSC_BGSMiscEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4244,7 +4231,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMiscEvents, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents
 
 // @f4 0x142a69f70
 namespace ns_init_RegisterBGSAddToPlayerInventoryEvent {
@@ -5425,7 +5411,6 @@ void RegisterTrespassActorEvent()
 }   // namespace ns_init_RegisterBGSTrespassEvent
 
 // @f4 0x142bc0380
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMiscEvents {
 struct HandleObject
 {
     virtual void Destroy();
@@ -5455,7 +5440,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMiscEvents
 
 // @f4 0x142bc0400
 namespace ns_atexit_BGSAddToPlayerInventoryEvent_MemberArray {

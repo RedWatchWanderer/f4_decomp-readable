@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c3650
-namespace ns_bnet_SessionExternalAuthRequest_ctor {
 struct CbBase;
 struct WRef { void* p; };
 struct ErrorText { char* data; size_t length; char local[16]; };
@@ -72,10 +71,8 @@ SessionExternalAuthRequest::SessionExternalAuthRequest(const void* session,const
     }
 }
 }
-}   // namespace ns_bnet_SessionExternalAuthRequest_ctor
 
 // @f4 0x1426c3810
-namespace ns_bnet_SessionExternalAuthRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -101,4 +98,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionExternalAuthRequest_dtor

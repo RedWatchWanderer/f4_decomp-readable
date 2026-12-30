@@ -51,7 +51,6 @@ void* getVtablehkbBehaviorReferenceGenerator()
 }   // namespace ns_getVtablehkbBehaviorReferenceGenerator
 
 // @f4 0x142ae2a70
-namespace ns_init_hkbBehaviorReferenceGeneratorClass {
 extern unsigned char hkbBehaviorReferenceGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbBehaviorReferenceGeneratorClass[];
@@ -62,7 +61,6 @@ void init_hkbBehaviorReferenceGeneratorClass()
 {
     hkClass_ctor(hkbBehaviorReferenceGeneratorClass, "hkbBehaviorReferenceGenerator", hkbGeneratorClass, 152, 0, 0, 0, 0, hkbBehaviorReferenceGenerator_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBehaviorReferenceGeneratorClass
 
 // @f4 0x142ae2ae0
 namespace ns_init_hkbBehaviorReferenceGeneratorTypeInfo {

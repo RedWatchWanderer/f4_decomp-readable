@@ -13,7 +13,6 @@
 #include "shared/PipboyValue.h"
 
 // @f4 0x140c04260
-namespace ns_PipboyArray_GetSize {
 struct ObjectWithValue28 {
   void *unk00;
   void *unk08;
@@ -27,7 +26,6 @@ struct ObjectWithValue28 {
 uint32_t ReadValue28(const ObjectWithValue28 *object) {
   return object->value28;
 }
-}   // namespace ns_PipboyArray_GetSize
 
 // @f4 0x140c04270
 namespace ns_PipboyArray_RemoveElement {
@@ -97,7 +95,6 @@ extern "C" void PipboyArray_Clear(Cls* self)
 }   // namespace ns_PipboyArray_Clear
 
 // @f4 0x140c04380
-namespace ns_PipboyArray_ClearDirtyToGame {
 struct Task {
     virtual void unk00();
     virtual void unk08();
@@ -126,10 +123,8 @@ void PipboyArray_ClearDirtyToGame(TaskQueue* queue)
             task->unk08();
     }
 }
-}   // namespace ns_PipboyArray_ClearDirtyToGame
 
 // @f4 0x140c043d0
-namespace ns_PipboyArray_Serialize {
 struct Source {
     uint8_t unk00[0x18];
     void** items;
@@ -166,7 +161,6 @@ void PipboyArray_Serialize(Source* source, void* output)
         Json_Value_dtor(parsed);
     }
 }
-}   // namespace ns_PipboyArray_Serialize
 
 // @f4 0x140c04470
 namespace ns_PipboyArray_SerializeChanges {
@@ -951,7 +945,6 @@ uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* argument
 }
 
 // @f4 0x140c04cf0
-namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -962,7 +955,6 @@ Obj* BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140c04d10
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor {
@@ -1006,7 +998,6 @@ void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
 }
 
 // @f4 0x140c04db0
-namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1026,7 +1017,6 @@ uint32_t BSTArray_PipboyValue_BSTArrayHeapAllocator_Add(PointerArray* array, voi
     }
     return index;
 }
-}   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Add
 
 // @f4 0x140c04e10
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_AddUninitialized {
@@ -1068,7 +1058,6 @@ void PipboyValuePtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140c04e90
-namespace ns_PipboyValue_ClearDirtyToGame {
 struct UnkObject {
     uint64_t unk00;
     uint32_t unk08;
@@ -1078,7 +1067,6 @@ struct UnkObject {
 void PipboyValue_ClearDirtyToGame(UnkObject* self) {
     self->unk0C = 0;
 }
-}   // namespace ns_PipboyValue_ClearDirtyToGame
 
 // @f4 0x140c04ea0
 // Does nothing (an empty override or callback).

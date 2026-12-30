@@ -15,7 +15,6 @@
 #include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x1409e6010
-namespace ns_BSIdleInputWatcher_ProcessEvent {
 void* InterfaceStrings_QLoadingMenu();
 void* InterfaceStrings_QConsole();
 void* InterfaceStrings_QMainMenu();
@@ -60,10 +59,8 @@ matched:
     state->tick = GetTickCount64();
     return 0;
 }
-}   // namespace ns_BSIdleInputWatcher_ProcessEvent
 
 // @f4 0x1409e6090
-namespace ns_BSIdleInputWatcher_ResetInputTime {
 // src: reasoned name. An object with a tick stamp at +0x78 and a frozen flag at +0x81.
 struct TickStampOwner {
     char unk00[0x78];
@@ -79,7 +76,6 @@ void BSIdleInputWatcher_ResetInputTime(TickStampOwner* owner)
         owner->stamp = GetTickCount64();
     }
 }
-}   // namespace ns_BSIdleInputWatcher_ResetInputTime
 
 // @f4 0x1409e60c0
 namespace ns_BSIdleInputWatcher_PerformInputProcessing {

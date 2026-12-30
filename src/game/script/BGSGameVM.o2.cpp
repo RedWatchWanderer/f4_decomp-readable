@@ -659,7 +659,6 @@ void Lambdaf3f42e8eFuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_lambda_f3f42e8e
 
 // @f4 0x141384210
-namespace ns_std_Func_impl_Do_call_lambda_6d02d13e {
 struct Object;
 
 struct Object
@@ -674,7 +673,6 @@ void std_Func_impl_Do_call_lambda_6d02d13e(Object* apArg1)
 {
     BGSGameVM_lambda_6d02d13e_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_6d02d13e
 
 // @f4 0x141384220
 namespace ns_std_Func_impl_Do_call_lambda_f3f42e8e {
@@ -975,7 +973,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_f3f42e8e(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_f3f42e8e
 
 // @f4 0x1413846a0
-namespace ns_std_unique_ptr_reset_BaseCallbackAdapter {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -990,7 +987,6 @@ void std_unique_ptr_reset_BaseCallbackAdapter(Deletable** apThis, Deletable* apO
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_BaseCallbackAdapter
 
 // @f4 0x142ad5340
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameVM {
@@ -1129,7 +1125,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameVM()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameVM
 
 // @f4 0x142ad5470
-namespace ns_init_ScriptExtIDC {
 extern unsigned char ScriptExtIDC[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
 
@@ -1137,7 +1132,6 @@ void init_ScriptExtIDC()
 {
     BSResource_ID_ctor_char_BSResourceID(ScriptExtIDC, ".pex");
 }
-}   // namespace ns_init_ScriptExtIDC
 
 // @f4 0x142ad55b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameVM {

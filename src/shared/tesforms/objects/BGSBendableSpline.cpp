@@ -670,7 +670,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetO
 }
 
 // @f4 0x1429c11b0
-namespace ns_init_sBendableSplineFactory {
 extern void* sBendableSplineFactory;
 extern void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -683,4 +682,3 @@ void init_sBendableSplineFactory()
 	sBendableSplineFactory = ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_vftable;
 	atexit_atonexit(atexit_sBendableSplineFactory);
 }
-}   // namespace ns_init_sBendableSplineFactory

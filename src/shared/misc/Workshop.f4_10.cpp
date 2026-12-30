@@ -14,7 +14,6 @@
 // @f4 0x140245490
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PowerUtils_PowerGrid_NeedsSplitOnRemoval {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -387,6 +386,5 @@ bool PowerUtils::PowerGrid::NeedsSplitOnRemoval(TESObjectREFR* apNode, TESObject
     }
     return bResult;
 }
-}   // namespace ns_PowerUtils_PowerGrid_NeedsSplitOnRemoval
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

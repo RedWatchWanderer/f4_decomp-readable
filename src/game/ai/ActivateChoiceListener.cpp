@@ -225,7 +225,6 @@ bool ActivateChoiceListener_lambda_dda30439_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_ActivateChoiceListener_lambda_dda30439_helper_func_cdecl
 
 // @f4 0x140833090
-namespace ns_BSStrrchr_char_1_DynamicMemoryManagementPol {
 // src: reasoned name (BSStringT<char, -1, DynamicMemoryManagementPol> layout). A string whose 16-bit length at
 // +8 is 0xFFFF when it is too long to store and has to be counted.
 struct CountedString16 {
@@ -259,10 +258,8 @@ size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* string
     }
     return found;
 }
-}   // namespace ns_BSStrrchr_char_1_DynamicMemoryManagementPol
 
 // @f4 0x140833100
-namespace ns_BSTSmartPointer_operator_assign_ActivateChoiceListener {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -283,10 +280,8 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ActivateChoiceListener
 
 // @f4 0x140833170
-namespace ns_BSTArray_Clear_BGSEntryPointFunctionDataActivateChoice {
 struct Object
 {
     uint32_t flags;
@@ -310,7 +305,6 @@ void BSTArray_Clear_BGSEntryPointFunctionDataActivateChoice(Object* object, bool
         object->value = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSEntryPointFunctionDataActivateChoice
 
 // @f4 0x142a6dee0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActivateChoiceListener {
@@ -333,17 +327,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Activa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActivateChoiceListener
 
 // @f4 0x142a6df10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActivateChoiceListener {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActivateChoiceListener(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActivateChoiceListener
 
 // @f4 0x142a6df20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActivateChoiceListener {
 struct Matrix34
 {
     float entry[3][4];
@@ -361,7 +352,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_ActivateChoiceListener()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActivateChoiceListener
 
 // @f4 0x142a6df70
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener;
@@ -413,7 +403,6 @@ void init_DEG_1_ActivateChoiceListener()
 }
 
 // @f4 0x142a6dfe0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActivateChoiceListener {
 extern unsigned char EmptyIdentifierSC_ActivateChoiceListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -421,7 +410,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActivateChoiceListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActivateChoiceListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActivateChoiceListener
 
 // @f4 0x142a6dff0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActivateChoiceListener {

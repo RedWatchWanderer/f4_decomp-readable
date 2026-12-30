@@ -8,7 +8,6 @@
 
 // @f4 0x140cf14c0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_BGSSaveLoadManager_UpdateQueuedTasks {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class BSSaveDataSystemUtility {
@@ -171,5 +170,4 @@ void BGSSaveLoadManager::UpdateQueuedTasks()
     if (clearTasks)
         uiQueuedTasks = 0;
 }
-}   // namespace ns_BGSSaveLoadManager_UpdateQueuedTasks
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

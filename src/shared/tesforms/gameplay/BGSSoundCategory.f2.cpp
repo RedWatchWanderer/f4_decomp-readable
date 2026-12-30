@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1404bd8e0
-namespace ns_BGSSoundCategory_SetMinFrequencyMult {
 extern float real_3f800000;
 extern float real_3dcccccd;
 
@@ -26,4 +25,3 @@ void BGSSoundCategory_SetMinFrequencyMult(Object* object, float value)
     }
     object->value = value;
 }
-}   // namespace ns_BGSSoundCategory_SetMinFrequencyMult

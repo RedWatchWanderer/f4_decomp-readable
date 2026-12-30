@@ -139,7 +139,6 @@ void hkbInternal_hks_MemoryManager_freeExternal(CallbackObject* object, void* pt
 }   // namespace ns_hkbInternal_hks_MemoryManager_freeExternal
 
 // @f4 0x141a4ee40
-namespace ns_hkbInternal_hks_freeMemoryExternal {
 struct CallbackHolder
 {
     void* unk00;
@@ -158,7 +157,6 @@ void hkbInternal_hks_freeMemoryExternal(CallbackHolder* holder, void* ptr, void*
     CallbackTarget* target = (CallbackTarget*)holder->unk10;
     target->fn(target->context, ptr, size, 0);
 }
-}   // namespace ns_hkbInternal_hks_freeMemoryExternal
 
 // @f4 0x141a4ee50
 namespace ns_hkbInternal_hks_freeMemoryNoHeader {
@@ -855,7 +853,6 @@ int hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentLine(Object* a
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentLine
 
 // @f4 0x141a4f450
-namespace ns_hkbInternal_hks_CallStack_getCurrentLuaFunction {
 // src: PC_PDB_2019 0x141a4f450
 // The helper has no name in the development build's symbols; it returns the
 // pointer stored just before the end of the array the caller holds.
@@ -870,7 +867,6 @@ extern "C" void* hkbInternal_hks_CallStack_getCurrentLuaFunction(void* owner, co
 {
     return holder->m_end[-1];
 }
-}   // namespace ns_hkbInternal_hks_CallStack_getCurrentLuaFunction
 
 // @f4 0x141a4f460
 namespace ns_hkbInternal_hks_CallStack_getCurrentNumVarArgs {
@@ -1466,7 +1462,6 @@ void * Object20::hkbInternal_hks_LookaheadReader_getLastReadData()
 }   // namespace ns_hkbInternal_hks_LookaheadReader_getLastReadData
 
 // @f4 0x141a4f8f0
-namespace ns_hkbInternal_hks_LookaheadReader_getLastReadSize {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -1482,7 +1477,6 @@ uint64_t hkbInternal_hks_LookaheadReader_getLastReadSize(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_hkbInternal_hks_LookaheadReader_getLastReadSize
 
 // @f4 0x141a4f900
 namespace ns_hkbInternal_hks_InternString_getLength {
@@ -2505,12 +2499,10 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_hks_CompilerToken_ge
 }   // namespace ns_hkbInternal_hks_CompilerToken_getStr
 
 // @f4 0x141a50280
-namespace ns_hkbInternal_hks_StaticStringCache_getStringObject {
 uint64_t hkbInternal_hks_StaticStringCache_getStringObject(uint64_t base, int32_t index)
 {
     return (uint64_t)(int64_t)index * 16 + base;
 }
-}   // namespace ns_hkbInternal_hks_StaticStringCache_getStringObject
 
 // @f4 0x141a50290
 namespace ns_hkbInternal_HksCompilerSettings_getStrip {
@@ -3716,7 +3708,6 @@ uint64_t hkbInternal_hks_hks_htonll(uint64_t value)
 }   // namespace ns_hkbInternal_hks_hks_htonll
 
 // @f4 0x141a50e70
-namespace ns_hkbInternal_hks_hks_ntohll {
 extern "C" {
 typedef unsigned long (*HtonlFn)(unsigned long);
 extern HtonlFn imp_ntohl;
@@ -3731,7 +3722,6 @@ uint64_t hkbInternal_hks_hks_ntohll(uint64_t value)
     *(uint32_t*)((uint8_t*)&result + 4) = imp_ntohl(low);
     return result;
 }
-}   // namespace ns_hkbInternal_hks_hks_ntohll
 
 // @f4 0x141a50eb0
 namespace ns_hkbInternal_hks_obj_getstack {
@@ -4315,7 +4305,6 @@ void* hkbInternal_hks_obj_touserdata(const hkbInternal_hks_obj_touserdata_Value*
 }   // namespace ns_hkbInternal_hks_obj_touserdata
 
 // @f4 0x141a51210
-namespace ns_hkbInternal_hks_obj_type {
 // Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
 struct hkbInternal_hks_obj_type_Value
 {
@@ -4331,7 +4320,6 @@ unsigned int hkbInternal_hks_obj_type(const hkbInternal_hks_obj_type_Value* apVa
     }
     return uiType;
 }
-}   // namespace ns_hkbInternal_hks_obj_type
 
 // @f4 0x141a51230
 namespace ns_hkbInternal_hksi_hks_isstruct {
@@ -11372,7 +11360,6 @@ float ldexp(float m, int e)
 }   // namespace ns_ldexp
 
 // @f4 0x141a55f20
-namespace ns_hkbInternal_lua_checkstack {
 // A Lua state: the call stack at +0x18, the API stack bounds at +0x48 and +0x58.
 struct LuaState {
     void* unk00;
@@ -11400,7 +11387,6 @@ int hkbInternal_lua_checkstack(LuaState* s, int extra)
         hkbInternal_hks_CallStack_growApiStack(&s->m_callStack, s, extra);
     return 1;
 }
-}   // namespace ns_hkbInternal_lua_checkstack
 
 // @f4 0x141a55f80
 void hkbInternal_hksi_lua_getfield();
@@ -11466,7 +11452,6 @@ void hkbInternal_lua_insert(void)
 }
 
 // @f4 0x141a55fe0
-namespace ns_hkbInternal_lua_isboolean {
 void hkbInternal_hksi_lua_isboolean();
 
 void hkbInternal_lua_isboolean(void)
@@ -11474,7 +11459,6 @@ void hkbInternal_lua_isboolean(void)
     hkbInternal_hksi_lua_isboolean();
     return;
 }
-}   // namespace ns_hkbInternal_lua_isboolean
 
 // @f4 0x141a55ff0
 void hkbInternal_hksi_lua_iscfunction();
@@ -11586,7 +11570,6 @@ void hkbInternal_lua_lessthan(void)
 }
 
 // @f4 0x141a560a0
-namespace ns_hkbInternal_lua_next {
 void hkbInternal_hksi_lua_next();
 
 void hkbInternal_lua_next(void)
@@ -11594,7 +11577,6 @@ void hkbInternal_lua_next(void)
     hkbInternal_hksi_lua_next();
     return;
 }
-}   // namespace ns_hkbInternal_lua_next
 
 // @f4 0x141a560b0
 void hkbInternal_hksi_lua_objlen();
@@ -12129,7 +12111,6 @@ void hkbInternal_lua_rawgeti(void)
 }
 
 // @f4 0x141a564a0
-namespace ns_hkbInternal_lua_rawset {
 void hkbInternal_hksi_lua_rawset();
 
 void hkbInternal_lua_rawset(void)
@@ -12137,7 +12118,6 @@ void hkbInternal_lua_rawset(void)
     hkbInternal_hksi_lua_rawset();
     return;
 }
-}   // namespace ns_hkbInternal_lua_rawset
 
 // @f4 0x141a564b0
 void hkbInternal_hksi_lua_rawseti();
@@ -12348,7 +12328,6 @@ void hkbInternal_lua_tolstring(void)
 }
 
 // @f4 0x141a565f0
-namespace ns_hkbInternal_lua_tonumber {
 void hkbInternal_hksi_lua_tonumber();
 
 void hkbInternal_lua_tonumber(void)
@@ -12356,7 +12335,6 @@ void hkbInternal_lua_tonumber(void)
     hkbInternal_hksi_lua_tonumber();
     return;
 }
-}   // namespace ns_hkbInternal_lua_tonumber
 
 // @f4 0x141a56600
 void hkbInternal_hksi_lua_topointer();
@@ -12708,7 +12686,6 @@ namespace hks
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markTable_resume
 
 // @f4 0x141a56870
-namespace ns_hkbInternal_hks_GarbageCollector_markUserdata_resume {
 extern void hkbInternal_hks_GarbageCollector_markUserdata_common(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t *resumeState,uint64_t depthCount)
@@ -12721,7 +12698,6 @@ void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t
   hkbInternal_hks_GarbageCollector_markUserdata_common((uint64_t)(self), (uint64_t)(frame28[2]), (uint64_t)(frame28), (uint64_t)(depthCount));
   return;
 }
-}   // namespace ns_hkbInternal_hks_GarbageCollector_markUserdata_resume
 
 // @f4 0x141a57000
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentBodyEnd {

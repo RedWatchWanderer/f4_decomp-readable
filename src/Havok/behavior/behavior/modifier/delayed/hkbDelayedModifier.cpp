@@ -174,7 +174,6 @@ void hkbDelayedModifier::update(const hkbContext& context, hkReal timestep)
 }   // namespace ns_hkbDelayedModifier_update
 
 // @f4 0x141ecee10
-namespace ns_hkbDelayedModifier_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -234,7 +233,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
         }
     }
 }
-}   // namespace ns_hkbDelayedModifier_getChildren
 
 // @f4 0x141ecef00
 namespace ns_hkbDelayedModifier_cloneNode {

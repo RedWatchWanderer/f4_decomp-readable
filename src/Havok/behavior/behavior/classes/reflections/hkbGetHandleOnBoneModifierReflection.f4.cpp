@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de41e0
-namespace ns_getVtablehkbGetHandleOnBoneModifier {
 
 class hkbGetHandleOnBoneModifier
 {
@@ -27,4 +26,3 @@ void* getVtablehkbGetHandleOnBoneModifier()
 	new (u.buf) hkbGetHandleOnBoneModifier(f);
 	return u.ptr;
 }
-}   // namespace ns_getVtablehkbGetHandleOnBoneModifier

@@ -1134,7 +1134,6 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 }   // namespace ns_BSFaceGenUtils_GenerateMipmapLevels
 
 // @f4 0x1406896f0
-namespace ns_BSFaceGenUtils_CopyBaseVertsToBackBuffer {
 // Reasoned: BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor with a true flag passed by address.
 struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 {
@@ -1147,16 +1146,13 @@ void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVe
     bool flag = true;
     return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&flag);
 }
-}   // namespace ns_BSFaceGenUtils_CopyBaseVertsToBackBuffer
 
 // @f4 0x140689ba0
-namespace ns_BSFaceGenUtils_QCustomizationBufferSize {
 // Returns the fixed value 0x1400; what the value means is not known yet.
 int BSFaceGenUtils_QCustomizationBufferSize()
 {
     return 0x1400;
 }
-}   // namespace ns_BSFaceGenUtils_QCustomizationBufferSize
 
 // @f4 0x14068aa60
 namespace ns_BSFaceGenUtils_PollFaceCustomizationLoads {
@@ -2726,7 +2722,6 @@ void BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Owner::BSFaceGenUtils_Remo
 }   // namespace ns_BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR
 
 // @f4 0x14068e130
-namespace ns_BSFaceGenUtils_HighlightHair_TESObjectREFR {
 extern "C" {
 void BSFaceGenUtils_HighlightHair_BSTriShape(void* apTriShape);
 void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* apRoot, void* apVisitor);
@@ -2771,7 +2766,6 @@ void BSFaceGenUtils_HighlightHair_TESObjectREFR(void* apRefObject) // BSFaceGenU
     BSFaceGenUtils_HighlightHair_BSTriShape(pHair);
     BSFaceGenUtils_HighlightHair_BSTriShape(pHairline);
 }
-}   // namespace ns_BSFaceGenUtils_HighlightHair_TESObjectREFR
 
 // @f4 0x14068e1b0
 namespace ns_BSFaceGenUtils_FindFace {
@@ -7719,7 +7713,6 @@ Item* std_Allocate_float(size_t a_count)
 }   // namespace ns_std_Allocate_float
 
 // @f4 0x140692b50
-namespace ns_std_Move_float_float_BSFaceGenUtils {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *source, unsigned int *end, unsigned int *target)
 {
@@ -7727,10 +7720,8 @@ unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *source, unsigned
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Move_float_float_BSFaceGenUtils
 
 // @f4 0x140692b90
-namespace ns_std_Move_float_float_Scalar_ptr_iterator_tag {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
 {
@@ -7738,19 +7729,15 @@ unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *source,
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Move_float_float_Scalar_ptr_iterator_tag
 
 // @f4 0x140692bd0
-namespace ns_std_vector_float_std_allocator_float_Umove_float {
 uint32_t* std_vector_float_std_allocator_float_Umove_float(uint32_t* object, uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
 }
-}   // namespace ns_std_vector_float_std_allocator_float_Umove_float
 
 // @f4 0x140692c00
-namespace ns_std_Uninit_def_fill_n_float_unsigned_int64_float {
 void std_Uninit_def_fill_n_float_unsigned_int64_float(uint32_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
@@ -7758,19 +7745,15 @@ void std_Uninit_def_fill_n_float_unsigned_int64_float(uint32_t* destination, uin
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_float_unsigned_int64_float
 
 // @f4 0x140692c20
-namespace ns_std_Uninit_move_float_float_float {
 uint32_t* std_Uninit_move_float_float_float(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
 }
-}   // namespace ns_std_Uninit_move_float_float_float
 
 // @f4 0x140692c50
-namespace ns_std_Uninitialized_default_fill_n_float {
 void std_Uninitialized_default_fill_n_float(uint32_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
@@ -7778,16 +7761,13 @@ void std_Uninitialized_default_fill_n_float(uint32_t* destination, uint64_t coun
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_float
 
 // @f4 0x140692c70
-namespace ns_std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float {
 uint32_t* std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float
 
 // @f4 0x140692d00
 namespace ns_BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_ctor {
@@ -7860,7 +7840,6 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
 }   // namespace ns_FR2MatrixVTC_float_operator_assign
 
 // @f4 0x1406930d0
-namespace ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7894,7 +7873,6 @@ RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCel
 
     return self;
 }
-}   // namespace ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign
 
 // @f4 0x140693120
 uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
@@ -8706,7 +8684,6 @@ void BSTArrayInternal_SwapItems_BSFaceGenUtils_BoneData_16_Swap(Object* object, 
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFaceGenUtils_BoneData_16_Swap
 
 // @f4 0x1406945c0
-namespace ns_DirectX_PackedVector_XMConvertHalfToFloatStream {
 namespace DirectX
 {
     namespace PackedVector
@@ -8760,7 +8737,6 @@ namespace DirectX
         }
     }
 }
-}   // namespace ns_DirectX_PackedVector_XMConvertHalfToFloatStream
 
 // @f4 0x1406946f0
 namespace ns_std_vector_float_std_allocator_float_Reallocate {
@@ -8834,7 +8810,6 @@ void FloatVector::std_vector_float_std_allocator_float_Reallocate(unsigned __int
 }   // namespace ns_std_vector_float_std_allocator_float_Reallocate
 
 // @f4 0x140694800
-namespace ns_std_vector_float_std_allocator_float_Reserve {
 // std::vector<float>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct float_Vector {
     // float: 4 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -8874,10 +8849,8 @@ void float_Vector::_Reserve(size_t count)
         std_vector_float_std_allocator_float_Reallocate(_Grow_to(size() + count));
     }
 }
-}   // namespace ns_std_vector_float_std_allocator_float_Reserve
 
 // @f4 0x1406948a0
-namespace ns_std_vector_float_std_allocator_float_Xlen {
 // std_vector_float_std_allocator_float_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -8885,7 +8858,6 @@ void std_vector_float_std_allocator_float_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_float_std_allocator_float_Xlen
 
 // @f4 0x1406948c0
 namespace ns_std_Wrap_alloc_std_allocator_float_allocate {
@@ -8959,7 +8931,6 @@ void* std_allocator_float_allocate(void* unused, size_t count)
 }   // namespace ns_std_allocator_float_allocate
 
 // @f4 0x140694a30
-namespace ns_std_vector_float_std_allocator_float_erase {
 struct ValueList;
 extern void (*const imp_Orphan_all_Container_base0_std_QEAAXXZ)(ValueList*);
 
@@ -8999,10 +8970,8 @@ ValueIterator ValueList::std_vector_float_std_allocator_float_erase(ValueIterato
 
     return first;
 }
-}   // namespace ns_std_vector_float_std_allocator_float_erase
 
 // @f4 0x140694af0
-namespace ns_FR2MatrixVTC_float_lengthSqr {
 // Dense row-major float matrix.
 struct Matrix
 {
@@ -9030,10 +8999,8 @@ float Matrix::FR2MatrixVTC_float_lengthSqr() const
     }
     return sum;
 }
-}   // namespace ns_FR2MatrixVTC_float_lengthSqr
 
 // @f4 0x140694c40
-namespace ns_std_vector_float_std_allocator_float_push_back {
 // A std::vector<uint32_t> (VC11 layout: first, last, end).
 struct UIntVector {
     uint32_t* first;  // 00
@@ -9068,7 +9035,6 @@ void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& 
         ++last;
     }
 }
-}   // namespace ns_std_vector_float_std_allocator_float_push_back
 
 // @f4 0x142a54320
 namespace ns_init_DEG_15_BSFaceGenUtils {
@@ -9219,7 +9185,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenUtils
 
 // @f4 0x142bb7560
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenUtils {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -9238,7 +9203,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSF
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenUtils
 
 // @f4 0x142bb7640
 namespace ns_atexit_HeadNodeNameC {

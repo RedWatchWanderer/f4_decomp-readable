@@ -8,7 +8,6 @@
 #include "types/hknpBSMaterialProperties.h"
 
 // @f4 0x140064bc0
-namespace ns_HeightFieldCaster_ctor {
 class WarnedReferenceSet : public BSTObjectArenaScrapAlloc
 {
     struct Node
@@ -58,4 +57,3 @@ HeightFieldCaster::HeightFieldCaster(TESObjectCELL* apCell,hknpBSMaterialPropert
     spShape.setAndDontIncrementRefCount(hknpSphereShape::createSphereShape(g_vectorfConstants_2_m128_f32_0,radius));
     pSkyCell=tes_2->GetSkyCell();
 }
-}   // namespace ns_HeightFieldCaster_ctor

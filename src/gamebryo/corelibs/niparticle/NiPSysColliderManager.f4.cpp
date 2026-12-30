@@ -6,7 +6,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141c6d0d0
-namespace ns_NiPSysColliderManager_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -112,4 +111,3 @@ NiObject* NiPSysColliderManager::CreateClone(NiCloningProcess& kCloning)
         pClone->m_spColliders = (NiPSysCollider*)m_spColliders->CreateClone(kCloning);
     return pClone;
 }
-}   // namespace ns_NiPSysColliderManager_CreateClone

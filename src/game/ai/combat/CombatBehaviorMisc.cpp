@@ -101,7 +101,6 @@
 #include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x14116cc70
-namespace ns_CombatBehaviorMisc_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -115,10 +114,8 @@ PairB220* CombatBehaviorMisc_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorMisc_lambda_3763db3e_ctor
 
 // @f4 0x14116cc90
-namespace ns_CombatBehaviorMisc_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -141,17 +138,14 @@ bool HolderStub::CombatBehaviorMisc_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorMisc_lambda_3763db3e_operator_call
 
 // @f4 0x14116ccd0
-namespace ns_CombatBehaviorMisc_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorMisc_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorMisc_lambda_3917b636_ctor
 
 // @f4 0x14116cce0
 namespace ns_CombatBehaviorMisc_lambda_3917b636_operator_call {
@@ -403,7 +397,6 @@ uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float afTime,float afMaxD
 }   // namespace ns_CombatBehaviorWatchTarget_ctor
 
 // @f4 0x14116d020
-namespace ns_CombatBehaviorWatchTarget_SaveGame {
 extern "C" {
     void CombatBehaviorIdle_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -423,7 +416,6 @@ void CombatBehaviorWatchTarget_SaveGame(TargetObject* self, void* apSaveGameBuff
     void* arg_rdx = param_rbx->unk_field_8;
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
-}   // namespace ns_CombatBehaviorWatchTarget_SaveGame
 
 // @f4 0x14116d060
 namespace ns_CombatBehaviorWatchTarget_LoadGame {
@@ -686,13 +678,11 @@ void CombatBehaviorDisableAim_LoadGame(ObjectHolder* holder, void* source)
 }   // namespace ns_CombatBehaviorDisableAim_LoadGame
 
 // @f4 0x14116d600
-namespace ns_CombatBehaviorEnableBlackboardFlag_ctor {
 unsigned __int64* CombatBehaviorEnableBlackboardFlag_ctor(unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_CombatBehaviorEnableBlackboardFlag_ctor
 
 // @f4 0x14116d610
 namespace ns_CombatBehaviorEnableBlackboardFlag_Enter {
@@ -1548,16 +1538,13 @@ void CombatBehaviorCheckUnreachableTarget::LoadGame(BGSLoadFormBuffer* apLoadGam
 }   // namespace ns_CombatBehaviorCheckUnreachableTarget_LoadGame
 
 // @f4 0x14116e6a0
-namespace ns_CombatBehaviorFollowPath_ctor_CombatBehaviorMisc {
 Pointer* CombatBehaviorFollowPath_ctor_CombatBehaviorMisc(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_CombatBehaviorFollowPath_ctor_CombatBehaviorMisc
 
 // @f4 0x14116e6c0
-namespace ns_CombatBehaviorFollowPath_ctor_NiPointer {
 struct CombatBehaviorFollowPath_ctor_NiPointer_Object
 {
     uint64_t      unk00;
@@ -1580,7 +1567,6 @@ CombatBehaviorFollowPath_ctor_NiPointer_Ptr* CombatBehaviorFollowPath_ctor_NiPoi
     object = p;
     return this;
 }
-}   // namespace ns_CombatBehaviorFollowPath_ctor_NiPointer
 
 // @f4 0x14116e6e0
 namespace ns_CombatBehaviorFollowPath_dtor {
@@ -2295,7 +2281,6 @@ uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor,
 }   // namespace ns_CombatBehaviorMisc_lambda_22b44603_operator_call
 
 // @f4 0x14116fd90
-namespace ns_CombatPathingGoalPolicyReturnToCombatArea_IsGoal {
 // src: PC_PDB_2019 0x14116fd90 (declaration types; members are read and written at byte offsets)
 
 bool CombatUtilities_FindValidNavmeshLocation(uint8_t*, float, uint8_t, uint8_t*);
@@ -2370,7 +2355,6 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
         }
     }
 }
-}   // namespace ns_CombatPathingGoalPolicyReturnToCombatArea_IsGoal
 
 // @f4 0x14116feb0
 namespace ns_CombatPathingGoalPolicyReturnToCombatArea_SaveGame {
@@ -2914,7 +2898,6 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget(uint6
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget
 
 // @f4 0x141170930
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindValidLocation {
 // Appends a zeroed 8-byte slot to the buffer and returns a handle (buffer, offset) to it.
 
 struct SlotBuffer;
@@ -2947,7 +2930,6 @@ SlotHandle SlotBuffer::CombatBehaviorStack_Allocate_CombatBehaviorFindValidLocat
 	new (data + offset) void*(0);
 	return handle;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindValidLocation
 
 // @f4 0x141170980
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindValidLocationLargeActor {
@@ -4338,7 +4320,6 @@ int Find_lambda_21b5cea9(SearchArray* array, SearchKey* wanted, unsigned int sta
 }   // namespace ns_Find_lambda_21b5cea9
 
 // @f4 0x141171d60
-namespace ns_Find_lambda_503f58eb {
 struct Find_lambda_503f58eb_Element {
     uint64_t first;
     uint16_t id;
@@ -4362,7 +4343,6 @@ uint32_t Find_lambda_503f58eb(Find_lambda_503f58eb_Array* array, const uint16_t*
     }
     return found;
 }
-}   // namespace ns_Find_lambda_503f58eb
 
 // @f4 0x141171db0
 namespace ns_Find_lambda_ba561ec1 {
@@ -8042,7 +8022,6 @@ extern "C" Cls* CombatPathRequestGeneric_ctor_CombatBehaviorMisc_2(Cls* self, Sr
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorMisc_2
 
 // @f4 0x141174830
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorMisc_3 {
 uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorMisc_3(uint64_t *self)
 
 {
@@ -8064,7 +8043,6 @@ uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorMisc_3(uint64_t *self)
   return self;
 
 }
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorMisc_3
 
 // @f4 0x141174860
 namespace ns_CombatPathT_ctor_CombatBehaviorMisc {
@@ -10618,7 +10596,6 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyReturnToCombatArea(
 }   // namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x141176330
-namespace ns_NiPointer_CombatArea_operator_assign_CombatBehaviorMisc {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -10634,7 +10611,6 @@ OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** de
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatArea_operator_assign_CombatBehaviorMisc
 
 // @f4 0x1411763a0
 namespace ns_CombatPathingGoalPolicyReturnToCombatArea_operator_assign {
@@ -15998,7 +15974,6 @@ void* CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoa
 }   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117a260
-namespace ns_CombatUtilities_CheckPathingDistance {
 float CombatUtilities_CalculatePathingDistanceSquared(uint64_t, uint64_t, float, float);
 
 uint64_t CombatUtilities_CheckPathingDistance(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, float arg5)
@@ -16008,7 +15983,6 @@ uint64_t CombatUtilities_CheckPathingDistance(uint64_t arg1, uint64_t arg2, uint
     *reinterpret_cast<float*>(arg1) = callResult271;
     return arg1;
 }
-}   // namespace ns_CombatUtilities_CheckPathingDistance
 
 // @f4 0x14117a2a0
 namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindValidLocation {
@@ -16288,7 +16262,6 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 }   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117a4f0
-namespace ns_BSTScatterTableKernel_ConstructEntry_AITimeStamp {
 struct PairEntry
 {
     uint32_t first;
@@ -16304,7 +16277,6 @@ void BSTScatterTableKernel_ConstructEntry_AITimeStamp(PairEntry* dest, uint64_t 
     dest->second = *srcSecond;
     dest->data = data;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_AITimeStamp
 
 // @f4 0x14117a510
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindValidLocation {
@@ -17421,7 +17393,6 @@ void BSTScatterTableHeapAllocator_Deallocate_Actor_AITimeStamp(void*, void* bloc
 
 // @f4 0x14117bce0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17432,12 +17403,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bd00
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc_2 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17448,12 +17417,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc_2
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bd20
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17464,12 +17431,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bd40
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc_2 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17480,12 +17445,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc_2
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bd60
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatBehaviorMisc {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17496,12 +17459,10 @@ void BSTDerivedCreator_Destroy_CombatBehaviorMisc(void*, CombatObjectBase* produ
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatBehaviorMisc
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bd80
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatBehaviorMisc_2 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17512,12 +17473,10 @@ void BSTDerivedCreator_Destroy_CombatBehaviorMisc_2(void*, CombatObjectBase* pro
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatBehaviorMisc_2
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bda0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17528,12 +17487,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bdc0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17544,12 +17501,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117bde0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -17560,7 +17515,6 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117be00
@@ -17585,7 +17539,6 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 
 // @f4 0x14117be20
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatDisableActionController_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -17596,7 +17549,6 @@ void BSTDerivedCreator_CombatDisableActionController_CombatObjectBase_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatDisableActionController_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117be40
@@ -17991,7 +17943,6 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachable
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget
 
 // @f4 0x14117c270
-namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent {
 // CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent: CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<...>>, virtual
 // function slot 3: destroys the node's 8-byte object at the top of the behaviour stack and
 // pops it.
@@ -18025,7 +17976,6 @@ void WaitForEventNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTa
     object->CombatBehaviorWaitForEvent_scalar_deleting_dtor(0);
     a_stack->top -= 8;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent
 
 // @f4 0x14117c2a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCheckUnreachableTarget {

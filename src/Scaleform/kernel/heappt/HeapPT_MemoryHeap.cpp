@@ -44,7 +44,6 @@ void* Scaleform_HeapPT_HeapRoot_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_scalar_deleting_dtor
 
 // @f4 0x142120090
-namespace ns_Scaleform_MemoryHeapPT_scalar_deleting_dtor {
 extern "C" {
     extern char Scaleform_MemoryHeap_vftable[];
     void Scaleform_Lock_dtor(void* base);
@@ -64,7 +63,6 @@ extern "C" void* Scaleform_MemoryHeapPT_scalar_deleting_dtor(TargetObject* self,
         operator_delete_BGSAIWorldLocation(self);
     return self;
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_scalar_deleting_dtor
 
 // @f4 0x1421200e0
 namespace ns_Scaleform_MemoryHeapPT_AddRef {

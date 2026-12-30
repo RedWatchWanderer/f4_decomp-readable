@@ -7,7 +7,6 @@
 
 // @f4 0x141d6e1c0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_bhkWorld_ctor {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class NiObject {
@@ -109,5 +108,4 @@ bhkWorld::bhkWorld(const hknpWorldCinfo &arhknpWInfo)
     fOriginalTau = spWorldNP->tau;
     fOriginalDamping = spWorldNP->damping.getReal();
 }
-}   // namespace ns_bhkWorld_ctor
 #pragma pop_macro("g_vectorfConstants")

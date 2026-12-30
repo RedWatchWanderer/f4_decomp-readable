@@ -54,7 +54,6 @@ void* hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418de730
-namespace ns_hknpBreakableConstraintData_getBreakingThreshold {
 // Unknown class; hknpBreakableConstraintData_getBreakingThreshold returns the float stored at offset 0x20.  src: placeholder
 struct Unk
 {
@@ -73,10 +72,8 @@ float hknpBreakableConstraintData_getBreakingThreshold(Unk* object)
 {
     return object->unk20;
 }
-}   // namespace ns_hknpBreakableConstraintData_getBreakingThreshold
 
 // @f4 0x1418de740
-namespace ns_hknpBreakableConstraintData_setBreakingThreshold {
 // Object touched by this setter; only the field at offset 0x20 is known.
 struct Unk563990 {
     void* unk00;
@@ -93,10 +90,8 @@ void hknpBreakableConstraintData_setBreakingThreshold(Unk563990* obj, float valu
 {
     obj->unk20 = value;
 }
-}   // namespace ns_hknpBreakableConstraintData_setBreakingThreshold
 
 // @f4 0x1418de750
-namespace ns_hknpBreakableConstraintData_getType {
 struct Obj
 {
     int hknpBreakableConstraintData_getType();
@@ -106,7 +101,6 @@ int Obj::hknpBreakableConstraintData_getType()
 {
     return 0xc;
 }
-}   // namespace ns_hknpBreakableConstraintData_getType
 
 // @f4 0x1418de820
 namespace ns_hknpBreakableConstraintData_dtor {

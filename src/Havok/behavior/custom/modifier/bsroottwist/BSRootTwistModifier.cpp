@@ -101,7 +101,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSRootTwistModifier_cloneNode
 
 // @f4 0x141f759a0
-namespace ns_BSRootTwistModifier_predictiveModify {
 struct Object;
 
 struct Object
@@ -137,7 +136,6 @@ void BSRootTwistModifier_predictiveModify(Object* apArg1)
 {
     apArg1->vf23();
 }
-}   // namespace ns_BSRootTwistModifier_predictiveModify
 
 // @f4 0x141f759b0
 namespace ns_BSRootTwistModifier_ctor_2 {

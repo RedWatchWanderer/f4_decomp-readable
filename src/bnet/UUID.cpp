@@ -17,7 +17,6 @@
 #include <cstdarg>
 
 // @f4 0x14264ad20
-namespace ns_bnet_impl_UUID_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -37,10 +36,8 @@ void bnet_impl_UUID_dtor(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_UUID_dtor
 
 // @f4 0x1426b9870
-namespace ns_bnet_impl_UUID_ToString {
 struct StandInStruct {
     void* field0;
     uint8_t pad8[0x8];
@@ -57,4 +54,3 @@ void* bnet_impl_UUID_ToString(StandInStruct* obj)
     }
     return &obj->field20;
 }
-}   // namespace ns_bnet_impl_UUID_ToString

@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x14241b790
-namespace ns_Scaleform_GFx_AS3_IMEManager_Invoke {
 namespace Scaleform {
     struct AllocInfo {
         unsigned int StatId;
@@ -216,4 +215,3 @@ namespace Scaleform {
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_Invoke

@@ -794,7 +794,6 @@ void Object::BSGraphics_Renderer_SetDegradesEnabled(uint8_t value)
 }   // namespace ns_BSGraphics_Renderer_SetDegradesEnabled
 
 // @f4 0x141d363f0
-namespace ns_BSGraphics_Renderer_TextureUpgrade {
 // An object with a byte flag at +0x3e.
 struct FlaggedObject
 {
@@ -818,7 +817,6 @@ bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject* a_object
 	a_object->m_flag = a_flag;
 	return true;
 }
-}   // namespace ns_BSGraphics_Renderer_TextureUpgrade
 
 // @f4 0x141d36410
 namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade {
@@ -902,12 +900,10 @@ bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned 
 }   // namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade
 
 // @f4 0x141d36580
-namespace ns_BSGraphics_Renderer_FinishStreamingTextureUpgrade {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_FinishStreamingTextureUpgrade()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_FinishStreamingTextureUpgrade
 
 // @f4 0x141d36590
 namespace ns_BSGraphics_Renderer_TextureDegrade {
@@ -1119,7 +1115,6 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }   // namespace ns_BSGraphics_GetMipSizes
 
 // @f4 0x141d36800
-namespace ns_BSGraphics_GetChunkSizes {
 struct BSGraphics_GetChunkSizes_Entry
 {
     uint8_t  unk00[0xc];
@@ -1133,7 +1128,6 @@ void BSGraphics_GetChunkSizes(uint32_t* out, const BSGraphics_GetChunkSizes_Entr
     for (uint32_t i = 0; i < count; ++i)
         out[i] = entries[i].value;
 }
-}   // namespace ns_BSGraphics_GetChunkSizes
 
 // @f4 0x141d36830
 namespace ns_BSGraphics_CanDegrade {
@@ -2542,21 +2536,17 @@ bool DirectX_IsSRGB(int32_t kind)
 }   // namespace ns_DirectX_IsSRGB
 
 // @f4 0x141d37f60
-namespace ns_BSGraphics_State_QImmediateTextureLoads {
 // movzx eax, byte ptr [rcx + 0x3b1]. // src: reasoned name
 
 unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
 {
     return *(unsigned char*)((char*)self + 0x3b1);
 }
-}   // namespace ns_BSGraphics_State_QImmediateTextureLoads
 
 // @f4 0x141d37f70
-namespace ns_BSD3DResourceCreator_TextureCreationRequest_Setup {
 void BSD3DResourceCreator_TextureCreationRequest_Setup(uint64_t *destination, uint64_t first, uint64_t second,
                    uint64_t third) {
   destination[0] = first;
   destination[1] = second;
   destination[2] = third;
 }
-}   // namespace ns_BSD3DResourceCreator_TextureCreationRequest_Setup

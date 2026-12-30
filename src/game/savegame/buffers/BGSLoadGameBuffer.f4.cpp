@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x140d06c40
-namespace ns_BGSLoadGameBuffer_LoadStringA_char {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -86,4 +85,3 @@ char* BGSLoadGameBuffer::LoadStringA(char* apString)
     }
     return apString;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadStringA_char

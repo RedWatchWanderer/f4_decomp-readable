@@ -18,7 +18,6 @@
 #include "types/BSNavmesh.h"
 
 // @f4 0x140766510
-namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor {
 // Capture object for the obstacle-task navigation-mesh operation lambda.
 struct ObstacleTaskCapture {
     const void* sourceHandleList;  // captured handle-list pointer (pEntry)
@@ -31,10 +30,8 @@ ObstacleTaskCapture* NavMeshObstacleTask_lambda_3763db3e_ctor(ObstacleTaskCaptur
     self->newEntry = newEntry;
     return self;
 }
-}   // namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor
 
 // @f4 0x140766530
-namespace ns_NavMeshObstacleTask_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,7 +54,6 @@ bool HolderStub::NavMeshObstacleTask_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_NavMeshObstacleTask_lambda_3763db3e_operator_call
 
 // @f4 0x140766570
 namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText {
@@ -267,7 +263,6 @@ void ObstacleTaskData::SortOperations()
 }   // namespace ns_ObstacleTaskData_SortOperations
 
 // @f4 0x1407671b0
-namespace ns_ObstacleTaskData_GetSrcNavMesh {
 struct RefCountedObject {
     virtual void unk00(int flags) = 0;
 
@@ -297,10 +292,8 @@ bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** 
     }
     return false;
 }
-}   // namespace ns_ObstacleTaskData_GetSrcNavMesh
 
 // @f4 0x140767200
-namespace ns_ObstacleTaskData_GetNewNavMesh {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -338,7 +331,6 @@ bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
     }
     return false;
 }
-}   // namespace ns_ObstacleTaskData_GetNewNavMesh
 
 // @f4 0x140767250
 namespace ns_ObstacleTaskData_PrintDebugText {
@@ -582,7 +574,6 @@ void QuickSort_ObstacleTaskNavMeshOperation(CountedList* list, void* key) {
 }   // namespace ns_QuickSort_ObstacleTaskNavMeshOperation
 
 // @f4 0x1407677d0
-namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -593,7 +584,6 @@ Obj* BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140767850
 namespace ns_ObstacleTaskNavMeshOperation_ctor {
@@ -1220,7 +1210,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask
 
 // @f4 0x142a651d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1228,7 +1217,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask
 
 // @f4 0x142a651e0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask();
@@ -1287,7 +1275,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleT
 }
 
 // @f4 0x142a65230
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask {
 extern unsigned char EmptyIdentifierSC_NavMeshObstacleTask[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1295,7 +1282,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshObstacleTask, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask
 
 // @f4 0x142a65240
 namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleTask {
@@ -1340,7 +1326,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask()
 }
 
 // @f4 0x142bbdeb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1355,7 +1340,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask
 
 // @f4 0x142bbdf10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask {

@@ -12,7 +12,6 @@
 #include "types/ExpressionOperand.h"
 
 // @f4 0x1404c4980
-namespace ns_Expression_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,10 +25,8 @@ PairB220* Expression_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_Expression_lambda_3763db3e_ctor
 
 // @f4 0x1404c49a0
-namespace ns_Expression_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,10 +49,8 @@ bool HolderStub::Expression_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_Expression_lambda_3763db3e_operator_call
 
 // @f4 0x1404c49e0
-namespace ns_CExpression_SetError {
 struct IntField
 {
     int value;
@@ -66,10 +61,8 @@ void CExpression_SetError(IntField* self, int value)
 {
     self->value = value;
 }
-}   // namespace ns_CExpression_SetError
 
 // @f4 0x1404c49f0
-namespace ns_CExpression_ctor {
 struct Object
 {
 	volatile unsigned int u0;
@@ -87,15 +80,12 @@ Object* CExpression_ctor(Object* apThis)
 	apThis->u0 = 0;
 	return apThis;
 }
-}   // namespace ns_CExpression_ctor
 
 // @f4 0x1404c4a20
-namespace ns_CExpression_dtor {
 // Does nothing (an empty override or callback).
 void CExpression_dtor()
 {
 }
-}   // namespace ns_CExpression_dtor
 
 // @f4 0x1404c4a30
 namespace ns_CExpression_InfixToPostfix {
@@ -498,14 +488,12 @@ bool IsAFloat(char* text)
 }   // namespace ns_TESScript_IsAFloat
 
 // @f4 0x1404c5da0
-namespace ns_Expression_lambda_32e4c7b1_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_Expression_lambda_32e4c7b1_ctor
 
 // @f4 0x1404c5db0
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -634,7 +622,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression()
 }
 
 // @f4 0x1429d0c10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Expression {
 extern unsigned char EmptyIdentifierSC_Expression[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -642,7 +629,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Expression()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Expression, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Expression
 
 // @f4 0x142b6c100
 // Same code as 0x140043a30 (matched). Original name unknown.

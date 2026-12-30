@@ -5,7 +5,6 @@
 
 // @f4 0x140e7ac10
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_AIProcess_SetupAnimationForSitSleep {
 #define _VARIADIC_MAX 10
 
 // src: PC_PDB_2019 0x140e7ac10
@@ -116,5 +115,4 @@ void AIProcess::SetupAnimationForSitSleep(Actor& arActor, TESObjectREFR* apFurni
 
 	spactorGraph.Get()->AddDependentManager(spfurnGraph, true);
 }
-}   // namespace ns_AIProcess_SetupAnimationForSitSleep
 #pragma pop_macro("_VARIADIC_MAX")

@@ -696,7 +696,6 @@ void* BSSimpleList_TESRegionObject_GetItem(void* object)
 }
 
 // @f4 0x140295960
-namespace ns_TESRegionObject_GetMaxSlopeDegrees {
 struct ByteField {
     void* unk00;      // 0x00
     void* unk08;      // 0x08
@@ -709,7 +708,6 @@ uint8_t TESRegionObject_GetMaxSlopeDegrees(ByteField* self)
 {
     return self->byte16;
 }
-}   // namespace ns_TESRegionObject_GetMaxSlopeDegrees
 
 // @f4 0x140295970
 namespace ns_TESRegionObject_GetMaximumZ {
@@ -745,7 +743,6 @@ uint32_t TESRegionObject_GetMinSlopeDegrees(const Object* object)
 }   // namespace ns_TESRegionObject_GetMinSlopeDegrees
 
 // @f4 0x140295990
-namespace ns_TESRegionObject_GetMinimumZ {
 // The object this getter reads: a float at +0x1c.
 struct FloatValueAt1C
 {
@@ -760,7 +757,6 @@ float TESRegionObject_GetMinimumZ(FloatValueAt1C* object)
 {
     return object->value;
 }
-}   // namespace ns_TESRegionObject_GetMinimumZ
 
 // @f4 0x1402959a0
 namespace ns_BSSimpleList_TESRegionObject_GetNext {
@@ -821,7 +817,6 @@ float TESRegionObject_GetSink(FloatValueAt24* object)
 }   // namespace ns_TESRegionObject_GetSink
 
 // @f4 0x1402959e0
-namespace ns_TESRegionObject_GetSinkVariance {
 // The object this getter reads: a float at +0x28.
 struct FloatValueAt28
 {
@@ -837,7 +832,6 @@ float TESRegionObject_GetSinkVariance(FloatValueAt28* object)
 {
     return object->value;
 }
-}   // namespace ns_TESRegionObject_GetSinkVariance
 
 // @f4 0x1402959f0
 namespace ns_TESRegionObject_GetSizeVariance {
@@ -860,12 +854,10 @@ float TESRegionObject_GetSizeVariance(FloatValueAt2C* object)
 }   // namespace ns_TESRegionObject_GetSizeVariance
 
 // @f4 0x140295a00
-namespace ns_TESRegionObject_GetVertColor {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt38ByFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[14]) & 0xffffff;
 }
-}   // namespace ns_TESRegionObject_GetVertColor
 
 // @f4 0x140295a10
 namespace ns_TESRegionObject_SetColorFalloff {
@@ -882,7 +874,6 @@ void TESRegionObject_SetColorFalloff(S* self, uint32_t v)
 }   // namespace ns_TESRegionObject_SetColorFalloff
 
 // @f4 0x140295a30
-namespace ns_TESRegionObject_SetFlags {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[23];
@@ -891,7 +882,6 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void TESRegionObject_SetFlags(Owner* p, bool value) { p->value = value; }
-}   // namespace ns_TESRegionObject_SetFlags
 
 // @f4 0x140295a40
 namespace ns_TESRegionObject_SetParent {

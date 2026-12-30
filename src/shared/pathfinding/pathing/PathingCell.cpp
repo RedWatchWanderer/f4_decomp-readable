@@ -207,7 +207,6 @@ void PathingCell_Read(PathingCellIDs* ids, PathingCellStream* stream)
 }   // namespace ns_PathingCell_Read
 
 // @f4 0x1407763b0
-namespace ns_PathingCell_FixupNumericID {
 struct Cls {
     uint8_t unk00[0x10];
     uint32_t field10;
@@ -230,7 +229,6 @@ extern "C" void PathingCell_FixupNumericID(Cls* self, void* obj)
         self->field14 = value;
     }
 }
-}   // namespace ns_PathingCell_FixupNumericID
 
 // @f4 0x140776410
 namespace ns_PathingCell_GetParentSpace {
@@ -646,7 +644,6 @@ bool PathingCell_lambda_8f4dbfb6_helper_func_cdecl(void* const& item)
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_helper_func_cdecl
 
 // @f4 0x140776970
-namespace ns_BSTSmartPointer_operator_assign_BSPathingSpace {
 struct RefCounted {
     virtual void Unk00();
     virtual void Unk08();
@@ -670,10 +667,8 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounte
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingSpace
 
 // @f4 0x1407769c0
-namespace ns_BSTScatterTableBase_KillTable_BSPathingCell {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPathingCell(void* self, VisitFn fn, bool resetCount)
@@ -701,7 +696,6 @@ void BSTScatterTableBase_KillTable_BSPathingCell(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPathingCell
 
 // @f4 0x140776a60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell {
@@ -1217,7 +1211,6 @@ BSPathingCell* BSTDerivedCreator<PathingCell, BSPathingCell>::Create() const
 
 // @f4 0x140777320
 #pragma push_macro("BSPathingCell_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingCell_DESTRUCTOR_DECLARED
@@ -1228,16 +1221,13 @@ void BSTDerivedCreator_PathingCell_BSPathingCell_Destroy(void*, BSPathingCell* p
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Destroy
 #pragma pop_macro("BSPathingCell_DESTRUCTOR_DECLARED")
 
 // @f4 0x140777340
-namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingCell {
 void BSTScatterTableKernel_DestructEntry_BSPathingCell(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingCell
 
 // @f4 0x140777350
 namespace ns_PathingStreamMasterFileRead_GetClassType {
@@ -1561,7 +1551,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell
 
 // @f4 0x142a654c0
-namespace ns_init_registerPathingCell {
 // src: PC_PDB_2019 0x142a654c0
 
 extern "C" {
@@ -1604,7 +1593,6 @@ int init_registerPathingCell() {
     }
     return atexit_atonexit(&atexit_registerPathingCell);
 }
-}   // namespace ns_init_registerPathingCell
 
 // @f4 0x142bbe020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell {

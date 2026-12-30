@@ -649,7 +649,6 @@ void Unknown::BSTEventSource_LoadingStatusChanged_Event_Notify(const UnknownEven
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_Notify
 
 // @f4 0x14010b240
-namespace ns_IOManager_PauseIfNotInIOManagerThread {
 uint64_t IOManager_Pause(uint64_t);
 
 uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
@@ -662,7 +661,6 @@ uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
     }
     return 0;
 }
-}   // namespace ns_IOManager_PauseIfNotInIOManagerThread
 
 // @f4 0x14010b270
 namespace ns_BSResource_Streamer_PopMatchingEntry_BSShaderData {
@@ -1739,7 +1737,6 @@ void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
 }
 
 // @f4 0x14010c8f0
-namespace ns_BSTArray_Remove_TESActorBase {
 void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1757,7 +1754,6 @@ void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_TESActorBase
 
 // @f4 0x14010c950
 namespace ns_BSTIntrusiveRBTree_Remove_BSShaderData {
@@ -2470,14 +2466,12 @@ bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char abValue)
 }
 
 // @f4 0x14010d570
-namespace ns_bhkWorld_SetMaxPickTimeNormal {
 extern float bhkWorld_fMaxPickTime;
 
 void bhkWorld_SetMaxPickTimeNormal(float value)
 {
     bhkWorld_fMaxPickTime = value;
 }
-}   // namespace ns_bhkWorld_SetMaxPickTimeNormal
 
 // @f4 0x14010d580
 extern float bhkWorld_fMaxPickTimeVATS;
@@ -2498,14 +2492,12 @@ void bhkCharacterController_SetMinHurtfulMass(float value)
 }   // namespace ns_bhkCharacterController_SetMinHurtfulMass
 
 // @f4 0x14010d5a0
-namespace ns_bhkCharacterController_SetMoveLimitMass {
 extern float bhkCharacterController_fMoveLimitMass;
 
 void bhkCharacterController_SetMoveLimitMass(float value)
 {
     bhkCharacterController_fMoveLimitMass = value;
 }
-}   // namespace ns_bhkCharacterController_SetMoveLimitMass
 
 // @f4 0x14010d5b0
 namespace ns_bhkCharacterController_SetMultipleStepSpeed {
@@ -2518,7 +2510,6 @@ void bhkCharacterController_SetMultipleStepSpeed(float value)
 }   // namespace ns_bhkCharacterController_SetMultipleStepSpeed
 
 // @f4 0x14010d5c0
-namespace ns_MainMenu_SetNewGameSelected {
 extern "C" char MainMenu_bNewGameSelected;
 
 // src: reasoned - stores a byte into a global
@@ -2526,7 +2517,6 @@ void MainMenu_SetNewGameSelected(char value)
 {
     MainMenu_bNewGameSelected = value;
 }
-}   // namespace ns_MainMenu_SetNewGameSelected
 
 // @f4 0x14010d5d0
 namespace ns_TES_ParticleObjectCache_SetNext {
@@ -2543,7 +2533,6 @@ void TES_ParticleObjectCache_SetNext(SetterTarget* self, void* value)
 }   // namespace ns_TES_ParticleObjectCache_SetNext
 
 // @f4 0x14010d5e0
-namespace ns_TESObjectCELL_SetNodeCulled {
 // TESObjectCELL_SetNodeCulled: 27 bytes. Sets or clears one bit of a global bit field.
 
 extern "C" unsigned int TESObjectCELL_iNodeCullFlags;
@@ -2556,7 +2545,6 @@ void TESObjectCELL_SetNodeCulled(unsigned int bit, bool value)
     else
         TESObjectCELL_iNodeCullFlags &= ~mask;
 }
-}   // namespace ns_TESObjectCELL_SetNodeCulled
 
 // @f4 0x14010d600
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_BSShaderData {
@@ -2609,7 +2597,6 @@ void TaggedWord::BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData(
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData
 
 // @f4 0x14010d630
-namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData {
 extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData(uint64_t* rcx, uint32_t edx)
 {
     uint64_t* target = rcx;
@@ -2618,7 +2605,6 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData
 
     *target = (*target & 0xFFFFFFFF) | high;
 }
-}   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData
 
 // @f4 0x14010d650
 namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer {
@@ -2642,7 +2628,6 @@ void bhkWorld_SetRecFunction(int32_t index, void* value)
 }
 
 // @f4 0x14010d680
-namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData {
 extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void* rcx, uint8_t r8)
 {
     uint64_t* target = (uint64_t*)((uint8_t*)rcx + 0x28);
@@ -2656,7 +2641,6 @@ extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void
         *target |= 1;
     }
 }
-}   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData
 
 // @f4 0x14010d690
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData {
@@ -2751,7 +2735,6 @@ void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
 }
 
 // @f4 0x14010d7c0
-namespace ns_BSTaskThread_SetUpdateSleepEnabled {
 // mov byte ptr [rip -> BSTaskThread_sDoUpdateSleep], cl. // src: reasoned name
 
 extern "C" { extern unsigned char BSTaskThread_sDoUpdateSleep; }
@@ -2760,7 +2743,6 @@ void BSTaskThread_SetUpdateSleepEnabled(char v)
 {
     BSTaskThread_sDoUpdateSleep = v;
 }
-}   // namespace ns_BSTaskThread_SetUpdateSleepEnabled
 
 // @f4 0x14010d7d0
 extern void* BSRangeNode_pVisibilityChangedCB;
@@ -2783,14 +2765,12 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool enabled) {
 }   // namespace ns_NiAVObject_SetWorldBoundChange
 
 // @f4 0x14010d800
-namespace ns_BSPortalGraphEntry_SetWorldID {
 struct Obj {
     char m_pad[0x140];
     int m_value;
 };
 
 void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->m_value = v; }
-}   // namespace ns_BSPortalGraphEntry_SetWorldID
 
 // @f4 0x14010d810
 // Does nothing (an empty override or callback).
@@ -2900,7 +2880,6 @@ void EntryTable::BSResource_Streamer_TableInsert_BSShaderData(Entry* entry)
 }   // namespace ns_BSResource_Streamer_TableInsert_BSShaderData
 
 // @f4 0x14010d930
-namespace ns_BSResource_Streamer_TableRemove_BSShaderData {
 // BSResource_Streamer_TableRemove_BSShaderData: detaches a_item from its pool slot: points the slot at the pool's current free
 // list, clears the item's slot link and lowers the pool's in-use count.
 
@@ -2931,7 +2910,6 @@ void ItemPool::BSResource_Streamer_TableRemove_BSShaderData(PooledItem* a_item)
     a_item->slot = 0;
     --inUse;
 }
-}   // namespace ns_BSResource_Streamer_TableRemove_BSShaderData
 
 // @f4 0x14010d950
 namespace ns_Setting_UIntR {

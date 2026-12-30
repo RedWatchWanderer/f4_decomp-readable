@@ -11,7 +11,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("NDEBUG")
-namespace ns_splitInto2 {
 #define NDEBUG
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
@@ -156,7 +155,6 @@ void splitInto2(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>* tree,
     numChildrenLeft = l - leafStartIdx;
     numChildrenRight = numLeaves - numChildrenLeft;
 }
-}   // namespace ns_splitInto2
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

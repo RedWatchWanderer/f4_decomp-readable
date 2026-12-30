@@ -12,7 +12,6 @@
 #include <algorithm>
 
 // @f4 0x1426b6670
-namespace ns_bnet_HttpTransport_LogResponse_8096_8096 {
 struct StringSource {
     const char* text;
     const char* fallbackText;
@@ -41,10 +40,8 @@ void bnet_HttpTransport_LogResponse_8096_8096(void* a, void* b, void* c, StringS
     copy = view;
     bnet_HttpTransport_LogResponse(a, b, c, &copy);
 }
-}   // namespace ns_bnet_HttpTransport_LogResponse_8096_8096
 
 // @f4 0x1426b6920
-namespace ns_bnet_HttpTransport_ctor {
 namespace bnet_Job_ctor {
     struct Base { Base(); virtual ~Base(); void* unk08; void* unk10; };
 }
@@ -111,7 +108,6 @@ bnet_HttpTransport_ctor::HttpTransport::HttpTransport(ClientPtr* a2, Src3* a3, O
     PFN* vt = *(PFN**)p;
     vt[8](p, ptr);
 }
-}   // namespace ns_bnet_HttpTransport_ctor
 
 // @f4 0x1426b6ce0
 namespace ns_bnet_HttpTransport_dtor {
@@ -170,7 +166,6 @@ bool Locker::TryAcquire()
 }   // namespace ns_bnet_HttpTransport_CheckAcquireDataMapHeap
 
 // @f4 0x1426b7cf0
-namespace ns_bnet_HttpTransport_GetTimeout {
 struct Source
 {
     uint8_t pad0[0x68];
@@ -202,7 +197,6 @@ Dest* bnet_HttpTransport_GetTimeout(Source* src, Dest* dst)
     }
     return dst;
 }
-}   // namespace ns_bnet_HttpTransport_GetTimeout
 
 // @f4 0x1426b7dc0
 namespace ns_bnet_HttpTransport_OnCompleted {

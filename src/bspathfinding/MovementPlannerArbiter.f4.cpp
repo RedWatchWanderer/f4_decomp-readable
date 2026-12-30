@@ -7,7 +7,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14253d020
-namespace ns_CheckVelocityAgainstPolygons {
 // src: PC_PDB_2019 0x14253d020
 
 
@@ -145,7 +144,6 @@ bool CheckVelocityAgainstPolygons(const BSTObjectArena<VelocityObstacle::Obstacl
 		arfInOutMinTOI = fMinTOI;
 	return bResult;
 }
-}   // namespace ns_CheckVelocityAgainstPolygons
 
 // @f4 0x142b3cd30
 namespace ns_init_bFacePathVectorSC {
@@ -160,11 +158,9 @@ SettingT<INISettingCollection> bFacePathVectorSC("bFacePathVector:Pathfinding", 
 SettingT<INISettingCollection> bFacePathVectorSC("bFacePathVector:Pathfinding", true);
 
 // @f4 0x142c03340
-namespace ns_atexit_fMaxCollisionTimeSC {
 // src: PC_PDB_2019 0x142b3cdb0: fMaxCollisionTimeSC. One definition, two functions: its dynamic initializer 0x142b3cdb0 and its atexit
 // destructor 0x142c03340.
 SettingT<INISettingCollection> fMaxCollisionTimeSC("fMaxCollisionTime:Pathfinding", 1.0f);
-}   // namespace ns_atexit_fMaxCollisionTimeSC
 
 // @f4 0x142c03380
 // src: PC_PDB_2019 0x142b3ce20: fMinCollisionTimeSC. One definition, two functions: its dynamic initializer 0x142b3ce20 and its atexit
@@ -172,8 +168,6 @@ SettingT<INISettingCollection> fMaxCollisionTimeSC("fMaxCollisionTime:Pathfindin
 SettingT<INISettingCollection> fMinCollisionTimeSC("fMinCollisionTime:Pathfinding", 0.25f);
 
 // @f4 0x142c033c0
-namespace ns_atexit_fSlowDownMultiplierSC {
 // src: PC_PDB_2019 0x142b3ce90: fSlowDownMultiplierSC. One definition, two functions: its dynamic initializer 0x142b3ce90 and its atexit
 // destructor 0x142c033c0.
 SettingT<INISettingCollection> fSlowDownMultiplierSC("fSlowDownMultiplier:Pathfinding", 0.5f);
-}   // namespace ns_atexit_fSlowDownMultiplierSC

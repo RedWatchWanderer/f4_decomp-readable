@@ -1783,7 +1783,6 @@ template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, const Comb
 }   // namespace ns_CombatBehaviorMemberFunc_operator_cast_CombatAcquireObject_CombatAcquireObject
 
 // @f4 0x1410d2f20
-namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_AIProcess {
 extern "C" {
     void* CombatBehaviorController_GetCurrentAttackerProcess();
 }
@@ -1796,10 +1795,8 @@ void CombatBehaviorExpression_operator_cast_bool_bool_AIProcess(void* self) {
     FuncType func = (FuncType)(*(void**)self);
     func(target_func);
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_AIProcess
 
 // @f4 0x1410d2f90
-namespace ns_CombatBehaviorMemberFunc_operator_cast_bool_bool_AIProcess {
 extern "C" {
     void* CombatBehaviorController_GetCurrentAttackerProcess();
 }
@@ -1812,7 +1809,6 @@ void CombatBehaviorMemberFunc_operator_cast_bool_bool_AIProcess(void* self) {
     FuncType func = (FuncType)(*(void**)self);
     func(target_func);
 }
-}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_bool_bool_AIProcess
 
 // @f4 0x1410d3050
 namespace ns_BSTArray_Add_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
@@ -2006,7 +2002,6 @@ void* CombatBehaviorTreeConditionalNode__Describe(void* owner, const char* text,
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d33b0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextAcquireObject {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextAcquireObject(void* apThis)
@@ -2014,7 +2009,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextAcquireObject(void* a
 	CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d34d0
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireFurniture {
@@ -2475,7 +2469,6 @@ void ArrayQuickSortRecursive_CombatBehaviorFindObject(SortedRange* range, void* 
 }   // namespace ns_ArrayQuickSortRecursive_CombatBehaviorFindObject
 
 // @f4 0x1410d3d70
-namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_BSPointerHandleSmartPointer {
 // src: reasoned layout from this function: the returned value (a float and a cleared dword)
 struct FloatResult {
     float value;      // 00
@@ -2497,7 +2490,6 @@ FloatResult CombatUtilities_CheckDistance_CombatBehaviorAcquire(FloatResultSubje
 {
     return FloatResult(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(subject->object, *key));
 }
-}   // namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_BSPointerHandleSmartPointer
 
 // @f4 0x1410d3da0
 namespace ns_CombatUtilities_CheckDistance_BGSWorldLocation_BGSWorldLocation {
@@ -3230,7 +3222,6 @@ void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorFindObject()
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindObject
 
 // @f4 0x1410d4620
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath {
 extern "C" {
     void CombatBehaviorFollowPath_dtor(void* param);
 }
@@ -3243,7 +3234,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath(void* self) {
     CombatBehaviorFollowPath_dtor(target_ptr);
     *field_ptr -= 8;
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath
 
 // @f4 0x1410d4660
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd {
@@ -3969,7 +3959,6 @@ RecordArray* BSTArray_ctor_CombatAcquireSearchDebugData(RecordArray* self)
 }   // namespace ns_BSTArray_ctor_CombatAcquireSearchDebugData
 
 // @f4 0x1410d5150
-namespace ns_BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3982,7 +3971,6 @@ void* BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_ctor(vo
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1410d51b0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextAcquireObject_ctor {
@@ -4412,7 +4400,6 @@ LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextAcquireObject(Lay
 }   // namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d5700
-namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextAcquireObject {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -4425,7 +4412,6 @@ void* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextAcquireObject(
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d5740
 namespace ns_CombatAcquireObject_ctor_CombatBehaviorAcquire {
@@ -6817,7 +6803,6 @@ template <> void CombatBehaviorContext<CombatBehaviorContextAcquireObject>::Abor
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextAcquireObject_Abort
 
 // @f4 0x1410d70a0
-namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject {
 // A combat behavior thread: its object stack and the offset of the current frame.
 struct BehaviorThread1410d70a0 {
     char* stack;           // 000
@@ -6838,7 +6823,6 @@ void BehaviorTreeNode1410d70a0::CombatBehaviorTreeCreateContextNode_Abort_Combat
 {
     CombatBehaviorContext_CombatBehaviorContextAcquireObject_Abort(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d70b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Abort {
@@ -7209,7 +7193,6 @@ void CombatAcquireObject_Clear(uint8_t* self)
 
 // @f4 0x1410d77a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -7220,19 +7203,15 @@ void BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410d77c0
-namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator
 
 // @f4 0x1410d77d0
-namespace ns_BSTArray_DestructItems_CombatAcquireSearchDebugData {
 class Object_1410d77d0
 {
 public:
@@ -7273,10 +7252,8 @@ void Array_1410d77d0::BSTArray_DestructItems_CombatAcquireSearchDebugData(uint32
     for (uint32_t i = 0; i < count; ++i)
         e[i].~Elem_1410d77d0();
 }
-}   // namespace ns_BSTArray_DestructItems_CombatAcquireSearchDebugData
 
 // @f4 0x1410d7840
-namespace ns_BSTArray_DestructItems_CombatBehaviorFindObject {
 struct RefObject_1410d7840
 {
     virtual void Destroy(uint32_t flags) throw();
@@ -7314,7 +7291,6 @@ void BSTArray_DestructItems_CombatBehaviorFindObject(Array_1410d7840* array, uin
     for (uint32_t i = 0; i < count; ++i)
         element[i].~Element_1410d7840();
 }
-}   // namespace ns_BSTArray_DestructItems_CombatBehaviorFindObject
 
 // @f4 0x1410d78b0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_AIProcess {
@@ -8366,19 +8342,15 @@ void* BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst(UnkObj
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst
 
 // @f4 0x1410d8460
-namespace ns_BSTArray_GetFirst_CombatBehaviorFindObject {
 __int64 BSTArray_GetFirst_CombatBehaviorFindObject(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArray_GetFirst_CombatBehaviorFindObject
 
 // @f4 0x1410d8470
-namespace ns_BGSLoadedReferenceCollection_GetFurnitureMap {
 // BGSLoadedReferenceCollection_GetFurnitureMap: returns address 0x188 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* BGSLoadedReferenceCollection_GetFurnitureMap(void* self) { return (char*)self + 0x188; }
-}   // namespace ns_BGSLoadedReferenceCollection_GetFurnitureMap
 
 // @f4 0x1410d8480
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextAcquireObject {
@@ -8897,23 +8869,19 @@ SingletonArray* GetSingletonArray()
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d8e10
-namespace ns_CombatBehaviorContextAcquireObject_QObject {
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* CombatBehaviorContextAcquireObject_QObject(void* value)
 {
     return value;
 }
-}   // namespace ns_CombatBehaviorContextAcquireObject_QObject
 
 // @f4 0x1410d8e60
-namespace ns_CombatBehaviorContextAcquireObject_QSecondaryObject {
 // Same code as 0x1425d6290 (matched). Original name unknown.
 
 void* CombatBehaviorContextAcquireObject_QSecondaryObject(void* object)
 {
     return static_cast<uint8_t*>(object) + 0x30;
 }
-}   // namespace ns_CombatBehaviorContextAcquireObject_QSecondaryObject
 
 // @f4 0x1410d8e70
 namespace ns_CombatBehaviorContextAcquireObject_RetrievePath {
@@ -9015,7 +8983,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_SaveGame(void*, 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_SaveGame
 
 // @f4 0x1410d8fb0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
@@ -9066,7 +9033,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame(void* un
 {
     CombatBehaviorFindObject_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame
 
 // @f4 0x1410d8fd0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame {
@@ -9405,25 +9371,19 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAcqu
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d9510
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_AIProcess {
 // CombatBehaviorTreeConditionalNode_Validate_AIProcess: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_AIProcess
 
 // @f4 0x1410d9520
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d9530
-namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d9540
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate {
@@ -9529,7 +9489,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire
 
 // @f4 0x142abc580
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorAcquire {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -9537,7 +9496,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorAcquire
 
 // @f4 0x142abc590
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAcquire {
@@ -9661,7 +9619,6 @@ void init_DEG_1_CombatBehaviorAcquire()
 }   // namespace ns_init_DEG_1_CombatBehaviorAcquire
 
 // @f4 0x142abc6d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAcquire {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorAcquire[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9669,7 +9626,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAcquire()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorAcquire, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAcquire
 
 // @f4 0x142abc6e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorAcquire {
@@ -9772,7 +9728,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire
 
 // @f4 0x142beb790
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -9787,7 +9742,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire
 
 // @f4 0x142beb7f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAcquire {

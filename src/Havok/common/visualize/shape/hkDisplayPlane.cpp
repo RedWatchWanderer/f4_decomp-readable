@@ -121,7 +121,6 @@ void hkDisplayPlane_buildGeometry(Object4* apArg1)
 }   // namespace ns_hkDisplayPlane_buildGeometry
 
 // @f4 0x141aaaa60
-namespace ns_hkDisplayPlane_getNormal {
 struct UnkContainer {
     void* unk00;
     void* unk08;
@@ -141,7 +140,6 @@ struct UnkContainer {
 };
 
 void** hkDisplayPlane_getNormal(UnkContainer* p) { return &p->field70; }
-}   // namespace ns_hkDisplayPlane_getNormal
 
 // @f4 0x141aaaa70
 namespace ns_hkDisplayPlane_getCenter {

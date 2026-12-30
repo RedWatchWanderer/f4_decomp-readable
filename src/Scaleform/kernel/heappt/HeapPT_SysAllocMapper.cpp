@@ -332,7 +332,6 @@ unsigned __int64 Scaleform::SysAllocMapper::GetUsedSpace() const {
 }   // namespace ns_Scaleform_SysAllocMapper_GetFootprint
 
 // @f4 0x1422ef410
-namespace ns_Scaleform_SysAllocMapper_GetInfo {
 struct Source
 {
     uint64_t unk00;
@@ -363,10 +362,8 @@ void Scaleform_SysAllocMapper_GetInfo(Source* source, Dest* dest)
     dest->flag28 = 1;
     dest->value10 = value;
 }
-}   // namespace ns_Scaleform_SysAllocMapper_GetInfo
 
 // @f4 0x1422ef440
-namespace ns_Scaleform_SysAllocMapper_GetUsedSpace {
 struct Obj
 {
     char pad[48];
@@ -378,7 +375,6 @@ __int64 Obj::Scaleform_SysAllocMapper_GetUsedSpace()
 {
     return f;
 }
-}   // namespace ns_Scaleform_SysAllocMapper_GetUsedSpace
 
 // @f4 0x1422ef450
 namespace ns_Scaleform_HeapPT_BitSet1_GetValue {
@@ -963,7 +959,6 @@ void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(Container* conta
 }   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2
 
 // @f4 0x1422efb70
-namespace ns_Scaleform_SysAllocMapper_binarySearch {
 struct SearchTable
 {
     char unk00[0x38];
@@ -992,7 +987,6 @@ int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t key)
 
     return low;
 }
-}   // namespace ns_Scaleform_SysAllocMapper_binarySearch
 
 // @f4 0x1422efbd0
 namespace ns_Scaleform_SysAllocMapper_findSegment {

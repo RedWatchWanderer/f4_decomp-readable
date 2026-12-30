@@ -3643,7 +3643,6 @@ void CombatPathT_CreateRequest_CombatPath_CombatPathRequestWeightedMultiGoal_Com
 
 // @f4 0x141220d80
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathMovementMessageEvent {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -3654,12 +3653,10 @@ void BSTDerivedCreator_Destroy_CombatPathMovementMessageEvent(void*, MovementMes
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathMovementMessageEvent
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220da0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3670,12 +3667,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220dc0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_2 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3686,12 +3681,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_2
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220de0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_3 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3702,12 +3695,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_3
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220e00
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_4 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3718,12 +3709,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_4
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220e20
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_5 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3734,12 +3723,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_5
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220e40
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3750,12 +3737,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220e60
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3766,12 +3751,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220e80
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3782,12 +3765,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220ea0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_6 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3798,12 +3779,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_6
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220ec0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_7 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3814,12 +3793,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_7
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220ee0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3830,12 +3807,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220f00
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3846,12 +3821,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220f20
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_8 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3862,12 +3835,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_8
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220f40
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_9 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3878,12 +3849,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_9
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220f60
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_10 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3894,12 +3863,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_10
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220f80
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3910,12 +3877,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220fa0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3926,12 +3891,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220fc0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_12 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3942,12 +3905,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_12
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141220fe0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3958,12 +3919,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221000
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_2 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3974,12 +3933,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_2
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221020
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3990,12 +3947,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221040
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4006,12 +3961,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221060
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4022,12 +3975,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221080
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4038,12 +3989,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412210a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4054,12 +4003,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412210c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4070,12 +4017,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412210e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathUtilities {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4086,12 +4031,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathUtilities
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221100
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4102,12 +4045,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221120
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4118,7 +4059,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221140
@@ -4137,7 +4077,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 
 // @f4 0x141221160
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4148,12 +4087,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221180
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathUtilities {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4164,12 +4101,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathUtilities
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412211a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4180,12 +4115,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412211c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4196,12 +4129,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412211e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_3 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4212,12 +4143,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_3
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221200
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_4 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4228,12 +4157,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_4
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221220
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4244,12 +4171,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221240
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4260,12 +4185,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicyRetreat_
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221260
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4276,12 +4199,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatP
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221280
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4292,12 +4213,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatP
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412212a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4308,12 +4227,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatP
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412212c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4324,12 +4241,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlyingAttack_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412212e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4340,12 +4255,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestHover_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221300
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4356,12 +4269,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestLanding_Combat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221320
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestMultiGoal {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4372,12 +4283,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestMu
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestMultiGoal
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221340
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4388,12 +4297,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestMultiGoal_Comb
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221360
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4404,12 +4311,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestOrbit_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221380
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4420,12 +4325,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestRo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestRotatePath
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412213a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4436,12 +4339,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_Comba
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412213c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4452,12 +4353,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_Comba
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412213e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4468,12 +4367,10 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_Comba
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221400
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4484,12 +4381,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestSt
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestStraightPath
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221420
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathUtilities {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4500,12 +4395,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathUtilities
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathUtilities
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221440
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4516,12 +4409,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestWe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221460
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDestinationFollowActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4532,12 +4423,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFollow_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDestinationFollowActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221480
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4548,12 +4437,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyRetreat_CombatP
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412214a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4564,12 +4451,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDest
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412214c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4580,12 +4465,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDest
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412214e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4596,7 +4479,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDest
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221500
@@ -4618,7 +4500,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlyingAttack_CombatPa
 
 // @f4 0x141221520
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4629,12 +4510,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestHover_CombatPathDesti
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221540
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4645,7 +4524,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestLanding_CombatPathDes
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221560
@@ -4664,7 +4542,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestMultiGoal_CombatPathD
 
 // @f4 0x141221580
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4675,12 +4552,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestMultiGoal_CombatPathD
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412215a0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4691,12 +4566,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestOrbit_CombatPathDesti
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412215c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4707,12 +4580,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestRotatePath_CombatPath
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412215e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4723,12 +4594,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221600
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4739,12 +4608,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221620
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4755,12 +4622,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221640
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4771,12 +4636,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStraightPath_CombatPa
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221660
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4787,12 +4650,10 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestWeightedM
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221680
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4803,12 +4664,10 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestWeightedMultiGoal_Com
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412216a0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -4819,12 +4678,10 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412216c0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -4835,12 +4692,10 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1412216e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatApproachTargetPathController {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4851,12 +4706,10 @@ void BSTDerivedCreator_Destroy_CombatApproachTargetPathController(void*, CombatO
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatApproachTargetPathController
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221700
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatFollowTargetPathController {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4867,12 +4720,10 @@ void BSTDerivedCreator_Destroy_CombatFollowTargetPathController(void*, CombatObj
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatFollowTargetPathController
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221720
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -4883,19 +4734,15 @@ void BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Destroy(void*, Comb
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221740
-namespace ns_BSTArray_DestructItems_BSTTuple3_NiPoint3 {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTTuple3_NiPoint3()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTTuple3_NiPoint3
 
 // @f4 0x141221750
-namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 struct Handler
 {
     virtual bool unk00();
@@ -4924,10 +4771,8 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathi
     if (!self->handler->Check(self))
         self->status = 2;
 }
-}   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
 
 // @f4 0x141221780
-namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 struct Virtual11
 {
 	virtual void F0();
@@ -4948,10 +4793,8 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathi
 	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
-}   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
 // @f4 0x1412217b0
-namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow {
 void CombatPathingRequest_FinishedBuilding();
 
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow(void)
@@ -4959,15 +4802,12 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow(
     CombatPathingRequest_FinishedBuilding();
     return;
 }
-}   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow
 
 // @f4 0x1412217c0
-namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt {
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
 const uint8_t* GetArrayEntryAt0Stride38(const uint8_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 0x38;
 }
-}   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x1412217d0
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFollow {
@@ -8286,7 +8126,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1412253a0
-namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
 extern const uint8_t str_CombatPathingGoalPolicyFollow[];
@@ -8311,7 +8150,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
 // @f4 0x141225ff0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
@@ -8940,7 +8778,6 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlyingAttack_CombatPa
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
 // @f4 0x141226370
-namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone();
 
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone(void)
@@ -8948,7 +8785,6 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestHover_CombatPathDesti
     CombatPathT_GetClassType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone();
     return;
 }
-}   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
 // @f4 0x141226380
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation();
@@ -9160,7 +8996,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestFlight_C
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
 // @f4 0x1412265f0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -9183,10 +9018,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
 // @f4 0x141226660
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -9209,10 +9042,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestHover_Co
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
 // @f4 0x1412266d0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9235,10 +9066,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
 // @f4 0x141226740
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocations[];
@@ -9261,7 +9090,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities
 
 // @f4 0x1412267b0
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
@@ -9286,7 +9114,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141226820
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9309,7 +9136,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
 // @f4 0x141226890
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
@@ -9426,7 +9252,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
 // @f4 0x141226ac0
-namespace ns_CombatPathT_GetPathDestination_CombatPathUtilities {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocations[];
@@ -9449,7 +9274,6 @@ void* CombatPathT_GetPathDestination_CombatPathUtilities(uint8_t* obj, uint32_t 
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatPathUtilities
 
 // @f4 0x141226b30
 namespace ns_CombatPathT_GetPathDestination_CombatPathUtilities_2 {
@@ -9474,7 +9298,6 @@ void* CombatPathT_GetPathDestination_CombatPathUtilities_2(char* self, uint32_t 
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPathUtilities_2
 
 // @f4 0x141226ba0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationFollowActor[];
@@ -9497,7 +9320,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
 // @f4 0x141226c10
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
@@ -9523,7 +9345,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
 // @f4 0x141226c80
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9546,7 +9367,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
 // @f4 0x141226cf0
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
@@ -9579,7 +9399,6 @@ CombatPathDestinationRef* CombatPathT_GetPathDestination_CombatSharedPathT_Comba
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
 // @f4 0x141226d60
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -9602,7 +9421,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
 // @f4 0x141226dd0
 extern "C" {
@@ -9629,7 +9447,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 }
 
 // @f4 0x141226e40
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9652,7 +9469,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
 // @f4 0x141226eb0
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
@@ -9703,7 +9519,6 @@ void* CombatPathToLocations::CombatPathT_GetPathDestination_CombatSharedPathT_Co
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
 // @f4 0x141226f20
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationRefs[];
@@ -9726,7 +9541,6 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_Comba
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141226f90
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
@@ -9854,7 +9668,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
 // @f4 0x1412270e0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9877,10 +9690,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
 // @f4 0x141227150
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationRef[];
@@ -9903,10 +9714,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
 // @f4 0x1412271c0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -9929,10 +9738,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
 // @f4 0x141227230
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathUtilities {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocations[];
@@ -9955,10 +9762,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathUtil
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathUtilities
 
 // @f4 0x1412272a0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationRefs[];
@@ -9981,10 +9786,8 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141227310
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationFollowActor[];
@@ -10007,7 +9810,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
 // @f4 0x141227380
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
@@ -10106,7 +9908,6 @@ CombatPathDestinationRef* CombatPathT_GetPathDestination_CombatCoveredPath_Comba
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
 // @f4 0x1412274d0
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlyingAttack {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -10129,10 +9930,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlyingAt
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlyingAttack
 
 // @f4 0x141227540
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -10155,10 +9954,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestHover_Co
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
 // @f4 0x1412275b0
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestLanding {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -10181,10 +9978,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestLanding(
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestLanding
 
 // @f4 0x141227620
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocations[];
@@ -10207,10 +10002,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
 // @f4 0x141227690
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationRefs[];
@@ -10233,10 +10026,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141227700
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestOrbit {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -10259,10 +10050,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestOrbit(ui
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestOrbit
 
 // @f4 0x141227770
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestRotatePath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -10285,7 +10074,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestRotatePa
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestRotatePath
 
 // @f4 0x1412277e0
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
@@ -10311,7 +10099,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
 // @f4 0x141227850
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -10334,10 +10121,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
 // @f4 0x1412278c0
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationRef[];
@@ -10360,10 +10145,8 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
 // @f4 0x141227930
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStraightPath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -10386,7 +10169,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStraight
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStraightPath
 
 // @f4 0x1412279a0
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {

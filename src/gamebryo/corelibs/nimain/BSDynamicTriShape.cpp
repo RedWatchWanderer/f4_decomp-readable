@@ -226,7 +226,6 @@ void BSDynamicTriShape_RegisterStreamables(void)
 }
 
 // @f4 0x141bc3140
-namespace ns_BSDynamicTriShape_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -262,7 +261,6 @@ void Record::BSDynamicTriShape_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_BSDynamicTriShape_SaveBinary
 
 // @f4 0x141bc3190
 class BSDynamicTriShape;
@@ -550,7 +548,6 @@ void* BSDynamicTriShape_LockDynamicDataForRead(Object* self)
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
 // @f4 0x141bc3490
-namespace ns_BSDynamicTriShape_UnlockDynamicData {
 struct RefCounted
 {
     uint8_t unknown000[0x178];
@@ -573,7 +570,6 @@ void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
         _InterlockedDecrement(&object->refCount);
     }
 }
-}   // namespace ns_BSDynamicTriShape_UnlockDynamicData
 
 // @f4 0x141bc34c0
 namespace ns_BSDynamicTriShape_SetDynamicDataSize {
@@ -847,7 +843,6 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(VertexChannels *mesh, con
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights
 
 // @f4 0x141bc3f70
-namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -881,7 +876,6 @@ RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(Re
 
     return self;
 }
-}   // namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape
 
 // @f4 0x141bc3fb0
 extern int MemoryManager_Instance_uiinitFence;
@@ -922,14 +916,12 @@ const NiRTTI* BSDynamicTriShape::GetRTTI() const
 }   // namespace ns_BSDynamicTriShape_GetRTTI
 
 // @f4 0x141bc4060
-namespace ns_BSDynamicTriShape_GetSegmentData {
 struct Obj {
     char m_pad_0x0[0x188];
     void* m_value;
 };
 
 void* BSDynamicTriShape_GetSegmentData(Obj* self) { return self->m_value; }
-}   // namespace ns_BSDynamicTriShape_GetSegmentData
 
 // @f4 0x141bc4070
 class BSDynamicTriShape;
@@ -940,7 +932,6 @@ BSDynamicTriShape* BSDynamicTriShape_IsDynamicTriShape(BSDynamicTriShape* self)
 }
 
 // @f4 0x141bc4080
-namespace ns_BSDynamicTriShape_SetSegmentData {
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -968,7 +959,6 @@ void Holder::BSDynamicTriShape_SetSegmentData(RefObject* other)
             old->DeleteThis();
     }
 }
-}   // namespace ns_BSDynamicTriShape_SetSegmentData
 
 // @f4 0x141bc40c0
 namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream {

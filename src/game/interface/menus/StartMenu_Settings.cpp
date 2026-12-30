@@ -610,53 +610,39 @@ SettingT<INIPrefSettingCollection> bShowQuestMarkers("bShowQuestMarkers:GamePlay
 SettingT<INISettingCollection> fActorLODMax("fActorLODMax:LOD", 15.0f);
 
 // @f4 0x142bd06b0
-namespace ns_atexit_fActorLODMin {
 // src: PC_PDB_2019 0x142a8b420: fActorLODMin. One definition, two functions: its dynamic initializer 0x142a8b420 and its atexit
 // destructor 0x142bd06b0.
 SettingT<INISettingCollection> fActorLODMin("fActorLODMin:LOD", 5.0f);
-}   // namespace ns_atexit_fActorLODMin
 
 // @f4 0x142bd06f0
-namespace ns_atexit_fGamepadHeadingSensitivityMax {
 // src: PC_PDB_2019 0x142a8b4b0: fGamepadHeadingSensitivityMax. One definition, two functions: its dynamic initializer 0x142a8b4b0 and its atexit
 // destructor 0x142bd06f0.
 SettingT<INISettingCollection> fGamepadHeadingSensitivityMax("fGamepadHeadingSensitivityMax:Controls", 1.5556f);
-}   // namespace ns_atexit_fGamepadHeadingSensitivityMax
 
 // @f4 0x142bd0730
-namespace ns_atexit_fGamepadHeadingSensitivityMin {
 // src: PC_PDB_2019 0x142a8b520: fGamepadHeadingSensitivityMin. One definition, two functions: its dynamic initializer 0x142a8b520 and its atexit
 // destructor 0x142bd0730.
 SettingT<INISettingCollection> fGamepadHeadingSensitivityMin("fGamepadHeadingSensitivityMin:Controls", 0.4445f);
-}   // namespace ns_atexit_fGamepadHeadingSensitivityMin
 
 // @f4 0x142bd07b0
-namespace ns_atexit_fItemLODMax {
 // src: PC_PDB_2019 0x142a8b600: fItemLODMax. One definition, two functions: its dynamic initializer 0x142a8b600 and its atexit
 // destructor 0x142bd07b0.
 SettingT<INISettingCollection> fItemLODMax("fItemLODMax:LOD", 10.0f);
-}   // namespace ns_atexit_fItemLODMax
 
 // @f4 0x142bd07f0
-namespace ns_atexit_fItemLODMin {
 // src: PC_PDB_2019 0x142a8b670: fItemLODMin. One definition, two functions: its dynamic initializer 0x142a8b670 and its atexit
 // destructor 0x142bd07f0.
 SettingT<INISettingCollection> fItemLODMin("fItemLODMin:LOD", 1.5f);
-}   // namespace ns_atexit_fItemLODMin
 
 // @f4 0x142bd0830
-namespace ns_atexit_fLightLODFadeMax {
 // src: PC_PDB_2019 0x142a8b6e0: fLightLODFadeMax. One definition, two functions: its dynamic initializer 0x142a8b6e0 and its atexit
 // destructor 0x142bd0830.
 SettingT<INISettingCollection> fLightLODFadeMax("fLightLODFadeMax:LOD", 3000.0f);
-}   // namespace ns_atexit_fLightLODFadeMax
 
 // @f4 0x142bd0870
-namespace ns_atexit_fLightLODFadeMin {
 // src: PC_PDB_2019 0x142a8b750: fLightLODFadeMin. One definition, two functions: its dynamic initializer 0x142a8b750 and its atexit
 // destructor 0x142bd0870.
 SettingT<INISettingCollection> fLightLODFadeMin("fLightLODFadeMin:LOD", 0.0f);
-}   // namespace ns_atexit_fLightLODFadeMin
 
 // @f4 0x142bd08b0
 // src: PC_PDB_2019 0x142a8b7e0: fMeshLODFadeScalarMax. One definition, two functions: its dynamic initializer 0x142a8b7e0 and its atexit
@@ -664,46 +650,34 @@ SettingT<INISettingCollection> fLightLODFadeMin("fLightLODFadeMin:LOD", 0.0f);
 SettingT<INISettingCollection> fMeshLODFadeScalarMax("fMeshLODFadeScalarMax:LOD", 3.0f);
 
 // @f4 0x142bd08f0
-namespace ns_atexit_fMeshLODFadeScalarMin {
 // src: PC_PDB_2019 0x142a8b850: fMeshLODFadeScalarMin. One definition, two functions: its dynamic initializer 0x142a8b850 and its atexit
 // destructor 0x142bd08f0.
 SettingT<INISettingCollection> fMeshLODFadeScalarMin("fMeshLODFadeScalarMin:LOD", 1.0f);
-}   // namespace ns_atexit_fMeshLODFadeScalarMin
 
 // @f4 0x142bd0930
-namespace ns_atexit_fMouseHeadingSensitivityMax {
 // src: PC_PDB_2019 0x142a8b8c0: fMouseHeadingSensitivityMax. One definition, two functions: its dynamic initializer 0x142a8b8c0 and its atexit
 // destructor 0x142bd0930.
 SettingT<INISettingCollection> fMouseHeadingSensitivityMax("fMouseHeadingSensitivityMax:Controls", 0.06f);
-}   // namespace ns_atexit_fMouseHeadingSensitivityMax
 
 // @f4 0x142bd0970
-namespace ns_atexit_fMouseHeadingSensitivityMin {
 // src: PC_PDB_2019 0x142a8b930: fMouseHeadingSensitivityMin. One definition, two functions: its dynamic initializer 0x142a8b930 and its atexit
 // destructor 0x142bd0970.
 SettingT<INISettingCollection> fMouseHeadingSensitivityMin("fMouseHeadingSensitivityMin:Controls", 0.01f);
-}   // namespace ns_atexit_fMouseHeadingSensitivityMin
 
 // @f4 0x142bd09b0
-namespace ns_atexit_fObjectLODMax {
 // src: PC_PDB_2019 0x142a8b9a0: fObjectLODMax. One definition, two functions: its dynamic initializer 0x142a8b9a0 and its atexit
 // destructor 0x142bd09b0.
 SettingT<INISettingCollection> fObjectLODMax("fObjectLODMax:LOD", 30.0f);
-}   // namespace ns_atexit_fObjectLODMax
 
 // @f4 0x142bd09f0
-namespace ns_atexit_fObjectLODMin {
 // src: PC_PDB_2019 0x142a8ba10: fObjectLODMin. One definition, two functions: its dynamic initializer 0x142a8ba10 and its atexit
 // destructor 0x142bd09f0.
 SettingT<INISettingCollection> fObjectLODMin("fObjectLODMin:LOD", 5.0f);
-}   // namespace ns_atexit_fObjectLODMin
 
 // @f4 0x142bd0a30
-namespace ns_atexit_fSpecularLODFadeMax {
 // src: PC_PDB_2019 0x142a8bac0: fSpecularLODFadeMax. One definition, two functions: its dynamic initializer 0x142a8bac0 and its atexit
 // destructor 0x142bd0a30.
 SettingT<INISettingCollection> fSpecularLODFadeMax("fSpecularLODFadeMax:LOD", 0.2f);
-}   // namespace ns_atexit_fSpecularLODFadeMax
 
 // @f4 0x142bd0a70
 namespace ns_atexit_fSpecularLODFadeMin {

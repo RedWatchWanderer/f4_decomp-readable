@@ -4474,12 +4474,10 @@ void AddAliasContainerListFunctor::AddAliasContainerObject(TESBoundObject* apObj
 }   // namespace ns_AddAliasContainerListFunctor_AddAliasContainerObject
 
 // @f4 0x140429ba0
-namespace ns_TESObjectREFR_AddDynamicIdleCRC {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_AddDynamicIdleCRC()
 {
 }
-}   // namespace ns_TESObjectREFR_AddDynamicIdleCRC
 
 // @f4 0x140429bb0
 namespace ns_BSTArray_AddUninitialized_ActorValueEvents {
@@ -5886,7 +5884,6 @@ void TESObjectREFR_DoMoveToHigh()
 }   // namespace ns_TESObjectREFR_DoMoveToHigh
 
 // @f4 0x14042aad0
-namespace ns_BSTScatterTableBase_EndImpl_RefrAudioUtils {
 struct TargetObject {
     uint32_t unk_field_1;
     uint32_t field_0x04;
@@ -5914,7 +5911,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_RefrAudioUtils(TargetObject* this_p
     out_ptr_pair[1] = nullptr;
     return out_ptr_pair;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_RefrAudioUtils
 
 // @f4 0x14042ab00
 namespace ns_GetBestArmorFunctor_EvaluateObject {
@@ -8148,13 +8144,11 @@ bool BSTextureExtra_IsCloneable()
 }   // namespace ns_BSTextureExtra_IsCloneable
 
 // @f4 0x14042b9f0
-namespace ns_Actor_IsDying {
 bool Actor_IsDying(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return (*reinterpret_cast<const uint32_t *>(bytes + 0x130) & 0x1e0000) ==
          0x20000;
 }
-}   // namespace ns_Actor_IsDying
 
 // @f4 0x14042ba10
 namespace ns_TESObjectREFR_IsExplosion {
@@ -10833,12 +10827,10 @@ bool StaticString::Set(const char* src, size_t maxLen) {
 }   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x14042e820
-namespace ns_TESObjectREFR_SetActionComplete {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_SetActionComplete()
 {
 }
-}   // namespace ns_TESObjectREFR_SetActionComplete
 
 // @f4 0x14042e830
 namespace ns_bhkPhysicsSystem_SetActivateOnAdd {
@@ -11420,13 +11412,11 @@ void NiAVObject_SetSelectiveUpdateRigid(S* self, bool set) {
 }   // namespace ns_NiAVObject_SetSelectiveUpdateRigid
 
 // @f4 0x14042eff0
-namespace ns_NiAVObject_SetSelectiveUpdateTransforms {
 struct S { char pad[0x108]; uint64_t flags; };
 void NiAVObject_SetSelectiveUpdateTransforms(S* self, bool set) {
     if (set) self->flags |= 4;
     else self->flags &= ~4ull;
 }
-}   // namespace ns_NiAVObject_SetSelectiveUpdateTransforms
 
 // @f4 0x14042f010
 namespace ns_bhkNPCollisionObjectBase_SetSetLocal {
@@ -12152,7 +12142,6 @@ extern "C" uint64_t* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end(SourceStruct
 }
 
 // @f4 0x14042fab0
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_end {
 // A small pointer array with inline storage.  src: reasoned name
 struct SmallPtrArray {
     uint32_t m_uFlags;          // +0x00
@@ -12181,7 +12170,6 @@ void** BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_end(SmallPtrArra
     *pOut = pBase + n;
     return pOut;
 }
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_end
 
 // @f4 0x14042faf0
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_end {

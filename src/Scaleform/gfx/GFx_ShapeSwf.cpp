@@ -956,7 +956,6 @@ void Scaleform_GFx_ShapeSwfReader_dtor(Object* apThis)
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_dtor
 
 // @f4 0x142319a90
-namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf {
 
 struct HandleInner {
     virtual void unk00();
@@ -983,7 +982,6 @@ HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_G
     holder->target = (HandleTarget*)value;
     return holder;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf
 
 // @f4 0x142319b00
 namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf {
@@ -1622,7 +1620,6 @@ long long Scaleform_ArrayBase_GetSize_FillStyleType(Self* self)
 }   // namespace ns_Scaleform_ArrayBase_GetSize_FillStyleType
 
 // @f4 0x14231a990
-namespace ns_Scaleform_ArrayBase_GetSize_StrokeStyleType {
 // Stand-in for the class this getter belongs to; only the field it reads is known.
 class Unk {
 public:
@@ -1637,7 +1634,6 @@ void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
 {
     return unk08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_StrokeStyleType
 
 // @f4 0x14231a9a0
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle {
@@ -1694,7 +1690,6 @@ TableEntry* Scaleform_GFx_ShapeSwfReader_GetStrokeStyle(TableOwner* owner, size_
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyle
 
 // @f4 0x14231a9d0
-namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount {
 struct Record
 {
     int unk00;
@@ -1715,17 +1710,14 @@ int Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount(const Record* record)
 {
     return record->unk30;
 }
-}   // namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount
 
 // @f4 0x14231a9e0
-namespace ns_Scaleform_GFx_LoadProcess_GetTempBindData {
 struct Obj {
     char m_pad_0x0[0x370];
     void* m_value;
 };
 
 void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
-}   // namespace ns_Scaleform_GFx_LoadProcess_GetTempBindData
 
 // @f4 0x14231a9f0
 int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return 1; }
@@ -1811,7 +1803,6 @@ unsigned char Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill(Object* apThis)
 }   // namespace ns_Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill
 
 // @f4 0x14231aa40
-namespace ns_Scaleform_GFx_SwfShapeDecoder_IsEdgeNext {
 // Reads bits most significant first.
 struct BitReader
 {
@@ -1828,7 +1819,6 @@ bool BitReader::Scaleform_GFx_SwfShapeDecoder_IsEdgeNext() const
 {
     return (data[byteIndex] & (1 << (7 - bitIndex))) != 0;
 }
-}   // namespace ns_Scaleform_GFx_SwfShapeDecoder_IsEdgeNext
 
 // @f4 0x14231aa70
 // Always false (a trivial override).
@@ -4410,7 +4400,6 @@ void HashSetUInt::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash
 
 // @f4 0x142b24570
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ShapeSwf {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4426,4 +4415,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ShapeSwf()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ShapeSwf

@@ -5,7 +5,6 @@
 #include "NiPointer.h"
 
 // @f4 0x1428dc240
-namespace ns_NVFlex_DebrisInstanceData_dtor {
 // The count of live reference-counted objects, decremented by NiRefObject's destructor.
 extern volatile long NiRefObject_ms_uiObjects;
 
@@ -80,4 +79,3 @@ namespace NVFlex
 NVFlex::DebrisInstanceData::~DebrisInstanceData()
 {
 }
-}   // namespace ns_NVFlex_DebrisInstanceData_dtor

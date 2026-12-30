@@ -99,7 +99,6 @@ void* hkbnpRagdollPoweredConstraintController_dtor(Object* apArg1)
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_dtor
 
 // @f4 0x1419c0b50
-namespace ns_hkbnpRagdollPoweredConstraintController_driveToPose {
 struct hkbPoweredRagdollControlData;
 struct hkbRigidBodyRagdollControlData;
 struct hkQsTransformf;
@@ -208,10 +207,8 @@ void hkbnpRagdollPoweredConstraintController::driveToPose(const hkbRagdollContro
     m_controller->m_poseLocalSpace.clearUserData();
     m_controller->m_boneWeights.clearUserData();
 }
-}   // namespace ns_hkbnpRagdollPoweredConstraintController_driveToPose
 
 // @f4 0x1419c0e80
-namespace ns_hkbnpRagdollPoweredConstraintController_setMotor {
 struct Target
 {
     uint8_t unk00[0x10];
@@ -244,7 +241,6 @@ void hkbnpRagdollPoweredConstraintController_setMotor(void* unused, Target* targ
         target->v = source->v;
     }
 }
-}   // namespace ns_hkbnpRagdollPoweredConstraintController_setMotor
 
 // @f4 0x1419c0ec0
 namespace ns_hkbRagdollController_ctor {
@@ -403,7 +399,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_scalar_deleting_dtor
 
 // @f4 0x1419c1140
-namespace ns_hknpWorld_isConstraintValid {
 
 struct ReadAccessGuard
 {
@@ -453,4 +448,3 @@ bool hknpWorld::isConstraintValid(hknpConstraintId constraintId) const
         valid = false;
     return valid;
 }
-}   // namespace ns_hknpWorld_isConstraintValid

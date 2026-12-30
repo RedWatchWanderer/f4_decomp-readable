@@ -9,7 +9,6 @@
 
 // @f4 0x140381ae0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSLocation_LoadGameStaticData {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern BSReadWriteLock MetaMapLock;
@@ -183,5 +182,4 @@ void BGSLocation::LoadGameStaticData(
     } while (--remaining);
   }
 }
-}   // namespace ns_BGSLocation_LoadGameStaticData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

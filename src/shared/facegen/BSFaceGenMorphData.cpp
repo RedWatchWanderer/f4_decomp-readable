@@ -1588,10 +1588,8 @@ int FffTriFileDataS_NumAdditionalVerts(Owner_140685100* p) { return p->value; }
 }   // namespace ns_FffTriFileDataS_NumAdditionalVerts
 
 // @f4 0x140685110
-namespace ns_FffTriMorphS_QName {
 // Returns the object itself.
 void* FffTriMorphS_QName(void* self) { return self; }
-}   // namespace ns_FffTriMorphS_QName
 
 // @f4 0x140685120
 namespace ns_BSResource_ID_Set {

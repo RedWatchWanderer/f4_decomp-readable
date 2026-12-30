@@ -32,7 +32,6 @@ void GameScript_mem_MusicType_Remove(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace ns_GameScript_mem_MusicType_Remove
 
 // @f4 0x1413b1220
-namespace ns_GameScript_BindBGSMusicTypeTypeToScript {
 // src: STRING "MusicType" (the script object type name it passes); reasoned name. It forwards the type id 0x71 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
@@ -41,7 +40,6 @@ void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x71, "MusicType");
 }
-}   // namespace ns_GameScript_BindBGSMusicTypeTypeToScript
 
 // @f4 0x1413b13d0
 namespace ns_BSScript_NativeFunction0_BGSMusicType_void_ctor {
@@ -93,7 +91,6 @@ NativeFunction* BSScript_NativeFunction0_BGSMusicType_void_ctor(NativeFunction* 
 }   // namespace ns_BSScript_NativeFunction0_BGSMusicType_void_ctor
 
 // @f4 0x1413b1460
-namespace ns_BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -113,7 +110,6 @@ void* BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor(void* apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor
 
 // @f4 0x1413b14c0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType {
@@ -242,7 +238,6 @@ namespace BSScript {
 }   // namespace ns_BSScript_TypeTraits_BGSMusicType_ExtractFromVariable
 
 // @f4 0x1413b1660
-namespace ns_BSScript_NativeFunction0_BGSMusicType_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -254,10 +249,8 @@ bool BSScript_NativeFunction0_BGSMusicType_void_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_BGSMusicType_void_HasStub
 
 // @f4 0x1413b1670
-namespace ns_BSScript_SelfTraits_BGSMusicType_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSMusicType_IsValid();
@@ -269,7 +262,6 @@ bool NiObject::BSScript_SelfTraits_BGSMusicType_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSMusicType_IsValid
 
 // @f4 0x1413b1680
 namespace ns_BSScript_NativeFunction0_BGSMusicType_void_MarshallAndDispatch {

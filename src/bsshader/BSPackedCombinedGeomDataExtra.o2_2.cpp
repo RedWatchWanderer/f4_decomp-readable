@@ -10,7 +10,6 @@
 #include "NiExtraData.h"
 
 // @f4 0x142843260
-namespace ns_BSPackedCombinedGeomDataExtra_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -167,7 +166,6 @@ BSPackedCombinedGeomDataExtra::~BSPackedCombinedGeomDataExtra() {
           IRendererResourceManager_pInstance->ReleaseTriShape(arEntry.key);
       });
 }
-}   // namespace ns_BSPackedCombinedGeomDataExtra_dtor
 
 // @f4 0x14284a1d0
 namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize {

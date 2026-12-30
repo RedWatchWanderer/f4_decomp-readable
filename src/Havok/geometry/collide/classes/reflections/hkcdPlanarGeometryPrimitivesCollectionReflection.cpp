@@ -142,7 +142,6 @@ void *hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor(hkDerivedS
 }   // namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor
 
 // @f4 0x142b01950
-namespace ns_init_hkcdPlanarGeometryPrimitivesCollection28Class {
 extern unsigned char hkcdPlanarGeometryPrimitives_Collection_28_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarGeometryPrimitivesCollection28Class[];
@@ -153,7 +152,6 @@ void init_hkcdPlanarGeometryPrimitivesCollection28Class()
 {
     hkClass_ctor(hkcdPlanarGeometryPrimitivesCollection28Class, "hkcdPlanarGeometryPrimitivesCollection28", hkReferencedObjectClass_2, 3472, 0, 0, 0, 0, hkcdPlanarGeometryPrimitives_Collection_28_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarGeometryPrimitivesCollection28Class
 
 // @f4 0x142b019c0
 namespace ns_init_hkcdPlanarGeometryPrimitivesCollection28TypeInfo {

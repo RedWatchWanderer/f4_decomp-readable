@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142793fb0
-namespace ns_BSScript_Internal_VDescTable_ctor_uint {
 // Sets up a table: remembers two counts and allocates the combined number of entries,
 // each entry starting with an empty cached string.
 
@@ -56,4 +55,3 @@ EntryTable::EntryTable(uint16_t a, uint16_t b)
     if (b)
         entries = new Entry[b];
 }
-}   // namespace ns_BSScript_Internal_VDescTable_ctor_uint

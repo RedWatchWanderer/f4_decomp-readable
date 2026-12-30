@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14242a6b0
-namespace ns_Scaleform_GFx_LoadFilters_Scaleform_GFx_StreamContext {
 // src: PC_PDB_2019 0x14242a6b0
 
 namespace Scaleform {
@@ -404,4 +403,3 @@ template unsigned int LoadFilters<StreamContext>(StreamContext* ps, Render::Filt
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_LoadFilters_Scaleform_GFx_StreamContext

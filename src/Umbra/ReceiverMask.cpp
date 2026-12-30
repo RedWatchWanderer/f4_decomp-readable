@@ -13,7 +13,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a8410
-namespace ns_Umbra_ReceiverMask_ctor {
 struct Grid
 {
     Grid* Umbra_ReceiverMask_ctor();
@@ -33,7 +32,6 @@ Grid* Grid::Umbra_ReceiverMask_ctor()
     unk20 = _mm_set1_ps(65534.0f);
     return this;
 }
-}   // namespace ns_Umbra_ReceiverMask_ctor
 
 // @f4 0x1428a9f50
 namespace ns_Umbra_ReceiverMask_addAABB {
@@ -104,7 +102,6 @@ bool ReceiverMask::addAABB(const Vector3& minCorner, const Vector3& maxCorner) /
 }   // namespace ns_Umbra_ReceiverMask_addAABB
 
 // @f4 0x1428ada60
-namespace ns_Umbra_ReceiverMask_getClampedRect {
 // Projects a normalised-device-space box (min/max corners in [-1, 1]) onto a 128 x 128 raster: the covered
 // pixel rectangle is clamped to the raster and the near depth is mapped to 16 bits. False when the rectangle
 // is empty or the box lies behind the near plane. Real name unknown.
@@ -131,10 +128,8 @@ bool Raster::Umbra_ReceiverMask_getClampedRect(int& riLeft, int& riBottom, int& 
     riDepth = std::min(riDepth, 0xffff);
     return true;
 }
-}   // namespace ns_Umbra_ReceiverMask_getClampedRect
 
 // @f4 0x1428aeb30
-namespace ns_Umbra_ReceiverMask_getPtr {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -148,7 +143,6 @@ struct UnkObject {
 void* Umbra_ReceiverMask_getPtr(UnkObject* self) {
     return &self->unk30;
 }
-}   // namespace ns_Umbra_ReceiverMask_getPtr
 
 // @f4 0x1428b8c80
 namespace ns_Umbra_ReceiverMask_testAABB_SIMD {

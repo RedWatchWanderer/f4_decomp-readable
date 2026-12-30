@@ -266,7 +266,6 @@ void NiCamera_LinkObject(void* apArg1, void* apArg2)
 }   // namespace ns_NiCamera_LinkObject
 
 // @f4 0x141bac020
-namespace ns_NiCamera_RegisterStreamables {
 void NiAVObject_RegisterStreamables();
 
 void NiCamera_RegisterStreamables(void)
@@ -274,7 +273,6 @@ void NiCamera_RegisterStreamables(void)
     NiAVObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiCamera_RegisterStreamables
 
 // @f4 0x141bac030
 namespace ns_NiCamera_SaveBinary {
@@ -465,7 +463,6 @@ void NiCamera_dtor(DispatchObject* self)
 }   // namespace ns_NiCamera_dtor
 
 // @f4 0x141bac520
-namespace ns_NiCamera_SetViewFrustum {
 uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 {
     const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
@@ -494,7 +491,6 @@ uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
     *reinterpret_cast<uint8_t*>(self + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
     return static_cast<uint32_t>(value1081);
 }
-}   // namespace ns_NiCamera_SetViewFrustum
 
 // @f4 0x141bac5a0
 namespace ns_NiCamera_AdjustAspectRatio {
@@ -845,7 +841,6 @@ void NiCamera::ViewPointToRay(float fVx, float fVy, NiPoint3& kOrigin, NiPoint3&
 }   // namespace ns_NiCamera_ViewPointToRay
 
 // @f4 0x141bad300
-namespace ns_NiCamera_ScreenSpaceBoundBoundNoClip {
 struct CameraPoint {
     float x, y, z;
 
@@ -941,7 +936,6 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
     lower.x = lower.y = -1.0f;
     upper.y = upper.x = 1.0f;
 }
-}   // namespace ns_NiCamera_ScreenSpaceBoundBoundNoClip
 
 // @f4 0x141bad6a0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1087,7 +1081,6 @@ void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,floa
 }
 
 // @f4 0x141badab0
-namespace ns_NiCamera_WorldPtToScreenPt3 {
 extern "C" void NiCamera_WorldPtToScreenPt3_NiRect(void* a, void* b, void* c, void* d, void* e, void* f, float g);
 
 extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* kPt, void* fBx, void* fBy, void* fBz, float fZeroTolerance)
@@ -1096,7 +1089,6 @@ extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* kPt, void* fBx, vo
                   reinterpret_cast<uint8_t*>(self) + 0x184,
                   kPt, fBx, fBy, fBz, fZeroTolerance);
 }
-}   // namespace ns_NiCamera_WorldPtToScreenPt3
 
 // @f4 0x141badb00
 namespace ns_NiCamera_WorldPtToScreenPt3_NiRect {
@@ -1322,7 +1314,6 @@ void NiCamera::WorldToCameraMatrix()
 }   // namespace ns_NiCamera_WorldToCameraMatrix
 
 // @f4 0x141bae120
-namespace ns_NiCamera_UpdateWorldData {
 void NiAVObject_UpdateWorldData(void*);
 void NiCamera_WorldToCameraMatrix(void*);
 
@@ -1331,7 +1322,6 @@ void NiCamera_UpdateWorldData(void* apArg1)
     NiAVObject_UpdateWorldData(apArg1);
     NiCamera_WorldToCameraMatrix(apArg1);
 }
-}   // namespace ns_NiCamera_UpdateWorldData
 
 // @f4 0x141bae150
 namespace ns_NiCamera_UpdateWorldBound {
@@ -1380,7 +1370,6 @@ void NiCamera::UpdateWorldBound()
 }   // namespace ns_NiCamera_UpdateWorldBound
 
 // @f4 0x141bae180
-namespace ns_CreateNS_NiCamera_Create {
 void NiCamera_CreateObject();
 
 void CreateNS_NiCamera_Create(void)
@@ -1388,7 +1377,6 @@ void CreateNS_NiCamera_Create(void)
     NiCamera_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiCamera_Create
 
 // @f4 0x141bae190
 extern const void* const NiCamera_vftable[];

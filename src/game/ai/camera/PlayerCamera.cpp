@@ -701,7 +701,6 @@ void PlayerCamera_Force1stPerson(CombatController* controller)
 }   // namespace ns_PlayerCamera_Force1stPerson
 
 // @f4 0x14124a2c0
-namespace ns_PlayerCamera_Init1stPersonCamera3D {
 void FirstPersonState_Init3D(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -714,7 +713,6 @@ void PlayerCamera_Init1stPersonCamera3D(char* self, char* ar3DRoot, char* apCame
         *reinterpret_cast<char**>((value3 + 0x28)) = apCamera3D;
     }
 }
-}   // namespace ns_PlayerCamera_Init1stPersonCamera3D
 
 // @f4 0x14124a300
 namespace ns_PlayerCamera_Clear1stPersonCamera3D {
@@ -1197,7 +1195,6 @@ void PlayerCamera::Force3rdPerson()
 }   // namespace ns_PlayerCamera_Force3rdPerson
 
 // @f4 0x14124a600
-namespace ns_PlayerCamera_Init3rdPersonCamera3D {
 struct Receiver;
 
 void ThirdPersonState_Init3D(void* target, void* arg);
@@ -1214,7 +1211,6 @@ void PlayerCamera_Init3rdPersonCamera3D(Dispatcher* self, void* arg)
         ThirdPersonState_Init3D(self->slots[i], arg);
     ThirdPersonState_Init3D(self->primary, arg);
 }
-}   // namespace ns_PlayerCamera_Init3rdPersonCamera3D
 
 // @f4 0x14124a670
 namespace ns_PlayerCamera_QFreeRotationMode {
@@ -1432,7 +1428,6 @@ void PlayerCamera::ModFreeRotation(const NiPoint2& arMod)
 }   // namespace ns_PlayerCamera_ModFreeRotation
 
 // @f4 0x14124a7a0
-namespace ns_PlayerCamera_ToggleAnimatorMode {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PlayerCamera_ToggleAnimatorMode(char* self)
 {
@@ -1441,7 +1436,6 @@ void PlayerCamera_ToggleAnimatorMode(char* self)
     bool value3 = value2 == 0;
     *reinterpret_cast<uint8_t*>((value1 + 0x12C)) = value3;
 }
-}   // namespace ns_PlayerCamera_ToggleAnimatorMode
 
 // @f4 0x14124a7c0
 namespace ns_PlayerCamera_IsCameraDrivingLooking {
@@ -2127,7 +2121,6 @@ uint32_t PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 }   // namespace ns_PlayerCamera_SetSpecialCameraPosition
 
 // @f4 0x14124abe0
-namespace ns_PlayerCamera_SetSpecialCameraRotation {
 uint32_t VATSCameraState_SetCameraRotation(char*, char*);
 uint32_t DialogueCameraState_SetCameraRotation(char*, char*);
 
@@ -2146,7 +2139,6 @@ uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
     char* value4 = *reinterpret_cast<char**>((self + 0xF0));
     return VATSCameraState_SetCameraRotation(value4, value1);
 }
-}   // namespace ns_PlayerCamera_SetSpecialCameraRotation
 
 // @f4 0x14124ac10
 namespace ns_PlayerCamera_StartPlayerDeathCamera {
@@ -3318,7 +3310,6 @@ void PlayerCamera_SetDialogueCameraAllow1stP_Owner::PlayerCamera_SetDialogueCame
 }   // namespace ns_PlayerCamera_SetDialogueCameraAllow1stP
 
 // @f4 0x14124c070
-namespace ns_PlayerCamera_GetDialogueCameraTryEventCam {
 struct PlayerCamera_GetDialogueCameraTryEventCam_Context
 {
     uint8_t unk00[0x140];
@@ -3347,7 +3338,6 @@ extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialog
 
     return result;
 }
-}   // namespace ns_PlayerCamera_GetDialogueCameraTryEventCam
 
 // @f4 0x14124c0a0
 namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList {
@@ -3379,7 +3369,6 @@ extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamer
 }   // namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList
 
 // @f4 0x14124c0d0
-namespace ns_PlayerCamera_PlayDialogueCameraEventCam {
 // Forwards the call to the target object.  src: reasoned name
 extern "C" void DialogueCameraState_PlayEventCamera(void* target, void* arg2, void* arg3, void* arg4);
 
@@ -3399,7 +3388,6 @@ void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
             DialogueCameraState_PlayEventCamera(target, arg2, arg3, arg4);
     }
 }
-}   // namespace ns_PlayerCamera_PlayDialogueCameraEventCam
 
 // @f4 0x14124c100
 namespace ns_PlayerCamera_ApplyCameraShake {
@@ -3968,7 +3956,6 @@ extern "C" float PlayerCamera_GetAdjustedWorldFOV(void* self)
 }   // namespace ns_PlayerCamera_GetAdjustedWorldFOV
 
 // @f4 0x14124d230
-namespace ns_PlayerCamera_GetAdjusted1stPersonFOV {
 // Only the members this function reads are declared here.
 struct Subject {
     uint8_t pad0000[0x16c];
@@ -3988,7 +3975,6 @@ float PlayerCamera_GetAdjusted1stPersonFOV(Subject* self)
     }
     return result;
 }
-}   // namespace ns_PlayerCamera_GetAdjusted1stPersonFOV
 
 // @f4 0x14124d260
 namespace ns_PlayerCamera_ResetFOVToDefaults {
@@ -5174,7 +5160,6 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
 }
 
 // @f4 0x14124f010
-namespace ns_Find_PlayerCamera {
 uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -5189,7 +5174,6 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_PlayerCamera
 
 // @f4 0x14124f070
 namespace ns_Find_PlayerCamera_2 {
@@ -5718,7 +5702,6 @@ void hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera(SharedObject** slot, Shar
 }
 
 // @f4 0x14124f860
-namespace ns_hkRefPtr_hknpShape_operator_assign_PlayerCamera {
 void hkRefPtr_hknpShape_operator_assign_PlayerCamera(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -5742,7 +5725,6 @@ void hkRefPtr_hknpShape_operator_assign_PlayerCamera(SharedObject** slot, Shared
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpShape_operator_assign_PlayerCamera
 
 // @f4 0x14124f990
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_TESCameraState {
@@ -6200,14 +6182,12 @@ void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t index,
 }   // namespace ns_BSTArray_DestructItems_TESCameraState
 
 // @f4 0x14124ff70
-namespace ns_BSTArray_MoveItems_TESCameraState {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x70)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_MoveItems_TESCameraState
 
 // @f4 0x1412500c0
 namespace ns_BSTArray_Remove_TESCameraState {
@@ -6341,7 +6321,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Playe
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCamera
 
 // @f4 0x142ac4530
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerCamera {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6349,7 +6328,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerCamera
 
 // @f4 0x142ac4540
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCamera {

@@ -1147,7 +1147,6 @@ bool TESWorldSpace::GetCantWaitHere()
 }   // namespace ns_TESWorldSpace_GetCantWaitHere
 
 // @f4 0x1404931b0
-namespace ns_TESWorldSpace_SetCantWaitHere {
 extern "C" void TESWorldSpace_SetCantWaitHere(void* rcx, uint8_t r8)
 {
     uint32_t* target = (uint32_t*)((uint8_t*)rcx + 0x10);
@@ -1161,7 +1160,6 @@ extern "C" void TESWorldSpace_SetCantWaitHere(void* rcx, uint8_t r8)
         *target &= 0xfff7ffff;
     }
 }
-}   // namespace ns_TESWorldSpace_SetCantWaitHere
 
 // @f4 0x1404931d0
 namespace ns_TESWorldSpace_PlayerFollowersCantWarpHere {
@@ -1378,7 +1376,6 @@ uint32_t Flags::TESWorldSpace_GetNoLand() const
 }   // namespace ns_TESWorldSpace_GetNoLand
 
 // @f4 0x140493310
-namespace ns_TESWorldSpace_SetNoLand {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1387,7 +1384,6 @@ void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
         fields[136] &= ~0x10;
     }
 }
-}   // namespace ns_TESWorldSpace_SetNoLand
 
 // @f4 0x140493330
 namespace ns_TESWorldSpace_GetNoSky {
@@ -1494,12 +1490,10 @@ float TESWorldSpace::GetDefaultLandHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultLandHeight
 
 // @f4 0x1404933f0
-namespace ns_TESWorldSpace_SetDefaultLandHeight {
 void TESWorldSpace_SetDefaultLandHeight(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x218) = value;
 }
-}   // namespace ns_TESWorldSpace_SetDefaultLandHeight
 
 // @f4 0x140493400
 namespace ns_TESWorldSpace_GetDefaultWaterHeight {
@@ -2938,7 +2932,6 @@ void TESWorldSpace_FindClosestLandingZones(void*, Arg1* apArg1, Arg2* apArg2, Ar
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
 // @f4 0x140495920
-namespace ns_TESWorldSpace_FindClosestPerch {
 extern const float real_7f7fffff;
 struct __declspec(align(16)) QueryPoint4 {
   float x;
@@ -2958,7 +2951,6 @@ void *QueryResultAtPosition(void *owner, const float *position) {
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &query);
   return query.result;
 }
-}   // namespace ns_TESWorldSpace_FindClosestPerch
 
 // @f4 0x140495980
 namespace ns_TESWorldSpace_AddPersistentRef {
@@ -4918,7 +4910,6 @@ void Owner::BSTHashMapBase_ConditionalRemoveAt_int(const uint32_t* key, void** o
 }   // namespace ns_BSTHashMapBase_ConditionalRemoveAt_int
 
 // @f4 0x140498da0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectCELL {
 struct RmEntry {
     uint32_t key;
     uint32_t pad04;
@@ -4977,7 +4968,6 @@ bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint32_
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectCELL
 
 // @f4 0x140498e80
 namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_int {
@@ -8853,7 +8843,6 @@ void ScrapArray::BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool freeMemory)
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear
 
 // @f4 0x14049c720
-namespace ns_NiTMapBase_ClearValue_TESWorldSpace {
 class WorldSpaceOffsetMap
 {
 public:
@@ -8863,7 +8852,6 @@ public:
 void WorldSpaceOffsetMap::NiTMapBase_ClearValue_TESWorldSpace()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_TESWorldSpace
 
 // @f4 0x14049c730
 namespace ns_BSTArray_ConstructDefaultItems_WorldSkyCellSaveData {
@@ -8932,7 +8920,6 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apArg1, void*
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer
 
 // @f4 0x14049c7c0
-namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BGSLocation {
 void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -8945,7 +8932,6 @@ void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apArg1, void* a
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BGSLocation
 
 // @f4 0x14049c7e0
 namespace ns_ConcreteFormFactory_TESWorldSpace_74_Create {
@@ -9806,7 +9792,6 @@ void* FindClosestLandingZoneFunctor_QClosestCrashMarker(UnkObject* self) {
 }   // namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarker
 
 // @f4 0x14049d680
-namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared {
 // src: reasoned name - the owner of the float this accessor returns.
 class FieldHolder
 {
@@ -9821,7 +9806,6 @@ float FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared(FieldHold
 {
     return object->unk18;
 }
-}   // namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared
 
 // @f4 0x14049d690
 namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarker {
@@ -9921,13 +9905,11 @@ void* BSTScatterTableEntry_QKey_uint_BGSLocation(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSLocation
 
 // @f4 0x14049d730
-namespace ns_BSTHashMapBase_QSize_TESObjectCELL {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_TESObjectCELL(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_TESObjectCELL
 
 // @f4 0x14049d740
 namespace ns_BSTHashMapBase_QSize_BSSimpleList_TESObjectREFR {
@@ -10003,7 +9985,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_NiPointer_TESObjectREFR()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiPointer_TESObjectREFR
 
 // @f4 0x14049d7a0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocation {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSLocation[];
@@ -10012,7 +9993,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocation()
 {
     return BSTScatterTableKernel_deadbeef_uint_BGSLocation;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocation
 
 // @f4 0x14049d7b0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSSimpleList_TESObjectREFR {
@@ -11399,7 +11379,6 @@ void init_DEG_1_TESWorldSpace()
 }   // namespace ns_init_DEG_1_TESWorldSpace
 
 // @f4 0x1429ceb30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWorldSpace {
 extern unsigned char EmptyIdentifierSC_TESWorldSpace[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11407,7 +11386,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWorldSpace()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWorldSpace, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWorldSpace
 
 // @f4 0x1429ceb40
 namespace ns_init_WorldSpaceDLC03_DO {

@@ -2319,7 +2319,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
 // @f4 0x141bc95d0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2330,7 +2329,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2
 
 // @f4 0x141bc95f0
 namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry {

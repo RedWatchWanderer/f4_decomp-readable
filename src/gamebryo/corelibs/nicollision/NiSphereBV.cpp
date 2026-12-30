@@ -413,7 +413,6 @@ NiSphereBV* Clone(const NiSphereBV* volume)
 }   // namespace ns_NiSphereBV_Clone
 
 // @f4 0x141bf0c50
-namespace ns_NiSphereBV_operator_eq {
 // NiBound::operator==
 bool NiSphere_operator_eq(const Sphere* a, const Sphere* b);
 
@@ -433,10 +432,8 @@ bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* other)
 {
     return other->Type() == 0 && NiSphere_operator_eq(&other->sphere, &sphere);
 }
-}   // namespace ns_NiSphereBV_operator_eq
 
 // @f4 0x141bf0ca0
-namespace ns_NiSphereBV_operator_ne {
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -451,7 +448,6 @@ struct VirtualObject {
 };
 
 bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
-}   // namespace ns_NiSphereBV_operator_ne
 
 // @f4 0x141bf0cc0
 namespace ns_NiSphereBV_SphereSphereTestIntersect {

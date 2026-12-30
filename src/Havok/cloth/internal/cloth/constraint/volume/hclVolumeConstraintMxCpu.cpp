@@ -10,7 +10,6 @@
 #include "types/hclClothInstance.h"
 
 // @f4 0x141f91200
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_transformPositionH {
 struct Mat4 {
     __m128 rows[4];
 };
@@ -32,7 +31,6 @@ void MulTransform(const Mat4* lhs, const Mat4* rhs, Mat4* out) {
     out->rows[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0xaa), c2));
     out->rows[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0xaa), c2));
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_transformPositionH
 
 // @f4 0x141f91310
 namespace ns_hclVolumeConstraintMx_ctor_hclVolumeConstraintMxCpu {
@@ -103,7 +101,6 @@ extern "C" void* hclVolumeConstraintMx_createInstanceData()
 }   // namespace ns_hclVolumeConstraintMx_createInstanceData
 
 // @f4 0x141f91410
-namespace ns_hclVolumeConstraintMx_spuSupported {
 // A one-byte result returned through memory.
 struct Result
 {
@@ -122,7 +119,6 @@ Result Object::hclVolumeConstraintMx_spuSupported()
 {
     return Result(1);
 }
-}   // namespace ns_hclVolumeConstraintMx_spuSupported
 
 // @f4 0x141f91420
 class hclVolumeConstraintMx;
@@ -579,7 +575,6 @@ static_assert(sizeof(hclVolumeConstraintMx) == 96, "PDB volume constraint");
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f92110
-namespace ns_hkMxVectorUtil_transformPosition_4 {
 // A 3x4 affine transform held as four SIMD rows: three axes and a translation.
 struct SimdTransform
 {
@@ -625,7 +620,6 @@ void hkMxVectorUtil_transformPosition_4(const SimdTransform* transform, const Si
 		_mm_mul_ps(_mm_shuffle_ps(p3, p3, 0x55), axisY)),
 		_mm_mul_ps(_mm_shuffle_ps(p3, p3, 0xaa), axisZ));
 }
-}   // namespace ns_hkMxVectorUtil_transformPosition_4
 
 // @f4 0x141f92360
 namespace ns_hclVolumeConstraintMxInstanceData_operator_new {

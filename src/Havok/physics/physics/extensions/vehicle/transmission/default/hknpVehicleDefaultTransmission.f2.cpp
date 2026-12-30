@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f96c10
-namespace ns_hknpVehicleDefaultTransmission_calcTransmissionRPM {
 // src: Havok Content Tools 2012.1.0
 
 struct hknpVehicleData
@@ -105,4 +104,3 @@ float hknpVehicleDefaultTransmission::calcTransmissionRPM(hknpVehicleInstance co
 	float zero = 0.0f;
 	return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&zero), _mm_load_ss(&val)));
 }
-}   // namespace ns_hknpVehicleDefaultTransmission_calcTransmissionRPM

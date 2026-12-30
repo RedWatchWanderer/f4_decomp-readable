@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hknpCompressedMeshShapeInternals_decodePrimitiveVertices {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpCompressedMeshShape
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
@@ -392,7 +391,6 @@ int hknpCompressedMeshShapeInternals::decodePrimitiveVertices(MeshDecoder& decod
     *convexRadiusOut = convexRadius;
     return numKeys;
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_decodePrimitiveVertices
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -368,7 +368,6 @@ void BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountArray::MoveIt
 }   // namespace ns_BSTArray_MoveItems_Struct
 
 // @f4 0x142767a30
-namespace ns_BSTBTreePolicy_MoveToNode_BSScript {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_BSScript(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -380,7 +379,6 @@ void BSTBTreePolicy_MoveToNode_BSScript(uint64_t* destination, uint32_t destinat
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_BSScript
 
 // @f4 0x142767ab0
 namespace ns_BSTBTreePolicy_NewNode_BSScript {
@@ -403,7 +401,6 @@ void* BSTBTreePolicy_NewNode_BSScript(void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_BSScript
 
 // @f4 0x142767b00
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSScript {
 // Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
     void* slots[256];
@@ -437,39 +434,30 @@ void* PopPointer(LockFreePointerRing* ring)
     }
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSScript
 
 // @f4 0x142767bb0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTSmartPointerIntrusiveRefCount {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTSmartPointerIntrusiveRefCount()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x142767bc0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTScatterTableScrapAllocator
 
 // @f4 0x142767bd0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x142767be0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ScriptNode {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ScriptNode()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ScriptNode
 
 // @f4 0x142767bf0
 // Does nothing (an empty override or callback).
@@ -486,52 +474,40 @@ void BSTScatterTableKernel_NoOpFunctor_TargetList()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TargetList
 
 // @f4 0x142767c10
-namespace ns_BSTScatterTableKernel_NoOpFunctor_VirtualMachine {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_VirtualMachine()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_VirtualMachine
 
 // @f4 0x142767c20
-namespace ns_BSTScatterTableKernel_NoOpFunctor_AttachedScript {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_AttachedScript()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AttachedScript
 
 // @f4 0x142767c30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay
 
 // @f4 0x142767c40
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_Object {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint64_Object()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_Object
 
 // @f4 0x142767c50
-namespace ns_BSTScatterTableKernel_NoOpFunctor_Struct {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_Struct()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Struct
 
 // @f4 0x142767c60
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator
 
 // @f4 0x142767c70
 namespace ns_BSTEventSource_BSScript_StatsEvent_Notify {
@@ -676,7 +652,6 @@ void Unknown::BSTEventSource_BSScript_StatsEvent_Notify(const UnknownEvent* even
 }   // namespace ns_BSTEventSource_BSScript_StatsEvent_Notify
 
 // @f4 0x142767f90
-namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop {
 struct Queue {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual bool DoTryPop(void* out);
@@ -694,7 +669,6 @@ bool Queue::BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop(void* ou
     _InterlockedCompareExchange(&lock, 0, 1);
     return r;
 }
-}   // namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop
 
 // @f4 0x142767fe0
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
@@ -825,7 +799,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push(void)
 }   // namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push
 
 // @f4 0x142768190
-namespace ns_BSTBTreePolicy_QContainsKeyImpl_BSTSmartPointer {
 struct BTreeNode
 {
     uint64_t keys[6];
@@ -869,7 +842,6 @@ bool BSTBTreePolicy_QContainsKeyImpl_BSTSmartPointer(BTreeSet* set, const uint64
     }
     return false;
 }
-}   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_BSTSmartPointer
 
 // @f4 0x142768290
 namespace ns_BSScript_Internal_WritableTypeTable_QEmpty {
@@ -901,25 +873,20 @@ bool BSScript_Internal_WritableTypeTable_QEmpty(Pair* pair)
 }   // namespace ns_BSScript_Internal_WritableTypeTable_QEmpty
 
 // @f4 0x1427682c0
-namespace ns_BSTPointerAndFlags_QFlag {
 // src: reasoned - tests an indexed bit in a 64-bit flag word.
 bool IsWideFlagSet(const unsigned __int64* flags, unsigned int index)
 {
     return (*flags & (1ULL << index)) != 0;
 }
-}   // namespace ns_BSTPointerAndFlags_QFlag
 
 // @f4 0x1427682d0
-namespace ns_BSScript_Object_QHasPropInitsRemaining {
 // src: reasoned - tests whether any flag bits above the lowest three are set.
 bool HasHigherFlagBits(const unsigned int* flags)
 {
     return (*flags & ~7u) > 0u;
 }
-}   // namespace ns_BSScript_Object_QHasPropInitsRemaining
 
 // @f4 0x1427682e0
-namespace ns_BSScript_Internal_EventRelay_QHasRelays {
 // An object with two signed 32-bit values at +0x14 and +0x18.
 struct Counter
 {
@@ -937,15 +904,12 @@ bool Counter::BSScript_Internal_EventRelay_QHasRelays() const
 {
 	return m_first - m_second != 0;
 }
-}   // namespace ns_BSScript_Internal_EventRelay_QHasRelays
 
 // @f4 0x1427682f0
-namespace ns_BSScript_Object_QInitialized {
 // src: REASONED returns bit one of the referenced 32-bit value.
 uint32_t GetSecondBitFromDword(const uint32_t* value) {
     return (*value >> 1) & 1u;
 }
-}   // namespace ns_BSScript_Object_QInitialized
 
 // @f4 0x142768300
 namespace ns_BSScript_Stack_QIsInitStack {
@@ -964,30 +928,24 @@ bool Object::BSScript_Stack_QIsInitStack() const
 }   // namespace ns_BSScript_Stack_QIsInitStack
 
 // @f4 0x142768310
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_Stack {
 void* BSTScatterTableDefaultKVStorage_QKey_Stack(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_Stack
 
 // @f4 0x142768320
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_ScriptNode {
 // Returns the object it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_ScriptNode(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ScriptNode
 
 // @f4 0x142768330
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_TargetList {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_TargetList(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TargetList
 
 // @f4 0x142768340
 // Returns its argument unchanged.
@@ -1007,58 +965,46 @@ Obj* BSTScatterTableDefaultKVStorage_QKey_AttachedScript(Obj* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttachedScript
 
 // @f4 0x142768360
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint64_EventRelay {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableDefaultKVStorage_QKey_uint64_EventRelay(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint64_EventRelay
 
 // @f4 0x142768370
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint64_Object {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_uint64_Object(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint64_Object
 
 // @f4 0x142768380
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_Struct {
 // Returns the object it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_Struct(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_Struct
 
 // @f4 0x142768390
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QKey {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QKey
 
 // @f4 0x1427683a0
-namespace ns_BSTScatterTableEntry_QKey_Stack {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_Stack(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Stack
 
 // @f4 0x1427683b0
-namespace ns_BSTScatterTableEntry_QKey_ScriptNode {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_ScriptNode(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ScriptNode
 
 // @f4 0x1427683c0
 // Returns its argument unchanged.
@@ -1068,22 +1014,18 @@ void* BSTScatterTableEntry_QKey_TargetList(void* object)
 }
 
 // @f4 0x1427683d0
-namespace ns_BSTScatterTableEntry_QKey_VirtualMachine {
 // BSTScatterTableEntry_QKey_VirtualMachine: hands its argument back unchanged.
 void* BSTScatterTableEntry_QKey_VirtualMachine(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_VirtualMachine
 
 // @f4 0x1427683e0
-namespace ns_BSTScatterTableEntry_QKey_AttachedScript {
 // BSTScatterTableEntry_QKey_AttachedScript: hands its argument back unchanged.
 void* BSTScatterTableEntry_QKey_AttachedScript(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_AttachedScript
 
 // @f4 0x1427683f0
 namespace ns_BSTScatterTableEntry_QKey_Internal_EventRelay {
@@ -1096,40 +1038,32 @@ Obj* BSTScatterTableEntry_QKey_Internal_EventRelay(Obj* self)
 }   // namespace ns_BSTScatterTableEntry_QKey_Internal_EventRelay
 
 // @f4 0x142768400
-namespace ns_BSTScatterTableEntry_QKey_BSScript_Object {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSScript_Object(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSScript_Object
 
 // @f4 0x142768410
-namespace ns_BSTScatterTableEntry_QKey_Struct {
 // BSTScatterTableEntry_QKey_Struct: hands its argument back unchanged.
 void* BSTScatterTableEntry_QKey_Struct(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Struct
 
 // @f4 0x142768420
-namespace ns_BSTScatterTableEntry_QKey_uint64_BSTScatterTableDefaultKVStorage {
 // BSTScatterTableEntry_QKey_uint64_BSTScatterTableDefaultKVStorage: hands its argument back unchanged.
 void* BSTScatterTableEntry_QKey_uint64_BSTScatterTableDefaultKVStorage(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSTScatterTableDefaultKVStorage
 
 // @f4 0x142768430
-namespace ns_BSTScrapSet_Entry_QKey_BSTSmartPointer {
 // BSTScrapSet_Entry_QKey_BSTSmartPointer: hands its argument back unchanged.
 void* BSTScrapSet_Entry_QKey_BSTSmartPointer(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BSTSmartPointer
 
 // @f4 0x142768440
 namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSTSmartPointer {
@@ -1149,10 +1083,8 @@ void* Object::BSTBTreePolicy_Node_QLeftEntryNode_BSTSmartPointer(uint32_t index)
 }   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSTSmartPointer
 
 // @f4 0x142768450
-namespace ns_BSScript_Internal_AttachedScript_QLoadedFromDisk {
 struct LocalS { int value00; };
 int BSScript_Internal_AttachedScript_QLoadedFromDisk(LocalS* self) { return self->value00 & 1; }
-}   // namespace ns_BSScript_Internal_AttachedScript_QLoadedFromDisk
 
 // @f4 0x142768460
 bool BSScript_Object_QLockedForRunning(const void* self)
@@ -1184,15 +1116,12 @@ void* BSScript_Stack_QOwningTasklet(Obj* self) { return self->m_value; }
 }   // namespace ns_BSScript_Stack_QOwningTasklet
 
 // @f4 0x142768490
-namespace ns_BSTPointerAndFlags_QPtr {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t BSTPointerAndFlags_QPtr(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
 }
-}   // namespace ns_BSTPointerAndFlags_QPtr
 
 // @f4 0x1427684a0
-namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine {
 void* BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine(void* rcx)
 {
     if (*(uint32_t*)rcx > 1) {
@@ -1201,10 +1130,8 @@ void* BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternal
         return (void*)((uintptr_t)rcx + 8);
     }
 }
-}   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine
 
 // @f4 0x1427684b0
-namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine_2 {
 void* BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine_2(void* rcx)
 {
     if (*(uint32_t*)rcx > 1) {
@@ -1213,7 +1140,6 @@ void* BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternal
         return (void*)((uintptr_t)rcx + 8);
     }
 }
-}   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QPtr_BSScriptInternalVirtualMachine_2
 
 // @f4 0x1427684c0
 namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSTSmartPointer {
@@ -1233,40 +1159,32 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_BSTSmartPointer(uint32_t index
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSTSmartPointer
 
 // @f4 0x1427684d0
-namespace ns_BSTHashMapBase_QSize_Stack {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_Stack(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_Stack
 
 // @f4 0x1427684e0
-namespace ns_BSTHashMapBase_QSize_BSFixedString_uint {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSFixedString_uint(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSFixedString_uint
 
 // @f4 0x1427684f0
-namespace ns_BSTHashMapBase_QSize_BSScript_ObjectTypeInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSScript_ObjectTypeInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSScript_ObjectTypeInfo
 
 // @f4 0x142768500
-namespace ns_BSTHashMapBase_QSize_BSScript_StructTypeInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSScript_StructTypeInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSScript_StructTypeInfo
 
 // @f4 0x142768510
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
@@ -1276,22 +1194,18 @@ int BSTHashMapBase_QSize_TargetList(const int* bounds)
 }
 
 // @f4 0x142768520
-namespace ns_BSTHashMapBase_QSize_BSTSmallSharedArray {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSTSmallSharedArray(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSTSmallSharedArray
 
 // @f4 0x142768530
-namespace ns_BSTHashMapBase_QSize_uint64_EventRelay {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_uint64_EventRelay(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_uint64_EventRelay
 
 // @f4 0x142768540
 namespace ns_BSTObjectArena_QSize_BSScript {
@@ -2032,11 +1946,9 @@ void* BSTScatterTableEntry_QValue_uint64_BSTScatterTableDefaultKVStorage(UnkObje
 }   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1427688b0
-namespace ns_BSTScrapSet_Entry_QValue_BSTSmartPointer {
 void* BSTScrapSet_Entry_QValue_BSTSmartPointer(void* self) {
     return self;
 }
-}   // namespace ns_BSTScrapSet_Entry_QValue_BSTSmartPointer
 
 // @f4 0x1427688c0
 namespace ns_BSTEventSource_BSScript_LogEvent_RegisterSink {
@@ -3378,7 +3290,6 @@ void Owner::BSTHashMapBase_RemoveAt_uint_BSTSmartPointer_BSScript_BSScriptIntern
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2
 
 // @f4 0x142769bb0
-namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine {
 void BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(void* apArg1, void* apArg2)
@@ -3386,7 +3297,6 @@ void* BSTHashMapBase_RemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptIntern
     BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine
 
 // @f4 0x142769bd0
 namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine_2 {
@@ -3944,7 +3854,6 @@ void BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint(void* self, uint3
 }
 
 // @f4 0x14276a2a0
-namespace ns_BSTArray_RemoveFast_Array {
 extern void BSTArray_DestructItems_Array(void* self, uint32_t index, uint32_t count);
 
 void BSTArray_RemoveFast_Array(void* self, uint32_t index, uint32_t count)
@@ -3957,10 +3866,8 @@ void BSTArray_RemoveFast_Array(void* self, uint32_t index, uint32_t count)
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Array
 
 // @f4 0x14276a320
-namespace ns_BSTArray_RemoveFast_ObjectTypeInfo {
 struct Ref {
     void* vtbl;
     volatile long refCount;
@@ -4008,10 +3915,8 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_ObjectTypeInfo
 
 // @f4 0x14276a3e0
-namespace ns_BSTArray_RemoveFast_Struct {
 extern void BSTArray_DestructItems_Struct(void* self, uint32_t index, uint32_t count);
 
 void BSTArray_RemoveFast_Struct(void* self, uint32_t index, uint32_t count)
@@ -4024,7 +3929,6 @@ void BSTArray_RemoveFast_Struct(void* self, uint32_t index, uint32_t count)
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Struct
 
 // @f4 0x14276a460
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast {
@@ -5357,7 +5261,6 @@ bool BSScript_Internal_CodeTaskletPtrArrayScrap::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSize
 
 // @f4 0x14276c3c0
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_uint64 {
 extern "C" {
     void BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(void* param1);
 }
@@ -5385,7 +5288,6 @@ void BSTScatterTableDefaultKVStorage_SetValue_uint64(TargetObject* self, SourceO
     ((uint32_t*)target_plus_8)[2] = val;
 
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_uint64
 
 // @f4 0x14276c4a0
 namespace ns_BSTScatterTableEntry_SetValue_Internal {
@@ -5429,7 +5331,6 @@ void TargetRecord::BSTScatterTableEntry_SetValue_Internal(SourceRecord* source) 
 }   // namespace ns_BSTScatterTableEntry_SetValue_Internal
 
 // @f4 0x14276c550
-namespace ns_BSTBTreePolicy_ShiftRight_BSScript {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_BSScript(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -5440,7 +5341,6 @@ void BSTBTreePolicy_ShiftRight_BSScript(uint64_t* items, uint32_t index, uint32_
     memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSScript
 
 // @f4 0x14276c5c0
 namespace ns_BSScript_Internal_VirtualMachine_StackExists {
@@ -6000,7 +5900,6 @@ void std_Func_impl_Do_call_lambda_b16391e4(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b16391e4
 
 // @f4 0x14276cd10
-namespace ns_std_Func_class_Empty_BSTSmartPointer {
 class NiRefObject {
 public:
     bool std_Func_class_Empty_BSTSmartPointer();
@@ -6014,7 +5913,6 @@ bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
 {
     return reference == 0;
 }
-}   // namespace ns_std_Func_class_Empty_BSTSmartPointer
 
 // @f4 0x14276cd20
 // Returns the object it is given.
@@ -6024,11 +5922,9 @@ void* std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine(voi
 }
 
 // @f4 0x14276cd30
-namespace ns_std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine_2 {
 void* std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14276cd40
 namespace ns_std_Func_impl_Get_lambda_b16391e4 {
@@ -6093,7 +5989,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_b16391e4_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_b16391e4
 
 // @f4 0x14276cdd0
-namespace ns_std_Func_impl_Target_type_lambda_b16391e4 {
 // src: reasoned name
 
 extern unsigned char lambda_b16391e4_RTTI_Type_Descriptor[];
@@ -6102,7 +5997,6 @@ void* std_Func_impl_Target_type_lambda_b16391e4()
 {
     return lambda_b16391e4_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_b16391e4
 
 // @f4 0x14276cde0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b16391e4 {
@@ -6130,7 +6024,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_b16391e4(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b16391e4
 
 // @f4 0x14276d010
-namespace ns_BSTObjectArena_begin_Internal {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -6156,7 +6049,6 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_Internal
 
 // @f4 0x14276d080
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_b16391e4 {

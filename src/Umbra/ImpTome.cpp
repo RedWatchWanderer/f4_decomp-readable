@@ -264,7 +264,6 @@ Arg1* Umbra_ImpTome_getMatchingTrees(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Umbra_ImpTome_getMatchingTrees
 
 // @f4 0x1428a42f0
-namespace ns_Umbra_ImpTome_getNumCells {
 struct OffsetTable {
     uint64_t unk00[17];
     uint32_t tableOffset;
@@ -281,10 +280,8 @@ int Umbra_ImpTome_getNumCells(OffsetTable* t)
     TableOffset offset = { t->tableOffset };
     return offset.value == 0 ? offset.value : ((int*)((char*)t + offset.value))[t->index];
 }
-}   // namespace ns_Umbra_ImpTome_getNumCells
 
 // @f4 0x1428a4310
-namespace ns_Umbra_ImpTome_getNumClusterPortals {
 // Returns the end of the data described by a self-relative table block: an explicit end from the offsets list when
 // present, otherwise the last 20-byte segment's start + size. Real names unknown.
 
@@ -318,10 +315,8 @@ uint32_t Block::GetEnd() const
     Segment last = segments[segmentCount - 1];
     return last.start + last.size;
 }
-}   // namespace ns_Umbra_ImpTome_getNumClusterPortals
 
 // @f4 0x1428a4420
-namespace ns_Umbra_ImpTome_getObjectBounds {
 // src: reasoned (a view over a block of 24-byte records)
 struct RecordView
 {
@@ -348,10 +343,8 @@ RecordView RecordBlock::Umbra_ImpTome_getObjectBounds()
 {
     return RecordView(this, count, 0x18, first);
 }
-}   // namespace ns_Umbra_ImpTome_getObjectBounds
 
 // @f4 0x1428a4550
-namespace ns_Umbra_ImpTome_getObjectDistances {
 // Object that caches the two endpoints of a range.  src: reasoned from field usage.
 struct RangeSource {
     char reserved0[0x40];       // +0x00 .. +0x3f
@@ -378,10 +371,8 @@ RangeView* Umbra_ImpTome_getObjectDistances(RangeSource* source, RangeView* out)
     out->end = source->end;
     return out;
 }
-}   // namespace ns_Umbra_ImpTome_getObjectDistances
 
 // @f4 0x1428a4570
-namespace ns_Umbra_ImpTome_getObjectListCountWidth {
 // An object with packed flags at +0x54.  src: reasoned name
 struct Flags {
     char unknown000[0x54];
@@ -395,7 +386,6 @@ uint32_t Flags::Umbra_ImpTome_getObjectListCountWidth() const
 {
     return (bits >> 5) & 31;
 }
-}   // namespace ns_Umbra_ImpTome_getObjectListCountWidth
 
 // @f4 0x1428a4580
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -451,7 +441,6 @@ Arg1* Umbra_ImpTome_getObjectLists(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Umbra_ImpTome_getObjectLists
 
 // @f4 0x1428a4cc0
-namespace ns_Umbra_ImpTome_getTile {
 struct ObjectWithTable
 {
     char pad[0xa0];
@@ -472,10 +461,8 @@ void* Umbra_ImpTome_getTile(void* self, int32_t index, bool wide)
         return nullptr;
     return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + value);
 }
-}   // namespace ns_Umbra_ImpTome_getTile
 
 // @f4 0x1428a4d00
-namespace ns_Umbra_ImpTome_getTileOffsets {
 struct Source {
     char pad0[0x90];
     unsigned int valueB;
@@ -497,20 +484,16 @@ Output* Umbra_ImpTome_getTileOffsets(Source* source, Output* out, bool flag) {
     out->valueB = source->valueB;
     return out;
 }
-}   // namespace ns_Umbra_ImpTome_getTileOffsets
 
 // @f4 0x1428a4d90
-namespace ns_Umbra_ImpTome_getTomeCount {
 struct Obj {
     char m_pad_0x0[0xb0];
     int m_value;
 };
 
 int Umbra_ImpTome_getTomeCount(Obj* self) { return self->m_value; }
-}   // namespace ns_Umbra_ImpTome_getTomeCount
 
 // @f4 0x1428a4da0
-namespace ns_Umbra_ImpTome_getTreeMax {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -522,10 +505,8 @@ struct UnkObject {
 void* Umbra_ImpTome_getTreeMax(UnkObject* self) {
     return &self->unk20;
 }
-}   // namespace ns_Umbra_ImpTome_getTreeMax
 
 // @f4 0x1428a4db0
-namespace ns_Umbra_ImpTome_getTreeMin {
 // Umbra_ImpTome_getTreeMin: returns the address of the sub-object at offset 0x14.
 // src: reasoned name from the field-address-return shape.
 struct Self {
@@ -537,7 +518,6 @@ struct Self {
 void* Umbra_ImpTome_getTreeMin(Self* self) {
     return &self->value14;
 }
-}   // namespace ns_Umbra_ImpTome_getTreeMin
 
 // @f4 0x1428a4dc0
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -643,7 +623,6 @@ uint32_t MaskDwordAt10By1(const uint32_t* fields) {
 }
 
 // @f4 0x1428e3bd0
-namespace ns_Umbra_ImpTome_computeCRC32 {
 // The part at 0x08: a block whose first word is its size including an 8-byte header.
 struct Umbra_ImpTome_computeCRC32_Block
 {
@@ -664,7 +643,6 @@ void Umbra_ImpTome_computeCRC32_Owner::Umbra_ImpTome_computeCRC32()
 {
     block.Umbra_crc32Hash_uint((uint64_t)block.size - 8);
 }
-}   // namespace ns_Umbra_ImpTome_computeCRC32
 
 // @f4 0x1428e4080
 namespace ns_Umbra_ImpTome_getPrivateStatistic {
@@ -956,7 +934,6 @@ Arg1* Umbra_ImpTome_getTilePaths(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Umbra_ImpTome_getTilePaths
 
 // @f4 0x14290dc50
-namespace ns_Umbra_ImpTome_getClusterPortalCenter {
 struct QuadPoint {
     float coord[3];
 
@@ -1055,7 +1032,6 @@ QuadPoint PortalTile::Umbra_ImpTome_getClusterPortalCenter(const PackedQuad &pac
     }
     return storedCenter(packed);
 }
-}   // namespace ns_Umbra_ImpTome_getClusterPortalCenter
 
 // @f4 0x14290df60
 namespace ns_Umbra_ImpTome_getGateBounds {

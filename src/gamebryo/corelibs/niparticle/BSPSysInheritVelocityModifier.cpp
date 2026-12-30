@@ -44,7 +44,6 @@ void BSPSysInheritVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
 
 // @f4 0x141c5c7b0
-namespace ns_BSPSysInheritVelocityModifier_LoadBinary {
 uint64_t NiPSysModifier_LoadBinary();
 uint64_t NiStream_ReadLinkID(uint64_t);
 class DispatchInterface_39 {
@@ -90,7 +89,6 @@ uint64_t BSPSysInheritVelocityModifier_LoadBinary(uint64_t self, uint64_t arStre
     *reinterpret_cast<uint64_t*>(value11 + 0x8) = (*reinterpret_cast<const uint64_t*>(value11 + 0x8) + callResult5);
     return callResult5;
 }
-}   // namespace ns_BSPSysInheritVelocityModifier_LoadBinary
 
 // @f4 0x141c5c850
 namespace ns_BSPSysInheritVelocityModifier_LinkObject {
@@ -125,7 +123,6 @@ void BSPSysInheritVelocityModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c5c8a0
-namespace ns_BSPSysInheritVelocityModifier_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -189,10 +186,8 @@ uint64_t BSPSysInheritVelocityModifier_SaveBinary(uint64_t self, uint64_t arStre
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult5);
     return callResult5;
 }
-}   // namespace ns_BSPSysInheritVelocityModifier_SaveBinary
 
 // @f4 0x141c5caa0
-namespace ns_BSPSysInheritVelocityModifier_ctor {
 struct BSFixedString;
 struct InheritVelocityModifier;
 
@@ -254,10 +249,8 @@ InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModif
     self->unk5c = 0.0f;
     return self;
 }
-}   // namespace ns_BSPSysInheritVelocityModifier_ctor
 
 // @f4 0x141c5cba0
-namespace ns_BSPSysInheritVelocityModifier_SetEmitter {
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     long long value;                 // 0x30
@@ -268,7 +261,6 @@ void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long value)
 {
     self->value = value;
 }
-}   // namespace ns_BSPSysInheritVelocityModifier_SetEmitter
 
 // @f4 0x141c5cc70
 namespace ns_BSPSysInheritVelocityModifier_Initialize {
@@ -532,7 +524,6 @@ const NiRTTI* BSPSysInheritVelocityModifier::GetRTTI() const
 }   // namespace ns_BSPSysInheritVelocityModifier_GetRTTI
 
 // @f4 0x141c5cf40
-namespace ns_NiParticleInfo_SetVelocity {
 struct Value
 {
     uint32_t elements[3];
@@ -542,7 +533,6 @@ void NiParticleInfo_SetVelocity(Value* destination, const Value* source)
 {
     *destination = *source;
 }
-}   // namespace ns_NiParticleInfo_SetVelocity
 
 // @f4 0x142af2470
 struct TypeRegistration;

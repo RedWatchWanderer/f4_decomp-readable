@@ -10,7 +10,6 @@
 
 // @f4 0x141776bf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpGrid_addRange_hknpCsAtomJacRange {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter,hknpCsAtomJacRange> (0x141776bf0, 198 bytes). Inline this text into the source; keep the shared include.
 //
@@ -186,7 +185,6 @@ void hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter, hknpCsAtomJacRa
         slot->m_next = oldNext;
     }
 }
-}   // namespace ns_hknpGrid_addRange_hknpCsAtomJacRange
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141776e90

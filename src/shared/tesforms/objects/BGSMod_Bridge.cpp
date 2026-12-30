@@ -67,7 +67,6 @@ bool IsLeftFloatNotGreater(const Record* left, const Record* right)
 }   // namespace ns_BGSMod_Property_CompareGE_float
 
 // @f4 0x1402f0980
-namespace ns_BGSMod_Property_CompareEQ_int {
 struct LocalS
 {
     int unk00;
@@ -79,10 +78,8 @@ bool BGSMod_Property_CompareEQ_int(const LocalS *a, const LocalS *b)
 {
     return b->unk08 == a->unk08;
 }
-}   // namespace ns_BGSMod_Property_CompareEQ_int
 
 // @f4 0x1402f0990
-namespace ns_BGSMod_Property_CompareNE_int {
 // Item compared by the id at 0x08.
 struct IdItem
 {
@@ -95,7 +92,6 @@ bool BGSMod_Property_CompareNE_int(const IdItem* first, const IdItem* second)
 {
     return second->id != first->id;
 }
-}   // namespace ns_BGSMod_Property_CompareNE_int
 
 // @f4 0x1402f09a0
 namespace ns_BGSMod_Property_CompareLT_int {
@@ -143,7 +139,6 @@ bool IsRecordValueLess(const Record* left, const Record* right)
 }   // namespace ns_BGSMod_Property_CompareGT_int
 
 // @f4 0x1402f09d0
-namespace ns_BGSMod_Property_CompareGE_int {
 // A comparable engine record: the value tested by this routine sits at offset 8.
 struct SortRecord {
     void* unk00;
@@ -154,10 +149,8 @@ struct SortRecord {
 bool BGSMod_Property_CompareGE_int(SortRecord* first, SortRecord* second) {
     return second->value >= first->value;
 }
-}   // namespace ns_BGSMod_Property_CompareGE_int
 
 // @f4 0x1402f09e0
-namespace ns_BGSMod_Property_CompareWithin_int {
 struct BGSMod_Property_CompareWithin_int_Range
 {
     uint64_t unk00;
@@ -181,10 +174,8 @@ bool BGSMod_Property_CompareWithin_int_Value::BGSMod_Property_CompareWithin_int(
         return true;
     return false;
 }
-}   // namespace ns_BGSMod_Property_CompareWithin_int
 
 // @f4 0x1402f0a00
-namespace ns_BGSMod_Property_CompareStringEQ_char {
 // Reasoned: an iterator (position at 0x08); compares two iterators (==).
 struct BGSMod_Property_CompareStringEQ_char_Iterator
 {
@@ -198,10 +189,8 @@ bool BGSMod_Property_CompareStringEQ_char_Iterator::BGSMod_Property_CompareStrin
 {
     return other.position == position;
 }
-}   // namespace ns_BGSMod_Property_CompareStringEQ_char
 
 // @f4 0x1402f0a10
-namespace ns_BGSMod_Property_CompareStringNE_char {
 // Reasoned: an iterator (position at 0x08); compares two iterators (!=).
 struct BGSMod_Property_CompareStringNE_char_Iterator
 {
@@ -215,7 +204,6 @@ bool BGSMod_Property_CompareStringNE_char_Iterator::BGSMod_Property_CompareStrin
 {
     return other.position != position;
 }
-}   // namespace ns_BGSMod_Property_CompareStringNE_char
 
 // @f4 0x1402f0a20
 // Copies the tracked counter into this cell and returns the cell.

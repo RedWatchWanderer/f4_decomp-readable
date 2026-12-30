@@ -602,7 +602,6 @@ void DialogueCameraState::HandleEvent(const DialogueCameraInput* input)
 }   // namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent
 
 // @f4 0x14083b040
-namespace ns_DialogueCameraState_GetTranslation {
 // src: reasoned name. An object with a position at +0x200.
 class PositionedObject {
 public:
@@ -617,7 +616,6 @@ void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* out) const
 {
     *out = position;
 }
-}   // namespace ns_DialogueCameraState_GetTranslation
 
 // @f4 0x14083b070
 namespace ns_DialogueCameraState_SetCameraRotation {
@@ -639,7 +637,6 @@ void DialogueCameraState_SetCameraRotation(Record* record, float x, float y, flo
 }   // namespace ns_DialogueCameraState_SetCameraRotation
 
 // @f4 0x14083b090
-namespace ns_DialogueCameraState_SetCameraTranslation {
 // src: reasoned name. An object whose position at +0x200 is set from a point.
 class PositionedTarget {
 public:
@@ -654,10 +651,8 @@ void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& 
 {
     position = point;
 }
-}   // namespace ns_DialogueCameraState_SetCameraTranslation
 
 // @f4 0x14083b0c0
-namespace ns_DialogueCameraState_SetCameraTarget {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class HandleRefObject {
 public:
@@ -698,7 +693,6 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
         }
     }
 }
-}   // namespace ns_DialogueCameraState_SetCameraTarget
 
 // @f4 0x14083b110
 namespace ns_DialogueCameraState_SetPlayOpening {
@@ -720,7 +714,6 @@ void DialogueCameraState_SetPlayOpening(Record* record, bool flag)
 }   // namespace ns_DialogueCameraState_SetPlayOpening
 
 // @f4 0x14083b130
-namespace ns_DialogueCameraState_SetEnteredFrom1stP {
 // src: reasoned name. An object with a uint8_t field at +0x21b.
 struct FieldHolder_u8_21b {
     char unk00[0x21b];
@@ -732,10 +725,8 @@ void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t 
 {
     holder->field = value;
 }
-}   // namespace ns_DialogueCameraState_SetEnteredFrom1stP
 
 // @f4 0x14083b140
-namespace ns_DialogueCameraState_SetAllow1stP {
 // src: reasoned name. An object with a uint8_t field at +0x21c.
 struct FieldHolder_u8_21c {
     char unk00[0x21c];
@@ -747,7 +738,6 @@ void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t value)
 {
     holder->field = value;
 }
-}   // namespace ns_DialogueCameraState_SetAllow1stP
 
 // @f4 0x14083b150
 namespace ns_DialogueCameraState_PlayEventCamera_BSSimpleList {
@@ -1227,7 +1217,6 @@ extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* arg)
 }   // namespace ns_DialogueCameraState_LoadGame
 
 // @f4 0x14083b4a0
-namespace ns_DialogueCameraState_Revert {
 // src: reasoned name. An object torn down in two steps.
 class TwoStepObject {
 public:
@@ -1242,7 +1231,6 @@ void TwoStepObject::DialogueCameraState_Revert()
     ThirdPersonState_Revert();
     DialogueCameraState_ClearData();
 }
-}   // namespace ns_DialogueCameraState_Revert
 
 // @f4 0x14083b4d0
 namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
@@ -1984,7 +1972,6 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
 }   // namespace ns_DialogueCameraState_ClearData
 
 // @f4 0x14083c1c0
-namespace ns_DialogueCameraState_StartCameraImagespaceMod {
 struct Node { char pad[0x24]; uint32_t flags; };
 struct Inner { char pad[0x58]; void* handle; };
 
@@ -2017,7 +2004,6 @@ void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
             node->flags |= 1;
     }
 }
-}   // namespace ns_DialogueCameraState_StartCameraImagespaceMod
 
 // @f4 0x14083c380
 namespace ns_DialogueCameraState_UpdatePlayerInput {
@@ -2651,7 +2637,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState
 
 // @f4 0x142a6eb70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueCameraState {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2659,10 +2644,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueCameraState
 
 // @f4 0x142a6eb80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DialogueCameraState {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2675,7 +2658,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DialogueCameraState
 
 // @f4 0x142a6ebd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState {
@@ -2880,7 +2862,6 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueCameraState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueCameraState
 
 // @f4 0x142bc39c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2895,7 +2876,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState
 
 // @f4 0x142bc3a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState {

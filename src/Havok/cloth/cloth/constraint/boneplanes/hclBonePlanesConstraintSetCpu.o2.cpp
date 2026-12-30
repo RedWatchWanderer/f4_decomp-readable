@@ -8,7 +8,6 @@
 // @f4 0x141f7ec10
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclBonePlanesConstraintSet_applyBonePlanes {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclBonePlanesConstraintSetCpu
 
@@ -128,6 +127,5 @@ void hclBonePlanesConstraintSet::applyBonePlanes(hclSimClothInstance* simClothIn
 template void hclBonePlanesConstraintSet::applyBonePlanes<hclConstraintSet::PreserveVelocityFunctor>(
     hclSimClothInstance* simClothInstance, const hclClothInstance* clothInstance,
     int index, float constraintStiffness) const;
-}   // namespace ns_hclBonePlanesConstraintSet_applyBonePlanes
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

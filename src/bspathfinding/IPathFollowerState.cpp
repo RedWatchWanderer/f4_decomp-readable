@@ -31,7 +31,6 @@ void IPathFollowerState_dtor(void* self)
 }
 
 // @f4 0x142567850
-namespace ns_PathFollowerStateUpdateData_ctor {
 struct Arg1;
 struct Type1_0;
 struct Object;
@@ -114,7 +113,6 @@ Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 	apThis->p30->V4(&apThis->k10);
 	return apThis;
 }
-}   // namespace ns_PathFollowerStateUpdateData_ctor
 
 // @f4 0x1425678e0
 namespace ns_ICheckEndReachedFunctor_ctor {

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413fab70
-namespace ns_GameScript_BindTESObjectDOORTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESObjectDOORTypeToScript(Holder* holder)
 {
     holder->sink->Report(32, "Door");
 }
-}   // namespace ns_GameScript_BindTESObjectDOORTypeToScript
 
 // @f4 0x142adb910
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings {

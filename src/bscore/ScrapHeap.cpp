@@ -499,7 +499,6 @@ extern "C" bool ScrapHeap_IsHeapOf(TargetStruct* self, uint64_t value)
 }   // namespace ns_ScrapHeap_IsHeapOf
 
 // @f4 0x141b14720
-namespace ns_ScrapHeap_SetKeepPages {
 struct UnknownRecord
 {
     int unk00;
@@ -538,10 +537,8 @@ void ScrapHeap_SetKeepPages(UnknownRecord* record)
 {
     ++record->unk78;
 }
-}   // namespace ns_ScrapHeap_SetKeepPages
 
 // @f4 0x141b14730
-namespace ns_ScrapHeap_ClearKeepPages {
 // A memory region whose release work is held off while the counter at +0x78 is not zero (its earlier fields are not
 // known here).
 struct DeferredRegion
@@ -573,7 +570,6 @@ void DeferredRegion::ScrapHeap_ClearKeepPages()
 	--m_holdCount;
 	ScrapHeap_Clean();
 }
-}   // namespace ns_ScrapHeap_ClearKeepPages
 
 // @f4 0x141b14740
 namespace ns_ScrapHeap_Clean {

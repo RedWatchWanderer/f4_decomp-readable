@@ -1068,12 +1068,10 @@ void BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_DestructItems()
 }   // namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_DestructItems
 
 // @f4 0x1400d9600
-namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1400d9650
 namespace ns_BSTArray_DestructItems_SubgraphHandle {
@@ -1801,12 +1799,10 @@ bool ThreeArrayOwner::BGSStoryTeller_GetIsQuestStarted(Item* item)
 }   // namespace ns_BGSStoryTeller_GetIsQuestStarted
 
 // @f4 0x1400d9fc0
-namespace ns_BSSimpleList_TESObjectREFR_GetItem {
 void* BSSimpleList_TESObjectREFR_GetItem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSSimpleList_TESObjectREFR_GetItem
 
 // @f4 0x1400d9fd0
 namespace ns_ActorState_GetLifeState {
@@ -2879,12 +2875,10 @@ unsigned int BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_QAllocSize(con
 }   // namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_QAllocSize
 
 // @f4 0x1400dacd0
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_QAllocSize {
 unsigned int BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_QAllocSize(const unsigned int* value)
 {
     return *value & 0x7fffffff;
 }
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_QAllocSize
 
 // @f4 0x1400dace0
 namespace ns_BSTArray_QAllocSize_BSPointerHandle_TESObjectREFR {
@@ -3303,7 +3297,6 @@ void BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Remove(void* storag
 }
 
 // @f4 0x1400db7e0
-namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove {
 void BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3321,7 +3314,6 @@ void BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove(void* sto
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1400db840
 namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Remove {
@@ -5706,14 +5698,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraD
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataObjects
 
 // @f4 0x1429a6160
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataObjects {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataObjects(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataObjects
 
 // @f4 0x1429a6170
 extern uint32_t ExtraLargeRefOwnerCells_Lock_uiLockCount;

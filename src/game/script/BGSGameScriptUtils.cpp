@@ -40,7 +40,6 @@
 #include "types/BGSLocation.h"
 
 // @f4 0x141358bb0
-namespace ns_BGSGameScriptUtils_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -54,10 +53,8 @@ PairB220* BGSGameScriptUtils_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSGameScriptUtils_lambda_3763db3e_ctor
 
 // @f4 0x141358bd0
-namespace ns_BGSGameScriptUtils_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -74,10 +71,8 @@ bool BGSGameScriptUtils_lambda_3763db3e_operator_call(void*** self, void** other
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSGameScriptUtils_lambda_3763db3e_operator_call
 
 // @f4 0x141358c10
-namespace ns_hkMath_quadReciprocal_BGSGameScriptUtils {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_BGSGameScriptUtils(const __m128* values)
 {
@@ -85,17 +80,14 @@ __m128 hkMath_quadReciprocal_BGSGameScriptUtils(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_BGSGameScriptUtils
 
 // @f4 0x141358c30
-namespace ns_BGSGameScriptUtils_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSGameScriptUtils_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSGameScriptUtils_lambda_3917b636_ctor
 
 // @f4 0x141358c40
 namespace ns_BGSGameScriptUtils_lambda_3917b636_operator_call {
@@ -131,7 +123,6 @@ bool BGSGameScriptUtils_lambda_4b841932_operator_call(void* context, ManagedObje
 }   // namespace ns_BGSGameScriptUtils_lambda_4b841932_operator_call
 
 // @f4 0x141358ce0
-namespace ns_BGSGameScriptUtils_lambda_54585f80_operator_call {
 // An object visited by BGSGameScriptUtils_lambda_54585f80_operator_call; slot 6 is the action applied to it.
 struct VisitedObject {
     virtual void Slot0();
@@ -152,10 +143,8 @@ int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedO
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptUtils_lambda_54585f80_operator_call
 
 // @f4 0x141358d10
-namespace ns_BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -175,7 +164,6 @@ int BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl
 
 // @f4 0x141358d40
 namespace ns_GameScript_SuspendedScript_Save {
@@ -888,7 +876,6 @@ bool GameScript::ReadFormIDFromSave(const BSStorage& aStorage, uint32_t& arFormI
 }   // namespace ns_GameScript_ReadFormIDFromSave
 
 // @f4 0x141359530
-namespace ns_GameScript_ReadFormIDFromSaveNoRemap {
 // Reads a three-byte packed value from the load stream and, when the read succeeds, stores its decoded form in
 // a_out. Returns whether the read succeeded.
 
@@ -923,7 +910,6 @@ bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 		*a_out = packed.BGSNumericIDIndex_GetNumericID();
 	return ok;
 }
-}   // namespace ns_GameScript_ReadFormIDFromSaveNoRemap
 
 // @f4 0x14135b680
 namespace ns_GameScript_DetectionLOSToTarget {
@@ -3091,7 +3077,6 @@ ScriptArrayCallbackFunction* StoryEventFunction_Location_Construct(ScriptArrayCa
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_2
 
 // @f4 0x14135f8b0
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3 {
 void BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3(void* apThis)
@@ -3099,7 +3084,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3
 
 // @f4 0x14135f9b0
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4 {
@@ -3220,7 +3204,6 @@ Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4
 
 // @f4 0x14135fb00
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_6 {
 void BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_4(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_6(void* apThis)
@@ -3228,10 +3211,8 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_4(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_6
 
 // @f4 0x14135fc00
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7 {
 void BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_EmptyStoryEventArgConverter(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7(void* apThis)
@@ -3239,7 +3220,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_EmptyStoryEventArgConverter(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7
 
 // @f4 0x14135fd00
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8 {
@@ -3816,7 +3796,6 @@ Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15
 
 // @f4 0x141360350
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_17 {
 void BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_BoolStoryEventArgConverter(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_17(void* apThis)
@@ -3824,7 +3803,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_BoolStoryEventArgConverter(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_17
 
 // @f4 0x141360450
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_18 {
@@ -3882,7 +3860,6 @@ ScriptArrayCallbackFunction* StoryEventFunction_Ref_Construct(ScriptArrayCallbac
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_18
 
 // @f4 0x1413605d0
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19 {
 void BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStoryEventArgConverter(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19(void* apThis)
@@ -3890,7 +3867,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStoryEventArgConverter(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19
 
 // @f4 0x1413606d0
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20 {
@@ -4021,7 +3997,6 @@ Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20
 
 // @f4 0x141360820
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22 {
 void BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22(void* apThis)
@@ -4029,7 +4004,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 	BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22
 
 // @f4 0x141360920
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_23 {
@@ -9784,7 +9758,6 @@ bool GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_Emp
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136b0d0
-namespace ns_GameScript_SaveSuspendedScriptArrayFunctor_operator_call {
 bool GameScript_SuspendedScript_Save(void* argument, void* item);
 
 struct Condition {
@@ -9801,7 +9774,6 @@ uint32_t Condition::GameScript_SaveSuspendedScriptArrayFunctor_operator_call(voi
     enabled = enabled && GameScript_SuspendedScript_Save(argument, item);
     return enabled != false;
 }
-}   // namespace ns_GameScript_SaveSuspendedScriptArrayFunctor_operator_call
 
 // @f4 0x14136b110
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_336031de {
@@ -10998,7 +10970,6 @@ void LocalLocationStoryEventArgConverter::GameScript_LocationStoryEventArgConver
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable
 
 // @f4 0x14136c0a0
-namespace ns_BSScript_TypeTraits_BGSKeyword_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis);
 
 void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
@@ -11006,7 +10977,6 @@ void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSKeyword_CreateVarFromValue
 
 // @f4 0x14136c0d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg {
@@ -11341,7 +11311,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
 }   // namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x14136c780
-namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF {
 struct BSString {
     uint8_t inlineBuf[0x208];
     char* data;
@@ -11388,7 +11357,6 @@ int BSString::Format(char* fmt, va_list args) {
     }
     return r;
 }
-}   // namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x14136c8b0
 namespace ns_std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
@@ -13749,61 +13717,47 @@ void std_Func_impl_Do_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverte
 }   // namespace ns_std_Func_impl_Do_call_UIntStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136e3b0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils {
 void* std_Callable_base_Get_BGSGameScriptUtils(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils
 
 // @f4 0x14136e3c0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_2 {
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* std_Callable_base_Get_BGSGameScriptUtils_2(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_2
 
 // @f4 0x14136e3d0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_3 {
 void* std_Callable_base_Get_BGSGameScriptUtils_3(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_3
 
 // @f4 0x14136e3e0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_4 {
 void* std_Callable_base_Get_BGSGameScriptUtils_4(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_4
 
 // @f4 0x14136e3f0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_5 {
 void* std_Callable_base_Get_BGSGameScriptUtils_5(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_5
 
 // @f4 0x14136e400
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_6 {
 void* std_Callable_base_Get_BGSGameScriptUtils_6(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_6
 
 // @f4 0x14136e410
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_7 {
 void* std_Callable_base_Get_BGSGameScriptUtils_7(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_7
 
 // @f4 0x14136e420
 void* std_Callable_base_Get_BGSGameScriptUtils_8(void* value)
@@ -13812,124 +13766,94 @@ void* std_Callable_base_Get_BGSGameScriptUtils_8(void* value)
 }
 
 // @f4 0x14136e430
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_9 {
 void* std_Callable_base_Get_BGSGameScriptUtils_9(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_9
 
 // @f4 0x14136e440
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_10 {
 void* std_Callable_base_Get_BGSGameScriptUtils_10(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_10
 
 // @f4 0x14136e450
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_11 {
 void* std_Callable_base_Get_BGSGameScriptUtils_11(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_11
 
 // @f4 0x14136e460
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_12 {
 void* std_Callable_base_Get_BGSGameScriptUtils_12(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_12
 
 // @f4 0x14136e470
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_13 {
 void* std_Callable_base_Get_BGSGameScriptUtils_13(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_13
 
 // @f4 0x14136e480
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_14 {
 void* std_Callable_base_Get_BGSGameScriptUtils_14(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_14
 
 // @f4 0x14136e490
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_15 {
 void* std_Callable_base_Get_BGSGameScriptUtils_15(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_15
 
 // @f4 0x14136e4a0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_16 {
 void* std_Callable_base_Get_BGSGameScriptUtils_16(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_16
 
 // @f4 0x14136e4b0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_17 {
 void* std_Callable_base_Get_BGSGameScriptUtils_17(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_17
 
 // @f4 0x14136e4c0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_18 {
 void* std_Callable_base_Get_BGSGameScriptUtils_18(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_18
 
 // @f4 0x14136e4d0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_19 {
 void* std_Callable_base_Get_BGSGameScriptUtils_19(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_19
 
 // @f4 0x14136e4e0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_20 {
 void* std_Callable_base_Get_BGSGameScriptUtils_20(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_20
 
 // @f4 0x14136e4f0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_21 {
 void* std_Callable_base_Get_BGSGameScriptUtils_21(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_21
 
 // @f4 0x14136e500
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_22 {
 void* std_Callable_base_Get_BGSGameScriptUtils_22(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_22
 
 // @f4 0x14136e510
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_23 {
 void* std_Callable_base_Get_BGSGameScriptUtils_23(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_23
 
 // @f4 0x14136e520
 // Returns the given pointer unchanged.
@@ -13939,125 +13863,95 @@ void* std_Callable_base_Get_BGSGameScriptUtils_24(void* value)
 }
 
 // @f4 0x14136e530
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_25 {
 // Returns the given pointer unchanged.
 void* std_Callable_base_Get_BGSGameScriptUtils_25(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_25
 
 // @f4 0x14136e540
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_26 {
 void* std_Callable_base_Get_BGSGameScriptUtils_26(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_26
 
 // @f4 0x14136e550
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_27 {
 void* std_Callable_base_Get_BGSGameScriptUtils_27(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_27
 
 // @f4 0x14136e560
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_28 {
 void* std_Callable_base_Get_BGSGameScriptUtils_28(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_28
 
 // @f4 0x14136e570
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_29 {
 void* std_Callable_base_Get_BGSGameScriptUtils_29(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_29
 
 // @f4 0x14136e580
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_30 {
 void* std_Callable_base_Get_BGSGameScriptUtils_30(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_30
 
 // @f4 0x14136e590
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_31 {
 void* std_Callable_base_Get_BGSGameScriptUtils_31(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_31
 
 // @f4 0x14136e5a0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_32 {
 void* std_Callable_base_Get_BGSGameScriptUtils_32(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_32
 
 // @f4 0x14136e5b0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_33 {
 void* std_Callable_base_Get_BGSGameScriptUtils_33(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_33
 
 // @f4 0x14136e5c0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_34 {
 void* std_Callable_base_Get_BGSGameScriptUtils_34(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_34
 
 // @f4 0x14136e5d0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_35 {
 void* std_Callable_base_Get_BGSGameScriptUtils_35(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_35
 
 // @f4 0x14136e5e0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_36 {
 void* std_Callable_base_Get_BGSGameScriptUtils_36(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_36
 
 // @f4 0x14136e5f0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_37 {
 void* std_Callable_base_Get_BGSGameScriptUtils_37(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_37
 
 // @f4 0x14136e600
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_38 {
 void* std_Callable_base_Get_BGSGameScriptUtils_38(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_38
 
 // @f4 0x14136e610
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_39 {
 void* std_Callable_base_Get_BGSGameScriptUtils_39(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_39
 
 // @f4 0x14136e620
 void* std_Callable_base_Get_BGSGameScriptUtils_40(void* value)
@@ -14066,100 +13960,76 @@ void* std_Callable_base_Get_BGSGameScriptUtils_40(void* value)
 }
 
 // @f4 0x14136e630
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_41 {
 void* std_Callable_base_Get_BGSGameScriptUtils_41(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_41
 
 // @f4 0x14136e640
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_42 {
 void* std_Callable_base_Get_BGSGameScriptUtils_42(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_42
 
 // @f4 0x14136e650
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_43 {
 void* std_Callable_base_Get_BGSGameScriptUtils_43(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_43
 
 // @f4 0x14136e660
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_44 {
 void* std_Callable_base_Get_BGSGameScriptUtils_44(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_44
 
 // @f4 0x14136e670
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_45 {
 void* std_Callable_base_Get_BGSGameScriptUtils_45(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_45
 
 // @f4 0x14136e680
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_46 {
 void* std_Callable_base_Get_BGSGameScriptUtils_46(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_46
 
 // @f4 0x14136e690
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_47 {
 void* std_Callable_base_Get_BGSGameScriptUtils_47(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_47
 
 // @f4 0x14136e6a0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_48 {
 void* std_Callable_base_Get_BGSGameScriptUtils_48(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_48
 
 // @f4 0x14136e6b0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_49 {
 void* std_Callable_base_Get_BGSGameScriptUtils_49(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_49
 
 // @f4 0x14136e6c0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_50 {
 void* std_Callable_base_Get_BGSGameScriptUtils_50(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_50
 
 // @f4 0x14136e6d0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_51 {
 void* std_Callable_base_Get_BGSGameScriptUtils_51(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_51
 
 // @f4 0x14136e6e0
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_52 {
 void* std_Callable_base_Get_BGSGameScriptUtils_52(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_52
 
 // @f4 0x14136e6f0
 namespace ns_std_Func_impl_Get_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
@@ -15048,7 +14918,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 }   // namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9
 
 // @f4 0x14136f830
-namespace ns_std_Func_impl_Target_type_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
@@ -15057,10 +14926,8 @@ void* std_Func_impl_Target_type_FormStoryEventArgConverter_EmptyStoryEventArgCon
 {
     return GameScript_StoryEventArguments_FormStoryEventArgConverter_EmptyStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_FormStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136f840
-namespace ns_std_Func_impl_Target_type_KeywordStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_KeywordStoryEventArgConverter[];
@@ -15069,10 +14936,8 @@ void* std_Func_impl_Target_type_KeywordStoryEventArgConverter()
 {
     return GameScript_StoryEventArguments_KeywordStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_KeywordStoryEventArgConverter
 
 // @f4 0x14136f850
-namespace ns_std_Func_impl_Target_type_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_LocationStoryEventArgConverter_EmptyStoryEventArgConverter[];
@@ -15081,7 +14946,6 @@ void* std_Func_impl_Target_type_LocationStoryEventArgConverter_EmptyStoryEventAr
 {
     return GameScript_StoryEventArguments_LocationStoryEventArgConverter_EmptyStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136f860
 // src: reasoned name
@@ -15094,7 +14958,6 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 }
 
 // @f4 0x14136f870
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter[];
@@ -15103,10 +14966,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2
 
 // @f4 0x14136f880
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_4[];
@@ -15115,10 +14976,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_4;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3
 
 // @f4 0x14136f890
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_5[];
@@ -15127,10 +14986,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_5;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4
 
 // @f4 0x14136f8a0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_8[];
@@ -15139,10 +14996,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_8;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5
 
 // @f4 0x14136f8b0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_14[];
@@ -15151,17 +15006,13 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_14;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6
 
 // @f4 0x14136f8c0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
 extern char GameScript_StoryEventArguments_13;
 
 char *std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7() { return &GameScript_StoryEventArguments_13; }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7
 
 // @f4 0x14136f8d0
-namespace ns_std_Func_impl_Target_type_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_LocationStoryEventArgConverter_BoolStoryEventArgConverter[];
@@ -15170,10 +15021,8 @@ void* std_Func_impl_Target_type_LocationStoryEventArgConverter_BoolStoryEventArg
 {
     return GameScript_StoryEventArguments_LocationStoryEventArgConverter_BoolStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_LocationStoryEventArgConverter_BoolStoryEventArgConverter
 
 // @f4 0x14136f8e0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_9[];
@@ -15182,10 +15031,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_9;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8
 
 // @f4 0x14136f8f0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_15[];
@@ -15194,4 +15041,3 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_15;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9

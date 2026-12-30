@@ -14,7 +14,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1417745b0
-namespace ns_hknpEventMergeAndDispatcher_ctor {
 void hknpEventDispatcher_ctor(void* object);
 
 extern const char hknpEventMergeAndDispatcher_vftable;
@@ -36,7 +35,6 @@ EventDispatcher* hknpEventMergeAndDispatcher_ctor(EventDispatcher* object)
     object->words[0] = 0;
     return object;
 }
-}   // namespace ns_hknpEventMergeAndDispatcher_ctor
 
 // @f4 0x1417745f0
 namespace ns_hknpEventMergeAndDispatcher_exec {

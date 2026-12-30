@@ -10,7 +10,6 @@
 #include <utility>
 
 // @f4 0x1426c3100
-namespace ns_bnet_BeamAuthenticationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -36,10 +35,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_BeamAuthenticationRequest_dtor
 
 // @f4 0x1426ddf30
-namespace ns_bnet_BeamAuthenticationRequest_ctor {
 namespace bnet {
 
 struct HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult
@@ -70,10 +67,8 @@ BeamAuthenticationRequest::BeamAuthenticationRequest(void* a, void* b, void* ext
 }
 
 }
-}   // namespace ns_bnet_BeamAuthenticationRequest_ctor
 
 // @f4 0x1426de4c0
-namespace ns_bnet_BeamAuthenticationRequest_GetAdditionalInfo {
 extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_4;
 extern uint8_t str_Possible_causes_Empty_or_malformed_JSON_3;
 
@@ -102,4 +97,3 @@ void* bnet_BeamAuthenticationRequest_GetAdditionalInfo(GameData* gameData, int i
         return (char*)result + 0x258;
     return bnet_BaseHttpRequest_GetAdditionalInfo(gameData, index, extra);
 }
-}   // namespace ns_bnet_BeamAuthenticationRequest_GetAdditionalInfo

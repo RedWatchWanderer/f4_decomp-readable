@@ -24,7 +24,6 @@ void finishLoadedObjecthkxAttribute(void* p, int flag)
 }
 
 // @f4 0x141ab9bc0
-namespace ns_cleanupLoadedObjecthkxAttribute {
 struct Object;
 
 struct Object
@@ -63,7 +62,6 @@ void cleanupLoadedObjecthkxAttribute(Object* apArg1)
     apArg1->m8 = 0;
     hkStringPtr_dtor(apArg1);
 }
-}   // namespace ns_cleanupLoadedObjecthkxAttribute
 
 // @f4 0x142aeae60
 extern unsigned char hkxAttributeEnums[];

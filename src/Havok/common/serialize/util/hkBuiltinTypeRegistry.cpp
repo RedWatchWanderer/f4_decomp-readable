@@ -1164,7 +1164,6 @@ int64_t hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext(Container* ob
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext
 
 // @f4 0x1415063c0
-namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getNext {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
@@ -1172,7 +1171,6 @@ void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
     return;
 }
-}   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getNext
 
 // @f4 0x1415063d0
 namespace ns_hkArrayBase_hkClass_getSize {
@@ -1227,7 +1225,6 @@ void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue(Table* table, 
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue
 
 // @f4 0x141506410
-namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getValue {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_hkClass_hkContainerHeapAllocator_getValue(void)
@@ -1235,10 +1232,8 @@ void hkStringMap_hkClass_hkContainerHeapAllocator_getValue(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
     return;
 }
-}   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getValue
 
 // @f4 0x141506420
-namespace ns_hkTypeInfo_getVtable {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -1286,7 +1281,6 @@ void * Object20::hkTypeInfo_getVtable()
 {
     return this->unk20;
 }
-}   // namespace ns_hkTypeInfo_getVtable
 
 // @f4 0x141506430
 extern void* hkSingleton_hkVtableClassRegistry_s_instance;
@@ -1369,7 +1363,6 @@ void hkDefaultBuiltinTypeRegistry::init() {
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_init
 
 // @f4 0x141506580
-namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1377,7 +1370,6 @@ void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* a
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_isValid
 
 // @f4 0x1415065a0
 namespace ns_hkDynamicClassNameRegistry_merge_hkStringMap {
@@ -1655,7 +1647,6 @@ void hkDynamicClassNameRegistry_registerList(Processor* processor, Object** entr
 }   // namespace ns_hkDynamicClassNameRegistry_registerList
 
 // @f4 0x1415067e0
-namespace ns_hkTypeInfoRegistry_registerList {
 struct ItemLink
 {
     void* value;
@@ -1680,7 +1671,6 @@ void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
         value = *(void**)((char*)item + 0);
     }
 }
-}   // namespace ns_hkTypeInfoRegistry_registerList
 
 // @f4 0x141506aa0
 namespace ns_hkSingleton_hkTypeInfoRegistry_replaceInstance {
@@ -1767,7 +1757,6 @@ void init_hkHavokCurrentClasses_hkHavokDefaultClassRegistry(void*, void*, uint32
 }
 
 // @f4 0x142adfed0
-namespace ns_init_hkSingletonRegisterhkBuiltinTypeRegistry {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkBuiltinTypeRegistry_m_next;
@@ -1779,7 +1768,6 @@ void init_hkSingletonRegisterhkBuiltinTypeRegistry() {
     hkSingletonRegisterhkBuiltinTypeRegistry_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkBuiltinTypeRegistry;
 }
-}   // namespace ns_init_hkSingletonRegisterhkBuiltinTypeRegistry
 
 // @f4 0x142bfc080
 namespace ns_atexit_hkHavokCurrentClasses_hkHavokDefaultClassRegistry {

@@ -112,7 +112,6 @@ namespace bnet
 }   // namespace ns_bnet_EventLog_CollectLogRequest_dtor
 
 // @f4 0x14260d4e0
-namespace ns_bnet_EventLog_CollectLogRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -154,7 +153,6 @@ void* bnet_EventLog_CollectLogRequest_ApplyResponse(Owner* owner, void* output, 
     }
     return output;
 }
-}   // namespace ns_bnet_EventLog_CollectLogRequest_ApplyResponse
 
 // @f4 0x14260d6e0
 namespace ns_bnet_EventLog_CollectLogRequest_BuildUrl {
@@ -201,7 +199,6 @@ Url bnet::EventLog::CollectLogRequest::BuildUrl(const char* signatureHash)
 }   // namespace ns_bnet_EventLog_CollectLogRequest_BuildUrl
 
 // @f4 0x14260e880
-namespace ns_bnet_EventLog_CollectLogRequest_GetEndpoint {
 struct RequestStorage
 {
     unsigned char unk00[0x22668];
@@ -214,4 +211,3 @@ const wchar_t* bnet_EventLog_CollectLogRequest_GetEndpoint(const RequestStorage*
     const WideStringStorage& text = request->text;
     return static_cast<size_t>(text.capacity()) > 0 ? text.begin : text.inlineBuffer;
 }
-}   // namespace ns_bnet_EventLog_CollectLogRequest_GetEndpoint

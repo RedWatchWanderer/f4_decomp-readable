@@ -4,7 +4,6 @@
 #include "shared/Point3.h"
 
 // @f4 0x141c07660
-namespace ns_NiSegment_GetPoint {
 struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float distance); };
 // Evaluates origin plus a scaled direction.
 Point3 Segment::NiSegment_GetPoint(float distance) {
@@ -13,7 +12,6 @@ Point3 Segment::NiSegment_GetPoint(float distance) {
  point.x=origin.x+scaled.x; point.y=origin.y+scaled.y; point.z=origin.z+scaled.z;
  return point;
 }
-}   // namespace ns_NiSegment_GetPoint
 
 // @f4 0x141c07750
 namespace ns_NiSegment_LoadBinary {

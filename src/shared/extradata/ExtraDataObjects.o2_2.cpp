@@ -5334,7 +5334,6 @@ bool BSTScatterTableKernel_GetAt_ExtraDataObjects(const ScatterTable* table, Ent
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects
 
 // @f4 0x1400cea00
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects {
 struct HashNode
 {
     uint64_t key;
@@ -5376,7 +5375,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordFor
         *valueOut = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects
 
 // @f4 0x1400cea70
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_2 {

@@ -513,7 +513,6 @@ int hkMemoryTrackStreamReader::read(void* buf, int nbytes)
 }   // namespace ns_hkMemoryTrackStreamReader_read
 
 // @f4 0x1418e3190
-namespace ns_hkMemoryTrackStreamReader_skip {
 struct Obj
 {
     int hkMemoryTrackStreamReader_skip();
@@ -523,7 +522,6 @@ int Obj::hkMemoryTrackStreamReader_skip()
 {
     return 0;
 }
-}   // namespace ns_hkMemoryTrackStreamReader_skip
 
 // @f4 0x1418e31a0
 namespace ns_hkArrayStreamWriter_clear {

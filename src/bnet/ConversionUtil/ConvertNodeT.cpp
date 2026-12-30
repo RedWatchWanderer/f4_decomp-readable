@@ -97,7 +97,6 @@ bool bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Category_bo
 }   // namespace ns_bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Category_bool_2
 
 // @f4 0x1426c8aa0
-namespace ns_bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Entitlement {
 // Converts a named entitlement node by handing it to a caller-supplied
 // conversion callback; reports a descriptive parse failure when the node
 // cannot be found in the owning JSON document.
@@ -143,7 +142,6 @@ bool bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Entitlement
     self->status->code = 0x2000000000005ULL;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Entitlement
 
 // @f4 0x1426c8b30
 namespace ns_bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Entitlement_bool {

@@ -13,7 +13,6 @@
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NDEBUG")
-namespace ns_hkInertiaTensorComputer_computeTriangleSurfaceMassProperties {
 #define NDEBUG
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -203,7 +202,6 @@ hkResult hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(
     result.m_volume = (doubleArea * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>() * thickness).getReal();
     return HK_SUCCESS;
 }
-}   // namespace ns_hkInertiaTensorComputer_computeTriangleSurfaceMassProperties
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -282,7 +282,6 @@ OBJECT_TYPE GetObjectType(const BGSActionObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectType
 
 // @f4 0x1429d2a70
-namespace ns_init_sActorActionFactory {
 extern void* sActorActionFactory;
 extern void* ConcreteObjectFormFactory_BGSAction_6_76_0_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -295,4 +294,3 @@ void init_sActorActionFactory()
 	sActorActionFactory = ConcreteObjectFormFactory_BGSAction_6_76_0_vftable;
 	atexit_atonexit(atexit_sActorActionFactory);
 }
-}   // namespace ns_init_sActorActionFactory

@@ -130,7 +130,6 @@ bool TESObjectCELL_lambda_4b841932_operator_call(void* unused, Record** recordSl
 }   // namespace ns_TESObjectCELL_lambda_4b841932_operator_call
 
 // @f4 0x1403ac2b0
-namespace ns_TESObjectCELL_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -154,10 +153,8 @@ int TESObjectCELL_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_TESObjectCELL_lambda_b4f61d57_operator_call
 
 // @f4 0x1403ac310
-namespace ns_TESObjectCELL_lambda_8070c6ed_operator_call {
 // Object that judges items one at a time.
 class ItemTester
 {
@@ -192,7 +189,6 @@ VisitControl AllItemsPassVisitor::TESObjectCELL_lambda_8070c6ed_operator_call(vo
         *allPass &= tester->Test(item);
     return kVisitContinue;
 }
-}   // namespace ns_TESObjectCELL_lambda_8070c6ed_operator_call
 
 // @f4 0x1403ac350
 namespace ns_CELLJobs_AnimatedRefJobData_ctor {
@@ -1088,7 +1084,6 @@ uint32_t PackCellBlockCoordinates(int x, int y)
 }
 
 // @f4 0x1403ae860
-namespace ns_TESObjectCELL_CalcExtGroupSubBlockKey {
 // src: groups signed cell coordinates in 8-cell intervals and packs the resulting pair.
 uint32_t PackCellSubBlockCoordinates(int x, int y)
 {
@@ -1096,7 +1091,6 @@ uint32_t PackCellSubBlockCoordinates(int x, int y)
     uint16_t row = static_cast<uint16_t>(y >> 3);
     return (static_cast<uint32_t>(column) << 16) | row;
 }
-}   // namespace ns_TESObjectCELL_CalcExtGroupSubBlockKey
 
 // @f4 0x1403aef00
 namespace ns_TESObjectCELL_RunReferenceMovement {
@@ -1257,7 +1251,6 @@ void TESObjectCELL_RunReferenceMovement(Cell* cell, UpdateParameters* parameters
 }   // namespace ns_TESObjectCELL_RunReferenceMovement
 
 // @f4 0x1403af3f0
-namespace ns_TESObjectCELL_GetFormEditorID {
 struct Ctx {
     uint8_t unk00[0x40];
     uint8_t flags;
@@ -1279,18 +1272,14 @@ char* TESObjectCELL_GetFormEditorID(Ctx* ctx)
         return TESObjectCELL_sDefaultCellName_uValue_str;
     return &str_empty;
 }
-}   // namespace ns_TESObjectCELL_GetFormEditorID
 
 // @f4 0x1403af4a0
-namespace ns_TESObjectCELL_GetPersistentCell {
 uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
-}   // namespace ns_TESObjectCELL_GetPersistentCell
 
 // @f4 0x1403af4b0
-namespace ns_TESObjectCELL_SetPersistentCell {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1299,7 +1288,6 @@ void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x400;
     }
 }
-}   // namespace ns_TESObjectCELL_SetPersistentCell
 
 // @f4 0x1403af4d0
 namespace ns_TESObjectCELL_GetLocation {
@@ -2163,7 +2151,6 @@ InteriorCellData* TESObjectCELL::GetInteriorData() const
 }   // namespace ns_TESObjectCELL_GetInteriorData
 
 // @f4 0x1403afef0
-namespace ns_TESObjectCELL_GetExteriorData_2 {
 // Reasoned: the object at 0x50, or NULL while flag 1 (at 0x40) is set.
 struct TESObjectCELL_GetExteriorData_2_Object
 {
@@ -2181,7 +2168,6 @@ void* TESObjectCELL_GetExteriorData_2_Object::TESObjectCELL_GetExteriorData_2() 
         return NULL;
     return object;
 }
-}   // namespace ns_TESObjectCELL_GetExteriorData_2
 
 // @f4 0x1403aff10
 namespace ns_TESObjectCELL_GetInteriorData_2 {
@@ -2385,7 +2371,6 @@ uint32_t GetReferenceBaseFormID(TESObjectREFR* ref)
 }   // namespace ns_TESObjectCELL_GetDataDirectionalXY
 
 // @f4 0x1403b02b0
-namespace ns_TESObjectCELL_SetDataDirectionalXY {
 void TESObjectCELL_SetDataDirectionalXY(uint64_t self, uint64_t aiVal)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2403,7 +2388,6 @@ void TESObjectCELL_SetDataDirectionalXY(uint64_t self, uint64_t aiVal)
     *reinterpret_cast<uint32_t*>(value3 + 0x14) = (static_cast<uint32_t>(aiVal) > 0x168) ? 0x168 : static_cast<uint32_t>(aiVal);
     return;
 }
-}   // namespace ns_TESObjectCELL_SetDataDirectionalXY
 
 // @f4 0x1403b02e0
 namespace ns_TESObjectCELL_GetDataDirectionalZ {
@@ -2447,7 +2431,6 @@ uint32_t Object::TESObjectCELL_GetDataDirectionalZ()
 }   // namespace ns_TESObjectCELL_GetDataDirectionalZ
 
 // @f4 0x1403b0320
-namespace ns_TESObjectCELL_SetDataDirectionalZ {
 void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2465,7 +2448,6 @@ void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
     *reinterpret_cast<uint32_t*>(value3 + 0x18) = (static_cast<uint32_t>(aiVal) > 0x168) ? 0x168 : static_cast<uint32_t>(aiVal);
     return;
 }
-}   // namespace ns_TESObjectCELL_SetDataDirectionalZ
 
 // @f4 0x1403b0350
 namespace ns_TESObjectCELL_GetDataDirectionalFade {
@@ -2508,7 +2490,6 @@ extern "C" float TESObjectCELL_GetDataDirectionalFade(Obj* self)
 }   // namespace ns_TESObjectCELL_GetDataDirectionalFade
 
 // @f4 0x1403b0390
-namespace ns_TESObjectCELL_SetDataDirectionalFade {
 struct TESObjectCELL_SetDataDirectionalFade_Target
 {
     uint8_t unk00[0x40];
@@ -2533,7 +2514,6 @@ extern "C" void TESObjectCELL_SetDataDirectionalFade(TESObjectCELL_SetDataDirect
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataDirectionalFade
 
 // @f4 0x1403b03c0
 namespace ns_TESObjectCELL_GetDataFogNear {
@@ -2770,7 +2750,6 @@ void Light::TESObjectCELL_GetDataFogFarColor(float* out)
 }   // namespace ns_TESObjectCELL_GetDataFogFarColor
 
 // @f4 0x1403b0640
-namespace ns_TESObjectCELL_SetDataFogNear {
 struct TESObjectCELL_SetDataFogNear_Target
 {
     uint8_t unk00[0x40];
@@ -2795,10 +2774,8 @@ extern "C" void TESObjectCELL_SetDataFogNear(TESObjectCELL_SetDataFogNear_Target
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogNear
 
 // @f4 0x1403b0660
-namespace ns_TESObjectCELL_SetDataFogFar {
 struct BindingTarget
 {
     uint8_t targetState[0x48];
@@ -2822,7 +2799,6 @@ void TESObjectCELL_SetDataFogFar(ObjectBinding* binding, uint32_t value)
             target->value = value;
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogFar
 
 // @f4 0x1403b0680
 namespace ns_TESObjectCELL_GetDataFogHighNear {
@@ -3079,7 +3055,6 @@ extern "C" float TESObjectCELL_GetDataFogNearPlane(Obj* self)
 }   // namespace ns_TESObjectCELL_GetDataFogNearPlane
 
 // @f4 0x1403b0b40
-namespace ns_TESObjectCELL_SetDataFogNearPlane {
 struct TESObjectCELL_SetDataFogNearPlane_Target
 {
     uint8_t unk00[0x40];
@@ -3104,7 +3079,6 @@ extern "C" void TESObjectCELL_SetDataFogNearPlane(TESObjectCELL_SetDataFogNearPl
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogNearPlane
 
 // @f4 0x1403b0b70
 namespace ns_TESObjectCELL_GetDataFogFarPlane {
@@ -3157,7 +3131,6 @@ float TESObjectCELL_GetDataFogFarPlane(Owner* self)
 }   // namespace ns_TESObjectCELL_GetDataFogFarPlane
 
 // @f4 0x1403b0bb0
-namespace ns_TESObjectCELL_SetDataFogFarPlane {
 struct TESObjectCELL_SetDataFogFarPlane_Target
 {
     uint8_t unk00[0x40];
@@ -3182,7 +3155,6 @@ extern "C" void TESObjectCELL_SetDataFogFarPlane(TESObjectCELL_SetDataFogFarPlan
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogFarPlane
 
 // @f4 0x1403b0be0
 namespace ns_TESObjectCELL_GetDataFogHeightMid {
@@ -3226,7 +3198,6 @@ float TESObjectCELL_GetDataFogHeightMid(const ValueSource* source)
 }   // namespace ns_TESObjectCELL_GetDataFogHeightMid
 
 // @f4 0x1403b0c20
-namespace ns_TESObjectCELL_SetDataFogHeightMid {
 struct TESObjectCELL_SetDataFogHeightMid_Target
 {
     uint8_t unk00[0x40];
@@ -3251,7 +3222,6 @@ extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeight
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogHeightMid
 
 // @f4 0x1403b0c50
 namespace ns_TESObjectCELL_GetDataFogHeightRange {
@@ -3292,7 +3262,6 @@ extern "C" float TESObjectCELL_GetDataFogHeightRange(Obj* self)
 }   // namespace ns_TESObjectCELL_GetDataFogHeightRange
 
 // @f4 0x1403b0c90
-namespace ns_TESObjectCELL_SetDataFogHeightRange {
 struct TESObjectCELL_SetDataFogHeightRange_Target
 {
     uint8_t unk00[0x40];
@@ -3317,10 +3286,8 @@ extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeig
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogHeightRange
 
 // @f4 0x1403b0cc0
-namespace ns_TESObjectCELL_GetDataFogFarHeightMid {
 extern float BGSLightingTemplate_GetDataFogFarHeightMid(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
 float GetCapturedOverrideScalar(const void *capture) {
@@ -3338,10 +3305,8 @@ float GetCapturedOverrideScalar(const void *capture) {
   }
   return 0;
 }
-}   // namespace ns_TESObjectCELL_GetDataFogFarHeightMid
 
 // @f4 0x1403b0d00
-namespace ns_TESObjectCELL_SetDataFogFarHeightMid {
 struct TESObjectCELL_SetDataFogFarHeightMid_Target
 {
     uint8_t unk00[0x40];
@@ -3366,10 +3331,8 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightMid(TESObjectCELL_SetDataFogFar
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogFarHeightMid
 
 // @f4 0x1403b0d30
-namespace ns_TESObjectCELL_GetDataFogFarHeightRange {
 struct EffectMagnitudeOverride;
 
 struct EffectDefinition
@@ -3446,10 +3409,8 @@ float TESObjectCELL_GetDataFogFarHeightRange(const EffectEntry* entry)
     }
     return 0.0f;
 }
-}   // namespace ns_TESObjectCELL_GetDataFogFarHeightRange
 
 // @f4 0x1403b0d70
-namespace ns_TESObjectCELL_SetDataFogFarHeightRange {
 struct TESObjectCELL_SetDataFogFarHeightRange_Target
 {
     uint8_t unk00[0x40];
@@ -3474,7 +3435,6 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogF
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogFarHeightRange
 
 // @f4 0x1403b0da0
 namespace ns_TESObjectCELL_GetDataFogPower {
@@ -3521,7 +3481,6 @@ float TESObjectCELL_GetDataFogPower(TESObjectREFR* pRefr)
 }   // namespace ns_TESObjectCELL_GetDataFogPower
 
 // @f4 0x1403b0de0
-namespace ns_TESObjectCELL_SetDataFogPower {
 struct TESObjectCELL_SetDataFogPower_Target
 {
     uint8_t unk00[0x40];
@@ -3546,7 +3505,6 @@ extern "C" void TESObjectCELL_SetDataFogPower(TESObjectCELL_SetDataFogPower_Targ
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogPower
 
 // @f4 0x1403b0e10
 namespace ns_TESObjectCELL_GetDataFogClamp {
@@ -3589,7 +3547,6 @@ float TESObjectCELL_GetDataFogClamp(Owner* self)
 }   // namespace ns_TESObjectCELL_GetDataFogClamp
 
 // @f4 0x1403b0e50
-namespace ns_TESObjectCELL_SetDataFogClamp {
 struct TESObjectCELL_SetDataFogClamp_Target
 {
     uint8_t unk00[0x40];
@@ -3614,10 +3571,8 @@ extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Targ
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogClamp
 
 // @f4 0x1403b0e80
-namespace ns_TESObjectCELL_GetDataFogHighDensityScale {
 struct ScaleSource {
     uint8_t unknown00[0x58];
     uint8_t flags;
@@ -3650,10 +3605,8 @@ float GetObjectScale(ScaledObject* object)
     }
     return 1.0f;
 }
-}   // namespace ns_TESObjectCELL_GetDataFogHighDensityScale
 
 // @f4 0x1403b0ec0
-namespace ns_TESObjectCELL_SetDataFogHighDensityScale {
 struct TESObjectCELL_SetDataFogHighDensityScale_Target
 {
     uint8_t unk00[0x40];
@@ -3678,7 +3631,6 @@ extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFo
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataFogHighDensityScale
 
 // @f4 0x1403b0ef0
 namespace ns_TESObjectCELL_GetDataClipDist {
@@ -3719,7 +3671,6 @@ extern "C" float TESObjectCELL_GetDataClipDist(Obj* self)
 }   // namespace ns_TESObjectCELL_GetDataClipDist
 
 // @f4 0x1403b0f30
-namespace ns_TESObjectCELL_SetDataClipDist {
 struct TESObjectCELL_SetDataClipDist_Target
 {
     uint8_t unk00[0x40];
@@ -3744,7 +3695,6 @@ extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Targ
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataClipDist
 
 // @f4 0x1403b0f60
 namespace ns_TESObjectCELL_GetDataLightFadeStart {
@@ -3784,7 +3734,6 @@ extern "C" float TESObjectCELL_GetDataLightFadeStart(Obj* self)
 }   // namespace ns_TESObjectCELL_GetDataLightFadeStart
 
 // @f4 0x1403b0fa0
-namespace ns_TESObjectCELL_SetDataLightFadeStart {
 struct TESObjectCELL_SetDataLightFadeStart_Target
 {
     uint8_t unk00[0x40];
@@ -3809,7 +3758,6 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataLightFadeStart
 
 // @f4 0x1403b0fd0
 extern float BGSLightingTemplate_GetDataLightFadeEnd(const void *owner);
@@ -3831,7 +3779,6 @@ float GetCapturedOverrideWeight(const void *capture) {
 }
 
 // @f4 0x1403b1010
-namespace ns_TESObjectCELL_SetDataLightFadeEnd {
 struct TESObjectCELL_SetDataLightFadeEnd_Target
 {
     uint8_t unk00[0x40];
@@ -3856,7 +3803,6 @@ extern "C" void TESObjectCELL_SetDataLightFadeEnd(TESObjectCELL_SetDataLightFade
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetDataLightFadeEnd
 
 // @f4 0x1403b1040
 namespace ns_TESObjectCELL_GetDataX {
@@ -3907,7 +3853,6 @@ extern "C" int32_t TESObjectCELL_GetDataY(TargetStruct* self)
 }   // namespace ns_TESObjectCELL_GetDataY
 
 // @f4 0x1403b1080
-namespace ns_TESObjectCELL_GetDataXandY {
 uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -3928,7 +3873,6 @@ uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
     *reinterpret_cast<uint32_t*>(arY) = 0;
     return 0;
 }
-}   // namespace ns_TESObjectCELL_GetDataXandY
 
 // @f4 0x1403b10b0
 namespace ns_TESObjectCELL_GetWorldX {
@@ -3998,7 +3942,6 @@ extern "C" float TESObjectCELL_GetWorldY(Obj* self)
 }   // namespace ns_TESObjectCELL_GetWorldY
 
 // @f4 0x1403b10f0
-namespace ns_TESObjectCELL_GetWorldXandY {
 uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -4019,7 +3962,6 @@ uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
     *reinterpret_cast<uint32_t*>(arY) = 0;
     return 0;
 }
-}   // namespace ns_TESObjectCELL_GetWorldXandY
 
 // @f4 0x1403b1120
 namespace ns_TESObjectCELL_SetDataCoord {
@@ -4057,7 +3999,6 @@ void TESObjectCELL_SetDataCoord(TESObjectCELL* pCell, int32_t x, int32_t y)
 }   // namespace ns_TESObjectCELL_SetDataCoord
 
 // @f4 0x1403b1160
-namespace ns_TESObjectCELL_GetDataDirectionalAmbientColor {
 extern int32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(const void *owner, int32_t index);
 // src: reasoned lookup of a captured value with an optional owner override.
 int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
@@ -4075,7 +4016,6 @@ int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
   }
   return 0;
 }
-}   // namespace ns_TESObjectCELL_GetDataDirectionalAmbientColor
 
 // @f4 0x1403b11a0
 namespace ns_TESObjectCELL_GetDataDirectionalAmbientColors_NiColor {
@@ -4347,7 +4287,6 @@ Child* Owner::TESObjectCELL_GetLand()
 }   // namespace ns_TESObjectCELL_GetLand
 
 // @f4 0x1403b1690
-namespace ns_TESObjectCELL_GetNavMeshArray {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4368,7 +4307,6 @@ struct UnkObject {
 void* TESObjectCELL_GetNavMeshArray(UnkObject* self) {
     return self->unk68;
 }
-}   // namespace ns_TESObjectCELL_GetNavMeshArray
 
 // @f4 0x1403b16a0
 namespace ns_TESObjectCELL_SetNavMeshArray {
@@ -6062,7 +6000,6 @@ NiNode* TESObjectCELL::GetAttachedTransitionCell(const BSFixedString& arName) co
 }   // namespace ns_TESObjectCELL_GetAttachedTransitionCell
 
 // @f4 0x1403b4680
-namespace ns_TESObjectCELL_AddAttachedTransitionCell {
 extern "C" {
     extern void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(void* rcx, void* rdx);
 }
@@ -6083,7 +6020,6 @@ extern "C" void TESObjectCELL_AddAttachedTransitionCell(void* rcx, void* rdx)
         BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(adjusted_ptr, rdx);
     }
 }
-}   // namespace ns_TESObjectCELL_AddAttachedTransitionCell
 
 // @f4 0x1403b46b0
 namespace ns_TESObjectCELL_RegisterCombinedObjectVisibility {
@@ -6321,7 +6257,6 @@ void TESObjectCELL::RegisterCombinedObjectVisibility()
 }   // namespace ns_TESObjectCELL_RegisterCombinedObjectVisibility
 
 // @f4 0x1403b4830
-namespace ns_TESObjectCELL_UnregisterCombinedObjectVisibility {
 class Unknown_Element {
 public:
     virtual void Unk00();
@@ -6546,7 +6481,6 @@ void Unknown::TESObjectCELL_UnregisterCombinedObjectVisibility()
     }
     unkD0->unk216 = false;
 }
-}   // namespace ns_TESObjectCELL_UnregisterCombinedObjectVisibility
 
 // @f4 0x1403b49a0
 namespace ns_TESObjectCELL_GetbhkWorld {
@@ -7264,7 +7198,6 @@ void Object::TESObjectCELL_GetAcousticSpace()
 }   // namespace ns_TESObjectCELL_GetAcousticSpace
 
 // @f4 0x1403b5240
-namespace ns_TESObjectCELL_GetSkyRegion {
 void* ExtraDataList_GetSkyRegion(void* object);
 
 // Reasoned: ExtraDataList_GetSkyRegion of the object at 0x48 while flag 1 (at 0x40) is set, else NULL.
@@ -7284,7 +7217,6 @@ void* TESObjectCELL_GetSkyRegion_Object::TESObjectCELL_GetSkyRegion() const
         return ExtraDataList_GetSkyRegion(object);
     return NULL;
 }
-}   // namespace ns_TESObjectCELL_GetSkyRegion
 
 // @f4 0x1403b5260
 namespace ns_TESObjectCELL_GetImageSpace {
@@ -8011,7 +7943,6 @@ void TESObjectCELL_SetWarnToLeave(FlagOwner* owner, bool state)
 }   // namespace ns_TESObjectCELL_SetWarnToLeave
 
 // @f4 0x1403b5630
-namespace ns_TESObjectCELL_SetFullySeen {
 struct TESObjectCELL_SetFullySeen_Obj {
     void* vtable;
     uint8_t unk08[0x3a];
@@ -8034,7 +7965,6 @@ extern "C" void TESObjectCELL_SetFullySeen(TESObjectCELL_SetFullySeen_Obj* self,
     VFn fn = *reinterpret_cast<VFn*>(reinterpret_cast<uint8_t*>(vtable) + 0x68);
     fn(self, 2);
 }
-}   // namespace ns_TESObjectCELL_SetFullySeen
 
 // @f4 0x1403b5660
 namespace ns_TESObjectCELL_GetOffLimits {
@@ -8093,7 +8023,6 @@ bool TESObjectCELL_GetCantWaitHere(Object* object)
 }   // namespace ns_TESObjectCELL_GetCantWaitHere
 
 // @f4 0x1403b56c0
-namespace ns_TESObjectCELL_SetCantWaitHere {
 extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
 {
     struct TargetStruct {
@@ -8117,10 +8046,8 @@ extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
         }
     }
 }
-}   // namespace ns_TESObjectCELL_SetCantWaitHere
 
 // @f4 0x1403b56f0
-namespace ns_TESObjectCELL_CantTravelFrom {
 struct ChildNode;
 bool TESWorldSpace_CantTravelFrom(ChildNode* child);
 
@@ -8149,7 +8076,6 @@ bool TESObjectCELL_CantTravelFrom(FlaggedNode* node)
         return TESWorldSpace_CantTravelFrom(node->child);
     return false;
 }
-}   // namespace ns_TESObjectCELL_CantTravelFrom
 
 // @f4 0x1403b5740
 namespace ns_TESObjectCELL_SetCantTravelFrom {
@@ -8184,7 +8110,6 @@ void TESObjectCELL_SetCantTravelFrom(Self* self, bool arg)
 }   // namespace ns_TESObjectCELL_SetCantTravelFrom
 
 // @f4 0x1403b5780
-namespace ns_TESObjectCELL_PlayerFollowersCantWarpHere {
 struct CellFlags
 {
     uint16_t : 13;
@@ -8197,7 +8122,6 @@ uint8_t TESObjectCELL_PlayerFollowersCantWarpHere(const void* cell)
     const CellFlags* flags = reinterpret_cast<const CellFlags*>(data + 0x40);
     return flags->followersCannotTravel;
 }
-}   // namespace ns_TESObjectCELL_PlayerFollowersCantWarpHere
 
 // @f4 0x1403b57a0
 namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere {
@@ -8228,7 +8152,6 @@ void Object::TESObjectCELL_SetPlayerFollowersCantWarpHere(bool a_set)
 }   // namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere
 
 // @f4 0x1403b57c0
-namespace ns_TESObjectCELL_SetHideLand {
 // addr: 0x1403b57c0
 // src: reasoned
 
@@ -8273,10 +8196,8 @@ void TESObjectCELL_SetHideLand(RefOwner* owner, int index, int state)
         return;
     }
 }
-}   // namespace ns_TESObjectCELL_SetHideLand
 
 // @f4 0x1403b5840
-namespace ns_TESObjectCELL_GetHideLand_uint {
 struct CellWorldSpace;
 struct CellLandData
 {
@@ -8315,7 +8236,6 @@ int CellHideLandView::TESObjectCELL_GetHideLand_uint(unsigned int aiQuad) const
     }
     return (int)eState;
 }
-}   // namespace ns_TESObjectCELL_GetHideLand_uint
 
 // @f4 0x1403b5990
 namespace ns_TESObjectCELL_CheckRefWants3D {
@@ -8663,7 +8583,6 @@ void* Reference::GetExtraData()
 }   // namespace ns_TESObjectCELL_GetCombinedRefSet
 
 // @f4 0x1403b6370
-namespace ns_TESObjectCELL_IDecalRefFunctor_dtor {
 // Object whose vtable is installed here (src: RTTI TESObjectCELL::IDecalRefFunctor).
 struct TESObjectCELL_IDecalRefFunctor {
     const void* const* vtable;
@@ -8677,10 +8596,8 @@ void ConstructTESObjectCELL_IDecalRefFunctor(TESObjectCELL_IDecalRefFunctor* obj
 {
     object->vtable = TESObjectCELL_IDecalRefFunctor_vftable;
 }
-}   // namespace ns_TESObjectCELL_IDecalRefFunctor_dtor
 
 // @f4 0x1403b6400
-namespace ns_TESObjectCELL_ForEachDecalRef {
 extern "C" {
     extern void BSTArray_ForEach_TESObjectCELL(void* rcx);
 }
@@ -8700,7 +8617,6 @@ extern "C" void TESObjectCELL_ForEachDecalRef(void* rcx)
         BSTArray_ForEach_TESObjectCELL(adjusted_ptr);
     }
 }
-}   // namespace ns_TESObjectCELL_ForEachDecalRef
 
 // @f4 0x1403b6420
 namespace ns_TESObjectCELL_RemoveReference {
@@ -9130,13 +9046,11 @@ void Container::TESObjectCELL_FillNodeToPortalGraphRefMap(void* arg) throw()
 }   // namespace ns_TESObjectCELL_FillNodeToPortalGraphRefMap
 
 // @f4 0x1403b7b20
-namespace ns_TESObjectCELL_QNonOccluderCombinedObjectBit {
 // src: reasoned — constant 0x80000000 (sign bit of a 32-bit mask)
 unsigned int TESObjectCELL_QNonOccluderCombinedObjectBit()
 {
     return 0x80000000u;
 }
-}   // namespace ns_TESObjectCELL_QNonOccluderCombinedObjectBit
 
 // @f4 0x1403b81d0
 namespace ns_TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager {
@@ -9588,12 +9502,10 @@ void TESObjectCELL_SetAutoWater(Holder* holder, RefCounted* object)
 }   // namespace ns_TESObjectCELL_SetAutoWater
 
 // @f4 0x1403b8e00
-namespace ns_TESObjectCELL_QAutoWater {
 void *TESObjectCELL_QAutoWater(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x88);
 }
-}   // namespace ns_TESObjectCELL_QAutoWater
 
 // @f4 0x1403b8e10
 namespace ns_TESObjectCELL_SetWaterObjectsDisabled {
@@ -10319,7 +10231,6 @@ void TESObjectCELL_AddDecal(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __i
 }   // namespace ns_TESObjectCELL_AddDecal
 
 // @f4 0x1403bb640
-namespace ns_TESObjectCELL_SetWorldSpace {
 // Reasoned: sets the object at 0xc8 unless flag 1 (at 0x40) is set.
 struct TESObjectCELL_SetWorldSpace_Object
 {
@@ -10336,7 +10247,6 @@ void TESObjectCELL_SetWorldSpace_Object::TESObjectCELL_SetWorldSpace(void* value
     if (!(flags & 1))
         object = value;
 }
-}   // namespace ns_TESObjectCELL_SetWorldSpace
 
 // @f4 0x1403bb8f0
 namespace ns_TESObjectCELL_GetTempDataOffset {
@@ -10481,7 +10391,6 @@ uint32_t TESObjectCELL::TESObjectCELL_GetInteriorOffset(TESFile* apFile)
 }   // namespace ns_TESObjectCELL_GetInteriorOffset
 
 // @f4 0x1403bba90
-namespace ns_TESObjectCELL_SetInteriorOffset {
 // When the object is active: if the reference (or its base object) is the object's own owner, stores the value in the
 // owner's extra data; otherwise forwards the value to the reference.
 
@@ -10549,17 +10458,14 @@ void ValueOwner::TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t
 		a_target->TESFile_SetInteriorOffsetForCell(this, a_value);
 	}
 }
-}   // namespace ns_TESObjectCELL_SetInteriorOffset
 
 // @f4 0x1403bc430
-namespace ns_TESObjectCELL_GetHoursToClearCorpses {
 extern uint32_t TESObjectCELL_iHoursToClearCorpses_uValue_str;
 
 uint32_t TESObjectCELL_GetHoursToClearCorpses()
 {
     return TESObjectCELL_iHoursToClearCorpses_uValue_str;
 }
-}   // namespace ns_TESObjectCELL_GetHoursToClearCorpses
 
 // @f4 0x1403bc440
 extern uint64_t HoursToRespawnCellMult_DO_pForm;
@@ -10849,7 +10755,6 @@ void TextureSource::TESObjectCELL_GetInteriorLocalMapTextureName(TextureName* na
 }   // namespace ns_TESObjectCELL_GetInteriorLocalMapTextureName
 
 // @f4 0x1403bc9d0
-namespace ns_TESObjectCELL_GetScaleBasedOnLocation {
 namespace region3102 {
 struct RegionData;struct RegionQuery;struct RegionDataRecord;
 struct RegionBoundary {unsigned TESRegionPointList_GetDistanceInsideAtMax();unsigned GetNext(){return TESRegionPointList_GetDistanceInsideAtMax();}float TESRegionPointList_GetScaleBasedOnLocation(void*,float);};
@@ -10968,7 +10873,6 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
 }
 
 }
-}   // namespace ns_TESObjectCELL_GetScaleBasedOnLocation
 
 // @f4 0x1403bce30
 namespace ns_TESObjectCELL_IsPointInCellExterior {
@@ -11053,13 +10957,11 @@ bool CellCoordinateVolume::ContainsPosition(const float* position)
 }   // namespace ns_TESObjectCELL_IsPointInCellExterior
 
 // @f4 0x1403bced0
-namespace ns_TESObjectCELL_IsParentForm {
 // Always true (a trivial override).
 bool TESObjectCELL_IsParentForm()
 {
     return true;
 }
-}   // namespace ns_TESObjectCELL_IsParentForm
 
 // @f4 0x1403bcee0
 namespace ns_TESObjectCELL_IsFormTypeChild {
@@ -12228,7 +12130,6 @@ void SetThreadProcessingFlag(uint8_t value) { TESObjectCELL_bLoadingTempData = v
 }   // namespace ns_TESObjectCELL_SetLoadingTempData
 
 // @f4 0x1403be980
-namespace ns_TESObjectCELL_RENDER_DATA_ctor {
 // src: reasoned name
 struct Limits {
     uint32_t first;
@@ -12252,7 +12153,6 @@ Limits* Limits::TESObjectCELL_RENDER_DATA_ctor()
     count = 8;
     return this;
 }
-}   // namespace ns_TESObjectCELL_RENDER_DATA_ctor
 
 // @f4 0x1403be9c0
 namespace ns_TESObjectCELL_RENDER_TEST_DATA_ctor {
@@ -12733,7 +12633,6 @@ void TESObjectCELL_SaveRenderFailureData(SceneReport *report) {
 }   // namespace ns_TESObjectCELL_SaveRenderFailureData
 
 // @f4 0x1403c0960
-namespace ns_TESObjectCELL_GetNorthRotation {
 struct TESObjectCELL_GetNorthRotation_Data;
 float ExtraDataList_GetNorthRotation(TESObjectCELL_GetNorthRotation_Data* data);
 
@@ -12762,7 +12661,6 @@ float TESObjectCELL_GetNorthRotation_Object::TESObjectCELL_GetNorthRotation() co
         return ExtraDataList_GetNorthRotation(data);
     return base->value;
 }
-}   // namespace ns_TESObjectCELL_GetNorthRotation
 
 // @f4 0x1403c0990
 namespace ns_TESObjectCELL_CheckSaveGame {
@@ -13339,7 +13237,6 @@ unsigned TESObjectCELL_GetSeenValue(const Point* position) {
 }   // namespace ns_TESObjectCELL_GetSeenValue
 
 // @f4 0x1403c1ff0
-namespace ns_TESObjectCELL_IsRefListLocked {
 // Reasoned: whether the count at 0xc4 is nonzero.
 struct TESObjectCELL_IsRefListLocked_Object
 {
@@ -13353,7 +13250,6 @@ bool TESObjectCELL_IsRefListLocked_Object::TESObjectCELL_IsRefListLocked() const
 {
     return count != 0;
 }
-}   // namespace ns_TESObjectCELL_IsRefListLocked
 
 // @f4 0x1403c2010
 void TESObjectREFR_Events_SendCellFullyLoaded();
@@ -13482,7 +13378,6 @@ void Owner::TESObjectCELL_ClearQueuedRefCount()
 }   // namespace ns_TESObjectCELL_ClearQueuedRefCount
 
 // @f4 0x1403c2150
-namespace ns_TESObjectCELL_IncQueuedRefCount {
 struct TESObjectCELL_IncQueuedRefCount_Shared
 {
     uint8_t       unk000[0x204];
@@ -13502,10 +13397,8 @@ void TESObjectCELL_IncQueuedRefCount_Owner::TESObjectCELL_IncQueuedRefCount()
 {
     _InterlockedIncrement(&shared->counter);
 }
-}   // namespace ns_TESObjectCELL_IncQueuedRefCount
 
 // @f4 0x1403c2170
-namespace ns_TESObjectCELL_DecQueuedRefCount {
 // Shared runtime data with a use counter at 0x204.
 struct SharedRuntime
 {
@@ -13532,7 +13425,6 @@ void RuntimeUser::TESObjectCELL_DecQueuedRefCount()
             runtime->useCount = 0;
     }
 }
-}   // namespace ns_TESObjectCELL_DecQueuedRefCount
 
 // @f4 0x1403c21b0
 namespace ns_TESObjectCELL_GetCriticalQueuedRefCount {
@@ -13585,7 +13477,6 @@ void Owner::TESObjectCELL_ClearCriticalQueuedRefCount()
 }   // namespace ns_TESObjectCELL_ClearCriticalQueuedRefCount
 
 // @f4 0x1403c21f0
-namespace ns_TESObjectCELL_IncCriticalQueuedRefCount {
 struct TESObjectCELL_IncCriticalQueuedRefCount_Shared
 {
     uint8_t       unk000[0x200];
@@ -13605,10 +13496,8 @@ void TESObjectCELL_IncCriticalQueuedRefCount_Owner::TESObjectCELL_IncCriticalQue
 {
     _InterlockedIncrement(&shared->counter);
 }
-}   // namespace ns_TESObjectCELL_IncCriticalQueuedRefCount
 
 // @f4 0x1403c2210
-namespace ns_TESObjectCELL_DecCriticalQueuedRefCount {
 // Shared state whose use count sits at 0x200.
 struct SharedState {
     uint64_t unk00;
@@ -13720,7 +13609,6 @@ void StateOwner::TESObjectCELL_DecCriticalQueuedRefCount()
         }
     }
 }
-}   // namespace ns_TESObjectCELL_DecCriticalQueuedRefCount
 
 // @f4 0x1403c2250
 namespace ns_TESObjectCELL_GetQueuedDistantRefCount {
@@ -14420,7 +14308,6 @@ void FlagOwner::TESObjectCELL_SetLightingTemplateInheritanceFlag(uint32_t mask, 
 }   // namespace ns_TESObjectCELL_SetLightingTemplateInheritanceFlag
 
 // @f4 0x1403c2d00
-namespace ns_TESObjectCELL_GetVisibilityData {
 struct TESObjectCELL_GetVisibilityData_Data
 {
     uint8_t unk00[0x10];
@@ -14444,7 +14331,6 @@ void* TESObjectCELL_GetVisibilityData_Object::TESObjectCELL_GetVisibilityData() 
         return data->value;
     return NULL;
 }
-}   // namespace ns_TESObjectCELL_GetVisibilityData
 
 // @f4 0x1403c2d20
 namespace ns_TESObjectCELL_GetPrecomputedVisibilityData {
@@ -15466,7 +15352,6 @@ void Locker::Lock()
 }   // namespace ns_TESObjectCELL_CellRefLockEnter
 
 // @f4 0x1403c47c0
-namespace ns_TESObjectCELL_CellRefLockLeave {
 class RecursiveLockOwner {
 public:
     void ReleaseLock();
@@ -15488,7 +15373,6 @@ void RecursiveLockOwner::ReleaseLock()
     }
     _InterlockedDecrement(&lockValue);
 }
-}   // namespace ns_TESObjectCELL_CellRefLockLeave
 
 // @f4 0x1403c5080
 namespace ns_TESObjectCELL_InitStatics {
@@ -17863,7 +17747,6 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arspNode)
 }
 
 // @f4 0x1403c84b0
-namespace ns_TESObjectCELL_lambda_5939b18c_operator_call {
 extern "C" bool bhkNPCollisionObject_HasInstance(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 
@@ -17882,7 +17765,6 @@ extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* obj
     }
     return 0;
 }
-}   // namespace ns_TESObjectCELL_lambda_5939b18c_operator_call
 
 // @f4 0x1403c8550
 namespace ns_TESObjectCELL_lambda_9d229b4f_operator_call {
@@ -18191,7 +18073,6 @@ bool AttachToPortalInRoom(TESObjectCELL *const apCell, BSMultiBoundNode *const a
 }   // namespace ns_AttachToPortalInRoom
 
 // @f4 0x1403c88f0
-namespace ns_CheckRefAgainstBound {
 uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 
 bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
@@ -18204,7 +18085,6 @@ bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoun
     }
     return static_cast<bool>(0);
 }
-}   // namespace ns_CheckRefAgainstBound
 
 // @f4 0x1403c8920
 namespace ns_AttemptPortalListAttach {
@@ -19197,7 +19077,6 @@ int TESObjectCELL_lambda_30017407_operator_call(const FlickerFunctor* self,
 }   // namespace ns_TESObjectCELL_lambda_30017407_operator_call
 
 // @f4 0x1403c9ea0
-namespace ns_TESObjectCELL_lambda_bda5cc1b_operator_call {
 struct ObjectFlagBits
 {
     uint64_t lowFlags : 32;
@@ -19257,10 +19136,8 @@ int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* object)
     }
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_bda5cc1b_operator_call
 
 // @f4 0x1403c9f10
-namespace ns_TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl {
 struct SceneNode;
 
 struct SceneNodeBase {
@@ -19353,7 +19230,6 @@ int TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl(SceneNode* node)
     target->flags108 |= bit37;
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl
 
 // @f4 0x1403c9fb0
 namespace ns_TESObjectCELL_lambda_4406c6e1_operator_call {
@@ -20178,7 +20054,6 @@ uint32_t ObjectVisitor::TESObjectCELL_lambda_c8770e55_operator_call(SourceObject
 }   // namespace ns_TESObjectCELL_lambda_c8770e55_operator_call
 
 // @f4 0x1403cc3e0
-namespace ns_TESObjectCELL_lambda_9ff6a16c_operator_call {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -20217,7 +20092,6 @@ uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(uint64_t self, uint64_t apG
     }
     return 0;
 }
-}   // namespace ns_TESObjectCELL_lambda_9ff6a16c_operator_call
 
 // @f4 0x1403cc480
 namespace ns_TESObjectCELL_lambda_afb79482_operator_call {
@@ -20771,7 +20645,6 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_helper_func_cdecl()
 }   // namespace ns_TESObjectCELL_lambda_d3d174a3_helper_func_cdecl
 
 // @f4 0x1403cd180
-namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Add_Actor {
 // The reference-counted value that is installed.  src: reasoned name
 struct RefValue
 {
@@ -20801,7 +20674,6 @@ int BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Add_Actor(SlotOwn
     }
     return self->m_iField38 - 1;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Add_Actor
 
 // @f4 0x1403cd1c0
 namespace ns_BSTObjectArena_Add_BSLeafAnimNode {
@@ -21111,7 +20983,6 @@ uint32_t BSCRC32_CRC_NiNode_BSIntToType(uint64_t* source, uint32_t scale, uint32
 }   // namespace ns_BSCRC32_CRC_NiNode_BSIntToType
 
 // @f4 0x1403cd640
-namespace ns_BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21123,7 +20994,6 @@ uint32_t BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL(uint64_t* value, uint32_t se
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL
 
 // @f4 0x1403cd660
 namespace ns_BSCRC32_CRC_bhkPhysicsSystem_BSIntToType {
@@ -21739,7 +21609,6 @@ void BSTArray<NiPoint3, BSScrapArrayAllocator>::ConstructItems<const NiPoint3&>(
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3
 
 // @f4 0x1403ce4e0
-namespace ns_Find_TESObjectCELL {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -21754,7 +21623,6 @@ int32_t Find_TESObjectCELL(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectCELL
 
 // @f4 0x1403ce610
 namespace ns_BSTSetBase_ForEach_BGSWaterCollisionManager {
@@ -22276,7 +22144,6 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92(Elem
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92
 
 // @f4 0x1403cea90
-namespace ns_BSTSetBase_ForEach_lambda_b592087f {
 void BSTScatterTableBase_ForEachImpl_lambda_b592087f(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_b592087f(void* self, void* value)
@@ -22284,7 +22151,6 @@ void BSTSetBase_ForEach_lambda_b592087f(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_b592087f((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_b592087f
 
 // @f4 0x1403ceab0
 namespace ns_BSTSetBase_ForEach_lambda_bb39035f {

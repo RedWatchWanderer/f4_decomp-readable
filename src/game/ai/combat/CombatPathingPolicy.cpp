@@ -437,7 +437,6 @@ void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t self,
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest
 
 // @f4 0x1411ece20
-namespace ns_CombatPathingSearchPolicyStandard_Setup_Actor {
 // Actor queried for its combat state; the ninety-first virtual function is one of the queries.
 class Actor
 {
@@ -562,10 +561,8 @@ void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* ac
         flag14 = actor->IsInCombatState();
     }
 }
-}   // namespace ns_CombatPathingSearchPolicyStandard_Setup_Actor
 
 // @f4 0x1411ecfc0
-namespace ns_CombatPathingSearchPolicyStandard_LoadGame {
 // Stand-in types for the objects this routine touches.  It takes a ref-counted
 // resource from a local resolver object, records it on the owner and streams a
 // fixed identifier from the owner to a sink.
@@ -642,7 +639,6 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
 
     PathingStreamLoadGame_dtor(&resolver);
 }
-}   // namespace ns_CombatPathingSearchPolicyStandard_LoadGame
 
 // @f4 0x1411ed0b0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -900,7 +896,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingPolicy()
 }
 
 // @f4 0x142bed910
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -915,7 +910,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy
 
 // @f4 0x142bed970
 // Same code as 0x140043a30 (matched). Original name unknown.

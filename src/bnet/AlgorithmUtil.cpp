@@ -18,7 +18,6 @@ extern "C" void bnet_impl_AlgorithmUtil_LowerBound(void* self, void* rdx, uint32
 }
 
 // @f4 0x1425a80e0
-namespace ns_bnet_impl_AlgorithmUtil_Sort {
 struct Owner {
     int64_t count;
     void bnet_impl_AlgorithmUtil_Sort(uint8_t* flagPtr);
@@ -36,4 +35,3 @@ void Owner::bnet_impl_AlgorithmUtil_Sort(uint8_t* flagPtr)
     int64_t n = (last - first) >> 4;
     std_Sort_bnet_StringCountryPair_int64_lambda_57038108(first, last, n, flag);
 }
-}   // namespace ns_bnet_impl_AlgorithmUtil_Sort

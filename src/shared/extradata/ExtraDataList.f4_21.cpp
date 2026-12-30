@@ -7,7 +7,6 @@
 
 // @f4 0x1400a3d70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_AppendTo_ExtraFollower {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class ExtraFollower {
@@ -71,5 +70,4 @@ bool BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::AppendTo<Extr
     }
     return reserved;
 }
-}   // namespace ns_BSTArray_AppendTo_ExtraFollower
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -65,7 +65,6 @@ Object2* hkClassMemberAccessor_isOk(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkClassMemberAccessor_isOk
 
 // @f4 0x1419389b0
-namespace ns_hkClassMemberAccessor_getClassMember {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -85,7 +84,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMemberAccessor_getClassMe
 {
     return form;
 }
-}   // namespace ns_hkClassMemberAccessor_getClassMember
 
 // @f4 0x1419389c0
 namespace ns_hkClassMemberAccessor_asRaw {
@@ -161,7 +159,6 @@ hkBool& hkClassMemberAccessor::asBool(int index) const { return address[index]; 
 }   // namespace ns_hkClassMemberAccessor_asBool
 
 // @f4 0x141938a50
-namespace ns_hkClassMemberAccessor_asReal {
 // An array of 32-bit elements: the block pointer comes first.
 struct IntArray {
     int* m_data;   // +0x00
@@ -172,7 +169,6 @@ int* hkClassMemberAccessor_asReal(const IntArray* self, int index)
 {
     return self->m_data + index;
 }
-}   // namespace ns_hkClassMemberAccessor_asReal
 
 // @f4 0x141938a70
 namespace ns_hkClassMemberAccessor_asHalf {
@@ -274,7 +270,6 @@ short& hkClassMemberAccessor::asInt16(int index) const
 }
 
 // @f4 0x141938b50
-namespace ns_hkClassMemberAccessor_asUint16 {
 struct StrView16 {
     uint16_t* data;
 };
@@ -282,7 +277,6 @@ struct StrView16 {
 uint16_t* hkClassMemberAccessor_asUint16(StrView16* self, int32_t index) {
     return self->data + index;
 }
-}   // namespace ns_hkClassMemberAccessor_asUint16
 
 // @f4 0x141938b70
 // hkClassMemberAccessor_asInt8: hkClassMemberAccessor::asInt8(int index) const.
@@ -316,7 +310,6 @@ void* hkClassMemberAccessor_asSimpleArray(Table* table, int32_t index)
 }   // namespace ns_hkClassMemberAccessor_asSimpleArray
 
 // @f4 0x141938bb0
-namespace ns_hkClassMemberAccessor_asHomogeneousArray {
 struct Container {
     void* data;
 };
@@ -325,7 +318,6 @@ void* hkClassMemberAccessor_asHomogeneousArray(const Container* container, int i
 {
     return (char*)container->data + (int64_t)index * 3 * 8;
 }
-}   // namespace ns_hkClassMemberAccessor_asHomogeneousArray
 
 // @f4 0x141938bd0
 namespace ns_hkClassMemberAccessor_asVariant {

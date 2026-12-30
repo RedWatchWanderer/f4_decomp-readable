@@ -3092,7 +3092,6 @@ uint64_t hkDataArrayNative_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonAc
 }
 
 // @f4 0x1417daec0
-namespace ns_hkDataClassNative_getWorld {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -3107,7 +3106,6 @@ public:
 void* Unk::hkDataClassNative_getWorld() {
     return unk18;
 }
-}   // namespace ns_hkDataClassNative_getWorld
 
 // @f4 0x1417daed0
 namespace ns_hkDataObjectNative_hasMember {

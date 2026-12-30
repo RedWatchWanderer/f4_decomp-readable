@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1425a70d0
-namespace ns_bnet_impl_detail_FixedString_ctor_40_0_uint64 {
 struct bnet_impl_detail_FixedString_ctor_uint64;
 void bnet_impl_detail_FixedString_Append_40_0(bnet_impl_detail_FixedString_ctor_uint64* apThis);
 
@@ -29,11 +28,9 @@ bnet_impl_detail_FixedString_ctor_uint64::bnet_impl_detail_FixedString_ctor_uint
 {
 	bnet_impl_detail_FixedString_Append_40_0(this);
 }
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_40_0_uint64
 
 // @f4 0x1425a71c0
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_bnet_impl_detail_FixedString_Append_40_0 {
 #define _VARIADIC_MAX 10
 
 // src: REASONED 0x1425a71c0
@@ -78,11 +75,9 @@ void LocalFixedString::Append(const char* apData, size_t aSize)
 	if (aSize != 0 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
 		return bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
 }
-}   // namespace ns_bnet_impl_detail_FixedString_Append_40_0
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425a7780
-namespace ns_bnet_impl_detail_FixedString_c_str_40_0 {
 // A block whose second pointer slot sits at offset 0x10.
 struct OwnedBlockB {
     void* unk00;
@@ -95,7 +90,6 @@ void** bnet_impl_detail_FixedString_c_str_40_0(OwnedBlockB* self)
 {
     return &self->unk10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_c_str_40_0
 
 // @f4 0x1425a7790
 namespace ns_bnet_impl_detail_FixedString_c_str_100_0 {
@@ -128,7 +122,6 @@ void** bnet_impl_detail_FixedString_c_str_wchar_t_40(Accessor* self) {
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_40
 
 // @f4 0x1425a77b0
-namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_100 {
 // bnet_impl_detail_FixedString_c_str_wchar_t_100: returns address of the sub-object at offset 0x10.
 // src: reasoned name from the field-address-return shape.
 struct Self {
@@ -140,7 +133,6 @@ struct Self {
 void* bnet_impl_detail_FixedString_c_str_wchar_t_100(Self* self) {
     return &self->value10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_100
 
 // @f4 0x1425a77c0
 int bnet_impl_detail_FixedString_capacity_char_40(void* self) { return 39; }
@@ -162,7 +154,6 @@ int bnet_impl_detail_FixedString_capacity_wchar_t_100()
 }
 
 // @f4 0x1425a7880
-namespace ns_bnet_impl_detail_FixedString_data_100_0 {
 struct C {
     long long unk00;
     long long unk08;
@@ -173,10 +164,8 @@ void* bnet_impl_detail_FixedString_data_100_0(C* self)
 {
     return &self->unk10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_data_100_0
 
 // @f4 0x1425a7890
-namespace ns_bnet_impl_detail_FixedString_data_wchar_t_40 {
 // A block whose third pointer slot sits at offset 0x10.
 struct OwnedBlockD {
     void* unk00;
@@ -189,10 +178,8 @@ void** bnet_impl_detail_FixedString_data_wchar_t_40(OwnedBlockD* self)
 {
     return &self->unk10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_40
 
 // @f4 0x1425a78a0
-namespace ns_bnet_impl_detail_FixedString_data_wchar_t_100 {
 // A block whose third pointer slot sits at offset 0x10.
 struct OwnedBlockE {
     void* unk00;
@@ -205,7 +192,6 @@ void** bnet_impl_detail_FixedString_data_wchar_t_100(OwnedBlockE* self)
 {
     return &self->unk10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_100
 
 // @f4 0x1425a7930
 void bnet_impl_detail_FixedString_vFormat_100_0(void* apThis, const char* apFormat, va_list aArgs);
@@ -230,7 +216,6 @@ void* bnet_impl_detail_FixedString_format_wchar_t_100(void* apThis, const char* 
 }
 
 // @f4 0x1425a7a00
-namespace ns_bnet_impl_detail_FixedString_resize_40_0 {
 // A wide string with a fixed inline buffer of 39 characters plus the terminator.
 struct FixedWideString {
     void* pHeap;
@@ -251,7 +236,6 @@ void bnet_impl_detail_FixedString_resize_40_0(FixedWideString* self, size_t newL
     }
     self->length = clamped;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_resize_40_0
 
 // @f4 0x1425a7b50
 namespace ns_bnet_impl_detail_FixedString_vFormat_100_0 {

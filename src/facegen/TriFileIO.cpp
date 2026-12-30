@@ -1564,7 +1564,6 @@ bool WordArray::BSTArray_short_BSTArrayHeapAllocator_SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429365b0
-namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize {
 extern "C" bool BSScrapArrayAllocator_Allocate(void* self, uint32_t count, uint32_t elementSize);
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* self, uint32_t count, uint32_t oldCount,
                               uint32_t unused4, uint32_t unused5, uint32_t elementSize);
@@ -1629,7 +1628,6 @@ bool SetElementCount(ElementArray* self, uint32_t count)
 finish:
     return result;
 }
-}   // namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize
 
 // @f4 0x1429366b0
 namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize {

@@ -7,7 +7,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1422e5680
-namespace ns_Scaleform_GFx_ZlibSupport_CreateZlibFile {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform
@@ -60,4 +59,3 @@ Scaleform::File* Scaleform_GFx_ZlibSupport_CreateZlibFile(Scaleform::GFx::ZlibSu
         return new (memory) Scaleform::GFx::ZLibFile(file);
     return nullptr;
 }
-}   // namespace ns_Scaleform_GFx_ZlibSupport_CreateZlibFile

@@ -23,7 +23,6 @@
 #include "shared/Form.h"
 
 // @f4 0x141105e40
-namespace ns_CombatBehaviorEquip_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -37,10 +36,8 @@ PairB220* CombatBehaviorEquip_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorEquip_lambda_3763db3e_ctor
 
 // @f4 0x141105e60
-namespace ns_CombatBehaviorEquip_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -63,17 +60,14 @@ bool HolderStub::CombatBehaviorEquip_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorEquip_lambda_3763db3e_operator_call
 
 // @f4 0x141105ea0
-namespace ns_CombatBehaviorEquip_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorEquip_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorEquip_lambda_3917b636_ctor
 
 // @f4 0x141105eb0
 namespace ns_CombatBehaviorEquip_lambda_3917b636_operator_call {
@@ -464,7 +458,6 @@ void ValueRecord::CombatBehaviorEquipContext_LoadGame(LoadSource* a_source)
 }   // namespace ns_CombatBehaviorEquipContext_LoadGame
 
 // @f4 0x1411067c0
-namespace ns_CombatBehaviorEquipRangedWeapon_Enter {
 void CombatBehaviorEquipObject_Enter();
 
 void CombatBehaviorEquipRangedWeapon_Enter(void)
@@ -472,7 +465,6 @@ void CombatBehaviorEquipRangedWeapon_Enter(void)
     CombatBehaviorEquipObject_Enter();
     return;
 }
-}   // namespace ns_CombatBehaviorEquipRangedWeapon_Enter
 
 // @f4 0x1411069a0
 namespace ns_CombatBehaviorEquipSpell_Update {
@@ -1062,7 +1054,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorEquip
 
 // @f4 0x142abd140
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorEquip {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1070,7 +1061,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorEquip
 
 // @f4 0x142abd150
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip {
@@ -1138,7 +1128,6 @@ void init_DEG_1_CombatBehaviorEquip()
 }   // namespace ns_init_DEG_1_CombatBehaviorEquip
 
 // @f4 0x142abd1d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorEquip {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorEquip[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1146,7 +1135,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorEquip()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorEquip, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorEquip
 
 // @f4 0x142abd1e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorEquip {

@@ -4,7 +4,6 @@
 #include "TESForm.h"
 
 // @f4 0x1401599b0
-namespace ns_TESFullName_GetFullName_TESForm {
 // src: PC_PDB_2019 0x1401599b0 (TESFullName::GetFullName, Shared/FormComponents/TESFullName.cpp)
 // The display name of any form: forms with a TESFullName component answer themselves; any other form is looked up in
 // the form -> name map, and an empty string is returned when it has no entry.
@@ -130,4 +129,3 @@ const char* TESFullName::GetFullName(const TESForm* apObj)
     }
     return result;
 }
-}   // namespace ns_TESFullName_GetFullName_TESForm

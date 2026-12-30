@@ -286,7 +286,6 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const MenuOpenClos
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent
 
 // @f4 0x140a91600
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x218];
@@ -303,7 +302,6 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, vo
     HUDQuickContainerDataModel_UpdateRolloverSuppressed(reinterpret_cast<char*>(record) - 0x18);
     return 0;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent
 
 // @f4 0x140a918f0
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent {

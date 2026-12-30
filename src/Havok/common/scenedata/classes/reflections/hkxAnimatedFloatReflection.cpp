@@ -49,7 +49,6 @@ void* getVtablehkxAnimatedFloat()
 }
 
 // @f4 0x141ab9380
-namespace ns_hkEnum_hkxAttribute_Hint_unsigned_char_ctor {
 // src: PC_PDB_2019 0x141ab9380  hkEnum<hkxAttribute::Hint,unsigned char>::hkEnum<hkxAttribute::Hint,unsigned char>()
 struct hkEnum_hkxAttribute_Hint_unsigned_char_ctor
 {
@@ -59,7 +58,6 @@ struct hkEnum_hkxAttribute_Hint_unsigned_char_ctor
 hkEnum_hkxAttribute_Hint_unsigned_char_ctor::hkEnum_hkxAttribute_Hint_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkxAttribute_Hint_unsigned_char_ctor
 
 // @f4 0x141ab9390
 namespace ns_hkxAnimatedFloat_ctor {

@@ -142,7 +142,6 @@ void BSPlatform::BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId)
 }   // namespace ns_BSPlatform_BSBNetAccountInfo_AcceptLegalDocument
 
 // @f4 0x14256be90
-namespace ns_BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments {
 struct Object;
 
 struct Object
@@ -157,7 +156,6 @@ void BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments(Object* apArg1)
 {
     BSTArray_int_BSTArrayHeapAllocator_CopyTo_int_BSTArrayHeapAllocator(&apArg1->m28);
 }
-}   // namespace ns_BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments
 
 // @f4 0x14256bea0
 namespace ns_BSPlatform_BSBNetAccountInfo_Clear {
@@ -293,7 +291,6 @@ bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize)
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x14256c1d0
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -311,10 +308,8 @@ void* BSTArray_int_BSTArrayHeapAllocator_begin(Source* self, void* out)
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_begin
 
 // @f4 0x14256c1f0
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_end {
 struct SourceStruct {
     uint64_t unk00;
     uint64_t unk08;
@@ -336,7 +331,6 @@ extern "C" uint64_t* BSTArray_int_BSTArrayHeapAllocator_end(SourceStruct* self, 
 
     return dest;
 }
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_end
 
 // @f4 0x142b40be0
 extern float DEG_1_BSBNetAccountInfo;

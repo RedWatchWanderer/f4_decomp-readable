@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c74f30
-namespace ns_NiPSysModifierActiveCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysModifierActiveCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysModifierActiveCtlr_CreateObject

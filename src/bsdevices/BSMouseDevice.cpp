@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141b32360
-namespace ns_BSMouseDevice_ctor {
 extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
 extern int8_t BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern uint64_t MouseMapString;
@@ -65,10 +64,8 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
     }
     return (BSMouseDevice*)(self);
 }
-}   // namespace ns_BSMouseDevice_ctor
 
 // @f4 0x141b323e0
-namespace ns_BSMouseDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -100,4 +97,3 @@ Obj* BSMouseDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BSMouseDevice_scalar_deleting_dtor

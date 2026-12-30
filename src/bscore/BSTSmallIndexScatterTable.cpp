@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b16950
-namespace ns_BSTSmallIndexScatterTableUtil_RoundUp {
 // Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
 unsigned int RoundUpToPowerOfTwo(unsigned int value)
 {
@@ -21,7 +20,6 @@ unsigned int RoundUpToPowerOfTwo(unsigned int value)
     value |= value >> 16;
     return value + 1;
 }
-}   // namespace ns_BSTSmallIndexScatterTableUtil_RoundUp
 
 // @f4 0x141b16980
 // Reasoned: fills a run of 32-bit values with -1.

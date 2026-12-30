@@ -4,7 +4,6 @@
 #include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d90130
-namespace ns_bhkUtilFunctions_lambda_b4a1bce6_operator_call {
 struct hknpBodyId
 {
     int m_value;
@@ -122,7 +121,6 @@ int lambda_b4a1bce699ae2103dfbf5a0517b8dc94::operator()(bhkNPCollisionObject* ap
     }
     return 0;
 }
-}   // namespace ns_bhkUtilFunctions_lambda_b4a1bce6_operator_call
 
 // @f4 0x141d91060
 namespace ns_GetDirectionUp_lambda_51162b4a {

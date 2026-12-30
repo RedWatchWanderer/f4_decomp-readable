@@ -98,7 +98,6 @@ int XML_GetIdAttributeIndex(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetIdAttributeIndex
 
 // @f4 0x142355bc0
-namespace ns_XML_SetElementHandler {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60;
@@ -112,10 +111,8 @@ void SetRecordObjectPair(Record* record, void* first, void* second)
     record->first = first;
     record->second = second;
 }
-}   // namespace ns_XML_SetElementHandler
 
 // @f4 0x142355bd0
-namespace ns_XML_SetStartElementHandler {
 // Object holding a pointer-sized handle at 0x68.
 struct HandleHolder {
     uint64_t unk00;  // 0x00
@@ -138,7 +135,6 @@ void XML_SetStartElementHandler(HandleHolder* object, void* handle)
 {
     object->handle = handle;
 }
-}   // namespace ns_XML_SetStartElementHandler
 
 // @f4 0x142355be0
 namespace ns_XML_SetEndElementHandler {
@@ -398,7 +394,6 @@ void XML_SetExternalEntityRefHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetExternalEntityRefHandler
 
 // @f4 0x142355d10
-namespace ns_XML_SetExternalEntityRefHandlerArg {
 // Reasoned: sets the owner at 0xe8 (itself when none is given).
 struct XML_SetExternalEntityRefHandlerArg_Object
 {
@@ -412,7 +407,6 @@ void XML_SetExternalEntityRefHandlerArg_Object::XML_SetExternalEntityRefHandlerA
 {
     owner = o ? o : this;
 }
-}   // namespace ns_XML_SetExternalEntityRefHandlerArg
 
 // @f4 0x142355d30
 namespace ns_XML_SetSkippedEntityHandler {
@@ -557,7 +551,6 @@ uint32_t XML_SetHashSalt(uint64_t arg1, uint64_t arg2)
 }
 
 // @f4 0x142355f70
-namespace ns_XML_StopParser {
 struct Actor
 {
     uint8_t unknown000[0x220];
@@ -598,7 +591,6 @@ int XML_StopParser(Actor* actor, bool enable)
         return 1;
     }
 }
-}   // namespace ns_XML_StopParser
 
 // @f4 0x142355fe0
 namespace ns_XML_GetParsingStatus {
@@ -634,7 +626,6 @@ int XML_GetErrorCode(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetErrorCode
 
 // @f4 0x142356000
-namespace ns_XML_GetCurrentByteIndex {
 // Reasoned: the current read address (base at 0x228 plus the consumed bytes, truncated), or -1 without a base.
 struct XML_GetCurrentByteIndex_Reader
 {
@@ -654,7 +645,6 @@ int32_t XML_GetCurrentByteIndex_Reader::XML_GetCurrentByteIndex() const
         return (int32_t)(uintptr_t)(base + (uint32_t)(end - left));
     return -1;
 }
-}   // namespace ns_XML_GetCurrentByteIndex
 
 // @f4 0x142356020
 namespace ns_XML_GetCurrentByteCount {
@@ -818,7 +808,6 @@ void hashTableIterInit(TargetStruct* a, SourceStruct* b) {
 }   // namespace ns_hashTableIterInit
 
 // @f4 0x142356fc0
-namespace ns_hashTableIterNext {
 // src: PC_PDB_2019 0x142356fc0
 struct Stack
 {
@@ -836,7 +825,6 @@ void* hashTableIterNext(Stack* self)
     }
     return nullptr;
 }
-}   // namespace ns_hashTableIterNext
 
 // @f4 0x142357020
 namespace ns_poolClear {
@@ -940,7 +928,6 @@ extern "C" void poolDestroy(Cls* self)
 }   // namespace ns_poolDestroy
 
 // @f4 0x1423574f0
-namespace ns_build_model {
 struct Inner {
     uint8_t pad0[0x150];
     uint32_t offset;
@@ -973,7 +960,6 @@ void* Builder::build_model()
     build_node(this, 0, mem, &cur, &endp);
     return mem;
 }
-}   // namespace ns_build_model
 
 // @f4 0x142357b40
 namespace ns_initializeEncoding {
@@ -2373,7 +2359,6 @@ void XML_ParserCreate(void* apArg1)
 }
 
 // @f4 0x14235e770
-namespace ns_XML_ParserCreateNS {
 // Reasoned: XML_ParserCreate_MM with no first value and the byte passed by address.
 struct XML_ParserCreateNS_Object
 {
@@ -2386,4 +2371,3 @@ void* XML_ParserCreateNS_Object::XML_ParserCreateNS(uint8_t value)
     uint8_t copy = value;
     return XML_ParserCreate_MM(NULL, &copy);
 }
-}   // namespace ns_XML_ParserCreateNS

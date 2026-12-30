@@ -17,7 +17,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x141741790
-namespace ns_hkbBehaviorGraph_computeTimestepForActiveNodes {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?computeTimestepForActiveNodes@hkbBehaviorGraph@@AEAAXMPEAM@Z
@@ -235,4 +234,3 @@ void hkbBehaviorGraph::computeTimestepForActiveNodes(float rootTimestep, float* 
         }
     }
 }
-}   // namespace ns_hkbBehaviorGraph_computeTimestepForActiveNodes

@@ -8,7 +8,6 @@
 #include "types/hknpFixedClosestHitCollector.h"
 
 // @f4 0x141e1a950
-namespace ns_hknpFixedClosestHitCollector_hasHit {
 struct Object;
 
 struct Object
@@ -22,7 +21,6 @@ bool hknpFixedClosestHitCollector_hasHit(Object* apArg1)
 {
     return (apArg1->m28 != 0);
 }
-}   // namespace ns_hknpFixedClosestHitCollector_hasHit
 
 // @f4 0x141e1a960
 
@@ -32,7 +30,6 @@ int hknpFixedClosestHitCollector::getNumHits() const
 }
 
 // @f4 0x141e1a970
-namespace ns_hknpFixedClosestHitCollector_getHits {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -80,7 +77,6 @@ void * Object20::hknpFixedClosestHitCollector_getHits()
 {
     return this->unk20;
 }
-}   // namespace ns_hknpFixedClosestHitCollector_getHits
 
 // @f4 0x141e1a980
 namespace ns_hknpFixedClosestHitCollector_reset {

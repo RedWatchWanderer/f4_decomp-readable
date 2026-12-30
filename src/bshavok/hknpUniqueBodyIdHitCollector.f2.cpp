@@ -30,7 +30,6 @@
 #include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141db4c10
-namespace ns_hknpClosestUniqueBodyIdHitCollector_addHit {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?addHit@hknpClosestUniqueBodyIdHitCollector@@UEAAXAEBUhknpCollisionResult@@@Z
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuBSHavokPCH.h -Gd -TP
@@ -226,4 +225,3 @@ void hknpClosestUniqueBodyIdHitCollector::addHit(const hknpCollisionResult& arHi
         hknpAllHitsCollector::addHit(arHit);
     }
 }
-}   // namespace ns_hknpClosestUniqueBodyIdHitCollector_addHit

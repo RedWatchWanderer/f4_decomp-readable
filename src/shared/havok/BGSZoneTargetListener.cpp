@@ -599,7 +599,6 @@ KeyListNode58* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(KeyList58* 
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId
 
 // @f4 0x14062fff0
-namespace ns_BGSZoneTargetListener_AddZone {
 uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
     uint8_t *v1;
@@ -621,7 +620,6 @@ uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBody
     *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = v1;
     return v1;
 }
-}   // namespace ns_BGSZoneTargetListener_AddZone
 
 // @f4 0x140630040
 namespace ns_BGSZoneTargetListener_RemoveZoneEntry {
@@ -1332,7 +1330,6 @@ void TargetEntry::DataSetupFinished()
 }   // namespace ns_TargetEntry_DataSetupFinished
 
 // @f4 0x140630860
-namespace ns_bhkTTNode_GetEntry {
 struct BSTreeNode {
     uint64_t unk00;
     uint64_t unk08;
@@ -1346,7 +1343,6 @@ BSTreeNode* bhkTTNode_GetEntry(BSTreeNode* node, int key) {
         node = node->left;
     return node;
 }
-}   // namespace ns_bhkTTNode_GetEntry
 
 // @f4 0x140630880
 namespace ns_TargetEntry_GetTargetEntry {
@@ -1374,7 +1370,6 @@ TargetEntry* TargetEntry_GetTargetEntry(TargetEntry* entry, TargetHandle* ahTarg
 }   // namespace ns_TargetEntry_GetTargetEntry
 
 // @f4 0x1406308a0
-namespace ns_ZoneEntry_GetTargetEntry {
 struct Key
 {
     unsigned int value;
@@ -1402,10 +1397,8 @@ extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& key
         entry = entry->next;
     return entry;
 }
-}   // namespace ns_ZoneEntry_GetTargetEntry
 
 // @f4 0x1406308c0
-namespace ns_ZoneEntry_GetZoneEntry_hknpBodyId {
 // Reasoned: a singly linked list of entries keyed by id.
 struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
 {
@@ -1423,7 +1416,6 @@ ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEn
     }
     return node;
 }
-}   // namespace ns_ZoneEntry_GetZoneEntry_hknpBodyId
 
 // @f4 0x1406308e0
 namespace ns_bhkTTNode_QBodyId {
@@ -1661,7 +1653,6 @@ void UpdateFlagMask(Record* record, unsigned int mask, bool enabled)
 }   // namespace ns_bhkTTNode_SetFlags
 
 // @f4 0x140630a40
-namespace ns_TargetEntry_SetMaterialAtHit {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[64];
@@ -1670,7 +1661,6 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void TargetEntry_SetMaterialAtHit(Owner* p, int value) { p->value = value; }
-}   // namespace ns_TargetEntry_SetMaterialAtHit
 
 // @f4 0x140630a50
 namespace ns_bhkTTNode_SetNext {
@@ -1765,7 +1755,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTarget
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener
 
 // @f4 0x1429d8f60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener {
 extern unsigned char EmptyIdentifierSC_BGSZoneTargetListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1773,7 +1762,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSZoneTargetListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener
 
 // @f4 0x1429d8f70
 extern float fHk2BSScaleSC_BGSZoneTargetListener;

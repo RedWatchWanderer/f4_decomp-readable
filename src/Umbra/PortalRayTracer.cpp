@@ -981,7 +981,6 @@ Query::ErrorCode PortalRayTracer::execute(VisibilityResult& result)
 #pragma pop_macro("UMBRA_PORTAL_REFERENCE_RASTER_SIZE")
 
 // @f4 0x142908100
-namespace ns_Umbra_PortalRayTracer_intersectAABB {
 struct RayPoint {
     float x, y, z;
 
@@ -1061,4 +1060,3 @@ bool Umbra_PortalRayTracer_intersectAABB(const RayQuery *query, RayPoint &lower,
     exitDistance = last;
     return first <= last;
 }
-}   // namespace ns_Umbra_PortalRayTracer_intersectAABB

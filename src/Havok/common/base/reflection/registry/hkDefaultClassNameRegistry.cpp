@@ -13,7 +13,6 @@
 #include "types/hkClassNameRegistry.h"
 
 // @f4 0x1417fb7b0
-namespace ns_hkDefaultClassNameRegistrycreate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -51,7 +50,6 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistrycreate()
 {
     return new hkDefaultClassNameRegistry;
 }
-}   // namespace ns_hkDefaultClassNameRegistrycreate
 
 // @f4 0x142ae1ed0
 extern "C" {

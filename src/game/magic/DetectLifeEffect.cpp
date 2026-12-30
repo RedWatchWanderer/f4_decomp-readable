@@ -229,7 +229,6 @@ unsigned char DetectLifeEffect_CheckTarget(Object* apThis)
 }   // namespace ns_DetectLifeEffect_CheckTarget
 
 // @f4 0x140c5a9b0
-namespace ns_DetectLifeEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -266,10 +265,8 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_DetectLifeEffect_Instantiate
 
 // @f4 0x140c5aa70
-namespace ns_DetectLifeEffect_Update {
 void ActiveEffect_DoStandardCustomSkillUsage();
 
 void DetectLifeEffect_Update(void)
@@ -277,7 +274,6 @@ void DetectLifeEffect_Update(void)
     ActiveEffect_DoStandardCustomSkillUsage();
     return;
 }
-}   // namespace ns_DetectLifeEffect_Update
 
 // @f4 0x142a95490
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
@@ -300,7 +296,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Detect
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect
 
 // @f4 0x142a954c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectLifeEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -308,7 +303,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectLifeEffect
 
 // @f4 0x142a954d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect {
@@ -382,7 +376,6 @@ void init_DEG_1_DetectLifeEffect()
 }   // namespace ns_init_DEG_1_DetectLifeEffect
 
 // @f4 0x142a95570
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect {
 extern unsigned char EmptyIdentifierSC_DetectLifeEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -390,7 +383,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DetectLifeEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect
 
 // @f4 0x142a95580
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect {
@@ -466,7 +458,6 @@ void init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect
 
 // @f4 0x142bd4db0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -481,7 +472,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect
 
 // @f4 0x142bd4e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect {

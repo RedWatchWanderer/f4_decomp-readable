@@ -39,7 +39,6 @@
 #include "types/MenuTopicManager.h"
 
 // @f4 0x1406c81b0
-namespace ns_BGSProcedureDialogue_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -53,10 +52,8 @@ PairB220* BGSProcedureDialogue_lambda_3763db3e_ctor(PairB220* self, void* first,
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureDialogue_lambda_3763db3e_ctor
 
 // @f4 0x1406c81d0
-namespace ns_BGSProcedureDialogue_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -79,17 +76,14 @@ bool HolderStub::BGSProcedureDialogue_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureDialogue_lambda_3763db3e_operator_call
 
 // @f4 0x1406c8210
-namespace ns_BGSProcedureDialogue_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureDialogue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureDialogue_lambda_3917b636_ctor
 
 // @f4 0x1406c8220
 namespace ns_BGSProcedureDialogue_lambda_3917b636_operator_call {
@@ -1451,7 +1445,6 @@ DialogueProcedure* BGSProcedureDialogue_scalar_deleting_dtor(DialogueProcedure* 
 
 // @f4 0x1406c92f0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1462,7 +1455,6 @@ void BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Destroy(void*, IProcedure
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406c9310
@@ -1486,7 +1478,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDialogueParamTypes(const vo
 }
 
 // @f4 0x1406c9340
-namespace ns_PlayerCharacter_GetPlayerGreetFlag {
 struct Flags
 {
 	char pad00[0xdfd];
@@ -1498,7 +1489,6 @@ bool PlayerCharacter_GetPlayerGreetFlag(const Flags* apThis)
 {
 	return apThis->ucField;
 }
-}   // namespace ns_PlayerCharacter_GetPlayerGreetFlag
 
 // @f4 0x1406c9350
 namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTopic {
@@ -1562,7 +1552,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes(co
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueParamTypes
 
 // @f4 0x1406c93b0
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureDialogueParamTypes {
 extern "C" {
     extern void* kProcedureDialogueParamTypes_0_pTypeCheck[];
 }
@@ -1571,7 +1560,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureDialogueParamTyp
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureDialogueParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureDialogueParamTypes
 
 // @f4 0x1406c93d0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueParamTypes {
@@ -1942,7 +1930,6 @@ void init_DEG_1_BGSProcedureDialogue()
 }   // namespace ns_init_DEG_1_BGSProcedureDialogue
 
 // @f4 0x142a58910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureDialogue {
 extern unsigned char EmptyIdentifierSC_BGSProcedureDialogue[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1950,7 +1937,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureDialogue()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureDialogue, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureDialogue
 
 // @f4 0x142a58920
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureDialogue {
@@ -2116,7 +2102,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureDialogue()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureDialogue
 
 // @f4 0x142bb9530
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureDialogue {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2131,7 +2116,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureDialogue
 
 // @f4 0x142bb9590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureDialogue {

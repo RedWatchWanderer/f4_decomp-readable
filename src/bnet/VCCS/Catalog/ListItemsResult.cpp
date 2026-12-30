@@ -6,7 +6,6 @@
 #include <vector>
 
 // @f4 0x14268f540
-namespace ns_bnet_VCCS_Catalog_ListItemsResult_ctor {
 struct Callback
 {
     void* ctx;
@@ -37,10 +36,8 @@ Holder* bnet_VCCS_Catalog_ListItemsResult_ctor(Holder* self, Callback c, const P
     self->p = pp;
     return self;
 }
-}   // namespace ns_bnet_VCCS_Catalog_ListItemsResult_ctor
 
 // @f4 0x14268f950
-namespace ns_bnet_VCCS_Catalog_ListItemsResult_dtor {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
     void* next;                      // 0x00
@@ -58,10 +55,8 @@ void bnet_VCCS_Catalog_ListItemsResult_dtor(OwnerSlot58A* self)
         self->next = NULL;
     }
 }
-}   // namespace ns_bnet_VCCS_Catalog_ListItemsResult_dtor
 
 // @f4 0x142690a40
-namespace ns_bnet_VCCS_Catalog_ListItemsResult_operator_assign {
 struct Object;
 struct Object2;
 
@@ -100,4 +95,3 @@ Object2* bnet_VCCS_Catalog_ListItemsResult_operator_assign(Object2* apArg1, Obje
     apArg1->m18 = apArg2->m18;
     return apArg1;
 }
-}   // namespace ns_bnet_VCCS_Catalog_ListItemsResult_operator_assign

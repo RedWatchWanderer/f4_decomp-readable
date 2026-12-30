@@ -4,7 +4,6 @@
 #include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140d0a110
-namespace ns_BGSSaveGameBuffer_ExpandBuffer {
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int etMemContextS;
 
@@ -102,4 +101,3 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
         }
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_ExpandBuffer

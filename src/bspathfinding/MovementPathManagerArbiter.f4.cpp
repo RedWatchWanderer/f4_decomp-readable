@@ -758,7 +758,6 @@ void MovementPathManagerArbiter::SetPath(const BSTSmartPointer<BSPathingSolution
 }   // namespace ns_MovementPathManagerArbiter_SetPath
 
 // @f4 0x1424ffd50
-namespace ns_MovementPathManagerArbiter_GetCurrentPath {
 struct LockedSlot {
     uint8_t unk00[0x38];
     void* value;
@@ -782,7 +781,6 @@ bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* source)
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(source, &table->value);
     return table->value != 0;
 }
-}   // namespace ns_MovementPathManagerArbiter_GetCurrentPath
 
 // @f4 0x142500330
 namespace ns_MovementPathManagerArbiter_Update {
@@ -1398,7 +1396,6 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
 }   // namespace ns_MovementPathManagerArbiter_ClearPath
 
 // @f4 0x142502030
-namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData {
 struct ElementBody
 {
 	unsigned long long m_unk00;
@@ -1467,7 +1464,6 @@ void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturn
 	for (unsigned int i = 0; i < a_count; ++i, ++element)
 		new (element) Element();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData
 
 // @f4 0x142b3a8f0
 namespace ns_init_autoRegisterPathManagerArbiter {

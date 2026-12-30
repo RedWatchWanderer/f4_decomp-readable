@@ -4,7 +4,6 @@
 #include <cstdint>
 
 // @f4 0x140ba90c0
-namespace ns_PromptMenu_AdvanceMovie {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -66,7 +65,6 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
         }
     }
 }
-}   // namespace ns_PromptMenu_AdvanceMovie
 
 // @f4 0x140ba9360
 namespace ns_PromptMenu_HandleEvent {

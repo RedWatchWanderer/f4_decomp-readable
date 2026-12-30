@@ -263,7 +263,6 @@ bool MissileProjectile_IsMissileProjectile(const ArrowProjectile*)
 }   // namespace ns_MissileProjectile_IsMissileProjectile
 
 // @f4 0x140fc34a0
-namespace ns_MissileProjectile_Process3D {
 // src: RTTI (NiRTTI: a name and the parent class's RTTI)
 struct LocalNiRTTI
 {
@@ -488,7 +487,6 @@ void Reference::MissileProjectile_Process3D()
         }
     }
 }
-}   // namespace ns_MissileProjectile_Process3D
 
 // @f4 0x140fc4320
 namespace ns_MissileProjectile_InitHavok {
@@ -745,7 +743,6 @@ void Projectile::MissileProjectile_LoadGame(SaveStream* stream)
 }   // namespace ns_MissileProjectile_LoadGame
 
 // @f4 0x140fc4830
-namespace ns_MissileProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void MissileProjectile_InitLoadGame(void)
@@ -753,7 +750,6 @@ void MissileProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_MissileProjectile_InitLoadGame
 
 // @f4 0x140fc4840
 namespace ns_MissileProjectile_FinishLoadGame {
@@ -1364,7 +1360,6 @@ uint32_t MissileProjectile_lambda_ef89354e_operator_call(Functor* self, Form** f
 }   // namespace ns_MissileProjectile_lambda_ef89354e_operator_call
 
 // @f4 0x140fc6800
-namespace ns_Find_lambda_cad4cac8 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -1377,7 +1372,6 @@ uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries,
     }
     return result;
 }
-}   // namespace ns_Find_lambda_cad4cac8
 
 // @f4 0x140fc6a20
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_818033a2 {

@@ -3,7 +3,6 @@
 #include <utility>
 
 // @f4 0x1426bc800
-namespace ns_bnet_AccountUtil_GenerateVerifyFingerprintUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -63,4 +62,3 @@ Url bnet::AccountUtil::GenerateVerifyFingerprintUrl(const char* basePath, const 
     bnet_Url_AppendPath(&url, "verify");
     return url;
 }
-}   // namespace ns_bnet_AccountUtil_GenerateVerifyFingerprintUrl

@@ -5,7 +5,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x1417fa130
-namespace ns_computeMemberSize {
 // Havok: the size in bytes of one class member under a target platform's layout rules.
 
 
@@ -102,4 +101,3 @@ int getMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRu
     }
     return size;
 }
-}   // namespace ns_computeMemberSize

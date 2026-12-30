@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142ae86b0
-namespace ns_init_hkbBindableTypeInfo {
 // Havok's run-time type record: name, scoped name, the finish and clean-up routines for loaded objects, the vtable
 // and the object size.
 struct hkTypeInfo
@@ -32,4 +31,3 @@ void init_hkbBindableTypeInfo()
 {
 	new (&hkbBindableTypeInfo) hkTypeInfo("hkbBindable", "!hkbBindable", finishLoadedObjecthkbBindable, cleanupLoadedObjecthkbBindable, getVtablehkbBindable(), 0x30);
 }
-}   // namespace ns_init_hkbBindableTypeInfo

@@ -925,7 +925,6 @@ void ScriptObject::BSScript_Object_DestructVariables()
 }   // namespace ns_BSScript_Object_DestructVariables
 
 // @f4 0x1426ed680
-namespace ns_BSScript_Object_CountRefsToRef {
 // One entry of the per-object work list; the loop walks these in place.
 struct WorkItem {
     uint64_t key;
@@ -977,7 +976,6 @@ int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRe
     }
     return total;
 }
-}   // namespace ns_BSScript_Object_CountRefsToRef
 
 // @f4 0x1426ed720
 namespace ns_BSScript_Object_ClearCircularRefsToSelf {
@@ -1228,7 +1226,6 @@ void SharedValueSlot::BSScript_Object_SetHandle(SharedValue* replacement)
 }   // namespace ns_BSScript_Object_SetHandle
 
 // @f4 0x1426edab0
-namespace ns_BSScript_IHandleReaderWriter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -1239,7 +1236,6 @@ void BSScript_IHandleReaderWriter_dtor(void* self)
 {
     *(void**)self = BSScript_IHandleReaderWriter_vftable;
 }
-}   // namespace ns_BSScript_IHandleReaderWriter_dtor
 
 // @f4 0x1426edad0
 namespace ns_BSScriptObject_lambda_aa508c04_ctor {
@@ -1259,7 +1255,6 @@ Object& Object::BSScriptObject_lambda_aa508c04_ctor(const Object& other)
 }   // namespace ns_BSScriptObject_lambda_aa508c04_ctor
 
 // @f4 0x1426edae0
-namespace ns_BSScriptObject_lambda_aa508c04_operator_call {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -1268,7 +1263,6 @@ bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == *(uint64_t*)self;
 }
-}   // namespace ns_BSScriptObject_lambda_aa508c04_operator_call
 
 // @f4 0x1426edb30
 namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
@@ -1328,7 +1322,6 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
 }   // namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call
 
 // @f4 0x1426ee0e0
-namespace ns_std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -1337,7 +1330,6 @@ bool std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object(void* self, 
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == *(uint64_t*)self;
 }
-}   // namespace ns_std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object
 
 // @f4 0x1426ee130
 namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8 {
@@ -1474,7 +1466,6 @@ void BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
 }   // namespace ns_BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1426ee470
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor {
 struct F4Child {
     virtual void Slot0();
     virtual void Slot1();
@@ -1499,7 +1490,6 @@ void BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor(F4Owner* self)
         self->child = nullptr;
     }
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor
 
 // @f4 0x1426ee4f0
 namespace ns_std_Func_class_dtor_bool_Object {
@@ -1535,7 +1525,6 @@ void std_Func_class_dtor_bool_Object(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_dtor_bool_Object
 
 // @f4 0x1426ee540
-namespace ns_std_function_bool_cdecl_BSScript_Object_dtor {
 struct ObjectStub
 {
     void *unk00;
@@ -1561,7 +1550,6 @@ void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_bool_cdecl_BSScript_Object_dtor
 
 // @f4 0x1426ee5d0
 namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object {
@@ -1960,7 +1948,6 @@ void Lambdac4dfd8b8FuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c4dfd8b8
 
 // @f4 0x1426eead0
-namespace ns_std_Func_impl_Do_call_lambda_aa508c04 {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -1974,7 +1961,6 @@ bool std_Func_impl_Do_call_lambda_aa508c04(TargetObject* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == self->unk_field_2;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_aa508c04
 
 // @f4 0x1426eeaf0
 namespace ns_std_Func_impl_Do_call_lambda_c4dfd8b8 {
@@ -2015,13 +2001,11 @@ Holder* std_Callable_base_lambda_aa508c04_0_Get_BSScriptObject_2(Holder* self)
 }   // namespace ns_std_Callable_base_lambda_aa508c04_0_Get_BSScriptObject_2
 
 // @f4 0x1426eeb20
-namespace ns_std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject {
 // Returns the object it is given.
 void* std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject
 
 // @f4 0x1426eeb30
 namespace ns_std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject_2 {
@@ -2058,7 +2042,6 @@ void* std_Func_impl_Get_lambda_c4dfd8b8(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_c4dfd8b8
 
 // @f4 0x1426eeb60
-namespace ns_std_Func_class_Local_bool_Object {
 class NiPointer {
 public:
     bool std_Func_class_Local_bool_Object();
@@ -2072,7 +2055,6 @@ bool NiPointer::std_Func_class_Local_bool_Object()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_bool_Object
 
 // @f4 0x1426eeb70
 namespace ns_std_Func_impl_Move_lambda_aa508c04 {
@@ -2179,7 +2161,6 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_c4dfd8b8
 
 // @f4 0x1426eec90
-namespace ns_std_Func_impl_Target_type_lambda_aa508c04 {
 // src: reasoned name
 
 extern unsigned char lambda_aa508c04_RTTI_Type_Descriptor[];
@@ -2188,10 +2169,8 @@ void* std_Func_impl_Target_type_lambda_aa508c04()
 {
     return lambda_aa508c04_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_aa508c04
 
 // @f4 0x1426eeca0
-namespace ns_std_Func_impl_Target_type_lambda_c4dfd8b8 {
 // src: reasoned name
 
 extern unsigned char lambda_c4dfd8b8_RTTI_Type_Descriptor[];
@@ -2200,7 +2179,6 @@ void* std_Func_impl_Target_type_lambda_c4dfd8b8()
 {
     return lambda_c4dfd8b8_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_c4dfd8b8
 
 // @f4 0x1426eecb0
 namespace ns_std_Func_class_Tidy_bool_Object {

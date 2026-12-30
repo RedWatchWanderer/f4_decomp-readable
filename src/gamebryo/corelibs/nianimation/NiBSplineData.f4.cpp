@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141c35460
-namespace ns_NiBSplineData_CreateObject {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -67,4 +66,3 @@ NiBSplineData* NiBSplineData::CreateObject()
     AllocationContextScope scope(0x74);
     return new NiBSplineData;
 }
-}   // namespace ns_NiBSplineData_CreateObject

@@ -263,7 +263,6 @@ extern "C" void bnet_Network_GetConnection(void* self, uint32_t a, uint32_t b)
 }   // namespace ns_bnet_Network_GetConnection
 
 // @f4 0x1425f4570
-namespace ns_bnet_Network_GetPlatformInfo {
 class bnet_Network_GetPlatformInfo_Main
 {
 public:
@@ -298,7 +297,6 @@ void bnet_Network_GetPlatformInfo_Owner::bnet_Network_GetPlatformInfo()
     bnet_Network_GetPlatformInfo_Interface* iface = impl;
     iface->Run();
 }
-}   // namespace ns_bnet_Network_GetPlatformInfo
 
 // @f4 0x1425f4670
 namespace ns_bnet_Network_GetSecurityFunctions {
@@ -500,7 +498,6 @@ SecurityTablePtr Network::GetSecurityFunctionTable()
 }   // namespace ns_bnet_Network_GetSecurityFunctions
 
 // @f4 0x1425f4740
-namespace ns_bnet_Network_GetServerInfo {
 class bnet_Network_GetServerInfo_Main
 {
 public:
@@ -534,10 +531,8 @@ void bnet_Network_GetServerInfo_Owner::bnet_Network_GetServerInfo()
     bnet_Network_GetServerInfo_Interface* iface = impl;
     iface->Run();
 }
-}   // namespace ns_bnet_Network_GetServerInfo
 
 // @f4 0x1425f4a80
-namespace ns_bnet_Network_IsSystemActive {
 class bnet_Network_IsSystemActive_Main
 {
 public:
@@ -569,7 +564,6 @@ void bnet_Network_IsSystemActive_Owner::bnet_Network_IsSystemActive()
     bnet_Network_IsSystemActive_Interface* iface = impl;
     iface->Run();
 }
-}   // namespace ns_bnet_Network_IsSystemActive
 
 // @f4 0x1425f5470
 namespace ns_bnet_Network_OnConnectionFailure {
@@ -775,7 +769,6 @@ void bnet_Network_Terminate(Object* object)
 }   // namespace ns_bnet_Network_Terminate
 
 // @f4 0x1425fae40
-namespace ns_bnet_Network_HasOpenJobs {
 struct Node
 {
     uint64_t unknown000;
@@ -808,10 +801,8 @@ bool bnet_Network_HasOpenJobs(BigObject* object)
     }
     return true;
 }
-}   // namespace ns_bnet_Network_HasOpenJobs
 
 // @f4 0x1425fcbc0
-namespace ns_bnet_Network_IsTerminationRequested {
 // Reasoned: atomically reads the flag (0x1a5cc) and returns whether it is set.
 struct bnet_Network_IsTerminationRequested_Object
 {
@@ -825,10 +816,8 @@ bool bnet_Network_IsTerminationRequested_Object::bnet_Network_IsTerminationReque
 {
     return _InterlockedOr(&flag, 0) != 0;
 }
-}   // namespace ns_bnet_Network_IsTerminationRequested
 
 // @f4 0x142647ee0
-namespace ns_bnet_Network_GetHttpRequestTimeout {
 struct SettingValueResult
 {
     unsigned __int64 value;
@@ -860,7 +849,6 @@ SettingValueResult* bnet_Network_GetHttpRequestTimeout(SettingValueSource* sourc
         result->value = source->value;
     return result;
 }
-}   // namespace ns_bnet_Network_GetHttpRequestTimeout
 
 // @f4 0x14264bd60
 uint32_t bnet_Network_IsSslCertificateIgnored(const void* self)
@@ -869,10 +857,8 @@ uint32_t bnet_Network_IsSslCertificateIgnored(const void* self)
 }
 
 // @f4 0x14267f4d0
-namespace ns_bnet_Network_GetDelayDistribution {
 struct Obj { char m_pad[1]; };
 Obj* bnet_Network_GetDelayDistribution(Obj* self) { return (Obj*)((char*)self + 0x1a810); }
-}   // namespace ns_bnet_Network_GetDelayDistribution
 
 // @f4 0x14267f860
 uint32_t bnet_Network_IsSimulatedNetworkFailuresEnabled(const void* self)
@@ -881,7 +867,6 @@ uint32_t bnet_Network_IsSimulatedNetworkFailuresEnabled(const void* self)
 }
 
 // @f4 0x1426b6520
-namespace ns_bnet_Network_OnLoopTerminated {
 struct Manager
 {
     uint8_t unknown000[0x1a5c8];
@@ -898,4 +883,3 @@ void bnet_Network_OnLoopTerminated(Manager* manager)
     if (manager->counter.load() >= manager->limit)
         manager->flag.store(1);
 }
-}   // namespace ns_bnet_Network_OnLoopTerminated

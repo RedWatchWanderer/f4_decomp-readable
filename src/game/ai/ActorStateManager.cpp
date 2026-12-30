@@ -61,7 +61,6 @@ bool ActorStateManager_lambda_4b841932_operator_call(void* context, Entry** item
 }   // namespace ns_ActorStateManager_lambda_4b841932_operator_call
 
 // @f4 0x140e23a10
-namespace ns_ActorStateManger_SetSitSleepState {
 struct Object;
 
 class Member128_Object
@@ -133,7 +132,6 @@ void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
 	apThis->k128.V35((unsigned int)auiArg1);
 	}
 }
-}   // namespace ns_ActorStateManger_SetSitSleepState
 
 // @f4 0x140e23a90
 namespace ns_ActorStateManager_TestAction {
@@ -1192,7 +1190,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea
 
 // @f4 0x140e25680
-namespace ns_BGSInventoryItem_ForEachStack_lambda_81e8e7cb {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -1296,7 +1293,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
     }
     return result;
 }
-}   // namespace ns_BGSInventoryItem_ForEachStack_lambda_81e8e7cb
 
 // @f4 0x140e256f0
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add {
@@ -1387,7 +1383,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorS
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorStateManager
 
 // @f4 0x142aa7930
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorStateManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1395,10 +1390,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorStateManager
 
 // @f4 0x142aa7940
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorStateManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1411,7 +1404,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorStateManager
 
 // @f4 0x142aa7990
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager {
@@ -1509,7 +1501,6 @@ void init_DEG_1_ActorStateManager()
 }   // namespace ns_init_DEG_1_ActorStateManager
 
 // @f4 0x142aa7a30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager {
 extern unsigned char EmptyIdentifierSC_ActorStateManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1517,7 +1508,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorStateManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager
 
 // @f4 0x142aa7a40
 extern float fHk2BSScaleSC_ActorStateManager;

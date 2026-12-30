@@ -49,7 +49,6 @@ void* Scaleform_Lock_ctor(void* criticalSection, unsigned long spinCount)
 }   // namespace ns_Scaleform_Lock_ctor
 
 // @f4 0x14211e360
-namespace ns_Scaleform_Lock_dtor {
 namespace Scaleform
 {
     // src: PC_PDB_2019 0x14211e360
@@ -68,4 +67,3 @@ namespace Scaleform
         DeleteCriticalSection(&cs);
     }
 }
-}   // namespace ns_Scaleform_Lock_dtor

@@ -339,7 +339,6 @@ Object* PathingCoverLocation_ctor_BSNavmeshInfo(Object* apThis)
 }   // namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo
 
 // @f4 0x1407911e0
-namespace ns_PathingCoverLocation_Read {
 // Slot names reasoned from the game copies of Trait<float>, Trait<unsigned char> and Trait<bool>::Read (0x140024da0, 0x140791dd0, 0x140285a80).
 class BSPathingStreamRead {
 public:
@@ -409,7 +408,6 @@ void PathingCoverLocation::Read(BSPathingStreamRead& aStream)
 	BSPathingStream::Trait<unsigned char>::Read(aStream, cEdge);
 	BSPathingStream::Trait<unsigned char>::Read(aStream, cState);
 }
-}   // namespace ns_PathingCoverLocation_Read
 
 // @f4 0x1407912f0
 namespace ns_PathingCoverLocation_Write {
@@ -485,7 +483,6 @@ void PathingCoverLocation_Write(Object* apThis, Arg1* apArg1)
 }   // namespace ns_PathingCoverLocation_Write
 
 // @f4 0x140791400
-namespace ns_PathingCoverLocation_SetCoverData {
 struct FilterParams
 {
     uint8_t unk00[0x5c];
@@ -509,19 +506,15 @@ void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t value, uin
     params->flag60 = flag60;
     params->flag61 = flag61;
 }
-}   // namespace ns_PathingCoverLocation_SetCoverData
 
 // @f4 0x140791440
-namespace ns_PathingCoverLocation_operator_assign {
 // src: FNV PathingLocation assignment reference; target base adjustment+8 and expanded vector/flag offsets.
 struct Header {void* field0;};struct PathingBase{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void BSPathingLocation_operator_assign(const PathingBase*);};
 struct Point{float x,y,z;};
 struct PathingValue:Header,PathingBase{Point a,b,c;unsigned char f5c,f5d,f5e,f5f,f60,f61,f62;PathingValue& PathingCoverLocation_operator_assign(const PathingValue*);};
 PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* source){PathingBase::BSPathingLocation_operator_assign(static_cast<const PathingBase*>(source));a=source->a;b=source->b;c=source->c;f5c=source->f5c;f5d=source->f5d;f5e=source->f5e;f5f=source->f5f;f60=source->f60;f61=source->f61;f62=source->f62;return *this;}
-}   // namespace ns_PathingCoverLocation_operator_assign
 
 // @f4 0x1407914e0
-namespace ns_PathingCoverLocation_IsLeftSideClosest {
 
 static float DistanceSquared(const Point3 &a, const Point3 &p) {
   float dx = a.x - p.x;
@@ -540,10 +533,8 @@ struct Pair {
 bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *point) const {
   return DistanceSquared(first, *point) < DistanceSquared(second, *point);
 }
-}   // namespace ns_PathingCoverLocation_IsLeftSideClosest
 
 // @f4 0x140791570
-namespace ns_PathingCoverLocation_GetKey {
 extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(void* self, void** out, void* out2);
 
 struct Cls {
@@ -574,7 +565,6 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
     }
     return result;
 }
-}   // namespace ns_PathingCoverLocation_GetKey
 
 // @f4 0x1407917b0
 namespace ns_PathingRequestCover_lambda_044198ba_operator_call {
@@ -966,7 +956,6 @@ PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::C
 
 // @f4 0x140791db0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -977,7 +966,6 @@ void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140791dd0
@@ -1025,22 +1013,18 @@ void BSPathingActorAttributes_SetBipedShape(Object* apThis, float afArg1, float 
 }   // namespace ns_BSPathingActorAttributes_SetBipedShape
 
 // @f4 0x140791e00
-namespace ns_PathingRequestCover_SetCrouchHeight {
 void PathingRequestCover_SetCrouchHeight(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = value;
 }
-}   // namespace ns_PathingRequestCover_SetCrouchHeight
 
 // @f4 0x140791e10
-namespace ns_PathingRequestCover_SetDistanceProjectionVector {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
     dest[89] = src[0];
     dest[90] = src[1];
     dest[91] = src[2];
 }
-}   // namespace ns_PathingRequestCover_SetDistanceProjectionVector
 
 // @f4 0x140791e30
 namespace ns_PathingRequestCover_SetFindBehindTarget {
@@ -1079,12 +1063,10 @@ void PathingRequestCover_SetMaxCoverDistance(void* self, float value)
 }
 
 // @f4 0x140791e70
-namespace ns_PathingRequestCover_SetMaxHeightChange {
 void PathingRequestCover_SetMaxHeightChange(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = value;
 }
-}   // namespace ns_PathingRequestCover_SetMaxHeightChange
 
 // @f4 0x140791e80
 namespace ns_PathingRequestCover_SetMaxResults {
@@ -1117,14 +1099,12 @@ void PathingRequestCover_SetSortFarthestFirst(Obj* self, unsigned char v) { self
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0
-namespace ns_PathingRequestCover_SetThreat {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
     dest[80] = src[0];
     dest[81] = src[1];
     dest[82] = src[2];
 }
-}   // namespace ns_PathingRequestCover_SetThreat
 
 // @f4 0x140791ed0
 namespace ns_BSPathingStream_Trait_unsigned_char_Write {
@@ -1172,7 +1152,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequest
 }
 
 // @f4 0x142a66000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover {
 extern unsigned char EmptyIdentifierSC_PathingRequestCover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1180,7 +1159,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestCover, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover
 
 // @f4 0x142a66010
 namespace ns_init_autoRegisterPathingRequestCover {

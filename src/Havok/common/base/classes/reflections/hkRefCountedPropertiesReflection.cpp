@@ -87,7 +87,6 @@ void cleanupLoadedObjecthkRefCountedProperties(void)
 }
 
 // @f4 0x1417b9e60
-namespace ns_hkRefCountedProperties_Entry_ctor {
 // src: PC_PDB_2019 0x1417b9e60
 struct hkRefCountedProperties_Entry_ctor
 {
@@ -97,7 +96,6 @@ struct hkRefCountedProperties_Entry_ctor
 hkRefCountedProperties_Entry_ctor::hkRefCountedProperties_Entry_ctor()
 {
 }
-}   // namespace ns_hkRefCountedProperties_Entry_ctor
 
 // @f4 0x1417b9e70
 // src: PC_PDB_2019 0x1417b9e70  static void* hkRefCountedProperties::Entry::operator new(unsigned __int64, void* p)

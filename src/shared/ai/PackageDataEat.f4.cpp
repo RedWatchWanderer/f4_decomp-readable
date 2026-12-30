@@ -4,7 +4,6 @@
 #include <stddef.h>
 
 // @f4 0x140722e10
-namespace ns_TESEatPackageData_dtor {
 // An object a package data owns and deletes through its virtual destructor.  src: reasoned
 class PackageDataOwnedObject {
 public:
@@ -30,4 +29,3 @@ TESEatPackageData::~TESEatPackageData()
 {
     delete owned;
 }
-}   // namespace ns_TESEatPackageData_dtor

@@ -16,7 +16,6 @@ void* hkbBlendCurveUtils_staticClass()
 }   // namespace ns_hkbBlendCurveUtils_staticClass
 
 // @f4 0x141a6a580
-namespace ns_cleanupLoadedObjecthkbBlendCurveUtils {
 class hkBaseObject {
 public:
     virtual void cleanupLoadedObjecthkbBlendCurveUtils();
@@ -24,7 +23,6 @@ public:
 
 // src: PC_PDB_2019 0x141a6a580
 void hkBaseObject::cleanupLoadedObjecthkbBlendCurveUtils() {}
-}   // namespace ns_cleanupLoadedObjecthkbBlendCurveUtils
 
 // @f4 0x142ae8310
 extern char hkbBlendCurveUtilsEnums[];

@@ -346,7 +346,6 @@ UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
 }   // namespace ns_LevelUpMenu_ProcessMessage
 
 // @f4 0x140b38720
-namespace ns_LevelUpMenu_PreDisplay {
 void LevelUpMenu_InitTextures();
 
 void LevelUpMenu_PreDisplay(void)
@@ -354,7 +353,6 @@ void LevelUpMenu_PreDisplay(void)
     LevelUpMenu_InitTextures();
     return;
 }
-}   // namespace ns_LevelUpMenu_PreDisplay
 
 // @f4 0x140b38730
 namespace ns_LevelUpMenu_AdvanceMovie {
@@ -396,7 +394,6 @@ void LevelUpMenu_AdvanceMovie(char* self)
 }   // namespace ns_LevelUpMenu_AdvanceMovie
 
 // @f4 0x140b38800
-namespace ns_LevelUpMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -413,10 +410,8 @@ void LevelUpMenu_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "onGridAddedToStage", 8);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "CloseMenu", 9);
 }
-}   // namespace ns_LevelUpMenu_MapCodeObjectFunctions
 
 // @f4 0x140b38c40
-namespace ns_LevelUpMenu_ShouldHandleEvent {
 struct TargetStruct
 {
     uint8_t unk00[0xe0];
@@ -437,10 +432,8 @@ extern "C" bool LevelUpMenu_ShouldHandleEvent(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_LevelUpMenu_ShouldHandleEvent
 
 // @f4 0x140b38c70
-namespace ns_LevelUpMenu_HandleEvent_ThumbstickEvent {
 struct InputEvent {
     std::aligned_storage<0x24, 4>::type eventState;
     uint32_t response;
@@ -478,7 +471,6 @@ void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* event)
         LevelUpMenu_OnLeftStickInput(GetController(this), event->x, event->y);
     event->response = 2;
 }
-}   // namespace ns_LevelUpMenu_HandleEvent_ThumbstickEvent
 
 // @f4 0x140b38f50
 namespace ns_LevelUpMenu_ProcessEvent {
@@ -2495,7 +2487,6 @@ void init_DEG_1_LevelUpMenu()
 }
 
 // @f4 0x142a84870
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu {
 extern unsigned char EmptyIdentifierSC_LevelUpMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2503,7 +2494,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LevelUpMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu
 
 // @f4 0x142a848e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LevelUpMenu {
@@ -2600,7 +2590,6 @@ void init_bhkConvert_vHk2BSScaleSC_LevelUpMenu()
 }
 
 // @f4 0x142bcc730
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LevelUpMenu {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2619,7 +2608,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lev
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LevelUpMenu
 
 // @f4 0x142bcc7e0
 namespace ns_atexit_UserEvents_QPipboy_PipboyStr {

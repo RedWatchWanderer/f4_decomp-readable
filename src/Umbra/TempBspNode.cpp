@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1428e3c40
-namespace ns_Umbra_TempBspNode_getBack {
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -18,4 +17,3 @@ unsigned short Umbra_TempBspNode_getBack(C* self)
 {
     return self->unk04;
 }
-}   // namespace ns_Umbra_TempBspNode_getBack

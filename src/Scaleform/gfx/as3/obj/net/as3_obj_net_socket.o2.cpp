@@ -61,7 +61,6 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte()
 }
 
 // @f4 0x1421cb640
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeObject {
 namespace Scaleform {
 namespace GFx {
 
@@ -118,7 +117,6 @@ void Socket::writeObject(const Value&, const Value&)
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeObject
 
 // @f4 0x1421cb670
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -149,7 +147,6 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt()
 }
 
 // @f4 0x142b19ab0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Net_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -165,7 +162,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Net_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Net_All
 
 // @f4 0x142b19af0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection {

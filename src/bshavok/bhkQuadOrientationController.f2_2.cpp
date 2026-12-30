@@ -12,7 +12,6 @@ extern "C"
 
 // @f4 0x141e169a0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkQuadOrientationController_AddToClosestSupportImpl {
 // Mask table of this unit's Havok build: 16 entries of four lanes, indexed by
 // the comparison mask in hkVector4fComparison::set().
 
@@ -69,5 +68,4 @@ void bhkQuadOrientationController::AddToClosestSupportImpl(const hkVector4f& arP
 
     ++SupportHeightCount[closest];
 }
-}   // namespace ns_bhkQuadOrientationController_AddToClosestSupportImpl
 #pragma pop_macro("HK_MASKTOCMP_F")

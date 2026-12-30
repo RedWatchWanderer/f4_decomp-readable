@@ -172,7 +172,6 @@ void IngredientItem_InitializeData(void* self) {
 }   // namespace ns_IngredientItem_InitializeData
 
 // @f4 0x140075350
-namespace ns_IngredientItem_ClearData {
 void MagicItem_RemoveAllEffects(void*);
 void TESForm_ClearData(void*);
 
@@ -181,17 +180,14 @@ void IngredientItem_ClearData(void* apArg1)
     MagicItem_RemoveAllEffects(apArg1);
     TESForm_ClearData(apArg1);
 }
-}   // namespace ns_IngredientItem_ClearData
 
 // @f4 0x140075380
-namespace ns_IngredientItem_InitItemImpl {
 extern "C" void MagicItem_InitItemImpl(void* self);
 
 void IngredientItem_InitItemImpl(void* self) {
     uint8_t b = (uint8_t)((((fields::IngredientItem *)self)->iFormFlags) >> 3);
     if (!(b & 1)) MagicItem_InitItemImpl(self);
 }
-}   // namespace ns_IngredientItem_InitItemImpl
 
 // @f4 0x1400753a0
 namespace ns_IngredientItem_GetDefaultKeyword {
@@ -214,7 +210,6 @@ void* IngredientItem::GetDefaultKeyword()
 }   // namespace ns_IngredientItem_GetDefaultKeyword
 
 // @f4 0x1400753c0
-namespace ns_IngredientItem_SetIngredientEffectLearned {
 typedef void (*Fn)(void*, int);
 
 void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
@@ -222,10 +217,8 @@ void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
     Fn fn = ((Fn*)*(void***)self)[13];
     fn(self, (int)0x80000000);
 }
-}   // namespace ns_IngredientItem_SetIngredientEffectLearned
 
 // @f4 0x1400753f0
-namespace ns_IngredientItem_LearnAllIngredientEffects {
 // A game object whose virtual entry at +0x68 takes a flag mask and whose 16-bit
 // mask at +0x180 collects one bit per step.
 class UnkFlagOwner
@@ -306,7 +299,6 @@ void IngredientItem_LearnAllIngredientEffects(UnkFlagOwner* owner)
         owner->unk68(0x80000000);
     }
 }
-}   // namespace ns_IngredientItem_LearnAllIngredientEffects
 
 // @f4 0x140075440
 namespace ns_IngredientItem_LearnNextIngredientEffect {
@@ -1227,24 +1219,20 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
 }   // namespace ns_IngredientItem_LoadMagicItemChunk
 
 // @f4 0x140075fd0
-namespace ns_IngredientItem_CopyMagicItemData {
 void IngredientItem_CopyMagicItemData(void* self, void* other) {
     if (!other) return;
     if (((fields::MagicItem *)other)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
     ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)other + 0x178);
     *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)other + 0x17c);
 }
-}   // namespace ns_IngredientItem_CopyMagicItemData
 
 // @f4 0x140076000
-namespace ns_IngredientItem_lambda_6d84c717_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_IngredientItem_lambda_6d84c717_ctor
 
 // @f4 0x140076010
 namespace ns_IngredientItem_lambda_6d84c717_operator_call {
@@ -2408,7 +2396,6 @@ unsigned int IngredientItem_GetCastingType(const IngredientItem*)
 }   // namespace ns_IngredientItem_GetCastingType
 
 // @f4 0x140076f10
-namespace ns_BGSLoadFormData_GetChangeFlags {
 // Source record holding the counter at 0x18.
 struct CountSource
 {
@@ -2422,10 +2409,8 @@ uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destinat
     *destination = source->counter;
     return destination;
 }
-}   // namespace ns_BGSLoadFormData_GetChangeFlags
 
 // @f4 0x140076f20
-namespace ns_BGSSaveFormBuffer_GetChangeFlags {
 // Source record whose counter sits at 0x1b (byte aligned).
 struct CountSource1b
 {
@@ -2439,7 +2424,6 @@ uint32_t* BGSSaveFormBuffer_GetChangeFlags(CountSource1b* source, uint32_t* dest
     *destination = *(const uint32_t*)source->counterBytes;
     return destination;
 }
-}   // namespace ns_BGSSaveFormBuffer_GetChangeFlags
 
 // @f4 0x140076f30
 namespace ns_IngredientItem_GetChunkID {
@@ -2452,17 +2436,13 @@ unsigned int IngredientItem_GetChunkID(const IngredientItem*)
 }   // namespace ns_IngredientItem_GetChunkID
 
 // @f4 0x140076f40
-namespace ns_IngredientItem_GetData {
 struct Obj { char m_pad[1]; };
 Obj* IngredientItem_GetData(Obj* self) { return (Obj*)((char*)self + 0x178); }
-}   // namespace ns_IngredientItem_GetData
 
 // @f4 0x140076f50
-namespace ns_IngredientItem_GetData_2 {
 void *IngredientItem_GetData_2(void *object) {
   return static_cast<char *>(object) + 0x178;
 }
-}   // namespace ns_IngredientItem_GetData_2
 
 // @f4 0x140076f60
 class IngredientItem;
@@ -2473,10 +2453,8 @@ unsigned int IngredientItem_GetDataSize(const IngredientItem*)
 }
 
 // @f4 0x140076f70
-namespace ns_IngredientItem_GetDelivery {
 // Returns zero.
 int IngredientItem_GetDelivery() { return 0; }
-}   // namespace ns_IngredientItem_GetDelivery
 
 // @f4 0x140076f80
 namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID {
@@ -2491,7 +2469,6 @@ ENUM_FORM_ID GetIngredientItemFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID
 
 // @f4 0x140076f90
-namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormName {
 // src: RTTI ?$ConcreteFormFactory@VIngredientItem@@$0CB@, virtual slot 2 of the
 // concrete form factory instantiated for IngredientItem; it hands back the form
 // it created, held in the pointer at offset 8.
@@ -2505,10 +2482,8 @@ void *ConcreteFormFactory_IngredientItem_33_GetFormName(ConcreteFormFactoryIngre
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormName
 
 // @f4 0x140076fa0
-namespace ns_IngredientItem_GetIngredientEffectLearned {
 // Tests a single bit in a 16-bit flag field. // src: reasoned name
 
 bool TestFlag(void* self, unsigned int bit)
@@ -2516,7 +2491,6 @@ bool TestFlag(void* self, unsigned int bit)
     unsigned short flags = *(unsigned short*)((char*)self + 0x180);
     return (flags & (1u << bit)) != 0;
 }
-}   // namespace ns_IngredientItem_GetIngredientEffectLearned
 
 // @f4 0x140076fb0
 namespace ns_BSTSetBase_GetIsElement_uint64 {
@@ -2618,7 +2592,6 @@ OBJECT_CATEGORY_TYPE GetIngredientItemFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory
 
 // @f4 0x1400770b0
-namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectName {
 struct HolderF
 {
     void* unk00;
@@ -2629,7 +2602,6 @@ void* ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectName(HolderF* sel
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectName
 
 // @f4 0x1400770c0
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType {
@@ -2668,7 +2640,6 @@ Entry* BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy(Entry* a_be
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400770f0
-namespace ns_BGSLoadFormData_GetOldChangeFlags {
 // Source record holding the counter at 0x1c.
 struct CountSource1c
 {
@@ -2682,10 +2653,8 @@ uint32_t* BGSLoadFormData_GetOldChangeFlags(CountSource1c* source, uint32_t* des
     *destination = source->counter;
     return destination;
 }
-}   // namespace ns_BGSLoadFormData_GetOldChangeFlags
 
 // @f4 0x140077100
-namespace ns_IngredientItem_GetSkillUseModifierUseDefaultValue {
 // src: reasoned name (returns a global float constant)
 extern float real_bf800000;
 
@@ -2693,7 +2662,6 @@ float IngredientItem_GetSkillUseModifierUseDefaultValue()
 {
     return real_bf800000;
 }
-}   // namespace ns_IngredientItem_GetSkillUseModifierUseDefaultValue
 
 // @f4 0x140077110
 class IngredientItem;
@@ -2715,7 +2683,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** p)
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
 
 // @f4 0x1400771c0
-namespace ns_IngredientItem_IsFood {
 struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
 struct S { FakeVtbl* vtbl; };
 uint32_t IngredientItem_IsFood(S* self)
@@ -2723,7 +2690,6 @@ uint32_t IngredientItem_IsFood(S* self)
     void* p = self->vtbl->vf(self);
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
-}   // namespace ns_IngredientItem_IsFood
 
 // @f4 0x1400771e0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy {
@@ -2733,13 +2699,11 @@ void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400771f0
-namespace ns_BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy {
 // Returns the object pointer unchanged.
 void* BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077200
 // Returns the object pointer unchanged.
@@ -2749,16 +2713,13 @@ void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey(void* object)
 }
 
 // @f4 0x140077210
-namespace ns_BSTSetBase_QSize_uint64 {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_uint64(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTSetBase_QSize_uint64
 
 // @f4 0x140077220
-namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy {
 // src: reasoned name (returns the difference between two counters stored four
 // bytes apart in the same object)
 struct CountPair
@@ -2772,10 +2733,8 @@ int BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy(CountPair* counts)
 {
     return counts->unk04 - counts->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077230
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy[];
@@ -2784,16 +2743,13 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy()
 {
     return BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077240
-namespace ns_BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy {
 // Returns the object pointer unchanged.
 void* BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077250
 // Returns the object pointer unchanged.
@@ -3040,7 +2996,6 @@ int init_KnownFailures()
 }   // namespace ns_init_KnownFailures
 
 // @f4 0x1429a4390
-namespace ns_init_sIngredientFactory {
 // Registers the IngredientItem concrete object-form factory at startup.
 extern "C" {
     extern void* sIngredientFactory;
@@ -3055,7 +3010,6 @@ void init_sIngredientFactory() {
     sIngredientFactory = (void*)ConcreteObjectFormFactory_IngredientItem_33_5_1_vftable;
     atexit_atonexit(&atexit_sIngredientFactory);
 }
-}   // namespace ns_init_sIngredientFactory
 
 // @f4 0x142b53180
 namespace ns_atexit_IngredientItem_iIngredientAlchemyUses {

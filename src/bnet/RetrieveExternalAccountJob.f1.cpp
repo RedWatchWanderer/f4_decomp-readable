@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1426619e0
-namespace ns_bnet_RetrieveExternalAccountJob_ctor {
 typedef void* (*AllocateFn)(unsigned __int64 size);
 extern AllocateFn bnet_impl_Memory_s_allocator;
 
@@ -254,4 +253,3 @@ RetrieveExternalAccountJob::RetrieveExternalAccountJob(const void* globalInfo, c
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_RetrieveExternalAccountJob_ctor

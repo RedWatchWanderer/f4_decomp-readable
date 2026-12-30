@@ -263,7 +263,6 @@ void BSLookAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_BSLookAtModifier_getActiveEvents
 
 // @f4 0x141f6d340
-namespace ns_BSLookAtModifier_handleEvent {
 struct BSLookAtModifier_handleEvent_Modifier {
     uint8_t base[0x2b4];
     uint32_t firstId;
@@ -295,7 +294,6 @@ void BSLookAtModifier_handleEvent(BSLookAtModifier_handleEvent_Modifier* modifie
         modifier->secondFlag = 1;
     }
 }
-}   // namespace ns_BSLookAtModifier_handleEvent
 
 // @f4 0x141f6d390
 namespace ns_BSLookAtModifier_update {
@@ -370,7 +368,6 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
 }   // namespace ns_BSLookAtModifier_update
 
 // @f4 0x141f6dae0
-namespace ns_BSLookAtModifier_ResetGains {
 struct Entry {
     uint8_t unk00[0xb0];
     uint32_t value;
@@ -394,7 +391,6 @@ void BSLookAtModifier_ResetGains(Container* container)
     for (int i = 0; i < container->secondCount; ++i)
         container->secondList[i].value = 0;
 }
-}   // namespace ns_BSLookAtModifier_ResetGains
 
 // @f4 0x141f6db60
 namespace ns_BSLookAtModifier_BlendBoneRefPoseData {
@@ -723,7 +719,6 @@ void BSLookAtModifier_operator_delete(void* p, hk_size_t nbytes)
 }   // namespace ns_BSLookAtModifier_operator_delete
 
 // @f4 0x141f6eaf0
-namespace ns_BSLookAtModifierBoneData_operator_assign {
 namespace constraint_detail {
 struct hkVector4
 {
@@ -815,10 +810,8 @@ constraint_detail::ConstraintSettings* CopyConstraintSettings(constraint_detail:
     target->transforms[2] = source->transforms[2];
     return target;
 }
-}   // namespace ns_BSLookAtModifierBoneData_operator_assign
 
 // @f4 0x141f6ed00
-namespace ns_hkArrayBase_BSLookAtModifierBoneData_operator_index {
 struct Item {
     char bytes[0x210];
 };
@@ -828,7 +821,6 @@ Item* hkArrayBase_BSLookAtModifierBoneData_operator_index(Item** array, int inde
 {
     return *array + index;
 }
-}   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_operator_index
 
 // @f4 0x141f6ed10
 int hkEnum_operator_enum_BSLookAtModifier_TARGET(const signed char* value)

@@ -230,13 +230,11 @@ float BGSAudioMonitors_QSidechainLevel()
 }   // namespace ns_BGSAudioMonitors_QSidechainLevel
 
 // @f4 0x140832500
-namespace ns_BSAudioMonitor_Receiver_QAmplitude {
 struct PointerAtStart {
   float *pointer;
 };
 
 float BSAudioMonitor_Receiver_QAmplitude(const PointerAtStart *object) { return *object->pointer; }
-}   // namespace ns_BSAudioMonitor_Receiver_QAmplitude
 
 // @f4 0x142a6dc20
 namespace ns_init_SidechainMR {

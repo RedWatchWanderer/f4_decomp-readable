@@ -7,7 +7,6 @@
 #include "types/BSPathingAvoidNode.h"
 
 // @f4 0x142519600
-namespace ns_BSPathingAvoidNode_Write {
 // The object the values are sent to.  src: reasoned name
 struct ValueSink
 {
@@ -38,7 +37,6 @@ void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* sink)
     sink->m_vfunc08(self->m_afValues[7]);
     sink->m_vfunc20(self->m_uField20);
 }
-}   // namespace ns_BSPathingAvoidNode_Write
 
 // @f4 0x1425196a0
 namespace ns_BSPathingAvoidNode_Read {
@@ -209,7 +207,6 @@ bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidN
 }   // namespace ns_BSTArray_CopyTo_BSPathingAvoidNode
 
 // @f4 0x142519d00
-namespace ns_BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -227,4 +224,3 @@ void* BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE(Source* so
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE

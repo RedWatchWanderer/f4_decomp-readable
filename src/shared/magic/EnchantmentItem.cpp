@@ -44,7 +44,6 @@ void EnchantmentItem_dtor(Object* apThis)
 }   // namespace ns_EnchantmentItem_dtor
 
 // @f4 0x140073570
-namespace ns_EnchantmentItem_InitializeData {
 void MagicItem_InitializeData(void*);
 
 struct S3570 {
@@ -73,7 +72,6 @@ void EnchantmentItem_InitializeData(S3570* self)
     self->f8 = 0;
     MagicItem_InitializeData(self);
 }
-}   // namespace ns_EnchantmentItem_InitializeData
 
 // @f4 0x1400735d0
 namespace ns_EnchantmentItem_ClearData {
@@ -322,7 +320,6 @@ bool EnchantmentItem_EnchantmentItemFilterValidationFunction(UnkFlagSource* owne
 }   // namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction
 
 // @f4 0x140073860
-namespace ns_EnchantmentItem_SetCastingType {
 // An object whose dword at 0xD8 is handed to the follow-up call.
 struct UnkHeldValueOwner
 {
@@ -365,7 +362,6 @@ void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value)
     owner->unkD8 = value;
     MagicItem_SetCastingType(owner, value);
 }
-}   // namespace ns_EnchantmentItem_SetCastingType
 
 // @f4 0x140073880
 namespace ns_EnchantmentItem_SetDelivery {
@@ -494,7 +490,6 @@ void EnchantmentItem::SetDelivery(int32_t value)
 }   // namespace ns_EnchantmentItem_SetDelivery
 
 // @f4 0x1400738c0
-namespace ns_EnchantmentItem_GetAssociatedSkill {
 extern "C" {
     void* BSTSingletonImplicit_ActorValue_QInstance();
 }
@@ -504,7 +499,6 @@ void* EnchantmentItem_GetAssociatedSkill()
     void* p = BSTSingletonImplicit_ActorValue_QInstance();
     return *(void**)((char*)p + 0xb8);
 }
-}   // namespace ns_EnchantmentItem_GetAssociatedSkill
 
 // @f4 0x1400738e0
 namespace ns_EnchantmentItem_GetChargeTime {
@@ -642,7 +636,6 @@ float __fastcall EnchantmentItem_GetChargeTime(EnchantmentItem* a_this)
 }   // namespace ns_EnchantmentItem_GetChargeTime
 
 // @f4 0x140073a60
-namespace ns_EnchantmentItem_GetCharge {
 struct Flags_73a60 { char pad[4]; uint8_t flag : 1; uint8_t rest : 7; };
 struct S_73a60 { void* vt; char pad[0xd4]; uint32_t f_dc; };
 extern "C" void MagicItem_GetCost(void*, uint32_t);
@@ -656,7 +649,6 @@ int32_t EnchantmentItem_GetCharge(S_73a60* self)
     MagicItem_GetCost(self, 0);
     return (int)MagicFormulas_GetEnchantmentCharge();
 }
-}   // namespace ns_EnchantmentItem_GetCharge
 
 // @f4 0x140073ab0
 namespace ns_EnchantmentItem_ModEnchantments {
@@ -865,7 +857,6 @@ void FUN_140073CA0(SCA0* self, void* other)
 }   // namespace ns_EnchantmentItem_InitFromChunk
 
 // @f4 0x140073cc0
-namespace ns_EnchantmentItem_CopyMagicItemData {
 // Private stand-in (Q5 debt): a tagged record with a scattered field block.
 struct TaggedRecord {
     char pad0000[0x1A];
@@ -901,7 +892,6 @@ void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* sr
         dst->fF8 = src->fF8;
     }
 }
-}   // namespace ns_EnchantmentItem_CopyMagicItemData
 
 // @f4 0x140073d50
 namespace ns_EnchantmentItem_Data_LoadFrom {
@@ -1653,7 +1643,6 @@ uint32_t EnchantmentItem::GetDelivery() const
 }   // namespace ns_EnchantmentItem_GetDelivery
 
 // @f4 0x140074b40
-namespace ns_BGSMod_Property_Mod_GetForm {
 struct LeadingPointer
 {
     void* pointer;    // 0x00
@@ -1664,7 +1653,6 @@ void* BGSMod_Property_Mod_GetForm(LeadingPointer* object)
 {
     return object->pointer;
 }
-}   // namespace ns_BGSMod_Property_Mod_GetForm
 
 // @f4 0x140074b50
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormID {
@@ -1702,7 +1690,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::GetFormName()
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName
 
 // @f4 0x140074b70
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_GetIndex {
 struct PointerIterator {
     void** position;
 };
@@ -1712,7 +1699,6 @@ int64_t DistanceBetweenPointerIterators(const PointerIterator* first, const Poin
 {
     return last->position - first->position;
 }
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140074b80
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectCategory {
@@ -1727,7 +1713,6 @@ OBJECT_CATEGORY_TYPE GetEnchantmentItemFactoryObjectCategory(const IFormFactory*
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectCategory
 
 // @f4 0x140074b90
-namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectName {
 struct HolderE
 {
     void* unk00;
@@ -1738,7 +1723,6 @@ void* ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectName(HolderE* s
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectName
 
 // @f4 0x140074ba0
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectType {
@@ -1781,7 +1765,6 @@ EnchantmentItem::SpellType EnchantmentItem::GetSpellType() const
 }   // namespace ns_EnchantmentItem_GetSpellType
 
 // @f4 0x140074bc0
-namespace ns_EnchantmentItem_Data_Initialize {
 struct C {
     int f0;
     int f4;
@@ -1805,7 +1788,6 @@ void EnchantmentItem_Data_Initialize(C* self) {
     self->f20 = 0;
     self->f28 = 0;
 }
-}   // namespace ns_EnchantmentItem_Data_Initialize
 
 // @f4 0x140074c00
 namespace ns_EffectSetting_IsAssociatedFormUsed {
@@ -2100,12 +2082,10 @@ bool HasZeroMagicItemModes(const MagicItem* item)
 }   // namespace ns_EnchantmentItem_IsValidEnchantmentForWorn
 
 // @f4 0x140074ce0
-namespace ns_MagicItem_LoadMagicItemChunk {
 // Does nothing (an empty override or callback).
 void MagicItem_LoadMagicItemChunk()
 {
 }
-}   // namespace ns_MagicItem_LoadMagicItemChunk
 
 // @f4 0x140074cf0
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems {
@@ -2130,7 +2110,6 @@ void* ActorValue_QENCHANTING() { void* p = BSTSingletonImplicit_ActorValue_QInst
 }   // namespace ns_ActorValue_QENCHANTING
 
 // @f4 0x140074e10
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove {
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2148,7 +2127,6 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140074e70
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt {

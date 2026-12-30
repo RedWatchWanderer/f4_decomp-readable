@@ -13,7 +13,6 @@
 // @f4 0x140b0b070
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_ContainerMenuBase_ItemSorter_Sort {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 class TBO_InstanceData {
@@ -263,6 +262,5 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
   }
   return result;
 }
-}   // namespace ns_ContainerMenuBase_ItemSorter_Sort
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -10,7 +10,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1417fb1e0
-namespace ns_hkVtableClassRegistry_registerVtable {
 struct Object;
 
 struct Object
@@ -26,10 +25,8 @@ void hkVtableClassRegistry_registerVtable(Object* apArg1, void* apArg2, void* ap
 {
     hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
-}   // namespace ns_hkVtableClassRegistry_registerVtable
 
 // @f4 0x1417fb200
-namespace ns_hkVtableClassRegistry_registerList {
 struct Item {
     uint64_t unk00;
     uint64_t unk08;
@@ -61,7 +58,6 @@ void hkVtableClassRegistry_registerList(Context* context, Item** items, void** v
         ++valueSlot;
     }
 }
-}   // namespace ns_hkVtableClassRegistry_registerList
 
 // @f4 0x1417fb260
 namespace ns_hkVtableClassRegistry_merge {

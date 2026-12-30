@@ -306,7 +306,6 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, void* argument)
 }   // namespace ns_BSShadowFrustumLight_Accumulate
 
 // @f4 0x1428d9650
-namespace ns_BSShadowFrustumLight_Render {
 uint64_t BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(uint64_t);
 uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
 
@@ -320,7 +319,6 @@ uint64_t BSShadowFrustumLight_Render(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     return BSShadowLight_RenderShadowMap(self, value4);
 }
-}   // namespace ns_BSShadowFrustumLight_Render
 
 // @f4 0x1428d96a0
 namespace ns_BSShadowFrustumLight_SetLight {
@@ -449,7 +447,6 @@ void BSShadowFrustumLight::SetLight(NiLight* apLight)
 }   // namespace ns_BSShadowFrustumLight_SetLight
 
 // @f4 0x1428da500
-namespace ns_BSShadowFrustumLight_lambda_3c24d8d7_operator_call {
 class Target {
 public:
     virtual void Unk00();
@@ -513,7 +510,6 @@ bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* 
     }
     return true;
 }
-}   // namespace ns_BSShadowFrustumLight_lambda_3c24d8d7_operator_call
 
 // @f4 0x1428da540
 namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call {
@@ -552,7 +548,6 @@ bool BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl(void* apArg)
 }
 
 // @f4 0x1428da620
-namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7 {
 struct Handler
 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -598,7 +593,6 @@ void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target)
             (**target)->Handle(it->key);
     }
 }
-}   // namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7
 
 // @f4 0x1428da6a0
 namespace ns_BSShadowFrustumLight_scalar_deleting_dtor {

@@ -3,7 +3,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142656110
-namespace ns_bnet_IsAccountLinkableRequest_ctor {
 struct CbBase;
 struct RequestOptions;
 
@@ -84,10 +83,8 @@ IsAccountLinkableRequest::IsAccountLinkableRequest(const void* apContext, const 
 }
 
 }
-}   // namespace ns_bnet_IsAccountLinkableRequest_ctor
 
 // @f4 0x1426562e0
-namespace ns_bnet_IsAccountLinkableRequest_ApplyResponse {
 struct BNetResponseData;
 
 struct BNetResultPtr {
@@ -193,4 +190,3 @@ BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
     res->canLink = canLink;
     return *reinterpret_cast<BNetResultPtr*>(&this->result);
 }
-}   // namespace ns_bnet_IsAccountLinkableRequest_ApplyResponse

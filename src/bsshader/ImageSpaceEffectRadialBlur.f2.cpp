@@ -4,7 +4,6 @@
 #include "shared/Viewport.h"
 
 // @f4 0x142899fb0
-namespace ns_ImageSpaceEffectRadialBlur_IsActive {
 struct GlobalData
 {
     uint8_t unknown000[0xf0];
@@ -21,10 +20,8 @@ bool ImageSpaceEffectRadialBlur_IsActive()
         return true;
     return false;
 }
-}   // namespace ns_ImageSpaceEffectRadialBlur_IsActive
 
 // @f4 0x14289a0b0
-namespace ns_ImageSpaceEffectRadialBlur_GetBoundParams {
 struct ScreenPoint {
     float x, y;
     ScreenPoint operator+(const ScreenPoint &p) const {
@@ -112,4 +109,3 @@ void ImageSpaceEffectRadialBlur_GetBoundParams(const WorldSphere &sphere, Screen
         screen.x = screen.x <= 0.0f ? 0.0f : 1.0f;
     result = screen;
 }
-}   // namespace ns_ImageSpaceEffectRadialBlur_GetBoundParams

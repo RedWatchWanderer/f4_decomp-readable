@@ -12,7 +12,6 @@
 #include "shared/ScrapBuffer.h"
 
 // @f4 0x14038e040
-namespace ns_BGSReferenceGroup_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,10 +25,8 @@ PairB220* BGSReferenceGroup_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_3763db3e_ctor
 
 // @f4 0x14038e060
-namespace ns_BGSReferenceGroup_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,7 +49,6 @@ bool HolderStub::BGSReferenceGroup_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_3763db3e_operator_call
 
 // @f4 0x14038e0a0
 namespace ns_BGSReferenceGroup_ctor {
@@ -296,14 +292,12 @@ int BGSReferenceGroup::InitItemImpl() {
 }   // namespace ns_BGSReferenceGroup_InitItemImpl
 
 // @f4 0x14038e2d0
-namespace ns_BGSReferenceGroup_lambda_88395aee_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSReferenceGroup_lambda_88395aee_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_88395aee_ctor
 
 // @f4 0x14038e2e0
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -671,7 +665,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup()
 }
 
 // @f4 0x1429cb0a0
-namespace ns_init_sReferenceGroupFactory {
 extern void* sReferenceGroupFactory;
 extern void* ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -684,4 +677,3 @@ void init_sReferenceGroupFactory()
 	sReferenceGroupFactory = ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_vftable;
 	atexit_atonexit(atexit_sReferenceGroupFactory);
 }
-}   // namespace ns_init_sReferenceGroupFactory

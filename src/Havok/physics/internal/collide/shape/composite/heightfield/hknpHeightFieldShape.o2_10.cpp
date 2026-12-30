@@ -9,7 +9,6 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkn
 // @f4 0x1414f64b0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithAabb_1 {
 #define g_vectorfConstants g_vectorfConstants_2
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
@@ -101,6 +100,5 @@ template void descendQuadTreeWithAabb<1>(QuadTreeWalkerStackElement *stack,
                                          int nextlevel, const hkAabb &intAabb,
                                          hkAabb *nmpInOut);
 } // namespace hknpHeightFieldShapeUtils
-}   // namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithAabb_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

@@ -4428,7 +4428,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAlloc
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator
 
 // @f4 0x1412c5650
-namespace ns_std_basic_string_find_first_of {
 struct StringSearchView
 {
     union {
@@ -4458,7 +4457,6 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
     }
     return std::string::npos;
 }
-}   // namespace ns_std_basic_string_find_first_of
 
 // @f4 0x1412c5700
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {

@@ -379,7 +379,6 @@ void* hkSkinBinding_scalar_deleting_dtor(hkSkinBinding* self, unsigned int flags
 }   // namespace ns_hkSkinBinding_scalar_deleting_dtor
 
 // @f4 0x141f62940
-namespace ns_hkArrayBase_hkMatrix4f_append {
 struct Matrix {
     __m128 rows[4];
 
@@ -430,4 +429,3 @@ void MatrixArray::hkArrayBase_hkMatrix4f_append(ArrayAllocator* allocator, const
 
     size = newSize;
 }
-}   // namespace ns_hkArrayBase_hkMatrix4f_append

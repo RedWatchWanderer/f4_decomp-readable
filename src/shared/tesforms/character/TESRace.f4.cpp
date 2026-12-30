@@ -1799,7 +1799,6 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140609120
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char {
 // Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
 
 
@@ -1822,7 +1821,6 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char(FixedStrin
     new (slot) BSFixedString(a_string);
     return a_owner->strings.size - 1;
 }
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char
 
 // @f4 0x14060c2a0
 namespace ns_ConcreteObjectFormFactory_TESRace_17_50_5_ctor {

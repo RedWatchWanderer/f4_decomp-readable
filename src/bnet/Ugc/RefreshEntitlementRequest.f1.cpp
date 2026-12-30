@@ -4,7 +4,6 @@
 #include "shared/Params.h"
 
 // @f4 0x14263fab0
-namespace ns_bnet_Ugc_RefreshEntitlementRequest_ctor {
 // src: PC_PDB_2019 0x14260aed0
 struct _bnet_HttpRequest_ctor_bnet_std
 {
@@ -114,4 +113,3 @@ bnet::Ugc::RefreshEntitlementRequest::RefreshEntitlementRequest(
     bnet_impl_JsonBuilder_ObjectEnd(json);
     __nop();
 }
-}   // namespace ns_bnet_Ugc_RefreshEntitlementRequest_ctor

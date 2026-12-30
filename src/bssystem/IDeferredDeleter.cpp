@@ -20432,7 +20432,6 @@ int Find_IGCQueue(const ItemArray* array, ArrayItem* const* item, uint32_t start
 }   // namespace ns_Find_IGCQueue
 
 // @f4 0x141b66e10
-namespace ns_RemoveFirstEqualFast_IGCQueue {
 struct ListedObject;
 
 // A pointer array laid out as the engine's arrays are.
@@ -20461,7 +20460,6 @@ bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object)
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqualFast_IGCQueue
 
 // @f4 0x141b66eb0
 namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue {
@@ -20492,7 +20490,6 @@ bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* 
 }   // namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue
 
 // @f4 0x141b66f80
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -20512,7 +20509,6 @@ uint32_t BSTArray_IGCQueue_BSTArrayHeapAllocator_Add(KeywordPointerArray* array,
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b66fe0
 namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_AddUninitialized {

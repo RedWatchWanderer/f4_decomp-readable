@@ -104,7 +104,6 @@ void BSPlatform_BSBNetAccountManager_Initialize(Holder* holder, uint32_t value)
 }   // namespace ns_BSPlatform_BSBNetAccountManager_Initialize
 
 // @f4 0x1425b2850
-namespace ns_BSPlatform_BSBNetAccountManager_Shutdown {
 struct CallbackHolder {
     uint64_t unk00;
     uint32_t unk08;
@@ -125,7 +124,6 @@ void BSPlatform_BSBNetAccountManager_Shutdown(CallbackHolder* holder)
     }
     self->context = 0;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_Shutdown
 
 // @f4 0x1425b28a0
 // Does nothing (an empty override or callback).
@@ -134,7 +132,6 @@ void BSPlatform_BSBNetAccountManager_Update()
 }
 
 // @f4 0x1425b28b0
-namespace ns_BSPlatform_BSBNetAccountManager_IsPlatformInitialized {
 struct TargetObject
 {
     uint64_t unk00;
@@ -153,7 +150,6 @@ extern "C" bool BSPlatform_BSBNetAccountManager_IsPlatformInitialized(TargetObje
     }
     return false;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_IsPlatformInitialized
 
 // @f4 0x1425b28d0
 namespace ns_BSPlatform_BSBNetAccountManager_IsLoggedIn {
@@ -826,7 +822,6 @@ unsigned __int64 BSPlatform::BSBNetAccountManager::LoginPS4Async(std::function<v
 }   // namespace ns_BSPlatform_BSBNetAccountManager_LoginXboxOneAsync
 
 // @f4 0x1425b34a0
-namespace ns_BSPlatform_BSBNetAccountManager_Logout {
 extern "C" void BSPlatform_LogLocalOnlyMessage(const char* msg);
 extern "C" void BSPlatform_BSBizIntEventManager_HandleBNetLogout(void* self);
 extern "C" char str_BSPlatform_BSBNetAccountManager_Logout_c;
@@ -849,7 +844,6 @@ extern "C" uint32_t BSPlatform_BSBNetAccountManager_Logout(Cls* self)
     *reinterpret_cast<void**>(&self->unk10) = reinterpret_cast<void*>(static_cast<uintptr_t>(result));
     return result;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_Logout
 
 // @f4 0x1425b3600
 namespace ns_BSPlatform_BSBNetAccountManager_GetFirstPartyEmailAndCountryCodeAsync {
@@ -1208,7 +1202,6 @@ uint64_t BSBNetAccountManager::LinkSteamAsync(const uint8_t* apTicket, size_t aT
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425b4300
-namespace ns_BSPlatform_BSBNetAccountManager_LinkPS4Async {
 struct FunctionStorage
 {
     typedef std::_Get_function_impl<void()>::type::_Ptrt Callable;
@@ -1239,7 +1232,6 @@ intptr_t BSPlatform_BSBNetAccountManager_LinkPS4Async(CallbackOwner* owner, Func
     callback->~FunctionStorage();
     return -1;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_LinkPS4Async
 
 // @f4 0x1425b4430
 namespace ns_BSPlatform_BSBNetAccountManager_LinkXboxOneAsync {

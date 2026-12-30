@@ -7,7 +7,6 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x1405e3a70
-namespace ns_TESQuest_lambda_f1dca098_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -111,4 +110,3 @@ int lambda_f1dca0982ef383869c212adeb9bd1aea::operator()(BSPointerHandle<TESObjec
     else
         return -1;
 }
-}   // namespace ns_TESQuest_lambda_f1dca098_operator_call

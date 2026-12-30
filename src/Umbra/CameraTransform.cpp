@@ -341,7 +341,6 @@ void CameraTransform::get(Matrix4x4& out, DepthRange depthRange, MatrixFormat fo
 }   // namespace ns_Umbra_CameraTransform_get
 
 // @f4 0x1428aeed0
-namespace ns_Umbra_CameraTransform_getUserClipPlanes {
 // A 16-byte record copied into the caller's array.  src: reasoned name
 struct CopyRecord {
     uint32_t first;   // +0x00
@@ -375,7 +374,6 @@ void Umbra_CameraTransform_getUserClipPlanes(void* block, CopyRecord* out, int* 
     for (int index = 0; index < *countOut; ++index)
         out[index] = parsed->records[index];
 }
-}   // namespace ns_Umbra_CameraTransform_getUserClipPlanes
 
 // @f4 0x1428aefd0
 namespace ns_Umbra_CameraTransform_getWorldToCamera {
@@ -465,7 +463,6 @@ void Umbra_CameraTransform_set(void* storage, const float* matrix, const Vector3
 }   // namespace ns_Umbra_CameraTransform_set
 
 // @f4 0x1428b8200
-namespace ns_Umbra_CameraTransform_setCameraToWorld {
 // Initialises the transform block from its own contents.  src: reasoned name
 extern "C" void Umbra_Matrix4x4_invert(void* block, void* source);
 
@@ -501,7 +498,6 @@ void TransformObject_Init(void* memory, const Matrix* source)
     Umbra_Matrix4x4_invert(&self->matrix, &self->matrix);
     self->ready = 1;
 }
-}   // namespace ns_Umbra_CameraTransform_setCameraToWorld
 
 // @f4 0x1428b84e0
 namespace ns_Umbra_CameraTransform_setFrustum {
@@ -564,7 +560,6 @@ void CameraTransform::setFrustum(float fovY, float aspect, float zNear, float zF
 }   // namespace ns_Umbra_CameraTransform_setFrustum
 
 // @f4 0x1428b8680
-namespace ns_Umbra_CameraTransform_setMatrixFormat {
 struct Umbra_CameraTransform_setMatrixFormat_Block
 {
     uint8_t unk00[0x1b0];
@@ -578,7 +573,6 @@ void Umbra_CameraTransform_setMatrixFormat(void* storage, int32_t value)
     Umbra_CameraTransform_setMatrixFormat_Block* block = storage == NULL ? NULL : (Umbra_CameraTransform_setMatrixFormat_Block*)(((uintptr_t)storage + 3) & ~(uintptr_t)3);
     block->value = v;
 }
-}   // namespace ns_Umbra_CameraTransform_setMatrixFormat
 
 // @f4 0x1428b89d0
 namespace ns_Umbra_CameraTransform_setUserClipPlanes {

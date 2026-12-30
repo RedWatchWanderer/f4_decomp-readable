@@ -14148,7 +14148,6 @@ extern "C" void BSWin32TaskletManager_dtor(BSWin32TaskletManager* self)
 }   // namespace ns_BSWin32TaskletManager_dtor
 
 // @f4 0x141b6bcd0
-namespace ns_BSWin32TaskletManager_ShutdownAllTasks {
 struct ThreadGroup
 {
     void* field00;
@@ -14312,7 +14311,6 @@ void ThreadGroup::BSWin32TaskletManager_ShutdownAllTasks()
         CloseHandle(threads[i]);
     CloseHandle(event);
 }
-}   // namespace ns_BSWin32TaskletManager_ShutdownAllTasks
 
 // @f4 0x141b6bd70
 void BSTaskletManager_QInstance();
@@ -14423,7 +14421,6 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
 }   // namespace ns_BSWin32TaskletManager_ProcessTasklet
 
 // @f4 0x141b6bec0
-namespace ns_BSWin32TaskletManager_IsTaskletThread {
 // Reasoned: whether the value is one of the six at 0x60.
 struct BSWin32TaskletManager_IsTaskletThread_Object
 {
@@ -14442,7 +14439,6 @@ bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskl
     }
     return false;
 }
-}   // namespace ns_BSWin32TaskletManager_IsTaskletThread
 
 // @f4 0x141b6bef0
 class MemoryManager;
@@ -14615,7 +14611,6 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* tasklet)
 }   // namespace ns_BSWin32TaskletManager_CloseTaskGroupData
 
 // @f4 0x141b6c0e0
-namespace ns_BSWin32TaskletManager_DestroyTaskGroupData {
 class BGSProcedureRangeCreator
 {
 public:
@@ -14626,7 +14621,6 @@ void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSPro
 {
     delete procedure;
 }
-}   // namespace ns_BSWin32TaskletManager_DestroyTaskGroupData
 
 // @f4 0x141b6c100
 namespace ns_BSWin32TaskletManager_QueueTaskData {
@@ -14953,11 +14947,9 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSWin32TaskletManager_scalar_deleting_dtor
 
 // @f4 0x141b6c5d0
-namespace ns_BSWin32TaskletGroupData_SignalTaskCompletion {
 // src: FNV BSConsoleFileCache CompleteTask; target semaphore signaling after lock release.
 struct Completion{void* field0;void* field8;HANDLE semaphore;CRITICAL_SECTION lock;unsigned char field40;bool pending;unsigned short field42;unsigned field44;unsigned count,completed;void BSWin32TaskletGroupData_SignalTaskCompletion();};
 void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&lock);++completed;bool done=!pending && completed==count;LeaveCriticalSection(&lock);if(done)ReleaseSemaphore(semaphore,1,0);}
-}   // namespace ns_BSWin32TaskletGroupData_SignalTaskCompletion
 
 // @f4 0x141b6c640
 namespace ns_BSCountedSemaphore_Wait {

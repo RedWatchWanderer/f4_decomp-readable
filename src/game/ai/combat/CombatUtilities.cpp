@@ -3089,7 +3089,6 @@ bool CombatUtilities::CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& ar
 }   // namespace ns_CombatUtilities_CheckStraightPath
 
 // @f4 0x1410b49f0
-namespace ns_CombatUtilities_CheckStraightPathFast {
 extern "C" bool CombatUtilities_CheckStraightPathNavmeshFast(void* self, void* a, void* b, float f);
 extern "C" bool CombatUtilities_CheckStraightPathObstacles(void* self, void* a, void* b, float f, float g);
 
@@ -3103,7 +3102,6 @@ extern "C" bool CombatUtilities_CheckStraightPathFast(void* self, void* a, void*
     }
     return result;
 }
-}   // namespace ns_CombatUtilities_CheckStraightPathFast
 
 // @f4 0x1410b6680
 namespace ns_CombatUtilities_CalculatePathingHeightOffset {
@@ -3293,7 +3291,6 @@ void CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(void)
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_BGSWorldLocation
 
 // @f4 0x1410b6b10
-namespace ns_CombatUtilities_CalculateDistanceSquared_NiPoint3 {
 struct CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner {
     char pad[0xd0];
     float position[4];
@@ -3314,7 +3311,6 @@ float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_Calculat
     sq = _mm_add_ss(sq, t);
     return _mm_cvtss_f32(sq);
 }
-}   // namespace ns_CombatUtilities_CalculateDistanceSquared_NiPoint3
 
 // @f4 0x1410b6b70
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
@@ -3654,14 +3650,12 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410b72a0
-namespace ns_CombatUtilities_IsActorMovingAway {
 void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
 void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
-}   // namespace ns_CombatUtilities_IsActorMovingAway
 
 // @f4 0x1410b72c0
 namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3 {
@@ -3982,14 +3976,12 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
 // @f4 0x1410b73a0
-namespace ns_CombatUtilities_IsActorMovingToward {
 void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
 void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
-}   // namespace ns_CombatUtilities_IsActorMovingToward
 
 // @f4 0x1410b73c0
 namespace ns_CombatUtilities_IsActorMovingToward_NiPoint3 {
@@ -5007,7 +4999,6 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 }   // namespace ns_CombatUtilities_IsOffensiveItem
 
 // @f4 0x1410b8260
-namespace ns_CombatUtilities_IsSecondaryItem {
 uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
 {
     uint8_t result;
@@ -5027,7 +5018,6 @@ uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
     }
     return result;
 }
-}   // namespace ns_CombatUtilities_IsSecondaryItem
 
 // @f4 0x1410b82a0
 namespace ns_CombatUtilities_CalculateAttackRange {
@@ -9625,7 +9615,6 @@ Array* Array::BSTArray_ctor_LineSegment(uint32_t count)
 }   // namespace ns_BSTArray_ctor_LineSegment
 
 // @f4 0x1410be2f0
-namespace ns_CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor {
 extern "C" void CombatPathingSearchPolicyStandard_Setup_Actor(void* self, void* arg);
 
 struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
@@ -9647,7 +9636,6 @@ extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;
 }
-}   // namespace ns_CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor
 
 // @f4 0x1410be330
 namespace ns_CombatMathUtilities_HalfSpace_ctor_float {
@@ -10085,7 +10073,6 @@ BSContainer::ForEachResult CheckMagicFunctor::operator()(const EquippedItem& arI
 }   // namespace ns_CheckMagicFunctor_operator_call
 
 // @f4 0x1410be8b0
-namespace ns_CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_operator_call {
 // Checks the arguments.  src: reasoned name
 extern "C" bool CombatPathingSearchPolicyStandard_CanCrossEdge(void* a1, void* a2, void* a3);
 
@@ -10097,10 +10084,8 @@ bool CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_operator_call(voi
         return true;
     return false;
 }
-}   // namespace ns_CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_operator_call
 
 // @f4 0x1410be8e0
-namespace ns_ProjectileLOSCollector_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -10118,7 +10103,6 @@ void* DeleteProjectileLOSCollector(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_ProjectileLOSCollector_scalar_deleting_dtor
 
 // @f4 0x1410be920
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities {
@@ -10256,7 +10240,6 @@ void NiCamera::BSTArray_Clear_LineSegment(bool enable)
 }   // namespace ns_BSTArray_Clear_LineSegment
 
 // @f4 0x1410bead0
-namespace ns_TESShout_GetHighestVariationSpell {
 extern "C" {
     int32_t TESShout_GetHighestVariation(void* self);
 }
@@ -10272,7 +10255,6 @@ extern "C" void* TESShout_GetHighestVariationSpell(TESShout_GetHighestVariationS
     uint64_t index = (uint64_t)count * 3;
     return self->data[index];
 }
-}   // namespace ns_TESShout_GetHighestVariationSpell
 
 // @f4 0x1410beb00
 namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float {
@@ -10317,7 +10299,6 @@ void Array::BSTArray_InitialReserve_CombatMathUtilities(uint32_t count)
 }   // namespace ns_BSTArray_InitialReserve_CombatMathUtilities
 
 // @f4 0x1410beb80
-namespace ns_BSTArray_MoveItems_LineSegment {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* dest, uint32_t count, uint32_t typeSize, uint32_t moveCount, uint32_t unused);
 }
@@ -10329,10 +10310,8 @@ void BSTArray_MoveItems_LineSegment(BSTArrayBase* self, uint32_t aiDestIndex, ui
 
     BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
-}   // namespace ns_BSTArray_MoveItems_LineSegment
 
 // @f4 0x1410bec80
-namespace ns_BSTArray_RemoveFast_CombatMathUtilities {
 void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -10342,7 +10321,6 @@ void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x20);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_CombatMathUtilities
 
 // @f4 0x1410bed00
 namespace ns_ProjectileLOSCollector_addHit {
@@ -10581,7 +10559,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities
 
 // @f4 0x142abb2d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatUtilities {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -10589,7 +10566,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatUtilities
 
 // @f4 0x142abb2e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {
@@ -10739,7 +10715,6 @@ void init_DEG_90_CombatUtilities()
 }   // namespace ns_init_DEG_90_CombatUtilities
 
 // @f4 0x142abb420
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatUtilities {
 extern unsigned char EmptyIdentifierSC_CombatUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -10747,7 +10722,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatUtilities
 
 // @f4 0x142abb550
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatUtilities {
@@ -10837,7 +10811,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatUtilities
 
 // @f4 0x142beb030
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -10852,7 +10825,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities
 
 // @f4 0x142beb090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {

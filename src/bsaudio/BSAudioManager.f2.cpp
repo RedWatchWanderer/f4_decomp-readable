@@ -7,7 +7,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141accf10
-namespace ns_BSAudioManager_GetListenerDistance {
 // A three-component vector.  src: reasoned name
 struct Vector3
 {
@@ -44,10 +43,8 @@ float BSAudioManager_GetListenerDistance(void* self, const Vector3* aPoint)
     distanceSquared += dz * dz;
     return sqrtf(distanceSquared);
 }
-}   // namespace ns_BSAudioManager_GetListenerDistance
 
 // @f4 0x141ad43e0
-namespace ns_BSAudioManager_lambda_003f823b_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -209,10 +206,8 @@ int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned in
     arbRemove = !psound || arspCrossfade.ptr->elapsed >= arspCrossfade.ptr->limit;
     return 1;
 }
-}   // namespace ns_BSAudioManager_lambda_003f823b_operator_call
 
 // @f4 0x141ad4580
-namespace ns_BSAudioManager_lambda_0d8edc28_operator_call {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -299,10 +294,8 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
     fade->release();
   return 1;
 }
-}   // namespace ns_BSAudioManager_lambda_0d8edc28_operator_call
 
 // @f4 0x141ae1ea0
-namespace ns_CategoryFadeDesc_CalcCurrentAtten {
 struct Range
 {
     float unk00;
@@ -322,10 +315,8 @@ int64_t CategoryFadeDesc_CalcCurrentAtten(Range* range)
     }
     return (int64_t)range->high;
 }
-}   // namespace ns_CategoryFadeDesc_CalcCurrentAtten
 
 // @f4 0x141ae41d0
-namespace ns_FadeMessageInterface_GetAttenuationAt {
 struct Segment {
     uint16_t low;       // 0x00
     uint16_t high;      // 0x02
@@ -351,10 +342,8 @@ int64_t Interpolator::FadeMessageInterface_GetAttenuationAt(uint64_t time)
     float t = ((float)time - start) / (end - start);
     return (int64_t)(t * ((float)s->high - low) + low);
 }
-}   // namespace ns_FadeMessageInterface_GetAttenuationAt
 
 // @f4 0x141aeaa10
-namespace ns_BSGameSound_SetFrequency {
 extern float real_40000000;
 extern float real_3dcccccd;
 extern float real_42c80000;
@@ -378,4 +367,3 @@ void Obj::BSGameSound_SetFrequency(float x)
         flags |= 0x8000;
     }
 }
-}   // namespace ns_BSGameSound_SetFrequency

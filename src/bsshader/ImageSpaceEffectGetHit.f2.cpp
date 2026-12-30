@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142899c40
-namespace ns_ImageSpaceEffectGetHit_IsActive {
 struct ImageSpaceEffectGetHit_IsActive_State
 {
     uint8_t unk00[0xec];
@@ -17,4 +16,3 @@ bool ImageSpaceEffectGetHit_IsActive()
 {
     return !ImageSpaceEffectGetHit_bDisable && ImageSpaceManager_pInstance->value > 0.0f;
 }
-}   // namespace ns_ImageSpaceEffectGetHit_IsActive

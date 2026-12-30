@@ -180,7 +180,6 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef1750
-namespace ns_hkbMoveCharacterModifier_activate {
 struct Object;
 
 struct Object
@@ -194,10 +193,8 @@ void hkbMoveCharacterModifier_activate(Object* apArg1)
 {
     apArg1->m70 = 0;
 }
-}   // namespace ns_hkbMoveCharacterModifier_activate
 
 // @f4 0x141ef1760
-namespace ns_hkbMoveCharacterModifier_update {
 struct Record
 {
     unsigned int unk00;
@@ -234,7 +231,6 @@ void hkbMoveCharacterModifier_update(Record* record, unsigned int context, float
 {
     record->value = value;
 }
-}   // namespace ns_hkbMoveCharacterModifier_update
 
 // @f4 0x141ef1770
 namespace ns_hkbMoveCharacterModifier_cloneNode {

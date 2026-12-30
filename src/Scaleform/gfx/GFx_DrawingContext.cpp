@@ -2067,7 +2067,6 @@ unsigned __int64 Scaleform_Render_ShapeMeshProvider_GetShapeData(const Record* r
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetShapeData
 
 // @f4 0x142266c50
-namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorDH {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2087,7 +2086,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ucha
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorDH
 
 // @f4 0x142266c60
 namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH {
@@ -2590,7 +2588,6 @@ void DrawingContext::NewPath(float x, float y)
 }   // namespace ns_Scaleform_GFx_DrawingContext_NewPath
 
 // @f4 0x1422670a0
-namespace ns_Scaleform_GFx_DrawingContext_NoLine {
 struct Inner
 {
     virtual void unk00();
@@ -2625,7 +2622,6 @@ bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
         return false;
     return true;
 }
-}   // namespace ns_Scaleform_GFx_DrawingContext_NoLine
 
 // @f4 0x1422670d0
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
@@ -4654,7 +4650,6 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteVLine_ArrayDH
 
 // @f4 0x142b21250
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawingContext {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4670,4 +4665,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawingContext()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawingContext

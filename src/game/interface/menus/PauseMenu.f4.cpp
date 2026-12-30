@@ -1444,8 +1444,6 @@ SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainM
 SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainMenu:General", true);
 
 // @f4 0x142bce4f0
-namespace ns_atexit_fLoadGameFadeSecs {
 // src: PC_PDB_2019 0x142a86aa0: fLoadGameFadeSecs. One definition, two functions: its dynamic initializer 0x142a86aa0 and its atexit
 // destructor 0x142bce4f0.
 SettingT<INISettingCollection> fLoadGameFadeSecs("fLoadGameFadeSecs:General", 1.0f);
-}   // namespace ns_atexit_fLoadGameFadeSecs

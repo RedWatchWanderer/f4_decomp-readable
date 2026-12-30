@@ -8,7 +8,6 @@
 #include "types/BGSObjectInstanceExtra.h"
 
 // @f4 0x1409e8be0
-namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry {
 class NiAVObject;
 class TESObjectREFR;
 namespace BGSMod {
@@ -296,4 +295,3 @@ bool BuildABot::VATSHighlightUtils::UpdateGeometry(const BGSMod::Attachment::Mod
                                                         geometryHighlighted, selectionExcludedMods));
   return geometryHighlighted;
 }
-}   // namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry

@@ -310,13 +310,11 @@ int Scaleform_Render_TGA_FileReader_GetFormat()
 }
 
 // @f4 0x14241ff70
-namespace ns_Scaleform_Render_ImageFileHandler_GetFormat {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_ImageFileHandler_GetFormat()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_ImageFileHandler_GetFormat
 
 // @f4 0x14241ff80
 // Returns a constant nonzero status value.
@@ -327,13 +325,11 @@ int AlwaysTrue()
 }
 
 // @f4 0x14241ff90
-namespace ns_Scaleform_Render_ImageFileHandler_IsReader {
 // Always false (a trivial override).
 bool Scaleform_Render_ImageFileHandler_IsReader()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_ImageFileHandler_IsReader
 
 // @f4 0x14241ffa0
 // Always true (a trivial override).
@@ -343,7 +339,6 @@ bool Scaleform_Render_ImageFileReader_IsReader()
 }
 
 // @f4 0x14241ffb0
-namespace ns_Scaleform_Render_ImageScanlineBufferImpl_IsValid {
 struct UnknownData
 {
     uint32_t unknown000;
@@ -359,16 +354,13 @@ bool Scaleform_Render_ImageScanlineBufferImpl_IsValid(const UnknownData* object)
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_IsValid
 
 // @f4 0x14241ffd0
-namespace ns_Scaleform_Render_ImageFileHandler_IsWriter {
 // Always false (a trivial override).
 bool Scaleform_Render_ImageFileHandler_IsWriter()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_ImageFileHandler_IsWriter
 
 // @f4 0x142420100
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ReadHeader {

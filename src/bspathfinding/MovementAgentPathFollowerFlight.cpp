@@ -124,7 +124,6 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
 }   // namespace ns_MovementAgentPathFollowerFlight_dtor
 
 // @f4 0x14253fe10
-namespace ns_MovementAgentPathFollowerFlight_GetPipelineStageInterface {
 extern uint64_t IMovementPathManagerAgent_StageString;
 extern uint64_t IMovementPlannerAgent_StageString;
 extern uint64_t IMovementHandlerAgent_StageString;
@@ -156,7 +155,6 @@ void* MovementAgentPathFollowerFlight_GetPipelineStageInterface(void* object, co
     }
     return 0;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_GetPipelineStageInterface
 
 // @f4 0x14253fe60
 namespace ns_MovementAgentPathFollowerFlight_RegisterWithController {
@@ -287,21 +285,16 @@ void* MovementAgentPathFollowerFlight_QClassAgentType()
 }   // namespace ns_MovementAgentPathFollowerFlight_QClassAgentType
 
 // @f4 0x142540050
-namespace ns_MovementAgentPathFollowerFlight_GetAgentSaveType {
 unsigned char MovementAgentPathFollowerFlight_GetAgentSaveType()
 {
     return 12;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_GetAgentSaveType
 
 // @f4 0x142540060
-namespace ns_MovementAgentPathFollowerFlight_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementAgentPathFollowerFlight_QClassAgentSaveType() { return 12; }
-}   // namespace ns_MovementAgentPathFollowerFlight_QClassAgentSaveType
 
 // @f4 0x142540070
-namespace ns_MovementAgentPathFollowerFlight_GetPlannerAgentType {
 // The record that holds this part at 0x28 (virtual 0x08).
 class MovementAgentPathFollowerFlight_GetPlannerAgentType_Outer
 {
@@ -319,10 +312,8 @@ void MovementAgentPathFollowerFlight_GetPlannerAgentType_Inner::MovementAgentPat
 {
     reinterpret_cast<MovementAgentPathFollowerFlight_GetPlannerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x28)->Run();
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_GetPlannerAgentType
 
 // @f4 0x142540090
-namespace ns_MovementAgentPathFollowerFlight_GetPathManagerAgentType {
 // The record that holds this part at 0x30 (virtual 0x08).
 class MovementAgentPathFollowerFlight_GetPathManagerAgentType_Outer
 {
@@ -340,10 +331,8 @@ void MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner::MovementAgen
 {
     reinterpret_cast<MovementAgentPathFollowerFlight_GetPathManagerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_GetPathManagerAgentType
 
 // @f4 0x1425400b0
-namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget {
 extern const float real_3f800000;  // a float constant passed twice
 
 struct Self {
@@ -357,7 +346,6 @@ void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* context)
 {
     object->Update(context, real_3f800000, real_3f800000);
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget
 
 // @f4 0x1425400d0
 namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_float {
@@ -524,13 +512,11 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataL
 }   // namespace ns_MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta
 
 // @f4 0x142540440
-namespace ns_MovementAgentPathFollowerFlight_PathManagerUpdate {
 // MovementAgentPathFollowerFlight virtual slot 3 (src: RTTI): clears the output value.
 void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, uint32_t* result)
 {
     *result = 0;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_PathManagerUpdate
 
 // @f4 0x142540530
 namespace ns_MovementAgentPathFollowerFlight_GetHandlerAgentType {
@@ -598,13 +584,11 @@ bool MovementAgentPathFollowerFlight_QLastPathInterrupted(const MovementAgentPat
 }   // namespace ns_MovementAgentPathFollowerFlight_QLastPathInterrupted
 
 // @f4 0x142540850
-namespace ns_MovementAgentPathFollowerFlight_QCurrentPathParameter {
 // Always returns zero.
 float MovementAgentPathFollowerFlight_QCurrentPathParameter()
 {
     return 0.0f;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_QCurrentPathParameter
 
 // @f4 0x142540860
 namespace ns_MovementAgentPathFollowerFlight_IsPathing {
@@ -871,7 +855,6 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlightSav
 }   // namespace ns_MovementAgentPathFollowerFlight_SaveGame
 
 // @f4 0x142540f30
-namespace ns_MovementAgentPathFollowerFlight_LoadGame {
 // src: reasoned layout from this function: the load stream's virtual readers (slot 1 a float, 4 a 32-bit value,
 // 13 and 14 two kinds of handle)
 class FlightLoadStream {
@@ -930,7 +913,6 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     ReadBezierCurve(stream, agent->unk78);
     BSPathingFaceTarget_Read(agent->unkC0, stream);
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_LoadGame
 
 // @f4 0x142541f40
 namespace ns_WriteBezierCurve {
@@ -1553,7 +1535,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerFlight, Movemen
 
 // @f4 0x142542640
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1564,7 +1545,6 @@ void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142542660
@@ -1584,7 +1564,6 @@ const void* BGSProcedureRangeExecState::IMovementQueryFlight_QClassType() const
 }   // namespace ns_IMovementQueryFlight_QClassType
 
 // @f4 0x142542670
-namespace ns_BSBezierCurve_QNumPoints {
 struct Record
 {
     int unk00;
@@ -1597,10 +1576,8 @@ int BSBezierCurve_QNumPoints(const Record* record)
 {
     return record->unk10;
 }
-}   // namespace ns_BSBezierCurve_QNumPoints
 
 // @f4 0x142542680
-namespace ns_BSBezierCurve_QPoint {
 // One 0x0c-byte entry of the array.
 struct ArrayEntry
 {
@@ -1620,10 +1597,8 @@ ArrayEntry* BSBezierCurve_QPoint(EntryArray* self, unsigned int index)
 {
     return &self->m_entries[index];
 }
-}   // namespace ns_BSBezierCurve_QPoint
 
 // @f4 0x142542690
-namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1636,7 +1611,6 @@ void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(RefC
 	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
 		apObject->Dtor(1);
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release
 
 // @f4 0x142b3d100
 class BSFixedString;

@@ -1246,7 +1246,6 @@ void* hkSignal2_Slot_scalar_deleting_dtor_hknpBodyId(hkSlot* self, unsigned int 
 }   // namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpBodyId
 
 // @f4 0x140633120
-namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_call {
 // The function-pointer slot of the signal.  src: RTTI (GlobalSlot)
 typedef void (*SlotFn)(void* world, uint32_t bodyId);
 
@@ -1265,10 +1264,8 @@ void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_call(Signal2* self, vo
 done:
     ;
 }
-}   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_call
 
 // @f4 0x140633140
-namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod {
 struct Object
 {
     uint8_t unknown000[0x18];
@@ -1281,7 +1278,6 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* obj
         return 1;
     return 0;
 }
-}   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod
 
 // @f4 0x1429d9200
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -1302,14 +1298,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIsla
 }
 
 // @f4 0x1429d9230
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener
 
 // @f4 0x1429d9240
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener;

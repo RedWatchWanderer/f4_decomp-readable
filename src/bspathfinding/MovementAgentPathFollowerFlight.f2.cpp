@@ -481,7 +481,6 @@ uint32_t MovementAgentPathFollowerFlight::FindLastCloserNode() const
 }   // namespace ns_MovementAgentPathFollowerFlight_GetLastNodeIndex
 
 // @f4 0x142541070
-namespace ns_MovementAgentPathFollowerFlight_GetApproachingFaceGoal {
 class Timer {
 public:
     virtual void Unk00();
@@ -552,7 +551,6 @@ bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controll
     }
     return false;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_GetApproachingFaceGoal
 
 // @f4 0x142541490
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

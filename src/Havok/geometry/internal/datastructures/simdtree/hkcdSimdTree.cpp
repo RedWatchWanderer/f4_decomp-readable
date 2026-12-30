@@ -434,7 +434,6 @@ void hkcdDynamicSimdTree_clear(Owner* owner, bool flag)
 }   // namespace ns_hkcdDynamicSimdTree_clear
 
 // @f4 0x141838ba0
-namespace ns_hkcdDynamicSimdTree_reserveLeaves {
 struct Elem70_838ba0 {
     char pad[0x70];
 };
@@ -462,7 +461,6 @@ void Obj::hkcdDynamicSimdTree_reserveLeaves(int n, bool resizeFlag) {
         m_arr248[i] = 0;
     }
 }
-}   // namespace ns_hkcdDynamicSimdTree_reserveLeaves
 
 // @f4 0x141838d00
 namespace ns_hkcdDynamicSimdTree_allocateLeaf {

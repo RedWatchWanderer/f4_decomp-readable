@@ -29,7 +29,6 @@
 #include "types/QueuedPromoteLargeReferencesTask.h"
 
 // @f4 0x140374430
-namespace ns_BGSLargeRefData_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -43,10 +42,8 @@ PairB220* BGSLargeRefData_lambda_3763db3e_ctor(PairB220* self, void* first, void
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSLargeRefData_lambda_3763db3e_ctor
 
 // @f4 0x140374450
-namespace ns_BGSLargeRefData_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -69,17 +66,14 @@ bool HolderStub::BGSLargeRefData_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSLargeRefData_lambda_3763db3e_operator_call
 
 // @f4 0x140374490
-namespace ns_BGSLargeRefData_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSLargeRefData_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSLargeRefData_lambda_3917b636_ctor
 
 // @f4 0x1403744a0
 namespace ns_BGSLargeRefData_lambda_3917b636_operator_call {
@@ -126,7 +120,6 @@ bool BGSLargeRefData_lambda_4b841932_operator_call(void* unused, Record** record
 }   // namespace ns_BGSLargeRefData_lambda_4b841932_operator_call
 
 // @f4 0x140374560
-namespace ns_BGSLargeRefData_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -150,10 +143,8 @@ int BGSLargeRefData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_BGSLargeRefData_lambda_b4f61d57_operator_call
 
 // @f4 0x1403745c0
-namespace ns_BGSLargeRefData_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -178,7 +169,6 @@ int BGSLargeRefData_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSLargeRefData_lambda_8070c6ed_operator_call
 
 // @f4 0x140374600
 namespace ns_BGSLargeRefData_ctor {
@@ -2412,7 +2402,6 @@ void ResourceTable::BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask()
 }   // namespace ns_BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask
 
 // @f4 0x140377410
-namespace ns_NiPointer_QueuedPromoteLargeReferencesTask_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2434,7 +2423,6 @@ RefCounted** NiPointer_QueuedPromoteLargeReferencesTask_operator_assign(RefCount
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_QueuedPromoteLargeReferencesTask_operator_assign
 
 // @f4 0x1403774c0
 namespace ns_BSContainer_HashMapDeleter_operator_call_BGSLargeRefData {
@@ -2890,7 +2878,6 @@ void BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask(vo
 }
 
 // @f4 0x140377b40
-namespace ns_QueuedPromoteLargeReferencesTask_Finish {
 extern void* pIOManager_2;
 void QueuedPromoteReferencesTask_Finish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
@@ -2900,7 +2887,6 @@ void QueuedPromoteLargeReferencesTask_Finish(void* apArg1)
     QueuedPromoteReferencesTask_Finish(apArg1);
     IOManager_AddPostProcessTask(pIOManager_2, apArg1);
 }
-}   // namespace ns_QueuedPromoteLargeReferencesTask_Finish
 
 // @f4 0x140377b90
 namespace ns_BSTHashMapBase_GetAt_QueuedPromoteLargeReferencesTask {
@@ -3098,7 +3084,6 @@ bool HashMap::BSTScatterTableBase_GetAtImpl_QueuedPromoteLargeReferencesTask(con
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_QueuedPromoteLargeReferencesTask
 
 // @f4 0x140377d90
-namespace ns_QueuedPromoteLargeReferencesTask_GetDescription {
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 extern "C" const char str_QueuedPromoteLargeReferencesTask_for_i_i[];
@@ -3184,7 +3169,6 @@ bool QueuedPromoteLargeReferencesTask_GetDescription(Owner_QueuedPromoteLargeRef
     FormatTextBuffer(buffer, size, str_QueuedPromoteLargeReferencesTask_for_i_i, TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetName(), value);
     return true;
 }
-}   // namespace ns_QueuedPromoteLargeReferencesTask_GetDescription
 
 // @f4 0x140377e20
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLargeRefData {
@@ -4024,7 +4008,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLargeRefData()
 }
 
 // @f4 0x142b68030
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLargeRefData {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -4043,4 +4026,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLargeRefData

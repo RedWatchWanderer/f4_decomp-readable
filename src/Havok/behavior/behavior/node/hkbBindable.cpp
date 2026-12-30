@@ -8,7 +8,6 @@
 #include "fields/hkbVariableBindingSet.h"
 
 // @f4 0x1418bab60
-namespace ns_hkbBindable_collectBindables {
 struct TargetObject
 {
     void** vtable;
@@ -18,7 +17,6 @@ void hkbBindable_collectBindables(void* arg, TargetObject* target)
 {
     ((void (*)(TargetObject*, void*))target->vtable[0])(target, arg);
 }
-}   // namespace ns_hkbBindable_collectBindables
 
 // @f4 0x1418bab80
 namespace ns_hkbBindable_copyVariablesToMembers {

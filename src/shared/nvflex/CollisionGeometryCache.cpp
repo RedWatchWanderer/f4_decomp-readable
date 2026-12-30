@@ -666,7 +666,6 @@ bool CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl(void** handle)
 }   // namespace ns_CollisionGeometryCache_lambda_54ab8432_helper_func_cdecl
 
 // @f4 0x140257700
-namespace ns_BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -678,7 +677,6 @@ uint32_t BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache(uint64_t* value, ui
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache
 
 // @f4 0x140257720
 namespace ns_BSCRC32_CRC_FlexTriangleMesh_BSIntToType {
@@ -768,7 +766,6 @@ int BSCRC32_CRC_hknpBodyId_BSIntToType(int* apThis, int aiValue, void* apUnused)
 }   // namespace ns_BSCRC32_CRC_hknpBodyId_BSIntToType
 
 // @f4 0x1402577d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -817,7 +814,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache
 
 // @f4 0x1402578a0
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_FlexTriangleMesh {
@@ -2174,12 +2170,10 @@ TreeInsertResult Tree::std_Tree_Insert_nohint_long(bool a_leftish, TreeValue& a_
 }   // namespace ns_std_Tree_Insert_nohint_long
 
 // @f4 0x140259800
-namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache
 
 // @f4 0x140259810
 namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache {
@@ -2190,12 +2184,10 @@ void std_allocator_destroy_List_node_pair_double_CollisionGeometryCache()
 }   // namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache
 
 // @f4 0x140259820
-namespace ns_std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache
 
 // @f4 0x140259830
 namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache {
@@ -2206,12 +2198,10 @@ void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache()
 }   // namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache
 
 // @f4 0x140259840
-namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache {
 // Does nothing (an empty override or callback).
 void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache()
 {
 }
-}   // namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache
 
 // @f4 0x140259850
 namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache {
@@ -2222,12 +2212,10 @@ void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache()
 }   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache
 
 // @f4 0x140259860
-namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2 {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2
 
 // @f4 0x140259870
 namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_2 {
@@ -2238,12 +2226,10 @@ void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_2()
 }   // namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_2
 
 // @f4 0x140259880
-namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_2 {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_2()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_2
 
 // @f4 0x140259890
 namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2 {
@@ -2253,12 +2239,10 @@ void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2()
 }   // namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2
 
 // @f4 0x1402598a0
-namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache_2 {
 // Does nothing (an empty override or callback).
 void std_allocator_destroy_List_node_pair_double_CollisionGeometryCache_2()
 {
 }
-}   // namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache_2
 
 // @f4 0x1402598b0
 namespace ns_std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache_2 {
@@ -2269,12 +2253,10 @@ void std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache_2
 }   // namespace ns_std_allocator_traits_destroy_List_node_pair_double_CollisionGeometryCache_2
 
 // @f4 0x1402598c0
-namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_3 {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_3()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_3
 
 // @f4 0x1402598d0
 namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3 {
@@ -2285,12 +2267,10 @@ void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3()
 }   // namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3
 
 // @f4 0x1402598e0
-namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_3 {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_3()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_3
 
 // @f4 0x1402598f0
 namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_4 {
@@ -2301,12 +2281,10 @@ void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_4()
 }   // namespace ns_std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_4
 
 // @f4 0x140259900
-namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_4 {
 // Does nothing (an empty override or callback).
 void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_4()
 {
 }
-}   // namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_4
 
 // @f4 0x140259910
 namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4 {
@@ -2317,12 +2295,10 @@ void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4()
 }   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4
 
 // @f4 0x140259920
-namespace ns_hkArrayUtil_destruct_short {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkHandle()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_short
 
 // @f4 0x140259930
 namespace ns_std_forward_double_CollisionGeometryCache {
@@ -2331,10 +2307,8 @@ void* std_forward_double_CollisionGeometryCache(void* self) { return self; }
 }   // namespace ns_std_forward_double_CollisionGeometryCache
 
 // @f4 0x140259940
-namespace ns_std_forward_std_List_node_std_pair_double_double_void {
 // Returns the object itself.
 void* std_forward_std_List_node_std_pair_double_double_void(void* self) { return self; }
-}   // namespace ns_std_forward_std_List_node_std_pair_double_double_void
 
 // @f4 0x140259950
 namespace ns_std_forward_std_Tree_node_std_pair_char_double_void {
@@ -2343,10 +2317,8 @@ void* std_forward_std_Tree_node_std_pair_char_double_void(void* self) { return s
 }   // namespace ns_std_forward_std_Tree_node_std_pair_char_double_void
 
 // @f4 0x140259960
-namespace ns_std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void {
 // Returns the object itself.
 void* std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void(void* self) { return self; }
-}   // namespace ns_std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void
 
 // @f4 0x140259970
 namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache {
@@ -2357,12 +2329,10 @@ void *std_forward_std_pair_char_double_CollisionGeometryCache(void *self)
 }   // namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache
 
 // @f4 0x140259980
-namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache {
 void *std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache(void *self)
 {
     return self;
 }
-}   // namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache
 
 // @f4 0x140259990
 namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache {
@@ -2373,10 +2343,8 @@ void *std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCach
 }   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache
 
 // @f4 0x1402599a0
-namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_2 {
 // Returns the object itself.
 void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_2(void* self) { return self; }
-}   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_2
 
 // @f4 0x1402599b0
 namespace ns_std_forward_char {
@@ -2385,10 +2353,8 @@ void* std_forward_char(void* self) { return self; }
 }   // namespace ns_std_forward_char
 
 // @f4 0x1402599c0
-namespace ns_std_forward_long {
 // Returns the object itself.
 void* std_forward_long(void* self) { return self; }
-}   // namespace ns_std_forward_long
 
 // @f4 0x1402599d0
 namespace ns_std_forward_double_CollisionGeometryCache_2 {
@@ -2397,10 +2363,8 @@ void* std_forward_double_CollisionGeometryCache_2(void* self) { return self; }
 }   // namespace ns_std_forward_double_CollisionGeometryCache_2
 
 // @f4 0x1402599e0
-namespace ns_std_forward_std_pair_long_double {
 // Returns the object itself.
 void* std_forward_std_pair_long_double(void* self) { return self; }
-}   // namespace ns_std_forward_std_pair_long_double
 
 // @f4 0x1402599f0
 namespace ns_std_forward_std_pair_double_double {
@@ -2409,10 +2373,8 @@ void* std_forward_std_pair_double_double(void* self) { return self; }
 }   // namespace ns_std_forward_std_pair_double_double
 
 // @f4 0x140259a00
-namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache_2 {
 // Returns the object itself.
 void* std_forward_std_pair_char_double_CollisionGeometryCache_2(void* self) { return self; }
-}   // namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache_2
 
 // @f4 0x140259a10
 namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2 {
@@ -2421,10 +2383,8 @@ void* std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2(vo
 }   // namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2
 
 // @f4 0x140259a20
-namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_3 {
 // Returns the object itself.
 void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_3(void* self) { return self; }
-}   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_3
 
 // @f4 0x140259a30
 namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4 {
@@ -2433,10 +2393,8 @@ void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCach
 }   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4
 
 // @f4 0x140259a40
-namespace ns_std_forward_bool {
 // Returns the object itself.
 void* std_forward_bool(void* self) { return self; }
-}   // namespace ns_std_forward_bool
 
 // @f4 0x140259a50
 namespace ns_hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant {
@@ -2666,10 +2624,8 @@ void* std_Wrap_alloc_ctor_List_node(void* object)
 }   // namespace ns_std_Wrap_alloc_ctor_List_node
 
 // @f4 0x140259f20
-namespace ns_std_Wrap_alloc_ctor_Tree_node_char {
 // Returns the object itself.
 void* std_Wrap_alloc_ctor_Tree_node_char(void* self) { return self; }
-}   // namespace ns_std_Wrap_alloc_ctor_Tree_node_char
 
 // @f4 0x140259f30
 namespace ns_std_Wrap_alloc_ctor_long {
@@ -2680,10 +2636,8 @@ uint64_t std_Wrap_alloc_ctor_long(uint64_t value)
 }   // namespace ns_std_Wrap_alloc_ctor_long
 
 // @f4 0x140259f40
-namespace ns_std_allocator_std_List_node_std_pair_double_double_void_ctor {
 // Returns the object itself.
 void* std_allocator_std_List_node_std_pair_double_double_void_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_std_List_node_std_pair_double_double_void_ctor
 
 // @f4 0x140259f50
 namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_ctor {
@@ -2692,10 +2646,8 @@ void* std_allocator_std_Tree_node_std_pair_char_double_void_ctor(void* self) { r
 }   // namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_ctor
 
 // @f4 0x140259f60
-namespace ns_std_allocator_std_Tree_node_std_pair_char_std_pair_long_double_void_ctor {
 // Returns the object itself.
 void* std_allocator_std_Tree_node_std_pair_char_std_pair_long_double_void_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_std_Tree_node_std_pair_char_std_pair_long_double_void_ctor
 
 // @f4 0x140259f70
 namespace ns_hkArray_ctor_short {
@@ -3034,7 +2986,6 @@ void BSTScatterTableBase_dtor_ShapeRef(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_ShapeRef
 
 // @f4 0x14025a4a0
-namespace ns_BSTScatterTableBase_dtor_hknpBodyId_uint {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3071,7 +3022,6 @@ void BSTScatterTableBase_dtor_hknpBodyId_uint(uint8_t* self) {
     *reinterpret_cast<uint64_t*>(self + 4) = 0;
     *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_hknpBodyId_uint
 
 // @f4 0x14025a770
 namespace ns_hkArray_dtor_hknpShapeInstanceIdDiscriminant {
@@ -3376,13 +3326,11 @@ bool std_less_char_operator_call(void* a_unused, const unsigned __int64& a_left,
 }   // namespace ns_std_less_char_operator_call
 
 // @f4 0x14025afb0
-namespace ns_BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_NVFlex {
 // Always true (a trivial override).
 bool BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_NVFlex()
 {
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_NVFlex
 
 // @f4 0x14025afc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CachedShape {
@@ -4119,12 +4067,10 @@ int NVFlex_CollisionGeometryCache_NumShapes(Obj* self) { return self->m_value; }
 }   // namespace ns_NVFlex_CollisionGeometryCache_NumShapes
 
 // @f4 0x14025bcc0
-namespace ns_NVFlex_PinnedArrayAllocator_QAllocSize {
 int32_t NVFlex_PinnedArrayAllocator_QAllocSize(const char *self)
 {
     return *reinterpret_cast<const int32_t *>(self + 8);
 }
-}   // namespace ns_NVFlex_PinnedArrayAllocator_QAllocSize
 
 // @f4 0x14025bcd0
 namespace ns_NVFlex_PinnedArrayAllocator_QBuffer {
@@ -4144,10 +4090,8 @@ void* BSTScatterTableDefaultKVStorage_QKey_CachedShape(void* self) { return self
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CachedShape
 
 // @f4 0x14025bcf0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_ShapeRef {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_ShapeRef(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ShapeRef
 
 // @f4 0x14025bd00
 namespace ns_BSTScatterTableDefaultKVStorage_hknpBodyId_unsigned_int_QKey {
@@ -4156,10 +4100,8 @@ void* BSTScatterTableDefaultKVStorage_hknpBodyId_unsigned_int_QKey(void* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_hknpBodyId_unsigned_int_QKey
 
 // @f4 0x14025bd10
-namespace ns_BSTScatterTableEntry_QKey_CachedShape {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_CachedShape(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_CachedShape
 
 // @f4 0x14025bd20
 namespace ns_BSTScatterTableEntry_QKey_ShapeRef {
@@ -4168,10 +4110,8 @@ void* BSTScatterTableEntry_QKey_ShapeRef(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_ShapeRef
 
 // @f4 0x14025bd30
-namespace ns_BSTScatterTableEntry_QKey_hknpBodyId {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_hknpBodyId(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_hknpBodyId
 
 // @f4 0x14025bd40
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CachedShape {
@@ -5371,13 +5311,11 @@ extern "C" void std_Tree_Lrotate_long(Tree* self, Node* node)
 }   // namespace ns_std_Tree_Lrotate_long
 
 // @f4 0x14025d230
-namespace ns_std_list_Make_iter {
 unsigned __int64* std_list_Make_iter(const void* context, unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_std_list_Make_iter
 
 // @f4 0x14025d240
 namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Max {
@@ -5551,10 +5489,8 @@ void* std_Tree_val_Myval_char(UnkObject* self) {
 }   // namespace ns_std_Tree_val_Myval_char
 
 // @f4 0x14025d340
-namespace ns_std_List_val_std_List_simple_types_std_pair_double_double_Nextnode {
 // Returns the object itself.
 void* std_List_val_std_List_simple_types_std_pair_double_double_Nextnode(void* self) { return self; }
-}   // namespace ns_std_List_val_std_List_simple_types_std_pair_double_double_Nextnode
 
 // @f4 0x14025d350
 namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Parent {
@@ -6476,7 +6412,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeom
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache
 
 // @f4 0x1429bd2f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CollisionGeometryCache {
 extern unsigned char EmptyIdentifierSC_CollisionGeometryCache[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6484,7 +6419,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CollisionGeometryCache()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CollisionGeometryCache, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CollisionGeometryCache
 
 // @f4 0x1429bd300
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache {

@@ -8,7 +8,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x14003a3c0
-namespace ns_DynamicIdleDataSingletonHelper_GetFilePath {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
@@ -146,4 +145,3 @@ bool DynamicIdleDataSingletonHelper::GetFilePath(const char *apDirectory, TESObj
   }
   return result;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_GetFilePath

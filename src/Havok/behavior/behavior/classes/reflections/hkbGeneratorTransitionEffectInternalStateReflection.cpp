@@ -65,7 +65,6 @@ Object* hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag(
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de4190
-namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new_2 {
 class hkbGeneratorTransitionEffectInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -75,10 +74,8 @@ void * hkbGeneratorTransitionEffectInternalState::operator new(unsigned __int64,
 {
     return arg1;
 }
-}   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new_2
 
 // @f4 0x142afc900
-namespace ns_init_hkbGeneratorTransitionEffectInternalStateClass {
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass[];
@@ -89,7 +86,6 @@ void init_hkbGeneratorTransitionEffectInternalStateClass()
 {
     hkClass_ctor(hkbGeneratorTransitionEffectInternalStateClass, "hkbGeneratorTransitionEffectInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbGeneratorTransitionEffectInternalStateClass_Members, 10, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbGeneratorTransitionEffectInternalStateClass
 
 // @f4 0x142afc970
 extern void* hkbTransitionEffectSelfTransitionModeEnum;

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x141c0f030
-namespace ns_NiControllerManager_SetSumWeight {
 void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* value, uint32_t seed);
 
 // A node the map holds; the class is not identified yet.
@@ -106,10 +105,8 @@ bool Unknown::NiControllerManager_SetSumWeight(const Unknown_Key& first, const U
     }
     return false;
 }
-}   // namespace ns_NiControllerManager_SetSumWeight
 
 // @f4 0x141c11720
-namespace ns_NiBlendAccumTransformInterpolator_SetAccumulatedTransform {
 extern "C" float real_ff7fffff;
 
 // The source values.  src: reasoned name
@@ -166,7 +163,6 @@ void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(DestValues* self,
 
     self->m_uField70 = 1;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_SetAccumulatedTransform
 
 // @f4 0x142af0790
 extern "C" float real_3f758559;

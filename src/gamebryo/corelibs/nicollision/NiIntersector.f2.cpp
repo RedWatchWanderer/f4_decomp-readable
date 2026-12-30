@@ -5,7 +5,6 @@
 #include <float.h>
 
 // @f4 0x141bfbcc0
-namespace ns_NiIntersector_Find {
 struct Point3
 {
     float x, y, z;
@@ -104,4 +103,3 @@ void CollisionSolver::NiIntersector_Find(const Point3& apPointA, const Point3& a
     m_iResult = 2;
     Finish(apPointA, apPointB);
 }
-}   // namespace ns_NiIntersector_Find

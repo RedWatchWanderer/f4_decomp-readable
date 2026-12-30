@@ -9,7 +9,6 @@
 #include "shared/NiColorA.h"
 
 // @f4 0x141c7ae20
-namespace ns_NiPSysTurbulenceFieldModifier_CopyMembers {
 extern "C" void NiPSysFieldModifier_CopyMembers(void* self);
 
 struct Cls {
@@ -30,7 +29,6 @@ extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls* self, Cls* dst)
     dst->f50 = v;
     dst->f54 = 1.0f / v;
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_CopyMembers
 
 // @f4 0x141c7af80
 namespace ns_NiPSysTurbulenceFieldModifier_IsEqual {

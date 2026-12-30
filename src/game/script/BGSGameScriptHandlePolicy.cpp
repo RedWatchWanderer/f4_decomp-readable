@@ -549,14 +549,12 @@ uint64_t GameScript_HandlePolicy_EmptyHandle()
 }   // namespace ns_GameScript_HandlePolicy_EmptyHandle
 
 // @f4 0x1412e2630
-namespace ns_GameScript_HandlePolicy_HasParent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 {
     char* v1 = *reinterpret_cast<char**>(self);
     (*reinterpret_cast<void (***)(char*, uint32_t, void*)>(self))[1](self, 0x40, ahChildHandle);
 }
-}   // namespace ns_GameScript_HandlePolicy_HasParent
 
 // @f4 0x1412e2730
 namespace ns_GameScript_HandlePolicy_GetHandleScriptsMovedFrom {
@@ -1021,7 +1019,6 @@ uint64_t GameScript_HandlePolicy_GetHandleForAliasID(uint16_t high, uint32_t low
 }   // namespace ns_GameScript_HandlePolicy_GetHandleForAliasID
 
 // @f4 0x1412e3760
-namespace ns_GameScript_HandlePolicy_GetHandleForInventoryID {
 extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t cx, uint32_t edx)
 {
     uint64_t low = static_cast<uint64_t>(edx);
@@ -1032,7 +1029,6 @@ extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t cx,
 
     return combined | mask;
 }
-}   // namespace ns_GameScript_HandlePolicy_GetHandleForInventoryID
 
 // @f4 0x1412e3780
 namespace ns_GameScript_HandlePolicy_GetHandleForActiveEffectID {
@@ -1232,7 +1228,6 @@ int GameScript_BaseHandleReaderWriter_GetHandleVersion()
 }   // namespace ns_GameScript_BaseHandleReaderWriter_GetHandleVersion
 
 // @f4 0x1412e44a0
-namespace ns_GameScript_BaseHandleReaderWriter_WriteHandle {
 struct WriteBuffer
 {
     uint64_t unk00;
@@ -1324,7 +1319,6 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
         return true;
     return false;
 }
-}   // namespace ns_GameScript_BaseHandleReaderWriter_WriteHandle
 
 // @f4 0x1412e4600
 namespace ns_GameScript_BaseHandleReaderWriter_ReadHandle {
@@ -1654,13 +1648,11 @@ uint16_t ReadHighWordOfQword(uint64_t value) {
 }   // namespace ns_GameScript_GetType
 
 // @f4 0x1412e49c0
-namespace ns_GameScript_HandleIsAliasOrForm {
 // src: reasoned - checks whether the upper sixteen bits are zero.
 bool HasZeroUpperWord(unsigned __int64 value)
 {
     return static_cast<unsigned int>(value >> 48) == 0;
 }
-}   // namespace ns_GameScript_HandleIsAliasOrForm
 
 // @f4 0x1412e49d0
 namespace ns_GameScript_HandleIsInventoryID {
@@ -1700,13 +1692,11 @@ uint16_t GameScript_GetAliasID(uint64_t handle)
 }   // namespace ns_GameScript_GetAliasID
 
 // @f4 0x1412e4a60
-namespace ns_GameScript_GetFormID {
 // Reasoned: the low 32 bits of a 64-bit handle when its top 16 bits are clear, else 0.
 uint32_t GameScript_GetFormID(uint64_t handle)
 {
     return (uint32_t)(handle >> 48) == 0 ? (uint32_t)handle : 0;
 }
-}   // namespace ns_GameScript_GetFormID
 
 // @f4 0x1412e4a80
 namespace ns_GameScript_GetUniqueInventoryID {
@@ -1742,13 +1732,11 @@ uint16_t GameScript_GetActiveEffectID(uint64_t handle)
 }   // namespace ns_GameScript_GetActiveEffectID
 
 // @f4 0x1412e4ae0
-namespace ns_GameScript_GetEffectTargetID {
 // Reasoned: the low 32 bits of a 64-bit handle whose top 16 bits are 2, else 0.
 uint32_t GameScript_GetEffectTargetID(uint64_t handle)
 {
     return (uint32_t)(handle >> 48) == 2 ? (uint32_t)handle : 0;
 }
-}   // namespace ns_GameScript_GetEffectTargetID
 
 // @f4 0x1412e4b00
 namespace ns_GameScript_GetInputEnableLayerID {
@@ -2686,7 +2674,6 @@ void Collection::BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* ar
 }   // namespace ns_BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor
 
 // @f4 0x1412e5e10
-namespace ns_MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor {
 // MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor: forwards to the object's handler (slot 7), marking the handler busy (nesting
 // counter at +0x18) for the duration of the call.
 
@@ -2722,7 +2709,6 @@ void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFu
         --handler->depth;
     }
 }
-}   // namespace ns_MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor
 
 // @f4 0x1412e5e50
 namespace ns_TESContainer_ForEachContainerObject_lambda_2cbcd039 {
@@ -4392,7 +4378,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2
 
 // @f4 0x1412e79c0
-namespace ns_BSTScatterTableBase_GetAtImpl_uint64_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -4422,7 +4407,6 @@ bool BSTScatterTableBase_GetAtImpl_uint64_uint(uint8_t* self, const uint64_t* ke
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_uint
 
 // @f4 0x1412e7a60
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_bool {
@@ -4616,12 +4600,10 @@ __int64 GameScript_FindRefrObjVisitor_QFoundObj(const __int64* value)
 }
 
 // @f4 0x1412e7d80
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QKey
 
 // @f4 0x1412e7d90
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QKey {
@@ -4689,7 +4671,6 @@ unsigned int GameScript_AddUniqueIDVisitor_QSuccess(UnkObject* self) {
 }   // namespace ns_GameScript_AddUniqueIDVisitor_QSuccess
 
 // @f4 0x1412e7df0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_bool {
 extern char BSTScatterTableKernel_deadbeef_uint64_bool;
 
 class BGSProcedureRangeExecState
@@ -4702,7 +4683,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ui
 {
     return &BSTScatterTableKernel_deadbeef_uint64_bool;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_bool
 
 // @f4 0x1412e7e00
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QValue {

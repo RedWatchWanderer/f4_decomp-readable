@@ -11,7 +11,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x1418f9630
-namespace ns_hknpPrepareNarrowPhaseTask_ctor {
 struct Object;
 
 struct Object
@@ -33,7 +32,6 @@ Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apAr
     apArg1->m18 = apArg3;
     return apArg1;
 }
-}   // namespace ns_hknpPrepareNarrowPhaseTask_ctor
 
 // @f4 0x1418f9a60
 void hkStringBuf_operator_assign_char(void*, const char*);
@@ -44,7 +42,6 @@ void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
 }
 
 // @f4 0x1418f9a70
-namespace ns_hknpCollideTaskContext_ctor {
 extern unsigned long hkThreadNumber, hkMonitorStream_m_instance;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
 
@@ -87,7 +84,6 @@ hknpSolveTaskContext::hknpSolveTaskContext()
         if(m_monitorStream.memoryAvailable()) m_monitorStream.TimerBegin("TtCollide");
     }
 }
-}   // namespace ns_hknpCollideTaskContext_ctor
 
 // @f4 0x1418f9b90
 namespace ns_hknpSolverData_operator_new {

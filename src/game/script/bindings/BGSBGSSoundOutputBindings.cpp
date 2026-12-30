@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x1413b8490
-namespace ns_GameScript_BindBGSSoundOutputTypeToScript {
 // src: STRING "OutputModel" (the script object type name it passes); reasoned name. It forwards the type id 0x87 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSSoundOutputTypeToScript(void** owner)
@@ -17,7 +16,6 @@ void GameScript_BindBGSSoundOutputTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x87, "OutputModel");
 }
-}   // namespace ns_GameScript_BindBGSSoundOutputTypeToScript
 
 // @f4 0x142ad8160
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundOutputBindings {

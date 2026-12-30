@@ -13,7 +13,6 @@
 #include "types/hkxMeshSection.h"
 
 // @f4 0x141a88040
-namespace ns_hkxMesh_ctor {
 struct Object;
 
 struct Object
@@ -28,10 +27,8 @@ Object* hkxMesh_ctor(Object* apArg1)
     apArg1->m0 = hkxMesh_vftable;
     return apArg1;
 }
-}   // namespace ns_hkxMesh_ctor
 
 // @f4 0x141a881d0
-namespace ns_hkxMesh_collectVertexPositions {
 struct ItemList {
     uint64_t unk00;
     uint64_t unk08;
@@ -47,7 +44,6 @@ void hkxMesh_collectVertexPositions(ItemList* list, void* arg)
         hkxMeshSection_collectVertexPositions(list->items[i], arg);
     }
 }
-}   // namespace ns_hkxMesh_collectVertexPositions
 
 // @f4 0x141a88480
 namespace ns_hkxMesh_removeUserChannel {

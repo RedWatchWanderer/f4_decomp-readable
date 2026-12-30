@@ -6,7 +6,6 @@
 #include <float.h>
 
 // @f4 0x1428fbe00
-namespace ns_Umbra_Transformer_computeActivePlaneSet_2 {
 // A list of plane indices: how many, then the indices.
 struct PlaneIndexList
 {
@@ -79,7 +78,6 @@ bool SIMDPlaneVolume::Umbra_Transformer_computeActivePlaneSet_2(PlaneIndexList* 
     apOutside->iCount = iOutside;
     return iOutside > 0;
 }
-}   // namespace ns_Umbra_Transformer_computeActivePlaneSet_2
 
 // @f4 0x1428fbf10
 namespace ns_Umbra_Transformer_frustumShrinkBox {

@@ -1098,8 +1098,6 @@ SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainMan
 SettingT<INISettingCollection> bUseNewTerrainSystem("bUseNewTerrainSystem:TerrainManager", true);
 
 // @f4 0x142bbee50
-namespace ns_atexit_fCameraAboveMaxHeightThreshold {
 // src: PC_PDB_2019 0x142a676b0: fCameraAboveMaxHeightThreshold. One definition, two functions: its dynamic initializer 0x142a676b0 and its atexit
 // destructor 0x142bbee50.
 SettingT<INISettingCollection> fCameraAboveMaxHeightThreshold("fCameraAboveMaxHeightThreshold:TerrainManager", 2048.0f);
-}   // namespace ns_atexit_fCameraAboveMaxHeightThreshold

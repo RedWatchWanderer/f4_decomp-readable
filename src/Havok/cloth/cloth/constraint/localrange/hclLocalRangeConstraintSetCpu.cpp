@@ -14,7 +14,6 @@
 #include "types/hclBufferUsageTracker.h"
 
 // @f4 0x141f85330
-namespace ns_hclLocalRangeConstraintSet_ctor_hclLocalRangeConstraintSetCpu {
 extern void* hclLocalRangeConstraintSet_vftable[]; // ??_7hclLocalRangeConstraintSet@@6B@
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
@@ -55,7 +54,6 @@ LocalHclLocalRangeConstraintSet* LocalHclLocalRangeConstraintSet::hclLocalRangeC
     settings.unk18 = 0.0f;
     return this;
 }
-}   // namespace ns_hclLocalRangeConstraintSet_ctor_hclLocalRangeConstraintSetCpu
 
 // @f4 0x141f85380
 namespace ns_hclLocalRangeConstraintSet_dtor {

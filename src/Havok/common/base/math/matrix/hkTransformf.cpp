@@ -41,7 +41,6 @@ bool hkTransformf::isApproximatelyEqual(const hkTransformf& t, float zero) const
 }   // namespace ns_hkTransformf_isApproximatelyEqual
 
 // @f4 0x141507920
-namespace ns_hkTransformf_isApproximatelyEqualSimd {
 struct Vec4
 {
     float x;
@@ -80,7 +79,6 @@ int hkTransformf_isApproximatelyEqualSimd(const Bounds* a, const Bounds* b, cons
     int mask = _mm_movemask_ps(cmp) & 7;
     return mask == 7;
 }
-}   // namespace ns_hkTransformf_isApproximatelyEqualSimd
 
 // @f4 0x141507a10
 namespace ns_hkTransformf_setMul {
@@ -207,7 +205,6 @@ void setTransformFromDoubleColumns(hkTransformf* __restrict transform, const dou
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141507fe0
-namespace ns_hkTransformf_isOk {
 struct Transform
 {
     uint8_t unk00[0x30];
@@ -231,7 +228,6 @@ bool hkTransformf_isOk(void* object)
     }
     return false;
 }
-}   // namespace ns_hkTransformf_isOk
 
 // @f4 0x141508060
 template <typename T>

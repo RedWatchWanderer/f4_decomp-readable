@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x14286dc90
-namespace ns_BSDFTiledLighting_InitSDM {
 class BSIStream;
 extern SettingT<INIPrefSettingCollection> bComputeShaderDeferredTiledLighting;
 
@@ -90,4 +89,3 @@ void BSDFTiledLighting::InitSDM(BSIStream *apStream) {
     BSDFTiledLighting_uiBuffer = 0;
   }
 }
-}   // namespace ns_BSDFTiledLighting_InitSDM

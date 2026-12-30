@@ -7,7 +7,6 @@
 #include "types/TBO_InstanceData.h"
 
 // @f4 0x1401a8830
-namespace ns_BGSInventoryItemUtils_GetInventoryValue {
 class TESBoundObject : public TESForm {};
 
 class MagicItem {
@@ -80,7 +79,6 @@ int GetInventoryValue(TESBoundObject* apBaseObj, const ExtraDataList& arExtra)
     return iValue;
 }
 }
-}   // namespace ns_BGSInventoryItemUtils_GetInventoryValue
 
 // @f4 0x1401aaf60
 namespace ns_ceil {

@@ -18,24 +18,19 @@
 #include "shared/SettingLifetime.h"
 
 // @f4 0x1425ad2d0
-namespace ns_std_forward_bnet_ServerInfo_Protocol {
 void* std_forward_bnet_ServerInfo_Protocol(void* value)
 {
     return value;
 }
-}   // namespace ns_std_forward_bnet_ServerInfo_Protocol
 
 // @f4 0x1425ad2e0
-namespace ns_std_forward_bnet_ServerInfo_Protocol_2 {
 // Returns its argument unchanged.
 void* std_forward_bnet_ServerInfo_Protocol_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_forward_bnet_ServerInfo_Protocol_2
 
 // @f4 0x1425ad520
-namespace ns_bnet_impl_StringUtil_FindString_caller {
 extern char str_bnet_run[];
 extern char str_api_bethesda_net[];
 unsigned __int64 bnet_impl_StringUtil_FindString_2(unsigned __int64, void*);
@@ -53,10 +48,8 @@ unsigned char bnet_impl_StringUtil_FindString_caller(unsigned __int64 auiArg0)
 	}
 	return 1;
 }
-}   // namespace ns_bnet_impl_StringUtil_FindString_caller
 
 // @f4 0x1425ae430
-namespace ns_std_bitset_20_operator_index {
 struct Arg1;
 
 struct Arg1
@@ -71,7 +64,6 @@ Arg1* std_bitset_20_operator_index(unsigned __int64 auiArg0, Arg1* apArg1, unsig
 	apArg1->u8 = auiArg2;
 	return apArg1;
 }
-}   // namespace ns_std_bitset_20_operator_index
 
 // @f4 0x1425ae440
 namespace ns_std_bitset_20_operator_index_2 {
@@ -99,7 +91,6 @@ bool bitset20::test(unsigned __int64 pos) const
 }   // namespace ns_std_bitset_20_operator_index_2
 
 // @f4 0x1425ae4a0
-namespace ns_std_bitset_reference_operator_cast_bool {
 // std::bitset<20>::reference: the set and the bit position.
 struct Reference
 {
@@ -113,7 +104,6 @@ bool Reference::std_bitset_reference_operator_cast_bool() const
 {
     return bits->test(position);
 }
-}   // namespace ns_std_bitset_reference_operator_cast_bool
 
 // @f4 0x1425ae8f0
 namespace ns_std_bitset_20_Xran {
@@ -206,7 +196,6 @@ extern "C" void std_Destroy_range_UniquePtr_Job_Nonscalar_ptr_iterator_tag(Eleme
 }   // namespace ns_std_Destroy_range_UniquePtr_Job_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425af2a0
-namespace ns_std_Alloc_destroy_Fn_Job {
 // A pointer together with the function that releases it.
 struct OwnedPointer
 {
@@ -224,7 +213,6 @@ void std_Alloc_destroy_Fn_Job(void* unused1, void* unused2, OwnedPointer* owned)
         owned->pointer = NULL;
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_Job
 
 // @f4 0x1425af2f0
 namespace ns_std_Wrap_alloc_destroy_Job {
@@ -299,7 +287,6 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_dtor(Object* apArg1)
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_dtor
 
 // @f4 0x1425b0c30
-namespace ns_std_vector_Destroy_Job {
 struct CallbackEntry
 {
     void *context;
@@ -322,7 +309,6 @@ void ClearCallbackRange(void *owner, CallbackEntry *first, CallbackEntry *last)
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_Job
 
 // @f4 0x1425b0d40
 namespace ns_std_vector_Tidy_Job {
@@ -365,7 +351,6 @@ extern "C" void std_vector_Tidy_Job(Container* self)
 }   // namespace ns_std_vector_Tidy_Job
 
 // @f4 0x1425b0dc0
-namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy {
 // A three-pointer block that owns its first pointer.
 struct OwnedBlock
 {
@@ -388,7 +373,6 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy(OwnedBlock* block)
         block->unk10 = nullptr;
     }
 }
-}   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy
 
 // @f4 0x1425b0f80
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize {
@@ -402,12 +386,10 @@ void BSPlatform_BSBizIntEventManager_HandleBNetInitialize(void)
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize
 
 // @f4 0x1425b0f90
-namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetShutdown {
 // Does nothing (an empty override or callback).
 void BSPlatform_BSBizIntEventManager_HandleBNetShutdown()
 {
 }
-}   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetShutdown
 
 // @f4 0x1425b0fa0
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin {
@@ -484,12 +466,10 @@ skipReset:
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin
 
 // @f4 0x1425b1060
-namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogout {
 // Does nothing (an empty override or callback).
 void BSPlatform_BSBizIntEventManager_HandleBNetLogout()
 {
 }
-}   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogout
 
 // @f4 0x1425b1070
 namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent {
@@ -590,16 +570,13 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(Cls* self, 
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained
 
 // @f4 0x1425b11f0
-namespace ns_ToBiEventTypeString {
 const char* ToBiEventTypeString(uint32_t index)
 {
     const char* names[4] = { "legacy_login", "legacy_login", "legacy_login", "legacy_login" };
     return names[index];
 }
-}   // namespace ns_ToBiEventTypeString
 
 // @f4 0x1425b1220
-namespace ns_ToBiEcosystemString {
 extern const char str_null_2[];
 extern const char str_creators_club[];
 extern const char str_mods_menu[];
@@ -612,19 +589,15 @@ const char* ToBiEcosystemString(uint32_t index)
     names[2] = str_mods_menu;
     return names[index];
 }
-}   // namespace ns_ToBiEcosystemString
 
 // @f4 0x1425b1260
-namespace ns_ToBiActionType {
 uint32_t ToBiActionType(uint32_t index)
 {
     uint32_t values[4] = { 2, 3, 1, 1 };
     return values[index];
 }
-}   // namespace ns_ToBiActionType
 
 // @f4 0x1425b12a0
-namespace ns_ToBiReasonType {
 uint32_t ToBiReasonType(uint32_t index)
 {
     uint32_t values[4];
@@ -634,27 +607,22 @@ uint32_t ToBiReasonType(uint32_t index)
     values[3] = 2;
     return values[index];
 }
-}   // namespace ns_ToBiReasonType
 
 // @f4 0x1425b12e0
-namespace ns_ToTrackedMenuType {
 // Reasoned: maps an index 0-2 to the values 1-3.
 int32_t ToTrackedMenuType(uint32_t index)
 {
     int32_t values[3] = { 1, 2, 3 };
     return values[index];
 }
-}   // namespace ns_ToTrackedMenuType
 
 // @f4 0x1425b1310
-namespace ns_ToInternalEcossystemType {
 // Maps a kind (0-3) to its group.
 int32_t ToInternalEcossystemType(uint32_t kind)
 {
     int32_t groups[4] = { 0, 0, 1, 2 };
     return groups[kind];
 }
-}   // namespace ns_ToInternalEcossystemType
 
 // @f4 0x1425b1340
 namespace ns_GenerateUuid {
@@ -920,11 +888,9 @@ void LogClientEventToBNet(
 }   // namespace ns_LogClientEventToBNet
 
 // @f4 0x1425b1870
-namespace ns_BSPlatform_QBizIntPlatformId {
 // BSPlatform_QBizIntPlatformId: returns the constant 10.
 // src: reasoned â€” immediate-return shape.
 int BSPlatform_QBizIntPlatformId(void* self) { return 10; }
-}   // namespace ns_BSPlatform_QBizIntPlatformId
 
 // @f4 0x1425b1880
 namespace ns_BSPlatform_BSEventLogInfo_ctor {
@@ -1003,7 +969,6 @@ BSPlatform::BSEventLogInfo::~BSEventLogInfo()
 }   // namespace ns_BSPlatform_BSEventLogInfo_dtor
 
 // @f4 0x1425b19a0
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers {
 // src: PC_PDB_2019 0x1425b19a0
 // Case-insensitive string comparison; a null argument equals only an empty string.
 struct BSStringT
@@ -1029,7 +994,6 @@ bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizInt
 {
     return Compare(other) != 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers
 
 // @f4 0x1425b1aa0
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF {
@@ -1160,7 +1124,6 @@ int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char*
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x142b41d20
-namespace ns_init_bnet_THREAD_DEFAULT_AFFINITY {
 extern uint64_t bnet_impl_ThreadType_THREAD_DEFAULT_AFFINITY;
 extern uint64_t bnet_BNetOption_THREAD_DEFAULT_AFFINITY;
 
@@ -1168,10 +1131,8 @@ void init_bnet_THREAD_DEFAULT_AFFINITY()
 {
     bnet_BNetOption_THREAD_DEFAULT_AFFINITY = bnet_impl_ThreadType_THREAD_DEFAULT_AFFINITY;
 }
-}   // namespace ns_init_bnet_THREAD_DEFAULT_AFFINITY
 
 // @f4 0x142b41d30
-namespace ns_init_bnet_THREAD_DEFAULT_PRIORITY {
 extern int bnet_impl_ThreadType_THREAD_DEFAULT_PRIORITY;
 extern int bnet_BNetOption_THREAD_DEFAULT_PRIORITY;
 
@@ -1179,7 +1140,6 @@ void init_bnet_THREAD_DEFAULT_PRIORITY()
 {
 	bnet_BNetOption_THREAD_DEFAULT_PRIORITY = bnet_impl_ThreadType_THREAD_DEFAULT_PRIORITY;
 }
-}   // namespace ns_init_bnet_THREAD_DEFAULT_PRIORITY
 
 // @f4 0x142b41d40
 namespace ns_init_std_Error_objects_int_Generic_object_3 {

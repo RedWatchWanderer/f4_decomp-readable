@@ -124,7 +124,6 @@ MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight()
 }   // namespace ns_MovementAgentPathFollowerFlight_ctor
 
 // @f4 0x142540450
-namespace ns_MovementAgentPathFollowerFlight_ClearPath {
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -237,7 +236,6 @@ void Unk::MovementAgentPathFollowerFlight_ClearPath()
     unk38 = 0;
     unk24 = 0;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_ClearPath
 
 // @f4 0x142540a00
 namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocation {

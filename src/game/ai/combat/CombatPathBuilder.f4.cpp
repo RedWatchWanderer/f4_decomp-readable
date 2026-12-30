@@ -686,7 +686,6 @@ void Array::BSTArray_ConditionalRemove_BSNavmesh(Ctx* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_BSNavmesh
 
 // @f4 0x1411e9d30
-namespace ns_CombatEventSource_IsRegistered_CombatPathTeleportEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 // Computes the hash of a 32-bit key.
@@ -767,7 +766,6 @@ bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(LockedHashTable* tab
     }
     return result;
 }
-}   // namespace ns_CombatEventSource_IsRegistered_CombatPathTeleportEvent
 
 // @f4 0x142ac0440
 namespace ns_init_bCombatPathSmoothing {

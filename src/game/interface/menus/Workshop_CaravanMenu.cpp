@@ -86,7 +86,6 @@ extern "C" void Workshop_CaravanMenu_dtor(void* self)
 }   // namespace ns_Workshop_CaravanMenu_dtor
 
 // @f4 0x140c00f20
-namespace ns_Workshop_CaravanMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
@@ -95,10 +94,8 @@ void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onLocationConfirm", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
 }
-}   // namespace ns_Workshop_CaravanMenu_MapCodeObjectFunctions
 
 // @f4 0x140c01420
-namespace ns_Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -115,10 +112,8 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call
 
 // @f4 0x140c01450
-namespace ns_Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -138,7 +133,6 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl
 
 // @f4 0x140c01830
 namespace ns_Workshop_CaravanMenu_lambda_68481d89_operator_call {
@@ -1005,7 +999,6 @@ void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** ap
 }   // namespace ns_BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu
 
 // @f4 0x140c02d00
-namespace ns_Workshop_CaravanMenu_lambda_2a8c18b8_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* apForm)
 {
@@ -1022,10 +1015,8 @@ uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* ap
     bool value9 = value8 == 0;
     return value9;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_2a8c18b8_operator_call
 
 // @f4 0x140c02d60
-namespace ns_Workshop_CaravanMenu_lambda_e850dae1_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* apForm)
 {
@@ -1042,10 +1033,8 @@ uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* ap
     bool value9 = value8 == 0;
     return value9;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_e850dae1_operator_call
 
 // @f4 0x140c02fa0
-namespace ns_Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* apForm)
 {
@@ -1062,7 +1051,6 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* ap
     bool value9 = value8 == 0;
     return value9;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call
 
 // @f4 0x140c03000
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1083,7 +1071,6 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
 }
 
 // @f4 0x140c03260
-namespace ns_std_unique_ptr_operator_assign_Workshop_CaravanMenu {
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* unk00;
 };
@@ -1104,10 +1091,8 @@ extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_ope
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_Workshop_CaravanMenu
 
 // @f4 0x140c032a0
-namespace ns_UIMessageQueue_AddMessage_nsWS_Caravan_MessageData {
 // UIMessageQueue::AddMessage<nsWS_Caravan::MessageData>  // src: PDB 1.10.155
 
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_vftable[];
@@ -1212,7 +1197,6 @@ void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, c
         }
     }
 }
-}   // namespace ns_UIMessageQueue_AddMessage_nsWS_Caravan_MessageData
 
 // @f4 0x140c03390
 namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData {
@@ -1760,7 +1744,6 @@ extern "C" void nsWS_Caravan_MessageData_dtor(Cls* self)
 }   // namespace ns_nsWS_Caravan_MessageData_dtor
 
 // @f4 0x140c03c00
-namespace ns_BSTSmartPointer_operator_assign_Workshop_CaravanMenu {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1781,7 +1764,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* 
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_Workshop_CaravanMenu
 
 // @f4 0x140c03cd0
 namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deleting_dtor {
@@ -2109,7 +2091,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu
 
 // @f4 0x142a8e5d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Workshop_CaravanMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2117,10 +2098,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_W
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Workshop_CaravanMenu
 
 // @f4 0x142a8e5e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Workshop_CaravanMenu {
 struct Matrix34
 {
     float entry[3][4];
@@ -2138,7 +2117,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Workshop_CaravanMenu()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Workshop_CaravanMenu
 
 // @f4 0x142a8e630
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu {
@@ -2219,7 +2197,6 @@ void init_DEG_1_Workshop_CaravanMenu()
 }   // namespace ns_init_DEG_1_Workshop_CaravanMenu
 
 // @f4 0x142a8e6c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu {
 extern unsigned char EmptyIdentifierSC_Workshop_CaravanMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2227,7 +2204,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Workshop_CaravanMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu
 
 // @f4 0x142a8e6d0
 extern float fHk2BSScaleSC_Workshop_CaravanMenu;

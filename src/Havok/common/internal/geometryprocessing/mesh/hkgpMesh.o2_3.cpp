@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x14195cc90
-namespace ns_hkcdDynamicTree_Tree_insert_hkgpMeshBase {
 struct hkgpMeshBase {
     struct Triangle;
 };
@@ -130,4 +129,3 @@ hkUlong Tree<DynamicStoragePtr>::insert<hkgpMeshBase::Triangle *>(const hkAabb &
     return leaf;
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_insert_hkgpMeshBase

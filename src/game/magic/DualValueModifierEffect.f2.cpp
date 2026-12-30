@@ -3,7 +3,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140c5cdc0
-namespace ns_DualValueModifierEffect_IsCausingHealthDamage {
 class ActorValueInfo;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: the health value's info.
@@ -99,10 +98,8 @@ bool DualValueModifierEffect::IsCausingHealthDamage()
     }
     return bHealth && CheckDealsDamage();
 }
-}   // namespace ns_DualValueModifierEffect_IsCausingHealthDamage
 
 // @f4 0x140c5ce90
-namespace ns_DualValueModifierEffect_IsCausingRadDamage {
 struct Object
 {
     uint8_t unk00[0x1d0];
@@ -195,4 +192,3 @@ checkBase:
 fail:
     return false;
 }
-}   // namespace ns_DualValueModifierEffect_IsCausingRadDamage

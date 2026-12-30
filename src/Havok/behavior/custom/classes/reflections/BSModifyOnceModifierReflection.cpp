@@ -50,7 +50,6 @@ void* getVtableBSModifyOnceModifier()
 }   // namespace ns_getVtableBSModifyOnceModifier
 
 // @f4 0x142b07c40
-namespace ns_init_BSModifyOnceModifierClass {
 // init_BSModifyOnceModifierClass: static initialiser for the reflection class record of "BSModifyOnceModifier".
 
 struct hkClassRecord
@@ -72,7 +71,6 @@ void init_BSModifyOnceModifierClass()
 {
     hkClass_ctor(&BSModifyOnceModifierClass, "BSModifyOnceModifier", &hkbModifierClass, 0x80, 0, 0, 0, 0, BSModifyOnceModifierClass_Members, 2, BSModifyOnceModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSModifyOnceModifierClass
 
 // @f4 0x142b07cb0
 extern const void* BSModifyOnceModifierTypeInfo;

@@ -8,7 +8,6 @@
 
 // @f4 0x14285b010
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSLight_AddLightToRoomAndPortals {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 template <class T>
@@ -116,5 +115,4 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry *apPortalGraphEntry,
     }
   }
 }
-}   // namespace ns_BSLight_AddLightToRoomAndPortals
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

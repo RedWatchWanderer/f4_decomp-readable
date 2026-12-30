@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e000b0
-namespace ns_finishLoadedObjecthclSimClothDataLandscapeCollisionData {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataLandscapeCollisionData()
 {
 }
-}   // namespace ns_finishLoadedObjecthclSimClothDataLandscapeCollisionData
 
 // @f4 0x141e000c0
 // Does nothing (an empty override or callback).
@@ -22,12 +20,10 @@ void cleanupLoadedObjecthclSimClothDataLandscapeCollisionData()
 }
 
 // @f4 0x141e000d0
-namespace ns_finishLoadedObjecthclSimClothDataOverridableSimulationInfo {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataOverridableSimulationInfo()
 {
 }
-}   // namespace ns_finishLoadedObjecthclSimClothDataOverridableSimulationInfo
 
 // @f4 0x141e000e0
 // Does nothing (an empty override or callback).
@@ -36,12 +32,10 @@ void cleanupLoadedObjecthclSimClothDataOverridableSimulationInfo()
 }
 
 // @f4 0x141e000f0
-namespace ns_finishLoadedObjecthclSimClothDataParticleData {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataParticleData()
 {
 }
-}   // namespace ns_finishLoadedObjecthclSimClothDataParticleData
 
 // @f4 0x141e00100
 // Does nothing (an empty override or callback).
@@ -50,12 +44,10 @@ void cleanupLoadedObjecthclSimClothDataParticleData()
 }
 
 // @f4 0x141e00110
-namespace ns_finishLoadedObjecthclSimClothDataCollidableTransformMap {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataCollidableTransformMap()
 {
 }
-}   // namespace ns_finishLoadedObjecthclSimClothDataCollidableTransformMap
 
 // @f4 0x141e00120
 void hclSimClothData_CollidableTransformMap_dtor();
@@ -67,12 +59,10 @@ void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
 }
 
 // @f4 0x141e00130
-namespace ns_cleanupLoadedObjecthclSimClothDataCollidablePinchingData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataCollidablePinchingData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataCollidablePinchingData
 
 // @f4 0x141e00140
 // Does nothing (an empty override or callback).
@@ -81,12 +71,10 @@ void finishLoadedObjecthclSimClothDataTransferMotionData()
 }
 
 // @f4 0x141e00150
-namespace ns_cleanupLoadedObjecthclSimClothDataTransferMotionData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataTransferMotionData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataTransferMotionData
 
 // @f4 0x141e00160
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -513,7 +501,6 @@ void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocat
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate
 
 // @f4 0x141e00840
-namespace ns_hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate {
 class MemoryAllocator
 {
 public:
@@ -541,7 +528,6 @@ void hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate(ArrayStorage* a
     array->entries = 0;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate
 
 // @f4 0x141e008e0
 namespace ns_hkArray_hclConstraintSet_hkContainerHeapAllocator_clearAndDeallocate {

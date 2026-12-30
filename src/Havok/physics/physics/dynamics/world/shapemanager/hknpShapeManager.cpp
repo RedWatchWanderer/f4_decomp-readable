@@ -1450,7 +1450,6 @@ void hknpShapeManager::processMutatedShapes(hknpWorld* world)
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141750190
-namespace ns_hknpShapeManager_MutableShapeInfo_ctor {
 uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeManager)
 {
   *(uint32_t *)((int64_t)self + 0x1c) = 0x80000000;
@@ -1461,7 +1460,6 @@ uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeM
   *self = shapeManager;
   return self;
 }
-}   // namespace ns_hknpShapeManager_MutableShapeInfo_ctor
 
 // @f4 0x1417501c0
 namespace ns_hknpShapeManager_MutableShapeInfo_dtor {

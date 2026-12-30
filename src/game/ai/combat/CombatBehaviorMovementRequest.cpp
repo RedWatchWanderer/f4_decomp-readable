@@ -5684,12 +5684,10 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForMovementReques
 }   // namespace ns_CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest
 
 // @f4 0x140886d90
-namespace ns_CombatMovementRequest_Update {
 // Does nothing (an empty override or callback).
 void CombatMovementRequest_Update()
 {
 }
-}   // namespace ns_CombatMovementRequest_Update
 
 // @f4 0x140886da0
 namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextMovementRequest {

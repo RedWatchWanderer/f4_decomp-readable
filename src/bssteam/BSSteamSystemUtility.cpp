@@ -144,7 +144,6 @@ void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apPara
 }   // namespace ns_BSSteamSystemUtility_OnOverlayActivated
 
 // @f4 0x1414817e0
-namespace ns_BSSteamSystemUtility_OnDLCInstalled {
 struct Record
 {
     unsigned char unknown[0xe5];
@@ -155,7 +154,6 @@ void BSSteamSystemUtility_OnDLCInstalled(Record* self)
 {
     self->value = 1;
 }
-}   // namespace ns_BSSteamSystemUtility_OnDLCInstalled
 
 // @f4 0x1414817f0
 namespace ns_BSSteamSystemUtility_OnUserAuthenticated {
@@ -648,7 +646,6 @@ void BSSystemUtility_DoDisplaySelectUserDialog(BSSteamSystemUtility*)
 }
 
 // @f4 0x141481eb0
-namespace ns_BSSystemUtility_DoDisplaySelectUserDialogAsync {
 // src: reasoned layout: a one-shot flag at +0xe4
 struct OnceView {
     char unk000[0xe4];
@@ -662,10 +659,8 @@ void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*cal
     object->done = true;
     callback(wasDone);
 }
-}   // namespace ns_BSSystemUtility_DoDisplaySelectUserDialogAsync
 
 // @f4 0x141481ed0
-namespace ns_BSSystemUtility_DoGetAdditionalContentDataPrefix {
 extern char str_empty;
 
 class BGSProcedureRangeExecState
@@ -678,7 +673,6 @@ const void* BGSProcedureRangeExecState::BSSystemUtility_DoGetAdditionalContentDa
 {
     return &str_empty;
 }
-}   // namespace ns_BSSystemUtility_DoGetAdditionalContentDataPrefix
 
 // @f4 0x141481ee0
 class BSSteamSystemUtility;

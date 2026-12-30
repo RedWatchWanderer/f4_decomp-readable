@@ -207,7 +207,6 @@ void hclClothData_addAction(Owner* self, RefObject* pObject)
 }   // namespace ns_hclClothData_addAction
 
 // @f4 0x141e18700
-namespace ns_hclClothData_InstanceOptions_ctor {
 // The four 16-byte default rows copied into the record.  src: reasoned name
 extern "C" __m128 g_vectorfConstants_29_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_30_m128_f32_0;
@@ -247,7 +246,6 @@ Record* hclClothData_InstanceOptions_ctor(Record* self)
     self->row3 = *(const Row*)&g_vectorfConstants_32_m128_f32_0;
     return self;
 }
-}   // namespace ns_hclClothData_InstanceOptions_ctor
 
 // @f4 0x141e18750
 namespace ns_hclClothData_createInstance {

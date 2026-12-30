@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1401e2570
-namespace ns_OldScreenEffectControl_Update {
 struct Offset2 {
     float x, y;
 };
@@ -71,4 +70,3 @@ void OldScreenEffectControl_Update(AnimatedOffsets *state) {
     if (state->alternate)
         state->scale += BSNoise1D_Noise(state->extraFrequency * state->elapsed) + state->extraBias;
 }
-}   // namespace ns_OldScreenEffectControl_Update

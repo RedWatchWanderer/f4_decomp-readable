@@ -56,7 +56,6 @@ bool LockpickingMenu_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_LockpickingMenu_lambda_4b841932_operator_call
 
 // @f4 0x14129bfb0
-namespace ns_LockpickingMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -80,10 +79,8 @@ int LockpickingMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_LockpickingMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x14129c010
-namespace ns_LockpickingMenu_lambda_8070c6ed_operator_call {
 // LockpickingMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -113,7 +110,6 @@ uint32_t Callback::LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, It
     }
     return 1;
 }
-}   // namespace ns_LockpickingMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x14129c050
 namespace ns_LocksPicked_RegisterSink {
@@ -1146,7 +1142,6 @@ bool LockpickingMenu_lambda_c16bfc13_helper_func_cdecl(void* entry)
 }   // namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl
 
 // @f4 0x14129f100
-namespace ns_Find_LocksPicked_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1161,7 +1156,6 @@ int32_t Find_LocksPicked_Event_ArrayEqualFunctor(BSTPointerArray* array, void* c
     }
     return index;
 }
-}   // namespace ns_Find_LocksPicked_Event_ArrayEqualFunctor
 
 // @f4 0x14129f150
 namespace ns_Find_BSTEventSink_LocksPicked_Event {
@@ -1233,7 +1227,6 @@ bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& array, BSTEventSinkLocksPi
 }   // namespace ns_IsInArray_BSTEventSink_LocksPicked_Event
 
 // @f4 0x14129f260
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1246,7 +1239,6 @@ void* BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_ctor(void* a
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14129f2a0
 namespace ns_BSTEventSource_LocksPicked_Event_ctor {
@@ -1385,7 +1377,6 @@ void ThreeArrays::BSTEventSource_LocksPicked_Event_dtor()
 }   // namespace ns_BSTEventSource_LocksPicked_Event_dtor
 
 // @f4 0x14129f4e0
-namespace ns_LockpickingMenu_scalar_deleting_dtor {
 extern "C" void LockpickingMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -1405,7 +1396,6 @@ void *ObjectStub::LockpickingMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_LockpickingMenu_scalar_deleting_dtor
 
 // @f4 0x14129f520
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add {
@@ -1476,7 +1466,6 @@ void BSTArray_DestructItems_LocksPicked()
 }   // namespace ns_BSTArray_DestructItems_LocksPicked
 
 // @f4 0x14129f680
-namespace ns_BSGraphics_State_GetWideScreen {
 extern float real_3faaaaab;
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
@@ -1486,7 +1475,6 @@ bool BSGraphics_State_GetWideScreen(uint64_t self)
     const float value3 = real_3faaaaab;
     return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
 }
-}   // namespace ns_BSGraphics_State_GetWideScreen
 
 // @f4 0x14129f6b0
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems {
@@ -1826,7 +1814,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lockpi
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
 // @f4 0x142accec0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LockpickingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1834,10 +1821,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LockpickingMenu
 
 // @f4 0x142acced0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu {
 union Pair { float f[2]; uint64_t q; };
 
 extern Pair Scaleform_Render_Matrix3x4_float_Identity;
@@ -1859,7 +1844,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu()
     Scaleform_Render_Matrix3x4_float_Identity_M_1_2 = 0;
     Scaleform_Render_Matrix3x4_float_Identity_M_2_0 = 0;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu
 
 // @f4 0x142accf20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu {
@@ -1955,7 +1939,6 @@ void init_DEG_1_LockpickingMenu()
 }   // namespace ns_init_DEG_1_LockpickingMenu
 
 // @f4 0x142accfc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu {
 extern unsigned char EmptyIdentifierSC_LockpickingMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1963,7 +1946,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LockpickingMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu
 
 // @f4 0x142accfd0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LockpickingMenu {
@@ -2122,7 +2104,6 @@ void init_bhkConvert_vHk2BSScaleSC_LockpickingMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LockpickingMenu
 
 // @f4 0x142bf4090
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2137,7 +2118,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
 // @f4 0x142bf40f0
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -2226,7 +2206,6 @@ void atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource() {
 }   // namespace ns_atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource
 
 // @f4 0x142bf4640
-namespace ns_atexit_fLockpickingBrightness {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2243,7 +2222,6 @@ void DestroyINISetting_fLockpickingBrightness_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fLockpickingBrightness));
 	Setting_dtor(&fLockpickingBrightness);
 }
-}   // namespace ns_atexit_fLockpickingBrightness
 
 // @f4 0x142bf4780
 namespace ns_atexit_strDebugMode {

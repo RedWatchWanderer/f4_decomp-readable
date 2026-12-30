@@ -751,7 +751,6 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geome
 }   // namespace ns_BSEffectShaderProperty_CreateVatsMaskRenderPass
 
 // @f4 0x1427cb710
-namespace ns_BSEffectShaderProperty_ForEachTexture {
 // Sink object whose second virtual slot receives one effect value.  src: vtable
 struct EffectValueSink {
     virtual void firstSlot() = 0;
@@ -781,7 +780,6 @@ int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, Effect
     }
     return changed;
 }
-}   // namespace ns_BSEffectShaderProperty_ForEachTexture
 
 // @f4 0x1427cb7a0
 namespace ns_BSEffectShaderProperty_LoadTextures {
@@ -1500,7 +1498,6 @@ bool NiStream_IsFlagSet(Object* object, uint32_t mask)
 }   // namespace ns_NiStream_IsFlagSet
 
 // @f4 0x1427cc080
-namespace ns_BSFadeNode_IsMeshLODLevelChanged {
 // An object with packed flags at +0x108.  src: reasoned name
 struct Flags {
     char unknown000[0x108];
@@ -1514,7 +1511,6 @@ uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
 {
     return (bits >> 31) & 1;
 }
-}   // namespace ns_BSFadeNode_IsMeshLODLevelChanged
 
 // @f4 0x1427cc090
 uint32_t BSShaderAccumulator_Q1stPerson(const void* self)

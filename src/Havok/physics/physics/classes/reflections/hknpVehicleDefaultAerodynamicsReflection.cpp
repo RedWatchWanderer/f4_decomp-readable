@@ -123,7 +123,6 @@ void* hknpVehicleDefaultAerodynamics_dtor(Object* apArg1)
 }   // namespace ns_hknpVehicleDefaultAerodynamics_dtor
 
 // @f4 0x141e07d60
-namespace ns_hknpVehicleDefaultAerodynamics_operator_new {
 // src: PC_PDB_2019 0x141e07d60
 class hknpVehicleDefaultAerodynamics {
 public:
@@ -134,7 +133,6 @@ void * hknpVehicleDefaultAerodynamics::operator new(unsigned __int64, void * arg
 {
     return arg1;
 }
-}   // namespace ns_hknpVehicleDefaultAerodynamics_operator_new
 
 // @f4 0x141e07d70
 namespace ns_hknpVehicleAerodynamics_operator_delete {
@@ -227,7 +225,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleDefaultAerodynamics_scalar_deleting_dtor
 
 // @f4 0x142b11e90
-namespace ns_init_hknpVehicleDefaultAerodynamicsClass {
 extern unsigned char hknpVehicleDefaultAerodynamicsClass_Members[];
 extern unsigned char hknpVehicleAerodynamicsClass[];
 extern unsigned char hknpVehicleDefaultAerodynamicsClass[];
@@ -238,7 +235,6 @@ void init_hknpVehicleDefaultAerodynamicsClass()
 {
     hkClass_ctor(hknpVehicleDefaultAerodynamicsClass, "hknpVehicleDefaultAerodynamics", hknpVehicleAerodynamicsClass, 48, 0, 0, 0, 0, hknpVehicleDefaultAerodynamicsClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultAerodynamicsClass
 
 // @f4 0x142b11f00
 namespace ns_init_hknpVehicleDefaultAerodynamicsTypeInfo {

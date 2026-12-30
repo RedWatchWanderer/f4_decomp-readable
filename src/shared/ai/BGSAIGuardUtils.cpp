@@ -270,7 +270,6 @@ namespace GuardUtils
 }   // namespace ns_GuardUtils_CheckSuspicionsVsForm
 
 // @f4 0x1406a22d0
-namespace ns_GuardUtils_CheckSuspicionsVsFormList_operator_call {
 extern "C" {
 bool GuardUtils_CheckSuspicionsVsForm(void* node, void* expected);
 }
@@ -289,7 +288,6 @@ int GuardUtils_CheckSuspicionsVsFormList_operator_call(NodeMatcher* self, void* 
     }
     return 1;
 }
-}   // namespace ns_GuardUtils_CheckSuspicionsVsFormList_operator_call
 
 // @f4 0x1406a2310
 namespace ns_GuardUtils_FindActorToWarn_ctor {
@@ -593,7 +591,6 @@ int BGSAIGuardUtils_lambda_9ffb68e8_operator_call(Target** slot)
 }   // namespace ns_BGSAIGuardUtils_lambda_9ffb68e8_operator_call
 
 // @f4 0x1406a27a0
-namespace ns_BGSAIGuardUtils_lambda_6e249cc3_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -613,10 +610,8 @@ int BGSAIGuardUtils_lambda_6e249cc3_operator_call(void* self, Closable21e* targe
     }
     return 1;
 }
-}   // namespace ns_BGSAIGuardUtils_lambda_6e249cc3_operator_call
 
 // @f4 0x1406a27d0
-namespace ns_BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -636,7 +631,6 @@ int BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl
 
 // @f4 0x1406a2810
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -924,7 +918,6 @@ void init_DEG_1_BGSAIGuardUtils()
 }   // namespace ns_init_DEG_1_BGSAIGuardUtils
 
 // @f4 0x142a55b30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils {
 extern unsigned char EmptyIdentifierSC_BGSAIGuardUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -932,7 +925,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIGuardUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils
 
 // @f4 0x142a55b40
 extern float fHk2BSScaleSC_BGSAIGuardUtils;
@@ -1017,7 +1009,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSAIGuardUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAIGuardUtils
 
 // @f4 0x142bb8160
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1032,7 +1023,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils
 
 // @f4 0x142bb81c0
 // Same code as 0x140043a30 (matched). Original name unknown.

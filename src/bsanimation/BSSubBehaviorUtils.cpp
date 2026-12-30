@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x1414b0010
-namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData {
 // src: reasoned layout: two 32-bit values
 struct Pair {
     unsigned int first;   // 00
@@ -19,7 +18,6 @@ bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
     Pair copy = *pair;
     return copy.first != 0 && copy.second != 0;
 }
-}   // namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData
 
 // @f4 0x1414b0030
 void* BSstristr_BGSModelMaterialSwap(void* object, const char* name);

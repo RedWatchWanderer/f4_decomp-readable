@@ -10546,7 +10546,6 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f8fe562
 
 // @f4 0x140e8a880
-namespace ns_AIProcess_ForEachEquippedItem_lambda_92ca0823 {
 struct LocalS {
     uint64_t m_o0;
     void* m_o8;
@@ -10588,7 +10587,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* self, bool aeForm
     }
     return res;
 }
-}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_92ca0823
 
 // @f4 0x140e8a9d0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_39f31f38 {
@@ -10961,11 +10959,9 @@ SettingT<INISettingCollection> fAimChaseLookingMult("fAimChaseLookingMult:Combat
 }   // namespace ns_atexit_fAimChaseLookingMult
 
 // @f4 0x142bdfc10
-namespace ns_atexit_fAimDownDegrees {
 // src: PC_PDB_2019 0x142aa8d00: fAimDownDegrees. One definition, two functions: its dynamic initializer 0x142aa8d00 and its atexit
 // destructor 0x142bdfc10.
 SettingT<INISettingCollection> fAimDownDegrees("fAimDownDegrees:Combat", 90.0f);
-}   // namespace ns_atexit_fAimDownDegrees
 
 // @f4 0x142bdfc50
 // src: PC_PDB_2019 0x142aa8d70: fAimUpDegrees. One definition, two functions: its dynamic initializer 0x142aa8d70 and its atexit
@@ -10999,22 +10995,16 @@ SettingT<INISettingCollection> fFurnitureAnimationStartTimeout("fFurnitureAnimat
 SettingT<INISettingCollection> fFurnitureAnimationTimeout("fFurnitureAnimationTimeout:Animation", 24.0f);
 
 // @f4 0x142bdfd90
-namespace ns_atexit_fFurnitureWalkingEntryMinAcceptableDistance {
 // src: PC_PDB_2019 0x142aa8fc0: fFurnitureWalkingEntryMinAcceptableDistance. One definition, two functions: its dynamic initializer 0x142aa8fc0 and its atexit
 // destructor 0x142bdfd90.
 SettingT<INISettingCollection> fFurnitureWalkingEntryMinAcceptableDistance("fFurnitureWalkingEntryMinAcceptableDistanceSq:Animation", 60.0f);
-}   // namespace ns_atexit_fFurnitureWalkingEntryMinAcceptableDistance
 
 // @f4 0x142bdfdd0
-namespace ns_atexit_fMountDismountTimeoutG {
 // src: PC_PDB_2019 0x142aa9070: fMountDismountTimeoutG. One definition, two functions: its dynamic initializer 0x142aa9070 and its atexit
 // destructor 0x142bdfdd0.
 SettingT<INISettingCollection> fMountDismountTimeoutG("fMountDismountTimeout:Animation", 8.0f);
-}   // namespace ns_atexit_fMountDismountTimeoutG
 
 // @f4 0x142bdfe10
-namespace ns_atexit_fMovementBlockedTimer {
 // src: PC_PDB_2019 0x142aa90e0: fMovementBlockedTimer. One definition, two functions: its dynamic initializer 0x142aa90e0 and its atexit
 // destructor 0x142bdfe10.
 SettingT<INISettingCollection> fMovementBlockedTimer("fMovementBlockedTimer:Pathfinding", 0.02f);
-}   // namespace ns_atexit_fMovementBlockedTimer

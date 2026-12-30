@@ -94,7 +94,6 @@ void hkbCharacterSetup::setData(hkbCharacterData* data)
 }   // namespace ns_hkbCharacterSetup_setData
 
 // @f4 0x141879300
-namespace ns_hkbCharacterSetup_setUnscaledSkeleton {
 struct Object;
 
 struct Object
@@ -159,7 +158,6 @@ void hkbCharacterSetup_setUnscaledSkeleton(Object* apArg1, void* apArg2)
     }
     apArg1->m48 = apArg2;
 }
-}   // namespace ns_hkbCharacterSetup_setUnscaledSkeleton
 
 // @f4 0x1418794b0
 typedef uint16_t hkUint16;

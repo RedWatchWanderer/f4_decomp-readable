@@ -11,7 +11,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x140658e20
-namespace ns_Stars_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -35,10 +34,8 @@ int Stars_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void
     }
     return true;
 }
-}   // namespace ns_Stars_lambda_b4f61d57_operator_call
 
 // @f4 0x140658e80
-namespace ns_Stars_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -63,10 +60,8 @@ int Stars_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* i
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_Stars_lambda_8070c6ed_operator_call
 
 // @f4 0x140658ec0
-namespace ns_Stars_ctor {
 struct Object
 {
 	void** pVtable;
@@ -85,10 +80,8 @@ Object* Stars_ctor(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_Stars_ctor
 
 // @f4 0x140658fc0
-namespace ns_Stars_Init {
 void SkyObject_InitSkyObj();
 
 void Stars_Init(void)
@@ -96,7 +89,6 @@ void Stars_Init(void)
     SkyObject_InitSkyObj();
     return;
 }
-}   // namespace ns_Stars_Init
 
 // @f4 0x1406593e0
 namespace ns_Stars_LoadGeometry {
@@ -181,7 +173,6 @@ void Stars_LoadGeometry(Stars* aStars, const char* apFilename)
 }   // namespace ns_Stars_LoadGeometry
 
 // @f4 0x140659480
-namespace ns_Stars_UnloadGeometry {
 class Stars_UnloadGeometry_Node {
 public:
     virtual void Slot00();
@@ -272,7 +263,6 @@ void Stars_UnloadGeometry_Holder::Stars_UnloadGeometry()
         }
     }
 }
-}   // namespace ns_Stars_UnloadGeometry
 
 // @f4 0x1406594e0
 namespace ns_Stars_lambda_7b0f98a4_operator_call {
@@ -377,7 +367,6 @@ bool Stars_lambda_bb4f09b5_helper_func_cdecl(void* const& item)
 }   // namespace ns_Stars_lambda_bb4f09b5_helper_func_cdecl
 
 // @f4 0x140659740
-namespace ns_Stars_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -398,7 +387,6 @@ void* Stars_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_Stars_scalar_deleting_dtor
 
 // @f4 0x1429db8b0
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -419,14 +407,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars(
 }
 
 // @f4 0x1429db8e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Stars {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Stars(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Stars
 
 // @f4 0x1429db8f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars {

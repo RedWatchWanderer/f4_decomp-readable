@@ -20,7 +20,6 @@
 #include "NiPointer.h"
 
 // @f4 0x140396300
-namespace ns_ImageSpaceModifierInstance_UpdateAge {
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
@@ -38,7 +37,6 @@ uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t self)
     *reinterpret_cast<float*>(self + 0x20) = (value2 + value3);
     return (value1 >> 3);
 }
-}   // namespace ns_ImageSpaceModifierInstance_UpdateAge
 
 // @f4 0x140396340
 namespace ns_ImageSpaceModifierInstance_Stop {
@@ -154,7 +152,6 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
 }
 
 // @f4 0x140396520
-namespace ns_ImageSpaceModifierInstanceForm_IsExpired {
 struct ImageSpaceModifierInstanceForm_IsExpired_Object
 {
     uint8_t unk00[0x20];
@@ -174,7 +171,6 @@ extern "C" void ImageSpaceModifierInstanceForm_IsExpired(ImageSpaceModifierInsta
         TESImageSpaceModifier_IsExpired(obj, val);
     }
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_IsExpired
 
 // @f4 0x140396580
 namespace ns_ImageSpaceModifierInstanceForm_PrintInfo {
@@ -215,7 +211,6 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(Cls* self, char* buffer)
 }   // namespace ns_ImageSpaceModifierInstanceForm_PrintInfo
 
 // @f4 0x140396630
-namespace ns_ImageSpaceModifierInstanceForm_StartTransition {
 struct Object;
 struct Object2;
 struct Object3;
@@ -342,7 +337,6 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     L_c3: ;
     return value9;
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_StartTransition
 
 // @f4 0x140396c50
 namespace ns_ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier {
@@ -586,7 +580,6 @@ void LocalImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm_Stop_BS
 }   // namespace ns_ImageSpaceModifierInstanceForm_Stop_BSFixedString
 
 // @f4 0x140396ea0
-namespace ns_ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame {
 extern "C" {
 void BSSpinLock_Lock(void* lock, int id);
 extern void* ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
@@ -611,7 +604,6 @@ void ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(void* object)
         _InterlockedDecrement(&CrossFadeLock_uiLockCount);
     }
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame
 
 // @f4 0x140396f00
 extern "C" {
@@ -1458,7 +1450,6 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
 }   // namespace ns_ImageSpaceModifierInstance_dtor
 
 // @f4 0x140398250
-namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1492,7 +1483,6 @@ RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* sel
 
     return self;
 }
-}   // namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign
 
 // @f4 0x1403982d0
 namespace ns_ImageSpaceModifierFinder_operator_call {
@@ -1736,7 +1726,6 @@ const NiRTTI* ImageSpaceModifierInstance_GetRTTI(const ImageSpaceModifierInstanc
 }   // namespace ns_NiObject_GetRTTI
 
 // @f4 0x140398660
-namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty {
 
 extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(TargetStruct* self)
 {
@@ -1746,7 +1735,6 @@ extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(Target
     }
     return true;
 }
-}   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty
 
 // @f4 0x140398680
 namespace ns_ImageSpaceModifierInstance_IsExpired {
@@ -1777,7 +1765,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_IsForm(ImageSpace
 }   // namespace ns_ImageSpaceModifierInstanceForm_IsForm
 
 // @f4 0x1403986b0
-namespace ns_ImageSpaceModifierInstance_QFlagSet {
 struct Record
 {
     unsigned int unk00;
@@ -1795,7 +1782,6 @@ bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int mask
 {
     return (record->unk24 & mask) != 0;
 }
-}   // namespace ns_ImageSpaceModifierInstance_QFlagSet
 
 // @f4 0x1403986c0
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove {

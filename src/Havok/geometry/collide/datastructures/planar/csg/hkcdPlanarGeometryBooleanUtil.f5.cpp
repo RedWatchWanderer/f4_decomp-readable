@@ -8,7 +8,6 @@
 
 // @f4 0x141fea3e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdPlanarGeometryBooleanUtil_addCoplanarPolygonsToMeshPairedIntersectionTest {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMeshPairedIntersectionTest (0x141fea3e0, 948 bytes). Inline this text into the source; keep the shared include.
 //
@@ -266,5 +265,4 @@ void hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMeshPairedIntersectionT
     meshPolysOut.append(polyBToCutIds.begin(), polyBToCutIds.getSize());
 }
 
-}   // namespace ns_hkcdPlanarGeometryBooleanUtil_addCoplanarPolygonsToMeshPairedIntersectionTest
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426cb910
-namespace ns_bnet_Entitlements_Converter_ConvertItem {
 namespace bnet {
 namespace _impl {
 
@@ -322,4 +321,3 @@ void bnet_Entitlements_Converter_ConvertItem(const bnet::ElementNode* apNode, Un
         }
     }
 }
-}   // namespace ns_bnet_Entitlements_Converter_ConvertItem

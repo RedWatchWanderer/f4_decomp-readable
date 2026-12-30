@@ -4,7 +4,6 @@
 #include "types/NiPSysModifier.h"
 
 // @f4 0x1428c6ef0
-namespace ns_BSPSysSimpleColorModifier_IsEqual {
 class NiColorA {
 public:
     float m_fRed;
@@ -51,10 +50,8 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject)
         return false;
     return true;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_IsEqual
 
 // @f4 0x1428c7180
-namespace ns_BSPSysSimpleColorModifier_Update {
 // Reference: saved FO3 particle color interpolation source (read-only), adapted to target's cache and alpha propagation.
 struct MyColorA {float r,g,b,a;};
 struct Point3ParameterData {float field0,field4,field8,m_fXValue,m_fYValue,field14,field18,field1c;};
@@ -353,4 +350,3 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
     }
     return true;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_Update

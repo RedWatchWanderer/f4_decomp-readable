@@ -13,7 +13,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a9630
-namespace ns_BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -33,10 +32,8 @@ int BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call(void* self, Closable21e
     }
     return 1;
 }
-}   // namespace ns_BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call
 
 // @f4 0x1413a9660
-namespace ns_BGSBGSLocAliasBindings_lambda_14a2d0ab_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -56,7 +53,6 @@ int BGSBGSLocAliasBindings_lambda_14a2d0ab_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSBGSLocAliasBindings_lambda_14a2d0ab_helper_func_cdecl
 
 // @f4 0x1413a9690
 namespace ns_GameScript_mem_LocationAlias_Clear {
@@ -147,7 +143,6 @@ BGSLocation* GetLocation(BSScript::IVirtualMachine*, unsigned int, BGSLocAlias* 
 }   // namespace ns_GameScript_mem_LocationAlias_GetLocation
 
 // @f4 0x1413a97a0
-namespace ns_GameScript_BindBGSLocAliasTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -157,7 +152,6 @@ void GameScript_BindBGSLocAliasTypeToScript(Holder* holder)
 {
     holder->sink->Report(162, "LocationAlias");
 }
-}   // namespace ns_GameScript_BindBGSLocAliasTypeToScript
 
 // @f4 0x1413a97c0
 namespace ns_GameScript_BindBGSLocAliasToScript {
@@ -889,7 +883,6 @@ bool BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub(Attached12ed*
 }   // namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub
 
 // @f4 0x1413aa410
-namespace ns_BSScript_SelfTraits_BGSLocAlias_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSLocAlias_IsValid();
@@ -901,7 +894,6 @@ bool NiObject::BSScript_SelfTraits_BGSLocAlias_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSLocAlias_IsValid
 
 // @f4 0x1413aa420
 namespace ns_BSScript_NativeFunction0_BGSLocAlias_BGSLocation_MarshallAndDispatch {

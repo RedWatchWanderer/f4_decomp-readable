@@ -464,7 +464,6 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
 }   // namespace ns_BSModifyOnceModifier_cloneNode
 
 // @f4 0x141f6f7c0
-namespace ns_BSModifyOnceModifier_isValid {
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* message);
 extern "C" const char str_Need_to_provide_a_activate_or_deactivate[];
 
@@ -485,7 +484,6 @@ extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct
     }
     return true;
 }
-}   // namespace ns_BSModifyOnceModifier_isValid
 
 // @f4 0x141f6f810
 class BSModifyOnceModifier;

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140ba1810
-namespace ns_PlayBinkMenu_HandleEvent {
 // src: reasoned layout: the object at +0x18 of the UI singleton, its count at +0x30
 struct BinkMenuStack {
     uint8_t unk00[0x30];
@@ -122,4 +121,3 @@ void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* event)
         }
     }
 }
-}   // namespace ns_PlayBinkMenu_HandleEvent

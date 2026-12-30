@@ -97,7 +97,6 @@ Object* Scaleform_Render_GlyphFitter_ctor(Object* apArg1, void* apArg2, int apAr
 }   // namespace ns_Scaleform_Render_GlyphFitter_ctor
 
 // @f4 0x1424765a0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_ContourType {
 // Eight-byte queue element.
 struct QueueSlot
 {
@@ -116,7 +115,6 @@ QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* 
 {
     return &queue->blocks[index >> 2][index & 3];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_ContourType
 
 // @f4 0x1424765c0
 uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint64_t self, uint64_t i)
@@ -127,7 +125,6 @@ uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint6
 }
 
 // @f4 0x1424765e0
-namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index {
 // A small record whose third field holds a base value callers offset into.
 struct UnkRecord {
     void* unk00;
@@ -139,7 +136,6 @@ struct UnkRecord {
 uint64_t Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index(UnkRecord* record, uint64_t offset) {
     return record->unk10 + offset;
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index
 
 // @f4 0x1424765f0
 extern uint8_t Scaleform_Render_TessBase_vftable[];
@@ -186,7 +182,6 @@ uint64_t* Scaleform_Render_ArrayPaged_Back_ContourType(Object* object)
 }   // namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType
 
 // @f4 0x142476660
-namespace ns_Scaleform_Render_ArrayPaged_Back_VertexType {
 struct SegmentedStack
 {
     void* allocator;
@@ -201,7 +196,6 @@ uint32_t* Scaleform_Render_ArrayPaged_Back_VertexType(SegmentedStack* stack)
     const size_t index = stack->size - 1;
     return &stack->blocks[index / 16][index % 16];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Back_VertexType
 
 // @f4 0x142476680
 void Scaleform_Render_ArrayPaged_Clear(void* rcx)
@@ -305,7 +299,6 @@ void Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease(Object* apThis)
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease
 
 // @f4 0x142476760
-namespace ns_Scaleform_Render_ArrayUnsafe_short_ClearAndRelease {
 // Scaleform_Render_ArrayUnsafe_short_ClearAndRelease: clears the two pointers at +8 and +0x10.
 
 struct PointerPairHolder
@@ -322,10 +315,8 @@ void PointerPairHolder::Scaleform_Render_ArrayUnsafe_short_ClearAndRelease()
     first = 0;
     second = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_short_ClearAndRelease
 
 // @f4 0x142476770
-namespace ns_Scaleform_Render_GlyphFitter_ClosePath {
 struct Sizer {
     char pad[0x110]; float x, y, lastX, lastY;
     void Scaleform_Render_GlyphFitter_LineTo(float, float);
@@ -334,7 +325,6 @@ struct Sizer {
 void Sizer::Scaleform_Render_GlyphFitter_ClosePath() {
     if (lastX != x || lastY != y) Scaleform_Render_GlyphFitter_LineTo(x, y);
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_ClosePath
 
 // @f4 0x1424767b0
 // Does nothing (an empty override or callback).
@@ -757,7 +747,6 @@ void Scaleform_Render_ArrayUnsafe_short_Resize(ArrayUnsafe_short* thisPtr, unsig
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_short_Resize
 
 // @f4 0x142476d90
-namespace ns_Scaleform_Render_GlyphFitter_StretchTo {
 struct Arg1;
 
 #pragma pack(push, 1)
@@ -780,7 +769,6 @@ Arg1* Scaleform_Render_GlyphFitter_StretchTo(void*, Arg1* apArg1)
 	apArg1->u1c = 0;
 	return apArg1;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_StretchTo
 
 // @f4 0x142476db0
 // Does nothing (an empty override or callback).
@@ -789,7 +777,6 @@ void Scaleform_Render_GlyphFitter_Transform()
 }
 
 // @f4 0x142476dc0
-namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Zero {
 // A byte buffer with its length.  src: reasoned name
 struct ByteBuffer
 {
@@ -803,7 +790,6 @@ void Scaleform_Render_ArrayUnsafe_unsigned_char_Zero(ByteBuffer* self)
 {
     memset(self->m_pData, 0, self->m_uLength);
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Zero
 
 // @f4 0x142476dd0
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType {

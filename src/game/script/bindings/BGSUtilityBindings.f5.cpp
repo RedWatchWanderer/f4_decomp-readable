@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141451d10
-namespace ns_GameScript_st_Utility_GameTimeToString {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
 {
@@ -59,4 +58,3 @@ BSFixedString GameScript_st_Utility_GameTimeToString(BSScript::IVirtualMachine* 
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "%02u/%02hu/%04hu %02u:%02u", kdate.GetMonth(), kdate.GetDay(), kdate.GetYear(), (unsigned int)floorf(fHour), (unsigned int)floorf(fMinutes));
     return BSFixedString(sbuffer);
 }
-}   // namespace ns_GameScript_st_Utility_GameTimeToString

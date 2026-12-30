@@ -503,7 +503,6 @@ void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTran
 }
 
 // @f4 0x141dde630
-namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance {
 
 struct Element;
 
@@ -538,7 +537,6 @@ hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* 
 	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(a_cursor->table->elements[a_cursor->index], a_first, a_second, a_third, a_fourth);
 	return result;
 }
-}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance
 
 // @f4 0x141dde820
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")

@@ -371,7 +371,6 @@ void Array::hkArrayBase_hclSimClothData_clearAndDeallocate(Allocator& allocator)
 }   // namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate
 
 // @f4 0x141df94f0
-namespace ns_hkArrayBase_hclTransformSetDefinition_clearAndDeallocate {
 // The heap interface the array frees its block through.
 struct MemoryHeap
 {
@@ -403,7 +402,6 @@ void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(
     data = 0;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArrayBase_hclTransformSetDefinition_clearAndDeallocate
 
 // @f4 0x141df95a0
 namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate {

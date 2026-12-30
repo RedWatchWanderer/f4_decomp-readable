@@ -26,7 +26,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState
 
 // @f4 0x142aba770
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -34,7 +33,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatState
 
 // @f4 0x142aba780
 void atexit_atonexit(void (*)());
@@ -154,7 +152,6 @@ void init_DEG_45_CombatState()
 }
 
 // @f4 0x142aba8d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState {
 extern unsigned char EmptyIdentifierSC_CombatState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -162,7 +159,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState
 
 // @f4 0x142aba8e0
 extern float fHk2BSScaleSC_CombatState;

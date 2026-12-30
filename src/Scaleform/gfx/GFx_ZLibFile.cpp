@@ -402,17 +402,14 @@ bool Scaleform_GFx_ZLibFile_Flush()
 }
 
 // @f4 0x1423fff90
-namespace ns_Scaleform_GFx_ZLibFile_GetErrorCode {
 struct Obj {
     char m_pad_0x0[0x10];
     char* m_value;
 };
 
 int Scaleform_GFx_ZLibFile_GetErrorCode(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x6c) : 0; }
-}   // namespace ns_Scaleform_GFx_ZLibFile_GetErrorCode
 
 // @f4 0x1423fffa0
-namespace ns_Scaleform_GFx_ZLibFile_GetFilePath {
 class Scaleform_GFx_ZLibFile_GetFilePath_Object
 {
 public:
@@ -435,7 +432,6 @@ void* Scaleform_GFx_ZLibFile_GetFilePath_Owner::Scaleform_GFx_ZLibFile_GetFilePa
         return (*handle)->Get();
     return NULL;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_GetFilePath
 
 // @f4 0x1423fffc0
 namespace ns_Scaleform_GFx_ZLibFile_GetLength {
@@ -475,7 +471,6 @@ extern "C" int Scaleform_GFx_ZLibFile_GetLength(Cls* self)
 }   // namespace ns_Scaleform_GFx_ZLibFile_GetLength
 
 // @f4 0x142400020
-namespace ns_Scaleform_GFx_ZLibFileImpl_Inflate {
 // Reading decompressed data: serve the part still available in the backtrack
 // buffer first, then pull the rest from the zlib stream and update the circular
 // backtrack window with what was just produced.
@@ -602,7 +597,6 @@ int ZLibFileImpl::Inflate(void* dst, int bytes)
 
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_ZLibFileImpl_Inflate
 
 // @f4 0x142400230
 namespace ns_Scaleform_GFx_ZLibFileImpl_InflateFromStream {
@@ -734,7 +728,6 @@ int64_t Object::Scaleform_GFx_ZLibFile_LGetLength()
 }   // namespace ns_Scaleform_GFx_ZLibFile_LGetLength
 
 // @f4 0x142400310
-namespace ns_Scaleform_GFx_ZLibFile_LSeek {
 // Reasoned: virtual 0x70 widened to 64 bits.
 class Scaleform_GFx_ZLibFile_LSeek_Object
 {
@@ -761,10 +754,8 @@ int64_t Scaleform_GFx_ZLibFile_LSeek_Object::Scaleform_GFx_ZLibFile_LSeek()
 {
     return GetValue();
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_LSeek
 
 // @f4 0x142400330
-namespace ns_Scaleform_GFx_ZLibFile_LTell {
 // Reasoned: virtual 0x20 widened to 64 bits.
 class Scaleform_GFx_ZLibFile_LTell_Object
 {
@@ -781,10 +772,8 @@ int64_t Scaleform_GFx_ZLibFile_LTell_Object::Scaleform_GFx_ZLibFile_LTell()
 {
     return GetValue();
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_LTell
 
 // @f4 0x142400350
-namespace ns_Scaleform_GFx_ZLibFile_Read {
 struct Scaleform_GFx_ZLibFile_Read_Object;
 int32_t Scaleform_GFx_ZLibFileImpl_Inflate(Scaleform_GFx_ZLibFile_Read_Object* object);
 
@@ -803,10 +792,8 @@ int32_t Scaleform_GFx_ZLibFile_Read_Owner::Scaleform_GFx_ZLibFile_Read() const
         return -1;
     return Scaleform_GFx_ZLibFileImpl_Inflate(object);
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_Read
 
 // @f4 0x142400370
-namespace ns_Scaleform_GFx_ZLibFileImpl_Reset {
 uint64_t inflateReset_2(uint64_t);
 class DispatchInterface_59 {
 public:
@@ -848,10 +835,8 @@ uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;
     return callResult2;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFileImpl_Reset
 
 // @f4 0x1424003f0
-namespace ns_Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes {
 struct Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes_Struct {
     void* unk00;
     uint32_t unk08;
@@ -873,7 +858,6 @@ extern "C" void Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes(Scaleform_GFx_ZLibF
         reinterpret_cast<Func70>(vtable2[14])(obj2, arg, 0);
     }
 }
-}   // namespace ns_Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes
 
 // @f4 0x142400430
 namespace ns_Scaleform_GFx_ZLibFile_Seek {
@@ -947,7 +931,6 @@ void Scaleform_GFx_ZLibFile_SkipBytes(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_Scaleform_GFx_ZLibFile_SkipBytes
 
 // @f4 0x142400570
-namespace ns_Scaleform_GFx_ZLibFile_Tell {
 struct Target
 {
     char pad00[0x70];
@@ -968,7 +951,6 @@ int Holder::Scaleform_GFx_ZLibFile_Tell()
         return -1;
     return target->value;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_Tell
 
 // @f4 0x142400590
 // Returns zero.

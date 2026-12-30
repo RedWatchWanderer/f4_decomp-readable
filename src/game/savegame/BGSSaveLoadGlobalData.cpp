@@ -1685,7 +1685,6 @@ void BGSSaveLoadGlobalData_LoadEffects(void* apArg1)
 }   // namespace ns_BGSSaveLoadGlobalData_LoadEffects
 
 // @f4 0x140ce6d70
-namespace ns_BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -1702,10 +1701,8 @@ int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call
 
 // @f4 0x140ce6da0
-namespace ns_BGSSaveLoadGlobalData_lambda_1f14cd2c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1725,7 +1722,6 @@ int BGSSaveLoadGlobalData_lambda_1f14cd2c_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSSaveLoadGlobalData_lambda_1f14cd2c_helper_func_cdecl
 
 // @f4 0x140ce6de0
 namespace ns_BGSSaveLoadGlobalData_lambda_0c791da3_operator_call {
@@ -1886,7 +1882,6 @@ bool BGSSaveLoadGlobalData_lambda_da37b124_helper_func_cdecl(ManagedObject* cons
 }   // namespace ns_BGSSaveLoadGlobalData_lambda_da37b124_helper_func_cdecl
 
 // @f4 0x140ce7180
-namespace ns_BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1898,7 +1893,6 @@ uint32_t BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData(uint64_t* value, uint32_t s
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData
 
 // @f4 0x140ce71a0
 namespace ns_BSCRC32_CRC_TESGlobal_BSIntToType {
@@ -2690,7 +2684,6 @@ int SaveGlobalsFunctor_operator_call(Functor* self, Object* apForm)
 }   // namespace ns_SaveGlobalsFunctor_operator_call
 
 // @f4 0x140ce7cc0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2712,10 +2705,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool
 
 // @f4 0x140ce7ea0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESGlobal_bool {
 // BSTScatterTableEntry<TESGlobal*, bool>: one slot of the hash table.
 struct TESGlobalBoolEntry {
     void* key;
@@ -2750,7 +2741,6 @@ TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* en
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESGlobal_bool
 
 // @f4 0x140ce7f40
 namespace ns_BSTScatterTableDefaultHashPolicy_TESGlobal_Hash {
@@ -2775,7 +2765,6 @@ void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool
 
 // @f4 0x140ce7fc0
-namespace ns_ImageSpaceModifierInstance_QAge {
 struct C {
     long long unk00;
     long long unk08;
@@ -2788,10 +2777,8 @@ float ImageSpaceModifierInstance_QAge(C* self)
 {
     return self->unk20;
 }
-}   // namespace ns_ImageSpaceModifierInstance_QAge
 
 // @f4 0x140ce7fd0
-namespace ns_ImageSpaceModifierInstance_QFlags {
 struct UnknownRecord
 {
     int unk00;
@@ -2809,27 +2796,21 @@ int ImageSpaceModifierInstance_QFlags(const UnknownRecord* record)
 {
     return record->unk24;
 }
-}   // namespace ns_ImageSpaceModifierInstance_QFlags
 
 // @f4 0x140ce7fe0
-namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QKey {
 // Returns its argument unchanged; the identity accessor.
 void* BSTScatterTableDefaultKVStorage_TESGlobal_bool_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QKey
 
 // @f4 0x140ce7ff0
-namespace ns_BSTScatterTableEntry_TESGlobal_bool_BSTScatterTableDefaultKVStorage_QKey {
 void* BSTScatterTableEntry_TESGlobal_bool_BSTScatterTableDefaultKVStorage_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_TESGlobal_bool_BSTScatterTableDefaultKVStorage_QKey
 
 // @f4 0x140ce8000
-namespace ns_ImageSpaceModifierInstance_QPermanent {
 struct Record
 {
     unsigned char unk00;
@@ -2874,10 +2855,8 @@ bool ImageSpaceModifierInstance_QPermanent(const Record* record)
 {
     return record->flag;
 }
-}   // namespace ns_ImageSpaceModifierInstance_QPermanent
 
 // @f4 0x140ce8010
-namespace ns_ImageSpaceModifierInstance_QStrength {
 struct Self {
     void* f000; void* f008;
     float value;
@@ -2888,7 +2867,6 @@ float ImageSpaceModifierInstance_QStrength(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_ImageSpaceModifierInstance_QStrength
 
 // @f4 0x140ce8020
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESGlobal_bool {
@@ -3140,7 +3118,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGlobalData
 
 // @f4 0x142a9c590
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadGlobalData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3148,7 +3125,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadGlobalData
 
 // @f4 0x142a9c5a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalData {
@@ -3413,7 +3389,6 @@ void init_DEG_1_BGSSaveLoadGlobalData()
 }   // namespace ns_init_DEG_1_BGSSaveLoadGlobalData
 
 // @f4 0x142a9c7d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalData {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadGlobalData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3421,7 +3396,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadGlobalData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalData
 
 // @f4 0x142a9c7e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadGlobalData {

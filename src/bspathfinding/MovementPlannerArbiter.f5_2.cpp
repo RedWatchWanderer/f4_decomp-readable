@@ -18,7 +18,6 @@
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -381,7 +380,6 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
     arRetUpdateData.Angle.z = vec.z;
   }
 }
-}   // namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

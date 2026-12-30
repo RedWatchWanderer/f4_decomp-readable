@@ -1793,7 +1793,6 @@ extern "C" void BSBatchRenderer_KillSDM()
 }   // namespace ns_BSBatchRenderer_KillSDM
 
 // @f4 0x142880590
-namespace ns_BSBatchRenderer_GeometryGroup_dtor {
 // A reference-counted object: its first virtual slot releases one reference.
 // src: reasoned name (vtable call with a single count argument).
 struct CountedObject {
@@ -1814,7 +1813,6 @@ void BSBatchRenderer_GeometryGroup_dtor(ObjectHandle* handle) {
         handle->object = nullptr;
     }
 }
-}   // namespace ns_BSBatchRenderer_GeometryGroup_dtor
 
 // @f4 0x1428806f0
 namespace ns_BSBatchRenderer_GeometryGroup_ClearPasses {
@@ -2093,12 +2091,10 @@ void BSBatchRenderer_RegisterAlphaPass(Handler* handler, Argument* argument)
 }   // namespace ns_BSBatchRenderer_RegisterAlphaPass
 
 // @f4 0x142881340
-namespace ns_BSBatchRenderer_ResetGroupingAlphaGroups {
 void BSBatchRenderer_ResetGroupingAlphaGroups(void* self)
 {
     *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0x418) = 0;
 }
-}   // namespace ns_BSBatchRenderer_ResetGroupingAlphaGroups
 
 // @f4 0x142881360
 namespace ns_BSBatchRenderer_SortGroupingAlphaGroups {
@@ -2152,7 +2148,6 @@ Entry* BSBatchRenderer_GetNextGroupingAlphasGroup(Container* self)
 }   // namespace ns_BSBatchRenderer_GetNextGroupingAlphasGroup
 
 // @f4 0x1428813d0
-namespace ns_BSBatchRenderer_SortAlphaPasses {
 struct Arr {
     char m_arr[0x9];
 };
@@ -2163,7 +2158,6 @@ struct Obj {
 
 extern "C" void PersistentPassList_AlphaSort(void*);
 void BSBatchRenderer_SortAlphaPasses(Obj* self) { PersistentPassList_AlphaSort(&self->m_p->m_arr[0x8]); }
-}   // namespace ns_BSBatchRenderer_SortAlphaPasses
 
 // @f4 0x1428813f0
 // src: PC_PDB_2019 0x1428813f0
@@ -3356,7 +3350,6 @@ RecordArray* BSTArray_ctor_BSBatchRenderer(RecordArray* self)
 }   // namespace ns_BSTArray_ctor_BSBatchRenderer
 
 // @f4 0x1428823b0
-namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3369,7 +3362,6 @@ void* BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142882540
 namespace ns_BSTArray_dtor_BSBatchRenderer {

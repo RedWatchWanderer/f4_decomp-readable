@@ -54,7 +54,6 @@ bool ToggleRadioStationCommand_lambda_4b841932_operator_call(void* context, Mana
 }   // namespace ns_ToggleRadioStationCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fba50
-namespace ns_ToggleRadioStationCommand_ctor {
 // The command's vtable.  src: RTTI (??_7ToggleRadioStationCommand@@6B@)
 extern "C" void* ToggleRadioStationCommand_vftable;
 
@@ -80,10 +79,8 @@ ToggleRadioStationCommand::ToggleRadioStationCommand(int32_t commandType)
     this->vtable = &ToggleRadioStationCommand_vftable;
     this->station = -1;
 }
-}   // namespace ns_ToggleRadioStationCommand_ctor
 
 // @f4 0x1409fba80
-namespace ns_ToggleRadioStationCommand_Init {
 // src: reasoned name. The record that keeps the computed value at +0x28.
 struct ComputedAt28 {
     char unk00[0x28];
@@ -98,7 +95,6 @@ void ToggleRadioStationCommand_Init(ComputedAt28* record, void* source)
 {
     record->value = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
 }
-}   // namespace ns_ToggleRadioStationCommand_Init
 
 // @f4 0x1409fbab0
 namespace ns_ToggleRadioStationCommand_DoValidate {
@@ -399,7 +395,6 @@ bool ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl(void* object) {
 }   // namespace ns_ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl
 
 // @f4 0x1409fc210
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -425,7 +420,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand
 
 // @f4 0x1409fc280
 namespace ns_PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand {
@@ -648,7 +642,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Toggle
 }
 
 // @f4 0x142a76e80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -656,10 +649,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand
 
 // @f4 0x142a76e90
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ToggleRadioStationCommand {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -672,7 +663,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ToggleRadioStationCommand
 
 // @f4 0x142a76ee0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleRadioStationCommand {
@@ -751,7 +741,6 @@ void init_DEG_1_ToggleRadioStationCommand()
 }   // namespace ns_init_DEG_1_ToggleRadioStationCommand
 
 // @f4 0x142a76f70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand {
 extern unsigned char EmptyIdentifierSC_ToggleRadioStationCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -759,7 +748,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ToggleRadioStationCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand
 
 // @f4 0x142a76f80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleRadioStationCommand {
@@ -835,7 +823,6 @@ void init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand()
 }
 
 // @f4 0x142bc77f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -850,7 +837,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand
 
 // @f4 0x142bc7850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleRadioStationCommand {

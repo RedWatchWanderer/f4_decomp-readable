@@ -6,7 +6,6 @@
 #include <float.h>
 
 // @f4 0x14290e2a0
-namespace ns_Umbra_DepthFirstRegionFinder_execute_helper {
 extern __m128 Umbra_g_intScale;
 extern const __m128 xmm_00000000ffffffffffffffffffffffff;
 
@@ -446,4 +445,3 @@ bool Umbra::MappedTome::intersectPortalSphere(const Portal& portal, const Vector
 	}
 	return inside;
 }
-}   // namespace ns_Umbra_DepthFirstRegionFinder_execute_helper

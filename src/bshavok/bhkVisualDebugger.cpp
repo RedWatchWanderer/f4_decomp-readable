@@ -11,28 +11,22 @@
 #include "Setting.h"
 
 // @f4 0x141dc92b0
-namespace ns_bhkVisualDebugger_KillSDM {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_KillSDM()
 {
 }
-}   // namespace ns_bhkVisualDebugger_KillSDM
 
 // @f4 0x141dc92c0
-namespace ns_bhkVisualDebugger_AddWorld {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_AddWorld()
 {
 }
-}   // namespace ns_bhkVisualDebugger_AddWorld
 
 // @f4 0x141dc92d0
-namespace ns_bhkVisualDebugger_RemoveWorld {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RemoveWorld()
 {
 }
-}   // namespace ns_bhkVisualDebugger_RemoveWorld
 
 // @f4 0x141dc92e0
 // Does nothing (an empty override or callback).
@@ -52,20 +46,16 @@ void bhkVisualDebugger_SetObjectColor()
 }   // namespace ns_bhkVisualDebugger_SetObjectColor
 
 // @f4 0x141dc9320
-namespace ns_bhkVisualDebugger_UpdateCamera {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_UpdateCamera()
 {
 }
-}   // namespace ns_bhkVisualDebugger_UpdateCamera
 
 // @f4 0x141dc9330
-namespace ns_bhkVisualDebugger_CaptureMovie {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_CaptureMovie()
 {
 }
-}   // namespace ns_bhkVisualDebugger_CaptureMovie
 
 // @f4 0x141dc9340
 // Does nothing (an empty override or callback).
@@ -74,31 +64,25 @@ void bhkVisualDebugger_EndCurrentCapture()
 }
 
 // @f4 0x141dc9350
-namespace ns_bhkVisualDebugger_SetPortNumber {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_SetPortNumber()
 {
 }
-}   // namespace ns_bhkVisualDebugger_SetPortNumber
 
 // @f4 0x141dc9360
-namespace ns_bhkVisualDebugger_QPortNumber {
 // Always returns -1.
 int32_t bhkVisualDebugger_QPortNumber()
 {
     return -1;
 }
-}   // namespace ns_bhkVisualDebugger_QPortNumber
 
 // @f4 0x141dc9370
-namespace ns_bhkVisualDebugger_SetColorQuery {
 extern void* pColorQuery;
 
 void bhkVisualDebugger_SetColorQuery(void* rcx)
 {
     pColorQuery = rcx;
 }
-}   // namespace ns_bhkVisualDebugger_SetColorQuery
 
 // @f4 0x141dc9380
 // Always false (a trivial override).
@@ -108,28 +92,22 @@ bool bhkVisualDebugger_QIsActive()
 }
 
 // @f4 0x141dc9390
-namespace ns_bhkVisualDebugger_QShowDisabledAsserts {
 // Always false (a trivial override).
 bool bhkVisualDebugger_QShowDisabledAsserts()
 {
     return false;
 }
-}   // namespace ns_bhkVisualDebugger_QShowDisabledAsserts
 
 // @f4 0x141dc93a0
-namespace ns_bhkVisualDebugger_DrawFootIKGeometry {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_DrawFootIKGeometry()
 {
 }
-}   // namespace ns_bhkVisualDebugger_DrawFootIKGeometry
 
 // @f4 0x141dc93b0
-namespace ns_bhkVisualDebugger_SetDebugDisplayNode {
 void bhkVisualDebugger_SetDebugDisplayNode()
 {
 }
-}   // namespace ns_bhkVisualDebugger_SetDebugDisplayNode
 
 // @f4 0x141dc93c0
 // Does nothing (an empty override or callback).
@@ -138,28 +116,22 @@ void bhkVisualDebugger_UpdateDebugDisplay()
 }
 
 // @f4 0x141dc93d0
-namespace ns_bhkVisualDebugger_RefreshBody {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RefreshBody()
 {
 }
-}   // namespace ns_bhkVisualDebugger_RefreshBody
 
 // @f4 0x141dc93e0
-namespace ns_bhkVisualDebugger_ToggleLocalProcess {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_ToggleLocalProcess()
 {
 }
-}   // namespace ns_bhkVisualDebugger_ToggleLocalProcess
 
 // @f4 0x141dc93f0
-namespace ns_bhkVisualDebugger_AddThread {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_AddThread()
 {
 }
-}   // namespace ns_bhkVisualDebugger_AddThread
 
 // @f4 0x141dc9400
 // Does nothing (an empty override or callback).
@@ -168,12 +140,10 @@ void bhkVisualDebugger_RemoveThread()
 }
 
 // @f4 0x141dc9410
-namespace ns_UpdateDebugColor {
 // Does nothing (an empty override or callback).
 void UpdateDebugColor()
 {
 }
-}   // namespace ns_UpdateDebugColor
 
 // @f4 0x141dc9770
 namespace ns_GetLocalShapeViewer {
@@ -226,7 +196,6 @@ Result* GetLocalShapeViewer()
 }   // namespace ns_GetLocalShapeViewer
 
 // @f4 0x141dc9850
-namespace ns_bhkVisualDebugger_lambda_c9146813_operator_call {
 struct Target {
     virtual void Unused0();
     virtual void Unused1();
@@ -296,17 +265,14 @@ uint32_t bhkVisualDebugger_lambda_c9146813_operator_call(Target** target, void**
     (*target)->Apply(*value, true);
     return 1;
 }
-}   // namespace ns_bhkVisualDebugger_lambda_c9146813_operator_call
 
 // @f4 0x142af8c90
-namespace ns_init_ColorLock {
 extern int ColorLock_uiLockCount;
 
 void init_ColorLock()
 {
     ColorLock_uiLockCount = 0;
 }
-}   // namespace ns_init_ColorLock
 
 // @f4 0x142af8ca0
 namespace ns_init_LocalProcessA {

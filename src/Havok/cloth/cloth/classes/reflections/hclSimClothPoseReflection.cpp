@@ -161,7 +161,6 @@ void* DeletehclSimClothPose(void* object, uint32_t flags) {
 }   // namespace ns_hclSimClothPose_scalar_deleting_dtor
 
 // @f4 0x142b0e200
-namespace ns_init_hclSimClothPoseClass {
 extern unsigned char hclSimClothPoseClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclSimClothPoseClass[];
@@ -172,7 +171,6 @@ void init_hclSimClothPoseClass()
 {
     hkClass_ctor(hclSimClothPoseClass, "hclSimClothPose", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hclSimClothPoseClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSimClothPoseClass
 
 // @f4 0x142b0e270
 namespace ns_init_hclSimClothPoseTypeInfo {

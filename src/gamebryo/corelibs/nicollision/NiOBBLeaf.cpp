@@ -526,7 +526,6 @@ bool NiOBBLeaf_IsLeaf(const NiOBBLeaf*)
 }
 
 // @f4 0x141c07640
-namespace ns_NiPick_Record_SetNormal {
 struct Components
 {
     float first;
@@ -544,4 +543,3 @@ void NiPick_Record_SetNormal(ParameterBlock* block, const Components& components
 {
     block->components = components;
 }
-}   // namespace ns_NiPick_Record_SetNormal

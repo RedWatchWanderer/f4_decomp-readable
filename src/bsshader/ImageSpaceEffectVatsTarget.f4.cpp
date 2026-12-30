@@ -8,7 +8,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x142833b20
-namespace ns_ImageSpaceEffectVatsTarget_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -178,7 +177,6 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffect_SetEffectInputs_4(this, 0, 1, 2, 3, 4, 0, 0, 0, 0);
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_Setup
 
 // @f4 0x142c09430
 // src: PC_PDB_2019 0x142b4bcf0: fVatsEffectScanlineFrequency. One definition, two functions: its dynamic initializer 0x142b4bcf0 and its atexit

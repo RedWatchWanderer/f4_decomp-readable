@@ -335,7 +335,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLOSGenerator()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLOSGenerator
 
 // @f4 0x142bc2250
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLOSGenerator {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -350,7 +349,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLOSGenerator
 
 // @f4 0x142bc22b0
 // Same code as 0x140043a30 (matched). Original name unknown.

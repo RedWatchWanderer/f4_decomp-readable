@@ -672,7 +672,6 @@ const NiRTTI* NiPSysGravityModifier::GetRTTI() const
 }   // namespace ns_NiPSysGravityModifier_GetRTTI
 
 // @f4 0x141c60480
-namespace ns_NiPSysGravityModifier_GetWorldAligned {
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
     unsigned char unk58;
@@ -682,7 +681,6 @@ unsigned char NiPSysGravityModifier_GetWorldAligned(C* self)
 {
     return self->unk58;
 }
-}   // namespace ns_NiPSysGravityModifier_GetWorldAligned
 
 // @f4 0x141c60490
 void expf_2();

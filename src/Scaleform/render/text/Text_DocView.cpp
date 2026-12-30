@@ -3132,7 +3132,6 @@ void DocView::ImageSubstitutor::AddImageDesc(const Element& element)
 }   // namespace ns_Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc
 
 // @f4 0x142284040
-namespace ns_Scaleform_AllocatorBaseDH_74_Alloc {
 class AllocatorBase
 {
 public:
@@ -3155,7 +3154,6 @@ void* Scaleform_AllocatorBaseDH_74_Alloc(const void* object, uint64_t count, con
     uint32_t flags = 0x4a;
     return allocator->unknown050(count, flags, line);
 }
-}   // namespace ns_Scaleform_AllocatorBaseDH_74_Alloc
 
 // @f4 0x142284070
 namespace ns_Scaleform_Render_Text_DocView_AppendHtml_char {
@@ -3242,7 +3240,6 @@ void DocView::AppendHtml(
 }   // namespace ns_Scaleform_Render_Text_DocView_AppendHtml_char
 
 // @f4 0x1422840e0
-namespace ns_Scaleform_Render_Text_DocView_AppendHtml_wchar_t {
 struct DispatchObject
 {
     virtual void unk00();
@@ -3265,7 +3262,6 @@ void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, vo
     Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->target, source, index, pimgInfoArr, bit, flag, 0, 0, 0);
     object->unk08(6);
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_AppendHtml_wchar_t
 
 // @f4 0x142284170
 namespace ns_Scaleform_Render_Text_DocView_AppendText_char {
@@ -3748,7 +3744,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_DocView_ClearImageSubstitutor
 
 // @f4 0x142284870
-namespace ns_Scaleform_Render_Text_DocView_ClearWordWrap {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct DocViewLayout
@@ -3768,7 +3763,6 @@ void Scaleform_Render_Text_DocView_ClearWordWrap(DocViewLayout* object)
         object->RTFlags |= 2;
     }
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_ClearWordWrap
 
 // @f4 0x142284890
 namespace ns_Scaleform_Render_Text_DocView_Close {
@@ -4613,7 +4607,6 @@ LoadedInfo* Hash<MovieDefKey, LoadedInfo, IdentityHash<MovieDefKey>, AllocatorDH
 }   // namespace ns_Scaleform_Hash_Get_TextFormat
 
 // @f4 0x142288660
-namespace ns_Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize {
 extern float real_3d4ccccd;
 extern float real_3f800000;
 
@@ -4657,7 +4650,6 @@ float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Obj_142288660* 
         result *= (float)(int)obj->unk00->unk142 * scale;
     return result;
 }
-}   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize
 
 // @f4 0x1422886c0
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_GetAdvance {
@@ -4714,7 +4706,6 @@ int Scaleform_Render_Text_DocView_GetAlignment(Object* apArg1)
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAlignment
 
 // @f4 0x1422886f0
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetAlignment {
 struct UnkObject_1422886f0 {
     uint32_t flags;
 };
@@ -4723,7 +4714,6 @@ uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(UnkObject_1422886f0*
 {
     return (obj->flags >> 0x1b) & 3;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetAlignment
 
 // @f4 0x142288700
 namespace ns_Scaleform_Render_Text_DocView_GetAllocator {
@@ -4744,7 +4734,6 @@ void Scaleform_Render_Text_DocView_GetAllocator(Object* apArg1)
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAllocator
 
 // @f4 0x142288710
-namespace ns_Scaleform_Render_Font_GetAscent {
 // Scaleform::Render::Font layout (relevant prefix): Ascent is a float at offset 0x10.
 struct FontFields
 {
@@ -4757,10 +4746,8 @@ float Scaleform_Render_Font_GetAscent(const FontFields* thisPtr)
 {
     return thisPtr->Ascent;
 }
-}   // namespace ns_Scaleform_Render_Font_GetAscent
 
 // @f4 0x142288720
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetAscent {
 struct ValueState_142288720
 {
     uint32_t flags;
@@ -4777,7 +4764,6 @@ float Scaleform_Render_Text_LineBuffer_Line_GetAscent(const ValueState_142288720
         return (float)(int)state->valueA;
     return (float)(int)state->valueB;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetAscent
 
 // @f4 0x142288750
 namespace ns_Scaleform_Render_Text_HighlightInfo_GetBackgroundColor {
@@ -4842,7 +4828,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_GetBackgroundColor
 
 // @f4 0x142288790
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset {
 struct ValueState_142288790
 {
     uint32_t flags;
@@ -4859,10 +4844,8 @@ float Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset(const ValueState_1
         return (float)(int)state->valueA;
     return (float)(int)state->valueB;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset
 
 // @f4 0x1422887c0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset {
 struct Rec1422887c0_1422887c0 {
     uint8_t unk00[0x22];
     uint16_t unk22;
@@ -4872,10 +4855,8 @@ float Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset(Rec1422887c0
 {
     return (float)self->unk22;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset
 
 // @f4 0x1422887d0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset {
 struct Rec1422887d0_1422887d0 {
     uint8_t unk00[0x16];
     uint16_t unk16;
@@ -4885,7 +4866,6 @@ float Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset(Rec1422887d0_
 {
     return (float)self->unk16;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset
 
 // @f4 0x1422887e0
 float Scaleform_Render_Text_ImageDesc_GetBaseLineX(float* param)
@@ -4894,7 +4874,6 @@ float Scaleform_Render_Text_ImageDesc_GetBaseLineX(float* param)
 }
 
 // @f4 0x1422887f0
-namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineY {
 // Pathing movement parameter block (RTTI: MovementParameters).
 class MovementParameters {
 public:
@@ -4912,7 +4891,6 @@ public:
 float MovementParameters::Scaleform_Render_Text_ImageDesc_GetBaseLineY() {
     return fMaxSpeed;
 }
-}   // namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineY
 
 // @f4 0x142288800
 namespace ns_Scaleform_Render_Text_DocView_GetBottomVScroll {
@@ -6846,7 +6824,6 @@ unsigned DocView::GetMaxVScroll()
 #pragma pop_macro("SF_MAX_FLOAT")
 
 // @f4 0x14228a170
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetNonNegLeading {
 struct CountSource
 {
     uint32_t flags00;
@@ -6872,7 +6849,6 @@ int Scaleform_Render_Text_LineBuffer_Line_GetNonNegLeading(CountSource* source)
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetNonNegLeading
 
 // @f4 0x14228a1a0
 namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetNonNegLeading {
@@ -6968,7 +6944,6 @@ unsigned char Scaleform_Render_Text_LineBuffer_LineData8_GetNumGlyphs(const Reco
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetNumGlyphs
 
 // @f4 0x14228a200
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetOffsetX {
 // The shift of the flag word at offset 0 is computed into a local; the flag
 // read is observable, so the sequence is never dropped.
 struct Scaleform_Render_Text_LineBuffer_Line_GetOffsetX_Holder {
@@ -6982,7 +6957,6 @@ int Scaleform_Render_Text_LineBuffer_Line_GetOffsetX(Scaleform_Render_Text_LineB
     unsigned int v = self->flag >> 31;
     return (v & 1) ? self->result : self->result;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetOffsetX
 
 // @f4 0x14228a210
 namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetOffsetX {
@@ -8744,7 +8718,6 @@ template struct ArrayBase<ArrayData<Render::Text::DocView::ImageSubstitutor::Ele
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_DocView
 
 // @f4 0x14228bb10
-namespace ns_Scaleform_Render_Text_LineBuffer_Iterator_InsertNewLine {
 struct Counter
 {
     void* target;
@@ -8766,7 +8739,6 @@ void Scaleform_Render_Text_LineBuffer_Iterator_InsertNewLine(Counter* counter, i
     Scaleform_Render_Text_LineBuffer_InsertNewLine(counter->target, index, a, b, c);
     ++counter->count;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Iterator_InsertNewLine
 
 // @f4 0x14228bb50
 namespace ns_Scaleform_Render_Text_DocView_InsertText {
@@ -8883,7 +8855,6 @@ uint32_t Scaleform_Render_Text_DocView_IsAutoSizeY(const UnkObject* obj)
 }   // namespace ns_Scaleform_Render_Text_DocView_IsAutoSizeY
 
 // @f4 0x14228bc90
-namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextEnabled {
 struct Inner
 {
     uint8_t unk00[0x10];
@@ -8908,7 +8879,6 @@ bool Scaleform_Render_Text_DocView_IsBidirectionalTextEnabled(Outer* outer)
     }
     return false;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextEnabled
 
 // @f4 0x14228bcb0
 namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextRTFlagSet {
@@ -8924,7 +8894,6 @@ uint32_t Scaleform_Render_Text_DocView_IsBidirectionalTextRTFlagSet(UnkObject* o
 }   // namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextRTFlagSet
 
 // @f4 0x14228bcc0
-namespace ns_Scaleform_Render_Text_DocView_IsBitmapFontFlagSet {
 class Scaleform_Render_Text_DocView_IsBitmapFontFlagSet_Class
 {
 public:
@@ -8938,7 +8907,6 @@ bool Scaleform_Render_Text_DocView_IsBitmapFontFlagSet_Class::Scaleform_Render_T
 {
     return (flags >> 5) & 1;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_IsBitmapFontFlagSet
 
 // @f4 0x14228bcd0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_IsCenterAlignment {
@@ -9034,7 +9002,6 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_Render(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Render
 
 // @f4 0x14228bd20
-namespace ns_Scaleform_Render_Text_GFxLineCursor_IsFinished {
 struct Target
 {
     uint8_t unk00[0xa0];
@@ -9066,7 +9033,6 @@ bool Scaleform_Render_Text_GFxLineCursor_IsFinished(Target* target)
 
     return false;
 }
-}   // namespace ns_Scaleform_Render_Text_GFxLineCursor_IsFinished
 
 // @f4 0x14228bd60
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_IsFinished {
@@ -9087,7 +9053,6 @@ bool Scaleform_Render_Text_LineBuffer_GlyphInserter_IsFinished(Object* object)
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_IsFinished
 
 // @f4 0x14228bd80
-namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished {
 struct UnknownData
 {
     uint64_t unknown000;
@@ -9100,7 +9065,6 @@ bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished(const UnknownData
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished
 
 // @f4 0x14228bda0
 namespace ns_Scaleform_Render_Text_LineBuffer_Iterator_IsFinished {
@@ -10264,7 +10228,6 @@ void DocView::ImageSubstitutor::RemoveImageDesc(ImageDesc* pimgDesc)
 }   // namespace ns_Scaleform_Render_Text_DocView_ImageSubstitutor_RemoveImageDesc
 
 // @f4 0x14228cbc0
-namespace ns_Scaleform_Render_Text_DocView_ReplaceTextA {
 struct BufferOwner {
     uint64_t unk00;
     uint64_t unk08;
@@ -10280,7 +10243,6 @@ void* Scaleform_Render_Text_DocView_ReplaceTextA(BufferOwner* owner, const char*
     Scaleform_Render_Text_StyledText_Remove(owner->buffer, begin, length);
     return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, pstr, begin, strLen, 1);
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_ReplaceTextA
 
 // @f4 0x14228cc20
 namespace ns_Scaleform_ArrayDataBase_Reserve_DocView {
@@ -10815,7 +10777,6 @@ void Scaleform_Render_Text_DocView_SetAutoSizeY(Object* object)
 }   // namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeY
 
 // @f4 0x14228d060
-namespace ns_Scaleform_Render_Text_HighlightInfo_SetBackgroundColor {
 struct FlaggedValue
 {
     uint32_t value;
@@ -10829,7 +10790,6 @@ void Scaleform_Render_Text_HighlightInfo_SetBackgroundColor(FlaggedValue* target
     target->flags |= 8;
     target->value = *source;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetBackgroundColor
 
 // @f4 0x14228d070
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_SetBaseLineOffset {
@@ -10917,7 +10877,6 @@ void Scaleform_Render_Text_LineBuffer_LineData32_SetBaseLineOffset(LineData32* l
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_SetBaseLineOffset
 
 // @f4 0x14228d0a0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_SetBaseLineOffset {
 struct FloatHolder
 {
     uint8_t unk00[0x16];
@@ -10928,7 +10887,6 @@ void Scaleform_Render_Text_LineBuffer_LineData8_SetBaseLineOffset(FloatHolder* h
 {
     holder->value = (uint16_t)(int64_t)value;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_SetBaseLineOffset
 
 // @f4 0x14228d0b0
 namespace ns_Scaleform_Render_Text_DocView_SetBidirectionalTextRTFlag {
@@ -12416,7 +12374,6 @@ void Scaleform_Render_Text_DocView_SetText_wchar_t(Object* apArg1)
 }   // namespace ns_Scaleform_Render_Text_DocView_SetText_wchar_t
 
 // @f4 0x14228dbf0
-namespace ns_Scaleform_Render_Text_DocView_SetTextFormat {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_SetTextFormat(uint64_t);
 
@@ -12427,7 +12384,6 @@ void Scaleform_Render_Text_DocView_SetTextFormat(int64_t *self)
                      ((Callback2V)(*(uint64_t *)(*self + 8)))((uint64_t)(self), (uint64_t)(1));
   return;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_SetTextFormat
 
 // @f4 0x14228dcf0
 namespace ns_Scaleform_Render_Text_DocView_SetVScrollOffset {

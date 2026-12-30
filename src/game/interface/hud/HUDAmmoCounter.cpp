@@ -38,7 +38,6 @@
 #include "types/PlayerSetWeaponStateEvent.h"
 
 // @f4 0x140a0e4d0
-namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -52,10 +51,8 @@ PairB220* HUDAmmoCounter_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor
 
 // @f4 0x140a0e4f0
-namespace ns_HUDAmmoCounter_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -78,7 +75,6 @@ bool HolderStub::HUDAmmoCounter_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_HUDAmmoCounter_lambda_3763db3e_operator_call
 
 // @f4 0x140a0e6a0
 namespace ns_HUDAmmoCounter_UpdateDisplayObject {
@@ -547,9 +543,7 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(Object* apThis, Arg1* apArg1)
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
 
 // @f4 0x140a0ed80
-namespace ns_HUDAmmoCounter_lambda_31be82fb_ctor {
 void* HUDAmmoCounter_lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_HUDAmmoCounter_lambda_31be82fb_ctor
 
 // @f4 0x140a0ed90
 namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call {
@@ -1008,7 +1002,6 @@ bool Lambda::HUDAmmoCounter_lambda_e2dcf18f_operator_call()
 }   // namespace ns_HUDAmmoCounter_lambda_e2dcf18f_operator_call
 
 // @f4 0x140a0f1a0
-namespace ns_HUDAmmoCounter_lambda_4010ab3c_operator_call {
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -1045,7 +1038,6 @@ uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint3
 
   return argument2;
 }
-}   // namespace ns_HUDAmmoCounter_lambda_4010ab3c_operator_call
 
 // @f4 0x140a0f250
 namespace ns_HUDAmmoCounter_lambda_1c90b0f7_operator_call {
@@ -3355,7 +3347,6 @@ bool IsInArray_BSTEventSink_PlayerSetWeaponStateEvent(const PointerArray* array,
 }   // namespace ns_IsInArray_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a11250
-namespace ns_IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 struct Form;
 
 struct FormArray
@@ -3377,7 +3368,6 @@ bool FormArray::IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const&
     }
     return found != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
 // @f4 0x140a112b0
 namespace ns_IsInArray_BSTEventSink_PlayerWeaponReloadEvent {
@@ -10279,7 +10269,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage
 }
 
 // @f4 0x140a189c0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10293,10 +10282,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* sto
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a18a20
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10310,10 +10297,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* st
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a18a80
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10327,7 +10312,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a18ae0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent {
@@ -10412,7 +10396,6 @@ void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }   // namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140a18c90
-namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x40];
     char* data;
@@ -10467,7 +10450,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     }
     return slen != 0;
 }
-}   // namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140a19060
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink {
@@ -11054,7 +11036,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmm
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter
 
 // @f4 0x142a784d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDAmmoCounter {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -11062,10 +11043,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDAmmoCounter
 
 // @f4 0x142a784e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDAmmoCounter {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11078,7 +11057,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDAmmoCounter
 
 // @f4 0x142a78530
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter {
@@ -11103,7 +11081,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter
 
 // @f4 0x142a78550
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter {
 extern unsigned char EmptyIdentifierSC_HUDAmmoCounter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11111,10 +11088,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDAmmoCounter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter
 
 // @f4 0x142bc8030
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -11129,7 +11104,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter
 
 // @f4 0x142bc8090
 // Same code as 0x140043a30 (matched). Original name unknown.

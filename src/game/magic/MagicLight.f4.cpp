@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c6a630
-namespace ns_MagicLight_Init {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -137,4 +136,3 @@ void MagicLight::Init(unsigned aiLightID, NiAVObject *apObj) {
     pParent->AttachChild(LightData.spLight.ptr, true);
   }
 }
-}   // namespace ns_MagicLight_Init

@@ -11,7 +11,6 @@
 #include <xutility>
 
 // @f4 0x1425f2580
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_dtor {
 struct Object;
 
 struct Object
@@ -26,7 +25,6 @@ void bnet_Network_ThreadContainer_ThreadAllocator_dtor(Object* apArg1)
 {
     bnet_Network_ThreadContainer_ThreadOptions_dtor(&apArg1->m10);
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_dtor
 
 // @f4 0x1425f3ed0
 extern "C" void bnet_Thread_dtor(void* self);

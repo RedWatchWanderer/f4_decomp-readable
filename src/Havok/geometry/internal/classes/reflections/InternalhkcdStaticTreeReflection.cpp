@@ -49,7 +49,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage32
 
 // @f4 0x141a5f800
-namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage4 {
 class FinishLoadedStub {
 public:
     virtual void finishLoadedObjecthkcdStaticTreeDefaultTreeStorage4();
@@ -57,7 +56,6 @@ public:
 
 // src: PC_PDB_2019 0x141a5f800
 void FinishLoadedStub::finishLoadedObjecthkcdStaticTreeDefaultTreeStorage4() {}
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage4
 
 // @f4 0x141a5f810
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage4 {
@@ -90,7 +88,6 @@ void cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage4(ValueBuffer* buffer)
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage4
 
 // @f4 0x141a5f880
-namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage5 {
 // A minimal virtual dispatch stub: the virtual table entry needs no work, so the
 // function body is empty and exists only to satisfy the vtable slot.
 class hkBaseObject {
@@ -100,7 +97,6 @@ public:
 
 // src: PC_PDB_2019 0x141a5f880
 void hkBaseObject::finishLoadedObjecthkcdStaticTreeDefaultTreeStorage5() {}
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage5
 
 // @f4 0x141a5f890
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage5 {

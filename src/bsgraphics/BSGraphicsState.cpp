@@ -515,7 +515,6 @@ void GraphicsState::BSGraphics_State_SetCameraViewPort(
 }   // namespace ns_BSGraphics_State_SetCameraViewPort
 
 // @f4 0x141d22770
-namespace ns_BSGraphics_State_DestroyDefaultTextures {
 struct Object;
 struct Object2;
 
@@ -579,7 +578,6 @@ void BSGraphics_State_DestroyDefaultTextures(Object* apArg1)
     ReleasePtr(apArg1->m110);
     ReleasePtr(apArg1->m120);
 }
-}   // namespace ns_BSGraphics_State_DestroyDefaultTextures
 
 // @f4 0x141d22a10
 namespace ns_BSGraphics_State_UpdateTemporalData {
@@ -917,7 +915,6 @@ BSGraphics::CameraStateData* BSGraphics::State::FindCameraStateData(const NiCame
 }   // namespace ns_BSGraphics_State_FindCameraStateData
 
 // @f4 0x141d23290
-namespace ns_BSGraphicsState_lambda_899f2f99_operator_call {
 void BSGraphics_State_UpdatePreviousFrameCameraData(void* target);
 
 int32_t BSGraphicsState_lambda_899f2f99_operator_call(void** owner)
@@ -925,7 +922,6 @@ int32_t BSGraphicsState_lambda_899f2f99_operator_call(void** owner)
     BSGraphics_State_UpdatePreviousFrameCameraData(*owner);
     return true;
 }
-}   // namespace ns_BSGraphicsState_lambda_899f2f99_operator_call
 
 // @f4 0x141d23310
 namespace ns_BSGraphics_CreateDefaultTexture {
@@ -1408,7 +1404,6 @@ bool Array::BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSi
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x141d239d0
-namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1426,7 +1421,6 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin
 
 // @f4 0x141d239f0
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)

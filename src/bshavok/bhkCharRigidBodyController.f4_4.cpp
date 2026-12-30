@@ -21,7 +21,6 @@
 // @f4 0x141dcb6a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_bhkCharRigidBodyController_GetCurrentCollisionsImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -240,6 +239,5 @@ bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(
   }
   return true;
 }
-}   // namespace ns_bhkCharRigidBodyController_GetCurrentCollisionsImpl
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

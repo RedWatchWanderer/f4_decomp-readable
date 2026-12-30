@@ -1719,7 +1719,6 @@ bool BSTBTreePolicy_InsertEntryAtRoot_Json(Pool* pool, void* first, void* second
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Json
 
 // @f4 0x142970ed0
-namespace ns_BSTBTreePolicy_Search_Json {
 // addr: 0x140063c60
 // src: reasoned from disassembly
 class TESObjectREFR;
@@ -1770,7 +1769,6 @@ bool BSTBTreePolicy_Search_Json(BTreeSearchNode const * apNode, TESObjectREFR * 
     }
     return bResult;
 }
-}   // namespace ns_BSTBTreePolicy_Search_Json
 
 // @f4 0x142970f50
 struct Arg;
@@ -1930,7 +1928,6 @@ void BSTBTreePolicy_dtor_Json(Policy* self)
 }   // namespace ns_BSTBTreePolicy_dtor_Json
 
 // @f4 0x142971270
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_Json {
 // BSTScrapSet_Entry_scalar_deleting_dtor_Json: deleting destructor of a pooled object with nothing to tear down: returns
 // the block to the small-block pool when bit 0 of a_flags asks for it.
 
@@ -1955,7 +1952,6 @@ TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsign
     }
     return this;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_Json
 
 // @f4 0x1429712d0
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Json {

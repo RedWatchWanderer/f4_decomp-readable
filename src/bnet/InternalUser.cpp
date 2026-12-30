@@ -16,7 +16,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1425def70
-namespace ns_bnet_InternalUser_ctor {
 namespace bnet {
 template<unsigned storageBytes>
 struct UserString {
@@ -61,7 +60,6 @@ InternalUser::InternalUser()
     : platformType(6), accountHandle(0), platformHandle(0), state(0),
       updated(std::chrono::system_clock::now()) {}
 }
-}   // namespace ns_bnet_InternalUser_ctor
 
 // @f4 0x1425df8a0
 namespace ns_bnet_InternalUser_GetCdpAccessToken {
@@ -423,7 +421,6 @@ bool Object::bnet_InternalUser_HasSessionAuthentication()
 }   // namespace ns_bnet_InternalUser_HasSessionAuthentication
 
 // @f4 0x1425dfaa0
-namespace ns_bnet_InternalUser_IsLoggedOut {
 // Reasoned: atomically reads the flag (0x15d0) and returns whether it is set.
 struct bnet_InternalUser_IsLoggedOut_Object
 {
@@ -437,7 +434,6 @@ bool bnet_InternalUser_IsLoggedOut_Object::bnet_InternalUser_IsLoggedOut()
 {
     return _InterlockedOr(&flag, 0) != 0;
 }
-}   // namespace ns_bnet_InternalUser_IsLoggedOut
 
 // @f4 0x1425fb4a0
 namespace ns_bnet_InternalUser_SetUserJob {

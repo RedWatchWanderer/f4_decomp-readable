@@ -783,10 +783,8 @@ template<> void hkbVariableValue::set<short>(short input) { value = static_cast<
 }   // namespace ns_hkbVariableValue_set_signed_char
 
 // @f4 0x1418d2490
-namespace ns_hkbVariableValue_set_short {
 struct Obj { int f; void hkbVariableValue_set_short(short v); };
 void Obj::hkbVariableValue_set_short(short v) { f = v; }
-}   // namespace ns_hkbVariableValue_set_short
 
 // @f4 0x1418d24a0
 namespace ns_hkbVariableValueSet_accessObject {
@@ -1382,7 +1380,6 @@ template void VariableToMemberCopier<short, signed char>::copy(hkbSyncVariableSe
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_signed_char_copy
 
 // @f4 0x1418d2810
-namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy {
 struct hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry {
     uint16_t value;
     uint16_t pad02;
@@ -1416,7 +1413,6 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVaria
     }
     *value = (uint16_t)*out;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy
 
 // @f4 0x1418d2860
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy {

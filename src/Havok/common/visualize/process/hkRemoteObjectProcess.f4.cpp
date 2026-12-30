@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a8f240
-namespace ns_hkRemoteObjectProcess_consumeCommand {
 // Havok 2014.1 hkVisualDebuggerProtocol.h
 namespace hkVisualDebuggerProtocol
 {
@@ -154,4 +153,3 @@ void hkRemoteObjectProcess::consumeCommand( hkUint8 command )
 		}
 	}
 }
-}   // namespace ns_hkRemoteObjectProcess_consumeCommand

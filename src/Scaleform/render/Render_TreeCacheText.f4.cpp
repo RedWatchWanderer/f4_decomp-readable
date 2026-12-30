@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1424583b0
-namespace ns_Scaleform_Render_TreeCacheText_propagate3DFlag {
 // src: PC_PDB_2019 0x1424583b0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, virtual slots, enum values)
 namespace Scaleform
@@ -179,4 +178,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_propagate3DFlag

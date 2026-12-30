@@ -8,7 +8,6 @@
 #include <float.h>
 
 // @f4 0x141c25d40
-namespace ns_NiVisController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -51,7 +50,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
     NiBoolInterpController_CopyMembers(self, obj, arg);
     return obj;
 }
-}   // namespace ns_NiVisController_CreateClone
 
 // @f4 0x141c25e20
 void NiBoolInterpController_LoadBinary();
@@ -168,7 +166,6 @@ CombatInventoryItem* CombatInventoryItem::NiVisController_ctor()
 }   // namespace ns_NiVisController_ctor
 
 // @f4 0x141c25f50
-namespace ns_NiVisController_Update {
 // src: Gamebryo (NiAVObject: slot 45 SetAppCulled; the flags word at +0x108, bit 0 app-culled)
 class NiVisTarget {
 public:
@@ -333,10 +330,8 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
         }
     }
 }
-}   // namespace ns_NiVisController_Update
 
 // @f4 0x141c26010
-namespace ns_NiVisController_InterpTargetIsCorrectType {
 // addr: 0x141c26010
 // src: reasoned from listing: virtual slot-2 getter, linked-list walk to a static sentinel
 
@@ -370,10 +365,8 @@ bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* p)
     } while (cur);
     return false;
 }
-}   // namespace ns_NiVisController_InterpTargetIsCorrectType
 
 // @f4 0x141c26060
-namespace ns_NiVisController_GetTargetBoolValue {
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
@@ -426,7 +419,6 @@ void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* out)
 {
     *out = ~node->target->flag & 1;
 }
-}   // namespace ns_NiVisController_GetTargetBoolValue
 
 // @f4 0x141c26080
 void NiVisController_CreateObject();

@@ -133,7 +133,6 @@ void* getVtablehkMemoryResourceContainer()
 }   // namespace ns_getVtablehkMemoryResourceContainer
 
 // @f4 0x141de9050
-namespace ns_finishLoadedObjecthkMemoryResourceHandleExternalLink {
 // src: PC_PDB_2019 0x141de9050
 
 // The finish-loaded constructor of hkStringPtr. It receives the address to initialise and
@@ -153,7 +152,6 @@ void finishLoadedObjecthkMemoryResourceHandleExternalLink(Link* p, int finishing
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(p, finishing);
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->b, finishing);
 }
-}   // namespace ns_finishLoadedObjecthkMemoryResourceHandleExternalLink
 
 // @f4 0x141de9090
 namespace ns_cleanupLoadedObjecthkMemoryResourceHandleExternalLink {

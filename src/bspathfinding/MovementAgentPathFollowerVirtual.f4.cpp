@@ -9,7 +9,6 @@
 #include "shared/MovementAgent.h"
 
 // @f4 0x142542f70
-namespace ns_MovementAgentPathFollowerVirtual_StopMoving {
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);
 
@@ -103,4 +102,3 @@ IMovementSetPathFollowing::STOP_MOVING_RESULT MovementAgentPathFollowerVirtual::
     }
     return eResult;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_StopMoving

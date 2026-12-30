@@ -10429,7 +10429,6 @@ void* BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory(TaggedStorage* obj
 }   // namespace ns_BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory
 
 // @f4 0x14104c370
-namespace ns_BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory_2 {
 struct TaggedPointer
 {
     uint32_t flags;
@@ -10443,7 +10442,6 @@ void* BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory_2(TaggedPointer* o
         return &object->value;
     return object->value;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory_2
 
 // @f4 0x14104c390
 namespace ns_CombatInventoryItem_QCategory {

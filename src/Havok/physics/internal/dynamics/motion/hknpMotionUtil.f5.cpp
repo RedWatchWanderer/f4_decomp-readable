@@ -5,7 +5,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141751350
-namespace ns_hknpMotionUtil_buildSolverVelocities {
 class hknpWorld;
 // src: PDB 1.10.155
 class hknpSolverVelocity
@@ -78,4 +77,3 @@ void hknpMotionUtil::buildSolverVelocities(
     gatherSolverVelocities(tl, world, solverIdToMotionId.begin() + 1, numMotions - 1, solverVel + 1, solverSumVel + 1);
     zeroSolverVelocities(solverVel + numMotions, solverSumVel + numMotions, numActiveMotions);
 }
-}   // namespace ns_hknpMotionUtil_buildSolverVelocities

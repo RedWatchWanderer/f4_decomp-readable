@@ -266,7 +266,6 @@ unsigned char BSInputDevice_GetKeyCodeFromID(Object* apThis, unsigned int auiArg
 }   // namespace ns_BSInputDevice_GetKeyCodeFromID
 
 // @f4 0x141b2fb80
-namespace ns_BSInputDevice_LoadButtonInfoFromStream {
 extern "C" {
 void memset_2(void* dst, int val, unsigned int count);
 void BSInputDevice_ClearButtonMap(void* device);
@@ -314,10 +313,8 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 	}
 	return 0;
 }
-}   // namespace ns_BSInputDevice_LoadButtonInfoFromStream
 
 // @f4 0x141b2fc90
-namespace ns_BSInputDevice_LoadButtonInfoFromFile {
 struct Localm38;
 
 struct Localm38
@@ -342,7 +339,6 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 	}
 	return 0;
 }
-}   // namespace ns_BSInputDevice_LoadButtonInfoFromFile
 
 // @f4 0x141b2ffb0
 namespace ns_BSInputDevice_ClearButtonMap {
@@ -1214,7 +1210,6 @@ bool BSTScatterTableBase_GetAtImpl_BSInputDevice(HashTable* table, const uint32_
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSInputDevice
 
 // @f4 0x141b30d60
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -1244,7 +1239,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint(uint8_t* self, const uin
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint
 
 // @f4 0x141b30e00
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice {

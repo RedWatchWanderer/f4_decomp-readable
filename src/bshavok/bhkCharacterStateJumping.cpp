@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141e15580
-namespace ns_bhkCharacterStateJumping_ctor {
 struct Object
 {
 	void** pVtable;
@@ -19,7 +18,6 @@ Object* bhkCharacterStateJumping_ctor(Object* apThis)
 	apThis->pVtable = bhkCharacterStateJumping_vftable;
 	return apThis;
 }
-}   // namespace ns_bhkCharacterStateJumping_ctor
 
 // @f4 0x141e155a0
 class bhkCharacterStateJumping;
@@ -30,7 +28,6 @@ unsigned int bhkCharacterStateJumping_getType(const bhkCharacterStateJumping*)
 }
 
 // @f4 0x141e157b0
-namespace ns_bhkCharacterStateJumping_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -49,7 +46,6 @@ void* DeletebhkCharacterStateJumping(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkCharacterStateJumping_scalar_deleting_dtor
 
 // @f4 0x142b147b0
 extern float fHk2BSScaleSC_bhkCharacterStateJumping;

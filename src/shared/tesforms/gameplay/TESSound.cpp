@@ -26,7 +26,6 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x1405597f0
-namespace ns_TESSound_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,10 +39,8 @@ PairB220* TESSound_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     self->second = second;
     return self;
 }
-}   // namespace ns_TESSound_lambda_3763db3e_ctor
 
 // @f4 0x140559810
-namespace ns_TESSound_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -66,7 +63,6 @@ bool HolderStub::TESSound_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESSound_lambda_3763db3e_operator_call
 
 // @f4 0x140559850
 namespace ns_TESSoundDefs_RepeaterData_LoadFrom {
@@ -662,7 +658,6 @@ void TESSound::InitializeData()
 }   // namespace ns_TESSound_InitializeData
 
 // @f4 0x140559e00
-namespace ns_TESSound_SetFormEditorID {
 // src: reasoned name
 
 void BGSAudio_RegisterSoundForm(void*, void*);
@@ -672,7 +667,6 @@ bool TESSound_SetFormEditorID(char* rcx, char* rdx)
     BGSAudio_RegisterSoundForm(rdx, rcx);
     return 1;
 }
-}   // namespace ns_TESSound_SetFormEditorID
 
 // @f4 0x140559e20
 namespace ns_TESSound_Clone3D {
@@ -762,7 +756,6 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
 }   // namespace ns_TESSound_Clone3D
 
 // @f4 0x140559f80
-namespace ns_TESSound_UnClone3D {
 void TESObject_ClearRequesterHandle();
 
 void TESSound_UnClone3D(void)
@@ -770,7 +763,6 @@ void TESSound_UnClone3D(void)
     TESObject_ClearRequesterHandle();
     return;
 }
-}   // namespace ns_TESSound_UnClone3D
 
 // @f4 0x140559f90
 // Copies the tracked counter into this cell and returns the cell.
@@ -1218,7 +1210,6 @@ OBJECT_TYPE GetObjectType(const TESSoundObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectType
 
 // @f4 0x1429d2a00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSound {
 extern unsigned char EmptyIdentifierSC_TESSound[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1226,7 +1217,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESSound()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESSound, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSound
 
 // @f4 0x1429d2a10
 extern void* sSoundFactory;

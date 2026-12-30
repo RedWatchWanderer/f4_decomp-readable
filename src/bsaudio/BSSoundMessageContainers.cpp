@@ -17,7 +17,6 @@ void SoundMessageList_dtor(void)
 }
 
 // @f4 0x141aee570
-namespace ns_SoundMessageList_RemoveHead {
 struct QueueNode
 {
     uint8_t payload[0x28];
@@ -54,7 +53,6 @@ QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
     }
     return node;
 }
-}   // namespace ns_SoundMessageList_RemoveHead
 
 // @f4 0x141aee5c0
 namespace ns_SoundMessageList_AddHead {
@@ -137,7 +135,6 @@ BSSoundMessage* SoundMessageList::RemoveTail() {
 }   // namespace ns_SoundMessageList_RemoveTail
 
 // @f4 0x141aee650
-namespace ns_SoundMessageList_AddTail {
 // A queued render command; only the intrusive links this function touches are named.
 struct RenderCommand;
 
@@ -175,7 +172,6 @@ void RenderCommandList::PushBack(RenderCommand* command)
     tail->Links().next = command;
     tail = command;
 }
-}   // namespace ns_SoundMessageList_AddTail
 
 // @f4 0x141aee690
 // src: REASONED exchanges the two corresponding fields in each record.

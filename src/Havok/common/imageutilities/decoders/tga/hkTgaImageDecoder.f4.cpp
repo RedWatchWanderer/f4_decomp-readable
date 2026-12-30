@@ -5,7 +5,6 @@
 #include "types/hkIstream.h"
 
 // @f4 0x142037d60
-namespace ns_hkTgaImageDecoder_load {
 
 class hkImage : public hkReferencedObject {
 public:
@@ -141,4 +140,3 @@ hkImage* hkTgaImageDecoder::load(hkIstream& stream) {
     if (header.descriptor & 32) hkTgaDecoderImpl::flipY(data, descriptor);
     return image;
 }
-}   // namespace ns_hkTgaImageDecoder_load

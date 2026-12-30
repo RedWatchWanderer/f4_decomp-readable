@@ -50,7 +50,6 @@ bool UseItemCommand_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_UseItemCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fc6e0
-namespace ns_UseItemCommand_ctor {
 struct Object
 {
 	void** pVtable;
@@ -69,10 +68,8 @@ Object* UseItemCommand_ctor(Object* apThis)
 	apThis->u30 = 0;
 	return apThis;
 }
-}   // namespace ns_UseItemCommand_ctor
 
 // @f4 0x1409fc710
-namespace ns_UseItemCommand_Init {
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_asUInt(uint64_t);
 
@@ -89,7 +86,6 @@ uint64_t UseItemCommand_Init(uint64_t self, uint64_t arParams)
     *reinterpret_cast<uint32_t*>(self + 0x30) = static_cast<uint32_t>(callResult6);
     return callResult6;
 }
-}   // namespace ns_UseItemCommand_Init
 
 // @f4 0x1409fc780
 namespace ns_UseItemCommand_DoValidate {
@@ -560,7 +556,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseIte
 }
 
 // @f4 0x142a77090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UseItemCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -568,10 +563,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UseItemCommand
 
 // @f4 0x142a770a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UseItemCommand {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -584,7 +577,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UseItemCommand
 
 // @f4 0x142a770f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemCommand {
@@ -661,7 +653,6 @@ void init_DEG_1_UseItemCommand()
 }   // namespace ns_init_DEG_1_UseItemCommand
 
 // @f4 0x142a77180
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand {
 extern unsigned char EmptyIdentifierSC_UseItemCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -669,7 +660,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UseItemCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand
 
 // @f4 0x142a77190
 namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand {
@@ -743,7 +733,6 @@ void init_bhkConvert_vHk2BSScaleSC_UseItemCommand()
 }
 
 // @f4 0x142bc78a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -758,7 +747,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand
 
 // @f4 0x142bc7900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemCommand {

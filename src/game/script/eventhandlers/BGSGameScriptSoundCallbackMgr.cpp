@@ -466,7 +466,6 @@ void GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts(Object* 
 }   // namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts
 
 // @f4 0x1413566c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -517,10 +516,8 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal
 
 // @f4 0x1413567c0
-namespace ns_BSTScatterTableBase_ForEachImpl_SoundMgrInternal {
 int GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_operator_call(void* context, uint32_t id, void* value);
 struct ListEntry { uint32_t id; uint32_t hint; void* value; void* owner; };
 class EntryTable { public:
@@ -550,7 +547,6 @@ int BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* co
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_SoundMgrInternal
 
 // @f4 0x141356860
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr {
@@ -810,7 +806,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptSoundCallbackMgr
 
 // @f4 0x141356e30
-namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ctor {
 // The BSTArray constructors, called by placeholder as BSTArray.h says (not declared there yet).
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
 void BSTArrayBase_ctor(BSTArrayBase* a_array);
@@ -845,7 +840,6 @@ CountedArray* CountedArray::GameScript_SoundMgrInternal_WaitingOnSoundScripts_ct
 	m_array.Init();
 	return this;
 }
-}   // namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ctor
 
 // @f4 0x141356ee0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal {
@@ -1244,7 +1238,6 @@ void* GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor(voi
 }   // namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor
 
 // @f4 0x141357420
-namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript {
 // GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript: appends a (key, counted reference) entry to the array.
 
 struct EntryObject
@@ -1325,7 +1318,6 @@ void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitin
         a_object->DeleteThis(1);
     }
 }
-}   // namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript
 
 // @f4 0x1413574b0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SoundMgrInternal {
@@ -1454,7 +1446,6 @@ bool BSTScatterTableBase_GetAtImpl_SoundMgrInternal(HashTable* table, const uint
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SoundMgrInternal
 
 // @f4 0x141357730
-namespace ns_BSTScatterTableKernel_GetNewEntry_SoundMgrInternal {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -1489,7 +1480,6 @@ UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPoin
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SoundMgrInternal
 
 // @f4 0x141357820
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal {
@@ -1536,12 +1526,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SoundCa
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr
 
 // @f4 0x141357860
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_SoundMgrInternal {
 void* BSTScatterTableDefaultKVStorage_QKey_SoundMgrInternal(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SoundMgrInternal
 
 // @f4 0x141357870
 void* BSTScatterTableEntry_QKey_SoundMgrInternal(void* value)
@@ -1550,17 +1538,14 @@ void* BSTScatterTableEntry_QKey_SoundMgrInternal(void* value)
 }
 
 // @f4 0x141357880
-namespace ns_BSTHashMapBase_QSize_SoundMgrInternal {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_SoundMgrInternal(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_SoundMgrInternal
 
 // @f4 0x141357890
-namespace ns_BSTScatterTableBase_QSizeImpl_SoundMgrInternal {
 struct Record
 {
     unsigned int unk00;
@@ -1571,15 +1556,12 @@ unsigned int BSTScatterTableBase_QSizeImpl_SoundMgrInternal(const Record* record
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_SoundMgrInternal
 
 // @f4 0x1413578a0
-namespace ns_GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_QSuccess {
 unsigned char GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_QSuccess(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_QSuccess
 
 // @f4 0x1413578b0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_SoundMgrInternal {

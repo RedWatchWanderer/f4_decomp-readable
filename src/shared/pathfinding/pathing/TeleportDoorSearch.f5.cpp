@@ -14,7 +14,6 @@
 
 // @f4 0x14077cb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TeleportDoorSearch_GetNodeConnections {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TeleportDoorSearch;
@@ -343,5 +342,4 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
   }
   return true;
 }
-}   // namespace ns_TeleportDoorSearch_GetNodeConnections
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

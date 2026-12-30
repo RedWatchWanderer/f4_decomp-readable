@@ -3,7 +3,6 @@
 #include <type_traits>
 
 // @f4 0x14033dd80
-namespace ns_TESObjectDOOR_CanActorIgnoreLock_DoorLock {
 class TESForm;
 class TESActorBase;
 class TESWorldSpace;
@@ -182,4 +181,3 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
     }
     return apDoorLock->CanActorIgnoreDoorLock(apActor, abactivate, abmovement);
 }
-}   // namespace ns_TESObjectDOOR_CanActorIgnoreLock_DoorLock

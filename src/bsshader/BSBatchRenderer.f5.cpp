@@ -9,7 +9,6 @@
 
 // @f4 0x1428809b0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
-namespace ns_BSBatchRenderer_RegisterPassGeometryGroup {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 
@@ -344,5 +343,4 @@ void BSBatchRenderer::RegisterPassGeometryGroup(BSRenderPass *apRenderPass, GEOM
         Dispatch(apRenderPass, aeGroup, abAddToFront);
     }
 }
-}   // namespace ns_BSBatchRenderer_RegisterPassGeometryGroup
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")

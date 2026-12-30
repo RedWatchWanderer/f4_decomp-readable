@@ -10,7 +10,6 @@
 #include <math.h>
 
 // @f4 0x1428a6be0
-namespace ns_Umbra_ObjectIterator_1_ctor {
 struct Object;
 struct Object2;
 struct Object3;
@@ -121,7 +120,6 @@ Object* Umbra_ObjectIterator_1_ctor(Object* apArg1, Object2* apArg2, bool apArg3
     apArg1->m58 = value7;
     return apArg1;
 }
-}   // namespace ns_Umbra_ObjectIterator_1_ctor
 
 // @f4 0x1428a89a0
 // Does nothing (an empty override or callback).
@@ -130,7 +128,6 @@ void Umbra_ObjectIterator_1_dtor()
 }
 
 // @f4 0x1428b09d0
-namespace ns_Umbra_ObjectIterator_1_initBounds {
 // src: Reasoned from the byte displacement and zero sentinel of the serialized arrays.
 struct TomeRelativeOffset
 {
@@ -238,7 +235,6 @@ void TomeObjectRange::Umbra_ObjectIterator_1_initBounds(const TomeHeader* tome)
     this->recordsCount = recordsData ? records.count : 0;
     _mm_prefetch(recordsData, _MM_HINT_T0);
 }
-}   // namespace ns_Umbra_ObjectIterator_1_initBounds
 
 // @f4 0x1428b2b90
 namespace ns_Umbra_ObjectIterator_1_nextTome {

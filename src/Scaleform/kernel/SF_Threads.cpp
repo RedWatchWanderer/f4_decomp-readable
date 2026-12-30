@@ -1486,7 +1486,6 @@ bool Scaleform_AcquireInterface_CanAcquire()
 }
 
 // @f4 0x14203d420
-namespace ns_Scaleform_Event_CanAcquire {
 typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_Event_CanAcquire(int64_t self)
@@ -1494,7 +1493,6 @@ void Scaleform_Event_CanAcquire(int64_t self)
                      ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
   return;
 }
-}   // namespace ns_Scaleform_Event_CanAcquire
 
 // @f4 0x14203d430
 namespace ns_Scaleform_Semaphore_CanAcquire {
@@ -2855,7 +2853,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquireCommit
 
 // @f4 0x14203e660
-namespace ns_Scaleform_Waitable_SingleWaitHandler {
 struct Inner
 {
     virtual void unk00();
@@ -2875,7 +2872,6 @@ void Scaleform_Waitable_SingleWaitHandler(Outer* self)
     if (self->inner->unk08())
         Scaleform_Event_PulseEvent(self->other);
 }
-}   // namespace ns_Scaleform_Waitable_SingleWaitHandler
 
 // @f4 0x142c00ac0
 // Same code as 0x141b0f540 (matched). Original name unknown.

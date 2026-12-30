@@ -4,7 +4,6 @@
 #include "shared/ReferenceHandle.h"
 
 // @f4 0x1405e3b80
-namespace ns_TESQuest_lambda_650bd8fc_operator_call {
 // src: modding community
 struct BSHandleRefObject {
     virtual void Destroy();
@@ -103,4 +102,3 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
     firstReference.Release();
     return result;
 }
-}   // namespace ns_TESQuest_lambda_650bd8fc_operator_call

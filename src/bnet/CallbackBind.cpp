@@ -24,7 +24,6 @@
 #include "shared/bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo.h"
 
 // @f4 0x142616b30
-namespace ns_bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -35,10 +34,8 @@ void bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142616b40
-namespace ns_bnet_CallbackBind_dtor_uint64 {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -49,7 +46,6 @@ void bnet_CallbackBind_dtor_uint64(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_uint64
 
 // @f4 0x1426170f0
 namespace ns_bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow {
@@ -82,7 +78,6 @@ void bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow(Object* object)
 }   // namespace ns_bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142617130
-namespace ns_bnet_CallbackBind_Call_uint64 {
 struct bnet_CallbackBind_Call_uint64_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -112,7 +107,6 @@ extern "C" void bnet_CallbackBind_Call_uint64(bnet_CallbackBind_Call_uint64_Stru
     Func func = reinterpret_cast<Func>(r10->unk458);
     func(rcx, rdx, r8, r9, rax);
 }
-}   // namespace ns_bnet_CallbackBind_Call_uint64
 
 // @f4 0x142617340
 namespace ns_bnet_CallbackBind_Clone_bnet_std_ChunkedUploadFlow {
@@ -440,7 +434,6 @@ bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor CallbackB
 }   // namespace ns_bnet_CallbackBind_MakePtr_uint64
 
 // @f4 0x14261b610
-namespace ns_bnet_CallbackBind_dtor_bnet_std_DownloadFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -451,7 +444,6 @@ void bnet_CallbackBind_dtor_DownloadFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_DownloadFlow
 
 // @f4 0x14261b620
 namespace ns_bnet_CallbackBind_dtor_CdpFileInfoResult {
@@ -1062,7 +1054,6 @@ bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::MakePtr()
 }   // namespace ns_bnet_CallbackBind_MakePtr_FileChunk_DownloadFlow
 
 // @f4 0x14264ece0
-namespace ns_bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -1073,7 +1064,6 @@ void bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264ecf0
 namespace ns_bnet_CallbackBind_dtor_LegalDocument_ListLegalDocumentsFlow {
@@ -1426,7 +1416,6 @@ bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::MakePt
 }   // namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_ListLegalDocumentsFlow
 
 // @f4 0x1426527f0
-namespace ns_bnet_CallbackBind_dtor_LegalDocument_AccountQuickCreateFlow {
 
 struct BaseCallbackStub {
     virtual ~BaseCallbackStub() {}
@@ -1448,7 +1437,6 @@ bnet_CallbackBind_dtor_AccountQuickCreateFlow::~bnet_CallbackBind_dtor_AccountQu
     }
     m_context = nullptr;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142652840
 namespace ns_bnet_CallbackBind_dtor_BeamUserData {
@@ -3115,7 +3103,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 }   // namespace ns_bnet_CallbackBind_ctor_10
 
 // @f4 0x142659720
-namespace ns_bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -3126,7 +3113,6 @@ void bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659730
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_ExternalAuthenticationFlow {
@@ -3797,7 +3783,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePt
 }   // namespace ns_bnet_CallbackBind_MakePtr_GameCodeAuthenticationFlow
 
 // @f4 0x14265bf00
-namespace ns_bnet_CallbackBind_dtor_bnet_std_UnlinkAccountFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -3808,7 +3793,6 @@ void bnet_CallbackBind_dtor_UnlinkAccountFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265bf10
 namespace ns_bnet_CallbackBind_dtor_UpgradeTokenResult {
@@ -5635,7 +5619,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 }   // namespace ns_bnet_CallbackBind_ctor_22
 
 // @f4 0x14266c890
-namespace ns_bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -5646,7 +5629,6 @@ void bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow(void*
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266c8a0
 namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow {
@@ -6669,7 +6651,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePt
 }   // namespace ns_bnet_CallbackBind_MakePtr_SessionResumeFlow
 
 // @f4 0x14266f960
-namespace ns_bnet_CallbackBind_dtor_NewGameSessionFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -6680,7 +6661,6 @@ void bnet_CallbackBind_dtor_NewGameSessionFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_NewGameSessionFlow
 
 // @f4 0x14266fb10
 namespace ns_bnet_CallbackBind_Call_NewGameSessionFlow {
@@ -6793,7 +6773,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 }   // namespace ns_bnet_CallbackBind_MakePtr_NewGameSessionFlow
 
 // @f4 0x142688bb0
-namespace ns_bnet_CallbackBind_dtor_bnet_std_UgcMtxPurchaseFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -6804,7 +6783,6 @@ void bnet_CallbackBind_dtor_UgcMtxPurchaseFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142688bc0
 namespace ns_bnet_CallbackBind_dtor_PurchaseResult_UgcMtxPurchaseFlow {
@@ -7090,7 +7068,6 @@ Callback::~Callback() {
 }   // namespace ns_bnet_CallbackBind_dtor_FileChunk_LegalDocument
 
 // @f4 0x1426bae60
-namespace ns_bnet_CallbackBind_Call_FileChunk_LegalDocument {
 typedef void (*ChunkDeleter)(void* chunk);
 
 struct FileChunkPtr
@@ -7148,7 +7125,6 @@ void LegalDocumentCallbackBind::bnet_CallbackBind_Call_FileChunk()
     }
     handler(handlerContext, request, &chunk, info, document);
 }
-}   // namespace ns_bnet_CallbackBind_Call_FileChunk_LegalDocument
 
 // @f4 0x1426baef0
 namespace ns_bnet_CallbackBind_Clone_FileChunk_LegalDocument {

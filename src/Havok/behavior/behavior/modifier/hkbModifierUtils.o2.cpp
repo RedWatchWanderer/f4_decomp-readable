@@ -6,7 +6,6 @@
 #include "hkbContext.h"
 
 // @f4 0x1418e1030
-namespace ns_hkbModifierUtils_disableModifier {
 class hkbNodeInfo {
 public:
     char pad00[0x3c];
@@ -46,4 +45,3 @@ bool hkbModifierUtils::disableModifier(const hkbContext& context, hkbModifier& m
     }
     return false;
 }
-}   // namespace ns_hkbModifierUtils_disableModifier

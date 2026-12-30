@@ -71,7 +71,6 @@ void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(Owner* owner, i
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS
 
 // @f4 0x142423cb0
-namespace ns_Scaleform_Render_FontCacheHandleManager_fontLost {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_FontCacheHandle.cpp, FontCacheHandleManager::fontLost
 // src: PC_PDB_2019 0x142423cb0
 namespace Scaleform {
@@ -208,7 +207,6 @@ void FontCacheHandleManager::fontLost(FontCacheHandleRef* href)
 }
 
 }}
-}   // namespace ns_Scaleform_Render_FontCacheHandleManager_fontLost
 
 // @f4 0x142423d50
 void Scaleform_Render_FontCacheHandleManager_fontLost(void *old, void *slot);

@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1407f1e10
-namespace ns_BGSStoryManagerNodeBase_Load {
 class TESFile {
 public:
     bool NextChunk();
@@ -152,4 +151,3 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* file)
     }
     return true;
 }
-}   // namespace ns_BGSStoryManagerNodeBase_Load

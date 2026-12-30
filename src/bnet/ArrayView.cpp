@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x1426b6620
-namespace ns_bnet_ArrayView_bnet_Thread_size {
 // Object whose second field is read by the accessor below.
 struct Unk_Obj {
     void* unk00;
@@ -16,4 +15,3 @@ struct Unk_Obj {
 uint64_t bnet_ArrayView_bnet_Thread_size(Unk_Obj* obj) {
     return obj->unk08;
 }
-}   // namespace ns_bnet_ArrayView_bnet_Thread_size

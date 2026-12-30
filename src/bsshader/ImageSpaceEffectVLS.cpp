@@ -173,7 +173,6 @@ void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceC
 }   // namespace ns_ImageSpaceEffectVLSLight_Setup
 
 // @f4 0x1428d8190
-namespace ns_ImageSpaceEffectVLSLight_SetShadowLight {
 struct LightTriple {
     float x, y, z;
     void scale(float factor) {
@@ -395,7 +394,6 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
     out->color.set(converted.rgb, converted.alpha);
     out->transform[3].set(converted.rgb, light->alpha);
 }
-}   // namespace ns_ImageSpaceEffectVLSLight_SetShadowLight
 
 // @f4 0x1428d8870
 extern unsigned char ImageSpaceEffectVLSLight_bNewFrame;

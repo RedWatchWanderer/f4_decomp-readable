@@ -3,7 +3,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x141bd0f60
-namespace ns_NiColorExtraData_IsEqual {
 struct TargetStruct
 {
     uint8_t unk00[0x18];
@@ -25,4 +24,3 @@ extern "C" bool NiColorExtraData_IsEqual(const TargetStruct* self, const TargetS
     }
     return false;
 }
-}   // namespace ns_NiColorExtraData_IsEqual

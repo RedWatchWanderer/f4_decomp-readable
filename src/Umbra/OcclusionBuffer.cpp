@@ -132,7 +132,6 @@ void OcclusionBuffer::combine(const OcclusionBuffer& other)
 int Umbra_OcclusionBuffer_getWidth(void* self) { return 64; }
 
 // @f4 0x1428b8ba0
-namespace ns_Umbra_OcclusionBuffer_testAABBVisibility {
 // Unknown library entry point (no symbol): runs two steps on a 16-byte aligned context with the SSE
 // floating-point exceptions masked, and returns a status bit set.
 
@@ -163,10 +162,8 @@ unsigned int Umbra_OcclusionBuffer_testAABBVisibility(void* apHandle, void* apIn
     _mm_setcsr((_mm_getcsr() & ~_MM_MASK_MASK) | uiSavedMask);
     return uiResult;
 }
-}   // namespace ns_Umbra_OcclusionBuffer_testAABBVisibility
 
 // @f4 0x1428b8d90
-namespace ns_Umbra_OcclusionBuffer_testAARectVisibility {
 // Queries a 16-byte aligned middleware context with floating-point exceptions masked: runs the first test and,
 // when asked by bit 0 of the flags, the second one. Returns 1 or 3 (both bits for a second hit) when the context
 // is not ready, otherwise the bits of the tests that passed.
@@ -195,4 +192,3 @@ unsigned int Umbra_OcclusionBuffer_testAARectVisibility(void* memory, const void
     _mm_setcsr((_mm_getcsr() & ~0x1f80) | savedMask);
     return result;
 }
-}   // namespace ns_Umbra_OcclusionBuffer_testAARectVisibility

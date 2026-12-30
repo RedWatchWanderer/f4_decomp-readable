@@ -138,14 +138,12 @@ namespace ReadBuffer
 }   // namespace ns_BSResource_ReadBuffer_AllocateAlign
 
 // @f4 0x141b8efe0
-namespace ns_BSResource_ReadBuffer_Allocate {
 void BSResource_ReadBuffer_AllocateAlign(void*, int);
 
 void BSResource_ReadBuffer_Allocate(void* apArg1)
 {
     BSResource_ReadBuffer_AllocateAlign(apArg1, 0x10);
 }
-}   // namespace ns_BSResource_ReadBuffer_Allocate
 
 // @f4 0x141b8eff0
 namespace ns_BSResource_ReadBuffer_Deallocate {
@@ -268,7 +266,6 @@ void* BSTSingletonSDMOpStaticBuffer_BufferDesc_ctor(void* value)
 }
 
 // @f4 0x141b8f0b0
-namespace ns_BufferDesc_ctor {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -318,7 +315,6 @@ Pool* Pool::Init() {
     }
     return this;
 }
-}   // namespace ns_BufferDesc_ctor
 
 // @f4 0x141b8f1a0
 namespace ns_BufferDesc_dtor {

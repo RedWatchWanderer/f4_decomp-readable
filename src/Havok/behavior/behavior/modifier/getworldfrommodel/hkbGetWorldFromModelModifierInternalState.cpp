@@ -32,7 +32,6 @@ hkbGetWorldFromModelModifierInternalState* hkbGetWorldFromModelModifier_createIn
 }   // namespace ns_hkbGetWorldFromModelModifier_createInternalState
 
 // @f4 0x141fcbfa0
-namespace ns_hkbGetWorldFromModelModifier_getInternalState {
 class CopySource
 {
 public:
@@ -54,7 +53,6 @@ void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, Co
     pTarget->m_v010 = pSource->m_v060;
     pTarget->m_v020 = pSource->m_v070;
 }
-}   // namespace ns_hkbGetWorldFromModelModifier_getInternalState
 
 // @f4 0x141fcbfc0
 
@@ -91,7 +89,6 @@ void hkbGetWorldFromModelModifier::setInternalState(const hkReferencedObject& in
 }
 
 // @f4 0x141fcbfe0
-namespace ns_hkbGetWorldFromModelModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -108,7 +105,6 @@ Object* hkbGetWorldFromModelModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbGetWorldFromModelModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbGetWorldFromModelModifierInternalState_ctor
 
 // @f4 0x141fcc000
 namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new_2 {

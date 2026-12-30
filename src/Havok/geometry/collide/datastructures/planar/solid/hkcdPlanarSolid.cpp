@@ -3987,7 +3987,6 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(Dyna
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity
 
 // @f4 0x141f33f20
-namespace ns_hkcdBspImpl_Stack_pop {
 struct Out {
     hkUint32* m_0;
     hkUint32* m_8;
@@ -4007,7 +4006,6 @@ void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, Out* out) {
     out->m_0 = &(*arr)[sz - out->m_14 - out->m_10 - 3];
     arr->setSize(sz - out->m_14 - out->m_10 - 3);
 }
-}   // namespace ns_hkcdBspImpl_Stack_pop
 
 // @f4 0x141f33fe0
 namespace ns_hkcdBspImpl_Stack_push {

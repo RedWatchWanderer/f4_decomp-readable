@@ -262,7 +262,6 @@ void Umbra_ImpTomeCollection_clear_Object::Umbra_ImpTomeCollection_clear()
 }   // namespace ns_Umbra_ImpTomeCollection_clear
 
 // @f4 0x1428a4d80
-namespace ns_Umbra_ImpTomeCollection_getTomeContext {
 struct Object {
     char pad00[0x40];
     char* base;       // 40
@@ -275,7 +274,6 @@ char* Umbra_ImpTomeCollection_getTomeContext(Object* object, uint32_t index)
 {
     return object->base + (object->offset + (index << 5));
 }
-}   // namespace ns_Umbra_ImpTomeCollection_getTomeContext
 
 // @f4 0x1428f6200
 namespace ns_Umbra_ImpTomeCollection_build {

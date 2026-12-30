@@ -75,7 +75,6 @@ Rect<float> StaticTextCharacter::GetBounds(const Matrix2x4<float>& transform) co
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetBounds
 
 // @f4 0x1422ff9d0
-namespace ns_Scaleform_GFx_StaticTextCharacter_GetRectBounds {
 struct Object;
 struct Object2;
 
@@ -108,7 +107,6 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
     Scaleform_Render_Matrix2x4_float_EncloseTransform(apArg3, apArg2, result);
     return apArg2;
 }
-}   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetRectBounds
 
 // @f4 0x142301120
 // src: PC_PDB_2019 0x142301120 (declaration types; members are read and written at byte offsets)

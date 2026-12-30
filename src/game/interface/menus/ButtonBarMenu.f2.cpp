@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x140b078a0
-namespace ns_Scaleform_GFx_Value_operator_eq {
 namespace Scaleform
 {
     int SFwcscmp(const wchar_t* s1, const wchar_t* s2);
@@ -106,4 +105,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_Value_operator_eq

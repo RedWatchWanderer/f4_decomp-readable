@@ -14731,7 +14731,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x14107c640
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 // The allocator state and the allocator instance used by this factory.
 extern "C" {
 extern int MemoryManager_Instance_uiinitFence;
@@ -14802,7 +14801,6 @@ TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Co
     }
     return 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14107c6f0
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard {

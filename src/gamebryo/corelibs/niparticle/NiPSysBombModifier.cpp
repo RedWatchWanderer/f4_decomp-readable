@@ -145,7 +145,6 @@ void NiPSysBombModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6a8f0
-namespace ns_NiPSysBombModifier_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -224,7 +223,6 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult7);
     return callResult7;
 }
-}   // namespace ns_NiPSysBombModifier_SaveBinary
 
 // @f4 0x141c6ab60
 namespace ns_NiPSysBombModifier_ctor_char {
@@ -291,7 +289,6 @@ NiPSysBombModifier::NiPSysBombModifier(const char* name, NiAVObject* bombObject,
 }   // namespace ns_NiPSysBombModifier_ctor_char
 
 // @f4 0x141c6b210
-namespace ns_NiPSysBombModifier_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object (no null test here), else keeps the original one.
 
@@ -358,7 +355,6 @@ void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
     bool cloned = cloning->cloneMap.Lookup(self->field, fieldClone);
     dest->field = cloned ? fieldClone : self->field;
 }
-}   // namespace ns_NiPSysBombModifier_ProcessClone
 
 // @f4 0x141c6b320
 namespace ns_NiPSysBombModifier_ctor {
@@ -488,7 +484,6 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType
 
 // @f4 0x141c6b410
-namespace ns_NiStreamLoadEnum_NiPSysBombModifier_DecayType {
 struct DataStream {
     virtual ~DataStream();
     virtual bool IsOpen() const;
@@ -512,7 +507,6 @@ void DataReader::NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value)
     DataStream* input = stream;
     input->position += input->Read(value, sizeof(*value));
 }
-}   // namespace ns_NiStreamLoadEnum_NiPSysBombModifier_DecayType
 
 // @f4 0x141c6b440
 namespace ns_NiStreamLoadEnum_NiPSysBombModifier_SymmType {

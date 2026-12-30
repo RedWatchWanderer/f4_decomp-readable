@@ -1408,11 +1408,9 @@ void cleanupLoadedObjecthknpCompressedMeshShapeTree(void* p)
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTree
 
 // @f4 0x141e0c390
-namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRun {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRun() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRun
 
 // @f4 0x141e0c3a0
 // Empty stub: returns immediately without touching any state.

@@ -2205,7 +2205,6 @@ bool BSTHashMapBase_GetAt_BGSMaterialSwap(TableOwner* owner, void* const& key, v
 }   // namespace ns_BSTHashMapBase_GetAt_BGSMaterialSwap
 
 // @f4 0x1402d8700
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSMaterialSwap {
 // A wrapper whose first field is the object passed to the setup helper.
 struct Source {
     void* object;
@@ -2232,7 +2231,6 @@ extern "C" void BSTScatterTableBase_GetAtImpl_BGSMaterialSwap(Target* target, So
     BSCRC32_GenerateCRC_uint64(&result, source->object, 0);
     BSTScatterTableKernel_GetAt_BGSMaterialSwap(target, target->cached, result, source, extra);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSMaterialSwap
 
 // @f4 0x1402d8760
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormID {
@@ -2259,14 +2257,12 @@ void* ConcreteFormFactory_BGSMaterialSwap_145_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormName
 
 // @f4 0x1402d8780
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x1402d8790
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap {
@@ -2320,7 +2316,6 @@ void* ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName(UnkObjec
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName
 
 // @f4 0x1402d8800
-namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectType {
 class MaterialSwapFactory
 {
 public:
@@ -2331,10 +2326,8 @@ uint32_t MaterialSwapFactory::ConcreteObjectFormFactory_BGSMaterialSwap_145_111_
 {
     return 111;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectType
 
 // @f4 0x1402d8810
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSMaterialSwap {
 // A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
 struct Element {
     uint8_t m_pad00[0x18];
@@ -2353,7 +2346,6 @@ Element* BSTScatterTableKernel_GetOccupied_BGSMaterialSwap(Element* begin, Eleme
     }
     return begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSMaterialSwap
 
 // @f4 0x1402d8830
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap {
@@ -2396,16 +2388,13 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2(TargetSt
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2
 
 // @f4 0x1402d8870
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSMaterialSwap {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialSwap(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSMaterialSwap
 
 // @f4 0x1402d8880
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSMaterialSwap {
 struct Entry20
 {
 	void* pA;
@@ -2421,7 +2410,6 @@ void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSMaterialSwap
 
 // @f4 0x1402d88a0
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems {
@@ -2444,10 +2432,8 @@ void BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap
 
 // @f4 0x1402d88e0
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey
 
 // @f4 0x1402d88f0
 // Returns the object itself.
@@ -2779,7 +2765,6 @@ void BSTScatterTableEntry_SetValue_BGSMaterialSwap(TargetObject* self, SourceObj
 }   // namespace ns_BSTScatterTableEntry_SetValue_BGSMaterialSwap
 
 // @f4 0x1429c0d00
-namespace ns_init_sMaterialSwapFactory {
 extern void* sMaterialSwapFactory;
 extern void* ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2792,4 +2777,3 @@ void init_sMaterialSwapFactory()
 	sMaterialSwapFactory = ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_vftable;
 	atexit_atonexit(atexit_sMaterialSwapFactory);
 }
-}   // namespace ns_init_sMaterialSwapFactory

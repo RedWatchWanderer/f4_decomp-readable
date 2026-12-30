@@ -568,7 +568,6 @@ unsigned int BSTreeNode_KillSkinnedTreeData(Object* apThis)
 }   // namespace ns_BSTreeNode_KillSkinnedTreeData
 
 // @f4 0x1427d44f0
-namespace ns_BSTreeNode_GetMultiBoundNode {
 class BSTreeNode_GetMultiBoundNode_Object
 {
 public:
@@ -596,7 +595,6 @@ void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
         return o->Get();
     return NULL;
 }
-}   // namespace ns_BSTreeNode_GetMultiBoundNode
 
 // @f4 0x1427d4510
 namespace ns_BSTreeNode_ProcessClone {
@@ -1150,7 +1148,6 @@ void BSFadeNode_SetMeshLODUseBoundScale(Object* object, bool set)
 }   // namespace ns_BSFadeNode_SetMeshLODUseBoundScale
 
 // @f4 0x1427d4d80
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1168,7 +1165,6 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, v
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode
 
 // @f4 0x1427d4da0
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(SourceStruct* self, uint64_t* dest) {

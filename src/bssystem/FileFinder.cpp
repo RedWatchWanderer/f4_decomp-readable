@@ -658,7 +658,6 @@ void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback callbac
 }   // namespace ns_BSSimpleList_char_RemoveAll_FileFinder
 
 // @f4 0x141b50090
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder {
 // Removes count items from index on in an array of pointers without keeping the order: the gap is filled from
 // the end of the array.
 
@@ -682,7 +681,6 @@ void ItemArray::BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder(uint32
     items.MoveItems(allocator.data, index, items.size - moved, moved, sizeof(Item*));
     items.size -= count;
 }
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder
 
 // @f4 0x141b500f0
 namespace ns_BSSimpleList_char_RemoveHead_FileFinder {

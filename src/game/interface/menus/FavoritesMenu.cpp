@@ -2012,7 +2012,6 @@ Result* FavoritesManager_GetQuickkeyInvEntry(void* unused, uint32_t id)
 }   // namespace ns_FavoritesManager_GetQuickkeyInvEntry
 
 // @f4 0x141271db0
-namespace ns_FavoritesMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void FavoritesMenu_MapCodeObjectFunctions(void* apArg1)
@@ -2021,7 +2020,6 @@ void FavoritesMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 2);
 }
-}   // namespace ns_FavoritesMenu_MapCodeObjectFunctions
 
 // @f4 0x141271e00
 namespace ns_FavoritesMenu_Call {
@@ -2853,7 +2851,6 @@ uint32_t FavoritesMenu_lambda_59bd0590_operator_call(Functor* self, Form** form)
 }   // namespace ns_FavoritesMenu_lambda_59bd0590_operator_call
 
 // @f4 0x141272f80
-namespace ns_BSCRC32_CRC_TESBoundObject_FavoritesMenu {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2865,7 +2862,6 @@ uint32_t BSCRC32_CRC_TESBoundObject_FavoritesMenu(uint64_t* value, uint32_t seed
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESBoundObject_FavoritesMenu
 
 // @f4 0x141272fa0
 namespace ns_BSCRC32_CRC_TESBoundObject_BSIntToType_FavoritesMenu {
@@ -4674,7 +4670,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(cha
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call
 
 // @f4 0x141274a00
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4696,7 +4691,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKey
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy
 
 // @f4 0x141274a50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu {
@@ -4744,7 +4738,6 @@ void* FavoritesManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_FavoritesManager_scalar_deleting_dtor
 
 // @f4 0x141274b00
-namespace ns_FavoritesMenu_scalar_deleting_dtor {
 extern "C" void FavoritesMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -4764,7 +4757,6 @@ void *ObjectStub::FavoritesMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_FavoritesMenu_scalar_deleting_dtor
 
 // @f4 0x141274b50
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructibleObject_BSTSetKeyValuePolicy {
@@ -4973,7 +4965,6 @@ bool Table::Find(const uint64_t* key, uint64_t* out) {
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy
 
 // @f4 0x141275070
-namespace ns_BSTScatterTableBase_GetAtImpl_FavoritesMenu {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -5003,7 +4994,6 @@ bool BSTScatterTableBase_GetAtImpl_FavoritesMenu(uint8_t* self, const uint64_t* 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_FavoritesMenu
 
 // @f4 0x141275110
 namespace ns_BSTSetBase_GetIsElement_BGSConstructibleObject {
@@ -6223,7 +6213,6 @@ void init_DEG_1_FavoritesMenu()
 }   // namespace ns_init_DEG_1_FavoritesMenu
 
 // @f4 0x142ac8ad0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FavoritesMenu {
 extern unsigned char EmptyIdentifierSC_FavoritesMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6231,7 +6220,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FavoritesMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FavoritesMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FavoritesMenu
 
 // @f4 0x142ac8ae0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FavoritesMenu {
@@ -6349,7 +6337,6 @@ void init_bhkConvert_vHk2BSScaleSC_FavoritesMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FavoritesMenu
 
 // @f4 0x142bf1850
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FavoritesMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6364,7 +6351,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FavoritesMenu
 
 // @f4 0x142bf18f0
 namespace ns_atexit_UserEvents_QQuickkey10_Quickkey10Str {

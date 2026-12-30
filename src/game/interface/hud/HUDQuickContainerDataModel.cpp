@@ -10237,7 +10237,6 @@ void BSTCachedCalculation_lambda_170b21ea_dtor(OptionalHandleRef* optional)
 }   // namespace ns_BSTCachedCalculation_lambda_170b21ea_dtor
 
 // @f4 0x140a9c920
-namespace ns_BSTCachedCalculation_lambda_511d3e05_dtor {
 struct BSTCachedCalculation_lambda_511d3e05_dtor_Counter {
     virtual void Unknown00();
     virtual void Destroy();
@@ -10268,7 +10267,6 @@ void BSTCachedCalculation_lambda_511d3e05_dtor(BSTCachedCalculation_lambda_511d3
         optional->hasValue = 0;
     }
 }
-}   // namespace ns_BSTCachedCalculation_lambda_511d3e05_dtor
 
 // @f4 0x140a9cae0
 namespace ns_BSTCachedCalculation_lambda_b5a70c2f_dtor {

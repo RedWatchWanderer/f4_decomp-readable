@@ -148,7 +148,6 @@ uint32_t canFastCopy(uint32_t type)
 }
 
 // @f4 0x14193b410
-namespace ns_hkMemoryAllocator_blockAlloc_char {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -161,7 +160,6 @@ void hkMemoryAllocator_blockAlloc_char(__int64 self)
     ((vc0*)((__int64)(self)))->s1();
     return;
 }
-}   // namespace ns_hkMemoryAllocator_blockAlloc_char
 
 // @f4 0x14193b420
 namespace ns_hkMemoryAllocator_bufAlloc_signed_char {
@@ -253,7 +251,6 @@ signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& s
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkBool
 
 // @f4 0x14193b540
-namespace ns_hkMemoryAllocator_bufAlloc_hkHalf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -264,10 +261,8 @@ unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int
     reqNumInOut = n / 2;
     return (unsigned short*)result;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkHalf
 
 // @f4 0x14193b580
-namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -283,7 +278,6 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int
     size = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix3f
 
 // @f4 0x14193b5d0
 namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix4f {
@@ -332,7 +326,6 @@ template hkQuaternionf* hkMemoryAllocator::_bufAlloc<hkQuaternionf>(int&);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkQuaternionf
 
 // @f4 0x14193b650
-namespace ns_hkMemoryAllocator_bufAlloc_hkRotationf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -348,7 +341,6 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, in
     size = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkRotationf
 
 // @f4 0x14193b6a0
 namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr {

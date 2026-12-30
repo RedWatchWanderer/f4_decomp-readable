@@ -7,7 +7,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x14008a960
-namespace ns_ExtraDataList_SetHeadTrackTargetExtra {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -143,4 +142,3 @@ void ExtraDataList::SetHeadTrackTargetExtra(ObjectRefHandle ahRef)
         RemoveExtra(kExtraData_HeadingTarget);
     }
 }
-}   // namespace ns_ExtraDataList_SetHeadTrackTargetExtra

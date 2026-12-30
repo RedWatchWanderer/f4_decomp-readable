@@ -80,7 +80,6 @@ void NiColorData_RegisterStreamables(void)
 }
 
 // @f4 0x141c1e600
-namespace ns_NiColorData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -146,7 +145,6 @@ void SaveBinary(NiColorDataSaveView* data, PairStream& stream)
         NiAnimationKey_ms_saves_18[data->keyType](stream, data->keys, data->numKeys);
     }
 }
-}   // namespace ns_NiColorData_SaveBinary
 
 // @f4 0x141c1e6b0
 namespace ns_NiColorData_IsEqual {

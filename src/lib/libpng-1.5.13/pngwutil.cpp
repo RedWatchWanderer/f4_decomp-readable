@@ -7,7 +7,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x14247ec00
-namespace ns_png_save_uint_32 {
 struct Color
 {
     uint8_t blue;
@@ -23,7 +22,6 @@ void png_save_uint_32(Color* color, uint32_t value)
     color->red = static_cast<uint8_t>(value >> 8);
     color->alpha = static_cast<uint8_t>(value);
 }
-}   // namespace ns_png_save_uint_32
 
 // @f4 0x14247ec20
 // Writes a 32-bit value into four bytes, most significant byte first.

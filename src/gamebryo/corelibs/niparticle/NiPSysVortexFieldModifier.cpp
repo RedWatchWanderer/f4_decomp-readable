@@ -128,7 +128,6 @@ void NiPSysVortexFieldModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c7bca0
-namespace ns_NiPSysVortexFieldModifier_SaveBinary {
 struct Arg;
 
 // src: reasoned name
@@ -153,7 +152,6 @@ void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
     NiPSysFieldModifier_SaveBinary(this, arg);
     NiPoint3_SaveBinary(&member, arg);
 }
-}   // namespace ns_NiPSysVortexFieldModifier_SaveBinary
 
 // @f4 0x141c7be10
 namespace ns_NiPSysVortexFieldModifier_ctor_char {

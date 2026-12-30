@@ -16,7 +16,6 @@
 #include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x140c82f70
-namespace ns_SlowTimeEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* SlowTimeEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_SlowTimeEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c82f90
-namespace ns_SlowTimeEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,17 +53,14 @@ bool HolderStub::SlowTimeEffect_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_SlowTimeEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c82fd0
-namespace ns_SlowTimeEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SlowTimeEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_SlowTimeEffect_lambda_3917b636_ctor
 
 // @f4 0x140c82fe0
 namespace ns_SlowTimeEffect_lambda_3917b636_operator_call {
@@ -190,7 +184,6 @@ extern "C" void SlowTimeEffect_dtor(SlowTimeEffect* self)
 }   // namespace ns_SlowTimeEffect_dtor
 
 // @f4 0x140c83170
-namespace ns_SlowTimeEffect_EvaluateConditions {
 // Base-class handler forwarded to when this override is inactive.
 void ActiveEffect_EvaluateConditions(void* self);
 
@@ -209,10 +202,8 @@ void SlowTimeEffect_EvaluateConditions(SlowTimeEffectData* self) {
     }
     ActiveEffect_EvaluateConditions(self);
 }
-}   // namespace ns_SlowTimeEffect_EvaluateConditions
 
 // @f4 0x140c83190
-namespace ns_SlowTimeEffect_Update {
 extern float BSTimer_fGlobalTimeMultiplier;  // the global time multiplier the slowdown divides by
 
 // src: RTTI (.?AVSlowTimeEffect@@, an ActiveEffect); fields from this function
@@ -258,7 +249,6 @@ void Update(SlowTimeEffectView* effect, float elapsed)
     }
     ScriptEffect_Update(effect, elapsed);
 }
-}   // namespace ns_SlowTimeEffect_Update
 
 // @f4 0x140c83340
 namespace ns_SlowTimeEffect_ProcessEvent {
@@ -359,7 +349,6 @@ void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 }   // namespace ns_SlowTimeEffect_SaveGame
 
 // @f4 0x140c833f0
-namespace ns_SlowTimeEffect_LoadGame {
 extern "C" void ScriptEffect_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 
@@ -380,10 +369,8 @@ extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* obj)
         self->field0b8 = out;
     }
 }
-}   // namespace ns_SlowTimeEffect_LoadGame
 
 // @f4 0x140c83450
-namespace ns_SlowTimeEffect_GetNoRecastString {
 // Same code as 0x140043c10 (matched). Original name unknown.
 
 extern void* sMagicSlowTimeNoRecast_uValue_str;
@@ -392,7 +379,6 @@ void* SlowTimeEffect_GetNoRecastString()
 {
     return sMagicSlowTimeNoRecast_uValue_str;
 }
-}   // namespace ns_SlowTimeEffect_GetNoRecastString
 
 // @f4 0x140c83460
 namespace ns_SlowTimeEffect_Start {
@@ -705,7 +691,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTi
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect
 
 // @f4 0x142a98500
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SlowTimeEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -713,10 +698,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SlowTimeEffect
 
 // @f4 0x142a98510
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect {
 // A 3x3 rotation matrix stored as three 16-byte rows (the fourth float of each row is padding).
 struct NiMatrix3 {
     float entry[3][4];
@@ -734,7 +717,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect
 
 // @f4 0x142a98560
 void atexit_atonexit(void (*)());
@@ -789,7 +771,6 @@ void init_DEG_1_SlowTimeEffect()
 }
 
 // @f4 0x142a985d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect {
 extern unsigned char EmptyIdentifierSC_SlowTimeEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -797,7 +778,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SlowTimeEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect
 
 // @f4 0x142a985e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SlowTimeEffect {
@@ -886,7 +866,6 @@ void init_bhkConvert_vHk2BSScaleSC_SlowTimeEffect()
 }
 
 // @f4 0x142bd5ff0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -901,7 +880,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect
 
 // @f4 0x142bd6050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect {

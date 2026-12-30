@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141cf28f0
-namespace ns_BSCompoundFrustum_PrethreadOpList {
 struct ExpressionToken
 {
     int32_t op;
@@ -238,4 +237,3 @@ void BooleanExpression::BSCompoundFrustum_PrethreadOpList()
 
     compiled = true;
 }
-}   // namespace ns_BSCompoundFrustum_PrethreadOpList

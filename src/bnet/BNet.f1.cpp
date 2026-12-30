@@ -97,7 +97,6 @@ void RequestDispatcher::bnet_BNet_Initialize_Allocator(int operation, void* resu
 }   // namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback_2
 
 // @f4 0x1425b0570
-namespace ns_bnet_BNet_Initialize_ushort {
 extern "C" {
     void* bnet_ServerInfo_ctor_char(void* dst, const char* host, uint16_t port) throw(...);
     void* bnet_Allocator_ctor_uint64(void* dst, void* allocFn, void* freeFn);
@@ -205,4 +204,3 @@ int BNetInitHelper(void* a1, uint32_t a2, const char* host, uint16_t port) {
     bnet::Allocator alloc;
     return CallStart(a1, a2, sv, &cb, 0, bnet::BNetOption(&alloc).setCb(&bnet_DefaultAssertHandler));
 }
-}   // namespace ns_bnet_BNet_Initialize_ushort

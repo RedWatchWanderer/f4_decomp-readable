@@ -130,7 +130,6 @@ extern "C" bool NiStream_Save_char(Cls* self, const char* src)
 }   // namespace ns_NiStream_Save_char
 
 // @f4 0x141bb9730
-namespace ns_NiStream_Load_uint64 {
 // The memory stream the target fills.  src: reasoned name
 struct NiMemStream {
     char bytes[0x38];
@@ -160,7 +159,6 @@ bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
     NiMemStream_dtor(&stream);
     return result;
 }
-}   // namespace ns_NiStream_Load_uint64
 
 // @f4 0x141bb97e0
 namespace ns_NiStream_Load_NiBinaryStream {
@@ -283,7 +281,6 @@ bool NiStream::Save(NiBinaryStream* output)
 }
 
 // @f4 0x141bb9890
-namespace ns_NiStream_GetVersionFromString {
 namespace crt {
 extern "C" __declspec(dllimport) int strcpy_s(char* dest, size_t size, const char* src);
 extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** context);
@@ -308,17 +305,14 @@ unsigned int NiStream_GetVersionFromString(const char* text)
     }
     return result;
 }
-}   // namespace ns_NiStream_GetVersionFromString
 
 // @f4 0x141bb9910
-namespace ns_NiStream_SetLastError {
 struct Obj {
     char m_pad[0x4e8];
     int m_value;
 };
 
 void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
-}   // namespace ns_NiStream_SetLastError
 
 // @f4 0x141bb9920
 namespace ns_NiStream_LoadCString {
@@ -783,7 +777,6 @@ int NiStream_ReadMultipleLinkIDs(__int64 self)
 }   // namespace ns_NiStream_ReadMultipleLinkIDs
 
 // @f4 0x141bba130
-namespace ns_NiStream_ResolveLinkID {
 class DispatchInterface_25 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -808,7 +801,6 @@ uint64_t NiStream_ResolveLinkID(uint64_t self)
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
     return value7;
 }
-}   // namespace ns_NiStream_ResolveLinkID
 
 // @f4 0x141bba1a0
 namespace ns_NiStream_GetObjectFromLinkID {
@@ -908,7 +900,6 @@ void BSScrapArrayAllocator::Add(uint32_t value)
 }   // namespace ns_NiStream_SetNumberOfLinkIDs
 
 // @f4 0x141bba2c0
-namespace ns_NiStream_GetGroupFromID {
 struct Holder {
     uint8_t data[0x1d0];
     uint32_t flags;
@@ -933,7 +924,6 @@ void* NiStream_GetGroupFromID(Holder* obj, uint32_t index)
 {
     return obj->Get(index);
 }
-}   // namespace ns_NiStream_GetGroupFromID
 
 // @f4 0x141bba2f0
 namespace ns_NiStream_GetIDFromGroup {
@@ -1034,12 +1024,10 @@ void NiStream_GetTexture()
 }   // namespace ns_NiStream_GetTexture
 
 // @f4 0x141bba380
-namespace ns_NiStream_SetSearchPath {
 // Does nothing (an empty override or callback).
 void NiStream_SetSearchPath()
 {
 }
-}   // namespace ns_NiStream_SetSearchPath
 
 // @f4 0x141bba390
 namespace ns_NiStream_RegisterLoader {
@@ -1212,7 +1200,6 @@ void FileSettings::NiStream_SetFilePath(const char* sourcePath)
 }   // namespace ns_NiStream_SetFilePath
 
 // @f4 0x141bba6e0
-namespace ns_NiStream_GetNextSearchPath {
 extern uint8_t NiStream_bUseDefaultPath;
 
 uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
@@ -1225,7 +1212,6 @@ uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
     }
     return 0;
 }
-}   // namespace ns_NiStream_GetNextSearchPath
 
 // @f4 0x141bba730
 namespace ns_NiStream_LoadHeader {
@@ -2093,7 +2079,6 @@ uint64_t NiStream::PreSaveObjectSizeTable()
 }   // namespace ns_NiStream_PreSaveObjectSizeTable
 
 // @f4 0x141bbb700
-namespace ns_NiStream_SaveObjectSizeTable {
 struct OutStream3 {
     virtual void v0(); virtual void v1();
     virtual void v10(uint64_t delta);
@@ -2122,7 +2107,6 @@ bool write_u32_arr(WriterObj* self, uint64_t a2) {
     }
     return true;
 }
-}   // namespace ns_NiStream_SaveObjectSizeTable
 
 // @f4 0x141bbb7a0
 namespace ns_NiStream_LoadObjectSizeTable {
@@ -2285,7 +2269,6 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 }   // namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive
 
 // @f4 0x141bbb960
-namespace ns_NiStream_LoadRTTIString {
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2319,10 +2302,8 @@ uint32_t NiStream_LoadRTTIString(uint64_t self, uint64_t pcString)
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
     return value10;
 }
-}   // namespace ns_NiStream_LoadRTTIString
 
 // @f4 0x141bbc240
-namespace ns_NiStream_RTTIError {
 struct ErrorReporter {
     uint8_t unk000[0x4e8];
     uint32_t errorCode;
@@ -2335,7 +2316,6 @@ void NiStream_RTTIError(ErrorReporter* reporter, const char* name)
     strcpy_s(reporter->message, 0x104, name);
     strcat_s(reporter->message, 0x104, ": cannot find create function.");
 }
-}   // namespace ns_NiStream_RTTIError
 
 // @f4 0x141bbc290
 namespace ns_NiStream_GetStringID {
@@ -2638,7 +2618,6 @@ extern "C" void NiStream_SaveObjectGroups(Cls* self)
 }   // namespace ns_NiStream_SaveObjectGroups
 
 // @f4 0x141bbca80
-namespace ns_NiBinaryStreamSave_bool {
 struct Stream
 {
 	virtual void F0();
@@ -2655,7 +2634,6 @@ void NiBinaryStreamSave_bool(Stream* apThis, const void* apValue, unsigned int a
 {
 	apThis->iPos += apThis->Op(apValue, auiCount);
 }
-}   // namespace ns_NiBinaryStreamSave_bool
 
 // @f4 0x141bbcaa0
 namespace ns_NiStreamSaveBinary_bool {
@@ -4723,20 +4701,16 @@ void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear(Object* object, 
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x141bbe390
-namespace ns_NiTMapBase_ClearValue_ushort {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_ushort()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_ushort
 
 // @f4 0x141bbe3a0
-namespace ns_NiTMapBase_ClearValue_char_NiObject {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_char_NiObject()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_char_NiObject
 
 // @f4 0x141bbe3b0
 // Does nothing (an empty override or callback).
@@ -4935,15 +4909,12 @@ void NiTPointerMap_NiObject_unsigned_int_DeleteItem(unsigned __int64 auiArg0, Ar
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_DeleteItem
 
 // @f4 0x141bbe4e0
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_DestructItems {
 // Empty stub.
 void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_DestructItems
 
 // @f4 0x141bbe4f0
-namespace ns_NiTLargeArray_GetAllocatedSize {
 struct UnknownRecord
 {
     int unk00;
@@ -4956,10 +4927,8 @@ int NiTLargeArray_GetAllocatedSize(const UnknownRecord* record)
 {
     return record->unk10;
 }
-}   // namespace ns_NiTLargeArray_GetAllocatedSize
 
 // @f4 0x141bbe500
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt {
 // Reasoned: element i of the 32-bit array at 0x08.
 struct BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array
 {
@@ -4973,18 +4942,14 @@ uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsi
 {
     return &data[index];
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt
 
 // @f4 0x141bbe510
-namespace ns_NiTArray_GetAt {
 void** NiTArray_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
-}   // namespace ns_NiTArray_GetAt
 
 // @f4 0x141bbe520
-namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt {
 // Reasoned: element i of the 32-bit array at 0x08.
 struct NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt_Array
 {
@@ -4998,18 +4963,14 @@ uint32_t* NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt_Array
 {
     return &data[index];
 }
-}   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt
 
 // @f4 0x141bbe530
-namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_GetAt {
 void** NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
-}   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_GetAt
 
 // @f4 0x141bbe540
-namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_GetAt {
 struct Cls_141bbe540 {
     void** vtable;
     uint8_t unk08[8];
@@ -5038,7 +4999,6 @@ extern "C" bool NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_shor
     }
     return false;
 }
-}   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_GetAt
 
 // @f4 0x141bbe5c0
 namespace ns_NiTMapBase_GetAt_char_NiObject {
@@ -5086,7 +5046,6 @@ bool NiTMapBase<const char*, NiObject*>::GetAt(const char* key, NiObject*& val) 
 }   // namespace ns_NiTMapBase_GetAt_char_NiObject
 
 // @f4 0x141bbe640
-namespace ns_NiTMapBase_GetAt_NiTPointerAllocator_NiObject {
 // One node in a hash bucket's chain.  src: reasoned name
 struct HashNode
 {
@@ -5123,7 +5082,6 @@ bool NiTMapBase_GetAt_NiObject(HashTable* self, const void* key, uint32_t* value
     }
     return false;
 }
-}   // namespace ns_NiTMapBase_GetAt_NiTPointerAllocator_NiObject
 
 // @f4 0x141bbe720
 namespace ns_NiTMapBase_GetNext_ushort {
@@ -5214,20 +5172,16 @@ bool ScrapPointerArray141bbe850::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocat
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve
 
 // @f4 0x141bbe890
-namespace ns_NiTMapBase_IsKeysEqual_ushort {
 bool NiTMapBase_IsKeysEqual_ushort(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_ushort
 
 // @f4 0x141bbe8a0
-namespace ns_NiTMapBase_IsKeysEqual_char_NiObject {
 bool NiTMapBase_IsKeysEqual_char_NiObject(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_char_NiObject
 
 // @f4 0x141bbe8b0
 bool NiTMapBase_IsKeysEqual_NiObject_uint(const void* context, const void* left, const void* right)
@@ -5236,47 +5190,36 @@ bool NiTMapBase_IsKeysEqual_NiObject_uint(const void* context, const void* left,
 }
 
 // @f4 0x141bbe8c0
-namespace ns_NiTStringTemplateMap_IsKeysEqual_ushort {
 bool NiTStringTemplateMap_IsKeysEqual_ushort(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_ushort
 
 // @f4 0x141bbe8e0
-namespace ns_NiTStringTemplateMap_IsKeysEqual_NiObject {
 bool NiTStringTemplateMap_IsKeysEqual_NiObject(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_NiObject
 
 // @f4 0x141bbe900
-namespace ns_NiTMapBase_KeyToHashIndex_ushort {
 unsigned int NiTMapBase_KeyToHashIndex_ushort(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_ushort
 
 // @f4 0x141bbe910
-namespace ns_NiTMapBase_KeyToHashIndex_char_NiObject {
 unsigned int NiTMapBase_KeyToHashIndex_char_NiObject(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_char_NiObject
 
 // @f4 0x141bbe920
-namespace ns_NiTMapBase_KeyToHashIndex_NiObject_uint {
 unsigned int NiTMapBase_KeyToHashIndex_NiObject_uint(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_NiObject_uint
 
 // @f4 0x141bbe930
-namespace ns_NiTStringTemplateMap_KeyToHashIndex_ushort {
 unsigned int NiTStringTemplateMap_KeyToHashIndex_ushort(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -5288,10 +5231,8 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_ushort(unsigned int* divisor, c
 
     return hash % divisor[2];
 }
-}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_ushort
 
 // @f4 0x141bbe960
-namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiObject {
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiObject(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -5303,7 +5244,6 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiObject(unsigned int* divisor,
 
     return hash % divisor[2];
 }
-}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiObject
 
 // @f4 0x141bbe990
 namespace ns_NiTPointerMap_char_unsigned_short_NewItem {
@@ -5368,7 +5308,6 @@ void* ITextureDB_QInstance()
 }
 
 // @f4 0x141bbe9d0
-namespace ns_BSTSmartPointerAutoPtr_NiBinaryStream_Release {
 class BSTSmartPointerAutoPtr_NiBinaryStream_Release_Object
 {
 public:
@@ -5381,10 +5320,8 @@ void BSTSmartPointerAutoPtr_NiBinaryStream_Release(BSTSmartPointerAutoPtr_NiBina
     if (object)
         object->DeleteThis(1);
 }
-}   // namespace ns_BSTSmartPointerAutoPtr_NiBinaryStream_Release
 
 // @f4 0x141bbe9f0
-namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll {
 struct Container
 {
     uint8_t unknown000[0x8];
@@ -5401,7 +5338,6 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
     object->count = 0;
     object->unknown018 = 0;
 }
-}   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll
 
 // @f4 0x141bbea20
 namespace ns_NiTLargeArray_RemoveAll {
@@ -5532,7 +5468,6 @@ void ClearResourceBucketChains(void* table)
 }   // namespace ns_NiTMapBase_RemoveAll_NiObject_uint
 
 // @f4 0x141bbed70
-namespace ns_NiTLargeArray_RemoveAt {
 inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
 {
     uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
@@ -5583,7 +5518,6 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
     }
     return a1;
 }
-}   // namespace ns_NiTLargeArray_RemoveAt
 
 // @f4 0x141bbee30
 namespace ns_NiTMapBase_RemoveAt_char {
@@ -5708,7 +5642,6 @@ void NiTArray_SetAt_NiStream(SlotArray* array, unsigned int index, void** value)
 }   // namespace ns_NiTArray_SetAt_NiStream
 
 // @f4 0x141bbeff0
-namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt {
 // Gamebryo NiTArray-style array with 32-bit sizes.
 class IndexArray_141bbeff0
 {
@@ -5743,7 +5676,6 @@ void IndexArray_141bbeff0::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigne
         }
         base[index] = element;
     }
-}   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt
 
 // @f4 0x141bbf050
 namespace ns_NiTLargeArray_SetAt {
@@ -6198,7 +6130,6 @@ void NiTMapBase_SetValue_ushort(void*, Arg1* apArg1, unsigned __int64 auiArg2, u
 }   // namespace ns_NiTMapBase_SetValue_ushort
 
 // @f4 0x141bbf890
-namespace ns_NiTMapBase_SetValue_char_NiObject {
 class TESFile;
 class TESWorldSpace
 {
@@ -6224,7 +6155,6 @@ void WorldOffsetMap::NiTMapBase_SetValue_NiObject(WorldOffsetMapItem* item, TESF
     item->key = file;
     item->value = offsets;
 }
-}   // namespace ns_NiTMapBase_SetValue_char_NiObject
 
 // @f4 0x141bbf8a0
 namespace ns_NiTMapBase_SetValue_NiObject_uint {
@@ -6345,7 +6275,6 @@ void init_NiStream_ms_kCleanupCriticalSection()
 }   // namespace ns_init_NiStream_ms_kCleanupCriticalSection
 
 // @f4 0x142aef470
-namespace ns_init_ISQRT_FACTOR_NiStream {
 // init_ISQRT_FACTOR_NiStream: static initialiser: ISQRT_FACTOR_NiStream = real_bf000000 / (a * sqrt(a)) * real_3f800a31,
 // where a = real_3f758559.
 
@@ -6361,7 +6290,6 @@ void init_ISQRT_FACTOR_NiStream()
     __m128 scale = _mm_mul_ss(_mm_sqrt_ps(value), value);
     ISQRT_FACTOR_NiStream = _mm_cvtss_f32(_mm_div_ss(numerator, scale)) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiStream
 
 // @f4 0x142bfe090
 namespace ns_atexit_NiStream_ms_kCleanupCriticalSection {

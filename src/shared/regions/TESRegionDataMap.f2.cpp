@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14028e8a0
-namespace ns_TESRegionDataMap_BlendInto {
 class TESRegionData { public:
     virtual ~TESRegionData(); virtual void Copy(); virtual void Clear(); virtual int GetType() const;
     bool bOverride,bIgnore; unsigned char cPriority;
@@ -30,4 +29,3 @@ void TESRegionDataMap::BlendInto(const TESRegionData* data,unsigned totalBlendin
     float weight=float((100-a)*b)+float(a*a)+float((100-b)*a+b*b);
     SetPriority(static_cast<unsigned char>(floorf(weight*real_3ba3d70a)));
 }
-}   // namespace ns_TESRegionDataMap_BlendInto

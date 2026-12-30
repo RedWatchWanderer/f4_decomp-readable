@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141720020
-namespace ns_hkaFootPlacementIkSolver_calcBlendedGroundHeight {
 class hkaSkeleton;
 class hkaRaycastInterface;
 
@@ -103,4 +102,3 @@ void hkaFootPlacementIkSolver::calcBlendedGroundHeight(const hkSimdFloat32& actu
 
 	blendedGroundHeightWS.m_real = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(footHeightGain.m_real, groundGain), actualDelta), prevGround);
 }
-}   // namespace ns_hkaFootPlacementIkSolver_calcBlendedGroundHeight

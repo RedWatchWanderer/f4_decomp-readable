@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141c378a0
-namespace ns_NiBSplineCompPoint3Interpolator_IsEqual {
 // Compares a compressed point B-spline interpolator with another: equal when their base data are equal and both
 // compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -67,10 +66,8 @@ bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(Ni
     }
     return true;
 }
-}   // namespace ns_NiBSplineCompPoint3Interpolator_IsEqual
 
 // @f4 0x141c37a40
-namespace ns_NiBSplineCompPoint3Interpolator_Update_NiPoint3 {
 struct Vec3
 {
     float x, y, z;
@@ -137,4 +134,3 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(floa
     return true;
 
 }
-}   // namespace ns_NiBSplineCompPoint3Interpolator_Update_NiPoint3

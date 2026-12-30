@@ -2108,7 +2108,6 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 }   // namespace ns_WorkshopMenu_HideWorkshopMenu
 
 // @f4 0x140bf1b20
-namespace ns_WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -2170,7 +2169,6 @@ void WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl(Obj* self) {
     }
     GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(self);
 }
-}   // namespace ns_WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl
 
 // @f4 0x140bf1ee0
 namespace ns_WorkshopMenu_DPadDown {
@@ -2767,7 +2765,6 @@ void WorkshopMenu::InitialLoadDisplay3D()
 }   // namespace ns_WorkshopMenu_InitialLoadDisplay3D
 
 // @f4 0x140bf3be0
-namespace ns_WorkshopMenu_UpdateValidDirectionArrows {
 class Unknown_Interface;
 
 // A script value with a type tag; managed values hold a reference through the interface.
@@ -2848,7 +2845,6 @@ void Unknown::WorkshopMenu_UpdateValidDirectionArrows()
     args[3].SetBoolean(Workshop_CanGoDown());
     Scaleform_GFx_Value_ObjectInterface_Invoke(movie, target, nullptr, "SetValidDirections", args, 4, IsDisplayObject());
 }
-}   // namespace ns_WorkshopMenu_UpdateValidDirectionArrows
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -5351,25 +5347,19 @@ SettingT<INISettingCollection> bWorkshopAutoSaveOnExit("bWorkshopAutoSaveOnExit:
 SettingT<INISettingCollection> fWorkshopAnimTime("fWorkshopAnimTime:Interface", 500.0f);
 
 // @f4 0x142bd1ef0
-namespace ns_atexit_fWorkshopDirectionalLIghtDimmer {
 // src: PC_PDB_2019 0x142a8de20: fWorkshopDirectionalLIghtDimmer. One definition, two functions: its dynamic initializer 0x142a8de20 and its atexit
 // destructor 0x142bd1ef0.
 SettingT<INISettingCollection> fWorkshopDirectionalLIghtDimmer("fWorkshopDirectionalLIghtDimmer:Interface", 3.0f);
-}   // namespace ns_atexit_fWorkshopDirectionalLIghtDimmer
 
 // @f4 0x142bd1f30
-namespace ns_atexit_fWorkshopDirectionalLightColorB {
 // src: PC_PDB_2019 0x142a8de90: fWorkshopDirectionalLightColorB. One definition, two functions: its dynamic initializer 0x142a8de90 and its atexit
 // destructor 0x142bd1f30.
 SettingT<INISettingCollection> fWorkshopDirectionalLightColorB("fWorkshopDirectionalLightColorB:Interface", 0.65f);
-}   // namespace ns_atexit_fWorkshopDirectionalLightColorB
 
 // @f4 0x142bd1f70
-namespace ns_atexit_fWorkshopDirectionalLightColorG {
 // src: PC_PDB_2019 0x142a8df00: fWorkshopDirectionalLightColorG. One definition, two functions: its dynamic initializer 0x142a8df00 and its atexit
 // destructor 0x142bd1f70.
 SettingT<INISettingCollection> fWorkshopDirectionalLightColorG("fWorkshopDirectionalLightColorG:Interface", 0.7f);
-}   // namespace ns_atexit_fWorkshopDirectionalLightColorG
 
 // @f4 0x142bd1fb0
 // src: PC_PDB_2019 0x142a8df70: fWorkshopDirectionalLightColorR. One definition, two functions: its dynamic initializer 0x142a8df70 and its atexit
@@ -5377,25 +5367,19 @@ SettingT<INISettingCollection> fWorkshopDirectionalLightColorG("fWorkshopDirecti
 SettingT<INISettingCollection> fWorkshopDirectionalLightColorR("fWorkshopDirectionalLightColorR:Interface", 0.7f);
 
 // @f4 0x142bd1ff0
-namespace ns_atexit_fWorkshopDirectionalLightXYAngle {
 // src: PC_PDB_2019 0x142a8dfe0: fWorkshopDirectionalLightXYAngle. One definition, two functions: its dynamic initializer 0x142a8dfe0 and its atexit
 // destructor 0x142bd1ff0.
 SettingT<INISettingCollection> fWorkshopDirectionalLightXYAngle("fWorkshopDirectionalLightXYAngle:Interface", -80.0f);
-}   // namespace ns_atexit_fWorkshopDirectionalLightXYAngle
 
 // @f4 0x142bd2030
-namespace ns_atexit_fWorkshopDirectionalLightZAngle {
 // src: PC_PDB_2019 0x142a8e050: fWorkshopDirectionalLightZAngle. One definition, two functions: its dynamic initializer 0x142a8e050 and its atexit
 // destructor 0x142bd2030.
 SettingT<INISettingCollection> fWorkshopDirectionalLightZAngle("fWorkshopDirectionalLightZAngle:Interface", -20.0f);
-}   // namespace ns_atexit_fWorkshopDirectionalLightZAngle
 
 // @f4 0x142bd2070
-namespace ns_atexit_fWorkshopFadeOut3DAlpha {
 // src: PC_PDB_2019 0x142a8e0c0: fWorkshopFadeOut3DAlpha. One definition, two functions: its dynamic initializer 0x142a8e0c0 and its atexit
 // destructor 0x142bd2070.
 SettingT<INISettingCollection> fWorkshopFadeOut3DAlpha("fWorkshopFadeOut3DAlpha:Interface", 0.75f);
-}   // namespace ns_atexit_fWorkshopFadeOut3DAlpha
 
 // @f4 0x142bd20b0
 // src: PC_PDB_2019 0x142a8e130: fWorkshopMenuItem3DCameraFOV. One definition, two functions: its dynamic initializer 0x142a8e130 and its atexit
@@ -5403,25 +5387,19 @@ SettingT<INISettingCollection> fWorkshopFadeOut3DAlpha("fWorkshopFadeOut3DAlpha:
 SettingT<INISettingCollection> fWorkshopMenuItem3DCameraFOV("fWorkshopMenuItem3DCameraFOR:Interface", 53.0f);
 
 // @f4 0x142bd20f0
-namespace ns_atexit_fWorkshopMenuItem3DScale {
 // src: PC_PDB_2019 0x142a8e1a0: fWorkshopMenuItem3DScale. One definition, two functions: its dynamic initializer 0x142a8e1a0 and its atexit
 // destructor 0x142bd20f0.
 SettingT<INISettingCollection> fWorkshopMenuItem3DScale("fWorkshopMenuItem3DScale:Interface", 6.0f);
-}   // namespace ns_atexit_fWorkshopMenuItem3DScale
 
 // @f4 0x142bd2130
-namespace ns_atexit_fWorkshopMenuItemGlassPosition {
 // src: PC_PDB_2019 0x142a8e210: fWorkshopMenuItemGlassPosition. One definition, two functions: its dynamic initializer 0x142a8e210 and its atexit
 // destructor 0x142bd2130.
 SettingT<INISettingCollection> fWorkshopMenuItemGlassPosition("fWorkshopMenuItemGlassPosition:Interface", 570.0f);
-}   // namespace ns_atexit_fWorkshopMenuItemGlassPosition
 
 // @f4 0x142bd2170
-namespace ns_atexit_fWorkshopReenterTime {
 // src: PC_PDB_2019 0x142a8e280: fWorkshopReenterTime. One definition, two functions: its dynamic initializer 0x142a8e280 and its atexit
 // destructor 0x142bd2170.
 SettingT<INISettingCollection> fWorkshopReenterTime("fWorkshopReenterTime:Interface", 45.0f);
-}   // namespace ns_atexit_fWorkshopReenterTime
 
 // @f4 0x142bd21b0
 // src: PC_PDB_2019 0x142a8e2f0: fWorkshopRepeatTime. One definition, two functions: its dynamic initializer 0x142a8e2f0 and its atexit
@@ -5429,11 +5407,9 @@ SettingT<INISettingCollection> fWorkshopReenterTime("fWorkshopReenterTime:Interf
 SettingT<INISettingCollection> fWorkshopRepeatTime("fWorkshopRepeatTime:Interface", 0.25f);
 
 // @f4 0x142bd21f0
-namespace ns_atexit_fWorkshopRotateSpeed {
 // src: PC_PDB_2019 0x142a8e360: fWorkshopRotateSpeed. One definition, two functions: its dynamic initializer 0x142a8e360 and its atexit
 // destructor 0x142bd21f0.
 SettingT<INISettingCollection> fWorkshopRotateSpeed("fWorkshopRotateSpeed:Interface", 1.0f);
-}   // namespace ns_atexit_fWorkshopRotateSpeed
 
 // @f4 0x142bd2230
 namespace ns_atexit_iWorkshopMenuBuildRequirementsFormat {

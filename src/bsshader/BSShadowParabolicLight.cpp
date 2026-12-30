@@ -284,7 +284,6 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428db930
-namespace ns_BSShadowParabolicLight_GetIsDualParabolicLight {
 struct Light
 {
     char pad[0x190];
@@ -295,10 +294,8 @@ bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
 {
     return self->mode == 2;
 }
-}   // namespace ns_BSShadowParabolicLight_GetIsDualParabolicLight
 
 // @f4 0x1428db940
-namespace ns_BSShadowParabolicLight_GetIsOmniLight {
 struct Object {
     char pad00[0x190];
     uint32_t state;  // 190
@@ -309,7 +306,6 @@ bool BSShadowParabolicLight_GetIsOmniLight(Object* object)
 {
     return object->state == 2;
 }
-}   // namespace ns_BSShadowParabolicLight_GetIsOmniLight
 
 // @f4 0x1428db950
 namespace ns_BSShadowParabolicLight_GetIsParabolicLight {

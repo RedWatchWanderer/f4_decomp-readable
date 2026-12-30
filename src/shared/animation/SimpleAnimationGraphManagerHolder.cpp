@@ -117,7 +117,6 @@ bool Object::SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask()
 }   // namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask
 
 // @f4 0x140821a90
-namespace ns_SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x310];
@@ -139,7 +138,6 @@ bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHol
     }
     return false;
 }
-}   // namespace ns_SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete
 
 // @f4 0x140821ab0
 namespace ns_SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask {
@@ -285,12 +283,10 @@ bool Holder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** o
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ConstructAnimationGraph
 
 // @f4 0x140821c10
-namespace ns_SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading {
 // Does nothing (an empty override or callback).
 void SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading()
 {
 }
-}   // namespace ns_SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading
 
 // @f4 0x140821c20
 namespace ns_SimpleAnimationGraphManagerHolder_ClearLoadingTask {
@@ -684,7 +680,6 @@ Object* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apAr
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor
 
 // @f4 0x1408222f0
-namespace ns_SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad {
 // src: reasoned name. An object with a void* field at +0x318.
 struct FieldHolder_ptr_318 {
     char unk00[0x318];
@@ -696,10 +691,8 @@ void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHo
 {
     return holder->field;
 }
-}   // namespace ns_SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad
 
 // @f4 0x140822300
-namespace ns_IOTask_GetTaskFinished {
 // src: unknown; tests whether the state value at +0x34 has reached 4.
 struct StateRecord
 {
@@ -711,7 +704,6 @@ bool IOTask_GetTaskFinished(const StateRecord* record)
 {
     return record->state >= 4;
 }
-}   // namespace ns_IOTask_GetTaskFinished
 
 // @f4 0x140822310
 bool IAnimationGraphManagerLoadingTask_QAborted(const void* self)
@@ -720,15 +712,12 @@ bool IAnimationGraphManagerLoadingTask_QAborted(const void* self)
 }
 
 // @f4 0x140822320
-namespace ns_IAnimationGraphManagerLoadingTask_QCompleted {
 bool IAnimationGraphManagerLoadingTask_QCompleted(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x3u;
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_QCompleted
 
 // @f4 0x140822330
-namespace ns_NiPointer_SimpleAnimationGraphManagerLoadingTask_Release {
 // src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
 class CountedAt30 {
 public:
@@ -746,10 +735,8 @@ void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, Count
         delete object;
     }
 }
-}   // namespace ns_NiPointer_SimpleAnimationGraphManagerLoadingTask_Release
 
 // @f4 0x140822350
-namespace ns_SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished {
 extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self);
 
 struct Cls {
@@ -768,7 +755,6 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished(Cls* s
     void** vt = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(void*)>(vt[0x1a])(p);
 }
-}   // namespace ns_SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished
 
 // @f4 0x142a6caa0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder {
@@ -781,7 +767,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHold
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder
 
 // @f4 0x142a6cab0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder {
 extern unsigned char EmptyIdentifierSC_SimpleAnimationGraphManagerHolder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -789,7 +774,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder(
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SimpleAnimationGraphManagerHolder, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder
 
 // @f4 0x142bc2b20
 // Same code as 0x140043a30 (matched). Original name unknown.

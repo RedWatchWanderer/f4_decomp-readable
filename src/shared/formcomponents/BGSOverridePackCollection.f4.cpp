@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x140145b20
-namespace ns_BGSOverridePackCollection_LoadOverridePack {
 // src: PC_PDB_2019 0x140145b20
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -50,4 +49,3 @@ void BGSOverridePackCollection::LoadOverridePack(TESFile* apFile)
     case 0x524f5747: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pGuardWarnOverRidePackList = uitempint; break;
     }
 }
-}   // namespace ns_BGSOverridePackCollection_LoadOverridePack

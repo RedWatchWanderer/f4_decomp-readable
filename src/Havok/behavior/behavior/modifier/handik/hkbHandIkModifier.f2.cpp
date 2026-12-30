@@ -4,7 +4,6 @@
 #include "types/hkLocalFrame.h"
 
 // @f4 0x141ee2150
-namespace ns_hkbHandIkModifier_update {
 class hkbCharacter;
 class hkbContext;
 class hkbNodeInfo;
@@ -119,4 +118,3 @@ void hkbHandIkModifier::update(const hkbContext&, hkReal timestep)
         }
     }
 }
-}   // namespace ns_hkbHandIkModifier_update

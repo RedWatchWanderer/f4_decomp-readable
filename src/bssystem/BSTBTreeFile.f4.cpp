@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141b591b0
-namespace ns_BSBTreeFile_PageFile_ctor {
 // A file of the operating system.  src: PC_PDB_2019 (class name)
 class BSSystemFile {
 public:
@@ -128,4 +127,3 @@ BSBTreeFile::PageFile::PageFile(const char* apPath, unsigned int auiPageSize, un
     if (!bValid)
         File = BSSystemFile();
 }
-}   // namespace ns_BSBTreeFile_PageFile_ctor

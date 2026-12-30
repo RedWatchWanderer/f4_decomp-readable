@@ -6,7 +6,6 @@
 
 // @f4 0x141fbc3e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_collideParticlesAndConvex_hclSphereShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hclShape : public hkReferencedObject {
@@ -194,5 +193,4 @@ template void collideParticlesAndConvex<hclSphereShape>(const hkVector4f *__rest
                                                         const hclCollisionConvexes::Convex *,
                                                         const hkSimdFloat32 &, const hkSimdFloat32 &,
                                                         hkVector4f *__restrict);
-}   // namespace ns_collideParticlesAndConvex_hclSphereShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

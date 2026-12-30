@@ -90,7 +90,6 @@ void* hkpVelocityConstraintMotor_dtor(Object* apArg1)
 }   // namespace ns_hkpVelocityConstraintMotor_dtor
 
 // @f4 0x141de8e50
-namespace ns_hkpVelocityConstraintMotor_operator_new_hkpVelocityConstraintMotorReflection {
 class hkpVelocityConstraintMotor {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -100,7 +99,6 @@ void * hkpVelocityConstraintMotor::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkpVelocityConstraintMotor_operator_new_hkpVelocityConstraintMotorReflection
 
 // @f4 0x141de8e60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -230,7 +230,6 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* p
 }
 
 // @f4 0x140c46ce0
-namespace ns_PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter0, char* registeredValue)
 {
@@ -238,7 +237,6 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter
     (*reinterpret_cast<void (***)(char*)>(registeredValue))[0](registeredValue);
     return 1;
 }
-}   // namespace ns_PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl
 
 // @f4 0x140c46d10
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue {
@@ -620,7 +618,6 @@ void BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue(void*, void* 
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue
 
 // @f4 0x140c47570
-namespace ns_BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue {
 // BSTScatterTableEntry<uint, IPipboyThrottledValue*>: one slot of the hash table.
 struct UintIPipboyThrottledValueEntry {
     uint32_t key;
@@ -655,7 +652,6 @@ UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue
 
 // @f4 0x140c47640
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue {
@@ -666,13 +662,11 @@ void BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue
 
 // @f4 0x140c47650
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey {
 // Returns the object itself so callers can use the instance as the result.
 void *BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey(void *object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey
 
 // @f4 0x140c47660
 // Returns its argument unchanged.

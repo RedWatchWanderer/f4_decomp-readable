@@ -180,7 +180,6 @@ Actor* BGSSaveFormBuffer::GetActor()
 }   // namespace ns_BGSSaveFormBuffer_GetActor
 
 // @f4 0x140d095c0
-namespace ns_BGSSaveFormBuffer_GetOverhead {
 uint64_t GetSizeTypeForSize(uint32_t);
 uint64_t GetSizeTypeSize(uint32_t);
 
@@ -191,7 +190,6 @@ uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t self)
     const uint64_t callResult2 = GetSizeTypeSize(static_cast<uint32_t>(callResult1));
     return (static_cast<uint64_t>((static_cast<uint32_t>(callResult2) + static_cast<uint32_t>(callResult2))) + 9);
 }
-}   // namespace ns_BGSSaveFormBuffer_GetOverhead
 
 // @f4 0x140d09600
 namespace ns_BGSSaveFormBuffer_lambda_27f9a86c_operator_call {
@@ -290,7 +288,6 @@ bool BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl
 
 // @f4 0x140d09830
-namespace ns_BGSSaveFormBuffer_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveGameBuffer_dtor(void*, int);
@@ -310,10 +307,8 @@ void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BGSSaveFormBuffer_scalar_deleting_dtor
 
 // @f4 0x140d09890
-namespace ns_BGSSaveFormBuffer_GetForm {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -326,10 +321,8 @@ struct UnkObject {
 void* BGSSaveFormBuffer_GetForm(UnkObject* self) {
     return self->unk28;
 }
-}   // namespace ns_BGSSaveFormBuffer_GetForm
 
 // @f4 0x140d098a0
-namespace ns_BGSSaveLoadFormInfo_SetSizeType {
 struct Flags
 {
     unsigned char lower : 6;
@@ -341,7 +334,6 @@ void SetUpperTwoBits(Flags* flags, unsigned char value)
 {
     flags->upper = value;
 }
-}   // namespace ns_BGSSaveLoadFormInfo_SetSizeType
 
 // @f4 0x142a9dc80
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer();
@@ -366,7 +358,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuf
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer
 
 // @f4 0x142a9dca0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveFormBuffer {
 extern unsigned char EmptyIdentifierSC_BGSSaveFormBuffer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -374,7 +365,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveFormBuffer()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveFormBuffer, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveFormBuffer
 
 // @f4 0x142bd8b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer {

@@ -754,7 +754,6 @@ void ShaderReferenceEffect_Get3D(Object* apArg1)
 }   // namespace ns_ShaderReferenceEffect_Get3D
 
 // @f4 0x140c80f80
-namespace ns_ShaderReferenceEffect_GetAttachRoot {
 class ChildObject {
 public:
     virtual void v00();
@@ -827,7 +826,6 @@ void* TargetOwner::ShaderReferenceEffect_GetAttachRoot()
         result = ReferenceEffect_GetAttachRoot();
     return result;
 }
-}   // namespace ns_ShaderReferenceEffect_GetAttachRoot
 
 // @f4 0x140c80fe0
 namespace ns_ShaderReferenceEffect_SaveGame {
@@ -987,7 +985,6 @@ void Object::ShaderReferenceEffect_LoadGame(Buffer* buffer){ShaderReferenceEffec
 }   // namespace ns_ShaderReferenceEffect_LoadGame
 
 // @f4 0x140c81290
-namespace ns_ShaderReferenceEffect_FinishLoadGame {
 void ReferenceEffect_FinishLoadGame();
 
 void ShaderReferenceEffect_FinishLoadGame(void)
@@ -995,10 +992,8 @@ void ShaderReferenceEffect_FinishLoadGame(void)
     ReferenceEffect_FinishLoadGame();
     return;
 }
-}   // namespace ns_ShaderReferenceEffect_FinishLoadGame
 
 // @f4 0x140c812a0
-namespace ns_ShaderReferenceEffect_QueuedClear {
 void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1012,7 +1007,6 @@ void ShaderReferenceEffect_QueuedClear(char* arTask)
     out1 = value1;
     ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
 }
-}   // namespace ns_ShaderReferenceEffect_QueuedClear
 
 // @f4 0x140c812d0
 // Pushes the effect once more (the count at +0x11C) when it has the data at +0xF8.
@@ -2690,7 +2684,6 @@ unsigned int ShaderReferenceEffect_GetType(const ShaderReferenceEffect*)
 }   // namespace ns_ShaderReferenceEffect_GetType
 
 // @f4 0x140c82bd0
-namespace ns_ShaderReferenceEffect_IsFlagSet {
 // Reasoned: a flag word at 0x118 tested by bit index.
 struct ShaderReferenceEffect_IsFlagSet_Object
 {
@@ -2704,16 +2697,13 @@ bool ShaderReferenceEffect_IsFlagSet_Object::ShaderReferenceEffect_IsFlagSet(uin
 {
     return ((flags & (1 << bit)) != 0) ? true : false;
 }
-}   // namespace ns_ShaderReferenceEffect_IsFlagSet
 
 // @f4 0x140c82be0
-namespace ns_ShaderReferenceEffect_IsInterfaceEffect {
 // src: reasoned name (a flag test: bit 1 of the uint32_t at offset 0x118; its real name is not known yet).
 uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;
 }
-}   // namespace ns_ShaderReferenceEffect_IsInterfaceEffect
 
 // @f4 0x140c82bf0
 namespace ns_BSTArray_MoveItems_RHandleType {
@@ -2907,7 +2897,6 @@ void Array::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceE
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2
 
 // @f4 0x140c82f00
-namespace ns_ShaderReferenceEffect_SetInterfaceEffect {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt118Mask2(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2916,10 +2905,8 @@ void SetDwordBitAt118Mask2(uint32_t* fields, bool enabled) {
         fields[70] &= ~0x2;
     }
 }
-}   // namespace ns_ShaderReferenceEffect_SetInterfaceEffect
 
 // @f4 0x140c82f20
-namespace ns_BSEffectShaderData_SetNodeFilterFunction {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2928,10 +2915,8 @@ struct UnkObject {
 void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
     self->unk08 = value;
 }
-}   // namespace ns_BSEffectShaderData_SetNodeFilterFunction
 
 // @f4 0x140c82f30
-namespace ns_BSTArray_begin_RHandleType {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
     void* unk00;       // +0x00
@@ -2948,7 +2933,6 @@ void* BSTArray_begin_RHandleType(Owner* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_begin_RHandleType
 
 // @f4 0x140c82f50
 extern "C" uint64_t* BSTArray_end_RHandleType(SourceStruct* self, uint64_t* dest) {
@@ -2985,7 +2969,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Shader
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
 
 // @f4 0x142a982f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2993,7 +2976,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect
 
 // @f4 0x142a98300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {
@@ -3087,7 +3069,6 @@ void init_DEG_1_ShaderReferenceEffect()
 }   // namespace ns_init_DEG_1_ShaderReferenceEffect
 
 // @f4 0x142a983b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect {
 extern unsigned char EmptyIdentifierSC_ShaderReferenceEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3095,7 +3076,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ShaderReferenceEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect
 
 // @f4 0x142a983c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect {
@@ -3185,7 +3165,6 @@ void init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect
 
 // @f4 0x142bd5f10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3200,7 +3179,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
 
 // @f4 0x142bd5f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {

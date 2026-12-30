@@ -7,7 +7,6 @@
 // @f4 0x1424e9be0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MovementUtils_ComputeRotationFromDirection {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
@@ -75,6 +74,5 @@ namespace MovementUtils
         arOutRotation.SetRow(2, kUp);
     }
 }
-}   // namespace ns_MovementUtils_ComputeRotationFromDirection
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

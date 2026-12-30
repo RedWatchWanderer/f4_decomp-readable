@@ -109,7 +109,6 @@ Object* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f638e0
-namespace ns_hkSkinnedRefMeshShape_getNumSections {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -119,7 +118,6 @@ public:
 int BGSActionData::hkSkinnedRefMeshShape_getNumSections() {
     return 0;
 }
-}   // namespace ns_hkSkinnedRefMeshShape_getNumSections
 
 // @f4 0x141f638f0
 // Empty stub: returns immediately without touching any state.
@@ -132,7 +130,6 @@ void hkSkinnedRefMeshShape_unlockSection() {
 }
 
 // @f4 0x141f63910
-namespace ns_hkSkinnedRefMeshShape_getName {
 // A Havok string: a pointer to the text, with the low bit telling owned text from static text.
 class hkStringPtr
 {
@@ -159,7 +156,6 @@ uintptr_t hkSkinnedRefMeshShape::getName() const
 {
     return (uintptr_t)Name.GetText();
 }
-}   // namespace ns_hkSkinnedRefMeshShape_getName
 
 // @f4 0x141f63920
 namespace ns_hkSkinnedRefMeshShape_setName {
@@ -188,7 +184,6 @@ void* hkSkinnedRefMeshShape_getClassType()
 }
 
 // @f4 0x141f63940
-namespace ns_hkRefPtr_hkSkinnedMeshShape_ctor_hkSkinnedRefMeshShape {
 struct Target
 {
     unsigned __int64 m_data;
@@ -222,7 +217,6 @@ RefPtr* hkRefPtr_hkSkinnedMeshShape_ctor_hkSkinnedRefMeshShape(RefPtr* self, Tar
     self->m_ptr = value;
     return result;
 }
-}   // namespace ns_hkRefPtr_hkSkinnedMeshShape_ctor_hkSkinnedRefMeshShape
 
 // @f4 0x141f63990
 namespace ns_hkRefPtr_hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag {

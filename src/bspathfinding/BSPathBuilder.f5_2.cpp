@@ -14,7 +14,6 @@
 #include "types/BSPathingRequest.h"
 
 // @f4 0x142524870
-namespace ns_BSPathBuilder_BuildPathFromNavMeshSearchGoal {
 enum RAYCASTPATH_RESULT { Pending, Success, Failure };
 
 struct FindTriangleForLocationFilter {
@@ -204,4 +203,3 @@ resolveGoal:
   }
   return Success;
 }
-}   // namespace ns_BSPathBuilder_BuildPathFromNavMeshSearchGoal

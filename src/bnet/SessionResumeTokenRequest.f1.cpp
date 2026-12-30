@@ -3,7 +3,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x1426dd9e0
-namespace ns_bnet_SessionResumeTokenRequest_ApplyResponse {
 struct BNetResponseData;
 
 struct BNetResultPtr {
@@ -90,4 +89,3 @@ BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
     bnet_Callback_SetData_FixedString_40(this->result, val.bnet_JsonSubString_str_40_1());
     return *reinterpret_cast<BNetResultPtr*>(&this->result);
 }
-}   // namespace ns_bnet_SessionResumeTokenRequest_ApplyResponse

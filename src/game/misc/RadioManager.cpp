@@ -2639,7 +2639,6 @@ bool SyncToTransmitter(A0xa30a2e76::ReceiverData& arNewRcvrData, A0xa30a2e76::Tr
 }   // namespace ns_SyncToTransmitter
 
 // @f4 0x140cc4fd0
-namespace ns_RadioManager_lambda_27f8f9c3_operator_call {
 // Two values carried by the visitor.
 struct VisitorPair {
     void* first;
@@ -2669,7 +2668,6 @@ int VisitEntryChildren(const VisitorPair* pair, void* unused, VisitedEntry* entr
     BSTScatterTableBase_ForEachImpl_Handles(entry->children, &frame);
     return 1;
 }
-}   // namespace ns_RadioManager_lambda_27f8f9c3_operator_call
 
 // @f4 0x140cc5430
 namespace ns_RadioManager_lambda_5e42481a_operator_call {
@@ -3383,7 +3381,6 @@ void RangeResultWriter::RadioManager_lambda_e937ea77_operator_call(float aDist, 
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140cc6c80
-namespace ns_RadioManager_lambda_689284be_ctor {
 class StandIn {
 public:
     void* ptr1;
@@ -3399,7 +3396,6 @@ void* RadioManager_lambda_689284be_ctor(void* rcx, void* rdx, void* r8, void* r9
     obj->ptr3 = r9;
     return rcx;
 }
-}   // namespace ns_RadioManager_lambda_689284be_ctor
 
 // @f4 0x140cc6ca0
 namespace ns_RadioManager_lambda_689284be_operator_call {
@@ -5601,7 +5597,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_298336ac(Table* table, void* visitor)
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_298336ac
 
 // @f4 0x140cc9ce0
-namespace ns_BSTScatterTableBase_ForEachImpl_RangeInfo {
 // Subtracts the current delta from the value of every used entry in the table.
 
 struct SlotTarget
@@ -5660,7 +5655,6 @@ void BSTScatterTableBase_ForEachImpl_RangeInfo(SlotTable* table, const float* co
         } while (entry < limit && entry->used == 0);
     } while (entry != end);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_RangeInfo
 
 // @f4 0x140cc9d60
 namespace ns_BSTScatterTableBase_ForEachImpl_Handles {
@@ -9808,9 +9802,7 @@ StaticObjectCache::StaticObjectCache()
 }   // namespace ns_StaticObjectCache_TransmitterData_64_ctor
 
 // @f4 0x140cce210
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel {
 void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel
 
 // @f4 0x140cce220
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData {
@@ -9818,9 +9810,7 @@ void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData(voi
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData
 
 // @f4 0x140cce230
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles {
 void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles
 
 // @f4 0x140cce240
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager {
@@ -9920,7 +9910,6 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_RadioManager(PairB220* self, vo
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RadioManager
 
 // @f4 0x140cce2b0
-namespace ns_BSTScatterTableBase_ConstIterator_ctor_RadioManager_2 {
 // A pair of 8-byte values.
 struct Pair {
     uint64_t first;
@@ -9936,7 +9925,6 @@ Pair* Pair::BSTScatterTableBase_ConstIterator_ctor_RadioManager_2(const Pair& ot
     second = other.second;
     return this;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RadioManager_2
 
 // @f4 0x140cce2d0
 namespace ns_SceneChannel_Handles_ctor {
@@ -9964,7 +9952,6 @@ SceneChannel_Handles_ctor_Pair::SceneChannel_Handles_ctor_Pair()
 }   // namespace ns_SceneChannel_Handles_ctor
 
 // @f4 0x140cce2f0
-namespace ns_InitialLoadListener_ctor {
 extern const char InitialLoadListener_vftable[];
 
 DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
@@ -9972,7 +9959,6 @@ DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
     self->dispatch = InitialLoadListener_vftable;
     return self;
 }
-}   // namespace ns_InitialLoadListener_ctor
 
 // @f4 0x140cce300
 TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* ptr, void* first, void* second)
@@ -9993,7 +9979,6 @@ TwoPointers* BSTScatterTableBase_Iterator_ctor_BSPointerHandle(TwoPointers* ptr,
 }   // namespace ns_BSTScatterTableBase_Iterator_ctor_BSPointerHandle
 
 // @f4 0x140cce320
-namespace ns_LoadGameListener_ctor {
 extern const char LoadGameListener_vftable[];
 
 DispatchObject* LoadGameListener_ctor(DispatchObject* self)
@@ -10001,7 +9986,6 @@ DispatchObject* LoadGameListener_ctor(DispatchObject* self)
     self->dispatch = LoadGameListener_vftable;
     return self;
 }
-}   // namespace ns_LoadGameListener_ctor
 
 // @f4 0x140cce330
 namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor {
@@ -10022,7 +10006,6 @@ ValueRecord* RadioManager_PipboyFrequencyDetectionEvent_ctor(ValueRecord* record
 }   // namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor
 
 // @f4 0x140cce340
-namespace ns_RadioManager_PipboyRadioTuningEvent_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, uint8_t abTemporary)
 {
@@ -10030,7 +10013,6 @@ char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, ui
     *reinterpret_cast<uint8_t*>((self + 0x4)) = abTemporary;
     return self;
 }
-}   // namespace ns_RadioManager_PipboyRadioTuningEvent_ctor
 
 // @f4 0x140cce350
 namespace ns_RadioManager_PipboyTransmitterDetectionEvent_ctor {
@@ -10053,7 +10035,6 @@ FlaggedPointer* FlaggedPointer::RadioManager_PipboyTransmitterDetectionEvent_cto
 }   // namespace ns_RadioManager_PipboyTransmitterDetectionEvent_ctor
 
 // @f4 0x140cce360
-namespace ns_PlayerCellListener_ctor {
 extern const char PlayerCellListener_vftable[];
 
 DispatchObject* PlayerCellListener_ctor(DispatchObject* self)
@@ -10061,7 +10042,6 @@ DispatchObject* PlayerCellListener_ctor(DispatchObject* self)
     self->dispatch = PlayerCellListener_vftable;
     return self;
 }
-}   // namespace ns_PlayerCellListener_ctor
 
 // @f4 0x140cce370
 namespace ns_RangeInfo_ctor {
@@ -10269,12 +10249,10 @@ DispatchObject* WorkshopListener_ctor(DispatchObject* self)
 }   // namespace ns_WorkshopListener_ctor
 
 // @f4 0x140cce4f0
-namespace ns_HandleDetail_AsKeyStorage_dtor_RangeInfo {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_RangeInfo()
 {
 }
-}   // namespace ns_HandleDetail_AsKeyStorage_dtor_RangeInfo
 
 // @f4 0x140cce500
 namespace ns_HandleDetail_AsKeyStorage_dtor_ReceiverData {
@@ -10285,12 +10263,10 @@ void HandleDetail_AsKeyStorage_dtor_ReceiverData()
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_ReceiverData
 
 // @f4 0x140cce510
-namespace ns_HandleDetail_AsKeyStorage_dtor_TESObjectREFR_RepeaterData {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_TESObjectREFR_RepeaterData()
 {
 }
-}   // namespace ns_HandleDetail_AsKeyStorage_dtor_TESObjectREFR_RepeaterData
 
 // @f4 0x140cce520
 namespace ns_HandleDetail_AsKeyStorage_dtor_TransmitterData {
@@ -10301,12 +10277,10 @@ void HandleDetail_AsKeyStorage_dtor_TransmitterData()
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_TransmitterData
 
 // @f4 0x140cce530
-namespace ns_HandleDetail_AsKeyStorage_dtor_SceneChannel {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_SceneChannel()
 {
 }
-}   // namespace ns_HandleDetail_AsKeyStorage_dtor_SceneChannel
 
 // @f4 0x140cce540
 namespace ns_BSScrapArray_RangeInfo_dtor {
@@ -12771,7 +12745,6 @@ uint32_t BSTArray_RangeInfo_BSScrapArrayAllocator_Add(ScrapPointerArray* array, 
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Add
 
 // @f4 0x140cd07f0
-namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -12790,7 +12763,6 @@ uint32_t BSTArray_ReceiverData_BSScrapArrayAllocator_Add(ScrapArray* array, void
     }
     return index;
 }
-}   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Add
 
 // @f4 0x140cd0850
 namespace ns_BSTArray_Add_PipboyFrequencyDetectionEvent {
@@ -13562,13 +13534,11 @@ int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
 }   // namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree
 
 // @f4 0x140cd17a0
-namespace ns_RangeInfo_ForceRangeUpdateNextCycle {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And20(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
     *reinterpret_cast<uint32_t*>(fields + 32) = 0;
 }
-}   // namespace ns_RangeInfo_ForceRangeUpdateNextCycle
 
 // @f4 0x140cd17b0
 namespace ns_BSTHashMapBase_GetAt_uint_SceneChannel {
@@ -14590,7 +14560,6 @@ void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue
 }   // namespace ns_BSTHashMapBase_GetValue_SceneChannel
 
 // @f4 0x140cd2270
-namespace ns_BSTScatterTableBase_GetValueImpl_SceneChannel {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, char* aValue)
 {
@@ -14606,7 +14575,6 @@ void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, cha
         *reinterpret_cast<uint32_t*>((aValue + 0xC)) = value5;
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_SceneChannel
 
 // @f4 0x140cd22a0
 namespace ns_BSTScatterTableDefaultHashPolicy_float_Hash {
@@ -17151,7 +17119,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_Handles(const uint32_t& a_key, void
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager_2
 
 // @f4 0x140cd4d90
-namespace ns_BSTArray_RemoveFast_PipboyFrequencyDetectionEvent {
 void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -17165,7 +17132,6 @@ void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* storage, uint32_t f
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PipboyFrequencyDetectionEvent
 
 // @f4 0x140cd4df0
 namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent {
@@ -17185,7 +17151,6 @@ void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* storage, uint32_t first, u
 }   // namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent
 
 // @f4 0x140cd4e50
-namespace ns_BSTArray_RemoveFast_PipboyTransmitterDetectionEvent {
 void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -17199,7 +17164,6 @@ void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* storage, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PipboyTransmitterDetectionEvent
 
 // @f4 0x140cd4eb0
 namespace ns_BSTScatterTableBase_RemoveImpl_float_int {

@@ -7,7 +7,6 @@
 #include <string.h>
 
 // @f4 0x141bcc810
-namespace ns_NiSkinData_LoadBinary {
 struct BinaryInput {
     struct Methods {
         void* unknown[5];
@@ -122,4 +121,3 @@ void NiSkinData::LoadBinary(NiStream& stream)
         }
     }
 }
-}   // namespace ns_NiSkinData_LoadBinary

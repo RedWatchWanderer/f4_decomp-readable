@@ -19,7 +19,6 @@
 #include "shared/ScatterEntry.h"
 
 // @f4 0x141aeb9b0
-namespace ns_BSIAudioEffectChain_dtor {
 // src: RTTI
 class BSIAudioEffectChain
 {
@@ -35,7 +34,6 @@ void BSIAudioEffectChain::BSIAudioEffectChain_dtor()
 {
     this->BSIAudioEffectChain::BSIAudioEffectChain();
 }
-}   // namespace ns_BSIAudioEffectChain_dtor
 
 // @f4 0x141aeb9d0
 namespace ns_BSAudioEffects_ForEachEffectTypeImpl {
@@ -454,7 +452,6 @@ namespace BSAudioEffects
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize
 
 // @f4 0x141aec0a0
-namespace ns_BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq {
 float asinf_2(float, float, float);
 
 float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float afSampleRate, float afQValue)
@@ -465,7 +462,6 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float af
     const float value441 = 0.318309873f;
     return (callResult391 * (afSampleRate * value441));
 }
-}   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq
 
 // @f4 0x141aec0f0
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKeyS {
@@ -2666,7 +2662,6 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
 
 // @f4 0x141aeda50
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSDelayEffectParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2677,12 +2672,10 @@ void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParamete
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSDelayEffectParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aeda70
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSOverdriveParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2693,12 +2686,10 @@ void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSOverdriveParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aeda90
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSStateVariableFilterParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2709,7 +2700,6 @@ void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffect
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSStateVariableFilterParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aedab0
@@ -2719,7 +2709,6 @@ void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x141aedac0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters {
 // BSTScatterTableEntry<uint, IBSTCreator<BSIAudioEffectParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorBSIAudioEffectParametersEntry {
     uint32_t key;
@@ -2754,7 +2743,6 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters
 
 // @f4 0x141aedb60
 namespace ns_BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters {

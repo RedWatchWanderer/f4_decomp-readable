@@ -1374,7 +1374,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream
 
 // @f4 0x14174dd70
-namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew {
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkStreamWriter_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -1385,7 +1384,6 @@ void hkRefPtr_hkStreamWriter_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
     }
     self->m_pntr = e.m_pntr;
 }
-}   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew
 
 // @f4 0x14174de40
 namespace ns_hkArrayBase_char_scalar_deleting_dtor {
@@ -1782,7 +1780,6 @@ int hkArrayStreamWriter_tell::get() const
 }   // namespace ns_hkArrayStreamWriter_tell
 
 // @f4 0x14174e140
-namespace ns_hkMemoryTrackStreamWriter_tell {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct TrackData
@@ -1810,7 +1807,6 @@ int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
     value += data->unknown004;
     return value;
 }
-}   // namespace ns_hkMemoryTrackStreamWriter_tell
 
 // @f4 0x14174e160
 namespace ns_hkRefPtr_hkStreamWriter_val {

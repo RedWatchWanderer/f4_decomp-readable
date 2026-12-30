@@ -218,7 +218,6 @@ void hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::_clearAndDeallocate(hk
 }   // namespace ns_hkArrayBase_hclBendStiffnessConstraintSetMx_Batch_clearAndDeallocate
 
 // @f4 0x141df54b0
-namespace ns_hkArrayBase_hclBendStiffnessConstraintSetMx_Single_clearAndDeallocate {
 struct Element { unsigned int values[12]; };
 struct Allocator
 {
@@ -245,7 +244,6 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSetMx_Single_clearAndDeallocat
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBendStiffnessConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141df5520
 namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Batch {

@@ -3371,7 +3371,6 @@ void Scaleform::GFx::DrawTextManager::SwapDepths(Scaleform::GFx::DrawText* t1, S
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SwapDepths
 
 // @f4 0x142b243e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawText {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3387,4 +3386,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawText()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_DrawText

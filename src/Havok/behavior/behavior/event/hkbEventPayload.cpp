@@ -95,7 +95,6 @@ void* hkbEventPayloadList_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }   // namespace ns_hkbEventPayloadList_scalar_deleting_dtor
 
 // @f4 0x141872310
-namespace ns_hkArrayBase_hkbEventPayload_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -120,7 +119,6 @@ void hkArrayBase_hkbEventPayload_clearAndDeallocate(ValueBuffer* buffer, Allocat
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_hkbEventPayload_clearAndDeallocate
 
 // @f4 0x141872380
 namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_clearAndDeallocate {

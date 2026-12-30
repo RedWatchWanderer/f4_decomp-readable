@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x14265cb70
-namespace ns_bnet_UsernameValidationRequest_ctor {
 extern "C" void(__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void* pBuffer);
 extern "C" const char* bnet_ENDPOINT_5;
 extern const void* const bnet_UsernameValidationRequest_vftable[];
@@ -90,4 +89,3 @@ UsernameValidationRequest::UsernameValidationRequest(const GlobalInfo& info, con
 }
 
 }  // namespace bnet
-}   // namespace ns_bnet_UsernameValidationRequest_ctor

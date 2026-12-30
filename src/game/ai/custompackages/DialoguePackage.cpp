@@ -19,17 +19,14 @@
 #include "shared/HandleManager.h"
 
 // @f4 0x140f52820
-namespace ns_DialoguePackage_lambda_3763db3e_ctor {
 TwoPointers* DialoguePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_DialoguePackage_lambda_3763db3e_ctor
 
 // @f4 0x140f52840
-namespace ns_DialoguePackage_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,7 +49,6 @@ bool HolderStub::DialoguePackage_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_DialoguePackage_lambda_3763db3e_operator_call
 
 // @f4 0x140f52880
 namespace ns_DialoguePackage_lambda_3917b636_ctor {
@@ -132,7 +128,6 @@ DialoguePackage::~DialoguePackage() {
 }   // namespace ns_DialoguePackage_dtor
 
 // @f4 0x140f52af0
-namespace ns_DialoguePackage_Copy {
 void TESForm_Copy();
 
 void DialoguePackage_Copy(void)
@@ -140,7 +135,6 @@ void DialoguePackage_Copy(void)
     TESForm_Copy();
     return;
 }
-}   // namespace ns_DialoguePackage_Copy
 
 // @f4 0x140f52b00
 namespace ns_DialoguePackage_SaveGame {
@@ -293,7 +287,6 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_DialoguePackage_SaveGame
 
 // @f4 0x140f52c80
-namespace ns_DialoguePackage_LoadGame {
 class DialoguePackageLoadBuffer;
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(DialoguePackageLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(DialoguePackageLoadBuffer* buffer, uint32_t* handle);                            // reads a reference handle
@@ -322,10 +315,8 @@ void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageL
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD8, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD9, 1, 1);
 }
-}   // namespace ns_DialoguePackage_LoadGame
 
 // @f4 0x140f52d10
-namespace ns_DialoguePackage_InitLoadGame {
 void TESForm_InitLoadGame();
 
 void DialoguePackage_InitLoadGame(void)
@@ -333,7 +324,6 @@ void DialoguePackage_InitLoadGame(void)
     TESForm_InitLoadGame();
     return;
 }
-}   // namespace ns_DialoguePackage_InitLoadGame
 
 // @f4 0x140f52d20
 namespace ns_DialoguePackage_IsPackageOwner {
@@ -999,7 +989,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage
 
 // @f4 0x142ab1a00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialoguePackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1007,7 +996,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialoguePackage
 
 // @f4 0x142ab1a10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage {
@@ -1064,7 +1052,6 @@ void init_DEG_1_DialoguePackage()
 }
 
 // @f4 0x142ab1a80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialoguePackage {
 extern unsigned char EmptyIdentifierSC_DialoguePackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1072,7 +1059,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialoguePackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialoguePackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialoguePackage
 
 // @f4 0x142ab1a90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialoguePackage {

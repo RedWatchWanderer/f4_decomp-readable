@@ -374,7 +374,6 @@ BSPortal* BSPortal::Clone()
 }   // namespace ns_BSPortal_CreateClone
 
 // @f4 0x141ccb450
-namespace ns_BSPortal_ctor {
 struct PortalDispatch;
 struct RoomNode
 {
@@ -448,7 +447,6 @@ Portal* Portal::BSPortal_ctor()
     connectedRoom.Reset();
     return this;
 }
-}   // namespace ns_BSPortal_ctor
 
 // @f4 0x141ccb4b0
 extern int MemoryManager_Instance_uiinitFence;
@@ -488,17 +486,14 @@ const NiRTTI* BSPortalSharedNode::GetRTTI() const
 }   // namespace ns_BSPortalSharedNode_GetRTTI
 
 // @f4 0x141ccb520
-namespace ns_BSMultiBound_QCullResult {
 struct Obj {
     char m_pad_0x0[0x18];
     char* m_value;
 };
 
 int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : 0; }
-}   // namespace ns_BSMultiBound_QCullResult
 
 // @f4 0x141ccb530
-namespace ns_BSMultiBoundNode_QCullResult {
 struct InnerData
 {
     uint8_t unk00[0x10];
@@ -529,7 +524,6 @@ extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
 
     return 0;
 }
-}   // namespace ns_BSMultiBoundNode_QCullResult
 
 // @f4 0x142af4bd0
 struct TypeRegistration;

@@ -5,11 +5,9 @@
 #include <stdint.h>
 
 // @f4 0x141de0fd0
-namespace ns_finishLoadedObjecthkbCompiledExpressionSetToken {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbCompiledExpressionSetToken() {
 }
-}   // namespace ns_finishLoadedObjecthkbCompiledExpressionSetToken
 
 // @f4 0x141de0fe0
 // Empty stub: returns immediately without touching any state.
@@ -54,7 +52,6 @@ void* getVtablehkbCompiledExpressionSet()
 }
 
 // @f4 0x141de1030
-namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141de1030  hkEnum<hkbCompiledExpressionSet::Token::Operator,signed char>::hkEnum<hkbCompiledExpressionSet::Token::Operator,signed char>()
 struct hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 {
@@ -64,10 +61,8 @@ struct hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFi
 hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag::hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1040
-namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141de1040  hkArrayBase<hkbCompiledExpressionSet::Token>::hkArrayBase<hkbCompiledExpressionSet::Token>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag
 {
@@ -77,10 +72,8 @@ struct hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag
 hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag::hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1050
-namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_hkbCompiledExpressionSetReflection {
 // src: PC_PDB_2019 0x141de1050  hkbCompiledExpressionSet::Token::Token(hkFinishLoadedObjectFlag)
 struct hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
 {
@@ -90,10 +83,8 @@ struct hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
 hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor::hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_hkbCompiledExpressionSetReflection
 
 // @f4 0x141de1060
-namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection {
 // src: PC_PDB_2019 0x141de1060  hkEnum<hkbCompiledExpressionSet::Token::TokenType,signed char>::hkEnum<hkbCompiledExpressionSet::Token::TokenType,signed char>()
 struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection
 {
@@ -103,10 +94,8 @@ struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompi
 hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection::hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection()
 {
 }
-}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection
 
 // @f4 0x141de1070
-namespace ns_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141de1070
 struct hkbCompiledExpressionSet_Token_ctor
 {
@@ -116,7 +105,6 @@ struct hkbCompiledExpressionSet_Token_ctor
 hkbCompiledExpressionSet_Token_ctor::hkbCompiledExpressionSet_Token_ctor()
 {
 }
-}   // namespace ns_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1080
 namespace ns_hkbCompiledExpressionSet_ctor_hkFinishLoadedObjectFlag {
@@ -137,13 +125,11 @@ Object* hkbCompiledExpressionSet_ctor(Object* apArg1)
 }   // namespace ns_hkbCompiledExpressionSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1090
-namespace ns_hkbCompiledExpressionSet_Token_operator_new {
 // src: PC_PDB_2019 0x141de1090  static void* hkbCompiledExpressionSet::operator new(unsigned __int64, void* p)
 void* hkbCompiledExpressionSet_Token_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCompiledExpressionSet_Token_operator_new
 
 // @f4 0x141de10a0
 // src: PC_PDB_2019 0x141de10a0  static void* hkbCompiledExpressionSet::operator new(unsigned __int64, void* p)

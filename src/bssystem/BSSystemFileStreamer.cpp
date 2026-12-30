@@ -740,12 +740,10 @@ extern "C" Cls* BSSystemFileStreamer_AsyncParams_Reset(Cls* self, uint32_t aPrio
 }   // namespace ns_BSSystemFileStreamer_AsyncParams_Reset
 
 // @f4 0x141b48800
-namespace ns_BSSystemFileStreamer_ID_dtor {
 // Does nothing (an empty override or callback).
 void BSSystemFileStreamer_ID_dtor()
 {
 }
-}   // namespace ns_BSSystemFileStreamer_ID_dtor
 
 // @f4 0x141b48810
 namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ThreadProc {
@@ -887,7 +885,6 @@ void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self)
 }   // namespace ns_BSSystemFileStreamer_lambda_1892d44c_operator_call
 
 // @f4 0x141b48a80
-namespace ns_BSTIntrusiveRBTree_Iterate_FileKey {
 // Node in the linked hierarchy walked by this routine. Field offsets are taken
 // from the accesses performed here; the untouched bytes are named stand-ins.
 struct FunNode {
@@ -935,10 +932,8 @@ FunNode* BSTIntrusiveRBTree_Iterate_FileKey(FunNode* a) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_FileKey
 
 // @f4 0x141b48af0
-namespace ns_BSTIntrusiveRBTree_Iterate_PrioAccess {
 // Tree node layout as used by this function: left child, right child, an unused slot, and the parent
 // pointer with the color flag packed into its low bit.
 struct BSTreeNode {
@@ -977,7 +972,6 @@ BSTreeNode* BSTIntrusiveRBTree_Iterate_PrioAccess(BSTreeNode* node) {
     }
     return found;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_PrioAccess
 
 // @f4 0x141b48b60
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint {
@@ -1872,7 +1866,6 @@ void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_Contro
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight
 
 // @f4 0x141b497d0
-namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
@@ -1898,7 +1891,6 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     }
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft
 
 // @f4 0x141b49840
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
@@ -2065,7 +2057,6 @@ uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const vo
 }
 
 // @f4 0x141b49c10
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer {
 void BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer(void* apThis)
@@ -2073,7 +2064,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer
 
 // @f4 0x141b49c30
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest {
@@ -2253,7 +2243,6 @@ void* BSTLocklessQueue_ObjSingleProdCons_ctor(void* apThis)
 }
 
 // @f4 0x141b49fe0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x20000];
@@ -2278,7 +2267,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer()
     count20180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer
 
 // @f4 0x141b4a020
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_ctor {
@@ -3357,7 +3345,6 @@ void* BSSystemFileStreamer_Streamer_GetFileVersion(Owner* self, uint32_t index)
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion
 
 // @f4 0x141b4baa0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint {
 // BSTScatterTableEntry<BSFixedString, uint>: one slot of the hash table.
 struct BSFixedStringUintEntry {
     void* key;
@@ -3392,7 +3379,6 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringU
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint
 
 // @f4 0x141b4bb10
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
@@ -3442,7 +3428,6 @@ void* BSSystemFileStreamer_Streamer_GetThreadEventFlag(const Context* context)
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
 
 // @f4 0x141b4bb90
-namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3453,7 +3438,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTa
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x141b4bbb0
 // src: reasoned; atomically increments the 64-bit counter and returns the new value. Name unknown.
@@ -3463,7 +3447,6 @@ long long BSTAtomicValue_unsigned_int64_Increment(volatile long long* counter)
 }
 
 // @f4 0x141b4bbc0
-namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_uint {
 struct ArrayObject
 {
     int32_t unk0;
@@ -3485,7 +3468,6 @@ void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, 
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_uint
 
 // @f4 0x141b4bbe0
 namespace ns_BSTIntrusiveRBTree_Insert_FileKey {
@@ -3840,7 +3822,6 @@ void BSSystemFileStreamer_Streamer_MakeHot(FileStreamer* self, StreamEntry* apEn
 }   // namespace ns_BSSystemFileStreamer_Streamer_MakeHot
 
 // @f4 0x141b4bfd0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer {
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
 // src: reasoned name
@@ -3882,10 +3863,8 @@ void* RingQueuePop(RingQueue* q)
     }
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer
 
 // @f4 0x141b4c090
-namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Next {
 struct QueueItem;
 
 struct QueueCursor
@@ -3911,10 +3890,8 @@ QueueItem* BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Ne
     _mm_mfence();
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Next
 
 // @f4 0x141b4c0d0
-namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer {
 // src: reasoned; an eight-entry single-consumer ring (items, then read and write positions)
 struct Ring {
     void* items[8];                // 00
@@ -3935,7 +3912,6 @@ void* BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer(Ring* ring)
     _mm_mfence();
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer
 
 // @f4 0x141b4c110
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint {
@@ -3982,7 +3958,6 @@ void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 
 // @f4 0x141b4c140
-namespace ns_BSSystemFileStreamer_AsyncParams_QBytesRead {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3991,10 +3966,8 @@ struct UnkObject {
 void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSSystemFileStreamer_AsyncParams_QBytesRead
 
 // @f4 0x141b4c150
-namespace ns_BSSystemFileStreamer_AsyncParams_QCompleted {
 // src: reasoned layout: two 32-bit positions
 struct Queue {
     char unk00[0x10];
@@ -4008,7 +3981,6 @@ bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
 {
     return queue->head == queue->tail;
 }
-}   // namespace ns_BSSystemFileStreamer_AsyncParams_QCompleted
 
 // @f4 0x141b4c160
 // movzx eax, byte ptr [rcx + 0x275]. // src: reasoned name
@@ -6187,7 +6159,6 @@ bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(ScatterTable* table, Scatt
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer
 
 // @f4 0x141b4e680
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
@@ -6219,7 +6190,6 @@ bool BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize(PointerArray* array, 
     }
     return ok;
 }
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x141b4e770
 namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag {
@@ -6386,7 +6356,6 @@ BSSystemFileStreamer::ControlRequest* BSSystemFileStreamer::Streamer::Unschedule
 }   // namespace ns_BSSystemFileStreamer_Streamer_Unschedule
 
 // @f4 0x141b4e950
-namespace ns_BSSystemFileStreamer_Streamer_UpdateEntryFileVersion {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 void BSReadWriteLock_LockForRead(void*);
@@ -6490,7 +6459,6 @@ extern "C" bool BSSystemFileStreamer_Streamer_UpdateEntryFileVersion(CacheManage
     }
     return changed;
 }
-}   // namespace ns_BSSystemFileStreamer_Streamer_UpdateEntryFileVersion
 
 // @f4 0x141b4eab0
 extern void BSReadWriteLock_LockForRead(uint64_t);

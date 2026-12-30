@@ -85,7 +85,6 @@ void* hkbLookAtModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbLookAtModifierInternalState_dtor
 
 // @f4 0x141de5220
-namespace ns_hkbLookAtModifierInternalState_operator_new_hkbLookAtModifierInternalStateReflection {
 class hkbLookAtModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -95,7 +94,6 @@ void * hkbLookAtModifierInternalState::operator new(unsigned __int64, void * arg
 {
     return arg1;
 }
-}   // namespace ns_hkbLookAtModifierInternalState_operator_new_hkbLookAtModifierInternalStateReflection
 
 // @f4 0x141de5230
 namespace ns_hkbLookAtModifierInternalState_operator_delete {

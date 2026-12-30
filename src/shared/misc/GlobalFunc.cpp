@@ -33,7 +33,6 @@
 #include "types/NiSwitchNode.h"
 
 // @f4 0x1401ce9f0
-namespace ns_GlobalFunc_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -47,10 +46,8 @@ PairB220* GlobalFunc_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_GlobalFunc_lambda_3763db3e_ctor
 
 // @f4 0x1401cea10
-namespace ns_GlobalFunc_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,10 +70,8 @@ bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_GlobalFunc_lambda_3763db3e_operator_call
 
 // @f4 0x1401cea50
-namespace ns_FillUserNameGlobal {
 extern "C" __declspec(dllimport) int GetUserNameA(char* name, unsigned long* length);
 extern "C" __declspec(dllimport) int sprintf(char* buffer, const char* format, ...);
 
@@ -96,7 +91,6 @@ void UserIdentityCache::FillUserNameGlobal()
         sprintf(diagnostic, "User Name: %s", userNameG);
     }
 }
-}   // namespace ns_FillUserNameGlobal
 
 // @f4 0x1401ceaa0
 namespace ns_GetHighestPriority {
@@ -592,7 +586,6 @@ int GetObjectCountInSceneGraph(NiAVObject* object, bool skipDecals, bool skipSki
 }   // namespace ns_GetObjectCountInSceneGraph
 
 // @f4 0x1401cf010
-namespace ns_GetObjectIndexInSceneGraph {
 extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, const void *key, uint32_t *index,
                           bool firstOption, bool secondOption);
 
@@ -604,7 +597,6 @@ int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
     return static_cast<int32_t>(index);
   return -1;
 }
-}   // namespace ns_GetObjectIndexInSceneGraph
 
 // @f4 0x1401cf050
 namespace ns_GetObjectByIndexInSceneGraph {
@@ -727,7 +719,6 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 }   // namespace ns_GetGeometryCountInSceneGraph
 
 // @f4 0x1401cf1e0
-namespace ns_GetGeometryIndexInSceneGraph_GlobalFunc {
 bool RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
 uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
@@ -735,10 +726,8 @@ uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context,
     uint32_t count = 0;
     return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(object, context, &count, flags, value, input) ? count : -1;
 }
-}   // namespace ns_GetGeometryIndexInSceneGraph_GlobalFunc
 
 // @f4 0x1401cf220
-namespace ns_GetGeometryIndexInSceneGraph_BSShaderProperty {
 bool RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
 uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
@@ -746,7 +735,6 @@ uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* co
     uint32_t count = 0;
     return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(object, context, &count, flags, value, input) ? count : -1;
 }
-}   // namespace ns_GetGeometryIndexInSceneGraph_BSShaderProperty
 
 // @f4 0x1401cf260
 namespace ns_GetGeometryByIndexInSceneGraph {
@@ -1034,7 +1022,6 @@ void SetPhase(const SceneObject* object, float phase)
 }   // namespace ns_SetPhase
 
 // @f4 0x1401cfa70
-namespace ns_GetLocationCellOrWorld {
 bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t arpCell, uint64_t arpWorld)
 {
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
@@ -1053,10 +1040,8 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     }
     return static_cast<bool>(0);
 }
-}   // namespace ns_GetLocationCellOrWorld
 
 // @f4 0x1401cfaa0
-namespace ns_GetLocationCell {
 struct GetLocationCell_Struct
 {
     uint8_t unk00[0x1a];
@@ -1082,7 +1067,6 @@ extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
 
     return TESWorldSpace_GetCellFromWorldCoord(self);
 }
-}   // namespace ns_GetLocationCell
 
 // @f4 0x1401cfb90
 namespace ns_CullChildMarkersOn3D_GlobalFunc {
@@ -1976,7 +1960,6 @@ children:
 }   // namespace ns_RecurseAndGetGeometryByIndexInSceneGraph
 
 // @f4 0x1401d0690
-namespace ns_ResetParticleSystems {
 extern "C" char NiParticleSystem_ms_RTTI;
 
 struct SelfVtbl;
@@ -2012,7 +1995,6 @@ int ResetParticleSystems(Self* self)
     } while (p != NULL);
     return 0;
 }
-}   // namespace ns_ResetParticleSystems
 
 // @f4 0x1401d0700
 namespace ns_GlobalFunc_lambda_fd467079_operator_call {
@@ -2470,123 +2452,93 @@ int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(Object* object, void* v
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d
 
 // @f4 0x1401d0ef0
-namespace ns_std_Wrap_alloc_std_allocator_char_destroy_char {
 void std_Wrap_alloc_std_allocator_char_destroy_char()
 {
 }
-}   // namespace ns_std_Wrap_alloc_std_allocator_char_destroy_char
 
 // @f4 0x1401d0f00
-namespace ns_std_allocator_char_destroy_char {
 // Does nothing (an empty override or callback).
 void std_allocator_char_destroy_char()
 {
 }
-}   // namespace ns_std_allocator_char_destroy_char
 
 // @f4 0x1401d0f10
-namespace ns_std_allocator_traits_std_allocator_char_destroy_char {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_char_destroy_char()
 {
 }
-}   // namespace ns_std_allocator_traits_std_allocator_char_destroy_char
 
 // @f4 0x1401d0f20
-namespace ns_std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
-}   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc
 
 // @f4 0x1401d0f30
-namespace ns_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
-}   // namespace ns_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc
 
 // @f4 0x1401d0f40
-namespace ns_std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
-}   // namespace ns_std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc
 
 // @f4 0x1401d0f50
-namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f60
-namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
-}   // namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f70
-namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f80
-namespace ns_std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2 {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
-}   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2
 
 // @f4 0x1401d0f90
-namespace ns_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2 {
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
-}   // namespace ns_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2
 
 // @f4 0x1401d0fa0
-namespace ns_std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2 {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
-}   // namespace ns_std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2
 
 // @f4 0x1401d0fb0
-namespace ns_std_Wrap_alloc_destroy_Container_proxy {
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Container_proxy()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Container_proxy
 
 // @f4 0x1401d0fc0
-namespace ns_std_allocator_std_Container_proxy_destroy_std_Container_proxy {
 // Does nothing (an empty override or callback).
 void std_allocator_std_Container_proxy_destroy_std_Container_proxy()
 {
 }
-}   // namespace ns_std_allocator_std_Container_proxy_destroy_std_Container_proxy
 
 // @f4 0x1401d0fd0
-namespace ns_std_allocator_traits_destroy_Container_proxy {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Container_proxy()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Container_proxy
 
 // @f4 0x1401d0fe0
 namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
@@ -2619,7 +2571,6 @@ void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void
 }   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
 // @f4 0x1401d1010
-namespace ns_NiPointer_NiAVObjectPalette_ctor {
 struct RefObject
 {
     void* m_vtable;
@@ -2633,7 +2584,6 @@ RefObject** NiPointer_NiAVObjectPalette_ctor(RefObject** slot, RefObject* object
         _InterlockedIncrement(&object->m_refCount);
     return slot;
 }
-}   // namespace ns_NiPointer_NiAVObjectPalette_ctor
 
 // @f4 0x1401d1030
 namespace ns_NiTFlags_unsigned_short_NiProperty_ctor {
@@ -2651,54 +2601,38 @@ Object* NiTFlags_unsigned_short_NiProperty_ctor(Object* apThis)
 }   // namespace ns_NiTFlags_unsigned_short_NiProperty_ctor
 
 // @f4 0x1401d1040
-namespace ns_std_Wrap_alloc_std_allocator_char_ctor {
 uint64_t std_Wrap_alloc_std_allocator_char_ctor(uint64_t value)
 {
     return value;
 }
-}   // namespace ns_std_Wrap_alloc_std_allocator_char_ctor
 
 // @f4 0x1401d1050
-namespace ns_std_Wrap_alloc_std_allocator_Json_Value_ctor {
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_Json_Value_ctor(void* self) { return self; }
-}   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_ctor
 
 // @f4 0x1401d1060
-namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_ctor {
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_std_Container_proxy_ctor(void* self) { return self; }
-}   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_ctor
 
 // @f4 0x1401d1070
-namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_ctor {
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_ctor(void* self) { return self; }
-}   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_ctor
 
 // @f4 0x1401d1080
-namespace ns_std_allocator_char_ctor {
 // Returns the object itself.
 void* std_allocator_char_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_char_ctor
 
 // @f4 0x1401d1090
-namespace ns_std_allocator_Json_Value_ctor {
 // Returns the object itself.
 void* std_allocator_Json_Value_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_Json_Value_ctor
 
 // @f4 0x1401d10a0
-namespace ns_std_allocator_std_Container_proxy_ctor {
 // Returns the object itself.
 void* std_allocator_std_Container_proxy_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_std_Container_proxy_ctor
 
 // @f4 0x1401d10b0
-namespace ns_std_allocator_Json_Reader_ErrorInfo_ctor {
 // Returns the object itself.
 void* std_allocator_Json_Reader_ErrorInfo_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_Json_Reader_ErrorInfo_ctor
 
 // @f4 0x1401d10c0
 namespace ns_BSEffectShaderData_ctor {
@@ -3007,7 +2941,6 @@ void std_deque_Json_Value_std_allocator_Json_Value_dtor(std::_Container_base12* 
 }   // namespace ns_std_deque_Json_Value_std_allocator_Json_Value_dtor
 
 // @f4 0x1401d1500
-namespace ns_BSEffectShaderData_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -3062,7 +2995,6 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
         }
     }
 }
-}   // namespace ns_BSEffectShaderData_dtor
 
 // @f4 0x1401d1560
 namespace ns_EditorMarkerRemover_dtor {
@@ -3191,7 +3123,6 @@ void Json_Reader_dtor(Owner* self)
 }   // namespace ns_Json_Reader_dtor
 
 // @f4 0x1401d1720
-namespace ns_NiPointer_NiAVObjectPalette_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3225,7 +3156,6 @@ RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCou
 
     return self;
 }
-}   // namespace ns_NiPointer_NiAVObjectPalette_operator_assign
 
 // @f4 0x1401d17b0
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
@@ -3654,13 +3584,11 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_NiProperty_scalar_deleting_dtor
 
 // @f4 0x1401d1bd0
-namespace ns_NiFrustumPlanes_GetPlane {
 // Returns the address of an element in a 16-byte-strided array rooted at base.
 char* NiFrustumPlanes_GetPlane(char* base, uint32_t index)
 {
     return base + (uint64_t)index * 16;
 }
-}   // namespace ns_NiFrustumPlanes_GetPlane
 
 // @f4 0x1401d1be0
 namespace ns_NiAlphaProperty_GetRTTI {
@@ -3696,7 +3624,6 @@ const NiRTTI* NiProperty::GetRTTI() const
 }   // namespace ns_NiProperty_GetRTTI
 
 // @f4 0x1401d1c00
-namespace ns_NiBound_GetRadius {
 // A four-component float record; only the fourth component is read here.
 struct FloatRecord {
     float unk00;
@@ -3710,7 +3637,6 @@ float NiBound_GetRadius(FloatRecord* record)
 {
     return record->unk0C;
 }
-}   // namespace ns_NiBound_GetRadius
 
 // @f4 0x1401d1c10
 namespace ns_NiTextKey_GetText {
@@ -3835,7 +3761,6 @@ void* BSEffectShaderData_QFillColor(UnkObject* self) {
 }   // namespace ns_BSEffectShaderData_QFillColor
 
 // @f4 0x1401d1c90
-namespace ns_BSSystemFile_Read {
 extern "C" {
 
     int32_t BSSystemFile_DoRead();
@@ -3850,10 +3775,8 @@ void BSSystemFile_Read(int32_t* out_val) {
 
     out_val[0] |= result;
 }
-}   // namespace ns_BSSystemFile_Read
 
 // @f4 0x1401d1d20
-namespace ns_NiAlphaProperty_SetAlphaBlending {
 void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool enabled)
 {
     char* property = static_cast<char*>(alphaProperty);
@@ -3863,10 +3786,8 @@ void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool enabled)
     else
         flags &= ~1;
 }
-}   // namespace ns_NiAlphaProperty_SetAlphaBlending
 
 // @f4 0x1401d1d40
-namespace ns_NiAlphaProperty_SetAlphaTesting {
 extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t r8)
 {
     uint16_t* target = (uint16_t*)((uint8_t*)rcx + 0x28);
@@ -3880,10 +3801,8 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t r8)
         *target &= 0xfdff;
     }
 }
-}   // namespace ns_NiAlphaProperty_SetAlphaTesting
 
 // @f4 0x1401d1d60
-namespace ns_BSEffectShaderData_SetBaseTexture {
 struct RefCountedObject
 {
     virtual void unk00();
@@ -3915,10 +3834,8 @@ void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject
             previous->unk08();
     }
 }
-}   // namespace ns_BSEffectShaderData_SetBaseTexture
 
 // @f4 0x1401d1d90
-namespace ns_NiTFlags_unsigned_short_NiProperty_SetBit {
 void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool enable, uint16_t mask)
 {
     if (enable)
@@ -3926,7 +3843,6 @@ void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool enable, uin
     else
         *value &= ~mask;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiProperty_SetBit
 
 // @f4 0x1401d1db0
 namespace ns_NiAlphaProperty_SetBit {
@@ -4002,14 +3918,12 @@ void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* block)
 }   // namespace ns_BSShaderProperty_SetEffectShaderData
 
 // @f4 0x1401d1ec0
-namespace ns_NiAlphaProperty_SetSrcBlendMode {
 uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
 {
     *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) & static_cast<uint16_t>(0xffe1));
     *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) | (static_cast<uint16_t>(eSrcBlend) + static_cast<uint16_t>(eSrcBlend)));
     return 0xffe1;
 }
-}   // namespace ns_NiAlphaProperty_SetSrcBlendMode
 
 // @f4 0x1401d1ee0
 namespace ns_NiAlphaProperty_SetTestMode {
@@ -4036,7 +3950,6 @@ int NiAlphaProperty_Type(const NiAlphaProperty*)
 }   // namespace ns_NiAlphaProperty_Type
 
 // @f4 0x1401d1f60
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Eos {
 struct StringBuffer {
     uint8_t* data;
     uint8_t pad8[0x8];
@@ -4050,7 +3963,6 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_Eos(StringBuf
     uint8_t* p = s->capacity >= 0x10 ? s->data : (uint8_t*)s;
     p[length] = 0;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Eos
 
 // @f4 0x1401d1f80
 namespace ns_std_Deque_alloc_Free_proxy_Value {
@@ -4551,12 +4463,10 @@ int init_FixedStrings_ActorMobilityNotFullyCrippled()
 }   // namespace ns_init_FixedStrings_ActorMobilityNotFullyCrippled
 
 // @f4 0x1429afac0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc {
 extern char EmptyIdentifierSC_GlobalFunc;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_GlobalFunc, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc
 
 // @f4 0x1429afad0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GlobalFunc {

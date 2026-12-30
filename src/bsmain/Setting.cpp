@@ -361,7 +361,6 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
 }   // namespace ns_Setting_operator_assign_char
 
 // @f4 0x141c920e0
-namespace ns_Setting_DataSize {
 // A value described by a one-letter type code.
 struct TypedValue {
     uint32_t Setting_DataSize() const;
@@ -400,7 +399,6 @@ uint32_t TypedValue::Setting_DataSize() const
     }
     return size;
 }
-}   // namespace ns_Setting_DataSize
 
 // @f4 0x141c92250
 namespace ns_Setting_IsPrefSetting {
@@ -454,7 +452,6 @@ ResourceCache* SettingHandlerMap_QSettingEventHandlers()
 }   // namespace ns_SettingHandlerMap_QSettingEventHandlers
 
 // @f4 0x141c922c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -503,7 +500,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor
 
 // @f4 0x141c92390
 namespace ns_BSTHashMapBase_ConditionalRemoveAt_Setting {
@@ -1059,13 +1055,11 @@ void BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator
 
 // @f4 0x141c92de0
-namespace ns_BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey
 
 // @f4 0x141c92df0
 void* BSTScatterTableEntry_QKey_Setting(void* value)
@@ -1088,24 +1082,20 @@ unsigned char* BSTScatterTableKernel_QTerminatorAddr_Setting()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Setting
 
 // @f4 0x141c92e10
-namespace ns_BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QValue {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QValue(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QValue
 
 // @f4 0x141c92e20
-namespace ns_BSTScatterTableEntry_QValue_Setting {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableEntry_QValue_Setting(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_Setting
 
 // @f4 0x141c92e30
 namespace ns_BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator {

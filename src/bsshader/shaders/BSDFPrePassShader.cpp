@@ -858,14 +858,12 @@ unsigned int BSDFPrePassShader_GetBonesVertexConstant(const BSDFPrePassShader*)
 }
 
 // @f4 0x142867ce0
-namespace ns_BSDFPrePassShader_lambda_b1b998a0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDFPrePassShader_lambda_b1b998a0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSDFPrePassShader_lambda_b1b998a0_ctor
 
 // @f4 0x142867cf0
 namespace ns_BSDFPrePassShader_lambda_b1b998a0_operator_call {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140a4e680
-namespace ns_HUDMeter_SetPercent {
 // src: reasoned name unknown; kept as the placeholder.
 // A HUD meter's percent update: recompute it and, when it changed (or when forced), push it to the movie clip
 // and show the widget for its display time.
@@ -48,4 +47,3 @@ void Meter::HUDMeter_SetPercent(bool force)
         HUDComponentBase_EnableWidgetDisplayMS(displayTime);
     }
 }
-}   // namespace ns_HUDMeter_SetPercent

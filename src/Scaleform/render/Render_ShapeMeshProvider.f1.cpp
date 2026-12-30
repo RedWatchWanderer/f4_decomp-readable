@@ -1794,7 +1794,6 @@ template bool HitTestShapeStrokes<TransformerBase>(const ShapeDataInterface& sha
 }   // namespace ns_Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase
 
 // @f4 0x1421d6840
-namespace ns_Scaleform_Render_ShapeDataInterface_CountPathEdges {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
@@ -1815,7 +1814,6 @@ int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t po
   }
   return index;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataInterface_CountPathEdges
 
 // @f4 0x1421d6cc0
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetBounds {

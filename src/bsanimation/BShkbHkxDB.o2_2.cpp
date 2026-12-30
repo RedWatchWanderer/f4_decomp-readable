@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x1414ae0b0
-namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData {
 struct TreeKey {
     uint64_t high;
     uint64_t low;
@@ -68,10 +67,8 @@ TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* node, const Tree
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData
 
 // @f4 0x1414ae1e0
-namespace ns_BSResource_REntryCache_Search_BSAnimationDBData {
 struct HashKey
 {
     unsigned int low;    // 00
@@ -123,7 +120,6 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
     } while (--probes != 0);
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_Search_BSAnimationDBData
 
 // @f4 0x1414ae2b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
@@ -200,7 +196,6 @@ void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** aKey, 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
 // @f4 0x1414ae500
-namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData {
 // addr: 0x1414ae500
 // src: reasoned
 
@@ -246,7 +241,6 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryC
     }
     return acquired;
 }
-}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData
 
 // @f4 0x1414ae5c0
 int BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush()
@@ -391,14 +385,12 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate(
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1414ae700
-namespace ns_BShkbHkxDB_StreamAdaptor_isOk {
 struct Obj {
     char m_pad_0x0[0x10];
     void* m_value;
 };
 
 bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->m_value != 0; return out; }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_isOk
 
 // @f4 0x1414ae710
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack {
@@ -465,7 +457,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1414ae770
-namespace ns_BShkbHkxDB_StreamAdaptor_read {
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -493,10 +484,8 @@ uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t a
     *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value3);
     return value3;
 }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_read
 
 // @f4 0x1414ae7a0
-namespace ns_BShkbHkxDB_StreamAdaptor_seek {
 struct Arg1;
 
 struct Arg1
@@ -509,7 +498,6 @@ Arg1* BShkbHkxDB_StreamAdaptor_seek(void*, Arg1* apArg1)
 	apArg1->u0 = 1;
 	return apArg1;
 }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_seek
 
 // @f4 0x1414ae7b0
 unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, unsigned char* value)
@@ -519,7 +507,6 @@ unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, u
 }
 
 // @f4 0x1414ae7c0
-namespace ns_BShkbHkxDB_StreamAdaptor_sysGetFileSize {
 // The record the adaptor points at; layout from this function's own accesses.
 struct BShkbHkxDB_StreamAdaptorRecord
 {
@@ -547,10 +534,8 @@ int32_t BShkbHkxDB::StreamAdaptor::sysGetFileSize()
 {
     return unk10->unk08;
 }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_sysGetFileSize
 
 // @f4 0x1414ae7d0
-namespace ns_BShkbHkxDB_StreamAdaptor_tell {
 struct UnknownRecord
 {
     int unk00;
@@ -565,4 +550,3 @@ int BShkbHkxDB_StreamAdaptor_tell(const UnknownRecord* record)
 {
     return record->unk18;
 }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_tell

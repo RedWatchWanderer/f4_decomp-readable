@@ -54,7 +54,6 @@ void BSMergeInstancedTriShape_LoadBinary(BSMergeInstancedTriShape*)
 }
 
 // @f4 0x141cd7cf0
-namespace ns_BSMergeInstancedTriShape_LinkObject {
 void BSTriShape_LinkObject();
 
 void BSMergeInstancedTriShape_LinkObject(void)
@@ -62,7 +61,6 @@ void BSMergeInstancedTriShape_LinkObject(void)
     BSTriShape_LinkObject();
     return;
 }
-}   // namespace ns_BSMergeInstancedTriShape_LinkObject
 
 // @f4 0x141cd7d00
 void BSTriShape_RegisterStreamables();
@@ -245,7 +243,6 @@ void BSMergeInstancedTriShape_dtor(Object* self)
 }   // namespace ns_BSMergeInstancedTriShape_dtor
 
 // @f4 0x141cd7fb0
-namespace ns_BSMergeInstancedTriShape_GetStartIndex {
 struct Counter {
     int32_t BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const;
 
@@ -264,7 +261,6 @@ int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const {
     }
     return total * 3;
 }
-}   // namespace ns_BSMergeInstancedTriShape_GetStartIndex
 
 // @f4 0x141cd8040
 namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode {
@@ -300,7 +296,6 @@ unsigned int BSMergeInstancedTriShape::GetNumPrimitivesAtLodMode(unsigned int au
 }   // namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode
 
 // @f4 0x141cd80d0
-namespace ns_BSMergeInstancedTriShape_SetupVertexShaderConstants {
 struct Settings_141cd80d0 {
     uint8_t unk000[0x180];
     uint32_t unk180;
@@ -335,7 +330,6 @@ void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* sel
     self->unk194 = value;
     self->unk198 = zero;
 }
-}   // namespace ns_BSMergeInstancedTriShape_SetupVertexShaderConstants
 
 // @f4 0x141cd81a0
 namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer {
@@ -499,7 +493,6 @@ bool BSFadeNode_IsMeshLODFading(const void* self)
 }
 
 // @f4 0x141cd8410
-namespace ns_BSFadeNode_QCurrentMeshLODFadingLevel {
 // Reasoned: the flag byte at 0x11e with bit 7 forced on.
 struct BSFadeNode_QCurrentMeshLODFadingLevel_Object
 {
@@ -513,17 +506,14 @@ uint32_t BSFadeNode_QCurrentMeshLODFadingLevel_Object::BSFadeNode_QCurrentMeshLO
 {
     return flags | 0x80;
 }
-}   // namespace ns_BSFadeNode_QCurrentMeshLODFadingLevel
 
 // @f4 0x141cd8420
-namespace ns_BSFadeNode_QCurrentMeshLODLevel {
 // movzx eax, byte ptr [rcx + 0x11e]. // src: reasoned name
 
 unsigned char BSFadeNode_QCurrentMeshLODLevel(void* self, void* a2)
 {
     return ((fields::BSFadeNode *)self)->ucCurrentMeshLODLevel;
 }
-}   // namespace ns_BSFadeNode_QCurrentMeshLODLevel
 
 // @f4 0x142af4dd0
 struct TypeRegistration;

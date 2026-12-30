@@ -3,7 +3,6 @@
 #include "havok_base.h"
 
 // @f4 0x141fcd310
-namespace ns_hkbRagdollModifierUtils_setRealTrackData {
 // Track headers follow the aligned master header in the same allocation.
 class hkbGeneratorOutput
 {
@@ -75,7 +74,6 @@ void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& output, int t
         track.m_header->m_onFraction = 1.0f;
     }
 }
-}   // namespace ns_hkbRagdollModifierUtils_setRealTrackData
 
 // @f4 0x141fcd350
 int hkMath_min2_int_int_hkbRagdollModifierUtils(int apArg1, int apArg2)
@@ -139,7 +137,6 @@ void hkbRealToIntMap_dtor(void* apArg1)
 }
 
 // @f4 0x141fcd460
-namespace ns_hkbRealToIntMap_hasKey {
 // src: PC_PDB_2019 0x141fcd460
 // hkbRealToIntMap::hasKey(float key)
 // The bit pattern of the float key is used as the map's integer key.
@@ -176,4 +173,3 @@ bool hkbRealToIntMap::hasKey(float key)
     u.f = key;
     return (int)(__int64)hkMapBase_findKey_uint64(&m_map, u.i) <= m_map.m_fieldC;
 }
-}   // namespace ns_hkbRealToIntMap_hasKey

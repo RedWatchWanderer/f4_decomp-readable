@@ -3346,7 +3346,6 @@ GlobalTransitionDataCleanupQueue::~CleanupQueue()
 }   // namespace ns_CleanupQueue_dtor_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416f8a60
-namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr {
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
 struct LocalHkRefPtr {
@@ -3371,7 +3370,6 @@ struct HavokReferenceTable {
 HavokReferenceTable::~HavokReferenceTable()
 {
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr
 
 // @f4 0x1416f8f60
 namespace ns_SymbolMapCollection_dtor {

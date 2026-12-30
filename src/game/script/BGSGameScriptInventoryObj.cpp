@@ -51,17 +51,14 @@ uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t self, uint64_t ahObj
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6520
-namespace ns_GameScript_FormOrInventoryObj_GetForm {
 struct Obj {
     void* m_value;
     unsigned short m_type;
 };
 
 void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->m_type == 0 ? self->m_value : 0; }
-}   // namespace ns_GameScript_FormOrInventoryObj_GetForm
 
 // @f4 0x1412c6540
-namespace ns_GameScript_FormOrInventoryObj_GetContainer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
@@ -73,10 +70,8 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
     }
     return 0;
 }
-}   // namespace ns_GameScript_FormOrInventoryObj_GetContainer
 
 // @f4 0x1412c6560
-namespace ns_GameScript_FormOrInventoryObj_GetUniqueID {
 struct UnkObject {
     uint64_t unk00;
     uint16_t unk08;
@@ -85,7 +80,6 @@ struct UnkObject {
 unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_GameScript_FormOrInventoryObj_GetUniqueID
 
 // @f4 0x1412c6570
 namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj {
@@ -226,7 +220,6 @@ unsigned char GameScript_IsInContainer_FormOrInventoryObj(Object* apThis)
 }   // namespace ns_GameScript_IsInContainer_FormOrInventoryObj
 
 // @f4 0x1412c6d60
-namespace ns_GameScript_IsInContainer_RefrOrInventoryObj {
 // Reasoned: whether there is an object (0x08) and a nonzero count (0x10).
 struct GameScript_IsInContainer_RefrOrInventoryObj_Object
 {
@@ -243,17 +236,14 @@ bool GameScript_IsInContainer_RefrOrInventoryObj_Object::GameScript_IsInContaine
         return true;
     return false;
 }
-}   // namespace ns_GameScript_IsInContainer_RefrOrInventoryObj
 
 // @f4 0x1412c6d80
-namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSGameScriptInventoryObj_lambda_bd0e4167_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_ctor
 
 // @f4 0x1412c6d90
 namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call {
@@ -576,7 +566,6 @@ void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(v
 }
 
 // @f4 0x1412c7610
-namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj {
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
@@ -584,7 +573,6 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventor
 	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj
 
 // @f4 0x1412c7650
 namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj {
@@ -718,7 +706,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptI
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1d00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptInventoryObj[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -726,7 +713,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptInventoryObj, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1d10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj {

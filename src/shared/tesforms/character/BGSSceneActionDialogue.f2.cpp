@@ -5,7 +5,6 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14059b6d0
-namespace ns_BGSSceneActionDialogue_SetMaxDialogueFOV {
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -245,4 +244,3 @@ void BGSSceneActionDialogue::SetMaxDialogueFOV(float afFOV)
         BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_at_8.SetAt(this, fovdata);
     }
 }
-}   // namespace ns_BGSSceneActionDialogue_SetMaxDialogueFOV

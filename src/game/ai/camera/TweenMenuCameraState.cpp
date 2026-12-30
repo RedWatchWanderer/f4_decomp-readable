@@ -125,7 +125,6 @@ void TweenMenuCameraState::End()
 }   // namespace ns_TweenMenuCameraState_End
 
 // @f4 0x141255f40
-namespace ns_TweenMenuCameraState_GetRotation {
 // Four floats copied member-wise (user assignment).
 struct Quat {
     uint32_t x, y, z, w;
@@ -170,7 +169,6 @@ void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* out)
     Quat r = *NiQuaternion_operator_mul_assign(&q, &offset);
     *out = r;
 }
-}   // namespace ns_TweenMenuCameraState_GetRotation
 
 // @f4 0x1412560f0
 extern char* NiPoint2_ZERO;

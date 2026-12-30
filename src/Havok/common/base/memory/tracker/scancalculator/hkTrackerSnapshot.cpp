@@ -284,7 +284,6 @@ hkTrackerSnapshot::hkTrackerSnapshot(const hkTrackerSnapshot& rhs)
 }   // namespace ns_hkTrackerSnapshot_ctor_2
 
 // @f4 0x141abbdc0
-namespace ns_hkTrackerSnapshot_dtor {
 class Allocator {
 public:
     virtual void unk00();
@@ -335,20 +334,16 @@ void hkTrackerSnapshot_dtor(DualBuffer* object)
     object->count2 = static_cast<int32_t>(0x80000000u);
     hkMemorySnapshot_dtor(&object->nested);
 }
-}   // namespace ns_hkTrackerSnapshot_dtor
 
 // @f4 0x141abbe50
-namespace ns_compareClassAllocs {
 struct Record { unsigned char unknown[16]; uint64_t key; };
 
 int compareClassAllocs(const Record* left, const Record* right)
 {
     return left->key < right->key;
 }
-}   // namespace ns_compareClassAllocs
 
 // @f4 0x141abbe70
-namespace ns_arrayBaseSwap_hkDefaultMemoryTracker_ClassAlloc {
 struct SwapItem
 {
     void* unk00;
@@ -374,7 +369,6 @@ void arrayBaseSwap_hkDefaultMemoryTracker_ClassAlloc(SwapItem* a, SwapItem* b)
     b->unk08 = aField8;
     b->unk0c = aFieldC;
 }
-}   // namespace ns_arrayBaseSwap_hkDefaultMemoryTracker_ClassAlloc
 
 // @f4 0x141abbf50
 namespace ns_hkAlgorithm_quickSortRecursive_hkDefaultMemoryTracker {
@@ -503,7 +497,6 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate
 
 // @f4 0x141abc330
-namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne {
 struct Entry
 {
     uint64_t unk00;
@@ -528,7 +521,6 @@ Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array
 
     return array->data + array->size++;
 }
-}   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne
 
 // @f4 0x141abc380
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve {

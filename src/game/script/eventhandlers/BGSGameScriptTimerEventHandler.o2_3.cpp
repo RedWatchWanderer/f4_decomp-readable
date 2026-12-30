@@ -8,7 +8,6 @@
 
 // @f4 0x14146e7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_GameScript_TimerEventHandler_DumpEventInformationToLog {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class BSFixedString
@@ -233,5 +232,4 @@ void GameScript::TimerEventHandler::DumpEventInformationToLog(const char* apLine
     DumpGameTimerLambda kGameTimerFunctor(aObject, aScriptName, arLogger, sPrefix, uiGameTime);
     TimerGameTimeQueue.ForEach(kGameTimerFunctor);
 }
-}   // namespace ns_GameScript_TimerEventHandler_DumpEventInformationToLog
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

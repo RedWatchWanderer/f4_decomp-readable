@@ -11,7 +11,6 @@
 #include "types/IMovementSetSprinting.h"
 
 // @f4 0x140f398f0
-namespace ns_MovementHandlerAgentSprintActionTrigger_UpdateSmallDelta {
 // Starts the sprint action when the agent wants to sprint and the path ahead allows it, and stops it again when the
 // actor can no longer run or the path is no longer good for sprinting.
 
@@ -368,4 +367,3 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
         }
     }
 }
-}   // namespace ns_MovementHandlerAgentSprintActionTrigger_UpdateSmallDelta

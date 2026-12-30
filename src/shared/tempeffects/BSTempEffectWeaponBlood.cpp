@@ -1044,7 +1044,6 @@ void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(Table* apThis)
 }   // namespace ns_BSTScatterTableBase_dtor_BSTempEffectWeaponBlood
 
 // @f4 0x140739e70
-namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1060,7 +1059,6 @@ OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destinat
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign
 
 // @f4 0x140739eb0
 namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign_2 {
@@ -1363,13 +1361,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_NiAVObject(void* object) {
 }
 
 // @f4 0x14073a400
-namespace ns_BSTScatterTableEntry_QKey_BSTempEffectWeaponBlood {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSTempEffectWeaponBlood(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSTempEffectWeaponBlood
 
 // @f4 0x14073a410
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTempEffectWeaponBlood {

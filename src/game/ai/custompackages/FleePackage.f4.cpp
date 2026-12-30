@@ -777,7 +777,6 @@ bool FleePackage::ShouldShutDown() {
 }   // namespace ns_FleePackage_ShouldShutDown
 
 // @f4 0x140f54f10
-namespace ns_FleePackage_EvaluateReferenceforTeleportDoor {
 struct Reference_FleePackage_EvaluateReferenceforTeleportDoor;
 struct Link_TESObjectREFR_GetLock { void* vtable; Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination; unsigned char flags; };
 struct RefCount_FleePackage_EvaluateReferenceforTeleportDoor { virtual void slot0(); virtual void Destroy(); long count; void Release() { if(!(_InterlockedDecrement(&count)&0x3ff)) Destroy(); } };
@@ -837,7 +836,6 @@ bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_Evaluate
     }
     return false;
 }
-}   // namespace ns_FleePackage_EvaluateReferenceforTeleportDoor
 
 // @f4 0x140f55b40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

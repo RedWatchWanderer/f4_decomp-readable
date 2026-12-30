@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142903700
-namespace ns_CellVisualizer_execute {
 namespace Umbra
 {
 
@@ -186,4 +185,3 @@ void CellVisualizer::execute()
 }
 
 } // namespace Umbra
-}   // namespace ns_CellVisualizer_execute

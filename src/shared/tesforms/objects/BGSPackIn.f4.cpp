@@ -5,7 +5,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x1402f8e60
-namespace ns_BGSPackIn_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct TESFile {
@@ -241,7 +240,6 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
     }
     return true;
 }
-}   // namespace ns_BGSPackIn_Load
 
 // @f4 0x1402f92e0
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_ctor {

@@ -8,7 +8,6 @@
 #include "types/hclBuffer.h"
 
 // @f4 0x141eb87c0
-namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_ctor_hclObjectSpaceMeshMeshDeformPNOperatorCp {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -47,7 +46,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x1f) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PN)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_ctor_hclObjectSpaceMeshMeshDeformPNOperatorCp
 
 // @f4 0x141eb8830
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_dtor {

@@ -3,7 +3,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c724d0
-namespace ns_NiPSysFieldMaxDistanceCtlr_CreateObject {
 struct Object {
     void* vtable;
 };
@@ -38,4 +37,3 @@ Object* NiPSysFieldMaxDistanceCtlr_CreateObject()
     }
     return result;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_CreateObject

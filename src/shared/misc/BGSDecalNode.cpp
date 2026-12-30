@@ -40,7 +40,6 @@ void BGSDecalNode_CopyMembers()
 }
 
 // @f4 0x14018a8e0
-namespace ns_BGSDecalNode_AttachChildEffect {
 struct Obj
 {
     void** m_pVt;
@@ -54,7 +53,6 @@ void BGSDecalNode_AttachChildEffect(void* self, Obj* apDecal, bool bFirstAvail)
 {
     NiNode_AttachChild(self, ((VFunc)apDecal->m_pVt[0x2c])(apDecal), bFirstAvail);
 }
-}   // namespace ns_BGSDecalNode_AttachChildEffect
 
 // @f4 0x14018a920
 namespace ns_BGSDecalNode_RemoveTempDecals {
@@ -346,7 +344,6 @@ void BGSDecalNode_DetachChildEffect_NiPointer(Object* apThis, Arg1* apArg1, unsi
 }   // namespace ns_BGSDecalNode_DetachChildEffect_NiPointer
 
 // @f4 0x14018ab00
-namespace ns_BGSDecalNode_OnVisible {
 // rewrite: select (insights buffy-p48)
 
 // src: PC_PDB_2019 0x14018ab00 (declaration types; members are read and written at byte offsets)
@@ -393,7 +390,6 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
         }
     }
 }
-}   // namespace ns_BGSDecalNode_OnVisible
 
 // @f4 0x14018aba0
 // Does nothing (an empty override or callback).
@@ -794,7 +790,6 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveTempDecalFunctor>(
 }   // namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor
 
 // @f4 0x14018b0d0
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -825,7 +820,6 @@ unsigned int BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEff
     }
     return index;
 }
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect
 
 // @f4 0x14018b190
 namespace ns_NiAVObject_operator_delete {
@@ -943,14 +937,12 @@ const NiRTTI* BGSDecalNode::GetRTTI() const
 }   // namespace ns_BGSDecalNode_GetRTTI
 
 // @f4 0x14018b380
-namespace ns_BSTempEffectGeometryDecal_IsFading {
 // movzx eax, byte ptr [rcx + 0xca]. // src: reasoned name
 
 unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BSTempEffectGeometryDecal *)self)->bFading;
 }
-}   // namespace ns_BSTempEffectGeometryDecal_IsFading
 
 // @f4 0x14018b390
 class BGSDecalNode;
@@ -971,7 +963,6 @@ BGSDecalNode* NiNode_IsNode_BGSDecalNode_2(BGSDecalNode* self)
 }   // namespace ns_NiNode_IsNode_BGSDecalNode_2
 
 // @f4 0x14018b3b0
-namespace ns_NiAVObject_IsVisualObjectI {
 struct C {
     long long unk00;
     long long unk08;
@@ -1007,7 +998,6 @@ unsigned int NiAVObject_IsVisualObjectI(C* self)
 {
     return self->unkbc;
 }
-}   // namespace ns_NiAVObject_IsVisualObjectI
 
 // @f4 0x14018b3c0
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems {

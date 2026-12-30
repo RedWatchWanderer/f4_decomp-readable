@@ -101,7 +101,6 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor
 
 // @f4 0x141cc3380
-namespace ns_BSMultiStreamInstanceTriShape_GetRenderableTris {
 int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 
 {
@@ -143,7 +142,6 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
   return value2;
 
 }
-}   // namespace ns_BSMultiStreamInstanceTriShape_GetRenderableTris
 
 // @f4 0x141cc33c0
 namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances {
@@ -255,14 +253,12 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t count, const vo
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddInstances
 
 // @f4 0x141cc3650
-namespace ns_BSMultiStreamInstanceTriShape_GetIsAddingInstances {
 struct Obj {
     char m_pad_0x0[0x198];
     void* m_value;
 };
 
 bool BSMultiStreamInstanceTriShape_GetIsAddingInstances(Obj* self) { return self->m_value != 0; }
-}   // namespace ns_BSMultiStreamInstanceTriShape_GetIsAddingInstances
 
 // @f4 0x141cc4400
 namespace ns_BSMultiStreamInstanceTriShape_RemoveGroup {
@@ -662,7 +658,6 @@ unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned
 }   // namespace ns_BSTArray_Add_GroupAttachTask
 
 // @f4 0x141cc4f80
-namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -677,7 +672,6 @@ int32_t Find_BSMultiStreamInstanceTriShape(BSTPointerArray* array, void* const* 
     }
     return index;
 }
-}   // namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_ArrayEqualFunctor
 
 // @f4 0x141cc4fd0
 namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_BSTArray {
@@ -1246,7 +1240,6 @@ void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::MoveItems(uint32_t dest
 }   // namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape
 
 // @f4 0x141cc5820
-namespace ns_BSTArray_RemoveFast_BSMultiStreamInstanceTriShape {
 void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1260,7 +1253,6 @@ void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t f
                               moved, 24);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSMultiStreamInstanceTriShape
 
 // @f4 0x142af4980
 void atexit_BSMultiStreamInstanceTriShape_AddGroupLock();

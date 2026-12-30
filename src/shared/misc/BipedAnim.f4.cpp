@@ -8013,7 +8013,6 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
 }   // namespace ns_DoAdjustSkinComplexion_operator_call
 
 // @f4 0x1401c7db0
-namespace ns_FindEquippedExtraDataFunctor_operator_call {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -8067,7 +8066,6 @@ uint32_t LocalFn(Obj01c7db0* self, Arg2* a2) {
     self->cnt8++;
     return 1;
 }
-}   // namespace ns_FindEquippedExtraDataFunctor_operator_call
 
 // @f4 0x1401c80e0
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Add {

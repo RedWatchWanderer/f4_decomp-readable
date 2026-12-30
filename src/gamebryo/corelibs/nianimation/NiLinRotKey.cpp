@@ -85,11 +85,9 @@ void RegisterHandlerSlot(int a, int b) {
 }
 
 // @f4 0x141c4f9c0
-namespace ns_NiLinRotKey_SaveToStream {
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiRotKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiLinRotKey_SaveToStream
 
 // @f4 0x141c4fa20
 namespace ns_NiLinRotKey_Copy {
@@ -148,7 +146,6 @@ void NiLinRotKey_FillDerivedVals(void)
 }   // namespace ns_NiLinRotKey_FillDerivedVals
 
 // @f4 0x141c4fdf0
-namespace ns_NiLinRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
 struct Object
@@ -163,7 +160,6 @@ Object* NiLinRotKey_ctor(Object* object)
     NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }
-}   // namespace ns_NiLinRotKey_ctor
 
 // @f4 0x141c4fe20
 extern int NiLinRotKeyautoloaderresult;

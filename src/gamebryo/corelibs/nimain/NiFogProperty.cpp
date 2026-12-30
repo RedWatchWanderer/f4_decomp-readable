@@ -196,7 +196,6 @@ void NiFogProperty_RegisterStreamables(void)
 }
 
 // @f4 0x141bd1e80
-namespace ns_NiFogProperty_SaveBinary {
 uint64_t NiProperty_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -231,7 +230,6 @@ uint64_t NiFogProperty_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     return NiColor_SaveBinary(self + 0x30, kStream);
 }
-}   // namespace ns_NiFogProperty_SaveBinary
 
 // @f4 0x141bd2030
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -474,7 +472,6 @@ NiFogProperty::NiFogProperty() throw()
 }   // namespace ns_NiFogProperty_ctor
 
 // @f4 0x141bd2260
-namespace ns_NiPointer_NiFogProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -508,7 +505,6 @@ RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted
 
     return self;
 }
-}   // namespace ns_NiPointer_NiFogProperty_operator_assign
 
 // @f4 0x141bd22b0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -579,7 +575,6 @@ void Object::NiPointer_NiFogProperty_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiFogProperty_Release
 
 // @f4 0x141bd23b0
-namespace ns_NiTFlags_unsigned_short_NiFogProperty_SetField {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -598,7 +593,6 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     m_field = (unsigned short)((m_field & ~clear) | (value << shift));
     return this;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiFogProperty_SetField
 
 // @f4 0x141bd23d0
 namespace ns_NiFogProperty_SetField {

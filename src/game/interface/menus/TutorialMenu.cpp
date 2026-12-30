@@ -61,12 +61,10 @@ TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
 }   // namespace ns_TutorialMenu_ctor
 
 // @f4 0x1412b5640
-namespace ns_TutorialMenu_OpenTutorialMenu {
 // Does nothing (an empty override or callback).
 void TutorialMenu_OpenTutorialMenu()
 {
 }
-}   // namespace ns_TutorialMenu_OpenTutorialMenu
 
 // @f4 0x1412b5650
 namespace ns_TutorialMenu_SaveGame {
@@ -152,7 +150,6 @@ void TutorialMenu::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_TutorialMenu_SaveGame
 
 // @f4 0x1412b5860
-namespace ns_TutorialMenu_Revert {
 extern "C" {
     void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 }
@@ -170,7 +167,6 @@ void TutorialMenu_Revert()
         TutorialMenu_TutorialsShownA_iSize = 0;
     }
 }
-}   // namespace ns_TutorialMenu_Revert
 
 // @f4 0x1412b58a0
 namespace ns_TutorialMenu_lambda_f9f26677_operator_call {
@@ -451,7 +447,6 @@ int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* self, co
 }   // namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator
 
 // @f4 0x1412b5d00
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -464,7 +459,6 @@ void* BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412b5d20
 namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor {
@@ -624,12 +618,10 @@ Object* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* a_source
 }   // namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu
 
 // @f4 0x1412b5f10
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1412b5f20
 namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert {

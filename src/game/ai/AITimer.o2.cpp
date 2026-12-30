@@ -6,7 +6,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140e8f180
-namespace ns_AITimeStamp_SaveGame {
 class BGSSaveGameBuffer
 {
 public:
@@ -58,4 +57,3 @@ void AITimeStamp::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     }
     apSaveGameBuffer->SaveData(&foffsetTimeStamp, sizeof(foffsetTimeStamp), 1);
 }
-}   // namespace ns_AITimeStamp_SaveGame

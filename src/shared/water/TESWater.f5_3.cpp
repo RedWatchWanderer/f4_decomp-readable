@@ -24,7 +24,6 @@
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_TESWaterSystem_AddWater {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -1034,6 +1033,5 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
     EnableWaterSystem();
     return true;
 }
-}   // namespace ns_TESWaterSystem_AddWater
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

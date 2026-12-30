@@ -7,7 +7,6 @@
 #include "TESForm.h"
 
 // @f4 0x1413b1240
-namespace ns_GameScript_BindBGSMusicTypeToScript {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 
@@ -234,4 +233,3 @@ void BindBGSMusicTypeToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& 
 }
 
 } // namespace GameScript
-}   // namespace ns_GameScript_BindBGSMusicTypeToScript

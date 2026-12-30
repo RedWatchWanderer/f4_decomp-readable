@@ -5763,7 +5763,6 @@ void AITimeStampArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1400b1d00
-namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear {
 // BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
 // (the last release deletes it), gives the buffer back when asked, and sets the size to 0. The array uses include/
 // BSTArray.h; the entry, its counted pointer and the counted object are private stand-ins in own words.
@@ -5815,7 +5814,6 @@ void KeyedEntryArray::BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(boo
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1400b1d80
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Clear {
@@ -6663,12 +6661,10 @@ void BSTArray_float_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400b28d0
-namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_CellGrassData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400b28e0
 namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_DestructItems {
@@ -7136,10 +7132,8 @@ void* BSSimpleList_REF_ACTIVATE_DATA_GetItem(void* value)
 }   // namespace ns_BSSimpleList_REF_ACTIVATE_DATA_GetItem
 
 // @f4 0x1400b3030
-namespace ns_BSSimpleList_RunOncePackage_GetItem {
 // Returns the object itself.
 void* BSSimpleList_RunOncePackage_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_RunOncePackage_GetItem
 
 // @f4 0x1400b3040
 namespace ns_BSSimpleList_Crime_GetItem {
@@ -7961,12 +7955,10 @@ Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* self) 
 }   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1400b3800
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT {
 void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x1400b3810
 namespace ns_RefrInteraction_QActorHandle {

@@ -78,7 +78,6 @@ void cleanupLoadedObjecthclObjectSpaceDeformer(void)
 }
 
 // @f4 0x141e08d30
-namespace ns_hclObjectSpaceDeformer_operator_new {
 // src: PC_PDB_2019 0x141e08d30
 class hclObjectSpaceDeformer {
 public:
@@ -89,7 +88,6 @@ void * hclObjectSpaceDeformer::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hclObjectSpaceDeformer_operator_new
 
 // @f4 0x141e08d40
 namespace ns_hclObjectSpaceDeformer_operator_delete {

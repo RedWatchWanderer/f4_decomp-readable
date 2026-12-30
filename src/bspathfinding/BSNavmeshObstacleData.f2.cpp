@@ -6,7 +6,6 @@
 #include "types/BSNavmeshObstacleCoverData.h"
 
 // @f4 0x1424fb250
-namespace ns_IsPointInBox {
 template <class T>
 class NiPointer {
 public:
@@ -59,4 +58,3 @@ bool IsPointInBox(
         return false;
     return true;
 }
-}   // namespace ns_IsPointInBox

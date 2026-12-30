@@ -7,7 +7,6 @@
 #include "types/hknpCollisionDetector.h"
 
 // @f4 0x14176bab0
-namespace ns_hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers {
 extern "C" {
 void hkBlockStreamBase_Consumer_setToRange(void*, void*, void*, void*, const void*);
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(void*);
@@ -124,7 +123,6 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
     task->val16 = 0;
     task->flag15 = 0;
 }
-}   // namespace ns_hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers
 
 // @f4 0x14176bc40
 namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
@@ -486,7 +484,6 @@ void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKey
 }
 
 // @f4 0x14176c030
-namespace ns_hkBlockStream_Consumer_ctor {
 // src: PC_PDB_2019 0x14176c030  hknpCollisionCacheConsumer::hknpCollisionCacheConsumer()
 struct hkBlockStream_Consumer_ctor
 {
@@ -496,10 +493,8 @@ struct hkBlockStream_Consumer_ctor
 hkBlockStream_Consumer_ctor::hkBlockStream_Consumer_ctor()
 {
 }
-}   // namespace ns_hkBlockStream_Consumer_ctor
 
 // @f4 0x14176c040
-namespace ns_hkBlockStreamBase_Consumer_ctor {
 // src: PC_PDB_2019 0x14176c040  hkBlockStreamBase::Consumer::Consumer()
 struct hkBlockStreamBase_Consumer_ctor
 {
@@ -509,10 +504,8 @@ struct hkBlockStreamBase_Consumer_ctor
 hkBlockStreamBase_Consumer_ctor::hkBlockStreamBase_Consumer_ctor()
 {
 }
-}   // namespace ns_hkBlockStreamBase_Consumer_ctor
 
 // @f4 0x14176c050
-namespace ns_hknpCollisionCacheConsumer_ctor {
 // src: PC_PDB_2019 0x14176c050  hknpCollisionCacheConsumer::hknpCollisionCacheConsumer()
 struct hknpCollisionCacheConsumer_ctor
 {
@@ -522,7 +515,6 @@ struct hknpCollisionCacheConsumer_ctor
 hknpCollisionCacheConsumer_ctor::hknpCollisionCacheConsumer_ctor()
 {
 }
-}   // namespace ns_hknpCollisionCacheConsumer_ctor
 
 // @f4 0x14176c060
 // src: PC_PDB_2019 0x14176c060
@@ -551,7 +543,6 @@ hkBlockStreamBase::Consumer::~Consumer()
 }   // namespace ns_hkBlockStreamBase_Consumer_dtor
 
 // @f4 0x14176c080
-namespace ns_hknpCollisionCacheConsumer_dtor {
 // src: PC_PDB_2019 (hknpCollisionCacheConsumer), 48 bytes
 class hknpCollisionCacheConsumer {
 public:
@@ -563,10 +554,8 @@ public:
 hknpCollisionCacheConsumer::~hknpCollisionCacheConsumer()
 {
 }
-}   // namespace ns_hknpCollisionCacheConsumer_dtor
 
 // @f4 0x14176c090
-namespace ns_hkBlockStream_Consumer_access {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -586,7 +575,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStream_Consumer_access()
 {
     return form;
 }
-}   // namespace ns_hkBlockStream_Consumer_access
 
 // @f4 0x14176c0a0
 namespace ns_hkBlockStream_Reader_advanceAndAccessNext_hknpCollisionCache {

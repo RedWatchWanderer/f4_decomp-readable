@@ -736,7 +736,6 @@ void Bundle::RemoveEntries(UPInt index, UPInt count)
 }   // namespace ns_Scaleform_Render_Bundle_RemoveEntries
 
 // @f4 0x14239c240
-namespace ns_Scaleform_Render_Bundle_RemoveEntry {
 // Removes an item from the container's array (+0x10 data, +0x18 size): uses the item's cached index (+0x12) when it
 // still points at the item, otherwise searches for it and refreshes the cached index; the removal itself is virtual
 // slot 2 (index, count 1). Nothing happens when the item isn't present. Real names unknown.
@@ -777,7 +776,6 @@ void Container::Remove(Item* item)
     }
     RemoveAt(index, 1);
 }
-}   // namespace ns_Scaleform_Render_Bundle_RemoveEntry
 
 // @f4 0x14239c290
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry {
@@ -1016,7 +1014,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, v
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry
 
 // @f4 0x14239c4e0
-namespace ns_Scaleform_Render_BundleEntryRange_StripChainsByDepth {
 struct TrackInfo {
     uint8_t pad[0x48];
     uint16_t limit;         // +0x48
@@ -1067,10 +1064,8 @@ void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint3
         node = node->next;
     }
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_StripChainsByDepth
 
 // @f4 0x14239c560
-namespace ns_Scaleform_Render_BundleEntry_UpdateBundleEntry {
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1099,7 +1094,6 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t t
     }
     return 1;
 }
-}   // namespace ns_Scaleform_Render_BundleEntry_UpdateBundleEntry
 
 // @f4 0x14239c5d0
 namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry {
@@ -1218,7 +1212,6 @@ void Scaleform_Render_Bundle_UpdateMesh()
 }
 
 // @f4 0x14239c710
-namespace ns_Scaleform_Render_BundleEntryRange_VerifyValidChildDepth {
 struct Node
 {
     Node* next;
@@ -1245,7 +1238,6 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
         node = node->next;
     }
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_VerifyValidChildDepth
 
 // @f4 0x14239c740
 // src: reasoned pointer lookup with a validated 16-bit cached index.
@@ -1279,7 +1271,6 @@ bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
 }
 
 // @f4 0x14239c790
-namespace ns_Scaleform_Render_BundleEntryRangeMatcher_getLastEntry {
 // Reasoned: item i of the inline array at 0x18 (count at 0x58), or NULL.
 struct Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List
 {
@@ -1296,10 +1287,8 @@ void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Rend
         return items[index];
     return NULL;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRangeMatcher_getLastEntry
 
 // @f4 0x14239c7a0
-namespace ns_Scaleform_Render_BundleEntryRangeMatcher_setLastEntry {
 struct SlotArray {
     uint64_t unk00;
     uint64_t unk08;
@@ -1333,7 +1322,6 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uin
     ++array->count;
     array->slots[index] = value;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRangeMatcher_setLastEntry
 
 // @f4 0x142b319f0
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

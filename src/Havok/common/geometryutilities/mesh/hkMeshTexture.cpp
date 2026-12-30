@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141ffff20
-namespace ns_hkMeshTexture_Sampler_ctor {
 struct Object;
 
 struct Object
@@ -21,7 +20,6 @@ Object* hkMeshTexture_Sampler_ctor(Object* apArg1)
     apArg1->m0 = hkMeshTexture_Sampler_vftable;
     return apArg1;
 }
-}   // namespace ns_hkMeshTexture_Sampler_ctor
 
 // @f4 0x141ffff40
 namespace ns_hkMeshTexture_Sampler_operator_delete {

@@ -12,7 +12,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141f8b310
-namespace ns_hknpBallGun_reset {
 extern "C" void hknpWorld_removeBodies(void*, void*, int, int);
 
 struct hknpWorld
@@ -80,7 +79,6 @@ void hknpBallGun::reset(hknpWorld* world)
         queue = m_addedBodyIds;
     } while (queue->m14 != 0);
 }
-}   // namespace ns_hknpBallGun_reset
 
 // @f4 0x141f8b3c0
 namespace ns_hkAllocateChunk_hknpBodyId {
@@ -156,7 +154,6 @@ Object* hkQueue_hknpBodyId_ctor(Object* apArg1)
 }   // namespace ns_hkQueue_hknpBodyId_ctor
 
 // @f4 0x141f8b450
-namespace ns_hknpFirstPersonGun_SweepSphereOut_ctor {
 class hknpFirstPersonGun {
 public:
     struct SweepSphereOut {
@@ -167,7 +164,6 @@ public:
 // src: PC_PDB_2019 0x141f8b450
 hknpFirstPersonGun::SweepSphereOut::SweepSphereOut() {
 }
-}   // namespace ns_hknpFirstPersonGun_SweepSphereOut_ctor
 
 // @f4 0x141f8b460
 namespace ns_hkQueue_hknpBodyId_dtor {
@@ -313,7 +309,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpBallGun_scalar_deleting_dtor
 
 // @f4 0x141f8b670
-namespace ns_hkQueue_hknpBodyId_enqueue {
 // Havok 2014.1 hknpTypes.h
 struct hknpBodyIdBaseDiscriminant;
 
@@ -365,14 +360,11 @@ void hkQueue<hknpBodyId>::enqueue(const hknpBodyId& element)
 
 	m_elementsInUse++;
 }
-}   // namespace ns_hkQueue_hknpBodyId_enqueue
 
 // @f4 0x141f8b710
-namespace ns_hknpFirstPersonGun_initGun {
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_initGun() {
 }
-}   // namespace ns_hknpFirstPersonGun_initGun
 
 // @f4 0x141f8b720
 namespace ns_hkQueue_hknpBodyId_isEmpty {

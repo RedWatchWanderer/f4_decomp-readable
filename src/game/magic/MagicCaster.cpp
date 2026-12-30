@@ -1299,7 +1299,6 @@ exit:
 }   // namespace ns_MagicCaster_ProcessQuickRelease
 
 // @f4 0x140c64a20
-namespace ns_MagicCaster_FindTargets_Explosion {
 // The target forwards a query to the request handler, supplying the item's
 // extra record and a pair of tuning scalars.  A zero source or item ends it.
 extern "C" void MagicCaster_FindTargets_NiPoint3(void* owner, void* extras, void* item, int flags,
@@ -1320,7 +1319,6 @@ void MagicCaster_FindTargets_Explosion(void* owner, const void* source, const vo
                   const_cast<void*>(item), 0, itemValue, sourceValue,
                   true, true);
 }
-}   // namespace ns_MagicCaster_FindTargets_Explosion
 
 // @f4 0x140c65870
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1527,17 +1525,14 @@ bool MagicCaster::CheckCast(MagicItem* spell, bool dualCast, float* effectStreng
 }   // namespace ns_MagicCaster_CheckCast
 
 // @f4 0x140c66160
-namespace ns_MagicCaster_GetCasterAsActor {
 class ExtraMagicCaster;
 
 int MagicCaster_GetCasterAsActor(const ExtraMagicCaster*)
 {
     return 0;
 }
-}   // namespace ns_MagicCaster_GetCasterAsActor
 
 // @f4 0x140c66170
-namespace ns_MagicCaster_GetCasterObjectReference {
 struct ResourceProvider
 {
     virtual void Reserved00();
@@ -1571,10 +1566,8 @@ void* ResourceProvider::MagicCaster_GetCasterObjectReference(void** fallback)
     }
     return primary;
 }
-}   // namespace ns_MagicCaster_GetCasterObjectReference
 
 // @f4 0x140c661e0
-namespace ns_MagicCaster_GetMagicCasterFormID {
 class DispatchInterface_9 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1603,7 +1596,6 @@ uint64_t MagicCaster_GetMagicCasterFormID(uint64_t self)
     }
     return callResult1;
 }
-}   // namespace ns_MagicCaster_GetMagicCasterFormID
 
 // @f4 0x140c66210
 namespace ns_MagicCaster_GetMagicCasterByNumericID {
@@ -1811,7 +1803,6 @@ void* MagicCaster_GetMagicCasterByNumericID()
 }   // namespace ns_MagicCaster_GetMagicCasterByNumericID
 
 // @f4 0x140c66260
-namespace ns_MagicCaster_SetCurrentSpell {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicCaster_SetCurrentSpell(char* self, char* apSpell)
 {
@@ -1828,7 +1819,6 @@ void MagicCaster_SetCurrentSpell(char* self, char* apSpell)
     *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
     (*reinterpret_cast<void (***)(char*, char*)>(self))[17](self, apSpell);
 }
-}   // namespace ns_MagicCaster_SetCurrentSpell
 
 // @f4 0x140c662c0
 class NonActorMagicCaster;
@@ -2375,7 +2365,6 @@ uint64_t* Object::MagicCaster_GetSoundHandle(uint32_t index) const
 }   // namespace ns_MagicCaster_GetSoundHandle
 
 // @f4 0x140c668f0
-namespace ns_MagicCaster_PrepareCastingSounds {
 extern "C" void MagicCaster_PrepareCastingSounds(void* self, void* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -2386,7 +2375,6 @@ extern "C" void MagicCaster_PrepareCastingSounds(void* self, void* arg)
         func(p, i, arg);
     }
 }
-}   // namespace ns_MagicCaster_PrepareCastingSounds
 
 // @f4 0x140c66940
 namespace ns_MagicCaster_StopCastingSounds {
@@ -2835,7 +2823,6 @@ void MagicCaster_StartReady(char* self)
 }   // namespace ns_MagicCaster_StartReady
 
 // @f4 0x140c66c10
-namespace ns_MagicCaster_StartCast {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicCaster_StartCast(char* self)
 {
@@ -2849,7 +2836,6 @@ void MagicCaster_StartCast(char* self)
     char* value4 = *reinterpret_cast<char**>(self);
     (*reinterpret_cast<void (***)(char*)>(self))[7](self);
 }
-}   // namespace ns_MagicCaster_StartCast
 
 // @f4 0x140c66dd0
 namespace ns_MagicCaster_GetDefaultProjectileOrigin {
@@ -3850,7 +3836,6 @@ void MagicTarget_ForEachActiveEffect_lambda_6aec5a6b(Source* source, Arg* arg)
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b
 
 // @f4 0x140c69610
-namespace ns_EffectSetting_ForEachCastingSound_PrepareSoundFunctor {
 struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
     void* unk00;
     void* unk08;
@@ -3869,7 +3854,6 @@ extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSett
         ++index;
     } while (index <= 4);
 }
-}   // namespace ns_EffectSetting_ForEachCastingSound_PrepareSoundFunctor
 
 // @f4 0x140c69650
 namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor {
@@ -3930,7 +3914,6 @@ uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 }   // namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor
 
 // @f4 0x140c69700
-namespace ns_BSPointerHandleSmartPointer_ctor_MagicCaster {
 extern "C" {
     void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(void* param1, void* param2);
 }
@@ -3944,10 +3927,8 @@ TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, v
     BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(unk_arg1, self);
     return self;
 }
-}   // namespace ns_BSPointerHandleSmartPointer_ctor_MagicCaster
 
 // @f4 0x140c69840
-namespace ns_NiPointer_Projectile_operator_assign_MagicCaster {
 struct Counted
 {
     virtual void unknown000();
@@ -3985,10 +3966,8 @@ RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* s
     }
     return *self;
 }
-}   // namespace ns_NiPointer_Projectile_operator_assign_MagicCaster
 
 // @f4 0x140c698b0
-namespace ns_PrepareSoundFunctor_operator_call {
 class PrepareSoundFunctor_operator_call_Target
 {
 public:
@@ -4036,7 +4015,6 @@ int32_t PrepareSoundFunctor_operator_call_Functor::PrepareSoundFunctor_operator_
     target->Apply(item, data);
     return 1;
 }
-}   // namespace ns_PrepareSoundFunctor_operator_call
 
 // @f4 0x140c698e0
 namespace ns_ReleaseSoundFunctor_operator_call {
@@ -4501,7 +4479,6 @@ void bhkPickData::SetStartDirectionLen(NiPoint3 const& arStart, NiPoint3 const& 
 }   // namespace ns_bhkPickData_SetStartDirectionLen
 
 // @f4 0x140c6a130
-namespace ns_MagicItem_UsesFixedCastDuration {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -4623,7 +4600,6 @@ bool MagicItem_UsesFixedCastDuration(VirtualObject* object, float* result)
         *result = value;
     return value > 0.0f;
 }
-}   // namespace ns_MagicItem_UsesFixedCastDuration
 
 // @f4 0x142a96a50
 namespace ns_init_DEG_15_MagicCaster {
@@ -4649,7 +4625,6 @@ void init_DEG_1_MagicCaster()
 }   // namespace ns_init_DEG_1_MagicCaster
 
 // @f4 0x142a96a90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster {
 extern unsigned char EmptyIdentifierSC_MagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4657,7 +4632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster
 
 // @f4 0x142a96b00
 extern float fHk2BSScaleSC_MagicCaster;
@@ -4742,7 +4716,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicCaster()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicCaster
 
 // @f4 0x142bd5470
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicCaster {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -4761,4 +4734,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicCaster

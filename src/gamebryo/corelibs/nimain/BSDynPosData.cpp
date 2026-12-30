@@ -9,14 +9,12 @@
 #include "Setting.h"
 
 // @f4 0x141bc69b0
-namespace ns_BSDynPosData_CreateClone {
 class BSDynPosData;
 
 BSDynPosData* BSDynPosData_CreateClone(BSDynPosData* self)
 {
     return self;
 }
-}   // namespace ns_BSDynPosData_CreateClone
 
 // @f4 0x142aefa10
 namespace ns_init_BSDynPosData_TagS {

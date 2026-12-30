@@ -24,7 +24,6 @@ void cleanupLoadedObjecthkxAttributeGroup(void)
 }
 
 // @f4 0x141a9b650
-namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141a9b650  hkArrayBase<hkxAttribute>::hkArrayBase<hkxAttribute>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkxAttribute_hkContainerHeapAllocator_ctor
 {
@@ -34,10 +33,8 @@ struct hkArray_hkxAttribute_hkContainerHeapAllocator_ctor
 hkArray_hkxAttribute_hkContainerHeapAllocator_ctor::hkArray_hkxAttribute_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_ctor
 
 // @f4 0x141a9b660
-namespace ns_hkArrayBase_hkxAttribute_ctor {
 // src: PC_PDB_2019 0x141a9b660  hkArrayBase<hkxAttribute>::hkArrayBase<hkxAttribute>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkxAttribute_ctor
 {
@@ -47,7 +44,6 @@ struct hkArrayBase_hkxAttribute_ctor
 hkArrayBase_hkxAttribute_ctor::hkArrayBase_hkxAttribute_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkxAttribute_ctor
 
 // @f4 0x141a9b670
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);

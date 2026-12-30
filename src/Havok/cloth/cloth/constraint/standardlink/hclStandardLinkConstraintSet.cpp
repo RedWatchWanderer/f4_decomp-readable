@@ -69,7 +69,6 @@ unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLink
 }
 
 // @f4 0x141f89ec0
-namespace ns_hclStandardLinkConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance; // hkMonitorStream thread-local index
@@ -126,10 +125,8 @@ void TtLinkSolver_SolveLinks(TtLinkSolver* solver, TtLinkSolverInput* input, voi
         TimerCommand(stream, str_Et);
     }
 }
-}   // namespace ns_hclStandardLinkConstraintSet_apply
 
 // @f4 0x141f89fb0
-namespace ns_solveStandardLinkBatch {
 class hclSimClothData
 {
 public:
@@ -194,4 +191,3 @@ void solveStandardLinkBatch(int batchSize, hkVector4f* positions, hclSimClothDat
         positions[b].sub(invMassB);
     }
 }
-}   // namespace ns_solveStandardLinkBatch

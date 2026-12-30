@@ -7,7 +7,6 @@
 
 // @f4 0x141e24d60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclSimpleWindAction_apply {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern const float real_3f800000;
@@ -76,5 +75,4 @@ void hclSimpleWindAction::apply(hclSimClothInstance *simClothInstance, float tim
         }
     }
 }
-}   // namespace ns_hclSimpleWindAction_apply
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

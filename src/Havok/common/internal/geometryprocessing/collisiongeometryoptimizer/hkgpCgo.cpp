@@ -100,7 +100,6 @@ hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkgpCgoInternal::EdgeInfo, int, 16>::hk
 }   // namespace ns_hkSortedTree_ctor_hkgpCgoInternal
 
 // @f4 0x14197e320
-namespace ns_hkgpCgoInternal_ctor {
 struct Config
 {
     uint64_t f00;
@@ -214,7 +213,6 @@ void* hkgpCgoInternal_ctor(void* p)
     hkCriticalSection_ctor(o->lock, 0);
     return o;
 }
-}   // namespace ns_hkgpCgoInternal_ctor
 
 // @f4 0x14197e470
 namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_dtor {
@@ -1021,7 +1019,6 @@ template class hkArrayBase<Unnamed>;
 }   // namespace ns_hkArrayBase_expandOne_hkgpCgoInternal
 
 // @f4 0x14197ef00
-namespace ns_hkArrayBase_reserve_hkgpCgoInternal {
 struct LocalHashSlot;
 struct LocalHashTable;
 
@@ -1050,7 +1047,6 @@ HashSlot* hkArrayBase_reserve_hkgpCgoInternal(HashTable* table, HashSlot* slot, 
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_reserve_hkgpCgoInternal
 
 // @f4 0x14197efb0
 namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_clear {

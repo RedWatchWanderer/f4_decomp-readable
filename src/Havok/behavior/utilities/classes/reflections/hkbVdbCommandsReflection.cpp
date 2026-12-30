@@ -4174,7 +4174,6 @@ void init_hkbCharacterControlCommandClass()
 }   // namespace ns_init_hkbCharacterControlCommandClass
 
 // @f4 0x142b02c30
-namespace ns_init_hkbCharacterControlCommandClass_Members {
 extern void* hkbCharacterControlCommandCharacterControlCommandEnum;
 extern void* hkbCharacterControlCommandClass_Members_1_m_enum;
 
@@ -4183,7 +4182,6 @@ void* init_hkbCharacterControlCommandClass_Members()
     hkbCharacterControlCommandClass_Members_1_m_enum = hkbCharacterControlCommandCharacterControlCommandEnum;
     return hkbCharacterControlCommandCharacterControlCommandEnum;
 }
-}   // namespace ns_init_hkbCharacterControlCommandClass_Members
 
 // @f4 0x142b02c40
 namespace ns_init_hkbCharacterControlCommandTypeInfo {
@@ -4225,7 +4223,6 @@ void init_hkbCharacterInfoClass()
 }   // namespace ns_init_hkbCharacterInfoClass
 
 // @f4 0x142b02d10
-namespace ns_init_hkbCharacterInfoClass_Members {
 extern void* hkbCharacterInfoEventEnum;
 extern void* hkbCharacterInfoClass_Members_1_m_enum;
 
@@ -4234,7 +4231,6 @@ void* init_hkbCharacterInfoClass_Members()
     hkbCharacterInfoClass_Members_1_m_enum = hkbCharacterInfoEventEnum;
     return hkbCharacterInfoEventEnum;
 }
-}   // namespace ns_init_hkbCharacterInfoClass_Members
 
 // @f4 0x142b02d20
 namespace ns_init_hkbCharacterInfoTypeInfo {
@@ -4716,7 +4712,6 @@ void init_hkbSetWordVariableCommandClass()
 }   // namespace ns_init_hkbSetWordVariableCommandClass
 
 // @f4 0x142b036e0
-namespace ns_init_hkbSetWordVariableCommandClass_Members {
 extern void* hkbVariableInfoVariableTypeEnum;
 extern void* hkbSetWordVariableCommandClass_Members_4_m_enum;
 
@@ -4725,7 +4720,6 @@ void* init_hkbSetWordVariableCommandClass_Members()
     hkbSetWordVariableCommandClass_Members_4_m_enum = hkbVariableInfoVariableTypeEnum;
     return hkbVariableInfoVariableTypeEnum;
 }
-}   // namespace ns_init_hkbSetWordVariableCommandClass_Members
 
 // @f4 0x142b036f0
 namespace ns_init_hkbSetWordVariableCommandTypeInfo {
@@ -4769,7 +4763,6 @@ void init_hkbSimulationControlCommandClass()
 }   // namespace ns_init_hkbSimulationControlCommandClass
 
 // @f4 0x142b037c0
-namespace ns_init_hkbSimulationControlCommandClass_Members {
 extern void* hkbSimulationControlCommandSimulationControlCommandEnum;
 extern void* hkbSimulationControlCommandClass_Members_0_m_enum;
 
@@ -4778,7 +4771,6 @@ void* init_hkbSimulationControlCommandClass_Members()
     hkbSimulationControlCommandClass_Members_0_m_enum = hkbSimulationControlCommandSimulationControlCommandEnum;
     return hkbSimulationControlCommandSimulationControlCommandEnum;
 }
-}   // namespace ns_init_hkbSimulationControlCommandClass_Members
 
 // @f4 0x142b037d0
 namespace ns_init_hkbSimulationControlCommandTypeInfo {
@@ -4826,7 +4818,6 @@ void init_hkbSimulationStateInfoClass()
 }   // namespace ns_init_hkbSimulationStateInfoClass
 
 // @f4 0x142b038a0
-namespace ns_init_hkbSimulationStateInfoClass_Members {
 extern void* hkbWorldEnumsSimulationStateEnum;
 extern void* hkbSimulationStateInfoClass_Members_0_m_enum;
 
@@ -4835,7 +4826,6 @@ void* init_hkbSimulationStateInfoClass_Members()
     hkbSimulationStateInfoClass_Members_0_m_enum = hkbWorldEnumsSimulationStateEnum;
     return hkbWorldEnumsSimulationStateEnum;
 }
-}   // namespace ns_init_hkbSimulationStateInfoClass_Members
 
 // @f4 0x142b038b0
 namespace ns_init_hkbSimulationStateInfoTypeInfo {

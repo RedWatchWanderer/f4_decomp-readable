@@ -15,12 +15,10 @@
 #include "types/BSDynamicTriShape.h"
 
 // @f4 0x1428d65d0
-namespace ns_ImageSpaceEffectHUDGlass_KillSDM {
 // Does nothing (an empty override or callback).
 void ImageSpaceEffectHUDGlass_KillSDM()
 {
 }
-}   // namespace ns_ImageSpaceEffectHUDGlass_KillSDM
 
 // @f4 0x1428d65e0
 namespace ns_ImageSpaceEffectHUDGlass_ctor {

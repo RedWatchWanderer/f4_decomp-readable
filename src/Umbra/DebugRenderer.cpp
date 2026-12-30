@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1428aa2c0
-namespace ns_Umbra_DebugRenderer_addAABBLines {
 struct LinePoint {
     float x, y, z;
     LinePoint(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -77,4 +76,3 @@ void Umbra_DebugRenderer_addAABBLines(LineRenderer* renderer, const LinePoint& l
         renderer->drawLine(start, end, style);
     }
 }
-}   // namespace ns_Umbra_DebugRenderer_addAABBLines

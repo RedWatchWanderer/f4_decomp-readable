@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141a8a000
-namespace ns_hkbCharacterController_applyVelocityModifiers {
 struct VirtualObject
 {
     virtual void unk00() = 0;
@@ -31,4 +30,3 @@ void hkbCharacterController_applyVelocityModifiers(void* unused, void* source, v
     scale = _mm_shuffle_ps(scale, scale, 0);
     *out =_mm_add_ps(_mm_mul_ps(scale, direction), *base);
 }
-}   // namespace ns_hkbCharacterController_applyVelocityModifiers

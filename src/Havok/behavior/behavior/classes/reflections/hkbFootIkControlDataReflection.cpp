@@ -22,7 +22,6 @@ void cleanupLoadedObjecthkbFootIkControlData() {
 }
 
 // @f4 0x141de8db0
-namespace ns_hkbFootIkControlData_ctor {
 struct Obj
 {
     void* hkbFootIkControlData_ctor();
@@ -32,7 +31,6 @@ void* Obj::hkbFootIkControlData_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbFootIkControlData_ctor
 
 // @f4 0x141de8dc0
 class hkbFootIkGains {
@@ -45,7 +43,6 @@ hkbFootIkGains::hkbFootIkGains(class hkFinishLoadedObjectFlag)
 }
 
 // @f4 0x141de8dd0
-namespace ns_hkbFootIkControlData_operator_new {
 // src: PC_PDB_2019 0x141de8dd0
 class hkbFootIkControlData {
 public:
@@ -56,7 +53,6 @@ void * hkbFootIkControlData::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbFootIkControlData_operator_new
 
 // @f4 0x142b00d10
 extern unsigned char hkbFootIkControlData_Members[];

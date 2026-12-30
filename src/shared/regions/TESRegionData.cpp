@@ -75,7 +75,6 @@ bool TESRegionData::LoadRegionData(const RDAT* header)
 }   // namespace ns_TESRegionData_LoadRegionData
 
 // @f4 0x14028c520
-namespace ns_TESRegionData_SetPriority {
 struct Record
 {
     unsigned __int64 field00;
@@ -91,7 +90,6 @@ bool SetPercentageIfValid(Record* record, unsigned char value)
         record->value = value;
     return accepted;
 }
-}   // namespace ns_TESRegionData_SetPriority
 
 // @f4 0x14028c530
 // Heap singleton and its initialisation state.
@@ -127,7 +125,6 @@ void TESRegionData_Initialize()
 }
 
 // @f4 0x14028c590
-namespace ns_TESRegionData_SetOverride {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
@@ -136,4 +133,3 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void TESRegionData_SetOverride(Owner* p, bool value) { p->value = value; }
-}   // namespace ns_TESRegionData_SetOverride

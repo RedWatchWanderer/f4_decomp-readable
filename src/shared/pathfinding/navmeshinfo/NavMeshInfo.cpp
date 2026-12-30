@@ -16,7 +16,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x14074c1b0
-namespace ns_NavMeshInfo_ctor {
 void BSNavmeshInfo_ctor(void* apThis);
 
 void* NavMeshInfo_ctor(void* apThis)
@@ -24,10 +23,8 @@ void* NavMeshInfo_ctor(void* apThis)
 	BSNavmeshInfo_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_NavMeshInfo_ctor
 
 // @f4 0x14074c1d0
-namespace ns_NavMeshInfo_dtor {
 struct NavMeshInfo_dtor_Object
 {
     uint8_t unk00[0x40];
@@ -57,10 +54,8 @@ extern "C" void NavMeshInfo_dtor(NavMeshInfo_dtor_Object* rcx)
         return BSNavmeshInfo_dtor();
     }
 }
-}   // namespace ns_NavMeshInfo_dtor
 
 // @f4 0x14074cd50
-namespace ns_NavMeshInfo_SetNavMesh {
 struct TargetStruct
 {
     uint8_t unk00[0x40];
@@ -83,7 +78,6 @@ extern "C" void NavMeshInfo_SetNavMesh(TargetStruct* self, DataStruct* data)
 
     self->unk40 = nullptr;
 }
-}   // namespace ns_NavMeshInfo_SetNavMesh
 
 // @f4 0x14074cd70
 // Does nothing (an empty override or callback).
@@ -190,7 +184,6 @@ bool NavMeshInfo_lambda_af45bc5b_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_NavMeshInfo_lambda_af45bc5b_helper_func_cdecl
 
 // @f4 0x14074d350
-namespace ns_AddUnique_BSPathingDoor {
 struct Array
 {
     char pad00[8];
@@ -215,7 +208,6 @@ int Array::AddUnique_BSPathingDoor(void** item)
         result = BSTArray_Add_NavMeshInfo(item);
     return result;
 }
-}   // namespace ns_AddUnique_BSPathingDoor
 
 // @f4 0x14074d3f0
 int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
@@ -233,7 +225,6 @@ int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_Arra
 }
 
 // @f4 0x14074d440
-namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -254,7 +245,6 @@ int Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapA
     }
     return found;
 }
-}   // namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x14074d490
 namespace ns_BSScrapArray_ctor_BSPathingDoor {
@@ -309,7 +299,6 @@ Cls* Cls::BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRe
 }   // namespace ns_BSTArray_ctor_NavMeshInfo
 
 // @f4 0x14074d520
-namespace ns_BSTSmartPointer_operator_assign_NavMeshInfo {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -330,10 +319,8 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_NavMeshInfo(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_NavMeshInfo
 
 // @f4 0x14074d710
-namespace ns_BSCompressedNavmeshBounds_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -353,7 +340,6 @@ void* BSCompressedNavmeshBounds_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSCompressedNavmeshBounds_scalar_deleting_dtor
 
 // @f4 0x14074d770
 namespace ns_BSTArray_Add_NavMeshInfo {
@@ -572,7 +558,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfo()
 }
 
 // @f4 0x142bbdab0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -587,7 +572,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo
 
 // @f4 0x142bbdb10
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -1321,7 +1321,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2
 
 // @f4 0x14110bf80
-namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 struct ScatterVal {
     uint64_t f00;
@@ -1418,7 +1417,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor
 
 // @f4 0x14110d2c0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation {

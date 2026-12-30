@@ -5,7 +5,6 @@
 #include "types/BSInputEventQueue.h"
 
 // @f4 0x141b31cf0
-namespace ns_BSPCGamepadDeviceHandler_FindConnectedGamepadID {
 extern SettingT<INIPrefSettingCollection> bGamepadEnable_G;
 
 
@@ -207,4 +206,3 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddConnectEvent(deviceType, deviceID, true);
     }
 }
-}   // namespace ns_BSPCGamepadDeviceHandler_FindConnectedGamepadID

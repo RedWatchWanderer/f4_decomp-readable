@@ -383,7 +383,6 @@ void BSGFxDisplayObjectScopedUpdate::AlignVertical(VERTICAL_ALIGNMENT eAlignment
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_AlignVertical
 
 // @f4 0x14210e3b0
-namespace ns_BSGFxDisplayObjectScopedUpdate_ModifyAlpha {
 // Adds a delta to the stored progress (kept as a double), clamps the result to [0, max], applies it and returns it.
 
 extern const float real_42c80000;  // the maximum
@@ -416,4 +415,3 @@ float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta)
 	BSGFxDisplayObjectScopedUpdate_SetAlpha(clamped);
 	return clamped;
 }
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_ModifyAlpha

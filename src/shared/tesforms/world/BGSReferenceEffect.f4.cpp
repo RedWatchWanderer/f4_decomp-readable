@@ -6,7 +6,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x14038dc10
-namespace ns_TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data {
 
 struct ScrapBuffer
 {
@@ -154,7 +153,6 @@ bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_own
 }
 
 
-}   // namespace ns_TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data
 
 // @f4 0x14038dd70
 namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_ctor {

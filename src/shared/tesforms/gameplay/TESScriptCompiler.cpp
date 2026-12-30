@@ -490,10 +490,8 @@ void ScriptCompileData_ClearAllVariables(Owner* owner)
 }   // namespace ns_ScriptCompileData_ClearAllVariables
 
 // @f4 0x1404e7c90
-namespace ns_ScriptCompiler_ctor {
 // Returns the object itself.
 void* ScriptCompiler_ctor(void* self) { return self; }
-}   // namespace ns_ScriptCompiler_ctor
 
 // @f4 0x1404e7ca0
 // Does nothing (an empty override or callback).
@@ -3379,7 +3377,6 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
 }   // namespace ns_ScriptCompiler_GetNextWord
 
 // @f4 0x1404ed9b0
-namespace ns_ScriptCompiler_SkipWhiteSpace {
 // src: parser caller and the tab, space and comma delimiters.
 void SkipArgumentSeparators(const char* text, uint32_t& position)
 {
@@ -3395,10 +3392,8 @@ void SkipArgumentSeparators(const char* text, uint32_t& position)
         }
     }
 }
-}   // namespace ns_ScriptCompiler_SkipWhiteSpace
 
 // @f4 0x1404ed9f0
-namespace ns_ScriptCompiler_CheckQuotes {
 // src: reasoned balanced-quote check
 bool CheckQuotes(const char* base, int offset) {
     int quotes = 0;
@@ -3414,10 +3409,8 @@ loop:
 fail:
     return false;
 }
-}   // namespace ns_ScriptCompiler_CheckQuotes
 
 // @f4 0x1404eda30
-namespace ns_ScriptCompiler_CheckParentheses {
 // Returns true when the parentheses from pos to the end of the
 // null-terminated string form a balanced sequence.
 bool AreParenthesesBalanced(const char* str, int pos) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
@@ -3438,10 +3431,8 @@ bool AreParenthesesBalanced(const char* str, int pos) // src: reasoned (balances
     if (balance == 0) return true;
     return false;
 }
-}   // namespace ns_ScriptCompiler_CheckParentheses
 
 // @f4 0x1404eda80
-namespace ns_TESScriptCompiler_lambda_0da86e2f_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -3461,10 +3452,8 @@ int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* tar
     }
     return 1;
 }
-}   // namespace ns_TESScriptCompiler_lambda_0da86e2f_operator_call
 
 // @f4 0x1404edab0
-namespace ns_TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -3484,7 +3473,6 @@ int TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl
 
 // @f4 0x1404edb50
 // src: PC_PDB_2019 0x1404edb50
@@ -4164,7 +4152,6 @@ void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback callback, 
 }   // namespace ns_BSSimpleList_SCRIPT_LINE_RemoveHead
 
 // @f4 0x1404ee8d0
-namespace ns_FindObjectTypeHelper_VisitFactory {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4196,7 +4183,6 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     }
     return 1;
 }
-}   // namespace ns_FindObjectTypeHelper_VisitFactory
 
 // @f4 0x1429d17e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler {
@@ -4219,7 +4205,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler
 
 // @f4 0x1429d1810
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptCompiler {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4227,7 +4212,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptCompiler
 
 // @f4 0x1429d1820
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler();
@@ -4309,7 +4293,6 @@ void init_DEG_1_TESScriptCompiler()
 }   // namespace ns_init_DEG_1_TESScriptCompiler
 
 // @f4 0x1429d18b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler {
 extern unsigned char EmptyIdentifierSC_TESScriptCompiler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4317,7 +4300,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptCompiler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler
 
 // @f4 0x1429d18c0
 extern float fHk2BSScaleSC_TESScriptCompiler;

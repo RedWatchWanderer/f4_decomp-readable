@@ -22,7 +22,6 @@
 #pragma push_macro("UMBRA_INLINE")
 #pragma push_macro("getFaceAxis")
 #pragma push_macro("getFaceDirection")
-namespace ns_Umbra_TileMatcher_matchTiles {
 
 namespace Umbra
 {
@@ -575,7 +574,6 @@ void TileMatcher::matchTiles(
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_TileMatcher_matchTiles
 #pragma pop_macro("BUILD_PORTAL_LINK")
 #pragma pop_macro("SIMDCompareGT32")
 #pragma pop_macro("SIMDMax32")

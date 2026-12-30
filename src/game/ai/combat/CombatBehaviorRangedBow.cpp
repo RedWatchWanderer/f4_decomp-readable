@@ -36,7 +36,6 @@
 #include "AITimer.h"
 
 // @f4 0x141188350
-namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,10 +49,8 @@ PairB220* CombatBehaviorRangedBow_lambda_3763db3e_ctor(PairB220* self, void* fir
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_ctor
 
 // @f4 0x141188370
-namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -76,17 +73,14 @@ bool HolderStub::CombatBehaviorRangedBow_lambda_3763db3e_operator_call(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_operator_call
 
 // @f4 0x1411883b0
-namespace ns_CombatBehaviorRangedBow_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorRangedBow_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorRangedBow_lambda_3917b636_ctor
 
 // @f4 0x1411883c0
 namespace ns_CombatBehaviorRangedBow_lambda_3917b636_operator_call {
@@ -692,7 +686,6 @@ void CombatBehaviorContextBow::LowerBow()
 }   // namespace ns_CombatBehaviorContextBow_LowerBow
 
 // @f4 0x141188bf0
-namespace ns_CombatBehaviorContextBow_SaveGame {
 // CombatBehaviorContextBow_SaveGame: saves the record: the base part, the member at +8, then registers the object
 // at +0 with the stream.
 
@@ -721,7 +714,6 @@ void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* a_stream)
     member.BGSEquipIndex_SaveGame(a_stream);
     a_stream->CombatObjectT_Save_CombatObject(object);
 }
-}   // namespace ns_CombatBehaviorContextBow_SaveGame
 
 // @f4 0x141188c30
 namespace ns_CombatBehaviorContextBow_LoadGame {
@@ -756,7 +748,6 @@ void LoadedObject::CombatBehaviorContextBow_LoadGame(BGSLoadGameBuffer* a_buffer
 }   // namespace ns_CombatBehaviorContextBow_LoadGame
 
 // @f4 0x1411891d0
-namespace ns_CombatBehaviorBowAttack_SaveGame {
 void AITimer_SaveGame(void* apThis);
 void AITimeStamp_SaveGame(void* apThis, void* apArg);
 
@@ -765,7 +756,6 @@ void CombatBehaviorBowAttack_SaveGame(char* apThis, void* apArg)
 	AITimer_SaveGame(apThis);
 	AITimeStamp_SaveGame(apThis + 8, apArg);
 }
-}   // namespace ns_CombatBehaviorBowAttack_SaveGame
 
 // @f4 0x141189210
 namespace ns_CombatBehaviorBowAttack_LoadGame {
@@ -1075,7 +1065,6 @@ bool CombatBehaviorRangedBow_lambda_32e2ed41_helper_func_cdecl(ManagedObject* co
 }   // namespace ns_CombatBehaviorRangedBow_lambda_32e2ed41_helper_func_cdecl
 
 // @f4 0x141189a00
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBowAttack {
 struct ScrapBuffer;
 
 struct BufferSlot {
@@ -1111,7 +1100,6 @@ BufferSlot ScrapBuffer::CombatBehaviorStack_Allocate_CombatBehaviorBowAttack() {
     new (data + slot.offset) NearestEntry();
     return slot;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBowAttack
 
 // @f4 0x141189a60
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBow {
@@ -1884,7 +1872,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>* n
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_Abort
 
 // @f4 0x14118a480
-namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextBow {
 struct Obj {
     char m_pad_0[0x10];
     char m_arr[1];
@@ -1892,23 +1879,18 @@ struct Obj {
 
 extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextBow(Obj* self, int a) { memset_2(self->m_arr, 0, a); }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextBow
 
 // @f4 0x14118a490
-namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextBow {
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextBow()
 {
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextBow
 
 // @f4 0x14118a4a0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextBow_Enter()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_Enter
 
 // @f4 0x14118a4b0
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextBow {
@@ -2773,7 +2755,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 
 // @f4 0x142abeeb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedBow {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2781,7 +2762,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedBow
 
 // @f4 0x142abeec0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedBow {
@@ -2869,7 +2849,6 @@ void init_DEG_1_CombatBehaviorRangedBow()
 }   // namespace ns_init_DEG_1_CombatBehaviorRangedBow
 
 // @f4 0x142abef70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedBow {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedBow[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2877,7 +2856,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedBow()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedBow, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedBow
 
 // @f4 0x142abef80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedBow {

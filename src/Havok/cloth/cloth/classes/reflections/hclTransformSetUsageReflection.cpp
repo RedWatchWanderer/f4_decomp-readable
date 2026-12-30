@@ -24,11 +24,9 @@ void* hclTransformSetUsage_TransformTracker_staticClass()
 }
 
 // @f4 0x141e0a380
-namespace ns_finishLoadedObjecthclTransformSetUsageTransformTracker {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclTransformSetUsageTransformTracker() {
 }
-}   // namespace ns_finishLoadedObjecthclTransformSetUsageTransformTracker
 
 // @f4 0x141e0a390
 void hclTransformSetUsage_TransformTracker_dtor();
@@ -40,11 +38,9 @@ void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
 }
 
 // @f4 0x141e0a3a0
-namespace ns_finishLoadedObjecthclTransformSetUsage {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclTransformSetUsage() {
 }
-}   // namespace ns_finishLoadedObjecthclTransformSetUsage
 
 // @f4 0x141e0a3b0
 void hclTransformSetUsage_dtor();
@@ -56,7 +52,6 @@ void cleanupLoadedObjecthclTransformSetUsage(void)
 }
 
 // @f4 0x141e0a3c0
-namespace ns_hclTransformSetUsage_TransformTracker_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
     void* hclTransformSetUsage_TransformTracker_ctor();
@@ -66,7 +61,6 @@ void* Obj::hclTransformSetUsage_TransformTracker_ctor()
 {
     return this;
 }
-}   // namespace ns_hclTransformSetUsage_TransformTracker_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e0a3d0
 namespace ns_hclTransformSetUsage_TransformTracker_operator_new {

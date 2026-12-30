@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1429049d0
-namespace ns_Umbra_MappedTile_getTile {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -19,4 +18,3 @@ struct UnkObject {
 void* Umbra_MappedTile_getTile(UnkObject* self) {
     return self->unk30;
 }
-}   // namespace ns_Umbra_MappedTile_getTile

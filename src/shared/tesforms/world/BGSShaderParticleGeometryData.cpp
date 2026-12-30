@@ -1042,7 +1042,6 @@ void BSShaderData_dtor(BSShaderData* apThis)
 }   // namespace ns_BSShaderData_dtor
 
 // @f4 0x140390340
-namespace ns_NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1076,7 +1075,6 @@ RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(R
 
     return self;
 }
-}   // namespace ns_NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData
 
 // @f4 0x1403903d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1581,7 +1579,6 @@ bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
 }
 
 // @f4 0x140390960
-namespace ns_BGSShaderParticleGeometryData_QDataF {
 struct BGSShaderParticleGeometryData_QDataF_Entry
 {
     float    value;
@@ -1601,7 +1598,6 @@ float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_
 {
     return entries[index].value;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_QDataF
 
 // @f4 0x140390970
 namespace ns_BGSShaderParticleGeometryData_QDataU {
@@ -1619,12 +1615,10 @@ int BGSShaderParticleGeometryData_QDefaultBoxSize()
 }
 
 // @f4 0x140390990
-namespace ns_BSParticleShaderCubeEmitter_QDensity {
 float BSParticleShaderCubeEmitter_QDensity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf60);
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_QDensity
 
 // @f4 0x1403909a0
 namespace ns_BSEffectShaderProperty_QEnvCubeEmitter {
@@ -1692,14 +1686,12 @@ void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* src) {
 }
 
 // @f4 0x140390a20
-namespace ns_BSParticleShaderCubeEmitter_SetCompositeOffsetVector {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
     dest[970] = src[0];
     dest[971] = src[1];
     dest[972] = src[2];
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_SetCompositeOffsetVector
 
 // @f4 0x140390a40
 namespace ns_BGSShaderParticleGeometryData_SetData_uint {
@@ -1716,7 +1708,6 @@ void BGSShaderParticleGeometryData_SetData_uint(void *object, uint32_t index, ui
 }   // namespace ns_BGSShaderParticleGeometryData_SetData_uint
 
 // @f4 0x140390a50
-namespace ns_BGSShaderParticleGeometryData_SetData_float {
 struct BGSShaderParticleGeometryData_SetData_float_Entry
 {
     float    value;
@@ -1736,7 +1727,6 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
 {
     entries[index].value = value;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_SetData_float
 
 // @f4 0x140390a80
 namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter {
@@ -1811,14 +1801,12 @@ void Object::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const
 }   // namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset
 
 // @f4 0x140390b10
-namespace ns_BSParticleShaderCubeEmitter_SetOffsetVector {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* src) {
     dest[967] = src[0];
     dest[968] = src[1];
     dest[969] = src[2];
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_SetOffsetVector
 
 // @f4 0x140390b30
 void BSParticleShaderCubeEmitter_SetRotation(void* self, float value)

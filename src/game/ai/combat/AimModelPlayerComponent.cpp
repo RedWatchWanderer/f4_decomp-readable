@@ -168,7 +168,6 @@ void AimModelPlayerComponent_ApplyAimAdjust(TransformState* state, Point3* point
 }   // namespace ns_AimModelPlayerComponent_ApplyAimAdjust
 
 // @f4 0x1408447f0
-namespace ns_AimModelPlayerComponent_ActorTargetDistComparator {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x10];
@@ -189,7 +188,6 @@ int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* first, c
     }
     return result;
 }
-}   // namespace ns_AimModelPlayerComponent_ActorTargetDistComparator
 
 // @f4 0x140844820
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor {
@@ -258,7 +256,6 @@ uint32_t AimModelPlayerComponent_lambda_a700f3b2_operator_call(VisitedItem* cons
 }   // namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call
 
 // @f4 0x140844f10
-namespace ns_GetPlayerAimPos {
 
 class CameraNode
 {
@@ -315,7 +312,6 @@ void GetPlayerAimPos(Position* out, void* unused1)
     else
         out->value = pPlayer_2->value;
 }
-}   // namespace ns_GetPlayerAimPos
 
 // @f4 0x140845060
 namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call {
@@ -1381,7 +1377,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimMod
 }
 
 // @f4 0x142a70b00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModelPlayerComponent {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1389,7 +1384,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModelPlayerComponent
 
 // @f4 0x142a70b10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {
@@ -1485,7 +1479,6 @@ void init_DEG_1_AimModelPlayerComponent()
 }   // namespace ns_init_DEG_1_AimModelPlayerComponent
 
 // @f4 0x142a70bb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent {
 extern unsigned char EmptyIdentifierSC_AimModelPlayerComponent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1493,7 +1486,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModelPlayerComponent, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent
 
 // @f4 0x142a70df0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent {
@@ -1580,7 +1572,6 @@ void init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent
 
 // @f4 0x142bc4b10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1595,7 +1586,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent
 
 // @f4 0x142bc4b70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {

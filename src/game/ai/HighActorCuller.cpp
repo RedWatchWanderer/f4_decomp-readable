@@ -370,7 +370,6 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9
 
 // @f4 0x140e936a0
-namespace ns_NiPointer_BSMultiBoundSphere_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -404,7 +403,6 @@ RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCo
 
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiBoundSphere_operator_assign
 
 // @f4 0x140e93710
 namespace ns_HighActorCuller_scalar_deleting_dtor {
@@ -453,7 +451,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighAc
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
 
 // @f4 0x142aa96b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -461,7 +458,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller
 
 // @f4 0x142aa96c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller {
@@ -545,7 +541,6 @@ void init_DEG_1_HighActorCuller()
 }   // namespace ns_init_DEG_1_HighActorCuller
 
 // @f4 0x142aa9750
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller {
 extern unsigned char EmptyIdentifierSC_HighActorCuller[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -553,7 +548,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HighActorCuller, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller
 
 // @f4 0x142aa9760
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller {
@@ -629,7 +623,6 @@ void init_bhkConvert_vHk2BSScaleSC_HighActorCuller()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HighActorCuller
 
 // @f4 0x142be0070
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -644,7 +637,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
 
 // @f4 0x142be00d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller {

@@ -5,7 +5,6 @@
 #include <locale.h>
 
 // @f4 0x14210fdc0
-namespace ns_Scaleform_SFstrtod {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Std.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14210fdc0
@@ -40,4 +39,3 @@ double __cdecl SFstrtod(const char* string, char** tailptr)
     return strtod(string, tailptr);
 }
 }
-}   // namespace ns_Scaleform_SFstrtod

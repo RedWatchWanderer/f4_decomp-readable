@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141962ff0
-namespace ns_hkgpMesh_CollapseMetric_operator_call {
 namespace hkgpMeshBase
 {
 
@@ -107,4 +106,3 @@ bool hkgpMesh::CollapseMetric::operator()(hkgpMeshBase::Edge edge)
 
     return true;
 }
-}   // namespace ns_hkgpMesh_CollapseMetric_operator_call

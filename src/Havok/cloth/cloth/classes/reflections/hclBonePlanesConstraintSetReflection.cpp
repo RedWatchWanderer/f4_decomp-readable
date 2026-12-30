@@ -162,7 +162,6 @@ void* DeletehclBonePlanesConstraintSet(void* object, uint32_t flags) {
 }   // namespace ns_hclBonePlanesConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df5d50
-namespace ns_hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate {
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 
 struct Allocator
@@ -189,7 +188,6 @@ void Array::hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate(
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate
 
 // @f4 0x141df5dc0
 namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet {

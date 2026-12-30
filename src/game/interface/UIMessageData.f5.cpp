@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1412b96c0
-namespace ns_SendUIMessage_StartLoadingScreenFade {
 struct Object2;
 struct UIMessageQueue;
 
@@ -133,4 +132,3 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
     const BSFixedString& menu = InterfaceStrings_QFaderMenu();
     UIMessageQueue_AddMessage_FaderData(queue, menu, 1, pdata);
 }
-}   // namespace ns_SendUIMessage_StartLoadingScreenFade

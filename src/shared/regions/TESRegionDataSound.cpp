@@ -10,7 +10,6 @@
 #include "types/BGSMusicType.h"
 
 // @f4 0x14028f6b0
-namespace ns_TESRegionSound_ctor_TESRegionDataSound {
 struct S {
     uint32_t a;
     uint32_t b;
@@ -24,10 +23,8 @@ S* TESRegionSound_ctor_TESRegionDataSound(S* self)
     self->c = 0xf;
     return self;
 }
-}   // namespace ns_TESRegionSound_ctor_TESRegionDataSound
 
 // @f4 0x14028f6d0
-namespace ns_TESRegionSound_ctor_BGSSoundDescriptorForm {
 // A small engine object: a pointer to its backing storage followed by a
 // fixed inline capacity of 15 elements.
 struct TESRegionSound_ctor_BGSSoundDescriptorForm_Obj {
@@ -40,10 +37,8 @@ TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDesc
     self->capacity = 15;
     return self;
 }
-}   // namespace ns_TESRegionSound_ctor_BGSSoundDescriptorForm
 
 // @f4 0x14028f6f0
-namespace ns_TESRegionSound_QWeatherFlags {
 struct FlagRecord
 {
     uintptr_t header;
@@ -54,10 +49,8 @@ uint32_t TESRegionSound_QWeatherFlags(const FlagRecord* record)
 {
     return record->flags & 0xF;
 }
-}   // namespace ns_TESRegionSound_QWeatherFlags
 
 // @f4 0x14028f700
-namespace ns_TESRegionSound_LoadFrom {
 struct ByteStream {
     uint64_t unk00;
     uint64_t unk08;
@@ -94,7 +87,6 @@ void TESRegionSound_LoadFrom(Record* out, ByteStream* stream)
     ReadQuad(&out->last, stream);
     out->head = head.value;
 }
-}   // namespace ns_TESRegionSound_LoadFrom
 
 // @f4 0x14028f820
 namespace ns_TESRegionDataSound_ctor_2 {
@@ -392,7 +384,6 @@ TESRegionData_ctor_2_* TESRegionDataSound::Copy() const
 }   // namespace ns_TESRegionDataSound_Copy
 
 // @f4 0x14028fc10
-namespace ns_TESRegionDataSound_Blend {
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -419,7 +410,6 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDa
     vt->func30(result, param, 2);
     return result;
 }
-}   // namespace ns_TESRegionDataSound_Blend
 
 // @f4 0x14028fdb0
 class TESRegionDataSound;

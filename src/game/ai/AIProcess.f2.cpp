@@ -4,7 +4,6 @@
 #include <stddef.h>
 
 // @f4 0x140e290b0
-namespace ns_AIProcess_GetTimeDelta {
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
 // real_45610000 over the value of global 0x3a (TESForm_GetFormByNumericID; value at +0x30). The current hour comes from the
 // calendar in BSTSingletonSDMBase_pinstanceS_Calendar (Calendar_GetHour). Real names unknown.
@@ -40,10 +39,8 @@ float Timer::GetElapsed() const
         now += real_41c00000;
     return (real_45610000 / global->value) * (now - startHour);
 }
-}   // namespace ns_AIProcess_GetTimeDelta
 
 // @f4 0x140e33a70
-namespace ns_BuildMultiTargetObjectListFunctor_operator_call {
 struct Heap;
 extern Heap MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -196,4 +193,3 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
   }
   return 1;
 }
-}   // namespace ns_BuildMultiTargetObjectListFunctor_operator_call

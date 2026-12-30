@@ -4,7 +4,6 @@
 #include "types/BSTriShape.h"
 
 // @f4 0x142869130
-namespace ns_ImageSpaceEffectHDR_Render {
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
@@ -373,4 +372,3 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
             BSGraphics_gRenderTargetManager.ReleaseRenderTarget(i);
     }
 }
-}   // namespace ns_ImageSpaceEffectHDR_Render

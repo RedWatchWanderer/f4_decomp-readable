@@ -7,7 +7,6 @@
 
 // @f4 0x1404c1c10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSStandardSoundDef_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESFile
@@ -177,5 +176,4 @@ void BGSStandardSoundDef::Load(TESFile* apFile)
             break;
     }
 }
-}   // namespace ns_BGSStandardSoundDef_Load
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

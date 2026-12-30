@@ -20,7 +20,6 @@ uint64_t hknpCharacterStateManager_ctor(uint64_t self)
 }
 
 // @f4 0x1417210c0
-namespace ns_hknpCharacterStateManager_registerState {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -52,7 +51,6 @@ void SetHavokReferenceSlot(HavokReferenceSlots* owner, hkReferencedObject& objec
         slot.object->removeReference();
     slot.object = &object;
 }
-}   // namespace ns_hknpCharacterStateManager_registerState
 
 // @f4 0x141721160
 unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int index)

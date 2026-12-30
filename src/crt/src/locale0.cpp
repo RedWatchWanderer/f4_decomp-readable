@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1429367e4
-namespace ns_std_Fac_node_ctor {
 class StubPair {
 public:
     StubPair* std_Fac_node_ctor(void* apFirst, void* apSecond);
@@ -19,10 +18,8 @@ StubPair* StubPair::std_Fac_node_ctor(void* apFirst, void* apSecond)
     pSecond = apSecond;
     return this;
 }
-}   // namespace ns_std_Fac_node_ctor
 
 // @f4 0x1429367f0
-namespace ns_std_Fac_node_dtor {
 struct Tag {};
 
 struct Resource
@@ -46,7 +43,6 @@ void std_Fac_node_dtor(Holder* apHolder, Tag)
         owned->Release(1);
     }
 }
-}   // namespace ns_std_Fac_node_dtor
 
 // @f4 0x142936864
 namespace ns_std_Fac_node_scalar_deleting_dtor {

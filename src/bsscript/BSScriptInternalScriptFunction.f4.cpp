@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1427acd80
-namespace ns_BSScript_Internal_ScriptFunction_GetVarNameForStackIndex {
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
 
 class BSFixedString
@@ -98,4 +97,3 @@ bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedStrin
 }
 
 } }
-}   // namespace ns_BSScript_Internal_ScriptFunction_GetVarNameForStackIndex

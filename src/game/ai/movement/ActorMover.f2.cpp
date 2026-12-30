@@ -6,7 +6,6 @@
 #include "types/ActorMover.h"
 
 // @f4 0x140f1f0d0
-namespace ns_ActorMover_SetGoalAndAngle_NiPoint3 {
 struct Object2;
 struct Object3;
 struct Object4;
@@ -123,7 +122,6 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     }
     return result;
 }
-}   // namespace ns_ActorMover_SetGoalAndAngle_NiPoint3
 
 // @f4 0x140f1f890
 namespace ns_ActorMover_SetLookAtTarget_NiPoint3 {

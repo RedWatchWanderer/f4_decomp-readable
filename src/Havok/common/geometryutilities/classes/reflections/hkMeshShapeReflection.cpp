@@ -12,11 +12,9 @@
 #include "types/hkMeshMaterial.h"
 
 // @f4 0x141ac18e0
-namespace ns_cleanupLoadedObjecthkMeshSection {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMeshSection() {
 }
-}   // namespace ns_cleanupLoadedObjecthkMeshSection
 
 // @f4 0x141ac18f0
 // Empty stub: returns immediately without touching any state.

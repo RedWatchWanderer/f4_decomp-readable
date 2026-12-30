@@ -52,11 +52,9 @@ void* getVtablehkbLayerGeneratorInternalState()
 }   // namespace ns_getVtablehkbLayerGeneratorInternalState
 
 // @f4 0x141de4e50
-namespace ns_hkArrayUtil_destruct_hkbLayerGenerator_LayerInternalState {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkbLayerGenerator_LayerInternalState() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbLayerGenerator_LayerInternalState
 
 // @f4 0x141de4e60
 namespace ns_hkArray_ctor_hkbLayerGenerator {
@@ -208,7 +206,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbLayerGenerator
 
 // @f4 0x142afd780
-namespace ns_init_hkbLayerGeneratorInternalStateClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -229,7 +226,6 @@ void init_hkbLayerGeneratorInternalStateClass()
     hkClass_ctor(&hkbLayerGeneratorInternalStateClass, "hkbLayerGeneratorInternalState", &hkReferencedObjectClass_2, 0x30,
         0, 0, 0, 0, hkbLayerGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbLayerGeneratorInternalStateClass
 
 // @f4 0x142afd7f0
 namespace ns_init_hkbLayerGeneratorInternalStateTypeInfo {

@@ -101,7 +101,6 @@ void BSMultiBoundCapsule_CopyMembers(BSMultiBoundCapsule* thisPtr, BSMultiBoundC
 }   // namespace ns_BSMultiBoundCapsule_CopyMembers
 
 // @f4 0x141cfd170
-namespace ns_BSMultiBoundCapsule_LoadBinary {
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
@@ -127,10 +126,8 @@ extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
-}   // namespace ns_BSMultiBoundCapsule_LoadBinary
 
 // @f4 0x141cfd1d0
-namespace ns_BSMultiBoundCapsule_LinkObject {
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundCapsule_LinkObject(void)
@@ -138,7 +135,6 @@ void BSMultiBoundCapsule_LinkObject(void)
     BSMultiBoundShape_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiBoundCapsule_LinkObject
 
 // @f4 0x141cfd1e0
 unsigned char BSMultiBoundShape_RegisterStreamables();
@@ -150,7 +146,6 @@ bool BSMultiBoundCapsule_RegisterStreamables()
 }
 
 // @f4 0x141cfd200
-namespace ns_BSMultiBoundCapsule_SaveBinary {
 uint64_t BSMultiBoundShape_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_44 {
@@ -174,7 +169,6 @@ uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, uint64_t arStream)
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
     return callResult4;
 }
-}   // namespace ns_BSMultiBoundCapsule_SaveBinary
 
 // @f4 0x141cfd2f0
 namespace ns_BSMultiBoundCapsule_CreateObject {
@@ -243,7 +237,6 @@ int BSMultiBoundCapsule_CheckBound_NiBound(const BSMultiBoundCapsule*)
 }   // namespace ns_BSMultiBoundCapsule_CheckBound_NiBound
 
 // @f4 0x141cfd3b0
-namespace ns_BSMultiBoundCapsule_CheckBound_BSMultiBound {
 class Target {
 public:
     virtual void Slot00();
@@ -300,7 +293,6 @@ int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* obje
     object->target->Slot40();
     return 0;
 }
-}   // namespace ns_BSMultiBoundCapsule_CheckBound_BSMultiBound
 
 // @f4 0x141cfd3d0
 class BSMultiBoundCapsule;
@@ -394,14 +386,12 @@ const NiRTTI* BSMultiBoundCapsule_GetRTTI(const BSMultiBoundCapsule*)
 }
 
 // @f4 0x141cfd500
-namespace ns_BSMultiBoundCapsule_QMultiBoundRadius {
 // movss xmm0, dword ptr [rcx + 0x30]. // src: reasoned name
 
 float BSMultiBoundCapsule_QMultiBoundRadius(void* self, void* a2)
 {
     return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
-}   // namespace ns_BSMultiBoundCapsule_QMultiBoundRadius
 
 // @f4 0x141cfd510
 // lea rax, [rcx + 0x18]. // src: reasoned name
@@ -412,14 +402,12 @@ void* BSMultiBoundCapsule_QPointA(void* self)
 }
 
 // @f4 0x141cfd520
-namespace ns_BSMultiBoundCapsule_QPointB {
 // lea rax, [rcx + 0x24]. // src: reasoned name
 
 void* BSMultiBoundCapsule_QPointB(void* self)
 {
     return (char*)self + 0x24;
 }
-}   // namespace ns_BSMultiBoundCapsule_QPointB
 
 // @f4 0x141cfd530
 // movss xmm0, dword ptr [rcx + 0x30]. // src: reasoned name
@@ -430,7 +418,6 @@ float BSMultiBoundCapsule_QRadius(void* self, void* a2)
 }
 
 // @f4 0x141cfd540
-namespace ns_BSMultiBoundCapsule_SetPointA {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -457,10 +444,8 @@ extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* 
     dest->unk1c = src->unk04;
     dest->unk20 = src->unk08;
 }
-}   // namespace ns_BSMultiBoundCapsule_SetPointA
 
 // @f4 0x141cfd560
-namespace ns_BSMultiBoundCapsule_SetPointB {
 // Copies three 32-bit words from the source record into the object at offset 0x24.
 void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
 {
@@ -470,7 +455,6 @@ void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
     d[1] = s[1];
     d[2] = s[2];
 }
-}   // namespace ns_BSMultiBoundCapsule_SetPointB
 
 // @f4 0x141cfd580
 // movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name

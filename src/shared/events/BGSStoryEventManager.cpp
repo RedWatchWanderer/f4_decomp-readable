@@ -534,7 +534,6 @@ int Table::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key
 }   // namespace ns_BGSStoryEventManager_GetEventMemberIndex
 
 // @f4 0x1407ed350
-namespace ns_BGSStoryEventManager_GetEventMemberArray {
 struct BGSStoryEventManager_GetEventMemberArray_Entry
 {
     uint64_t unk00;
@@ -553,10 +552,8 @@ void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEv
 {
     return data[index].object;
 }
-}   // namespace ns_BGSStoryEventManager_GetEventMemberArray
 
 // @f4 0x1407ed570
-namespace ns_BGSStoryEventManager_BuildDisplayStringForEvent {
 extern const char str_empty_14[];
 
 struct Parts
@@ -581,7 +578,6 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, u
         }
     }
 }
-}   // namespace ns_BGSStoryEventManager_BuildDisplayStringForEvent
 
 // @f4 0x1407ed610
 namespace ns_BGSStoryEventManager_ProcessEvents {
@@ -953,7 +949,6 @@ bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl
 
 // @f4 0x1407edbc0
-namespace ns_BSTArray_ConstructItems_BGSStoryEventManager {
 // A record in the table walked below.
 struct TableEntry {
     uint32_t id;
@@ -976,7 +971,6 @@ void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t f
             BGSStoryEvent_ctor_uint(entry, aP0, aP1);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSStoryEventManager
 
 // @f4 0x1407edc40
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager {
@@ -1398,7 +1392,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEvent
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager
 
 // @f4 0x142a6af80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager {
 extern unsigned char EmptyIdentifierSC_BGSStoryEventManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1406,10 +1399,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryEventManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager
 
 // @f4 0x142bc1ec0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1424,7 +1415,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager
 
 // @f4 0x142bc1f20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {

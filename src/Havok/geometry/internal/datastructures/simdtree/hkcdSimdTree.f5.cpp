@@ -8,7 +8,6 @@
 
 // @f4 0x14183a8f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdDynamicSimdTree_initializeThreadContexts {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PDB 1.10.155 (hkcdFourAabb, hkcdSimdTree::Node, hkcdSimdTree, hkcdDynamicSimdTree::Location,
@@ -126,5 +125,4 @@ void hkcdDynamicSimdTree::initializeThreadContexts(ThreadContext* contexts, int 
         }
     }
 }
-}   // namespace ns_hkcdDynamicSimdTree_initializeThreadContexts
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

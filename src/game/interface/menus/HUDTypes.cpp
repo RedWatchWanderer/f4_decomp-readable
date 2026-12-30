@@ -8,7 +8,6 @@
 #include "NiPointer.h"
 
 // @f4 0x140b37b50
-namespace ns_nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 
@@ -30,10 +29,8 @@ extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, vo
     self->field_09 = false;
     return self;
 }
-}   // namespace ns_nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent
 
 // @f4 0x140b37eb0
-namespace ns_HUDTypes_lambda_825a184f_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -50,10 +47,8 @@ int HUDTypes_lambda_825a184f_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_HUDTypes_lambda_825a184f_operator_call
 
 // @f4 0x140b37ee0
-namespace ns_HUDTypes_lambda_825a184f_helper_func_cdecl {
 // src: PDB 1.10.155  (BGSBaseAlias_vtbl)
 struct BGSBaseAlias
 {
@@ -75,10 +70,8 @@ __int64 HUDTypes_lambda_825a184f_helper_func_cdecl(BGSBaseAlias* apAlias)
         apAlias->UpdateFromExternalAlias();
     return 1;
 }
-}   // namespace ns_HUDTypes_lambda_825a184f_helper_func_cdecl
 
 // @f4 0x140b37f10
-namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -89,7 +82,6 @@ Obj* BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142a843f0
 namespace ns_init_strCompleteQuestSound {

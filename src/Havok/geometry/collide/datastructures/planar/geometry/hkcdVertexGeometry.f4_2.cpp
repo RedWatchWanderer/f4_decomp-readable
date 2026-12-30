@@ -8,7 +8,6 @@ extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToCompar
 
 // @f4 0x141fdfca0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdVertexGeometry_weldIdenticalLines {
    // hkVector4fComparison_maskToComparison (16-byte aligned table)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdVertexGeometry
 
@@ -91,5 +90,4 @@ void hkcdVertexGeometry::weldIdenticalLines()
     for (int k = m_lines.getSize() - 1; k >= 0; k--)
         m_lines[k].setId(k);
 }
-}   // namespace ns_hkcdVertexGeometry_weldIdenticalLines
 #pragma pop_macro("HK_MASKTOCMP_F")

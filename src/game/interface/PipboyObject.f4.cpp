@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140c31620
-namespace ns_PipboyObject_Serialize {
 class BSFixedString
 {
 public:
@@ -144,4 +143,3 @@ void PipboyObject::Serialize(Json::Value& arJson) const
         ++iter;
     }
 }
-}   // namespace ns_PipboyObject_Serialize

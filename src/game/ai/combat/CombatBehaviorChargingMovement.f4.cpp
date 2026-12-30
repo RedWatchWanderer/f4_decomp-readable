@@ -4966,7 +4966,6 @@ template void CombatBehaviorStack::Deallocate<CombatBehaviorAnimate>();
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAnimate
 
 // @f4 0x14085b270
-namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 
 struct ScatterVal {
@@ -5056,7 +5055,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor
 
 // @f4 0x14085eb20
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {

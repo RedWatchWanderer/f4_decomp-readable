@@ -10,7 +10,6 @@
 // @f4 0x14251ff30
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSPathingLOSMap_CreateDebugGeometry {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -202,6 +201,5 @@ void BSPathingLOSMap::CreateDebugGeometry(
     arConstructor.AddCylinder(16.0f, 400.0f, Center, color, NiMatrix3_IDENTITY);
   }
 }
-}   // namespace ns_BSPathingLOSMap_CreateDebugGeometry
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

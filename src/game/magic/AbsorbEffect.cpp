@@ -493,7 +493,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AbsorbEffect()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AbsorbEffect
 
 // @f4 0x142a93fd0
-namespace ns_init_absorbRegistrar {
 // Registrar instance for the ABSORB active effect. // src: PDB 1.10.155
 extern unsigned char absorbRegistrar[];
 
@@ -516,7 +515,6 @@ void* init_absorbRegistrar()
     return ActiveEffectFactory_AutoAERegistrar_ctor(&absorbRegistrar, 4, AbsorbEffect_Instantiate, nullptr,
                          ValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_absorbRegistrar
 
 // @f4 0x142a94000
 extern float fHk2BSScaleSC_AbsorbEffect;

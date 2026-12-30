@@ -7,7 +7,6 @@
 #include <stddef.h>
 
 // @f4 0x1428e4a70
-namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_EmptyTile {
 // src: reasoned name. Array-new helper for 48-byte bounds records: writes the element count in front of the block,
 // constructs each record (empty box: min = +FLT_MAX, max = -FLT_MAX; id -1; mask 0x3f; links cleared) and returns
 // the first element.
@@ -45,7 +44,6 @@ BoundsRecord* ConstructBoundsRecords(void* allocator, void* memory, int32_t coun
         ::new ((void*)&records[i]) BoundsRecord();
     return records;
 }
-}   // namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_EmptyTile
 
 // @f4 0x1428e4ae0
 namespace ns_Umbra_Base_newArray_Umbra_Hash_int_int_Entry {
@@ -92,7 +90,6 @@ void* StoreReturnTail::Apply(void* target, int value)
 }   // namespace ns_Umbra_Base_newArray_Umbra_Hash_unsigned_int_int_Entry
 
 // @f4 0x1428e4b00
-namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_ExternalPortal {
 // A bounding range whose constructor sets it empty: minimum at the largest int, maximum at the smallest.
 struct IntBounds
 {
@@ -132,7 +129,6 @@ IntBounds* BoundsBuilder::Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_Externa
 		new (&elements[i]) IntBounds();
 	return elements;
 }
-}   // namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_ExternalPortal
 
 // @f4 0x1428e4b50
 namespace ns_Umbra_Base_newArray_FifoEntry {
@@ -276,7 +272,6 @@ void* StoreReturnTail::Apply(void* target, int value)
 }   // namespace ns_Umbra_Base_newArray_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node
 
 // @f4 0x1428e4c30
-namespace ns_Umbra_Base_newArray_Umbra_DataPtr {
 struct Object
 {
     int32_t value;
@@ -301,7 +296,6 @@ uint32_t* Umbra_Base_newArray_Umbra_DataPtr(void* context, Object* object, int32
     }
     return elements;
 }
-}   // namespace ns_Umbra_Base_newArray_Umbra_DataPtr
 
 // @f4 0x1428e4c60
 namespace ns_Umbra_Base_newArray_Umbra_Portal {

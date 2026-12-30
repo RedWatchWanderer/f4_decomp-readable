@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1424969c0
-namespace ns_BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers {
 struct BSNavmesh;
 struct __declspec(align(16)) Direction { float x, y, z, w; };
 struct TriangleHandle { BSNavmesh* mesh; unsigned short triangle; };
@@ -81,4 +80,3 @@ void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, flo
     firstLength = 0.0f;
     secondLength = 0.0f;
 }
-}   // namespace ns_BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers

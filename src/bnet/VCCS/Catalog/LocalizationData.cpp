@@ -7,7 +7,6 @@
 #include <string.h>
 
 // @f4 0x14268bd40
-namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -25,7 +24,6 @@ extern "C" TargetStruct* bnet_VCCS_Catalog_LocalizationData_ctor(TargetStruct* s
 
     return self;
 }
-}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor
 
 // @f4 0x14268c260
 namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_scalar_deleting_dtor {

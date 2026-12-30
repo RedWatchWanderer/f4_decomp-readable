@@ -46,7 +46,6 @@
 #include "shared/TargetStruct.h"
 
 // @f4 0x141483090
-namespace ns_std_Tree_Buynode_if_nil_char {
 struct Reference { void *value; };
 void std_Tree_buy_Buynode_char(void *a, void *source);
 
@@ -54,7 +53,6 @@ void std_Tree_Buynode_if_nil_char(void *a, Reference unused, void *source)
 {
     std_Tree_buy_Buynode_char(a, source);
 }
-}   // namespace ns_std_Tree_Buynode_if_nil_char
 
 // @f4 0x1414830b0
 namespace ns_std_Tree_Copy {
@@ -1093,13 +1091,11 @@ uint64_t* std_Uninit_copy_Json_Value_Json_Value(uint64_t* sourceBegin, uint64_t*
 }
 
 // @f4 0x141485220
-namespace ns_std_Uninit_copy_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo {
 uint64_t* std_Uninit_copy_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninit_copy_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo
 
 // @f4 0x141485250
 uint64_t* std_Uninit_copy_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
@@ -1109,7 +1105,6 @@ uint64_t* std_Uninit_copy_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo(uint64_t* 
 }
 
 // @f4 0x141485280
-namespace ns_std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value {
 void std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
@@ -1117,7 +1112,6 @@ void std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value(uint64_t* destin
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value
 
 // @f4 0x141485310
 void std_Uninit_def_fill_n_Json_OurReader(uint64_t* destination, uint64_t count)
@@ -1171,7 +1165,6 @@ void std_Uninit_def_fill_n_Reader_int(Json::Reader::ErrorInfo* first, int count,
 }   // namespace ns_std_Uninit_def_fill_n_Reader_int
 
 // @f4 0x1414853a0
-namespace ns_std_Uninit_def_fill_n_Json_Reader {
 void std_Uninit_def_fill_n_Json_Reader(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
@@ -1179,7 +1172,6 @@ void std_Uninit_def_fill_n_Json_Reader(uint64_t* destination, uint64_t count)
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_Json_Reader
 
 // @f4 0x1414853d0
 namespace ns_std_Uninit_move_OurReader {
@@ -1237,13 +1229,11 @@ uint64_t* std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument(
 }
 
 // @f4 0x141485670
-namespace ns_std_Uninitialized_copy_Value {
 uint64_t* std_Uninitialized_copy_Value(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_copy_Value
 
 // @f4 0x1414856a0
 uint64_t* std_Uninitialized_copy_OurReader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
@@ -1253,13 +1243,11 @@ uint64_t* std_Uninitialized_copy_OurReader(uint64_t* sourceBegin, uint64_t* sour
 }
 
 // @f4 0x1414856d0
-namespace ns_std_Uninitialized_copy_Reader {
 uint64_t* std_Uninitialized_copy_Reader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_copy_Reader
 
 // @f4 0x141485700
 void std_Uninitialized_default_fill_n_Value(uint64_t* dest, uint64_t count)
@@ -1272,7 +1260,6 @@ void std_Uninitialized_default_fill_n_Value(uint64_t* dest, uint64_t count)
 }
 
 // @f4 0x141485730
-namespace ns_std_Uninitialized_default_fill_n_OurReader_ErrorInfo {
 void std_Uninitialized_default_fill_n_OurReader_ErrorInfo(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
@@ -1280,7 +1267,6 @@ void std_Uninitialized_default_fill_n_OurReader_ErrorInfo(uint64_t* destination,
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_OurReader_ErrorInfo
 
 // @f4 0x141485760
 void std_Uninitialized_default_fill_n_Reader_ErrorInfo(uint64_t* destination, uint64_t count)
@@ -1320,13 +1306,11 @@ void std_Uninitialized_default_fill_n_Reader_int(void* apA, void* apB, void* apC
 }   // namespace ns_std_Uninitialized_default_fill_n_Reader_int
 
 // @f4 0x1414857d0
-namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp {
 uint64_t* std_Uninitialized_move_Json_PathArgument_jsoncpp(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp
 
 // @f4 0x141485800
 namespace ns_std_Uninitialized_move_OurReader {
@@ -2473,7 +2457,6 @@ TreeIterator* std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2(JsonMap* map, Tre
 }   // namespace ns_std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2
 
 // @f4 0x141487660
-namespace ns_std_lexicographical_compare {
 // std_lexicographical_compare: a sort entry point: passes the range and the (empty) comparison object on to std_Lexicographical_compare. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -2484,7 +2467,6 @@ void std_lexicographical_compare(void* a_first, void* a_last, Less a_pred)
 {
     std_Lexicographical_compare(a_first, a_last, a_pred);
 }
-}   // namespace ns_std_lexicographical_compare
 
 // @f4 0x141487720
 namespace ns_std_Deque_alloc_ctor_Value {
@@ -2926,7 +2908,6 @@ CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Va
 }   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64
 
 // @f4 0x141487b80
-namespace ns_std_Deque_iterator_ctor_OurReader_Deque_iterator {
 struct IteratorNode
 {
     IteratorNode *next;
@@ -2953,10 +2934,8 @@ IteratorState *std_Deque_iterator_ctor_OurReader_Deque_iterator(IteratorState *r
     result->value = source->value;
     return result;
 }
-}   // namespace ns_std_Deque_iterator_ctor_OurReader_Deque_iterator
 
 // @f4 0x141487be0
-namespace ns_std_Deque_iterator_ctor_OurReader_uint64 {
 struct StreamRegistration
 {
     void* sharedState;
@@ -2983,7 +2962,6 @@ StreamRegistration* std_Deque_iterator_ctor_OurReader_uint64(StreamRegistration*
     }
     return registration;
 }
-}   // namespace ns_std_Deque_iterator_ctor_OurReader_uint64
 
 // @f4 0x141487c50
 namespace ns_std_Deque_iterator_ctor_Reader_Deque_iterator {
@@ -3180,7 +3158,6 @@ void* std_Tree_comp_ctor_Tset_traits_basic_string(void* apArg1)
 }   // namespace ns_std_Tree_comp_ctor_Tset_traits_basic_string
 
 // @f4 0x141488390
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp {
 // The string keeps its characters either inline (up to 15) or in a heap buffer.  // src: PDB 1.10.155
 struct StringObj {
     union {
@@ -3212,7 +3189,6 @@ StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_ba
     other->data.buffer[0] = 0;
     return self;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp
 
 // @f4 0x141488410
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp {
@@ -4423,11 +4399,9 @@ Json::Value::CZString* Json::Value::CZString::Json_Value_CZString_ctor(const Jso
 }   // namespace ns_Json_Value_CZString_ctor
 
 // @f4 0x141488a50
-namespace ns_Json_Value_CommentInfo_ctor {
 // Same code as 0x14007f520 (matched). Original name unknown.
 
 void* Json_Value_CommentInfo_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_Json_Value_CommentInfo_ctor
 
 // @f4 0x141488a60
 namespace ns_Json_OurReader_ErrorInfo_ctor {
@@ -5331,7 +5305,6 @@ extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, Tar
 }
 
 // @f4 0x141489f10
-namespace ns_Json_ValueIterator_ctor_ValueConstIterator {
 
 extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct* self, TargetStruct* source)
 {
@@ -5340,7 +5313,6 @@ extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct
 
     return self;
 }
-}   // namespace ns_Json_ValueIterator_ctor_ValueConstIterator
 
 // @f4 0x141489f30
 namespace ns_Json_ValueIterator_ctor_jsoncpp_2 {
@@ -5404,14 +5376,12 @@ DispatchObject* Json_Writer_ctor(DispatchObject* self)
 }
 
 // @f4 0x141489f70
-namespace ns_std_Container_proxy_ctor {
 TwoPointers* std_Container_proxy_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_std_Container_proxy_ctor
 
 // @f4 0x141489f80
 namespace ns_std_Iterator_base12_ctor {
@@ -5454,12 +5424,10 @@ void std_Deque_alloc_dtor_OurReader(void** param) {
 }
 
 // @f4 0x14148a020
-namespace ns_std_Deque_const_iterator_dtor_OurReader {
 // Does nothing (an empty override or callback).
 void std_Deque_const_iterator_dtor_OurReader()
 {
 }
-}   // namespace ns_std_Deque_const_iterator_dtor_OurReader
 
 // @f4 0x14148a030
 // Does nothing (an empty override or callback).
@@ -5468,12 +5436,10 @@ void std_Deque_const_iterator_dtor_Reader()
 }
 
 // @f4 0x14148a040
-namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor {
 // Does nothing (an empty override or callback).
 void std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor()
 {
 }
-}   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor
 
 // @f4 0x14148a050
 // Does nothing (an empty override or callback).
@@ -5482,12 +5448,10 @@ void std_Deque_iterator_dtor_OurReader()
 }
 
 // @f4 0x14148a060
-namespace ns_std_Deque_iterator_dtor_Reader {
 // Does nothing (an empty override or callback).
 void std_Deque_iterator_dtor_Reader()
 {
 }
-}   // namespace ns_std_Deque_iterator_dtor_Reader
 
 // @f4 0x14148a070
 // Does nothing (an empty override or callback).
@@ -5574,7 +5538,6 @@ void std_Tree_comp_dtor_Tset_traits(void* apArg1)
 }
 
 // @f4 0x14148a140
-namespace ns_std_auto_ptr_Json_CharReader_dtor {
 struct std_auto_ptr_Json_CharReader_dtor_VirtualTable
 {
     void* unk00;
@@ -5595,10 +5558,8 @@ extern "C" void std_auto_ptr_Json_CharReader_dtor(void* rcx)
         ((void (*)(void*, int32_t))method_ptr)(obj, 1);
     }
 }
-}   // namespace ns_std_auto_ptr_Json_CharReader_dtor
 
 // @f4 0x14148a160
-namespace ns_std_auto_ptr_Json_StreamWriter_dtor {
 struct RefCounted {
   virtual ~RefCounted();
 };
@@ -5613,10 +5574,8 @@ void std_auto_ptr_Json_StreamWriter_dtor(Holder *holder) {
     delete object;
   }
 }
-}   // namespace ns_std_auto_ptr_Json_StreamWriter_dtor
 
 // @f4 0x14148a180
-namespace ns_std_basic_ostringstream_dtor {
 extern "C" void* std_basic_ostringstream_vftable;
 extern "C" void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_dtor(void* self);
 extern "C" void* imp_1_basic_ostream_DU_char_traits_D_std_std_UEAA_XZ;
@@ -5633,7 +5592,6 @@ extern "C" void std_basic_ostringstream_dtor(void* self)
     std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_dtor(static_cast<uint8_t*>(self) - 0x80);
     reinterpret_cast<void(*)(void*)>(imp_1_basic_ostream_DU_char_traits_D_std_std_UEAA_XZ)(static_cast<uint8_t*>(self) - 0x78);
 }
-}   // namespace ns_std_basic_ostringstream_dtor
 
 // @f4 0x14148a1d0
 namespace ns_std_deque_dtor {
@@ -5814,7 +5772,6 @@ void std_vector_dtor_OurReader(void)
 }
 
 // @f4 0x14148a340
-namespace ns_std_vector_dtor_Reader {
 void std_vector_Tidy_Reader();
 
 void std_vector_dtor_Reader(void)
@@ -5822,7 +5779,6 @@ void std_vector_dtor_Reader(void)
     std_vector_Tidy_Reader();
     return;
 }
-}   // namespace ns_std_vector_dtor_Reader
 
 // @f4 0x14148a350
 void std_vector_Tidy_basic_string();
@@ -6428,12 +6384,10 @@ Json::Writer::~Writer()
 }   // namespace ns_Json_Writer_dtor
 
 // @f4 0x14148a9b0
-namespace ns_std_Iterator_base12_dtor {
 // Does nothing (an empty override or callback).
 void std_Iterator_base12_dtor()
 {
 }
-}   // namespace ns_std_Iterator_base12_dtor
 
 // @f4 0x14148a9c0
 // Does nothing (an empty override or callback).
@@ -6442,7 +6396,6 @@ void operator_delete_jsoncpp()
 }
 
 // @f4 0x14148a9d0
-namespace ns_Json_Value_CZString_operator_assign {
 struct CZStringSwap {
     char* cstr_;
     unsigned int storage_;
@@ -6458,7 +6411,6 @@ CZStringSwap* Json_Value_CZString_operator_assign(CZStringSwap* self, CZStringSw
 
     return self;
 }
-}   // namespace ns_Json_Value_CZString_operator_assign
 
 // @f4 0x14148aa20
 namespace ns_Json_OurReader_ErrorInfo_operator_assign {
@@ -6597,7 +6549,6 @@ std::_Iterator_base12& std_Iterator_base12_operator_assign(std::_Iterator_base12
 }   // namespace ns_std_Iterator_base12_operator_assign
 
 // @f4 0x14148aea0
-namespace ns_Json_Value_CZString_operator_eq {
 // Json_Value_CZString_operator_eq: compares two packed buffers: without data only the packed lengths are
 // compared; otherwise the lengths (low 2 bits ignored) must agree and the bytes must match.
 
@@ -6620,7 +6571,6 @@ bool PackedBuffer::Json_Value_CZString_operator_eq(const PackedBuffer& a_other) 
     }
     return memcmp(data, a_other.data, length) == 0;
 }
-}   // namespace ns_Json_Value_CZString_operator_eq
 
 // @f4 0x14148aef0
 namespace ns_Json_Value_operator_eq {
@@ -7262,12 +7212,10 @@ uint8_t* Object::std_Tree_unchecked_const_iterator_operator_mul() const
 }   // namespace ns_std_Tree_unchecked_const_iterator_operator_mul
 
 // @f4 0x14148bb80
-namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp {
 __int64 std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp
 
 // @f4 0x14148bb90
 __int64 std_Vector_const_iterator_operator_mul_basic_string(const __int64* value)
@@ -7276,12 +7224,10 @@ __int64 std_Vector_const_iterator_operator_mul_basic_string(const __int64* value
 }
 
 // @f4 0x14148bba0
-namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2 {
 __int64 std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2
 
 // @f4 0x14148bbb0
 __int64 std_Vector_iterator_operator_mul(const __int64* value)
@@ -7362,13 +7308,11 @@ Object& Object::std_Deque_iterator_operator_inc_Reader()
 }   // namespace ns_std_Deque_iterator_operator_inc_Reader
 
 // @f4 0x14148bc00
-namespace ns_std_String_const_iterator_operator_inc {
 // src: REASONED increments a 64-bit counter and returns its address.
 uint64_t* IncrementAndReturnCounter(uint64_t* counter) {
     ++*counter;
     return counter;
 }
-}   // namespace ns_std_String_const_iterator_operator_inc
 
 // @f4 0x14148bc10
 namespace ns_std_Tree_const_iterator_operator_inc_pair_Json_Value_CZString_int {
@@ -7610,7 +7554,6 @@ TreeIterator* TreeIterator::std_Tree_unchecked_const_iterator_operator_inc_pair(
 }   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_pair
 
 // @f4 0x14148be50
-namespace ns_std_Tree_unchecked_const_iterator_operator_inc_basic_string {
 // Stand-in tree node: three child links at 0x00/0x08/0x10 and a flag byte at 0x19.
 struct RebalanceNode {
     RebalanceNode* child0;
@@ -7648,7 +7591,6 @@ RebalanceNode* std_Tree_unchecked_const_iterator_operator_inc_basic_string(Rebal
     }
     return self;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_basic_string
 
 // @f4 0x14148beb0
 namespace ns_std_Vector_const_iterator_operator_inc_basic_string {
@@ -7756,7 +7698,6 @@ void* std_Tree_const_iterator_operator_dec_Json(void* apThis)
 }
 
 // @f4 0x14148bf40
-namespace ns_std_Tree_const_iterator_operator_dec_basic_string_char_traits {
 void std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits(void* apThis);
 
 void* std_Tree_const_iterator_operator_dec_basic_string_char_traits(void* apThis)
@@ -7764,7 +7705,6 @@ void* std_Tree_const_iterator_operator_dec_basic_string_char_traits(void* apThis
 	std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits(apThis);
 	return apThis;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_dec_basic_string_char_traits
 
 // @f4 0x14148bf60
 void std_Tree_unchecked_const_iterator_operator_dec_Json(void* apThis);
@@ -8153,7 +8093,6 @@ bool Json_Value_operator_ge()
 }
 
 // @f4 0x14148c5a0
-namespace ns_std_less_operator_call_char {
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string on the last two arguments is negative (a less-than functor). Name unknown.
@@ -8161,7 +8100,6 @@ bool std_less_operator_call_char(void* unused, void* a, void* b)
 {
     return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
 }
-}   // namespace ns_std_less_operator_call_char
 
 // @f4 0x14148c6d4
 void std_basic_ostringstream_scalar_deleting_dtor(void* p);
@@ -9312,7 +9250,6 @@ extern "C" void std_Tree_Lrotate_Json(Tree* self, Node* node)
 }   // namespace ns_std_Tree_Lrotate_Json
 
 // @f4 0x14148e090
-namespace ns_std_Tree_Lrotate_Tset_traits_basic_string {
 struct MapTreeNode {
     MapTreeNode* left;
     MapTreeNode* parent;
@@ -9342,7 +9279,6 @@ void std_Tree_Lrotate_Tset_traits_basic_string(MapTree* tree, MapTreeNode* where
     pivot->left = where;
     where->parent = pivot;
 }
-}   // namespace ns_std_Tree_Lrotate_Tset_traits_basic_string
 
 // @f4 0x14148e8f0
 // Pointer vector: make room for count more elements (std::vector::_Reserve pattern), growing by half.
@@ -9870,7 +9806,6 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp()
 }
 
 // @f4 0x14148f260
-namespace ns_std_vector_Xlen_OurReader {
 // std_vector_Xlen_OurReader: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -9878,7 +9813,6 @@ void std_vector_Xlen_OurReader()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_OurReader
 
 // @f4 0x14148f280
 // std_vector_Xlen_Reader: a std::vector growth check that failed: throws length_error("vector<T> too long").
@@ -9890,7 +9824,6 @@ void std_vector_Xlen_Reader()
 }
 
 // @f4 0x14148f2a0
-namespace ns_std_vector_Xlen_basic_string {
 // std_vector_Xlen_basic_string: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -9898,7 +9831,6 @@ void std_vector_Xlen_basic_string()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_basic_string
 
 // @f4 0x14148f2c0
 // std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp_2: a std::vector growth check that failed: throws length_error("vector<T> too long").
@@ -11489,13 +11421,11 @@ extern "C" DestStruct* std_deque_begin_Reader_jsoncpp_2(SourceStruct* src, DestS
 }   // namespace ns_std_deque_begin_Reader_jsoncpp_2
 
 // @f4 0x1414914e0
-namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp {
 void* std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp
 
 // @f4 0x1414914f0
 void* std_vector_begin_basic_string(void* src, void* dst)
@@ -11505,16 +11435,13 @@ void* std_vector_begin_basic_string(void* src, void* dst)
 }
 
 // @f4 0x141491500
-namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp_2 {
 void* std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp_2(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp_2
 
 // @f4 0x141491510
-namespace ns_Json_Value_begin_jsoncpp {
 // The optional-like result: value at 0, flag byte at 8.
 struct Result
 {
@@ -11555,7 +11482,6 @@ Result Something::Json_Value_begin_jsoncpp()
     flag = 1;
     return result;
 }
-}   // namespace ns_Json_Value_begin_jsoncpp
 
 // @f4 0x141491550
 namespace ns_Json_Value_begin_jsoncpp_2 {
@@ -14007,7 +13933,6 @@ bool Reader::decodeNumber(Token& token, Value& decoded) {
 }   // namespace ns_Json_Reader_decodeNumber_Value
 
 // @f4 0x141494d70
-namespace ns_Json_Value_empty {
 unsigned int Json_Value_size(void* object);
 
 // src: modding community (jsoncpp Json::Value layout: the type byte at +8)
@@ -14025,7 +13950,6 @@ bool Json_Value_empty(Value_141494d70* value)
     }
     return false;
 }
-}   // namespace ns_Json_Value_empty
 
 // @f4 0x141494eb0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_end_jsoncpp {

@@ -9,7 +9,6 @@
 #include "shared/Vector4.h"
 
 // @f4 0x141699630
-namespace ns_hkMath_quadReciprocal_hkQuaternionf {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkQuaternionf(const __m128* values)
 {
@@ -17,10 +16,8 @@ __m128 hkMath_quadReciprocal_hkQuaternionf(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkQuaternionf
 
 // @f4 0x141699650
-namespace ns_hkMath_quadReciprocalSquareRoot_hkQuaternionf {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkQuaternionf(const Vector4* vector)
 {
@@ -29,28 +26,22 @@ __m128 hkMath_quadReciprocalSquareRoot_hkQuaternionf(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkQuaternionf
 
 // @f4 0x141699680
-namespace ns_hkMath_sqrt_hkQuaternionf {
 // Reasoned: the square root of a float.
 float hkMath_sqrt_hkQuaternionf(float value)
 {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&value)));
 }
-}   // namespace ns_hkMath_sqrt_hkQuaternionf
 
 // @f4 0x1416996a0
-namespace ns_hkMath_quadFabs_hkQuaternionf {
 // src: reasoned; clears the sign bit of each lane (a vector absolute value). Name unknown.
 __m128 hkMath_quadFabs_hkQuaternionf(const __m128i* value)
 {
     return _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(*value, 1), 1));
 }
-}   // namespace ns_hkMath_quadFabs_hkQuaternionf
 
 // @f4 0x1416996c0
-namespace ns_hkMath_quadFloor_hkQuaternionf {
 extern "C" __m128 two23_hkQuaternionf;
 
 extern "C" __m128 hkMath_quadFloor_hkQuaternionf(__m128* self)
@@ -75,7 +66,6 @@ extern "C" __m128 hkMath_quadFloor_hkQuaternionf(__m128* self)
     xmm0 = _mm_or_ps(xmm0, xmm4);
     return xmm0;
 }
-}   // namespace ns_hkMath_quadFloor_hkQuaternionf
 
 // @f4 0x141699710
 namespace ns_hkMath_quadSinApproximation {
@@ -764,7 +754,6 @@ hkBool32 hkQuaternionf::isOk(float epsilon) const
 // @f4 0x14169bac0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkQuaternionf_setFlippedRotation {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -776,7 +765,6 @@ void setQuaternionfFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter 
     perpendicular.normalize<3>();
     rotation.m_vec.setXYZ_0(perpendicular);
 }
-}   // namespace ns_hkQuaternionf_setFlippedRotation
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

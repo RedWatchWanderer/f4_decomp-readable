@@ -380,7 +380,6 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_executeCpu
 
 // @f4 0x141e2fe10
-namespace ns_hclNormalsFlipper_flip_8_normals_hclUpdateSomeVertexFramesOperatorCpu {
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -424,7 +423,6 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N6.mul(f6);
     N7.mul(f7);
 }
-}   // namespace ns_hclNormalsFlipper_flip_8_normals_hclUpdateSomeVertexFramesOperatorCpu
 
 // @f4 0x141e31d90
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")

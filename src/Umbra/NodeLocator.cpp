@@ -6,7 +6,6 @@
 #include "shared/Vector3.h"
 
 // @f4 0x1428e2450
-namespace ns_Umbra_NodeLocator_findNode {
 struct KDTree
 {
     struct Node;
@@ -57,10 +56,8 @@ bool NodeLocator::findNode(const KDTree& tree, const AABB& bounds,
     }
     return Umbra_KDTraversal_Umbra_PointTraverse_1_next(locator, foundNode, slotAddress);
 }
-}   // namespace ns_Umbra_NodeLocator_findNode
 
 // @f4 0x1429028d0
-namespace ns_Umbra_NodeLocator_ctor {
 namespace Umbra
 {
 
@@ -153,4 +150,3 @@ KDTreePointLocator::KDTreePointLocator()
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_NodeLocator_ctor

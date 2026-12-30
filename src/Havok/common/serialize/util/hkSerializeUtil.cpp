@@ -1055,7 +1055,6 @@ Object* hkBinaryTagfile_Header_ctor(Object* apThis)
 }   // namespace ns_hkBinaryTagfile_Header_ctor
 
 // @f4 0x141503070
-namespace ns_hkXmlTagfile_Header_ctor {
 extern "C" {
     void hkStringPtr_ctor(void* param);
 }
@@ -1076,7 +1075,6 @@ void* hkXmlTagfile_Header_ctor(TargetObject* self) {
     self->field_0x24 = 0x80000000;
     return self;
 }
-}   // namespace ns_hkXmlTagfile_Header_ctor
 
 // @f4 0x1415030a0
 namespace ns_hkPackfileWriter_Options_ctor_hkSerializeUtil {
@@ -2865,7 +2863,6 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getWithDefault(void)
 }
 
 // @f4 0x141504860
-namespace ns_hkArrayBase_unsigned_short_indexOf {
 // hkArray<hkUint16>.
 struct UInt16Array {
     uint16_t* data;  // 00
@@ -2891,7 +2888,6 @@ int32_t UInt16Array::hkArrayBase_unsigned_short_indexOf(const uint16_t& value, i
     }
     return -1;
 }
-}   // namespace ns_hkArrayBase_unsigned_short_indexOf
 
 // @f4 0x1415048a0
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
@@ -2903,7 +2899,6 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_insert(void)
 }
 
 // @f4 0x1415048b0
-namespace ns_hkDataObject_isNull {
 class NiObject {
 public:
     bool hkDataObject_isNull();
@@ -2915,7 +2910,6 @@ bool NiObject::hkDataObject_isNull()
 {
     return vtable == 0;
 }
-}   // namespace ns_hkDataObject_isNull
 
 // @f4 0x1415048c0
 namespace ns_PeekStreamReader_isOk {
@@ -3285,7 +3279,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }   // namespace ns_hkRefPtr_hkResource_setAndDontIncrementRefCount
 
 // @f4 0x141504cd0
-namespace ns_ForwardingPackfileListerer_wrapObject {
 struct CountedObject
 {
     uint64_t unk00;
@@ -3320,4 +3313,3 @@ CountedObject** ForwardingPackfileListerer_wrapObject(SourceObject* source, Coun
     }
     return out;
 }
-}   // namespace ns_ForwardingPackfileListerer_wrapObject

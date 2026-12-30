@@ -1132,7 +1132,6 @@ void init_bhkConvert_vHk2BSScaleSC_ScriptEffect()
 }
 
 // @f4 0x142bd5e80
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1147,7 +1146,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect
 
 // @f4 0x142bd5ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect {

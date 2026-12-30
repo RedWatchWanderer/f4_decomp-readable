@@ -199,7 +199,6 @@ void hkVectorNf::setMul(const hkSimdFloat32& s, const hkVectorNf& v)
 }   // namespace ns_hkVectorNf_setMul
 
 // @f4 0x1419b8dd0
-namespace ns_hkVectorNf_mul {
 // addr: 0x1419b8dd0
 // src: reasoned name
 
@@ -218,7 +217,6 @@ void hkVectorNf_mul(Struct* array, const float* factors)
         _mm_store_ps(p, _mm_mul_ps(_mm_load_ps(p), _mm_load_ps(factors)));
     }
 }
-}   // namespace ns_hkVectorNf_mul
 
 // @f4 0x1419b8e10
 namespace ns_hkVectorNf_dot {
@@ -356,7 +354,6 @@ hkBool hkVectorNf::equalsStrided(const hkReal* ele, int size, int stride, hkReal
 }   // namespace ns_hkVectorNf_equalsStrided
 
 // @f4 0x1419b8f70
-namespace ns_hkVectorNf_lengthSquared {
 struct Vector4Array
 {
     __m128* data;
@@ -386,7 +383,6 @@ __m128* hkVectorNf_lengthSquared(Vector4Array* array, __m128* out)
     *out = quarter;
     return out;
 }
-}   // namespace ns_hkVectorNf_lengthSquared
 
 // @f4 0x1419b9160
 namespace ns_hkVectorNf_set {

@@ -8,7 +8,6 @@
 #include <chrono>
 
 // @f4 0x1426c5310
-namespace ns_bnet_SessionExternalAccountInfo_ctor_FixedString {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);          // src: import table (buffer release)
 
 // src: RTTI (bnet fixed-string types built from the game's constructors)
@@ -71,4 +70,3 @@ Record::Record(LongString a, ShortString b, MediumString c, MediumString d)
 {
 }
 }
-}   // namespace ns_bnet_SessionExternalAccountInfo_ctor_FixedString

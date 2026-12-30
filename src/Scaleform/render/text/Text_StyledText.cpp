@@ -8493,7 +8493,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_Text_Paragraph_
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_GetSize
 
 // @f4 0x14227cc70
-namespace ns_Scaleform_Render_Text_Paragraph_GetStartIndex {
 struct Record
 {
     unsigned __int64 unk00;
@@ -8509,7 +8508,6 @@ unsigned __int64 Scaleform_Render_Text_Paragraph_GetStartIndex(const Record* rec
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_GetStartIndex
 
 // @f4 0x14227cc80
 __int64 Scaleform_Render_Text_Paragraph_GetText(const __int64* value)
@@ -10492,7 +10490,6 @@ bool Scaleform_ConstructorMov_IsMovable_Text()
 }
 
 // @f4 0x14227ecd0
-namespace ns_Scaleform_Render_Text_StyledText_IsNewLine0D {
 struct UnkObject {
     uint8_t unk00[0x40];
     uint8_t flags;
@@ -10502,7 +10499,6 @@ uint32_t Scaleform_Render_Text_StyledText_IsNewLine0D(const UnkObject* obj)
 {
     return (obj->flags >> 1) & 1;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_IsNewLine0D
 
 // @f4 0x14227ece0
 namespace ns_Scaleform_ArrayBase_Last_Text_StyledText {

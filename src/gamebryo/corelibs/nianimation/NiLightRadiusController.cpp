@@ -9,7 +9,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141c3cd70
-namespace ns_NiLightRadiusController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -52,7 +51,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
     NiFloatInterpController_CopyMembers(self, obj, arg);
     return obj;
 }
-}   // namespace ns_NiLightRadiusController_CreateClone
 
 // @f4 0x141c3ce50
 void NiFloatInterpController_LoadBinary();
@@ -215,7 +213,6 @@ bool Controller::NiLightRadiusController_InterpTargetIsCorrectType(Object* objec
 }   // namespace ns_NiLightRadiusController_InterpTargetIsCorrectType
 
 // @f4 0x141c3d110
-namespace ns_NiLightRadiusController_GetTargetFloatValue {
 struct Data_141c3d110 {
     char unk000[0x138];
     unsigned int value;  // 138
@@ -234,7 +231,6 @@ void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object,
         *result = data->value;
     }
 }
-}   // namespace ns_NiLightRadiusController_GetTargetFloatValue
 
 // @f4 0x141c3d130
 void NiLightRadiusController_CreateObject();

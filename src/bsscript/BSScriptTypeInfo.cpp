@@ -86,7 +86,6 @@ uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjType
 }   // namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo
 
 // @f4 0x1426fcbc0
-namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo {
 // Sets a tag/handle: bit 0 of an existing non-zero handle is set when asked,
 // otherwise a small default code is stored. Returns the destination.
 uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* handle, bool setBit)
@@ -107,7 +106,6 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
     }
     return out;
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo
 
 // @f4 0x1426fcc00
 namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo {
@@ -252,7 +250,6 @@ StructTypeInfo* TypeInfo::GetStructTypeInfo() const
 }   // namespace ns_BSScript_TypeInfo_GetStructTypeInfo
 
 // @f4 0x1426fcd00
-namespace ns_BSScript_TypeInfo_GetArrayObjectTypeInfo {
 struct Castable
 {
     virtual void unk00();
@@ -287,7 +284,6 @@ Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
     }
     return 0;
 }
-}   // namespace ns_BSScript_TypeInfo_GetArrayObjectTypeInfo
 
 // @f4 0x1426fcd60
 namespace ns_BSScript_TypeInfo_GetArrayStructTypeInfo {
@@ -316,7 +312,6 @@ int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
 }   // namespace ns_BSScript_TypeInfo_GetArrayStructTypeInfo
 
 // @f4 0x1426fcdc0
-namespace ns_BSScript_IComplexType_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -327,7 +322,6 @@ void BSScript_IComplexType_dtor(void* self)
 {
     *(void**)self = BSScript_IComplexType_vftable;
 }
-}   // namespace ns_BSScript_IComplexType_dtor
 
 // @f4 0x1426fcdd0
 namespace ns_BSSwap_BSScript_IComplexType {
@@ -341,13 +335,11 @@ void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
 }   // namespace ns_BSSwap_BSScript_IComplexType
 
 // @f4 0x1426fcde0
-namespace ns_std_move_BSScript_IComplexType {
 // Returns the object it is handed unchanged.
 void* std_move_BSScript_IComplexType(void* object)
 {
     return object;
 }
-}   // namespace ns_std_move_BSScript_IComplexType
 
 // @f4 0x1426fcdf0
 namespace ns_BSScript_IComplexType_scalar_deleting_dtor {

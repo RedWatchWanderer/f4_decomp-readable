@@ -4,7 +4,6 @@
 #include "types/BSShaderMaterial.h"
 
 // @f4 0x14288a650
-namespace ns_BSWaterShaderMaterial_DoIsCopy {
 
 struct WaterParameterVector {
     float x, y, z, w;
@@ -79,4 +78,3 @@ bool BSWaterShaderMaterial::DoIsCopy(const BSShaderMaterial* other)
            options[1] == water->options[1] &&
            screenSpaceReflections == water->screenSpaceReflections;
 }
-}   // namespace ns_BSWaterShaderMaterial_DoIsCopy

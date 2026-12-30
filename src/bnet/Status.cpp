@@ -13,7 +13,6 @@
 #include "shared/JsonBuilder.h"
 
 // @f4 0x1426141b0
-namespace ns_bnet_Status_GetExtServerStatus {
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
 namespace bnet
@@ -98,10 +97,8 @@ AsyncOperationProxy bnet_Status_GetExtServerStatus(int aiType, const void* apDat
     return bnet_g_bnet->bnet_Network_Push(JobPtr(RequestPtr(new (bnet_impl_Memory_s_allocator(sizeof(Request))) Request(Tag(), aiType, apData))));
 }
 }
-}   // namespace ns_bnet_Status_GetExtServerStatus
 
 // @f4 0x1426142c0
-namespace ns_bnet_Status_StatusEntryValueStringToEnum {
 extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char*, const char*);
 
 extern const char str_Up[];
@@ -152,7 +149,6 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
     result->hasValue = 0;
     return result;
 }
-}   // namespace ns_bnet_Status_StatusEntryValueStringToEnum
 
 // @f4 0x142695b90
 void bnet_impl_FixedVector_dtor_Status(void* apArg1, int apArg2);
@@ -169,7 +165,6 @@ void* bnet_Status_ExtServerStatusResult_scalar_deleting_dtor(void* apArg1, int a
 }
 
 // @f4 0x142695bc0
-namespace ns_bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor {
 
 extern "C" void operator_delete_BGSAIWorldLocation(void* p);
 
@@ -202,4 +197,3 @@ void* bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor(HttpRequest* p,
     return p;
 }
 
-}   // namespace ns_bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor

@@ -4,7 +4,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x142b530a0
-namespace ns_atexit_sEffectSettingFactory {
 // Destroys the global ConcreteFormFactory<EffectSetting, 21>: clears the factory slot of form type 21 (0x15), then
 // destroys the base part.  src: RTTI (the vtable it stores)
 
@@ -33,4 +32,3 @@ void atexit_sEffectSettingFactory()
 {
     sEffectSettingFactory.ConcreteFormFactory<EffectSetting, 21>::~ConcreteFormFactory();
 }
-}   // namespace ns_atexit_sEffectSettingFactory

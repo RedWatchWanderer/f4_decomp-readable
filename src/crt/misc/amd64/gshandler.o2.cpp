@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142937690
-namespace ns_GSHandlerCheck {
 struct Record {
     char pad00[0x38];
     void* extra;  // 38
@@ -19,4 +18,3 @@ uint32_t GSHandlerCheck(void* a, void* b, void* c, Record* record)
     GSHandlerCheckCommon(b, record, record->extra);
     return 1;
 }
-}   // namespace ns_GSHandlerCheck

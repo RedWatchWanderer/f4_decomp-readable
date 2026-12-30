@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141bc8730
-namespace ns_NiGeometry_ctor_NiGeometryData {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 struct RefObject
@@ -60,4 +59,3 @@ NiGeometry::NiGeometry(RefObject* data) : spData(data), m_spSkinInstance_m_pObje
     spB.Reset();
     spA.Reset();
 }
-}   // namespace ns_NiGeometry_ctor_NiGeometryData

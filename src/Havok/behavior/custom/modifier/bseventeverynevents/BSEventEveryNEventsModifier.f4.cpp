@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f66c90
-namespace ns_BSEventEveryNEventsModifier_ctor_2 {
 // BSEventEveryNEventsModifier copy constructor (src: RTTI vtable names stored). Copies the
 // two events and the counting settings.
 
@@ -125,4 +124,3 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(const BSEventEveryNEven
     randomize = o.randomize;
     flags.bits |= 3;
 }
-}   // namespace ns_BSEventEveryNEventsModifier_ctor_2

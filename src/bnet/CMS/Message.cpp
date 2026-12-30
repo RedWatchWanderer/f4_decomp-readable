@@ -6,7 +6,6 @@
 #include "shared/Quad.h"
 
 // @f4 0x142693360
-namespace ns_bnet_CMS_Message_ctor {
 extern void bnet_impl_detail_FixedString_Append_500_uint64(void *, const char *, size_t);
 extern void bnet_impl_detail_FixedString_Append_33_uint64(void *, const char *, size_t);
 
@@ -94,7 +93,6 @@ Message::Message(const Message &other)
       m_lastEditor(other.m_lastEditor), m_languageCode(other.m_languageCode) {}
 } // namespace CMS
 } // namespace bnet
-}   // namespace ns_bnet_CMS_Message_ctor
 
 // @f4 0x1426935f0
 namespace ns_bnet_CMS_Message_ctor_2 {

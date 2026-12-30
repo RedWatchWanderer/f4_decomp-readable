@@ -24,7 +24,6 @@ void raise_securityfailure(EXCEPTION_POINTERS* pointers)
 }
 
 // @f4 0x142937490
-namespace ns_report_rangecheckfailure {
 struct Value {
     uint64_t x;
 };
@@ -35,4 +34,3 @@ void* report_rangecheckfailure(Value v)
 {
     return report_securityfailure(8);
 }
-}   // namespace ns_report_rangecheckfailure

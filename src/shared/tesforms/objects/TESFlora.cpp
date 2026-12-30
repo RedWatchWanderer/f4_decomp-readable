@@ -13,7 +13,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x1403134f0
-namespace ns_TESFlora_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -27,10 +26,8 @@ PairB220* TESFlora_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     self->second = second;
     return self;
 }
-}   // namespace ns_TESFlora_lambda_3763db3e_ctor
 
 // @f4 0x140313510
-namespace ns_TESFlora_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -53,17 +50,14 @@ bool HolderStub::TESFlora_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESFlora_lambda_3763db3e_operator_call
 
 // @f4 0x140313550
-namespace ns_TESFlora_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESFlora_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESFlora_lambda_3917b636_ctor
 
 // @f4 0x140313560
 namespace ns_TESFlora_lambda_3917b636_operator_call {
@@ -427,7 +421,6 @@ bool TESFlora::GetActivateText(ObjectReference* reference, BSString& text)
 }   // namespace ns_TESFlora_GetActivateText
 
 // @f4 0x1403139d0
-namespace ns_TESFlora_CalculateDoFavor {
 struct Source
 {
     uint8_t unknown000[0x300];
@@ -451,7 +444,6 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
     }
     return 0;
 }
-}   // namespace ns_TESFlora_CalculateDoFavor
 
 // @f4 0x140313a60
 namespace ns_TESFlora_lambda_69724dd4_operator_call {
@@ -935,7 +927,6 @@ void init_DEG_1_TESFlora()
 }   // namespace ns_init_DEG_1_TESFlora
 
 // @f4 0x1429c34f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora {
 extern unsigned char EmptyIdentifierSC_TESFlora[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -943,7 +934,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESFlora, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora
 
 // @f4 0x1429c3500
 extern unsigned char FLORregister[];
@@ -1060,7 +1050,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFlora()
 }
 
 // @f4 0x142b63d10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFlora {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -1079,7 +1068,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFlora
 
 // @f4 0x142b63db0
 namespace ns_atexit_sFloraFactory {

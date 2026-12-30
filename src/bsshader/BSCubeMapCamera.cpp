@@ -81,7 +81,6 @@ void BSCubeMapCamera::BSCubeMapCamera_dtor()
 }   // namespace ns_BSCubeMapCamera_dtor
 
 // @f4 0x14288aeb0
-namespace ns_BSCubeMapCamera_Click {
 void BSCubeMapCamera_ClickCubeMap(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5);
 
 // Forwards all five arguments to BSCubeMapCamera_ClickCubeMap.
@@ -89,7 +88,6 @@ void BSCubeMapCamera_Click(void* self, void* aeFaceEnableFlags, void* abSilhouet
 {
 	BSCubeMapCamera_ClickCubeMap(self, aeFaceEnableFlags, abSilhouette, abClearScene, abLODOnly);
 }
-}   // namespace ns_BSCubeMapCamera_Click
 
 // @f4 0x14288aed0
 namespace ns_BSCubeMapCamera_SetupTransformation {

@@ -3,7 +3,6 @@
 
 // @f4 0x1423ff900
 #pragma push_macro("SF_NOVTABLE")
-namespace ns_Scaleform_Render_ShapeDataFloatMP_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
 #define SF_NOVTABLE __declspec(novtable)
 
@@ -319,5 +318,4 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ShapeDataFloatMP_ctor
 #pragma pop_macro("SF_NOVTABLE")

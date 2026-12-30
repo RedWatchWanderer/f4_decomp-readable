@@ -59,7 +59,6 @@ Object* PathingRequestFlee_ctor_2(Object* apThis, Source* apOther)
 }   // namespace ns_PathingRequestFlee_ctor_2
 
 // @f4 0x140791f60
-namespace ns_PathingRequestFlee_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -72,7 +71,6 @@ void* PathingRequestFlee_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlee_operator_assign
 
 // @f4 0x140791f90
 namespace ns_PathingRequestFlee_CopyTo {
@@ -502,7 +500,6 @@ Result1* BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create()
 
 // @f4 0x140792490
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -513,7 +510,6 @@ void BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy(void*, BSPath
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a660e0

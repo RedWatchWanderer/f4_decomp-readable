@@ -245,7 +245,6 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
 }   // namespace ns_hkXmlParser_expandNode
 
 // @f4 0x141944d80
-namespace ns_extractAttributes {
 const char* eatWhite(const char* s);
 
 struct AttrPair {
@@ -287,7 +286,6 @@ hkResult parseAttributes(const char* s, hkArray<AttrPair>& attrs) {
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_extractAttributes
 
 // @f4 0x141945570
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_dtor {

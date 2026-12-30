@@ -156,7 +156,6 @@ bool BSRangeNode_RegisterStreamables()
 }
 
 // @f4 0x141cbfec0
-namespace ns_BSRangeNode_SaveBinary {
 // src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
 class RangeNodeBinaryStream {
 public:
@@ -203,7 +202,6 @@ void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
     value = node->unk141;
     RangeNodeSaveBinary(stream, value);
 }
-}   // namespace ns_BSRangeNode_SaveBinary
 
 // @f4 0x141cbff70
 namespace ns_BSRangeNode_IsEqual {
@@ -565,14 +563,12 @@ uint8_t Object::BSRangeNode_QCurrent() const
 }   // namespace ns_BSRangeNode_QCurrent
 
 // @f4 0x141cc0320
-namespace ns_BSRangeNode_SetMax {
 struct Obj {
     char m_pad[0x143];
     unsigned char m_value;
 };
 
 void BSRangeNode_SetMax(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace ns_BSRangeNode_SetMax
 
 // @f4 0x141cc0330
 namespace ns_BSRangeNode_SetMin {

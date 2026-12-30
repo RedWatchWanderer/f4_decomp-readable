@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1402fbe60
-namespace ns_BGSMod_Property_Mod_Compare {
 // Tolerance inside which two float values count as the same value.
 extern const float real_3a83126f;
 
@@ -82,4 +81,3 @@ namespace Property
     }
 }
 }
-}   // namespace ns_BGSMod_Property_Mod_Compare

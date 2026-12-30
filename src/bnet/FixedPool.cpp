@@ -127,7 +127,6 @@ void* bnet_impl_FixedPool_152_50_Allocate(FixedPoolImpl* self) {
 }   // namespace ns_bnet_impl_FixedPool_152_50_Allocate
 
 // @f4 0x1425ea0c0
-namespace ns_bnet_impl_FixedPool_432_50_Deallocate {
 struct PoolBlock
 {
     uint64_t storage[54];
@@ -163,10 +162,8 @@ void BlockPool::bnet_impl_FixedPool_432_50_Deallocate(void* block)
         release(block);
     }
 }
-}   // namespace ns_bnet_impl_FixedPool_432_50_Deallocate
 
 // @f4 0x1425ea110
-namespace ns_bnet_impl_FixedPool_152_50_Deallocate {
 void bnet_impl_FixedPool_152_50_Deallocate(void *object, void *value) {
   char *bytes = static_cast<char *>(object);
   char *entry = static_cast<char *>(value);
@@ -183,7 +180,6 @@ void bnet_impl_FixedPool_152_50_Deallocate(void *object, void *value) {
     count = 0;
   }
 }
-}   // namespace ns_bnet_impl_FixedPool_152_50_Deallocate
 
 // @f4 0x1425ea430
 // Returns the fixed value 0x1b0; what the value means is not known yet.

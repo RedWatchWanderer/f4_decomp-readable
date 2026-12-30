@@ -494,7 +494,6 @@ void ActiveEffectReferenceEffectController::SaveGame(BGSSaveGameBuffer* apSaveGa
 }   // namespace ns_ActiveEffectReferenceEffectController_SaveGame
 
 // @f4 0x140c7e320
-namespace ns_GetWeaponHelper {
 class RefCounted {
 public:
     virtual ~RefCounted();
@@ -526,4 +525,3 @@ uint64_t GetWeaponHelper(ActorHandle* actor, void* unused) {
     LookupResult result;
     return Actor_GetCurrentWeapon(actor, &result, id)->value;
 }
-}   // namespace ns_GetWeaponHelper

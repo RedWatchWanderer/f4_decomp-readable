@@ -1728,7 +1728,6 @@ void BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink(EventSinkLists* sou
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink
 
 // @f4 0x140a305b0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1742,7 +1741,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a30610
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent {
@@ -1893,7 +1891,6 @@ void init_DEG_1_HUDExperienceMeter()
 }   // namespace ns_init_DEG_1_HUDExperienceMeter
 
 // @f4 0x142a79e20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter {
 extern unsigned char EmptyIdentifierSC_HUDExperienceMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1901,7 +1898,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDExperienceMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter
 
 // @f4 0x142a79e90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter {
@@ -1979,7 +1975,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDExperienceMeter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDExperienceMeter
 
 // @f4 0x142bc89f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExperienceMeter {
 struct HandleReference
 {
     virtual ~HandleReference();
@@ -2006,4 +2001,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
             object->DeleteThis();
     } while (--index >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExperienceMeter

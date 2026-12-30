@@ -4072,7 +4072,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CalcContainerWeight>(
 }   // namespace ns_BGSInventoryItem_ForEachStack_CalcContainerWeight
 
 // @f4 0x14042a5b0
-namespace ns_NiPoint3_CloseEnough {
 struct NiPoint3_CloseEnough_Vector {
     float x;
     float y;
@@ -4087,10 +4086,8 @@ bool NiPoint3_CloseEnough(const NiPoint3_CloseEnough_Vector* first, const NiPoin
     }
     return false;
 }
-}   // namespace ns_NiPoint3_CloseEnough
 
 // @f4 0x14042b060
-namespace ns_BGSInventoryList_GetCacheDirty {
 extern "C" {
     extern float BGSInventoryList_CACHED_WEIGHT_DIRTY;
 }
@@ -4109,4 +4106,3 @@ extern "C" bool BGSInventoryList_GetCacheDirty(const TargetStruct* self)
     }
     return false;
 }
-}   // namespace ns_BGSInventoryList_GetCacheDirty

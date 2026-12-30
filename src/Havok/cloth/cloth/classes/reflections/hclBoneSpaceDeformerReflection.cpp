@@ -6,53 +6,39 @@
 #include <stddef.h>
 
 // @f4 0x141e06160
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock
 
 // @f4 0x141e06170
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerThreeBlendEntryBlock {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerThreeBlendEntryBlock() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerThreeBlendEntryBlock
 
 // @f4 0x141e06180
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerTwoBlendEntryBlock {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerTwoBlendEntryBlock() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerTwoBlendEntryBlock
 
 // @f4 0x141e06190
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerOneBlendEntryBlock {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerOneBlendEntryBlock() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerOneBlendEntryBlock
 
 // @f4 0x141e061a0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockP {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockP() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockP
 
 // @f4 0x141e061b0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPN {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPN() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPN
 
 // @f4 0x141e061c0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT
 
 // @f4 0x141e061d0
 // Empty stub: returns immediately without touching any state.
@@ -60,39 +46,29 @@ void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB() {
 }
 
 // @f4 0x141e061e0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedP {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedP() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedP
 
 // @f4 0x141e061f0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPN {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPN() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPN
 
 // @f4 0x141e06200
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNT {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNT() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNT
 
 // @f4 0x141e06210
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNTB {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNTB() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNTB
 
 // @f4 0x141e06220
-namespace ns_finishLoadedObjecthclBoneSpaceDeformer {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclBoneSpaceDeformer() {
 }
-}   // namespace ns_finishLoadedObjecthclBoneSpaceDeformer
 
 // @f4 0x141e06230
 namespace ns_cleanupLoadedObjecthclBoneSpaceDeformer {
@@ -106,7 +82,6 @@ void cleanupLoadedObjecthclBoneSpaceDeformer(void)
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformer
 
 // @f4 0x141e06240
-namespace ns_hclBoneSpaceDeformer_operator_new {
 // src: PC_PDB_2019 0x141e06240
 class hclBoneSpaceDeformer {
 public:
@@ -117,7 +92,6 @@ void * hclBoneSpaceDeformer::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hclBoneSpaceDeformer_operator_new
 
 // @f4 0x141e06250
 namespace ns_hclBoneSpaceDeformer_operator_delete {

@@ -35,7 +35,6 @@ void BSNavmeshTriangleEdgePortal_Write(const char* record, Stream* stream)
 }   // namespace ns_BSNavmeshTriangleEdgePortal_Write
 
 // @f4 0x14250ffb0
-namespace ns_BSNavmeshTriangleEdgePortal_Read {
 class DispatchInterface_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -109,10 +108,8 @@ uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
     *reinterpret_cast<uint8_t*>(self + 0x6) = 3;
     return callResult3;
 }
-}   // namespace ns_BSNavmeshTriangleEdgePortal_Read
 
 // @f4 0x142510020
-namespace ns_BSNavmeshTriangleEdgePortal_FixupNumericID {
 struct Visitor {
     virtual void Unused0();
     virtual void Visit(void* object);
@@ -123,7 +120,6 @@ void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* visitor)
 {
     visitor->Visit(object);
 }
-}   // namespace ns_BSNavmeshTriangleEdgePortal_FixupNumericID
 
 // @f4 0x142510040
 struct BSNavmeshTriangleEdgePortal
@@ -149,7 +145,6 @@ bool BSNavmeshTriangleEdgePortal::IsValid() const
 }
 
 // @f4 0x142510070
-namespace ns_BSNavmeshTriangleDoorPortal_Write {
 struct Cls {
     void* unk00;
     uint16_t unk08;
@@ -183,7 +178,6 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
     Vtbl* v3 = *obj;
     reinterpret_cast<void(*)(void*, int)>(v3->unk20)(obj, 0);
 }
-}   // namespace ns_BSNavmeshTriangleDoorPortal_Write
 
 // @f4 0x1425100e0
 namespace ns_BSNavmeshTriangleDoorPortal_Read {

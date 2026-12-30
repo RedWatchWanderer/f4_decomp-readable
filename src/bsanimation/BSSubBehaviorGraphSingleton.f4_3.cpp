@@ -11,7 +11,6 @@
 #include "types/LoadedBehavior.h"
 
 // @f4 0x141713d30
-namespace ns_SharedBehaviorGraphData_dtor {
 class hkbStateMachine;
 class hkbBehaviorGraph;
 class BShkbGlobalTransitionData : public hkReferencedObject {};
@@ -68,4 +67,3 @@ struct SharedBehaviorGraphData {
 };
 // src: PC_PDB_2019 0x141713d30
 SharedBehaviorGraphData::~SharedBehaviorGraphData() {}
-}   // namespace ns_SharedBehaviorGraphData_dtor

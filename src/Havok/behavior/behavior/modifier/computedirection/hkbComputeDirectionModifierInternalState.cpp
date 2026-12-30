@@ -106,7 +106,6 @@ void hkbComputeDirectionModifier_setInternalState(Dest* dest, Source* src)
 }   // namespace ns_hkbComputeDirectionModifier_setInternalState
 
 // @f4 0x141fca420
-namespace ns_hkbComputeDirectionModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -123,7 +122,6 @@ Object* hkbComputeDirectionModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbComputeDirectionModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbComputeDirectionModifierInternalState_ctor
 
 // @f4 0x141fca440
 namespace ns_hkbComputeDirectionModifierInternalState_operator_new_2 {

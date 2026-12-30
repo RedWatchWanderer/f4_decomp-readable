@@ -132,7 +132,6 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 }   // namespace ns_SleepWaitMenu_OnButtonEventRelease
 
 // @f4 0x1412b1470
-namespace ns_SleepWaitMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void SleepWaitMenu_MapCodeObjectFunctions(void* apArg1)
@@ -140,7 +139,6 @@ void SleepWaitMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "Accept", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "Cancel", 1);
 }
-}   // namespace ns_SleepWaitMenu_MapCodeObjectFunctions
 
 // @f4 0x1412b14b0
 namespace ns_SleepWaitMenu_Call {
@@ -189,7 +187,6 @@ void SleepWaitMenu::Call(const FunctionParams& params)
 }   // namespace ns_SleepWaitMenu_Call
 
 // @f4 0x1412b1650
-namespace ns_SleepWaitMenu_ProcessEvent {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18;
@@ -204,7 +201,6 @@ int CopyRecordByte(Record* record, const unsigned char* value)
     record->value = *value;
     return 0;
 }
-}   // namespace ns_SleepWaitMenu_ProcessEvent
 
 // @f4 0x1412b1660
 namespace ns_SleepWaitMenu_UpdateCurrentTime {
@@ -514,7 +510,6 @@ uint32_t SleepWaitMenu_lambda_351f9c8f_operator_call(Functor* self, Form** form)
 }   // namespace ns_SleepWaitMenu_lambda_351f9c8f_operator_call
 
 // @f4 0x1412b1d50
-namespace ns_Find_HoursPassed_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -529,7 +524,6 @@ int32_t Find_HoursPassed_Event_ArrayEqualFunctor(BSTPointerArray* array, void* c
     }
     return index;
 }
-}   // namespace ns_Find_HoursPassed_Event_ArrayEqualFunctor
 
 // @f4 0x1412b1da0
 namespace ns_Find_BSTEventSink_HoursPassed_Event {
@@ -601,7 +595,6 @@ bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& array, BSTEventSinkHoursPa
 }   // namespace ns_IsInArray_BSTEventSink_HoursPassed_Event
 
 // @f4 0x1412b1eb0
-namespace ns_BSTGlobalEvent_RegisterSink_BGSAppPausedEvent {
 struct RegistryEntry;
 struct RegistryStorage;
 struct RegistryKey;
@@ -631,7 +624,6 @@ RegistryEntry* BSTGlobalEvent_RegisterSink_BGSAppPausedEvent(const RegistryKey* 
 
     return BSTEventSource_BGSAppPausedEvent_RegisterSink(&registry->entries, key);
 }
-}   // namespace ns_BSTGlobalEvent_RegisterSink_BGSAppPausedEvent
 
 // @f4 0x1412b1f20
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_ctor {
@@ -857,7 +849,6 @@ void* BSTEventSink<BGSAppPausedEvent>::BSTEventSink_BGSAppPausedEvent_scalar_del
 }   // namespace ns_BSTEventSink_BGSAppPausedEvent_scalar_deleting_dtor
 
 // @f4 0x1412b2230
-namespace ns_SleepWaitMenu_scalar_deleting_dtor {
 extern "C" void SleepWaitMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -877,7 +868,6 @@ void *ObjectStub::SleepWaitMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_SleepWaitMenu_scalar_deleting_dtor
 
 // @f4 0x1412b2270
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Add {
@@ -1463,7 +1453,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepW
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu
 
 // @f4 0x142aceca0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SleepWaitMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1471,7 +1460,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SleepWaitMenu
 
 // @f4 0x142acecb0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1553,7 +1541,6 @@ void init_DEG_1_SleepWaitMenu()
 }   // namespace ns_init_DEG_1_SleepWaitMenu
 
 // @f4 0x142aced80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu {
 extern unsigned char EmptyIdentifierSC_SleepWaitMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1561,7 +1548,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SleepWaitMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu
 
 // @f4 0x142aced90
 extern const float real_3f800000;

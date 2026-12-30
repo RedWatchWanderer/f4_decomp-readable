@@ -476,7 +476,6 @@ void ColorSource::IMovementState_GetMaxRotationSpeed(const ColorRamp& ramp, Colo
 }   // namespace ns_IMovementState_GetMaxRotationSpeed
 
 // @f4 0x1424cba60
-namespace ns_IMovementState_CanStrafe {
 // src: reasoned name (Havok behavior predicate wrapper); lets the object fill
 // a value buffer, then validates that value against a reference.
 
@@ -505,7 +504,6 @@ bool IMovementState_CanStrafe(ValueOwner* self)
         return true;
     return false;
 }
-}   // namespace ns_IMovementState_CanStrafe
 
 // @f4 0x1424cbac0
 namespace ns_IMovementState_RequestedMoving {
@@ -698,7 +696,6 @@ float IMovementState_NormalizeSpeed(ProbeSource* source, float value)
 }   // namespace ns_IMovementState_NormalizeSpeed
 
 // @f4 0x1424cbc30
-namespace ns_IMovementState_DenormalizeSpeed {
 // IMovementState_DenormalizeSpeed: evaluates a value at a_time from the object's curve: fills a zeroed curve
 // description (slot 10) and, when that succeeds, samples it with the object's mode flag
 // (slot 31); returns 0 otherwise.
@@ -761,7 +758,6 @@ float CurveSource::IMovementState_DenormalizeSpeed(float a_time)
     }
     return value;
 }
-}   // namespace ns_IMovementState_DenormalizeSpeed
 
 // @f4 0x1424cbcb0
 namespace ns_IMovementState_DenormalizeMaxRotationSpeed {
@@ -998,21 +994,17 @@ float NullMovementState_DoGetMovementSpeed()
 }
 
 // @f4 0x1424cbf50
-namespace ns_NullMovementState_DoGetAnimationSpeed {
 // Always returns zero.
 float NullMovementState_DoGetAnimationSpeed()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetAnimationSpeed
 
 // @f4 0x1424cbf60
-namespace ns_NullMovementState_DoGetCurrentSpeed {
 float NullMovementState_DoGetCurrentSpeed()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetCurrentSpeed
 
 // @f4 0x1424cbf70
 namespace ns_NullMovementState_DoGetRotationSpeed {
@@ -1050,20 +1042,16 @@ bool NullMovementState_DoGetCurrentMaxSpeeds(const NullMovementState*)
 }   // namespace ns_NullMovementState_DoGetCurrentMaxSpeeds
 
 // @f4 0x1424cbfc0
-namespace ns_NullMovementState_DoGetMovementRadius {
 float NullMovementState_DoGetMovementRadius()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementRadius
 
 // @f4 0x1424cbfd0
-namespace ns_NullMovementState_DoGetMovementWidth {
 float NullMovementState_DoGetMovementWidth()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementWidth
 
 // @f4 0x1424cbfe0
 // Always returns zero.
@@ -1073,28 +1061,22 @@ float NullMovementState_DoGetMovementLength()
 }
 
 // @f4 0x1424cbff0
-namespace ns_NullMovementState_DoGetMovementHeight {
 float NullMovementState_DoGetMovementHeight()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementHeight
 
 // @f4 0x1424cc000
-namespace ns_NullMovementState_DoGetMovementPitch {
 float NullMovementState_DoGetMovementPitch()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementPitch
 
 // @f4 0x1424cc010
-namespace ns_NullMovementState_DoGetLookingHeight {
 float NullMovementState_DoGetLookingHeight()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetLookingHeight
 
 // @f4 0x1424cc020
 // Always returns zero.
@@ -1150,12 +1132,10 @@ void* NullMovementState_DoGetDefaultMovementParameters()
 }   // namespace ns_NullMovementState_DoGetDefaultMovementParameters
 
 // @f4 0x1424cc0e0
-namespace ns_NullMovementState_DoGetFlightAngleGain {
 float NullMovementState_DoGetFlightAngleGain()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetFlightAngleGain
 
 // @f4 0x1424cc0f0
 class NullMovementState;
@@ -2236,7 +2216,6 @@ void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementState* sta
 }   // namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles
 
 // @f4 0x1424cc450
-namespace ns_MovementStateTransformOverride_DoGetPathingLocation {
 struct Position {
     float x;
     float y;
@@ -2273,7 +2252,6 @@ void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, 
     object->dispatch->readPosition(object, &position);
     BSPathingLocation_SetLocation(location, &position);
 }
-}   // namespace ns_MovementStateTransformOverride_DoGetPathingLocation
 
 // @f4 0x1424cc4b0
 namespace ns_MovementStateTransformOverride_DoGetCollisionFilter {

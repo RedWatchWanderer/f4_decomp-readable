@@ -39,7 +39,6 @@ void BSPSysMultiTargetEmitterCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
 // @f4 0x141ce5220
-namespace ns_BSPSysMultiTargetEmitterCtlr_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -113,7 +112,6 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
     }
     controller->masterLink = NiStream_ResolveLinkID(stream);
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_LoadBinary
 
 // @f4 0x141ce52a0
 void NiPSysEmitterCtlr_LinkObject();
@@ -134,7 +132,6 @@ bool BSPSysMultiTargetEmitterCtlr_RegisterStreamables()
 }
 
 // @f4 0x141ce52d0
-namespace ns_BSPSysMultiTargetEmitterCtlr_SaveBinary {
 // BSPSysMultiTargetEmitterCtlr_SaveBinary: BSPSysMultiTargetEmitterCtlr virtual slot 30 (src: RTTI/owner).
 // Types are minimal stand-ins with fields at their observed offsets.
 
@@ -182,7 +179,6 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
     node->field_8 += r;
     kStream->w11(self->field_80);
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_SaveBinary
 
 // @f4 0x141ce5340
 namespace ns_BSPSysMultiTargetEmitterCtlr_IsEqual {

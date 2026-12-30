@@ -7,7 +7,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x142020300
-namespace ns_hkbCpuUtils_canGenerateOnSpu {
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbModifier;
@@ -146,4 +145,3 @@ bool hkbCpuUtils::canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehavio
         return true;
     return false;
 }
-}   // namespace ns_hkbCpuUtils_canGenerateOnSpu

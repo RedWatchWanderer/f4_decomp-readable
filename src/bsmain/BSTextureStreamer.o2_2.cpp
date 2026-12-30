@@ -9,7 +9,6 @@
 #include <Windows.h>
 
 // @f4 0x141cb3e50
-namespace ns_BSTArray_Add_Stream {
 struct RefObject {
     char pad[0xc];
     volatile long refs;
@@ -43,4 +42,3 @@ uint32_t BSTArray_Add_Stream(RefArray* self, RefObject** item) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_Stream

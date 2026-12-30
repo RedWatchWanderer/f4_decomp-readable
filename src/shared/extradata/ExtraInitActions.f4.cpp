@@ -333,7 +333,6 @@ TableEntry* TableOwner::TESObjectREFR_GetExtraData(bool create) {
 }   // namespace ns_TESObjectREFR_GetExtraData
 
 // @f4 0x1400461b0
-namespace ns_InitActionI_SetNext {
 class Controller {
 public:
     virtual ~Controller();
@@ -376,4 +375,3 @@ struct ControllerOwner {
 void ControllerOwner::InitActionI_SetNext(UniquePtr<Controller> controller) {
     current = static_cast<UniquePtr<Controller>&&>(controller);
 }
-}   // namespace ns_InitActionI_SetNext

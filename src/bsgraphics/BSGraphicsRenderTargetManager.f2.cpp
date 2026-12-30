@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141d31b90
-namespace ns_BSGraphics_RenderTargetManager_UpdateDynamicResolution {
 namespace BSGraphics
 {
 // src: reasoned layout (the dynamic-resolution state of the render target manager, from 0xf88)
@@ -87,7 +86,6 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& ar
     }
     bResolutionScaled = fDynamicHeightRatio != 1.0f || fDynamicWidthRatio != 1.0f;
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_UpdateDynamicResolution
 
 // @f4 0x141d31df0
 void BSGraphics_RenderTargetManager_UpdateDynamicResolution_part(uint64_t arg1, uint64_t arg2, float arg3)

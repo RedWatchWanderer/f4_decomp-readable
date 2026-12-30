@@ -14,7 +14,6 @@
 #include "types/BGSInventoryItem.h"
 
 // @f4 0x1402f7b50
-namespace ns_BGSObjectInstance_ctor_TESForm {
 class RefObject
 {
 public:
@@ -117,7 +116,6 @@ Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
     }
     return this;
 }
-}   // namespace ns_BGSObjectInstance_ctor_TESForm
 
 // @f4 0x1402f7bf0
 namespace ns_BGSObjectInstance_ctor {
@@ -144,7 +142,6 @@ BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_c
 }   // namespace ns_BGSObjectInstance_ctor
 
 // @f4 0x1402f7c20
-namespace ns_BGSObjectInstance_operator_assign {
 struct SharedCounted {
     virtual void unk00(int flags) = 0;
 
@@ -174,7 +171,6 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
     }
     return dest;
 }
-}   // namespace ns_BGSObjectInstance_operator_assign
 
 // @f4 0x1402f7cf0
 namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
@@ -342,7 +338,6 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apBuffer, TESObjectREFR* apR
 }   // namespace ns_BGSObjectInstance_SaveGame_bool
 
 // @f4 0x1402f80c0
-namespace ns_BGSObjectInstance_SaveGame_BGSSaveFormBuffer {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -356,7 +351,6 @@ uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t self, uint64_t ap
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apSaveGameBuffer)->Invoke();
     return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(self, apSaveGameBuffer, callResult1, 0);
 }
-}   // namespace ns_BGSObjectInstance_SaveGame_BGSSaveFormBuffer
 
 // @f4 0x1402f8100
 namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer {
@@ -479,7 +473,6 @@ bool BGSObjectInstance_lambda_56461a60_helper_func_cdecl(void** handle)
 }   // namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl
 
 // @f4 0x1429c2160
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance {
 extern unsigned char EmptyIdentifierSC_BGSObjectInstance[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -487,7 +480,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSObjectInstance, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance
 
 // @f4 0x142b632e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

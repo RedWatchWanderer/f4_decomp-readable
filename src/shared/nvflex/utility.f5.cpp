@@ -1521,7 +1521,6 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
 // @f4 0x14027d810
-namespace ns_BSTScatterTableKernel_SetAt_NiPoint3_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     NiPoint3 key;
     uint32_t value;
@@ -1588,4 +1587,3 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiPoint3_NoOpPreviousValueFunctor

@@ -862,7 +862,6 @@ Pickable<ClassTraits::fl_media::SoundChannel> ClassTraits::fl_media::SoundChanne
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_MakeClassTraits
 
 // @f4 0x1423b94c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3 {
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
@@ -888,7 +887,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* s
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3
 
 // @f4 0x1423b9530
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4 {
@@ -1001,7 +999,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, SceneObject
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5
 
 // @f4 0x1423b9610
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6)(void*, void*);
 
@@ -1009,7 +1006,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, ch
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6
 
 // @f4 0x1423b9630
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media {
@@ -1695,7 +1691,6 @@ MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoader
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits
 
 // @f4 0x1423b9e30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_5 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5)(void*, void*);
 
@@ -1703,7 +1698,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel(void* apA, void* ap
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_5
 
 // @f4 0x1423b9e50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_MakeClassTraits {
@@ -5361,7 +5355,6 @@ void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(const Binding
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet
 
 // @f4 0x142b335b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Media_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5372,7 +5365,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Media_All
 
 // @f4 0x142b335f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1 {

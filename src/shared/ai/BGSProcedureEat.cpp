@@ -199,7 +199,6 @@ void BGSProcedureEatExecState_dtor(Object* apThis)
 }   // namespace ns_BGSProcedureEatExecState_dtor
 
 // @f4 0x1406cbf40
-namespace ns_BGSProcedureEatExecState_CleanUp {
 struct Container
 {
     uint8_t unknown000[0x300];
@@ -219,15 +218,12 @@ void BGSProcedureEatExecState_CleanUp(void* object, Container* const& containerR
         AIProcess_SetEating(item, 0);
     }
 }
-}   // namespace ns_BGSProcedureEatExecState_CleanUp
 
 // @f4 0x1406cbf80
-namespace ns_BGSProcedureEatExecState_RecycleChildren {
 void BGSProcedureEatExecState_RecycleChildren(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSProcedureEatExecState_RecycleChildren
 
 // @f4 0x1406cbf90
 namespace ns_BGSProcedureEatExecState_Init {
@@ -252,7 +248,6 @@ void BGSProcedureEatExecState_Init(Object* apThis, unsigned char auiArg1)
 }   // namespace ns_BGSProcedureEatExecState_Init
 
 // @f4 0x1406cbfb0
-namespace ns_BGSProcedureEatExecState_Process {
 int32_t Actor_GetProcessLevel(void *object);
 void BGSProcedureEatExecState_ProcessHigh(void *object, void *input);
 void BGSProcessContext_SetNodeSucceeded(void *input);
@@ -274,10 +269,8 @@ void BGSProcedureEatExecState_Process(void *object, void *input) {
     break;
   }
 }
-}   // namespace ns_BGSProcedureEatExecState_Process
 
 // @f4 0x1406cc010
-namespace ns_BGSProcedureEatExecState_SaveGame {
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t a);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -324,7 +317,6 @@ extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* buf)
     buf->data[buf->unk14] = b2;
     buf->unk14 = edi;
 }
-}   // namespace ns_BGSProcedureEatExecState_SaveGame
 
 // @f4 0x1406cc0c0
 namespace ns_BGSProcedureEatExecState_LoadGame {
@@ -405,7 +397,6 @@ int BGSProcedureEat_lambda_1472332c_operator_call(Target** slot)
 }   // namespace ns_BGSProcedureEat_lambda_1472332c_operator_call
 
 // @f4 0x1406cc530
-namespace ns_BGSProcedureEat_lambda_ab951320_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -425,10 +416,8 @@ int BGSProcedureEat_lambda_ab951320_operator_call(void* self, Closable21e* targe
     }
     return 1;
 }
-}   // namespace ns_BGSProcedureEat_lambda_ab951320_operator_call
 
 // @f4 0x1406cc560
-namespace ns_BGSProcedureEat_lambda_ab951320_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -448,7 +437,6 @@ int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSProcedureEat_lambda_ab951320_helper_func_cdecl
 
 // @f4 0x1406cc5b0
 namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call {
@@ -1354,7 +1342,6 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1406cd210
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1365,7 +1352,6 @@ void BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy(void*, IProcedure* pro
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406cd230
@@ -1416,7 +1402,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes(const v
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes
 
 // @f4 0x1406cd290
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes {
 extern "C" {
     extern void* kProcedureEatParamTypes_0_pTypeCheck[];
 }
@@ -1425,7 +1410,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes(vo
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureEatParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes
 
 // @f4 0x1406cd2b0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes {
@@ -1514,14 +1498,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEat
 
 // @f4 0x142a59090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEat {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEat(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEat
 
 // @f4 0x142a590a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat {
@@ -1819,7 +1801,6 @@ void init_DEG_1_BGSProcedureEat()
 }   // namespace ns_init_DEG_1_BGSProcedureEat
 
 // @f4 0x142a59320
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat {
 extern unsigned char EmptyIdentifierSC_BGSProcedureEat[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1827,7 +1808,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureEat, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat
 
 // @f4 0x142a59330
 extern float fHk2BSScaleSC_BGSProcedureEat;
@@ -1954,7 +1934,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureEat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureEat
 
 // @f4 0x142bb9890
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEat {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1969,7 +1948,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEat
 
 // @f4 0x142bb98f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat {

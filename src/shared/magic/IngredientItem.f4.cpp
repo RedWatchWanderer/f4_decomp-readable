@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x1400751e0
-namespace ns_IngredientItem_dtor {
 // src: original RTTI IngredientItem; FNV form-constructor lifecycle reference.
 extern const unsigned char IngredientItem_vftable_TESBoundObject[];
 extern const unsigned char IngredientItem_vftable_TESFullName[];
@@ -95,7 +94,6 @@ vptr140=IngredientItem_vftable_BGSDestructibleObjectForm;
 vptr150=IngredientItem_vftable_BGSPickupPutdownSounds;
 vptr168=IngredientItem_vftable_TESValueForm;
 MagicItem_RemoveAllEffects();TESForm_ClearData();}
-}   // namespace ns_IngredientItem_dtor
 
 // @f4 0x1429a4320
 namespace ns_init_fDefaultIngredientSkillUseModifier {

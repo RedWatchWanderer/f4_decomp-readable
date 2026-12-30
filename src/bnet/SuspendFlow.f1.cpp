@@ -5,7 +5,6 @@
 #include <atomic>
 
 // @f4 0x1425fccc0
-namespace ns_bnet_SuspendFlow_PushSuspendSteps {
 // src: PDB 1.10.155
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks();
 
@@ -227,4 +226,3 @@ void SuspendFlow::PushSuspendSteps(const GlobalInfo& info)
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_SuspendFlow_PushSuspendSteps

@@ -8,7 +8,6 @@
 SettingT<INISettingCollection> fPAEffectColorG("fPAEffectColorG:Pipboy", 0.82f);
 
 // @f4 0x142b4ebf0
-namespace ns_init_fPAEffectColorR {
 extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
 class StaticObjectRegistry
@@ -36,7 +35,6 @@ void InitINISetting_fPAEffectColorR_Pipboy()
     etMemContextS = savedContext;
     atexit_atonexit(DestroyINISetting_fPAEffectColorR_Pipboy);
 }
-}   // namespace ns_init_fPAEffectColorR
 
 // @f4 0x142b4ec60
 // src: PC_PDB_2019 0x142b4ec60: fPipboyEffectColorB. One definition, two functions: its dynamic initializer 0x142b4ec60 and its atexit

@@ -7,7 +7,6 @@
 #include "types/hknpTyremarksInfo.h"
 
 // @f4 0x141f96200
-namespace ns_hknpVehicleDefaultBrake_calcBreakingInfo {
 class hknpVehicleDriverInput {
 public:
   struct FilteredDriverInputOutput {
@@ -129,4 +128,3 @@ void hknpVehicleDefaultBrake::calcBreakingInfo(
     breakingInfo.m_wheelsTimeSinceMaxPedalInput = 0.0f;
   }
 }
-}   // namespace ns_hknpVehicleDefaultBrake_calcBreakingInfo

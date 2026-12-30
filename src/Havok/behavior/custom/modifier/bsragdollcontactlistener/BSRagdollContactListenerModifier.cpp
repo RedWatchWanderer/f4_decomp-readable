@@ -168,7 +168,6 @@ BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 }   // namespace ns_BSRagdollContactListenerModifier_dtor
 
 // @f4 0x141f71eb0
-namespace ns_BSRagdollContactListenerModifier_collectBindables {
 struct Visitor {
     virtual void Visit(void* object);
 };
@@ -191,7 +190,6 @@ void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* vi
         listener->Accept(visitor);
     }
 }
-}   // namespace ns_BSRagdollContactListenerModifier_collectBindables
 
 // @f4 0x141f71ef0
 namespace ns_BSRagdollContactListenerModifier_cloneNode {

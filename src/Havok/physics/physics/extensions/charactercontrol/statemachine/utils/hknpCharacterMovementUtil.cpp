@@ -5,7 +5,6 @@
 
 // @f4 0x141a8a090
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCharacterMovementUtil_calculateMovement {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hknpCharacterMovementUtil
@@ -97,5 +96,4 @@ void hknpCharacterMovementUtil::calculateMovement(const hknpMovementUtilInput& i
     result.add(input.m_surfaceVelocity);
     velocityOut = result;
 }
-}   // namespace ns_hknpCharacterMovementUtil_calculateMovement
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

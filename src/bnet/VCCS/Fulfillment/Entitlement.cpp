@@ -11,7 +11,6 @@
 #include <stdlib.h>
 
 // @f4 0x142611de0
-namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor {
 void bnet_impl_detail_FixedString_Append_80_uint64(void*, const char*, size_t);
 void bnet_impl_detail_FixedString_Append_40_uint64(void*, const char*, size_t);
 namespace bnet { namespace _impl {
@@ -58,7 +57,6 @@ struct BnetStringRecord {
 };
 // src: reasoned from memberwise copy construction of four fixed strings
 BnetStringRecord::BnetStringRecord(const BnetStringRecord& other) : id(other.id), name(other.name), type(other.type), label(other.label), description(other.description), tag(other.tag), enabled(other.enabled), active(other.active) {}
-}   // namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor
 
 // @f4 0x142612150
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
@@ -89,7 +87,6 @@ void bnet_VCCS_Fulfillment_Entitlement_dtor(uint64_t arg1)
 }
 
 // @f4 0x1426e1a70
-namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor_2 {
 struct Cursor
 {
     void* volatile head;    // 0x00
@@ -131,4 +128,3 @@ Big* bnet_VCCS_Fulfillment_Entitlement_ctor_2(Big* self)
     self->third.Reset();
     return self;
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor_2

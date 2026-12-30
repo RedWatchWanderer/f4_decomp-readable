@@ -113,7 +113,6 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(Root* root)
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage
 
 // @f4 0x141fb04b0
-namespace ns_hclBufferUsageTracker_BufferTracker_setNumberOfVertices {
 struct LayerState {
     uint64_t unk00;
     uint64_t unk08;
@@ -140,7 +139,6 @@ void LayerGrid::hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t
     }
     dirty = false;
 }
-}   // namespace ns_hclBufferUsageTracker_BufferTracker_setNumberOfVertices
 
 // @f4 0x141fb0540
 namespace ns_hclBufferUsageTracker_flagAllVerticesRead {
@@ -655,7 +653,6 @@ void hkArrayUtil::destruct<hclBufferUsageTracker::BufferTracker>(hclBufferUsageT
 }   // namespace ns_hkArrayUtil_destruct_hclBufferUsageTracker_BufferTracker
 
 // @f4 0x141fb0c70
-namespace ns_hclBufferUsageTracker_BufferTracker_ctor {
 struct Range
 {
     uint64_t unk00;
@@ -710,7 +707,6 @@ Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
 
     return groups;
 }
-}   // namespace ns_hclBufferUsageTracker_BufferTracker_ctor
 
 // @f4 0x141fb0d00
 namespace ns_hkArray_dtor_hclBufferUsageTracker {

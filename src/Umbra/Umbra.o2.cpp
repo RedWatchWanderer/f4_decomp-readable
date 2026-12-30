@@ -6,7 +6,6 @@
 #include <math.h>
 
 // @f4 0x1428b2a30
-namespace ns_Umbra_max {
 namespace Umbra
 {
 class Vector3
@@ -36,4 +35,3 @@ Vector3 max(const Vector3& a, const Vector3& b)
     return Vector3(Math::max2(a.x, b.x), Math::max2(a.y, b.y), Math::max2(a.z, b.z));
 }
 }
-}   // namespace ns_Umbra_max

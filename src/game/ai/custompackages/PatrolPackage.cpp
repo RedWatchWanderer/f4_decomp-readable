@@ -28,17 +28,14 @@
 #include "types/BGSKeyword.h"
 
 // @f4 0x140f57380
-namespace ns_PatrolPackage_lambda_3763db3e_ctor {
 TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_PatrolPackage_lambda_3763db3e_ctor
 
 // @f4 0x140f573a0
-namespace ns_PatrolPackage_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,7 +58,6 @@ bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PatrolPackage_lambda_3763db3e_operator_call
 
 // @f4 0x140f573e0
 namespace ns_PatrolPackage_lambda_3917b636_ctor {
@@ -1284,7 +1280,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Patrol
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage
 
 // @f4 0x142ab20f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PatrolPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1292,7 +1287,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PatrolPackage
 
 // @f4 0x142ab2100
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage {
@@ -1349,7 +1343,6 @@ void init_DEG_1_PatrolPackage()
 }   // namespace ns_init_DEG_1_PatrolPackage
 
 // @f4 0x142ab2170
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage {
 extern unsigned char EmptyIdentifierSC_PatrolPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1357,7 +1350,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PatrolPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage
 
 // @f4 0x142ab2180
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PatrolPackage {

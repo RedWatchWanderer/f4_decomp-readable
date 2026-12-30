@@ -159,7 +159,6 @@ wchar_t* bnet_Fingerprint_allocateBSTR_Owner::bnet_Fingerprint_allocateBSTR(cons
 }   // namespace ns_bnet_Fingerprint_allocateBSTR
 
 // @f4 0x142648db0
-namespace ns_bnet_Fingerprint_c_str {
 struct WideTextBuffer
 {
     uint64_t unk00;
@@ -180,7 +179,6 @@ const wchar_t* WideTextBuffer::GetText() const
         return &heap[0];
     return buffer;
 }
-}   // namespace ns_bnet_Fingerprint_c_str
 
 // @f4 0x142648e70
 namespace ns_bnet_Fingerprint_connectWMI {
@@ -240,7 +238,6 @@ unsigned char bnet_Fingerprint_connectWMI(WmiQuery* query)
 }   // namespace ns_bnet_Fingerprint_connectWMI
 
 // @f4 0x142648fb0
-namespace ns_bnet_Fingerprint_getWMIQueryResultDataStartAndSize {
 extern "C" __declspec(dllimport) int __stdcall lstrlenW(const wchar_t* apString);
 
 struct VariantValue
@@ -277,7 +274,6 @@ bool VariantReader::bnet_Fingerprint_getWMIQueryResultDataStartAndSize(const Var
     }
     return false;
 }
-}   // namespace ns_bnet_Fingerprint_getWMIQueryResultDataStartAndSize
 
 // @f4 0x1426492a0
 namespace ns_bnet_Fingerprint_initCOM {

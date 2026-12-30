@@ -531,7 +531,6 @@ void* hkcdDynamicAabbTree_queryAabb(Source* src, void* out, hkArray<unsigned int
 }   // namespace ns_hkcdDynamicAabbTree_queryAabb
 
 // @f4 0x141f360d0
-namespace ns_hkcdDynamicAabbTree_getClosestPoint {
 extern void hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t maxDistance,uint64_t closestPointOut)
@@ -539,7 +538,6 @@ void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t ma
   hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage((uint64_t)(*(uint64_t *)&((fields::hkcdDynamicAabbTree *)self)->m_treePtr), (uint64_t)(point), (uint64_t)(maxDistance), (uint64_t)(0), (uint64_t)(closestPointOut));
   return;
 }
-}   // namespace ns_hkcdDynamicAabbTree_getClosestPoint
 
 // @f4 0x141f361c0
 namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hkcdDynamicTree {
@@ -2162,7 +2160,6 @@ unsigned int hkcdAabbTree_castSphere<hkcdDynamicTree::DefaultTree48Storage>(
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141f381f0
-namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree {
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(void* owner, void* value, void* valuePtr);
 
 void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(void* owner, void* value, void* third)
@@ -2171,7 +2168,6 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
     saved = third;
     hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(owner, value, &saved);
 }
-}   // namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree
 
 // @f4 0x141f38210
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(uint8_t*, uint8_t*);
@@ -7360,7 +7356,6 @@ removed:
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f3be30
-namespace ns_WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf {
 struct Sub20 {
     char pad[0x28];
     int m_28;
@@ -7389,7 +7384,6 @@ void Obj::WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(
         m_arr->pushBackUnchecked(val);
     }
 }
-}   // namespace ns_WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf
 
 // @f4 0x141f3bef0
 namespace ns_WrappedClosestPointQuery_processLeaf {

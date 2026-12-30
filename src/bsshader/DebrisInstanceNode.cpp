@@ -609,7 +609,6 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceNode_GetRTTI() cons
 }   // namespace ns_NVFlex_DebrisInstanceNode_GetRTTI
 
 // @f4 0x1428350e0
-namespace ns_NiPointer_BSTextureSet_getPtr {
 struct UnkObject {
     void* unk00;
 };
@@ -617,7 +616,6 @@ struct UnkObject {
 void* NiPointer_BSTextureSet_getPtr(UnkObject* self) {
     return self->unk00;
 }
-}   // namespace ns_NiPointer_BSTextureSet_getPtr
 
 // @f4 0x142b4bd70
 namespace ns_init_NVFlex_DebrisInstanceNode_ms_RTTI {

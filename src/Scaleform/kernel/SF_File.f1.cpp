@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14239db40
-namespace ns_Scaleform_BufferedFile_CopyFromStream {
 namespace Scaleform {
 
 class File
@@ -48,4 +47,3 @@ int BufferedFile::CopyFromStream(File* pstream, int byteSize)
 }
 
 }
-}   // namespace ns_Scaleform_BufferedFile_CopyFromStream

@@ -815,7 +815,6 @@ uint64_t NVFlex_SpawnDebrisEvent_ctor(uint64_t self, uint64_t arg2)
 }   // namespace ns_NVFlex_SpawnDebrisEvent_ctor
 
 // @f4 0x140269ee0
-namespace ns_NVFlex_SpawnDebrisEvent_ctor_2 {
 extern "C" {
 void BSFixedString_ctor(void* obj);
 }
@@ -826,7 +825,6 @@ void* NVFlex_SpawnDebrisEvent_ctor_2(void* self)
     BSFixedString_ctor((char*)self + 0x18);
     return self;
 }
-}   // namespace ns_NVFlex_SpawnDebrisEvent_ctor_2
 
 // @f4 0x140269f50
 namespace ns_BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_dtor {
@@ -1005,7 +1003,6 @@ uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 }   // namespace ns_NVFlex_FlexThread_dtor
 
 // @f4 0x14026a160
-namespace ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1039,7 +1036,6 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* s
 
     return self;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign
 
 // @f4 0x14026a2b0
 namespace ns_NVFlex_FlexThread_scalar_deleting_dtor {
@@ -1124,7 +1120,6 @@ void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NVFlex_SpawnDebrisEvent_scalar_deleting_dtor
 
 // @f4 0x14026a3e0
-namespace ns_BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1144,10 +1139,8 @@ uint32_t BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_Add(KeywordPointerArra
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_Add
 
 // @f4 0x14026a4e0
-namespace ns_BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_SpawnDebrisEvent(uint64_t, uint32_t, uint32_t, uint64_t);
 
 uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
@@ -1160,10 +1153,8 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
     }
     return callResult571;
 }
-}   // namespace ns_BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x14026a550
-namespace ns_BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add {
 // One element of the array: two pointers followed by seven words.
 // src: reasoned name
 struct Item
@@ -1210,7 +1201,6 @@ uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray
     }
     return index;
 }
-}   // namespace ns_BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x14026a5f0
 namespace ns_BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_AddUninitialized {
@@ -1725,14 +1715,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 
 // @f4 0x1429bd850
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex
 
 // @f4 0x1429bd860
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex {
@@ -1818,7 +1806,6 @@ void init_DEG_1_NVFlex()
 }   // namespace ns_init_DEG_1_NVFlex
 
 // @f4 0x1429bd900
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NVFlex {
 extern unsigned char EmptyIdentifierSC_NVFlex[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1826,7 +1813,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NVFlex()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NVFlex, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NVFlex
 
 // @f4 0x1429bd970
 namespace ns_init_NVFlex_collisionDistance {

@@ -6,7 +6,6 @@
 #include "shared/IMenu.h"
 
 // @f4 0x14126aff0
-namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu {
 namespace Scaleform {
 
 class SysAllocPaged;
@@ -78,4 +77,3 @@ IMenu* TMenuFactory<CursorMenu, &g_pCursorMenuName>::CreateMenu(UIMessage& messa
     }
     return 0;
 }
-}   // namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu

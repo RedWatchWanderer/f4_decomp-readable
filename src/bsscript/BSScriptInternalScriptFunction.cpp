@@ -325,7 +325,6 @@ bool Object::BSScript_Internal_ScriptFunction_GetIsEmpty() const
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsEmpty
 
 // @f4 0x1427acb70
-namespace ns_BSScript_Internal_ScriptFunction_GetFunctionType {
 struct C {
     long long unk00;
     long long unk08;
@@ -345,7 +344,6 @@ unsigned short BSScript_Internal_ScriptFunction_GetFunctionType(C* self)
 {
     return self->unk58;
 }
-}   // namespace ns_BSScript_Internal_ScriptFunction_GetFunctionType
 
 // @f4 0x1427acb80
 namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags {
@@ -646,9 +644,7 @@ void SetCallableFromTasklets(ScriptFunction*, bool)
 }   // namespace ns_BSScript_Internal_ScriptFunction_SetCallableFromTasklets
 
 // @f4 0x1427ace90
-namespace ns_BSTSmartPointer_ctor_BSScript {
 void* BSTSmartPointer_ctor_BSScript(void** self) { *self = NULL; return self; }
-}   // namespace ns_BSTSmartPointer_ctor_BSScript
 
 // @f4 0x1427acea0
 namespace ns_BSScript_Internal_ScriptFunction_scalar_deleting_dtor {

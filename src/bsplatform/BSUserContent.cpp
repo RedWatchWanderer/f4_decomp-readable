@@ -257,7 +257,6 @@ BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Con
 }   // namespace ns_BSPlatform_BSUserContent_ctor_bnet
 
 // @f4 0x14256d1b0
-namespace ns_BSPlatform_BSUserContent_IsDownloadable {
 // A user-content record: two identifiers and the size of the file behind it.
 struct ContentInfo
 {
@@ -280,7 +279,6 @@ bool BSPlatform_BSUserContent_IsDownloadable(ContentInfo* info)
     }
     return valid;
 }
-}   // namespace ns_BSPlatform_BSUserContent_IsDownloadable
 
 // @f4 0x14256d1e0
 namespace ns_BSPlatform_BSUserContent_SetContentIdString {
@@ -1103,7 +1101,6 @@ void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t index
 }   // namespace ns_BSPlatform_BSUserContent_GetDetailedImageSize
 
 // @f4 0x14256da20
-namespace ns_BSPlatform_BSUserContent_GetReleaseNoteDescription {
 // A 0x58-byte table entry; only its name is read here.
 struct NamedEntry {
     const char* name;
@@ -1179,7 +1176,6 @@ const char* NamedTable::BSPlatform_BSUserContent_GetReleaseNoteDescription(uint3
     }
     return result;
 }
-}   // namespace ns_BSPlatform_BSUserContent_GetReleaseNoteDescription
 
 // @f4 0x14256da60
 namespace ns_BSPlatform_BSUserContent_GetReleaseNoteVersion {
@@ -2093,7 +2089,6 @@ void IntSetting::BSPlatform_BSCreation_SetContentIdString(const char* text) {
 }   // namespace ns_BSPlatform_BSCreation_SetContentIdString
 
 // @f4 0x14256eec0
-namespace ns_BSPlatform_BSCreation_IsDownloadable {
 struct Unknown
 {
     uint8_t unknown000[0xd8];
@@ -2110,7 +2105,6 @@ bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
         result = true;
     return result;
 }
-}   // namespace ns_BSPlatform_BSCreation_IsDownloadable
 
 // @f4 0x14256eef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3762,12 +3756,10 @@ void BSTArray_ConstructDefaultItems_ReleaseNote(F4SlotHolder* holder, uint32_t i
 }   // namespace ns_BSTArray_ConstructDefaultItems_ReleaseNote
 
 // @f4 0x142570790
-namespace ns_BSTArray_ConstructDefaultItems_BNetPlatform {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_BNetPlatform()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BNetPlatform
 
 // @f4 0x1425707a0
 // Does nothing (an empty override or callback).
@@ -3776,7 +3768,6 @@ void BSTArray_ConstructDefaultItems_DLC()
 }
 
 // @f4 0x1425707b0
-namespace ns_bnet_VCCS_Price_GetAmount {
 // The holder whose second pointer field this accessor returns.
 struct Holder {
     void* unk00;
@@ -3788,7 +3779,6 @@ void* bnet_VCCS_Price_GetAmount(Holder* self)
 {
     return self->unk08;
 }
-}   // namespace ns_bnet_VCCS_Price_GetAmount
 
 // @f4 0x1425707c0
 namespace ns_bnet_UgcContent_GetAuthorId {
@@ -4199,15 +4189,12 @@ extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserCo
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent
 
 // @f4 0x142570e80
-namespace ns_bnet_UgcContent_IsCreationClubContent {
 uint32_t bnet_UgcContent_IsCreationClubContent(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x8730);
 }
-}   // namespace ns_bnet_UgcContent_IsCreationClubContent
 
 // @f4 0x142570e90
-namespace ns_bnet_VCCS_Price_IsOnSale {
 struct FlagByteView
 {
     void *field00;
@@ -4220,7 +4207,6 @@ uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_VCCS_Price_IsOnSale
 
 // @f4 0x142570ea0
 uint32_t bnet_UgcContent_IsPublic(const void* self)
@@ -4229,12 +4215,10 @@ uint32_t bnet_UgcContent_IsPublic(const void* self)
 }
 
 // @f4 0x142570eb0
-namespace ns_bnet_UgcContent_IsPublished {
 uint32_t bnet_UgcContent_IsPublished(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2324);
 }
-}   // namespace ns_bnet_UgcContent_IsPublished
 
 // @f4 0x142570ec0
 uint32_t bnet_UgcContent_IsSubscribed(const void* self)
@@ -4503,12 +4487,10 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10
 
 // @f4 0x142570fc0
-namespace ns_bnet_UgcContent_IsWorkInProgress {
 uint32_t bnet_UgcContent_IsWorkInProgress(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2370);
 }
-}   // namespace ns_bnet_UgcContent_IsWorkInProgress
 
 // @f4 0x142570fd0
 namespace ns_BSTArray_MoveItems_BSStringT {
@@ -4632,7 +4614,6 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage
 }
 
 // @f4 0x142571270
-namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4650,7 +4631,6 @@ void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* st
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1425712d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -5570,12 +5550,10 @@ __int64 std_vector_data_FixedString_10(const __int64* value)
 }
 
 // @f4 0x142571d40
-namespace ns_std_vector_data_FixedString_64 {
 __int64 std_vector_data_FixedString_64(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_vector_data_FixedString_64
 
 // @f4 0x142571d50
 namespace ns_std_vector_data_FixedString_128 {
@@ -5598,12 +5576,10 @@ __int64 std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_B
 }
 
 // @f4 0x142571d70
-namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data {
 __int64 std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data
 
 // @f4 0x142571d80
 __int64 std_vector_data_UgcReleaseNote(const __int64* value)
@@ -5820,7 +5796,6 @@ void *bnet_impl_detail_FixedString_length_256(const Object *object)
 }   // namespace ns_bnet_impl_detail_FixedString_length_256
 
 // @f4 0x142571e70
-namespace ns_bnet_impl_detail_FixedString_size_256 {
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolder {
     void* unk00;
@@ -5834,10 +5809,8 @@ void* bnet_impl_detail_FixedString_size_256(PayloadHolder* self)
 {
     return self->payload;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_size_256
 
 // @f4 0x142571e80
-namespace ns_bnet_impl_FixedVector_size_MediaImage {
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderB {
     void* unk00;
@@ -5851,10 +5824,8 @@ void* bnet_impl_FixedVector_size_MediaImage(PayloadHolderB* self)
 {
     return self->payload;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_MediaImage
 
 // @f4 0x142571e90
-namespace ns_bnet_impl_FixedVector_size_VCCS {
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderC {
     void* unk00;
@@ -5868,10 +5839,8 @@ void* bnet_impl_FixedVector_size_VCCS(PayloadHolderC* self)
 {
     return self->payload;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_VCCS
 
 // @f4 0x142571ea0
-namespace ns_bnet_impl_FixedVector_size_UgcReleaseNote {
 struct PointerView
 {
     void *field00;
@@ -5884,10 +5853,8 @@ void *bnet_impl_FixedVector_size_UgcReleaseNote(const PointerView *object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_UgcReleaseNote
 
 // @f4 0x142571eb0
-namespace ns_bnet_impl_FixedVector_size_Platform {
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderD {
     void* unk00;
@@ -5901,7 +5868,6 @@ void* bnet_impl_FixedVector_size_Platform(PayloadHolderD* self)
 {
     return self->payload;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_Platform
 
 // @f4 0x142b40fa0
 namespace ns_init_DEG_10_BSUserContent {

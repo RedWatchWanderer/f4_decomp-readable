@@ -225,7 +225,6 @@ void bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError(bnet::
 }   // namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError
 
 // @f4 0x14269e400
-namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor {
 extern "C" void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* self);
 
 // The primary and secondary virtual tables of the parallel job collection.  src: RTTI (class key)
@@ -247,7 +246,6 @@ ParallelJobCollection* ParallelJobCollection_Init(ParallelJobCollection* self)
     self->secondaryVtable = bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
     return self;
 }
-}   // namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor
 
 // @f4 0x14269e600
 namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_dtor {

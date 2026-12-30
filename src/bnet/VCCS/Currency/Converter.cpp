@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x1426d83e0
-namespace ns_bnet_VCCS_Currency_Converter_ConvertInfo {
 struct Result
 {
     uint64_t status;
@@ -104,4 +103,3 @@ void bnet_VCCS_Currency_Converter_ConvertInfo(void* json, ConvertInfo* info, Res
     bnet_impl_detail_FixedString_format_512_0(reporter, str_s_s_not_found_in_JSON, str_Currency_ConvertInfo, str_currency_name);
     result->status = 0x2000000000005ULL;
 }
-}   // namespace ns_bnet_VCCS_Currency_Converter_ConvertInfo

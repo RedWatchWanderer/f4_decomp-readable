@@ -9,7 +9,6 @@
 #include "types/NiParticleInfo.h"
 
 // @f4 0x141c6a2d0
-namespace ns_NiPSysAgeDeathModifier_Update {
 
 
 // src: PC_PDB_2019 (class and member names).  Reasoned: RemoveParticle is virtual slot 42.
@@ -164,7 +163,6 @@ bool NiPSysAgeDeathModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* a
     }
     return true;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_Update
 
 // @f4 0x142af2f30
 extern "C" float real_3f758559;

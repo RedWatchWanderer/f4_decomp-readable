@@ -202,7 +202,6 @@ void* bnet_HttpRequest_GetBodySize_bnet_std(StandInStruct* obj)
 }
 
 // @f4 0x14260e8c0
-namespace ns_bnet_HttpRequest_GetOperationId_bnet_std {
 struct Struct_8
 {
     uint8_t unknown000[8];
@@ -219,7 +218,6 @@ void* bnet_HttpRequest_GetOperationId_bnet_std(Struct_22648* object)
 {
     return object->unknown22648->unknown008;
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_bnet_std
 
 // @f4 0x14260e960
 namespace ns_bnet_HttpRequest_GetSetupError_bnet_std {
@@ -1428,7 +1426,6 @@ void* bnet_HttpRequest_GetOperationId_UniquePtr_UgcContent(Object* obj)
 }   // namespace ns_bnet_HttpRequest_GetOperationId_UniquePtr_UgcContent
 
 // @f4 0x14262a090
-namespace ns_bnet_HttpRequest_GetSetupError_UniquePtr_UgcContent {
 // Virtual slot 1 of bnet::UgcContentRequest / bnet::HttpRequest<...> (src: RTTI).
 // Returns the request's response value stored at offset 0x22660.
 struct UgcContentRequestData
@@ -1441,7 +1438,6 @@ __int64 bnet_HttpRequest_GetSetupError_UniquePtr_UgcContent(UgcContentRequestDat
 {
     return self->responseValue;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_UniquePtr_UgcContent
 
 // @f4 0x14262a0a0
 namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UniquePtr_UgcContent {
@@ -1899,7 +1895,6 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet:
 }   // namespace ns_bnet_HttpRequest_ctor_UgcCreationResult
 
 // @f4 0x14262c8a0
-namespace ns_bnet_HttpRequest_dtor_UgcCreationResult {
 struct Member_14262c8a0 {
     ~Member_14262c8a0();   // 0x14260c2a0
 };
@@ -1925,7 +1920,6 @@ HttpRequest_14262c8a0::~HttpRequest_14262c8a0() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_UgcCreationResult
 
 // @f4 0x14262d020
 namespace ns_bnet_HttpRequest_GetAdditionalInfo_UgcCreationResult {
@@ -5904,7 +5898,6 @@ void* LocalHttpRequest::bnet_HttpRequest_GetAdditionalInfo_AccountInfoResult()
 }   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_AccountInfoResult
 
 // @f4 0x142660c80
-namespace ns_bnet_HttpRequest_GetBody_AccountInfoResult {
 // A large object that keeps its payload either in the heap block it points at or in its own inline area.
 // src: reasoned name
 struct BigBuffer {
@@ -5925,7 +5918,6 @@ void* BigBuffer_GetData(BigBuffer* self)
         return self->inlineStorage;
     return data;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_AccountInfoResult
 
 // @f4 0x142660ca0
 void* bnet_HttpRequest_GetBodySize_AccountInfoResult(StandInStruct* obj)
@@ -7023,7 +7015,6 @@ bnet::HttpRequest<bnet::Callback<bnet::Entitlements::ConsumeResponse, bnet::Http
 }   // namespace ns_bnet_HttpRequest_ctor_ConsumeResponse
 
 // @f4 0x142672cd0
-namespace ns_bnet_HttpRequest_dtor_ConsumeResponse {
 struct Member_142672cd0 {
     ~Member_142672cd0();   // 0x14260c2a0
 };
@@ -7049,7 +7040,6 @@ HttpRequest_142672cd0::~HttpRequest_142672cd0() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_ConsumeResponse
 
 // @f4 0x142674190
 namespace ns_bnet_HttpRequest_GetAdditionalInfo_ConsumeResponse {
@@ -8857,7 +8847,6 @@ void* bnet_HttpRequest_GetBodySize_Status(StandInStruct* obj)
 }
 
 // @f4 0x142696590
-namespace ns_bnet_HttpRequest_GetOperationId_Status {
 // Callback payload held by the HTTP request; the returned pointer lives at offset 8.
 struct ExtServerStatusCallback
 {
@@ -8877,7 +8866,6 @@ void* bnet_HttpRequest_GetOperationId_Status(ExtServerStatusRequest* request)
 {
     return request->callback->result;
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_Status
 
 // @f4 0x1426965b0
 namespace ns_bnet_HttpRequest_GetSetupError_Status {
@@ -9687,7 +9675,6 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_CdpKeyResult()
 }   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_CdpKeyResult
 
 // @f4 0x14269dcf0
-namespace ns_bnet_HttpRequest_GetBody_CdpKeyResult {
 struct Owner {
     char pad00[0x215d8];
     void* value;
@@ -9704,4 +9691,3 @@ void* bnet_HttpRequest_GetBody_CdpKeyResult(Owner* self)
         return &self->result;
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_CdpKeyResult

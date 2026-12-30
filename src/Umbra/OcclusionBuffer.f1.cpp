@@ -75,7 +75,6 @@ void Umbra_OcclusionBuffer_clear(Umbra::OcclusionBuffer* pBuffer)
 }   // namespace ns_Umbra_OcclusionBuffer_clear
 
 // @f4 0x1428ad7c0
-namespace ns_Umbra_OcclusionBuffer_getBuffer {
 struct WorkContext {
     uint8_t pad00[0x598];
     uint8_t initialized;
@@ -113,7 +112,6 @@ int Umbra_OcclusionBuffer_getBuffer(void* ctx, void* arg2, const WorkConfig* cfg
 
     return Umbra_ImpOcclusionBuffer_dumpDebugBuffer(ctx, arg2, cfg);
 }
-}   // namespace ns_Umbra_OcclusionBuffer_getBuffer
 
 // @f4 0x1428b8290
 namespace ns_Umbra_OcclusionBuffer_setCameraTransform {

@@ -10,7 +10,6 @@ uint64_t hkSystemClock_getTickCounter(void)
 }
 
 // @f4 0x141a8d960
-namespace ns_hkSystemClock_getTicksPerSecond {
 // Cached clock rate, in counter units per second.
 extern unsigned __int64 freq_hkSystemClock;
 
@@ -58,4 +57,3 @@ unsigned __int64 getTicksPerSecond()
     return result;
 }
 }
-}   // namespace ns_hkSystemClock_getTicksPerSecond

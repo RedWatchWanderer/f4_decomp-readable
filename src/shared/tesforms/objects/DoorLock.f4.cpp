@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14030b6b0
-namespace ns_TESObjectREFR_ForEachInventoryItem_GatherKeysFunctor {
 struct Manager;
 struct Lock {
     uint32_t owningThread;
@@ -60,4 +59,3 @@ void TESObjectREFR_ForEachInventoryItem_GatherKeysFunctor(Holder* holder, void* 
         }
     }
 }
-}   // namespace ns_TESObjectREFR_ForEachInventoryItem_GatherKeysFunctor

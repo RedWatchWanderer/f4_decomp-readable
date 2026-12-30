@@ -4,7 +4,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x1426c74f0
-namespace ns_bnet_GameAccountLinkRequest_ctor {
 struct JsonWriter { void BeginObject(); };
 
 namespace bnet {
@@ -89,10 +88,8 @@ GameAccountLinkRequest::GameAccountLinkRequest(GlobalInfo const& info, User cons
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_GameAccountLinkRequest_ctor
 
 // @f4 0x1426c76c0
-namespace ns_bnet_GameAccountLinkRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -118,4 +115,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_GameAccountLinkRequest_dtor

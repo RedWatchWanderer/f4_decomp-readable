@@ -184,7 +184,6 @@ unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
 }   // namespace ns_MountInteraction_QExpectedSitSleepState
 
 // @f4 0x140e93a40
-namespace ns_MountInteraction_GetTargetActorHandle {
 struct Self {
     void* f00;
     void* f08;
@@ -198,7 +197,6 @@ int* MountInteraction_GetTargetActorHandle(Self* self, int* out)
     *out = self->value;
     return out;
 }
-}   // namespace ns_MountInteraction_GetTargetActorHandle
 
 // @f4 0x140e93a50
 namespace ns_MountInteraction_CanBeginInteractionImpl {
@@ -450,7 +448,6 @@ bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, voi
 }   // namespace ns_MountInteraction_CanBeginInteractionImpl
 
 // @f4 0x140e93e90
-namespace ns_MountInteraction_EndInteractionFinalizeImpl {
 void MountInteraction_EndMountState();
 
 void MountInteraction_EndInteractionFinalizeImpl(void)
@@ -458,7 +455,6 @@ void MountInteraction_EndInteractionFinalizeImpl(void)
     MountInteraction_EndMountState();
     return;
 }
-}   // namespace ns_MountInteraction_EndInteractionFinalizeImpl
 
 // @f4 0x140e93ea0
 namespace ns_MountInteraction_SyncImpl {
@@ -569,7 +565,6 @@ unsigned Request::MountInteraction_SyncImpl()
 }   // namespace ns_MountInteraction_SyncImpl
 
 // @f4 0x140e94150
-namespace ns_MountInteraction_AssignInteractionImpl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 extern "C" void ExtraDataList_SetInteraction(void* self, void* arg);
 
@@ -597,7 +592,6 @@ extern "C" void MountInteraction_AssignInteractionImpl(Cls* self, void* arg)
         }
     }
 }
-}   // namespace ns_MountInteraction_AssignInteractionImpl
 
 // @f4 0x140e946d0
 namespace ns_MountInteraction_BeginMountState {
@@ -1535,7 +1529,6 @@ MountInteraction* MountInteraction::MountInteraction_scalar_deleting_dtor(unsign
 }   // namespace ns_MountInteraction_scalar_deleting_dtor
 
 // @f4 0x140e955f0
-namespace ns_BSTArray_AddUninitialized_Interactions {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1552,10 +1545,8 @@ uint32_t BSTArray_AddUninitialized_BSAnimationGraphChannel(BhkNPCollisionObjectP
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_Interactions
 
 // @f4 0x140e95630
-namespace ns_BSTArray_Clear_Interactions {
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -1587,7 +1578,6 @@ void BSTArray_Clear_Interactions(RefCountedArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_Interactions
 
 // @f4 0x140e956b0
 namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_Create {
@@ -1709,7 +1699,6 @@ void Array::BSTArray_InitialReserve_Interactions(uint32_t count)
 }   // namespace ns_BSTArray_InitialReserve_Interactions
 
 // @f4 0x140e957b0
-namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel {
 uint64_t ActorCopyGraphVariableChannel_Actor_int_operator_call(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint32_t BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
@@ -1721,10 +1710,8 @@ uint32_t BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVa
     *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
     return value3;
 }
-}   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel
 
 // @f4 0x140e957f0
-namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel {
 extern "C" void ActorCopyGraphVariableChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
 struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
@@ -1745,7 +1732,6 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCo
     float copy = result;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
-}   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel
 
 // @f4 0x140e95880
 class Actor;
@@ -1794,7 +1780,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Intera
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions
 
 // @f4 0x142aa9870
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Interactions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1802,7 +1787,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Interactions
 
 // @f4 0x142aa9880
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions();
@@ -1872,7 +1856,6 @@ void init_DEG_1_Interactions()
 }   // namespace ns_init_DEG_1_Interactions
 
 // @f4 0x142aa9900
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Interactions {
 extern unsigned char EmptyIdentifierSC_Interactions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1880,7 +1863,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Interactions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Interactions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Interactions
 
 // @f4 0x142aa9910
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Interactions {
@@ -1937,7 +1919,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_Interactions()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Interactions
 
 // @f4 0x142aa9a20
-namespace ns_init_registerMountInteraction {
 struct BSTScatterTable {
     uint8_t pad[0xd8];
     void* entries;
@@ -1984,7 +1965,6 @@ int InitCreator() {
     }
     return atexit(atexit_registerMountInteraction);
 }
-}   // namespace ns_init_registerMountInteraction
 
 // @f4 0x142aa9ae0
 extern float fBS2HkScaleSC_Interactions;

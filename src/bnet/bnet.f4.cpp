@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14262cbe0
-namespace ns_bnet_UgcCreationResult_scalar_deleting_dtor {
 void bnet_Ugc_CreationClubAuthorData_dtor(void* pData);
 void FreeDefaultAlignedAllocation(void* pPtr);
 
@@ -69,4 +68,3 @@ void* bnet::UgcCreationResult::ScalarDeletingDestructor(unsigned int uiFlags)
         FreeDefaultAlignedAllocation(this);
     return this;
 }
-}   // namespace ns_bnet_UgcCreationResult_scalar_deleting_dtor

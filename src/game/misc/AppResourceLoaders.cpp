@@ -88,22 +88,18 @@ void AppResourceLoaders_InitSDM()
 }   // namespace ns_AppResourceLoaders_InitSDM
 
 // @f4 0x140d114b0
-namespace ns_AppResourceLoaders_KillSDM {
 // Does nothing (an empty override or callback).
 void AppResourceLoaders_KillSDM()
 {
 }
-}   // namespace ns_AppResourceLoaders_KillSDM
 
 // @f4 0x140d114c0
-namespace ns_AppResourceLoaders_lambda_bbf72c11_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_AppResourceLoaders_lambda_bbf72c11_ctor
 
 // @f4 0x140d114d0
 namespace ns_AppResourceLoaders_lambda_bbf72c11_operator_call {
@@ -640,7 +636,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppResourceLoaders
 
 // @f4 0x142a9e1e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AppResourceLoaders {
 extern unsigned char EmptyIdentifierSC_AppResourceLoaders[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -648,7 +643,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AppResourceLoaders()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AppResourceLoaders, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AppResourceLoaders
 
 // @f4 0x142a9e1f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders {

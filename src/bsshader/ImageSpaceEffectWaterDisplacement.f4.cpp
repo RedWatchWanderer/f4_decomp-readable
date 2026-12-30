@@ -8,7 +8,6 @@
 #include "types/BSTriShape.h"
 
 // @f4 0x14288ed40
-namespace ns_ImageSpaceEffectWaterDisplacement_ctor {
 
 
 
@@ -82,4 +81,3 @@ ImageSpaceEffectWaterDisplacement::ImageSpaceEffectWaterDisplacement()
     ImageSpaceEffectWaterDisplacement_WadingVariables_a = 0.05f;
     spPartialScreenTriShape = 0;
 }
-}   // namespace ns_ImageSpaceEffectWaterDisplacement_ctor

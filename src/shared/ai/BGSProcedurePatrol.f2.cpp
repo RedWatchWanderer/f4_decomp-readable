@@ -1349,7 +1349,6 @@ float BGSProcedurePatrolExecState_GetPatrolPointRadius(ExecState* execState)
 }   // namespace ns_BGSProcedurePatrolExecState_GetPatrolPointRadius
 
 // @f4 0x1406f1e50
-namespace ns_NiPoint3_CloseEnoughXY {
 struct Point2
 {
     float x;
@@ -1360,4 +1359,3 @@ bool NiPoint3_CloseEnoughXY(const Point2* first, const Point2* second, float tol
 {
     return fabsf(first->x - second->x) < tolerance && fabsf(first->y - second->y) < tolerance;
 }
-}   // namespace ns_NiPoint3_CloseEnoughXY

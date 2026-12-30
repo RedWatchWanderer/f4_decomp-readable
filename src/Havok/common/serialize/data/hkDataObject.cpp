@@ -8,7 +8,6 @@
 #include "types/hkDataWorld.h"
 
 // @f4 0x1419384f0
-namespace ns_hkDataObject_Value_getType {
 struct ArgumentList
 {
     uint64_t first;
@@ -64,10 +63,8 @@ uint64_t hkDataObject_Value_getType(Context* context)
     object->unkc8(context->unk08, &args);
     return args.third;
 }
-}   // namespace ns_hkDataObject_Value_getType
 
 // @f4 0x141938530
-namespace ns_hkDataObject_destroyMember {
 struct Object;
 struct Object2;
 
@@ -115,7 +112,6 @@ void hkDataObject_destroyMember(Object* apArg1)
 {
     apArg1->m0->vf29();
 }
-}   // namespace ns_hkDataObject_destroyMember
 
 // @f4 0x141938550
 namespace ns_hkDataClass_getAllDeclaredMemberInfo {

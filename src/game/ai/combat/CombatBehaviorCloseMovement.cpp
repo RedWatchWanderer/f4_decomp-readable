@@ -3502,7 +3502,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorContextCloseMovement(Object* a
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextCloseMovement
 
 // @f4 0x1410fe040
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged {
 // CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged: pops the top 16-byte entry off a byte stack, releasing the reference it holds.
 
 struct StackRefObject
@@ -3542,7 +3541,6 @@ void EntryStack::CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged()
     entry->~StackEntry();
     top -= 0x10;
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged
 
 // @f4 0x1410fe080
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
@@ -7879,7 +7877,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Exit(void* 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Exit
 
 // @f4 0x141102200
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Exit {
 // CombatBehaviorMovementIdle's override of virtual function slot 3 of
 // CombatBehaviorTreeNodeObjectBase (src: RTTI).
 // Lowers a counter in the behavior data block by 8.
@@ -7894,7 +7891,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Exit(void* node
 {
     data->unk0C -= 8;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Exit
 
 // @f4 0x141102210
 namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextCloseMovement {
@@ -8536,7 +8532,6 @@ void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411037d0
-namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat();
 
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(void)
@@ -8544,7 +8539,6 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat();
     return;
 }
-}   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411037e0
 namespace ns_CombatPathT_GetPathDestination_CombatBehaviorCloseMovement {
@@ -10621,12 +10615,10 @@ uint64_t CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextClose
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement
 
 // @f4 0x141104e40
-namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_ConditionalChildSelector {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_ConditionalChildSelector()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_ConditionalChildSelector
 
 // @f4 0x141104e50
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_SaveGame {
@@ -11657,12 +11649,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 }   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411059c0
-namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411059d0
 // Does nothing (an empty override or callback).
@@ -12345,7 +12335,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorCloseMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorCloseMovement
 
 // @f4 0x142bebe50
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -12360,7 +12349,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement
 
 // @f4 0x142bebeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement {

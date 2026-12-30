@@ -13,7 +13,6 @@
 // @f4 0x14271a270
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSScript_StructTypeInfo_ConstructInstanceVars {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -361,6 +360,5 @@ void BSScript::StructTypeInfo::ConstructInstanceVars(Variable* apVars) const
         ++destination;
     }
 }
-}   // namespace ns_BSScript_StructTypeInfo_ConstructInstanceVars
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

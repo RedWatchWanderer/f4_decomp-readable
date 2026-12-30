@@ -40,7 +40,6 @@
 #include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141db5330
-namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
 {
@@ -48,10 +47,8 @@ __m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil
 
 // @f4 0x141db5350
-namespace ns_hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* vector)
 {
@@ -60,7 +57,6 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* 
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil
 
 // @f4 0x141db5f70
 namespace ns_bhkRagdollPenetrationUtil_ResetSystems {
@@ -1211,7 +1207,6 @@ void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(
 }   // namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4
 
 // @f4 0x141db7520
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_831599da {
 struct Node;
 struct Context;
 
@@ -1259,7 +1254,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* node, Context* c
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_831599da
 
 // @f4 0x141db7600
 namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration {
@@ -1311,7 +1305,6 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 }   // namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration
 
 // @f4 0x141db7650
-namespace ns_BSTArray_ctor_bhkRagdollPenetrationUtil {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1324,7 +1317,6 @@ void* BSTArray_ctor_bhkRagdollPenetrationUtil(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_bhkRagdollPenetrationUtil
 
 // @f4 0x141db7670
 namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil {
@@ -1771,7 +1763,6 @@ void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
 }   // namespace ns_hknpRagdollPenetrationHitCollector_operator_delete
 
 // @f4 0x141db7e20
-namespace ns_NiPointer_bhkRagdollSystem_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1805,7 +1796,6 @@ RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCoun
 
     return self;
 }
-}   // namespace ns_NiPointer_bhkRagdollSystem_operator_assign
 
 // @f4 0x141db7f90
 namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor {
@@ -2156,7 +2146,6 @@ int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t self
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x141db8260
-namespace ns_BSTArray_AddUninitialized_bhkRagdollPenetrationUtil {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2173,7 +2162,6 @@ uint32_t BSTArray_AddUninitialized_bhkRagdollPenetrationUtil(BhkNPCollisionObjec
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_bhkRagdollPenetrationUtil
 
 // @f4 0x141db82a0
 namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil {

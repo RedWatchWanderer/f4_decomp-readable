@@ -70,7 +70,6 @@ bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocat
 }
 
 // @f4 0x1400b5bd0
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2 {
 struct BTreeNode
 {
     uint32_t key;
@@ -157,7 +156,6 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
     size += result.added;
     return inserted;
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2
 
 // @f4 0x1400b5d00
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -207,7 +205,6 @@ extern "C" void MagicCaster_SetDualCasting(MagicCaster*, bool)
 }
 
 // @f4 0x1400b5e00
-namespace ns_ExtraMissingRefIDs_SetEnableParentID {
 // A record whose status word sits at 0x30.
 struct StatusRecord
 {
@@ -231,7 +228,6 @@ void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t status)
 {
     record->status = status;
 }
-}   // namespace ns_ExtraMissingRefIDs_SetEnableParentID
 
 // @f4 0x1400b5e10
 namespace ns_ExtraEssentialProtected_SetEssential {
@@ -258,10 +254,8 @@ void BSExtraData_SetExtraType(Owner* self, bool value) { self->value = value; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30
-namespace ns_ExtraFlags_SetFlag {
 struct Flags18 { char pad[0x18]; uint32_t flags; };
 void SetFlagMask(Flags18* s, uint32_t mask, bool set) { if (set) s->flags |= mask; else s->flags &= ~mask; }
-}   // namespace ns_ExtraFlags_SetFlag
 
 // @f4 0x1400b5e40
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
@@ -1232,7 +1226,6 @@ void ExtraSayToTopicInfo_SetSoundID(Owner* self, int value) { self->value = valu
 }   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820
-namespace ns_BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct ThreeInts {
     int first;
     int second;
@@ -1246,7 +1239,6 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
     ptr->third = value;
     ptr->fourth = value;
 }
-}   // namespace ns_BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1400b6830
 namespace ns_ExtraHeadingTarget_SetTarget {
@@ -1312,11 +1304,9 @@ extern "C" void MagicCaster_StartCast(void* self);
 void MagicCaster_StartReadyImpl(void* self) { MagicCaster_StartCast(self); }
 
 // @f4 0x1400b6a00
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Swap {
 struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
 template <class T> inline void Swap2(T& x, T& y) { T t = x; x = y; y = t; }
 void SwapEntryFields(Swap18* x, Swap18* y) { Swap2(y->b, x->b); Swap2(y->a, x->a); Swap2(y->p, x->p); }
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_Swap
 
 // @f4 0x1400b6a30
 namespace ns_ExtraDataList_UnlinkExtra {
@@ -1386,7 +1376,6 @@ void* ExtraDataHolder::ExtraDataList_UnlinkExtra( uint8_t type )
 }   // namespace ns_ExtraDataList_UnlinkExtra
 
 // @f4 0x1400b6ca0
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin {
 struct IteratorOwner;
 
 struct EntryBlock
@@ -1439,7 +1428,6 @@ EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_
         ? EntryIterator(ResolvePosition(block, position))
         : EntryIterator(end, nextOwner);
 }
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1400b6fb0
 void* ourMemcpy(void* dst, const void* src, size_t n)
@@ -1746,7 +1734,6 @@ void BSFixedStringCS_dtor(void *object);
 void atexit_BSFixedStringCS_QEmptyString_empty() { BSFixedStringCS_dtor(&BSFixedStringCS_QEmptyString_empty); }
 
 // @f4 0x142b54440
-namespace ns_atexit_ExtraDataList_GetBiped_spanim {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1769,4 +1756,3 @@ void atexit_ExtraDataList_GetBiped_spanim()
         MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
 }
-}   // namespace ns_atexit_ExtraDataList_GetBiped_spanim

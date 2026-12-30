@@ -46,11 +46,9 @@ void* hkcdDynamicTree_DynamicStorageInt16_staticClass()
 }
 
 // @f4 0x141a82b30
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32 {
 void finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32
 
 // @f4 0x141a82b40
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32 {
@@ -91,11 +89,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32
 
 // @f4 0x141a82bb0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecInt16 {
 void finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecInt16()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecInt16
 
 // @f4 0x141a82bc0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecInt16 {
@@ -136,7 +132,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecInt16
 
 // @f4 0x141a82c30
-namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint {
 // Reflection storage wrapper whose load-finish hook has no reflection data of
 // its own, so the virtual function body is empty.
 class hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint {
@@ -146,7 +141,6 @@ public:
 
 // src: PC_PDB_2019 0x141a82c30
 void hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint::finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint() {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint
 
 // @f4 0x141a82c40
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUint {
@@ -237,14 +231,12 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlong
 
 // @f4 0x141a82d30
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32 {
 // src: PC_PDB_2019 0x141a82d30
 void finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32(void* p, bool finishing)
 {
     (void)p;
     (void)finishing;
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32
 
 // @f4 0x141a82d40
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32 {
@@ -378,10 +370,8 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUint
 
 // @f4 0x141a82eb0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlong {
 // src: PC_PDB_2019 0x141a82eb0
 void finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlong(void*, int) {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlong
 
 // @f4 0x141a82ec0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlong {
@@ -422,10 +412,8 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlong
 
 // @f4 0x141a82f30
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage16 {
 // src: PC_PDB_2019 0x141a82f30
 void finishLoadedObjecthkcdDynamicTreeDynamicStorage16(void*, int) {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage16
 
 // @f4 0x141a82f40
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage16 {
@@ -466,11 +454,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage16
 
 // @f4 0x141a82fb0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage32 {
 // finishLoadedObject reflection hook for the dynamic-tree storage type.
 // src: PC_PDB_2019 0x141a82fb0
 void finishLoadedObjecthkcdDynamicTreeDynamicStorage32() {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage32
 
 // @f4 0x141a82fc0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage32 {
@@ -511,7 +497,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage32
 
 // @f4 0x141a83030
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorageInt16 {
 // src: PC_PDB_2019 0x141a83030
 class FinishLoadedObjectStorageReflector {
 public:
@@ -519,7 +504,6 @@ public:
 };
 
 void FinishLoadedObjectStorageReflector::finishLoadedObjecthkcdDynamicTreeDynamicStorageInt16() {}
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorageInt16
 
 // @f4 0x141a83040
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorageInt16 {

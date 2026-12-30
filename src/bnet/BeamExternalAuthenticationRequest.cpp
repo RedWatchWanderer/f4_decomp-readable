@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c3410
-namespace ns_bnet_BeamExternalAuthenticationRequest_ctor {
 struct ExternalCredentials {
     void* provider;
     unsigned scheme;
@@ -63,10 +62,8 @@ BeamExternalAuthenticationRequest::BeamExternalAuthenticationRequest(void* sessi
     bnet_impl_JsonBuilder_ObjectEnd(&payload);
 }
 }
-}   // namespace ns_bnet_BeamExternalAuthenticationRequest_ctor
 
 // @f4 0x1426c3570
-namespace ns_bnet_BeamExternalAuthenticationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -92,4 +89,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_BeamExternalAuthenticationRequest_dtor

@@ -157,12 +157,10 @@ bool ActorMediator_DoAction(Context* context, Record* record)
 }   // namespace ns_ActorMediator_DoAction
 
 // @f4 0x140e21080
-namespace ns_ActorMediator_SetEventTraceActorID {
 // Does nothing (an empty override or callback).
 void ActorMediator_SetEventTraceActorID()
 {
 }
-}   // namespace ns_ActorMediator_SetEventTraceActorID
 
 // @f4 0x140e21090
 namespace ns_ActorMediator_ProcessEvent {
@@ -496,7 +494,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator
 
 // @f4 0x142aa76a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator {
 extern unsigned char EmptyIdentifierSC_ActorMediator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -504,7 +501,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMediator, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator
 
 // @f4 0x142bdf100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator {

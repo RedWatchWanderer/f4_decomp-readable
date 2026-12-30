@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141fffff0
-namespace ns_hkImageDecoderUtil_loadFromFile {
 struct Inner {
     void* item;
     uint32_t unk08;
@@ -89,4 +88,3 @@ void* hkImageDecoderUtil_loadFromFile(void* input)
     hkIstream_dtor(&context);
     return result;
 }
-}   // namespace ns_hkImageDecoderUtil_loadFromFile

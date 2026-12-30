@@ -10,7 +10,6 @@
 // @f4 0x140c0f980
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PipboyInventoryData_PopulateComparisonInfoForSection {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -171,6 +170,5 @@ void PipboyInventoryData::PopulateComparisonInfoForSection(
     }
   }
 }
-}   // namespace ns_PipboyInventoryData_PopulateComparisonInfoForSection
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

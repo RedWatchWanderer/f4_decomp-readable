@@ -8,7 +8,6 @@
 
 // @f4 0x1409982d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_5 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -123,5 +122,4 @@ float CalculateDistanceDispatcher<SweptShape<Box>, SweptShape<SweptShape<Box> > 
     return CombatMathUtilities::CalculateDistance(first, second);
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_5
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

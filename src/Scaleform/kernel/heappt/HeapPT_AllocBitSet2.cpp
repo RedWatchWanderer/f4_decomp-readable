@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14241eb50
-namespace ns_Scaleform_HeapPT_AllocBitSet2_ctor {
 void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
@@ -22,7 +21,6 @@ Object* Scaleform_HeapPT_AllocBitSet2_ctor(Object* object, uint64_t count)
     Scaleform_HeapPT_FreeBin_ctor(&object->unknown010);
     return object;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ctor
 
 // @f4 0x14241eb80
 namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc {
@@ -329,7 +327,6 @@ void Scaleform::HeapPT::AllocBitSet2::Free(Scaleform::Heap::HeapSegment* seg, vo
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Free
 
 // @f4 0x14241f0a0
-namespace ns_Scaleform_HeapPT_AllocBitSet2_GetAlignShift {
 extern "C" uint32_t Scaleform_Heap_BitSet2_GetAlignShift(void* params, int64_t value, uint64_t raw);
 
 struct ShiftInfo {
@@ -348,7 +345,6 @@ uint64_t Scaleform_HeapPT_AllocBitSet2_GetAlignShift(ShiftInfo* info, Params* pa
     uint32_t rounded = Scaleform_Heap_BitSet2_GetAlignShift(&params->result, (value - params->origin) >> shift, shiftedRaw);
     return rounded + shift;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_GetAlignShift
 
 // @f4 0x14241f0e0
 namespace ns_Scaleform_Heap_BitSet2_GetAlignShift {
@@ -388,7 +384,6 @@ unsigned int Scaleform::Heap::BitSet2::GetAlignShift(const unsigned long* buf, u
 }   // namespace ns_Scaleform_Heap_BitSet2_GetAlignShift
 
 // @f4 0x14241f180
-namespace ns_Scaleform_HeapPT_AllocBitSet2_GetBitSet {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -404,7 +399,6 @@ struct UnkObject {
 void* Scaleform_HeapPT_AllocBitSet2_GetBitSet(UnkObject* self) {
     return &self->unk40;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_GetBitSet
 
 // @f4 0x14241f190
 namespace ns_Scaleform_HeapPT_AllocBitSet2_GetUsableSize {
@@ -548,7 +542,6 @@ void AllocBitSet2::InitSegment(Heap::HeapSegment* seg)
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_InitSegment
 
 // @f4 0x14241f250
-namespace ns_Scaleform_HeapPT_FreeBin_MakeNode {
 struct SsoString {
     char           inlineData[0x10];
     const void*    source;
@@ -572,7 +565,6 @@ void Scaleform_HeapPT_FreeBin_MakeNode(const void* src, SsoString* dest, uint64_
         dest->source = src;
     }
 }
-}   // namespace ns_Scaleform_HeapPT_FreeBin_MakeNode
 
 // @f4 0x14241f290
 // Writes one 2-bit symbol into a packed array of 32-bit words, sixteen symbols per word.
@@ -871,7 +863,6 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace
 
 // @f4 0x14241fac0
-namespace ns_Scaleform_HeapPT_AllocBitSet2_ReleaseSegment {
 struct Arg1;
 
 struct Arg1
@@ -886,4 +877,3 @@ void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(unsigned __int64 auiArg0, Arg1
 {
 	Scaleform_HeapPT_FreeBin_Pull(auiArg0 + 0x10, apArg1->u38);
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ReleaseSegment

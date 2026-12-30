@@ -25,7 +25,6 @@ void hkVertexFormat_Element_getText(uint64_t self, uint64_t buf)
 }   // namespace ns_hkVertexFormat_Element_getText
 
 // @f4 0x141ac79f0
-namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer {
 struct Object {
     char unk000[0x100];
     unsigned int count;  // 100
@@ -37,7 +36,6 @@ Object* hkVertexFormat_ctor_hkMeshVertexBuffer(Object* object)
     object->count = 0;
     return object;
 }
-}   // namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer
 
 // @f4 0x141ac7a10
 void hkVertexFormat_set(void* apThis);
@@ -214,7 +212,6 @@ extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat_findElementInd
 }   // namespace ns_hkVertexFormat_findElementIndex
 
 // @f4 0x141ac7be0
-namespace ns_hkVertexFormat_findNextSubUsage {
 // One 8-byte table entry.  src: reasoned name
 struct Entry
 {
@@ -252,7 +249,6 @@ int hkVertexFormat_findNextSubUsage(Table* self, int key)
     }
     return result;
 }
-}   // namespace ns_hkVertexFormat_findNextSubUsage
 
 // @f4 0x141ac7c20
 namespace ns_hkVertexFormat_addElement_ComponentUsage {

@@ -8,7 +8,6 @@
 #include "types/LipSynchAnim.h"
 
 // @f4 0x140667e50
-namespace ns_BSFaceGenAnimationData_UpdateMorphsFromLip {
 struct LipResourceEntry {
   unsigned fileID[3];
   volatile unsigned Ctrl;
@@ -134,7 +133,6 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
   }
   return bChanged;
 }
-}   // namespace ns_BSFaceGenAnimationData_UpdateMorphsFromLip
 
 // @f4 0x140669840
 namespace ns_BlendOutLipFile {

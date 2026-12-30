@@ -135,7 +135,6 @@ void Calendar_dtor(char* self)
 }   // namespace ns_Calendar_dtor
 
 // @f4 0x140d1d9f0
-namespace ns_Calendar_GetYear {
 // Data record holding a float value at offset 0x30.
 struct ValueRecord {
     uint8_t pad[0x30];
@@ -156,10 +155,8 @@ int64_t Calendar_GetYear(ValueRecordHolder* holder)
         return (int64_t)record->value;
     return 77;
 }
-}   // namespace ns_Calendar_GetYear
 
 // @f4 0x140d1da10
-namespace ns_Calendar_GetSeason {
 // Calendar_GetSeason: 132 bytes, no callees.  Q9: provenance unknown, kept by address.
 struct D1DA10Value {
     int64_t unk00;
@@ -206,10 +203,8 @@ int Calendar_GetSeason(D1DA10Owner* self)
     }
     return result;
 }
-}   // namespace ns_Calendar_GetSeason
 
 // @f4 0x140d1daa0
-namespace ns_Calendar_GetMonth {
 struct Calendar_GetMonth_Data
 {
     uint8_t unk00[0x30];
@@ -231,10 +226,8 @@ uint32_t Calendar_GetMonth_Owner::Calendar_GetMonth() const
         return (uint16_t)data->value;
     return 8;
 }
-}   // namespace ns_Calendar_GetMonth
 
 // @f4 0x140d1dac0
-namespace ns_Calendar_GetDay {
 extern "C" {
     extern float real_41880000;
 }
@@ -259,7 +252,6 @@ extern "C" int32_t Calendar_GetDay(Calendar_GetDay_Struct* self) {
 
     return (int32_t)real_41880000;
 }
-}   // namespace ns_Calendar_GetDay
 
 // @f4 0x140d1dae0
 namespace ns_Calendar_GetHour {
@@ -376,7 +368,6 @@ float Calendar_GetHoursPassedExact(Owner* self)
 }   // namespace ns_Calendar_GetHoursPassedExact
 
 // @f4 0x140d1dbd0
-namespace ns_Calendar_GetMidnightsPassed {
 struct UnknownRecord
 {
     int unk00;
@@ -399,7 +390,6 @@ int Calendar_GetMidnightsPassed(const UnknownRecord* record)
 {
     return record->unk38;
 }
-}   // namespace ns_Calendar_GetMidnightsPassed
 
 // @f4 0x140d1dbe0
 namespace ns_Calendar_GetDayOfTheWeek {
@@ -496,7 +486,6 @@ float Object::Calendar_GetTimeScale() const
 }   // namespace ns_Calendar_GetTimeScale
 
 // @f4 0x140d1deb0
-namespace ns_Calendar_GetDateFromDaysPassed {
 struct TuningValue {
     char pad00[0x30];
     float value;            // +0x30
@@ -536,15 +525,12 @@ void Calendar_GetDateFromDaysPassed(__int64 target, float value)
     float offset = s ? s->value : *(float*)real_3f800000_global;
     Date_operator_add_assign(target, (int)(value - offset));
 }
-}   // namespace ns_Calendar_GetDateFromDaysPassed
 
 // @f4 0x140d1df80
-namespace ns_Calendar_GetHourFromDaysPassed {
 float Calendar_GetHourFromDaysPassed(float value)
 {
     return fmodf(value, 1.0f) * 24.0f;
 }
-}   // namespace ns_Calendar_GetHourFromDaysPassed
 
 // @f4 0x140d1dfb0
 namespace ns_Calendar_GetMinutesFromDaysPassed {
@@ -781,7 +767,6 @@ void HourPassed_NotifyOfHourPassed()
 }   // namespace ns_HourPassed_NotifyOfHourPassed
 
 // @f4 0x140d1e860
-namespace ns_BSTArray_ConstructItems_DaysPassed {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -797,10 +782,8 @@ void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t i
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_DaysPassed
 
 // @f4 0x140d1e890
-namespace ns_BSTArray_ConstructItems_HourPassed {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -816,7 +799,6 @@ void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t i
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_HourPassed
 
 // @f4 0x140d1e8c0
 namespace ns_Find_DaysPassed_Event_ArrayEqualFunctor {

@@ -6,7 +6,6 @@
 #include <algorithm>
 
 // @f4 0x142911c20
-namespace ns_Umbra_BlockRasterBuffer_boundsToBlockRect {
 struct TileRect {
     int minX;
     int minY;
@@ -24,10 +23,8 @@ TileRect Umbra_BlockRasterBuffer_boundsToBlockRect(TileRect source)
     result.maxY = (source.maxY + 3) >> 2;
     return result;
 }
-}   // namespace ns_Umbra_BlockRasterBuffer_boundsToBlockRect
 
 // @f4 0x142924f50
-namespace ns_Umbra_BlockRasterBuffer_testPixel {
 namespace Umbra
 {
 class BlockRasterBuffer
@@ -60,4 +57,3 @@ bool BlockRasterBuffer::testPixel(int x, int y) const
     return (block[x >> 2] & (1 << bit)) != 0;
 }
 }
-}   // namespace ns_Umbra_BlockRasterBuffer_testPixel

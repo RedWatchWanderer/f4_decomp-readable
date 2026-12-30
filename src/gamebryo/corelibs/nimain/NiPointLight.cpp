@@ -260,7 +260,6 @@ void NiPointLight_RegisterStreamables(void)
 }
 
 // @f4 0x141ba85e0
-namespace ns_NiPointLight_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -361,7 +360,6 @@ void SaveBinary(NiPointLightStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value174);
     PairSaveBinary(stream, object->value178);
 }
-}   // namespace ns_NiPointLight_SaveBinary
 
 // @f4 0x141ba86f0
 namespace ns_NiPointLight_CreateObject {

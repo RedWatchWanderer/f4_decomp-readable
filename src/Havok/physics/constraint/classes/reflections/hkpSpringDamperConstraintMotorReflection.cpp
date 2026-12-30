@@ -86,7 +86,6 @@ void* hkpSpringDamperConstraintMotor_dtor(Object* apArg1)
 }   // namespace ns_hkpSpringDamperConstraintMotor_dtor
 
 // @f4 0x141de28e0
-namespace ns_hkpSpringDamperConstraintMotor_operator_new_hkpSpringDamperConstraintMotorReflection {
 class hkpSpringDamperConstraintMotor {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -96,7 +95,6 @@ void * hkpSpringDamperConstraintMotor::operator new(unsigned __int64, void * arg
 {
     return arg1;
 }
-}   // namespace ns_hkpSpringDamperConstraintMotor_operator_new_hkpSpringDamperConstraintMotorReflection
 
 // @f4 0x141de28f0
 namespace ns_hkpSpringDamperConstraintMotor_operator_delete {

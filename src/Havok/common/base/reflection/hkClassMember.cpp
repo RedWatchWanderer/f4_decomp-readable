@@ -12,7 +12,6 @@
 #include "types/hkCustomAttributes.h"
 
 // @f4 0x1417c4720
-namespace ns_hkClassMember_getArrayType {
 struct Record
 {
     unsigned __int64 unk00;
@@ -25,7 +24,6 @@ unsigned char hkClassMember_getArrayType(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkClassMember_getArrayType
 
 // @f4 0x1417c4c40
 namespace ns_hkClassMember_getArrayMemberSize {
@@ -180,7 +178,6 @@ uint64_t hkClassMember_getEnumType(Scaleform_ArrayDataBase_GetCapacity_ButtonAct
 }
 
 // @f4 0x1417c4d00
-namespace ns_hkClassMember_getEnumValue {
 struct FlagPair
 {
     uint8_t unk00;
@@ -217,7 +214,6 @@ void hkClassMember_getEnumValue(FlagPair* self, void* arg)
 {
     hkVariantDataUtil_getInt(self->first, self->second, arg);
 }
-}   // namespace ns_hkClassMember_getEnumValue
 
 // @f4 0x1417c4d20
 extern void hkVariantDataUtil_setInt_2(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -229,7 +225,6 @@ void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
 }
 
 // @f4 0x1417c4d40
-namespace ns_hkClassMember_getAttribute {
 struct Holder
 {
     uint64_t unk00;
@@ -259,7 +254,6 @@ int hkClassMember_getAttribute(Holder* holder)
     return 0;
 }
 #endif
-}   // namespace ns_hkClassMember_getAttribute
 
 // @f4 0x1417c5180
 namespace ns_hkClassMember_getClassMemberTypeProperties {
@@ -341,7 +335,6 @@ hkEnumByte* hkEnum_hkClassMember_Type_unsigned_char_ctor(hkEnumByte* self, hkCla
 }   // namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor
 
 // @f4 0x1417c5230
-namespace ns_hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Flags {
@@ -352,7 +345,6 @@ bool hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet(const Flags* obje
 {
     return (object->unknown000 & mask) == mask;
 }
-}   // namespace ns_hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet
 
 // @f4 0x1417c5240
 // Tests a 16-bit flag word against a mask: returns the bits of aMask that are set.

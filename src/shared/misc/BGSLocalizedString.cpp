@@ -401,7 +401,6 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
 }   // namespace ns_BGSLocalizedString_LoadChunk
 
 // @f4 0x1401b3370
-namespace ns_BGSLocalizedStringDL_ctor {
 struct Integer {
     int value;
 };
@@ -411,7 +410,6 @@ Integer* BGSLocalizedStringDL_ctor(Integer* integer)
     integer->value = 0;
     return integer;
 }
-}   // namespace ns_BGSLocalizedStringDL_ctor
 
 // @f4 0x1401b3380
 namespace ns_BGSLocalizedStringDL_LoadChunk {
@@ -482,14 +480,12 @@ uint32_t GetLocalizedTextLength(const BSFixedStringCS& text)
 }   // namespace ns_BGSLocalizedStringIL_QLength
 
 // @f4 0x1401b3ba0
-namespace ns_BGSLocalizedStrings_InitSDM {
 extern unsigned char bDelocalizedSave;
 
 void BGSLocalizedStrings_InitSDM()
 {
     bDelocalizedSave = 0;
 }
-}   // namespace ns_BGSLocalizedStrings_InitSDM
 
 // @f4 0x1401b3bb0
 namespace ns_BGSLocalizedStrings_KillSDM {
@@ -773,7 +769,6 @@ extern "C" Cls_1401b42e0* EmptyScrapString(Cls_1401b42e0* self)
 }   // namespace ns_EmptyScrapString
 
 // @f4 0x1401b45e0
-namespace ns_GetStringsFilePath {
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 extern const char* sLanguage_uValue_str;
@@ -799,10 +794,8 @@ void GetStringsFilePath(char* buffer, uint32_t size, const char* fileName, const
     else
         BSsprintf_char_uint64(buffer, size, "%s/%s_%s%s", pStringsFileDirPathC, name, middle, last);
 }
-}   // namespace ns_GetStringsFilePath
 
 // @f4 0x1401b47c0
-namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString {
 bool BSTScatterTableKernel_GetAt_BGSLocalizedString(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -828,10 +821,8 @@ bool BSTScatterTableKernel_GetAt_BGSLocalizedString(HashMapCtl* map, BucketNode*
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString
 
 // @f4 0x1401b4830
-namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_2 {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -867,7 +858,6 @@ bool Map::BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_2
 
 // @f4 0x1401b48a0
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_3 {
@@ -2088,7 +2078,6 @@ void Owner::StringFileInfo_dtor()
 }   // namespace ns_StringFileInfo_dtor
 
 // @f4 0x1401b66d0
-namespace ns_BSTSmartPointer_operator_assign_BGSLocalizedString {
 struct RefCounted
 {
     virtual void unknown000(int value);
@@ -2140,7 +2129,6 @@ Holder* BSTSmartPointer_operator_assign_BGSLocalizedString(Holder* holder, RefCo
     }
     return holder;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSLocalizedString
 
 // @f4 0x1401b67a0
 namespace ns_BSContainer_HashMapDeleter_operator_call_PersistentStringInfo {
@@ -2828,7 +2816,6 @@ bool BSTScatterTableBase_GetAtImpl_StringFileInfo(HashMap* map, const uint64_t* 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_StringFileInfo
 
 // @f4 0x1401b70e0
-namespace ns_StringFileInfo_GetIndexForID {
 struct SortedEntry {
     uint32_t key;
     uint32_t value;
@@ -2861,7 +2848,6 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t key) {
     }
     return found;
 }
-}   // namespace ns_StringFileInfo_GetIndexForID
 
 // @f4 0x1401b7140
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS {
@@ -2978,7 +2964,6 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_StringFileInfo
 
 // @f4 0x1401b73b0
-namespace ns_IsTaggedString {
 // src: localization IDs begin with the four characters "<ID=".
 bool HasLocalizationIdPrefix(const char* text)
 {
@@ -2986,7 +2971,6 @@ bool HasLocalizationIdPrefix(const char* text)
         return strncmp(text, "<ID=", 4) == 0;
     return false;
 }
-}   // namespace ns_IsTaggedString
 
 // @f4 0x1401b73e0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS {
@@ -3011,7 +2995,6 @@ void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_StringFileInfo
 
 // @f4 0x1401b7410
-namespace ns_PrintTaggedString {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Writes a form ID tag in front of a text.  src: STRING "<ID="
@@ -3019,7 +3002,6 @@ int PrintTaggedString(char* buffer, unsigned int bufferSize, unsigned int formID
 {
     return FormatTextBuffer(buffer, bufferSize, "%s%08X%c%s", "<ID=", formID, '>', text);
 }
-}   // namespace ns_PrintTaggedString
 
 // @f4 0x1401b7540
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")

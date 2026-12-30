@@ -13,7 +13,6 @@
 // @f4 0x1402accb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_BSDismember_DismemberCSData_ctor {
 #define NIPOINT4_SPECIAL_MEMBERS
 
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
@@ -305,6 +304,5 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
 }
 
 } // namespace BSDismember
-}   // namespace ns_BSDismember_DismemberCSData_ctor
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")

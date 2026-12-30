@@ -8,7 +8,6 @@
 
 // @f4 0x141f51400
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbHoldFromBlendingTransitionEffect_generate {
 #define g_vectorfConstants g_vectorfConstants_2
 extern void hkString_memCpy(void *dst, const void *src, int bytes);
 extern void hkbLodUtils_fillWeights(int numWeightsBones, float *weightsInOut);
@@ -153,5 +152,4 @@ void hkbHoldFromBlendingTransitionEffect::generate(
   hkbBlendingTransitionEffect::generate(context, activeChildrenOutputB, output,
                                         0.0f);
 }
-}   // namespace ns_hkbHoldFromBlendingTransitionEffect_generate
 #pragma pop_macro("g_vectorfConstants")

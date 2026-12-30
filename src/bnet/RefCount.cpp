@@ -8,7 +8,6 @@
 #include <cstring>
 
 // @f4 0x1425e9720
-namespace ns_bnet_impl_RefCount_dtor {
 extern void* bnet_impl_RefCount_vftable[]; // ??_7RefCount@_impl@bnet@@6B@
 
 namespace bnet
@@ -32,4 +31,3 @@ namespace bnet
         }
     }
 }
-}   // namespace ns_bnet_impl_RefCount_dtor

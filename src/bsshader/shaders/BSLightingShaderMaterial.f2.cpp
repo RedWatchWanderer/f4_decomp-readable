@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142826a20
-namespace ns_BSLightingShaderMaterialBase_LoadBinary {
 struct BinaryInput {
     struct Methods {
         void* unknown[5];
@@ -80,10 +79,8 @@ void BSLightingShaderMaterial::LoadBinary(NiStream* stream) {
 }
 
 
-}   // namespace ns_BSLightingShaderMaterialBase_LoadBinary
 
 // @f4 0x142827000
-namespace ns_BSLightingShaderMaterialBase_IsBaseCopy {
 struct BSTextureSet;
 struct MaterialColor {
   float red, green, blue;
@@ -163,4 +160,3 @@ bool BSLightingShaderMaterialBase_IsBaseCopy(const BSLightingShaderMaterialBase 
   }
   return true;
 }
-}   // namespace ns_BSLightingShaderMaterialBase_IsBaseCopy

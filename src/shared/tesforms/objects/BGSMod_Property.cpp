@@ -293,7 +293,6 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 }   // namespace ns_BGSMod_Property_Mod_Save
 
 // @f4 0x1402fc160
-namespace ns_BGSMod_Property_Mod_Load {
 // A buffer a saved game is read from.  src: reasoned
 struct LoadBuffer {
     uint64_t unknown00;
@@ -343,7 +342,6 @@ void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
     state->second = second;
     state->percent = (int16_t)(fraction * 100.0f);
 }
-}   // namespace ns_BGSMod_Property_Mod_Load
 
 // @f4 0x1402fc330
 class TESFile;

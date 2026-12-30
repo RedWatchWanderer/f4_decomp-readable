@@ -6,7 +6,6 @@
 #include "types/NiFloatData.h"
 
 // @f4 0x141c22280
-namespace ns_NiPathInterpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c22280 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 
@@ -60,4 +59,3 @@ NiInterpolator* NiPathInterpolator::GetSequenceInterpolator(float aStartTime, fl
 
     return sequenceInterpolator;
 }
-}   // namespace ns_NiPathInterpolator_GetSequenceInterpolator

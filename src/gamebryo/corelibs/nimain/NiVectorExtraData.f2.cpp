@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141bd8060
-namespace ns_NiVectorExtraData_IsEqual {
 struct TargetStruct
 {
     uint8_t unk00[0x18];
@@ -24,4 +23,3 @@ extern "C" bool NiVectorExtraData_IsEqual(const TargetStruct* self, const Target
     }
     return false;
 }
-}   // namespace ns_NiVectorExtraData_IsEqual

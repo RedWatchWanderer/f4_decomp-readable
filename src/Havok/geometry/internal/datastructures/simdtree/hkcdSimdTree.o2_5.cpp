@@ -7,7 +7,6 @@
 
 // @f4 0x14183a330
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdDynamicSimdTree_removeLeaf {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(_RTL_CRITICAL_SECTION *);
@@ -166,5 +165,4 @@ int hkcdDynamicSimdTree::removeLeaf(int leaf, ThreadContext *threadContext) {
 refit:
   return refitBranch(nodeIndex);
 }
-}   // namespace ns_hkcdDynamicSimdTree_removeLeaf
 #pragma pop_macro("HK_MASKTOCMP_F")

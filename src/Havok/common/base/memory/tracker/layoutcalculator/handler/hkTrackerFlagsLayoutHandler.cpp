@@ -7,7 +7,6 @@ void hkTrackerFlagsLayoutHandler_getReferences() {
 }
 
 // @f4 0x141ac6260
-namespace ns_hkTrackerFlagsLayoutHandler_getSize {
 // Havok's tracker layout types; the shared headers do not carry them yet.
 
 class hkTrackerTypeTreeNode;
@@ -47,4 +46,3 @@ uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* node,
     const hkTrackerTypeTreeNode* const pType = node->m_pInfo->m_pType;
     return calc->calcTypeSize(pType);
 }
-}   // namespace ns_hkTrackerFlagsLayoutHandler_getSize

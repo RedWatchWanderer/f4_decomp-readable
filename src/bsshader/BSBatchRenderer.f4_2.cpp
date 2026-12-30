@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x14287e860
-namespace ns_BSBatchRenderer_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -128,4 +127,3 @@ BSBatchRenderer::~BSBatchRenderer() throw() {
             FreeRenderMemory(entry.data);
     }
 }
-}   // namespace ns_BSBatchRenderer_dtor

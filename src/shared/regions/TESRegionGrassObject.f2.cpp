@@ -10,7 +10,6 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x140290fa0
-namespace ns_TESRegionGrassObject_GetGenerateChance {
 class TESWorldSpace;
 class TESRegionPoint {
 public:
@@ -118,4 +117,3 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
         chance *= TESObjectCELL_GetScaleBasedOnLocation(cell, &locAsPt, 6, this);
     return chance;
 }
-}   // namespace ns_TESRegionGrassObject_GetGenerateChance

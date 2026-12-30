@@ -56,7 +56,6 @@ void BSOrderedNode_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSOrderedNode_CopyMembers
 
 // @f4 0x1428be7f0
-namespace ns_BSOrderedNode_LinkObject {
 void NiNode_LinkObject();
 
 void BSOrderedNode_LinkObject(void)
@@ -64,7 +63,6 @@ void BSOrderedNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_BSOrderedNode_LinkObject
 
 // @f4 0x1428be800
 unsigned char NiNode_RegisterStreamables();
@@ -76,7 +74,6 @@ bool BSOrderedNode_RegisterStreamables()
 }
 
 // @f4 0x1428be820
-namespace ns_BSOrderedNode_SaveBinary {
 extern "C" void NiNode_SaveBinary(void* self, void* arg);
 extern "C" void NiBound_SaveBinary(void* self, void* arg);
 
@@ -101,7 +98,6 @@ extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* arg)
     uint64_t result = reinterpret_cast<Fn>(vtable[6])(obj, self->field150, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
 }
-}   // namespace ns_BSOrderedNode_SaveBinary
 
 // @f4 0x1428beb80
 namespace ns_BSOrderedNode_OnVisible {
@@ -347,7 +343,6 @@ void BSOrderedNode::UpdateOrderedBound()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1428bede0
-namespace ns_CreateNS_BSOrderedNode_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSOrderedNode_CreateObject();
 
@@ -356,7 +351,6 @@ void CreateNS_BSOrderedNode_Create(void)
     BSOrderedNode_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSOrderedNode_Create
 
 // @f4 0x1428bedf0
 extern const void* const BSOrderedNode_vftable[];

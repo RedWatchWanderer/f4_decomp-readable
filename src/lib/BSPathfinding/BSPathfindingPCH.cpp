@@ -38,7 +38,6 @@ int RegisterExitDestructor_std_System_error_category()
 }
 
 // @f4 0x142b3fda0
-namespace ns_init_std_num_put_id_char_BSPathfindingPCH {
 extern std::locale::id std_num_put_id_char;
 extern std::locale::id std_num_put_id_wchar_t;
 
@@ -54,7 +53,6 @@ void init_std_num_put_id_char_BSPathfindingPCH_alt()
 {
     imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_wchar_t, 0);
 }
-}   // namespace ns_init_std_num_put_id_char_BSPathfindingPCH
 
 // @f4 0x142b3fdc0
 extern float DEG_1_BSPathfindingPCH;

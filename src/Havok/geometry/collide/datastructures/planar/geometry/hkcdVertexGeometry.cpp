@@ -248,7 +248,6 @@ void hkcdVertexGeometry::getAllPolygonIds(hkArray<VPolygonId>& polygonIdsOut)
 }   // namespace ns_hkcdVertexGeometry_getAllPolygonIds
 
 // @f4 0x141fe20b0
-namespace ns_hkcdVertexGeometryImpl_vecLess_XYZ {
 struct hkIntVectorData
 {
     __m128i values;     // three integer coordinates
@@ -263,10 +262,8 @@ unsigned int hkcdVertexGeometryImpl_vecLess_XYZ(const hkIntVectorData& left, con
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
 }
-}   // namespace ns_hkcdVertexGeometryImpl_vecLess_XYZ
 
 // @f4 0x141fe20f0
-namespace ns_hkcdVertexGeometryImpl_vertexLess {
 struct WeldVertex
 {
     __m128i values;     // three integer coordinates
@@ -281,7 +278,6 @@ unsigned int hkcdVertexGeometryImpl_vertexLess(const WeldVertex& left, const Wel
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
 }
-}   // namespace ns_hkcdVertexGeometryImpl_vertexLess
 
 // @f4 0x141fe2130
 namespace ns_hkcdVertexGeometryImpl_lineLess {
@@ -3820,7 +3816,6 @@ void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *sel
 }
 
 // @f4 0x141fe96e0
-namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap {
 void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3837,7 +3832,6 @@ void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *sel
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9710
 void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
@@ -3858,7 +3852,6 @@ void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *s
 }
 
 // @f4 0x141fe9740
-namespace ns_hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val {
 struct Obj
 {
     void* f;
@@ -3869,17 +3862,14 @@ void* Obj::hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val()
 {
     return f;
 }
-}   // namespace ns_hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val
 
 // @f4 0x141fe9750
-namespace ns_hkHandle_value_VPolygonCollectionBase {
 // hkHandle_value_VPolygonCollectionBase: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_value_VPolygonCollectionBase(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_value_VPolygonCollectionBase
 
 // @f4 0x141fe9760
 // hkHandle_value_EdgeIdDiscriminant: reads a 32-bit value at the object's first field and
@@ -3890,14 +3880,12 @@ int hkHandle_value_EdgeIdDiscriminant(int* self)
 }
 
 // @f4 0x141fe9770
-namespace ns_hkHandle_value_LineIdDiscriminant {
 // hkHandle_value_LineIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_value_LineIdDiscriminant(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_value_LineIdDiscriminant
 
 // @f4 0x141fe9780
 // hkHandle_valueUnchecked_VPolygonCollectionBase: reads a 32-bit value at the object's first field and
@@ -3908,14 +3896,12 @@ int hkHandle_valueUnchecked_VPolygonCollectionBase(int* self)
 }
 
 // @f4 0x141fe9790
-namespace ns_hkHandle_valueUnchecked_EdgeIdDiscriminant {
 // hkHandle_valueUnchecked_EdgeIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_valueUnchecked_EdgeIdDiscriminant(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_valueUnchecked_EdgeIdDiscriminant
 
 // @f4 0x141fe97a0
 // hkHandle_valueUnchecked_LineIdDiscriminant: reads a 32-bit value at the object's first field and

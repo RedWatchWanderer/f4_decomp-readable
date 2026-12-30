@@ -11,7 +11,6 @@
 #include "types/NiCamera.h"
 
 // @f4 0x140678580
-namespace ns_BSFaceGenManager_ctor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -133,4 +132,3 @@ BSFaceGenManager::BSFaceGenManager()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     pCustomizationBuffer = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 16, true);
 }
-}   // namespace ns_BSFaceGenManager_ctor

@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418cb0f0
-namespace ns_hkbFootIkDriverInfo_isValid {
 // src: PDB 1.10.155
 extern const hkQuadFloat32 g_vectorfConstants_3_m128_f32_0;   // g_vectorfConstants[3]: {1, 1, 1, 1}
 
@@ -135,4 +134,3 @@ bool hkbFootIkDriverInfo_isValid(const hkbFootIkDriverInfo* self, const hkaSkele
     }
     return true;
 }
-}   // namespace ns_hkbFootIkDriverInfo_isValid

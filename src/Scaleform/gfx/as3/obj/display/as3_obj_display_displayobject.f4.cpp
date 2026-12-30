@@ -15072,7 +15072,6 @@ void ThunkFunc0<Instances::fl_display::LoaderInfo, 10, double>::Func(const Thunk
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_10
 
 // @f4 0x1422342f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19 {
 struct VU_1422342f0 {
     union {
         uint32_t VUInt;
@@ -15134,7 +15133,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19
 
 // @f4 0x142234360
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_filters {
@@ -15699,7 +15697,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_18(
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_18
 
 // @f4 0x142234790
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11 {
 struct VU_142234790 {
     union {
         uint32_t VUInt;
@@ -15761,7 +15758,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11
 
 // @f4 0x142234800
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_20 {
@@ -23223,7 +23219,6 @@ void ThunkFunc0<Instances::fl_display::Bitmap, 0, SPtr<Instances::fl_display::Bi
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Bitmap_BitmapData
 
 // @f4 0x1422383f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_7 {
 struct VU_1422383f0 {
     union {
         uint32_t VUInt;
@@ -23285,10 +23280,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_7(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_7
 
 // @f4 0x142238460
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_20 {
 struct VU_142238460 {
     union {
         uint32_t VUInt;
@@ -23350,7 +23343,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_20(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_20
 
 // @f4 0x142238640
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObject_27 {
@@ -23487,7 +23479,6 @@ void ThunkFunc0<Instances::fl_display::DisplayObject, 27, double>::Func(const Th
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObject_27
 
 // @f4 0x1422386b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel_long {
 struct VU_1422386b0 {
     union {
         uint32_t VUInt;
@@ -23549,10 +23540,8 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel_long
 
 // @f4 0x142238740
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_29 {
 struct VU_142238740 {
     union {
         uint32_t VUInt;
@@ -23614,7 +23603,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_29(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_29
 
 // @f4 0x142238880
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_8_Array {

@@ -40,7 +40,6 @@ void cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime() {
 }
 
 // @f4 0x141df3390
-namespace ns_finishLoadedObjecthkpWheelFrictionConstraintDataAtoms {
 void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishing)
 {
   if ((p != 0) && (finishing != 0)) {
@@ -49,7 +48,6 @@ void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishi
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintDataAtoms
 
 // @f4 0x141df33c0
 // Empty stub: returns immediately without touching any state.

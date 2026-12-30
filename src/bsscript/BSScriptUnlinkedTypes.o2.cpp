@@ -6,7 +6,6 @@
 #include "BSScrapArray.h"
 
 // @f4 0x14278c8f0
-namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_ctor {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 
@@ -69,10 +68,8 @@ namespace BSScript
         }
     }
 }
-}   // namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_ctor
 
 // @f4 0x142791dd0
-namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_dtor {
 class BSFixedString {
 public:
     ~BSFixedString() throw();
@@ -130,4 +127,3 @@ public:
 Holder_BSScript_Internal_ScriptFunction_CreationParameters_dtor::~Holder_BSScript_Internal_ScriptFunction_CreationParameters_dtor() throw()
 {
 }
-}   // namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_dtor

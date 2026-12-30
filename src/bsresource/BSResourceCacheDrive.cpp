@@ -222,7 +222,6 @@ void CacheDrive::Pause(bool blocking) {
 }   // namespace ns_BSResource_CacheDrive_Pause
 
 // @f4 0x141b88930
-namespace ns_BSResource_CacheDrive_Resume {
 class Job {
 public:
     virtual ~Job();
@@ -279,7 +278,6 @@ void JobHandle::BSResource_CacheDrive_Resume()
             job.object->BSResource_CacheDrive_Impl_Resume();
     }
 }
-}   // namespace ns_BSResource_CacheDrive_Resume
 
 // @f4 0x141b88980
 namespace ns_BSResource_CacheDrive_Exit {
@@ -865,12 +863,10 @@ void BSResource_CacheDrive_Task_OnValidateSpaceComplete()
 }
 
 // @f4 0x141b89ba0
-namespace ns_BSResource_CacheDrive_Task_OnUpdateTotalProcessed {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnUpdateTotalProcessed()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnUpdateTotalProcessed
 
 // @f4 0x141b89bb0
 // Does nothing (an empty override or callback).
@@ -1458,7 +1454,6 @@ uint32_t LocalCacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPat
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
 // @f4 0x141b8a400
-namespace ns_BSResource_CacheDrive_DoCreateAsyncStream {
 class BatchedHandler
 {
 public:
@@ -1499,7 +1494,6 @@ uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bo
     }
     return result;
 }
-}   // namespace ns_BSResource_CacheDrive_DoCreateAsyncStream
 
 // @f4 0x141b8a4a0
 namespace ns_BSResource_CacheDrive_DoTraversePrefix {
@@ -3016,7 +3010,6 @@ extern "C" Cls* BSResource_PauseBlockMutex_ctor(Cls* self)
 }   // namespace ns_BSResource_PauseBlockMutex_ctor
 
 // @f4 0x141b8b620
-namespace ns_BSResource_CacheDrive_ValidateContext_ctor {
 uint64_t BSResource_CacheDrive_Task_AccumulateTotals(uint64_t, uint64_t);
 
 uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCacheDrive, uint64_t arspTask, uint64_t auiInitialTargetPriority)
@@ -3030,7 +3023,6 @@ uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCa
     BSResource_CacheDrive_Task_AccumulateTotals(value6, self + 0x28);
     return self;
 }
-}   // namespace ns_BSResource_CacheDrive_ValidateContext_ctor
 
 // @f4 0x141b8b660
 namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor {
@@ -3481,7 +3473,6 @@ void* BSResource_CacheDrive_Task_scalar_deleting_dtor(void** self, uint32_t flag
 }   // namespace ns_BSResource_CacheDrive_Task_scalar_deleting_dtor
 
 // @f4 0x141b8be60
-namespace ns_BSTArray_Add_CacheDrive {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -3506,7 +3497,6 @@ uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_CacheDrive
 
 // @f4 0x141b8bed0
 namespace ns_BSTArray_AddUninitialized_CacheDrive {
@@ -3616,7 +3606,6 @@ void BSTEventSinkBSResource_CacheEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141b8c070
-namespace ns_BSTArray_Clear_CacheDrive {
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -3648,7 +3637,6 @@ void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_CacheDrive
 
 // @f4 0x141b8c170
 namespace ns_BSTArray_DestructItems_CacheDrive {
@@ -4502,7 +4490,6 @@ unsigned int CacheDrive::Impl::ThreadProc()
 }   // namespace ns_BSResource_CacheDrive_Impl_ThreadProc
 
 // @f4 0x141b8ccf0
-namespace ns_BSResource_CacheDrive_ValidateContext_ValidateTask {
 // Detaches this node from the given owner: forwards the node's handle to the owner's helper when it has one, and when
 // the owner accepts the removal, clears the node's state and unlinks it.
 
@@ -4550,7 +4537,6 @@ void Node::BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** a_owne
 		(*a_owner)->BSResource_CacheDrive_Task_ValidateSpace(this);
 	}
 }
-}   // namespace ns_BSResource_CacheDrive_ValidateContext_ValidateTask
 
 // @f4 0x141b8cd50
 namespace ns_BSResource_AsyncFunctor_Wait {

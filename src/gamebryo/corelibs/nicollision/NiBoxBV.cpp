@@ -87,7 +87,6 @@ NiBoundingVolume* NiBoxBV::CreateFromStream(NiStream& kStream) {
 }   // namespace ns_NiBoxBV_CreateFromStream
 
 // @f4 0x141be2620
-namespace ns_NiBoxBV_LoadBinary {
 extern "C" {
     void NiBoundingVolume_LoadBinary(void* param);
     void NiBox_LoadBinary(void* param1, void* param2);
@@ -97,7 +96,6 @@ void NiBoxBV_LoadBinary(void* param, void* kStream) {
     NiBoundingVolume_LoadBinary(param);
     NiBox_LoadBinary((uint8_t*)param + 8, kStream);
 }
-}   // namespace ns_NiBoxBV_LoadBinary
 
 // @f4 0x141be2660
 extern "C" {

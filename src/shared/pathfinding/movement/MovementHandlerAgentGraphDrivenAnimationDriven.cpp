@@ -184,7 +184,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(AnimationMovement
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate
 
 // @f4 0x140282c90
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -197,17 +196,14 @@ struct UnkObject {
 void MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController(UnkObject* self, void* value) {
     self->unk28 = value;
 }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController
 
 // @f4 0x140282ca0
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController {
 struct Obj {
     char m_pad_0x0[0x28];
     void* m_value;
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController(Obj* self) { self->m_value = 0; }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController
 
 // @f4 0x140282cb0
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentType {
@@ -269,10 +265,8 @@ unsigned char MovementHandlerAgentGraphDrivenAnimationDriven::GetAgentSaveType()
 }
 
 // @f4 0x140282d80
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType {
 // Returns a fixed byte value.
 unsigned char MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType() { return 0x83; }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType
 
 // @f4 0x140282ea0
 // Does nothing (an empty override or callback).
@@ -281,7 +275,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_UpdateLargeDelta()
 }
 
 // @f4 0x140282eb0
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame {
 struct SourceObject
 {
     uint64_t unk00;
@@ -300,7 +293,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* sourc
 {
     ((void (*)(TargetObject*, uint32_t))target->vtable[4])(target, source->unk20);
 }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame
 
 // @f4 0x140282ed0
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_LoadGame {
@@ -486,7 +478,6 @@ bool MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_helper_func_cdecl(
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_helper_func_cdecl
 
 // @f4 0x140283170
-namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -504,7 +495,6 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDrive
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402831a0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -963,7 +953,6 @@ void init_DEG_1_MovementHandlerAgentGraphDrivenAnimation()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429bea10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation {
 extern unsigned char EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -971,7 +960,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAni
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429beb40
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation {

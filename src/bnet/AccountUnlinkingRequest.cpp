@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426c4b70
-namespace ns_bnet_AccountUnlinkingRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -28,10 +27,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AccountUnlinkingRequest_dtor
 
 // @f4 0x1426c4c50
-namespace ns_bnet_AccountUnlinkingRequest_ApplyResponse {
 namespace bnet
 {
 struct HttpResponse;
@@ -89,10 +86,8 @@ RequestResult AccountUnlinkingRequest::OnResponse(HttpResponse* response, void* 
     return result;
 }
 }
-}   // namespace ns_bnet_AccountUnlinkingRequest_ApplyResponse
 
 // @f4 0x1426c4cf0
-namespace ns_bnet_AccountUnlinkingRequest_GetAdditionalInfo {
 struct Object_6c4cf0;
 struct Object2_6c4cf0;
 
@@ -131,4 +126,3 @@ const void* bnet_AccountUnlinkingRequest_GetAdditionalInfo(Object_6c4cf0* apArg1
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_AccountUnlinkingRequest_GetAdditionalInfo

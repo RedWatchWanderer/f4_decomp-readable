@@ -6,7 +6,6 @@
 #include "types/hknpShapeKeyMask.h"
 
 // @f4 0x14157c800
-namespace ns_hknpCompressedMeshShape_queryAabbImpl_hkArray {
 struct hknpCompressedMeshShapeTree {
   char m_nodes[16];
   hkAabb m_domain;
@@ -162,10 +161,8 @@ void hknpCompressedMeshShape::queryAabbImpl(
     hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkArray(tree, &stack, &wrapper);
   }
 }
-}   // namespace ns_hknpCompressedMeshShape_queryAabbImpl_hkArray
 
 // @f4 0x1415e34a0
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_detachBranch {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
   hkAabb m_aabb;
@@ -294,4 +291,3 @@ void Tree<DynamicStoragePtr>::detachBranch(hkUlong node, hkUlong leafData,
   }
 }
 } // namespace hkcdDynamicTree
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_detachBranch

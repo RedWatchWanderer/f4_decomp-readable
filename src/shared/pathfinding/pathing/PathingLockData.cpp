@@ -1560,7 +1560,6 @@ void init_bhkConvert_vHk2BSScaleSC_PathingLockData()
 }
 
 // @f4 0x142bbe170
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingLockData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1575,7 +1574,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingLockData
 
 // @f4 0x142bbe210
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingLockData {

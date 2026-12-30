@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x14165d110
-namespace ns_hknpAnyHitCollector_addHit {
 struct Object;
 struct Object2;
 
@@ -81,4 +80,3 @@ void hknpAnyHitCollector_addHit(Object* apArg1, Object2* apArg2)
         apArg1->m10 = _mm_setzero_ps();
     }
 }
-}   // namespace ns_hknpAnyHitCollector_addHit

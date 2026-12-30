@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a5600
-namespace ns_GameScript_BindBGSActionTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +19,6 @@ void GameScript_BindBGSActionTypeToScript(Holder* holder)
 {
     holder->sink->Report(6, "Action");
 }
-}   // namespace ns_GameScript_BindBGSActionTypeToScript
 
 // @f4 0x142ad63c0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSActionBindings {

@@ -6,7 +6,6 @@
 #include <math.h>
 
 // @f4 0x141bb0f40
-namespace ns_BSGeometry_UpdateWorldBound {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -110,7 +109,6 @@ void BSGeometry::UpdateWorldBound() {
   if (boundUnchanged())
     setBoundUnchanged(previous == out);
 }
-}   // namespace ns_BSGeometry_UpdateWorldBound
 
 // @f4 0x142aef0f0
 extern float real_3f758559;

@@ -22,17 +22,14 @@
 #include "shared/TESDataHandler.h"
 
 // @f4 0x140f53b30
-namespace ns_FleePackage_lambda_3763db3e_ctor {
 TwoPointers* FleePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_FleePackage_lambda_3763db3e_ctor
 
 // @f4 0x140f53b50
-namespace ns_FleePackage_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,10 +52,8 @@ bool HolderStub::FleePackage_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_FleePackage_lambda_3763db3e_operator_call
 
 // @f4 0x140f53b90
-namespace ns_FleePackage_lambda_3917b636_ctor {
 // FleePackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -66,7 +61,6 @@ Self* FleePackage_lambda_3917b636_ctor(Self* self, Self* other) {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_FleePackage_lambda_3917b636_ctor
 
 // @f4 0x140f53ba0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1647,7 +1641,6 @@ void init_DEG_1_FleePackage()
 }
 
 // @f4 0x142ab1dd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage {
 extern unsigned char EmptyIdentifierSC_FleePackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1655,7 +1648,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FleePackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage
 
 // @f4 0x142ab1de0
 extern float fHk2BSScaleSC_FleePackage;

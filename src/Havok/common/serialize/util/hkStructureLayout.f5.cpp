@@ -4,7 +4,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x1417fa4b0
-namespace ns_retargetClassInplace {
 struct hkStructureLayout {
     struct LayoutRules {
         hkUint8 m_bytesInPointer;
@@ -92,4 +91,3 @@ extern "C" void retargetClassInplace(hkClass* klass, const hkStructureLayout::La
         }
     }
 }
-}   // namespace ns_retargetClassInplace

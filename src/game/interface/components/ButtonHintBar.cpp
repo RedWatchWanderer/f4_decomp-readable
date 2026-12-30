@@ -42,7 +42,6 @@ Object* ButtonHintBar_ctor(Object* apThis)
 }   // namespace ns_ButtonHintBar_ctor
 
 // @f4 0x140a01510
-namespace ns_ButtonHintBar_SetIsTopButtonBar {
 // src: reasoned name. An object with an active flag at +0xd0 and a requested state at +0xd1.
 class SwitchedObject {
 public:
@@ -67,7 +66,6 @@ void SwitchedObject::ButtonHintBar_SetIsTopButtonBar(bool on)
         }
     }
 }
-}   // namespace ns_ButtonHintBar_SetIsTopButtonBar
 
 // @f4 0x140a01540
 namespace ns_ButtonHintBar_Redirect_SetButtonHintData {
@@ -554,7 +552,6 @@ uint32_t BSTArray_AddUninitialized_BSGFxFunctionBase(PointerArray* array)
 }   // namespace ns_BSTArray_AddUninitialized_BSGFxFunctionBase
 
 // @f4 0x140a01ca0
-namespace ns_BSTFunction_ButtonHintBar_CallFlashFunction {
 // src: reasoned name. A bound member call: the function at +0x20, the object at +0x30 and its adjustment at +0x28.
 struct BoundMemberCall {
     char unk00[0x20];
@@ -569,7 +566,6 @@ void BSTFunction_ButtonHintBar_CallFlashFunction(BoundMemberCall* call)
 {
     call->function(call->object + call->adjustment);
 }
-}   // namespace ns_BSTFunction_ButtonHintBar_CallFlashFunction
 
 // @f4 0x140a01cb0
 namespace ns_Scaleform_GFx_Value_IsManagedValue {
@@ -590,7 +586,6 @@ uint32_t Object::Scaleform_GFx_Value_IsManagedValue() const
 }   // namespace ns_Scaleform_GFx_Value_IsManagedValue
 
 // @f4 0x140a01cc0
-namespace ns_ButtonHintBar_QIsTopButtonBar {
 // src: reasoned name. An object with a uint8_t field at +0xd1.
 struct FieldHolder_u8_d1 {
     char unk00[0xd1];
@@ -602,7 +597,6 @@ uint8_t ButtonHintBar_QIsTopButtonBar(const FieldHolder_u8_d1* holder)
 {
     return holder->field;
 }
-}   // namespace ns_ButtonHintBar_QIsTopButtonBar
 
 // @f4 0x140a01cd0
 namespace ns_Scaleform_GFx_Value_ReleaseManagedValue {
@@ -653,7 +647,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }
 
 // @f4 0x142a777d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonHintBar {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -666,7 +659,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonHintBar
 
 // @f4 0x142a77820
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {
@@ -700,7 +692,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar()
 }
 
 // @f4 0x142bc7af0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonHintBar {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -715,7 +706,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonHintBar
 
 // @f4 0x142bc7b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {

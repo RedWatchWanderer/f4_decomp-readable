@@ -11,7 +11,6 @@
 
 // @f4 0x1401bc720
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_BGSPrimitiveBox_MakeMultiBoundShape {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // The memory contexts the game files allocations under; their names are not known here.
@@ -149,5 +148,4 @@ BSMultiBoundShape* BGSPrimitiveBox::MakeMultiBoundShape(const NiPoint3& akAngle)
     }
     return new BSMultiBoundAABB(NiPoint3_ZERO, kRadii);
 }
-}   // namespace ns_BGSPrimitiveBox_MakeMultiBoundShape
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

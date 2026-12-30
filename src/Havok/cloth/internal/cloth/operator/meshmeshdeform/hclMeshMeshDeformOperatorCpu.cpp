@@ -63,7 +63,6 @@ unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformO
 }
 
 // @f4 0x141eb2140
-namespace ns_hclMeshMeshDeformOperator_spuSupported {
 struct Entry
 {
     uint8_t unk00[0x18];
@@ -111,7 +110,6 @@ bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table
     *result = true;
     return result;
 }
-}   // namespace ns_hclMeshMeshDeformOperator_spuSupported
 
 // @f4 0x141eb2190
 namespace ns_hclMeshMeshDeformOperator_getBufferUsage {

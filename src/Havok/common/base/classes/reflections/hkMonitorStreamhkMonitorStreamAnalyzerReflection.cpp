@@ -88,7 +88,6 @@ void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
 }
 
 // @f4 0x141aa9230
-namespace ns_finishLoadedObjecthkMonitorStreamStringMapStringMap {
 void hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkMonitorStreamStringMapStringMap(void* object)
@@ -96,7 +95,6 @@ void finishLoadedObjecthkMonitorStreamStringMapStringMap(void* object)
     if (object != 0)
         hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkMonitorStreamStringMapStringMap
 
 // @f4 0x141aa9250
 namespace ns_cleanupLoadedObjecthkMonitorStreamStringMapStringMap {

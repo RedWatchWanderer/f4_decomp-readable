@@ -7,7 +7,6 @@
 #include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c3f8e0
-namespace ns_PipboySpecialData_Populate {
 class BSFixedStringCS {
 public:
   explicit BSFixedStringCS(const char *);
@@ -192,4 +191,3 @@ void PipboySpecialData::Populate(bool) {
     UpdateSpecial(*special, *info);
   }
 }
-}   // namespace ns_PipboySpecialData_Populate

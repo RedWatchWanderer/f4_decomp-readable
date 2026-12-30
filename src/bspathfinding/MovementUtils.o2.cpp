@@ -12,7 +12,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x1424e9ac0
-namespace ns_MovementUtils_ComputeRotationFromDelta_2 {
 extern float real_40490fdb;     // upper bound of the principal range
 extern float real_c0490fdb;     // lower bound
 extern float real_40c90fdb;     // full period
@@ -30,7 +29,6 @@ float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
     }
     return 0.0f;
 }
-}   // namespace ns_MovementUtils_ComputeRotationFromDelta_2
 
 // @f4 0x1424e9b50
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
@@ -49,7 +47,6 @@ extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, 
 }
 
 // @f4 0x1424e9ba0
-namespace ns_MovementUtils_ComputeEulerAnglesFromDirection {
 struct Rotation {
     float entry[3][3];
 };
@@ -64,16 +61,13 @@ void MovementUtils_ComputeEulerAnglesFromDirection(void* object, float* angles)
     MovementUtils_ComputeRotationFromDirection(object, &rotation);
     NiMatrix3_ToEulerAnglesZXY(&rotation, angles + 2, angles, angles + 1);
 }
-}   // namespace ns_MovementUtils_ComputeEulerAnglesFromDirection
 
 // @f4 0x1424e9fa0
-namespace ns_MovementUtils_ComputeHeadingFromVector {
 // src: reasoned - atan2f(self[0], self[1])
 float MovementUtils_ComputeHeadingFromVector(float* self)
 {
     return atan2f(self[0], self[1]);
 }
-}   // namespace ns_MovementUtils_ComputeHeadingFromVector
 
 // @f4 0x1424ea160
 void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(void* object, void* context, uint32_t* first, uint32_t* second);
@@ -87,7 +81,6 @@ void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* object, void*
 }
 
 // @f4 0x1424ea5a0
-namespace ns_MovementUtils_CanStrafe {
 extern const float real_40a00000;  // a float threshold
 
 // Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
@@ -97,7 +90,6 @@ bool MovementUtils_CanStrafe(const float* object)
     float limit = real_40a00000;
     return (!(limit > object[1]) && !(limit > object[2])) || (!(limit > object[5]) && !(limit > object[6]));
 }
-}   // namespace ns_MovementUtils_CanStrafe
 
 // @f4 0x1424eb130
 float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t abSprintingC)
@@ -184,11 +176,9 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed
 
 // @f4 0x1424eb320
-namespace ns_MovementUtils_DenormalizeAcceleration {
 struct LocalS { int f00; int f04; int f08; int f0c; int f10; int f14;
                   int f18; int f1c; int f20; int f24; float value28; };
 float MovementUtils_DenormalizeAcceleration(float lhs, LocalS* other) { return lhs * other->value28; }
-}   // namespace ns_MovementUtils_DenormalizeAcceleration
 
 // @f4 0x1424ebe50
 bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)
@@ -232,14 +222,12 @@ float MovementUtils_InterpolateValue(float start, float end, float t)
 }
 
 // @f4 0x1424ec2c0
-namespace ns_MovementUtils_InterpolateVector {
 void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, float weight, Vector3* result)
 {
     result->x = (end.x - start.x) * weight + start.x;
     result->y = (end.y - start.y) * weight + start.y;
     result->z = (end.z - start.z) * weight + start.z;
 }
-}   // namespace ns_MovementUtils_InterpolateVector
 
 // @f4 0x1424ec310
 // src: REASONED lowers the stored value only for a nonnegative candidate.
@@ -253,7 +241,6 @@ void LowerValueIfNonnegative(float candidate, float* value) {
 }
 
 // @f4 0x1424ec330
-namespace ns_MovementUtils_ClampEulerAngleVector {
 struct Vec3
 {
 	float x, y, z;
@@ -275,7 +262,6 @@ void MovementUtils_ClampEulerAngleVector(const Vec3* v, const Vec3* limit, Vec3*
 	out->y = Clamp(v->y, limit->y);
 	out->z = Clamp(v->z, limit->z);
 }
-}   // namespace ns_MovementUtils_ClampEulerAngleVector
 
 // @f4 0x1424ec3c0
 namespace ns_MovementVector_SetDirectionAndSpeed_float {

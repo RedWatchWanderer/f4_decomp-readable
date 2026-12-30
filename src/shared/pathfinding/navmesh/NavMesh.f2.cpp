@@ -14,7 +14,6 @@
 #include "types/BSNavmesh.h"
 
 // @f4 0x14073e4e0
-namespace ns_NavMesh_HavokPick {
 
 struct HitObject
 {
@@ -119,7 +118,6 @@ float NavMesh_HavokPick(void* cell, const Point3* point1, const Point3* point2)
     RemoveReference(query.hit);
     return result;
 }
-}   // namespace ns_NavMesh_HavokPick
 
 // @f4 0x140741630
 namespace ns_NavMesh_IsValidVertexLocation {

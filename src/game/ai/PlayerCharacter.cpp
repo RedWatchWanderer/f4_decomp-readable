@@ -95,7 +95,6 @@
 #include "types/Calendar.h"
 
 // @f4 0x140e958a0
-namespace ns_time_PlayerCharacter {
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
 // time() to this one thunk, a tail call on the CRT's _time64 entry.
 
@@ -103,20 +102,16 @@ __time64_t time_PlayerCharacter(__time64_t *timer)
 {
     return _time64(timer);
 }
-}   // namespace ns_time_PlayerCharacter
 
 // @f4 0x140e958b0
-namespace ns_PlayerCharacter_lambda_3763db3e_ctor {
 TwoPointers* PlayerCharacter_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_PlayerCharacter_lambda_3763db3e_ctor
 
 // @f4 0x140e958d0
-namespace ns_PlayerCharacter_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -139,10 +134,8 @@ bool HolderStub::PlayerCharacter_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PlayerCharacter_lambda_3763db3e_operator_call
 
 // @f4 0x140e95910
-namespace ns_hkMath_quadReciprocal_PlayerCharacter {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
 {
@@ -150,7 +143,6 @@ __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_PlayerCharacter
 
 // @f4 0x140e95930
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -163,12 +155,10 @@ __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
 }
 
 // @f4 0x140e95960
-namespace ns_PlayerCharacter_lambda_3917b636_ctor {
 uint32_t *PlayerCharacter_lambda_3917b636_ctor(uint32_t *destination, const uint32_t *source) {
   *destination = *source;
   return destination;
 }
-}   // namespace ns_PlayerCharacter_lambda_3917b636_ctor
 
 // @f4 0x140e95970
 namespace ns_PlayerCharacter_lambda_3917b636_operator_call {
@@ -204,7 +194,6 @@ bool PlayerCharacter_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_PlayerCharacter_lambda_4b841932_operator_call
 
 // @f4 0x140e95a30
-namespace ns_PlayerCharacter_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -228,7 +217,6 @@ int PlayerCharacter_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_PlayerCharacter_lambda_b4f61d57_operator_call
 
 // @f4 0x140e95a90
 namespace ns_PlayerCharacter_lambda_8070c6ed_operator_call {
@@ -2361,7 +2349,6 @@ void PlayerCharacter::HideShield() // src: PC_PDB_2019 0x140e99940
 }   // namespace ns_PlayerCharacter_HideShield
 
 // @f4 0x140e99c40
-namespace ns_PlayerCharacter_SetReportCrime {
 extern "C" void PlayerCharacter_SetReportCrime(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xdff;
@@ -2371,7 +2358,6 @@ extern "C" void PlayerCharacter_SetReportCrime(void* rcx, uint32_t edx)
 
     *target = (*target & 0xdf) | shifted;
 }
-}   // namespace ns_PlayerCharacter_SetReportCrime
 
 // @f4 0x140e99c60
 namespace ns_PlayerCharacter_CheckGetAwayFromGuards {
@@ -2445,7 +2431,6 @@ void PlayerCharacter_CheckGetAwayFromGuards(void* apArg1)
 }   // namespace ns_PlayerCharacter_CheckGetAwayFromGuards
 
 // @f4 0x140e99d10
-namespace ns_PlayerCharacter_GetCannibal {
 struct PlayerCharacter_GetCannibal_Struct {
     uint8_t unk000[0x300];
     void* unk300;
@@ -2466,7 +2451,6 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
     }
     return false;
 }
-}   // namespace ns_PlayerCharacter_GetCannibal
 
 // @f4 0x140e99d50
 namespace ns_PlayerCharacter_GetVampireFeed {
@@ -3758,12 +3742,10 @@ void PlayerCharacter_DestroyInventoryList(void* apArg1)
 }   // namespace ns_PlayerCharacter_DestroyInventoryList
 
 // @f4 0x140e9c0b0
-namespace ns_PlayerCharacter_SetActorStartingPosition {
 // Does nothing (an empty override or callback).
 void PlayerCharacter_SetActorStartingPosition()
 {
 }
-}   // namespace ns_PlayerCharacter_SetActorStartingPosition
 
 // @f4 0x140e9c0c0
 namespace ns_PlayerCharacter_SetLifeState {
@@ -3860,13 +3842,11 @@ void PlayerCharacter_RequestPositionPlayer(Holder* holder, const Settings* setti
 }   // namespace ns_PlayerCharacter_RequestPositionPlayer
 
 // @f4 0x140e9c1d0
-namespace ns_PlayerCharacter_HasRequestedPositionPlayer {
 // src: reasoned - read byte at offset 0x940
 unsigned char PlayerCharacter_HasRequestedPositionPlayer(void* self)
 {
     return *(unsigned char *)&((fields::PlayerCharacter *)self)->kQueuedTargetLoc_bIsValid;
 }
-}   // namespace ns_PlayerCharacter_HasRequestedPositionPlayer
 
 // @f4 0x140e9d2c0
 namespace ns_PlayerCharacter_QueueFastTravel {
@@ -5103,7 +5083,6 @@ void* PlayerCharacter_GetCurrent3D(Self* self)
 }   // namespace ns_PlayerCharacter_GetCurrent3D
 
 // @f4 0x140e9ff10
-namespace ns_PlayerCharacter_Get3D_bool {
 // Reasoned: the cached object at 0xb78, or the computed one.
 struct PlayerCharacter_Get3D_bool_Object
 {
@@ -5120,7 +5099,6 @@ void* PlayerCharacter_Get3D_bool_Object::PlayerCharacter_Get3D_bool(bool cached)
         return cache;
     return TESObjectREFR_Get3D();
 }
-}   // namespace ns_PlayerCharacter_Get3D_bool
 
 // @f4 0x140e9ff30
 namespace ns_PlayerCharacter_Set3D {
@@ -5586,7 +5564,6 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 }   // namespace ns_PlayerCharacter_Set3D
 
 // @f4 0x140ea0630
-namespace ns_PlayerCharacter_UpdatePlayer3d {
 struct Inner_140ea0630;
 void AIProcess_Update3dModel(Inner_140ea0630* inner, void* owner, bool flag);
 
@@ -5598,10 +5575,8 @@ struct Owner_140ea0630 {
 void PlayerCharacter_UpdatePlayer3d(Owner_140ea0630* self) {
     AIProcess_Update3dModel(self->inner, self, true);
 }
-}   // namespace ns_PlayerCharacter_UpdatePlayer3d
 
 // @f4 0x140ea0650
-namespace ns_PlayerCharacter_SetRefraction {
 // addr: 0x140ea0650
 // src: PC_PDB_2019 0x140ea0650
 // src: public symbol name, PC_PDB_2019 0x140ea0650
@@ -5805,7 +5780,6 @@ void PlayerCharacter_140ea0650::PlayerCharacter_SetRefraction(bool abEnable, flo
     if (BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_QPipboyActive())
         BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_RefreshPipboyRenderSurface();
 }
-}   // namespace ns_PlayerCharacter_SetRefraction
 
 // @f4 0x140ea0b10
 namespace ns_PlayerCharacter_SetLastKnownGoodPosition {
@@ -6112,7 +6086,6 @@ const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped() const
 }   // namespace ns_PlayerCharacter_GetBiped
 
 // @f4 0x140ea0c40
-namespace ns_PlayerCharacter_GetCurrentBiped {
 extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
@@ -6122,7 +6095,6 @@ extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
     typedef void (*Func508)(void*, uint8_t);
     reinterpret_cast<Func508>(vtable[0x508 / 8])(obj, result ? 0 : 1);
 }
-}   // namespace ns_PlayerCharacter_GetCurrentBiped
 
 // @f4 0x140ea0c80
 namespace ns_PlayerCharacter_GetBiped_bool {
@@ -6205,7 +6177,6 @@ void PlayerCharacter_Show1stPerson()
 }   // namespace ns_PlayerCharacter_Show1stPerson
 
 // @f4 0x140ea0ce0
-namespace ns_PlayerCharacter_GetCurrentEyeLevel {
 struct Object_140ea0ce0
 {
     void* vtable;
@@ -6233,7 +6204,6 @@ float PlayerCharacter_GetCurrentEyeLevel(Object_140ea0ce0* actor)
     Object_140ea0ce0* other = Main_WorldRootCamera();
     return other->unka8 - actor->unkd8;
 }
-}   // namespace ns_PlayerCharacter_GetCurrentEyeLevel
 
 // @f4 0x140ea0d30
 namespace ns_PlayerCharacter_RemoveWeapon {
@@ -7256,20 +7226,16 @@ void PlayerCharacter_PutActorInChairBedQuick(Object* object, void* apFurniture, 
 }   // namespace ns_PlayerCharacter_PutActorInChairBedQuick
 
 // @f4 0x140ea1890
-namespace ns_PlayerCharacter_UseSkill {
 // Does nothing (an empty override or callback).
 void PlayerCharacter_UseSkill()
 {
 }
-}   // namespace ns_PlayerCharacter_UseSkill
 
 // @f4 0x140ea18a0
-namespace ns_PlayerCharacter_IncrementSkill {
 // Does nothing (an empty override or callback).
 void PlayerCharacter_IncrementSkill()
 {
 }
-}   // namespace ns_PlayerCharacter_IncrementSkill
 
 // @f4 0x140ea18b0
 namespace ns_PlayerCharacter_GetLevelProgress {
@@ -8912,7 +8878,6 @@ bool PlayerCharacter_IsGodMode()
 }   // namespace ns_PlayerCharacter_IsGodMode
 
 // @f4 0x140ea3bf0
-namespace ns_PlayerCharacter_SetImmortal {
 // mov byte ptr [rip -> bImmortalMode], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bImmortalMode; }
@@ -8921,7 +8886,6 @@ void PlayerCharacter_SetImmortal(char v)
 {
     bImmortalMode = v;
 }
-}   // namespace ns_PlayerCharacter_SetImmortal
 
 // @f4 0x140ea3c00
 namespace ns_PlayerCharacter_IsImmortal {
@@ -10170,7 +10134,6 @@ void PlayerCharacter::Update3rdPSceneGraph() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x140ea6590
-namespace ns_PlayerCharacter_UpdateMainThread {
 void PerkUtilities_UpdateGrenadeTrajectory();
 
 void PlayerCharacter_UpdateMainThread(void)
@@ -10178,7 +10141,6 @@ void PlayerCharacter_UpdateMainThread(void)
     PerkUtilities_UpdateGrenadeTrajectory();
     return;
 }
-}   // namespace ns_PlayerCharacter_UpdateMainThread
 
 // @f4 0x140ea65a0
 namespace ns_PlayerCharacter_PopulateGraphProjectsToLoad {
@@ -10414,7 +10376,6 @@ void PlayerCharacter_ResetPlayerGreetFlag(Object* apThis)
 }   // namespace ns_PlayerCharacter_ResetPlayerGreetFlag
 
 // @f4 0x140ea6990
-namespace ns_PlayerCharacter_CheckPlayerGreetFlag {
 extern float real_40a00000;
 
 void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
@@ -10432,7 +10393,6 @@ void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0xdfd) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0xef);
     return;
 }
-}   // namespace ns_PlayerCharacter_CheckPlayerGreetFlag
 
 // @f4 0x140ea69d0
 namespace ns_PlayerCharacter_ModPlayerGreetTimer {
@@ -10763,13 +10723,11 @@ bool PlayerCharacter::GetCanForceGreet()
 }   // namespace ns_PlayerCharacter_GetCanForceGreet
 
 // @f4 0x140ea6b30
-namespace ns_PlayerCharacter_IsAMurderer {
 // Answers whether the flag at offset 0xcf0 is set.
 bool PlayerCharacter_IsAMurderer(const char* object)
 {
     return object[0xcf0] != 0;
 }
-}   // namespace ns_PlayerCharacter_IsAMurderer
 
 // @f4 0x140ea6b50
 namespace ns_PlayerCharacter_SetIsAMurderer {
@@ -11460,13 +11418,11 @@ bool PlayerCharacter::ActivatePickRef()
 }   // namespace ns_PlayerCharacter_ActivatePickRef
 
 // @f4 0x140ead9c0
-namespace ns_PlayerCharacter_CalculateClassCharGen {
 // src: reasoned - read qword at offset 0xbd8
 long long PlayerCharacter_CalculateClassCharGen(void* self)
 {
     return *(long long*)((char*)self + 0xbd8);
 }
-}   // namespace ns_PlayerCharacter_CalculateClassCharGen
 
 // @f4 0x140ead9d0
 namespace ns_PlayerCharacter_ExpireAIControlTimer {
@@ -11481,7 +11437,6 @@ void PlayerCharacter_ExpireAIControlTimer()
 }   // namespace ns_PlayerCharacter_ExpireAIControlTimer
 
 // @f4 0x140ead9f0
-namespace ns_PlayerCharacter_GetUnderAIControl {
 struct PlayerCharacter_GetUnderAIControl_Param
 {
     uint8_t unk00[0xdfd];
@@ -11502,7 +11457,6 @@ extern "C" bool PlayerCharacter_GetUnderAIControl(PlayerCharacter_GetUnderAICont
 
     return false;
 }
-}   // namespace ns_PlayerCharacter_GetUnderAIControl
 
 // @f4 0x140eada20
 namespace ns_PlayerCharacter_ForceRestart {
@@ -11587,7 +11541,6 @@ void Actor::PlayerCharacter_SetTelekinesis(float elapsed)
 }   // namespace ns_PlayerCharacter_SetTelekinesis
 
 // @f4 0x140eadcb0
-namespace ns_PlayerCharacter_EndGrabObject {
 // Reasoned: runs the update only while the count at 0xce8 is nonzero.
 struct PlayerCharacter_EndGrabObject_Object
 {
@@ -11603,7 +11556,6 @@ void PlayerCharacter_EndGrabObject_Object::PlayerCharacter_EndGrabObject()
     if (count != 0)
         PlayerCharacter_DestroyMouseSprings();
 }
-}   // namespace ns_PlayerCharacter_EndGrabObject
 
 // @f4 0x140eb02c0
 namespace ns_PlayerCharacter_SetPlayerStartSpells {
@@ -12216,7 +12168,6 @@ extern "C" int PlayerCharacter_ConstrainDifficultyLevel(int unused, int value)
 }   // namespace ns_PlayerCharacter_ConstrainDifficultyLevel
 
 // @f4 0x140eb07f0
-namespace ns_PlayerCharacter_OnMiscStatsLoaded {
 void PlayerCharacter_LoadGameDifficultyLevel();
 
 void PlayerCharacter_OnMiscStatsLoaded(void)
@@ -12224,10 +12175,8 @@ void PlayerCharacter_OnMiscStatsLoaded(void)
     PlayerCharacter_LoadGameDifficultyLevel();
     return;
 }
-}   // namespace ns_PlayerCharacter_OnMiscStatsLoaded
 
 // @f4 0x140eb0800
-namespace ns_PlayerCharacter_OnLoadGameCompleted {
 void PlayerCharacter_UpdateHardcoreSettingsFormList();
 
 void PlayerCharacter_OnLoadGameCompleted(void)
@@ -12235,7 +12184,6 @@ void PlayerCharacter_OnLoadGameCompleted(void)
     PlayerCharacter_UpdateHardcoreSettingsFormList();
     return;
 }
-}   // namespace ns_PlayerCharacter_OnLoadGameCompleted
 
 // @f4 0x140eb0810
 namespace ns_PlayerCharacter_ApplyDifficultyForNewGame {
@@ -13731,7 +13679,6 @@ unsigned char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* apDoor)
 }   // namespace ns_PlayerCharacter_GetLastSpaceForDoor
 
 // @f4 0x140eb1cb0
-namespace ns_PlayerCharacter_SetLastSpaceForDoor {
 extern "C" {
     extern void NiTMapBase_SetAt_uchar(void* rcx, uint32_t rdx);
 }
@@ -13751,7 +13698,6 @@ extern "C" void PlayerCharacter_SetLastSpaceForDoor(void* rcx, PlayerCharacter_S
         NiTMapBase_SetAt_uchar(adjusted_rcx, val);
     }
 }
-}   // namespace ns_PlayerCharacter_SetLastSpaceForDoor
 
 // @f4 0x140eb1d50
 namespace ns_PlayerCharacter_ModWarnToLeave {
@@ -13993,12 +13939,10 @@ Actor * PlayerCharacter::GetBumpedActor()
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
 // @f4 0x140eb2010
-namespace ns_PlayerCharacter_StartPivotToFaceCamera {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAtBA4To3F000000(uint32_t* fields) {
     fields[745] = 0x3f000000;
 }
-}   // namespace ns_PlayerCharacter_StartPivotToFaceCamera
 
 // @f4 0x140eb2030
 namespace ns_PlayerCharacter_ShouldPivotToFaceCamera {
@@ -14345,7 +14289,6 @@ void PlayerCharacter_YieldRequest(Object* apThis, unsigned char auiArg1)
 }   // namespace ns_PlayerCharacter_YieldRequest
 
 // @f4 0x140eb2e80
-namespace ns_PlayerCharacter_IsImportantConversationRunning {
 // Reasoned: whether the object at 0xa00 is set.
 struct PlayerCharacter_IsImportantConversationRunning_Object
 {
@@ -14362,7 +14305,6 @@ bool PlayerCharacter_IsImportantConversationRunning_Object::PlayerCharacter_IsIm
         result = true;
     return result;
 }
-}   // namespace ns_PlayerCharacter_IsImportantConversationRunning
 
 // @f4 0x140eb3110
 namespace ns_PlayerCharacter_StealthMeterChanged {
@@ -14583,7 +14525,6 @@ void PlayerCharacter_PlayPickUpSound(PlayerCharacterSoundView* player, void* arg
 }   // namespace ns_PlayerCharacter_PlayPickUpSound
 
 // @f4 0x140eb3220
-namespace ns_PlayerCharacter_GetAIControlledToPosition {
 // Reasoned: the top bit of the flag byte at 0xdfd.
 struct PlayerCharacter_GetAIControlledToPosition_Object
 {
@@ -14598,7 +14539,6 @@ uint8_t PlayerCharacter_GetAIControlledToPosition_Object::PlayerCharacter_GetAIC
 {
     return top;
 }
-}   // namespace ns_PlayerCharacter_GetAIControlledToPosition
 
 // @f4 0x140eb3240
 namespace ns_PlayerCharacter_SetAIControlledToPosition {
@@ -14960,7 +14900,6 @@ bool SlotOwner::PlayerCharacter_IsActionInList(int32_t index) const {
 }   // namespace ns_PlayerCharacter_IsActionInList
 
 // @f4 0x140eb3370
-namespace ns_PlayerCharacter_GetRecentAction {
 // Reasoned: the level at 0xb18 when below 15, else 0.
 struct PlayerCharacter_GetRecentAction_Object
 {
@@ -14975,7 +14914,6 @@ int32_t PlayerCharacter_GetRecentAction_Object::PlayerCharacter_GetRecentAction(
     int32_t v = level;
     return v < 15 ? v : 0;
 }
-}   // namespace ns_PlayerCharacter_GetRecentAction
 
 // @f4 0x140eb3390
 namespace ns_PlayerCharacter_GetRecentActionObject {
@@ -17514,7 +17452,6 @@ void PlayerCharacter::SetStolenItemValueNoCrime(TESFaction* apFaction, uint32_t 
 }   // namespace ns_PlayerCharacter_SetStolenItemValueNoCrime
 
 // @f4 0x140eb4a10
-namespace ns_PlayerCharacter_ModStolenItemValueNoCrime {
 extern "C" uint32_t PlayerCharacter_GetStolenItemValueNoCrime(void* self, void* ptr);
 extern "C" void PlayerCharacter_SetStolenItemValueNoCrime(void* self, void* ptr, uint32_t value);
 
@@ -17526,7 +17463,6 @@ extern "C" void PlayerCharacter_ModStolenItemValueNoCrime(void* self, void* ptr,
     uint32_t sum = value + base;
     PlayerCharacter_SetStolenItemValueNoCrime(self, ptr, sum);
 }
-}   // namespace ns_PlayerCharacter_ModStolenItemValueNoCrime
 
 // @f4 0x140eb4a60
 namespace ns_PlayerCharacter_SetStolenItemValueCrime {
@@ -17778,7 +17714,6 @@ void PlayerCharacter::SetStolenItemValueCrime(TESFaction* apFaction, uint32_t ai
 }   // namespace ns_PlayerCharacter_SetStolenItemValueCrime
 
 // @f4 0x140eb4b80
-namespace ns_PlayerCharacter_ModStolenItemValueCrime {
 struct QueueItem;
 
 struct ItemQueue {
@@ -17793,7 +17728,6 @@ void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* item, uint32_
         PlayerCharacter_SetStolenItemValueCrime(item, extra + PlayerCharacter_GetStolenItemValueCrime(item));
     }
 }
-}   // namespace ns_PlayerCharacter_ModStolenItemValueCrime
 
 // @f4 0x140eb5440
 namespace ns_PlayerCharacter_ServePrisonTime {
@@ -19216,7 +19150,6 @@ void PlayerCharacter::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 }   // namespace ns_PlayerCharacter_WeaponSwingCallBack
 
 // @f4 0x140eb5c00
-namespace ns_PlayerCharacter_SetWeaponState {
 bool ActorState_SetWeaponState();
 void SendHUDMessage_OnPlayerSetWeaponState();
 
@@ -19226,7 +19159,6 @@ bool PlayerCharacter_SetWeaponState()
     SendHUDMessage_OnPlayerSetWeaponState();
     return result;
 }
-}   // namespace ns_PlayerCharacter_SetWeaponState
 
 // @f4 0x140eb5c30
 namespace ns_PlayerCharacter_GetLookingAtLocation {
@@ -21931,7 +21863,6 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10
-namespace ns_PlayerCharacter_ClearRumorInfos {
 class MovementHandlerArbiter;
 
 // src: RTTI (slot 17 of MovementHandlerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
@@ -21943,7 +21874,6 @@ void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
         *reinterpret_cast<unsigned int*>(bytes + 0x9e8) = 0;
     }
 }
-}   // namespace ns_PlayerCharacter_ClearRumorInfos
 
 // @f4 0x140eb8a30
 namespace ns_PlayerCharacter_HasRumorInfo {
@@ -23297,7 +23227,6 @@ void PlayerCharacter::UpdateHighSpeedLoadingFlag() {
 }   // namespace ns_PlayerCharacter_UpdateHighSpeedLoadingFlag
 
 // @f4 0x140eb9380
-namespace ns_PlayerCharacter_TogglePipboyLight {
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 uint64_t PlayerCharacter_ShowPipboyLight(uint64_t, bool, uint32_t);
 uint64_t BSInputDeviceManager_SetInputDeviceLightState(uint64_t, uint32_t, bool);
@@ -23316,7 +23245,6 @@ uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     return BSInputDeviceManager_SetInputDeviceLightState(value6, 2, value5 != 0);
 }
-}   // namespace ns_PlayerCharacter_TogglePipboyLight
 
 // @f4 0x140eb93f0
 namespace ns_PlayerCharacter_IsPipboyLightOn {
@@ -23567,7 +23495,6 @@ void PlayerCharacter_UpdatePipboyRadNeedle(GameObject* object)
 }   // namespace ns_PlayerCharacter_UpdatePipboyRadNeedle
 
 // @f4 0x140eb99b0
-namespace ns_PlayerCharacter_QHoloTapeScene {
 struct PlayerCharacter_QHoloTapeScene_Object;
 #ifdef __clang__
 void* BGSNote_GetNoteScene(PlayerCharacter_QHoloTapeScene_Object* object)
@@ -23598,7 +23525,6 @@ uint32_t PlayerCharacter_QHoloTapeScene_Owner::PlayerCharacter_QHoloTapeScene() 
 {
     return object ? BGSNote_GetNoteScene(object) : 0;
 }
-}   // namespace ns_PlayerCharacter_QHoloTapeScene
 
 // @f4 0x140eb99d0
 namespace ns_PlayerCharacter_IsHolotapePlaying {
@@ -24330,7 +24256,6 @@ void PlayerCharacter_SetVATSCriticalCount(Obj* self, int v) { self->m_value = v;
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCount
 
 // @f4 0x140eba350
-namespace ns_PlayerCharacter_SetBlendingOutFirstPersonRotationOffset {
 extern uint8_t bBlendInFirstPersonRotation;
 
 bool Actor_IsOnMount(void* object);
@@ -24363,7 +24288,6 @@ void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(FlagObject_140eba35
     }
     object->unkd54 = 0;
 }
-}   // namespace ns_PlayerCharacter_SetBlendingOutFirstPersonRotationOffset
 
 // @f4 0x140eba3c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25537,7 +25461,6 @@ void PlayerCharacter_RemovePlayerLights(Object* apArg1)
 }   // namespace ns_PlayerCharacter_RemovePlayerLights
 
 // @f4 0x140ebae90
-namespace ns_PlayerCharacter_RequestSpellExpiredFeedback {
 void SpellExpiredFeedback_Request();
 
 void PlayerCharacter_RequestSpellExpiredFeedback(void)
@@ -25545,7 +25468,6 @@ void PlayerCharacter_RequestSpellExpiredFeedback(void)
     SpellExpiredFeedback_Request();
     return;
 }
-}   // namespace ns_PlayerCharacter_RequestSpellExpiredFeedback
 
 // @f4 0x140ebaea0
 extern uint8_t SpellExpiredFeedback_RWLock[];   // handled first and last
@@ -26034,7 +25956,6 @@ extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, 
 }   // namespace ns_PlayerCharacter_ProcessEvent_MenuModeChangeEvent
 
 // @f4 0x140ebc550
-namespace ns_PlayerCharacter_ProcessEvent_OtherEventEnabledEvent {
 uint64_t Actor_ForceUpdateCachedMovementType(uint64_t);
 
 uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_t arEvent)
@@ -26050,7 +25971,6 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));
     return 0;
 }
-}   // namespace ns_PlayerCharacter_ProcessEvent_OtherEventEnabledEvent
 
 // @f4 0x140ebc580
 namespace ns_PlayerCharacter_ProcessEvent_PerkValueEvents {
@@ -26132,7 +26052,6 @@ int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacterTarget
 }   // namespace ns_PlayerCharacter_ProcessEvent_BGSInventoryListEvent
 
 // @f4 0x140ebc6a0
-namespace ns_PlayerCharacter_DoGetEulerAngles {
 // Three floats copied as a block.
 struct PlayerCharacter_DoGetEulerAngles_Point
 {
@@ -26167,7 +26086,6 @@ void PlayerCharacter_DoGetEulerAngles_Inner::PlayerCharacter_DoGetEulerAngles(Pl
     result->kind = 0;
     result->point.z = z;
 }
-}   // namespace ns_PlayerCharacter_DoGetEulerAngles
 
 // @f4 0x140ebd140
 namespace ns_PlayerCharacter_PositionPlayerExterior {

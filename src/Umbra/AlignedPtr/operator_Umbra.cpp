@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428a3280
-namespace ns_Umbra_AlignedPtr_operator_Umbra_ImpTile_const_ptr64 {
 struct Holder
 {
     void* unk00;
@@ -16,10 +15,8 @@ void* Umbra_AlignedPtr_operator_Umbra_ImpTile_const_ptr64(Holder* self)
 {
     return self->unk00;
 }
-}   // namespace ns_Umbra_AlignedPtr_operator_Umbra_ImpTile_const_ptr64
 
 // @f4 0x1428a3290
-namespace ns_Umbra_AlignedPtr_operator_Umbra_ImpTome_const_ptr64 {
 struct UnkObject {
     void* unk00;
 };
@@ -27,4 +24,3 @@ struct UnkObject {
 void* Umbra_AlignedPtr_operator_Umbra_ImpTome_const_ptr64(UnkObject* self) {
     return self->unk00;
 }
-}   // namespace ns_Umbra_AlignedPtr_operator_Umbra_ImpTome_const_ptr64

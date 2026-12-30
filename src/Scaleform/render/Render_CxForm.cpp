@@ -291,7 +291,6 @@ void Scaleform_Render_Cxform_Normalize(uint8_t* object)
 }
 
 // @f4 0x1421adc50
-namespace ns_Scaleform_Render_Cxform_Normalize_NonOpt {
 extern float real_3b808081;
 
 struct Vector4
@@ -322,7 +321,6 @@ void Scaleform_Render_Cxform_Normalize_NonOpt(Vector4* vector)
     w = _mm_mul_ss(w, scale);
     _mm_store_ss(&vector->w, w);
 }
-}   // namespace ns_Scaleform_Render_Cxform_Normalize_NonOpt
 
 // @f4 0x1421adca0
 namespace ns_Scaleform_Render_Cxform_Prepend {
@@ -436,7 +434,6 @@ void Scaleform_Render_Cxform_SetIdentity(Scaleform::Render::Cxform* const object
 }   // namespace ns_Scaleform_Render_Cxform_SetIdentity
 
 // @f4 0x1421add80
-namespace ns_Scaleform_Render_Cxform_SetToAppend {
 struct Matrix4
 {
     __m128 row0;
@@ -454,7 +451,6 @@ void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, cons
     xmm3 = _mm_add_ps(xmm3, xmm2);
     result->row1 = xmm3;
 }
-}   // namespace ns_Scaleform_Render_Cxform_SetToAppend
 
 // @f4 0x1421adda0
 void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)

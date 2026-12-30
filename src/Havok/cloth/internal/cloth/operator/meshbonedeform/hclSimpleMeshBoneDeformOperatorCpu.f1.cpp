@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141ebc830
-namespace ns_hclSimpleMeshBoneDeformOperator_executeCpu {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 extern "C" unsigned long hkMonitorStream_m_instance;
 
@@ -131,4 +130,3 @@ void hclSimpleMeshBoneDeformOperator::executeCpu(const hclBuffer& inputMesh, hcl
         monitor->pUnknown08 = cursor + 1;
     }
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_executeCpu

@@ -17,7 +17,6 @@
 #include "types/BGSHazardData.h"
 
 // @f4 0x1402ee370
-namespace ns_BGSHazard_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,10 +30,8 @@ PairB220* BGSHazard_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSHazard_lambda_3763db3e_ctor
 
 // @f4 0x1402ee390
-namespace ns_BGSHazard_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,17 +54,14 @@ bool HolderStub::BGSHazard_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSHazard_lambda_3763db3e_operator_call
 
 // @f4 0x1402ee3d0
-namespace ns_BGSHazard_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSHazard_lambda_3917b636_ctor
 
 // @f4 0x1402ee3e0
 namespace ns_BGSHazard_lambda_3917b636_operator_call {
@@ -106,7 +100,6 @@ bool BGSHazard_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }   // namespace ns_BGSHazard_lambda_4b841932_operator_call
 
 // @f4 0x1402ee4a0
-namespace ns_BGSHazard_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -130,10 +123,8 @@ int BGSHazard_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_BGSHazard_lambda_b4f61d57_operator_call
 
 // @f4 0x1402ee500
-namespace ns_BGSHazard_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -158,10 +149,8 @@ int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Ite
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSHazard_lambda_8070c6ed_operator_call
 
 // @f4 0x1402ee580
-namespace ns_BGSHazardData_LoadFrom {
 namespace packed_record {
 struct Reader {
     uintptr_t unknown00;
@@ -210,7 +199,6 @@ void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* 
     output->widened[2] = third;
     output->widened[3] = fourth;
 }
-}   // namespace ns_BGSHazardData_LoadFrom
 
 // @f4 0x1402ee8c0
 namespace ns_BGSHazard_ctor {
@@ -638,7 +626,6 @@ void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsi
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0
-namespace ns_BGSHazard_GetDecalTextureSet {
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
@@ -654,7 +641,6 @@ uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_BGSHazard_GetDecalTextureSet
 
 // @f4 0x1402eef20
 namespace ns_BGSHazard_TestHavokLayer {
@@ -1188,7 +1174,6 @@ void* BGSHazard_QImpactDataSet(Obj* self) { return self->m_value; }
 }   // namespace ns_BGSHazard_QImpactDataSet
 
 // @f4 0x1429c1690
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard {
 extern unsigned char EmptyIdentifierSC_BGSHazard[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1196,7 +1181,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHazard, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard
 
 // @f4 0x1429c1780
 namespace ns_init_sHazardFactory {

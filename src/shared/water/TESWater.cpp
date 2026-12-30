@@ -67,7 +67,6 @@
 #include "types/BSMultiBoundNode.h"
 
 // @f4 0x1407db450
-namespace ns_TESWater_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -81,10 +80,8 @@ PairB220* TESWater_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     self->second = second;
     return self;
 }
-}   // namespace ns_TESWater_lambda_3763db3e_ctor
 
 // @f4 0x1407db470
-namespace ns_TESWater_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -107,10 +104,8 @@ bool HolderStub::TESWater_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESWater_lambda_3763db3e_operator_call
 
 // @f4 0x1407db4b0
-namespace ns_hkMath_quadReciprocal_TESWater {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_TESWater(const __m128* values)
 {
@@ -118,10 +113,8 @@ __m128 hkMath_quadReciprocal_TESWater(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_TESWater
 
 // @f4 0x1407db4d0
-namespace ns_hkMath_quadReciprocalSquareRoot_TESWater {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_TESWater(const Vector4* vector)
 {
@@ -130,26 +123,21 @@ __m128 hkMath_quadReciprocalSquareRoot_TESWater(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_TESWater
 
 // @f4 0x1407db500
-namespace ns_hkMath_quadFabs_TESWater {
 // Reasoned: the absolute value of four floats (clears the sign bits).
 __m128i hkMath_quadFabs_TESWater(const __m128i& value)
 {
     return _mm_srli_epi32(_mm_slli_epi32(value, 1), 1);
 }
-}   // namespace ns_hkMath_quadFabs_TESWater
 
 // @f4 0x1407db520
-namespace ns_TESWater_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESWater_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESWater_lambda_3917b636_ctor
 
 // @f4 0x1407db530
 namespace ns_TESWater_lambda_3917b636_operator_call {
@@ -4286,7 +4274,6 @@ uint32_t DoMoveWater(SceneObject* object)
 }   // namespace ns_DoMoveWater
 
 // @f4 0x1407e2d90
-namespace ns_SortCubeMapSides {
 struct ReflectionFace
 {
     unsigned int face;
@@ -4302,7 +4289,6 @@ int CompareReflectionFaces(const void* left, const void* right)
         return -1;
     return leftPriority > rightPriority;
 }
-}   // namespace ns_SortCubeMapSides
 
 // @f4 0x1407e2dd0
 namespace ns_TESWater_lambda_e94a87dc_operator_call {
@@ -5247,7 +5233,6 @@ RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_BSCubeMapCamera_operator_assign
 
 // @f4 0x1407e3f30
-namespace ns_NiPointer_TESWaterDisplacement_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5263,7 +5248,6 @@ OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination
     }
     return destination;
 }
-}   // namespace ns_NiPointer_TESWaterDisplacement_operator_assign
 
 // @f4 0x1407e3f70
 namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
@@ -5303,7 +5287,6 @@ RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, R
 }   // namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2
 
 // @f4 0x1407e3fb0
-namespace ns_NiPointer_TESWaterNormals_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5319,10 +5302,8 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, Own
     }
     return destination;
 }
-}   // namespace ns_NiPointer_TESWaterNormals_operator_assign
 
 // @f4 0x1407e3ff0
-namespace ns_NiPointer_TESWaterNormals_operator_assign_2 {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* other) {
     auto next = other;
@@ -5338,10 +5319,8 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, O
     }
     return destination;
 }
-}   // namespace ns_NiPointer_TESWaterNormals_operator_assign_2
 
 // @f4 0x1407e4030
-namespace ns_NiPointer_TESWaterReflections_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5357,7 +5336,6 @@ OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination,
     }
     return destination;
 }
-}   // namespace ns_NiPointer_TESWaterReflections_operator_assign
 
 // @f4 0x1407e4070
 namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
@@ -6404,10 +6382,8 @@ void ScrapArr::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clea
 }   // namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407e4f40
-namespace ns_NiTMapBase_ClearValue_Actor {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall NiTMapBase_ClearValue_Actor() {}
-}   // namespace ns_NiTMapBase_ClearValue_Actor
 
 // @f4 0x1407e4f50
 extern uint8_t BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer_cBuffer;
@@ -6551,7 +6527,6 @@ void BSTArray_DestructItems_TESWaterReflections(RefCounted*** apThis, unsigned i
 }   // namespace ns_BSTArray_DestructItems_TESWaterReflections
 
 // @f4 0x1407e50e0
-namespace ns_ImageSpaceEffectDepthOfField_DoFog {
 // src: PC_PDB_2019 0x1407e50e0 (declaration types; members are read and written at byte offsets)
 
 void ImageSpaceEffectDepthOfField_DoFog(uint8_t* self)
@@ -6607,10 +6582,8 @@ void ImageSpaceEffectDepthOfField_DoFog(uint8_t* self)
     *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) = (uint8_t)0x1;
     *(uint8_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->UseFog = (uint8_t)0x1;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfField_DoFog
 
 // @f4 0x1407e5200
-namespace ns_ImageSpaceEffectDepthOfField_DoStandard {
 struct FlagState
 {
     uint8_t unk000[0xb8];
@@ -6652,10 +6625,8 @@ void ImageSpaceEffectDepthOfField_DoStandard(FlagState* state)
     ClearFlag(state, 4);
     state->unk168 = 0;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfField_DoStandard
 
 // @f4 0x1407e5340
-namespace ns_NiFrustumPlanes_GetActivePlaneState {
 // A holder whose 32-bit field at 0x60 is read here.
 struct UnkHolder
 {
@@ -6679,7 +6650,6 @@ uint32_t NiFrustumPlanes_GetActivePlaneState(const UnkHolder* object)
 {
     return object->unk60;
 }
-}   // namespace ns_NiFrustumPlanes_GetActivePlaneState
 
 // @f4 0x1407e5350
 namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_GetAt {
@@ -6778,7 +6748,6 @@ uint8_t NiTMapBase_GetAt_BSPointerHandle(int64_t *self,uint32_t *key,uint64_t *v
 }   // namespace ns_NiTMapBase_GetAt_BSPointerHandle
 
 // @f4 0x1407e54f0
-namespace ns_NiTMapBase_GetNext_Actor {
 struct TreeNode {
     TreeNode* next;
     uint32_t key;
@@ -6832,7 +6801,6 @@ void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** curso
 
     *cursorSlot = 0;
 }
-}   // namespace ns_NiTMapBase_GetNext_Actor
 
 // @f4 0x1407e5670
 namespace ns_BSTSingletonSDM_BGSWaterAudio_BSTSingletonSDMOpStaticBuffer_InitSDM {
@@ -6867,12 +6835,10 @@ void BSTSingletonSDMBase_InitSDM_BGSWaterAudio()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSWaterAudio
 
 // @f4 0x1407e56d0
-namespace ns_NiTMapBase_IsKeysEqual_Actor {
 bool NiTMapBase_IsKeysEqual_Actor(const uint32_t& first, const uint32_t& second, const uint32_t& third)
 {
     return second == third;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_Actor
 
 // @f4 0x1407e56e0
 namespace ns_TESWaterSystem_IsWaterVisible {
@@ -6914,7 +6880,6 @@ uint8_t Object::TESWaterSystem_IsWaterVisible()
 }   // namespace ns_TESWaterSystem_IsWaterVisible
 
 // @f4 0x1407e56f0
-namespace ns_NiTMapBase_KeyToHashIndex_Actor {
 // Reasoned: the bucket of a 32-bit key (key modulo the bucket count at 0x08).
 struct NiTMapBase_KeyToHashIndex_Actor_Table
 {
@@ -6928,7 +6893,6 @@ uint32_t NiTMapBase_KeyToHashIndex_Actor_Table::NiTMapBase_KeyToHashIndex_Actor(
 {
     return (uint32_t)((uint64_t)key % (uint64_t)bucketCount);
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_Actor
 
 // @f4 0x1407e5700
 namespace ns_BSTSingletonSDM_BGSWaterAudio_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -7059,7 +7023,6 @@ uint32_t BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_QAllocSize(Ho
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x1407e5840
-namespace ns_NiAVObject_QAlwaysDraw {
 struct Flags
 {
 	char pad00[0x108];
@@ -7070,7 +7033,6 @@ unsigned int NiAVObject_QAlwaysDraw(const Flags* apThis)
 {
 	return static_cast<unsigned int>((static_cast<unsigned __int64>(apThis->uiFlags) >> 11) & 0x1);
 }
-}   // namespace ns_NiAVObject_QAlwaysDraw
 
 // @f4 0x1407e5850
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer {
@@ -7085,7 +7047,6 @@ void* BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer
 
 // @f4 0x1407e5860
-namespace ns_Main_QFrameCount {
 extern uint32_t Main_iFrameCounter;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the 32-bit global 0x14378e3a8.
@@ -7093,16 +7054,13 @@ uint32_t Main_QFrameCount()
 {
     return Main_iFrameCounter;
 }
-}   // namespace ns_Main_QFrameCount
 
 // @f4 0x1407e5870
-namespace ns_ImageSpaceManager_QHDRParameterDataFloat {
 // src: reasoned - reads an indexed float after thirty-two leading elements.
 float GetIndexedFloat32(const float* values, unsigned int index)
 {
     return values[static_cast<unsigned __int64>(index) + 32];
 }
-}   // namespace ns_ImageSpaceManager_QHDRParameterDataFloat
 
 // @f4 0x1407e5880
 namespace ns_BSTSingletonSDMBase_QInitialized_TESWaterSystem {
@@ -7145,13 +7103,11 @@ void* BSPortal_QMultiBoundRoomLeft(Obj* self) { return self->m_value; }
 }   // namespace ns_BSPortal_QMultiBoundRoomLeft
 
 // @f4 0x1407e58c0
-namespace ns_BSPortal_QMultiBoundRoomRight {
 uintptr_t BSPortal_QMultiBoundRoomRight(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_BSPortal_QMultiBoundRoomRight
 
 // @f4 0x1407e58d0
 namespace ns_TESWaterForm_QNoiseWindDirection0 {
@@ -7661,7 +7617,6 @@ void* BSPortalGraphEntry_QUnboundCompoundFrustum(UnkObject* self) {
 }   // namespace ns_BSPortalGraphEntry_QUnboundCompoundFrustum
 
 // @f4 0x1407e5980
-namespace ns_TESWaterForm_QUnderwaterFogAmount {
 struct Record
 {
     unsigned __int64 unk00;
@@ -7697,7 +7652,6 @@ float TESWaterForm_QUnderwaterFogAmount(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_TESWaterForm_QUnderwaterFogAmount
 
 // @f4 0x1407e5990
 namespace ns_TESWaterForm_QUnderwaterFogDistFar {
@@ -7744,13 +7698,11 @@ float Object::TESWaterForm_QUnderwaterFogDistFar()
 }   // namespace ns_TESWaterForm_QUnderwaterFogDistFar
 
 // @f4 0x1407e59a0
-namespace ns_TESWaterForm_QUnderwaterFogDistNear {
 float TESWaterForm_QUnderwaterFogDistNear(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0xdc);
 }
-}   // namespace ns_TESWaterForm_QUnderwaterFogDistNear
 
 // @f4 0x1407e59b0
 namespace ns_BSPortalGraphEntry_QVisibleUnboundSpace {
@@ -9150,7 +9102,6 @@ void InitINISetting_uMaxInteriorWaterReflections_Water()
 }   // namespace ns_init_TESWaterSystem_uMaxInteriorWaterReflections
 
 // @f4 0x142a693d0
-namespace ns_init_TESWaterDisplacement_vLastValidPosition {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -9164,7 +9115,6 @@ void init_TESWaterDisplacement_vLastValidPosition()
     TESWaterDisplacement_vLastValidPosition_y = NiPoint3_ZERO_y;
     TESWaterDisplacement_vLastValidPosition_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_TESWaterDisplacement_vLastValidPosition
 
 // @f4 0x142a69410
 namespace ns_init_DEG_15_TESWater {
@@ -9188,7 +9138,6 @@ void init_DEG_1_TESWater()
 }
 
 // @f4 0x142a69450
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWater {
 extern unsigned char EmptyIdentifierSC_TESWater[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9196,17 +9145,14 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWater()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWater, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWater
 
 // @f4 0x142a69460
-namespace ns_init_NiAnimationSDMObject {
 extern uint8_t NiAnimationSDMObject;
 void* NiAnimationSDM_ctor(void*);
 
 void* init_NiAnimationSDMObject(void) {
     return NiAnimationSDM_ctor(&NiAnimationSDMObject);
 }
-}   // namespace ns_init_NiAnimationSDMObject
 
 // @f4 0x142a69470
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWater {
@@ -9313,7 +9259,6 @@ void atexit_TESWaterReflections_ExplosionsList()
 }   // namespace ns_atexit_TESWaterReflections_ExplosionsList
 
 // @f4 0x142bbf750
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWater {
 // Object whose reference count is kept in the low ten bits of a flags word.
 struct CountedObject
 {
@@ -9355,7 +9300,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
         slot->~TableSlot();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWater
 
 // @f4 0x142bbf800
 namespace ns_atexit_TESWaterSystem_bAutoWaterSilhouetteReflections {

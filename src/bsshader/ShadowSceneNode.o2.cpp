@@ -7,7 +7,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428108a0
-namespace ns_ShadowSceneNode_RemoveObject {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext_1428108a0
@@ -83,4 +82,3 @@ void ShadowSceneNode::RemoveObject(BSFadeNode* apObject, bool abAlwaysRenderChil
             lightData->RemoveFromLights(apObject);
     }
 }
-}   // namespace ns_ShadowSceneNode_RemoveObject

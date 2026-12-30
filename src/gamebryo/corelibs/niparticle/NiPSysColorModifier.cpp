@@ -193,7 +193,6 @@ void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream)
 }
 
 // @f4 0x141c6dab0
-namespace ns_NiPSysColorModifier_LinkObject {
 struct RefObject_141c6dab0 {
     virtual void unk00();
     virtual void unk08();
@@ -252,7 +251,6 @@ void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* arg)
         }
     }
 }
-}   // namespace ns_NiPSysColorModifier_LinkObject
 
 // @f4 0x141c6db40
 namespace ns_NiPSysColorModifier_RegisterStreamables {
@@ -735,7 +733,6 @@ const NiRTTI* NiPSysColorModifier::GetRTTI() const
 }   // namespace ns_NiPSysColorModifier_GetRTTI
 
 // @f4 0x141c6e030
-namespace ns_NiPSysColorModifier_SetColorData {
 struct NiPSysColorModifier_SetColorData_RefObj
 {
 	virtual void VFunc00();
@@ -795,7 +792,6 @@ void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *s
 		}
 	}
 }
-}   // namespace ns_NiPSysColorModifier_SetColorData
 
 // @f4 0x142af3140
 struct TypeRegistration;

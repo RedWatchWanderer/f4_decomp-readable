@@ -10,7 +10,6 @@
 #include "types/PositionPlayerEvent.h"
 
 // @f4 0x140c889f0
-namespace ns_ProcessLists_ForHighProcessArray_FinishFrenzyFunctor {
 void Actor_RemoveFleeTarget(Actor* apActor, TESObjectREFR* apTarget);
 
 template <class T>
@@ -155,4 +154,3 @@ void ProcessLists::ForHighProcessArray<FinishFrenzyFunctor>(FinishFrenzyFunctor&
         }
     }
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_FinishFrenzyFunctor

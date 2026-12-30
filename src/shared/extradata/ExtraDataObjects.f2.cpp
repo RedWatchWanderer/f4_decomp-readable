@@ -15,7 +15,6 @@
 #include "types/NiCollisionObject.h"
 
 // @f4 0x1400b7e30
-namespace ns_REFR_LOCK_IsBroken {
 struct ObjectReference;
 
 struct Form
@@ -35,10 +34,8 @@ bool REFR_LOCK_IsBroken(const Form* form)
     BGSEntryPoint_HandleEntryPoint(0x10, pPlayer_2, &conditionResult);
     return form->formId >= (conditionResult != 0.0f ? 2u : 1u);
 }
-}   // namespace ns_REFR_LOCK_IsBroken
 
 // @f4 0x1400b8810
-namespace ns_ExtraHealth_CompareImpl {
 struct ExtraCmp8810
 {
     uint64_t unk00;
@@ -54,7 +51,6 @@ bool ExtraHealth_CompareImpl(const ExtraCmp8810* a, const ExtraCmp8810* b)
 {
     return b->unk18 != a->unk18;
 }
-}   // namespace ns_ExtraHealth_CompareImpl
 
 // @f4 0x1400b8860
 namespace ns_ExtraTimeLeft_CompareImpl {
@@ -117,7 +113,6 @@ bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* other) {
 }   // namespace ns_ExtraScale_CompareImpl
 
 // @f4 0x1400bd3b0
-namespace ns_ExtraRadius_CompareImpl {
 struct ExtraTimeLeft
 {
     uint8_t unk00[0x18];
@@ -128,10 +123,8 @@ bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* b)
 {
     return b->value != a->value;
 }
-}   // namespace ns_ExtraRadius_CompareImpl
 
 // @f4 0x1400c08d0
-namespace ns_ExtraHeadTrackingWeight_CompareImpl {
 struct FloatCmp_08d0 {
     char pad[0x18];
     float field18;
@@ -141,10 +134,8 @@ bool ExtraHeadTrackingWeight_CompareImpl(FloatCmp_08d0* a, FloatCmp_08d0* b)
 {
     return b->field18 != a->field18;
 }
-}   // namespace ns_ExtraHeadTrackingWeight_CompareImpl
 
 // @f4 0x1400c08f0
-namespace ns_ExtraFavorCost_CompareImpl {
 struct FloatCmp_08f0 {
     char pad[0x18];
     float field18;
@@ -154,7 +145,6 @@ bool ExtraFavorCost_CompareImpl(FloatCmp_08f0* a, FloatCmp_08f0* b)
 {
     return b->field18 != a->field18;
 }
-}   // namespace ns_ExtraFavorCost_CompareImpl
 
 // @f4 0x1400c16d0
 namespace ns_ExtraAttachedArrows3D_Update {
@@ -606,7 +596,6 @@ void ExtraRefrPath_SetupSpline(PathSegment* segment, const PathPoint& startPosit
 }   // namespace ns_ExtraRefrPath_SetupSpline
 
 // @f4 0x1400c3fb0
-namespace ns_ExtraWaterCurrentZoneData_CompareImpl {
 struct Cmp6 {
     char unk00[0x58];
     float f0;
@@ -622,10 +611,8 @@ bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* b)
     return a->f0 != b->f0 || a->f1 != b->f1 || a->f2 != b->f2
         || a->f3 != b->f3 || a->f4 != b->f4 || a->f5 != b->f5;
 }
-}   // namespace ns_ExtraWaterCurrentZoneData_CompareImpl
 
 // @f4 0x1400c4c50
-namespace ns_ExtraBendableSplineParams_CompareImpl {
 // Stand-in for ExtraBendableSplineParams.
 struct LocalExtraBendableSplineParams {
     void* vftable;       // 00
@@ -647,7 +634,6 @@ bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const
     return startRadius != other->startRadius || endRadius != other->endRadius || waviness != other->waviness ||
            slack != other->slack || thickness != other->thickness || detached != other->detached;
 }
-}   // namespace ns_ExtraBendableSplineParams_CompareImpl
 
 // @f4 0x1400c4eb0
 namespace ns_ExtraBendableSplineParams_IsDefault {
@@ -682,7 +668,6 @@ bool ExtraBendableSplineParams_IsDefault(Object* object)
 }   // namespace ns_ExtraBendableSplineParams_IsDefault
 
 // @f4 0x1400c6170
-namespace ns_ExtraRangedDistOverride_CompareImpl {
 struct Cmp2 {
     char unk00[0x18];
     float f0;
@@ -693,7 +678,6 @@ bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* b)
 {
     return a->f1 != b->f1 || a->f0 != b->f0;
 }
-}   // namespace ns_ExtraRangedDistOverride_CompareImpl
 
 // @f4 0x1400c6340
 
@@ -730,7 +714,6 @@ bool ExtraRadioReceiver::CompareImpl(const BSExtraData& arCompare) const
 }
 
 // @f4 0x1400c6570
-namespace ns_ExtraRadioRepeater_CompareImpl {
 struct CmpFields {
     int unk00;
     int unk04;
@@ -751,10 +734,8 @@ bool ExtraRadioRepeater_CompareImpl(CmpFields* p, CmpFields* q)
         || p->flt20 != q->flt20
         || p->byte24 != q->byte24;
 }
-}   // namespace ns_ExtraRadioRepeater_CompareImpl
 
 // @f4 0x1400c8380
-namespace ns_ExtraInteriorLODWorldspace_CompareImpl {
 struct S {
     char pad00[0x18];
     uint64_t unk18;
@@ -768,10 +749,8 @@ bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* q)
         || q->f24 != p->f24
         || q->f28 != p->f28;
 }
-}   // namespace ns_ExtraInteriorLODWorldspace_CompareImpl
 
 // @f4 0x1400cbc10
-namespace ns_CompareArrays_float {
 // src: reasoned name unknown; kept as the placeholder.
 
 // A BSTArray of floats: the heap block, then the element count.
@@ -794,7 +773,6 @@ bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArr
     }
     return bEqual;
 }
-}   // namespace ns_CompareArrays_float
 
 // @f4 0x1400d8970
 // BSWrap_float: wraps *a_value into the range [a_min, a_max] using the floating-point
@@ -816,7 +794,6 @@ void BSWrap_float(float* a_value, float a_min, float a_max)
 }
 
 // @f4 0x1400ddc30
-namespace ns_NiPoint3_UnitCross {
 // addr: 0x1400ddc30
 // src: public symbol NiPoint3 UnitCross, PC_PDB_2019 0x1400ddc30
 
@@ -841,4 +818,3 @@ LocalNiPoint3 LocalNiPoint3::NiPoint3_UnitCross(LocalNiPoint3 const& pt) const
         return cross / length;
     return LocalNiPoint3(0.0f, 0.0f, 0.0f);
 }
-}   // namespace ns_NiPoint3_UnitCross

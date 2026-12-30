@@ -8,7 +8,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141d851d0
-namespace ns_bhkRagdollSystem_CopyMembers {
 
 // src: Havok 2014.1.0 SDK, hkaBone.h
 class hkaBone
@@ -194,4 +193,3 @@ void bhkRagdollSystem::CopyMembers(bhkRagdollSystem* apDest, NiCloningProcess& a
         apDest->spSystemData = spSystemData;
     }
 }
-}   // namespace ns_bhkRagdollSystem_CopyMembers

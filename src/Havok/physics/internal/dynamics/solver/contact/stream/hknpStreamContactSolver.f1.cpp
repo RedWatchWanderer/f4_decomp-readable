@@ -5,7 +5,6 @@
 
 // @f4 0x1416c8370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_StreamContactSolver_calcLinearJac_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace StreamContactSolver
@@ -67,5 +66,4 @@ namespace StreamContactSolver
         const hkVector4f& position, const hkVector4f& direction, const hkSimdFloat32& effmFactor,
         hkVector4f* __restrict jacAngA, hkVector4f* __restrict jacAngB, hkSimdFloat32& jacEffm);
 }
-}   // namespace ns_StreamContactSolver_calcLinearJac_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

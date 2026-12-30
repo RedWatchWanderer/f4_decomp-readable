@@ -7,7 +7,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14290b440
-namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_ctor {
 struct StandInContext {
     uint8_t pad0[8];
     uint8_t allocator[0x2c];
@@ -54,10 +53,8 @@ StandInTable* Umbra_ConnectTraversal_Umbra_ClusterPathNode_ctor(StandInTable* se
     }
     return self;
 }
-}   // namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_ctor
 
 // @f4 0x14290ba80
-namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_dtor {
 struct Object {
     void* owner;  // 00
     char* data;   // 08
@@ -72,10 +69,8 @@ void Umbra_ConnectTraversal_Umbra_ClusterPathNode_dtor(Object* object)
         Umbra_StackAlloc_deallocate(object->owner, data - 0x10);
     }
 }
-}   // namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_dtor
 
 // @f4 0x14290f2f0
-namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_removeFirst {
 namespace Umbra
 {
     // src: PDB 1.10.155 (ClusterPathNode is returned through a hidden pointer, so it has a constructor)
@@ -140,10 +135,8 @@ namespace Umbra
 
     template class ConnectTraversal<ClusterPathNode>;
 }
-}   // namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_removeFirst
 
 // @f4 0x14290fc00
-namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_updateNode {
 // Umbra_ConnectTraversal_Umbra_ClusterPathNode_updateNode: pushes a node into a min-heap keyed by priority. A node already in the heap
 // (tracked in a bitset) gets its priority updated instead. Returns true.
 
@@ -195,4 +188,3 @@ bool OpenSet::Umbra_ConnectTraversal_Umbra_ClusterPathNode_updateNode(HeapNode a
     members[word] |= mask;
     return true;
 }
-}   // namespace ns_Umbra_ConnectTraversal_Umbra_ClusterPathNode_updateNode

@@ -7,7 +7,6 @@
 
 // @f4 0x1428bf180
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_BSParticleShader_SetupGeometry {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 struct ConstantGroup {
@@ -416,5 +415,4 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         bindings.pixelConstants = pixel->buffer;
     }
 }
-}   // namespace ns_BSParticleShader_SetupGeometry
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

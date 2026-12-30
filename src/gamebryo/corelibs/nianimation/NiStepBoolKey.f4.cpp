@@ -56,7 +56,6 @@ NiAnimationKey* NiLinBoolKey::CreateFromStream(NiStream& stream, unsigned int ui
 }   // namespace ns_NiStepBoolKey_CreateFromStream
 
 // @f4 0x141c501b0
-namespace ns_NiStepBoolKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -87,7 +86,6 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiStepBoolKey_CreateArray
 
 // @f4 0x141c502b0
 namespace ns_NiStepBoolKey_Insert {

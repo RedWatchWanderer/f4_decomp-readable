@@ -1980,23 +1980,18 @@ void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* a, void* co
 }   // namespace ns_std_Func_impl_Do_call_uchar
 
 // @f4 0x141b0c900
-namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection {
 void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection
 
 // @f4 0x141b0c910
-namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2 {
 void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2
 
 // @f4 0x141b0c920
-namespace ns_std_Func_impl_Get_uchar {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -2005,7 +2000,6 @@ struct UnkObject {
 void* std_Func_impl_Get_uchar(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_uchar
 
 // @f4 0x141b0c930
 namespace ns_std_Func_impl_Move_uchar {
@@ -2062,7 +2056,6 @@ void std_Func_class_Reset_uchar_Func_class(Node* object, Node* source)
 }   // namespace ns_std_Func_class_Reset_uchar_Func_class
 
 // @f4 0x141b0ca10
-namespace ns_std_Func_impl_Target_type_uchar {
 // src: reasoned name
 
 extern unsigned char lambda_6bb2d850_RTTI_Type_Descriptor[];
@@ -2071,7 +2064,6 @@ void* std_Func_impl_Target_type_uchar()
 {
     return lambda_6bb2d850_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_uchar
 
 // @f4 0x141b0ca20
 class MemoryManager;

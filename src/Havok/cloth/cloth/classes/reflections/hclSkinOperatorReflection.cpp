@@ -136,7 +136,6 @@ void* DeletehclSkinOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclSkinOperator_scalar_deleting_dtor
 
 // @f4 0x141e01730
-namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate {
 typedef unsigned short Element;
 struct Allocator {
     virtual void slot0();
@@ -159,7 +158,6 @@ void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocat
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate
 
 // @f4 0x141e017a0
 namespace ns_hkArray_clearAndDeallocate_hclSkinOperator {

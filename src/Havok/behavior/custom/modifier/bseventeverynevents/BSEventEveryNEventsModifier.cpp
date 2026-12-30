@@ -240,7 +240,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSEventEveryNEventsModifier_cloneNode
 
 // @f4 0x141f66b70
-namespace ns_BSEventEveryNEventsModifier_isValid {
 struct Object;
 
 struct Object
@@ -290,7 +289,6 @@ unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigne
 	}
 	return 1;
 }
-}   // namespace ns_BSEventEveryNEventsModifier_isValid
 
 // @f4 0x141f66c10
 namespace ns_BSEventEveryNEventsModifier_ChooseNewRandomNumber {

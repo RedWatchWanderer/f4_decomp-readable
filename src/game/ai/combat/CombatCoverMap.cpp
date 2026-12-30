@@ -198,7 +198,6 @@ extern "C" bool CombatCoverSegment_CheckOverlap(const TargetStruct* self, const 
 }   // namespace ns_CombatCoverSegment_CheckOverlap
 
 // @f4 0x141003c30
-namespace ns_CombatCoverSegment_CalculateDistance {
 struct FloatRange
 {
     uint8_t m_auGap00[8];
@@ -215,7 +214,6 @@ float CombatCoverSegment_CalculateDistance(FloatRange* self, float value)
     return 0.0f;
     return self->m_fMin - value;
 }
-}   // namespace ns_CombatCoverSegment_CalculateDistance
 
 // @f4 0x141003c60
 namespace ns_CombatCoverSegment_SetData {
@@ -696,7 +694,6 @@ bool CombatCoverReservation::ValidateCoverEdge()
 }   // namespace ns_CombatCoverReservation_ValidateCoverEdge
 
 // @f4 0x141004c20
-namespace ns_CombatCoverReservation_CheckOffset {
 // Slack taken off each side of the span before it is compared with an entry.
 const float kTolerance = 0.0001f;
 
@@ -735,7 +732,6 @@ bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
     }
     return result;
 }
-}   // namespace ns_CombatCoverReservation_CheckOffset
 
 // @f4 0x141004e60
 namespace ns_CombatCoverMap_ctor {
@@ -997,9 +993,7 @@ void* CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cde
 }   // namespace ns_CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64
 
 // @f4 0x141005b60
-namespace ns_CombatCoverMap_lambda_96b28801_ctor {
 void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_CombatCoverMap_lambda_96b28801_ctor
 
 // @f4 0x141005b70
 namespace ns_CombatCoverMap_lambda_96b28801_operator_call {
@@ -2232,7 +2226,6 @@ bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const HashMap* a_map, 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatCoverReservation
 
 // @f4 0x141007440
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatCoverReservation {
 // BSTScatterTableEntry<uint, CombatCoverReservation*>: one slot of the hash table.
 struct UintCombatCoverReservationEntry {
     uint32_t key;
@@ -2267,7 +2260,6 @@ UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEn
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatCoverReservation
 
 // @f4 0x141007570
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
@@ -2391,7 +2383,6 @@ Handle Object::CombatCoverLocation_QActor()
 }   // namespace ns_CombatCoverLocation_QActor
 
 // @f4 0x141007680
-namespace ns_CombatCoverSearchData_QActorWidth {
 // An object holding a float value at +0x18.
 struct ScaledValueObject
 {
@@ -2408,15 +2399,12 @@ float ScaledValueObject::CombatCoverSearchData_QActorWidth() const
 {
 	return m_value * 2.0f;
 }
-}   // namespace ns_CombatCoverSearchData_QActorWidth
 
 // @f4 0x141007690
-namespace ns_CombatCoverReservation_QCoverEdge {
 void* CombatCoverReservation_QCoverEdge(void* value)
 {
     return value;
 }
-}   // namespace ns_CombatCoverReservation_QCoverEdge
 
 // @f4 0x1410076a0
 namespace ns_CombatCoverLocation_QCoverEdgeSegment {
@@ -2443,7 +2431,6 @@ void* CombatCoverLocation_QCoverEdgeSegment(UnkObject* self) {
 }   // namespace ns_CombatCoverLocation_QCoverEdgeSegment
 
 // @f4 0x1410076b0
-namespace ns_CombatCoverLocation_QCoverKey {
 struct UnknownRecord
 {
     int unk00;
@@ -2475,7 +2462,6 @@ int CombatCoverLocation_QCoverKey(const UnknownRecord* record)
 {
     return record->unk5c;
 }
-}   // namespace ns_CombatCoverLocation_QCoverKey
 
 // @f4 0x1410076c0
 __int64 CombatCoverSegment_QCoverLocation(const __int64* value)
@@ -2531,7 +2517,6 @@ void* CombatCoverEdge_QEdgeVector(UnkObject* self) {
 }   // namespace ns_CombatCoverEdge_QEdgeVector
 
 // @f4 0x141007700
-namespace ns_CombatCoverSegment_QEnd {
 // The object whose third float member is read.
 struct FloatHolder
 {
@@ -2545,16 +2530,13 @@ float CombatCoverSegment_QEnd(FloatHolder* self)
 {
     return self->value;
 }
-}   // namespace ns_CombatCoverSegment_QEnd
 
 // @f4 0x141007710
-namespace ns_CombatCoverData_QFlag {
 // CombatCoverData_QFlag: true if any mask bit is set in the word at 0x6.
 // src: reasoned â€” test/setne pair is a bool bit test (Q4).
 bool CombatCoverData_QFlag(void* self, unsigned short mask) {
     return (*(unsigned short*)((char*)self + 6) & mask) != 0;
 }
-}   // namespace ns_CombatCoverData_QFlag
 
 // @f4 0x141007720
 namespace ns_CombatCoverSegment_QFree {
@@ -2586,32 +2568,25 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatC
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatCoverMap
 
 // @f4 0x141007740
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatCoverReservation_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatCoverReservation_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatCoverReservation_QKey
 
 // @f4 0x141007750
-namespace ns_BSTScatterTableEntry_QKey_CombatCoverReservation {
 void* BSTScatterTableEntry_QKey_CombatCoverReservation(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatCoverReservation
 
 // @f4 0x141007760
-namespace ns_CombatCoverData_QLeftEdgeOpen {
 // CombatCoverData_QLeftEdgeOpen: low bit of the signed word at 0x6.
 // src: reasoned â€” movsx of a signed short field (Q4).
 int CombatCoverData_QLeftEdgeOpen(void* self) {
     return (*(short*)((char*)self + 6)) & 1;
 }
-}   // namespace ns_CombatCoverData_QLeftEdgeOpen
 
 // @f4 0x141007770
-namespace ns_CombatCoverEdge_QLength {
 // The object whose float at 0x48 is read.
 struct WideFloatHolder
 {
@@ -2631,10 +2606,8 @@ float CombatCoverEdge_QLength(WideFloatHolder* self)
 {
     return self->value;
 }
-}   // namespace ns_CombatCoverEdge_QLength
 
 // @f4 0x141007780
-namespace ns_CombatCoverEdgeSegment_QLength {
 // An object holding a float interval at +0x8 (start) and +0xC (end).
 struct FloatInterval
 {
@@ -2650,10 +2623,8 @@ float FloatInterval::CombatCoverEdgeSegment_QLength() const
 {
 	return m_end - m_start;
 }
-}   // namespace ns_CombatCoverEdgeSegment_QLength
 
 // @f4 0x141007790
-namespace ns_CombatCoverData_QNarrowCover {
 // An object with a signed 16-bit flag word at +0x6 (its earlier fields are not known here).
 struct ShortFlagObject
 {
@@ -2669,7 +2640,6 @@ unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 {
 	return (m_flags & 4u) >> 2;
 }
-}   // namespace ns_CombatCoverData_QNarrowCover
 
 // @f4 0x1410077a0
 namespace ns_CombatCoverEdgeSegment_QOffset {
@@ -2702,7 +2672,6 @@ int GetShortSecondFlag(const Record* record)
 }   // namespace ns_CombatCoverData_QRightEdgeOpen
 
 // @f4 0x1410077c0
-namespace ns_CombatCoverSegment_QStart {
 struct C {
     long long unk00;
     float unk08;
@@ -2712,7 +2681,6 @@ float CombatCoverSegment_QStart(C* self)
 {
     return self->unk08;
 }
-}   // namespace ns_CombatCoverSegment_QStart
 
 // @f4 0x1410077d0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatCoverReservation {
@@ -2848,7 +2816,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation
 
 // @f4 0x141007910
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Remove {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2865,7 +2832,6 @@ void BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Remove(ArrayStorage* arra
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Remove
 
 // @f4 0x141007970
 namespace ns_BSTHashMapBase_Remove_CombatCoverReservation {
@@ -3133,7 +3099,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 
 // @f4 0x142ab7be0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatCoverMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3141,7 +3106,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatCoverMap
 
 // @f4 0x142ab7bf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMap {
@@ -3200,7 +3164,6 @@ void init_DEG_1_CombatCoverMap()
 }   // namespace ns_init_DEG_1_CombatCoverMap
 
 // @f4 0x142ab7c60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap {
 extern unsigned char EmptyIdentifierSC_CombatCoverMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3208,7 +3171,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatCoverMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap
 
 // @f4 0x142ab7cd0
 extern float fHk2BSScaleSC_CombatCoverMap;

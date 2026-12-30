@@ -26,14 +26,12 @@ void* hkbFootIkDriverInfo_Leg_staticClass()
 }
 
 // @f4 0x1419b4090
-namespace ns_finishLoadedObjecthkbFootIkDriverInfoLeg {
 // Nothing to unload for a foot-IK driver info leg.  The generated cleanup name
 // is shared with 0x1419b40a0, so both copies keep their own placeholder names.
 // src: PC_PDB_2019 0x1419b4090
 extern "C" void finishLoadedObjecthkbFootIkDriverInfoLeg()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbFootIkDriverInfoLeg
 
 // @f4 0x1419b40a0
 // Nothing to unload for a foot-IK driver info leg (duplicate generated name; own
@@ -83,7 +81,6 @@ void* getVtablehkbFootIkDriverInfo()
 }   // namespace ns_getVtablehkbFootIkDriverInfo
 
 // @f4 0x1419b40f0
-namespace ns_hkArrayUtil_destruct_hkbFootIkDriverInfo_Leg {
 namespace hkbFootIkDriverInfo {
 // src: PC_PDB_2019 (hkbFootIkDriverInfo::Leg), 80 bytes
 struct Leg {
@@ -116,10 +113,8 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value>
 
 // src: PC_PDB_2019 0x1419b40f0
 template void hkArrayUtil::destruct<hkbFootIkDriverInfo::Leg>(hkbFootIkDriverInfo::Leg* t, int n, hkTrait::TraitBool<false>);
-}   // namespace ns_hkArrayUtil_destruct_hkbFootIkDriverInfo_Leg
 
 // @f4 0x1419b4100
-namespace ns_hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419b4100  hkbFootIkDriverInfo::Leg::Leg(hkFinishLoadedObjectFlag flag)
 struct hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor
 {
@@ -129,10 +124,8 @@ struct hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor
 hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor::hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419b4110
-namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_ctor {
 // src: PC_PDB_2019 0x1419b4110  hkArrayBase<hkbFootIkDriverInfo::Leg>::hkArrayBase<hkbFootIkDriverInfo::Leg>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbFootIkDriverInfo_Leg_ctor
 {
@@ -142,10 +135,8 @@ struct hkArrayBase_hkbFootIkDriverInfo_Leg_ctor
 hkArrayBase_hkbFootIkDriverInfo_Leg_ctor::hkArrayBase_hkbFootIkDriverInfo_Leg_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_ctor
 
 // @f4 0x1419b4120
-namespace ns_hkbFootIkDriverInfo_Leg_ctor {
 // src: PC_PDB_2019 0x1419b4120  hkbFootIkDriverInfo::Leg::Leg(hkFinishLoadedObjectFlag flag)
 struct hkbFootIkDriverInfo_Leg_ctor
 {
@@ -155,7 +146,6 @@ struct hkbFootIkDriverInfo_Leg_ctor
 hkbFootIkDriverInfo_Leg_ctor::hkbFootIkDriverInfo_Leg_ctor()
 {
 }
-}   // namespace ns_hkbFootIkDriverInfo_Leg_ctor
 
 // @f4 0x1419b4130
 namespace ns_hkbFootIkDriverInfo_ctor {
@@ -256,7 +246,6 @@ void hkbFootIkDriverInfo_dtor(Object3* object)
 }   // namespace ns_hkbFootIkDriverInfo_dtor
 
 // @f4 0x1419b4230
-namespace ns_hkbFootIkDriverInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -270,7 +259,6 @@ void hkbFootIkDriverInfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbFootIkDriverInfo_operator_delete
 
 // @f4 0x1419b4320
 namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_clearAndDeallocate {

@@ -680,7 +680,6 @@ bool HUDNotificationsModel::IsShowingXP() const
 }   // namespace ns_HUDNotificationsModel_IsShowingXP
 
 // @f4 0x140a66fa0
-namespace ns_HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();
@@ -714,4 +713,3 @@ bool HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP(Obj* self, void*
     }
     return false;
 }
-}   // namespace ns_HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP

@@ -544,7 +544,6 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_CalcDestructionStage
 
 // @f4 0x14013cb10
-namespace ns_BGSDestructibleObjectForm_IsDangerousObject {
 extern "C" {
 extern float fDangerousObjectExplosionRadius_uValue_str;
 extern float fDangerousObjectExplosionDamage_uValue_str;
@@ -589,7 +588,6 @@ bool LocalFn(void* self) {
     }
     return false;
 }
-}   // namespace ns_BGSDestructibleObjectForm_IsDangerousObject
 
 // @f4 0x14013cb90
 class BGSDestructibleObjectForm;

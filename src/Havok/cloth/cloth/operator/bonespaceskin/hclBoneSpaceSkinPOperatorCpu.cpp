@@ -13,7 +13,6 @@
 #include "types/hclTransformSet.h"
 
 // @f4 0x141e60060
-namespace ns_hclBoneSpaceSkinPOperator_ctor_hclBoneSpaceSkinPOperatorCpu {
 extern "C" {
     extern void* hclBoneSpaceSkinPOperator_vftable[];
     void __fastcall hclBoneSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -52,7 +51,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x12) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Skin Operator (P)");
 }
-}   // namespace ns_hclBoneSpaceSkinPOperator_ctor_hclBoneSpaceSkinPOperatorCpu
 
 // @f4 0x141e60190
 class hclBoneSpaceSkinPOperator;
@@ -217,7 +215,6 @@ void hclBoneSpaceSkinPOperator::executeCpu(const hclTransformSet& transformSetIn
 }   // namespace ns_hclBoneSpaceSkinPOperator_executeCpu
 
 // @f4 0x141e60350
-namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent_FourBlendEntryBlock {
 struct Output {
     char* data;                 // 0x00
     char pad08[4];
@@ -246,7 +243,6 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBloc
         _mm_store_ss(dst + 2, _mm_movehl_ps(sum, sum));
     }
 }
-}   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent_FourBlendEntryBlock
 
 // @f4 0x141e60410
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_hclBoneSpaceSkinPOperatorCpu {

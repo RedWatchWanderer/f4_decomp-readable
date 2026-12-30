@@ -64,7 +64,6 @@ Object* hkbSequenceInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbSequenceInternalState_ctor
 
 // @f4 0x141de70c0
-namespace ns_hkbSequenceInternalState_operator_new_hkbSequenceInternalStateReflection {
 class hkbSequenceInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -74,10 +73,8 @@ void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbSequenceInternalState_operator_new_hkbSequenceInternalStateReflection
 
 // @f4 0x142aff200
-namespace ns_init_hkbSequenceInternalStateClass {
 extern unsigned char hkbSequenceInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbSequenceInternalStateClass[];
@@ -88,7 +85,6 @@ void init_hkbSequenceInternalStateClass()
 {
     hkClass_ctor(hkbSequenceInternalStateClass, "hkbSequenceInternalState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hkbSequenceInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbSequenceInternalStateClass
 
 // @f4 0x142aff270
 namespace ns_init_hkbSequenceInternalStateTypeInfo {

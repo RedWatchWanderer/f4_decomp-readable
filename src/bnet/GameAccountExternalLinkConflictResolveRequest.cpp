@@ -3,7 +3,6 @@
 #include <type_traits>
 
 // @f4 0x1426c7a00
-namespace ns_bnet_GameAccountExternalLinkConflictResolveRequest_ctor {
 struct CbBase;
 
 // src: RTTI
@@ -120,10 +119,8 @@ bnet::GameAccountExternalLinkConflictResolveRequest::GameAccountExternalLinkConf
         bnet_impl_JsonBuilder_ObjectEnd(&json);
     }
 }
-}   // namespace ns_bnet_GameAccountExternalLinkConflictResolveRequest_ctor
 
 // @f4 0x1426c7b70
-namespace ns_bnet_GameAccountExternalLinkConflictResolveRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -149,4 +146,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_GameAccountExternalLinkConflictResolveRequest_dtor

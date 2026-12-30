@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a68d50
-namespace ns_finishLoadedObjecthkaAnnotationTrackAnnotation {
 struct NamedEntry {
     NamedEntry(hkFinishLoadedObjectFlag f) : m_name(f) {}
     uint64_t m_id;          // 00
@@ -18,7 +17,6 @@ void finishLoadedObjecthkaAnnotationTrackAnnotation(void* p, int finishing) {
     f.m_finishing = finishing;
     ::new (p) NamedEntry(f);
 }
-}   // namespace ns_finishLoadedObjecthkaAnnotationTrackAnnotation
 
 // @f4 0x141a68d80
 

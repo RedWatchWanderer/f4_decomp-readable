@@ -65,7 +65,6 @@ bool SFRenderBufferManager_UseLargeCacheReusePolicy()
 }
 
 // @f4 0x1422e7290
-namespace ns_BSScaleformRenderer_GetTextureManager {
 struct Base {
     virtual void a0();
     virtual void a1();
@@ -136,7 +135,6 @@ struct Obj {
 };
 
 void BSScaleformRenderer_GetTextureManager(Obj* self) { self->m_obj->target(); }
-}   // namespace ns_BSScaleformRenderer_GetTextureManager
 
 // @f4 0x1422e72a0
 namespace ns_SFRenderBufferManager_scalar_deleting_dtor {

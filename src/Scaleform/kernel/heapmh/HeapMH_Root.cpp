@@ -569,7 +569,6 @@ extern "C" void Scaleform_HeapMH_RootMH_FreeTables(Cls* self)
 }   // namespace ns_Scaleform_HeapMH_RootMH_FreeTables
 
 // @f4 0x14211e890
-namespace ns_Scaleform_HeapMH_GetMagicHeaders {
 // The regions of a page-sized block.
 struct PageLayout {
     uint64_t headGuard;
@@ -602,7 +601,6 @@ void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, PageLayout* layout) {
     layout->page = page;
     layout->unused = 0;
 }
-}   // namespace ns_Scaleform_HeapMH_GetMagicHeaders
 
 // @f4 0x14211e910
 namespace ns_Scaleform_HeapMH_RootMH_GetPageIndex {
@@ -650,7 +648,6 @@ uint32_t BlockPoolManager::Scaleform_HeapMH_RootMH_GetPageIndex(const PoolBlock*
 }   // namespace ns_Scaleform_HeapMH_RootMH_GetPageIndex
 
 // @f4 0x14211e960
-namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty {
 // Self-linked entry: the link at offset 8 points back at the entry itself.
 struct SelfLinkedEntry {
     void* unk00;
@@ -660,7 +657,6 @@ struct SelfLinkedEntry {
 bool Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty(SelfLinkedEntry* entry) {
     return entry->unk08 == entry;
 }
-}   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty
 
 // @f4 0x14211e970
 // Always true (a trivial override).

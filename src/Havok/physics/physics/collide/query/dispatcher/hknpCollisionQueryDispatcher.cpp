@@ -1707,7 +1707,6 @@ void hknpCastShapeFuncs_castShapeConvex_hknpCollisionQueryDispatcher(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14157a7e0
-namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatcher {
 // isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatcher: sends a pair of messages to the sender's target through its virtual at +0x28 (kind 2): one built from
 // the sender's own key and extra value with the given data, the other from the given key, data and extra value; the
 // flag goes over inverted. True when there is no target or the target accepts. The sender, the target and the message
@@ -1770,7 +1769,6 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatche
     }
     return true;
 }
-}   // namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatcher
 
 // @f4 0x14157a8c0
 namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_hknpCollisionQueryDispatcher {

@@ -9,7 +9,6 @@
 #include "types/hkThreadPool.h"
 
 // @f4 0x141db8f30
-namespace ns_bhkMultithreadedSystem_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int manualReset, int initiallySignaled, const char*);
 
 class ThreadPool
@@ -39,10 +38,8 @@ ThreadPool* ThreadPool::bhkMultithreadedSystem_ctor()
 	field40 = 0;
 	return this;
 }
-}   // namespace ns_bhkMultithreadedSystem_ctor
 
 // @f4 0x141db92b0
-namespace ns_bhkMultithreadedSystem_QuitMTSystem {
 struct ScopedMemoryContext {
   explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) {
     etMemContextS = context;
@@ -99,4 +96,3 @@ void bhkMultithreadedSystem::QuitMTSystem() {
   }
   uiMTResourceOwner = 0;
 }
-}   // namespace ns_bhkMultithreadedSystem_QuitMTSystem

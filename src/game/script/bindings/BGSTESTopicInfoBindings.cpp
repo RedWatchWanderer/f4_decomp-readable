@@ -11,7 +11,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x14144ed40
-namespace ns_BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -31,10 +30,8 @@ int BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call(void* self, Closable21
     }
     return 1;
 }
-}   // namespace ns_BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call
 
 // @f4 0x14144ed70
-namespace ns_BGSTESTopicInfoBindings_lambda_bd2a90c3_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -54,7 +51,6 @@ int BGSTESTopicInfoBindings_lambda_bd2a90c3_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSTESTopicInfoBindings_lambda_bd2a90c3_helper_func_cdecl
 
 // @f4 0x14144eda0
 namespace ns_GameScript_mem_TopicInfo_GetOwningQuest {
@@ -86,7 +82,6 @@ TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int,
 }   // namespace ns_GameScript_mem_TopicInfo_GetOwningQuest
 
 // @f4 0x14144edc0
-namespace ns_GameScript_BindTESTopicInfoTypeToScript {
 // The "TopicInfo" form type name, kept as a plain data blob in the game.  src: string in the executable
 extern "C" char str_TopicInfo[];
 
@@ -115,7 +110,6 @@ void RegisterTopicInfoType(FormTypeOwner* pOwner)
 {
     pOwner->m_pRegistry->RegisterType(0x4F, str_TopicInfo);
 }
-}   // namespace ns_GameScript_BindTESTopicInfoTypeToScript
 
 // @f4 0x14144eff0
 namespace ns_GameScript_BindTESTopicInfoToScript_mem_TopicInfo_HasBeenSaid_TopicInfo_HasBeenSaid {
@@ -559,7 +553,6 @@ bool BSScript_NativeFunction0_TESTopicInfo_bool_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_HasStub
 
 // @f4 0x14144f790
-namespace ns_BSScript_SelfTraits_TESTopicInfo_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESTopicInfo_IsValid();
@@ -571,7 +564,6 @@ bool NiObject::BSScript_SelfTraits_TESTopicInfo_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESTopicInfo_IsValid
 
 // @f4 0x14144f7a0
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_MarshallAndDispatch {

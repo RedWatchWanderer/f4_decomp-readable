@@ -1549,7 +1549,6 @@ void bhkUtilFunctions_SetLayerAndSync(void* object, uint32_t value, bool flag)
 }   // namespace ns_bhkUtilFunctions_SetLayerAndSync
 
 // @f4 0x141d8dab0
-namespace ns_bhkUtilFunctions_ScaleDynamicMass {
 void BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor(void* object, const float* value);
 
 // Hands a local copy of a positive value, by address, to BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor; ignores values that are not positive.
@@ -1560,7 +1559,6 @@ void bhkUtilFunctions_ScaleDynamicMass(void* object, float value)
         BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor(object, &copy);
     }
 }
-}   // namespace ns_bhkUtilFunctions_ScaleDynamicMass
 
 // @f4 0x141d8dae0
 namespace ns_bhkUtilFunctions_AttachBodies {
@@ -6732,7 +6730,6 @@ BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey::BSTScatterTabl
 }   // namespace ns_BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey
 
 // @f4 0x141d95070
-namespace ns_BSTScatterTableEntry_QKey_MaterialData {
 // src: PC_PDB_2019 0x141d95070  `anonymous namespace'::MaterialData const& BSTScatterTableEntry<`anonymous namespace'::MaterialData,unsigned short,BSTScatterTableDefaultKVStorage>::QKey() const
 struct BSTScatterTableEntry_QKey_MaterialData
 {
@@ -6742,7 +6739,6 @@ struct BSTScatterTableEntry_QKey_MaterialData
 BSTScatterTableEntry_QKey_MaterialData::BSTScatterTableEntry_QKey_MaterialData()
 {
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_MaterialData
 
 // @f4 0x141d95080
 namespace ns_BSTHashMapBase_QSize_BSTBTreePolicy {
@@ -7320,7 +7316,6 @@ BoolResult CountedObject::hkArrayBase_hkGeometry_Triangle_isEmpty() const
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_isEmpty
 
 // @f4 0x141d957f0
-namespace ns_hkcdRayCastResult_isInsideHit {
 // Stand-in for the object whose first dword is a flags word.
 class FlagObject {
 public:
@@ -7333,7 +7328,6 @@ int FlagObject::hkcdRayCastResult_isInsideHit()
 {
     return flags & 4;
 }
-}   // namespace ns_hkcdRayCastResult_isInsideHit
 
 // @f4 0x141d95800
 namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack {

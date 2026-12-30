@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1425a7090
-namespace ns_bnet_impl_FixedString_40_0_0_bnet_impl_StdAllocator_char_ctor {
 struct bnet_impl_FixedString_40_0_0_bnet_impl_StdAllocator_char_ctor;
 void bnet_impl_detail_FixedString_Append_40_0(bnet_impl_FixedString_40_0_0_bnet_impl_StdAllocator_char_ctor* apThis);
 
@@ -29,4 +28,3 @@ bnet_impl_FixedString_40_0_0_bnet_impl_StdAllocator_char_ctor::bnet_impl_FixedSt
 {
 	bnet_impl_detail_FixedString_Append_40_0(this);
 }
-}   // namespace ns_bnet_impl_FixedString_40_0_0_bnet_impl_StdAllocator_char_ctor

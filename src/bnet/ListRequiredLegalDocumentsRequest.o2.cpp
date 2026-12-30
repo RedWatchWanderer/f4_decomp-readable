@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x1426bbe80
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -32,10 +31,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_dtor
 
 // @f4 0x1426bc340
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_GetAdditionalInfo {
 extern const char str_Possible_causes_Missing_request_paramete[];  // "Possible causes:\n    -  Missing request parameters"
 
 // bnet_BaseHttpRequest_GetAdditionalInfo: first slot returns a constant string for the null case
@@ -61,4 +58,3 @@ __int64 bnet_ListRequiredLegalDocumentsRequest_GetAdditionalInfo(__int64 this_, 
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo();
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_GetAdditionalInfo

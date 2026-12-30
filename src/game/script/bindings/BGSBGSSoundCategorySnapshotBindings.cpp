@@ -9,7 +9,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x1412c82d0
-namespace ns_GameScript_mem_SoundCategorySnapshot_Push {
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void TESAudio_PushCategorySnapshot(void* a_target, float a_value);
@@ -18,7 +17,6 @@ void GameScript_mem_SoundCategorySnapshot_Push(void* a_context, void* a_source, 
 {
 	TESAudio_PushCategorySnapshot(a_target, a_value);
 }
-}   // namespace ns_GameScript_mem_SoundCategorySnapshot_Push
 
 // @f4 0x1412c82f0
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -31,7 +29,6 @@ void GameScript_mem_SoundCategorySnapshot_Remove(void* apArg1, void* apArg2, voi
 }
 
 // @f4 0x1412c8300
-namespace ns_GameScript_BindBGSSoundCategorySnapshotTypeToScript {
 // src: STRING "SoundCategorySnapshot" (the script object type name it passes); reasoned name. It forwards the type id 0x98 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSSoundCategorySnapshotTypeToScript(void** owner)
@@ -40,7 +37,6 @@ void GameScript_BindBGSSoundCategorySnapshotTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x98, "SoundCategorySnapshot");
 }
-}   // namespace ns_GameScript_BindBGSSoundCategorySnapshotTypeToScript
 
 // @f4 0x1412c84d0
 namespace ns_BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_ctor {
@@ -451,7 +447,6 @@ bool BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub(Attach
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub
 
 // @f4 0x1412c89d0
-namespace ns_BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid();
@@ -463,7 +458,6 @@ bool NiObject::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid
 
 // @f4 0x1412c89e0
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSSoundCategorySnapshot {

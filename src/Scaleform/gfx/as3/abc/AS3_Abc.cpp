@@ -31,7 +31,6 @@ int Read16<unsigned char>(const unsigned char*& cp)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char
 
 // @f4 0x1421a8640
-namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64 {
 uint32_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64(uint64_t offset, uint8_t** cursor)
 {
     uint8_t* base = *cursor;
@@ -40,18 +39,14 @@ uint32_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64(uint64_t offset, uint
     *cursor = base + 2;
     return (high << 8) | low;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64
 
 // @f4 0x1421a8660
-namespace ns_Scaleform_GFx_AS3_Abc_Read8_unsigned_char {
 int Scaleform_GFx_AS3_Abc_Read8_unsigned_char(const uint8_t*& data)
 {
     return *data++;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Read8_unsigned_char
 
 // @f4 0x1421a8670
-namespace ns_Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char {
 // src: PC_PDB_2019 0x1421a8670
 struct Self
 {
@@ -75,10 +70,8 @@ double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Self* self)
     self->m_ptr = p + 8;
     return *(double*)&v;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char
 
 // @f4 0x1421a86e0
-namespace ns_Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64 {
 struct ByteStream
 {
     uint8_t* data;
@@ -100,10 +93,8 @@ double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64(uint64_t offset, By
 
     return *(double*)parts;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64
 
 // @f4 0x1421a8750
-namespace ns_Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char {
 // Reads a signed 24-bit little-endian value and advances the pointer (Scaleform::GFx::AS3::Abc::ReadS24, pointer form).
 int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char(const unsigned char*& p)
 {
@@ -117,7 +108,6 @@ int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char(const unsigned char*& p)
         return -1 - (int)(v ^ 0xFFFFFF);
     return (int)v;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char
 
 // @f4 0x1421a8790
 namespace ns_Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64 {
@@ -199,7 +189,6 @@ StringDataPtr ReadStringPtr(const unsigned char*& cp, uint64_t size)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char
 
 // @f4 0x1421a8870
-namespace ns_Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2 {
 int64_t * Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t argument4)
 {
   int64_t value1;
@@ -210,7 +199,6 @@ int64_t * Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2(int64_t *argument1
   *argument3 = value1 + argument4;
   return argument1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2
 
 // @f4 0x1421a8890
 namespace ns_Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char {

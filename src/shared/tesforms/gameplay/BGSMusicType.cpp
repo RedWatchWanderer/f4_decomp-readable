@@ -221,7 +221,6 @@ void MusicType::BGSMusicType_DoFinish(bool abImmediate)
 }   // namespace ns_BGSMusicType_DoFinish
 
 // @f4 0x1404bb7d0
-namespace ns_BGSMusicType_DoApplyDuckingAttenuation {
 class BGSMusicType_DoApplyDuckingAttenuation_Item
 {
 public:
@@ -255,10 +254,8 @@ void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAtt
     if (cursor < count)
         items[cursor]->Run(value);
 }
-}   // namespace ns_BGSMusicType_DoApplyDuckingAttenuation
 
 // @f4 0x1404bb800
-namespace ns_BGSMusicType_DoClearDucking {
 class BGSMusicType_DoClearDucking_Item
 {
 public:
@@ -292,7 +289,6 @@ void BGSMusicType_DoClearDucking_List::BGSMusicType_DoClearDucking()
     if (cursor < count)
         items[cursor]->Run();
 }
-}   // namespace ns_BGSMusicType_DoClearDucking
 
 // @f4 0x1404bb830
 // BGSMusicType constructor.  src: RTTI (??_7BGSMusicType@@6B@ and the BSIMusicType RTTI base)
@@ -817,7 +813,6 @@ void BGSMusicType::InitItemImpl() {
 }   // namespace ns_BGSMusicType_InitItemImpl
 
 // @f4 0x1404bbdc0
-namespace ns_BGSMusicType_GetFormEditorID {
 extern "C" {
     void* BSFixedString_QString(void* param_rcx);
     extern void* str_empty;
@@ -836,7 +831,6 @@ void* BGSMusicType_GetFormEditorID(void* self)
 
     return result;
 }
-}   // namespace ns_BGSMusicType_GetFormEditorID
 
 // @f4 0x1404bbdf0
 namespace ns_BGSMusicType_SetFormEditorID {
@@ -1213,28 +1207,22 @@ void* BSIMusicType_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BSIMusicType_scalar_deleting_dtor
 
 // @f4 0x1404bc440
-namespace ns_BSIMusicType_DoApplyDuckingAttenuation {
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoApplyDuckingAttenuation()
 {
 }
-}   // namespace ns_BSIMusicType_DoApplyDuckingAttenuation
 
 // @f4 0x1404bc450
-namespace ns_BSIMusicType_DoClearDucking {
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoClearDucking()
 {
 }
-}   // namespace ns_BSIMusicType_DoClearDucking
 
 // @f4 0x1404bc460
-namespace ns_BSIMusicType_DoPrepare {
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoPrepare()
 {
 }
-}   // namespace ns_BSIMusicType_DoPrepare
 
 // @f4 0x1404bc470
 namespace ns_BSIMusicType_GetFlag {
@@ -1251,7 +1239,6 @@ bool BSIMusicType_GetFlag(const Record* record, unsigned int mask)
 }   // namespace ns_BSIMusicType_GetFlag
 
 // @f4 0x1404bc480
-namespace ns_BGSMusicType_GetFormEditorIDLength {
 struct Object;
 
 struct Object
@@ -1266,7 +1253,6 @@ void BGSMusicType_GetFormEditorIDLength(Object* apArg1)
 {
     BSFixedString_QLength(&apArg1->m70);
 }
-}   // namespace ns_BGSMusicType_GetFormEditorIDLength
 
 // @f4 0x1404bc490
 namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormID {
@@ -1293,14 +1279,12 @@ void* ConcreteFormFactory_BGSMusicType_113_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName
 
 // @f4 0x1404bc4b0
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex {
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
 ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* finish) {
     return finish[0] - start[0];
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x1404bc4c0
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectCategory {
@@ -1360,28 +1344,22 @@ unsigned char BSIMusicType_QCycleTracks(const Record* record)
 }   // namespace ns_BSIMusicType_QCycleTracks
 
 // @f4 0x1404bc500
-namespace ns_BSIMusicType_QFinished {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith4(const uint32_t* fields) {
     return fields[18] == 0x4;
 }
-}   // namespace ns_BSIMusicType_QFinished
 
 // @f4 0x1404bc510
-namespace ns_BSIMusicType_QFinishing {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith3(const uint32_t* fields) {
     return fields[18] == 0x3;
 }
-}   // namespace ns_BSIMusicType_QFinishing
 
 // @f4 0x1404bc520
-namespace ns_BSIMusicType_QPaused {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith2(const uint32_t* fields) {
     return fields[18] == 0x2;
 }
-}   // namespace ns_BSIMusicType_QPaused
 
 // @f4 0x1404bc530
 namespace ns_BSIMusicType_QPlaysOnce {
@@ -1453,7 +1431,6 @@ bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, u
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429d0660
-namespace ns_init_sMusicTypeFactory {
 extern uint8_t sMusicTypeFactory[];
 extern uint8_t ConcreteObjectFormFactory_BGSMusicType_113_68_8_vftable[];
 
@@ -1469,4 +1446,3 @@ void initializeMusicTypeFormFactory()
     *(void**)sMusicTypeFactory = ConcreteObjectFormFactory_BGSMusicType_113_68_8_vftable;
     atexit_atonexit(atexit_sMusicTypeFactory);
 }
-}   // namespace ns_init_sMusicTypeFactory

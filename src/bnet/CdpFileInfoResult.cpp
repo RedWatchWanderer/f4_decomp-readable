@@ -13,7 +13,6 @@ void* bnet_CdpFileInfoResult_GetSize(void** block)
 }
 
 // @f4 0x14261d610
-namespace ns_bnet_CdpFileInfoResult_GetStorageUrl {
 // src: reasoned name
 struct Item {
     char unknown000[1];
@@ -36,10 +35,8 @@ Item* Slots::bnet_CdpFileInfoResult_GetStorageUrl()
 {
     return other != first ? first : &storage;
 }
-}   // namespace ns_bnet_CdpFileInfoResult_GetStorageUrl
 
 // @f4 0x14269a960
-namespace ns_bnet_CdpFileInfoResult_ctor {
 // bnet-style fixed string: std::vector storage + length + inline buffer (neutral stand-in names)
 template <class CharT, size_t N>
 struct FixedStringBase
@@ -72,10 +69,8 @@ struct Object
 Object::Object() : id(0), index(-1), unk08(0), unk190(0)
 {
 }
-}   // namespace ns_bnet_CdpFileInfoResult_ctor
 
 // @f4 0x14269aba0
-namespace ns_bnet_CdpFileInfoResult_dtor {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -151,4 +146,3 @@ CdpFileInfoResult::~CdpFileInfoResult()
 {
 }
 
-}   // namespace ns_bnet_CdpFileInfoResult_dtor

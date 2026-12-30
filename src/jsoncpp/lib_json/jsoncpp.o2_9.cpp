@@ -101,7 +101,6 @@ extern "C" void std_deque_pop_front_Reader(std_deque_pop_front_OurReader_Struct*
 }   // namespace ns_std_deque_pop_front_Reader
 
 // @f4 0x14149a900
-namespace ns_std_deque_push_back_OurReader {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
@@ -184,10 +183,8 @@ void ErrorInfoDeque::push_back(const ErrorInfo& _Val)
     _Getal().construct(_Map[_Block] + _Newoff % _DEQUESIZ, _Val);
     ++_Mysize;
 }
-}   // namespace ns_std_deque_push_back_OurReader
 
 // @f4 0x14149aa80
-namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back_jsoncpp {
 struct PointerVector {
     void** first;
     void** last;
@@ -215,4 +212,3 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back(Poin
     }
     ++vector->last;
 }
-}   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back_jsoncpp

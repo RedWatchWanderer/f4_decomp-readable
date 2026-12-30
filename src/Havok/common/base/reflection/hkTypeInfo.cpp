@@ -25,7 +25,6 @@ void hkTypeInfo::cleanupLoadedObject(void* object) const
 }   // namespace ns_hkTypeInfo_cleanupLoadedObject
 
 // @f4 0x1417c6320
-namespace ns_hkTypeInfo_finishLoadedObject {
 struct CallbackHolder
 {
     uint8_t unknown000[0x10];
@@ -38,7 +37,6 @@ void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* context, uint32
     if (callback != NULL)
         callback(context, value);
 }
-}   // namespace ns_hkTypeInfo_finishLoadedObject
 
 // @f4 0x1417c6340
 struct hkTypeInfo

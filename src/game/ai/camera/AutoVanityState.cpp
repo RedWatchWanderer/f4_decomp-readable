@@ -45,7 +45,6 @@ bool AutoVanityState_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_AutoVanityState_lambda_4b841932_operator_call
 
 // @f4 0x141241bf0
-namespace ns_AutoVanityState_dtor {
 // src: RTTI
 class BSInputEventUser
 {
@@ -61,7 +60,6 @@ void BSInputEventUser::AutoVanityState_dtor()
 {
     this->BSInputEventUser::BSInputEventUser();
 }
-}   // namespace ns_AutoVanityState_dtor
 
 // @f4 0x141241c10
 namespace ns_AutoVanityState_Begin {
@@ -373,7 +371,6 @@ void AutoVanityState::GetRotation(NiQuaternion& rotation) const
 }   // namespace ns_AutoVanityState_GetRotation
 
 // @f4 0x141241e70
-namespace ns_AutoVanityState_GetTranslation {
 extern "C" void NiQuaternion_ToRotation(void* self, void* out);
 extern "C" void AutoVanityState_GetTranslation_NiMatrix3(void* self, void* arg, void* out);
 
@@ -394,7 +391,6 @@ extern "C" void AutoVanityState_GetTranslation(Object* self, void* arg)
     NiQuaternion_ToRotation(buf20, buf30);
     AutoVanityState_GetTranslation_NiMatrix3(self, arg, buf30);
 }
-}   // namespace ns_AutoVanityState_GetTranslation
 
 // @f4 0x141241ec0
 namespace ns_AutoVanityState_GetTranslation_NiMatrix3 {
@@ -625,7 +621,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState
 
 // @f4 0x142ac2680
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AutoVanityState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -633,7 +628,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AutoVanityState
 
 // @f4 0x142ac2690
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState {
@@ -693,7 +687,6 @@ void init_DEG_1_AutoVanityState()
 }
 
 // @f4 0x142ac2700
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AutoVanityState {
 extern unsigned char EmptyIdentifierSC_AutoVanityState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -701,7 +694,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AutoVanityState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AutoVanityState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AutoVanityState
 
 // @f4 0x142ac2780
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AutoVanityState {

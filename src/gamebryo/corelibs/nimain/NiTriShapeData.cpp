@@ -889,7 +889,6 @@ void* NiTriShapeData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_NiTriShapeData_scalar_deleting_dtor
 
 // @f4 0x141bd6560
-namespace ns_NiTriBasedGeomData_GetActiveTriangleCount {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -911,7 +910,6 @@ struct UnkObject {
 unsigned int NiTriBasedGeomData_GetActiveTriangleCount(UnkObject* self) {
     return self->unk70;
 }
-}   // namespace ns_NiTriBasedGeomData_GetActiveTriangleCount
 
 // @f4 0x141bd6570
 namespace ns_NiTriShapeData_GetRTTI {

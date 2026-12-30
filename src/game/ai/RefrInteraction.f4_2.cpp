@@ -9,7 +9,6 @@
 #include "types/BaseExtraList.h"
 
 // @f4 0x140f1d0d0
-namespace ns_RefrInteraction_BeginInteractionFinalize {
 // src: PC_PDB_2019 0x140f1d0d0
 
 
@@ -114,4 +113,3 @@ void RefrInteraction::BeginInteractionFinalize(TESObjectREFR& arRef)
             spInteraction->OnBeginInteractionFinalize();
     }
 }
-}   // namespace ns_RefrInteraction_BeginInteractionFinalize

@@ -274,7 +274,6 @@ bool NiInterpolator_AlwaysUpdate(const NiFloatInterpolator*)
 }
 
 // @f4 0x141c2bee0
-namespace ns_NiInterpolator_ctor {
 struct Object
 {
 	void** pVtable;
@@ -291,7 +290,6 @@ Object* NiInterpolator_ctor(Object* apThis)
 	apThis->uiValue = 0xff7fffff;
 	return apThis;
 }
-}   // namespace ns_NiInterpolator_ctor
 
 // @f4 0x141c2bf10
 namespace ns_NiInterpolator_scalar_deleting_dtor {

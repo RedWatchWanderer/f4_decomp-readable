@@ -202,7 +202,6 @@ TESObjectACTI_ClearData();TESObjectACTI_dtor(this);}
 }   // namespace ns_BGSTalkingActivator_dtor
 
 // @f4 0x140305f70
-namespace ns_BGSTalkingActivator_InitializeData {
 // BGSTalkingActivator virtual slot 7: clears a field then delegates. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -214,7 +213,6 @@ void BGSTalkingActivator_Clear(void* self)
     *(void**)((char*)self + 0x150) = 0;
     TESObjectACTI_InitializeData(self);
 }
-}   // namespace ns_BGSTalkingActivator_InitializeData
 
 // @f4 0x140305f90
 namespace ns_BGSTalkingActivator_Load {
@@ -315,7 +313,6 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 }
 
 // @f4 0x140306340
-namespace ns_BGSTalkingActivator_SetTempRef {
 // src: reasoned — assigns an optional form of type 65 and updates its change
 // flag.
 void SetOptionalForm65(void *object, void *form) {
@@ -332,7 +329,6 @@ void SetOptionalForm65(void *object, void *form) {
   else
     methods[14](object, 0x800000);
 }
-}   // namespace ns_BGSTalkingActivator_SetTempRef
 
 // @f4 0x140306380
 namespace ns_BGSTalkingActivator_GetTempRef {
@@ -345,7 +341,6 @@ void* BGSTalkingActivator_GetTempRef(Obj* self) { return self->m_value; }
 }   // namespace ns_BGSTalkingActivator_GetTempRef
 
 // @f4 0x140306390
-namespace ns_BGSTalkingActivator_SaveGame {
 uint64_t TESObjectACTI_SaveGame();
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
@@ -360,7 +355,6 @@ void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
     return;
 }
-}   // namespace ns_BGSTalkingActivator_SaveGame
 
 // @f4 0x1403063e0
 namespace ns_BGSTalkingActivator_LoadGame {
@@ -416,7 +410,6 @@ extern "C" void BGSTalkingActivator_Revert(Obj* self, Param* param)
 }   // namespace ns_BGSTalkingActivator_Revert
 
 // @f4 0x1403064a0
-namespace ns_BGSTalkingActivator_lambda_f1fb2522_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -436,10 +429,8 @@ int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* t
     }
     return 1;
 }
-}   // namespace ns_BGSTalkingActivator_lambda_f1fb2522_operator_call
 
 // @f4 0x1403064d0
-namespace ns_BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -459,7 +450,6 @@ int BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl
 
 // @f4 0x140306510
 namespace ns_BGSTalkingActivator_lambda_d2c7115f_operator_call {
@@ -885,7 +875,6 @@ void* ConcreteFormFactory_BGSTalkingActivator_28_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormName
 
 // @f4 0x140306ba0
-namespace ns_TESObjectACTI_GetIgnoredBySandbox {
 // Tells whether sandboxing ignores the activator: activator flag bit 1.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -905,16 +894,13 @@ bool TESObjectACTI::GetIgnoredBySandbox() const
 {
     return ((flags >> 1) & 1) != 0;
 }
-}   // namespace ns_TESObjectACTI_GetIgnoredBySandbox
 
 // @f4 0x140306bb0
-namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory {
 // Virtual slot 6 of the talking activator object form factory; returns zero.
 int ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory()
 {
 	return 0;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory
 
 // @f4 0x140306bc0
 namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName {
@@ -941,12 +927,10 @@ OBJECT_TYPE GetBGSTalkingActivatorFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectType
 
 // @f4 0x140306be0
-namespace ns_BGSTalkingActivator_GetObjectVoiceType {
 void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x150);
 }
-}   // namespace ns_BGSTalkingActivator_GetObjectVoiceType
 
 // @f4 0x140306bf0
 namespace ns_TESTopic_GetOwnerQuest {
@@ -986,45 +970,35 @@ bool BGSTalkingActivator_GetReflectedByAutoWater(const BGSTalkingActivator*)
 }
 
 // @f4 0x140306c20
-namespace ns_TESObjectACTI_GetWaterType {
 uintptr_t TESObjectACTI_GetWaterType(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_TESObjectACTI_GetWaterType
 
 // @f4 0x140306c30
-namespace ns_BGSOpenCloseForm_HandleCloseFinish {
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleCloseFinish()
 {
 }
-}   // namespace ns_BGSOpenCloseForm_HandleCloseFinish
 
 // @f4 0x140306c40
-namespace ns_BGSOpenCloseForm_HandleCloseStart {
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleCloseStart()
 {
 }
-}   // namespace ns_BGSOpenCloseForm_HandleCloseStart
 
 // @f4 0x140306c50
-namespace ns_BGSOpenCloseForm_HandleOpenFinish {
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleOpenFinish()
 {
 }
-}   // namespace ns_BGSOpenCloseForm_HandleOpenFinish
 
 // @f4 0x140306c60
-namespace ns_BGSOpenCloseForm_HandleOpenStart {
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleOpenStart()
 {
 }
-}   // namespace ns_BGSOpenCloseForm_HandleOpenStart
 
 // @f4 0x140306c70
 namespace ns_TESBoundAnimObject_IsBoundAnimObject {
@@ -1037,7 +1011,6 @@ bool TESBoundAnimObject_IsBoundAnimObject(const BGSTalkingActivator*)
 }   // namespace ns_TESBoundAnimObject_IsBoundAnimObject
 
 // @f4 0x140306c80
-namespace ns_TESObjectACTI_IsHeadingMarker {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1049,15 +1022,12 @@ unsigned char TESObjectACTI_IsHeadingMarker(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESObjectACTI_IsHeadingMarker
 
 // @f4 0x140306c90
-namespace ns_TESObjectACTI_IsHeadtrackMarker {
 uint8_t TESObjectACTI_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
-}   // namespace ns_TESObjectACTI_IsHeadtrackMarker
 
 // @f4 0x140306ca0
 namespace ns_BGSTalkingActivator_SetObjectVoiceType {
@@ -1079,7 +1049,6 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* voiceType)
 }   // namespace ns_BGSTalkingActivator_SetObjectVoiceType
 
 // @f4 0x140306cb0
-namespace ns_MenuTopicManager_SetReady3rdPersonCamera {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[86];
@@ -1088,7 +1057,6 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool value) { p->value = value; }
-}   // namespace ns_MenuTopicManager_SetReady3rdPersonCamera
 
 // @f4 0x140306cc0
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
@@ -1141,14 +1109,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTal
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator
 
 // @f4 0x1429c2910
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator
 
 // @f4 0x1429c2920
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
@@ -1212,7 +1178,6 @@ void init_DEG_1_BGSTalkingActivator()
 }
 
 // @f4 0x1429c29a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator {
 extern unsigned char EmptyIdentifierSC_BGSTalkingActivator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1220,7 +1185,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTalkingActivator, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator
 
 // @f4 0x1429c29b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator {
@@ -1329,7 +1293,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator
 
 // @f4 0x142b63730
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1344,7 +1307,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator
 
 // @f4 0x142b63790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {

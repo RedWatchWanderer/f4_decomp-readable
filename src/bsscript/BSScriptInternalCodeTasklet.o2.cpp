@@ -3152,7 +3152,6 @@ void std_Func_impl_Do_call_lambda_16114c1d(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_16114c1d
 
 // @f4 0x142787f10
-namespace ns_std_Func_impl_Do_call_lambda_4651b87c {
 // src: reasoned (the captured form)
 struct Form
 {
@@ -3182,7 +3181,6 @@ void* BindLambda::std_Func_impl_Do_call_lambda_4651b87c(void* variable)
     BSScript_Internal_CodeTasklet_GetArrayElement(vm, variable, formID, &result);
     return result;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_4651b87c
 
 // @f4 0x142787f70
 namespace ns_std_Func_impl_Do_call_lambda_76127435 {
@@ -3336,67 +3334,53 @@ bool NiRefObject::std_Func_class_Empty_Variable()
 }   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788040
-namespace ns_std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x142788050
-namespace ns_std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet_2 {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788060
-namespace ns_std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x142788070
-namespace ns_std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet_2 {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_16114c1d_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788080
-namespace ns_std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x142788090
-namespace ns_std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet_2 {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4651b87c_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x1427880a0
-namespace ns_std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x1427880b0
 // Returns its argument unchanged.
@@ -3406,64 +3390,48 @@ void* std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet_2(void
 }
 
 // @f4 0x1427880c0
-namespace ns_std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x1427880d0
-namespace ns_std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet_2 {
 // std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet_2: hands its argument back unchanged.
 void* std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet_2(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x1427880e0
-namespace ns_std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet {
 void* std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x1427880f0
-namespace ns_std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet_2 {
 void* std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_b39e6330_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788100
-namespace ns_std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet {
 void* std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x142788110
-namespace ns_std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet_2 {
 void* std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_c295031e_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788120
-namespace ns_std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet {
 void* std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x142788130
-namespace ns_std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet_2 {
 void* std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788140
 namespace ns_std_Func_impl_Get_lambda_14bc8f35 {
@@ -4047,7 +4015,6 @@ Lambdad2f89bfdFuncImpl* Lambdad2f89bfdFuncImpl::_Move(void* where)
 }   // namespace ns_std_Func_impl_Move_lambda_d2f89bfd
 
 // @f4 0x142788620
-namespace ns_std_Func_impl_Target_type_lambda_14bc8f35 {
 // src: reasoned name
 
 extern unsigned char lambda_14bc8f35_RTTI_Type_Descriptor[];
@@ -4056,10 +4023,8 @@ void* std_Func_impl_Target_type_lambda_14bc8f35()
 {
     return lambda_14bc8f35_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_14bc8f35
 
 // @f4 0x142788630
-namespace ns_std_Func_impl_Target_type_lambda_16114c1d {
 // src: reasoned name
 
 extern unsigned char lambda_16114c1d_RTTI_Type_Descriptor[];
@@ -4068,10 +4033,8 @@ void* std_Func_impl_Target_type_lambda_16114c1d()
 {
     return lambda_16114c1d_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_16114c1d
 
 // @f4 0x142788640
-namespace ns_std_Func_impl_Target_type_lambda_4651b87c {
 // src: reasoned name
 
 extern unsigned char lambda_4651b87c_RTTI_Type_Descriptor[];
@@ -4080,10 +4043,8 @@ void* std_Func_impl_Target_type_lambda_4651b87c()
 {
     return lambda_4651b87c_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_4651b87c
 
 // @f4 0x142788650
-namespace ns_std_Func_impl_Target_type_lambda_76127435 {
 // src: RTTI - virtual slot 3 of std::_Func_impl, the _Target_type() accessor:
 // it returns the type_info of the stored closure type, which is data.
 extern "C" char lambda_76127435_RTTI_Type_Descriptor;
@@ -4092,10 +4053,8 @@ void* std_Func_impl_Target_type_lambda_76127435()
 {
     return &lambda_76127435_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_76127435
 
 // @f4 0x142788660
-namespace ns_std_Func_impl_Target_type_lambda_a448cbea {
 // src: reasoned name
 
 extern unsigned char lambda_a448cbea_RTTI_Type_Descriptor[];
@@ -4104,10 +4063,8 @@ void* std_Func_impl_Target_type_lambda_a448cbea()
 {
     return lambda_a448cbea_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_a448cbea
 
 // @f4 0x142788670
-namespace ns_std_Func_impl_Target_type_lambda_b39e6330 {
 // src: reasoned name
 
 extern unsigned char lambda_b39e6330_RTTI_Type_Descriptor[];
@@ -4116,10 +4073,8 @@ void* std_Func_impl_Target_type_lambda_b39e6330()
 {
     return lambda_b39e6330_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_b39e6330
 
 // @f4 0x142788680
-namespace ns_std_Func_impl_Target_type_lambda_c295031e {
 // src: reasoned name
 
 extern unsigned char lambda_c295031e_RTTI_Type_Descriptor[];
@@ -4128,7 +4083,6 @@ void* std_Func_impl_Target_type_lambda_c295031e()
 {
     return lambda_c295031e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_c295031e
 
 // @f4 0x142788690
 // src: reasoned name

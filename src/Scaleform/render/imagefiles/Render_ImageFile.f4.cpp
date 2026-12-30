@@ -4,7 +4,6 @@
 #include <windows.h>
 
 // @f4 0x1422fca40
-namespace ns_Scaleform_Render_ImageFileWriter_writeImage {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/Render_ImageFile.cpp, ImageFileWriter::writeImage
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Image.h (ImageData, ImageBase, Image, RawImage)
 // src: PC_PDB_2019 0x1422fca40
@@ -209,4 +208,3 @@ bool ImageFileWriter::writeImage(File* file, const ImageFileWriter* writer,
 }
 
 }}
-}   // namespace ns_Scaleform_Render_ImageFileWriter_writeImage

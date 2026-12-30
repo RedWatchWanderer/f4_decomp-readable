@@ -11,7 +11,6 @@
 
 // @f4 0x141298ed0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
-namespace ns_LoadingMenu_AdjustPan {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 
@@ -86,5 +85,4 @@ void LoadingMenu::AdjustPan(const NiPoint2 &arDelta) {
     }
   }
 }
-}   // namespace ns_LoadingMenu_AdjustPan
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")

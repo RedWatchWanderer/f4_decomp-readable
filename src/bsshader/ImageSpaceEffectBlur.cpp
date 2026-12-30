@@ -648,7 +648,6 @@ void ImageSpaceEffectBlur_SetComputeShader(Obj* self, unsigned char v) { self->m
 }   // namespace ns_ImageSpaceEffectBlur_SetComputeShader
 
 // @f4 0x1428995d0
-namespace ns_ImageSpaceShaderParam_SetDispatchValues {
 struct Object {
     char pad00[0x80];
     uint32_t width;   // 80
@@ -661,7 +660,6 @@ void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t width, uin
     object->width = width;
     object->height = height;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetDispatchValues
 
 // @f4 0x1428995e0
 namespace ns_ImageSpaceEffectBlur_SetHDRPass {
@@ -684,7 +682,6 @@ void ImageSpaceEffectBlur_SetRadius(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetRadius
 
 // @f4 0x142b4eee0
-namespace ns_init_aBlurWeights {
 struct BlurSample
 {
     float offsetX, offsetY;
@@ -816,4 +813,3 @@ void init_aBlurWeights()
     aBlurWeights[6][13].weight = 0.230066f * scale7;
     aBlurWeights[6][14].weight = 0.135335f * scale7;
 }
-}   // namespace ns_init_aBlurWeights

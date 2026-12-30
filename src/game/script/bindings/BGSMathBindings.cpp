@@ -21,14 +21,12 @@ float GameScript_st_Math_atan(void* apVM, unsigned int auiStackID, void* formal,
 }   // namespace ns_GameScript_st_Math_atan
 
 // @f4 0x1413d5050
-namespace ns_GameScript_st_Math_DegreesToRadians {
 extern const float DEG_TO_RAD_BGSMathBindings;
 
 float GameScript_st_Math_DegreesToRadians(void*, void*, void*, float value)
 {
     return DEG_TO_RAD_BGSMathBindings * value;
 }
-}   // namespace ns_GameScript_st_Math_DegreesToRadians
 
 // @f4 0x1413d5120
 namespace ns_GameScript_st_Math_RadiansToDegrees {

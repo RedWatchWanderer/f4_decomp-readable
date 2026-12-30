@@ -6,7 +6,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1405f93b0
-namespace ns_TESQuestStageItem_GetLogEntry {
 
 class TESFile {
 public:
@@ -184,4 +183,3 @@ const char* TESQuestStageItem::GetLogEntry(const TESQuest* apOwnerQuest) const
     // Q14: Retain the conversion test before returning the cached pointer.
     return LogEntryS ? LogEntryS.GetData() : 0;
 }
-}   // namespace ns_TESQuestStageItem_GetLogEntry

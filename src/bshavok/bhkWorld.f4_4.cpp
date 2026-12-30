@@ -4,7 +4,6 @@
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 
 // @f4 0x141d78870
-namespace ns_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor {
 // Destroys the three deferred-command arrays of one thread: each array gives its block back to its allocator, then
 // its base and its allocator are destroyed (the last of them called in tail position).
 
@@ -49,4 +48,3 @@ public:
 bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds::~ThreadLocalCharRBDeferredCmds()
 {
 }
-}   // namespace ns_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor

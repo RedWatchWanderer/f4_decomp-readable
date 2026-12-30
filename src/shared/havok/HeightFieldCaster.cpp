@@ -37,7 +37,6 @@
 #include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x140060f10
-namespace ns_HeightField_QHighResEdgeSize {
 class HeightField {
 public:
     unsigned int QHighResEdgeSize();
@@ -47,15 +46,12 @@ unsigned int HeightField::QHighResEdgeSize() // src: PC_PDB_2019 0x140060f10
 {
     return 0x21;
 }
-}   // namespace ns_HeightField_QHighResEdgeSize
 
 // @f4 0x140060f20
-namespace ns_notImplementedClosestPoints_HeightFieldCaster {
 // src: PC_PDB_2019 0x140060f20
 extern "C" void notImplementedClosestPoints_HeightFieldCaster()
 {
 }
-}   // namespace ns_notImplementedClosestPoints_HeightFieldCaster
 
 // @f4 0x140060f30
 namespace ns_nopClosestPoints_HeightFieldCaster {
@@ -4272,7 +4268,6 @@ const HeightFieldKernel::Entry* HeightFieldKernel::GetAt(
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster_2
 
 // @f4 0x140066800
-namespace ns_BSTScatterTableBase_GetAtImpl_int_TESObjectCELL {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -4325,7 +4320,6 @@ bool BSTScatterTableBase_GetAtImpl_int_TESObjectCELL(HashTable* table, const uin
         *out = found->value;
     return any;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_int_TESObjectCELL
 
 // @f4 0x140066890
 namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy {
@@ -4630,7 +4624,6 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectCE
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy
 
 // @f4 0x140066b90
-namespace ns_NiAVObject_GetParent_HeightFieldCaster {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -4646,7 +4639,6 @@ uint64_t NiAVObject_GetParent_HeightFieldCaster(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_NiAVObject_GetParent_HeightFieldCaster
 
 // @f4 0x140066ba0
 namespace ns_BSTScatterTableDefaultHashPolicy_int_Hash {
@@ -6137,7 +6129,6 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryVerti
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x140068f20
-namespace ns_hknpAllHitsCollector_getHits {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -6185,7 +6176,6 @@ void * Object20::hknpAllHitsCollector_getHits()
 {
     return this->unk20;
 }
-}   // namespace ns_hknpAllHitsCollector_getHits
 
 // @f4 0x140068f30
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits {
@@ -6217,14 +6207,12 @@ void hknpFlippedGetClosestPointsQueryCollector_getHits(Object* apArg1)
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits
 
 // @f4 0x140068f40
-namespace ns_hkRotationf_getIdentity {
 extern unsigned char g_vectorfConstants_29_m128_f32_0[];
 
 void* hkRotationf_getIdentity()
 {
     return g_vectorfConstants_29_m128_f32_0;
 }
-}   // namespace ns_hkRotationf_getIdentity
 
 // @f4 0x140068f50
 namespace ns_hkFreeListArray_Iterator_getIndex {
@@ -6628,7 +6616,6 @@ class hkVector4f const & hkTransformf::getTranslation() const
 }   // namespace ns_hkTransformf_getTranslation_HeightFieldCaster_2
 
 // @f4 0x1400690c0
-namespace ns_hkFreeListArray_Iterator_getValue {
 struct Container
 {
     void** data;
@@ -6641,10 +6628,8 @@ void* hkFreeListArray_Iterator_getValue(Container* container)
     void** data = container->data;
     return (uint8_t*)*data + (index << 7);
 }
-}   // namespace ns_hkFreeListArray_Iterator_getValue
 
 // @f4 0x1400690d0
-namespace ns_hknpConvexShape_getVertices {
 // A record whose payload begins after the leading descriptor fields.
 struct RecordData {
     uint8_t descriptor[0x30];
@@ -6655,7 +6640,6 @@ struct RecordData {
 uint32_t* hknpConvexShape_getVertices(RecordData* self) {
     return &self->payload;
 }
-}   // namespace ns_hknpConvexShape_getVertices
 
 // @f4 0x1400690e0
 namespace ns_hkVector4f_greater {
@@ -6787,7 +6771,6 @@ void hknpFlippedGetClosestPointsQueryCollector_reset(Object* apArg1)
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset
 
 // @f4 0x140069650
-namespace ns_hknpShapeKeyPath_reset {
 struct IndexedResult {
     int32_t index;
     uint32_t value;
@@ -6799,10 +6782,8 @@ void ResetIndexedResult(IndexedResult* result)
     result->index = -1;
     result->value = 0;
 }
-}   // namespace ns_hknpShapeKeyPath_reset
 
 // @f4 0x1400696c0
-namespace ns_hkSimdFloat32_setAdd {
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -6814,10 +6795,8 @@ void LocalHkVector4::hkSimdFloat32_setAdd(const LocalHkVector4& a, const LocalHk
 {
     quad = _mm_add_ps(a.quad, b.quad);
 }
-}   // namespace ns_hkSimdFloat32_setAdd
 
 // @f4 0x1400696d0
-namespace ns_hkVector4f_setAdd {
 // A four-lane float vector.
 struct Vector4 {
     void hkVector4f_setAdd(const Vector4& first, const Vector4& second);
@@ -6830,28 +6809,22 @@ void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
 {
     quad = _mm_add_ps(first.quad, second.quad);
 }
-}   // namespace ns_hkVector4f_setAdd
 
 // @f4 0x1400696e0
-namespace ns_hkVector4f_setAddMul {
 // src: reasoned — component-wise multiplication followed by vector addition.
 void AddVectorProductSIMD(__m128* result, const __m128* base,
                           const __m128* left, const __m128* right)
 {
     *result = _mm_add_ps(_mm_mul_ps(*left, *right), *base);
 }
-}   // namespace ns_hkVector4f_setAddMul
 
 // @f4 0x1400696f0
-namespace ns_hkVector4f_setAll {
 void hkVector4f_setAll(__m128* destination, const __m128* source)
 {
     *destination = *source;
 }
-}   // namespace ns_hkVector4f_setAll
 
 // @f4 0x140069700
-namespace ns_hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class RefCountedObject
@@ -6890,7 +6863,6 @@ void hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount(RefCountedObject** slo
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount
 
 // @f4 0x1429a2e90
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster();
@@ -6949,7 +6921,6 @@ int init_CellsWithHiRes()
 }
 
 // @f4 0x1429a2ee0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HeightFieldCaster {
 extern unsigned char EmptyIdentifierSC_HeightFieldCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6957,7 +6928,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HeightFieldCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HeightFieldCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HeightFieldCaster
 
 // @f4 0x1429a2ef0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster {
@@ -6972,7 +6942,6 @@ void init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster
 
 // @f4 0x1429a2f10
-namespace ns_init_fsphereRadC {
 extern float fstepC;
 extern float fsphereRadC;
 
@@ -6981,7 +6950,6 @@ void init_fsphereRadC()
 {
     fsphereRadC = fstepC * 0.5f;
 }
-}   // namespace ns_init_fsphereRadC
 
 // @f4 0x1429a2f30
 extern "C" float fBS2HkScaleSC_HeightFieldCaster;

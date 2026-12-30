@@ -4,7 +4,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14262ddc0
-namespace ns_bnet_UgcEditRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -30,10 +29,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcEditRequest_dtor
 
 // @f4 0x14262dea0
-namespace ns_bnet_UgcEditRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -75,4 +72,3 @@ void* bnet_UgcEditRequest_ApplyResponse(Owner* owner, void* output, Input* input
     }
     return output;
 }
-}   // namespace ns_bnet_UgcEditRequest_ApplyResponse

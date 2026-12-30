@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dde680
-namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState {
 class hkBitField {
 public:
     hkArray<hkUint32> m_words;
@@ -79,4 +78,3 @@ hkBool hclCharacterUtils::getTransformSetTransformUsage(const hclClothState* clo
     }
     return false;
 }
-}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState

@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142141f90
-namespace ns_Scaleform_Render_Renderer2D_ctor {
 // src: PC_PDB_2019 0x142141f90 Scaleform::Render::Renderer2D::Renderer2D(HAL*) (symbols file); stand-in class keeps the FUN_ name
 
 extern const void* const Scaleform_RefCountImplCore_vftable[];   // Scaleform::RefCountImplCore vftable
@@ -84,4 +83,3 @@ Scaleform_Render_Renderer2D_ctor::Scaleform_Render_Renderer2D_ctor(Scaleform::Re
     vt = Scaleform_Render_Renderer2D_vftable;
     pImpl = new (this) Scaleform::Render::Renderer2DImpl(hal);
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_ctor

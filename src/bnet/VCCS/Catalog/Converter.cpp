@@ -7,7 +7,6 @@
 #include <algorithm>
 
 // @f4 0x1426d1f80
-namespace ns_bnet_VCCS_Catalog_Converter_ConvertLocalizationData {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);   // the library's deallocator
 extern void* (*bnet_impl_Memory_s_allocator)(size_t auiSize);   // the library's allocator
 
@@ -361,4 +360,3 @@ void bnet_VCCS_Catalog_Converter_ConvertLocalizationData(const ElementNode& arNo
         }
     }
 }
-}   // namespace ns_bnet_VCCS_Catalog_Converter_ConvertLocalizationData

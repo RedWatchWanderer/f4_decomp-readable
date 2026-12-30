@@ -75,14 +75,12 @@ bool AnimationGraph_ProcessEvent(void* context, Request* request)
 }   // namespace ns_AnimationGraph_ProcessEvent
 
 // @f4 0x140f8c3e0
-namespace ns_AnimationGraph_lambda_eccae576_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_AnimationGraph_lambda_eccae576_ctor
 
 // @f4 0x140f8c3f0
 // Opaque entry of the global handle store.
@@ -216,7 +214,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph
 
 // @f4 0x142ab3740
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationGraph {
 extern unsigned char EmptyIdentifierSC_AnimationGraph[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -224,7 +221,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationGraph()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationGraph, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationGraph
 
 // @f4 0x142be7d80
 // Same code as 0x140043a30 (matched). Original name unknown.

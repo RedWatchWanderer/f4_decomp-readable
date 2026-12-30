@@ -7,7 +7,6 @@
 
 // @f4 0x141e25ae0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpDefaultExternMeshShapeGeometry_ctor_hknpExternMeshShapeGeometry {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
@@ -55,5 +54,4 @@ hknpDefaultExternMeshShapeGeometry::hknpDefaultExternMeshShapeGeometry(const hkn
     }
     m_geometry.setAndDontIncrementRefCount(geometry);
 }
-}   // namespace ns_hknpDefaultExternMeshShapeGeometry_ctor_hknpExternMeshShapeGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

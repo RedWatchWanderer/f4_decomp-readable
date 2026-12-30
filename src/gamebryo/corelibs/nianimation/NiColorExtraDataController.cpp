@@ -58,7 +58,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiColorExtraDataController_CreateClone
 
 // @f4 0x141c39e50
-namespace ns_NiColorExtraDataController_LoadBinary {
 void NiExtraDataController_LoadBinary();
 
 void NiColorExtraDataController_LoadBinary(void)
@@ -66,7 +65,6 @@ void NiColorExtraDataController_LoadBinary(void)
     NiExtraDataController_LoadBinary();
     return;
 }
-}   // namespace ns_NiColorExtraDataController_LoadBinary
 
 // @f4 0x141c39e60
 void NiExtraDataController_LinkObject();
@@ -98,7 +96,6 @@ void NiColorExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c39e90
-namespace ns_NiColorExtraDataController_IsEqual {
 void NiExtraDataController_IsEqual();
 
 void NiColorExtraDataController_IsEqual(void)
@@ -106,7 +103,6 @@ void NiColorExtraDataController_IsEqual(void)
     NiExtraDataController_IsEqual();
     return;
 }
-}   // namespace ns_NiColorExtraDataController_IsEqual
 
 // @f4 0x141c39ea0
 namespace ns_NiColorExtraDataController_CreateObject {
@@ -404,7 +400,6 @@ CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
 }   // namespace ns_NiColorExtraDataController_ctor
 
 // @f4 0x141c3a1c0
-namespace ns_NiColorExtraDataController_InterpolatorIsCorrectType {
 // NiColorExtraDataController_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -472,7 +467,6 @@ void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_objec
 {
     a_object->Unk32();
 }
-}   // namespace ns_NiColorExtraDataController_InterpolatorIsCorrectType
 
 // @f4 0x141c3a1e0
 void NiColorExtraDataController_CreateObject();

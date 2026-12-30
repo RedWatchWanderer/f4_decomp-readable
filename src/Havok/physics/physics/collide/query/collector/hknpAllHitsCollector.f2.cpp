@@ -5,7 +5,6 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x14151eea0
-namespace ns_hkAlgorithm_quickSortRecursive_hknpCollisionResult {
 // src: PC_PDB_2019 0x14151eea0
 
 typedef hkHandle<uint32_t, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
@@ -75,4 +74,3 @@ begin:
     if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
     if (j < h) { d = j; goto begin; }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hknpCollisionResult

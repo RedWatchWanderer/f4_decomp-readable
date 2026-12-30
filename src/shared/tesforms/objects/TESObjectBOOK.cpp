@@ -1489,7 +1489,6 @@ bool TESObjectBOOK_GetActivateText(Object* self, Item* item, Log* log)
 }   // namespace ns_TESObjectBOOK_GetActivateText
 
 // @f4 0x140337140
-namespace ns_TESObjectBOOK_SaveGame {
 uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
@@ -1515,7 +1514,6 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
         return value771;
     }
 }
-}   // namespace ns_TESObjectBOOK_SaveGame
 
 // @f4 0x1403371b0
 namespace ns_TESObjectBOOK_LoadGame {
@@ -2766,7 +2764,6 @@ bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t bit)
 }   // namespace ns_OLD_DATA_IsFlagSet
 
 // @f4 0x1403381a0
-namespace ns_OBJ_BOOK_IsTeachingFlag {
 // src: reasoned — recognizes the three even operation codes at the start of the
 // range.
 bool IsInitialEvenOperation(uint32_t operation) {
@@ -2779,7 +2776,6 @@ bool IsInitialEvenOperation(uint32_t operation) {
   }
   return supported;
 }
-}   // namespace ns_OBJ_BOOK_IsTeachingFlag
 
 // @f4 0x1403381c0
 namespace ns_OLD_DATA_LoadFrom {

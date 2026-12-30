@@ -185,14 +185,12 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 }   // namespace ns_hknpMultithreadedSimulation_solve
 
 // @f4 0x1417790b0
-namespace ns_hknpMultithreadedSimulation_checkConsistency {
 void hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(void*, int, int);
 
 void hknpMultithreadedSimulation_checkConsistency(void* apArg1, void* apArg2, int apArg3)
 {
     hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(apArg2, apArg3, 0);
 }
-}   // namespace ns_hknpMultithreadedSimulation_checkConsistency
 
 // @f4 0x141779f70
 namespace ns_hknpMultithreadedSimulation_collideStage2 {

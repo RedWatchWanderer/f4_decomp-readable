@@ -73,7 +73,6 @@ BSDistTriggerModifier::BSDistTriggerModifier() : hkbModifier(0x6b), distances(0)
 }   // namespace ns_BSDistTriggerModifier_ctor
 
 // @f4 0x141f664f0
-namespace ns_BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSDistTriggerModifier@@6B@ at BSDistTriggerModifier_vftable, the vtable installed here).
 extern const void* const BSDistTriggerModifier_vftable;
 
@@ -122,7 +121,6 @@ DistTriggerModifier* DistTriggerModifier::BSDistTriggerModifier_ctor_hkFinishLoa
 		m_type = 0x6b;
 	return this;
 }
-}   // namespace ns_BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f66530
 class BSDistTriggerModifier;

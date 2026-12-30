@@ -1619,12 +1619,10 @@ TableSlot* InventoryUserUIUtils_GetResistance(uint32_t index)
 }   // namespace ns_InventoryUserUIUtils_GetResistance
 
 // @f4 0x140af0400
-namespace ns_InventoryUserUIUtils_GetNumResistances {
 uint32_t InventoryUserUIUtils_GetNumResistances()
 {
     return 9;
 }
-}   // namespace ns_InventoryUserUIUtils_GetNumResistances
 
 // @f4 0x140af0410
 namespace ns_InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface {
@@ -2393,13 +2391,11 @@ unsigned int GetDamageTypePosition(const BGSDamageType* damageType) {
 }   // namespace ns_InventoryUserUIUtils_GetDamageTypePosition_BGSDamageType
 
 // @f4 0x140af1660
-namespace ns_InventoryUserUIUtils_GetNumDamagePositions {
 // Returns the fixed value 0x6; what the value means is not known yet.
 int InventoryUserUIUtils_GetNumDamagePositions()
 {
     return 0x6;
 }
-}   // namespace ns_InventoryUserUIUtils_GetNumDamagePositions
 
 // @f4 0x140af1670
 namespace ns_InventoryUserUIInterface_lambda_246f385a_ctor {
@@ -4952,7 +4948,6 @@ void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
 }   // namespace ns_BSTArray_ConstructItems_float_TESForm
 
 // @f4 0x140af50e0
-namespace ns_Find_InventoryUserUIInterface {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -4967,7 +4962,6 @@ int32_t Find_InventoryUserUIInterface(BSTPointerArray* array, void* const* key, 
     }
     return index;
 }
-}   // namespace ns_Find_InventoryUserUIInterface
 
 // @f4 0x140af5130
 namespace ns_Find_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject {
@@ -7078,7 +7072,6 @@ Cls* Cls::BSTArray_ctor_InventoryUserUIInterface()
 }   // namespace ns_BSTArray_ctor_InventoryUserUIInterface
 
 // @f4 0x140af7320
-namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_ctor(ObjectSlot* slot, void* replacement)
@@ -7088,7 +7081,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_ctor(ObjectSlot* slot, void* repla
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_ctor
 
 // @f4 0x140af7360
 namespace ns_BGSInventoryInterface_EquippedItemData_ctor {
@@ -7835,7 +7827,6 @@ void BSTArray<String, BSScrapArrayAllocator>::DestructItems(unsigned aiStartInde
 }   // namespace ns_BSTArray_DestructItems_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
 // @f4 0x140af7e00
-namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_DestructValue {
 // src: reasoned name. A counted object (count at +8, deleted through its virtual destructor at zero).
 class OptionalCountedObject {
 public:
@@ -7868,7 +7859,6 @@ void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_DestructValue(OptionalCountedR
     }
     optional->present = false;
 }
-}   // namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_DestructValue
 
 // @f4 0x140af7e70
 namespace ns_Scaleform_GFx_Value_GetMember {
@@ -8339,12 +8329,10 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invent
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface
 
 // @f4 0x142a82300
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InventoryUserUIInterface {
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void BSReadWriteLock_ctor(void *object);
 
 void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InventoryUserUIInterface() { BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock); }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InventoryUserUIInterface
 
 // @f4 0x142a82310
 namespace ns_init_InventoryUserUIInterface_INVALID_ENTRY {
@@ -8717,7 +8705,6 @@ void init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface
 
 // @f4 0x142bcb710
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -8732,7 +8719,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface
 
 // @f4 0x142bcb770
 namespace ns_atexit_InventoryUserUIInterface_INVALID_ENTRY {

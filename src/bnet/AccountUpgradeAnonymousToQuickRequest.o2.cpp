@@ -6,7 +6,6 @@
 #include <stdexcept>
 
 // @f4 0x142667e70
-namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -32,4 +31,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_dtor

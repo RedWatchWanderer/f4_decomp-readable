@@ -95,12 +95,10 @@ ConvexPlanesShape* hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag(ConvexPlan
 }   // namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfb290
-namespace ns_hclConvexPlanesShape_operator_new {
 void* hclConvexPlanesShape_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclConvexPlanesShape_operator_new
 
 // @f4 0x141dfb2a0
 namespace ns_hclConvexPlanesShape_operator_delete {
@@ -153,7 +151,6 @@ void* DeletehclConvexPlanesShape(void* object, uint32_t flags) {
 }   // namespace ns_hclConvexPlanesShape_scalar_deleting_dtor
 
 // @f4 0x141dfb350
-namespace ns_hclConvexPlanesShape_createTransformedShapeVirtual {
 void hclConvexPlanesShape_createTransformedShape();
 
 void hclConvexPlanesShape_createTransformedShapeVirtual(void)
@@ -161,7 +158,6 @@ void hclConvexPlanesShape_createTransformedShapeVirtual(void)
     hclConvexPlanesShape_createTransformedShape();
     return;
 }
-}   // namespace ns_hclConvexPlanesShape_createTransformedShapeVirtual
 
 // @f4 0x141dfb360
 namespace ns_hclConvexPlanesShape_getClosestPoint4 {

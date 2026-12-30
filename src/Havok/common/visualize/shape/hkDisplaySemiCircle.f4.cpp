@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141aaa230
-namespace ns_hkDisplaySemiCircle_getWireframeGeometry {
 class hkDisplayGeometry
 {
 public:
@@ -60,4 +59,3 @@ void hkDisplaySemiCircle::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, h
 
     points.clearAndDeallocate();
 }
-}   // namespace ns_hkDisplaySemiCircle_getWireframeGeometry

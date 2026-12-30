@@ -481,7 +481,6 @@ void MovementStateFollowPath::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 }   // namespace ns_MovementStateFollowPath_DoGetEulerAngles
 
 // @f4 0x14254ee10
-namespace ns_MovementStateFollowPath_DoGetAnimationSpeed {
 class MovementStateFollowPath_DoGetAnimationSpeed_Target
 {
 public:
@@ -508,10 +507,8 @@ void MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_
 {
     reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
 }
-}   // namespace ns_MovementStateFollowPath_DoGetAnimationSpeed
 
 // @f4 0x14254ee30
-namespace ns_MovementStateFollowPath_DoGetCurrentSpeed {
 class MovementStateFollowPath_DoGetCurrentSpeed_Target
 {
 public:
@@ -539,7 +536,6 @@ void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_Do
 {
     reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
 }
-}   // namespace ns_MovementStateFollowPath_DoGetCurrentSpeed
 
 // @f4 0x14254ee50
 namespace ns_MovementStateFollowPath_DoGetRotationSpeed {

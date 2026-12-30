@@ -594,7 +594,6 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 }   // namespace ns_AIProcess_UpdateKnockState
 
 // @f4 0x140e75800
-namespace ns_AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo {
 struct AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct {
     uint64_t unk00;
     uint8_t* unk08;
@@ -613,7 +612,6 @@ extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_C
         *reinterpret_cast<float*>(p + 0x41C) = a;
     }
 }
-}   // namespace ns_AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo
 
 // @f4 0x140e79ea0
 namespace ns_AIProcess_CheckRangeWaypointIdleTimer {
@@ -717,7 +715,6 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
 }
 
 // @f4 0x140e817d0
-namespace ns_AIProcess_ProcessMovementBlocked {
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float fMovementBlockedTimer_uValue_str;
 
@@ -779,4 +776,3 @@ void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
             TESPackage_SetIsCreated((Child*)node->timing.link, true);
     }
 }
-}   // namespace ns_AIProcess_ProcessMovementBlocked

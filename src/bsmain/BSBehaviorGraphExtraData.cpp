@@ -29,7 +29,6 @@ void BSBehaviorGraphExtraData_CopyMembers()
 }
 
 // @f4 0x141ccb570
-namespace ns_BSBehaviorGraphExtraData_LoadBinary {
 extern "C" void NiExtraData_LoadBinary(void* self);
 extern "C" void NiStream_LoadFixedString(void* self, void* out);
 
@@ -53,10 +52,8 @@ extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arg)
     uint64_t r = reinterpret_cast<uint64_t(__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, &self->unk20, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
-}   // namespace ns_BSBehaviorGraphExtraData_LoadBinary
 
 // @f4 0x141ccb5c0
-namespace ns_BSBehaviorGraphExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSBehaviorGraphExtraData_LinkObject(void)
@@ -64,7 +61,6 @@ void BSBehaviorGraphExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSBehaviorGraphExtraData_LinkObject
 
 // @f4 0x141ccb5d0
 namespace ns_BSBehaviorGraphExtraData_RegisterStreamables {
@@ -294,7 +290,6 @@ Object* BSBehaviorGraphExtraData_ctor(Object* apThis)
 }   // namespace ns_BSBehaviorGraphExtraData_ctor
 
 // @f4 0x141ccb7c0
-namespace ns_BSBehaviorGraphExtraData_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -321,7 +316,6 @@ void* BSBehaviorGraphExtraData_scalar_deleting_dtor(void** self, uint32_t flags)
     }
     return self;
 }
-}   // namespace ns_BSBehaviorGraphExtraData_scalar_deleting_dtor
 
 // @f4 0x141ccb830
 namespace ns_BSBehaviorGraphExtraData_GetRTTI {

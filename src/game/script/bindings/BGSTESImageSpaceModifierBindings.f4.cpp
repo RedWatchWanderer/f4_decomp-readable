@@ -9,7 +9,6 @@
 #include "shared/ScriptVirtualMachine.h"
 
 // @f4 0x1413f1890
-namespace ns_BSScript_NativeFunction2_ctor_TESImageSpaceModifier {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
 
@@ -60,4 +59,3 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESI
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction2_ctor_TESImageSpaceModifier

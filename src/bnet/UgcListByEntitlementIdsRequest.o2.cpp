@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x14263d3d0
-namespace ns_bnet_UgcListByEntitlementIdsRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -30,4 +29,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcListByEntitlementIdsRequest_dtor

@@ -79,7 +79,6 @@ bool PipboyMapData_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_PipboyMapData_lambda_4b841932_operator_call
 
 // @f4 0x140c23640
-namespace ns_PipboyMapData_GetPlayerMarker {
 // Reasoned: one of two objects by index (0: 0x200, 1: 0x1f8), else NULL.
 struct PipboyMapData_GetPlayerMarker_Object
 {
@@ -100,7 +99,6 @@ void* PipboyMapData_GetPlayerMarker_Object::PipboyMapData_GetPlayerMarker(int32_
     }
     return result;
 }
-}   // namespace ns_PipboyMapData_GetPlayerMarker
 
 // @f4 0x140c23670
 namespace ns_PipboyMapData_GetCustomMarker {
@@ -130,7 +128,6 @@ unsigned __int64 PipboyMapData_GetCustomMarker(Object* apThis, unsigned int auiA
 }   // namespace ns_PipboyMapData_GetCustomMarker
 
 // @f4 0x140c236a0
-namespace ns_PipboyMapData_GetPowerArmorMarker {
 // Reasoned: one of two objects by index (0: 0x220, 1: 0x218), else NULL.
 struct PipboyMapData_GetPowerArmorMarker_Object
 {
@@ -151,7 +148,6 @@ void* PipboyMapData_GetPowerArmorMarker_Object::PipboyMapData_GetPowerArmorMarke
     }
     return result;
 }
-}   // namespace ns_PipboyMapData_GetPowerArmorMarker
 
 // @f4 0x140c236d0
 namespace ns_PipboyMapData_GetTravelLocationRefr {
@@ -1094,7 +1090,6 @@ uint32_t PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent(char* self)
 }   // namespace ns_PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent
 
 // @f4 0x140c24840
-namespace ns_PipboyMapData_ProcessEvent_CustomMarkerUpdate {
 void PipboyMapData_UpdateCustomMarker(char*);
 void PipboyMapData_UpdatePowerArmorMarker(char*);
 
@@ -1105,7 +1100,6 @@ uint32_t PipboyMapData_ProcessEvent_CustomMarkerUpdate(char* self)
     PipboyMapData_UpdatePowerArmorMarker((self - 0xC0));
     return 0;
 }
-}   // namespace ns_PipboyMapData_ProcessEvent_CustomMarkerUpdate
 
 // @f4 0x140c24870
 namespace ns_PipboyMapData_ProcessEvent_LocationMarkerArrayUpdate {
@@ -2117,7 +2111,6 @@ void PipboyMapData_UpdateLocalMapExtents(Source* self)
 }   // namespace ns_PipboyMapData_UpdateLocalMapExtents
 
 // @f4 0x140c28140
-namespace ns_PipboyMapData_lambda_4d7452ac_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -2134,10 +2127,8 @@ int PipboyMapData_lambda_4d7452ac_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_PipboyMapData_lambda_4d7452ac_operator_call
 
 // @f4 0x140c28170
-namespace ns_PipboyMapData_lambda_4d7452ac_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -2157,7 +2148,6 @@ int PipboyMapData_lambda_4d7452ac_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PipboyMapData_lambda_4d7452ac_helper_func_cdecl
 
 // @f4 0x140c28250
 namespace ns_PipboyMapData_lambda_ab494eda_operator_call {
@@ -2773,7 +2763,6 @@ extern "C" Cls* std_function_bool_cdecl_float_float_operator_assign_lambda_ed11d
 }   // namespace ns_std_function_bool_cdecl_float_float_operator_assign_lambda_ed11d247
 
 // @f4 0x140c29740
-namespace ns_BSCRC32_CRC_MapMarkerData_PipboyMapData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2785,7 +2774,6 @@ uint32_t BSCRC32_CRC_MapMarkerData_PipboyMapData(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_MapMarkerData_PipboyMapData
 
 // @f4 0x140c29760
 namespace ns_BSCRC32_CRC_MapMarkerData_BSIntToType {
@@ -4936,7 +4924,6 @@ PipboyThrottleSettings<float>::PipboyThrottleSettings() throw()
 }   // namespace ns_PipboyThrottleSettings_float_ctor
 
 // @f4 0x140c2c6d0
-namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* std_function_bool_cdecl_unsigned_char_unsigned_char_ctor(char* self, char* _Right)
 {
@@ -4955,10 +4942,8 @@ char* std_function_bool_cdecl_unsigned_char_unsigned_char_ctor(char* self, char*
     *reinterpret_cast<char**>((self + 0x18)) = result3;
     return self;
 }
-}   // namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_ctor
 
 // @f4 0x140c2c730
-namespace ns_std_function_bool_cdecl_float_float_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* std_function_bool_cdecl_float_float_ctor(char* self, char* _Right)
 {
@@ -4977,10 +4962,8 @@ char* std_function_bool_cdecl_float_float_ctor(char* self, char* _Right)
     *reinterpret_cast<char**>((self + 0x18)) = result3;
     return self;
 }
-}   // namespace ns_std_function_bool_cdecl_float_float_ctor
 
 // @f4 0x140c2c790
-namespace ns_std_function_bool_cdecl_bool_bool_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* std_function_bool_cdecl_bool_bool_ctor(char* self, char* _Right)
 {
@@ -4999,7 +4982,6 @@ char* std_function_bool_cdecl_bool_bool_ctor(char* self, char* _Right)
     *reinterpret_cast<char**>((self + 0x18)) = result3;
     return self;
 }
-}   // namespace ns_std_function_bool_cdecl_bool_bool_ctor
 
 // @f4 0x140c2c810
 namespace ns_BSScrapList_NiPointer_TESObjectREFR_dtor {
@@ -5404,7 +5386,6 @@ void PipboyPrimitiveValue_BGSLocalizedString_dtor(char* self)
 }   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_dtor
 
 // @f4 0x140c2cdf0
-namespace ns_PipboyThrottleSettings_unsigned_char_dtor {
 extern "C" void PipboyThrottleSettings_unsigned_char_dtor(void* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 8;
@@ -5425,10 +5406,8 @@ extern "C" void PipboyThrottleSettings_unsigned_char_dtor(void* self)
         *reinterpret_cast<void**>(base + 0x18) = nullptr;
     }
 }
-}   // namespace ns_PipboyThrottleSettings_unsigned_char_dtor
 
 // @f4 0x140c2ce40
-namespace ns_PipboyThrottleSettings_float_dtor {
 extern "C" void PipboyThrottleSettings_float_dtor(void* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 8;
@@ -5449,10 +5428,8 @@ extern "C" void PipboyThrottleSettings_float_dtor(void* self)
         *reinterpret_cast<void**>(base + 0x18) = nullptr;
     }
 }
-}   // namespace ns_PipboyThrottleSettings_float_dtor
 
 // @f4 0x140c2ce90
-namespace ns_PipboyThrottleSettings_bool_dtor {
 extern "C" void PipboyThrottleSettings_bool_dtor(void* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 8;
@@ -5473,7 +5450,6 @@ extern "C" void PipboyThrottleSettings_bool_dtor(void* self)
         *reinterpret_cast<void**>(base + 0x18) = nullptr;
     }
 }
-}   // namespace ns_PipboyThrottleSettings_bool_dtor
 
 // @f4 0x140c2cf00
 namespace ns_std_Func_class_dtor_bool_uchar {
@@ -5691,7 +5667,6 @@ void CallbackSet::PipboyMapData_UpdateQuestTargetFunctor_dtor()
 }   // namespace ns_PipboyMapData_UpdateQuestTargetFunctor_dtor
 
 // @f4 0x140c2d210
-namespace ns_PipboyPrimitiveValue_unsigned_char_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* self, uint8_t aValue)
 {
@@ -5703,7 +5678,6 @@ char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* self, uint8_t aVa
     }
     return self;
 }
-}   // namespace ns_PipboyPrimitiveValue_unsigned_char_operator_assign
 
 // @f4 0x140c2d230
 namespace ns_PipboyPrimitiveValue_operator_assign {
@@ -5861,7 +5835,6 @@ Self* std_function_bool_cdecl_float_float_operator_assign_nullptr_t(Self* self)
 }   // namespace ns_std_function_bool_cdecl_float_float_operator_assign_nullptr_t
 
 // @f4 0x140c2d360
-namespace ns_std_function_bool_cdecl_bool_bool_operator_assign_nullptr_t {
 int64_t * std_function_bool_cdecl_bool_bool_operator_assign(int64_t *argument1)
 {
   std::function<bool(bool, bool)> *self;
@@ -5870,7 +5843,6 @@ int64_t * std_function_bool_cdecl_bool_bool_operator_assign(int64_t *argument1)
   *self = nullptr;
   return argument1;
 }
-}   // namespace ns_std_function_bool_cdecl_bool_bool_operator_assign_nullptr_t
 
 // @f4 0x140c2d4b0
 namespace ns_std_Func_class_operator_call_bool_uchar {
@@ -5942,7 +5914,6 @@ void std_Func_class_operator_call_bool_float(Self* self, float _Vx0, float _Vx1)
 }   // namespace ns_std_Func_class_operator_call_bool_float
 
 // @f4 0x140c2d530
-namespace ns_std_Func_class_operator_call_bool {
 // A std::function-style holder keeps its inline words first and the target at 0x18.
 // src: reasoned name — the layout and the bad_function_call check identify a stored callable.
 struct ByteCallbackTarget {
@@ -5966,7 +5937,6 @@ void ByteEventCallback::Dispatch(uint8_t first, uint8_t second) const
         std::_Xbad_function_call();
     target->Invoke(first, second);
 }
-}   // namespace ns_std_Func_class_operator_call_bool
 
 // @f4 0x140c2d5e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy {
@@ -6433,7 +6403,6 @@ uint32_t BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add(Point
 }   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140c2dc40
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -6453,7 +6422,6 @@ uint32_t BSTArray_PipboyObject_BSTArrayHeapAllocator_Add(KeywordPointerArray* ar
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Add
 
 // @f4 0x140c2dcb0
 namespace ns_BSTArray_AddUninitialized_BGSActorCellEvent {
@@ -6921,7 +6889,6 @@ bool ScatterSetContains(Owner* table, const uint32_t& key)
 }   // namespace ns_BSTSetBase_GetIsElement_TESObjectREFR
 
 // @f4 0x140c2e6f0
-namespace ns_BSTScatterTableKernel_GetNewEntry_MapMarkerData {
 // BSTScatterTableEntry<MapMarkerData*, PipboyObject*>: one slot of the hash table.
 struct MapMarkerDataPipboyObjectEntry {
     void* key;
@@ -6956,7 +6923,6 @@ MapMarkerDataPipboyObjectEntry* MapMarkerDataPipboyObjectEntryKernel::GetNewEntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MapMarkerData
 
 // @f4 0x140c2e750
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject {
@@ -7022,24 +6988,19 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PipboyMapData(HashTable* table, Has
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyMapData
 
 // @f4 0x140c2e800
-namespace ns_PipboyPrimitiveValue_unsigned_char_GetType {
 unsigned char PipboyPrimitiveValue_unsigned_char_GetType(void* self)
 {
     return 2;
 }
-}   // namespace ns_PipboyPrimitiveValue_unsigned_char_GetType
 
 // @f4 0x140c2e810
-namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_GetType {
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_GetType()
 {
     return 6;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_GetType
 
 // @f4 0x140c2e820
-namespace ns_PipboyPrimitiveValue_BGSLocalizedString_GetType {
 // PipboyPrimitiveValue<BGSLocalizedString>, virtual function slot 4 (// src: RTTI):
 // returns the primitive value type tag; a localized string value is type 6.
 
@@ -7047,7 +7008,6 @@ unsigned char PipboyPrimitiveValue_BGSLocalizedString_GetType()
 {
     return 6;
 }
-}   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_GetType
 
 // @f4 0x140c2e830
 namespace ns_BSTHashMapBase_GetValue_PipboyObject {
@@ -9037,7 +8997,6 @@ void Lambdaed11d247FuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ed11d247
 
 // @f4 0x140c30960
-namespace ns_std_Func_impl_Do_call_lambda_203712f3 {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 {
@@ -9046,7 +9005,6 @@ bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
     bool value3 = value2 != value1;
     return value3;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_203712f3
 
 // @f4 0x140c309f0
 namespace ns_std_Func_class_Empty_uchar {
@@ -9100,94 +9058,74 @@ bool NiRefObject::std_Func_class_Empty_bool()
 }   // namespace ns_std_Func_class_Empty_bool
 
 // @f4 0x140c30a20
-namespace ns_std_Callable_base_lambda_203712f3_0_Get_PipboyMapData {
 // Returns the object it was called on.
 void* std_Callable_base_lambda_203712f3_0_Get_PipboyMapData(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_203712f3_0_Get_PipboyMapData
 
 // @f4 0x140c30a30
-namespace ns_std_Callable_base_lambda_203712f3_0_Get_PipboyMapData_2 {
 // Returns the object it was called on.
 void* std_Callable_base_lambda_203712f3_0_Get_PipboyMapData_2(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_203712f3_0_Get_PipboyMapData_2
 
 // @f4 0x140c30a40
-namespace ns_std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData {
 // Returns the object it was called on.
 void* std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData
 
 // @f4 0x140c30a50
-namespace ns_std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData_2 {
 // Returns the object it was called on.
 void* std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData_2(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_b1f3e94a_0_Get_PipboyMapData_2
 
 // @f4 0x140c30a60
-namespace ns_std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData {
 // Returns the object it was called on.
 void* std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData
 
 // @f4 0x140c30a70
-namespace ns_std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData_2 {
 // Returns the object it was given; no other state is read.
 void* std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_lambda_c0f98d04_0_Get_PipboyMapData_2
 
 // @f4 0x140c30a80
-namespace ns_std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData {
 // Returns its argument unchanged.
 void *std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData(void *value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData
 
 // @f4 0x140c30a90
-namespace ns_std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData_2 {
 // Returns its argument unchanged.
 void *std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData_2(void *value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_d254e71f_0_Get_PipboyMapData_2
 
 // @f4 0x140c30aa0
-namespace ns_std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData {
 // Returns its argument unchanged.
 void *std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData(void *value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData
 
 // @f4 0x140c30ab0
-namespace ns_std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData_2 {
 // Returns its argument unchanged.
 void *std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData_2(void *value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ed11d247_0_Get_PipboyMapData_2
 
 // @f4 0x140c30ac0
 namespace ns_std_Func_impl_Get_lambda_203712f3 {
@@ -9540,7 +9478,6 @@ void std_Func_class_Reset_bool_Func_class(Node* object, Node* source)
 }   // namespace ns_std_Func_class_Reset_bool_Func_class
 
 // @f4 0x140c30e80
-namespace ns_std_Func_impl_Target_type_lambda_203712f3 {
 // src: reasoned name
 
 extern unsigned char lambda_203712f3_RTTI_Type_Descriptor[];
@@ -9549,10 +9486,8 @@ void* std_Func_impl_Target_type_lambda_203712f3()
 {
     return lambda_203712f3_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_203712f3
 
 // @f4 0x140c30e90
-namespace ns_std_Func_impl_Target_type_lambda_b1f3e94a {
 // src: reasoned name
 
 extern unsigned char lambda_b1f3e94a_RTTI_Type_Descriptor[];
@@ -9561,10 +9496,8 @@ void* std_Func_impl_Target_type_lambda_b1f3e94a()
 {
     return lambda_b1f3e94a_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_b1f3e94a
 
 // @f4 0x140c30ea0
-namespace ns_std_Func_impl_Target_type_lambda_c0f98d04 {
 // src: reasoned name
 
 extern unsigned char lambda_c0f98d04_RTTI_Type_Descriptor[];
@@ -9573,10 +9506,8 @@ void* std_Func_impl_Target_type_lambda_c0f98d04()
 {
     return lambda_c0f98d04_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_c0f98d04
 
 // @f4 0x140c30eb0
-namespace ns_std_Func_impl_Target_type_lambda_d254e71f {
 // src: reasoned name
 
 extern unsigned char lambda_d254e71f_RTTI_Type_Descriptor[];
@@ -9585,10 +9516,8 @@ void* std_Func_impl_Target_type_lambda_d254e71f()
 {
     return lambda_d254e71f_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_d254e71f
 
 // @f4 0x140c30ec0
-namespace ns_std_Func_impl_Target_type_lambda_ed11d247 {
 // src: reasoned name
 
 extern unsigned char lambda_ed11d247_RTTI_Type_Descriptor[];
@@ -9597,7 +9526,6 @@ void* std_Func_impl_Target_type_lambda_ed11d247()
 {
     return lambda_ed11d247_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_ed11d247
 
 // @f4 0x140c30ed0
 namespace ns_std_Func_class_Tidy_bool_uchar {
@@ -10619,7 +10547,6 @@ void init_DEG_1_PipboyMapData()
 }   // namespace ns_init_DEG_1_PipboyMapData
 
 // @f4 0x142a91c50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapData {
 extern unsigned char EmptyIdentifierSC_PipboyMapData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -10627,7 +10554,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyMapData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapData
 
 // @f4 0x142a91c60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyMapData {
@@ -10755,7 +10681,6 @@ void atexit_PipboyMapData_DungeonClearedStatusSC() { BSFixedString_dtor(&PipboyM
 }   // namespace ns_atexit_PipboyMapData_DungeonClearedStatusSC
 
 // @f4 0x142bd3880
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapData {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -10774,7 +10699,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapData
 
 // @f4 0x142bd38e0
 namespace ns_atexit_PipboyMapData_LocalMarkerKeySC {

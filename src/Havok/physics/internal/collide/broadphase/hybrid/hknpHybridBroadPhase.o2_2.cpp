@@ -600,7 +600,6 @@ void hkAlgorithm_quickSort_hkRadixSort_SortData32_Less(TreeSortData* pArr, int i
 }   // namespace ns_hkAlgorithm_quickSort_hkRadixSort_SortData32_Less
 
 // @f4 0x141797a60
-namespace ns_hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -616,7 +615,6 @@ void hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData(void* apDa
     if (count > 1)
         hkAlgorithm_quickSortRecursive_TreeSortData(apData, 0, count - 1, less);
 }
-}   // namespace ns_hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData
 
 // @f4 0x141797aa0
 namespace ns_hkAlgorithm_quickSort_hkAabb16_hkAlgorithm_less_hkAabb16 {

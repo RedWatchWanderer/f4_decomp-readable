@@ -13,7 +13,6 @@
 #include "types/hkaAnimation.h"
 
 // @f4 0x142016290
-namespace ns_hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor {
 struct FloatData
 {
     float f00;
@@ -36,7 +35,6 @@ FloatData* hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor(FloatDat
     data->f1c = 0.0001f;
     return data;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor
 
 // @f4 0x1420162d0
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor {
@@ -509,7 +507,6 @@ void hkaPredictiveCompressedAnimation::sampleFullPose(hkQsTransformf* bonesOut, 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x142019520
-namespace ns_hkaPredictiveCompressedAnimation_getSizeInBytes {
 struct Layout {
     uint8_t unk00[0x40];
     uint32_t field40;
@@ -528,7 +525,6 @@ uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout* self)
     uint32_t d = self->field40;
     return (uint32_t)(d + r8 * 2);
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_getSizeInBytes
 
 // @f4 0x142019980
 namespace ns_hkaPredictiveCompressedAnimation_getCompressedDataOffset {

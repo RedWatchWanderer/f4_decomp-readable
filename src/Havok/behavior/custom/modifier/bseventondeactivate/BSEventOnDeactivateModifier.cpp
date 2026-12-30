@@ -127,7 +127,6 @@ bool BSEventOnDeactivateModifier_isValid(BSEventOnDeactivateModifier* object, vo
 }
 
 // @f4 0x141f671f0
-namespace ns_BSEventOnDeactivateModifier_dtor {
 
 // src: reasoned - drops the held Havok object, clears the pointer, then continues teardown.
 struct HavokHolder
@@ -157,7 +156,6 @@ void HavokHolder::BSEventOnDeactivateModifier_dtor()
 	object = 0;
 	hkbNode_dtor();
 }
-}   // namespace ns_BSEventOnDeactivateModifier_dtor
 
 // @f4 0x141f67250
 namespace ns_BSEventOnDeactivateModifier_operator_new {

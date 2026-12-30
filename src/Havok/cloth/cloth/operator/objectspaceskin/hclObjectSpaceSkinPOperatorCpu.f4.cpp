@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141e847e0
-namespace ns_hclObjectSpaceSkinPOperator_dtor {
 // Reference: FNV hkxattributeholder.cpp and local matched array helper. This target releases 256/128-byte element arrays then calls its base destructor.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
@@ -82,4 +81,3 @@ unsigned __int64 fieldf8;
 };
 struct hclObjectSpaceSkinPOperator:hclObjectSpaceSkinOperator_dtor_ {Array<Entry128> first;Array<Entry256> second;virtual ~hclObjectSpaceSkinPOperator();};
 hclObjectSpaceSkinPOperator::~hclObjectSpaceSkinPOperator(){second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
-}   // namespace ns_hclObjectSpaceSkinPOperator_dtor

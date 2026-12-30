@@ -157,7 +157,6 @@ void ImageSpaceShaderParam_ClearConstantGroup(Object* apThis)
 }   // namespace ns_ImageSpaceShaderParam_ClearConstantGroup
 
 // @f4 0x14282c3e0
-namespace ns_ImageSpaceShaderParam_SetVertexConstant {
 struct ImageSpaceShaderParam_SetVertexConstant_Object
 {
     uint8_t unknown000[0x30];
@@ -172,10 +171,8 @@ void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam_SetVertexCons
     slot[2] = third;
     slot[3] = fourth;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetVertexConstant
 
 // @f4 0x14282c420
-namespace ns_ImageSpaceShaderParam_SetPixelConstant {
 struct Record { uint32_t tag; float x; float y; float z; };
 struct Container { char header[0x40]; uint32_t* data; };
 void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, const Record* source)
@@ -185,10 +182,8 @@ void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, con
  Record* dst=(Record*)&base[index];
  dst->tag=tag; dst->x=fx; dst->y=fy; dst->z=fz;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant
 
 // @f4 0x14282c460
-namespace ns_ImageSpaceShaderParam_SetPixelConstant_2 {
 struct ImageSpaceShaderParam_SetPixelConstant_2_Object
 {
     uint8_t unknown000[0x40];
@@ -204,7 +199,6 @@ void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelCons
     values[offset + 2] = third;
     values[offset + 3] = fourth;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_2
 
 // @f4 0x14282c4a0
 namespace ns_ImageSpaceShaderParam_SetPixelConstant_3 {

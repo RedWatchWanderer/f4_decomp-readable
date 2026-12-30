@@ -8,7 +8,6 @@
 // @f4 0x1407c7210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSTerrainNode_ShouldSplitTerrain {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -70,6 +69,5 @@ bool BGSTerrainNode::ShouldSplitTerrain(const NiPoint3& aViewPosition)
     const float fSplitDistance = sqrtf(kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z) * BGSTerrainNode_Settings_fSplitDistanceMult;
     return GetRangeSq(aViewPosition) < fSplitDistance * fSplitDistance;
 }
-}   // namespace ns_BGSTerrainNode_ShouldSplitTerrain
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

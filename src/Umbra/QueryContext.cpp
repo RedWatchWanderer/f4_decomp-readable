@@ -9,7 +9,6 @@
 #include <intrin.h>
 
 // @f4 0x1428aa670
-namespace ns_Umbra_QueryContext_bitVectorFromIndexList {
 // Builds a bit set (with a leading word count) for the given number of bits and sets the bit of every index
 // found in the source list.
 
@@ -50,7 +49,6 @@ uint32_t* BitSetHolder::Umbra_QueryContext_bitVectorFromIndexList(int32_t bitCou
     }
     return bits;
 }
-}   // namespace ns_Umbra_QueryContext_bitVectorFromIndexList
 
 // @f4 0x1428aed80
 namespace ns_Umbra_QueryContext_getState {
@@ -85,7 +83,6 @@ void* Umbra_QueryContext_getTagManager(UnkObject* self) {
 }   // namespace ns_Umbra_QueryContext_getTagManager
 
 // @f4 0x1428aee00
-namespace ns_Umbra_QueryContext_getTome {
 // Object whose first pointer-sized field is handed back.
 struct Unk_Inner {
     void* unk00;
@@ -100,7 +97,6 @@ struct Unk_Holder {
 void* Umbra_QueryContext_getTome(Unk_Holder* holder) {
     return holder->unk00->unk00;
 }
-}   // namespace ns_Umbra_QueryContext_getTome
 
 // @f4 0x142902930
 namespace ns_Umbra_QueryContext_ctor {
@@ -377,7 +373,6 @@ QueryContext::~QueryContext()
 }   // namespace ns_Umbra_QueryContext_dtor
 
 // @f4 0x142903100
-namespace ns_Umbra_QueryContext_addQueryDebugLine {
 struct Umbra_QueryContext_addQueryDebugLine_VirtualTable
 {
     void* unk00;
@@ -402,10 +397,8 @@ extern "C" void Umbra_QueryContext_addQueryDebugLine(void* rcx)
         ((void (*)(void*))method_ptr)(target);
     }
 }
-}   // namespace ns_Umbra_QueryContext_addQueryDebugLine
 
 // @f4 0x142903120
-namespace ns_Umbra_QueryContext_addQueryDebugPoint {
 class Listener {
 public:
     virtual void Unk00();
@@ -425,10 +418,8 @@ void Umbra_QueryContext_addQueryDebugPoint(Owner** holder)
         listener->Notify();
     }
 }
-}   // namespace ns_Umbra_QueryContext_addQueryDebugPoint
 
 // @f4 0x142903140
-namespace ns_Umbra_QueryContext_addQueryDebugQuad {
 class Umbra_QueryContext_addQueryDebugQuad_Target
 {
 public:
@@ -456,10 +447,8 @@ void Umbra_QueryContext_addQueryDebugQuad_Ref::Umbra_QueryContext_addQueryDebugQ
     if (Umbra_QueryContext_addQueryDebugQuad_Target* t = data->target)
         t->Handle(a, b, c, d);
 }
-}   // namespace ns_Umbra_QueryContext_addQueryDebugQuad
 
 // @f4 0x142903160
-namespace ns_Umbra_QueryContext_addQueryDebugSphere {
 struct SpherePoint {
   float x, y, z;
   SpherePoint(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -524,7 +513,6 @@ void Umbra_QueryContext_addQueryDebugSphere(SphereDisplay *display, const Sphere
     }
   }
 }
-}   // namespace ns_Umbra_QueryContext_addQueryDebugSphere
 
 // @f4 0x142903470
 uint64_t memset_2(uint64_t, uint32_t, uint64_t, uint64_t);

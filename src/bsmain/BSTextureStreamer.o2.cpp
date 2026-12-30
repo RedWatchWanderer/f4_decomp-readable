@@ -94,7 +94,6 @@ uint32_t BSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountArray::
 }   // namespace ns_BSTArray_AddUninitialized_Stream
 
 // @f4 0x141cb98b0
-namespace ns_BSTextureStreamer_Manager_RequestLoadForArraySlice {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -228,4 +227,3 @@ bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject
     SetEvent(self->event);
     return true;
 }
-}   // namespace ns_BSTextureStreamer_Manager_RequestLoadForArraySlice

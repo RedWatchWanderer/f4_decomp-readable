@@ -9,7 +9,6 @@
 #include "types/TESWeather.h"
 
 // @f4 0x14048f3c0
-namespace ns_TESWeatherList_ctor {
 extern "C" {
     void TESWeatherList_FlushList(void* param);
 }
@@ -27,7 +26,6 @@ TargetObject* TESWeatherList_ctor(TargetObject* self) {
 
     return self;
 }
-}   // namespace ns_TESWeatherList_ctor
 
 // @f4 0x14048f3f0
 void BSSimpleList_WeatherEntry_dtor(void*);

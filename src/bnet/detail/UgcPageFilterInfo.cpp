@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x1426b5330
-namespace ns_bnet_detail_UgcPageFilterInfo_GetOrder {
 struct ValuePair {
     uint32_t first;
     uint32_t second;
@@ -16,7 +15,6 @@ uint32_t ValuePair::bnet_detail_UgcPageFilterInfo_GetOrder() const
 {
     return second;
 }
-}   // namespace ns_bnet_detail_UgcPageFilterInfo_GetOrder
 
 // @f4 0x1426b5340
 namespace ns_bnet_detail_UgcPageFilterInfo_GetPage {
@@ -49,7 +47,6 @@ uint32_t bnet_detail_UgcPageFilterInfo_GetResultCount(const Object* object)
 }   // namespace ns_bnet_detail_UgcPageFilterInfo_GetResultCount
 
 // @f4 0x1426b5360
-namespace ns_bnet_detail_UgcPageFilterInfo_GetSort {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     int value;
@@ -57,4 +54,3 @@ struct Owner {
 
 // Returns the object's value field.
 int bnet_detail_UgcPageFilterInfo_GetSort(Owner* self) { return self->value; }
-}   // namespace ns_bnet_detail_UgcPageFilterInfo_GetSort

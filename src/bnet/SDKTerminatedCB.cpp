@@ -17,7 +17,6 @@ void bnet_SDKTerminatedCB_dtor(CallbackSlot* slot) {
 }
 
 // @f4 0x1425aff40
-namespace ns_bnet_SDKTerminatedCB_Call {
 uint64_t bnet_InternalBNet_ShutdownQueueThreads(uint64_t);
 uint64_t CryptLibrary_CryptLibrary_Shutdown();
 uint64_t bnet_TomCryptLibrary_Terminate();
@@ -76,10 +75,8 @@ uint64_t bnet_SDKTerminatedCB_Call(ObservedLayout1* typed1)
     bnet_BNet_s_initialized = 0;
     return callResult1441;
 }
-}   // namespace ns_bnet_SDKTerminatedCB_Call
 
 // @f4 0x1425b0910
-namespace ns_bnet_SDKTerminatedCB_Set {
 // bnet_SDKTerminatedCB_Set: takes the value the source object returns, swaps it into
 // the holder, then releases the holder's previous value.
 // Names are guesses; only the layout and vtable slot 4 are known.
@@ -122,4 +119,3 @@ void bnet_SDKTerminatedCB_Set(Releaser* apThis, ReleaserSource* apSource)
 {
     apThis->Take(apSource->Get());
 }
-}   // namespace ns_bnet_SDKTerminatedCB_Set

@@ -4,7 +4,6 @@
 #include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428a0e80
-namespace ns_ImageSpaceEffectFullScreenColor_Setup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -111,4 +110,3 @@ void ImageSpaceEffectFullScreenColor::Setup(ImageSpaceManager* apManager, ImageS
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(0));
     SetEffect(0, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
 }
-}   // namespace ns_ImageSpaceEffectFullScreenColor_Setup

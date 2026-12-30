@@ -15495,11 +15495,9 @@ SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Clot
 SettingT<INISettingCollection> fProcessListsUpdateHighFrameRate("fProcessListsUpdateHighFrameRate:General", 30.0f);
 
 // @f4 0x142be4a70
-namespace ns_atexit_fProcessListsUpdateLowFrameRate {
 // src: PC_PDB_2019 0x142aad930: fProcessListsUpdateLowFrameRate. One definition, two functions: its dynamic initializer 0x142aad930 and its atexit
 // destructor 0x142be4a70.
 SettingT<INISettingCollection> fProcessListsUpdateLowFrameRate("fProcessListsUpdateLowFrameRate:General", 20.0f);
-}   // namespace ns_atexit_fProcessListsUpdateLowFrameRate
 
 // @f4 0x142be4ab0
 // src: PC_PDB_2019 0x142aad9a0: fProcessListsUpdateTimeMax. One definition, two functions: its dynamic initializer 0x142aad9a0 and its atexit
@@ -15507,11 +15505,9 @@ SettingT<INISettingCollection> fProcessListsUpdateLowFrameRate("fProcessListsUpd
 SettingT<INISettingCollection> fProcessListsUpdateTimeMax("fProcessListsUpdateTimeMax:General", 2.0f);
 
 // @f4 0x142be4af0
-namespace ns_atexit_fProcessListsUpdateTimeMin {
 // src: PC_PDB_2019 0x142aada10: fProcessListsUpdateTimeMin. One definition, two functions: its dynamic initializer 0x142aada10 and its atexit
 // destructor 0x142be4af0.
 SettingT<INISettingCollection> fProcessListsUpdateTimeMin("fProcessListsUpdateTimeMin:General", 0.5f);
-}   // namespace ns_atexit_fProcessListsUpdateTimeMin
 
 // @f4 0x142be4b30
 // src: PC_PDB_2019 0x142aadac0: iLowProcessingMilliseconds. One definition, two functions: its dynamic initializer 0x142aadac0 and its atexit

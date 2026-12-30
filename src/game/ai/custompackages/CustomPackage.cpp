@@ -716,7 +716,6 @@ void init_DEG_1_CustomPackage()
 }   // namespace ns_init_DEG_1_CustomPackage
 
 // @f4 0x142ab19a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage {
 extern unsigned char EmptyIdentifierSC_CustomPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -724,7 +723,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CustomPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage
 
 // @f4 0x142ab19b0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CustomPackage {

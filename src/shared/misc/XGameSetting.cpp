@@ -27,14 +27,12 @@ void GameSettingCollection_ReadSetting_Owner::GameSettingCollection_ReadSetting(
 }   // namespace ns_GameSettingCollection_ReadSetting_Setting
 
 // @f4 0x140254bd0
-namespace ns_GameSettingCollection_Open {
 struct Obj {
     char m_pad_0x0[0x110];
     void* m_value;
 };
 
 bool GameSettingCollection_Open(Obj* self) { return self->m_value != 0; }
-}   // namespace ns_GameSettingCollection_Open
 
 // @f4 0x140254bf0
 namespace ns_GameSettingCollection_Close {
@@ -55,13 +53,11 @@ bool SettingCollection::GameSettingCollection_Close()
 }   // namespace ns_GameSettingCollection_Close
 
 // @f4 0x140254d50
-namespace ns_DefaultWriteSetting {
 // Always false (a trivial override).
 bool DefaultWriteSetting()
 {
     return false;
 }
-}   // namespace ns_DefaultWriteSetting
 
 // @f4 0x140254d60
 // src: PC_PDB_2019 0x140254d60

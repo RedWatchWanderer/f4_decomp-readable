@@ -4173,7 +4173,6 @@ void LocalHkRefPtr::hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assi
 }   // namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign_BSBehaviorGraphSwapSingleton
 
 // @f4 0x1416f9350
-namespace ns_hkRefPtr_hkbStateMachine_operator_assign {
 void hkRefPtr_hkbStateMachine_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -4197,7 +4196,6 @@ void hkRefPtr_hkbStateMachine_operator_assign(SharedObject** slot, SharedObject*
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbStateMachine_operator_assign
 
 // @f4 0x1416f9760
 namespace ns_BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor {
@@ -6171,13 +6169,11 @@ Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char*
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fb0c0
-namespace ns_BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fb0d0
 namespace ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy {
@@ -7535,7 +7531,6 @@ void* hkbBehaviorGraph_getVariableIdMap(Obj* self) { return self->m_value; }
 }   // namespace ns_hkbBehaviorGraph_getVariableIdMap
 
 // @f4 0x1416fc7b0
-namespace ns_hkPointerMap_getWithDefault_hkArray {
 // hkPointerMap_getWithDefault_hkArray: 8 bytes.
 // src: disasm analysis - sign-extend and tail call (member function, second param)
 struct SomeClass {
@@ -7547,7 +7542,6 @@ void SomeClass::hkPointerMap_getWithDefault_hkArray(int32_t val)
 {
     this->hkMapBase_getWithDefault_uint64(static_cast<int64_t>(val));
 }
-}   // namespace ns_hkPointerMap_getWithDefault_hkArray
 
 // @f4 0x1416fc7c0
 namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_getWithDefault {

@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141e14ac0
-namespace ns_bhkCharacterStateFloating_ctor {
 struct Object
 {
 	void** pVtable;
@@ -20,7 +19,6 @@ Object* bhkCharacterStateFloating_ctor(Object* apThis)
 	apThis->pVtable = bhkCharacterStateFloating_vftable;
 	return apThis;
 }
-}   // namespace ns_bhkCharacterStateFloating_ctor
 
 // @f4 0x141e14ae0
 class bhkCharacterStateFloating;
@@ -31,7 +29,6 @@ unsigned int bhkCharacterStateFloating_getType(const bhkCharacterStateFloating*)
 }
 
 // @f4 0x141e14d40
-namespace ns_bhkCharacterStateFloating_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -50,7 +47,6 @@ void* DeletebhkCharacterStateFloating(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkCharacterStateFloating_scalar_deleting_dtor
 
 // @f4 0x142b146d0
 extern float fHk2BSScaleSC_bhkCharacterStateFloating;

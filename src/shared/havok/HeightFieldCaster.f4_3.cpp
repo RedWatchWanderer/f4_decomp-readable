@@ -7,7 +7,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1400654f0
-namespace ns_HeightFieldCaster_dtor {
 template <class T> class BSTScrapSet { public: struct Entry {}; };
 template <class K, class V, class E, class A, int N, int M>
 class BSTBTreePolicy {
@@ -32,4 +31,3 @@ public:
 // src: PC_PDB_2019 0x1400654f0
 HeightFieldCaster::~HeightFieldCaster() {
 }
-}   // namespace ns_HeightFieldCaster_dtor

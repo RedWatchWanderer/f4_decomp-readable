@@ -7,7 +7,6 @@
 #include <memory>
 
 // @f4 0x14268bbf0
-namespace ns_bnet_VCCS_Catalog_Item_ctor {
 // bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
 // std::vector<char> storage + length + N-char inline buffer.
 template <size_t N>
@@ -56,10 +55,8 @@ public:
 Context::Context()
 {
 }
-}   // namespace ns_bnet_VCCS_Catalog_Item_ctor
 
 // @f4 0x14268c030
-namespace ns_bnet_VCCS_Catalog_Item_dtor {
 typedef void (*FreeFn)(void*);
 extern FreeFn bnet_impl_detail_ToValue_ctor_helper;
 
@@ -126,10 +123,8 @@ struct bnet_VCCS_Catalog_Item_dtor {
 };
 
 bnet_VCCS_Catalog_Item_dtor::~bnet_VCCS_Catalog_Item_dtor() {}
-}   // namespace ns_bnet_VCCS_Catalog_Item_dtor
 
 // @f4 0x14268ede0
-namespace ns_bnet_VCCS_Catalog_Item_ctor_2 {
 namespace bnet
 {
     template <int N> struct FixedStringT;
@@ -238,4 +233,3 @@ bnet_VCCS_Catalog_Item_ctor_2::bnet_VCCS_Catalog_Item_ctor_2(const bnet_VCCS_Cat
       kVec268(arOther.kVec268), kStr3b08(arOther.kStr3b08), kVec3bf0(arOther.kVec3bf0), kVec3ea8(arOther.kVec3ea8), kVec43c0(arOther.kVec43c0)
 {
 }
-}   // namespace ns_bnet_VCCS_Catalog_Item_ctor_2

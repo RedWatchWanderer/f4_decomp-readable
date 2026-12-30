@@ -122,7 +122,6 @@ void* hknpVehicleEngine_dtor(Object* apArg1)
 }   // namespace ns_hknpVehicleEngine_dtor
 
 // @f4 0x141e08780
-namespace ns_hknpVehicleDefaultEngine_operator_new {
 // src: PC_PDB_2019 0x141e08780
 class hknpVehicleDefaultEngine {
 public:
@@ -133,7 +132,6 @@ void * hknpVehicleDefaultEngine::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpVehicleDefaultEngine_operator_new
 
 // @f4 0x141e08790
 namespace ns_hknpVehicleDefaultEngine_operator_delete {
@@ -226,7 +224,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleEngine_scalar_deleting_dtor
 
 // @f4 0x142b12230
-namespace ns_init_hknpVehicleDefaultEngineClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -248,7 +245,6 @@ void InitHknpVehicleDefaultEngineClass()
     hkClass_ctor(&hknpVehicleDefaultEngineClass, "hknpVehicleDefaultEngine", &hknpVehicleEngineClass, 0x38, 0, 0, 0, 0, hknpVehicleDefaultEngineClass_Members, 10, 0, 0,
                   0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultEngineClass
 
 // @f4 0x142b122a0
 namespace ns_init_hknpVehicleDefaultEngineTypeInfo {

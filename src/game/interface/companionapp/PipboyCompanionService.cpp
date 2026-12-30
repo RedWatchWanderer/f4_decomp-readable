@@ -307,7 +307,6 @@ void Object::PipboyCompanionService_OnClientStarted()
 }   // namespace ns_PipboyCompanionService_OnClientStarted
 
 // @f4 0x1409fda00
-namespace ns_PipboyCompanionService_WriteInt {
 // src: reasoned name (the first parameter is the unused writer). Writes the 32-bit value little-endian at the
 // offset in the buffer.
 void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t offset, uint8_t* buffer)
@@ -320,10 +319,8 @@ void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t offse
     value >>= 8;
     buffer[offset + 3] = (uint8_t)value;
 }
-}   // namespace ns_PipboyCompanionService_WriteInt
 
 // @f4 0x1409fda30
-namespace ns_PipboyCompanionService_WriteFloat {
 // src: reasoned name (the first parameter is the unused writer). Writes the float's four bytes at the offset in the
 // buffer.
 void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t offset, uint8_t* buffer)
@@ -334,7 +331,6 @@ void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t offse
     buffer[offset + 2] = bytes[2];
     buffer[offset + 3] = bytes[3];
 }
-}   // namespace ns_PipboyCompanionService_WriteFloat
 
 // @f4 0x1409fdd40
 namespace ns_PipboyCompanionService_InitializeSettings {
@@ -1414,12 +1410,10 @@ void PipboyCompanionServiceSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PipboyCompanionService
 
 // @f4 0x1409fec70
-namespace ns_BSCompanionService_PipboyCompanionService_OnClientStarted {
 // Does nothing (an empty override or callback).
 void BSCompanionService_PipboyCompanionService_OnClientStarted()
 {
 }
-}   // namespace ns_BSCompanionService_PipboyCompanionService_OnClientStarted
 
 // @f4 0x1409fec80
 namespace ns_BSCompanionService_PipboyCompanionService_OnConnected {
@@ -1550,7 +1544,6 @@ int BSCompanionService_PipboyCompanionService_ServiceThreadFunc()
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ServiceThreadFunc
 
 // @f4 0x1409ff0a0
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv {
 // A small-string-optimised text buffer: 16 inline bytes, a size and a
 // capacity.  src: reasoned name
 struct TextBuffer {
@@ -1582,7 +1575,6 @@ void MoveText(TextBuffer* destination, TextBuffer* source)
     source->size = 0;
     source->inlineText[0] = 0;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv
 
 // @f4 0x142a77270
 namespace ns_init_PipboyCompanionService_CommandArgumentsKeySC {
@@ -1684,7 +1676,6 @@ void init_DEG_1_PipboyCompanionService()
 }   // namespace ns_init_DEG_1_PipboyCompanionService
 
 // @f4 0x142a77460
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCompanionService {
 extern unsigned char EmptyIdentifierSC_PipboyCompanionService[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1692,7 +1683,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCompanionService()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyCompanionService, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCompanionService
 
 // @f4 0x142a77470
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyCompanionService {
@@ -1798,7 +1788,6 @@ void atexit_PipboyCompanionService_CommandTypeKeySC() { BSFixedStringCS_dtor(&Pi
 }   // namespace ns_atexit_PipboyCompanionService_CommandTypeKeySC
 
 // @f4 0x142bc7980
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCompanionService {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1813,7 +1802,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCompanionService
 
 // @f4 0x142bc7a10
 // Same code as 0x142a62da0 (matched). Original name unknown.

@@ -1010,7 +1010,6 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardRead
 
 // @f4 0x141b71040
-namespace ns_BSResource_Archive2_ReaderStream_StandardSeek {
 extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint32_t origin, uint64_t distance,
                               uint64_t *transferred);
 
@@ -1026,7 +1025,6 @@ uint32_t AdvanceCountedStream(void *stream, uint64_t distance,
   *position = *reinterpret_cast<uint32_t *>(*context + 0xAC);
   return result;
 }
-}   // namespace ns_BSResource_Archive2_ReaderStream_StandardSeek
 
 // @f4 0x141b710a0
 namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext {
@@ -1161,7 +1159,6 @@ void BSResource_UnregisterClearArchiveRegistryEventSink(void* rcx, void* rdx) {
 }   // namespace ns_BSResource_UnregisterClearArchiveRegistryEventSink
 
 // @f4 0x141b71590
-namespace ns_BSResource_NotifyClearArchiveRegistry {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
     extern void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(void* rcx, void* rdx);
@@ -1174,7 +1171,6 @@ void BSResource_NotifyClearArchiveRegistry(void* rcx, void* rdx) {
 
     BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(targetRcx, targetRdx);
 }
-}   // namespace ns_BSResource_NotifyClearArchiveRegistry
 
 // @f4 0x141b715b0
 namespace ns_UnitTestBSResourceArchive {
@@ -3218,7 +3214,6 @@ RecordArray* BSTArray_ctor_ArchiveRegisteredEvent(RecordArray* self)
 }   // namespace ns_BSTArray_ctor_ArchiveRegisteredEvent
 
 // @f4 0x141b73a10
-namespace ns_BSTArray_ctor_ClearRegistryEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3231,7 +3226,6 @@ void* BSTArray_ctor_ClearRegistryEvent(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_ClearRegistryEvent
 
 // @f4 0x141b73a30
 namespace ns_BSTArray_ctor_RegisteredEvent {
@@ -3729,7 +3723,6 @@ ArchiveDirectory *ArchiveDirectory::BSResource_Archive2_BSALoader_ctor(ArchiveSt
 }   // namespace ns_BSResource_Archive2_BSALoader_ctor
 
 // @f4 0x141b743b0
-namespace ns_BSBTreeFile_BPTree_Cursor_ctor_Archive2 {
 struct Pair10 {
     uint64_t a;
     uint64_t b;
@@ -3747,7 +3740,6 @@ struct Cursor16 {
 Cursor16::Cursor16() : depth140(0) {
     memset(vals, 0, sizeof(vals));
 }
-}   // namespace ns_BSBTreeFile_BPTree_Cursor_ctor_Archive2
 
 // @f4 0x141b74420
 namespace ns_BSResource_SDirectory2_Cursor_ctor {
@@ -8001,13 +7993,11 @@ bool BSResource_Stream_DoGetIsFromArchive(BSResource::Stream* object)
 }   // namespace ns_BSResource_Stream_DoGetIsFromArchive
 
 // @f4 0x141b78550
-namespace ns_BSResource_StreamBase_DoGetKey {
 // Returns the constant.
 uint64_t BSResource_StreamBase_DoGetKey()
 {
     return 0xffffffff00000000ULL;
 }
-}   // namespace ns_BSResource_StreamBase_DoGetKey
 
 // @f4 0x141b78560
 namespace ns_BSResource_Stream_DoGetName {

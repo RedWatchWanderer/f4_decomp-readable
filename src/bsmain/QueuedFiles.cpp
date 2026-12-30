@@ -458,7 +458,6 @@ void QueuedFile_AddChild(Object* apArg1, Object3* apArg2)
 }   // namespace ns_QueuedFile_AddChild
 
 // @f4 0x141ca8140
-namespace ns_QueuedFile_BeginQueuing {
 // An object with a 32-bit lock word at +0x58.
 struct LockWord
 {
@@ -483,7 +482,6 @@ long LockWord::QueuedFile_BeginQueuing()
 {
 	return _InterlockedCompareExchange(&m_lock, 1, 0);
 }
-}   // namespace ns_QueuedFile_BeginQueuing
 
 // @f4 0x141ca8160
 namespace ns_QueuedFile_NotifyChildFinished {

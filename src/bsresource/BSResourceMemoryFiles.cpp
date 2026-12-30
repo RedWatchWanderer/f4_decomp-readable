@@ -138,7 +138,6 @@ extern "C" void BSResource_MemoryFileLocation_dtor(Location* self)
 }   // namespace ns_BSResource_MemoryFileLocation_dtor
 
 // @f4 0x141b8d3f0
-namespace ns_BSResource_MemoryFileLocation_DoCreateStream {
 typedef uint64_t vfunc_t(...);
 
 uint64_t BSResource_ID_ctor_char_BSResourceID(uint8_t *, char *);
@@ -165,7 +164,6 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath
     }
     return EVar1;
 }
-}   // namespace ns_BSResource_MemoryFileLocation_DoCreateStream
 
 // @f4 0x141b8d480
 namespace ns_BSResource_MemoryFileLocation_DoCreateAsyncStream {
@@ -250,12 +248,10 @@ ErrorCode BSResource_MemoryFileLocation_DoDelete(MemoryFileLocation*, const char
 }   // namespace ns_BSResource_MemoryFileLocation_DoDelete
 
 // @f4 0x141b8d4d0
-namespace ns_BSResource_MemoryFileLocation_DoGetName {
 int BSResource_MemoryFileLocation_DoGetName()
 {
     return 0;
 }
-}   // namespace ns_BSResource_MemoryFileLocation_DoGetName
 
 // @f4 0x141b8d4e0
 namespace ns_BSResource_MkBuffer {
@@ -285,7 +281,6 @@ uint32_t * BSResource_MkBuffer(int64_t aiSize,uint64_t arName)
 }   // namespace ns_BSResource_MkBuffer
 
 // @f4 0x141b8d570
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer {
 extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer[];
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -392,7 +387,6 @@ bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const ResID& 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer
 
 // @f4 0x141b8d700
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles {
@@ -854,7 +848,6 @@ BSTScatterTableBase<ObjectInstanceTableTraits>::BSTScatterTableBase(unsigned int
 }   // namespace ns_BSTScatterTableBase_ctor_BSResource
 
 // @f4 0x141b8dda0
-namespace ns_BSResource_MemoryFileBuffer_ctor {
 // src: reasoned name (builds a form-attribute entry bound to a name).
 
 class BSFixedString
@@ -881,7 +874,6 @@ AttributeEntry::AttributeEntry(void* owner, const BSFixedString& name)
     , m_kName(name)
 {
 }
-}   // namespace ns_BSResource_MemoryFileBuffer_ctor
 
 // @f4 0x141b8ded0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_MemoryFileBuffer {
@@ -1676,7 +1668,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_MemoryFileBuffer(unsigned int* ri
 }
 
 // @f4 0x141b8e8c0
-namespace ns_BSTScatterTableKernel_InitializeTable_BSResource {
 struct Entry20
 {
 	void* pA;
@@ -1692,7 +1683,6 @@ void BSTScatterTableKernel_InitializeTable_BSResource(char* apThis, Entry20* apE
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BSResource
 
 // @f4 0x141b8e8e0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_MemoryFileBuffer {
@@ -1717,21 +1707,17 @@ void* BSResource_MemoryFileBuffer_QData(UnkObject* self) {
 }   // namespace ns_BSResource_MemoryFileBuffer_QData
 
 // @f4 0x141b8e900
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSResource {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSResource(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSResource
 
 // @f4 0x141b8e910
-namespace ns_BSTScatterTableEntry_QKey_MemoryFileBuffer {
 void* BSTScatterTableEntry_QKey_MemoryFileBuffer(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_MemoryFileBuffer
 
 // @f4 0x141b8e920
 namespace ns_BSResource_MemoryFileBuffer_QName {

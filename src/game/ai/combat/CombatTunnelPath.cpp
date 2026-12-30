@@ -567,7 +567,6 @@ uint32_t CombatTunnelPathController_GetObjectType()
 }
 
 // @f4 0x1409bab60
-namespace ns_CanTunnel {
 class LookupTable;
 extern LookupTable* tes_2;  // the table looked in
 
@@ -594,7 +593,6 @@ bool CanTunnel(void* key)
     }
     return false;
 }
-}   // namespace ns_CanTunnel
 
 // @f4 0x1409babb0
 namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call {
@@ -1299,7 +1297,6 @@ void CombatBlackboard::Set<AITimer>(const CombatBlackboardKey<AITimer>& arKey, c
 }   // namespace ns_CombatBlackboard_Set_AITimer
 
 // @f4 0x1409bb260
-namespace ns_CombatBlackboard_Set_AITimer_float {
 extern float AITimer_fTimer;  // the current game time, in seconds
 
 // src: reasoned name. A value stamped with the time it was taken.
@@ -1318,7 +1315,6 @@ void CombatBlackboard_Set_AITimer_float(void* owner, void* key, const float* val
     entry.value = *value;
     CombatBlackboard_Set_AITimer(owner, key, &entry);
 }
-}   // namespace ns_CombatBlackboard_Set_AITimer_float
 
 // @f4 0x1409bb2b0
 namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor {
@@ -1921,7 +1917,6 @@ CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create
 
 // @f4 0x1409bb9a0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath {
 // src: reasoned name. A pointer-sized item.
 struct PlacedPointerItem {
     void* value;
@@ -1933,10 +1928,8 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
 {
     new (slot) PlacedPointerItem(*value);
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath
 
 // @f4 0x1409bb9b0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2 {
 // src: reasoned name. A pair of float bounds.
 struct FloatBounds {
     float low;   // 00
@@ -1952,10 +1945,8 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
         bounds->high = -FLT_MAX;
     }
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2
 
 // @f4 0x1409bb9d0
-namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -1965,7 +1956,6 @@ void ObjectDeleter::BSTDerivedCreator_CombatTunnelPathController_CombatObjectBas
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy
 
 // @f4 0x1409bb9f0
 // Does nothing (an empty override or callback).
@@ -1974,20 +1964,16 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_DestroyObject()
 }
 
 // @f4 0x1409bba00
-namespace ns_CombatPathController_Fail {
 // Does nothing (an empty override or callback).
 void CombatPathController_Fail()
 {
 }
-}   // namespace ns_CombatPathController_Fail
 
 // @f4 0x1409bba10
-namespace ns_CombatPathController_Finish {
 // Does nothing (an empty override or callback).
 void CombatPathController_Finish()
 {
 }
-}   // namespace ns_CombatPathController_Finish
 
 // @f4 0x1409bba20
 namespace ns_CombatEvent_GenerateClassType {
@@ -2083,21 +2069,17 @@ uint32_t CombatTunnelPathController_GetClassType()
 }   // namespace ns_CombatTunnelPathController_GetClassType
 
 // @f4 0x1409bbb70
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_GetObjectSize {
 // Returns the fixed value 0x8; what the value means is not known yet.
 int CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_GetObjectSize()
 {
     return 0x8;
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_GetObjectSize
 
 // @f4 0x1409bbb80
-namespace ns_CombatPathController_Init {
 // Does nothing (an empty override or callback).
 void CombatPathController_Init()
 {
 }
-}   // namespace ns_CombatPathController_Init
 
 // @f4 0x1409bbbb0
 namespace ns_BSPathingNode_IsWaypointNode {
@@ -2126,7 +2108,6 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_LoadObject(void* 
 }
 
 // @f4 0x1409bbbd0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects {
 // src: reasoned name. Two floats compared by their sum.
 struct FloatPair {
     float first;   // 00
@@ -2140,7 +2121,6 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void
     const FloatPair* smaller = (pair->second + pair->first > other->second + other->first) ? other : pair;
     *pair = *smaller;
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects
 
 // @f4 0x1409bbc00
 namespace ns_BGSMaterialType_QCanTunnel {
@@ -2172,15 +2152,12 @@ uint32_t CombatEventT_CombatPathTeleportEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID
 
 // @f4 0x1409bbc20
-namespace ns_CombatTunnelPathController_QFlag {
 bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t mask)
 {
     return (flags[16] & mask) != 0;
 }
-}   // namespace ns_CombatTunnelPathController_QFlag
 
 // @f4 0x1409bbc30
-namespace ns_CombatPathStartedEvent_QPath {
 // src: reasoned name. An owner with an embedded member at +0x8.
 struct MemberOwner8 {
     char unk00[0x8];
@@ -2192,10 +2169,8 @@ void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
 {
     return owner->member;
 }
-}   // namespace ns_CombatPathStartedEvent_QPath
 
 // @f4 0x1409bbc40
-namespace ns_bhkCharacterController_QSupportLayer {
 // src: reasoned name. An object with a uint32_t field at +0x420.
 struct FieldHolder_u32_420 {
     char unk00[0x420];
@@ -2207,10 +2182,8 @@ uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
 {
     return holder->field;
 }
-}   // namespace ns_bhkCharacterController_QSupportLayer
 
 // @f4 0x1409bbc50
-namespace ns_bhkCharacterController_QSupportMaterial {
 // src: reasoned name. An object with a uint32_t field at +0x41c.
 struct FieldHolder_u32_41c {
     char unk00[0x41c];
@@ -2222,20 +2195,16 @@ uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* hold
 {
     return holder->field;
 }
-}   // namespace ns_bhkCharacterController_QSupportMaterial
 
 // @f4 0x1409bbc60
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject {
 void AITimer_SaveGame(void*, void*, void*);
 
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* apArg1, void* apArg2, void* apArg3)
 {
     AITimer_SaveGame(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject
 
 // @f4 0x1409bbc70
-namespace ns_CombatPathingRequest_SetFlag {
 // src: reasoned name. An object with a 32-bit flag word at +0x144.
 class FlaggedObject144 {
 public:
@@ -2254,7 +2223,6 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
         flags &= ~mask;
     }
 }
-}   // namespace ns_CombatPathingRequest_SetFlag
 
 // @f4 0x1409bbc90
 namespace ns_CombatTunnelPathController_SetFlag {
@@ -2277,7 +2245,6 @@ void Flags::CombatTunnelPathController_SetFlag(uint32_t mask, bool on)
 }   // namespace ns_CombatTunnelPathController_SetFlag
 
 // @f4 0x1409bbca0
-namespace ns_CombatPathingRequest_SetSearchType {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x144];
@@ -2290,7 +2257,6 @@ void CombatPathingRequest_SetSearchType(Record* record, uint32_t value)
     record->flags &= 0x3FFFFFFF;
     record->flags |= value << 30;
 }
-}   // namespace ns_CombatPathingRequest_SetSearchType
 
 // @f4 0x1409bbcc0
 // Does nothing (an empty override or callback).
@@ -2299,12 +2265,10 @@ void CombatPathController_Shutdown()
 }
 
 // @f4 0x1409bbcd0
-namespace ns_CombatPathController_Start {
 // Does nothing (an empty override or callback).
 void CombatPathController_Start()
 {
 }
-}   // namespace ns_CombatPathController_Start
 
 // @f4 0x142a73530
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath {
@@ -2327,7 +2291,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath
 
 // @f4 0x142a73560
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTunnelPath {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2335,7 +2298,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTunnelPath
 
 // @f4 0x142a73570
 void atexit_atonexit(void* object);

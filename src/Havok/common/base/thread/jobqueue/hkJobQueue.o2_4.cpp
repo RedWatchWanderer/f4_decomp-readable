@@ -10,7 +10,6 @@
 
 // @f4 0x1418f1b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkJobQueue_findJobInternal {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; layout copy additions cite the Havok 2014 SDK file:line next to each member
 
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -332,5 +331,4 @@ hkJobQueue::JobStatus hkJobQueue::findJobInternal(int queueIndexOfNewJob, hkJobQ
     return JOB_INVALID;
 }
 
-}   // namespace ns_hkJobQueue_findJobInternal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

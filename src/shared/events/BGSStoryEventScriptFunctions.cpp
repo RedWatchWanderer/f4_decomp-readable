@@ -20,7 +20,6 @@ void* BGSStoryEventScriptFunctions_QFunctionName(int32_t index)
 }
 
 // @f4 0x1407ee340
-namespace ns_BGSStoryEventScriptFunctions_GetEventData {
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword*,unsigned) const=0; };
 class BGSKeywordForm { public: virtual ~BGSKeywordForm(); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); };
 extern TESForm* BGSStoryEvent_QBaseForm(const BGSStoryEvent*,unsigned);
@@ -50,4 +49,3 @@ unsigned BGSStoryEventScriptFunctions::GetEventData(const BGSStoryEvent* event,F
     }
     return result;
 }
-}   // namespace ns_BGSStoryEventScriptFunctions_GetEventData

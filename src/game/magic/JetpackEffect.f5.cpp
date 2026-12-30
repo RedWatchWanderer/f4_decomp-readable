@@ -14,7 +14,6 @@ extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison
 
 // @f4 0x140c60aa0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_JetpackEffect_JetpackStart {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_JetpackEffect
 
 extern void BSFixedString_ctor(BSFixedString*);
@@ -187,5 +186,4 @@ void JetpackEffect::JetpackStart()
     if (!bJetpackInitialThrustOnlyOnTakeoff_uValue_str) fJetpackActiveTime = 0.0f;
     bJetpackThrustActive = true;
 }
-}   // namespace ns_JetpackEffect_JetpackStart
 #pragma pop_macro("HK_MASKTOCMP_F")

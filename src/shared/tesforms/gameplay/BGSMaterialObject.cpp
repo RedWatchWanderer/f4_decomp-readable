@@ -249,7 +249,6 @@ void LocalBGSMaterialObject::BGSMaterialObject_ClearData() throw()
 }   // namespace ns_BGSMaterialObject_ClearData
 
 // @f4 0x1404b1d30
-namespace ns_BGSMaterialObject_EnsureLoaded {
 struct MaterialOwner;
 
 // The part of the object this virtual function belongs to; it sits 0x50 bytes into the whole object.
@@ -281,7 +280,6 @@ void MaterialPart::BGSMaterialObject_EnsureLoaded()
         static_cast<MaterialOwner&>(*this).BGSMaterialObject_LoadPropertiesFromFileData();
     }
 }
-}   // namespace ns_BGSMaterialObject_EnsureLoaded
 
 // @f4 0x1404b2040
 namespace ns_BGSMaterialObject_lambda_4c2219ac_operator_call {
@@ -814,7 +812,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialObject(void* object, uint32_t 
 }   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMaterialObject
 
 // @f4 0x1404b2860
-namespace ns_NiPointer_NiProperty_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -840,7 +837,6 @@ void* NiPointer_NiProperty_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_NiPointer_NiProperty_scalar_deleting_dtor
 
 // @f4 0x1404b28d0
 namespace ns_BGSMaterialObject_scalar_deleting_dtor {
@@ -1374,13 +1370,11 @@ OBJECT_TYPE GetBGSMaterialObjectFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectType
 
 // @f4 0x1404b2e20
-namespace ns_BSGeometry_QNiShadeProperty {
 uintptr_t BSGeometry_QNiShadeProperty(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_BSGeometry_QNiShadeProperty
 
 // @f4 0x1429cfe50
 namespace ns_init_sMaterialObjectFactory {

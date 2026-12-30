@@ -121,7 +121,6 @@ void* hknpVehicleVelocityDamper_dtor(Object* apArg1)
 }   // namespace ns_hknpVehicleVelocityDamper_dtor
 
 // @f4 0x141e09710
-namespace ns_hknpVehicleDefaultVelocityDamper_operator_new {
 // src: PC_PDB_2019 0x141e09710
 class hknpVehicleDefaultVelocityDamper {
 public:
@@ -132,7 +131,6 @@ void * hknpVehicleDefaultVelocityDamper::operator new(unsigned __int64, void * a
 {
     return arg1;
 }
-}   // namespace ns_hknpVehicleDefaultVelocityDamper_operator_new
 
 // @f4 0x141e09720
 namespace ns_hknpVehicleDefaultVelocityDamper_operator_delete {
@@ -225,7 +223,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleVelocityDamper_scalar_deleting_dtor
 
 // @f4 0x142b12ac0
-namespace ns_init_hknpVehicleDefaultVelocityDamperClass {
 extern unsigned char hknpVehicleDefaultVelocityDamperClass_Members[];
 extern unsigned char hknpVehicleVelocityDamperClass[];
 extern unsigned char hknpVehicleDefaultVelocityDamperClass[];
@@ -236,7 +233,6 @@ void init_hknpVehicleDefaultVelocityDamperClass()
 {
     hkClass_ctor(hknpVehicleDefaultVelocityDamperClass, "hknpVehicleDefaultVelocityDamper", hknpVehicleVelocityDamperClass, 32, 0, 0, 0, 0, hknpVehicleDefaultVelocityDamperClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultVelocityDamperClass
 
 // @f4 0x142b12b30
 namespace ns_init_hknpVehicleDefaultVelocityDamperTypeInfo {

@@ -8,11 +8,9 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141e082f0
-namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties
 
 // @f4 0x141e08300
 extern uint8_t hknpVehicleDefaultBrake_vftable;

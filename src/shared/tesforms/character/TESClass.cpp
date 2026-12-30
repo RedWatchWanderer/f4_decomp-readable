@@ -511,7 +511,6 @@ bool TESClass::Load(TESFile* file)
 }   // namespace ns_TESClass_Load
 
 // @f4 0x1405a3580
-namespace ns_TESClass_SaveGame {
 void TESForm_SaveGame();
 
 void TESClass_SaveGame(void)
@@ -519,10 +518,8 @@ void TESClass_SaveGame(void)
     TESForm_SaveGame();
     return;
 }
-}   // namespace ns_TESClass_SaveGame
 
 // @f4 0x1405a3590
-namespace ns_TESClass_LoadGame {
 void TESForm_LoadGame();
 
 void TESClass_LoadGame(void)
@@ -530,10 +527,8 @@ void TESClass_LoadGame(void)
     TESForm_LoadGame();
     return;
 }
-}   // namespace ns_TESClass_LoadGame
 
 // @f4 0x1405a35a0
-namespace ns_TESClass_Revert {
 void TESForm_Revert();
 
 void TESClass_Revert(void)
@@ -541,7 +536,6 @@ void TESClass_Revert(void)
     TESForm_Revert();
     return;
 }
-}   // namespace ns_TESClass_Revert
 
 // @f4 0x1405a35b0
 extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
@@ -568,9 +562,7 @@ extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
 }
 
 // @f4 0x1405a35f0
-namespace ns_TESClass_lambda_3a4ecca3_ctor {
 void* TESClass_lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESClass_lambda_3a4ecca3_ctor
 
 // @f4 0x1405a3600
 namespace ns_TESClass_lambda_3a4ecca3_operator_call {

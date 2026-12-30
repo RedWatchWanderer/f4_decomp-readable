@@ -413,7 +413,6 @@ __m128 ReducePackedPairExtrema(const __m128* a, const __m128* b, const __m128* c
 }   // namespace f4m_142906d60
 
 // @f4 0x142907020
-namespace ns_Umbra_QueryContext_isGateOpen_caller {
 struct Entry
 {
     uint64_t field0;
@@ -491,7 +490,6 @@ bool Umbra_QueryContext_isGateOpen_caller(void* a, IndexedTable* b, uint32_t* c,
 
     return true;
 }
-}   // namespace ns_Umbra_QueryContext_isGateOpen_caller
 
 // @f4 0x14290a030
 // The count bits starting at bit index of the word array (the field may span two words).
@@ -503,7 +501,6 @@ uint32_t ReadBitsPortalRay(const uint32_t* words, int index, uint32_t count)
 }
 
 // @f4 0x14290bc10
-namespace ns_Umbra_QueryContext_getGateCost_caller {
 extern float real_3f800000;
 
 struct State90bc10
@@ -557,7 +554,6 @@ bool Umbra_QueryContext_getGateCost_caller(State90bc10* actor, const FlagData90b
     }
     return true;
 }
-}   // namespace ns_Umbra_QueryContext_getGateCost_caller
 
 // @f4 0x14290f550
 // Sets bit index in the bit array.
@@ -567,7 +563,6 @@ void SetBit(uint32_t* bits, int32_t index)
 }
 
 // @f4 0x14290f570
-namespace ns_Umbra_DepthFirstRegionFinder_execute_helper_2 {
 struct TrianglePoint
 {
     float x, y, z;
@@ -709,7 +704,6 @@ float Umbra_DepthFirstRegionFinder_execute_helper_2(const TrianglePoint& point, 
     }
     return fabsf(distanceSq);
 }
-}   // namespace ns_Umbra_DepthFirstRegionFinder_execute_helper_2
 
 // @f4 0x14290fb80
 // The count bits starting at bit index of the word array (the field may span two words).

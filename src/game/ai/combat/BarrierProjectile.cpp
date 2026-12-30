@@ -623,7 +623,6 @@ void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_BarrierProjectile_LoadGame
 
 // @f4 0x140fa34d0
-namespace ns_BarrierProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void BarrierProjectile_InitLoadGame(void)
@@ -631,10 +630,8 @@ void BarrierProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_BarrierProjectile_InitLoadGame
 
 // @f4 0x140fa34e0
-namespace ns_BarrierProjectile_FinishLoadGame {
 void Projectile_FinishLoadGame();
 
 void BarrierProjectile_FinishLoadGame(void)
@@ -642,7 +639,6 @@ void BarrierProjectile_FinishLoadGame(void)
     Projectile_FinishLoadGame();
     return;
 }
-}   // namespace ns_BarrierProjectile_FinishLoadGame
 
 // @f4 0x140fa34f0
 namespace ns_BarrierProjectile_Revert {
@@ -688,14 +684,12 @@ bool BarrierProjectile_GetKillOnCollision(const BarrierProjectile*)
 }   // namespace ns_BarrierProjectile_GetKillOnCollision
 
 // @f4 0x140fa36b0
-namespace ns_BarrierProjectile_lambda_bf1ddc14_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BarrierProjectile_lambda_bf1ddc14_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BarrierProjectile_lambda_bf1ddc14_ctor
 
 // @f4 0x140fa36c0
 namespace ns_BarrierProjectile_lambda_bf1ddc14_operator_call {
@@ -1209,7 +1203,6 @@ void BarrierProjectile_CollisionDataArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140fa4000
-namespace ns_BSTArray_RemoveFast_BarrierProjectile {
 void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1223,7 +1216,6 @@ void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BarrierProjectile
 
 // @f4 0x140fa4060
 namespace ns_Projectile_RemoveImpacts {
@@ -1289,7 +1281,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barrie
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile
 
 // @f4 0x142ab4780
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BarrierProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1297,7 +1288,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BarrierProjectile
 
 // @f4 0x142ab4790
 void atexit_atonexit(void (*)());
@@ -1353,7 +1343,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile
 
 // @f4 0x142ab47e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BarrierProjectile {
 extern unsigned char EmptyIdentifierSC_BarrierProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1361,7 +1350,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BarrierProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BarrierProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BarrierProjectile
 
 // @f4 0x142ab47f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BarrierProjectile {

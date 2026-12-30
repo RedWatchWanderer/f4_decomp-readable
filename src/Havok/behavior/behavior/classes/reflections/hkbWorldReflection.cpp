@@ -15,7 +15,6 @@ void cleanupLoadedObjecthkbWorldEnums() {
 }
 
 // @f4 0x141dea410
-namespace ns_hkbWorldEnums_ctor {
 struct Obj
 {
     void* hkbWorldEnums_ctor();
@@ -25,10 +24,8 @@ void* Obj::hkbWorldEnums_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbWorldEnums_ctor
 
 // @f4 0x141dea420
-namespace ns_hkbWorldEnums_operator_new {
 // src: PC_PDB_2019 0x141dea420
 class hkbWorldEnums {
 public:
@@ -39,7 +36,6 @@ void * hkbWorldEnums::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbWorldEnums_operator_new
 
 // @f4 0x142b02310
 extern char hkbWorldEnumsEnums[];

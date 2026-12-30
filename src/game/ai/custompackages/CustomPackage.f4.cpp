@@ -5,7 +5,6 @@
 #include "Actor.h"
 
 // @f4 0x140f52080
-namespace ns_CustomActorPackageData_LoadGame {
 // The engine's interned string handle.  src: modding community
 class BSFixedString
 {
@@ -163,4 +162,3 @@ void LoadTarget::CustomActorPackageData_LoadGame(LoadArgs* args)
         Detach(reference);
     }
 }
-}   // namespace ns_CustomActorPackageData_LoadGame

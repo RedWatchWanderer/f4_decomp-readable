@@ -610,7 +610,6 @@ void* bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetOperationId(void** b
 }
 
 // @f4 0x142617ae0
-namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_MakePtr {
 // bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_MakePtr: virtual function 4 with its last argument 0, returning its result by value.
 // src: reasoned (name unknown)
 struct Result_142617ae0 {
@@ -635,7 +634,6 @@ Result_142617ae0 Object_142617ae0::bnet_Callback_unsigned_int64_bnet_HttpRespons
 {
     return Unk04(a_arg1, a_arg2, 0);
 }
-}   // namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_MakePtr
 
 // @f4 0x142618980
 namespace ns_bnet_Callback_SetStatus_UgcChunkUploadResult {
@@ -926,7 +924,6 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }   // namespace ns_bnet_Callback_BaseClone_CdpKeyResult
 
 // @f4 0x14261d2f0
-namespace ns_bnet_Callback_GetError_CdpFileInfoResult {
 // A node whose link field sits at offset 0x28.
 struct LinkedNodeA {
     void* unk00;
@@ -942,10 +939,8 @@ void* bnet_Callback_GetError_CdpFileInfoResult(LinkedNodeA* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_CdpFileInfoResult
 
 // @f4 0x14261d300
-namespace ns_bnet_Callback_GetError_CdpKeyResult {
 // A node whose link field sits at offset 0x28.
 struct LinkedNodeB {
     void* unk00;
@@ -961,7 +956,6 @@ void* bnet_Callback_GetError_CdpKeyResult(LinkedNodeB* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_CdpKeyResult
 
 // @f4 0x14261d5f0
 namespace ns_bnet_Callback_GetStatus_CdpFileInfoResult {
@@ -2235,7 +2229,6 @@ void Target::bnet_Callback_SetData_UgcNotification(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_UgcNotification
 
 // @f4 0x1426390f0
-namespace ns_bnet_Callback_GetOperationId_UgcNotification {
 struct StorageView
 {
     const void* owner;
@@ -2248,7 +2241,6 @@ void* StorageView::bnet_Callback_GetOperationId_UgcNotification() const
 {
     return data;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_UgcNotification
 
 // @f4 0x142639240
 namespace ns_bnet_Callback_GetStatus_UgcNotification {
@@ -2714,7 +2706,6 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }   // namespace ns_bnet_Callback_BaseClone_BeamUserData
 
 // @f4 0x142653240
-namespace ns_bnet_Callback_GetError_BeamUserData {
 // A block whose fifth pointer slot sits at offset 0x28.
 struct OwnedBlockH {
     void* unk00;
@@ -2730,7 +2721,6 @@ void* bnet_Callback_GetError_BeamUserData(OwnedBlockH* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_BeamUserData
 
 // @f4 0x142653250
 // Answers the block's secondary link.
@@ -2740,7 +2730,6 @@ void* bnet_Callback_GetOperationId_BeamUserData(void** block)
 }
 
 // @f4 0x142653310
-namespace ns_bnet_Callback_MakePtr_BeamUserData {
 struct QueryResult;
 struct QueryRequest;
 struct QueryOptions;
@@ -2762,7 +2751,6 @@ QueryResult* QueryProvider::bnet_Callback_MakePtr_BeamUserData(QueryResult* resu
     Query(result, request, options, 0);
     return result;
 }
-}   // namespace ns_bnet_Callback_MakePtr_BeamUserData
 
 // @f4 0x1426533f0
 namespace ns_bnet_Callback_MoveData_BeamUserData {
@@ -2958,7 +2946,6 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }   // namespace ns_bnet_Callback_BaseClone_BeamAuthResult
 
 // @f4 0x142657bc0
-namespace ns_bnet_Callback_GetError_BeamAuthResult {
 // The block whose pointer field at offset 0x28 this accessor reads.
 struct OwnedBlockI {
     void* unk00;
@@ -2974,7 +2961,6 @@ void* bnet_Callback_GetError_BeamAuthResult(OwnedBlockI* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_BeamAuthResult
 
 // @f4 0x142657bd0
 // Answers the block's secondary link.
@@ -3523,7 +3509,6 @@ void Target::bnet_Callback_SetData_AccountInfoResult(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_AccountInfoResult
 
 // @f4 0x142660cb0
-namespace ns_bnet_Callback_GetOperationId_AccountInfoResult {
 // Stand-in for the object this getter reads; only the two leading pointers are known.
 class Unk {
 public:
@@ -3538,7 +3523,6 @@ void* Unk::bnet_Callback_GetOperationId_AccountInfoResult()
 {
     return unk08;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_AccountInfoResult
 
 // @f4 0x142660ce0
 namespace ns_bnet_Callback_GetStatus_AccountInfoResult {
@@ -3931,7 +3915,6 @@ void Target::bnet_Callback_SetData_ExternalIdAccountInfo(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_ExternalIdAccountInfo
 
 // @f4 0x142666480
-namespace ns_bnet_Callback_GetOperationId_ExternalIdAccountInfo {
 struct PointerView
 {
     void *field00;
@@ -3942,7 +3925,6 @@ void *bnet_Callback_GetOperationId_ExternalIdAccountInfo(const PointerView *obje
 {
     return object->value;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_ExternalIdAccountInfo
 
 // @f4 0x1426664f0
 namespace ns_bnet_Callback_GetStatus_ExternalIdAccountInfo {
@@ -4508,7 +4490,6 @@ void Object::bnet_Callback_SetData_ListItemsResult(Object2* apArg2)
 }   // namespace ns_bnet_Callback_SetData_ListItemsResult
 
 // @f4 0x142691730
-namespace ns_bnet_Callback_GetOperationId_ListItemsResult {
 class Class
 {
 public:
@@ -4526,7 +4507,6 @@ void *Class::bnet_Callback_GetOperationId_ListItemsResult(void)
 {
     return this->ptr08;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_ListItemsResult
 
 // @f4 0x142691780
 namespace ns_bnet_Callback_GetStatus_ListItemsResult {
@@ -4654,7 +4634,6 @@ void bnet_Callback_SetStatus_CMS(Object* apArg1)
 }   // namespace ns_bnet_Callback_SetStatus_CMS
 
 // @f4 0x142695180
-namespace ns_bnet_Callback_SetData_Status {
 // A value owned together with the routine that releases it.
 struct OwnedValue {
     void Swap(OwnedValue& other)
@@ -4696,7 +4675,6 @@ void ValueSlot::bnet_Callback_SetData_Status(OwnedValue& incoming)
     held.Swap(incoming);
     incoming.Reset();
 }
-}   // namespace ns_bnet_Callback_SetData_Status
 
 // @f4 0x142696680
 namespace ns_bnet_Callback_SetError_Status {
@@ -5250,7 +5228,6 @@ void* bnet_Callback_GetError_FixedString_40(UnkObject* self) {
 }   // namespace ns_bnet_Callback_GetError_FixedString_40
 
 // @f4 0x1426bff80
-namespace ns_bnet_Callback_GetError_CdpAuthenticationResult {
 struct CallbackView
 {
     void *field00;
@@ -5265,10 +5242,8 @@ void *bnet_Callback_GetError_CdpAuthenticationResult(const CallbackView *callbac
 {
     return callback->value;
 }
-}   // namespace ns_bnet_Callback_GetError_CdpAuthenticationResult
 
 // @f4 0x1426bffe0
-namespace ns_bnet_Callback_GetOperationId_FixedString_40 {
 // Stand-in for the object whose field at +0x08 is handed back.
 struct RefTarget {
     void* unk00;    // +0x00
@@ -5279,7 +5254,6 @@ void* bnet_Callback_GetOperationId_FixedString_40(RefTarget* self)
 {
     return self->ptr08;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_FixedString_40
 
 // @f4 0x1426bfff0
 namespace ns_bnet_Callback_GetOperationId_CdpAuthenticationResult {
@@ -5466,7 +5440,6 @@ void Target::bnet_Callback_SetData_BeamUserData(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_BeamUserData
 
 // @f4 0x1426c2350
-namespace ns_bnet_Callback_SetError_BeamUserData {
 // Stand-in for the object holding the pointer at +0x28.
 struct SlotTarget28 {
     void* unk00;    // +0x00
@@ -5481,7 +5454,6 @@ void bnet_Callback_SetError_BeamUserData(SlotTarget28* self, void* value)
 {
     self->ptr28 = value;
 }
-}   // namespace ns_bnet_Callback_SetError_BeamUserData
 
 // @f4 0x1426c2510
 namespace ns_bnet_Callback_SetStatus_BeamUserData {
@@ -5739,7 +5711,6 @@ void TextHolder6dd4d0::bnet_Callback_SetData_FixedString_40(TextBuffer6dd4d0* a_
 }   // namespace ns_bnet_Callback_SetData_FixedString_40
 
 // @f4 0x1426ddbe0
-namespace ns_bnet_Callback_SetError_FixedString_40 {
 // Stand-in for the object holding the pointer at +0x60.
 struct SlotTarget60 {
     void* unk00;    // +0x00
@@ -5761,7 +5732,6 @@ void bnet_Callback_SetError_FixedString_40(SlotTarget60* self, void* value)
 {
     self->ptr60 = value;
 }
-}   // namespace ns_bnet_Callback_SetError_FixedString_40
 
 // @f4 0x1426ddda0
 namespace ns_bnet_Callback_SetStatus_FixedString_40 {

@@ -16,7 +16,6 @@
 #include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1402e12c0
-namespace ns_BGSAddonNode_Load {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -212,7 +211,6 @@ bool __fastcall Form::Load(File* file) {
     }
     return true;
 }
-}   // namespace ns_BGSAddonNode_Load
 
 // @f4 0x1402e17a0
 namespace ns_BGSAddonNode_AddMasterParticleSystemToManager {

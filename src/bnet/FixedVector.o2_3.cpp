@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1426b90d0
-namespace ns_bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_push_back {
 struct DynArray_1426b7280
 {
     uint8_t* begin;
@@ -47,4 +46,3 @@ void bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_push_back(Dyn
     }
     ++array->count;
 }
-}   // namespace ns_bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_push_back

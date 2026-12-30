@@ -1882,7 +1882,6 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 }   // namespace ns_ViewCaster_lambda_f4ea12b0_operator_call
 
 // @f4 0x1409e2330
-namespace ns_IsPreferrablePickTarget {
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
 // src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
@@ -1893,7 +1892,6 @@ bool IsPreferrablePickTarget(void* first, void* second)
     }
     return false;
 }
-}   // namespace ns_IsPreferrablePickTarget
 
 // @f4 0x1409e2380
 namespace ns_ViewCaster_lambda_49e2f1db_operator_call {
@@ -2891,7 +2889,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor()
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor
 
 // @f4 0x1409e3980
-namespace ns_hkRefPtr_hknpSphereShape_operator_assign {
 void hkRefPtr_hknpSphereShape_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2915,7 +2912,6 @@ void hkRefPtr_hknpSphereShape_operator_assign(SharedObject** slot, SharedObject*
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpSphereShape_operator_assign
 
 // @f4 0x1409e3a40
 namespace ns_ViewCasterUpdateData_operator_assign {
@@ -2988,7 +2984,6 @@ SnapshotData& SnapshotData::ViewCasterUpdateData_operator_assign(const SnapshotD
 }   // namespace ns_ViewCasterUpdateData_operator_assign
 
 // @f4 0x1409e3ab0
-namespace ns_BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne {
 class NiObject {
 public:
     bool BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* other);
@@ -3000,7 +2995,6 @@ bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator
 {
     return vtable != other->vtable;
 }
-}   // namespace ns_BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne
 
 // @f4 0x1409e3ac0
 namespace ns_BSTArray_operator_index_BSTValueRequestEvent {
@@ -3035,7 +3029,6 @@ uint64_t* Object::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uin
 }   // namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e3ae0
-namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_mul {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0
@@ -3046,7 +3039,6 @@ void* BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_mul(const Fie
 {
     return holder->field;
 }
-}   // namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_mul
 
 // @f4 0x1409e3af0
 namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc {
@@ -3062,23 +3054,18 @@ uintptr_t BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc(Objec
 }   // namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc
 
 // @f4 0x1409e3b00
-namespace ns_ArrayEqualFunctor_operator_call_BSTValueRequestEvent {
 bool ArrayEqualFunctor_operator_call_BSTValueRequestEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_BSTValueRequestEvent
 
 // @f4 0x1409e3b10
-namespace ns_ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent {
 bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e3b20
-namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3101,7 +3088,6 @@ void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint3
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent
 
 // @f4 0x1409e3b70
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_scalar_deleting_dtor {
@@ -4082,7 +4068,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storag
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e4cc0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent {
 void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4096,7 +4081,6 @@ void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint3
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e4d20
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValue {
@@ -4158,7 +4142,6 @@ void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
 }
 
 // @f4 0x1409e4da0
-namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster {
 uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
@@ -4170,10 +4153,8 @@ uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_
     *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
     return value2;
 }
-}   // namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster
 
 // @f4 0x1409e4db0
-namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2 {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -4189,7 +4170,6 @@ extern "C" void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2(TargetStruct*
         self->unk04 = 1;
     }
 }
-}   // namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2
 
 // @f4 0x1409e4dc0
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValueIfDifferent {
@@ -4493,7 +4473,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ViewCaster
 
 // @f4 0x142a74b20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ViewCaster {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4506,7 +4485,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ViewCaster
 
 // @f4 0x142a74b70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
@@ -4608,7 +4586,6 @@ void init_DEG_1_ViewCaster()
 }   // namespace ns_init_DEG_1_ViewCaster
 
 // @f4 0x142a74c30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster {
 extern unsigned char EmptyIdentifierSC_ViewCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4616,7 +4593,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ViewCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster
 
 // @f4 0x142a74e60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster {

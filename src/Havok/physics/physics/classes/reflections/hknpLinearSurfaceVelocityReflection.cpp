@@ -71,7 +71,6 @@ Object* hknpLinearSurfaceVelocity_ctor(Object* apArg1)
 }   // namespace ns_hknpLinearSurfaceVelocity_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e06410
-namespace ns_hknpLinearSurfaceVelocity_operator_new_hknpLinearSurfaceVelocityReflection {
 // src: PC_PDB_2019 0x141e06410
 class hknpLinearSurfaceVelocity {
 public:
@@ -82,7 +81,6 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpLinearSurfaceVelocity_operator_new_hknpLinearSurfaceVelocityReflection
 
 // @f4 0x142b10ed0
 extern unsigned char hknpLinearSurfaceVelocityEnums[];
@@ -98,7 +96,6 @@ void init_hknpLinearSurfaceVelocityClass()
 }
 
 // @f4 0x142b10f40
-namespace ns_init_hknpLinearSurfaceVelocityClass_Members {
 extern uint64_t hknpSurfaceVelocitySpaceEnum;
 extern uint64_t hknpLinearSurfaceVelocityClass_Members_0_m_enum;
 extern uint64_t hknpLinearSurfaceVelocityProjectMethodEnum;
@@ -109,7 +106,6 @@ void init_hknpLinearSurfaceVelocityClass_Members() {
     hknpLinearSurfaceVelocityClass_Members_0_m_enum = hknpSurfaceVelocitySpaceEnum;
     hknpLinearSurfaceVelocityClass_Members_1_m_enum = hknpLinearSurfaceVelocityProjectMethodEnum;
 }
-}   // namespace ns_init_hknpLinearSurfaceVelocityClass_Members
 
 // @f4 0x142b10f60
 namespace ns_init_hknpLinearSurfaceVelocityTypeInfo {

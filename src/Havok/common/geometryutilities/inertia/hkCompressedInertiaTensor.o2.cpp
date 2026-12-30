@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x14174e400
-namespace ns_hkDiagonalizedMassProperties_unpack {
 class __declspec(align(16)) hkVector4f
 {
 public:
@@ -74,4 +73,3 @@ void hkDiagonalizedMassProperties::unpack(hkMassProperties* props) const
     props->m_mass = mass;
     props->m_centerOfMass.m_quad = com;
 }
-}   // namespace ns_hkDiagonalizedMassProperties_unpack

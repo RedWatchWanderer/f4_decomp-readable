@@ -58,7 +58,6 @@ bool PipboySpecialMenu_lambda_4b841932_operator_call(void* context, ManagedObjec
 }   // namespace ns_PipboySpecialMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b9db90
-namespace ns_PipboySpecialMenu_ctor {
 // Base constructor of the object.
 void PipboySubMenu_ctor(ConstructedObject* object);
 
@@ -71,7 +70,6 @@ ConstructedObject* PipboySpecialMenu_ctor(ConstructedObject* object)
     object->vtable = &PipboySpecialMenu_vftable;
     return object;
 }
-}   // namespace ns_PipboySpecialMenu_ctor
 
 // @f4 0x140b9e150
 namespace ns_PipboySpecialMenu_lambda_a14ac271_operator_call {
@@ -167,7 +165,6 @@ bool PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl(ManagedObject* const& o
 }
 
 // @f4 0x140b9e380
-namespace ns_PipboySpecialData_ForEachSpecial_lambda_6d65ffce {
 extern "C" uint32_t PipboyArray_GetSize(const void* obj);
 extern "C" void PipboySpecialMenu_lambda_6d65ffce_operator_call(void* self, void* item);
 
@@ -194,10 +191,8 @@ extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue
         } while (i < PipboyArray_GetSize(self->unkA0));
     }
 }
-}   // namespace ns_PipboySpecialData_ForEachSpecial_lambda_6d65ffce
 
 // @f4 0x140b9e3f0
-namespace ns_PipboyObject_GetPrimitiveMember_PipboySpecialMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
@@ -242,10 +237,8 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_PipboyObject_GetPrimitiveMember_PipboySpecialMenu
 
 // @f4 0x140b9e480
-namespace ns_PipboySpecialMenu_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -287,7 +280,6 @@ void* ScalarDeletingDestructor(PipboySpecialMenu* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboySpecialMenu_scalar_deleting_dtor
 
 // @f4 0x142a89400
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu {
@@ -310,7 +302,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu
 
 // @f4 0x142a89430
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySpecialMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -318,10 +309,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySpecialMenu
 
 // @f4 0x142a89440
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboySpecialMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -334,7 +323,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboySpecialMenu
 
 // @f4 0x142a89490
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu {
@@ -391,7 +379,6 @@ void init_DEG_1_PipboySpecialMenu()
 }
 
 // @f4 0x142a89500
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu {
 extern unsigned char EmptyIdentifierSC_PipboySpecialMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -399,7 +386,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboySpecialMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu
 
 // @f4 0x142a89510
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboySpecialMenu {

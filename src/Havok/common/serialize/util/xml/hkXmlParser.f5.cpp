@@ -6,7 +6,6 @@
 
 // @f4 0x141943f50
 #pragma push_macro("RETURN_FAILURE_IF")
-namespace ns_hkXmlParser_nextNode {
 // hkXmlParser::nextNode: returns the next XML node from a stream, buffering character
 // data until a real tag follows it.
 // Written after the Havok 2013.2 source (hkXmlParser.cpp) and the Havok 2014.1.0 SDK
@@ -270,5 +269,4 @@ hkResult hkXmlParser::nextNode(Node** ret, hkStreamReader* reader)
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_hkXmlParser_nextNode
 #pragma pop_macro("RETURN_FAILURE_IF")

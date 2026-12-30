@@ -237,7 +237,6 @@ void BSPathEventManager::TriggerEvents(const BSPathingRequest* apRequest, bool a
 }   // namespace ns_BSPathEventManager_TriggerEvents
 
 // @f4 0x142532f60
-namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathEventManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -249,7 +248,6 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSPathEventManager(uint64_t* value, uint32
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathEventManager
 
 // @f4 0x142532f80
 namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager {
@@ -273,7 +271,6 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager(Key** key, 
 }   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager
 
 // @f4 0x142532fe0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -322,10 +319,8 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray
 
 // @f4 0x1425330b0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -361,7 +356,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BST
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager
 
 // @f4 0x142533120
 namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_uint {
@@ -991,7 +985,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, c
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray
 
 // @f4 0x142533d20
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingRequest_BSTArray {
 // BSTScatterTableEntry<BSPathingRequest*, BSTArray<uint,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry {
     void* key;
@@ -1026,7 +1019,6 @@ BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* BSPathingRequestBSTArray
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingRequest_BSTArray
 
 // @f4 0x142533d80
 namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManager {

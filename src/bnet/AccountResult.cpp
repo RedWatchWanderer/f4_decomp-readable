@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426bef50
-namespace ns_bnet_AccountResult_dtor {
 
 struct OwnedPointer
 {
@@ -30,4 +29,3 @@ void bnet_AccountResult_dtor(Holder* h)
     h->~Holder();
 }
 
-}   // namespace ns_bnet_AccountResult_dtor

@@ -6,7 +6,6 @@
 // @f4 0x141fa6380
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_ctor {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 class hkaBone;
@@ -72,6 +71,5 @@ Remapper::Remapper(const hkaSkeleton &s, const hkaAnimationBinding &b,
     m_floatTrackFromSlot[m_binding.m_floatTrackToFloatSlotIndices[i]] = i;
 }
 }
-}   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_ctor
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

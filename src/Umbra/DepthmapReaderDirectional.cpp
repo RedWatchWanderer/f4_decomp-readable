@@ -6,7 +6,6 @@
 #include <atomic>
 
 // @f4 0x1428a71f0
-namespace ns_Umbra_DepthmapReaderDirectional_ctor {
 namespace Umbra {
 struct Vector3 {
     float v[3];
@@ -80,4 +79,3 @@ DepthmapReaderDirectional::DepthmapReaderDirectional(const Vector3& direction)
     coords.face = result.face;
 }
 }
-}   // namespace ns_Umbra_DepthmapReaderDirectional_ctor

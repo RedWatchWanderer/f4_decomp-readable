@@ -56,7 +56,6 @@ extern "C" Obj_142672740* bnet_EntitlementsType_BaseMapping_ctor(Obj_142672740* 
 }   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor
 
 // @f4 0x142672d70
-namespace ns_bnet_EntitlementsType_BaseMapping_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);   // free routine
 
 struct Buffer_142672d70
@@ -104,7 +103,6 @@ public:
 Object_142672d70::~Object_142672d70()
 {
 }
-}   // namespace ns_bnet_EntitlementsType_BaseMapping_dtor
 
 // @f4 0x1426733e0
 namespace ns_bnet_EntitlementsType_BaseMapping_operator_assign {

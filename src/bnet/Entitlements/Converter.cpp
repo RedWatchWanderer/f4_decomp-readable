@@ -4,7 +4,6 @@
 #include <vector>
 
 // @f4 0x1426cb070
-namespace ns_bnet_Entitlements_Converter_ConvertBaseMapping {
 namespace bnet {
 class ElementNode;
 class ErrorMessage;
@@ -108,7 +107,6 @@ bool ConvertBaseMapping(const ElementNode* node, BaseMapping& mapping, BNetError
     return true;
 }
 }
-}   // namespace ns_bnet_Entitlements_Converter_ConvertBaseMapping
 
 // @f4 0x1426cb2e0
 namespace ns_bnet_Entitlements_Converter_ConvertCategory {

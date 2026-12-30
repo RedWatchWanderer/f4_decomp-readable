@@ -14,7 +14,6 @@ void NiMemManager_SDMShutdown()
 }
 
 // @f4 0x141b3f3f0
-namespace ns_NiMemManager_VerifyAddress {
 
 
 extern NiMemManager* NiMemManager_ms_pkMemManager;  // NiMemManager::ms_pkMemManager
@@ -24,7 +23,6 @@ bool NiMemManager_VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAd
 {
     return NiMemManager_ms_pkMemManager->m_pkAllocator->VerifyAddress(pvMemory);
 }
-}   // namespace ns_NiMemManager_VerifyAddress
 
 // @f4 0x141b3f410
 void *NiMemManager_ctor(void *object) {

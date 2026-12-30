@@ -56,7 +56,6 @@ DispatchObject* OpenEffect_ctor(DispatchObject* self)
 }   // namespace ns_OpenEffect_ctor
 
 // @f4 0x140c78920
-namespace ns_OpenEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -93,10 +92,8 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_OpenEffect_Instantiate
 
 // @f4 0x140c789e0
-namespace ns_OpenEffect_Start {
 class OpenEffectReference;
 
 // src: reasoned layout from this function: the effect's magic target (slot 2 its reference, slot 3 a state test)
@@ -134,7 +131,6 @@ void OpenEffect_Start(OpenEffectView* effect)
         }
     }
 }
-}   // namespace ns_OpenEffect_Start
 
 // @f4 0x140c78a70
 namespace ns_CheckOpenEffectTarget {
@@ -391,7 +387,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_OpenEf
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_OpenEffect
 
 // @f4 0x142a97630
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_OpenEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -399,7 +394,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_O
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_OpenEffect
 
 // @f4 0x142a97640
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect {
@@ -471,7 +465,6 @@ void init_DEG_1_OpenEffect()
 }   // namespace ns_init_DEG_1_OpenEffect
 
 // @f4 0x142a976c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_OpenEffect {
 extern unsigned char EmptyIdentifierSC_OpenEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -479,7 +472,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_OpenEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_OpenEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_OpenEffect
 
 // @f4 0x142a976d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_OpenEffect {
@@ -569,7 +561,6 @@ void init_bhkConvert_vHk2BSScaleSC_OpenEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_OpenEffect
 
 // @f4 0x142bd5a70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_OpenEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -584,7 +575,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_OpenEffect
 
 // @f4 0x142bd5ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect {

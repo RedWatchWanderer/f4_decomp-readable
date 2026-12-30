@@ -421,7 +421,6 @@ void MuzzleFlash_Update(Object* apArg1, float apArg2, void* apArg3)
 }   // namespace ns_MuzzleFlash_Update
 
 // @f4 0x140fc7920
-namespace ns_MuzzleFlash_Enable {
 __m128 MuzzleFlash_Enable(uint64_t self)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x4);
@@ -435,7 +434,6 @@ __m128 MuzzleFlash_Enable(uint64_t self)
     }
     return _mm_setzero_ps();
 }
-}   // namespace ns_MuzzleFlash_Enable
 
 // @f4 0x140fc7950
 namespace ns_MuzzleFlash_AttachLight {
@@ -817,7 +815,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Muzzle
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash
 
 // @f4 0x142ab59c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MuzzleFlash {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -825,7 +822,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MuzzleFlash
 
 // @f4 0x142ab59d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash {
@@ -912,7 +908,6 @@ void init_DEG_1_MuzzleFlash()
 }   // namespace ns_init_DEG_1_MuzzleFlash
 
 // @f4 0x142ab5a70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MuzzleFlash {
 extern unsigned char EmptyIdentifierSC_MuzzleFlash[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -920,7 +915,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MuzzleFlash()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MuzzleFlash, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MuzzleFlash
 
 // @f4 0x142ab5a80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MuzzleFlash {

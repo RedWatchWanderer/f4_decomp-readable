@@ -289,7 +289,6 @@ float hkDisplayCone_getAngle(Object* apArg1)
 }   // namespace ns_hkDisplayCone_getAngle
 
 // @f4 0x141aa9ce0
-namespace ns_hkDisplayCone_getNumSegments {
 struct Record
 {
     unsigned __int64 unk00;
@@ -316,7 +315,6 @@ int hkDisplayCone_getNumSegments(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkDisplayCone_getNumSegments
 
 // @f4 0x141aa9cf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

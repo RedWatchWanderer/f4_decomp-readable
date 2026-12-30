@@ -50,7 +50,6 @@ extern "C" void TESClimate_dtor(TESClimate* self)
 }   // namespace ns_TESClimate_dtor
 
 // @f4 0x140398980
-namespace ns_TESClimate_InitializeData {
 struct ClimateMoonFlags {
   uint8_t moons : 2;
   uint8_t phaseLength : 4;
@@ -65,7 +64,6 @@ void ResetClimateTiming(void *climate) {
   moon->phaseLength = 0;
   moon->moons = 3;
 }
-}   // namespace ns_TESClimate_InitializeData
 
 // @f4 0x1403989b0
 namespace ns_TESClimate_Load {
@@ -761,7 +759,6 @@ OBJECT_TYPE GetTESClimateFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectType
 
 // @f4 0x1403994a0
-namespace ns_Sky_InvalidateCachedValues {
 struct Object
 {
     void Sky_InvalidateCachedValues();
@@ -775,7 +772,6 @@ void Object::Sky_InvalidateCachedValues()
 {
     flags |= 0x7e00;
 }
-}   // namespace ns_Sky_InvalidateCachedValues
 
 // @f4 0x1403994b0
 namespace ns_BSSimpleList_WeatherEntry_RemoveAll {
@@ -857,7 +853,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCli
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESClimate
 
 // @f4 0x1429cb2e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESClimate {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -865,7 +860,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESClimate
 
 // @f4 0x1429cb2f0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate();
@@ -890,7 +884,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate
 
 // @f4 0x1429cb310
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate {
 extern unsigned char EmptyIdentifierSC_TESClimate[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -898,7 +891,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESClimate, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate
 
 // @f4 0x1429cb320
 namespace ns_init_sClimateFactory {

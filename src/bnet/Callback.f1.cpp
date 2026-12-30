@@ -3,7 +3,6 @@
 #include <utility>
 
 // @f4 0x1425fd700
-namespace ns_bnet_Callback_DefaultData_SessionAuthResult {
 void bnet_SessionAuthResult_operator_assign(void* self, void* arg);
 void bnet_SessionAuthResult_dtor(void* obj);
 
@@ -22,10 +21,8 @@ struct Target {
 void bnet_Callback_DefaultData_SessionAuthResult(Target* self) {
     bnet_SessionAuthResult_operator_assign(&self->field, _bnet_SessionAuthResult_ctor_2());
 }
-}   // namespace ns_bnet_Callback_DefaultData_SessionAuthResult
 
 // @f4 0x1426bce70
-namespace ns_bnet_Callback_DefaultData_FixedString_40 {
 typedef void (*FreeFunc)(void*);
 extern FreeFunc bnet_impl_detail_ToValue_ctor_helper;
 
@@ -79,4 +76,3 @@ void Object::bnet_Callback_DefaultData_FixedString_40()
 	pool.Reset();
 	pool.bnet_impl_detail_FixedString_Append_40_uint64(temp.text, 0);
 }
-}   // namespace ns_bnet_Callback_DefaultData_FixedString_40

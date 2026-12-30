@@ -20,7 +20,6 @@ void cleanupLoadedObjecthkbGeneratorPartitionInfo()
 }
 
 // @f4 0x1419cbdc0
-namespace ns_hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419cbdc0  hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag flag)
 struct hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag
 {
@@ -30,7 +29,6 @@ struct hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag
 hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag::hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419cbdd0
 namespace ns_hkbGeneratorPartitionInfo_operator_delete {

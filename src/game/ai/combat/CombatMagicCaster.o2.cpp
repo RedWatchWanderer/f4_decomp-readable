@@ -771,7 +771,6 @@ int32_t CombatMagicCaster_lambda_2bae8ffb_operator_call(void** owner)
 }   // namespace ns_CombatMagicCaster_lambda_2bae8ffb_operator_call
 
 // @f4 0x141059d50
-namespace ns_GetEffectMagnitudeStandard {
 // Same code as 0x1401d0fe0 (matched). Original name unknown.
 
 extern void EffectItem_GetMagnitude(void* value);
@@ -780,10 +779,8 @@ void GetEffectMagnitudeStandard(void*, void* value)
 {
     EffectItem_GetMagnitude(value);
 }
-}   // namespace ns_GetEffectMagnitudeStandard
 
 // @f4 0x141059d60
-namespace ns_GetEffectMagnitudeCost {
 struct Record_141059d60
 {
     unsigned char unknown[0x18];
@@ -794,7 +791,6 @@ float GetEffectMagnitudeCost(void*, const Record_141059d60* self)
 {
     return self->value;
 }
-}   // namespace ns_GetEffectMagnitudeCost
 
 // @f4 0x141059d70
 namespace ns_GetEffectScoreStandard {
@@ -982,7 +978,6 @@ float GetEffectScoreDamageStaminaMagicka(Context_141059e00* context, void* apEff
 }   // namespace ns_GetEffectScoreDamageStaminaMagicka
 
 // @f4 0x141059eb0
-namespace ns_GetEffectScoreScript {
 struct Data_141059eb0 { unsigned char unknown[0x164]; float value; };
 struct Record_141059eb0 { unsigned char unknown[0x10]; Data_141059eb0* data; };
 
@@ -990,7 +985,6 @@ float GetEffectScoreScript(void*, const Record_141059eb0* self)
 {
     return self->data->value;
 }
-}   // namespace ns_GetEffectScoreScript
 
 // @f4 0x141059fb0
 namespace ns_CheckForHostileCasterFunctor_operator_call {
@@ -3119,7 +3113,6 @@ void Actor_ForEachMagicCaster_CheckForHostileCasterFunctor(Object* apArg1, Objec
 }   // namespace ns_Actor_ForEachMagicCaster_CheckForHostileCasterFunctor
 
 // @f4 0x14105cea0
-namespace ns_BSTScatterTableKernel_GetAt_CombatMagicCaster {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -3159,7 +3152,6 @@ bool BSTScatterTableKernel_GetAt_CombatMagicCaster(HashTable* table, HashEntry* 
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatMagicCaster
 
 // @f4 0x14105cf10
 namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData {
@@ -3202,7 +3194,6 @@ void BSTScatterTableBase_KillTable_CombatMagicEffectData(PoolOwner* owner, void 
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData
 
 // @f4 0x14105cfd0
-namespace ns_CombatObjectT_Load_CombatInventoryItemMagic {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3225,7 +3216,6 @@ void CombatObjectT_Load_CombatInventoryItemMagic(void* apThis, RefCounted** apOu
 			pOld->DeleteThis();
 	}
 }
-}   // namespace ns_CombatObjectT_Load_CombatInventoryItemMagic
 
 // @f4 0x14105d010
 namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor {

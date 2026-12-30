@@ -471,7 +471,6 @@ bool Item::CheckLevel(unsigned char aucTestLevel) const
 }   // namespace ns_BGSMod_Template_Item_CheckLevel
 
 // @f4 0x140050bd0
-namespace ns_BGSMod_Template_Item_GetParentItem {
 // Looks up an element by index; null for a missing table or the sentinel index. // src: reasoned name
 
 struct EntryTable {
@@ -490,10 +489,8 @@ void* LookupElement(void* self)
     }
     return result;
 }
-}   // namespace ns_BGSMod_Template_Item_GetParentItem
 
 // @f4 0x140050c00
-namespace ns_BGSMod_Template_Item_IsDescendantOf {
 struct Node;
 struct NodeTable
 {
@@ -536,7 +533,6 @@ bool BGSMod_Template_Item_IsDescendantOf(const Node* node, const Node* ancestor)
     }
     return found;
 }
-}   // namespace ns_BGSMod_Template_Item_IsDescendantOf
 
 // @f4 0x140050c80
 namespace ns_BGSMod_Template_Item_Set {
@@ -1270,7 +1266,6 @@ uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* o
 }   // namespace ns_BGSMod_Template_lambda_28742b73_operator_call
 
 // @f4 0x140051e10
-namespace ns_BGSMod_Template_lambda_65b5a54b_operator_call {
 // BGSMod_Template_lambda_65b5a54b_operator_call
 // <lambda_65b5a54b8964b25f612e3b6b1459c04e>::operator()  // src: PDB 1.10.155
 
@@ -1303,7 +1298,6 @@ void BGSMod_Template_lambda_65b5a54b_operator_call(ChoiceClosure* self) {
     unsigned int index = BSRandom::UnsignedInt(data->countReload);
     *self->result = data->values[index];
 }
-}   // namespace ns_BGSMod_Template_lambda_65b5a54b_operator_call
 
 // @f4 0x140051e80
 namespace ns_BGSMod_Template_lambda_eeafc5c1_operator_call {
@@ -1645,7 +1639,6 @@ void BGSMod::Template::Item::ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1400522d0
-namespace ns_RandomElement_unsigned_int_BSScrapArrayAllocator {
 struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
 struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
 extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
@@ -1656,7 +1649,6 @@ uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
     uint32_t index = BSRandom_UnsignedInt_uint(array->elements.size);
     return static_cast<uint32_t*>(array->allocator.data) + index;
 }
-}   // namespace ns_RandomElement_unsigned_int_BSScrapArrayAllocator
 
 // @f4 0x140052320
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_ctor {
@@ -2035,7 +2027,6 @@ TemplateItems* BGSMod_Template_Items_scalar_deleting_dtor(TemplateItems* self, i
 }   // namespace ns_BGSMod_Template_Items_scalar_deleting_dtor
 
 // @f4 0x140052790
-namespace ns_TESFullName_scalar_deleting_dtor {
 extern "C" {
     void BSFixedStringCS_dtor(void* p);
     extern void* BaseFormComponent_vftable;
@@ -2058,7 +2049,6 @@ Obj* TESFullName_scalar_deleting_dtor(Obj* self, uint32_t b)
     }
     return self;
 }
-}   // namespace ns_TESFullName_scalar_deleting_dtor
 
 // @f4 0x140052800
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add {
@@ -2127,15 +2117,12 @@ void BGSMod_Template_Items_CopyComponent()
 }
 
 // @f4 0x1400528e0
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400528f0
-namespace ns_BGSMod_Template_Item_GetData {
 extern void BGSMod_Container_GetData(void*);
 
 struct S { char pad[0x34]; uint8_t f34; char rest[0x20]; };
@@ -2167,14 +2154,11 @@ D* BGSMod_Template_Item_GetData(S* self, D* dst)
     BGSMod_Container_GetData(src);
     return dst;
 }
-}   // namespace ns_BGSMod_Template_Item_GetData
 
 // @f4 0x140052960
-namespace ns_BGSMod_Template_Items_GetFormComponentType {
 // BGSMod_Template_Items_GetFormComponentType: returns the constant 0x544a424f.
 // src: reasoned â€” immediate-return shape.
 int BGSMod_Template_Items_GetFormComponentType(void* self) { return 0x544a424f; }
-}   // namespace ns_BGSMod_Template_Items_GetFormComponentType
 
 // @f4 0x140052970
 namespace ns_TESFile_GetFormVersion {
@@ -2314,16 +2298,13 @@ extern "C" void BGSMod_Template_Items_InitializeDataComponent(BGSMod::Template::
 }   // namespace ns_BGSMod_Template_Items_InitializeDataComponent
 
 // @f4 0x140052a40
-namespace ns_BSStreamer_ScrapAllocator_QBuffer {
 // src: reasoned; reads the pointer the object starts with.
 void* BSStreamer_ScrapAllocator_QBuffer(void* const* self)
 {
     return self[0];
 }
-}   // namespace ns_BSStreamer_ScrapAllocator_QBuffer
 
 // @f4 0x140052a50
-namespace ns_BGSMod_Template_Item_QDefault {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030; short f034; char f036;
     unsigned char value;
@@ -2336,7 +2317,6 @@ bool BGSMod_Template_Item_QDefault(Self* self)
         return true;
     return false;
 }
-}   // namespace ns_BGSMod_Template_Item_QDefault
 
 // @f4 0x140052a60
 // src: reasoned; reads the 32-bit field at 8.
@@ -2346,7 +2326,6 @@ uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 }
 
 // @f4 0x140052a70
-namespace ns_BGSMod_Template_Item_QParent {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2360,10 +2339,8 @@ struct UnkObject {
 unsigned int BGSMod_Template_Item_QParent(UnkObject* self) {
     return self->unk30;
 }
-}   // namespace ns_BGSMod_Template_Item_QParent
 
 // @f4 0x140052a80
-namespace ns_BGSKeyword_QRestrictedKeyword {
 struct Record
 {
     unsigned __int64 unk00;
@@ -2375,10 +2352,8 @@ unsigned char BGSKeyword_QRestrictedKeyword(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 15);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BGSKeyword_QRestrictedKeyword
 
 // @f4 0x140052a90
-namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset {
 // A cursor that remembers where it started.
 struct Cursor {
     void* current;
@@ -2393,7 +2368,6 @@ void Cursor::BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset()
 {
     saved = current;
 }
-}   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset
 
 // @f4 0x140052aa0
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize {
@@ -2416,7 +2390,6 @@ void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t newSize)
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1429a28e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template {
 extern unsigned char EmptyIdentifierSC_BGSMod_Template[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2424,4 +2397,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMod_Template, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template

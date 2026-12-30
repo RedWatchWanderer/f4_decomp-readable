@@ -333,7 +333,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugT
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods
 
 // @f4 0x142a75310
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DebugTextMods {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -341,7 +340,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DebugTextMods
 
 // @f4 0x142a75320
 void atexit_atonexit(void* object);
@@ -407,7 +405,6 @@ void init_DEG_1_DebugTextMods()
 }   // namespace ns_init_DEG_1_DebugTextMods
 
 // @f4 0x142a753a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DebugTextMods {
 extern unsigned char EmptyIdentifierSC_DebugTextMods[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -415,7 +412,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DebugTextMods()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DebugTextMods, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DebugTextMods
 
 // @f4 0x142a753b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods {
@@ -500,7 +496,6 @@ void init_bhkConvert_vHk2BSScaleSC_DebugTextMods()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DebugTextMods
 
 // @f4 0x142bc6c30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -515,7 +510,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods
 
 // @f4 0x142bc6c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods {

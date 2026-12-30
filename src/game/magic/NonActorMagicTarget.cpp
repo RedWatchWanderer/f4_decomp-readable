@@ -40,7 +40,6 @@ void NonActorMagicTarget_SetTargetStatsObject(UnkObject* self, void* value) {
 }   // namespace ns_NonActorMagicTarget_SetTargetStatsObject
 
 // @f4 0x140c783f0
-namespace ns_NonActorMagicTarget_AddTarget {
 uint8_t MagicTarget_AddTarget(void*);
 void MagicTarget_UpdateTarget(void*, float);
 
@@ -52,7 +51,6 @@ uint32_t NonActorMagicTarget_AddTarget(void* object)
     }
     return result;
 }
-}   // namespace ns_NonActorMagicTarget_AddTarget
 
 // @f4 0x140c78430
 namespace ns_NonActorMagicTarget_CanAddActiveEffect {
@@ -80,14 +78,12 @@ void* NonActorMagicTarget_GetActiveEffectList(UnkObject* self) {
 }   // namespace ns_NonActorMagicTarget_GetActiveEffectList
 
 // @f4 0x140c78450
-namespace ns_NonActorMagicTarget_lambda_de97b4e3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* NonActorMagicTarget_lambda_de97b4e3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_NonActorMagicTarget_lambda_de97b4e3_ctor
 
 // @f4 0x140c78460
 namespace ns_NonActorMagicTarget_lambda_de97b4e3_operator_call {
@@ -185,7 +181,6 @@ bool NonActorMagicTarget_lambda_191cc6a1_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_NonActorMagicTarget_lambda_191cc6a1_helper_func_cdecl
 
 // @f4 0x140c78690
-namespace ns_ActiveEffectList_ctor {
 void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
 
@@ -197,7 +192,6 @@ char* ActiveEffectList_ctor(char* self)
     *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
     return self;
 }
-}   // namespace ns_ActiveEffectList_ctor
 
 // @f4 0x140c786e0
 namespace ns_ActiveEffectList_dtor {
@@ -330,7 +324,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget
 
 // @f4 0x142a975c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NonActorMagicTarget {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -338,7 +331,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NonActorMagicTarget
 
 // @f4 0x142a975d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagicTarget {
@@ -365,7 +357,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicT
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget
 
 // @f4 0x142a975f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicTarget {
 extern unsigned char EmptyIdentifierSC_NonActorMagicTarget[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -373,7 +364,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicTarget()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NonActorMagicTarget, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicTarget
 
 // @f4 0x142bd59f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget {

@@ -2206,7 +2206,6 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun
 
 // @f4 0x140894420
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReload {
 struct QueuedCallback
 {
     uint8_t unk00;
@@ -2257,7 +2256,6 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
     new (data + position.offset) QueuedEntry();
     return position;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReload
 
 // @f4 0x140894640
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker {

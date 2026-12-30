@@ -44,7 +44,6 @@ hkUnionFind::hkUnionFind(hkFixedArray<int>& parents, int numnode)
 }   // namespace ns_hkUnionFind_ctor
 
 // @f4 0x1418e38a0
-namespace ns_hkUnionFind_clear {
 struct ItemList
 {
     int* items;
@@ -70,7 +69,6 @@ void hkUnionFind_clear(IndexSet* set)
     set->flag = 1;
     set->lastValue = -1;
 }
-}   // namespace ns_hkUnionFind_clear
 
 // @f4 0x1418e38f0
 namespace ns_hkUnionFind_addEdge {
@@ -171,7 +169,6 @@ hkResult hkUnionFind::assignGroups( hkArray<int>& elementsPerGroup )
 }   // namespace ns_hkUnionFind_assignGroups
 
 // @f4 0x1418e3e10
-namespace ns_hkUnionFind_moveBiggestGroupToIndexZero {
 struct BucketSorter {
     hkArray<int>* m_keys;
     int m_numKeys;
@@ -206,7 +203,6 @@ int BucketSorter::moveLargestToFront(hkArray<int>& counts) {
     }
     return maxIdx;
 }
-}   // namespace ns_hkUnionFind_moveBiggestGroupToIndexZero
 
 // @f4 0x1418e3fd0
 namespace ns_hkUnionFind_findRootOfNode {
@@ -275,7 +271,6 @@ void hkUnionFind::hkUnionFind_unionRoots(int r1, int r2) {
 }   // namespace ns_hkUnionFind_unionRoots
 
 // @f4 0x1418e40a0
-namespace ns_hkUnionFind_merge {
 struct IntArrayHolder {
     int* data;
 };
@@ -302,7 +297,6 @@ void hkUnionFind_merge(IntTarget* target, IntSource* source)
             hkUnionFind_addEdge(target, i, value);
     }
 }
-}   // namespace ns_hkUnionFind_merge
 
 // @f4 0x1418e4110
 namespace ns_hkUnionFind_collapseTree {
@@ -383,7 +377,6 @@ void hkUnionFind::hkUnionFind_unionRoots_2(int r1, int r2) {
 }   // namespace ns_hkUnionFind_unionRoots_2
 
 // @f4 0x1418e4300
-namespace ns_hkArray_int_hkContainerHeapAllocator_trySetSize {
 struct HashSlot;
 struct HashTable;
 
@@ -424,7 +417,6 @@ LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* t
     table->unk08 = capacity;
     return slot;
 }
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_trySetSize
 
 // @f4 0x1418e4380
 namespace ns_hkArray_int_hkContainerTempAllocator_trySetSize {

@@ -1268,7 +1268,6 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearc
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch
 
 // @f4 0x14077e390
-namespace ns_AStarQueue_ParentSpaceNode_TeleportLink_ctor {
 extern "C" {
     void memset_2(void* dest, void* src, size_t count);
 }
@@ -1305,7 +1304,6 @@ void* AStarQueue_ParentSpaceNode_TeleportLink_ctor(void* self) {
 
     return self;
 }
-}   // namespace ns_AStarQueue_ParentSpaceNode_TeleportLink_ctor
 
 // @f4 0x14077e3c0
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_ctor {
@@ -2728,7 +2726,6 @@ F4Node570 *CopyConstructNodeHelper_ParentSpaceNode_TeleportLink_Create(F4Pair570
 }   // namespace ns_CopyConstructNodeHelper_ParentSpaceNode_TeleportLink_Create
 
 // @f4 0x14077f5d0
-namespace ns_DefaultConstructNodeHelper_ParentSpaceNode_TeleportLink_Create {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct TeleportNode {
     TeleportNode() : location(0), parent(0), next(0), cost(0), heuristic(0) {}
@@ -2762,7 +2759,6 @@ TeleportNode* TeleportNodeHelper::Create()
     void* memory = arena->BSTObjectArena_Reserve_ParentSpaceNode();
     return memory ? new (memory) TeleportNode : 0;
 }
-}   // namespace ns_DefaultConstructNodeHelper_ParentSpaceNode_TeleportLink_Create
 
 // @f4 0x14077f610
 void BSTObjectArenaHeapAlloc_Deallocate(void);

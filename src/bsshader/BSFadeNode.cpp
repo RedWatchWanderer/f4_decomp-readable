@@ -459,7 +459,6 @@ void BSFadeNode::UpdateTransformAndBounds(NiUpdateData& arUpdateData) // src: PC
 }   // namespace ns_BSFadeNode_UpdateTransformAndBounds
 
 // @f4 0x1427d1bf0
-namespace ns_BSFadeNode_UpdateUpwardPass {
 class BSFadeNode_UpdateUpwardPass_Object;
 void NiNode_UpdateUpwardPass(BSFadeNode_UpdateUpwardPass_Object* object);
 
@@ -535,7 +534,6 @@ void BSFadeNode_UpdateUpwardPass_Object::BSFadeNode_UpdateUpwardPass()
     else
         NiNode_UpdateUpwardPass(this);
 }
-}   // namespace ns_BSFadeNode_UpdateUpwardPass
 
 // @f4 0x1427d1d40
 namespace ns_BSFadeNode_SetLODMultType {
@@ -548,7 +546,6 @@ void BSFadeNode_SetLODMultType(Obj* self, unsigned char v) { self->m_value = v; 
 }   // namespace ns_BSFadeNode_SetLODMultType
 
 // @f4 0x1427d1f40
-namespace ns_BSFadeNode_AddMovingSoundCallback {
 class BSFlagObject {
 public:
     virtual void vf00() = 0;
@@ -574,7 +571,6 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
     if (related)
         related->flags |= (1ULL << 49);
 }
-}   // namespace ns_BSFadeNode_AddMovingSoundCallback
 
 // @f4 0x1427d2190
 namespace ns_BSFadeNode_KillSDM {
@@ -1714,12 +1710,10 @@ const NiRTTI* BSFadeNode::GetRTTI() const
 }
 
 // @f4 0x1427d32a0
-namespace ns_ShadowSceneNode_QAlwaysUpdateLights {
 uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x228);
 }
-}   // namespace ns_ShadowSceneNode_QAlwaysUpdateLights
 
 // @f4 0x1427d32b0
 namespace ns_NiUpdateData_QFadeNodeDepth {
@@ -1775,7 +1769,6 @@ uint32_t BSFadeNode_QMeshLODUseBoundScale(Object* object)
 }   // namespace ns_BSFadeNode_QMeshLODUseBoundScale
 
 // @f4 0x1427d3310
-namespace ns_BSFadeNode_QMinNearDistance {
 // mov eax, dword ptr [rip -> BSFadeNode_iMinNearDistance_uValue_str]. // src: reasoned name
 
 extern "C" { extern int BSFadeNode_iMinNearDistance_uValue_str; }
@@ -1784,7 +1777,6 @@ int BSFadeNode_QMinNearDistance(void)
 {
     return BSFadeNode_iMinNearDistance_uValue_str;
 }
-}   // namespace ns_BSFadeNode_QMinNearDistance
 
 // @f4 0x1427d3320
 namespace ns_BSFadeNode_QNeedsLightingUpdate {

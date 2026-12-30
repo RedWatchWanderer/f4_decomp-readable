@@ -19,7 +19,6 @@
 #include "shared/TraversalNode.h"
 
 // @f4 0x1401cc590
-namespace ns_BSMagicShaderParticles_ctor {
 struct BlockLinks {
     void* previous;
     void* next;
@@ -34,7 +33,6 @@ BlockLinks* BSMagicShaderParticles_ctor(BlockLinks* self) {
     self->flags = 0x1000000;
     return self;
 }
-}   // namespace ns_BSMagicShaderParticles_ctor
 
 // @f4 0x1401cc650
 namespace ns_BSMagicShaderParticles_Load {
@@ -559,7 +557,6 @@ void Object::BSMagicShaderParticles_Stop()
 }   // namespace ns_BSMagicShaderParticles_Stop
 
 // @f4 0x1401cca70
-namespace ns_BSMagicShaderParticles_QParticleRoot {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -568,10 +565,8 @@ struct UnkObject {
 void* BSMagicShaderParticles_QParticleRoot(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSMagicShaderParticles_QParticleRoot
 
 // @f4 0x1401cca80
-namespace ns_QSupportedShape {
 // src: reasoned — recognizes the object's three supported category values.
 bool IsSupportedObjectCategory(const void *object) {
   switch (*(static_cast<const uint8_t *>(object) + 0x158)) {
@@ -583,7 +578,6 @@ bool IsSupportedObjectCategory(const void *object) {
     return false;
   }
 }
-}   // namespace ns_QSupportedShape
 
 // @f4 0x1401ccab0
 namespace ns_CreatePositionData {
@@ -1939,7 +1933,6 @@ NiRefObject** NiPointer_NiExtraData_scalar_deleting_dtor(NiRefObject** object, u
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
 // @f4 0x1401cdd90
-namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1959,7 +1952,6 @@ uint32_t BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add(PointerArray* arra
     }
     return index;
 }
-}   // namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add
 
 // @f4 0x1401cddf0
 namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_AddUninitialized {
@@ -2091,7 +2083,6 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* s
 }
 
 // @f4 0x1401ce150
-namespace ns_NiTArray_RemoveAll_BSTriShape {
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -2126,7 +2117,6 @@ void NiTArray_RemoveAll_BSTriShape(UnkPointerArray* self) {
     self->size = 0;
     self->growBy = 0;
 }
-}   // namespace ns_NiTArray_RemoveAll_BSTriShape
 
 // @f4 0x1401ce1b0
 namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters {
@@ -2192,7 +2182,6 @@ void NiPSysMeshEmitter::RemoveAllGeometryEmitters()
 }   // namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters
 
 // @f4 0x1429af9b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles {
 extern unsigned char EmptyIdentifierSC_BSMagicShaderParticles[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2200,7 +2189,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSMagicShaderParticles, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles
 
 // @f4 0x1429af9c0
 namespace ns_init_MSParticleRootName {

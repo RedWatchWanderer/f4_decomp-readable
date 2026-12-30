@@ -39,7 +39,6 @@ std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_
 }   // namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp
 
 // @f4 0x1414825f0
-namespace ns_std_operator_cast_char_std_char_traits_char_int64 {
 struct Fn
 {
     void (*m_pfn)(void* a1, void* a2);  // 0x00
@@ -56,10 +55,8 @@ void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
     fn->m_pfn(p, fn->m_pArg);
     return self;
 }
-}   // namespace ns_std_operator_cast_char_std_char_traits_char_int64
 
 // @f4 0x141482850
-namespace ns_std_operator_eq_Tmap_traits {
 struct PathNode;
 
 struct PathHolder {
@@ -84,10 +81,8 @@ bool std_operator_eq_Tmap_traits(const PathKey* key, const PathKey* other) {
     }
     return false;
 }
-}   // namespace ns_std_operator_eq_Tmap_traits
 
 // @f4 0x141482a10
-namespace ns_std_operator_Json_Value_CZString_const_Json_Value {
 struct Key { char pad[0x10]; char second[8]; };
 
 bool Json_Value_CZString_operator_lt(const Key* a, const Key* b);
@@ -99,7 +94,6 @@ bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* 
         return true;
     return false;
 }
-}   // namespace ns_std_operator_Json_Value_CZString_const_Json_Value
 
 // @f4 0x141482a70
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);

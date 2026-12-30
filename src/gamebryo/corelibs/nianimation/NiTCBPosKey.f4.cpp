@@ -97,7 +97,6 @@ NiAnimationKey* NiTCBPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }   // namespace ns_NiTCBPosKey_CreateFromStream
 
 // @f4 0x141c53260
-namespace ns_NiTCBPosKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -128,4 +127,3 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiTCBPosKey_CreateArray

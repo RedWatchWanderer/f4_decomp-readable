@@ -469,7 +469,6 @@ void BGSAcousticSpace::InitItemImpl()
 }   // namespace ns_BGSAcousticSpace_InitItemImpl
 
 // @f4 0x14049edf0
-namespace ns_BGSAcousticSpace_Clone3D {
 class BGSAcousticSpace_Clone3D_Object
 {
 public:
@@ -489,7 +488,6 @@ void BGSAcousticSpace_Clone3D(void* unused1, void* unused2, BGSAcousticSpace_Clo
             object->DeleteThis();
     }
 }
-}   // namespace ns_BGSAcousticSpace_Clone3D
 
 // @f4 0x14049ee20
 namespace ns_BGSAcousticSpace_UnClone3D {
@@ -527,7 +525,6 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
 }
 
 // @f4 0x14049ee60
-namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace {
 extern "C" {
     extern void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(void* rcx, void* rdx, void* r8);
 }
@@ -539,7 +536,6 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* rdx, void* r8
 
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(target_rcx, target_rdx, target_r8);
 }
-}   // namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace
 
 // @f4 0x14049ee80
 void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
@@ -930,7 +926,6 @@ void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName(UnkObject
 }   // namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName
 
 // @f4 0x14049f2d0
-namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectType {
 class AcousticSpaceFormFactory
 {
 public:
@@ -942,17 +937,14 @@ unsigned int AcousticSpaceFormFactory::ConcreteObjectFormFactory_BGSAcousticSpac
 {
     return 64;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectType
 
 // @f4 0x14049f2e0
-namespace ns_BGSAcousticSpace_SetIsInterior {
 struct Obj {
     char m_pad[0x82];
     unsigned char m_value;
 };
 
 void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace ns_BGSAcousticSpace_SetIsInterior
 
 // @f4 0x14049f2f0
 namespace ns_BGSAcousticSpace_SetLoopingSound {
@@ -1030,7 +1022,6 @@ void BGSAcousticSpace_SetReverbType(UnkObject* self, void* value) {
 }   // namespace ns_BGSAcousticSpace_SetReverbType
 
 // @f4 0x1429cf5a0
-namespace ns_init_sAcousticSpaceFactory {
 extern void* sAcousticSpaceFactory;
 extern void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1043,4 +1034,3 @@ void init_sAcousticSpaceFactory()
 	sAcousticSpaceFactory = ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_vftable;
 	atexit_atonexit(atexit_sAcousticSpaceFactory);
 }
-}   // namespace ns_init_sAcousticSpaceFactory

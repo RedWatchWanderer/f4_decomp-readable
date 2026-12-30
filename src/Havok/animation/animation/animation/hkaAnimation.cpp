@@ -441,7 +441,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_reserve
 
 // @f4 0x141a61e10
-namespace ns_hkArrayBase_hkaAnnotationTrack_reserve {
 struct HashTable
 {
     int unk00;
@@ -468,7 +467,6 @@ HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slo
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkaAnnotationTrack_reserve
 
 // @f4 0x141a61e60
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copy {

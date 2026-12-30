@@ -8,7 +8,6 @@
 #include <memory>
 
 // @f4 0x14264b560
-namespace ns_CryptLibrary_Compressor_Decompress_bool {
 extern "C" int CryptLibrary_CompressorStream_SetInflateMode();
 extern "C" int inflate(void* self, int mode);
 extern "C" void CryptLibrary_CryptLogger_Log(const char* fmt, unsigned int code);
@@ -54,4 +53,3 @@ extern "C" int CryptLibrary_Compressor_Decompress(Cls* self, char flag, void* bu
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = esi;
     return 0;
 }
-}   // namespace ns_CryptLibrary_Compressor_Decompress_bool

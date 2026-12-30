@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14262c9e0
-namespace ns_bnet_UgcCreationRequest_dtor {
 struct Member_14262c9e0 {
     ~Member_14262c9e0();   // 0x14260c2a0
 };
@@ -29,4 +28,3 @@ HttpRequest_14262c9e0::~HttpRequest_14262c9e0() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcCreationRequest_dtor

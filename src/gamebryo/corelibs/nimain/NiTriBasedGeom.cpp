@@ -8,7 +8,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141bc9af0
-namespace ns_NiTriBasedGeom_CopyMembers {
 void NiGeometry_CopyMembers();
 
 void NiTriBasedGeom_CopyMembers(void)
@@ -16,7 +15,6 @@ void NiTriBasedGeom_CopyMembers(void)
     NiGeometry_CopyMembers();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_CopyMembers
 
 // @f4 0x141bc9b00
 void NiGeometry_LoadBinary();
@@ -28,7 +26,6 @@ void NiTriBasedGeom_LoadBinary(void)
 }
 
 // @f4 0x141bc9b10
-namespace ns_NiTriBasedGeom_LinkObject {
 void NiGeometry_LinkObject();
 
 void NiTriBasedGeom_LinkObject(void)
@@ -36,7 +33,6 @@ void NiTriBasedGeom_LinkObject(void)
     NiGeometry_LinkObject();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_LinkObject
 
 // @f4 0x141bc9b20
 void NiGeometry_RegisterStreamables();
@@ -48,7 +44,6 @@ void NiTriBasedGeom_RegisterStreamables(void)
 }
 
 // @f4 0x141bc9b30
-namespace ns_NiTriBasedGeom_SaveBinary {
 void NiGeometry_SaveBinary();
 
 void NiTriBasedGeom_SaveBinary(void)
@@ -56,7 +51,6 @@ void NiTriBasedGeom_SaveBinary(void)
     NiGeometry_SaveBinary();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_SaveBinary
 
 // @f4 0x141bc9b40
 void NiGeometry_IsEqual();
@@ -89,7 +83,6 @@ void NiTriBasedGeom_SetModelData(void)
 }
 
 // @f4 0x141bc9b80
-namespace ns_NiTriBasedGeom_GetRenderableTris {
 class Inner {
 public:
     virtual void Slot00();
@@ -151,7 +144,6 @@ unsigned int NiTriBasedGeom_GetRenderableTris(const Object* object)
 {
     return object->inner->Slot46();
 }
-}   // namespace ns_NiTriBasedGeom_GetRenderableTris
 
 // @f4 0x141bc9bb0
 namespace ns_NiTriBasedGeom_ctor_NiTriBasedGeomData {

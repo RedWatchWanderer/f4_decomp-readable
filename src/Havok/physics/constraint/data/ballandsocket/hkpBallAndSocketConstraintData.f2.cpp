@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14192d500
-namespace ns_hkpBallAndSocketConstraintData_setMaximumLinearImpulse {
 // src: PC_PDB_2019 0x14192d500
 
 class hkpBallAndSocketConstraintData
@@ -24,10 +23,8 @@ void hkpBallAndSocketConstraintData::setMaximumLinearImpulse(float maxLinearImpu
     m_maxLinearImpulse = maxLinearImpulse;
     m_maxLinearImpulseSet = maxLinearImpulse < 3.40282e38f;
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_setMaximumLinearImpulse
 
 // @f4 0x14192d5f0
-namespace ns_hkpBallAndSocketConstraintData_getRuntimeInfo {
 extern float real_7f7fffee;
 
 struct ConstraintData {
@@ -51,4 +48,3 @@ void hkpBallAndSocketConstraintData_getRuntimeInfo(const ConstraintData* self, b
         infoOut->padding = 0;
     }
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_getRuntimeInfo

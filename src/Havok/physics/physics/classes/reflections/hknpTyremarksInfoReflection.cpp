@@ -44,11 +44,9 @@ void finishLoadedObjecthknpTyremarkPoint() {
 }
 
 // @f4 0x141e071b0
-namespace ns_cleanupLoadedObjecthknpTyremarkPoint {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpTyremarkPoint() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpTyremarkPoint
 
 // @f4 0x141e071c0
 extern uint8_t hknpTyremarksInfo_vftable;
@@ -130,11 +128,9 @@ void hkArrayUtil_destruct_hknpTyremarksWheel() {
 }
 
 // @f4 0x141e07250
-namespace ns_hkArrayUtil_destruct_hknpTyremarkPoint {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpTyremarkPoint() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpTyremarkPoint
 
 // @f4 0x141e07260
 namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_ctor {

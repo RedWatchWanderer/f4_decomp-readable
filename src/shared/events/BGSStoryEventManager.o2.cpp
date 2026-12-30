@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1407ecfb0
-namespace ns_BGSStoryEventManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -70,7 +69,6 @@ BGSStoryEventManager::BGSStoryEventManager()
 {
     BGSStoryEventManager_pInstance = this;
 }
-}   // namespace ns_BGSStoryEventManager_ctor
 
 // @f4 0x1407edfa0
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_AddUninitialized {

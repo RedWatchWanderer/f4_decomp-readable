@@ -53,7 +53,6 @@ void* BGSTerrainUtils_GetLandNoiseTextureFileName()
 }
 
 // @f4 0x1407cabb0
-namespace ns_BGSTerrainUtils_GetLandDetailNormalTextureFileName {
 // src: reasoned name
 
 extern unsigned char str_Textures_Terrain_DetailNormals_dds[];
@@ -62,10 +61,8 @@ void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 {
     return str_Textures_Terrain_DetailNormals_dds;
 }
-}   // namespace ns_BGSTerrainUtils_GetLandDetailNormalTextureFileName
 
 // @f4 0x1407cabc0
-namespace ns_BGSTerrainUtils_QObjectDetailLevelForDimension {
 uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiDimension);
@@ -80,7 +77,6 @@ uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
     }
     return 0;
 }
-}   // namespace ns_BGSTerrainUtils_QObjectDetailLevelForDimension
 
 // @f4 0x1407cac00
 namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName {

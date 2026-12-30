@@ -463,7 +463,6 @@ bool PathingCallbackMgr::SaveGame(BSStorage& arkStorage) const
 }   // namespace ns_GameScript_PathingCallbackMgr_SaveGame
 
 // @f4 0x141340890
-namespace ns_Find_BSPathEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -478,7 +477,6 @@ int32_t Find_BSPathEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* 
     }
     return index;
 }
-}   // namespace ns_Find_BSPathEvent_ArrayEqualFunctor
 
 // @f4 0x1413408e0
 namespace ns_Find_BSTEventSink_BSPathEvent {
@@ -1379,7 +1377,6 @@ Entry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(Table* t, Entry* 
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_LatentPathingCallback
 
 // @f4 0x141341940
-namespace ns_BSTScatterTableKernel_GetOccupied_Internal {
 // An entry in the scanned table: four qwords, the last one holding a handle.
 // src: reasoned from the 0x20-byte stride and the qword test at offset 0x18.
 struct ScanEntry {
@@ -1405,7 +1402,6 @@ ScanEntry* FindFirstMarkedEntry(ScanEntry* begin, ScanEntry* end) {
     } while (h == 0);
     return begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_Internal
 
 // @f4 0x141341960
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr {
@@ -1455,7 +1451,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, un
 }
 
 // @f4 0x1413419b0
-namespace ns_BSTScatterTableKernel_InitializeTable_GameScript {
 struct Entry20
 {
 	void* pA;
@@ -1471,7 +1466,6 @@ void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apE
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_GameScript
 
 // @f4 0x1413419d0
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems {
@@ -1487,12 +1481,10 @@ void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrAr
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141341a00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback
 
 // @f4 0x141341a10
 extern void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
@@ -1519,12 +1511,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Pathing
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr
 
 // @f4 0x141341a30
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback {
 void* BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback
 
 // @f4 0x141341a40
 void* BSTScatterTableEntry_QKey_LatentPathingCallback(void* value)
@@ -1543,7 +1533,6 @@ int BSTHashMapBase_QSize_LatentPathingCallback(Obj* self) { return self->m_a - s
 }   // namespace ns_BSTHashMapBase_QSize_LatentPathingCallback
 
 // @f4 0x141341a60
-namespace ns_BSTScatterTableBase_QSizeImpl_LatentPathingCallback {
 struct Record
 {
     unsigned int unk00;
@@ -1554,15 +1543,12 @@ unsigned int BSTScatterTableBase_QSizeImpl_LatentPathingCallback(const Record* r
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_LatentPathingCallback
 
 // @f4 0x141341a70
-namespace ns_GameScript_SavePathingCallbackFunctor_QSuccess {
 unsigned char GameScript_SavePathingCallbackFunctor_QSuccess(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_SavePathingCallbackFunctor_QSuccess
 
 // @f4 0x141341a80
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback {

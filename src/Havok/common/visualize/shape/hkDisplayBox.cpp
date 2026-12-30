@@ -106,7 +106,6 @@ hkDisplayBox::hkDisplayBox()
 }
 
 // @f4 0x141aab320
-namespace ns_hkDisplayBox_setParameters {
 struct Matrix4 {
     __m128 row0;
     __m128 row1;
@@ -132,7 +131,6 @@ void hkDisplayBox_setParameters(Target* target, const __m128* value, const Matri
     target->field40 = matrix->row2;
     target->field50 = matrix->row3;
 }
-}   // namespace ns_hkDisplayBox_setParameters
 
 // @f4 0x141aab360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

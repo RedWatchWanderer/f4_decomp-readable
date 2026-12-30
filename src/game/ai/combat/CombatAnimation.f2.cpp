@@ -365,7 +365,6 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
 }   // namespace ns_CombatAnimation_ExecuteTween_float
 
 // @f4 0x140ff9f50
-namespace ns_CombatAnimation_GetDistance {
 struct ScaledObject {
     uint8_t pad00[8];
     void* sceneNode;
@@ -392,7 +391,6 @@ float CombatAnimation_GetDistance(ScaledObject* self)
     }
     return 0.0f;
 }
-}   // namespace ns_CombatAnimation_GetDistance
 
 // @f4 0x140ff9fd0
 namespace ns_CombatAnimation_GetDirection {

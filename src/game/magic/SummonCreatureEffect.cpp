@@ -830,9 +830,7 @@ void SummonCreatureEffect::HandleEvent(const BSFixedString& event)
 }   // namespace ns_SummonCreatureEffect_HandleEvent
 
 // @f4 0x140c86890
-namespace ns_SummonCreatureEffect_lambda_ea480e74_ctor {
 void* SummonCreatureEffect_lambda_ea480e74_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_SummonCreatureEffect_lambda_ea480e74_ctor
 
 // @f4 0x140c868a0
 namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call {
@@ -1757,7 +1755,6 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
 
 // @f4 0x140c87010
-namespace ns_SummonPlacementEffect_ProcessEvent {
 typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
@@ -1831,7 +1828,6 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
     }
     return 0;
 }
-}   // namespace ns_SummonPlacementEffect_ProcessEvent
 
 // @f4 0x140c87140
 namespace ns_SummonPlacementEffect_CheckArtReady {
@@ -2268,7 +2264,6 @@ uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 }   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor
 
 // @f4 0x140c879a0
-namespace ns_NiPointer_SummonPlacementEffect_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2302,7 +2297,6 @@ RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_SummonPlacementEffect_operator_assign
 
 // @f4 0x140c87a20
 namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor {
@@ -2502,7 +2496,6 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 }   // namespace ns_SummonPlacementEffect_scalar_deleting_dtor
 
 // @f4 0x140c87c20
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect {
 struct Data24 {
 	uint32_t data0;
 	uint32_t data4;
@@ -2530,7 +2523,6 @@ uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEff
 	}
 	return index;
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect
 
 // @f4 0x140c87cb0
 class MemoryManager;
@@ -2614,7 +2606,6 @@ uint8_t Object::SummonPlacementEffect_QAnimationComplete() const
 }   // namespace ns_SummonPlacementEffect_QAnimationComplete
 
 // @f4 0x140c87d30
-namespace ns_ActiveEffect_QHitEffectController {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2624,7 +2615,6 @@ struct UnkObject {
 void* ActiveEffect_QHitEffectController(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_ActiveEffect_QHitEffectController
 
 // @f4 0x140c87d40
 namespace ns_SummonPlacementEffect_QObject {
@@ -2711,14 +2701,12 @@ void Object::NiPointer_SummonPlacementEffect_Release(Inner* a_object)
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release
 
 // @f4 0x140c87d80
-namespace ns_SummonCreatureEffect_SetLocation {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* src) {
     dest[38] = src[0];
     dest[39] = src[1];
     dest[40] = src[2];
 }
-}   // namespace ns_SummonCreatureEffect_SetLocation
 
 // @f4 0x142a98c70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect {
@@ -2817,7 +2805,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142a98d10
-namespace ns_init_SummonPlacementEffect_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t SummonPlacementEffect_ms_RTTI;
@@ -2829,7 +2816,6 @@ void RegisterType_SummonPlacementEffect()
 {
     NiRTTI_ctor(&SummonPlacementEffect_ms_RTTI, "SummonPlacementEffect", &ReferenceEffect_ms_RTTI);
 }
-}   // namespace ns_init_SummonPlacementEffect_ms_RTTI
 
 // @f4 0x142a98d30
 extern float DEG_1_SummonCreatureEffect;
@@ -2853,7 +2839,6 @@ void init_DEG_1_SummonCreatureEffect()
 }   // namespace ns_init_DEG_1_SummonCreatureEffect
 
 // @f4 0x142a98d70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect {
 extern unsigned char EmptyIdentifierSC_SummonCreatureEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2861,7 +2846,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SummonCreatureEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect
 
 // @f4 0x142a98d80
 namespace ns_init_PlaceActorTagC {
@@ -2989,7 +2973,6 @@ void init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect()
 }
 
 // @f4 0x142bd6230
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3004,7 +2987,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect
 
 // @f4 0x142bd6290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {

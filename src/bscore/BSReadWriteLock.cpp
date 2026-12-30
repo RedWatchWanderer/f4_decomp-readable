@@ -248,7 +248,6 @@ bool BSReadWriteLock::TryLockWrite()
 }   // namespace ns_BSReadWriteLock_TryLockForWrite
 
 // @f4 0x141b10bf0
-namespace ns_BSReadWriteLock_UnlockRead {
 // Object with a reference count at offset 4.
 struct BSReadWriteLock_UnlockRead_Object {
     uint32_t unk00;
@@ -260,7 +259,6 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock_UnlockRead_Object* obj)
 {
     _InterlockedDecrement(&obj->refCount);
 }
-}   // namespace ns_BSReadWriteLock_UnlockRead
 
 // @f4 0x141b10c00
 // A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
@@ -335,7 +333,6 @@ Object* BSAutoReadAndWriteLock_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSAutoReadAndWriteLock_ctor
 
 // @f4 0x141b10ca0
-namespace ns_BSAutoReadAndWriteLock_dtor {
 // Holds a spin lock for its lifetime.  src: modding community (BSAutoLock)
 struct SpinLockGuard {
     BSSpinLock* lock;
@@ -357,4 +354,3 @@ void BSAutoReadAndWriteLock_dtor(SpinLockGuard* guard) {
         _InterlockedDecrement((long*)&guard->lock->lockCount);
     }
 }
-}   // namespace ns_BSAutoReadAndWriteLock_dtor

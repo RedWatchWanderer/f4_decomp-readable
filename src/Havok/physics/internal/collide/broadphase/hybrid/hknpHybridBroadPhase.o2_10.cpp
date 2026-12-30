@@ -93,7 +93,6 @@ void hknpHybridBroadPhaseUtils::addBody(Tree *tree, hknpBodyId idx,
 }
 
 // @f4 0x141790940
-namespace ns_hknpHybridBroadPhaseUtils_removeBody {
 struct Record
 {
     uint64_t unk00;
@@ -124,4 +123,3 @@ void hknpHybridBroadPhaseUtils_removeBody(void* context, uint32_t index, Record*
     uint32_t value = records[index].unk6c & 0x1fffffff;
     hknpHybridBroadPhaseUtils_removeFromLeaf(&index, 1, records, context, value);
 }
-}   // namespace ns_hknpHybridBroadPhaseUtils_removeBody

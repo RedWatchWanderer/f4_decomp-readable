@@ -6,7 +6,6 @@
 #include "shared/BSInputEventUser.h"
 
 // @f4 0x141262770
-namespace ns_ConsoleHotkeyManager_PerformInputProcessing {
 enum ModifierKey { LeftShift = 0xa0, LeftControl = 0xa2, LeftAlt = 0xa4 };
 enum INPUT_DEVICE { INPUT_DEVICE_KEYBOARD = 0 };
 enum INPUT_EVENT_TYPE { INPUT_EVENT_TYPE_BUTTON = 0 };
@@ -124,4 +123,3 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
     }
 }
 } // namespace
-}   // namespace ns_ConsoleHotkeyManager_PerformInputProcessing

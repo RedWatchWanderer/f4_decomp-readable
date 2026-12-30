@@ -55,7 +55,6 @@ void IPromptMenuRequest_dtor(char* self)
 }   // namespace ns_IPromptMenuRequest_dtor
 
 // @f4 0x140ba8b30
-namespace ns_IPromptMenuRequest_Continue {
 namespace nsLevelUpMenu {
 class LevelUpPromptRequest;
 }
@@ -64,10 +63,8 @@ bool IPromptMenuRequest_Continue(const nsLevelUpMenu::LevelUpPromptRequest*)
 {
     return true;
 }
-}   // namespace ns_IPromptMenuRequest_Continue
 
 // @f4 0x140ba9050
-namespace ns_PromptMenu_AcquireRequestObject {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
 {
@@ -93,17 +90,14 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
         }
     }
 }
-}   // namespace ns_PromptMenu_AcquireRequestObject
 
 // @f4 0x140ba91d0
-namespace ns_PromptMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void PromptMenu_MapCodeObjectFunctions(void* apArg1)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "getButtonFromUserEvent", 0);
 }
-}   // namespace ns_PromptMenu_MapCodeObjectFunctions
 
 // @f4 0x140ba9300
 namespace ns_PromptMenu_ShouldHandleEvent {
@@ -367,7 +361,6 @@ void PromptMenuData_dtor(char* self)
 }   // namespace ns_PromptMenuData_dtor
 
 // @f4 0x140ba9b40
-namespace ns_BSTSmartPointer_operator_assign_IPromptMenuRequest {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -388,7 +381,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* ot
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_IPromptMenuRequest
 
 // @f4 0x140ba9bd0
 namespace ns_IPromptMenuRequest_scalar_deleting_dtor {
@@ -429,7 +421,6 @@ void* IPromptMenuRequest_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_IPromptMenuRequest_scalar_deleting_dtor
 
 // @f4 0x140ba9c40
-namespace ns_PromptMenu_scalar_deleting_dtor {
 extern "C" void PromptMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -449,7 +440,6 @@ void *ObjectStub::PromptMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_PromptMenu_scalar_deleting_dtor
 
 // @f4 0x140ba9c80
 namespace ns_PromptMenuData_scalar_deleting_dtor {
@@ -502,7 +492,6 @@ void* PromptMenuData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_PromptMenuData_scalar_deleting_dtor
 
 // @f4 0x140ba9d10
-namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_PromptMenu {
 // src: PDB 1.10.155
 
 extern "C" void BSFixedStringCS_ctor_2(void* dst, const void* src);
@@ -552,10 +541,8 @@ EvData Sink::CopyEventData() const {
     BSAutoLock<BSSpinLock> guard(lock);
     return data;
 }
-}   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_PromptMenu
 
 // @f4 0x140ba9e50
-namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
 // Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
@@ -599,7 +586,6 @@ bool BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived(LockedLatch_2
     }
     return latched;
 }
-}   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived
 
 // @f4 0x142a8a0c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu {
@@ -622,7 +608,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Prompt
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu
 
 // @f4 0x142a8a0f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PromptMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -630,7 +615,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PromptMenu
 
 // @f4 0x142a8a100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -669,7 +653,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu
 
 // @f4 0x142a8a170
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu {
 extern unsigned char EmptyIdentifierSC_PromptMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -677,7 +660,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PromptMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu
 
 // @f4 0x142a8a260
 namespace ns_init_g_PromptMenuFactory {

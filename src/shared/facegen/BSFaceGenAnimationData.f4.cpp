@@ -63,25 +63,19 @@ SettingT<GameSettingCollection> fEyeUpMaximumTexCoordOffset("fEyeUpMaximumTexCoo
 SettingT<INISettingCollection> bBlendPCapEmotions("bBlendPCapEmotions:Dialogue", false);
 
 // @f4 0x142bb6590
-namespace ns_atexit_fEyeAnimDownMaxTexCoordOffset {
 // src: PC_PDB_2019 0x142a520d0: fEyeAnimDownMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a520d0 and its atexit
 // destructor 0x142bb6590.
 SettingT<GameSettingCollection> fEyeAnimDownMaxTexCoordOffset("fEyeAnimDownMaxTexCoordOffset", -0.1f);
-}   // namespace ns_atexit_fEyeAnimDownMaxTexCoordOffset
 
 // @f4 0x142bb65d0
-namespace ns_atexit_fEyeAnimLeftRightMaxTexCoordOffset {
 // src: PC_PDB_2019 0x142a52140: fEyeAnimLeftRightMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52140 and its atexit
 // destructor 0x142bb65d0.
 SettingT<GameSettingCollection> fEyeAnimLeftRightMaxTexCoordOffset("fEyeAnimLeftRightMaxTexCoordOffset", 0.2f);
-}   // namespace ns_atexit_fEyeAnimLeftRightMaxTexCoordOffset
 
 // @f4 0x142bb6610
-namespace ns_atexit_fEyeAnimUpMaxTexCoordOffset {
 // src: PC_PDB_2019 0x142a521b0: fEyeAnimUpMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a521b0 and its atexit
 // destructor 0x142bb6610.
 SettingT<GameSettingCollection> fEyeAnimUpMaxTexCoordOffset("fEyeAnimUpMaxTexCoordOffset", 0.1f);
-}   // namespace ns_atexit_fEyeAnimUpMaxTexCoordOffset
 
 // @f4 0x142bb6650
 // src: PC_PDB_2019 0x142a52220: fEyeDownMaximumAngleDegrees. One definition, two functions: its dynamic initializer 0x142a52220 and its atexit
@@ -89,25 +83,19 @@ SettingT<GameSettingCollection> fEyeAnimUpMaxTexCoordOffset("fEyeAnimUpMaxTexCoo
 SettingT<GameSettingCollection> fEyeDownMaximumAngleDegrees("fEyeDownMaximumAngleDegrees", -24.0f);
 
 // @f4 0x142bb6690
-namespace ns_atexit_fEyeDownMaximumSaccadeCoordOffset {
 // src: PC_PDB_2019 0x142a52290: fEyeDownMaximumSaccadeCoordOffset. One definition, two functions: its dynamic initializer 0x142a52290 and its atexit
 // destructor 0x142bb6690.
 SettingT<GameSettingCollection> fEyeDownMaximumSaccadeCoordOffset("fEyeDownMaximumSaccadeCoordOffset", -0.03f);
-}   // namespace ns_atexit_fEyeDownMaximumSaccadeCoordOffset
 
 // @f4 0x142bb66d0
-namespace ns_atexit_fEyeDownMaximumTexCoordOffset {
 // src: PC_PDB_2019 0x142a52300: fEyeDownMaximumTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52300 and its atexit
 // destructor 0x142bb66d0.
 SettingT<GameSettingCollection> fEyeDownMaximumTexCoordOffset("fEyeDownMaximumTexCoordOffset", -0.1f);
-}   // namespace ns_atexit_fEyeDownMaximumTexCoordOffset
 
 // @f4 0x142bb6710
-namespace ns_atexit_fEyeDownReleaseOnExtents {
 // src: PC_PDB_2019 0x142a52370: fEyeDownReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52370 and its atexit
 // destructor 0x142bb6710.
 SettingT<GameSettingCollection> fEyeDownReleaseOnExtents("fEyeDownReleaseOnExtents", -0.08f);
-}   // namespace ns_atexit_fEyeDownReleaseOnExtents
 
 // @f4 0x142bb6750
 // src: PC_PDB_2019 0x142a523e0: fEyeForceBlinkMaxTime. One definition, two functions: its dynamic initializer 0x142a523e0 and its atexit
@@ -115,18 +103,14 @@ SettingT<GameSettingCollection> fEyeDownReleaseOnExtents("fEyeDownReleaseOnExten
 SettingT<GameSettingCollection> fEyeForceBlinkMaxTime("fEyeForceBlinkMaxTime", 6.0f);
 
 // @f4 0x142bb6790
-namespace ns_atexit_fEyeForceBlinkMinTexCoordOffset {
 // src: PC_PDB_2019 0x142a52450: fEyeForceBlinkMinTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52450 and its atexit
 // destructor 0x142bb6790.
 SettingT<GameSettingCollection> fEyeForceBlinkMinTexCoordOffset("fEyeForceBlinkMinTexCoordOffset", 0.04f);
-}   // namespace ns_atexit_fEyeForceBlinkMinTexCoordOffset
 
 // @f4 0x142bb67d0
-namespace ns_atexit_fEyeHoldTimeDuringSpeaking {
 // src: PC_PDB_2019 0x142a524c0: fEyeHoldTimeDuringSpeaking. One definition, two functions: its dynamic initializer 0x142a524c0 and its atexit
 // destructor 0x142bb67d0.
 SettingT<GameSettingCollection> fEyeHoldTimeDuringSpeaking("fEyeHoldTimeDuringSpeaking", 3.5f);
-}   // namespace ns_atexit_fEyeHoldTimeDuringSpeaking
 
 // @f4 0x142bb6810
 namespace ns_atexit_fEyeLeftRightMaximumAngleDegrees {
@@ -141,25 +125,19 @@ SettingT<GameSettingCollection> fEyeLeftRightMaximumAngleDegrees("fEyeLeftRightM
 SettingT<GameSettingCollection> fEyeLeftRightMaximumSaccadeCoordOffset("fEyeLeftRightMaximumSaccadeCoordOffset", 0.07f);
 
 // @f4 0x142bb6890
-namespace ns_atexit_fEyeLeftRightMaximumTexCoordOffset {
 // src: PC_PDB_2019 0x142a52610: fEyeLeftRightMaximumTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52610 and its atexit
 // destructor 0x142bb6890.
 SettingT<GameSettingCollection> fEyeLeftRightMaximumTexCoordOffset("fEyeLeftRightMaximumTexCoordOffset", 0.2f);
-}   // namespace ns_atexit_fEyeLeftRightMaximumTexCoordOffset
 
 // @f4 0x142bb68d0
-namespace ns_atexit_fEyeLeftRightReleaseOnExtents {
 // src: PC_PDB_2019 0x142a52680: fEyeLeftRightReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52680 and its atexit
 // destructor 0x142bb68d0.
 SettingT<GameSettingCollection> fEyeLeftRightReleaseOnExtents("fEyeLeftRightReleaseOnExtents", 0.16f);
-}   // namespace ns_atexit_fEyeLeftRightReleaseOnExtents
 
 // @f4 0x142bb6910
-namespace ns_atexit_fEyeMaxTimeOnSaccadeBeforeTransition {
 // src: PC_PDB_2019 0x142a526f0: fEyeMaxTimeOnSaccadeBeforeTransition. One definition, two functions: its dynamic initializer 0x142a526f0 and its atexit
 // destructor 0x142bb6910.
 SettingT<GameSettingCollection> fEyeMaxTimeOnSaccadeBeforeTransition("fEyeMaxTimeOnSaccadeBeforeTransition", 0.9f);
-}   // namespace ns_atexit_fEyeMaxTimeOnSaccadeBeforeTransition
 
 // @f4 0x142bb6950
 // src: PC_PDB_2019 0x142a52760: fEyeMaxTimeOnTargetBeforeSaccade. One definition, two functions: its dynamic initializer 0x142a52760 and its atexit
@@ -174,11 +152,9 @@ SettingT<GameSettingCollection> fEyeMinTimeOnSaccadeBeforeTransition("fEyeMinTim
 }   // namespace ns_atexit_fEyeMinTimeOnSaccadeBeforeTransition
 
 // @f4 0x142bb69d0
-namespace ns_atexit_fEyeMinTimeOnTargetBeforeSaccade {
 // src: PC_PDB_2019 0x142a52840: fEyeMinTimeOnTargetBeforeSaccade. One definition, two functions: its dynamic initializer 0x142a52840 and its atexit
 // destructor 0x142bb69d0.
 SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade("fEyeMinTimeOnTargetBeforeSaccade", 1.2f);
-}   // namespace ns_atexit_fEyeMinTimeOnTargetBeforeSaccade
 
 // @f4 0x142bb6a10
 namespace ns_atexit_fEyeProjectionDistance {
@@ -193,18 +169,14 @@ SettingT<GameSettingCollection> fEyeProjectionDistance("fEyeProjectionDistance",
 SettingT<GameSettingCollection> fEyeProjectionMult("fEyeProjectionMult", 0.25f);
 
 // @f4 0x142bb6a90
-namespace ns_atexit_fEyeTrackTimeToDiscomfort {
 // src: PC_PDB_2019 0x142a52990: fEyeTrackTimeToDiscomfort. One definition, two functions: its dynamic initializer 0x142a52990 and its atexit
 // destructor 0x142bb6a90.
 SettingT<GameSettingCollection> fEyeTrackTimeToDiscomfort("fEyeTrackTimeToDiscomfort", 0.25f);
-}   // namespace ns_atexit_fEyeTrackTimeToDiscomfort
 
 // @f4 0x142bb6ad0
-namespace ns_atexit_fEyeTrackTimeToRestAfterDiscomfort {
 // src: PC_PDB_2019 0x142a52a00: fEyeTrackTimeToRestAfterDiscomfort. One definition, two functions: its dynamic initializer 0x142a52a00 and its atexit
 // destructor 0x142bb6ad0.
 SettingT<GameSettingCollection> fEyeTrackTimeToRestAfterDiscomfort("fEyeTrackTimeToRestAfterDiscomfort", 0.5f);
-}   // namespace ns_atexit_fEyeTrackTimeToRestAfterDiscomfort
 
 // @f4 0x142bb6b10
 namespace ns_atexit_fEyeUpDownOffsetAtNeutralTexCoords {
@@ -219,11 +191,9 @@ SettingT<GameSettingCollection> fEyeUpDownOffsetAtNeutralTexCoords("fEyeUpDownOf
 SettingT<GameSettingCollection> fEyeUpMaximumAngleDegrees("fEyeUpMaximumAngleDegrees", 20.0f);
 
 // @f4 0x142bb6b90
-namespace ns_atexit_fEyeUpMaximumSaccadeCoordOffset {
 // src: PC_PDB_2019 0x142a52b50: fEyeUpMaximumSaccadeCoordOffset. One definition, two functions: its dynamic initializer 0x142a52b50 and its atexit
 // destructor 0x142bb6b90.
 SettingT<GameSettingCollection> fEyeUpMaximumSaccadeCoordOffset("fEyeUpMaximumSaccadeCoordOffset", 0.0f);
-}   // namespace ns_atexit_fEyeUpMaximumSaccadeCoordOffset
 
 // @f4 0x142bb6bd0
 namespace ns_atexit_fEyeUpMaximumTexCoordOffset {
@@ -233,11 +203,9 @@ SettingT<GameSettingCollection> fEyeUpMaximumTexCoordOffset("fEyeUpMaximumTexCoo
 }   // namespace ns_atexit_fEyeUpMaximumTexCoordOffset
 
 // @f4 0x142bb6c10
-namespace ns_atexit_fEyeUpReleaseOnExtents {
 // src: PC_PDB_2019 0x142a52c30: fEyeUpReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52c30 and its atexit
 // destructor 0x142bb6c10.
 SettingT<GameSettingCollection> fEyeUpReleaseOnExtents("fEyeUpReleaseOnExtents", 0.07f);
-}   // namespace ns_atexit_fEyeUpReleaseOnExtents
 
 // @f4 0x142bb6cd0
 // src: PC_PDB_2019 0x142a52dc0: fMaxEyeSaccadePerSecondTexCoords. One definition, two functions: its dynamic initializer 0x142a52dc0 and its atexit
@@ -245,8 +213,6 @@ SettingT<GameSettingCollection> fEyeUpReleaseOnExtents("fEyeUpReleaseOnExtents",
 SettingT<GameSettingCollection> fMaxEyeSaccadePerSecondTexCoords("fMaxEyeSaccadePerSecondTexCoords", 1.6f);
 
 // @f4 0x142bb6d10
-namespace ns_atexit_fMaxLeftRightEyeMovementPerSecondTexCoords {
 // src: PC_PDB_2019 0x142a52e30: fMaxLeftRightEyeMovementPerSecondTexCoords. One definition, two functions: its dynamic initializer 0x142a52e30 and its atexit
 // destructor 0x142bb6d10.
 SettingT<GameSettingCollection> fMaxLeftRightEyeMovementPerSecondTexCoords("fMaxLeftRightEyeMovementPerSecondTexCoords", 2.0f);
-}   // namespace ns_atexit_fMaxLeftRightEyeMovementPerSecondTexCoords

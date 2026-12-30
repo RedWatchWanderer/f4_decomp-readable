@@ -10,7 +10,6 @@
 #include <new>
 
 // @f4 0x141db5430
-namespace ns_bhkRagdollPenetrationUtil_dtor {
 // Minimal stand-ins for the Havok/BS types this object is built from.
 struct hkaNpRagdollRaycastInterface {
     virtual ~hkaNpRagdollRaycastInterface() {}
@@ -52,4 +51,3 @@ public:
 bhkRagdollPenetrationUtil::~bhkRagdollPenetrationUtil() {
     Clear();
 }
-}   // namespace ns_bhkRagdollPenetrationUtil_dtor

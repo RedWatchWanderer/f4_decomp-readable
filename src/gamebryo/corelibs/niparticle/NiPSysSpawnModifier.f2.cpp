@@ -7,7 +7,6 @@
 #include "types/NiPSysSpawnModifier.h"
 
 // @f4 0x141c790b0
-namespace ns_NiPSysSpawnModifier_IsEqual {
 // NiPSysSpawnModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the spawn counts, ratios, speed and direction chaos values are the same.
 
@@ -25,7 +24,6 @@ bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier*
 		&& other->m_fLifeSpan == self->m_fLifeSpan
 		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
-}   // namespace ns_NiPSysSpawnModifier_IsEqual
 
 // @f4 0x141c792d0
 namespace ns_NiPSysSpawnModifier_SpawnParticles {

@@ -49,7 +49,6 @@ NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(Capsule* capsuleShape, Sp
 }   // namespace ns_NiCapsuleSphereIntersector_ctor
 
 // @f4 0x141bfe970
-namespace ns_NiCapsuleSphereIntersector_Pseudodistance {
 // Source: FNV nicapsulesphereintersector.cpp, x64 layouts verified.
 struct NiPoint3
 {
@@ -141,7 +140,6 @@ float S_00eaea50::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0,
     float fDist = NiSqrDistance_Compute_NiPoint3_NiSegment(kSphereCenter, kSeg, m_fParam) * m_fValue - 1.0f;
     return fDist;
 }
-}   // namespace ns_NiCapsuleSphereIntersector_Pseudodistance
 
 // @f4 0x141bfeca0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

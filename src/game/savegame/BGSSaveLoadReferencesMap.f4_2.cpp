@@ -6,7 +6,6 @@
 #include "BSTArray.h"
 
 // @f4 0x140cfd120
-namespace ns_BGSSaveLoadReferencesMap_LoadReferencesForCell {
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
@@ -237,4 +236,3 @@ void BGSSaveLoadReferencesMap::LoadReferencesForCell(TESObjectCELL* apCell, BGSR
         }
     }
 }
-}   // namespace ns_BGSSaveLoadReferencesMap_LoadReferencesForCell

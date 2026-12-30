@@ -206,14 +206,12 @@ void CureEffect::Start()
 }
 
 // @f4 0x140c59430
-namespace ns_CureEffect_lambda_062d597c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CureEffect_lambda_062d597c_ctor
 
 // @f4 0x140c59440
 namespace ns_CureEffect_lambda_062d597c_operator_call {
@@ -359,7 +357,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEf
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect
 
 // @f4 0x142a94ec0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CureEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -367,7 +364,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CureEffect
 
 // @f4 0x142a94ed0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {
@@ -427,7 +423,6 @@ void init_DEG_1_CureEffect()
 }
 
 // @f4 0x142a94f40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect {
 extern unsigned char EmptyIdentifierSC_CureEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -435,7 +430,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CureEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect
 
 // @f4 0x142a94f50
 namespace ns_init_cureAddictionRegistrar {
@@ -567,7 +561,6 @@ void init_bhkConvert_vHk2BSScaleSC_CureEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CureEffect
 
 // @f4 0x142bd4c00
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -582,7 +575,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect
 
 // @f4 0x142bd4c60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {

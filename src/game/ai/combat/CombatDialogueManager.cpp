@@ -268,7 +268,6 @@ bool CombatDialogueManager::StartDialogue(CombatController* apCombatController, 
 }   // namespace ns_CombatDialogueManager_StartDialogue_CombatController
 
 // @f4 0x141022e80
-namespace ns_CombatDialogueManager_StartDialogue_Actor_TESObjectREFR {
 bool CombatDialogueManager_StartDialogue_TESTopicInfo(void*, void*, void*, int, int, void*, float);  // CombatDialogueManager::StartDialogue (src: PDB 1.10.155)
 void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, float);  // CombatDialogueManager::FindDialogue (src: PDB 1.10.155)
 
@@ -281,7 +280,6 @@ bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void*
     found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, entry, node, value, count, item, -1.0);
     return found;
 }
-}   // namespace ns_CombatDialogueManager_StartDialogue_Actor_TESObjectREFR
 
 // @f4 0x1410231b0
 namespace ns_CombatDialogueManager_FindDialogue {
@@ -1154,7 +1152,6 @@ uint32_t CombatDialogueManager_lambda_187b0f5d_operator_call(Functor* self, Form
 }   // namespace ns_CombatDialogueManager_lambda_187b0f5d_operator_call
 
 // @f4 0x141023db0
-namespace ns_AutoCombatDialogueWriteLock_ctor {
 extern "C" {
     void BSReadWriteLock_LockForWrite(void* param);
 }
@@ -1170,7 +1167,6 @@ TargetObject* AutoCombatDialogueWriteLock_ctor(TargetObject* self, void* value) 
     }
     return self;
 }
-}   // namespace ns_AutoCombatDialogueWriteLock_ctor
 
 // @f4 0x142ab83f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager {
@@ -1193,7 +1189,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager
 
 // @f4 0x142ab8420
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatDialogueManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1201,7 +1196,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatDialogueManager
 
 // @f4 0x142ab8430
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager {
@@ -1630,7 +1624,6 @@ int init_DetectionDialogueTransitionTimerKey() {
 }   // namespace ns_init_DetectionDialogueTransitionTimerKey
 
 // @f4 0x142ab8b30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatDialogueManager {
 extern unsigned char EmptyIdentifierSC_CombatDialogueManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1638,7 +1631,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatDialogueManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatDialogueManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatDialogueManager
 
 // @f4 0x142ab8c00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDialogueManager {

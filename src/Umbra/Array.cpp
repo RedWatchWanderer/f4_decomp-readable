@@ -3577,7 +3577,6 @@ bool Umbra::Array<Umbra::RuntimeTomeGenerator::ExternalPortal>::pushBack(
 }   // namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_pushBack
 
 // @f4 0x1428f2170
-namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_pushBack {
 struct ValueRecord48_1428f2170
 {
     uint64_t unk00;
@@ -3612,7 +3611,6 @@ bool Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_pushBack(RecordArray_1
     slot->unk28 = value->unk28;
     return true;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_pushBack
 
 // @f4 0x1428f21f0
 namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_pushBack {
@@ -3989,7 +3987,6 @@ bool Array<Portal>::pushBack(const Portal& elem)
 }   // namespace ns_Umbra_Array_Umbra_Portal_pushBack
 
 // @f4 0x1428f2ba0
-namespace ns_Umbra_Array_int_release {
 struct BlockAllocator {
     virtual bool Allocate(uint32_t, uint32_t) = 0;
     virtual bool Reallocate(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
@@ -4005,10 +4002,8 @@ void BlockHolder::Umbra_Array_int_release() {
     if (block) allocator->Deallocate((char*)block - 0x10);
     memset(&block, 0, sizeof(void*) + sizeof(uint64_t));
 }
-}   // namespace ns_Umbra_Array_int_release
 
 // @f4 0x1428f2bd0
-namespace ns_Umbra_Array_unsigned_int_release {
 // The managed block carries a 0x10-byte header before the data pointer handed out to callers.
 struct IReleaseFunctor {
     virtual void allocate() = 0;
@@ -4030,7 +4025,6 @@ void Umbra_Array_unsigned_int_release(OwnedBlock* self)
     }
     memset(static_cast<char*>(static_cast<void*>(self)) + 8, 0, 16);
 }
-}   // namespace ns_Umbra_Array_unsigned_int_release
 
 // @f4 0x1428f2c00
 namespace ns_Umbra_Array_int_release_2 {

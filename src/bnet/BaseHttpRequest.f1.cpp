@@ -434,7 +434,6 @@ void AppendKV(Container* self, const void* const* pKey, const void* const* pVal)
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_wchar_t
 
 // @f4 0x14267ea30
-namespace ns_bnet_BaseHttpRequest_AddServiceToken {
 extern "C" {
 extern int bnet_GSP_API_KEY_HEADER;
 extern int bnet_PROFANITY_FILTER_KEY_HEADER;
@@ -484,7 +483,6 @@ void bnet_BaseHttpRequest_AddServiceToken(Owner* owner, int tag)
         break;
     }
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddServiceToken
 
 // @f4 0x14267f250
 namespace ns_bnet_BaseHttpRequest_FullEndpointPath {

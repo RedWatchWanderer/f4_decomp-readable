@@ -178,7 +178,6 @@ void* Umbra_ImpShadowCuller_getVisibleStaticObjs_2(Object* object)
 }   // namespace ns_Umbra_ImpShadowCuller_getVisibleStaticObjs_2
 
 // @f4 0x1428b0ad0
-namespace ns_Umbra_ImpShadowCuller_initCascades {
 // 168 B: batch setup over a qword size table; per-element 0x590-byte records at
 // self+0x86d0, count stored at self+0x86c0.
 struct Rec { unsigned char data[0x590]; };
@@ -210,7 +209,6 @@ bool Umbra_ImpShadowCuller_initCascades(S* self, unsigned long long* items, int 
     }
     return true;
 }
-}   // namespace ns_Umbra_ImpShadowCuller_initCascades
 
 // @f4 0x1428b0bd0
 void Umbra_ReceiverMaskCuller_init(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, float a7);
@@ -396,7 +394,6 @@ bool Umbra_ImpShadowCuller_isAABBActive(const Umbra::ImpShadowCuller *culler, __
 }   // namespace ns_Umbra_ImpShadowCuller_isAABBActive
 
 // @f4 0x1428b1eb0
-namespace ns_Umbra_ImpShadowCuller_isAABBActiveMask {
 struct VisibilityBuffer {
   __m128 view[4];
   __m128 columns[4];
@@ -467,7 +464,6 @@ bool Umbra_ImpShadowCuller_isAABBActiveMask(const VisibilityBuffer &buffer, cons
 visible:
   return true;
 }
-}   // namespace ns_Umbra_ImpShadowCuller_isAABBActiveMask
 
 // @f4 0x1428b2120
 namespace ns_Umbra_ImpShadowCuller_isAABBActivePlanes {
@@ -587,7 +583,6 @@ void CopyDword0To86ACAnd4To86B0And8To86B4(uint32_t* dest, const uint32_t* src) {
 }
 
 // @f4 0x1428b8a20
-namespace ns_Umbra_ImpShadowCuller_setVisibleStaticObjs {
 // Reasoned: records whether a value is at most 0xE580.
 struct Umbra_ImpShadowCuller_setVisibleStaticObjs_Object
 {
@@ -601,4 +596,3 @@ void Umbra_ImpShadowCuller_setVisibleStaticObjs_Object::Umbra_ImpShadowCuller_se
 {
     small = value <= 0xE580;
 }
-}   // namespace ns_Umbra_ImpShadowCuller_setVisibleStaticObjs

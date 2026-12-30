@@ -154,7 +154,6 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }   // namespace ns_BSDynamicLines_LoadBinary
 
 // @f4 0x142976af0
-namespace ns_BSDynamicLines_LinkObject {
 void BSGeometry_LinkObject();
 
 void BSDynamicLines_LinkObject(void)
@@ -162,7 +161,6 @@ void BSDynamicLines_LinkObject(void)
     BSGeometry_LinkObject();
     return;
 }
-}   // namespace ns_BSDynamicLines_LinkObject
 
 // @f4 0x142976b00
 void BSGeometry_RegisterStreamables();
@@ -312,7 +310,6 @@ BSDynamicLines::BSDynamicLines()
 }   // namespace ns_BSDynamicLines_ctor
 
 // @f4 0x142976db0
-namespace ns_BSDynamicLines_LockDynamicData {
 struct Object_142976db0 {
     char pad00[0x174];
     char lock[0xc];   // 174
@@ -326,10 +323,8 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
     BSSpinLock_Lock(object->lock, 0);
     return object->value;
 }
-}   // namespace ns_BSDynamicLines_LockDynamicData
 
 // @f4 0x142976de0
-namespace ns_BSDynamicLines_UnlockDynamicData {
 // The object whose spin lock is released.  src: reasoned name
 struct LockOwner
 {
@@ -352,7 +347,6 @@ void BSDynamicLines_UnlockDynamicData(LockOwner* self)
         _InterlockedDecrement((long*)&lock->lockCount);
     }
 }
-}   // namespace ns_BSDynamicLines_UnlockDynamicData
 
 // @f4 0x142976e10
 namespace ns_BSDynamicLines_SetDynamicDataSize {

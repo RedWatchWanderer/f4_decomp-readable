@@ -65,7 +65,6 @@ void writeStackTrace(char* text, Context* context)
 }   // namespace ns_writeStackTrace
 
 // @f4 0x141a9da00
-namespace ns_writeMemorySystemStats {
 extern const char str_empty_66[];
 
 class hkOstream
@@ -95,7 +94,6 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
         }
     }
 }
-}   // namespace ns_writeMemorySystemStats
 
 // @f4 0x141a9db40
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -120,7 +118,6 @@ void hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor(void* 
 }
 
 // @f4 0x141a9dbf0
-namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
 enum hkResultEnum
@@ -191,4 +188,3 @@ class hkTrackerTypeTreeNode;
 typedef const hkTrackerTypeTreeNode* ConstNodePtr;
 
 template hkResult hkPointerMap<ConstNodePtr, int, hkContainerHeapAllocator>::get(ConstNodePtr key, int* out) const;
-}   // namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_get

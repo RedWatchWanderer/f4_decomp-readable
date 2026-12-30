@@ -76,7 +76,6 @@ Object* hkbBoneIndexArray_ctor(Object* apArg1)
 }   // namespace ns_hkbBoneIndexArray_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de0800
-namespace ns_hkbBoneIndexArray_dtor {
 class LocalObject {
 public:
     virtual void unk00();
@@ -111,10 +110,8 @@ void hkbBoneIndexArray_dtor(Object2* object)
     object->count = static_cast<int32_t>(0x80000000u);
     return hkbBindable_dtor(object);
 }
-}   // namespace ns_hkbBoneIndexArray_dtor
 
 // @f4 0x141de0870
-namespace ns_hkbBoneIndexArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -128,7 +125,6 @@ void hkbBoneIndexArray_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBoneIndexArray_operator_delete
 
 // @f4 0x142afa050
 extern unsigned char hkbBoneIndexArrayClass_Members[];

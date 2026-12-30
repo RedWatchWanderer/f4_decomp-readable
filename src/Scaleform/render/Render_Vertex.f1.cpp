@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14233eb00
-namespace ns_Scaleform_Render_ConvertVertices_Buffered_Render_Vertex {
 // src: PC_PDB_2019 0x14233e950 (function name, parameter names)
 // src: PDB 1.10.155 (type, struct, enum and member names of the stand-in types; layouts)
 namespace Scaleform
@@ -173,4 +172,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ConvertVertices_Buffered_Render_Vertex

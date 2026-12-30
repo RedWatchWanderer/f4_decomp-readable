@@ -5,7 +5,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1403791f0
-namespace ns_BGSLightingTemplate_Load {
 enum ChunkID
 {
     CHUNK_OBND = 0x444E424F,
@@ -285,4 +284,3 @@ bool BGSLightingTemplate::Load(TESFile* file)
     }
     return true;
 }
-}   // namespace ns_BGSLightingTemplate_Load

@@ -64,7 +64,6 @@ void NiKeyframeManager_RegisterStreamables(void)
 }   // namespace ns_NiKeyframeManager_RegisterStreamables
 
 // @f4 0x141c3b430
-namespace ns_NiKeyframeManager_SaveBinary {
 void NiTimeController_SaveBinary();
 
 void NiKeyframeManager_SaveBinary(void)
@@ -72,7 +71,6 @@ void NiKeyframeManager_SaveBinary(void)
     NiTimeController_SaveBinary();
     return;
 }
-}   // namespace ns_NiKeyframeManager_SaveBinary
 
 // @f4 0x141c3b440
 namespace ns_NiKeyframeManager_IsEqual {
@@ -187,7 +185,6 @@ bool NiKeyframeManager_Add(Self* self, RefObject* object)
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
 
 // @f4 0x141c3b670
-namespace ns_CreateNS_NiKeyframeManager_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiKeyframeManager_CreateObject();
 
@@ -196,7 +193,6 @@ void CreateNS_NiKeyframeManager_Create(void)
     NiKeyframeManager_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiKeyframeManager_Create
 
 // @f4 0x141c3b6c0
 namespace ns_NiTMapBase_ctor_NiPointer {
@@ -504,7 +500,6 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** des
 }   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager
 
 // @f4 0x141c3b9f0
-namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -538,7 +533,6 @@ RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a*
 
     return self;
 }
-}   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager_2
 
 // @f4 0x141c3ba50
 void NiTMapBase_RemoveAll_NiPointer(void* map);
@@ -666,12 +660,10 @@ void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 }   // namespace ns_NiKeyframeManager_scalar_deleting_dtor
 
 // @f4 0x141c3bc80
-namespace ns_NiTMapBase_ClearValue_NiPointer {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_NiPointer()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_NiPointer
 
 // @f4 0x141c3bc90
 namespace ns_NiTStringTemplateMap_ClearValue_NiPointer {
@@ -781,11 +773,9 @@ unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char auiArg1, unsigne
 }   // namespace ns_NiTStringTemplateMap_HashChar
 
 // @f4 0x141c3bd20
-namespace ns_NiTMapBase_IsKeysEqual_NiPointer {
 bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *left, const void *right) {
   return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_NiPointer
 
 // @f4 0x141c3bd30
 bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const char* object2)
@@ -802,7 +792,6 @@ unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 
 }   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 
 // @f4 0x141c3bd60
-namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiPointer {
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -814,7 +803,6 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor
 
     return hash % divisor[2];
 }
-}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiPointer
 
 // @f4 0x141c3bd90
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem {

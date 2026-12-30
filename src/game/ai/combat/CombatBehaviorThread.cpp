@@ -695,7 +695,6 @@ bool CombatBehaviorThread::Update() throw()
 }   // namespace ns_CombatBehaviorThread_Update
 
 // @f4 0x1410c7be0
-namespace ns_CombatBehaviorThread_Ascend {
 void CombatBehaviorThread_Ascend(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x138);
@@ -706,7 +705,6 @@ void CombatBehaviorThread_Ascend(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x138) = value3;
     }
 }
-}   // namespace ns_CombatBehaviorThread_Ascend
 
 // @f4 0x1410c7c10
 namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode {
@@ -731,7 +729,6 @@ void CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(Object* apThis, unsigned
 }   // namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode
 
 // @f4 0x1410c7c40
-namespace ns_CombatBehaviorThread_Descend_uint {
 struct CombatBehaviorThread_Descend_uint_Struct {
     uint8_t unk00[0x138];
     void* unk138;
@@ -752,7 +749,6 @@ extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_u
         self->unk14c = 2;
     }
 }
-}   // namespace ns_CombatBehaviorThread_Descend_uint
 
 // @f4 0x1410c7c80
 namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode {
@@ -777,7 +773,6 @@ void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(Object* apThis, unsigne
 }   // namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode
 
 // @f4 0x1410c7cb0
-namespace ns_CombatBehaviorThread_Restart {
 struct CombatBehaviorThread_Restart_Struct {
     uint8_t unk000[0x138];
     void* unk138;
@@ -797,10 +792,8 @@ extern "C" void CombatBehaviorThread_Restart(CombatBehaviorThread_Restart_Struct
     }
     self->unk14c = 3;
 }
-}   // namespace ns_CombatBehaviorThread_Restart
 
 // @f4 0x1410c7cf0
-namespace ns_CombatBehaviorThread_GetInitialUpdate {
 struct TargetStruct
 {
     uint8_t unk00[0x138];
@@ -827,7 +820,6 @@ extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_CombatBehaviorThread_GetInitialUpdate
 
 // @f4 0x1410c7d20
 namespace ns_CombatBehaviorThread_GetAscendingUpdate {
@@ -890,7 +882,6 @@ bool CombatBehaviorThread_CheckParent(Node* object, Node* target)
 }   // namespace ns_CombatBehaviorThread_CheckParent
 
 // @f4 0x1410c7d80
-namespace ns_CombatBehaviorThread_CheckRelated {
 inline bool HasBehaviorAncestor(const void *node, const void *ancestor) {
   const uint8_t *current = *reinterpret_cast<const uint8_t *const *>(
       static_cast<const uint8_t *>(node) + 0x160);
@@ -906,7 +897,6 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
     return true;
   return false;
 }
-}   // namespace ns_CombatBehaviorThread_CheckRelated
 
 // @f4 0x1410c7de0
 namespace ns_CombatBehaviorThread_Resume {
@@ -1226,7 +1216,6 @@ void CombatBehaviorThread::Unsuspend()
 }   // namespace ns_CombatBehaviorThread_Unsuspend
 
 // @f4 0x1410c7fd0
-namespace ns_CombatBehaviorThread_SetFailed {
 // The object carries a small tri-state counter at offset 0x148; values above 1 are terminal.
 struct FlagOwner {
     char padding[0x148];
@@ -1240,7 +1229,6 @@ void CombatBehaviorThread_SetFailed(FlagOwner* owner, bool value) {
         owner->state = value ? 1u : 0u;
     }
 }
-}   // namespace ns_CombatBehaviorThread_SetFailed
 
 // @f4 0x1410c7ff0
 namespace ns_CombatBehaviorThread_ContainsNode {
@@ -1804,7 +1792,6 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_CombatBehaviorThread_LoadGame
 
 // @f4 0x1410c86f0
-namespace ns_Indent {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t pstring[];
 
@@ -1815,7 +1802,6 @@ extern "C" uint8_t* Indent(uint32_t index)
     base[index] = 0;
     return base;
 }
-}   // namespace ns_Indent
 
 // @f4 0x1410c8740
 namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call {
@@ -1956,7 +1942,6 @@ uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* object, ui
 }   // namespace ns_BSTArray_Add_CombatBehaviorTreeNode
 
 // @f4 0x1410c8a80
-namespace ns_Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32 {
 uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 40);
@@ -1971,7 +1956,6 @@ uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_
     }
     return idx;
 }
-}   // namespace ns_Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32
 
 // @f4 0x1410c8ae0
 namespace ns_Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray {
@@ -1991,7 +1975,6 @@ int SmallArray::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray
 }   // namespace ns_Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray
 
 // @f4 0x1410c8bd0
-namespace ns_IsInArray_CombatBehaviorTreeNode {
 struct KeyEntry {
     void* key;
     uint64_t value;
@@ -2022,7 +2005,6 @@ bool KeySmallArray::IsInArray_CombatBehaviorTreeNode(void* const* key) {
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_CombatBehaviorTreeNode
 
 // @f4 0x1410c8c30
 namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_ctor {
@@ -2553,7 +2535,6 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
 }
 
 // @f4 0x1410c9230
-namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Remove {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x28);
@@ -2572,7 +2553,6 @@ void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_
     entries->MoveItems(items, first, first + count, remaining, 0x8);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Remove
 
 // @f4 0x142abbe90
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread {
@@ -2595,7 +2575,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread
 
 // @f4 0x142abbec0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorThread {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2603,7 +2582,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorThread
 
 // @f4 0x142abbed0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread {
@@ -2660,7 +2638,6 @@ void init_DEG_1_CombatBehaviorThread()
 }
 
 // @f4 0x142abbf40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorThread {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorThread[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2668,7 +2645,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorThread()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorThread, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorThread
 
 // @f4 0x142abbf50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorThread {

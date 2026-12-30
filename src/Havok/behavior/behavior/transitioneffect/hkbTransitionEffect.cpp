@@ -493,7 +493,6 @@ int hkbTransitionEffect_getEventMode(int64_t self)
 }
 
 // @f4 0x1419be4c0
-namespace ns_BindingInfo_prepare {
 // Sets the object's description (+0x10, 0x50 bytes, 16-aligned) from a copy, then puts back the parts the object
 // owns: four pointers and two counts kept elsewhere in the object. Real names unknown.
 
@@ -558,7 +557,6 @@ void Owner::SetDescription(const Description& newDescription)
     description.fourth = fourth;
     description.secondCount = secondCount;
 }
-}   // namespace ns_BindingInfo_prepare
 
 // @f4 0x1419be530
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect {

@@ -520,7 +520,6 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 }   // namespace ns_bnet_UniquePtr_bnet_FileChunk_operator_assign
 
 // @f4 0x1425923e0
-namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_operator_assign {
 // An owned data pointer together with the routine that frees it.  src: reasoned from code
 struct Owned {
     void* data;
@@ -543,7 +542,6 @@ Owned& takeOver(Owned& a, Owned& b) {
     b.data = nullptr;
     return a;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_operator_assign
 
 // @f4 0x142592450
 namespace ns_bnet_UniquePtr_bnet_UgcContent_operator_assign {
@@ -639,7 +637,6 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 }   // namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_operator_assign
 
 // @f4 0x1425925a0
-namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign {
 struct CompletionContext
 {
     typedef void (*Cleanup)(void* context);
@@ -665,7 +662,6 @@ CompletionContext& CompletionContext::bnet_UniquePtr_bnet_UgcPagedContentListRes
     incoming.context = 0;
     return *this;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign
 
 // @f4 0x142592610
 namespace ns_std_unique_ptr_operator_assign_uchar {
@@ -829,7 +825,6 @@ void std_Func_class_operator_call_BSPlatform_BSUserContent(char* apThis, int aiA
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BSUserContent
 
 // @f4 0x142592ae0
-namespace ns_std_Func_class_operator_call_BSModsManager {
 // The callable behind a std::function: slot 2 invokes it with each argument by reference.
 struct Callable
 {
@@ -855,7 +850,6 @@ void Function::std_Func_class_operator_call_BSModsManager(uint32_t a, void* b, v
     }
     impl->Invoke(a, b, c);
 }
-}   // namespace ns_std_Func_class_operator_call_BSModsManager
 
 // @f4 0x142592b20
 namespace ns_std_Func_class_operator_call_BSPlatform_BNetResult {
@@ -903,17 +897,14 @@ void std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol(cons
 }   // namespace ns_std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol
 
 // @f4 0x142592bb0
-namespace ns_std_Pmf_wrap_operator_call_BSTArray_BSUserContent {
 extern "C" void std_Pmf_wrap_operator_call_BSTArray_BSUserContent(void* self, void* _Pfnobj, uint32_t _V0, void* _V1, void* _V2, void* _V3, void* _V4)
 {
     typedef void (*Fn)(void*, uint32_t, void*, void*, void*, void*);
     Fn fn = *reinterpret_cast<Fn*>(self);
     fn(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSTArray_BSUserContent
 
 // @f4 0x142592c00
-namespace ns_std_Pmf_wrap_operator_call_BSModsManager_BSUserContent {
 typedef void (*std_Pmf_wrap_operator_call_BSModsManager_BSUserContent_Function)(void* first, uint32_t second, void* third, void* fourth, void* fifth, void* sixth);
 
 struct std_Pmf_wrap_operator_call_BSModsManager_BSUserContent_Callable {
@@ -925,10 +916,8 @@ void std_Pmf_wrap_operator_call_BSModsManager_BSUserContent(std_Pmf_wrap_operato
 {
     callable->function(first, second, third, fourth, fifth, sixth);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSModsManager_BSUserContent
 
 // @f4 0x142592c50
-namespace ns_std_Pmf_wrap_operator_call_BSModsManager {
 struct Dispatcher
 {
     void (*invoke)(void* context, uint32_t value, void* data, void* extra);
@@ -938,10 +927,8 @@ void std_Pmf_wrap_operator_call_BSModsManager(Dispatcher* object, void* context,
 {
     object->invoke(context, value, data, extra);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSModsManager
 
 // @f4 0x142592c80
-namespace ns_std_Pmf_wrap_operator_call_BSModsManager_char {
 struct DispatchObject
 {
     void (*handler)(void* target, int index, void* arg4, void* arg5, void* arg6);
@@ -951,7 +938,6 @@ void std_Pmf_wrap_operator_call_BSModsManager_char(DispatchObject* self, void* t
 {
     self->handler(target, index, _V1, _V2, _V3);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSModsManager_char
 
 // @f4 0x142592cc0
 namespace ns_std_Pmf_wrap_operator_call_char_BSStringT_1_DynamicMemoryManagementPol {
@@ -1661,7 +1647,6 @@ void bnet_impl_detail_FixedString_Append_char_512_1_0(void* self, const char* sr
 }
 
 // @f4 0x142594930
-namespace ns_bnet_impl_detail_FixedString_Append_char_50 {
 extern "C" {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
@@ -1682,7 +1667,6 @@ void bnet_impl_detail_FixedString_Append_char_50(void* self, const char* src) {
     size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
     bnet_impl_detail_FixedString_Append_50_uint64(self, src, len);
 }
-}   // namespace ns_bnet_impl_detail_FixedString_Append_char_50
 
 // @f4 0x1425949a0
 namespace ns_bnet_impl_detail_FixedString_Append_50_uint64 {
@@ -3779,7 +3763,6 @@ void* Unk::bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_GetError() {
 }   // namespace ns_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_GetError
 
 // @f4 0x142596450
-namespace ns_bnet_Callback_GetError_10_16 {
 // The object whose pointer field this accessor returns.
 struct LinkedObject {
     void* unk00;
@@ -3795,10 +3778,8 @@ void* bnet_Callback_GetError_10_16(LinkedObject* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_10_16
 
 // @f4 0x142596460
-namespace ns_bnet_Callback_GetError_UgcContent_25 {
 // A linked node whose forward link sits at offset 0x28.
 struct LinkedObjectB {
     void* unk00;
@@ -3814,7 +3795,6 @@ void* bnet_Callback_GetError_UgcContent_25(LinkedObjectB* self)
 {
     return self->unk28;
 }
-}   // namespace ns_bnet_Callback_GetError_UgcContent_25
 
 // @f4 0x142596470
 namespace ns_bnet_Callback_GetError_FileChunk {
@@ -4188,7 +4168,6 @@ Result Object::bnet_Callback_MakePtr_10_16(void* a_arg1, void* a_arg2)
 }   // namespace ns_bnet_Callback_MakePtr_10_16
 
 // @f4 0x142596820
-namespace ns_bnet_Callback_MakePtr_UgcContent_25 {
 // Virtual interface of the HTTP response callback; slots 0 to 4 are implemented elsewhere.
 class HttpResponseCallback {
 public:
@@ -4205,7 +4184,6 @@ void* HttpResponseCallback::bnet_Callback_MakePtr_UgcContent_25(void* first, voi
     Slot4(first, second, third, 0);
     return first;
 }
-}   // namespace ns_bnet_Callback_MakePtr_UgcContent_25
 
 // @f4 0x142596840
 namespace ns_bnet_Callback_MakePtr_FileChunk {
@@ -5325,14 +5303,12 @@ const char* bnet_PlatformEnumToString(Platform platform)
 }   // namespace ns_bnet_PlatformEnumToString
 
 // @f4 0x1425970d0
-namespace ns_BSPlatform_BSSearchParams_QSearchOrder {
 // Same code as 0x14014c150 (matched). Original name unknown.
 
 int BSPlatform_BSSearchParams_QSearchOrder(int* record)
 {
     return record[2];
 }
-}   // namespace ns_BSPlatform_BSSearchParams_QSearchOrder
 
 // @f4 0x142597100
 namespace ns_bnet_impl_Observer_Release {
@@ -6956,7 +6932,6 @@ void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3(Object* object, c
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3
 
 // @f4 0x142597f90
-namespace ns_std_Func_impl_Do_call_Pmf_wrap_BSModsManager {
 extern "C" {
 }
 
@@ -6970,10 +6945,8 @@ void std_Func_impl_Do_call_Pmf_wrap_BSModsManager(void* rcx, void* rdx, void* r8
     void (*vtable_call)(void*, uint32_t, void*, void*) = (void (*)(void*, uint32_t, void*, void*))(*(void**)((uint8_t*)rax + 8));
     vtable_call(rcx_new, edx, r8_ptr, r9);
 }
-}   // namespace ns_std_Func_impl_Do_call_Pmf_wrap_BSModsManager
 
 // @f4 0x142597fb0
-namespace ns_std_Func_impl_Do_call_BSModsManager_3 {
 typedef void (*std_Func_impl_Do_call_BSModsManager_3_Fn)(void* target, uint32_t a, void* b, void* c, void* user);
 
 // Reasoned: a bound callback; invokes it on the target (0x30) with the user data (0x10).
@@ -6992,7 +6965,6 @@ void std_Func_impl_Do_call_BSModsManager_3_Callback::std_Func_impl_Do_call_BSMod
 {
     fn(target, *a, *b, *c, user);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSModsManager_3
 
 // @f4 0x142597fe0
 namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4 {
@@ -7012,7 +6984,6 @@ void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4(Object* object, c
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4
 
 // @f4 0x142598160
-namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager {
 // A linked node whose second link field sits at offset 0x08.
 struct LinkedObjectC {
     void* unk00;
@@ -7024,10 +6995,8 @@ void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager(LinkedObjectC* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager
 
 // @f4 0x142598170
-namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_2 {
 // A linked node whose forward link sits at offset 0x08.
 struct LinkedObjectD {
     void* unk00;
@@ -7039,7 +7008,6 @@ void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_2(LinkedObjectD* self
 {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_2
 
 // @f4 0x142598180
 namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_3 {
@@ -7070,7 +7038,6 @@ void** std_Func_impl_Get_Pmf_wrap_BSModsManager(StdFuncImpl* self) {
 }   // namespace ns_std_Func_impl_Get_Pmf_wrap_BSModsManager
 
 // @f4 0x1425981a0
-namespace ns_std_Func_impl_Get_BSModsManager_3 {
 // The callable node whose data pointer sits at offset 0x08.
 struct FuncImplHolder {
     void* unk00;
@@ -7082,7 +7049,6 @@ void** std_Func_impl_Get_BSModsManager_3(FuncImplHolder* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSModsManager_3
 
 // @f4 0x1425981b0
 namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4 {
@@ -7099,20 +7065,16 @@ void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4(StdFuncImpl* self) 
 }   // namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4
 
 // @f4 0x1425981c0
-namespace ns_std_tuple_Get_rest_BSStringT_char_1_BSModsManager {
 void* std_tuple_Get_rest_BSStringT_char_1_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSStringT_char_1_BSModsManager
 
 // @f4 0x1425981d0
-namespace ns_std_tuple_Get_rest_BSStringT_char_1_BSModsManager_2 {
 void* std_tuple_Get_rest_BSStringT_char_1_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSStringT_char_1_BSModsManager_2
 
 // @f4 0x1425981e0
 // Returns its argument unchanged.
@@ -7122,64 +7084,50 @@ void* std_tuple_Get_rest_BSTArray_BSStringT_char_BSModsManager(void* object)
 }
 
 // @f4 0x1425981f0
-namespace ns_std_tuple_Get_rest_BSTArray_BSStringT_char_BSModsManager_2 {
 void* std_tuple_Get_rest_BSTArray_BSStringT_char_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSTArray_BSStringT_char_BSModsManager_2
 
 // @f4 0x142598200
-namespace ns_std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager {
 void* std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager
 
 // @f4 0x142598210
-namespace ns_std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager_2 {
 void* std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSTArray_BSPlatform_BSUserContent_BSModsManager_2
 
 // @f4 0x142598220
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager
 
 // @f4 0x142598230
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_2 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_2
 
 // @f4 0x142598240
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_3 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_3(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_3
 
 // @f4 0x142598250
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_4 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_4(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_4
 
 // @f4 0x142598260
 // Returns its argument unchanged.
@@ -7189,61 +7137,47 @@ void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_5(void* objec
 }
 
 // @f4 0x142598270
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_6 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_6(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_6
 
 // @f4 0x142598280
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_7 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_7(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_7
 
 // @f4 0x142598290
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_8 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_8(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_8
 
 // @f4 0x1425982a0
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_9 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_9(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_9
 
 // @f4 0x1425982b0
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_10 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_10(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_10
 
 // @f4 0x1425982c0
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_11 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_11(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_11
 
 // @f4 0x1425982d0
-namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_12 {
 void* std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_12(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSModsManager_Ph_BSModsManager_12
 
 // @f4 0x1425982e0
 // Returns its argument unchanged.
@@ -7253,62 +7187,48 @@ void* std_tuple_Get_rest_BSPlatform_BSUserContent_BSModsManager(void* object)
 }
 
 // @f4 0x1425982f0
-namespace ns_std_tuple_Get_rest_BSPlatform_BSUserContent_BSModsManager_2 {
 void* std_tuple_Get_rest_BSPlatform_BSUserContent_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSUserContent_BSModsManager_2
 
 // @f4 0x142598300
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager
 
 // @f4 0x142598310
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager_2 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSStringT_BSModsManager_2
 
 // @f4 0x142598320
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager
 
 // @f4 0x142598330
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_2 {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_2
 
 // @f4 0x142598340
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_3 {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_3(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_3
 
 // @f4 0x142598350
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_4 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_4(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSTArray_BSModsManager_4
 
 // @f4 0x142598360
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSUserContent_BSModsManager(void* value)
@@ -7317,62 +7237,48 @@ void* std_tuple_Get_rest_BSPlatform_BNetResult_BSUserContent_BSModsManager(void*
 }
 
 // @f4 0x142598370
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSUserContent_BSModsManager_2 {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSUserContent_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSUserContent_BSModsManager_2
 
 // @f4 0x142598380
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager {
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager
 
 // @f4 0x142598390
-namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager_2 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BNetResult_BSModsManager_2
 
 // @f4 0x1425983a0
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager
 
 // @f4 0x1425983b0
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_2 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_2
 
 // @f4 0x1425983c0
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_3 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_3(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_3
 
 // @f4 0x1425983d0
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_4 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_4(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_4
 
 // @f4 0x1425983e0
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_5(void* value)
@@ -7381,62 +7287,48 @@ void* std_tuple_Get_rest_Ph_1_2_BSModsManager_5(void* value)
 }
 
 // @f4 0x1425983f0
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_6 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_6(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_6
 
 // @f4 0x142598400
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_7 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_7(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_7
 
 // @f4 0x142598410
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_8 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_8(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_8
 
 // @f4 0x142598420
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_9 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_9(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_9
 
 // @f4 0x142598430
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_10 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_10(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_10
 
 // @f4 0x142598440
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_11 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_11(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_11
 
 // @f4 0x142598450
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_12 {
 void* std_tuple_Get_rest_Ph_1_2_BSModsManager_12(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSModsManager_12
 
 // @f4 0x142598460
 void* std_tuple_Get_rest_Ph_2_BSPlatform_BSModsManager(void* value)
@@ -7445,62 +7337,48 @@ void* std_tuple_Get_rest_Ph_2_BSPlatform_BSModsManager(void* value)
 }
 
 // @f4 0x142598470
-namespace ns_std_tuple_Get_rest_Ph_2_BSPlatform_BSModsManager_2 {
 void* std_tuple_Get_rest_Ph_2_BSPlatform_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_BSPlatform_BSModsManager_2
 
 // @f4 0x142598480
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager
 
 // @f4 0x142598490
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_2 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_2
 
 // @f4 0x1425984a0
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_3 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_3(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_3
 
 // @f4 0x1425984b0
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_4 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_4(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_4
 
 // @f4 0x1425984c0
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_5 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_5(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_5
 
 // @f4 0x1425984d0
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_6 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_6(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_6
 
 // @f4 0x1425984e0
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_7(void* value)
@@ -7509,62 +7387,48 @@ void* std_tuple_Get_rest_Ph_2_3_BSModsManager_7(void* value)
 }
 
 // @f4 0x1425984f0
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_8 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_8(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_8
 
 // @f4 0x142598500
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_9 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_9(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_9
 
 // @f4 0x142598510
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_10 {
 void* std_tuple_Get_rest_Ph_2_3_BSModsManager_10(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSModsManager_10
 
 // @f4 0x142598520
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager
 
 // @f4 0x142598530
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_2 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_2
 
 // @f4 0x142598540
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_3 {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_3(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_3
 
 // @f4 0x142598550
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_4 {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_4(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_4
 
 // @f4 0x142598560
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_5(void* value)
@@ -7573,62 +7437,48 @@ void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_5(void* value)
 }
 
 // @f4 0x142598570
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_6 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_6(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_6
 
 // @f4 0x142598580
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_7 {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_7(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_7
 
 // @f4 0x142598590
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_8 {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_8(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_8
 
 // @f4 0x1425985a0
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_9 {
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_9(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_9
 
 // @f4 0x1425985b0
-namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_10 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_10(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSModsManager_10
 
 // @f4 0x1425985c0
-namespace ns_std_Vector_alloc_Getal_char {
 void* std_Vector_alloc_Getal_char(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_char
 
 // @f4 0x1425985d0
-namespace ns_std_Vector_alloc_Getal_FixedString_10 {
 void* std_Vector_alloc_Getal_FixedString_10(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_FixedString_10
 
 // @f4 0x1425985e0
 // Returns its second argument unchanged.
@@ -7638,28 +7488,22 @@ void* std_Vector_alloc_Getal_FixedString_32(void* object, void* value)
 }
 
 // @f4 0x1425985f0
-namespace ns_std_Vector_alloc_Getal_FixedString_64 {
 void* std_Vector_alloc_Getal_FixedString_64(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_FixedString_64
 
 // @f4 0x142598600
-namespace ns_std_Vector_alloc_Getal_FixedString_128 {
 void* std_Vector_alloc_Getal_FixedString_128(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_FixedString_128
 
 // @f4 0x142598610
-namespace ns_std_Vector_alloc_Getal_Platform {
 void* std_Vector_alloc_Getal_Platform(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_Platform
 
 // @f4 0x142598620
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Grow_to {
@@ -7702,7 +7546,6 @@ size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t count
 }   // namespace ns_std_vector_Grow_to_FixedString_64
 
 // @f4 0x1425986c0
-namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Grow_to {
 struct Buffer
 {
     uint32_t* begin;
@@ -7723,10 +7566,8 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Grow_to(c
         capacity = value;
     return capacity;
 }
-}   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Grow_to
 
 // @f4 0x142598700
-namespace ns_std_vector_Inside_FixedString_64 {
 struct Range
 {
     uint64_t lower;
@@ -7739,7 +7580,6 @@ bool std_vector_Inside_FixedString_64(const Range* range, uint64_t value)
         return true;
     return false;
 }
-}   // namespace ns_std_vector_Inside_FixedString_64
 
 // @f4 0x142598720
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Inside {
@@ -8541,7 +8381,6 @@ void std_Func_class_Resetm_BSPlatform_BNetResult(Node* dst, Node* src) {
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_BNetResult
 
 // @f4 0x142599110
-namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager {
 // src: reasoned name
 
 extern unsigned char std_Bind_BSStringT_char_DynamicMemoryManagementPol[];
@@ -8550,10 +8389,8 @@ void* std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager()
 {
     return std_Bind_BSStringT_char_DynamicMemoryManagementPol;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager
 
 // @f4 0x142599120
-namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_2 {
 // src: reasoned name
 
 extern unsigned char std_Bind_BSTArray_BSUserContent[];
@@ -8562,10 +8399,8 @@ void* std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_2()
 {
     return std_Bind_BSTArray_BSUserContent;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_2
 
 // @f4 0x142599130
-namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_3 {
 // src: reasoned name
 
 extern unsigned char std_Bind_BSModsManager_BSUserContent[];
@@ -8574,7 +8409,6 @@ void* std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_3()
 {
     return std_Bind_BSModsManager_BSUserContent;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_3
 
 // @f4 0x142599140
 // src: reasoned name
@@ -8587,7 +8421,6 @@ void* std_Func_impl_Target_type_Pmf_wrap_BSModsManager()
 }
 
 // @f4 0x142599150
-namespace ns_std_Func_impl_Target_type_BSModsManager_3 {
 // src: reasoned name
 
 extern unsigned char std_Bind_BSModsManager_char[];
@@ -8596,10 +8429,8 @@ void* std_Func_impl_Target_type_BSModsManager_3()
 {
     return std_Bind_BSModsManager_char;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSModsManager_3
 
 // @f4 0x142599160
-namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_4 {
 // src: reasoned name
 
 extern unsigned char std_Bind_char_BSStringT_DynamicMemoryManagementPol[];
@@ -8608,7 +8439,6 @@ void* std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_4()
 {
     return std_Bind_char_BSStringT_DynamicMemoryManagementPol;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_Bind_1_BSModsManager_4
 
 // @f4 0x142599170
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Tidy_BSModsManager {
@@ -8785,7 +8615,6 @@ void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Tidy(Vector3P
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Tidy
 
 // @f4 0x142599340
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen_BSModsManager {
 // std_vector_char_bnet_impl_StdAllocator_char_Xlen_BSModsManager: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -8793,10 +8622,8 @@ void std_vector_char_bnet_impl_StdAllocator_char_Xlen_BSModsManager()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen_BSModsManager
 
 // @f4 0x142599360
-namespace ns_std_vector_Xlen_FixedString_64 {
 // std_vector_Xlen_FixedString_64: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -8804,10 +8631,8 @@ void std_vector_Xlen_FixedString_64()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_FixedString_64
 
 // @f4 0x142599380
-namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Xlen {
 // std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -8815,7 +8640,6 @@ void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Xlen
 
 // @f4 0x142599400
 namespace ns_std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager {
@@ -9700,7 +9524,6 @@ Iter* ByteVectorErase(ByteVec* v, Iter* ret, Iter first, Iter last)
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_erase
 
 // @f4 0x14259a240
-namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 struct ValueList;
@@ -9743,10 +9566,8 @@ ValueIterator ValueList::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Pl
 
     return first;
 }
-}   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase
 
 // @f4 0x14259a4d0
-namespace ns_std_chrono_system_clock_now {
 extern "C" __declspec(dllimport) long long __cdecl _Xtime_get_ticks();
 
 // Initialises the time stamp with the current tick count and returns it.
@@ -9755,7 +9576,6 @@ long long* std_chrono_system_clock_now(long long* stamp)
     *stamp = _Xtime_get_ticks();
     return stamp;
 }
-}   // namespace ns_std_chrono_system_clock_now
 
 // @f4 0x14259a5f0
 namespace ns_bnet_impl_FixedVector_push_back_Platform_10_1_BSModsManager {
@@ -9794,7 +9614,6 @@ extern "C" void bnet_impl_FixedVector_push_back_Platform_10(Container* self, voi
 }   // namespace ns_bnet_impl_FixedVector_push_back_Platform_10_1_BSModsManager
 
 // @f4 0x14259a670
-namespace ns_bnet_impl_FixedVector_push_back_Platform_10_1_BSModsManager_2 {
 struct InlineIntVector {
     int* heapBegin;
     int* heapEnd;
@@ -9824,7 +9643,6 @@ void InlineIntVector::PushBack(const int& value) {
         inlineSize = heapEnd - heapBegin;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_Platform_10_1_BSModsManager_2
 
 // @f4 0x14259a6f0
 namespace ns_std_vector_push_back_FixedString_64 {
@@ -10035,7 +9853,6 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(u
 }
 
 // @f4 0x14259a9c0
-namespace ns_bnet_UniquePtr_reset_BSModsManager {
 void bnet_UniquePtr_reset_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10043,10 +9860,8 @@ void bnet_UniquePtr_reset_BSModsManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSModsManager
 
 // @f4 0x14259aa00
-namespace ns_bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset {
 void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10054,10 +9869,8 @@ void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset(Ca
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset
 
 // @f4 0x14259aa40
-namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10 {
 void bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10065,10 +9878,8 @@ void bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10(CallbackSlot* slot
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10
 
 // @f4 0x14259aa80
-namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_UgcContent {
 void bnet_UniquePtr_reset_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10076,10 +9887,8 @@ void bnet_UniquePtr_reset_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_UgcContent
 
 // @f4 0x14259aac0
-namespace ns_bnet_UniquePtr_reset_FileChunk_HttpResponseInfo {
 void bnet_UniquePtr_reset_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10087,10 +9896,8 @@ void bnet_UniquePtr_reset_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_FileChunk_HttpResponseInfo
 
 // @f4 0x14259ab00
-namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo {
 void bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10098,10 +9905,8 @@ void bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo(CallbackSlot* sl
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo
 
 // @f4 0x14259ab40
-namespace ns_bnet_UniquePtr_reset_UgcContent_HttpResponseInfo {
 // bnet_UniquePtr_reset_UgcContent_HttpResponseInfo: frees the held pointer with its stored release callback, then clears it.
 struct ReleaseHandle
 {
@@ -10117,10 +9922,8 @@ void ReleaseHandle::bnet_UniquePtr_reset_UgcContent_HttpResponseInfo()
 		release(ptr);
 	ptr = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcContent_HttpResponseInfo
 
 // @f4 0x14259ab80
-namespace ns_bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo {
 void bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10128,7 +9931,6 @@ void bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot)
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo
 
 // @f4 0x14259abc0
 void bnet_UniquePtr_reset_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot* slot) {
@@ -10140,7 +9942,6 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot*
 }
 
 // @f4 0x14259ac00
-namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo {
 void bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10148,10 +9949,8 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo(CallbackSlo
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo
 
 // @f4 0x14259ac40
-namespace ns_bnet_UniquePtr_reset_bnet_std_BSModsManager {
 void bnet_UniquePtr_reset_bnet_std_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10159,10 +9958,8 @@ void bnet_UniquePtr_reset_bnet_std_BSModsManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_bnet_std_BSModsManager
 
 // @f4 0x14259ac80
-namespace ns_bnet_UniquePtr_reset_10_16_BSModsManager {
 void bnet_UniquePtr_reset_10_16_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10170,7 +9967,6 @@ void bnet_UniquePtr_reset_10_16_BSModsManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_10_16_BSModsManager
 
 // @f4 0x14259acc0
 namespace ns_bnet_UniquePtr_reset_UgcContent_25_BSModsManager {
@@ -10191,7 +9987,6 @@ void OwnedResource::bnet_UniquePtr_reset_UgcContent_25_BSModsManager()
 }   // namespace ns_bnet_UniquePtr_reset_UgcContent_25_BSModsManager
 
 // @f4 0x14259ad00
-namespace ns_bnet_UniquePtr_reset_FileChunk_BSModsManager {
 void bnet_UniquePtr_reset_FileChunk_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10199,10 +9994,8 @@ void bnet_UniquePtr_reset_FileChunk_BSModsManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_FileChunk_BSModsManager
 
 // @f4 0x14259ad40
-namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager {
 void bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10210,10 +10003,8 @@ void bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot)
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager
 
 // @f4 0x14259ad80
-namespace ns_bnet_UniquePtr_reset_UgcContent_BSModsManager {
 void bnet_UniquePtr_reset_UgcContent_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10221,7 +10012,6 @@ void bnet_UniquePtr_reset_UgcContent_BSModsManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcContent_BSModsManager
 
 // @f4 0x14259adc0
 namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSModsManager {
@@ -10242,7 +10032,6 @@ void OwnedResource::bnet_UniquePtr_reset_UgcCreationResult_BSModsManager()
 }   // namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSModsManager
 
 // @f4 0x14259ae00
-namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager {
 void bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10250,7 +10039,6 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager(CallbackSlot* sl
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager
 
 // @f4 0x14259ae40
 void bnet_UniquePtr_reset_UgcPagedContentListResult_BSModsManager(CallbackSlot* slot) {
@@ -10262,7 +10050,6 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_BSModsManager(CallbackSlot* 
 }
 
 // @f4 0x14259ae80
-namespace ns_bnet_UniquePtr_reset_FixedVector_UgcContent {
 void bnet_UniquePtr_reset_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10270,10 +10057,8 @@ void bnet_UniquePtr_reset_FixedVector_UgcContent(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_FixedVector_UgcContent
 
 // @f4 0x14259aec0
-namespace ns_bnet_UniquePtr_bnet_FileChunk_reset {
 void bnet_UniquePtr_bnet_FileChunk_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10281,10 +10066,8 @@ void bnet_UniquePtr_bnet_FileChunk_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_FileChunk_reset
 
 // @f4 0x14259af00
-namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_reset {
 void bnet_UniquePtr_bnet_UgcChunkUploadResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10292,10 +10075,8 @@ void bnet_UniquePtr_bnet_UgcChunkUploadResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_reset
 
 // @f4 0x14259af40
-namespace ns_bnet_UniquePtr_bnet_UgcContent_reset {
 void bnet_UniquePtr_bnet_UgcContent_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10303,10 +10084,8 @@ void bnet_UniquePtr_bnet_UgcContent_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcContent_reset
 
 // @f4 0x14259af80
-namespace ns_bnet_UniquePtr_bnet_UgcCreationResult_reset {
 void bnet_UniquePtr_bnet_UgcCreationResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10314,10 +10093,8 @@ void bnet_UniquePtr_bnet_UgcCreationResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcCreationResult_reset
 
 // @f4 0x14259afc0
-namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_reset {
 void bnet_UniquePtr_bnet_UgcListCategoriesResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10325,10 +10102,8 @@ void bnet_UniquePtr_bnet_UgcListCategoriesResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_reset
 
 // @f4 0x14259b000
-namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_reset {
 void bnet_UniquePtr_bnet_UgcPagedContentListResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10336,7 +10111,6 @@ void bnet_UniquePtr_bnet_UgcPagedContentListResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_reset
 
 // @f4 0x14259b040
 namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset {
@@ -10363,7 +10137,6 @@ extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_
 }   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset
 
 // @f4 0x14259b0a0
-namespace ns_std_unique_ptr_BSStorage_std_default_delete_BSStorage_reset {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -10378,7 +10151,6 @@ void std_unique_ptr_BSStorage_std_default_delete_BSStorage_reset(Deletable** apT
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_BSStorage_std_default_delete_BSStorage_reset
 
 // @f4 0x14259b0e0
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_resize {

@@ -6101,13 +6101,11 @@ uintptr_t Script_HasBeenReadFunction(void*, void*, const void* input, void*, voi
 }   // namespace ns_Script_HasBeenReadFunction
 
 // @f4 0x1405089d0
-namespace ns_Script_IgnoreCrimeFunction {
 // Always true (a trivial override).
 bool Script_IgnoreCrimeFunction()
 {
     return true;
 }
-}   // namespace ns_Script_IgnoreCrimeFunction
 
 // @f4 0x1405089e0
 namespace ns_Script_GetIgnoreCrimeFunction {

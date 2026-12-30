@@ -309,7 +309,6 @@ void hkMatrix4f::sub(const hkMatrix4f& a)
 }   // namespace ns_hkMatrix4f_sub
 
 // @f4 0x14197dd40
-namespace ns_hkMatrix4f_isOk {
 struct Float4 {
     float x;
     float y;
@@ -335,10 +334,8 @@ bool hkMatrix4f_isOk(const Matrix4* m)
         && IsOrdered(m->rows[2])
         && IsOrdered(m->rows[3]);
 }
-}   // namespace ns_hkMatrix4f_isOk
 
 // @f4 0x14197dd90
-namespace ns_hkMatrix4f_isAffineTransformation {
 // src: PC_PDB_2019 0x14197dd90
 
 extern __m128 g_vectorfConstants_32_m128_f32_0;
@@ -357,7 +354,6 @@ uint32_t hkMatrix4f_isAffineTransformation(const Vec4* self) {
     result = ((_mm_movemask_ps(eq) & 7) == 7) ? 1 : 0;
     return result;
 }
-}   // namespace ns_hkMatrix4f_isAffineTransformation
 
 // @f4 0x14197ddd0
 namespace ns_hkMatrix4f_getElement_3_1 {
@@ -446,7 +442,6 @@ const hkSimdFloat32 hkMatrix4f::getElement() const
 }   // namespace ns_hkMatrix4f_getElement_3_3
 
 // @f4 0x14197de10
-namespace ns_hkMatrix4f_getRow_3 {
 struct Matrix
 {
     __m128 row0;
@@ -465,4 +460,3 @@ void hkMatrix4f_getRow_3(Matrix* matrix, __m128* out)
     __m128 hi = _mm_unpacklo_ps(r2, r3);
     *out = _mm_movelh_ps(lo, hi);
 }
-}   // namespace ns_hkMatrix4f_getRow_3

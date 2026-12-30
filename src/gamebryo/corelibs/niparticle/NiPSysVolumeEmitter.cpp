@@ -131,7 +131,6 @@ bool NiPSysVolumeEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter*
 }   // namespace ns_NiPSysVolumeEmitter_IsEqual
 
 // @f4 0x141c7f730
-namespace ns_NiPSysVolumeEmitter_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
@@ -200,7 +199,6 @@ void NiPSysVolumeEmitter_ProcessClone(Owner* self, NiCloningProcess* cloning)
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }
-}   // namespace ns_NiPSysVolumeEmitter_ProcessClone
 
 // @f4 0x141c7f840
 namespace ns_NiPSysVolumeEmitter_ctor_char {
@@ -458,7 +456,6 @@ void NiPSysVolumeEmitter::ComputeInitialPositionAndVelocity(
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c7fc00
-namespace ns_NiPSysVolumeEmitter_scalar_deleting_dtor {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -491,7 +488,6 @@ ParticleVolumeEmitter* ParticleVolumeEmitter::NiPSysVolumeEmitter_scalar_deletin
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_NiPSysVolumeEmitter_scalar_deleting_dtor
 
 // @f4 0x141c7fc60
 namespace ns_NiPSysVolumeEmitter_GetRTTI {

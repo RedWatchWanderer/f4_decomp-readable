@@ -20,14 +20,11 @@
 #include "types/hkbEventPayload.h"
 
 // @f4 0x1418fe7b0
-namespace ns_hknpSolverTask_process {
 void hknpSolverTask_process()
 {
 }
-}   // namespace ns_hknpSolverTask_process
 
 // @f4 0x1418fe7c0
-namespace ns_hknpSolverTask_getSpuElf {
 struct Obj
 {
     int hknpSolverTask_getSpuElf();
@@ -37,21 +34,16 @@ int Obj::hknpSolverTask_getSpuElf()
 {
     return 0x65;
 }
-}   // namespace ns_hknpSolverTask_getSpuElf
 
 // @f4 0x1418fe7d0
-namespace ns_hkArrayUtil_construct_hknpIdxRange {
 void hkArrayUtil_construct_hknpIdxRange()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_hknpIdxRange
 
 // @f4 0x1418fe7e0
-namespace ns_hkArrayUtil_destruct_hknpIdxRange {
 void hkArrayUtil_destruct_hknpIdxRange()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpIdxRange
 
 // @f4 0x1418fe7f0
 namespace ns_hkArrayUtil_destruct_hknpSolverSchedulerTask {
@@ -683,7 +675,6 @@ template void hkArrayBase<hknpSolverSchedulerTask>::_clearAndDeallocate(hkMemory
 }   // namespace ns_hkArrayBase_hknpSolverSchedulerTask_clearAndDeallocate
 
 // @f4 0x1418ff020
-namespace ns_hkArrayBase_hknpIdxRange_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -717,7 +708,6 @@ LocalHashSlot* hkArrayBase_hknpIdxRange_reserve(LocalHashTable* table, LocalHash
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpIdxRange_reserve
 
 // @f4 0x1418ff070
 namespace ns_hkArrayBase_hknpSolverSchedulerTask_reserve {
@@ -865,7 +855,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hknpIdxRange_setSize
 
 // @f4 0x1418ff1e0
-namespace ns_hkArrayBase_hknpSolverSchedulerTask_clear {
 struct Element {
     virtual void unk00(int flags);
     uint64_t unk08;
@@ -889,7 +878,6 @@ void hkArrayBase_hknpSolverSchedulerTask_clear(ElementArray* array)
     }
     array->size = 0;
 }
-}   // namespace ns_hkArrayBase_hknpSolverSchedulerTask_clear
 
 // @f4 0x1418ff250
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_clearAndDeallocate {

@@ -6,7 +6,6 @@
 #include "shared/MovementArbiter.h"
 
 // @f4 0x1424ef550
-namespace ns_BSTArray_Add_ActiveArbiterSmartPtr_MovementArbiter {
 // src: PC_PDB_2019 0x1424ef550
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -87,4 +86,3 @@ uint32_t BSTArray<T, Allocator>::Add(T1 aP0, T2 aP1)
 }
 
 template uint32_t BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllocator<16> >::Add<BSTSmartPointer<MovementArbiter, BSTSmartPointerIntrusiveRefCount>, bool>(BSTSmartPointer<MovementArbiter, BSTSmartPointerIntrusiveRefCount>, bool);
-}   // namespace ns_BSTArray_Add_ActiveArbiterSmartPtr_MovementArbiter

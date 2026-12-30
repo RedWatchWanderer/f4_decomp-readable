@@ -6,7 +6,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x1407ec560
-namespace ns_BGSStoryEvent_ctor_uint {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
@@ -77,4 +76,3 @@ BGSStoryEvent::BGSStoryEvent(unsigned int auiIndex, const void* apEventData) : u
         }
     }
 }
-}   // namespace ns_BGSStoryEvent_ctor_uint

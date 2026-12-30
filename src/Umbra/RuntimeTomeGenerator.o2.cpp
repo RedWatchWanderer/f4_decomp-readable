@@ -154,7 +154,6 @@ void Umbra_RuntimeTomeGenerator_makeNeighborBitvector(Umbra::CellGraph* graph, v
 }   // namespace ns_Umbra_RuntimeTomeGenerator_makeNeighborBitvector
 
 // @f4 0x1428ee1a0
-namespace ns_Umbra_RuntimeTomeGenerator_makeOldNewMap {
 // Recursive assignment of shape ids to the nodes of a split tree: each interior node
 // partitions the id range by its split plane, leaves link their single id to the node.
 
@@ -328,7 +327,6 @@ void ShapeTreeBuilder::Umbra_RuntimeTomeGenerator_makeOldNewMap(NodeSource* sour
     Umbra_RuntimeTomeGenerator_makeOldNewMap(source, tree, tree->Umbra_KDTree_rank(nodeIndex) * 2 - 1, ids, lowCount, &lowBounds);
     Umbra_RuntimeTomeGenerator_makeOldNewMap(source, tree, tree->Umbra_KDTree_rank(nodeIndex) * 2, &ids[lowCount], count - lowCount, &highBounds);
 }
-}   // namespace ns_Umbra_RuntimeTomeGenerator_makeOldNewMap
 
 // @f4 0x1428ee5e0
 namespace ns_Umbra_RuntimeTomeGenerator_makeTopLevel {

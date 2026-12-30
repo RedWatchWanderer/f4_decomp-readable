@@ -110,7 +110,6 @@ void hkbBlendingTransitionEffectInternalState_dtor(Object* object)
 }   // namespace ns_hkbBlendingTransitionEffectInternalState_dtor
 
 // @f4 0x141de0690
-namespace ns_hkbBlendingTransitionEffectInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -124,7 +123,6 @@ void hkbBlendingTransitionEffectInternalState_operator_delete(GameObject* object
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBlendingTransitionEffectInternalState_operator_delete
 
 // @f4 0x142af9f70
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass_Members[];
@@ -139,7 +137,6 @@ void init_hkbBlendingTransitionEffectInternalStateClass()
 }
 
 // @f4 0x142af9fe0
-namespace ns_init_hkbBlendingTransitionEffectInternalStateClass_Members {
 extern uint64_t hkbTransitionEffectSelfTransitionModeEnum;
 extern uint64_t hkbBlendingTransitionEffectInternalStateClass_Members_9_m_enum;
 
@@ -147,7 +144,6 @@ void init_hkbBlendingTransitionEffectInternalStateClass_Members()
 {
     hkbBlendingTransitionEffectInternalStateClass_Members_9_m_enum = hkbTransitionEffectSelfTransitionModeEnum;
 }
-}   // namespace ns_init_hkbBlendingTransitionEffectInternalStateClass_Members
 
 // @f4 0x142af9ff0
 namespace ns_init_hkbBlendingTransitionEffectInternalStateTypeInfo {

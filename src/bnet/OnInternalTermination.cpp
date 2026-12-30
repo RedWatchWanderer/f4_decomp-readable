@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x1426b64d0
-namespace ns_bnet_OnInternalTermination_operator_call {
 struct TargetStruct {
     unsigned char pad0[0x1a5c8];
     std::atomic<uint32_t> flag;
@@ -26,4 +25,3 @@ void bnet_OnInternalTermination_operator_call(TargetStruct** pp)
         return;
     p->flag.store(1);
 }
-}   // namespace ns_bnet_OnInternalTermination_operator_call

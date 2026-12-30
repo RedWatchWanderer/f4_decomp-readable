@@ -104,7 +104,6 @@ void BSTaskletManager::BSTaskletManager_dtor()
 }   // namespace ns_BSTaskletManager_dtor
 
 // @f4 0x141b6c750
-namespace ns_BSTaskletManager_CreateTaskGroup {
 struct ObjectBase
 {
     virtual void unknown000();
@@ -131,10 +130,8 @@ bool BSTaskletManager_CreateTaskGroup(Object* object, void** result)
     *result = NULL;
     return false;
 }
-}   // namespace ns_BSTaskletManager_CreateTaskGroup
 
 // @f4 0x141b6c800
-namespace ns_BSTaskletManager_DestroyTaskGroup {
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -179,7 +176,6 @@ void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t a
         *reinterpret_cast<uint64_t*>(aGroup) = 0;
     }
 }
-}   // namespace ns_BSTaskletManager_DestroyTaskGroup
 
 // @f4 0x141b6c870
 namespace ns_BSTaskletManager_RegisterOnStartupCallback {

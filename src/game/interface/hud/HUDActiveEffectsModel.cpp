@@ -71,13 +71,11 @@ bool HUDActiveEffectsModel_lambda_4b841932_operator_call(void* context, Entry** 
 }   // namespace ns_HUDActiveEffectsModel_lambda_4b841932_operator_call
 
 // @f4 0x140a09d10
-namespace ns_nsHUDActiveEffects_GetDefaultSetting {
 // src: reasoned — constant 2
 int nsHUDActiveEffects_GetDefaultSetting()
 {
     return 2;
 }
-}   // namespace ns_nsHUDActiveEffects_GetDefaultSetting
 
 // @f4 0x140a09d20
 namespace ns_nsHUDActiveEffects_GetCurrentSetting {
@@ -105,7 +103,6 @@ void nsHUDActiveEffects_UpdateSetting(uint32_t level)
 }   // namespace ns_nsHUDActiveEffects_UpdateSetting
 
 // @f4 0x140a09d60
-namespace ns_PlayerActiveEffectData_ctor {
 uint64_t nsPipboyStatsData_GetEffectIconID();
 uint64_t nsHUDActiveEffects_CalculateIconColor(uint64_t);
 struct InterlockedWord4At8 {
@@ -132,7 +129,6 @@ uint64_t PlayerActiveEffectData_ctor(uint64_t self, uint64_t arspEffect)
     *reinterpret_cast<uint32_t*>(self + 0xc) = static_cast<uint32_t>(callResult2);
     return self;
 }
-}   // namespace ns_PlayerActiveEffectData_ctor
 
 // @f4 0x140a09dc0
 namespace ns_PlayerActiveEffectData_ShouldDisplayOnPipboy {
@@ -229,7 +225,6 @@ float PlayerActiveEffectData_GetFullDuration(Outer** self)
 }   // namespace ns_PlayerActiveEffectData_GetFullDuration
 
 // @f4 0x140a09f60
-namespace ns_PlayerActiveEffectIcons_ctor {
 // src: reasoned name. A 0x20-byte plain record copied as a block.
 struct Block20 {
     char bytes[0x20];
@@ -243,7 +238,6 @@ Block20* Block20::PlayerActiveEffectIcons_ctor(const Block20* other)
     memcpy_s(this, 0x20, other, 0x20);
     return this;
 }
-}   // namespace ns_PlayerActiveEffectIcons_ctor
 
 // @f4 0x140a09f90
 namespace ns_PlayerActiveEffectIcons_operator_assign {
@@ -267,7 +261,6 @@ AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value,
 }   // namespace ns_PlayerActiveEffectIcons_operator_assign
 
 // @f4 0x140a09fc0
-namespace ns_PlayerActiveEffectIcons_operator_eq {
 // src: reasoned name. A 0x20-byte value compared whole.
 struct ComparedBlock20 {
     char bytes[0x20];  // 00
@@ -278,7 +271,6 @@ bool PlayerActiveEffectIcons_operator_eq(const ComparedBlock20* first, const Com
 {
     return memcmp(first, second, sizeof(ComparedBlock20)) == 0;
 }
-}   // namespace ns_PlayerActiveEffectIcons_operator_eq
 
 // @f4 0x140a0a140
 namespace ns_PlayerActiveEffectIcons_HasIcons {
@@ -2434,7 +2426,6 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue(ValueSourceFiel
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue
 
 // @f4 0x140a0c690
-namespace ns_BSTArray_DestructItems_PlayerActiveEffectData {
 struct RefCounted
 {
     virtual void unk00(int flags) = 0;
@@ -2473,7 +2464,6 @@ void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_PlayerActiveEffectData
 
 // @f4 0x140a0c6f0
 namespace ns_EffectItem_GetFullDuration {
@@ -2508,7 +2498,6 @@ float EffectItem_GetFullDuration(RecordedObject* object)
 }   // namespace ns_EffectItem_GetFullDuration
 
 // @f4 0x140a0c760
-namespace ns_BSTOptional_PlayerActiveEffectIcons_IsEqualValue {
 // src: reasoned name. A 0x20-byte value that may be absent, its flag at +0x20.
 struct OptionalCompared20 {
     char bytes[0x20];  // 00
@@ -2523,7 +2512,6 @@ bool BSTOptional_PlayerActiveEffectIcons_IsEqualValue(const OptionalCompared20* 
     }
     return false;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_IsEqualValue
 
 // @f4 0x140a0c790
 namespace ns_BSTSingletonSDM_KillSDM_EndLoadGameEvent {
@@ -3267,7 +3255,6 @@ void EffectArray::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 }   // namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_uint
 
 // @f4 0x140a0d3e0
-namespace ns_BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent {
 struct PlayerActiveEffectIcons {
     PlayerActiveEffectIcons& operator=(const PlayerActiveEffectIcons& rhs) {
         if (this != &rhs)
@@ -3302,7 +3289,6 @@ bool BSTOptional<PlayerActiveEffectIcons>::SetValueIfDifferent(const PlayerActiv
         SetValue(arValue);
     return bDifferent;
 }
-}   // namespace ns_BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent
 
 // @f4 0x140a0d480
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent {
@@ -3590,7 +3576,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsModel
 
 // @f4 0x142a78090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActiveEffectsModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3598,10 +3583,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActiveEffectsModel
 
 // @f4 0x142a780a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActiveEffectsModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3614,7 +3597,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActiveEffectsModel
 
 // @f4 0x142a780f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel {
@@ -3673,7 +3655,6 @@ void init_DEG_1_HUDActiveEffectsModel()
 }   // namespace ns_init_DEG_1_HUDActiveEffectsModel
 
 // @f4 0x142a78160
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsModel {
 extern unsigned char EmptyIdentifierSC_HUDActiveEffectsModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3681,7 +3662,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActiveEffectsModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsModel
 
 // @f4 0x142a78170
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsModel {

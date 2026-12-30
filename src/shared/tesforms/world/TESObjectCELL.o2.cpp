@@ -7088,7 +7088,6 @@ BSResource::RHandleType<VisEntry, VisDB>& BSResource::RHandleType<VisEntry, VisD
 }   // namespace ns_BSResource_RHandleType_operator_assign_BSPrecomputedVisibility
 
 // @f4 0x1403d5ff0
-namespace ns_SettingT_GameSettingCollection_operator_assign_float {
 struct FloatHolder {
     void* unk00;
     float value;
@@ -7102,7 +7101,6 @@ FloatHolder* SettingT_GameSettingCollection_operator_assign_float(FloatHolder* s
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }
-}   // namespace ns_SettingT_GameSettingCollection_operator_assign_float
 
 // @f4 0x1403d6090
 namespace ns_bhkAutoWorldMark_operator_assign {
@@ -11302,7 +11300,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2
 
 // @f4 0x1403da920
-namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_3 {
 struct BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry {
     uint64_t key;
     uint64_t value;
@@ -11334,7 +11331,6 @@ BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* BSTScatterTableKernel_GetAt_T
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_3
 
 // @f4 0x1403da980
 namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_4 {
@@ -12071,14 +12067,12 @@ void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext(v
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext
 
 // @f4 0x1403db210
-namespace ns_BGSEncounterZone_GetNoZone {
 extern void* BGSEncounterZone_pNoZone;
 
 void* BGSEncounterZone_GetNoZone()
 {
     return BGSEncounterZone_pNoZone;
 }
-}   // namespace ns_BGSEncounterZone_GetNoZone
 
 // @f4 0x1403db220
 namespace ns_TESWorldSpace_GetNorthRotation {
@@ -12661,12 +12655,10 @@ void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd(vo
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1403dba20
-namespace ns_BSTObjectArena_PageEnd_NiPointer_TESObjectREFR {
 void* BSTObjectArena_PageEnd_NiPointer_TESObjectREFR(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_NiPointer_TESObjectREFR
 
 // @f4 0x1403dba30
 namespace ns_BSTObjectArena_PageEnd_TESObjectREFR_64 {
@@ -12731,12 +12723,10 @@ void* BSTObjectArena_PageEndT_NiPointer_TESObjectREFR(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEndT_NiPointer_TESObjectREFR
 
 // @f4 0x1403dbab0
-namespace ns_BSTObjectArena_PageEndT_TESObjectREFR_64 {
 void* BSTObjectArena_PageEndT_TESObjectREFR_64(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_TESObjectREFR_64
 
 // @f4 0x1403dbac0
 extern "C" {
@@ -15633,7 +15623,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_end
 
 // @f4 0x1403df120
-namespace ns_BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_end {
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -15651,4 +15640,3 @@ Position PagedBuffer::BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScra
         where = page->next->data;
     return Position(where, 0);
 }
-}   // namespace ns_BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_end

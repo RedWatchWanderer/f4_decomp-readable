@@ -11,7 +11,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413b2ef0
-namespace ns_BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -31,10 +30,8 @@ int BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_operator_call(void* self, C
     }
     return 1;
 }
-}   // namespace ns_BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_operator_call
 
 // @f4 0x1413b2f20
-namespace ns_BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -54,7 +51,6 @@ int BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_helper_func_cdecl(Closable2
     }
     return 1;
 }
-}   // namespace ns_BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_helper_func_cdecl
 
 // @f4 0x1413b2f50
 namespace ns_GameScript_mem_RefCollectionAlias_AddRef {
@@ -257,7 +253,6 @@ void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID
 }   // namespace ns_GameScript_mem_RefCollectionAlias_RemoveRef
 
 // @f4 0x1413b3190
-namespace ns_GameScript_BindBGSRefCollectionAliasTypeToScript {
 // src: STRING "RefCollectionAlias" (the script object type name it passes); reasoned name. It forwards the type id 0xA5 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSRefCollectionAliasTypeToScript(void** owner)
@@ -266,7 +261,6 @@ void GameScript_BindBGSRefCollectionAliasTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA5, "RefCollectionAlias");
 }
-}   // namespace ns_GameScript_BindBGSRefCollectionAliasTypeToScript
 
 // @f4 0x1413b31b0
 namespace ns_GameScript_BindBGSRefCollectionAliasToScript {
@@ -557,7 +551,6 @@ bool BGSBGSRefCollectionAliasBindings_lambda_9fd3b649_helper_func_cdecl(void* ap
 }   // namespace ns_BGSBGSRefCollectionAliasBindings_lambda_9fd3b649_helper_func_cdecl
 
 // @f4 0x1413b3a10
-namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBindings {
 struct Shared
 {
     virtual void* destroy(uint32_t flags);
@@ -671,7 +664,6 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBinding
         }
     }
 }
-}   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x1413b3ae0
 namespace ns_BSScript_NativeFunction0_BGSRefCollectionAlias_unsigned_int_ctor {
@@ -1078,7 +1070,6 @@ bool BSScript_NativeFunction1_HasStub_BGSRefCollectionAlias(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BGSRefCollectionAlias
 
 // @f4 0x1413b4610
-namespace ns_BSScript_SelfTraits_BGSRefCollectionAlias_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSRefCollectionAlias_IsValid();
@@ -1090,7 +1081,6 @@ bool NiObject::BSScript_SelfTraits_BGSRefCollectionAlias_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSRefCollectionAlias_IsValid
 
 // @f4 0x1413b4620
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSRefCollectionAlias {
@@ -1448,7 +1438,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_BGSRefCollectionAlias_TypeMatches
 
 // @f4 0x142ad7b60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefCollectionAliasBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSRefCollectionAliasBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1456,7 +1445,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefCollectionAliasBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSRefCollectionAliasBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142ad7b70
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings {

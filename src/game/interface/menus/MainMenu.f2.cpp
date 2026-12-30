@@ -3,7 +3,6 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x1412a1b20
-namespace ns_MainMenu_HandleEvent {
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }
@@ -133,4 +132,3 @@ void MainMenu::HandleEvent(const ButtonEvent* event) {
     }
     event->SetHandled();
 }
-}   // namespace ns_MainMenu_HandleEvent

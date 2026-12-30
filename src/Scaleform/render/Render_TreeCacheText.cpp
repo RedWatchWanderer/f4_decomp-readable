@@ -115,7 +115,6 @@ int Scaleform_Render_TreeCacheText_GetMesh()
 }
 
 // @f4 0x142457830
-namespace ns_Scaleform_Render_TreeCacheText_GetMeshProvider {
 // Reasoned: the part at 0xc0 while bit 5 of the flags at 0xe0 is set, else NULL.
 struct Scaleform_Render_TreeCacheText_GetMeshProvider_Object
 {
@@ -133,7 +132,6 @@ void* Scaleform_Render_TreeCacheText_GetMeshProvider_Object::Scaleform_Render_Tr
         return part;
     return NULL;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_GetMeshProvider
 
 // @f4 0x142457850
 namespace ns_Scaleform_Render_TreeCacheText_GetNode {
@@ -174,7 +172,6 @@ void* Scaleform_Render_TextLayout_GetParam(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_TextLayout_GetParam
 
 // @f4 0x1424578b0
-namespace ns_Scaleform_Render_TreeCacheText_HandleChanges {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -221,7 +218,6 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
         ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x38))(obj, (int)value5, (int)value4, ptr3);
     }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_HandleChanges
 
 // @f4 0x1424579b0
 // Does nothing (an empty override or callback).
@@ -863,7 +859,6 @@ void TreeCacheText::propagateEdgeAA(EdgeAAMode parentEdgeAA)
 }   // namespace ns_Scaleform_Render_TreeCacheText_propagateEdgeAA
 
 // @f4 0x142458550
-namespace ns_Scaleform_Render_TreeCacheText_propagateMaskFlag {
 struct Scaleform_Render_TreeCacheText_propagateMaskFlag_Target
 {
     uint8_t unk00[0x4a];
@@ -881,7 +876,6 @@ extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Rende
         self->value = (uint16_t)r8d;
     }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_propagateMaskFlag
 
 // @f4 0x142b37fe0
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

@@ -10,7 +10,6 @@
 #include "types/TBO_InstanceData.h"
 
 // @f4 0x14015ac40
-namespace ns_TESHealthForm_InitializeDataComponent {
 struct Object
 {
     void TESHealthForm_InitializeDataComponent();
@@ -24,15 +23,12 @@ void Object::TESHealthForm_InitializeDataComponent()
 {
     value = 0x64;
 }
-}   // namespace ns_TESHealthForm_InitializeDataComponent
 
 // @f4 0x14015ac50
-namespace ns_TESHealthForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESHealthForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESHealthForm_ClearDataComponent
 
 // @f4 0x14015ac60
 // Copies the health of another health component.
@@ -159,7 +155,6 @@ bool TESHealthForm_lambda_3eceb5c6_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x14015ae50
-namespace ns_TESHealthForm_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -185,7 +180,6 @@ void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     return object;
 }
-}   // namespace ns_TESHealthForm_scalar_deleting_dtor
 
 // @f4 0x1429ac160
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm;

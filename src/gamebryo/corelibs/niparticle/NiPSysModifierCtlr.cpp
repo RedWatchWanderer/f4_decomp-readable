@@ -368,7 +368,6 @@ void NiPSysModifierCtlr_GetCtlrID(Object* apArg1)
 }   // namespace ns_NiPSysModifierCtlr_GetCtlrID
 
 // @f4 0x141c64a30
-namespace ns_NiPSysModifierCtlr_ProcessClone {
 // The hash table the lookup walks: the bucket count, the end of every chain and
 // the bucket array.  src: reasoned name
 struct HashTable {
@@ -437,7 +436,6 @@ void NiPSysModifierCtlr_ResolveOwner(TableObject* object, HashTable* table)
         owner->owner = (TableObject*)value;
     }
 }
-}   // namespace ns_NiPSysModifierCtlr_ProcessClone
 
 // @f4 0x141c64b40
 namespace ns_NiPSysModifierCtlr_PostLinkObject {

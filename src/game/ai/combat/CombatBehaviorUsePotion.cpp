@@ -21,7 +21,6 @@
 #include "types/CombatBehaviorContextUsePotion.h"
 
 // @f4 0x1411d7140
-namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,10 +34,8 @@ PairB220* CombatBehaviorUsePotion_lambda_3763db3e_ctor(PairB220* self, void* fir
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor
 
 // @f4 0x1411d7160
-namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -55,17 +52,14 @@ bool CombatBehaviorUsePotion_lambda_3763db3e_operator_call(void*** self, void** 
     }
     return *self[1] == 0;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_operator_call
 
 // @f4 0x1411d71a0
-namespace ns_CombatBehaviorUsePotion_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_3917b636_ctor
 
 // @f4 0x1411d71b0
 namespace ns_CombatBehaviorUsePotion_lambda_3917b636_operator_call {
@@ -287,7 +281,6 @@ void CombatBehaviorContextUsePotion_SaveGame(Object* apThis, unsigned __int64 au
 }   // namespace ns_CombatBehaviorContextUsePotion_SaveGame
 
 // @f4 0x1411d7520
-namespace ns_CombatBehaviorContextUsePotion_LoadGame {
 // The object whose +0x20 slot receives the cast form.  src: reasoned name
 struct Owner {
     char pad00[0x20];
@@ -316,7 +309,6 @@ void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* reader)
 
     self->item = item;
 }
-}   // namespace ns_CombatBehaviorContextUsePotion_LoadGame
 
 // @f4 0x1411d7590
 namespace ns_CombatBehaviorUsePotion_Enter {
@@ -1176,7 +1168,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_ctor
 
 // @f4 0x1411d8450
-namespace ns_CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion {
 void CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(void* apThis);
 
 void* CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion(void* apThis)
@@ -1184,7 +1175,6 @@ void* CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion(void* apThis)
 	CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion
 
 // @f4 0x1411d8470
 namespace ns_CombatBehaviorTreeUsePotion_ctor {
@@ -1342,7 +1332,6 @@ void* CombatBehaviorContextUsePotion_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_CombatBehaviorContextUsePotion_scalar_deleting_dtor
 
 // @f4 0x1411d86e0
-namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
@@ -1357,7 +1346,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 {
     CombatBehaviorContext_CombatBehaviorContextMagic_Abort(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort
 
 // @f4 0x1411d86f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Abort {
@@ -1595,7 +1583,6 @@ void CombatBehaviorTreeNodeObjectBase::Exit(void* node)
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Exit
 
 // @f4 0x1411d89b0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass {
 // src: reasoned layout from this function: a 16-byte table entry (an offset at +8)
 struct OffsetTableEntry {
     uint64_t unk00;    // 00
@@ -1629,7 +1616,6 @@ uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTab
                                                             : table->entries;
     return table->base + entries[static_cast<uint32_t>(index)].offset;
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass
 
 // @f4 0x1411d89e0
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorUsePotion;
@@ -1727,12 +1713,10 @@ void CreateContextNode_UsePotion_SyncThreadSlot() { CombatBehaviorController_pCu
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8d20
-namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion {
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x20) == 1;
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8d30
 class CombatBehaviorUsePotion;
@@ -1770,7 +1754,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion
 
 // @f4 0x142abff70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorUsePotion {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1778,7 +1761,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorUsePotion
 
 // @f4 0x142abff80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion {
@@ -1841,7 +1823,6 @@ void init_DEG_1_CombatBehaviorUsePotion()
 }
 
 // @f4 0x142ac0000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorUsePotion {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorUsePotion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1849,7 +1830,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorUsePotion()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorUsePotion, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorUsePotion
 
 // @f4 0x142ac0010
 namespace ns_init_UsePotionTree {

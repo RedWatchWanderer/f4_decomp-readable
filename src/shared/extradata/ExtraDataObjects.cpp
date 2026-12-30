@@ -1991,7 +1991,6 @@ ExtraCannotWear* ExtraCannotWear_ctor(ExtraCannotWear* self)
 }   // namespace ns_ExtraCannotWear_ctor
 
 // @f4 0x1400b87e0
-namespace ns_ExtraHealth_ctor {
 // src: RTTI (class ExtraHealth, type descriptor ??_R0?AVExtraHealth@@@8); method name reasoned from the class.
 // Vtable of ExtraHealth, bound by address.
 extern char ExtraHealth_vftable[];
@@ -2016,7 +2015,6 @@ ExtraHealth* ExtraHealth::Init(float value) {
     this->vtable = ExtraHealth_vftable;
     return this;
 }
-}   // namespace ns_ExtraHealth_ctor
 
 // @f4 0x1400b8830
 namespace ns_ExtraTimeLeft_ctor {
@@ -5643,7 +5641,6 @@ bool ExtraPoison_CompareImpl(Pair510* a, Pair510* b) {
 }   // namespace ns_ExtraPoison_CompareImpl
 
 // @f4 0x1400bc530
-namespace ns_ExtraEnchantment_CompareImpl {
 // src: layout of the ExtraData comparison pair (offsets from the game)
 struct Pair530 {
     unsigned char  pad00[0x18]; // 0x00..0x17
@@ -5657,7 +5654,6 @@ struct Pair530 {
 bool ExtraEnchantment_CompareImpl(Pair530* a, Pair530* b) {
     return b->f20 != a->f20 || b->f18 != a->f18 || b->f1a != a->f1a;
 }
-}   // namespace ns_ExtraEnchantment_CompareImpl
 
 // @f4 0x1400bc560
 namespace ns_ExtraLastFinishedSequence_ctor {
@@ -11850,7 +11846,6 @@ bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* apB)
 }
 
 // @f4 0x1400c2620
-namespace ns_ExtraUniqueID_CompareImpl {
 struct S_2620 {
     char pad[0x18];
     uint16_t w18;
@@ -11866,7 +11861,6 @@ bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
         ret = true;
     return ret;
 }
-}   // namespace ns_ExtraUniqueID_CompareImpl
 
 // @f4 0x1400c2650
 namespace ns_ExtraFlags_LoadGame {

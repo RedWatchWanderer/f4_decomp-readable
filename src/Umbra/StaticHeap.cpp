@@ -13,7 +13,6 @@ void Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_dtor()
 }
 
 // @f4 0x14290bcd0
-namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_decreaseKey {
 // Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_decreaseKey: no name in the executable. It sits among the Umbra occlusion library's path code
 // (Umbra::ImpPath::pushNode follows), and is the decrease-key step of a fixed-size binary min-heap:
 // it finds the entry for a node, lowers its cost and sifts it up.
@@ -62,10 +61,8 @@ bool Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_decreaseKey(UmbraNodeHeap
 	}
 	return false;
 }
-}   // namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_decreaseKey
 
 // @f4 0x14290f400
-namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_removeFirst {
 struct HeapItem
 {
     int32_t first;
@@ -114,4 +111,3 @@ void MinHeap::Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_removeFirst()
     keys[holeIndex] = lastKey;
     values[holeIndex] = lastValue;
 }
-}   // namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_removeFirst

@@ -5065,7 +5065,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_frameGet(char* self, unsi
 }
 
 // @f4 0x14225bb40
-namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet {
 struct InterfaceB {
     virtual void unk00();
     virtual void unk08();
@@ -5113,7 +5112,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet(HolderA* source, 
     InterfaceB* iface = a->unk08();
     *result = (double)iface->unk48();
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet
 
 // @f4 0x14225bb80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateSet {
@@ -8215,7 +8213,6 @@ void DisplayObject::maskGet(SPtr<DisplayObject>& result) {
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskGet
 
 // @f4 0x1422605c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet {
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayObject_SetMask(uint64_t, uint64_t);
 
@@ -8231,7 +8228,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet(int64_t self,u
   Scaleform_GFx_DisplayObject_SetMask((uint64_t)(*(uint64_t *)(self + 0x60)), (uint64_t)(value[0xc]));
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet
 
 // @f4 0x1422607d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenGet {
@@ -16758,7 +16754,6 @@ void DisplayObject::zSet(const Value&, double value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zSet
 
 // @f4 0x142b1d9a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Display_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -16774,7 +16769,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Display_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Display_All
 
 // @f4 0x142b1d9e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_2 {
@@ -18806,7 +18800,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_2() {
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_2
 
 // @f4 0x142b1efd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_3 {
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_deviceOrientationGet();
 
 // One entry of the startup handler table: a function and its argument.
@@ -18824,7 +18817,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_3()
     entry.function = &Scaleform_GFx_AS3_Instances_fl_display_Stage_deviceOrientationGet;
     Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_3 = entry;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_3
 
 // @f4 0x142b1f000
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_4 {

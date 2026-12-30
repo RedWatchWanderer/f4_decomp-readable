@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f70320
-namespace ns_BSOffsetAnimationGenerator_SetupOffset {
 extern hkError* hkSingleton_hkError_s_instance;
 
 class hkaAnimation : public hkReferencedObject {
@@ -216,4 +215,3 @@ void BSOffsetAnimationGenerator::SetupOffset(const hkbContext& arContext)
         }
     }
 }
-}   // namespace ns_BSOffsetAnimationGenerator_SetupOffset

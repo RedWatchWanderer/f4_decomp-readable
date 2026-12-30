@@ -53,7 +53,6 @@ void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 }
 
 // @f4 0x141fcb4e0
-namespace ns_hkbDockingGeneratorInternalState_ctor {
 struct Object;
 
 struct Object
@@ -70,7 +69,6 @@ Object* hkbDockingGeneratorInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbDockingGeneratorInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbDockingGeneratorInternalState_ctor
 
 // @f4 0x141fcb500
 namespace ns_hkbDockingGeneratorInternalState_operator_new {

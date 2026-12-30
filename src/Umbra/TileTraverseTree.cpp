@@ -721,7 +721,6 @@ void Umbra_TileTraverseTree_checkTileHandle()
 }
 
 // @f4 0x1429122c0
-namespace ns_Umbra_TileTraverseTree_expandNode {
 struct StringTable
 {
     uint8_t unk00[0x50];
@@ -744,10 +743,8 @@ int32_t Umbra_TileTraverseTree_expandNode(StringTable* table, int32_t index)
     data[index] = (uint16_t)((uint16_t)first | 0x8000);
     return first;
 }
-}   // namespace ns_Umbra_TileTraverseTree_expandNode
 
 // @f4 0x142915670
-namespace ns_Umbra_TileTraverseTree_getTraversableTile {
 struct CoverageResult {
     uint16_t index;
     uint16_t unk02;
@@ -865,10 +862,8 @@ finish:
     map->results[map->count].index = static_cast<uint16_t>(resultIndex);
     return resultIndex;
 }
-}   // namespace ns_Umbra_TileTraverseTree_getTraversableTile
 
 // @f4 0x142916190
-namespace ns_Umbra_TileTraverseTree_next {
 struct PackedTree {
     int count;
     const unsigned* nodes;
@@ -1000,4 +995,3 @@ int Umbra_TileTraverseTree_next(CellTreeWalk& walk, int& outNode) {
     }
     return 0;
 }
-}   // namespace ns_Umbra_TileTraverseTree_next

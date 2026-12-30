@@ -8,7 +8,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e25ce0
-namespace ns_hkRefPtr_hkGeometry_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class RefCountedObject
@@ -47,4 +46,3 @@ void hkRefPtr_hkGeometry_setAndDontIncrementRefCount(RefCountedObject** slot, Re
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkGeometry_setAndDontIncrementRefCount

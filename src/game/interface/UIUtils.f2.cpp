@@ -5,7 +5,6 @@
 #include "NiPointer_NiTexture.h"
 
 // @f4 0x1412c1530
-namespace ns_UIUtils_GetEffectHPGain {
 class MagicItem;
 namespace EffectArchetypes
 {
@@ -87,4 +86,3 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
     }
     return fResult;
 }
-}   // namespace ns_UIUtils_GetEffectHPGain

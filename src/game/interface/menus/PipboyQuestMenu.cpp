@@ -48,7 +48,6 @@ bool PipboyQuestMenu_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_PipboyQuestMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b99540
-namespace ns_PipboyQuestMenu_ctor {
 extern char PipboyQuestMenu_vftable;
 
 void PipboySubMenu_ctor(VtableObject* object);
@@ -60,7 +59,6 @@ VtableObject* PipboyQuestMenu_ctor(VtableObject* object)
     object->vtable = &PipboyQuestMenu_vftable;
     return object;
 }
-}   // namespace ns_PipboyQuestMenu_ctor
 
 // @f4 0x140b99570
 namespace ns_PipboyQuestMenu_UpdateData {
@@ -347,7 +345,6 @@ void PipboyQuestMenu::ToggleQuestActiveStatus(Scaleform::GFx::Value& arSelectedQ
 }   // namespace ns_PipboyQuestMenu_ToggleQuestActiveStatus
 
 // @f4 0x140b99990
-namespace ns_PipboyQuestMenu_lambda_cbe13d4c_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -364,10 +361,8 @@ int PipboyQuestMenu_lambda_cbe13d4c_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_PipboyQuestMenu_lambda_cbe13d4c_operator_call
 
 // @f4 0x140b999c0
-namespace ns_PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -387,7 +382,6 @@ int PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl
 
 // @f4 0x140b9a8a0
 namespace ns_PipboyQuestMenu_lambda_1e738269_operator_call {
@@ -1201,7 +1195,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 }   // namespace ns_PipboyObject_GetPrimitiveMember_BSFixedString
 
 // @f4 0x140b9afc0
-namespace ns_PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1210,7 +1203,6 @@ char* PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString(char* arg0,
     BSFixedString_ctor_2(arg1, (arg0 + 0x18));
     return arg1;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString
 
 // @f4 0x140b9afe0
 namespace ns_PipboyQuestMenu_scalar_deleting_dtor {
@@ -1278,7 +1270,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyQuestMenu
 
 // @f4 0x142a889c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyQuestMenu {
 // src: reasoned - static-init thunk: hands the object at BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock to BSReadWriteLock_ctor.
 extern "C" char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void BSReadWriteLock_ctor(void*);
@@ -1287,10 +1278,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyQuestMenu
 
 // @f4 0x142a889d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyQuestMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1303,7 +1292,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyQuestMenu
 
 // @f4 0x142a88a20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu {
@@ -1360,7 +1348,6 @@ void init_DEG_1_PipboyQuestMenu()
 }   // namespace ns_init_DEG_1_PipboyQuestMenu
 
 // @f4 0x142a88a90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu {
 extern unsigned char EmptyIdentifierSC_PipboyQuestMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1368,7 +1355,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyQuestMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu
 
 // @f4 0x142a88aa0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyQuestMenu {

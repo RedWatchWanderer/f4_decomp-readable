@@ -106,7 +106,6 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
 }
 
 // @f4 0x14233e780
-namespace ns_Scaleform_Render_SystemVertexFormat_dtor {
 struct Obj {
     void* m_value;
 };
@@ -114,7 +113,6 @@ struct Obj {
 extern "C" char Scaleform_Render_SystemVertexFormat_vftable;
 extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
 void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
-}   // namespace ns_Scaleform_Render_SystemVertexFormat_dtor
 
 // @f4 0x14233e790
 // src: reasoned - adds corresponding packed 16-bit integer lanes.

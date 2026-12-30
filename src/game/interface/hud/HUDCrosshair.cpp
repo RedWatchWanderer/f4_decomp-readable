@@ -2278,7 +2278,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair
 
 // @f4 0x142a79650
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCrosshair {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2286,10 +2285,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCrosshair
 
 // @f4 0x142a79660
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCrosshair {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2302,7 +2299,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCrosshair
 
 // @f4 0x142a796b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair {
@@ -2359,7 +2355,6 @@ void init_DEG_1_HUDCrosshair()
 }
 
 // @f4 0x142a79720
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCrosshair {
 extern unsigned char EmptyIdentifierSC_HUDCrosshair[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2367,7 +2362,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCrosshair()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCrosshair, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCrosshair
 
 // @f4 0x142a79730
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCrosshair {

@@ -8,7 +8,6 @@
 // @f4 0x141ec5e60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSplineCompressedAnimation_readNURBSCurve_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSplineCompressedAnimation
 
@@ -149,6 +148,5 @@ void hkaSplineCompressedAnimation::readNURBSCurve<1>(const hkUint8 *__restrict &
   }
   dataInOut += 2 * ((n + 1) * dyncomponents);
 }
-}   // namespace ns_hkaSplineCompressedAnimation_readNURBSCurve_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

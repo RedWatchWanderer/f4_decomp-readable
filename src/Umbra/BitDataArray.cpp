@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1428e3dc0
-namespace ns_Umbra_BitDataArray_getElem {
 namespace Umbra
 {
 // Extracts a bit field of the given width that may straddle two 32-bit words.
@@ -44,4 +43,3 @@ unsigned int BitDataArray::getElem(int bit, int width) const
     return ExtractBits(words, position & 31, width);
 }
 }
-}   // namespace ns_Umbra_BitDataArray_getElem

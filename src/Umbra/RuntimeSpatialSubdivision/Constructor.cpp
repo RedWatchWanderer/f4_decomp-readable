@@ -112,7 +112,6 @@ void Umbra_RuntimeSpatialSubdivision_Constructor_constructLeft(Outer* outer, Res
 }   // namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_constructLeft
 
 // @f4 0x1428e8880
-namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_constructRight {
 namespace Umbra {
 
 class Allocator;
@@ -205,10 +204,8 @@ void RuntimeSpatialSubdivision<Alloc>::NodeIterator::getRightChild(NodeIterator&
 template void RuntimeSpatialSubdivision<Allocator>::NodeIterator::getRightChild(NodeIterator&) const;
 
 } // namespace Umbra
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_constructRight
 
 // @f4 0x1428ea2a0
-namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_finish {
 // Target: Umbra_RuntimeSpatialSubdivision_Constructor_finish (174 bytes)
 struct Entry1428 { unsigned v; unsigned pad; };
 struct Aux1428 { unsigned tag : 2; unsigned count : 30; unsigned pad; };
@@ -249,7 +246,6 @@ void Umbra_RuntimeSpatialSubdivision_Constructor_finish(Iter1428* it)
         t->aux[(int)(v >> 2)].count = c;
     }
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_finish
 
 // @f4 0x1428ede90
 namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_kdSplit {

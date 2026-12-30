@@ -1181,7 +1181,6 @@ void mergeSubTree(Node* mainTree, Node* subTree, int destTimerId, int sourceTime
 }   // namespace ns_mergeSubTree
 
 // @f4 0x141aa4570
-namespace ns_printStatisticsByType {
 class Dummy;
 
 template <typename Ops, typename Allocator = hkContainerHeapAllocator>
@@ -1269,7 +1268,6 @@ void printByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
         delete info;
     }
 }
-}   // namespace ns_printStatisticsByType
 
 // @f4 0x141aa4cc0
 extern const int* numbers[10];   // the 7-row bitmaps of the digits 0-9, 4 bits a column

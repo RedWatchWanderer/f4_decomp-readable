@@ -9,7 +9,6 @@
 #include "types/BSTempEffect.h"
 
 // @f4 0x140c7bf20
-namespace ns_ReferenceEffect_Update {
 
 
 class BaseFormComponent
@@ -305,4 +304,3 @@ bool ReferenceEffect::Update(float afTimeDelta)
     }
     return bResult;
 }
-}   // namespace ns_ReferenceEffect_Update

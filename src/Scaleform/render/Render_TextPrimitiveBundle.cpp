@@ -118,7 +118,6 @@ SortKey* Scaleform_Render_SortKey_ctor_SortKeyTextType(SortKey* self, int textTy
 }   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyTextType
 
 // @f4 0x142477ac0
-namespace ns_Scaleform_Render_TextLayerPrimitive_ctor {
 // The engine's refcount-base constructor at +0x00 (called, not inlined).
 // src: traced callee
 extern "C" void Scaleform_Render_Primitive_ctor(void* self, void* a2, void* a3);
@@ -179,7 +178,6 @@ BuiltObject::BuiltObject(void* a, int f, void* b)
       field68(NULL), field70(NULL), field78(NULL)
 {
 }
-}   // namespace ns_Scaleform_Render_TextLayerPrimitive_ctor
 
 // @f4 0x142477b10
 namespace ns_Scaleform_Render_TextPrimitiveBundle_ctor {
@@ -753,7 +751,6 @@ void Scaleform_Render_TextPrimitiveBundle_Draw(Source* source, Sink* sink) {
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_Draw
 
 // @f4 0x142478050
-namespace ns_Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry {
 struct Obj_V {
     char pad_0[0x38];
     char field_38;
@@ -797,7 +794,6 @@ void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Ob
         vtbl->fn108(obj, &arg);
     }
 }
-}   // namespace ns_Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry
 
 // @f4 0x142478090
 namespace ns_Scaleform_Render_TextEmitBuffer_EmitPrimitive {
@@ -1000,7 +996,6 @@ void* Scaleform_Render_TextMeshProvider_GetBundle(Obj* self) { return self->m_va
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetBundle
 
 // @f4 0x142478250
-namespace ns_Scaleform_Render_RQEmitBuffer_GetItem {
 // Wrapper around a single pointer.
 struct PointerHolder
 {
@@ -1014,7 +1009,6 @@ void* PointerHolder::Scaleform_Render_RQEmitBuffer_GetItem() const
 {
     return pointer;
 }
-}   // namespace ns_Scaleform_Render_RQEmitBuffer_GetItem
 
 // @f4 0x142478260
 __int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr(const __int64* value)
@@ -1052,7 +1046,6 @@ void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
 }
 
 // @f4 0x1424782d0
-namespace ns_Scaleform_Render_TextMeshProvider_Pin {
 // Object whose only known field is the 64-bit counter at 0x88.
 struct Unk {
     void* unk00;
@@ -1082,7 +1075,6 @@ void Scaleform_Render_TextMeshProvider_Pin(Unk* object)
 {
     ++object->unk88;
 }
-}   // namespace ns_Scaleform_Render_TextMeshProvider_Pin
 
 // @f4 0x1424782e0
 namespace ns_Scaleform_Render_TextLayerPrimitive_PinEntryBatches {

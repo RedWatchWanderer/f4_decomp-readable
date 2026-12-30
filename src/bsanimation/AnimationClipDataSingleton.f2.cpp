@@ -140,7 +140,6 @@ unsigned ArrayPartitionRecursive(BSTArray<StringEntry, BSScrapArrayAllocator>& a
 }   // namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor
 
 // @f4 0x141617170
-namespace ns_NiQuaternion_operator_eq {
 // True when the four floats of both values are equal, compared in order.
 // Written after the matched Skyrim SE source of a function with the same shape (skyrim_decomp, CC0).
 
@@ -158,4 +157,3 @@ bool NiQuaternion_operator_eq(const Float4& left, const Float4& right)
 {
     return left.x == right.x && left.y == right.y && left.z == right.z && left.w == right.w;
 }
-}   // namespace ns_NiQuaternion_operator_eq

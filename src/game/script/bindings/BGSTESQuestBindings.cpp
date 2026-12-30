@@ -53,7 +53,6 @@ bool BGSTESQuestBindings_lambda_4b841932_operator_call(void* context, ManagedObj
 }   // namespace ns_BGSTESQuestBindings_lambda_4b841932_operator_call
 
 // @f4 0x141448d50
-namespace ns_BGSTESQuestBindings_lambda_3aa5d32d_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -73,10 +72,8 @@ int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* t
     }
     return 1;
 }
-}   // namespace ns_BGSTESQuestBindings_lambda_3aa5d32d_operator_call
 
 // @f4 0x141448d80
-namespace ns_BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -96,7 +93,6 @@ int BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl
 
 // @f4 0x141448db0
 namespace ns_GameScript_mem_Quest_CompleteQuest {
@@ -592,7 +588,6 @@ void QuestWaitTask::GameScript_mem_Quest_Stop(unsigned int a_stackID, StoppedQue
 }   // namespace ns_GameScript_mem_Quest_Stop
 
 // @f4 0x141449960
-namespace ns_GameScript_BindTESQuestTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -602,7 +597,6 @@ void GameScript_BindTESQuestTypeToScript(Holder* holder)
 {
     holder->sink->Report(80, "Quest");
 }
-}   // namespace ns_GameScript_BindTESQuestTypeToScript
 
 // @f4 0x141449980
 namespace ns_GameScript_BindTESQuestToScript {
@@ -4183,7 +4177,6 @@ void init_DEG_1_BGSTESQuestBindings()
 }
 
 // @f4 0x142adc9e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESQuestBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESQuestBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4191,7 +4184,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESQuestBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESQuestBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESQuestBindings
 
 // @f4 0x142adc9f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESQuestBindings {
@@ -4359,7 +4351,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings
 
 // @f4 0x142bfaea0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESQuestBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4374,7 +4365,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESQuestBindings
 
 // @f4 0x142bfaf30
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings {

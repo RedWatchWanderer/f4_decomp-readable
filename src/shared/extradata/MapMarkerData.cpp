@@ -55,7 +55,6 @@ void MapMarkerData_dtor(Object* apThis)
 }   // namespace ns_MapMarkerData_dtor
 
 // @f4 0x1400de860
-namespace ns_MapMarkerData_Load {
 struct RecordReader;
 
 struct MarkerData
@@ -99,7 +98,6 @@ bool MapMarkerData_Load(MarkerData* marker, RecordReader* reader)
     TESFile_GetChunkData_uint(reader, &marker->markerType, sizeof(marker->markerType));
     return true;
 }
-}   // namespace ns_MapMarkerData_Load
 
 // @f4 0x1400de950
 namespace ns_MapMarkerData_Copy {
@@ -141,7 +139,6 @@ void MapMarkerData_Copy(Object* apThis, Arg1* apArg1)
 }   // namespace ns_MapMarkerData_Copy
 
 // @f4 0x1400de990
-namespace ns_MapMarkerData_Compare {
 bool TESFullName_CompareComponent(void*, void*);
 
 bool MapMarkerData_Compare(void* apArg1, void* apArg2)
@@ -168,10 +165,8 @@ bool MapMarkerData_Compare(void* apArg1, void* apArg2)
 
     return false;
 }
-}   // namespace ns_MapMarkerData_Compare
 
 // @f4 0x1400de9e0
-namespace ns_MapMarkerData_GetLocationName {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -191,10 +186,8 @@ void MapMarkerData_GetLocationName(__int64 self)
     ((vc0*)((__int64)(self)))->s8();
     return;
 }
-}   // namespace ns_MapMarkerData_GetLocationName
 
 // @f4 0x1400dea40
-namespace ns_MapMarkerData_GetVisible {
 struct Self {
     void* f000; void* f008;
     unsigned char value;
@@ -207,7 +200,6 @@ bool MapMarkerData_GetVisible(Self* self)
         return true;
     return false;
 }
-}   // namespace ns_MapMarkerData_GetVisible
 
 // @f4 0x1400dea50
 namespace ns_MapMarkerData_SetVisible {
@@ -304,7 +296,6 @@ void MapMarkerData::SetHidden(bool set)
 }
 
 // @f4 0x1400dead0
-namespace ns_MapMarkerData_GetMarkerType {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -315,10 +306,8 @@ struct UnkObject {
 unsigned int MapMarkerData_GetMarkerType(UnkObject* self) {
     return self->unk12;
 }
-}   // namespace ns_MapMarkerData_GetMarkerType
 
 // @f4 0x1400deae0
-namespace ns_MapMarkerData_SetMarkerType {
 struct Record
 {
     unsigned __int64 unk00;
@@ -331,17 +320,14 @@ void MapMarkerData_SetMarkerType(Record* record, unsigned char value)
 {
     record->value = value;
 }
-}   // namespace ns_MapMarkerData_SetMarkerType
 
 // @f4 0x1400deaf0
-namespace ns_MapMarkerData_lambda_566d2136_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MapMarkerData_lambda_566d2136_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_MapMarkerData_lambda_566d2136_ctor
 
 // @f4 0x1400deb00
 namespace ns_MapMarkerData_lambda_566d2136_operator_call {
@@ -463,7 +449,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarkerData()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarkerData
 
 // @f4 0x1429a7700
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarkerData {
 extern unsigned char EmptyIdentifierSC_MapMarkerData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -471,7 +456,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MapMarkerData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MapMarkerData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarkerData
 
 // @f4 0x142b55190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarkerData {

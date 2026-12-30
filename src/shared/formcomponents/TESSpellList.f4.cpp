@@ -11,7 +11,6 @@
 // @f4 0x140166c80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESSpellList_InitComponent {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -176,6 +175,5 @@ void TESSpellList::InitComponent(TESForm *apOwner) {
     GetSpellData()->numShouts = numShouts;
   }
 }
-}   // namespace ns_TESSpellList_InitComponent
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -83,7 +83,6 @@ char* BSStringUtilities_Rstrip(char* text)
 }
 
 // @f4 0x141b13c80
-namespace ns_BSStringUtilities_Strip {
 inline bool IsSpace(char c)
 {
     switch (c)
@@ -113,7 +112,6 @@ char* BSStringUtilities::Strip(char* apString)
         ++apString;
     return apString;
 }
-}   // namespace ns_BSStringUtilities_Strip
 
 // @f4 0x141b13cf0
 // src: reasoned name; finds inclusive bounds after trimming ASCII whitespace.

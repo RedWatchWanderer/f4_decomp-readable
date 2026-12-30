@@ -1030,7 +1030,6 @@ FontCompactor::FontCompactor(ArrayPagedLH_POD<unsigned char, 12, 256, 261>& data
 }   // namespace ns_Scaleform_GFx_FontCompactor_ctor
 
 // @f4 0x142424d70
-namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong {
 // A record of a pointer and two 32-bit values.
 struct PointerAndPair
 {
@@ -1049,7 +1048,6 @@ PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ul
 	m_second = a_second;
 	return this;
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong
 
 // @f4 0x142424d80
 TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)

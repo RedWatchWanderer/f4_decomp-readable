@@ -3360,7 +3360,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::Lo
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextCloseMovement
 
 // @f4 0x141104330
-namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyRetreat {
 struct RefCounted;
 
 struct RefCountedVtable
@@ -3438,7 +3437,6 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyRetreat(RefPtr* destinati
     scope.source.vtable->fetch(&scope.source, &fetched);
     *destination = fetched;
 }
-}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyRetreat
 
 // @f4 0x141105aa0
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyRetreat {

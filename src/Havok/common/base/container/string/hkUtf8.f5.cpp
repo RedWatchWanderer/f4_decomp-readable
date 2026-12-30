@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141896790
-namespace ns_hkUtf8_Iterator_advance {
 // src: PC_PDB_2019 0x141896790
 // src: Havok 2014.1.0 (Source/Common/Base/Container/String/hkUtf8.h:13-124)
 
@@ -149,4 +148,3 @@ bool hkUtf8::Iterator::advance(int* lenOut)
     m_utf8 += len;
     return true;
 }
-}   // namespace ns_hkUtf8_Iterator_advance

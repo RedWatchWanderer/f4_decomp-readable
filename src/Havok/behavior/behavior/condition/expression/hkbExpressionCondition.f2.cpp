@@ -4,7 +4,6 @@
 #include "types/hkbCompiledExpressionSet.h"
 
 // @f4 0x1419b0620
-namespace ns_hkbExpressionCondition_isTrue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -23,4 +22,3 @@ bool hkbExpressionCondition_isTrue(const hkbExpressionCondition& object, const h
     }
     return false;
 }
-}   // namespace ns_hkbExpressionCondition_isTrue

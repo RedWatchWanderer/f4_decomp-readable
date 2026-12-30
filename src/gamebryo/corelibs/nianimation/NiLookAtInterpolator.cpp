@@ -118,7 +118,6 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* dest, NiCloningProc
 }   // namespace ns_NiLookAtInterpolator_CopyMembers
 
 // @f4 0x141c3e1e0
-namespace ns_NiLookAtInterpolator_LoadBinary {
 extern "C" void NiInterpolator_LoadBinary(void* self);
 extern "C" void* NiStream_ResolveLinkID(void* self);
 extern "C" void NiStream_LoadFixedString(void* self, void* out);
@@ -177,7 +176,6 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
         --count;
     } while (count != 0);
 }
-}   // namespace ns_NiLookAtInterpolator_LoadBinary
 
 // @f4 0x141c3e2a0
 void NiInterpolator_LinkObject();
@@ -996,7 +994,6 @@ void* NiLookAtInterpolator_GetScaleInterpolator(GetterSelf* self)
 }   // namespace ns_NiLookAtInterpolator_GetScaleInterpolator
 
 // @f4 0x141c3f630
-namespace ns_NiLookAtInterpolator_GetTranslateInterpolator {
 // src: reasoned â€” getter for the 8-byte field at offset 0x50
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
@@ -1007,7 +1004,6 @@ long long NiLookAtInterpolator_GetTranslateInterpolator(C* self)
 {
     return self->value;
 }
-}   // namespace ns_NiLookAtInterpolator_GetTranslateInterpolator
 
 // @f4 0x141c3f640
 void NiInterpolator_Update();

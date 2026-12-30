@@ -8,7 +8,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413edca0
-namespace ns_GameScript_BindTESFloraTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +17,6 @@ void GameScript_BindTESFloraTypeToScript(Holder* holder)
 {
     holder->sink->Report(41, "Flora");
 }
-}   // namespace ns_GameScript_BindTESFloraTypeToScript
 
 // @f4 0x142ada720
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFloraBindings {

@@ -184,7 +184,6 @@ void hkaQuantizedAnimation_sampleIndividualFloatTracks() {
 }
 
 // @f4 0x141fac410
-namespace ns_hkaQuantizedAnimation_getNumOriginalFrames {
 struct Object;
 struct Object2;
 
@@ -205,7 +204,6 @@ int hkaQuantizedAnimation_getNumOriginalFrames(Object* apArg1)
 {
     return apArg1->m38->m6;
 }
-}   // namespace ns_hkaQuantizedAnimation_getNumOriginalFrames
 
 // @f4 0x141fac710
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -742,7 +740,6 @@ bool hkaQuantizedAnimation_requiresSkeleton()
 }
 
 // @f4 0x141fad820
-namespace ns_hkaQuantizedAnimation_getSkeleton {
 struct Record
 {
     unsigned __int64 unk00;
@@ -761,7 +758,6 @@ unsigned __int64 hkaQuantizedAnimation_getSkeleton(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkaQuantizedAnimation_getSkeleton
 
 // @f4 0x141fad830
 class hkaSkeleton;

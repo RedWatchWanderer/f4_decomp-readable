@@ -246,7 +246,6 @@ void BSRenderPass::SetLights(unsigned char numLights, BSLight** lights)
 }   // namespace ns_BSRenderPass_SetLights
 
 // @f4 0x14287d570
-namespace ns_BSRenderPass_GetAlphaProperty {
 struct RenderResource;
 
 struct RenderState {
@@ -265,10 +264,8 @@ RenderResource* RenderContext::BSRenderPass_GetAlphaProperty() const
 {
     return state->resource;
 }
-}   // namespace ns_BSRenderPass_GetAlphaProperty
 
 // @f4 0x14287d590
-namespace ns_BSRenderPass_SetNext {
 struct Node
 {
     uint8_t unknown000[0x38];
@@ -283,7 +280,6 @@ void BSRenderPass_SetNext(Node* object, Node* next)
     }
     object->next = next;
 }
-}   // namespace ns_BSRenderPass_SetNext
 
 // @f4 0x14287d5b0
 namespace ns_BSRenderPass_operator_new {

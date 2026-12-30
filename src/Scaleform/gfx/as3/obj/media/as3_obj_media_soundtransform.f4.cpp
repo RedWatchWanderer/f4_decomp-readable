@@ -169,7 +169,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* subje
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel
 
 // @f4 0x1423ba6b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -375,10 +374,8 @@ template UnboxArgV2<Value, Instances::fl_net::URLRequest*, Instances::fl_media::
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media
 
 // @f4 0x1423bbf80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All {
 // Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All: a script object's method that is not implemented: it returns an empty object pointer and prints a
 // warning (kind 2) through the output of the object's machine. The object, its type, the machine, its output and the
 // object pointer are private stand-ins in own words, with untouched fields named by offset.
@@ -424,4 +421,3 @@ ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS
     type->machine->output->unknown008(2, "The method Sound::id3Get() is not implemented\n");
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All

@@ -10,7 +10,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1418eb9f0
-namespace ns_hknpSignedDistanceFieldCollisionCache_construct {
 // hknpSignedDistanceFieldCollisionCache::construct: takes one 0x50-byte cache from the collision-cache block stream,
 // clears it with five 16-byte zero stores, stores the body ids and the cache header, and advances the stream writer.
 
@@ -80,4 +79,3 @@ void hknpSignedDistanceFieldCollisionCache::construct(hknpWorld const& world, hk
     *(void**)((unsigned char*)dst + 0x20) = 0;
     *(unsigned int*)((unsigned char*)dst + 0x2c) = 0;
 }
-}   // namespace ns_hknpSignedDistanceFieldCollisionCache_construct

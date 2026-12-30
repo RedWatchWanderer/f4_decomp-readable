@@ -857,7 +857,6 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 }   // namespace ns_Actor_GetBaseActorValue
 
 // @f4 0x140df7020
-namespace ns_Actor_SetBaseActorValue {
 uint64_t Actor_AlterActorValue_SetBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
@@ -874,10 +873,8 @@ uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
     const uint64_t callResult1 = Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
     return callResult1;
 }
-}   // namespace ns_Actor_SetBaseActorValue
 
 // @f4 0x140df7050
-namespace ns_Actor_ModBaseActorValue {
 uint64_t Actor_AlterActorValue_ModBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
@@ -894,10 +891,8 @@ uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
     const uint64_t callResult1 = Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
     return callResult1;
 }
-}   // namespace ns_Actor_ModBaseActorValue
 
 // @f4 0x140df7110
-namespace ns_Actor_ModActorValue_Actor_ActorValueOwner {
 void Actor_ModActorValue_Actor_ActorValueOwner_2(char*, void*, void*, void*, uint64_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -905,7 +900,6 @@ void Actor_ModActorValue_Actor_ActorValueOwner(char* self, void* aeModifier, voi
 {
     Actor_ModActorValue_Actor_ActorValueOwner_2((self - 0x58), aeModifier, arInfo, afDelta, 0x0);
 }
-}   // namespace ns_Actor_ModActorValue_Actor_ActorValueOwner
 
 // @f4 0x140df72d0
 namespace ns_Actor_GetModifier {
@@ -971,7 +965,6 @@ void Actor_DeleteModifiers(char* self, char* arInfo)
 }   // namespace ns_Actor_DeleteModifiers
 
 // @f4 0x140df7510
-namespace ns_Actor_ClearCachedActorValues {
 void AIProcess_ClearCachedActorValues(char*);
 void ActorValueStorage_ClearBaseValues(char*);
 
@@ -986,7 +979,6 @@ void Actor_ClearCachedActorValues(char* self, uint8_t abResetBaseValues)
         ActorValueStorage_ClearBaseValues((self + 0x338));
     }
 }
-}   // namespace ns_Actor_ClearCachedActorValues
 
 // @f4 0x140df7560
 class ActorValueInfo;
@@ -2600,7 +2592,6 @@ void SetCachedValueFlag(int64_t arActor,int64_t arInfo,char abSet)
 }   // namespace ns_SetCachedValueFlag
 
 // @f4 0x140df98e0
-namespace ns_Actor_ActorValueOwner_lambda_c2498440_operator_call {
 void BShkbAnimationGraph_SetVariableImpl_float(char*, char*, float);
 extern char FixedStrings_strReloadSpeedMult[];
 
@@ -2615,7 +2606,6 @@ uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* a
     }
     return 1;
 }
-}   // namespace ns_Actor_ActorValueOwner_lambda_c2498440_operator_call
 
 // @f4 0x140df9920
 namespace ns_AttackConditionModified {
@@ -3891,7 +3881,6 @@ uint32_t Actor_ActorValueOwner_lambda_98bcd23a_operator_call(Functor* self, Form
 }   // namespace ns_Actor_ActorValueOwner_lambda_98bcd23a_operator_call
 
 // @f4 0x140dfae90
-namespace ns_Find_DragonSoulGained_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3906,7 +3895,6 @@ int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_DragonSoulGained_Event_ArrayEqualFunctor
 
 // @f4 0x140dfaee0
 namespace ns_Find_BSTEventSink_DragonSoulGained_Event {
@@ -4918,7 +4906,6 @@ extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(C
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor
 
 // @f4 0x140dfb920
-namespace ns_BGSBodyPartData_ForEachPart_lambda_2ce5df49 {
 // A body part carries the actor value owner used by the crippling test.
 // src: PDB 1.10.155
 struct BodyPart
@@ -4979,7 +4966,6 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVis
         ++part;
     } while (index < 26);
 }
-}   // namespace ns_BGSBodyPartData_ForEachPart_lambda_2ce5df49
 
 // @f4 0x140dfb9b0
 namespace ns_IsInArray_DragonSoulGained_Event_ArrayEqualFunctor {
@@ -6094,7 +6080,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner
 
 // @f4 0x142aa6a00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Actor_ActorValueOwner {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6102,10 +6087,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Actor_ActorValueOwner
 
 // @f4 0x142aa6a10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_ActorValueOwner {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6118,7 +6101,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_ActorValueOwner
 
 // @f4 0x142aa6a60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner {
@@ -6202,7 +6184,6 @@ void init_DEG_1_Actor_ActorValueOwner()
 }   // namespace ns_init_DEG_1_Actor_ActorValueOwner
 
 // @f4 0x142aa6af0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor_ActorValueOwner {
 extern unsigned char EmptyIdentifierSC_Actor_ActorValueOwner[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6210,7 +6191,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Actor_ActorValueOwner()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Actor_ActorValueOwner, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor_ActorValueOwner
 
 // @f4 0x142aa6b60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner {
@@ -6297,7 +6277,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner
 
 // @f4 0x142bde7c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6312,7 +6291,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner
 
 // @f4 0x142bde820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner {

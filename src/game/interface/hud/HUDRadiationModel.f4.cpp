@@ -2353,11 +2353,9 @@ SettingT<INISettingCollection> bAccumulateInstantDamage("bAccumulateInstantDamag
 }   // namespace ns_atexit_bAccumulateInstantDamage
 
 // @f4 0x142bcae40
-namespace ns_atexit_fPowerArmorEnvironmentalRadsMultiplier {
 // src: PC_PDB_2019 0x142a81180: fPowerArmorEnvironmentalRadsMultiplier. One definition, two functions: its dynamic initializer 0x142a81180 and its atexit
 // destructor 0x142bcae40.
 SettingT<INISettingCollection> fPowerArmorEnvironmentalRadsMultiplier("fPowerArmorEnvironmentalRadsMultiplier:Interface", 5.0f);
-}   // namespace ns_atexit_fPowerArmorEnvironmentalRadsMultiplier
 
 // @f4 0x142bcae80
 // src: PC_PDB_2019 0x142a81230: uInstantRadiationDisplayDurationMS. One definition, two functions: its dynamic initializer 0x142a81230 and its atexit

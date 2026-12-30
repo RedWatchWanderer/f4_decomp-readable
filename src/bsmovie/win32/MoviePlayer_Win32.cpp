@@ -1224,7 +1224,6 @@ uint32_t Decompress_frame(BinkHandle* bink, FrameState* state, bool enable)
 }   // namespace ns_Decompress_frame
 
 // @f4 0x142486b20
-namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -1255,7 +1254,6 @@ unsigned int BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(
     }
     return index;
 }
-}   // namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape
 
 // @f4 0x142486bc0
 namespace ns_BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor {

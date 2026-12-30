@@ -329,7 +329,6 @@ unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
 }   // namespace ns_BSTerrainEffect_Update
 
 // @f4 0x14073b800
-namespace ns_BSTerrainEffect_GetManagerHandlesSaveLoad {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -342,10 +341,8 @@ struct UnkObject {
 unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
     return self->unk24;
 }
-}   // namespace ns_BSTerrainEffect_GetManagerHandlesSaveLoad
 
 // @f4 0x14073b810
-namespace ns_BSTerrainEffect_ProcessEvent {
 uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
@@ -355,7 +352,6 @@ uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
     *reinterpret_cast<uint8_t*>(self - 0xc) = static_cast<uint8_t>(0);
     return 0;
 }
-}   // namespace ns_BSTerrainEffect_ProcessEvent
 
 // @f4 0x14073b830
 namespace ns_BSTerrainEffect_SampleAdjustments {
@@ -537,7 +533,6 @@ void Owner::BSTerrainEffect_ApplyAdjustments()
 }   // namespace ns_BSTerrainEffect_ApplyAdjustments
 
 // @f4 0x14073bf10
-namespace ns_BSTerrainEffect_lambda_905efc90_operator_call {
 extern "C" {
     void BSTArray_Add_BSTerrainEffect(void* param_rcx, void* param_rdx);
 }
@@ -552,7 +547,6 @@ int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* self, void* apBone)
 
     return 1;
 }
-}   // namespace ns_BSTerrainEffect_lambda_905efc90_operator_call
 
 // @f4 0x14073bf50
 namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call {
@@ -974,7 +968,6 @@ uint32_t TargetEntryArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapA
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode
 
 // @f4 0x14073c760
-namespace ns_Find_PositionPlayerEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -989,7 +982,6 @@ int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void*
     }
     return index;
 }
-}   // namespace ns_Find_PositionPlayerEvent_ArrayEqualFunctor
 
 // @f4 0x14073c7b0
 namespace ns_Find_BSTEventSink_PositionPlayerEvent {
@@ -1877,9 +1869,7 @@ int BSTerrainEffect_GetType(const BSTerrainEffect*)
 }   // namespace ns_BSTerrainEffect_GetType
 
 // @f4 0x14073d460
-namespace ns_NiMatrix3_MakeRotation_NiPoint3 {
 struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(float,float,float,float);void NiMatrix3_MakeRotation_NiPoint3(float,const Point&);};void Matrix::NiMatrix3_MakeRotation_NiPoint3(float angle,const Point& axis){NiMatrix3_MakeRotation_utility(angle,axis.x,axis.y,axis.z);}
-}   // namespace ns_NiMatrix3_MakeRotation_NiPoint3
 
 // @f4 0x14073d490
 namespace ns_BSTArray_MoveItems_PositionPlayerEvent {
@@ -1985,7 +1975,6 @@ void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t first, uint
 }   // namespace ns_BSTArray_RemoveFast_PositionPlayerEvent
 
 // @f4 0x14073d6f0
-namespace ns_PhysicsWorldHandler_RemoveFromWorld {
 void bhkWorld_RemoveObjects(void* target, bool flag, void* extra);
 
 // Reasoned: when the object at 0x08 is set, runs bhkWorld_RemoveObjects on the target (flag set).
@@ -2002,7 +1991,6 @@ void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWo
     if (object)
         bhkWorld_RemoveObjects(target, true, NULL);
 }
-}   // namespace ns_PhysicsWorldHandler_RemoveFromWorld
 
 // @f4 0x14073d710
 namespace ns_BSTArray_SetAllocSize_BSTerrainEffect {
@@ -2132,7 +2120,6 @@ void init_DEG_1_BSTerrainEffect()
 }
 
 // @f4 0x142a64560
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect {
 extern unsigned char EmptyIdentifierSC_BSTerrainEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2140,7 +2127,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTerrainEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect
 
 // @f4 0x142a64570
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect {
@@ -2232,7 +2218,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect()
 }
 
 // @f4 0x142bbd6f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect {
 struct ReferenceObject {
     virtual ~ReferenceObject();
     virtual void DeleteThis();
@@ -2267,7 +2252,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BST
         (--entry)->~HandleEntry();
     } while (--index >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect
 
 // @f4 0x142bbd7a0
 namespace ns_atexit_sBSTerrainEffectFactory {

@@ -8,7 +8,6 @@
 #include "types/hkbBindableCollector.h"
 
 // @f4 0x1418e0990
-namespace ns_hkbModifierUtils_modify {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 class hkMonitorStream {
@@ -161,4 +160,3 @@ void hkbModifierUtils::modify(const hkbContext &context, hkbModifier &modifier,
     hkMonitorStream::getInstance().timer(str_Et);
   }
 }
-}   // namespace ns_hkbModifierUtils_modify

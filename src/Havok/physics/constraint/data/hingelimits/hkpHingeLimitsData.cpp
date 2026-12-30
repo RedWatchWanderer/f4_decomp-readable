@@ -316,7 +316,6 @@ void hkpHingeLimitsData::setInWorldSpace(const hkTransformf& bodyATransform, con
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14192cfb0
-namespace ns_hkpHingeLimitsData_getType {
 struct Obj
 {
     int hkpHingeLimitsData_getType();
@@ -326,7 +325,6 @@ int Obj::hkpHingeLimitsData_getType()
 {
     return 0x12;
 }
-}   // namespace ns_hkpHingeLimitsData_getType
 
 // @f4 0x14192cfc0
 namespace ns_hkpHingeLimitsData_isValid {

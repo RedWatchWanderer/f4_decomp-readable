@@ -11,7 +11,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141bd1350
-namespace ns_NiFloatExtraData_CopyMembers {
 extern "C" {
     void NiExtraData_CopyMembers(void* self);
 }
@@ -39,7 +38,6 @@ void NiFloatExtraData_CopyMembers(TargetObject* self, SourceObject* source) {
     uint32_t val = self->unk_field_24;
     source->unk_field_24 = val;
 }
-}   // namespace ns_NiFloatExtraData_CopyMembers
 
 // @f4 0x141bd1380
 namespace ns_NiFloatExtraData_LoadBinary {

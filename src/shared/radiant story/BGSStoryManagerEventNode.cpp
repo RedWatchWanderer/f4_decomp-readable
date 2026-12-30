@@ -50,7 +50,6 @@ void BGSStoryManagerEventNode_ClearData(void)
 }   // namespace ns_BGSStoryManagerEventNode_ClearData
 
 // @f4 0x1407f18d0
-namespace ns_BGSStoryManagerEventNode_Load {
 struct Local18;
 struct Object;
 
@@ -90,7 +89,6 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 	}
 	return 1;
 }
-}   // namespace ns_BGSStoryManagerEventNode_Load
 
 // @f4 0x1407f1950
 namespace ns_BGSStoryManagerEventNode_InitItemImpl {
@@ -502,7 +500,6 @@ void* BGSStoryManagerEventNode_QEvent(UnkObject* self) {
 }   // namespace ns_BGSStoryManagerEventNode_QEvent
 
 // @f4 0x142a6b220
-namespace ns_init_sStoryEventNodeFactory {
 extern void* sStoryEventNodeFactory;
 extern void* ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -515,4 +512,3 @@ void init_sStoryEventNodeFactory()
 	sStoryEventNodeFactory = ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_vftable;
 	atexit_atonexit(atexit_sStoryEventNodeFactory);
 }
-}   // namespace ns_init_sStoryEventNodeFactory

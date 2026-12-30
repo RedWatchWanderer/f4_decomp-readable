@@ -538,7 +538,6 @@ void IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(void)
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString
 
 // @f4 0x14081d3d0
-namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_bool {
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_bool(void* first, void* second, const uint8_t* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081fbe0 by address.
@@ -546,7 +545,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* first, void* secon
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_bool(first, second, &value);
 }
-}   // namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_bool
 
 // @f4 0x14081d3f0
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_int {
@@ -571,7 +569,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_float(void* first, void* seco
 }   // namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_float
 
 // @f4 0x14081d430
-namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3 {
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
 
 void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void)
@@ -579,7 +576,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void)
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
     return;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3
 
 // @f4 0x14081d440
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
@@ -1054,7 +1050,6 @@ bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray(ResultSo
 }   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray
 
 // @f4 0x14081ddc0
-namespace ns_IAnimationGraphManagerHolder_ClearAnimationGraphManager {
 struct RefCountedHandle
 {
     virtual void unk00(int flags);
@@ -1100,7 +1095,6 @@ void IAnimationGraphManagerHolder_ClearAnimationGraphManager(DataSource* source)
     ReleaseHandle(first);
     ReleaseHandle(second);
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ClearAnimationGraphManager
 
 // @f4 0x14081de60
 namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphManager {
@@ -1160,12 +1154,10 @@ void IAnimationGraphManagerHolder_EventSuccessfullyProcessed()
 }   // namespace ns_IAnimationGraphManagerHolder_EventSuccessfullyProcessed
 
 // @f4 0x14081e060
-namespace ns_IAnimationGraphManagerHolder_ModifyInitialAnimationStateImpl {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_ModifyInitialAnimationStateImpl()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ModifyInitialAnimationStateImpl
 
 // @f4 0x14081e070
 namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraph {
@@ -1301,12 +1293,10 @@ void IAnimationGraphManagerHolder_PostCreateAnimationGraphManager()
 }   // namespace ns_IAnimationGraphManagerHolder_PostCreateAnimationGraphManager
 
 // @f4 0x14081e170
-namespace ns_IAnimationGraphManagerHolder_PostChangeAnimationManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PostChangeAnimationManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PostChangeAnimationManager
 
 // @f4 0x14081e180
 namespace ns_IAnimationGraphManagerHolder_ShouldUpdateAnimation {
@@ -1390,12 +1380,10 @@ bool IAnimationGraphManagerHolder_GetGraphVariableImpl_uint_float(const ExtraAni
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_uint_float
 
 // @f4 0x14081e200
-namespace ns_IAnimationGraphManagerHolder_PreUpdateAnimationGraphManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PreUpdateAnimationGraphManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PreUpdateAnimationGraphManager
 
 // @f4 0x14081e210
 namespace ns_IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager {
@@ -1406,12 +1394,10 @@ void IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager()
 }   // namespace ns_IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager
 
 // @f4 0x14081e220
-namespace ns_IAnimationGraphManagerHolder_PreLoadAnimationGraphManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PreLoadAnimationGraphManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PreLoadAnimationGraphManager
 
 // @f4 0x14081e230
 namespace ns_IAnimationGraphManagerHolder_PostLoadAnimationGraphManager {
@@ -1512,7 +1498,6 @@ extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self)
 }
 
 // @f4 0x14081e770
-namespace ns_IAnimationGraphManagerLoadingTask_CancelLoadingTask {
 extern "C" void* pIOManager_2;
 extern "C" void IOManager_CancelTask(void* self, void* obj, uint32_t flags);
 
@@ -1533,7 +1518,6 @@ extern "C" void IAnimationGraphManagerLoadingTask_CancelLoadingTask(IAnimationGr
         _InterlockedCompareExchange(&self->unk310, 4, 1);
     }
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_CancelLoadingTask
 
 // @f4 0x14081e7c0
 namespace ns_IAnimationGraphManagerLoadingTask_ctor_char {
@@ -1836,7 +1820,6 @@ void IAnimationGraphManagerLoadingTask_SetDefaultTargets(Slot22Source* source)
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
 // @f4 0x14081ead0
-namespace ns_IAnimationGraphManagerLoadingTask_DoOnCollectionFinished {
 struct LockedObject
 {
     uint8_t unk000[0x310];
@@ -1856,7 +1839,6 @@ void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* obje
         BackgroundProcessThread_AddTask(manager, object);
     }
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_DoOnCollectionFinished
 
 // @f4 0x14081eb10
 namespace ns_IAnimationGraphManagerLoadingTask_ReportTaskFinished {
@@ -1867,9 +1849,7 @@ void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
 }   // namespace ns_IAnimationGraphManagerLoadingTask_ReportTaskFinished
 
 // @f4 0x14081eb20
-namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_ctor {
 void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_ctor
 
 // @f4 0x14081eb30
 namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call {
@@ -4182,7 +4162,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManage
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder
 
 // @f4 0x142a6ca70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IAnimationGraphManagerHolder {
 extern unsigned char EmptyIdentifierSC_IAnimationGraphManagerHolder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4190,7 +4169,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_IAnimationGraphManagerHolder()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_IAnimationGraphManagerHolder, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IAnimationGraphManagerHolder
 
 // @f4 0x142bc2af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder {

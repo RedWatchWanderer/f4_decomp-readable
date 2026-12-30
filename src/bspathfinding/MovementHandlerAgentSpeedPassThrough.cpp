@@ -65,10 +65,8 @@ void* MovementHandlerAgentSpeedPassThrough_QClassAgentType()
 unsigned char MovementHandlerAgentSpeedPassThrough_GetAgentSaveType() { return 7; }
 
 // @f4 0x142547b40
-namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType() { return 7; }
-}   // namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType
 
 // @f4 0x142547b50
 class MovementHandlerAgentSpeedPassThrough;

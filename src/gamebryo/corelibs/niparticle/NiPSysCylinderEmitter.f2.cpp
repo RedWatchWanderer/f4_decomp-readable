@@ -10,7 +10,6 @@
 #include "types/NiPSysVolumeEmitter.h"
 
 // @f4 0x141c623b0
-namespace ns_NiPSysCylinderEmitter_IsEqual {
 // NiPSysCylinderEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysCylinderEmitter fields are the same.
 
@@ -21,7 +20,6 @@ bool NiPSysCylinderEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEm
 {
 	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterRadius == other->m_fEmitterRadius && self->m_fEmitterHeight == other->m_fEmitterHeight;
 }
-}   // namespace ns_NiPSysCylinderEmitter_IsEqual
 
 // @f4 0x141c625f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

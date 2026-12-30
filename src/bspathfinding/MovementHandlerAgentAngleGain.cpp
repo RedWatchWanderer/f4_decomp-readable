@@ -81,12 +81,10 @@ void* MovementHandlerAgentAngleGain_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentAngleGain_QClassAgentType
 
 // @f4 0x142547070
-namespace ns_MovementHandlerAgentAngleGain_GetAgentSaveType {
 unsigned char MovementHandlerAgentAngleGain_GetAgentSaveType()
 {
     return 3;
 }
-}   // namespace ns_MovementHandlerAgentAngleGain_GetAgentSaveType
 
 // @f4 0x142547080
 // Returns a fixed byte-sized constant.

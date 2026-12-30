@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141f7e8b0
-namespace ns_hclOperator_spuSupported {
 // A one-byte result returned through memory.
 struct Result
 {
@@ -24,7 +23,6 @@ Result Object::hclOperator_spuSupported()
 {
     return Result(0);
 }
-}   // namespace ns_hclOperator_spuSupported
 
 // @f4 0x141f7e8c0
 class hclOperator;

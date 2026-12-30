@@ -11,7 +11,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x1425e90f0
-namespace ns_bnet_ConfigurationEntryLong_ctor {
 namespace bnet {
 
 class ConfigurationEntryBase_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_ctor
@@ -42,7 +41,6 @@ ConfigurationEntryLong::ConfigurationEntryLong(uint64_t a, uint64_t b, uint64_t 
 }
 
 }
-}   // namespace ns_bnet_ConfigurationEntryLong_ctor
 
 // @f4 0x1425e96a0
 extern const char bnet_ConfigurationEntry_vftable[];
@@ -55,7 +53,6 @@ void bnet_ConfigurationEntryLong_dtor(DispatchObject* self)
 }
 
 // @f4 0x1425ea480
-namespace ns_bnet_ConfigurationEntryLong_GetFloatValue {
 // An object with a 64-bit integer at +0x90 (the pack places the function in bnet's configuration entries;
 // written here as a plain member of a stand-in).
 struct Int64At90
@@ -89,7 +86,6 @@ float Int64At90::bnet_ConfigurationEntryLong_GetFloatValue(bool* a_valid) const
 	*a_valid = true;
 	return (float)m_value;
 }
-}   // namespace ns_bnet_ConfigurationEntryLong_GetFloatValue
 
 // @f4 0x1425ea500
 namespace ns_bnet_ConfigurationEntryLong_GetIntegerValue {
@@ -138,7 +134,6 @@ unsigned __int64 bnet_ConfigurationEntryLong_GetLongValue(Object* apThis, Arg1* 
 }   // namespace ns_bnet_ConfigurationEntryLong_GetLongValue
 
 // @f4 0x1425eabf0
-namespace ns_bnet_ConfigurationEntryLong_SetValue_int {
 // Reasoned: stores a value (widened to 64 bits) and refreshes.
 struct bnet_ConfigurationEntryLong_SetValue_int_Object
 {
@@ -155,10 +150,8 @@ bool bnet_ConfigurationEntryLong_SetValue_int_Object::bnet_ConfigurationEntryLon
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers();
     return true;
 }
-}   // namespace ns_bnet_ConfigurationEntryLong_SetValue_int
 
 // @f4 0x1425eac10
-namespace ns_bnet_ConfigurationEntryLong_SetValue_float {
 extern "C" {
     void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* param);
 }
@@ -178,7 +171,6 @@ uint8_t bnet_ConfigurationEntryLong_SetValue_float(bnet_ConfigurationEntryLong_S
 
     return 1;
 }
-}   // namespace ns_bnet_ConfigurationEntryLong_SetValue_float
 
 // @f4 0x1425eac30
 namespace ns_bnet_ConfigurationEntryLong_SetValue_int64 {

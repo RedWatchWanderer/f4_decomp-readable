@@ -131,7 +131,6 @@ void Explosion::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
 }   // namespace ns_Explosion_Revert
 
 // @f4 0x140fb3b10
-namespace ns_BSTArray_Add_Manager {
 // twin propagate: copied from matched 0x140ec9fb0 (byte-identical normalised body), references renamed positionally
 
 // BSTArray_Add_Manager: appends a pair of a 32-bit value and a float to a BSTArray.
@@ -182,10 +181,8 @@ uint32_t BSTArray_Add_Manager(ElementArray* array, const PointerHandle& value, f
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_Manager
 
 // @f4 0x140fb58a0
-namespace ns_BSTArray_Add_BSPointerHandle_Explosion {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -206,7 +203,6 @@ uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const uint32
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_Add_BSPointerHandle_Explosion
 
 // @f4 0x140fb5900
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add {

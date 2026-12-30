@@ -78,7 +78,6 @@ void GameScript_mem_GlobalVariable_SetValue(void* pThis, uint32_t uiId, ValueObj
 }   // namespace ns_GameScript_mem_GlobalVariable_SetValue
 
 // @f4 0x1413f0ae0
-namespace ns_GameScript_BindTESGlobalTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -88,10 +87,8 @@ void GameScript_BindTESGlobalTypeToScript(Holder* holder)
 {
     holder->sink->Report(11, "GlobalVariable");
 }
-}   // namespace ns_GameScript_BindTESGlobalTypeToScript
 
 // @f4 0x1413f0cf0
-namespace ns_GameScript_BindTESGlobalToScript_mem_GlobalVariable_GetValue_GlobalVariable_GetValue {
 struct Record
 {
     unsigned char unknown[0x30];
@@ -102,7 +99,6 @@ float GameScript_BindTESGlobalToScript_mem_GlobalVariable_GetValue_GlobalVariabl
 {
     return self->value;
 }
-}   // namespace ns_GameScript_BindTESGlobalToScript_mem_GlobalVariable_GetValue_GlobalVariable_GetValue
 
 // @f4 0x1413f0d00
 namespace ns_BSScript_NativeFunction0_TESGlobal_float_ctor {
@@ -397,7 +393,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESGlobal_ExtractFromVariable
 
 // @f4 0x1413f1160
-namespace ns_BSScript_NativeFunction0_TESGlobal_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -409,10 +404,8 @@ bool BSScript_NativeFunction0_TESGlobal_float_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESGlobal_float_HasStub
 
 // @f4 0x1413f1170
-namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_HasStub {
 class BSFile;
 class TESFile {
 public:
@@ -428,10 +421,8 @@ bool TESFile::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_HasStub
 
 // @f4 0x1413f1180
-namespace ns_BSScript_SelfTraits_TESGlobal_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESGlobal_IsValid();
@@ -443,7 +434,6 @@ bool NiObject::BSScript_SelfTraits_TESGlobal_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESGlobal_IsValid
 
 // @f4 0x1413f1190
 namespace ns_BSScript_NativeFunction0_TESGlobal_float_MarshallAndDispatch {

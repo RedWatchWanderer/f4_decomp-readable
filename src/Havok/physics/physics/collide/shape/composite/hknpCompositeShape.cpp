@@ -60,7 +60,6 @@ void* hknpCompositeShape_getClassType()
 }
 
 // @f4 0x1414e3020
-namespace ns_hknpSparseCompactMap_unsigned_short_ctor {
 // hknpSparseCompactMap<unsigned short>: maps a 16-bit primary key to an index and
 // carries a secondary key alongside every value.
 // src: PC_PDB_2019 0x1414e3020
@@ -83,7 +82,6 @@ hknpSparseCompactMap<unsigned short>::hknpSparseCompactMap()
     m_secondaryKeyMask = 0xffffffff;
     m_sencondaryKeyBits = 0;
 }
-}   // namespace ns_hknpSparseCompactMap_unsigned_short_ctor
 
 // @f4 0x1414e3050
 namespace ns_hkStringBuf_ctor_hknpCompositeShape {

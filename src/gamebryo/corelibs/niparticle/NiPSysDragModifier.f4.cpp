@@ -5,7 +5,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c6f2f0
-namespace ns_NiPSysDragModifier_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -58,4 +57,3 @@ NiObject* NiPSysDragModifier::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiPSysDragModifier_CreateObject

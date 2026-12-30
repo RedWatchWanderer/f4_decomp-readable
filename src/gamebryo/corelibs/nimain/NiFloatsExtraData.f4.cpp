@@ -5,7 +5,6 @@
 #include <stddef.h>
 
 // @f4 0x141bd15d0
-namespace ns_NiFloatsExtraData_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
@@ -14,4 +13,3 @@ extern void* NiFloatsExtraData_vftable[];
 struct Base_NiExtraData_ctor {void** vtable;char fields[0x10];Base_NiExtraData_ctor();};
 struct Object:Base_NiExtraData_ctor {unsigned count;void* data;Object(){data=0;vtable=NiFloatsExtraData_vftable;count=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void NiFloatsExtraData_CopyMembers(Object*,void*);Object* NiFloatsExtraData_CreateClone(void*);};
 Object* Object::NiFloatsExtraData_CreateClone(void* args){Context context(0x3c);Object* result=new Object;NiFloatsExtraData_CopyMembers(result,args);return result;}
-}   // namespace ns_NiFloatsExtraData_CreateClone

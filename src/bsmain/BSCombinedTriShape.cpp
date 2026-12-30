@@ -303,7 +303,6 @@ void BSCombinedTriShape_LinkObject(Object* apThis)
 }   // namespace ns_BSCombinedTriShape_LinkObject
 
 // @f4 0x141cffd90
-namespace ns_BSCombinedTriShape_RegisterStreamables {
 void BSTriShape_RegisterStreamables();
 
 void BSCombinedTriShape_RegisterStreamables(void)
@@ -311,7 +310,6 @@ void BSCombinedTriShape_RegisterStreamables(void)
     BSTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSCombinedTriShape_RegisterStreamables
 
 // @f4 0x141cffda0
 namespace ns_BSCombinedTriShape_SaveBinary {
@@ -559,7 +557,6 @@ void BSCombinedTriShape::UpdateMaterialData(TextureArrayInfo& arInfos)
 }   // namespace ns_BSCombinedTriShape_UpdateMaterialData
 
 // @f4 0x141d00810
-namespace ns_BSCombinedTriShape_SetSubGeomLocalTransform {
 // One row of the block: a 32-bit value and three floats.
 struct BSCombinedTriShape_SetSubGeomLocalTransform_Row
 {
@@ -607,7 +604,6 @@ void BSCombinedTriShape_SetSubGeomLocalTransform_Owner::BSCombinedTriShape_SetSu
 {
     entries[index].block = block;
 }
-}   // namespace ns_BSCombinedTriShape_SetSubGeomLocalTransform
 
 // @f4 0x141d00cf0
 namespace ns_BSCombinedTriShape_SetupCombinedData {
@@ -1330,7 +1326,6 @@ Handle* BSTSmartPointer_operator_assign_BSCombinedTriShape(Handle* handle, Handl
 }   // namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape
 
 // @f4 0x141d019e0
-namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1360,7 +1355,6 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape_2
 
 // @f4 0x141d01a50
 // src: REASONED; Retains the new reference before releasing the old one.
@@ -1417,7 +1411,6 @@ RefCell42a* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTri
 }   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2
 
 // @f4 0x141d01ad0
-namespace ns_BSCombinedTriShape_WorldData_operator_assign {
 namespace vector_record {
 struct Triplet {
     float x, y, z;
@@ -1472,7 +1465,6 @@ vector_record::Record* CopyVectorRecord(vector_record::Record* to, const vector_
     to->last = from->last;
     return to;
 }
-}   // namespace ns_BSCombinedTriShape_WorldData_operator_assign
 
 // @f4 0x141d01d40
 namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne {
@@ -1490,13 +1482,11 @@ bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(co
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne
 
 // @f4 0x141d01d50
-namespace ns_BSStaticArray_unsigned_int_operator_index {
 // src: reasoned - returns an indexed element from an indirect 32-bit value array.
 unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int index)
 {
     return *values + index;
 }
-}   // namespace ns_BSStaticArray_unsigned_int_operator_index
 
 // @f4 0x141d01d60
 namespace ns_BSTArray_operator_index_BSCombinedTriShape {
@@ -1522,12 +1512,10 @@ uint64_t BSTSmartPointer_operator_arrow_BSCombinedTriShape(const Object* object)
 }   // namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape
 
 // @f4 0x141d01d80
-namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul {
 __int64 BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul
 
 // @f4 0x141d01d90
 __int64 BSTArrayIterator_BSCombinedTriShape_WorldData_operator_mul(const __int64* value)

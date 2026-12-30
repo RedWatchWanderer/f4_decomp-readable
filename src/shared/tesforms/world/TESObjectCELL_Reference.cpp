@@ -2175,7 +2175,6 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1403e3270
-namespace ns_TESObjectCELL_GetFirstRefr_TESObjectCELL_Reference {
 struct TargetStruct
 {
     uint8_t unk00[0x70];
@@ -2194,10 +2193,8 @@ extern "C" void* TESObjectCELL_GetFirstRefr_TESObjectCELL_Reference(TargetStruct
 
     return nullptr;
 }
-}   // namespace ns_TESObjectCELL_GetFirstRefr_TESObjectCELL_Reference
 
 // @f4 0x1403e3290
-namespace ns_TESObjectCELL_GetFirstRefr_char {
 extern unsigned char TESForm_RTTI_Type_Descriptor[], TESObject_RTTI_Type_Descriptor[];
 extern "C" void* TESForm_GetFormByEditorID_char(const void*);
 extern "C" void* TESObjectCELL_GetFirstRefr_TESObject(void*, void*, bool);
@@ -2208,7 +2205,6 @@ void* TESObjectCELL_GetFirstRefr_char(void* self, const char* id, bool skipDelet
     if (!obj) return 0;
     return TESObjectCELL_GetFirstRefr_TESObject(self, obj, skipDeleted);
 }
-}   // namespace ns_TESObjectCELL_GetFirstRefr_char
 
 // @f4 0x1403e3400
 namespace ns_TESObjectCELL_GetFirstRefrType {
@@ -2948,13 +2944,11 @@ namespace
 }   // namespace ns_QueuedNodeAttaches_UnqueueAttach
 
 // @f4 0x1403e3eb0
-namespace ns_QueuedNodeAttaches_FindAttachData {
 // Same code as 0x1400be580 (matched). Original name unknown.
 bool QueuedNodeAttaches_FindAttachData(const unsigned int* left, const unsigned int* right)
 {
     return *left == *right;
 }
-}   // namespace ns_QueuedNodeAttaches_FindAttachData
 
 // @f4 0x1403e3ec0
 namespace ns_QueuedCellAttachManager_ctor {
@@ -3058,7 +3052,6 @@ void QueuedCellAttachManager_Clear(Object* object)
 }   // namespace ns_QueuedCellAttachManager_Clear
 
 // @f4 0x1403e4140
-namespace ns_QueuedCellAttachManager_UnqueueAttach_NiPointer {
 struct State {
     uint64_t unk00;
     uint64_t unk08;
@@ -3096,7 +3089,6 @@ void QueuedCellAttachManager_UnqueueAttach_NiPointer(State* object, void* aChild
         _InterlockedExchange(lock, 0);
     }
 }
-}   // namespace ns_QueuedCellAttachManager_UnqueueAttach_NiPointer
 
 // @f4 0x1403e4660
 namespace ns_QueuedCellAttachManager_ClearImpl {
@@ -4059,7 +4051,6 @@ uint32_t KeyedEntryArray::AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayH
 }   // namespace ns_AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator
 
 // @f4 0x1403e5470
-namespace ns_BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -4071,7 +4062,6 @@ uint32_t BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference(uint64_t* value, u
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference
 
 // @f4 0x1403e5490
 namespace ns_BSCRC32_CRC_BSMultiBoundNode_BSIntToType {
@@ -4086,7 +4076,6 @@ uint32_t BSCRC32_CRC_BSMultiBoundNode_BSIntToType(uint64_t* source, uint32_t sca
 }   // namespace ns_BSCRC32_CRC_BSMultiBoundNode_BSIntToType
 
 // @f4 0x1403e54b0
-namespace ns_BSCRC32_CRC_TESObjectCELL_Reference {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -4098,7 +4087,6 @@ uint32_t BSCRC32_CRC_TESObjectCELL_Reference(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESObjectCELL_Reference
 
 // @f4 0x1403e54d0
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
@@ -4245,7 +4233,6 @@ int Find_LOADED_CELL_DATA(EntryArray* array, const uint32_t* id, uint32_t start)
 }   // namespace ns_Find_LOADED_CELL_DATA_AnimatedRefObject_ArrayEqualFunctor
 
 // @f4 0x1403e5760
-namespace ns_Find_LOADED_CELL_DATA_AnimatedRefObject_BSTArray {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride8(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -4258,7 +4245,6 @@ uint32_t FindDwordKeyAt0Stride8(const BSTArrayHeapAllocator* entries, const uint
     }
     return result;
 }
-}   // namespace ns_Find_LOADED_CELL_DATA_AnimatedRefObject_BSTArray
 
 // @f4 0x1403e57b0
 namespace ns_Find_unique_ptr {
@@ -4810,7 +4796,6 @@ bool RemoveFirstEqual(AnimatedRefArray* arArray, const AnimatedRefObject* arValu
 }   // namespace ns_RemoveFirstEqual_LOADED_CELL_DATA_AnimatedRefObject_ArrayEqualFunctor
 
 // @f4 0x1403e5ed0
-namespace ns_RemoveFirstEqual_LOADED_CELL_DATA {
 struct KeyEntry {
     uint32_t unk00;
     uint32_t unk04;
@@ -4843,7 +4828,6 @@ bool RemoveFirstEqual_LOADED_CELL_DATA(KeyList* list, uint32_t* value)
 
     return index != ~0u;
 }
-}   // namespace ns_RemoveFirstEqual_LOADED_CELL_DATA
 
 // @f4 0x1403e5f70
 namespace ns_RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_TESObjectCELL_Reference {
@@ -5937,7 +5921,6 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 }   // namespace ns_QueuedNodeAttaches_dtor
 
 // @f4 0x1403e77a0
-namespace ns_NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5953,10 +5936,8 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference
 
 // @f4 0x1403e77e0
-namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -5990,7 +5971,6 @@ RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(R
 
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference
 
 // @f4 0x1403e79f0
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator {
@@ -6119,7 +6099,6 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* apArg1)
 }   // namespace ns_std_default_delete_QueuedNodeAttaches_operator_call
 
 // @f4 0x1403e7ae0
-namespace ns_ApplyAllDecalsRefFunctor_operator_call {
 void TESObjectREFR_ApplyDecal(void*, void*);
 
 int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
@@ -6130,10 +6109,8 @@ int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
     }
     return 1;
 }
-}   // namespace ns_ApplyAllDecalsRefFunctor_operator_call
 
 // @f4 0x1403e7b30
-namespace ns_UpdateAllDecalsRefFunctor_operator_call {
 void TESObjectREFR_UpdateDecal(void*, void*);
 
 int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
@@ -6144,7 +6121,6 @@ int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
     }
     return 1;
 }
-}   // namespace ns_UpdateAllDecalsRefFunctor_operator_call
 
 // @f4 0x1403e7b50
 extern int MemoryManager_Instance_uiinitFence;
@@ -7782,12 +7758,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle
 
 // @f4 0x1403e9200
-namespace ns_BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_PageEnd {
 void* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_PageEnd(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_PageEnd
 
 // @f4 0x1403e9210
 void* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_PageEndT(void* rcx)
@@ -9299,7 +9273,6 @@ void HandleDetail_AsKeyStorage_SetValue_NiPointer(RefHolder* self, RefObject** o
 }   // namespace ns_HandleDetail_AsKeyStorage_SetValue_NiPointer
 
 // @f4 0x1403ead40
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode {
 // Stores *apValue into the 32-bit field at offset 8. Name unknown.
 struct BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object
 {
@@ -9311,7 +9284,6 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode(BSTScatterTableDe
 {
     apObject->uiField08 = *apValue;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode
 
 // @f4 0x1403ead50
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSTTuple_BSPointerHandle {
@@ -9342,15 +9314,12 @@ void BSTScatterTableEntry_SetValue_BSMultiBoundNode_BSPointerHandle(Self* self, 
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSMultiBoundNode_BSPointerHandle
 
 // @f4 0x1403ead70
-namespace ns_BSTScatterTableEntry_SetValue_TESObjectREFR_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableEntry_SetValue_TESObjectREFR_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_TESObjectREFR_BSTSetKeyValuePolicy
 
 // @f4 0x1403ead80
-namespace ns_BSTScatterTableEntry_SetValue_BSTTuple_uint {
 // Object whose second field receives a 32-bit value from an external source.
 class Unk1403EAD80 {
 public:
@@ -9365,7 +9334,6 @@ void Unk1403EAD80::BSTScatterTableEntry_SetValue_BSTTuple_uint(const int* value)
 {
     unk08 = *value;
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_BSTTuple_uint
 
 // @f4 0x1403ead90
 namespace ns_BSTScatterTableEntry_SetValue_NiNode {
@@ -9429,22 +9397,17 @@ void Holder::BSTScatterTableEntry_SetValue_NiPointer_BSMultiBoundNode(NiRefObjec
 }   // namespace ns_BSTScatterTableEntry_SetValue_NiPointer_BSMultiBoundNode
 
 // @f4 0x1403eade0
-namespace ns_BSTSetKeyValuePolicy_TESObjectREFR_TESObjectREFR_SetValue {
 // Empty function: no observable work. Name unknown.
 void BSTSetKeyValuePolicy_TESObjectREFR_TESObjectREFR_SetValue()
 {
 }
-}   // namespace ns_BSTSetKeyValuePolicy_TESObjectREFR_TESObjectREFR_SetValue
 
 // @f4 0x1403eadf0
-namespace ns_BSTArray_Swap_unique_ptr {
 struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
 template <class T> inline void SwapValues(T& x, T& y) { T t = x; x = y; y = t; }
 void SwapEntryFields(Swap18* x, Swap18* y) { SwapValues(y->b, x->b); SwapValues(y->a, x->a); SwapValues(y->p, x->p); }
-}   // namespace ns_BSTArray_Swap_unique_ptr
 
 // @f4 0x1403eae20
-namespace ns_BSNonReentrantSpinLock_TryLock {
 // Reasoned: a spin lock word; tries to take it (with a fence on success).
 struct BSNonReentrantSpinLock_TryLock_Lock
 {
@@ -9459,7 +9422,6 @@ bool BSNonReentrantSpinLock_TryLock_Lock::BSNonReentrantSpinLock_TryLock()
         _mm_mfence();
     return taken;
 }
-}   // namespace ns_BSNonReentrantSpinLock_TryLock
 
 // @f4 0x1403eaed0
 namespace ns_BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_begin {
@@ -9618,24 +9580,20 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL_Referenc
 }
 
 // @f4 0x1429ccc30
-namespace ns_init_AddRefLock {
 extern int AddRefLock_uiLockCount;
 
 void init_AddRefLock()
 {
     AddRefLock_uiLockCount = 0;
 }
-}   // namespace ns_init_AddRefLock
 
 // @f4 0x1429ccc40
-namespace ns_init_ChildLockLock {
 extern int ChildLockLock_uiLockCount;
 
 void init_ChildLockLock()
 {
     ChildLockLock_uiLockCount = 0;
 }
-}   // namespace ns_init_ChildLockLock
 
 // @f4 0x1429ccc50
 namespace ns_init_DEG_15_TESObjectCELL_Reference {
@@ -9659,7 +9617,6 @@ void init_DEG_1_TESObjectCELL_Reference()
 }
 
 // @f4 0x1429ccc90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL_Reference {
 extern unsigned char EmptyIdentifierSC_TESObjectCELL_Reference[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9667,7 +9624,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL_Reference()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectCELL_Reference, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL_Reference
 
 // @f4 0x1429ccca0
 namespace ns_init_LoadedRefArrayLock {
@@ -9783,7 +9739,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL_Reference()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCELL_Reference
 
 // @f4 0x142b697c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -9798,7 +9753,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference
 
 // @f4 0x142b69820
 // Same code as 0x140043a30 (matched). Original name unknown.

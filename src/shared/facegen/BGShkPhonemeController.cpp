@@ -623,7 +623,6 @@ void BGShkPhonemeController_dtor(uint64_t self)
 }   // namespace ns_BGShkPhonemeController_dtor
 
 // @f4 0x1406672a0
-namespace ns_NiPointer_NiRefObject_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -657,7 +656,6 @@ RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42
 
     return self;
 }
-}   // namespace ns_NiPointer_NiRefObject_operator_assign
 
 // @f4 0x1406672f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGShkPhonemeController {
@@ -1081,7 +1079,6 @@ void BShkNonTransformController_FindTarget(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo
 
 // @f4 0x140667720
-namespace ns_BSFaceGenAnimationData_GetMorphValue {
 extern "C" {
     extern float real_bf800000;
 }
@@ -1101,7 +1098,6 @@ extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32
 
     return real_bf800000;
 }
-}   // namespace ns_BSFaceGenAnimationData_GetMorphValue
 
 // @f4 0x140667740
 namespace ns_BSTScatterTableKernel_GetNewEntry_BShkNonTransformController {
@@ -1142,7 +1138,6 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(Sca
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BShkNonTransformController
 
 // @f4 0x1406677d0
-namespace ns_BShkNonTransformController_Init {
 class DispatchSlots {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1159,7 +1154,6 @@ uint8_t BShkNonTransformController_Init(uint64_t self, uint64_t arCInfo, uint64_
     reinterpret_cast<DispatchSlots*>(self)->Invoke((arCInfo + 0x54), value3, arg4);
     return 1;
 }
-}   // namespace ns_BShkNonTransformController_Init
 
 // @f4 0x140667820
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController {
@@ -1170,7 +1164,6 @@ void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController
 
 // @f4 0x140667830
-namespace ns_BGShkPhonemeController_QFaceGenNiNodeTarget {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1180,7 +1173,6 @@ struct UnkObject {
 void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_BGShkPhonemeController_QFaceGenNiNodeTarget
 
 // @f4 0x140667840
 // src: PC_PDB_2019 0x140667840
@@ -1397,7 +1389,6 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(void *object);
 void atexit_BSTSingletonImplicit_instance_BShkNonTransformController() { BSTScatterTableBase_dtor_BShkNonTransformController(&instance_at_8_BGShkPhonemeController); }
 
 // @f4 0x142bb61a0
-namespace ns_atexit_registerPhonemeController {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
@@ -1407,4 +1398,3 @@ void atexit_registerPhonemeController()
 {
     registerPhonemeController = &IBSTCreator_BShkNonTransformController_vftable;
 }
-}   // namespace ns_atexit_registerPhonemeController

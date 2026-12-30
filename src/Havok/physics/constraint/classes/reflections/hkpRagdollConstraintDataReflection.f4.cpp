@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df0140
-namespace ns_hkpRagdollConstraintData_ctor_hkFinishLoadedObjectFlag {
 
 
 class hkpConstraintData
@@ -39,4 +38,3 @@ hkpRagdollConstraintData::hkpRagdollConstraintData(hkFinishLoadedObjectFlag f)
     if (f.m_finishing && m_atoms.m_coneLimitStabilization)
         setConeLimitStabilization(true);
 }
-}   // namespace ns_hkpRagdollConstraintData_ctor_hkFinishLoadedObjectFlag

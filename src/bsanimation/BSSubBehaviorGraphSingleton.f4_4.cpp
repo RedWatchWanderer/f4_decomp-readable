@@ -11,7 +11,6 @@
 
 // @f4 0x141713200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSSubBehaviorGraphSingletonData_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS   // the game's own BSTArrayBase and BSTArrayHeapAllocator constructors
 
 // src: PDB 1.10.155
@@ -227,5 +226,4 @@ BSSubBehaviorGraphSingletonData::BSSubBehaviorGraphSingletonData(
     spSubBehaviorHandles->spBSSubBehaviorGraphSingletonData = this;
     LoadedBehaviorFileA.Add(arSubRootBehaviorC);
 }
-}   // namespace ns_BSSubBehaviorGraphSingletonData_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

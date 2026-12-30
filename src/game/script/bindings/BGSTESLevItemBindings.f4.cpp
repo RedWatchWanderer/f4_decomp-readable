@@ -20,7 +20,6 @@
 #include "types/BGSBaseAlias.h"
 
 // @f4 0x1413f2d30
-namespace ns_GameScript_BindTESLevItemToScript {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -109,7 +108,6 @@ void BindTESLevItemToScript(VMHolder* holder) {
     }
     holder->vm->RegisterFunction(obj1);
 }
-}   // namespace ns_GameScript_BindTESLevItemToScript
 
 // @f4 0x1413f2f30
 namespace ns_BSScript_NativeFunction3_ctor_TESLevItem {

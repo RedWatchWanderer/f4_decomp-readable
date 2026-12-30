@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1414517c0
-namespace ns_GameScript_BindTESWordOfPowerTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +19,6 @@ void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
 {
     holder->sink->Report(122, "WordOfPower");
 }
-}   // namespace ns_GameScript_BindTESWordOfPowerTypeToScript
 
 // @f4 0x142add450
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings {

@@ -9,7 +9,6 @@
 
 // @f4 0x1416fde80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbRagdollDriver_driveToPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkaBone;
@@ -994,5 +993,4 @@ void hkbRagdollDriver::driveToPose(float deltaTime, const hkbContext& context, h
         }
     }
 }
-}   // namespace ns_hkbRagdollDriver_driveToPose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

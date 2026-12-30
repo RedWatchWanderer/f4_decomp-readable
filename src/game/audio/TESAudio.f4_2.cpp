@@ -6,7 +6,6 @@
 #include "types/TESLoadGameEvent.h"
 
 // @f4 0x140c8eed0
-namespace ns_TESAudio_ScriptedMusicState_dtor {
 
 template <class T>
 class BSTEventSink {
@@ -69,4 +68,3 @@ namespace TESAudio {
         arr10.Clear();
     }
 }
-}   // namespace ns_TESAudio_ScriptedMusicState_dtor

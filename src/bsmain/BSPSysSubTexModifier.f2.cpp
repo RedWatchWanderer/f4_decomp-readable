@@ -7,7 +7,6 @@
 #include "types/NiParticleSystem.h"
 
 // @f4 0x141cfddb0
-namespace ns_BSPSysSubTexModifier_IsEqual {
 // src: RTTI (.?AVBSPSysSubTexModifier@@); fields from this function, names from the modding community (nif format)
 class BSPSysSubTexModifier {
 public:
@@ -47,10 +46,8 @@ bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* other)
     }
     return true;
 }
-}   // namespace ns_BSPSysSubTexModifier_IsEqual
 
 // @f4 0x141cfdfa0
-namespace ns_BSPSysSubTexModifier_Update {
 struct Elem141cf {
     char pad0[0xc];
     float m0c;
@@ -149,4 +146,3 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
     return (unsigned char)(v1079);
 }
 
-}   // namespace ns_BSPSysSubTexModifier_Update

@@ -89,7 +89,6 @@ void finishLoadedObjecthkaSkeletonPartition(void* object)
 }   // namespace ns_finishLoadedObjecthkaSkeletonPartition
 
 // @f4 0x1419b3c90
-namespace ns_cleanupLoadedObjecthkaSkeletonPartition {
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkaSkeletonPartition(void)
@@ -97,7 +96,6 @@ void cleanupLoadedObjecthkaSkeletonPartition(void)
     hkStringPtr_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkaSkeletonPartition
 
 // @f4 0x1419b3ca0
 namespace ns_finishLoadedObjecthkaSkeleton {

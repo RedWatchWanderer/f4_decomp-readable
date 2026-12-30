@@ -45,7 +45,6 @@ void* getVtablehkbVariableValueSet()
 }
 
 // @f4 0x1419b4440
-namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419b4440
 struct hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor
 {
@@ -55,10 +54,8 @@ struct hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor
 hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor::hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419b4450
-namespace ns_hkArrayBase_hkbVariableValue_ctor {
 // src: PC_PDB_2019 0x1419b4450  hkArray<hkbVariableValue,hkContainerHeapAllocator>::hkArray<hkbVariableValue,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbVariableValue_ctor
 {
@@ -68,7 +65,6 @@ struct hkArrayBase_hkbVariableValue_ctor
 hkArrayBase_hkbVariableValue_ctor::hkArrayBase_hkbVariableValue_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbVariableValue_ctor
 
 // @f4 0x1419b4460
 namespace ns_hkbVariableValueSet_ctor {
@@ -89,13 +85,11 @@ Object* hkbVariableValueSet_ctor(Object* apArg1)
 }   // namespace ns_hkbVariableValueSet_ctor
 
 // @f4 0x1419b4470
-namespace ns_hkbVariableValueSet_operator_new_hkbVariableValueSetReflection {
 // src: PC_PDB_2019 0x1419b4470  static void* hkbVariableValueSet::operator new(unsigned __int64, void* p)
 void* hkbVariableValueSet_operator_new_hkbVariableValueSetReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbVariableValueSet_operator_new_hkbVariableValueSetReflection
 
 // @f4 0x142ae51c0
 extern unsigned char hkbVariableValueSet_Members[];

@@ -16,7 +16,6 @@
 
 // @f4 0x140c47e50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
-namespace ns_PipboyWorkshopData_Populate {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -323,5 +322,4 @@ void PipboyWorkshopData::Populate(bool) {
     }
   }
 }
-}   // namespace ns_PipboyWorkshopData_Populate
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

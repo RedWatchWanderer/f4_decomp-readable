@@ -1271,7 +1271,6 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Par
 }   // namespace ns_BSScriptInternalEventRelay_lambda_42d55911_operator_call
 
 // @f4 0x142796d90
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe {
 void BSCore_CreateThreadScrapFunction_lambda_52f4adbe(void* apThis);
 
 void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe(void* apThis)
@@ -1279,10 +1278,8 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lamb
 	BSCore_CreateThreadScrapFunction_lambda_52f4adbe(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe
 
 // @f4 0x142796de0
-namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe {
 void std_Func_class_Do_alloc_lambda_52f4adbe(void* result, void* source, void* extra);
 
 // Builds the result from the fourth argument and a scratch value in the third argument's slot.
@@ -1292,7 +1289,6 @@ void* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adb
     std_Func_class_Do_alloc_lambda_52f4adbe(result, source, &scratch);
     return result;
 }
-}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe
 
 // @f4 0x142796e30
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TargetList {
@@ -2255,7 +2251,6 @@ void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(void** holder)
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor
 
 // @f4 0x1427980a0
-namespace ns_BSTScatterTableEntry_operator_assign_TargetList {
 // BSTScatterTableEntry_operator_assign_TargetList: copy-assign a 24-byte record.  The first member is assigned through its
 // ref-counted string operator=, the second through its shared-pointer assignment, and the
 // trailing 64-bit value is copied directly.
@@ -2282,7 +2277,6 @@ Record* BSTScatterTableEntry_operator_assign_TargetList(Record* self, const Reco
     self->third = src->third;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_TargetList
 
 // @f4 0x1427980e0
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay {
@@ -2540,7 +2534,6 @@ CachedErrorMessageImpl_3a5d9d4f* CachedErrorMessageImpl_3a5d9d4f::ScalarDeleting
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3a5d9d4f
 
 // @f4 0x142798410
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2563,7 +2556,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe
 
 // @f4 0x142798470
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TargetList {
@@ -2710,7 +2702,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(Messa
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg
 
 // @f4 0x142798780
-namespace ns_BSTScatterTableKernel_GetNewEntry_TargetList {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerBSScript_Internal_EventRelay_TargetListBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2745,7 +2736,6 @@ BSFixedStringBSTSmartPointerBSScript_Internal_EventRelay_TargetListBSTSmartPoint
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TargetList
 
 // @f4 0x142798880
 namespace ns_BSTScatterTableBase_Rehash_TargetList {
@@ -3219,14 +3209,11 @@ Holder* std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay(Holde
 }
 
 // @f4 0x142799010
-namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2 {
 void* std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2
 
 // @f4 0x142799020
-namespace ns_std_Func_impl_Get_lambda_52f4adbe {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -3235,7 +3222,6 @@ struct UnkObject {
 void* std_Func_impl_Get_lambda_52f4adbe(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_lambda_52f4adbe
 
 // @f4 0x142799030
 namespace ns_std_Func_impl_Move_lambda_52f4adbe {
@@ -3296,7 +3282,6 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_52f4adbe
 
 // @f4 0x1427990d0
-namespace ns_std_Func_impl_Target_type_lambda_52f4adbe {
 // src: reasoned name
 
 extern unsigned char lambda_52f4adbe_RTTI_Type_Descriptor[];
@@ -3305,7 +3290,6 @@ void* std_Func_impl_Target_type_lambda_52f4adbe()
 {
     return lambda_52f4adbe_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_52f4adbe
 
 // @f4 0x1427990e0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_52f4adbe {

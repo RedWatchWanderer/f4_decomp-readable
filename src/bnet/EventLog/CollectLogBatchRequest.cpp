@@ -3,7 +3,6 @@
 #include <type_traits>
 
 // @f4 0x14260b3b0
-namespace ns_bnet_EventLog_CollectLogBatchRequest_ctor {
 extern "C" void* bnet_EventLog_CollectLogBatchRequest_vftable[];
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -145,4 +144,3 @@ Request::Request(void* context, const char* productId, void* arg4,
 
     AssignLogData(bnet_EventLog_GenerateSignature(writer.text.c_str(), arg4).c_str());
 }
-}   // namespace ns_bnet_EventLog_CollectLogBatchRequest_ctor

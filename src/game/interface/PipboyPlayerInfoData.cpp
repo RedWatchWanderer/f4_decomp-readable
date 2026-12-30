@@ -2023,7 +2023,6 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 }   // namespace ns_PipboyObject_CreateMember_char
 
 // @f4 0x140c3de60
-namespace ns_Find_PerkPointIncreaseEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2038,7 +2037,6 @@ int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_PerkPointIncreaseEvent_ArrayEqualFunctor
 
 // @f4 0x140c3deb0
 namespace ns_Find_BSTEventSink_PerkPointIncreaseEvent {
@@ -2792,7 +2790,6 @@ void BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor(RegisteredObject* se
 }   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor
 
 // @f4 0x140c3e920
-namespace ns_PipboyPrimitiveValue_char_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_char_operator_assign(char* self, uint8_t aValue)
 {
@@ -2804,7 +2801,6 @@ char* PipboyPrimitiveValue_char_operator_assign(char* self, uint8_t aValue)
     }
     return self;
 }
-}   // namespace ns_PipboyPrimitiveValue_char_operator_assign
 
 // @f4 0x140c3e95c
 namespace ns_PipboyPlayerInfoData_vector_deleting_dtor {
@@ -3446,7 +3442,6 @@ void BSTEventSinkPerkPointIncreaseEventPtrArray::MoveItems(uint32_t destIndex, u
 }   // namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent
 
 // @f4 0x140c3ecc0
-namespace ns_PipboyPrimitiveValue_char_OnValueChanged {
 void PipboyValue_SetDirty();
 
 void PipboyPrimitiveValue_char_OnValueChanged(void)
@@ -3454,7 +3449,6 @@ void PipboyPrimitiveValue_char_OnValueChanged(void)
     PipboyValue_SetDirty();
     return;
 }
-}   // namespace ns_PipboyPrimitiveValue_char_OnValueChanged
 
 // @f4 0x140c3ecd0
 namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent {
@@ -4126,7 +4120,6 @@ void init_DEG_1_PipboyPlayerInfoData()
 }
 
 // @f4 0x142a929e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData {
 extern unsigned char EmptyIdentifierSC_PipboyPlayerInfoData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4134,7 +4127,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyPlayerInfoData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData
 
 // @f4 0x142a929f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoData {

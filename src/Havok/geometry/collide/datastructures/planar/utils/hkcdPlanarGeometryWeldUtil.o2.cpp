@@ -7,7 +7,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 // @f4 0x141ffd910
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
-namespace ns_hkcdPlaneWeldUtilImpl_approximateNormal {
 
 #define hkVector4Comparison_maskToFirstIndex hkVector4Comparison_maskToFirstIndex_2
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil
@@ -32,6 +31,5 @@ void approximateNormal(const hkcdPlanarGeometryPrimitives::Plane &plane,
                      (int)(vNrm.getComponent<2>() >> shift), 0);
 }
 } // namespace hkcdPlaneWeldUtilImpl
-}   // namespace ns_hkcdPlaneWeldUtilImpl_approximateNormal
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToFirstIndex")

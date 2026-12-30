@@ -1647,7 +1647,6 @@ template const hknpCsJacRange* hknpConstraintSolver::iterateSolveJacobians<hknpC
 }   // namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsContactJacRange
 
 // @f4 0x1417b5750
-namespace ns_hkMxVectorUtil_rotateInverseDirection_3 {
 namespace hkMxVectorUtil
 {
 template <int M>
@@ -1670,7 +1669,6 @@ void rotateInverseDirection<3>(const hkMxVectorf<4>& rotation, const hkMxVectorf
     result.m_vec.v[2]._setRotatedDir(inverse, in2);
 }
 }
-}   // namespace ns_hkMxVectorUtil_rotateInverseDirection_3
 
 // @f4 0x1417b7600
 namespace ns_hkBlockStream_Writer_write16_hknpMxContactJacobianBase_1 {

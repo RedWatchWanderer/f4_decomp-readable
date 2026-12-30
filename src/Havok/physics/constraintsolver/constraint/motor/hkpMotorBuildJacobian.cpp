@@ -9,7 +9,6 @@
 #include "types/hkp1dMotorSolverInfo.h"
 
 // @f4 0x141a7ac90
-namespace ns_hkCalcMotorData {
 struct hkpConstraintQueryParameters
 {
     float m_subStepDeltaTime;
@@ -169,7 +168,6 @@ extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
     output->m_tau = tau;
     output->m_damping = damping;
 }
-}   // namespace ns_hkCalcMotorData
 
 // @f4 0x141a7aeb0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -251,7 +249,6 @@ void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstrain
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a7b000
-namespace ns_hk1dLinearVelocityMotorCommitJacobian {
 struct hk1dLinearVelocityMotorInfo {
     float targetVelocity;
     float tau;
@@ -305,10 +302,8 @@ extern "C" void hk1dLinearVelocityMotorCommitJacobian(
     schema->velocityTarget = info->velocityTarget;
     out->jacobianSchemas = schema + 1;
 }
-}   // namespace ns_hk1dLinearVelocityMotorCommitJacobian
 
 // @f4 0x141a7b070
-namespace ns_hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow {
 // src: PC_PDB_2019 0x141a7b070  hkpConstraintQueryStepInfo const* hkPadSpu<hkpConstraintQueryStepInfo const*>::operator->(void) const
 struct hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow
 {
@@ -320,7 +315,6 @@ void* hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow::getPtr() const
 {
     return ptr;
 }
-}   // namespace ns_hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow
 
 // @f4 0x141a7b080
 namespace ns_hkpJacobian1dLinearMotorSchema_init1dLinearMotor {

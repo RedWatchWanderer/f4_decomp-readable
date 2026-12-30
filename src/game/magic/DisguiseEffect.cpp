@@ -298,7 +298,6 @@ void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
 }   // namespace ns_DisguiseEffect_InitiateDetectionCheck
 
 // @f4 0x140c5b4f0
-namespace ns_DisguiseEffect_Instantiate {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -340,7 +339,6 @@ void* CreateEffect(void* a, void* b, void* c) {
     DisguiseEffect_InitiateDetectionCheck(obj);
     return obj;
 }
-}   // namespace ns_DisguiseEffect_Instantiate
 
 // @f4 0x140c5b6b0
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
@@ -923,14 +921,12 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 }   // namespace ns_DisguiseEffect_scalar_deleting_dtor
 
 // @f4 0x140c5bf30
-namespace ns_DetectionListener_DetectionListenerRemoved {
 class DetectionListener;
 
 // src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void DetectionListener_DetectionListenerRemoved(DetectionListener* object)
 {
 }
-}   // namespace ns_DetectionListener_DetectionListenerRemoved
 
 // @f4 0x140c5bf40
 namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect {
@@ -955,7 +951,6 @@ void Object::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
 }   // namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect
 
 // @f4 0x140c5bf50
-namespace ns_DetectionCollector_QFlag {
 struct Record
 {
     unsigned int unk00;
@@ -975,7 +970,6 @@ bool DetectionCollector_QFlag(const Record* record, unsigned int mask)
 {
     return (record->unk2c & mask) != 0;
 }
-}   // namespace ns_DetectionCollector_QFlag
 
 // @f4 0x140c5bf60
 namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release {
@@ -1023,7 +1017,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disgui
 }
 
 // @f4 0x142a95860
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DisguiseEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1031,7 +1024,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DisguiseEffect
 
 // @f4 0x142a95870
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect {
@@ -1093,7 +1085,6 @@ void init_DEG_1_DisguiseEffect()
 }   // namespace ns_init_DEG_1_DisguiseEffect
 
 // @f4 0x142a958e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect {
 extern unsigned char EmptyIdentifierSC_DisguiseEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1101,7 +1092,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DisguiseEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect
 
 // @f4 0x142a958f0
 extern unsigned char disguiseRegistrar[];
@@ -1191,7 +1181,6 @@ void init_bhkConvert_vHk2BSScaleSC_DisguiseEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DisguiseEffect
 
 // @f4 0x142bd4ed0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1206,7 +1195,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect
 
 // @f4 0x142bd4f30
 // Same code as 0x140043a30 (matched). Original name unknown.

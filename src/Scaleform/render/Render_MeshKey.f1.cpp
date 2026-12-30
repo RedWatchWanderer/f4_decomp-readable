@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x14236da60
-namespace ns_Scaleform_Render_MeshKey_CalcMatrixKey_NonOpt {
 namespace Scaleform {
 namespace Render {
 template <class T> class Matrix2x4 {
@@ -72,4 +71,3 @@ bool MeshKey::CalcMatrixKey_NonOpt(const Matrix2x4<float> &m, float *key,
 }
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_MeshKey_CalcMatrixKey_NonOpt

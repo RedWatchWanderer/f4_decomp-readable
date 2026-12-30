@@ -576,7 +576,6 @@ uint32_t GetDefaultWaterMaterialID()
 }   // namespace ns_GetDefaultWaterMaterialID
 
 // @f4 0x140d1ba00
-namespace ns_DetermineMovementMode {
 extern float real_3f000000;
 
 extern "C" bool ActorState_DoGetMoveModeBits(const void* actorState, uint32_t bits);
@@ -614,7 +613,6 @@ unsigned int DetermineMovementMode(const ActorMovement& arActor)
         result = frunPercent >= real_3f000000;
     return result;
 }
-}   // namespace ns_DetermineMovementMode
 
 // @f4 0x140d1bae0
 namespace ns_GetFootstepLocationDetails {
@@ -865,7 +863,6 @@ bool (*keep)(const BGSMaterialType&, BGSMaterialType&, const BGSCollisionSoundEv
 }   // namespace ns_PlayCollisionSound
 
 // @f4 0x140d1bdc0
-namespace ns_FootstepParticleDistanceTest {
 extern void* pPlayer_2;
 
 float TESObjectREFR_GetDistanceSqFromPoint(void* source, void* target);
@@ -874,7 +871,6 @@ bool FootstepParticleDistanceTest(void* object, float distance)
 {
     return TESObjectREFR_GetDistanceSqFromPoint(pPlayer_2, object) <= distance * distance;
 }
-}   // namespace ns_FootstepParticleDistanceTest
 
 // @f4 0x140d1be10
 namespace ns_BGSImpactManager_lambda_63bfefe3_operator_call {
@@ -1109,7 +1105,6 @@ uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* array, Scr
 }   // namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator
 
 // @f4 0x140d1c1b0
-namespace ns_Find_BGSFootstepSet {
 // src: reasoned name; searches indirect pointer storage from a supplied index.
 unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start)
 {
@@ -1122,10 +1117,8 @@ unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned 
     }
     return result;
 }
-}   // namespace ns_Find_BGSFootstepSet
 
 // @f4 0x140d1c200
-namespace ns_Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet {
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -1146,7 +1139,6 @@ int Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet(PointerArray* array
     }
     return found;
 }
-}   // namespace ns_Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet
 
 // @f4 0x140d1c360
 namespace ns_BSTArray_ForEach_BGSImpactManagerDebugDatum {
@@ -1663,7 +1655,6 @@ BSContainer::ForEachResult FindImpactEffectFunctor::operator()(TESForm* apForm)
 }   // namespace ns_FindImpactEffectFunctor_operator_call
 
 // @f4 0x140d1ca50
-namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -1682,7 +1673,6 @@ uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add(ScrapArray* array, vo
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add
 
 // @f4 0x140d1cab0
 namespace ns_BSTArray_Add_BGSImpactManager {
@@ -1972,7 +1962,6 @@ void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uin
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum
 
 // @f4 0x140d1cdf0
-namespace ns_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_ConstructT {
 struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_ConstructT_Target
 {
     uint64_t unk00;
@@ -1990,7 +1979,6 @@ extern "C" void BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_Construct
         target->unk08 = (uint64_t)rdx_val8;
     }
 }
-}   // namespace ns_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_ConstructT
 
 // @f4 0x140d1ce10
 namespace ns_BSTList_CreateList_BGSImpactManager {
@@ -2096,49 +2084,38 @@ void BSTArray_DestructItems_BGSImpactManager()
 }   // namespace ns_BSTArray_DestructItems_BGSImpactManager
 
 // @f4 0x140d1cf50
-namespace ns_BSTList_End_BGSImpactManager {
 void* BSTList_End_BGSImpactManager(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_BSTList_End_BGSImpactManager
 
 // @f4 0x140d1cf60
-namespace ns_BGSImpactData_GetDecalDepth {
 float BGSImpactData_GetDecalDepth(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa8);
 }
-}   // namespace ns_BGSImpactData_GetDecalDepth
 
 // @f4 0x140d1cf70
-namespace ns_BGSImpactData_GetDecalMaxHeight {
 float BGSImpactData_GetDecalMaxHeight(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
 }
-}   // namespace ns_BGSImpactData_GetDecalMaxHeight
 
 // @f4 0x140d1cf80
-namespace ns_BGSImpactData_GetDecalMinHeight {
 float BGSImpactData_GetDecalMinHeight(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
 }
-}   // namespace ns_BGSImpactData_GetDecalMinHeight
 
 // @f4 0x140d1cf90
-namespace ns_BGSImpactData_GetEffectDuration {
 // Returns the float at offset 0x50 of the object, its twenty-first float slot.
 float BGSImpactData_GetEffectDuration(float* fields)
 {
     return fields[20];
 }
-}   // namespace ns_BGSImpactData_GetEffectDuration
 
 // @f4 0x140d1cfa0
-namespace ns_BGSImpactData_GetImpactOrientation {
 struct UnknownRecord
 {
     int unk00;
@@ -2168,7 +2145,6 @@ int BGSImpactData_GetImpactOrientation(const UnknownRecord* record)
 {
     return record->unk54;
 }
-}   // namespace ns_BGSImpactData_GetImpactOrientation
 
 // @f4 0x140d1cfb0
 namespace ns_BGSImpactData_GetSound1 {
@@ -2386,7 +2362,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImp
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager
 
 // @f4 0x142a9e4b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSImpactManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2394,7 +2369,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSImpactManager
 
 // @f4 0x142a9e4c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager {
@@ -2508,7 +2482,6 @@ void init_DefaultWaterName()
 }
 
 // @f4 0x142a9e5b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager {
 extern unsigned char EmptyIdentifierSC_BGSImpactManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2516,7 +2489,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSImpactManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager
 
 // @f4 0x142a9e5c0
 namespace ns_init_NPCFootPool {
@@ -2632,7 +2604,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSImpactManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSImpactManager
 
 // @f4 0x142bd8e40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2647,7 +2618,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager
 
 // @f4 0x142bd8ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager {

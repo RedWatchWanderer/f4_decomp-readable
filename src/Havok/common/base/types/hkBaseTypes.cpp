@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1416a50f0
-namespace ns_hkUFloat8_operator_assign_float {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef int32_t hkInt32;
@@ -56,4 +55,3 @@ hkUFloat8& hkUFloat8::operator=(const float& fv)
     m_value = hkUint8(mid);
     return *this;
 }
-}   // namespace ns_hkUFloat8_operator_assign_float

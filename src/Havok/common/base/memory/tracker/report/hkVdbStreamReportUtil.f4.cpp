@@ -6,7 +6,6 @@
 #include "types/hkFreeList.h"
 
 // @f4 0x141a9cfa0
-namespace ns_hkVdbStreamReportUtil_generateReport {
 
 // Havok 2014.1: hkTrackerTypeTreeNode.h
 class hkTrackerTypeTreeNode
@@ -315,4 +314,3 @@ void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSna
 		}
 	}
 }
-}   // namespace ns_hkVdbStreamReportUtil_generateReport

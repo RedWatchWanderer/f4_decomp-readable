@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x142622e40
-namespace ns_bnet_VCCS_AssociatedMedia_scalar_deleting_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* buffer);
 void operator_delete_BGSAIWorldLocation(void* object);
 
@@ -42,7 +41,6 @@ BufferedRecord* bnet_VCCS_AssociatedMedia_scalar_deleting_dtor(BufferedRecord* r
         operator_delete_BGSAIWorldLocation(record);
     return record;
 }
-}   // namespace ns_bnet_VCCS_AssociatedMedia_scalar_deleting_dtor
 
 // @f4 0x142622fb0
 void bnet_VCCS_Price_dtor(void* apArg1, int apArg2);

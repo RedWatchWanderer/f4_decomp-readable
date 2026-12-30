@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c719c0
-namespace ns_NiPSysEmitterSpeedCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysEmitterSpeedCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysEmitterSpeedCtlr_CreateObject

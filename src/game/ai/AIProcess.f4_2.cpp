@@ -10,7 +10,6 @@
 #include "types/ActorPackageData.h"
 
 // @f4 0x140e2bcb0
-namespace ns_AIProcess_LoadPackageFromExtraData {
 class TESPackage;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
@@ -334,4 +333,3 @@ void AIProcess::LoadPackageFromExtraData(Actor* apMob)
         apMob->QCurrentProcess()->CheckforNewPackage(apMob, true);
     }
 }
-}   // namespace ns_AIProcess_LoadPackageFromExtraData

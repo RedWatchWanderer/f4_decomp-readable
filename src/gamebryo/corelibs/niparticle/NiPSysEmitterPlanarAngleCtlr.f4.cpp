@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c71260
-namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysEmitterPlanarAngleCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateObject

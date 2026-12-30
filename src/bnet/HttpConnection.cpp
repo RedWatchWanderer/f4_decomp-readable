@@ -12,7 +12,6 @@
 #include <string.h>
 
 // @f4 0x142620170
-namespace ns_bnet_HttpConnection_IsSecure {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -22,10 +21,8 @@ struct UnkObject {
 unsigned int bnet_HttpConnection_IsSecure(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_bnet_HttpConnection_IsSecure
 
 // @f4 0x14267d190
-namespace ns_bnet_HttpConnection_ctor {
 struct Arg1;
 struct Object;
 
@@ -53,7 +50,6 @@ Object* bnet_HttpConnection_ctor(Object* apThis, Arg1* apArg1)
 	apArg1->u8 = 0;
 	return apThis;
 }
-}   // namespace ns_bnet_HttpConnection_ctor
 
 // @f4 0x14267d1c0
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -112,7 +108,6 @@ extern "C" int bnet_HttpConnection_Close(Cls* self)
 }   // namespace ns_bnet_HttpConnection_Close
 
 // @f4 0x14267d280
-namespace ns_bnet_HttpConnection_Connect {
 extern "C" __declspec(dllimport) void* __stdcall WinHttpOpen(const wchar_t* agent, unsigned long accessType, const wchar_t* proxy, const wchar_t* bypass, unsigned long flags);
 extern "C" __declspec(dllimport) int __stdcall WinHttpSetOption(void* handle, unsigned long option, void* buffer, unsigned long length);
 extern "C" __declspec(dllimport) void* __stdcall WinHttpConnect(void* session, const wchar_t* server, unsigned short port, unsigned long reserved);
@@ -173,4 +168,3 @@ uint64_t Session::bnet_HttpConnection_Connect(Config* config)
     WinHttpSetOption(connection, 0x54, &option, 4);
     return 0;
 }
-}   // namespace ns_bnet_HttpConnection_Connect

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141af0360
-namespace ns_BSMultisound_Update {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& aFunctor, uint32_t auiCount, uint32_t auiItemSize);
@@ -165,4 +164,3 @@ bool BSMultisound::Update(float afDistance)
     }
     return bPlaying;
 }
-}   // namespace ns_BSMultisound_Update

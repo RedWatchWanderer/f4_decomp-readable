@@ -86,7 +86,6 @@ uint32_t BSDistantTreeShaderPixelConstants_GetSize(uint32_t value)
 }
 
 // @f4 0x1428dfb20
-namespace ns_BSDistantTreeShaderSamplers_GetString {
 // src: an error string in the executable names BSDistantTreeShaderSamplers::GetString().
 class BSDistantTreeShaderSamplers
 {
@@ -104,7 +103,6 @@ const char* BSDistantTreeShaderSamplers::GetString(uint32_t index)
         return "Add-your-constant-to-BSDistantTreeShaderSamplers::GetString()";
     }
 }
-}   // namespace ns_BSDistantTreeShaderSamplers_GetString
 
 // @f4 0x1428dfb40
 

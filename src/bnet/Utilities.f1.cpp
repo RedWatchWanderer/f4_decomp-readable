@@ -11,7 +11,6 @@
 #include <string.h>
 
 // @f4 0x14264ad50
-namespace ns_bnet_Utilities_GenerateUUID {
 // No symbol or RTTI names this function or its callees: the types below are reasoned from the code, and their names
 // and field names are guesses.
 
@@ -68,4 +67,3 @@ Result bnet_Utilities_GenerateUUID()
 {
     return Result(bnet_impl_UUID_ToString(bnet_impl_UUID_ctor()));
 }
-}   // namespace ns_bnet_Utilities_GenerateUUID

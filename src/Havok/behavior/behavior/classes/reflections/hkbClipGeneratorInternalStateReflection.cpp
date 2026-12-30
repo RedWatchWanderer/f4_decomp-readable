@@ -46,7 +46,6 @@ void* getVtablehkbClipGeneratorInternalState()
 }
 
 // @f4 0x141de0c90
-namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141de0c90
 struct hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor
 {
@@ -56,10 +55,8 @@ struct hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor
 hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor::hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor
 
 // @f4 0x141de0ca0
-namespace ns_hkArrayBase_hkbClipGenerator_Echo_ctor {
 // src: PC_PDB_2019 0x141de0ca0  hkArray<hkbClipGenerator::Echo,hkContainerHeapAllocator>::hkArray<hkbClipGenerator::Echo,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbClipGenerator_Echo_ctor
 {
@@ -69,7 +66,6 @@ struct hkArrayBase_hkbClipGenerator_Echo_ctor
 hkArrayBase_hkbClipGenerator_Echo_ctor::hkArrayBase_hkbClipGenerator_Echo_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_ctor
 
 // @f4 0x141de0cb0
 namespace ns_hkbClipGeneratorInternalState_ctor {
@@ -90,13 +86,11 @@ Object* hkbClipGeneratorInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbClipGeneratorInternalState_ctor
 
 // @f4 0x141de0cc0
-namespace ns_hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection {
 // src: PC_PDB_2019 0x141de0cc0  static void* hkbClipGeneratorInternalState::operator new(unsigned __int64, void* p)
 void* hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection
 
 // @f4 0x142afa510
 extern unsigned char hkbClipGeneratorInternalStateClass_Members[];

@@ -81,13 +81,11 @@ void bhkCharRigidBodyControllerCinfo_dtor(Object* apThis)
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_dtor
 
 // @f4 0x141dc9980
-namespace ns_bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl {
 // Always returns zero.
 float bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl()
 {
     return 0.0f;
 }
-}   // namespace ns_bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl
 
 // @f4 0x141dc9990
 // Always returns zero.
@@ -210,7 +208,6 @@ bhkCharRigidBodyController::bhkCharRigidBodyController(const bhkCharRigidBodyCon
 }   // namespace ns_bhkCharRigidBodyController_ctor
 
 // @f4 0x141dc9c10
-namespace ns_bhkCharRigidBodyController_onPostSolve {
 struct Arg1;
 
 struct Arg1
@@ -223,7 +220,6 @@ void bhkCharRigidBodyController_onPostSolve(void*, Arg1* apArg1)
 {
 	apArg1->u98 = 0;
 }
-}   // namespace ns_bhkCharRigidBodyController_onPostSolve
 
 // @f4 0x141dc9f10
 namespace ns_bhkCharRigidBodyController_OnContactImpulseEvent {
@@ -1489,7 +1485,6 @@ void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141dcadf0
-namespace ns_bhkCharRigidBodyController_GetBodyImpl {
 void bhkNPCollisionObject_GetBody();
 
 void bhkCharRigidBodyController_GetBodyImpl(void)
@@ -1497,7 +1492,6 @@ void bhkCharRigidBodyController_GetBodyImpl(void)
     bhkNPCollisionObject_GetBody();
     return;
 }
-}   // namespace ns_bhkCharRigidBodyController_GetBodyImpl
 
 // @f4 0x141dcae00
 namespace ns_bhkCharRigidBodyController_SetShapeImpl {
@@ -1831,13 +1825,11 @@ float bhkCharRigidBodyController_GetVDBAlpha()
 }
 
 // @f4 0x141dcaff0
-namespace ns_bhkCharRigidBodyController_GetKeepDistanceImpl {
 // Always returns zero.
 float bhkCharRigidBodyController_GetKeepDistanceImpl()
 {
     return 0.0f;
 }
-}   // namespace ns_bhkCharRigidBodyController_GetKeepDistanceImpl
 
 // @f4 0x141dcb000
 namespace ns_bhkCharRigidBodyController_SetPositionImpl {
@@ -3326,7 +3318,6 @@ int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) 
 }
 
 // @f4 0x141dccd80
-namespace ns_Find_hknpBody_BSScrapArrayAllocator_hknpBody {
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3347,7 +3338,6 @@ int Find_hknpBody_BSScrapArrayAllocator_hknpBody(PointerArray* array, LookupKey*
     }
     return found;
 }
-}   // namespace ns_Find_hknpBody_BSScrapArrayAllocator_hknpBody
 
 // @f4 0x141dccdd0
 namespace ns_hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo {
@@ -3535,14 +3525,12 @@ template hknpEventSignal::Slot* hknpEventSignal::hkSignal2_subscribe_bhkCharRigi
 }   // namespace ns_hkSignal2_subscribe_bhkCharRigidBodyController
 
 // @f4 0x141dccf20
-namespace ns_hkSignal2_unsubscribe_bhkCharRigidBodyController {
 extern void hkSignal_unsubscribeInternal(void* a, void* b, void* c, void* d, int e);
 
 void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c, void* d) {
     hkSignal_unsubscribeInternal(a, b, c, d, 0x10);
     return b;
 }
-}   // namespace ns_hkSignal2_unsubscribe_bhkCharRigidBodyController
 
 // @f4 0x141dccf40
 namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint {
@@ -4451,7 +4439,6 @@ void hkSignal2_MemberSlot_call_bhkCharRigidBodyController(Obj* self) { self->m_f
 }   // namespace ns_hkSignal2_MemberSlot_call_bhkCharRigidBodyController
 
 // @f4 0x141dcd9b0
-namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_end {
 struct Item {
     char bytes[0x40];
 };
@@ -4466,16 +4453,13 @@ Item* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_end(const Array* array
 {
     return array->data + array->size;
 }
-}   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_end
 
 // @f4 0x141dcd9c0
-namespace ns_hknpCharacterRigidBodyListener_filterContactPoint {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpCharacterRigidBodyListener_filterContactPoint()
 {
     return 1;
 }
-}   // namespace ns_hknpCharacterRigidBodyListener_filterContactPoint
 
 // @f4 0x141dcd9d0
 namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer {
@@ -4599,11 +4583,9 @@ void hknpCharacterRigidBodyListener_onPostCollide() {
 }
 
 // @f4 0x141dcda90
-namespace ns_hknpCharacterRigidBodyListener_onPostSolve {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterRigidBodyListener_onPostSolve() {
 }
-}   // namespace ns_hknpCharacterRigidBodyListener_onPostSolve
 
 // @f4 0x141dcdaa0
 namespace ns_hknpBSCharacterRigidBody_setBodyId {

@@ -8,7 +8,6 @@
 // @f4 0x140c66e70
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MagicCaster_SendCastingDetectionEvent {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -110,6 +109,5 @@ void MagicCaster::SendCastingDetectionEvent(MagicItem* spell)
         }
     }
 }
-}   // namespace ns_MagicCaster_SendCastingDetectionEvent
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

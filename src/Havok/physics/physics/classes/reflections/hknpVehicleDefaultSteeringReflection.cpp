@@ -188,7 +188,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleSteering_scalar_deleting_dtor
 
 // @f4 0x142b12300
-namespace ns_init_hknpVehicleDefaultSteeringClass {
 extern unsigned char hknpVehicleDefaultSteeringClass_Members[];
 extern unsigned char hknpVehicleDefaultSteeringClass[];
 extern unsigned char hknpVehicleSteeringClass[];
@@ -199,7 +198,6 @@ void init_hknpVehicleDefaultSteeringClass()
 {
     hkClass_ctor(hknpVehicleDefaultSteeringClass, "hknpVehicleDefaultSteering", hknpVehicleSteeringClass, 40, 0, 0, 0, 0, hknpVehicleDefaultSteeringClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultSteeringClass
 
 // @f4 0x142b12370
 namespace ns_init_hknpVehicleDefaultSteeringTypeInfo {

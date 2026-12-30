@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142479600
-namespace ns_png_free_default {
 struct Tag {};
 
 void free_2(void*);
@@ -16,7 +15,6 @@ void png_free_default(void* apThis, void* apArg1, Tag)
         free_2(apArg1);
     }
 }
-}   // namespace ns_png_free_default
 
 // @f4 0x142479620
 void png_set_mem_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)

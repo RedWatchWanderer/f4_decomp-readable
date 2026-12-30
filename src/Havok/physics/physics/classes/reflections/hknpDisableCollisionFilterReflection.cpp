@@ -90,7 +90,6 @@ void* hknpDisableCollisionFilter_dtor(Object* apArg1)
 }   // namespace ns_hknpDisableCollisionFilter_dtor
 
 // @f4 0x141e05f60
-namespace ns_hknpDisableCollisionFilter_operator_new {
 // src: PC_PDB_2019 0x141e05f60
 class hknpDisableCollisionFilter {
 public:
@@ -101,7 +100,6 @@ void * hknpDisableCollisionFilter::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpDisableCollisionFilter_operator_new
 
 // @f4 0x141e05f70
 namespace ns_hknpDisableCollisionFilter_operator_delete {

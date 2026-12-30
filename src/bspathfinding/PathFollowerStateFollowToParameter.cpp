@@ -173,7 +173,6 @@ void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(S* self, A* arD
 }   // namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer
 
 // @f4 0x1425682d0
-namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter {
 struct Self {
     void* f00;
     void* f08;
@@ -188,10 +187,8 @@ struct Self {
 void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(Self* self) {
     self->value38 = false;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter
 
 // @f4 0x142568850
-namespace ns_PathFollowerStateFollowPathToParameter_SaveGame {
 class Writer {
 public:
     virtual void unk00();
@@ -241,7 +238,6 @@ void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* wri
     writer->unk08(self->value14);
     writer->unk08(self->value18);
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_SaveGame
 
 // @f4 0x142568910
 namespace ns_PathFollowerStateFollowPathToParameter_LoadGame {

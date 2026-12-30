@@ -74,14 +74,12 @@ extern "C" BSDirectAtModifierInterface* BSDirectAtModifierInterface_ctor(BSDirec
 }   // namespace ns_BSDirectAtModifierInterface_ctor
 
 // @f4 0x140f9b060
-namespace ns_BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl {
 void BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(void*, void*, void*);
 
 void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(void* apArg1, void* apArg2, void* apArg3)
 {
     BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(apArg2, apArg3, apArg3);
 }
-}   // namespace ns_BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl
 
 // @f4 0x140f9b080
 void* BSDirectAtModifierInterface_lambda_34bd34e5_ctor(void** self, void* value) { *self = value; return self; }
@@ -113,7 +111,6 @@ int BSDirectAtModifierInterface_lambda_df370d3e_operator_call(Target** slot)
 }   // namespace ns_BSDirectAtModifierInterface_lambda_df370d3e_operator_call
 
 // @f4 0x140f9b0f0
-namespace ns_BSDirectAtModifierInterface_lambda_8db18616_operator_call {
 extern "C" {
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* a1, void* a2, uint32_t a3);
@@ -141,7 +138,6 @@ bool BSDirectAtModifierInterface_lambda_8db18616_operator_call(RequestKey* self,
     }
     return false;
 }
-}   // namespace ns_BSDirectAtModifierInterface_lambda_8db18616_operator_call
 
 // @f4 0x140f9b170
 namespace ns_BSDirectAtModifierInterface_lambda_8d76c7ae_operator_call {
@@ -323,7 +319,6 @@ void init_DEG_1_BSDirectAtModifierInterface()
 }   // namespace ns_init_DEG_1_BSDirectAtModifierInterface
 
 // @f4 0x142ab3f30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDirectAtModifierInterface {
 extern unsigned char EmptyIdentifierSC_BSDirectAtModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -331,7 +326,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDirectAtModifierInterface()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDirectAtModifierInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDirectAtModifierInterface
 
 // @f4 0x142ab3f40
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface {
@@ -418,7 +412,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSDirectAtModifierInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDirectAtModifierInterface
 
 // @f4 0x142be7f70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDirectAtModifierInterface {
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
 struct RefObject {
@@ -442,4 +435,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSD
             object->DeleteThis();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDirectAtModifierInterface

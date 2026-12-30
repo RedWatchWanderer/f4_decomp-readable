@@ -8,7 +8,6 @@
 #include "types/BSFixedStringCS.h"
 
 // @f4 0x1420f0690
-namespace ns_BSGFxObject_BSGFxObjectInit_ctor {
 void BSFixedStringCS_ctor_char(void* str, const char* text); // constructs a fixed string
 
 // src: reasoned
@@ -28,7 +27,6 @@ NamedValue::NamedValue(const char* n, void* o, uint32_t v)
     object = o;
     value = v;
 }
-}   // namespace ns_BSGFxObject_BSGFxObjectInit_ctor
 
 // @f4 0x1420f06d0
 namespace ns_BSGFxObject_ctor {
@@ -339,7 +337,6 @@ void BSGFxObject_Invoke(char* self, char* name, char* presult)
 }
 
 // @f4 0x1420f0ae0
-namespace ns_BSGFxObject_HasMember {
 void Scaleform_GFx_Value_ObjectInterface_HasMember(void* first, void* second, void* arg, bool kind);
 
 // Reasoned: forwards with whether the masked type (0x08 & 0x8f) is 10.
@@ -356,7 +353,6 @@ void BSGFxObject_HasMember_Object::BSGFxObject_HasMember(void* arg)
 {
     Scaleform_GFx_Value_ObjectInterface_HasMember(first, second, arg, (flags & 0x8f) == 0xa);
 }
-}   // namespace ns_BSGFxObject_HasMember
 
 // @f4 0x1420f0b10
 namespace ns_BSGFxObject_GetMember_Scaleform {
@@ -857,7 +853,6 @@ void* Object::BSGFxObject_GetParentMovie() const
 }   // namespace ns_BSGFxObject_GetParentMovie
 
 // @f4 0x1420f1540
-namespace ns_BSGFxObject_AcquireFlashObjectByPath {
 extern "C" {
     void Scaleform_GFx_Movie_GetVariable(void* param1, void* param2);
 }
@@ -874,7 +869,6 @@ TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* arA
     Scaleform_GFx_Movie_GetVariable(arAbsolutePathToMember, self);
     return self;
 }
-}   // namespace ns_BSGFxObject_AcquireFlashObjectByPath
 
 // @f4 0x1420f1570
 namespace ns_ConstructActionScriptObject {

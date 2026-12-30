@@ -70,7 +70,6 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
 }   // namespace ns_BGSModelMaterialSwap_dtor
 
 // @f4 0x140052d00
-namespace ns_BGSModelMaterialSwap_InitializeDataComponent {
 extern "C" {
     void TESModel_InitializeDataComponent(void* self);
 }
@@ -83,7 +82,6 @@ void BGSModelMaterialSwap_InitializeDataComponent(S* self)
     self->ptr = 0;
     self->bits = 0x7f7fffff;
 }
-}   // namespace ns_BGSModelMaterialSwap_InitializeDataComponent
 
 // @f4 0x140052d30
 namespace ns_BGSModelMaterialSwap_ClearDataComponent {
@@ -337,7 +335,6 @@ uint32_t CountVisitedObjects(void* source)
 }   // namespace ns_BGSModelMaterialSwap_CountMaterials
 
 // @f4 0x140053740
-namespace ns_BGSModelMaterialSwap_lambda_56e6984b_operator_call {
 struct FloatOperationContext {
     void* target;
     float firstValue;
@@ -353,7 +350,6 @@ int ApplyObjectFloatValues(FloatOperationContext* context, const void* object)
         BGSModelMaterialSwap_Apply(context->target, object, context->firstValue, context->secondValue, context->state);
     return 1;
 }
-}   // namespace ns_BGSModelMaterialSwap_lambda_56e6984b_operator_call
 
 // @f4 0x140053790
 namespace ns_BGSModelMaterialSwap_lambda_1124bcae_operator_call {
@@ -939,7 +935,6 @@ uint8_t GetThreadLocalInstanceFlag()
 }   // namespace ns_TESDataHandler_GetSaveLoad
 
 // @f4 0x1400540d0
-namespace ns_TESForm_GetTemporary {
 struct Record
 {
     unsigned __int64 unk00;
@@ -951,7 +946,6 @@ unsigned char TESForm_GetTemporary(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 14);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESForm_GetTemporary
 
 // @f4 0x1400540e0
 namespace ns_BSShaderProperty_GetWritableMaterial {
@@ -1093,13 +1087,11 @@ void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* node)
 }   // namespace ns_BSResource_EntryQueue_Push_BSShaderData
 
 // @f4 0x140054320
-namespace ns_BSGeometry_QShaderProperty {
 uintptr_t BSGeometry_QShaderProperty(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_BSGeometry_QShaderProperty
 
 // @f4 0x140054330
 namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial {

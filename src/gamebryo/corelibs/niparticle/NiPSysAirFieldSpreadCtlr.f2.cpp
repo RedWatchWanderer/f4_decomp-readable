@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x141c69e00
-namespace ns_NiPSysAirFieldSpreadCtlr_SetTargetFloatValue {
 extern float real_3f800000;
 
 struct FloatTarget
@@ -25,7 +24,6 @@ void NiPSysAirFieldSpreadCtlr_SetTargetFloatValue(Controller* self, float fValue
 {
     self->target->value = (fValue < 0.0f) ? 0.0f : ((fValue > real_3f800000) ? real_3f800000 : fValue);
 }
-}   // namespace ns_NiPSysAirFieldSpreadCtlr_SetTargetFloatValue
 
 // @f4 0x142af2ec0
 extern "C" float real_3f758559;

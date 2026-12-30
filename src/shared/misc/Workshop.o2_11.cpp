@@ -7,7 +7,6 @@
 
 // @f4 0x1401fc910
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_BuildMagPoints {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class NiAVObject;
@@ -108,5 +107,4 @@ void BuildMagPoints(TESObjectREFR& arRefr, const NiPoint3& arCurLoc, const NiPoi
     for (unsigned i = 0; i < auiMagPointASize; ++i)
         arMagPointA[i].setTransformedPos(hkTransf, arMagPointA[i]);
 }
-}   // namespace ns_BuildMagPoints
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

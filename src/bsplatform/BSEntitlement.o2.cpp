@@ -323,7 +323,6 @@ LocalStringPair* std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAcc
 }   // namespace ns_std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo
 
 // @f4 0x142663eb0
-namespace ns_std_Pop_heap_bnet_ExternalIdAccountInfo_int64_bnet_ExternalIdAccountInfo {
 struct ElemA8 {
     uint8_t data[0xa8];
 };
@@ -335,7 +334,6 @@ void insert_a8(ElemA8* a1, ElemA8* a2, void* a3, void* a4) {
     bnet_ExternalIdAccountInfo_operator_assign(a3, a1);
     std_Adjust_heap_ExternalIdAccountInfo(a1, 0, a2 - a1, a4);
 }
-}   // namespace ns_std_Pop_heap_bnet_ExternalIdAccountInfo_int64_bnet_ExternalIdAccountInfo
 
 // @f4 0x142664080
 namespace ns_std_Push_heap_ExternalIdAccountInfo {
@@ -742,7 +740,6 @@ void std_Wrap_alloc_construct_ExternalIdAccountInfo(void *allocator, Element *wh
 }   // namespace ns_std_Wrap_alloc_construct_ExternalIdAccountInfo
 
 // @f4 0x1426649b0
-namespace ns_std_allocator_traits_construct_ExternalIdAccountInfo {
 // std_allocator_traits_construct_ExternalIdAccountInfo: constructs one value in storage the caller provides, the way
 // an allocator's construct does: if the destination is non-null, placement-new
 // a copy of the value there. The copy constructor is out of line at
@@ -758,7 +755,6 @@ void std_allocator_traits_construct_ExternalIdAccountInfo(void *apAlloc, _bnet_E
 {
     new (apPtr) _bnet_ExternalIdAccountInfo_ctor(arValue);
 }
-}   // namespace ns_std_allocator_traits_construct_ExternalIdAccountInfo
 
 // @f4 0x1426649e0
 namespace ns_std_Wrap_alloc_destroy_ExternalIdAccountInfo {
@@ -802,7 +798,6 @@ void std_Wrap_alloc_destroy_ExternalIdAccountInfo(void* context, Object* object)
 }   // namespace ns_std_Wrap_alloc_destroy_ExternalIdAccountInfo
 
 // @f4 0x142664a40
-namespace ns_std_allocator_traits_destroy_ExternalIdAccountInfo {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
@@ -844,7 +839,6 @@ extern "C" void std_allocator_traits_destroy_ExternalIdAccountInfo(std_Wrap_allo
         obj->unk10 = nullptr;
     }
 }
-}   // namespace ns_std_allocator_traits_destroy_ExternalIdAccountInfo
 
 // @f4 0x142665580
 namespace ns_std_vector_dtor_ExternalIdAccountInfo {
@@ -865,12 +859,10 @@ void std_vector_dtor_ExternalIdAccountInfo(void** apThis)
 }   // namespace ns_std_vector_dtor_ExternalIdAccountInfo
 
 // @f4 0x1426667e0
-namespace ns_std_Vector_const_iterator_Compat_ExternalIdAccountInfo {
 // Does nothing (an empty override or callback).
 void std_Vector_const_iterator_Compat_ExternalIdAccountInfo()
 {
 }
-}   // namespace ns_std_Vector_const_iterator_Compat_ExternalIdAccountInfo
 
 // @f4 0x1426667f0
 namespace ns_std_vector_Destroy_ExternalIdAccountInfo {
@@ -973,12 +965,10 @@ Result Object::std_vector_Make_iter_ExternalIdAccountInfo(void* a_value)
 }   // namespace ns_std_vector_Make_iter_ExternalIdAccountInfo
 
 // @f4 0x142666920
-namespace ns_std_vector_Orphan_range_ExternalIdAccountInfo {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_ExternalIdAccountInfo()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_ExternalIdAccountInfo
 
 // @f4 0x142666930
 namespace ns_std_vector_Reallocate_ExternalIdAccountInfo {
@@ -1113,7 +1103,6 @@ void std_vector_Tidy_ExternalIdAccountInfo(void** apThis)
 }   // namespace ns_std_vector_Tidy_ExternalIdAccountInfo
 
 // @f4 0x142666b10
-namespace ns_std_vector_Xlen_ExternalIdAccountInfo {
 // std_vector_Xlen_ExternalIdAccountInfo: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1121,10 +1110,8 @@ void std_vector_Xlen_ExternalIdAccountInfo()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_ExternalIdAccountInfo
 
 // @f4 0x142666d00
-namespace ns_std_vector_clear_ExternalIdAccountInfo {
 extern "C" {
     void std_vector_Destroy_ExternalIdAccountInfo(void* param1, void* param2, void* param3);
 }
@@ -1144,7 +1131,6 @@ void std_vector_clear_ExternalIdAccountInfo(TargetObject* self, void* unk_arg1) 
 
     self->unk_field_1 = self->unk_field_0;
 }
-}   // namespace ns_std_vector_clear_ExternalIdAccountInfo
 
 // @f4 0x142666e70
 namespace ns_std_vector_erase_ExternalIdAccountInfo {
@@ -1404,7 +1390,6 @@ unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform(unsigned int *source, un
 }   // namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform
 
 // @f4 0x142670060
-namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
 {
@@ -1412,7 +1397,6 @@ unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag
 
 // @f4 0x1426700a0
 namespace ns_std_Destroy_range_bnet_Entitlements_Item {
@@ -1798,12 +1782,10 @@ bool std_vector_Inside_Entitlements_Item(Obj* self, unsigned __int64 v) { bool a
 }   // namespace ns_std_vector_Inside_Entitlements_Item
 
 // @f4 0x142672010
-namespace ns_std_vector_Orphan_range_Entitlements_Item {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Entitlements_Item()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Entitlements_Item
 
 // @f4 0x142672020
 namespace ns_std_vector_Reallocate_Entitlements_Item {
@@ -1928,7 +1910,6 @@ void Vec_1426721b0::std_vector_Tidy_Entitlements_Item() {
 }   // namespace ns_std_vector_Tidy_Entitlements_Item
 
 // @f4 0x142672250
-namespace ns_std_vector_Xlen_Entitlements_Item {
 // std_vector_Xlen_Entitlements_Item: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1936,7 +1917,6 @@ void std_vector_Xlen_Entitlements_Item()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Entitlements_Item
 
 // @f4 0x142672420
 namespace ns_std_vector_push_back_Entitlements_Item {

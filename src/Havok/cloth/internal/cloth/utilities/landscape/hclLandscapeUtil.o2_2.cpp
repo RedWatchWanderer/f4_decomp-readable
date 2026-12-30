@@ -8,7 +8,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141fb8760
-namespace ns_hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet {
 extern "C" const hkVector4f zeroVector_hclLandscapeUtil;
 
 class hclSimClothData;
@@ -75,4 +74,3 @@ void hclLandscapeUtil::releaseStuckParticles(
 		contactPlanes[indexB].setSelect(mask, zeroVector, contactPlanes[indexB]);
 	}
 }
-}   // namespace ns_hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet

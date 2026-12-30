@@ -6,7 +6,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x142110090
-namespace ns_SWFToCodeFunctionHandler_dtor {
 extern const char Scaleform_GFx_FunctionHandler_vftable[];
 void Scaleform_RefCountImplCore_dtor(DispatchObject* self);
 
@@ -15,7 +14,6 @@ void SWFToCodeFunctionHandler_dtor(DispatchObject* self)
     self->dispatch = Scaleform_GFx_FunctionHandler_vftable;
     Scaleform_RefCountImplCore_dtor(self);
 }
-}   // namespace ns_SWFToCodeFunctionHandler_dtor
 
 // @f4 0x1421100b0
 namespace ns_SWFToCodeFunctionHandler_RegisterCodeObject {

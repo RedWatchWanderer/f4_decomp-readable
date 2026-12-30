@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df21d0
-namespace ns_finishLoadedObjecthkpHingeLimitsData {
 
 class hkpConstraintData
 {
@@ -31,4 +30,3 @@ void finishLoadedObjecthkpHingeLimitsData(void* p, int finishing)
 		new (p) hkpHingeLimitsData(f);
 	}
 }
-}   // namespace ns_finishLoadedObjecthkpHingeLimitsData

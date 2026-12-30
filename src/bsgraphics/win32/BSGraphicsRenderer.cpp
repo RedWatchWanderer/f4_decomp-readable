@@ -304,7 +304,6 @@ BSGraphics::ConstantGroup* BSGraphics_Context_GetConstantBuffer_VertexShader(BSG
 }   // namespace ns_BSGraphics_Context_GetConstantBuffer_VertexShader
 
 // @f4 0x141d09a70
-namespace ns_BSGraphics_Context_GetConstantBuffer_PixelShader {
 struct ThreadScratch
 {
     unsigned char state;
@@ -352,7 +351,6 @@ BufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(unsigned char* cach
     }
     return result;
 }
-}   // namespace ns_BSGraphics_Context_GetConstantBuffer_PixelShader
 
 // @f4 0x141d09b00
 namespace ns_BSGraphics_Context_GetConstantBuffer_DomainShader {
@@ -1091,12 +1089,10 @@ void BSGraphics::Renderer::Shutdown()
 }   // namespace ns_BSGraphics_Renderer_Shutdown
 
 // @f4 0x141d0a870
-namespace ns_BSGraphics_Renderer_PushDebugMarker {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_PushDebugMarker()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_PushDebugMarker
 
 // @f4 0x141d0a880
 namespace ns_BSGraphics_Renderer_PopDebugMarker {
@@ -1135,13 +1131,11 @@ int BSGraphics_Renderer_QWindow(Object* object, void** target)
 }   // namespace ns_BSGraphics_Renderer_QWindow
 
 // @f4 0x141d0a8d0
-namespace ns_BSGraphics_Renderer_SetWindowPosition {
 void BSGraphics_Renderer_SetWindowPosition(uint64_t self, uint64_t auiIndex, uint64_t aiX, uint64_t aiY)
 {
     *reinterpret_cast<uint32_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 4)) * 8) + 0x70) = static_cast<uint32_t>(aiX);
     *reinterpret_cast<uint32_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 4)) * 8) + 0x74) = static_cast<uint32_t>(aiY);
 }
-}   // namespace ns_BSGraphics_Renderer_SetWindowPosition
 
 // @f4 0x141d0a8f0
 namespace ns_BSGraphics_Renderer_ResizeWindow {
@@ -2019,13 +2013,11 @@ void BSGraphics_Renderer_Unlock(Object* apArg1)
 }   // namespace ns_BSGraphics_Renderer_Unlock
 
 // @f4 0x141d0b3d0
-namespace ns_BSGraphics_Renderer_TryLock {
 bool BSGraphics_Renderer_TryLock(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(TryEnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((self + 0x2590))));
     return callResult1 != 0;
 }
-}   // namespace ns_BSGraphics_Renderer_TryLock
 
 // @f4 0x141d0b400
 namespace ns_BSGraphics_Renderer_TryUnlockForDebugGeometry {
@@ -2037,12 +2029,10 @@ bool BSGraphics_Renderer_TryUnlockForDebugGeometry()
 }   // namespace ns_BSGraphics_Renderer_TryUnlockForDebugGeometry
 
 // @f4 0x141d0b410
-namespace ns_BSGraphics_Renderer_LockForDebugGeometry {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_LockForDebugGeometry()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_LockForDebugGeometry
 
 // @f4 0x141d0b420
 namespace ns_BSGraphics_Renderer_Begin {
@@ -4157,7 +4147,6 @@ void BSGraphics::Renderer::DrawInstancedTriShape(TriShape* apTriShape, unsigned 
 }   // namespace ns_BSGraphics_Renderer_DrawInstancedTriShape
 
 // @f4 0x141d0c5c0
-namespace ns_BSGraphics_Renderer_IncRef_TriShape {
 // Object whose reference count is bumped; only the count field is known.
 struct RefCountTarget {
     void* unk00;
@@ -4171,7 +4160,6 @@ void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* target)
 {
     _InterlockedIncrement(&target->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_TriShape
 
 // @f4 0x141d0c5d0
 namespace ns_BSGraphics_Renderer_DecRef_TriShape {
@@ -5198,13 +5186,11 @@ void BSGraphics_Renderer_DecRef_LineShape(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSGraphics_Renderer_DecRef_LineShape
 
 // @f4 0x141d0d170
-namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream {
 // Returns a null pointer.
 void *BSGraphics_Renderer_CreateDynamicLineShape()
 {
     return 0;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream
 
 // @f4 0x141d0d180
 namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_ushort {
@@ -6341,7 +6327,6 @@ namespace BSGraphics
 }   // namespace ns_BSGraphics_Renderer_ConvertTriShapeToDynamicTriShape
 
 // @f4 0x141d0e000
-namespace ns_BSGraphics_Renderer_UpdateIndexBufferForInstancing {
 struct InstanceBatch;
 struct RenderGeometry
 {
@@ -6357,7 +6342,6 @@ uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*
     const uint32_t vertexLimit = maxIndexCount / geometry->vertexCount;
     return vertexLimit < indexLimit ? vertexLimit : indexLimit;
 }
-}   // namespace ns_BSGraphics_Renderer_UpdateIndexBufferForInstancing
 
 // @f4 0x141d0e040
 namespace ns_BSGraphics_Renderer_CreateStructuredBuffer {
@@ -7240,7 +7224,6 @@ void Renderer::UpdatePendingBufferStatus() {
 }   // namespace ns_BSGraphics_Renderer_UpdatePendingBufferStatus
 
 // @f4 0x141d0e930
-namespace ns_BSGraphics_Renderer_IncRef_StructuredBuffer {
 // Object whose reference count is kept at offset 0x38. The fields ahead of the
 // count are not known yet, so they are named by their offsets.
 struct RefCountedAt38 {
@@ -7267,7 +7250,6 @@ void BSGraphics_Renderer_IncRef_StructuredBuffer(void* unused, RefCountedAt38* o
 {
     _InterlockedIncrement(&object->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_StructuredBuffer
 
 // @f4 0x141d0e940
 namespace ns_BSGraphics_Renderer_DecRef_StructuredBuffer {
@@ -7722,12 +7704,10 @@ Node* Owner::BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, 
 }   // namespace ns_BSGraphics_Renderer_CreateStreamingTexture
 
 // @f4 0x141d0ed50
-namespace ns_BSGraphics_Renderer_FinishStreamingTexture {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_FinishStreamingTexture()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_FinishStreamingTexture
 
 // @f4 0x141d0ed60
 namespace ns_BSGraphics_Renderer_CreateTextureFromRenderTarget {
@@ -8794,7 +8774,6 @@ unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 }   // namespace ns_BSGraphics_Renderer_GetTextureDataSize
 
 // @f4 0x141d0f7e0
-namespace ns_BSGraphics_Renderer_GetTextureTotalSize {
 void BSGraphics_Renderer_GetTextureDataSize();
 
 void BSGraphics_Renderer_GetTextureTotalSize(void)
@@ -8802,7 +8781,6 @@ void BSGraphics_Renderer_GetTextureTotalSize(void)
     BSGraphics_Renderer_GetTextureDataSize();
     return;
 }
-}   // namespace ns_BSGraphics_Renderer_GetTextureTotalSize
 
 // @f4 0x141d0f7f0
 namespace ns_BSGraphics_Renderer_GetTextureMinLOD {
@@ -10483,12 +10461,10 @@ void TextureArrayOwner::BSGraphics_Renderer_AddTextureToArray(Texture* a_source,
 }   // namespace ns_BSGraphics_Renderer_AddTextureToArray
 
 // @f4 0x141d100d0
-namespace ns_BSGraphics_Renderer_RemoveTextureArraySlice {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_RemoveTextureArraySlice()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_RemoveTextureArraySlice
 
 // @f4 0x141d100e0
 namespace ns_BSGraphics_Renderer_RunComputeShader {
@@ -12907,13 +12883,11 @@ void* BSGraphics_Renderer_GetScaleformDepthSurfaceType(const Table* table, unsig
 }   // namespace ns_BSGraphics_Renderer_GetScaleformDepthSurfaceType
 
 // @f4 0x141d139f0
-namespace ns_BSGraphics_Renderer_GetScaleformRendererParameters {
 // src: REASONED copies the observed fields in order.
 void CopyQword58To0And60To8(const uint64_t* src, uint64_t* dest) {
     dest[0] = src[11];
     dest[1] = src[12];
 }
-}   // namespace ns_BSGraphics_Renderer_GetScaleformRendererParameters
 
 // @f4 0x141d13a10
 namespace ns_BSGraphics_Renderer_ProcessCommandBuffer {
@@ -15683,12 +15657,10 @@ void BSGraphics_Renderer_CopyRenderTargetToRenderTargetCopy(Renderer* pRenderer,
 }   // namespace ns_BSGraphics_Renderer_CopyRenderTargetToRenderTargetCopy
 
 // @f4 0x141d15bf0
-namespace ns_BSGraphics_Renderer_AliasRenderTarget {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_AliasRenderTarget()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_AliasRenderTarget
 
 // @f4 0x141d15c00
 namespace ns_BSGraphics_Renderer_CopyRenderTargetToTexture {
@@ -21709,7 +21681,6 @@ void BSTScatterTableBase_dtor_ID3D11InputLayout(HashTable* table)
 }   // namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout
 
 // @f4 0x141d1dc50
-namespace ns_DirectX_ScratchImage_dtor {
 void DirectX_ScratchImage_Release();
 
 void DirectX_ScratchImage_dtor(void)
@@ -21717,7 +21688,6 @@ void DirectX_ScratchImage_dtor(void)
     DirectX_ScratchImage_Release();
     return;
 }
-}   // namespace ns_DirectX_ScratchImage_dtor
 
 // @f4 0x141d1dc60
 namespace ns_com_error_dtor {
@@ -21836,7 +21806,6 @@ uintptr_t* AdvanceChunkIteratorBy8ToBoundary400(uintptr_t* fields) {
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSGraphics
 
 // @f4 0x141d1dda0
-namespace ns_BSContainer_HashMapDeleter_operator_call_uint64 {
 class Arg2;
 
 class Arg2
@@ -21853,7 +21822,6 @@ unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2*
 	apArg2->V2();
 	return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_uint64
 
 // @f4 0x141d1ddc0
 namespace ns_BSTObjectArena_scalar_deleting_dtor_BSGraphics {
@@ -23210,12 +23178,10 @@ Position PagedBuffer::BSTObjectArena_Begin_BSGraphics() const
 }   // namespace ns_BSTObjectArena_Begin_BSGraphics
 
 // @f4 0x141d1ebb0
-namespace ns_BSGraphics_CheckCurrentThread {
 // Does nothing (an empty override or callback).
 void BSGraphics_CheckCurrentThread()
 {
 }
-}   // namespace ns_BSGraphics_CheckCurrentThread
 
 // @f4 0x141d1ebc0
 namespace ns_BSGraphics_RendererShadowState_Clean {
@@ -24002,7 +23968,6 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(vo
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics
 
 // @f4 0x141d1f630
-namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get {
 extern "C" {
     void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_48_BSGraphics(void* param_rcx);
 }
@@ -24043,7 +24008,6 @@ extern "C" BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Result* BSGr
 
     return result;
 }
-}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get
 
 // @f4 0x141d1f670
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Get {
@@ -25023,7 +24987,6 @@ void* PopPointer(LockFreePointerRing* ring)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next
 
 // @f4 0x141d203c0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next {
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
 // src: reasoned name
@@ -25065,7 +25028,6 @@ void* RingQueuePop(RingQueue* q)
     }
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next
 
 // @f4 0x141d20480
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout {
@@ -25084,12 +25046,10 @@ void* BSTObjectArena_PageEnd_BSGraphics(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEnd_BSGraphics
 
 // @f4 0x141d204a0
-namespace ns_BSTObjectArena_PageEndT_BSGraphics {
 void* BSTObjectArena_PageEndT_BSGraphics(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSGraphics
 
 // @f4 0x141d204b0
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2 {
@@ -25203,12 +25163,10 @@ bool Object::BSTObjectArena_QEmpty_BSGraphics()
 }   // namespace ns_BSTObjectArena_QEmpty_BSGraphics
 
 // @f4 0x141d20530
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey
 
 // @f4 0x141d20540
 namespace ns_BSTScatterTableEntry_QKey_ID3D11InputLayout {
@@ -25377,7 +25335,6 @@ void Renderer::RasterStateSetScissorMode(RasterStateScissorMode mode)
 }   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorMode
 
 // @f4 0x141d20900
-namespace ns_BSGraphics_RenderTargetManager_RecreateRenderTargets {
 typedef void (*BSGraphics_RenderTargetManager_RecreateRenderTargets_Callback)();
 
 struct BSGraphics_RenderTargetManager_RecreateRenderTargets_Owner
@@ -25396,7 +25353,6 @@ void BSGraphics_RenderTargetManager_RecreateRenderTargets_Owner::BSGraphics_Rend
     if (callback)
         callback();
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_RecreateRenderTargets
 
 // @f4 0x141d20930
 namespace ns_BSTScatterTableBase_Rehash_ID3D11InputLayout {

@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14169dcb0
-namespace ns_constructSchurMatrix_hkMatrix3f {
 struct hkMatrix3f
 {
     float m_col[3][4];
@@ -59,4 +58,3 @@ void _constructSchurMatrix(const hkMatrix3f& M, int p, int q, JacobiRotation& S)
         S.s = 0.0f;
     }
 }
-}   // namespace ns_constructSchurMatrix_hkMatrix3f

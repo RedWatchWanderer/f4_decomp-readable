@@ -11,7 +11,6 @@
 #include "types/MovementAgent.h"
 
 // @f4 0x14252ea00
-namespace ns_MovementPathManagerAgentStaticAvoider_AddRestrictionsForRepath {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -188,7 +187,6 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSm
         restrictions.Clear();
     }
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_AddRestrictionsForRepath
 
 // @f4 0x142b3bcb0
 class BSFixedString {

@@ -1718,7 +1718,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x14179c310
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkIntSpaceUtil_convert4IntToFloatAabbIntSpaceTransposed {
 // hkIntSpaceUtil::convert4IntToFloatAabbIntSpaceTransposed  // src: PC_PDB_2019 0x14179c310
 // Written after the Havok 2014.1.0 SDK headers (Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h and .inl,
 // Common/Base/Types/Geometry/Aabb16/hkAabb16.h).
@@ -1772,7 +1771,6 @@ void hkIntSpaceUtil::convert4IntToFloatAabbIntSpaceTransposed(const hkAabb16* aa
     max_y04.convertS32ToF32(maxXYZOut[1]);
     max_z04.convertS32ToF32(maxXYZOut[2]);
 }
-}   // namespace ns_hkIntSpaceUtil_convert4IntToFloatAabbIntSpaceTransposed
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14179c400
@@ -2265,7 +2263,6 @@ void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int apArg2)
 }   // namespace ns_DirtyBodyDispatcher_256_onBitSet
 
 // @f4 0x14179dba0
-namespace ns_hknpBroadPhase_optimize {
 
 class hknpBroadPhase
 {
@@ -2277,7 +2274,6 @@ public:
 void hknpBroadPhase::optimize(hknpBody* bodyBuffer)
 {
 }
-}   // namespace ns_hknpBroadPhase_optimize
 
 // @f4 0x14179dbb0
 namespace ns_hkArrayBase_popBack_hknpHybridAabbTree {
@@ -2564,7 +2560,6 @@ void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* arra
 }   // namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack
 
 // @f4 0x14179dd80
-namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryAabb {
 
 struct Node16 {
     hkAabb16 m_aabb;
@@ -2610,4 +2605,3 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryAabb(const Hybri
         stack.popBack();
     }
 }
-}   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryAabb

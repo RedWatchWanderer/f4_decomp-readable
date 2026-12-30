@@ -725,7 +725,6 @@ extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(TESObjectARMO_Insta
 }   // namespace ns_TESObjectARMO_InstanceData_CreateKeywordData
 
 // @f4 0x1403312b0
-namespace ns_TESObjectARMO_InstanceData_DeleteKeywordData {
 struct RefObject {
     virtual void unk00(int flags) = 0;
 };
@@ -744,7 +743,6 @@ void TESObjectARMO_InstanceData_DeleteKeywordData(Container* container) {
         container->ref->unk00(1);
     container->ref = 0;
 }
-}   // namespace ns_TESObjectARMO_InstanceData_DeleteKeywordData
 
 // @f4 0x1403312e0
 namespace ns_TESObjectARMO_InstanceData_GetBlockBashData {
@@ -1397,7 +1395,6 @@ extern "C" void TESObjectARMO_ClearData(Cls* self)
 }   // namespace ns_TESObjectARMO_ClearData
 
 // @f4 0x140332610
-namespace ns_TESObjectARMO_Copy {
 uint64_t TESForm_CopyAllComponents();
 uint64_t TESObjectARMO_CopyHelper(uint64_t, uint64_t);
 
@@ -1413,7 +1410,6 @@ void TESObjectARMO_Copy(uint64_t self, uint64_t apCopy)
         }
     }
 }
-}   // namespace ns_TESObjectARMO_Copy
 
 // @f4 0x140332740
 namespace ns_TESObjectARMO_CopyFromTemplate {
@@ -2560,7 +2556,6 @@ float GetArmorDesirability(const void *armor, void *instance,
 }   // namespace ns_TESObjectARMO_GetDesirability
 
 // @f4 0x140332fb0
-namespace ns_ModKeywords_TESObjectARMO {
 void BGSKeywordForm_ModKeywords();
 
 void ModKeywords_TESObjectARMO(void)
@@ -2568,7 +2563,6 @@ void ModKeywords_TESObjectARMO(void)
     BGSKeywordForm_ModKeywords();
     return;
 }
-}   // namespace ns_ModKeywords_TESObjectARMO
 
 // @f4 0x140332fc0
 namespace ns_ModDamageTypes {
@@ -2737,7 +2731,6 @@ void ModActorValues(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsi
 }   // namespace ns_ModActorValues
 
 // @f4 0x1403330a0
-namespace ns_GetActorValues {
 struct GetActorValues_Result
 {
     uint32_t kind;  // 0x00
@@ -2761,7 +2754,6 @@ bool GetActorValues_Object::GetActorValues(GetActorValues_Result* result) const
     result->value = v;
     return true;
 }
-}   // namespace ns_GetActorValues
 
 // @f4 0x1403330c0
 namespace ns_ModEnchantments_TESObjectARMO {
@@ -2775,7 +2767,6 @@ void ModEnchantments_TESObjectARMO(void)
 }   // namespace ns_ModEnchantments_TESObjectARMO
 
 // @f4 0x1403330d0
-namespace ns_ModMaterialSwaps_TESObjectARMO {
 void BGSMaterialSwap_ModMaterialSwaps();
 
 void ModMaterialSwaps_TESObjectARMO(void)
@@ -2783,7 +2774,6 @@ void ModMaterialSwaps_TESObjectARMO(void)
     BGSMaterialSwap_ModMaterialSwaps();
     return;
 }
-}   // namespace ns_ModMaterialSwaps_TESObjectARMO
 
 // @f4 0x1403330e0
 namespace ns_ModBlockBashImpactData {
@@ -2837,7 +2827,6 @@ extern "C" void ModfWeight(Cls* self, void* a, void* b, uint8_t c)
 }   // namespace ns_ModfWeight
 
 // @f4 0x140333180
-namespace ns_GetfWeight {
 struct GetfWeight_Result
 {
     uint32_t kind;  // 0x00
@@ -2861,7 +2850,6 @@ bool GetfWeight_Object::GetfWeight(GetfWeight_Result* result) const
     result->value = v;
     return true;
 }
-}   // namespace ns_GetfWeight
 
 // @f4 0x1403331a0
 namespace ns_ModuiValue {
@@ -3038,7 +3026,6 @@ void ModuiHealth(ValueData* target, const ValueModifier* modifier, ValueSource* 
 }   // namespace ns_ModuiHealth
 
 // @f4 0x1403332c0
-namespace ns_GetuiHealth {
 struct GetuiHealth_Result
 {
     uint32_t kind;  // 0x00
@@ -3062,7 +3049,6 @@ bool GetuiHealth_Object::GetuiHealth(GetuiHealth_Result* result) const
     result->value = v;
     return true;
 }
-}   // namespace ns_GetuiHealth
 
 // @f4 0x1403332e0
 namespace ns_ModusRating {
@@ -3241,7 +3227,6 @@ finish:
 }   // namespace ns_ModusIndex
 
 // @f4 0x140333400
-namespace ns_GetusIndex {
 struct TargetData
 {
     uint32_t unk00;
@@ -3264,7 +3249,6 @@ extern "C" uint8_t GetusIndex(SourceData* self, TargetData* out)
 
     return 1;
 }
-}   // namespace ns_GetusIndex
 
 // @f4 0x140333420
 namespace ns_ModfColorRemappingIndex_TESObjectARMO {
@@ -3411,14 +3395,12 @@ bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESOb
 }   // namespace ns_GetfColorRemappingIndex_TESObjectARMO
 
 // @f4 0x1403334c0
-namespace ns_TESObjectARMO_lambda_34395131_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectARMO_lambda_34395131_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectARMO_lambda_34395131_ctor
 
 // @f4 0x1403334d0
 namespace ns_TESObjectARMO_lambda_34395131_operator_call {
@@ -5307,7 +5289,6 @@ Obj* TESObjectARMO_GetBaseInstanceData(Obj* self) { return (Obj*)((char*)self + 
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580
-namespace ns_TESObjectARMO_GetCalculatedArmorRating {
 struct TESObjectARMO_GetCalculatedArmorRating_Item
 {
     uint8_t unk00[0x54];
@@ -5329,7 +5310,6 @@ uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculat
         return item->value;
     return defaultValue;
 }
-}   // namespace ns_TESObjectARMO_GetCalculatedArmorRating
 
 // @f4 0x1403355a0
 namespace ns_TESObjectARMO_GetDescriptionOwnerFile {
@@ -5523,7 +5503,6 @@ const char* Bridge<TESFurniture::InstanceData>::GetPropertyDisplayName(unsigned 
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyDisplayName
 
 // @f4 0x140335680
-namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectARMO {
 extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pDisplayName[];
 }
@@ -5533,7 +5512,6 @@ void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectARMO(void* unused
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pDisplayName[offset];
 }
-}   // namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectARMO
 
 // @f4 0x1403356a0
 namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectARMO {
@@ -5698,7 +5676,6 @@ bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyValue
 
 // @f4 0x1403357b0
-namespace ns_BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectARMO {
 struct BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result
 {
     uint8_t unknown000;
@@ -5720,7 +5697,6 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
         return result + 2;
     return result + 1;
 }
-}   // namespace ns_BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectARMO
 
 // @f4 0x1403357e0
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_MoveItems {
@@ -5878,14 +5854,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
 // @f4 0x1429c5150
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO
 
 // @f4 0x1429c5160
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {

@@ -45,7 +45,6 @@ bool PipboyPerksMenu_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_PipboyPerksMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b987a0
-namespace ns_PipboyPerksMenu_ctor {
 extern char PipboyPerksMenu_vftable;
 
 void PipboySubMenu_ctor(VtableObject* object);
@@ -57,7 +56,6 @@ VtableObject* PipboyPerksMenu_ctor(VtableObject* object)
     object->vtable = &PipboyPerksMenu_vftable;
     return object;
 }
-}   // namespace ns_PipboyPerksMenu_ctor
 
 // @f4 0x140b987d0
 namespace ns_PipboyPerksMenu_UpdateData {
@@ -531,7 +529,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu
 
 // @f4 0x142a887d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPerksMenu {
 // src: reasoned - static-init thunk: hands the object at BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock to BSReadWriteLock_ctor.
 extern "C" char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void BSReadWriteLock_ctor(void*);
@@ -540,10 +537,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPerksMenu
 
 // @f4 0x142a887e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -556,7 +551,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksMenu
 
 // @f4 0x142a88830
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksMenu {
@@ -615,7 +609,6 @@ void init_DEG_1_PipboyPerksMenu()
 }   // namespace ns_init_DEG_1_PipboyPerksMenu
 
 // @f4 0x142a888a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu {
 extern unsigned char EmptyIdentifierSC_PipboyPerksMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -623,7 +616,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyPerksMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu
 
 // @f4 0x142a888b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPerksMenu {

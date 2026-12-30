@@ -609,7 +609,6 @@ void MenuControls_UnregisterHandlers(Object* apArg1)
 }   // namespace ns_MenuControls_UnregisterHandlers
 
 // @f4 0x1412a8770
-namespace ns_MenuControls_lambda_3cde0ce5_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -629,7 +628,6 @@ int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_MenuControls_lambda_3cde0ce5_operator_call
 
 // @f4 0x1412a87a0
 namespace ns_MenuControls_lambda_3cde0ce5_helper_func_cdecl {
@@ -1184,7 +1182,6 @@ void Object::DeleteAndClear_ScreenshotHandler()
 }   // namespace ns_DeleteAndClear_ScreenshotHandler
 
 // @f4 0x1412a9150
-namespace ns_Find_BGSAppPausedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1199,7 +1196,6 @@ int32_t Find_BGSAppPausedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* c
     }
     return index;
 }
-}   // namespace ns_Find_BGSAppPausedEvent_ArrayEqualFunctor
 
 // @f4 0x1412a91a0
 namespace ns_Find_BSTEventSink_BGSAppPausedEvent {
@@ -3428,7 +3424,6 @@ void BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast(vo
 }   // namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1412ac7e0
-namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3442,7 +3437,6 @@ void BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast(void* storage, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1412ac850
 namespace ns_CameraZoomHandler_ShouldHandleEvent {
@@ -4237,7 +4231,6 @@ void init_bhkConvert_vHk2BSScaleSC_MenuControls()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MenuControls
 
 // @f4 0x142bf4f20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4252,7 +4245,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls
 
 // @f4 0x142bf4f80
 // Same code as 0x140043a30 (matched). Original name unknown.

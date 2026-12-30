@@ -81,7 +81,6 @@ bool BGSQuestObjective_lambda_4b841932_operator_call(void* unused, Record** reco
 }   // namespace ns_BGSQuestObjective_lambda_4b841932_operator_call
 
 // @f4 0x140577210
-namespace ns_BGSQuestObjective_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -105,10 +104,8 @@ int BGSQuestObjective_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* 
     }
     return true;
 }
-}   // namespace ns_BGSQuestObjective_lambda_b4f61d57_operator_call
 
 // @f4 0x140577270
-namespace ns_BGSQuestObjective_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -133,7 +130,6 @@ int BGSQuestObjective_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unu
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSQuestObjective_lambda_8070c6ed_operator_call
 
 // @f4 0x1405772b0
 namespace ns_QuestTargetArray_ctor {
@@ -269,7 +265,6 @@ void BGSQuestObjective_InitItem(Object* object, void* value)
 }   // namespace ns_BGSQuestObjective_InitItem
 
 // @f4 0x140577480
-namespace ns_BGSQuestObjective_Load {
 struct Reader {
     uint8_t unk00[0x2b8];
     uint32_t unk2b8;
@@ -317,7 +312,6 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
             return;
     }
 }
-}   // namespace ns_BGSQuestObjective_Load
 
 // @f4 0x140577650
 namespace ns_BGSQuestObjective_RemoveTarget {
@@ -795,7 +789,6 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrev
 }   // namespace ns_ObjectiveState_NotifyOfObjectiveState
 
 // @f4 0x140577c70
-namespace ns_BGSQuestObjective_lambda_76a9ebff_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -815,10 +808,8 @@ int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, Closable21e* tar
     }
     return 1;
 }
-}   // namespace ns_BGSQuestObjective_lambda_76a9ebff_operator_call
 
 // @f4 0x140577ca0
-namespace ns_BGSQuestObjective_lambda_76a9ebff_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -838,7 +829,6 @@ int BGSQuestObjective_lambda_76a9ebff_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSQuestObjective_lambda_76a9ebff_helper_func_cdecl
 
 // @f4 0x140577cd0
 namespace ns_ObjectiveState_QEventSource {
@@ -1072,7 +1062,6 @@ Unknown* Unknown::BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor(const Unkno
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140578130
-namespace ns_Find_ObjectiveState_Event_ArrayEqualFunctor {
 struct ReferenceArray
 {
     void** entries;
@@ -1095,7 +1084,6 @@ uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* refer
     }
     return result;
 }
-}   // namespace ns_Find_ObjectiveState_Event_ArrayEqualFunctor
 
 // @f4 0x140578180
 namespace ns_Find_BSTEventSink_ObjectiveState_Event {
@@ -1118,7 +1106,6 @@ int32_t Find_BSTEventSink_ObjectiveState_Event(PointerArray* array, void* const&
 }   // namespace ns_Find_BSTEventSink_ObjectiveState_Event
 
 // @f4 0x1405781d0
-namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator {
 int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1132,7 +1119,6 @@ int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64
     }
     return idx;
 }
-}   // namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator
 
 // @f4 0x140578220
 namespace ns_Find_TESQuestTarget_ArrayEqualFunctor {
@@ -1153,7 +1139,6 @@ int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* array, void* cons
 }   // namespace ns_Find_TESQuestTarget_ArrayEqualFunctor
 
 // @f4 0x140578270
-namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint {
 int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1167,7 +1152,6 @@ int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void
     }
     return idx;
 }
-}   // namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint
 
 // @f4 0x1405782c0
 namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint {
@@ -1188,7 +1172,6 @@ int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint(BSTPointer
 }   // namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint
 
 // @f4 0x140578310
-namespace ns_IsInArray_ObjectiveState_Event_ArrayEqualFunctor {
 struct Arr
 {
     void** elems;             // 0x00
@@ -1208,7 +1191,6 @@ bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* self, void** item)
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_ObjectiveState_Event_ArrayEqualFunctor
 
 // @f4 0x140578370
 namespace ns_IsInArray_BSTEventSink_ObjectiveState_Event {
@@ -1781,7 +1763,6 @@ BSContainer::ForEachResult TargetListUpdater<TESQuestTarget*, BSScrapArrayAlloca
 }   // namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call
 
 // @f4 0x140578c60
-namespace ns_TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call {
 // An item the visitor sorts: its count at +0x30.
 struct C8C60Item {
     char unk00[0x30];   // 00
@@ -1838,7 +1819,6 @@ uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8
     }
     return 1;
 }
-}   // namespace ns_TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call
 
 // @f4 0x140578d80
 // Engine globals for the heap hooks and the shared heap state.
@@ -2207,12 +2187,10 @@ void BSTArray_DestructItems_ObjectiveState()
 }   // namespace ns_BSTArray_DestructItems_ObjectiveState
 
 // @f4 0x140579280
-namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140579290
 // Does nothing (an empty override or callback).
@@ -2221,7 +2199,6 @@ void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x1405792a0
-namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_End {
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -2239,7 +2216,6 @@ Position PagedBuffer::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_
         where = page->next->data;
     return Position(where, 0);
 }
-}   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_End
 
 // @f4 0x1405792e0
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve {
@@ -2270,7 +2246,6 @@ void BSTEventSinkObjectiveState_EventPtrArray::MoveItems(uint32_t destIndex, uin
 }   // namespace ns_BSTArray_MoveItems_ObjectiveState
 
 // @f4 0x140579360
-namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -2294,7 +2269,6 @@ void BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self,
         stack_28
     );
 }
-}   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x140579390
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_MoveItems {
@@ -2817,7 +2791,6 @@ void init_DEG_1_BGSQuestObjective()
 }   // namespace ns_init_DEG_1_BGSQuestObjective
 
 // @f4 0x1429d4550
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestObjective {
 extern unsigned char EmptyIdentifierSC_BGSQuestObjective[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2825,7 +2798,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestObjective()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSQuestObjective, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestObjective
 
 // @f4 0x1429d4560
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective {

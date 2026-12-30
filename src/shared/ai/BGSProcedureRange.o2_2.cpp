@@ -211,7 +211,6 @@ bool BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
 }   // namespace ns_BSTArray_CopyTo_BGSProcedureRangeExecState
 
 // @f4 0x14001e930
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_ctor {
 // The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>: builds the procedure base
 // (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
 // src: RTTI (the two vtables it stores and the template arguments in their names)
@@ -268,7 +267,6 @@ BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
 }
 
 template BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_ctor
 
 // @f4 0x140020f40
 namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo {
@@ -365,7 +363,6 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo
 
 // @f4 0x140021c40
-namespace ns_BSTArray_Add_MovementMessageUpdateRequestImmediate {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -385,10 +382,8 @@ uint32_t BSTArray_Add_MovementMessageUpdateRequestImmediate(PointerArray* array,
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_MovementMessageUpdateRequestImmediate
 
 // @f4 0x140021ca0
-namespace ns_BSTArray_Add_BGSProcedureRangeExecState {
 struct Outer {
     uint64_t* data;
     uint32_t count;
@@ -422,10 +417,8 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_BGSProcedureRangeExecState
 
 // @f4 0x140021d30
-namespace ns_BSTArray_Add_BGSProcedureRange {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -446,7 +439,6 @@ uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const uint32_t* valu
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_Add_BGSProcedureRange
 
 // @f4 0x1400241b0
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
@@ -458,7 +450,6 @@ void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t cou
 }
 
 // @f4 0x140024230
-namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert {
 struct Arr {
     void* data;
     uint32_t capacity;
@@ -480,7 +471,6 @@ bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t ind
     }
     return ok;
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert
 
 // @f4 0x140025040
 namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink {

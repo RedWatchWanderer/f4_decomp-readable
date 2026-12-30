@@ -1099,7 +1099,6 @@ void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult& result, uint1
 }   // namespace ns_BSNavmesh_FindInterectingEdge2
 
 // @f4 0x1424b4c10
-namespace ns_BSNavmesh_FindIntersectingEdgeFast {
 namespace Edge2994 {
 struct NiPoint3 { float x,y,z; NiPoint3(){} NiPoint3& operator=(const NiPoint3& p){x=p.x;y=p.y;z=p.z;return *this;} };
 struct NavMeshTriangle {unsigned short indices[3];short neighbors[3];unsigned traversalData[3];unsigned short GetIndex(int i){return indices[i];}};
@@ -1145,7 +1144,6 @@ int Mesh::BSNavmesh_FindIntersectingEdgeFast(unsigned short ausTri, int aIgnoreE
 }
 
 }
-}   // namespace ns_BSNavmesh_FindIntersectingEdgeFast
 
 // @f4 0x1424b5aa0
 namespace ns_BSNavmesh_IsTriangleOverlapped {
@@ -1456,7 +1454,6 @@ unsigned int BSNavmeshGrid::GetGridIndex(const NiPoint3& aLoc) const
 }
 
 // @f4 0x1424bfc90
-namespace ns_BSNavmeshGrid_GetGridRowAndColumn {
 struct Grid
 {
     int count;
@@ -1484,7 +1481,6 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY, int* out
     else
         *outY = y < 0 ? 0 : y;
 }
-}   // namespace ns_BSNavmeshGrid_GetGridRowAndColumn
 
 // @f4 0x1424c0050
 extern const float real_7f7fffff;  // a float constant

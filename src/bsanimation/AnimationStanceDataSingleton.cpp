@@ -85,13 +85,11 @@ const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDa
 }   // namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName
 
 // @f4 0x1416ab5c0
-namespace ns_AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath {
 // Returns the string "Meshes\\AnimTextData\\AnimationStanceData".  src: STRING "Meshes\\AnimTextData\\AnimationStanceData"
 const char* GetMeshesAnimTextDataAnimationStanceDataPath()
 {
     return "Meshes\\AnimTextData\\AnimationStanceData";
 }
-}   // namespace ns_AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath
 
 // @f4 0x1416ab5d0
 namespace ns_AnimationStanceDataSingleton_GetStanceDataForSubgraph {
@@ -1435,7 +1433,6 @@ void BSTScatterTableHeapAllocator_Deallocate_IAnimationStanceData(void*, void* b
 
 // @f4 0x1416acd10
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
@@ -1446,7 +1443,6 @@ void BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData(void*, BSAnima
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416acd30
@@ -2592,7 +2588,6 @@ void init_DEG_1_AnimationStanceDataSingleton()
 }   // namespace ns_init_DEG_1_AnimationStanceDataSingleton
 
 // @f4 0x142ae0ae0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton {
 extern unsigned char EmptyIdentifierSC_AnimationStanceDataSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2600,7 +2595,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationStanceDataSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton
 
 // @f4 0x142ae0af0
 extern float DEG_15_AnimationStanceDataSingleton;

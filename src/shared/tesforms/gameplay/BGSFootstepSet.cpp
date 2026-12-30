@@ -832,7 +832,6 @@ void Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t cou
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1429cfcd0
-namespace ns_init_sFootstepSetFactory {
 extern void* sFootstepSetFactory;
 extern void* ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -845,4 +844,3 @@ void init_sFootstepSetFactory()
 	sFootstepSetFactory = ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_vftable;
 	atexit_atonexit(atexit_sFootstepSetFactory);
 }
-}   // namespace ns_init_sFootstepSetFactory

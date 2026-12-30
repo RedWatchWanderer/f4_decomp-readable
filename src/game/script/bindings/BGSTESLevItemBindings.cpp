@@ -13,7 +13,6 @@
 #include "shared/TESLeveledList.h"
 
 // @f4 0x1413f2d10
-namespace ns_GameScript_BindTESLevItemTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -23,11 +22,9 @@ void GameScript_BindTESLevItemTypeToScript(Holder* holder)
 {
     holder->sink->Report(56, "LeveledItem");
 }
-}   // namespace ns_GameScript_BindTESLevItemTypeToScript
 
 // @f4 0x1413f2ea0
 #pragma push_macro("F4_LEVELED_LIST_DECL")
-namespace ns_GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert {
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
 #endif
@@ -37,7 +34,6 @@ void GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert
 {
     owner->list.RemoveAllScriptAddedLeveledObjects();
 }
-}   // namespace ns_GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
 // @f4 0x1413f2eb0
@@ -322,7 +318,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESLevItem_ExtractFromVariable
 
 // @f4 0x1413f33f0
-namespace ns_BSScript_NativeFunction0_TESLevItem_void_HasStub {
 class BSFile;
 class TESFile {
 public:
@@ -338,10 +333,8 @@ bool TESFile::BSScript_NativeFunction0_TESLevItem_void_HasStub()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESLevItem_void_HasStub
 
 // @f4 0x1413f3400
-namespace ns_BSScript_NativeFunction3_HasStub_TESLevItem {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -353,10 +346,8 @@ bool BSScript_NativeFunction3_HasStub_TESLevItem(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction3_HasStub_TESLevItem
 
 // @f4 0x1413f3410
-namespace ns_BSScript_SelfTraits_TESLevItem_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevItem_IsValid();
@@ -368,7 +359,6 @@ bool NiObject::BSScript_SelfTraits_TESLevItem_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESLevItem_IsValid
 
 // @f4 0x1413f3420
 namespace ns_BSScript_NativeFunction0_TESLevItem_void_MarshallAndDispatch {

@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x142908530
-namespace ns_Umbra_BitStreamReader_next {
 // Umbra bit-stream reader (stand-in for the library's reader object; the unit's neighbours are
 // Umbra::Iter and the Tome decoders): 197 bytes at 0x142908530, an out-of-line copy of an inline
 // member (nothing references it). Layout: +0x00 the 32-bit words, +0x08 bits left, +0x0c bit position.
@@ -50,10 +49,8 @@ unsigned int UmbraBitStreamReader::Umbra_BitStreamReader_next(int count)
     mBitPosition += count;
     return value;
 }
-}   // namespace ns_Umbra_BitStreamReader_next
 
 // @f4 0x1429087f0
-namespace ns_Umbra_BitStreamReader_nextNarrow {
 struct BitStream
 {
     uint32_t* words;
@@ -75,4 +72,3 @@ uint32_t BitStream::Umbra_BitStreamReader_nextNarrow(int32_t bitCount)
     bitPos = pos + bitCount;
     return (lo | hi) & ((1u << bitCount) - 1u);
 }
-}   // namespace ns_Umbra_BitStreamReader_nextNarrow

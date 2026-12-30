@@ -402,7 +402,6 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const
 }
 
 // @f4 0x142325df0
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2 {
 struct TransformMatrix
 {
     __m128 row[4];
@@ -431,4 +430,3 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2(TransformMatrix
     destination->row[2] = TransformRow(left.row[2], right);
     _mm_store_ps(reinterpret_cast<float*>(&destination->row[3]), right.row[3]);
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2

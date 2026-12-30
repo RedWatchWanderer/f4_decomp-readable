@@ -226,7 +226,6 @@ int hknpDefaultCompressedMeshShapeCinfo::getNumConvexShapes() const
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumConvexShapes
 
 // @f4 0x141e13cb0
-namespace ns_hknpDefaultCompressedMeshShapeCinfo_getConvexShape {
 struct Table
 {
     uint64_t unk00;
@@ -244,7 +243,6 @@ void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int
 {
     return (uint8_t*)table->entries + (int64_t)index * 128;
 }
-}   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getConvexShape
 
 // @f4 0x141e13cd0
 // Havok physics shape-cinfo types. The shared headers do not declare them.

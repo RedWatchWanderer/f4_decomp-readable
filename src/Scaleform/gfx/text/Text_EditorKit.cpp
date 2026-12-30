@@ -2152,7 +2152,6 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorAt(uint8_t* self, uint8_t* a1, int6
 }
 
 // @f4 0x1423ee8e0
-namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_ArrayLH {
 struct RangeDataArrayP;
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Text_EditorKit(const RangeDataArrayP* self, int64_t index);
 
@@ -2186,7 +2185,6 @@ RangeDataArrayP::Iterator RangeDataArrayP::Scaleform_RangeDataArray_GetIteratorB
     it.Index = idx;
     return it;
 }
-}   // namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_ArrayLH
 
 // @f4 0x1423ee940
 namespace ns_Scaleform_GFx_Text_CompositionString_GetLength {
@@ -2718,7 +2716,6 @@ extern "C" void Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors(Cls* self
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors
 
 // @f4 0x1423eeda0
-namespace ns_Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH {
 struct Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH_Container
 {
     uint64_t unk00;
@@ -2740,7 +2737,6 @@ bool Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH_Iterator::Scaleform_Ra
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH
 
 // @f4 0x1423eedc0
 namespace ns_Scaleform_GFx_Text_EditorKit_IsFocused {
@@ -2835,7 +2831,6 @@ uint32_t Flags::Scaleform_GFx_Text_EditorKit_IsWideCursor() const
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsWideCursor
 
 // @f4 0x1423eee70
-namespace ns_Scaleform_Render_Text_Paragraph_MarkToReformat {
 // Object whose running count at 0x44 this bumps.
 struct CounterObject {
     uint64_t unk00;  // 0x00
@@ -2854,7 +2849,6 @@ void Scaleform_Render_Text_Paragraph_MarkToReformat(CounterObject* object)
 {
     object->count++;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_MarkToReformat
 
 // @f4 0x1423eee80
 #pragma push_macro("SF_MAX_UPINT")
@@ -4452,7 +4446,6 @@ void Scaleform_GFx_Text_EditorKit_OnMouseMove(GridView* v, float x, float y)
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseMove
 
 // @f4 0x1423efda0
-namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseUp {
 struct TargetStruct
 {
     uint8_t unk00[0xa0];
@@ -4468,7 +4461,6 @@ extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void*
 
     self->field_a0 &= 0xffdf;
 }
-}   // namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseUp
 
 // @f4 0x1423efdc0
 namespace ns_Scaleform_GFx_Text_EditorKit_OnSetFocus {
@@ -4823,7 +4815,6 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset
 
 // @f4 0x1423f07a0
-namespace ns_Scaleform_GFx_Text_EditorKit_ResetBlink {
 struct StateObject
 {
     virtual void unk00();
@@ -4853,7 +4844,6 @@ void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t allowFla
         self->flags |= 0x10;
     }
 }
-}   // namespace ns_Scaleform_GFx_Text_EditorKit_ResetBlink
 
 // @f4 0x1423f0810
 namespace ns_Scaleform_ArrayData_Resize_RangeData_2 {
@@ -5374,7 +5364,6 @@ extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(Cls* self, 
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset
 
 // @f4 0x1423f1580
-namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5411,7 +5400,6 @@ uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(uint64_t self, uint64_t t
     }
     return textPos;
 }
-}   // namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos
 
 // @f4 0x1423f15d0
 namespace ns_Scaleform_GFx_Text_IMEStyle_Unite {

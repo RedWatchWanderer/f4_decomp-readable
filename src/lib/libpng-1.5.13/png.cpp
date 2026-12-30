@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x142458a20
-namespace ns_png_set_sig_bytes {
 void png_error(void*, const char*);
 
 void png_set_sig_bytes(void* aThis, int aByteCount)
@@ -25,7 +24,6 @@ void png_set_sig_bytes(void* aThis, int aByteCount)
         *(uint8_t*)((uint8_t*)aThis + 0x275) = value;
     }
 }
-}   // namespace ns_png_set_sig_bytes
 
 // @f4 0x142458af0
 namespace ns_png_zalloc {
@@ -54,7 +52,6 @@ extern "C" void* png_zalloc(Cls* self, uint32_t count, uint32_t itemSize)
 }   // namespace ns_png_zalloc
 
 // @f4 0x142458b60
-namespace ns_png_zfree {
 void png_free();
 
 void png_zfree(void)
@@ -62,7 +59,6 @@ void png_zfree(void)
     png_free();
     return;
 }
-}   // namespace ns_png_zfree
 
 // @f4 0x142458b70
 namespace ns_png_reset_crc {
@@ -157,7 +153,6 @@ void* png_get_io_ptr(Obj* self)
 }   // namespace ns_png_get_io_ptr
 
 // @f4 0x1424591f0
-namespace ns_png_init_io {
 struct png_init_io_Object
 {
     uint8_t unk000[0x130];
@@ -170,10 +165,8 @@ void png_init_io(png_init_io_Object* object, void* value)
     if (object)
         object->value = value;
 }
-}   // namespace ns_png_init_io
 
 // @f4 0x1424599c0
-namespace ns_png_check_fp_string {
 int png_check_fp_number(void* buffer, uint64_t bufferSize, uint32_t* outValue, uint64_t* outIndex);
 
 uint32_t png_check_fp_string(uint8_t* buffer, uint64_t bufferSize)
@@ -189,7 +182,6 @@ uint32_t png_check_fp_string(uint8_t* buffer, uint64_t bufferSize)
 
     return 0;
 }
-}   // namespace ns_png_check_fp_string
 
 // @f4 0x14245a270
 // png_muldiv: safe multiply-then-divide with overflow check // src: PDB 1.10.155
@@ -494,7 +486,6 @@ void png_build_gamma_table(png_struct_def* png_ptr, int bit_depth)
 }   // namespace ns_png_build_gamma_table
 
 // @f4 0x14245b190
-namespace ns_png_destroy_info_struct {
 uint64_t png_info_destroy(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t png_destroy_struct_2(uint64_t, uint64_t, uint64_t);
 
@@ -513,4 +504,3 @@ void png_destroy_info_struct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
         }
     }
 }
-}   // namespace ns_png_destroy_info_struct

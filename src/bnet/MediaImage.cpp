@@ -17,7 +17,6 @@
 #include <type_traits>
 
 // @f4 0x14259bbf0
-namespace ns_bnet_MediaImage_FindFile {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);   // the library's deallocator
 extern void* (*bnet_impl_Memory_s_allocator)(size_t auiSize);   // the library's allocator
 
@@ -107,10 +106,8 @@ Entry* EntryOwner::bnet_MediaImage_FindFile(int aiKey, int aiMode) {
     }
     return pFound;
 }
-}   // namespace ns_bnet_MediaImage_FindFile
 
 // @f4 0x142622740
-namespace ns_bnet_MediaImage_dtor {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
@@ -178,7 +175,6 @@ void bnet_MediaImage_dtor(Holder* self)
     self->~Holder();
 }
 
-}   // namespace ns_bnet_MediaImage_dtor
 
 // @f4 0x1426a97e0
 namespace ns_bnet_MediaImage_ctor {

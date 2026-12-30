@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142936acc
-namespace ns_atonexitinit {
 typedef void (__cdecl* _PVFV)(void);
 
 extern "C" __declspec(dllimport) void* __cdecl _calloc_crt(size_t count, size_t size);
@@ -28,4 +27,3 @@ int atonexitinit()
     *onexitbegin = (_PVFV)0;
     return 0;
 }
-}   // namespace ns_atonexitinit

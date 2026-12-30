@@ -544,7 +544,6 @@ void* DeletehclObjectSpaceMeshMeshDeformPNOperator(void* object, uint32_t flags)
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_scalar_deleting_dtor
 
 // @f4 0x141dfd640
-namespace ns_hkArrayBase_clearAndDeallocate_FourBlendEntryBlock {
 struct BlockAllocator
 {
     virtual void* Allocate(uint32_t bytes);
@@ -572,7 +571,6 @@ void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAlloc
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_FourBlendEntryBlock
 
 // @f4 0x141dfd6a0
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN_clearAndDeallocate {

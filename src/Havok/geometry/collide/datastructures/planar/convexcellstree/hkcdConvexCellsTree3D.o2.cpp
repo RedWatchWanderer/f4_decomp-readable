@@ -9,7 +9,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 // @f4 0x141fdc600
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
-namespace ns_hkcdConvexCellsTree3D_createSplittingPolygon {
 
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D
@@ -112,6 +111,5 @@ void hkcdConvexCellsTree3D::createSplittingPolygon(PlaneId planeId, PlaneId* bou
         boundaryPlaneIdsOut[i] = hkcdPlanarGeometryPolygonCollection::getBoundaryPlaneId(polygon, i);
     }
 }
-}   // namespace ns_hkcdConvexCellsTree3D_createSplittingPolygon
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToFirstIndex")

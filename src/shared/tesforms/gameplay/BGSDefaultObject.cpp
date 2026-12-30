@@ -76,7 +76,6 @@ void BGSDefaultObject_ClearDataComponent(Obj* self) { self->m_value = 0; }
 }   // namespace ns_BGSDefaultObject_ClearDataComponent
 
 // @f4 0x1402d2030
-namespace ns_BSTArray_ConstructItems_BGSDefaultObject {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -92,7 +91,6 @@ void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSDefaultObject
 
 // @f4 0x1402d2060
 namespace ns_Find_BGSDefaultObject {
@@ -398,13 +396,11 @@ const char* GetDefaultObjectFactoryObjectName(const IFormFactory*)
 }   // namespace ns_DefaultObjectFormFactory_GetObjectName
 
 // @f4 0x1402d24b0
-namespace ns_DefaultObjectFormFactory_GetObjectType {
 // Returns the fixed state value 107.
 int DefaultObjectFormFactory_GetObjectType()
 {
     return 107;
 }
-}   // namespace ns_DefaultObjectFormFactory_GetObjectType
 
 // @f4 0x1402d24c0
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems {

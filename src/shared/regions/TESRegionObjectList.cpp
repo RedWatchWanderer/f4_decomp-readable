@@ -90,7 +90,6 @@ bool TESRegionObjectList_Add(ListOwner* owner, void* item)
 }   // namespace ns_TESRegionObjectList_Add
 
 // @f4 0x140295b90
-namespace ns_TESRegionObjectList_RemoveTOL {
 // An object the list may own; its first virtual function destroys it.
 struct ListItem {
     virtual void Destroy(uint32_t flags);
@@ -131,7 +130,6 @@ bool ItemOwner::TESRegionObjectList_RemoveTOL(ListItem* item)
     }
     return false;
 }
-}   // namespace ns_TESRegionObjectList_RemoveTOL
 
 // @f4 0x140295c10
 namespace ns_TESRegionObjectList_Clear {
@@ -195,7 +193,6 @@ void TESRegionObjectList_Clear(TESRegionObjectList* self)
 }   // namespace ns_TESRegionObjectList_Clear
 
 // @f4 0x140295e30
-namespace ns_TESRegionObjectList_IsInListTOL {
 
 struct Entry;
 struct EntryGroup;
@@ -266,7 +263,6 @@ bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, b
     }
     return false;
 }
-}   // namespace ns_TESRegionObjectList_IsInListTOL
 
 // @f4 0x140295f30
 namespace ns_TESRegionObjectList_FindByFormID {

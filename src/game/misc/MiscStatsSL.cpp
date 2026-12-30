@@ -206,7 +206,6 @@ bool MiscStatsSL_lambda_129e58cb_helper_func_cdecl(ManagedObject* const& object)
 }
 
 // @f4 0x140d55c20
-namespace ns_MiscStatManager_RevertStatVisitor_Visit {
 char* BSFixedString_QString(char*);
 void MiscStatManager_SetStat(uint32_t, char*, char*, uint32_t, uint8_t);
 
@@ -217,10 +216,8 @@ uint32_t MiscStatManager_RevertStatVisitor_Visit(char* self, char* arStatID, cha
     MiscStatManager_SetStat(aeType, arStatID, result1, 0, 0x1);
     return 1;
 }
-}   // namespace ns_MiscStatManager_RevertStatVisitor_Visit
 
 // @f4 0x140d55c60
-namespace ns_MiscStatManager_SaveStatVisitor_Visit {
 namespace BSContainer
 {
     enum ForEachResult
@@ -300,7 +297,6 @@ namespace MiscStatManager
         }
     }
 }
-}   // namespace ns_MiscStatManager_SaveStatVisitor_Visit
 
 // @f4 0x142aa3730
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL {
@@ -323,7 +319,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscSt
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL
 
 // @f4 0x142aa3760
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MiscStatsSL {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -331,7 +326,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MiscStatsSL
 
 // @f4 0x142aa3770
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL {
@@ -391,7 +385,6 @@ void init_DEG_1_MiscStatsSL()
 }
 
 // @f4 0x142aa37e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStatsSL {
 extern unsigned char EmptyIdentifierSC_MiscStatsSL[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -399,7 +392,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MiscStatsSL()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MiscStatsSL, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStatsSL
 
 // @f4 0x142aa37f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStatsSL {

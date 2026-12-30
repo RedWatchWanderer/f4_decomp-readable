@@ -317,7 +317,6 @@ void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *t,
 }
 
 // @f4 0x141dd88c0
-namespace ns_hkArrayUtil_constructWithCopy_hknpBody {
 struct VectorBlock
 {
     __m128 vectors[9];
@@ -328,7 +327,6 @@ void hkArrayUtil_constructWithCopy_hknpBody(VectorBlock* destination, int count,
     for (int i = 0; i < count; ++i)
         hkString::memCpy16<sizeof(VectorBlock)>(&destination[i], source);
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_hknpBody
 
 // @f4 0x141dd8900
 void hkArrayUtil_constructWithCopy_hknpMotion(__m128* dst, int n, const __m128* src)
@@ -381,7 +379,6 @@ hkArray_hknpBody_hkContainerHeapAllocator_ctor::hkArray_hknpBody_hkContainerHeap
 }   // namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_ctor
 
 // @f4 0x141dd8980
-namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141dd8980  hkArrayBase<hknpBody>::hkArrayBase<hknpBody>(hkFinishLoadedObjectFlag f)
 struct hkArray_hknpMotion_hkContainerHeapAllocator_ctor
 {
@@ -391,7 +388,6 @@ struct hkArray_hknpMotion_hkContainerHeapAllocator_ctor
 hkArray_hknpMotion_hkContainerHeapAllocator_ctor::hkArray_hknpMotion_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_ctor
 
 // @f4 0x141dd8990
 namespace ns_hkArrayBase_ObjectConverter_ReplacedGeometry_ctor {
@@ -428,7 +424,6 @@ hkArrayBase_hknpBody_ctor::hkArrayBase_hknpBody_ctor()
 }   // namespace ns_hkArrayBase_hknpBody_ctor
 
 // @f4 0x141dd89c0
-namespace ns_hkArrayBase_hknpMotion_ctor {
 // src: PC_PDB_2019 0x141dd89c0  hkArrayBase<hknpMotion>::hkArrayBase<hknpMotion>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hknpMotion_ctor
 {
@@ -438,7 +433,6 @@ struct hkArrayBase_hknpMotion_ctor
 hkArrayBase_hknpMotion_ctor::hkArrayBase_hknpMotion_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hknpMotion_ctor
 
 // @f4 0x141dd89d0
 namespace ns_hkPackfileWriter_AddObjectListener_ctor {

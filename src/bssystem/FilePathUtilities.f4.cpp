@@ -7,7 +7,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b45af0
-namespace ns_FilePathUtilities_RelPath {
 
 // src: PDB 1.10.155 (class template BSStringT<char,260,FixedLengthMemoryManagementPol>: the members pString, sLen and sMaxLen; the inline buffer stands in for the policy base, whose member the PDB names pMemberString; the size, 0x118)
 template <class T, int kSize, class Policy>
@@ -143,4 +142,3 @@ bool FilePathUtilities::RelPath(const char* apFilePathToComputeAsRelativeC, cons
     }
     return bChanged;
 }
-}   // namespace ns_FilePathUtilities_RelPath

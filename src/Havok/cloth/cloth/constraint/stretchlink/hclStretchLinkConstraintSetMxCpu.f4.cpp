@@ -4,7 +4,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141f8d940
-namespace ns_hclStretchLinkConstraintSetMx_solveBatches {
 // src: PC_PDB_2019 0x141f8d940
 
 extern "C" unsigned long hkMonitorStream_m_instance;
@@ -188,4 +187,3 @@ void hclStretchLinkConstraintSetMx::_solveBatches(hkVector4* positions, const hk
 }
 
 template void hclStretchLinkConstraintSetMx::_solveBatches<hclMxBatchReaderCpu<hclStretchLinkConstraintSetMx::Batch> >(hkVector4* positions, const hkSimdReal& constraintStiffness) const;
-}   // namespace ns_hclStretchLinkConstraintSetMx_solveBatches

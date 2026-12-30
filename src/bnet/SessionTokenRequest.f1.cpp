@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1426da2a0
-namespace ns_bnet_SessionTokenRequest_ApplyResponse {
 // src: RTTI 0x1426da2a0
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -323,4 +322,3 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
 
     return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(dataSlot);
 }
-}   // namespace ns_bnet_SessionTokenRequest_ApplyResponse

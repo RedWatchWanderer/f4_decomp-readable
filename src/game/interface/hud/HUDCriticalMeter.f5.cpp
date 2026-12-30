@@ -3,7 +3,6 @@
 #include "NiPointer.h"
 
 // @f4 0x140a233f0
-namespace ns_HUDCriticalMeter_SetPercent {
 // HUDCriticalMeter::SetPercent // src: PC_PDB_2019 0x140a233f0 (HUDCriticalMeter.obj; param abForce)
 
 // src: PC_PDB_2019 class Scaleform::GFx::Value (size 0x20); constructors/destructor are the inline
@@ -165,4 +164,3 @@ void HUDCriticalMeter::SetPercent(bool abForce)
         CritMeterStars_mc.InvokeT("SetCritStars", pPlayer->uiVATSCriticalCount, pPlayer->uiMaxVATSCriticalCount);
     }
 }
-}   // namespace ns_HUDCriticalMeter_SetPercent

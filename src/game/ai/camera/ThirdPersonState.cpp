@@ -31,7 +31,6 @@
 #include "types/NiNode.h"
 
 // @f4 0x1412509a0
-namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -45,10 +44,8 @@ PairB220* ThirdPersonState_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_ThirdPersonState_lambda_3763db3e_ctor
 
 // @f4 0x1412509c0
-namespace ns_ThirdPersonState_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -68,17 +65,14 @@ bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, char* arEntry)
     bool value10 = value9 == 0;
     return value10;
 }
-}   // namespace ns_ThirdPersonState_lambda_3763db3e_operator_call
 
 // @f4 0x141250a00
-namespace ns_ThirdPersonState_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ThirdPersonState_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ThirdPersonState_lambda_3917b636_ctor
 
 // @f4 0x141250a10
 namespace ns_ThirdPersonState_lambda_3917b636_operator_call {
@@ -273,7 +267,6 @@ ThirdPersonState::ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId)
 }   // namespace ns_ThirdPersonState_ctor
 
 // @f4 0x141251cc0
-namespace ns_ThirdPersonState_GetRotation {
 // src: REASONED copies the observed fields in order.
 void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[10];
@@ -281,17 +274,14 @@ void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* dest)
     dest[2] = src[12];
     dest[3] = src[13];
 }
-}   // namespace ns_ThirdPersonState_GetRotation
 
 // @f4 0x141251ce0
-namespace ns_ThirdPersonState_GetTranslation {
 // src: REASONED copies the observed fields in order.
 void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[18];
     dest[1] = src[19];
     dest[2] = src[20];
 }
-}   // namespace ns_ThirdPersonState_GetTranslation
 
 // @f4 0x141251d00
 namespace ns_ThirdPersonState_Init3D {
@@ -541,7 +531,6 @@ void ThirdPersonState::GetShoulderOffset(NiPoint3& arOffset, bool abIgnoreY)
 }   // namespace ns_ThirdPersonState_GetShoulderOffset
 
 // @f4 0x141252090
-namespace ns_ThirdPersonState_GetRootOffset {
 struct Record { unsigned char unknown[0x90]; unsigned values[3]; };
 
 void ThirdPersonState_GetRootOffset(const Record* record, unsigned* result)
@@ -550,7 +539,6 @@ void ThirdPersonState_GetRootOffset(const Record* record, unsigned* result)
     result[1] = record->values[1];
     result[2] = record->values[2];
 }
-}   // namespace ns_ThirdPersonState_GetRootOffset
 
 // @f4 0x1412520c0
 namespace ns_ThirdPersonState_GetFreeRotationMode {
@@ -1911,7 +1899,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Third
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState
 
 // @f4 0x142ac4ef0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ThirdPersonState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1919,7 +1906,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ThirdPersonState
 
 // @f4 0x142ac4f00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState {
@@ -2051,7 +2037,6 @@ void init_DEG_90_ThirdPersonState()
 }   // namespace ns_init_DEG_90_ThirdPersonState
 
 // @f4 0x142ac5000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState {
 extern unsigned char EmptyIdentifierSC_ThirdPersonState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2059,7 +2044,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ThirdPersonState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState
 
 // @f4 0x142ac5300
 extern float fHk2BSScaleSC_ThirdPersonState;
@@ -2148,7 +2132,6 @@ void init_bhkConvert_vHk2BSScaleSC_ThirdPersonState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ThirdPersonState
 
 // @f4 0x142bef810
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2163,7 +2146,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState
 
 // @f4 0x142bef870
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -2218,11 +2200,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState
 
 // @f4 0x142bef950
-namespace ns_atexit_ThirdPersonState_Update_camTarget {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char camTarget_ThirdPersonState;
 void BSFixedString_dtor(void *object);
 
 void atexit_ThirdPersonState_Update_camTarget() { BSFixedString_dtor(&camTarget_ThirdPersonState); }
-}   // namespace ns_atexit_ThirdPersonState_Update_camTarget

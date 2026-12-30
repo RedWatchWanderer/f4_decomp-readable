@@ -376,7 +376,6 @@ namespace hkaNURBS {
 }   // namespace ns_hkaNURBS_DegreeLowerKnotVector
 
 // @f4 0x141fc6b90
-namespace ns_hkaNURBS_IsUnique {
 struct Knots {
     float* data;
 };
@@ -390,7 +389,6 @@ bool* hkaNURBS_IsUnique(bool* out, int index, const Knots* knots, int count)
     *out = true;
     return out;
 }
-}   // namespace ns_hkaNURBS_IsUnique
 
 // @f4 0x141fc6eb0
 int hkaNURBS_MinIndex(float** arr, int n) {

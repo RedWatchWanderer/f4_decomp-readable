@@ -5,7 +5,6 @@
 
 // @f4 0x141a8d430
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkSimplexSolverExamineActivePlanes {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hkSurfaceConstraintInfo {
@@ -142,5 +141,4 @@ void hkSimplexSolverExamineActivePlanes(hkSimplexSolverInfo& info) {
         }
     }
 }
-}   // namespace ns_hkSimplexSolverExamineActivePlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

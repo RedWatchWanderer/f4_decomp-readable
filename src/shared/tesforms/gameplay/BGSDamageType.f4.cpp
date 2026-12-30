@@ -7,7 +7,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x1402d1610
-namespace ns_TESFile_GetChunkDataStructStream_OLD_Data {
 namespace BSStreamer {
 class ScrapAllocator {
 public:
@@ -75,7 +74,6 @@ template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
     }
     return read;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_OLD_Data
 
 // @f4 0x1402d17e0
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_ctor {

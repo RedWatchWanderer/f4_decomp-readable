@@ -87,7 +87,6 @@ hknpConstraintManager::Iterator::Iterator(const hknpConstraintManager& manager)
 }   // namespace ns_hknpConstraintManager_Iterator_ctor
 
 // @f4 0x141761790
-namespace ns_hknpConstraintManager_ctor {
 struct Object;
 
 struct Object
@@ -115,7 +114,6 @@ Object* hknpConstraintManager_ctor(Object* apArg1, void* apArg2)
     hknpConstraintManager_relocateConstraintBuffer(apArg1, &tmp);
     return apArg1;
 }
-}   // namespace ns_hknpConstraintManager_ctor
 
 // @f4 0x1417617e0
 namespace ns_hknpConstraintManager_dtor {
@@ -404,7 +402,6 @@ hkBool hknpConstraintManager::relocateConstraintBuffer(hknpConstraint* buffer, u
 }   // namespace ns_hknpConstraintManager_relocateConstraintBuffer
 
 // @f4 0x141761c10
-namespace ns_hknpConstraintManager_freeDestroyedConstraintIds {
 struct Node {
     uint32_t unk00;
     uint32_t next;
@@ -455,7 +452,6 @@ uint32_t hknpConstraintManager_freeDestroyedConstraintIds(List* list)
 
     return result;
 }
-}   // namespace ns_hknpConstraintManager_freeDestroyedConstraintIds
 
 // @f4 0x141761c80
 // src: PC_PDB_2019 0x141761c80
@@ -505,12 +501,10 @@ void hknpConstraintManager::checkConsistency() const
 }   // namespace ns_hknpConstraintManager_checkConsistency
 
 // @f4 0x141761d10
-namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager {
 int hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager
 
 // @f4 0x141761d20
 namespace ns_hkMath_min2 {
@@ -543,7 +537,6 @@ max2<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, unsigned 
 }   // namespace ns_hkMath_min2
 
 // @f4 0x141761d50
-namespace ns_hkMath_max2 {
 struct Handle {
     uint32_t value;
     Handle(uint32_t v) : value(v) {}
@@ -553,7 +546,6 @@ Handle hkMath_max2(Handle x, uint32_t y)
 {
     return x.value > y ? x : Handle(y);
 }
-}   // namespace ns_hkMath_max2
 
 // @f4 0x141761d70
 extern DWORD hkMemoryRouter_s_memoryRouter;

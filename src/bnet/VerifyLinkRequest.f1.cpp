@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14265d4e0
-namespace ns_bnet_VerifyLinkRequest_ApplyResponse {
 extern const char str_empty[];
 extern const char str_account_authentications[]; // "account.authentications."
 extern const char str_service_account_id[]; // ".service_account_id"
@@ -188,4 +187,3 @@ UniquePtr<BaseCallback> VerifyLinkRequest::ApplyResponse(HttpResponse&& response
     return static_cast<UniquePtr<BaseCallback>&&>(m_callback);
 }
 }
-}   // namespace ns_bnet_VerifyLinkRequest_ApplyResponse

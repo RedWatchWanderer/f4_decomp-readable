@@ -126,7 +126,6 @@ extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, Context* ctx)
 }   // namespace ns_NiPoint3_LoadBinary
 
 // @f4 0x141b8f9f0
-namespace ns_NiPoint3_SaveBinary {
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -171,7 +170,6 @@ uint64_t NiPoint3_SaveBinary(uint64_t self, uint64_t stream)
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     return callResult3;
 }
-}   // namespace ns_NiPoint3_SaveBinary
 
 // @f4 0x141b8fd30
 namespace ns_NiBinaryStreamSave_float {
@@ -224,7 +222,6 @@ void NiBinaryStreamSave<float>(NiBinaryStream& stream, float* values, uint32_t c
 }   // namespace ns_NiBinaryStreamSave_float
 
 // @f4 0x141b8fd60
-namespace ns_NiStreamLoadBinary_float_NiStream {
 struct SubObject
 {
     virtual void unknown000();
@@ -248,7 +245,6 @@ void NiStreamLoadBinary_float_NiStream(Object* object, uint64_t value)
     uint64_t result = subObject->unknown028(value, 4);
     subObject->total += result;
 }
-}   // namespace ns_NiStreamLoadBinary_float_NiStream
 
 // @f4 0x141b8fd90
 namespace ns_NiStreamSaveBinary_float_NiPoint3 {

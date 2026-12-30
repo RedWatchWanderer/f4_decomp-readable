@@ -6,7 +6,6 @@
 #include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d0420
-namespace ns_ImageSpaceEffectRefraction_Setup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -121,4 +120,3 @@ void ImageSpaceEffectRefraction::Setup(ImageSpaceManager* apManager, ImageSpaceE
     ImageSpaceTexture_SetTextureRenderTarget(kRefractionData, 14);
     ImageSpaceEffectRefraction_bActive = false;
 }
-}   // namespace ns_ImageSpaceEffectRefraction_Setup

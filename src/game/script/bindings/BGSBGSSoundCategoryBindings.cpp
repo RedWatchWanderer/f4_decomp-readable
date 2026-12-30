@@ -180,7 +180,6 @@ void GameScript_mem_SoundCategory_SetFrequency(void* unused0, void* unused1, Hol
 }   // namespace ns_GameScript_mem_SoundCategory_SetFrequency
 
 // @f4 0x1413b7a50
-namespace ns_GameScript_BindBGSSoundCategoryTypeToScript {
 // src: STRING "SoundCategory" (the script object type name it passes); reasoned name. It forwards the type id 0x86 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
@@ -189,7 +188,6 @@ void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x86, "SoundCategory");
 }
-}   // namespace ns_GameScript_BindBGSSoundCategoryTypeToScript
 
 // @f4 0x1413b7e70
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_ctor {
@@ -521,7 +519,6 @@ bool BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub(Attached12ed* 
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub
 
 // @f4 0x1413b8310
-namespace ns_BSScript_SelfTraits_BGSSoundCategory_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSSoundCategory_IsValid();
@@ -533,7 +530,6 @@ bool NiObject::BSScript_SelfTraits_BGSSoundCategory_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSSoundCategory_IsValid
 
 // @f4 0x1413b8320
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_MarshallAndDispatch {

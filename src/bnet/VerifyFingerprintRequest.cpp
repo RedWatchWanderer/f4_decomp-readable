@@ -34,7 +34,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_VerifyFingerprintRequest_dtor
 
 // @f4 0x14265d1e0
-namespace ns_bnet_VerifyFingerprintRequest_ApplyResponse {
 struct HttpResp
 {
     int responseKind; // inferred
@@ -191,10 +190,8 @@ bnet::CallbackOwner bnet::VerifyFingerprintRequest::HandleResponse(HttpResp& res
     current->added = added;
     return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(callbackOwner);
 }
-}   // namespace ns_bnet_VerifyFingerprintRequest_ApplyResponse
 
 // @f4 0x14265d2f0
-namespace ns_bnet_VerifyFingerprintRequest_GetAdditionalInfo {
 struct AddFingerprintRequest;
 struct Object2;
 
@@ -239,4 +236,3 @@ const char* bnet_VerifyFingerprintRequest_GetAdditionalInfo(AddFingerprintReques
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_VerifyFingerprintRequest_GetAdditionalInfo

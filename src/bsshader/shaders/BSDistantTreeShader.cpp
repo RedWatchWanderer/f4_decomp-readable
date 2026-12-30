@@ -65,7 +65,6 @@ void BSDistantTreeShader_dtor(Object* apThis)
 }   // namespace ns_BSDistantTreeShader_dtor
 
 // @f4 0x142889430
-namespace ns_BSDistantTreeShader_RestoreTechnique {
 void BSShader_EndTechnique();
 
 void BSDistantTreeShader_RestoreTechnique(void)
@@ -73,7 +72,6 @@ void BSDistantTreeShader_RestoreTechnique(void)
     BSShader_EndTechnique();
     return;
 }
-}   // namespace ns_BSDistantTreeShader_RestoreTechnique
 
 // @f4 0x1428899a0
 namespace ns_BSDistantTreeShader_SetupGeometry {
@@ -214,7 +212,6 @@ void BSDistantTreeShader::RestoreGeometry(BSRenderPass* currentPass)
 }
 
 // @f4 0x142889bc0
-namespace ns_BSDistantTreeShader_GetTechniqueName {
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes the name of distant-tree pass index into the buffer.
@@ -229,13 +226,10 @@ void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t index, void* bu
         break;
     }
 }
-}   // namespace ns_BSDistantTreeShader_GetTechniqueName
 
 // @f4 0x142889c00
-namespace ns_BSDistantTreeShader_GetTechniqueID {
 // Returns argument 1 unchanged.
 int BSDistantTreeShader_GetTechniqueID(int value) { return value; }
-}   // namespace ns_BSDistantTreeShader_GetTechniqueID
 
 // @f4 0x142889c10
 void BSShader_DeleteShaders();
@@ -247,14 +241,12 @@ void BSDistantTreeShader_Shutdown(void)
 }
 
 // @f4 0x142889c20
-namespace ns_BSDistantTreeShader_lambda_3060215c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSDistantTreeShader_lambda_3060215c_ctor
 
 // @f4 0x142889c30
 namespace ns_BSDistantTreeShader_lambda_3060215c_operator_call {

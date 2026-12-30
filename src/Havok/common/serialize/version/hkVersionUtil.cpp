@@ -14,7 +14,6 @@ const char* hkVersionUtil_getCurrentVersion()
 }
 
 // @f4 0x1417f9e40
-namespace ns_hkVersionUtil_renameMember {
 struct Range {
     uint8_t data[0x10];
 };
@@ -45,7 +44,6 @@ void hkVersionUtil_renameMember(uint64_t oldObj, uint64_t oldName, uint64_t newO
     void* second = hkClassMemberAccessor_asRaw(&rangeB);
     hkString_memCpy(second, first, mode);
 }
-}   // namespace ns_hkVersionUtil_renameMember
 
 // @f4 0x1417fa070
 extern unsigned char hkContainerHeapAllocator_s_alloc[];

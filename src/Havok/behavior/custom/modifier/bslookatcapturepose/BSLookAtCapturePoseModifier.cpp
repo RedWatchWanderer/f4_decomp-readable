@@ -87,7 +87,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSLookAtCapturePoseModifier_cloneNode
 
 // @f4 0x141f6c260
-namespace ns_BSLookAtCapturePoseModifier_activate {
 // Copies the byte at +0x5C into the byte at +0x5D.
 // src: reasoned name
 
@@ -105,7 +104,6 @@ void ByteLagCopy::Apply()
 {
     m_target = m_source;
 }
-}   // namespace ns_BSLookAtCapturePoseModifier_activate
 
 // @f4 0x141f6c270
 class BSLookAtCapturePoseModifier;

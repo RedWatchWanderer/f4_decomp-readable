@@ -78,7 +78,6 @@ NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter(float afPreferr
 #pragma push_macro("LocalBSFastNavmeshTriLocation")
 #pragma push_macro("LocalBSTObjectArenaHeapAlloc")
 #pragma push_macro("LocalBSTObjectArena")
-namespace ns_CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation {
 // addr: 0x140784b90
 // src: Fallout CopyConstructNodeHelper<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle>::Create (PC_PDB_2019 0x140784b90)
 // Shared/Pathfinding/Searches/NavMeshSearchClosePoint.cpp
@@ -164,7 +163,6 @@ NavNode* CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation(LocalCopyConstr
     const LocalBSFastNavmeshTriLocation& rData = apThis->rNode;
     return new (apThis->rHeap.Reserve()) NavNode(rData);
 }
-}   // namespace ns_CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation
 #pragma pop_macro("LocalAStarNode")
 #pragma pop_macro("LocalBSFastNavmeshEdgeHandle")
 #pragma pop_macro("LocalBSFastNavmeshTriLocation")

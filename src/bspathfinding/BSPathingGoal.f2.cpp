@@ -6,7 +6,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x142503660
-namespace ns_BSPathingGoal_GetZAngle {
 
 struct Target
 {
@@ -50,7 +49,6 @@ float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) con
     }
     return result;
 }
-}   // namespace ns_BSPathingGoal_GetZAngle
 
 // @f4 0x142503730
 namespace ns_BSPathingGoal_ComputeTargetAngle {

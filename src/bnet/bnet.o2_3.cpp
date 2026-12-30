@@ -52,7 +52,6 @@ const char* bnet_EndpointRootPath(int server, bool useServicePath)
 }
 
 // @f4 0x1425e6b60
-namespace ns_bnet_GetDependencies {
 namespace BSPlatform {
     // src: reasoned name from neighboring BSPlatform::BNetResult async request handlers
     std::bitset<32> ClassifyBNetResult(int aiResult)
@@ -88,7 +87,6 @@ namespace BSPlatform {
         return flags;
     }
 }
-}   // namespace ns_bnet_GetDependencies
 
 // @f4 0x1425e6bf0
 // Returns the name of an online service from its id (the Bethesda.net service list: Main, Beam, Session, ...),

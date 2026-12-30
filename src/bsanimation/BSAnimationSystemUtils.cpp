@@ -109,14 +109,12 @@ const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID(
 }   // namespace ns_AnimationSystemUtils_GetDirectoryFileID
 
 // @f4 0x1414aebb0
-namespace ns_BSAnimationSystemUtils_lambda_ec530963_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_ctor
 
 // @f4 0x1414aebc0
 namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call {

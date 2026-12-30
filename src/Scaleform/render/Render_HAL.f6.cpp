@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142335e50
-namespace ns_Scaleform_Render_HAL_beginDisplay {
 namespace Scaleform
 {
 class String
@@ -277,4 +276,3 @@ void HAL::beginDisplay(BeginDisplayData* data)
 }
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_HAL_beginDisplay

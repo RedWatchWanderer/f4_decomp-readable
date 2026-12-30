@@ -796,7 +796,6 @@ hkResult hkMeshVertexBufferUtil::setElementIntArray(const hkMeshVertexBuffer::Lo
 }   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray
 
 // @f4 0x142001590
-namespace ns_hkMeshVertexBufferUtil_setElementIntArray_2 {
 struct ArgumentSlot
 {
     int64_t value;
@@ -822,7 +821,6 @@ void* hkMeshVertexBufferUtil_setElementIntArray_2(void* object, const CallFrame*
     hkMeshVertexBufferUtil_setElementIntArray(object, &frame, index, arg6);
     return object;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray_2
 
 // @f4 0x1420016a0
 namespace ns_hkMeshVertexBufferUtil_stridedCopy {
@@ -2003,7 +2001,6 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 }   // namespace ns_hkMeshVertexBufferUtil_cloneBuffer
 
 // @f4 0x1420034c0
-namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToUint8 {
 struct ChannelLayout
 {
     uint8_t* data;
@@ -2120,10 +2117,8 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const ChannelLayout* source
     }
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToUint8
 
 // @f4 0x1420036b0
-namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToInt16 {
 struct hkMeshVertexBufferBuffer
 {
     char* m_start;
@@ -2154,10 +2149,8 @@ void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuf
         }
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToInt16
 
 // @f4 0x142003730
-namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8Dword {
 struct VertexBuf {
     void* pData;           // +0x00
     int Stride;            // +0x08
@@ -2184,7 +2177,6 @@ void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
         }
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8Dword
 
 // @f4 0x1420037d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2621,7 +2613,6 @@ void hkMeshVertexBufferUtil_convertUint8ToInt16(
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToInt16
 
 // @f4 0x142003e50
-namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint16 {
 struct StringRow
 {
     uint8_t* data;
@@ -2669,7 +2660,6 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
         sourceData += sourceStride;
     } while (--row != 0);
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint16
 
 // @f4 0x142003ee0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2879,7 +2869,6 @@ void hkMeshVertexBufferUtil_convertInt16ToUint8(const hkMeshVertexBufferUtilBuff
 }   // namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8
 
 // @f4 0x142004100
-namespace ns_hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats {
 struct FloatBuffer
 {
     float* data;
@@ -2915,7 +2904,6 @@ void hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(FloatBuffer* s
         dstData += dstStep;
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats
 
 // @f4 0x142004230
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -3,11 +3,9 @@
 #include "Setting.h"
 
 // @f4 0x142b3da10
-namespace ns_init_fAvoidNodeCostSC {
 // src: PC_PDB_2019 0x142b3da10: fAvoidNodeCostSC. One definition, two functions: its dynamic initializer 0x142b3da10 and its atexit
 // destructor 0x142c036c0.
 SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
-}   // namespace ns_init_fAvoidNodeCostSC
 
 // @f4 0x142b3daf0
 namespace ns_init_fAvoidanceTimeDeltaSC {

@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x140833c90
-namespace ns_GetWeaponGripConnectParent {
 class BSFixedString
 {
 public:
@@ -141,4 +140,3 @@ void GetWeaponGripConnectParent(void* root, void* key, const char* text, void** 
             *result = table->BSConnectPoint_Parents_FindMatch_BSFixedString(BSFixedString(text), 0);
     }
 }
-}   // namespace ns_GetWeaponGripConnectParent

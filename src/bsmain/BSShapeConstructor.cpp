@@ -429,7 +429,6 @@ void BSRoundedConeSupportFunctor::operator()(NiPoint3& arVertex) const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x141d089b0
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float {
 struct Object;
 struct Elem1_8;
 
@@ -463,7 +462,6 @@ unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Objec
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float
 
 // @f4 0x141d08a40
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add_bool {

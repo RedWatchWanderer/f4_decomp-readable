@@ -93,7 +93,6 @@ bool TESTopicInfo_lambda_4b841932_operator_call(void* unused, Record** recordSlo
 }   // namespace ns_TESTopicInfo_lambda_4b841932_operator_call
 
 // @f4 0x14061f040
-namespace ns_TESTopicInfo_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -117,10 +116,8 @@ int TESTopicInfo_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unuse
     }
     return true;
 }
-}   // namespace ns_TESTopicInfo_lambda_b4f61d57_operator_call
 
 // @f4 0x14061f0a0
-namespace ns_TESTopicInfo_lambda_8070c6ed_operator_call {
 // TESTopicInfo_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -150,7 +147,6 @@ uint32_t Callback::TESTopicInfo_lambda_8070c6ed_operator_call(void* a_key, Item*
     }
     return 1;
 }
-}   // namespace ns_TESTopicInfo_lambda_8070c6ed_operator_call
 
 // @f4 0x14061f100
 namespace ns_ResponseListWrapper_ClearResponseList {
@@ -1299,7 +1295,6 @@ void TESTopicInfo::GetFormDetailedString()
 }   // namespace ns_TESTopicInfo_GetFormDetailedString
 
 // @f4 0x140620d80
-namespace ns_TESTopicInfo_GetTopicType {
 struct TESTopicInfo_GetTopicType_Info
 {
     uint32_t value;
@@ -1329,7 +1324,6 @@ uint32_t TESTopicInfo_GetTopicType_Object::TESTopicInfo_GetTopicType() const
         return pTopicSubtypeData_0_eType[data->type].value;
     return 8;
 }
-}   // namespace ns_TESTopicInfo_GetTopicType
 
 // @f4 0x140620db0
 namespace ns_TESTopicInfo_SetInfoIndex {
@@ -2657,7 +2651,6 @@ void TESTopicInfo::SetChallengeLevel(CHARISMA_CHALLENGE_DIFFICULTY aueLevel)
 }   // namespace ns_TESTopicInfo_SetChallengeLevel
 
 // @f4 0x140621c80
-namespace ns_TESTopicInfo_IsRepeatableSpeechChallenge {
 // Returns the current state value.  src: reasoned name
 extern "C" int TESTopicInfo_GetChallengeLevel(void);
 
@@ -2677,7 +2670,6 @@ bool TESTopicInfo_IsRepeatableSpeechChallenge()
     }
     return flag;
 }
-}   // namespace ns_TESTopicInfo_IsRepeatableSpeechChallenge
 
 // @f4 0x140621d50
 namespace ns_TESTopicInfo_SetSuccessLevel {
@@ -4816,7 +4808,6 @@ uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWra
 }   // namespace ns_TESTopicInfo_CloneResponseList
 
 // @f4 0x140623130
-namespace ns_TESTopicInfo_CheckCondition {
 // Reasoned: TESTopicInfo_CheckCondition_bool with a scratch output it does not use.
 struct TESTopicInfo_CheckCondition_Object
 {
@@ -4829,7 +4820,6 @@ void* TESTopicInfo_CheckCondition_Object::TESTopicInfo_CheckCondition(void* a, v
     uint32_t scratch;
     return TESTopicInfo_CheckCondition_bool(&scratch, a, b);
 }
-}   // namespace ns_TESTopicInfo_CheckCondition
 
 // @f4 0x140623150
 namespace ns_TESTopicInfo_CheckCondition_bool {
@@ -5549,7 +5539,6 @@ void* TESTopicInfo_GetResponseList(Node* object, void* value)
 }   // namespace ns_TESTopicInfo_GetResponseList
 
 // @f4 0x140623e80
-namespace ns_TESTopicInfo_lambda_0d339d89_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -5569,10 +5558,8 @@ int TESTopicInfo_lambda_0d339d89_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESTopicInfo_lambda_0d339d89_operator_call
 
 // @f4 0x140623eb0
-namespace ns_TESTopicInfo_lambda_0d339d89_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -5592,10 +5579,8 @@ int TESTopicInfo_lambda_0d339d89_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESTopicInfo_lambda_0d339d89_helper_func_cdecl
 
 // @f4 0x140623ef0
-namespace ns_TESTopicInfo_lambda_fa85ed97_operator_call {
 // The object that is configured by the two calls.  src: reasoned name
 struct ConfigObject;
 
@@ -5622,7 +5607,6 @@ int ConfigureObject(ConfigOwner* self, ConfigArg* arg, void* value)
     BGSSaveGameBuffer_SaveDataEndian(*self->object, value, 4, 4, 0);
     return 1;
 }
-}   // namespace ns_TESTopicInfo_lambda_fa85ed97_operator_call
 
 // @f4 0x140623ff0
 namespace ns_TESTopicInfo_lambda_ffc574ff_operator_call {
@@ -5729,7 +5713,6 @@ bool TESTopicInfo_lambda_85a41eee_helper_func_cdecl(ManagedObject* const& object
 }   // namespace ns_TESTopicInfo_lambda_85a41eee_helper_func_cdecl
 
 // @f4 0x140624240
-namespace ns_BSCRC32_CRC_TESTopicInfo {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5741,7 +5724,6 @@ uint32_t BSCRC32_CRC_TESTopicInfo(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESTopicInfo
 
 // @f4 0x140624260
 namespace ns_BSCRC32_CRC_TESTopicInfo_BSIntToType {
@@ -6517,7 +6499,6 @@ bool BSTScatterTableKernel_GetAt_TESTopicInfo(Table* t, Entry* entries, uint32_t
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo
 
 // @f4 0x140624d50
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BSTArray_TESTopicInfo {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BSTArray_TESTopicInfo(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -6543,10 +6524,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BSTArray_TES
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BSTArray_TESTopicInfo
 
 // @f4 0x140624dc0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -6572,7 +6551,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutp
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo
 
 // @f4 0x140624e30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_TESActorBase_TESTopicInfo {
@@ -6628,7 +6606,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_TESActorBase
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_TESActorBase_TESTopicInfo
 
 // @f4 0x140624ea0
-namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_2 {
 struct BSTScatterTableKernel_GetAt_TESTopicInfo_2_Entry {
     uint64_t key;
     uint64_t value;
@@ -6664,7 +6641,6 @@ bool BSTScatterTableKernel_GetAt_TESTopicInfo_2(BSTScatterTableKernel_GetAt_TEST
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_2
 
 // @f4 0x140624f10
 namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor {
@@ -9799,7 +9775,6 @@ int BSContainer_HashMapDeleter_operator_call_TESTopicInfo(void*, void*, ArrayObj
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESTopicInfo
 
 // @f4 0x1406296c0
-namespace ns_TopicResultCallBack_operator_call {
 void TESObjectREFR_AdvanceDialogueMenu();
 
 void TopicResultCallBack_operator_call(void)
@@ -9807,7 +9782,6 @@ void TopicResultCallBack_operator_call(void)
     TESObjectREFR_AdvanceDialogueMenu();
     return;
 }
-}   // namespace ns_TopicResultCallBack_operator_call
 
 // @f4 0x1406296d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopicInfo_BSTScatterTableDefaultKVStorage_TESTopicInfo {
@@ -10492,7 +10466,6 @@ void BSTScatterTableKernel_ConstructEntry_TESTopicInfo_BSFixedString(DataNode* o
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESTopicInfo_BSFixedString
 
 // @f4 0x14062a370
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10551,7 +10524,6 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack(
         tmp.ptr = old;
     }
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack
 
 // @f4 0x14062a400
 namespace ns_ConcreteFormFactory_TESTopicInfo_79_Create {
@@ -10940,7 +10912,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_B
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BSTArray_TESTopicInfo_2
 
 // @f4 0x14062aa10
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo_2 {
 struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo_2_Entry {
     uint64_t key;
     uint64_t value;
@@ -10972,7 +10943,6 @@ BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TE
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_BGSSoundOutput_TESTopicInfo_2
 
 // @f4 0x14062aa70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopicInfo_TESActorBase_TESTopicInfo_2 {
@@ -11239,7 +11209,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESTopicInfo_12(ScatterTable24* tabl
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_12
 
 // @f4 0x14062ad00
-namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -11269,7 +11238,6 @@ bool BSTScatterTableBase_GetAtImpl_TESTopicInfo_uint(uint8_t* self, const uint64
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_uint
 
 // @f4 0x14062ada0
 namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_BSTScatterTableHeapAllocator {
@@ -11445,7 +11413,6 @@ bool BSTScatterTableBase_GetAtImpl_TESActorBase(HashMap* map, const uint64_t* ke
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESActorBase
 
 // @f4 0x14062b020
-namespace ns_BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -11475,7 +11442,6 @@ bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA(uint8_t* self, cons
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA
 
 // @f4 0x14062b0c0
 namespace ns_BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA {
@@ -11616,7 +11582,6 @@ bool BSTScatterTableBase_GetAtImpl_TESTopicInfo_BSFixedString(HashTable* table, 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_BSFixedString
 
 // @f4 0x14062b2a0
-namespace ns_BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_DIFFICULTY {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -11646,10 +11611,8 @@ bool BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_DIFFICULTY(uint8_t* self, 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_DIFFICULTY
 
 // @f4 0x14062b340
-namespace ns_BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_SUCCESS {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -11679,7 +11642,6 @@ bool BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_SUCCESS(uint8_t* self, con
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_CHARISMA_CHALLENGE_SUCCESS
 
 // @f4 0x14062b3e0
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TopicResultCallBack {
@@ -12336,10 +12298,8 @@ void BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_SUCCESS()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_SUCCESS
 
 // @f4 0x14062be60
-namespace ns_TESQuest_QConditionsConst {
 struct Obj { char m_pad[1]; };
 Obj* TESQuest_QConditionsConst(Obj* self) { return (Obj*)((char*)self + 0x190); }
-}   // namespace ns_TESQuest_QConditionsConst
 
 // @f4 0x14062be70
 namespace ns_BSTHashMapBase_QContainsKey_TESTopicInfo {
@@ -14749,7 +14709,6 @@ bool BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_BSTSc
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_BSTScatterTableHeapAllocator
 
 // @f4 0x14062ed60
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack {
 // Replaces the handler stored at +0x58, handing the previous one to the new handler first.
 
 struct Handler58
@@ -14784,7 +14743,6 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack
 	}
 	a_this->current = a_new;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack
 
 // @f4 0x14062f5e0
 namespace ns_PAFinder_VisitStringsImpl {
@@ -15056,7 +15014,6 @@ void init_DEG_1_TESTopicInfo()
 }   // namespace ns_init_DEG_1_TESTopicInfo
 
 // @f4 0x1429d8a50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTopicInfo {
 extern unsigned char EmptyIdentifierSC_TESTopicInfo[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15064,7 +15021,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopicInfo()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTopicInfo, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTopicInfo
 
 // @f4 0x1429d8a60
 namespace ns_init_InfoMapLock {

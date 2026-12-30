@@ -78,7 +78,6 @@ void init_DefaultMovementParametersS()
 }   // namespace ns_init_DefaultMovementParametersS
 
 // @f4 0x142aa4f00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor {
 extern unsigned char EmptyIdentifierSC_Actor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -86,7 +85,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Actor()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Actor, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor
 
 // @f4 0x142aa4f10
 namespace ns_init_FXPickBoneBaseName {
@@ -155,7 +153,6 @@ void InitializeFXPickEndNodeFixedString()
 }   // namespace ns_init_FXPickEndBaseName
 
 // @f4 0x142aa4fd0
-namespace ns_init_GetUpDownwardVelocity {
 extern __m128 xmm_00000000bf8000000000000000000000;
 extern __m128 GetUpDownwardVelocity;
 
@@ -163,7 +160,6 @@ extern __m128 GetUpDownwardVelocity;
 void init_GetUpDownwardVelocity() {
     GetUpDownwardVelocity = xmm_00000000bf8000000000000000000000;
 }
-}   // namespace ns_init_GetUpDownwardVelocity
 
 // @f4 0x142aa4fe0
 namespace ns_init_ManualGraphChange {
@@ -183,7 +179,6 @@ void InitializeBManualGraphChangeFixedString()
 }   // namespace ns_init_ManualGraphChange
 
 // @f4 0x142aa5010
-namespace ns_init_MinDynamicMotionLinVel {
 extern __m128 xmm_000000003f0000000000000000000000;
 extern __m128 MinDynamicMotionLinVel;
 
@@ -191,7 +186,6 @@ extern __m128 MinDynamicMotionLinVel;
 void init_MinDynamicMotionLinVel() {
     MinDynamicMotionLinVel = xmm_000000003f0000000000000000000000;
 }
-}   // namespace ns_init_MinDynamicMotionLinVel
 
 // @f4 0x142aa5020
 namespace ns_init_bActorSelfShadowing {
@@ -602,7 +596,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor
 
 // @f4 0x142bdcfb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -621,43 +614,34 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor
 
 // @f4 0x142bdd010
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor
 
 // @f4 0x142bdd020
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 
 // @f4 0x142bdd030
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor
 
 // @f4 0x142bdd040
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor
 
 // @f4 0x142bdd050
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -667,31 +651,25 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor()
 }
 
 // @f4 0x142bdd060
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor
 
 // @f4 0x142bdd070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Actor
 
 // @f4 0x142bdd080
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Actor
 
 // @f4 0x142bdd090
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_Actor {
@@ -704,24 +682,20 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_Actor
 
 // @f4 0x142bdd0a0
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Actor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_Actor;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM_Actor() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_Actor); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Actor
 
 // @f4 0x142bdd0b0
-namespace ns_atexit_AttachReference_BGSAttachReferenceEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachReference_BGSAttachReferenceEventSource;
 void BSTEventSource_AttachReference_Event_dtor(void *object);
 
 void atexit_AttachReference_BGSAttachReferenceEventSource() { BSTEventSource_AttachReference_Event_dtor(&AttachReference_BGSAttachReferenceEventSource); }
-}   // namespace ns_atexit_AttachReference_BGSAttachReferenceEventSource
 
 // @f4 0x142bdd0c0
 namespace ns_atexit_DefaultMovementParametersS {

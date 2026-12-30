@@ -168,7 +168,6 @@ bhkCharacterProxy::~bhkCharacterProxy()
 }   // namespace ns_bhkCharacterProxy_dtor
 
 // @f4 0x141e1d040
-namespace ns_bhkCharacterProxy_GethknpBSWorld {
 // The physics world a proxy runs in; this code only reads the previous AABB data.
 struct PhysicsWorld
 {
@@ -198,20 +197,16 @@ const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
         return world->previousAabbs;
     return world;
 }
-}   // namespace ns_bhkCharacterProxy_GethknpBSWorld
 
 // @f4 0x141e1d060
-namespace ns_bhkCharacterProxy_GethknpBSWorldRw {
 struct Obj {
     char m_pad_0x0[0x10];
     char* m_value;
 };
 
 void* bhkCharacterProxy_GethknpBSWorldRw(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x38) : 0; }
-}   // namespace ns_bhkCharacterProxy_GethknpBSWorldRw
 
 // @f4 0x141e1d080
-namespace ns_bhkCharacterProxy_CleanUp {
 extern __declspec(thread) volatile int etMemContextS[1];
 
 struct ProxyBase
@@ -234,7 +229,6 @@ void bhkCharacterProxy_CleanUp(Proxy* self)
     etMemContextS[0] = saved;
     self->base.v02();
 }
-}   // namespace ns_bhkCharacterProxy_CleanUp
 
 // @f4 0x141e1d0c0
 namespace ns_bhkCharacterProxy_SyncCharCollectorBodyId {
@@ -424,7 +418,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpBSCharacterProxy_scalar_deleting_dtor
 
 // @f4 0x142b14ce0
-namespace ns_init_bhkCharacterProxy_ms_RTTI {
 
 extern NiRTTI bhkCharacterProxy_ms_RTTI;
 extern NiRTTI NiObject_ms_RTTI;
@@ -436,7 +429,6 @@ void init_bhkCharacterProxy_ms_RTTI()
 {
     NiRTTI_ctor(&bhkCharacterProxy_ms_RTTI, "bhkCharacterProxy", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_bhkCharacterProxy_ms_RTTI
 
 // @f4 0x142b14d00
 extern float fHk2BSScaleSC_bhkCharacterProxy;

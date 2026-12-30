@@ -1823,7 +1823,6 @@ bool CombatUtilities::CheckNavmeshLocation(
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1410b67d0
-namespace ns_CombatUtilities_CalculateAnticipatedDistance {
 // Reasoned: the square root of the squared length (CombatUtilities_CalculateAnticipatedDistanceSquared).
 struct CombatUtilities_CalculateAnticipatedDistance_Vector
 {
@@ -1835,7 +1834,6 @@ float CombatUtilities_CalculateAnticipatedDistance_Vector::CombatUtilities_Calcu
 {
     return sqrtf(CombatUtilities_CalculateAnticipatedDistanceSquared());
 }
-}   // namespace ns_CombatUtilities_CalculateAnticipatedDistance
 
 // @f4 0x1410b67f0
 namespace ns_CombatUtilities_CalculateAnticipatedDistanceSquared {

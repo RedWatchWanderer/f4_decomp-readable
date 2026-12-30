@@ -45,7 +45,6 @@
 #include "shared/EntryBase.h"
 
 // @f4 0x1407b86b0
-namespace ns_BGSTerrainChunk_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -59,10 +58,8 @@ PairB220* BGSTerrainChunk_lambda_3763db3e_ctor(PairB220* self, void* first, void
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSTerrainChunk_lambda_3763db3e_ctor
 
 // @f4 0x1407b86d0
-namespace ns_BGSTerrainChunk_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -85,17 +82,14 @@ bool HolderStub::BGSTerrainChunk_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSTerrainChunk_lambda_3763db3e_operator_call
 
 // @f4 0x1407b8710
-namespace ns_BGSTerrainChunk_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTerrainChunk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTerrainChunk_lambda_3917b636_ctor
 
 // @f4 0x1407b8720
 namespace ns_BGSTerrainChunk_lambda_3917b636_operator_call {
@@ -471,7 +465,6 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
 }   // namespace ns_BGSBtrDB_DBTraits_Create
 
 // @f4 0x1407b8be0
-namespace ns_BGSBtrDB_DBTraits_Destroy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -497,16 +490,13 @@ void BGSBtrDB_DBTraits_Destroy(void** self) {
     }
     self[0] = nullptr;
 }
-}   // namespace ns_BGSBtrDB_DBTraits_Destroy
 
 // @f4 0x1407b8c60
-namespace ns_BGSBtrDB_DBTraits_IsReleasable {
 // Always reports success.
 bool BGSBtrDB_DBTraits_IsReleasable()
 {
     return true;
 }
-}   // namespace ns_BGSBtrDB_DBTraits_IsReleasable
 
 // @f4 0x1407b8c70
 namespace ns_BGSBtrDB_OutputCache {
@@ -3656,7 +3646,6 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* target)
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_c5b4623b
 
 // @f4 0x1407bb960
-namespace ns_BSTIntrusiveRBTree_Iterate_BGSTerrainChunk {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3685,7 +3674,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BGSTerrainChunk
 
 // @f4 0x1407bb9d0
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_ae42f537 {
@@ -3880,7 +3868,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightL
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft
 
 // @f4 0x1407bbd40
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRight {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3949,10 +3936,8 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRi
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRight
 
 // @f4 0x1407bbe90
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightLeft {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4021,10 +4006,8 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightL
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightLeft
 
 // @f4 0x1407bbfe0
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -4062,7 +4045,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight
 
 // @f4 0x1407bc050
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
@@ -4117,13 +4099,11 @@ void* Owner::BSResource_StreamRequestGetStreamKey_BGSTerrainChunk()
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk
 
 // @f4 0x1407bc0e0
-namespace ns_std_move_BGSTerrainChunk {
 // Returns the object it was handed unchanged.
 void* std_move_BGSTerrainChunk(void* object)
 {
     return object;
 }
-}   // namespace ns_std_move_BGSTerrainChunk
 
 // @f4 0x1407bc0f0
 namespace ns_BSTObjectArena_ctor_BGSTerrainChunk {
@@ -4290,7 +4270,6 @@ EntryDBBase::EntryDBBase()
 }   // namespace ns_BSResource_EntryDBBase_ctor_BGSBtrDB
 
 // @f4 0x1407bc370
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk {
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk(void* apThis)
@@ -4298,7 +4277,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk
 
 // @f4 0x1407bc390
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk {
@@ -4336,7 +4314,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk
 
 // @f4 0x1407bc570
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x2000];
@@ -4361,7 +4338,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk()
     count2180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk
 
 // @f4 0x1407bc5b0
 namespace ns_BSResource_REntryCache_ctor_BGSTerrainChunk {
@@ -4805,7 +4781,6 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB
 
 // @f4 0x1407bcd70
-namespace ns_NiPointer_BSLightingShaderProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4839,7 +4814,6 @@ RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self,
 
     return self;
 }
-}   // namespace ns_NiPointer_BSLightingShaderProperty_operator_assign
 
 // @f4 0x1407bcdb0
 namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk {
@@ -5667,7 +5641,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* 
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk
 
 // @f4 0x1407bd8f0
-namespace ns_BSTObjectArena_Begin_BGSTerrainChunk {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5695,7 +5668,6 @@ Cursor* BSTObjectArena_Begin_BGSTerrainChunk(Container* container, Cursor* resul
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSTerrainChunk
 
 // @f4 0x1407bd960
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSBtrDB {
@@ -8561,13 +8533,11 @@ void BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk(Object* apThis, unsig
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk
 
 // @f4 0x1407c0d20
-namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_UserFlush {
 // Virtual slot 5 of BSResource::EntryDB<BGSBtrDB::DBTraits>: a stub that returns zero.
 int BSResource_EntryDB_BGSBtrDB_DBTraits_UserFlush()
 {
 	return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_UserFlush
 
 // @f4 0x1407c0d30
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor {

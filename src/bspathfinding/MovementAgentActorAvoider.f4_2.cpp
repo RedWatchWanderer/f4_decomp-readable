@@ -8,7 +8,6 @@
 #include "types/MovementAgent.h"
 
 // @f4 0x142543c00
-namespace ns_MovementAgentActorAvoider_dtor {
 // MovementAgentActorAvoider_dtor: 240 bytes.
 // Real name (PC_PDB_2019): MovementAgentActorAvoider::~MovementAgentActorAvoider
 // Declaration: virtual MovementAgentActorAvoider::~MovementAgentActorAvoider()
@@ -112,4 +111,3 @@ MovementAgentActorAvoider::~MovementAgentActorAvoider()
         pRegisterInterface = 0;
     }
 }
-}   // namespace ns_MovementAgentActorAvoider_dtor

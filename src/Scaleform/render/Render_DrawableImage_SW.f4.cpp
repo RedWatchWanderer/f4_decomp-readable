@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1423fcd00
-namespace ns_Scaleform_Render_DICommand_FloodFill_ExecuteSW {
 // src: PC_PDB_2019 0x1423fcd00 (function name, parameter names)
 // src: PDB 1.10.155 (class templates, structs, members and layout of the stand-in types; the gaps and virtual slots are named by offset)
 namespace Scaleform
@@ -635,4 +634,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_DICommand_FloodFill_ExecuteSW

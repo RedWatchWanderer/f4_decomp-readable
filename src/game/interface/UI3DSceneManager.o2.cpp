@@ -15,7 +15,6 @@
 #include "types/ImageSpaceModifierInstance.h"
 
 // @f4 0x1412b5fd0
-namespace ns_UI3DSceneManager_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 
@@ -87,7 +86,6 @@ UI3DSceneManager::UI3DSceneManager()
     std::memset(arr30, 0, sizeof(arr30));
     InitLightingSchemes();
 }
-}   // namespace ns_UI3DSceneManager_ctor
 
 // @f4 0x1412b7bf0
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add {
@@ -113,7 +111,6 @@ uint32_t ImageSpaceModifierInstanceNiPtrArray::Add(const NiPointer<ImageSpaceMod
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add
 
 // @f4 0x1412b7c60
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -134,7 +131,6 @@ uint32_t BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add(UInt32Array* 
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add
 
 // @f4 0x1412b7cc0
 namespace ns_BSTArray_AddUninitialized_ImageSpaceModifierInstance {

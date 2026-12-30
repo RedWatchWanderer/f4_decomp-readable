@@ -11,7 +11,6 @@
 #include "types/BGSKeyword.h"
 
 // @f4 0x14072c530
-namespace ns_TESConditionItem_IsTrue_ConditionCheckParams {
 enum ENUM_COMPARISON_CONDITION {};
 
 enum CONDITIONITEMOBJECT
@@ -594,4 +593,3 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     }
     return bResult;
 }
-}   // namespace ns_TESConditionItem_IsTrue_ConditionCheckParams

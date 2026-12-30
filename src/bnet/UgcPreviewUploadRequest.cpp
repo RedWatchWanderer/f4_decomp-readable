@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x14263ddc0
-namespace ns_bnet_UgcPreviewUploadRequest_ctor {
 struct Object;
 
 struct Object
@@ -22,4 +21,3 @@ Object* bnet_UgcPreviewUploadRequest_ctor(Object* apThis, unsigned __int64 auiAr
 	apThis->pVtable = bnet_UgcPreviewUploadRequest_vftable;
 	return apThis;
 }
-}   // namespace ns_bnet_UgcPreviewUploadRequest_ctor

@@ -45,7 +45,6 @@ bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(JSONField*
 }   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool
 
 // @f4 0x1426e1a50
-namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -63,7 +62,6 @@ extern "C" TargetStruct* bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor(Targ
 
     return self;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor
 
 // @f4 0x1426e1b10
 void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(void* a, void* b, void* c, void* d, bool flag);

@@ -5612,14 +5612,12 @@ void ProcessLoadedCells(void* world)
 }
 
 // @f4 0x1400fec90
-namespace ns_TES_IncrementPlaceableWaterCount {
 // inc dword ptr [rcx + 0x120]. // src: reasoned name
 
 void TES_IncrementPlaceableWaterCount(void* self, void* a2)
 {
     ++(*(int *)&((fields::TES *)self)->iPlaceableWaterCount);
 }
-}   // namespace ns_TES_IncrementPlaceableWaterCount
 
 // @f4 0x1400feca0
 namespace ns_TES_DecrementPlaceableWaterCount {
@@ -8124,7 +8122,6 @@ int TES_lambda_563a471e_operator_call(Context* context, Item** slot)
 }   // namespace ns_TES_lambda_563a471e_operator_call
 
 // @f4 0x1401013f0
-namespace ns_TES_lambda_563a471e_helper_func_cdecl {
 // Reasoned: runs TESObjectREFR_Events_SendInitScript when the reference holds an object; returns 1.
 struct TES_lambda_563a471e_helper_func_cdecl_Ref
 {
@@ -8139,7 +8136,6 @@ uint32_t TES_lambda_563a471e_helper_func_cdecl_Ref::TES_lambda_563a471e_helper_f
         TESObjectREFR_Events_SendInitScript();
     return 1;
 }
-}   // namespace ns_TES_lambda_563a471e_helper_func_cdecl
 
 // @f4 0x140101420
 namespace ns_TES_lambda_9f930c2e_operator_call {
@@ -10744,7 +10740,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_LeftRight
 
 // @f4 0x140104e40
-namespace ns_BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -10770,7 +10765,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     }
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_RightLeft
 
 // @f4 0x140107000
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences {

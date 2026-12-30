@@ -8,7 +8,6 @@
 #include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140699d50
-namespace ns_ActorCause_GetActorCauseByID {
 // addr: 0x140699d50
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -99,4 +98,3 @@ LocalActorCause* LocalActorCause::ActorCause_GetActorCauseByID(int aiActorCauseI
     }
     return 0;
 }
-}   // namespace ns_ActorCause_GetActorCauseByID

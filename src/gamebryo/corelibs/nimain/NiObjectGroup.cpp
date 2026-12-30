@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bc9a10
-namespace ns_NiObjectGroup_ctor {
 extern "C" void* NiMalloc_uint64(uint32_t size);
 
 struct NiObjectGroup_ctor_Struct {
@@ -28,10 +27,8 @@ extern "C" NiObjectGroup_ctor_Struct* NiObjectGroup_ctor(NiObjectGroup_ctor_Stru
     self->unk10 = data;
     return self;
 }
-}   // namespace ns_NiObjectGroup_ctor
 
 // @f4 0x141bc9a60
-namespace ns_NiObjectGroup_dtor {
 class PinnedArrayAllocator;
 void NiFree_NiMemoryDefines(PinnedArrayAllocator* allocator);
 
@@ -49,4 +46,3 @@ void PinnedArrayAllocatorFunctor::NiObjectGroup_dtor()
 {
     NiFree_NiMemoryDefines(allocator);
 }
-}   // namespace ns_NiObjectGroup_dtor

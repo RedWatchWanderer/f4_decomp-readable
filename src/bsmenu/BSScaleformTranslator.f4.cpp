@@ -7,7 +7,6 @@
 #include "Setting.h"
 
 // @f4 0x1422e74f0
-namespace ns_BSScaleformTranslator_Translate {
 // src: PC_PDB_2019 (BSFixedStringWCS, the engine's interned wide string handle; 8 bytes)
 class BSFixedStringWCS {
 public:
@@ -132,7 +131,6 @@ void BSScaleformTranslator::Translate(TranslateInfo* ptranslateInfo)
         ptranslateInfo->SetResult(pkey);
     }
 }
-}   // namespace ns_BSScaleformTranslator_Translate
 
 // @f4 0x142b24340
 namespace ns_init_bWriteTranslationFile {

@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x1421e3390
-namespace ns_Scaleform_GFx_PathAllocator_ctor {
 struct Object;
 
 struct Object
@@ -23,7 +22,6 @@ Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_PathAllocator_ctor
 
 // @f4 0x1421e33b0
 namespace ns_Scaleform_GFx_PathAllocator_dtor {
@@ -449,7 +447,6 @@ bool PathAllocator::ReallocLastBlock(UByte* ptr, UInt32 oldSize, UInt32 newSize)
 }   // namespace ns_Scaleform_GFx_PathAllocator_ReallocLastBlock
 
 // @f4 0x142b1af10
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Shape {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -465,4 +462,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Shape()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Shape

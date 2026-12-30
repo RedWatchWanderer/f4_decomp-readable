@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f8c410
-namespace ns_hclStretchLinkConstraintSet_apply {
 // hclStretchLinkConstraintSet_apply: when the weight is above zero, runs one solver pass over a set of links (solveStretchLinkBatch) with the
 // weight as a SIMD scalar, timed by a Havok monitor-stream timer block.
 // Written after the Havok 2014.1.0 SDK headers (hkMonitorStream.h and .inl, hkThreadLocalData.h, hkSimdFloat32.h and
@@ -118,4 +117,3 @@ void LinkSolver::hclStretchLinkConstraintSet_apply(SolverInput* input, void* unu
         solveStretchLinkBatch(unknown28, positions, buffers, unknown20, weight);
     }
 }
-}   // namespace ns_hclStretchLinkConstraintSet_apply

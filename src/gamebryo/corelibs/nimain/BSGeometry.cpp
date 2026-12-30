@@ -93,7 +93,6 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 }
 
 // @f4 0x141bb0980
-namespace ns_BSGeometry_LoadBinary {
 uint64_t NiAVObject_LoadBinary();
 uint64_t NiBound_LoadBinary(uint64_t, uint64_t);
 uint64_t NiStream_ReadLinkID(uint64_t);
@@ -119,7 +118,6 @@ uint64_t BSGeometry_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult6);
     return callResult6;
 }
-}   // namespace ns_BSGeometry_LoadBinary
 
 // @f4 0x141bb09f0
 namespace ns_BSGeometry_LinkObject {
@@ -374,7 +372,6 @@ bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& stream)
 }   // namespace ns_BSGeometry_RegisterStreamables
 
 // @f4 0x141bb0b20
-namespace ns_BSGeometry_SaveBinary {
 uint64_t NiAVObject_SaveBinary();
 uint64_t NiBound_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface141bb0b20_31 {
@@ -448,7 +445,6 @@ uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult6);
     return callResult6;
 }
-}   // namespace ns_BSGeometry_SaveBinary
 
 // @f4 0x141bb0bb0
 class BSGeometry;
@@ -568,7 +564,6 @@ BSGeometry::BSGeometry()
 }   // namespace ns_BSGeometry_ctor
 
 // @f4 0x141bb0d20
-namespace ns_BSGeometry_SetSelectiveUpdateFlags {
 // Stand-in for BSGeometry.
 struct Geometry141bb0d20 {
     char pad000[0x108];
@@ -594,10 +589,8 @@ void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* first, bool* se
         *third = false;
     }
 }
-}   // namespace ns_BSGeometry_SetSelectiveUpdateFlags
 
 // @f4 0x141bb0d80
-namespace ns_BSGeometry_UpdateDownwardPass {
 struct ParticleTraversal {
     char base[0x10];
     uint32_t flags;
@@ -689,7 +682,6 @@ void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* tr
     if (property && (property->flags & (UINT64_C(1) << 62)) > 0)
         traversal->flags |= 0x200000;
 }
-}   // namespace ns_BSGeometry_UpdateDownwardPass
 
 // @f4 0x141bb0df0
 namespace ns_BSGeometry_UpdateSelectedDownwardPass {
@@ -1470,7 +1462,6 @@ void BSGeometry::SetSkinInstance(BSSkin::Instance* apSkinInstance)
 }   // namespace ns_BSGeometry_SetSkinInstance
 
 // @f4 0x141bb15e0
-namespace ns_BSGeometry_SetRendererData {
 // The object whose two slots are updated.  src: reasoned name
 struct HandleHolder {
     char pad00[0x148];
@@ -1486,10 +1477,8 @@ void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
     if (handle != NULL)
         self->source = *reinterpret_cast<void**>(handle);
 }
-}   // namespace ns_BSGeometry_SetRendererData
 
 // @f4 0x141bb1600
-namespace ns_BSGeometry_SetVertexDesc {
 // Reasoned: sets the value at 0x150 and mirrors it into the optional slot at 0x148.
 struct BSGeometry_SetVertexDesc_Object
 {
@@ -1507,10 +1496,8 @@ void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* v)
     if (m)
         *m = v;
 }
-}   // namespace ns_BSGeometry_SetVertexDesc
 
 // @f4 0x141bb1620
-namespace ns_BSGeometry_GetVertexDesc {
 struct Obj {
     char pad[0x148];
     void** primary;
@@ -1523,7 +1510,6 @@ void* BSGeometry_GetVertexDesc(Obj* self)
         return *self->primary;
     return self->fallback;
 }
-}   // namespace ns_BSGeometry_GetVertexDesc
 
 // @f4 0x141bb1640
 namespace ns_BSGeometry_ctor_uint64 {
@@ -1875,7 +1861,6 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141bb18a0
-namespace ns_BSGeometry_AttachProperty_NiAlphaProperty {
 class ParticleData {
 public:
     virtual void Reserved();
@@ -1902,7 +1887,6 @@ void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleDat
     if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
         previous->Destroy();
 }
-}   // namespace ns_BSGeometry_AttachProperty_NiAlphaProperty
 
 // @f4 0x141bb18e0
 class BSGeometry;
@@ -1954,7 +1938,6 @@ int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
 }
 
 // @f4 0x141bb1930
-namespace ns_NiAVObject_QHasPropController {
 // A game object whose header carries a packed bitfield at offset 0x108.
 struct FlagHolder {
     char prefix[0x108];
@@ -1966,7 +1949,6 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 {
     return (holder->flags >> 46) & 1;
 }
-}   // namespace ns_NiAVObject_QHasPropController
 
 // @f4 0x141bb1940
 // name: set/clear bit at +0x30

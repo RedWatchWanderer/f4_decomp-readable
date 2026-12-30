@@ -16,7 +16,6 @@ void cleanupLoadedObjectBSLookAtModifierBoneData() {
 }
 
 // @f4 0x141df3340
-namespace ns_BSLookAtModifierBoneData_operator_new {
 // src: PC_PDB_2019 0x141df3340
 class BSLookAtModifierBoneData {
 public:
@@ -27,7 +26,6 @@ void * BSLookAtModifierBoneData::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_BSLookAtModifierBoneData_operator_new
 
 // @f4 0x142b095a0
 extern unsigned char BSLookAtModifierBoneDataEnums[];

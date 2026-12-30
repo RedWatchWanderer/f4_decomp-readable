@@ -48,7 +48,6 @@ void Umbra_KDTraversal_Umbra_PointTraverse_1_init(Object* apThis, void*, void*, 
 }   // namespace ns_Umbra_KDTraversal_Umbra_PointTraverse_1_init
 
 // @f4 0x1428e33c0
-namespace ns_Umbra_KDTraversal_Umbra_PointTraverse_1_next {
 namespace Umbra
 {
     struct NoUserData
@@ -206,10 +205,8 @@ namespace Umbra
         return false;
     }
 }
-}   // namespace ns_Umbra_KDTraversal_Umbra_PointTraverse_1_next
 
 // @f4 0x142904a30
-namespace ns_Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_getTree {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -218,7 +215,6 @@ struct UnkObject {
 void* Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_getTree(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_getTree
 
 // @f4 0x142904b00
 namespace ns_Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_init {

@@ -4,7 +4,6 @@
 #include "types/NiAllocator.h"
 
 // @f4 0x141b3fa00
-namespace ns_NiStaticDataManager_Init {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -82,4 +81,3 @@ void NiStaticDataManager::Init(const NiInitOptions* options)
     }
     NiStaticDataManager_ms_bInitialized = true;
 }
-}   // namespace ns_NiStaticDataManager_Init

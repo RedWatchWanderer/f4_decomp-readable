@@ -91,7 +91,6 @@ int BGSAudioEffectChain_QEffectCount(Owner* p) { return p->value; }
 }   // namespace ns_BGSAudioEffectChain_QEffectCount
 
 // @f4 0x1402c9c10
-namespace ns_BGSAudioEffectChain_GetDebugID {
 struct VirtualTable {
     void* unk00;
     void* unk08;
@@ -167,7 +166,6 @@ void BGSAudioEffectChain_GetDebugID(VirtualObject* self)
     typedef void (*VirtualMethod)(VirtualObject*);
     reinterpret_cast<VirtualMethod>(base->vtable->unk1D0)(base);
 }
-}   // namespace ns_BGSAudioEffectChain_GetDebugID
 
 // @f4 0x1402c9c30
 namespace ns_BGSAudioEffectChain_ClearData {
@@ -473,7 +471,6 @@ uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(Visitor* visitor)
 }   // namespace ns_BSTArray_ForEach_BSIAudioEffectVisitorBase
 
 // @f4 0x1402ca390
-namespace ns_BSTScatterTableKernel_GetAt_BGSAudioEffectChain {
 struct TableEntry
 {
 	uint32_t key;
@@ -514,10 +511,8 @@ bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEn
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSAudioEffectChain
 
 // @f4 0x1402ca400
-namespace ns_BSTScatterTableBase_KillTable_BSIAudioEffectParameters {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn fn, bool resetCount)
@@ -545,7 +540,6 @@ void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn 
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSIAudioEffectParameters
 
 // @f4 0x1402ca490
 namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor {
@@ -1380,7 +1374,6 @@ OBJECT_TYPE GetBGSAudioEffectChainFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectType
 
 // @f4 0x1402cb0d0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1391,16 +1384,13 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(v
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters
 
 // @f4 0x1402cb0f0
-namespace ns_BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters
 
 // @f4 0x1402cb100
 // Does nothing (an empty override or callback).
@@ -1512,7 +1502,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters
 
 // @f4 0x1429c07d0
-namespace ns_init_sAudioEffectChainFactory {
 extern void* sAudioEffectChainFactory;
 extern void* ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1525,7 +1514,6 @@ void init_sAudioEffectChainFactory()
 	sAudioEffectChainFactory = ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_vftable;
 	atexit_atonexit(atexit_sAudioEffectChainFactory);
 }
-}   // namespace ns_init_sAudioEffectChainFactory
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {

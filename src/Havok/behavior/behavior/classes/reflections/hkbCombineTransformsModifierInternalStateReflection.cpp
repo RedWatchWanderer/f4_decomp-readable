@@ -87,13 +87,11 @@ void* hkbCombineTransformsModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbCombineTransformsModifierInternalState_dtor
 
 // @f4 0x141de0db0
-namespace ns_hkbCombineTransformsModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de0db0  static void* hkbCombineTransformsModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbCombineTransformsModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new
 
 // @f4 0x141de0dc0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -140,7 +138,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbCombineTransformsModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afa6b0
-namespace ns_init_hkbCombineTransformsModifierInternalStateClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -161,7 +158,6 @@ void init_hkbCombineTransformsModifierInternalStateClass() {
     hkClass_ctor(&hkbCombineTransformsModifierInternalStateClass, "hkbCombineTransformsModifierInternalState",
         &hkReferencedObjectClass_2, 0x30, 0, 0, 0, 0, &hkbCombineTransformsModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCombineTransformsModifierInternalStateClass
 
 // @f4 0x142afa720
 namespace ns_init_hkbCombineTransformsModifierInternalStateTypeInfo {

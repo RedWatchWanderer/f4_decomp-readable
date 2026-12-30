@@ -9,7 +9,6 @@
 #include "types/NiUpdateData.h"
 
 // @f4 0x141c3d5e0
-namespace ns_NiLookAtController_Update {
 class NiNode;
 class NiTimeController;
 
@@ -263,7 +262,6 @@ void NiLookAtController::Update(NiUpdateData&)
     }
     target->m_kLocal.m_Rotate = rotation;
 }
-}   // namespace ns_NiLookAtController_Update
 
 // @f4 0x142af19f0
 extern "C" float real_3f758559;

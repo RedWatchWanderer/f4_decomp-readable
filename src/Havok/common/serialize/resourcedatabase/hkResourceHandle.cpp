@@ -435,7 +435,6 @@ uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *self)
 }
 
 // @f4 0x141ef84f0
-namespace ns_hkMemoryResourceContainer_getName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -446,7 +445,6 @@ uint64_t hkMemoryResourceContainer_getName(UnkObject* obj)
 {
     return obj->unk10 & ~(uint64_t)1;
 }
-}   // namespace ns_hkMemoryResourceContainer_getName
 
 // @f4 0x141ef88c0
 namespace ns_hkMemoryResourceContainer_destroyResource {
@@ -2006,7 +2004,6 @@ template class hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_pushBack
 
 // @f4 0x141efa970
-namespace ns_hkArrayBase_hkResourceHandle_Link_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -2040,7 +2037,6 @@ LocalHashSlot* hkArrayBase_hkResourceHandle_Link_reserve(LocalHashTable* table, 
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkResourceHandle_Link_reserve
 
 // @f4 0x141efaa40
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clear {
@@ -2524,7 +2520,6 @@ int hkMemoryResourceContainer_getNumResources(Obj* p)
 }   // namespace ns_hkMemoryResourceContainer_getNumResources
 
 // @f4 0x141efaf90
-namespace ns_hkMemoryResourceContainer_getParent {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -2539,7 +2534,6 @@ public:
 void* Unk::hkMemoryResourceContainer_getParent() {
     return unk18;
 }
-}   // namespace ns_hkMemoryResourceContainer_getParent
 
 // @f4 0x141efafa0
 namespace ns_hkArrayBase_hkResourceHandle_getSize {

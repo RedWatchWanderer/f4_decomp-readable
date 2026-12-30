@@ -285,7 +285,6 @@ int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
 }   // namespace ns_hkStackTracer_CallTree_getCallStack
 
 // @f4 0x1418e4740
-namespace ns_hkStackTracer_CallTree_getCallStackSize {
 int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
 {
   int index;
@@ -299,7 +298,6 @@ int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
   }
   return index;
 }
-}   // namespace ns_hkStackTracer_CallTree_getCallStackSize
 
 // @f4 0x1418e4770
 namespace ns_hkStackTracer_CallTree_getTraces {
@@ -772,12 +770,10 @@ void hkStackTracer_getModuleInfo(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace ns_hkStackTracer_getModuleInfo
 
 // @f4 0x1418e4ed0
-namespace ns_capacityOrFlag {
 int capacityOrFlag(int apArg1)
 {
     return (apArg1 != 0 ? apArg1 : 0x80000000);
 }
-}   // namespace ns_capacityOrFlag
 
 // @f4 0x1418e4ef0
 namespace ns_dumpStackTrace {
@@ -834,7 +830,6 @@ template void hkArrayUtil::construct<hkStackTracer::CallTree::Node>(hkStackTrace
 }   // namespace ns_hkArrayUtil_construct_hkStackTracer_CallTree_Node
 
 // @f4 0x1418e4f10
-namespace ns_hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node {
 struct Element
 {
     uint64_t unk00;
@@ -847,14 +842,11 @@ void hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node(Element* destina
     for (int32_t i = 0; i < count; ++i)
         destination[i] = source[i];
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node
 
 // @f4 0x1418e4f50
-namespace ns_hkArrayUtil_destruct_hkStackTracer_CallTree_Node {
 void hkArrayUtil_destruct_hkStackTracer_CallTree_Node()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkStackTracer_CallTree_Node
 
 // @f4 0x1418e4f60
 namespace ns_hkMath_swap_hkMemoryAllocator {
@@ -1077,7 +1069,6 @@ void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMem
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt
 
 // @f4 0x1418e5120
-namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_reserve {
 struct HashTable
 {
     int unk00;
@@ -1104,7 +1095,6 @@ HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, Hash
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_reserve
 
 // @f4 0x1418e5180
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto {

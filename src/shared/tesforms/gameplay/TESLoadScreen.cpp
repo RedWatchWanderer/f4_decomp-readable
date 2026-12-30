@@ -532,7 +532,6 @@ void TESLoadScreen::InitItemImpl()
 }   // namespace ns_TESLoadScreen_InitItemImpl
 
 // @f4 0x1404dff40
-namespace ns_TESLoadScreen_CanDisplay {
 extern unsigned __int64 pPlayer_2;
 void TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -540,7 +539,6 @@ void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 {
 	TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer_2, pPlayer_2);
 }
-}   // namespace ns_TESLoadScreen_CanDisplay
 
 // @f4 0x1404dff60
 namespace ns_TESLoadScreen_IsDefaultLoadScreen {
@@ -593,14 +591,12 @@ void TESLoadScreen_GetLoadingText(Object* apArg1)
 }   // namespace ns_TESLoadScreen_GetLoadingText
 
 // @f4 0x1404dffb0
-namespace ns_TESLoadScreen_lambda_1daff324_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESLoadScreen_lambda_1daff324_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESLoadScreen_lambda_1daff324_ctor
 
 // @f4 0x1404dffc0
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1135,7 +1131,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLoadScreen()
 }
 
 // @f4 0x1429d1430
-namespace ns_init_sLoadScreenFactory {
 extern void* sLoadScreenFactory;
 extern void* ConcreteObjectFormFactory_TESLoadScreen_84_26_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1148,7 +1143,6 @@ void init_sLoadScreenFactory()
 	sLoadScreenFactory = ConcreteObjectFormFactory_TESLoadScreen_84_26_4_vftable;
 	atexit_atonexit(atexit_sLoadScreenFactory);
 }
-}   // namespace ns_init_sLoadScreenFactory
 
 // @f4 0x1429d1460
 extern "C" float fBS2HkScaleSC_TESLoadScreen;

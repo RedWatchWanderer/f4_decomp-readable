@@ -294,7 +294,6 @@ const CombatBehaviorTree* CombatBehaviorTreeManager::FindRoot(const BSFixedStrin
 }   // namespace ns_CombatBehaviorTreeManager_FindRoot
 
 // @f4 0x1410ca1b0
-namespace ns_CombatBehaviorTreeManager_FindRootNode {
 struct UnkStruct {
     uint64_t unk00;
     uint64_t unk08;
@@ -314,10 +313,8 @@ extern "C" uint64_t CombatBehaviorTreeManager_FindRootNode()
 
     return 0;
 }
-}   // namespace ns_CombatBehaviorTreeManager_FindRootNode
 
 // @f4 0x1410ca1e0
-namespace ns_CombatBehaviorTreeManager_Init {
 extern __declspec(thread) unsigned int etMemContextS;
 void CombatBehaviorTreeManager_InitializeTrees(unsigned __int64);
 void CombatBehaviorTreeManager_ValidateTrees(unsigned __int64);
@@ -330,7 +327,6 @@ void CombatBehaviorTreeManager_Init(unsigned __int64 auiArg0)
 	CombatBehaviorTreeManager_ValidateTrees(auiArg0);
 	etMemContextS = v0;
 }
-}   // namespace ns_CombatBehaviorTreeManager_Init
 
 // @f4 0x1410ca240
 namespace ns_CombatBehaviorTreeManager_InitializeTrees {
@@ -1079,7 +1075,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorParallel(Object* object)
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorParallel
 
 // @f4 0x1410ca850
-namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager {
 // Chained hash node: key, mapped value and the link to the next node in the bucket.
 struct HashChainNode {
     uint64_t key;
@@ -1118,7 +1113,6 @@ bool BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager(HashChainMap* self, H
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager
 
 // @f4 0x1410ca8f0
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager {
@@ -1249,7 +1243,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_Comb
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_CombatBehaviorTreeManager
 
 // @f4 0x1410cab20
-namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorTreeManager {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1268,7 +1261,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorTreeManager(uint64_t
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorTreeManager
 
 // @f4 0x1410cab60
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorParallel_ctor {
@@ -1427,7 +1419,6 @@ void* CombatBehaviorParallel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_CombatBehaviorParallel_scalar_deleting_dtor
 
 // @f4 0x1410cae10
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort {
 struct BehaviorStack
 {
     char* data;                 // 0x000
@@ -1442,7 +1433,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, B
 {
     CombatBehaviorParallel_Abort(stack->data + stack->frame);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort
 
 // @f4 0x1410cae20
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorTreeManager {
@@ -1514,7 +1504,6 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorParallel_Enter(Cls* s
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorParallel_Enter
 
 // @f4 0x1410cb0e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit {
 extern "C" {
     void CombatBehaviorParallel_dtor(void* param1);
 }
@@ -1530,10 +1519,8 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_se
 
     arg1_uint32[3] -= 0x20;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit
 
 // @f4 0x1410cb120
-namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1560,7 +1547,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(T
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2
 
 // @f4 0x1410cb180
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager {
@@ -1790,7 +1776,6 @@ void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorTreeManager
 
 // @f4 0x1410cb590
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
@@ -1841,7 +1826,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame(void* unus
 {
     CombatBehaviorParallel_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame
 
 // @f4 0x1410cb5b0
 namespace ns_BSTHashMapBase_SetAt_CombatBehaviorTree {
@@ -1929,7 +1913,6 @@ void BSTScatterTableBase_SetAtImpl_CombatBehaviorTreeManager_2(HashMap* map, voi
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorTreeManager_2
 
 // @f4 0x1410cb7d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update {
 struct Ptr {
     unsigned __int64 m_base;
     char m_pad_0x8[0x118];
@@ -1938,7 +1921,6 @@ struct Ptr {
 
 extern "C" void CombatBehaviorParallel_Update(unsigned __int64, Ptr*);
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update(int, Ptr* p) { CombatBehaviorParallel_Update(p->m_off + p->m_base, p); }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update
 
 // @f4 0x1410cb7e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate {
@@ -1976,7 +1958,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 
 // @f4 0x142abc200
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTreeManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1984,7 +1965,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTreeManager
 
 // @f4 0x142abc210
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTreeManager {
@@ -2070,7 +2050,6 @@ void init_DEG_1_CombatBehaviorTreeManager()
 }   // namespace ns_init_DEG_1_CombatBehaviorTreeManager
 
 // @f4 0x142abc2c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeManager {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorTreeManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2078,7 +2057,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorTreeManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeManager
 
 // @f4 0x142abc2d0
 extern float fHk2BSScaleSC_CombatBehaviorTreeManager;
@@ -2154,7 +2132,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeManager
 
 // @f4 0x142beb630
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2169,7 +2146,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager
 
 // @f4 0x142beb690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTreeManager {

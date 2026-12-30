@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1401426b0
-namespace ns_BGSMessageIcon_SetMessageIconTextureName {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -35,4 +34,3 @@ void BGSMessageIcon::SetMessageIconTextureName(char* value)
     MemoryContextScope context(98);
     bSFixedString.BSFixedString_operator_shl(value);
 }
-}   // namespace ns_BGSMessageIcon_SetMessageIconTextureName

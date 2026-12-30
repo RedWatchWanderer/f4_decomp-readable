@@ -264,7 +264,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Charac
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler
 
 // @f4 0x142aae450
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CharacterCollisionHandler {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -272,7 +271,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CharacterCollisionHandler
 
 // @f4 0x142aae460
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {
@@ -329,7 +327,6 @@ void init_DEG_1_CharacterCollisionHandler()
 }
 
 // @f4 0x142aae4d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler {
 extern unsigned char EmptyIdentifierSC_CharacterCollisionHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -337,7 +334,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CharacterCollisionHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler
 
 // @f4 0x142aae4e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CharacterCollisionHandler {

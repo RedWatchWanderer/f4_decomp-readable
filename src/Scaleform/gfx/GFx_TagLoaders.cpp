@@ -9192,7 +9192,6 @@ int BGSActionData::Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers() {
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers
 
 // @f4 0x142b15e00
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TagLoaders {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -9208,4 +9207,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TagLoaders()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TagLoaders

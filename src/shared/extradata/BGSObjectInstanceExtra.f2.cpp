@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1400414d0
-namespace ns_BGSBodyPartData_ForEachPart_lambda_efe74f4e {
 struct ValueOwner
 {
     virtual ~ValueOwner();
@@ -64,4 +63,3 @@ void SlotOwner::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor
         }
     }
 }
-}   // namespace ns_BGSBodyPartData_ForEachPart_lambda_efe74f4e

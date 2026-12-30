@@ -254,7 +254,6 @@ void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* stream)
 }
 
 // @f4 0x1408ab040
-namespace ns_CombatFlagsT_short_QFlags {
 // src: reasoned name. An object with a uint16_t field at +0x0.
 struct FieldHolder_u16_0 {
     uint16_t field;  // 0
@@ -265,10 +264,8 @@ uint16_t CombatFlagsT_short_QFlags(const FieldHolder_u16_0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatFlagsT_short_QFlags
 
 // @f4 0x1408ab050
-namespace ns_CombatFlagsT_int_QFlags {
 // src: reasoned name. An object with a uint32_t field at +0x0.
 struct FieldHolder_u32_0 {
     uint32_t field;  // 0
@@ -279,7 +276,6 @@ uint32_t CombatFlagsT_int_QFlags(const FieldHolder_u32_0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatFlagsT_int_QFlags
 
 // @f4 0x1408ab060
 namespace ns_CombatFlagsT_char_SaveGame {
@@ -376,7 +372,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs
 
 // @f4 0x142a721c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatDefs {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -384,7 +379,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatDefs
 
 // @f4 0x142a721d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs {
@@ -523,7 +517,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatDefs()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatDefs
 
 // @f4 0x142bc5940
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -538,7 +531,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs
 
 // @f4 0x142bc59a0
 // Same code as 0x140043a30 (matched). Original name unknown.

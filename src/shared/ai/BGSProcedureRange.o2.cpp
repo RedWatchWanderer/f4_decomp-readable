@@ -315,14 +315,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange
 
 // @f4 0x1429a0ab0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureRange {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureRange(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureRange
 
 // @f4 0x1429a0ac0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureRange {
@@ -629,7 +627,6 @@ void init_DEG_1_BGSProcedureRange()
 }   // namespace ns_init_DEG_1_BGSProcedureRange
 
 // @f4 0x1429a0d20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureRange {
 extern unsigned char EmptyIdentifierSC_BGSProcedureRange[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -637,7 +634,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureRange()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureRange, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureRange
 
 // @f4 0x1429a0d30
 namespace ns_init_bRangingDebugDraw {
@@ -1750,7 +1746,6 @@ void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt()
 }   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt
 
 // @f4 0x142b51d70
-namespace ns_atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IProcedure_vftable;
@@ -1760,7 +1755,6 @@ void atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange()
 {
     autoRegBGSProcedureRange = &IBSTCreator_IProcedure_vftable;
 }
-}   // namespace ns_atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange
 
 // @f4 0x142b51d80
 namespace ns_atexit_bRangingDebugDraw {

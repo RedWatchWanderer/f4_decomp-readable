@@ -56,7 +56,6 @@ ConstructedObject* CommandSummonedEffect_ctor(ConstructedObject* object)
 }   // namespace ns_CommandSummonedEffect_ctor
 
 // @f4 0x140c58a40
-namespace ns_CommandSummonedEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -93,10 +92,8 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_CommandSummonedEffect_Instantiate
 
 // @f4 0x140c58b00
-namespace ns_CommandSummonedEffect_Start {
 struct Object;
 struct Object2;
 struct Object3;
@@ -151,7 +148,6 @@ void Object::CommandSummonedEffect_Start()
         }
     }
 }
-}   // namespace ns_CommandSummonedEffect_Start
 
 // @f4 0x140c58c50
 namespace ns_CommandSummonedEffect_lambda_6503be58_operator_call {
@@ -291,7 +287,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comman
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandSummonedEffect
 
 // @f4 0x142a94cf0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CommandSummonedEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -299,7 +294,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CommandSummonedEffect
 
 // @f4 0x142a94d00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect {
@@ -359,7 +353,6 @@ void init_DEG_1_CommandSummonedEffect()
 }   // namespace ns_init_DEG_1_CommandSummonedEffect
 
 // @f4 0x142a94d70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CommandSummonedEffect {
 extern unsigned char EmptyIdentifierSC_CommandSummonedEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -367,10 +360,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CommandSummonedEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CommandSummonedEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CommandSummonedEffect
 
 // @f4 0x142a94d80
-namespace ns_init_commandSummonedRegistrar {
 extern unsigned char commandSummonedRegistrar[];
 
 void CommandSummonedEffect_Instantiate();
@@ -381,7 +372,6 @@ void init_commandSummonedRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(commandSummonedRegistrar, 10, CommandSummonedEffect_Instantiate, 0, CheckCommandSummonedTarget);
 }
-}   // namespace ns_init_commandSummonedRegistrar
 
 // @f4 0x142a94db0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandSummonedEffect {

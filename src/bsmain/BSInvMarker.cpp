@@ -22,7 +22,6 @@ uint16_t InvMarkerData::ClampRotation(float radians)
 }
 
 // @f4 0x141cfc660
-namespace ns_InvMarkerData_SetXRot {
 // A game object that caches an angle as a 16-bit milliradian count.
 struct AngleStorage {
     uint32_t reserved;
@@ -39,7 +38,6 @@ void AngleStorage::InvMarkerData_SetXRot(float radians) {
         radians -= kFullTurn;
     angle = static_cast<int16_t>(static_cast<int64_t>(radians * kUnitsPerRadian));
 }
-}   // namespace ns_InvMarkerData_SetXRot
 
 // @f4 0x141cfc6b0
 extern float NI_TWO_PI_BSInvMarker; // two pi
@@ -86,13 +84,11 @@ void InvMarkerData::SetZRot(float radians)
 }   // namespace ns_InvMarkerData_SetZRot
 
 // @f4 0x141cfc750
-namespace ns_InvMarkerData_SetScale {
 // Stores a float value through the destination pointer.
 void InvMarkerData_SetScale(float* dst, float value)
 {
     *dst = value;
 }
-}   // namespace ns_InvMarkerData_SetScale
 
 // @f4 0x141cfc760
 namespace ns_InvMarkerData_LoadBinary {
@@ -292,7 +288,6 @@ void BSInvMarker_LoadBinary(Object* self, Stream* stream)
 }   // namespace ns_BSInvMarker_LoadBinary
 
 // @f4 0x141cfca10
-namespace ns_BSInvMarker_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSInvMarker_LinkObject(void)
@@ -300,7 +295,6 @@ void BSInvMarker_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSInvMarker_LinkObject
 
 // @f4 0x141cfca20
 void NiExtraData_RegisterStreamables();
@@ -340,7 +334,6 @@ void Owner::BSInvMarker_SaveBinary(Arg* arg)
 }   // namespace ns_BSInvMarker_SaveBinary
 
 // @f4 0x141cfca70
-namespace ns_BSInvMarker_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSInvMarker_IsEqual(void)
@@ -348,7 +341,6 @@ void BSInvMarker_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSInvMarker_IsEqual
 
 // @f4 0x141cfca80
 namespace ns_BSInvMarker_CreateObject {

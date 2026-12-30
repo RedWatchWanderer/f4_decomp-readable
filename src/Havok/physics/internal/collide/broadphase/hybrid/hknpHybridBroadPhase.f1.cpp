@@ -5,7 +5,6 @@
 
 // @f4 0x14179d790
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdRayDirectionAabbBundleIntersect {
 // permuter: matched under flags: /O2 /GS /MD /GR
 // hkcdRayDirectionAabbBundleIntersect (0x14179d790, 173 bytes), hknpHybridBroadPhase.obj
 // Body ported from the Havok 2014 SDK: Source/Common/Algorithms/Intersect/hkcdIntersectRayAabb.inl:179-196
@@ -64,5 +63,4 @@ hkVector4fComparison hkcdRayDirectionAabbBundleIntersect(const hkVector4f& rayIn
 
 	return nearX.lessEqual(farX);
 }
-}   // namespace ns_hkcdRayDirectionAabbBundleIntersect
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

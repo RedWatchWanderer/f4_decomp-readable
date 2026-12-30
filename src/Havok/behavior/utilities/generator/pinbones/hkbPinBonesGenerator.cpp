@@ -154,7 +154,6 @@ void hkbPinBonesGenerator_collectBindables(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hkbPinBonesGenerator_collectBindables
 
 // @f4 0x141f51f50
-namespace ns_hkbPinBonesGenerator_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -208,7 +207,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
         }
     }
 }
-}   // namespace ns_hkbPinBonesGenerator_getChildren
 
 // @f4 0x141f52060
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);

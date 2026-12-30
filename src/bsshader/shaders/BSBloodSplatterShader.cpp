@@ -409,13 +409,10 @@ DirectX::XMMATRIX BSShaderUtil::GetXMFromNi(const NiTransform& kNi)
 }   // namespace ns_BSShaderUtil_GetXMFromNi
 
 // @f4 0x1428339f0
-namespace ns_ShadowSceneNode_QAverageLightPos {
 struct Obj { char m_pad[1]; };
 Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return (Obj*)((char*)self + 0x218); }
-}   // namespace ns_ShadowSceneNode_QAverageLightPos
 
 // @f4 0x142833a00
-namespace ns_BSShader_QBSGraphicsTexture {
 // An object with a pointer at +0x38.
 struct Holder
 {
@@ -434,10 +431,8 @@ void* BSShader_QBSGraphicsTexture(const Holder* a_holder)
 {
 	return a_holder ? a_holder->m_value : 0;
 }
-}   // namespace ns_BSShader_QBSGraphicsTexture
 
 // @f4 0x142833a10
-namespace ns_ImageSpaceTexture_QIsRenderTarget {
 // An object with a signed 32-bit value at +0x10.
 struct Signed
 {
@@ -453,7 +448,6 @@ int Signed::ImageSpaceTexture_QIsRenderTarget()
 {
 	return m_value >= 0;
 }
-}   // namespace ns_ImageSpaceTexture_QIsRenderTarget
 
 // @f4 0x142833a20
 // Replaces the w component of a with the x component of b.

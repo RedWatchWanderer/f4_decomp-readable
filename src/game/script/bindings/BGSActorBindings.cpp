@@ -5070,17 +5070,14 @@ void StartDeferredKill(BSScript::IVirtualMachine*, unsigned int, Actor* apActor)
 }   // namespace ns_GameScript_mem_Actor_StartDeferredKill
 
 // @f4 0x14138c930
-namespace ns_GameScript_mem_Actor_EndDeferredKill {
 void Actor_EndDeferredKill(void*, bool);
 
 void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* actor)
 {
     Actor_EndDeferredKill(actor, true);
 }
-}   // namespace ns_GameScript_mem_Actor_EndDeferredKill
 
 // @f4 0x14138c940
-namespace ns_GameScript_BindActorTypeToScript {
 // src: STRING "Actor" (the script object type name it passes); reasoned name. It forwards the type id 0x41 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindActorTypeToScript(void** owner)
@@ -5089,7 +5086,6 @@ void GameScript_BindActorTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x41, "Actor");
 }
-}   // namespace ns_GameScript_BindActorTypeToScript
 
 // @f4 0x14138c960
 namespace ns_GameScript_BindActorToScript {
@@ -11458,7 +11454,6 @@ void Object::GameScript_ResurrectFunctor_dtor()
 }   // namespace ns_GameScript_ResurrectFunctor_dtor
 
 // @f4 0x141399970
-namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call {
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
 int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
@@ -11466,7 +11461,6 @@ int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* a
     BSAnimationGraphManager_ForEachAnimationGraph_float(apArg2, apArg1);
     return 1;
 }
-}   // namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call
 
 // @f4 0x141399990
 namespace ns_GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_AttachAshPileFunctor {
@@ -16913,7 +16907,6 @@ void* BSScript_TypeTraits_SpellItem_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_SpellItem_CreateVarFromValue
 
 // @f4 0x14139f030
-namespace ns_BSScript_TypeTraits_TESFaction_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESFaction_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESFaction_CreateVarFromValue(void* apThis)
@@ -16921,10 +16914,8 @@ void* BSScript_TypeTraits_TESFaction_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESFaction_BGSActorBindings(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESFaction_CreateVarFromValue
 
 // @f4 0x14139f050
-namespace ns_BSScript_TypeTraits_TESNPC_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESNPC_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESNPC_CreateVarFromValue(void* apThis)
@@ -16932,10 +16923,8 @@ void* BSScript_TypeTraits_TESNPC_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESNPC_BGSActorBindings(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESNPC_CreateVarFromValue
 
 // @f4 0x14139f070
-namespace ns_BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESObjectARMO(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue(void* apThis)
@@ -16943,10 +16932,8 @@ void* BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESObjectARMO(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue
 
 // @f4 0x14139f090
-namespace ns_BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESObjectWEAP(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(void* apThis)
@@ -16954,10 +16941,8 @@ void* BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESObjectWEAP(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue
 
 // @f4 0x14139f0b0
-namespace ns_BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings {
 void BSScript_Internal_CreateVarFromValue_TESPackage_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings(void* apThis)
@@ -16965,7 +16950,6 @@ void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings(void* a
 	BSScript_Internal_CreateVarFromValue_TESPackage_BGSActorBindings(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings
 
 // @f4 0x14139f0d0
 void BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(void* apThis);

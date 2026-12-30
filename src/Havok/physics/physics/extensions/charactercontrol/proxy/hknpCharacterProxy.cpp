@@ -1473,7 +1473,6 @@ void hknpCharacterProxyInternals_QueryCollector_reset(Object* apArg1)
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_reset
 
 // @f4 0x141a6eba0
-namespace ns_hknpCharacterProxyInternals_removePhantom {
 extern "C" void hknpWorld_destroyBodies(void* self, void* lock, uint32_t count, uint32_t flag);
 
 struct hknpCharacterProxyInternals_removePhantom_Struct {
@@ -1493,7 +1492,6 @@ extern "C" void hknpCharacterProxyInternals_removePhantom(hknpCharacterProxyInte
         self->unk30 = 0x7FFFFFFF;
     }
 }
-}   // namespace ns_hknpCharacterProxyInternals_removePhantom
 
 // @f4 0x141a6ebe0
 namespace ns_hknpCharacterProxyInternals_updatePhantom {
@@ -3147,7 +3145,6 @@ void Array::hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clearAndDeallocat
 }   // namespace ns_hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clearAndDeallocate
 
 // @f4 0x141a70400
-namespace ns_hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -3162,7 +3159,6 @@ void Buffer::hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(Memo
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
  storage=0; capacityFlags=0x80000000;
 }
-}   // namespace ns_hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate
 
 // @f4 0x141a70450
 namespace ns_hkArrayBase_hkSurfaceConstraintInfo_clearAndDeallocate {

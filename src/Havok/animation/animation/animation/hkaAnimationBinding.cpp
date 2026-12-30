@@ -71,7 +71,6 @@ bool hkaAnimationBinding::isMonotonic() const
 }
 
 // @f4 0x1419ab740
-namespace ns_hkaAnimationBinding_setIdentity {
 struct Object;
 
 struct Object
@@ -89,4 +88,3 @@ int hkaAnimationBinding_setIdentity(Object* apArg1)
     apArg1->m38 = 0;
     return 0;
 }
-}   // namespace ns_hkaAnimationBinding_setIdentity

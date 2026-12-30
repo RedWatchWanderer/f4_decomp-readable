@@ -6,7 +6,6 @@
 #include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x1417733c0
-namespace ns_hknpEventDispatcher_ctor {
 class WorldReadAccess {hknpThreadSafetyCheck* check;public:WorldReadAccess(hknpThreadSafetyCheck& value) : check(&value) {check->acquireReadAccess();}~WorldReadAccess() {check->releaseReadAccess();}};
 struct hknpBodyManager {unsigned char prefix[16];hkArray<hknpBody> m_bodies;};
 class hknpWorld
@@ -45,4 +44,3 @@ hknpEventDispatcher::hknpEventDispatcher(hknpWorld* world)
     m_bodyToEntryMap.setSize(m_world->getBodyCapacity(),static_cast<unsigned short>(0xffff));
 }
 
-}   // namespace ns_hknpEventDispatcher_ctor

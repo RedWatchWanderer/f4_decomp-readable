@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1424004c0
-namespace ns_Scaleform_GFx_ZLibFileImpl_SetPosition {
 namespace Scaleform { namespace GFx {
 
 class ZLibFileImpl
@@ -46,4 +45,3 @@ int ZLibFileImpl::SetPosition(int offset)
     return UserPos;
 }
 }}
-}   // namespace ns_Scaleform_GFx_ZLibFileImpl_SetPosition

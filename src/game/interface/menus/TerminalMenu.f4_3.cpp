@@ -5,7 +5,6 @@
 #include "shared/IMenu.h"
 
 // @f4 0x140bcae50
-namespace ns_TerminalMenu_RemoveHolotape {
 // BSTArrayBase::BSTArrayBase and BSTArrayBase::~BSTArrayBase, called by placeholder as BSTArray.h says.
 // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -303,4 +302,3 @@ void TerminalMenu::RemoveHolotape()
             BSFixedString("TerminalMenuButtons"), kUserEvent, BSFixedString("SetHolotapeButtonText"));
     }
 }
-}   // namespace ns_TerminalMenu_RemoveHolotape

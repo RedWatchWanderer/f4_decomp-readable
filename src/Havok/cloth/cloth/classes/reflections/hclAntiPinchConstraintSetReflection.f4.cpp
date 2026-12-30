@@ -5,7 +5,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141df3f00
-namespace ns_finishLoadedObjecthclAntiPinchConstraintSet {
 // finishLoadedObjecthclAntiPinchConstraintSet: finishes a loaded hclAntiPinchConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -20,4 +19,3 @@ void finishLoadedObjecthclAntiPinchConstraintSet(void* a_object, uint32_t a_flag
 {
     ::new (a_object) hclAntiPinchConstraintSet(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclAntiPinchConstraintSet

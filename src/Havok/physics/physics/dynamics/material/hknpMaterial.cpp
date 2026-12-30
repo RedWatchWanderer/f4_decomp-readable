@@ -55,7 +55,6 @@ void* hknpMaterialDescriptor_ctor(void* apThis)
 }
 
 // @f4 0x1414b1070
-namespace ns_hkRefPtr_hknpRefMaterial_dtor {
 
 // src: reasoned name (releases a Havok reference held through a pointer slot, then clears the slot)
 void hkRefPtr_Release(hkReferencedObject** slot)
@@ -64,7 +63,6 @@ void hkRefPtr_Release(hkReferencedObject** slot)
         (*slot)->removeReference();
     *slot = 0;
 }
-}   // namespace ns_hkRefPtr_hknpRefMaterial_dtor
 
 // @f4 0x1414b10d0
 extern void* hkBaseObject_vftable[];
@@ -105,7 +103,6 @@ void hknpRefMaterial_operator_delete(void* p, hk_size_t nbytes)
 }   // namespace ns_hknpRefMaterial_operator_delete
 
 // @f4 0x1414b11d0
-namespace ns_hkUFloat8_operator_cast_float {
 uint16_t hkUFloat8_getEncodedFloat(uint8_t v);
 
 union FloatBits { uint32_t u; float f; };
@@ -118,7 +115,6 @@ float Src::hkUFloat8_operator_cast_float()
     b.u = ((uint32_t)h + 0x3b800) << 12;
     return h ? b.f : 0.0f;
 }
-}   // namespace ns_hkUFloat8_operator_cast_float
 
 // @f4 0x1414b1210
 namespace ns_hknpRefMaterial_scalar_deleting_dtor {

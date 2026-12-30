@@ -185,7 +185,6 @@ void hkPackedVector8_3_pack(hkPackedVector8_3* pThis, const hkVector4f& vIn)
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14175afa0
-namespace ns_hkVector4UtilImpl_double_convertVector {
 struct DoubleQuad
 {
     double x;
@@ -200,10 +199,8 @@ void hkVector4UtilImpl_double_convertVector(const DoubleQuad* src, __m128* dst)
     __m128 lo = _mm_cvtpd_ps(*(const __m128d*)&src->x);
     *dst = _mm_movelh_ps(lo, hi);
 }
-}   // namespace ns_hkVector4UtilImpl_double_convertVector
 
 // @f4 0x14175afb0
-namespace ns_hkIntVector_loadAsFloat32BitRepresentation {
 // A 32-byte block whose first 16 bytes form an aligned 128-bit field.
 struct Unk32 {
     __m128i unk00;
@@ -215,7 +212,6 @@ struct Unk32 {
 void hkIntVector_loadAsFloat32BitRepresentation(Unk32* dst, const Unk32* src) {
     dst->unk00 = src->unk00;
 }
-}   // namespace ns_hkIntVector_loadAsFloat32BitRepresentation
 
 // @f4 0x14175afc0
 namespace ns_hkIntVector_setSubU32 {

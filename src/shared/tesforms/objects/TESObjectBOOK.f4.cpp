@@ -5,7 +5,6 @@
 #include "shared/SaveSource.h"
 
 // @f4 0x140337750
-namespace ns_TESFile_GetChunkDataStructStream_OBJ_BOOK {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -49,7 +48,6 @@ bool TESFile_GetChunkDataStructStream_OBJ_BOOK(SaveSource* a_source, void* a_tar
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_OBJ_BOOK
 
 // @f4 0x140337b40
 namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_ctor {

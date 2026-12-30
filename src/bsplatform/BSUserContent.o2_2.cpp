@@ -10,7 +10,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14256cda0
-namespace ns_BSPlatform_BSUserContent_ctor {
 extern const char str_empty[];
 template<class T,int N,class P> class BSStringT {
     T* data; unsigned short size,capacity;
@@ -50,4 +49,3 @@ public: BSUserContent();
 // src: PC_PDB_2019 0x14256cda0
 BSUserContent::BSUserContent():bIsBrief(false),iContentId(0),iEntitlementId(0),bIsPublished(false),bIsPublic(false),bIsWIP(false),iProjectId(-1),iBranchId(-1),iVersion(-1),uiFileSize(0),fRating(0),iRatingCount(0),iViewCount(0),iLikeCount(0),iFollowerCount(0),iTotalDownloadCount(0),iWeekDownloadCount(0),PreviewImage(),sTitle(str_empty),sDescription(str_empty),sAuthorName(str_empty),sAuthorId(str_empty),sContentId(str_empty),sLastUpdated(str_empty) {}
 }
-}   // namespace ns_BSPlatform_BSUserContent_ctor

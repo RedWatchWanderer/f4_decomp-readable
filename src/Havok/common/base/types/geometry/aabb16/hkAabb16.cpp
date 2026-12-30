@@ -8,7 +8,6 @@
 #include "hkAabb16.h"
 
 // @f4 0x141915f10
-namespace ns_hkAabb16_setExtents {
 struct Bounds16 {
     __m128i values;
 };
@@ -29,7 +28,6 @@ void hkAabb16_setExtents(Bounds16* result, const Bounds16* bounds, int count)
     result->values = maximum;
     _mm_store_sd(reinterpret_cast<double*>(&result->values), _mm_castsi128_pd(minimum));
 }
-}   // namespace ns_hkAabb16_setExtents
 
 // @f4 0x141915f50
 typedef uint16_t hkUint16;

@@ -6,7 +6,6 @@
 #include "types/TESTopicInfo.h"
 
 // @f4 0x14144ede0
-namespace ns_GameScript_BindTESTopicInfoToScript {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 
@@ -249,4 +248,3 @@ void BindTESTopicInfoToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& 
 }
 
 } // namespace GameScript
-}   // namespace ns_GameScript_BindTESTopicInfoToScript

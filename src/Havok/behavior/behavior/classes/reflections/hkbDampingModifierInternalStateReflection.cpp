@@ -83,7 +83,6 @@ void* hkbDampingModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbDampingModifierInternalState_dtor
 
 // @f4 0x141de1780
-namespace ns_hkbDampingModifierInternalState_operator_new_hkbDampingModifierInternalStateReflectio {
 class hkbDampingModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +92,6 @@ void * hkbDampingModifierInternalState::operator new(unsigned __int64, void * ar
 {
     return arg1;
 }
-}   // namespace ns_hkbDampingModifierInternalState_operator_new_hkbDampingModifierInternalStateReflectio
 
 // @f4 0x141de1790
 namespace ns_hkbDampingModifierInternalState_operator_delete {

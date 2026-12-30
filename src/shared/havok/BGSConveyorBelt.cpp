@@ -1784,7 +1784,6 @@ void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* base, ui
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI
 
 // @f4 0x140058cf0
-namespace ns_BSTScatterTableKernel_InitializeTable_InitActionI {
 struct ArrayObject
 {
     int32_t unk0;
@@ -1806,7 +1805,6 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_InitActionI
 
 // @f4 0x140058d10
 namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame {

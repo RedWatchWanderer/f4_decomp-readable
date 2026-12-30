@@ -11,7 +11,6 @@
 #include "types/BGSSaveLoadGame.h"
 
 // @f4 0x140109010
-namespace ns_BSResource_Streamer_AcquireEntry_BSShaderData {
 // A 64-byte node of the pool; nodes are chained through next.
 struct PoolNode
 {
@@ -57,7 +56,6 @@ PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node
     node->next = 0;
     return following;
 }
-}   // namespace ns_BSResource_Streamer_AcquireEntry_BSShaderData
 
 // @f4 0x140109070
 namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add {
@@ -102,7 +100,6 @@ uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_LoadingSta
 }   // namespace ns_BSTArray_Add_LoadingStatusChanged
 
 // @f4 0x140109130
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -121,10 +118,8 @@ uint32_t BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add(ScrapArray* array, voi
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add
 
 // @f4 0x140109190
-namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -144,7 +139,6 @@ uint32_t BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add(PointerArray* array, v
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add
 
 // @f4 0x1401091f0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add {
@@ -189,7 +183,6 @@ template class BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>;
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add
 
 // @f4 0x140109260
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData {
 struct LockFreeQueue {
     void* items[0x4000];
     volatile long readHead;
@@ -273,7 +266,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* ite
         } while (items[tail & 0x3fff]);
     }
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData
 
 // @f4 0x140109330
 namespace ns_BSTArray_AddUninitialized_CellAttachDetachEvent {
@@ -386,7 +378,6 @@ uint32_t NiPointerTESObjectREFRArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x1401094d0
-namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB {
 // The record whose member at +0x20 is handed on.
 struct Record094d0
 {
@@ -412,7 +403,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB(Context094d0 a_contex
 {
 	BSMaterialDB_DBTraits_Create(a_first, a_second, a_third, &a_record->m_member);
 }
-}   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB
 
 // @f4 0x140109540
 namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Clear {
@@ -713,12 +703,10 @@ void BSTArray_DestructItems_LoadingStatusChanged()
 }
 
 // @f4 0x140109a60
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140109a70
 // Does nothing (an empty override or callback).
@@ -727,12 +715,10 @@ void BSTArray_TESObjectCELL_BSScrapArrayAllocator_DestructItems()
 }
 
 // @f4 0x140109a80
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140109a90
 // Does nothing (an empty override or callback).
@@ -741,15 +727,12 @@ void BSTArray_TESObjectREFR_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x140109aa0
-namespace ns_BSTArray_DestructItems_TESActorBase {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_TESActorBase()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_TESActorBase
 
 // @f4 0x140109ab0
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems {
 struct NiRef {
     virtual void Vfn0();
     virtual void Vfn8();
@@ -777,7 +760,6 @@ void Container::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructI
         }
     }
 }
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140109b20
 // Does nothing (an empty override or callback).
@@ -832,7 +814,6 @@ int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& clip) {
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Force
 
 // @f4 0x140109c00
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSMaterialDB {
 extern "C" {
 void BSFixedString_ctor(uint64_t* scope);
 void* BSResource_Streamer_PopMatchingEntry_BSShaderData(void* entries, const void* key, bool* found);
@@ -855,7 +836,6 @@ void RemoveRegisteredEntry(uint8_t* owner, const void* key)
     }
     BSFixedString_dtor(&state.scope);
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSMaterialDB
 
 // @f4 0x140109d10
 extern "C" const uint8_t* TESObjectCELL_Get3D(void* owner);
@@ -871,7 +851,6 @@ void* GetEntryAtIndex(void* owner, uint32_t index)
 }
 
 // @f4 0x140109f40
-namespace ns_BSShaderManager_GetShadowSceneNode {
 class ShadowSceneNode;
 extern ShadowSceneNode* BSShaderManager_St[];
 
@@ -880,10 +859,8 @@ ShadowSceneNode* GetShadowSceneNode(int sceneGraphIndex)
 {
     return BSShaderManager_St[sceneGraphIndex];
 }
-}   // namespace ns_BSShaderManager_GetShadowSceneNode
 
 // @f4 0x140109f50
-namespace ns_TESObjectCELL_GetShowSky {
 // The object the accessor reads from. Only one access is visible, so only two things about
 // the layout are claimed: the flag sits at +0x40, and it is the top bit of a 16-bit flag
 // unit whose other seven bits are read elsewhere. A byte-wide unit would shift and be done;
@@ -901,10 +878,8 @@ unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
 {
     return owner->highBit;
 }
-}   // namespace ns_TESObjectCELL_GetShowSky
 
 // @f4 0x140109f60
-namespace ns_NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_GetSize {
 struct WordField {
     void* unk00;      // 0x00
     void* unk08;      // 0x08
@@ -916,17 +891,14 @@ uint16_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_GetSize(WordField
 {
     return self->word12;
 }
-}   // namespace ns_NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_GetSize
 
 // @f4 0x140109f70
-namespace ns_TES_GetSky {
 struct Obj {
     char m_pad_0x0[0x98];
     void* m_value;
 };
 
 void* TES_GetSky(Obj* self) { return self->m_value; }
-}   // namespace ns_TES_GetSky
 
 // @f4 0x140109f80
 extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
@@ -934,7 +906,6 @@ extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
 void* BSTIntrusiveRBTree_GetSuccessor_BSShaderData(void* self) { return BSTIntrusiveRBTree_Iterate_BSShaderData(self); }
 
 // @f4 0x140109f90
-namespace ns_Sky_GetSun {
 struct Object {
     uint8_t pad0[0x80];
     void* field;
@@ -944,10 +915,8 @@ void* Sky_GetSun(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_Sky_GetSun
 
 // @f4 0x140109fa0
-namespace ns_Sun_GetSunLight {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -962,7 +931,6 @@ struct UnkObject {
 void* Sun_GetSunLight(UnkObject* self) {
     return &self->unk38;
 }
-}   // namespace ns_Sun_GetSunLight
 
 // @f4 0x140109fb0
 enum SaveLoadThreadFlags { kDisallowChanges = 1 };
@@ -978,7 +946,6 @@ bool BGSSaveLoadGame::GetThreadAllowChanges() const {
 }
 
 // @f4 0x140109fe0
-namespace ns_BSShaderManager_GetTimer {
 extern "C" float BSShaderManager_St_fTimerValues_0[];
 
 float BSShaderManager_GetTimer(int32_t index)
@@ -986,10 +953,8 @@ float BSShaderManager_GetTimer(int32_t index)
     float val = BSShaderManager_St_fTimerValues_0[index];
     return val;
 }
-}   // namespace ns_BSShaderManager_GetTimer
 
 // @f4 0x140109ff0
-namespace ns_TESObjectCELL_GetTransitionCell {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1001,4 +966,3 @@ unsigned char TESObjectCELL_GetTransitionCell(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 4);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESObjectCELL_GetTransitionCell

@@ -3893,11 +3893,9 @@ SettingT<INISettingCollection> bCanPlayAnotherSoundIfAlreadyDisplaying("bCanPlay
 SettingT<INISettingCollection> fQuestFadePerSecond("fQuestFadePerSecond:Interface", 150.0f);
 
 // @f4 0x142bca400
-namespace ns_atexit_fXPAnimSpeed {
 // src: PC_PDB_2019 0x142a7feb0: fXPAnimSpeed. One definition, two functions: its dynamic initializer 0x142a7feb0 and its atexit
 // destructor 0x142bca400.
 SettingT<INISettingCollection> fXPAnimSpeed("fXPAnimSpeed:Interface", 0.0025f);
-}   // namespace ns_atexit_fXPAnimSpeed
 
 // @f4 0x142bca440
 namespace ns_atexit_uDelayBeforePlayingXPSoundMS {

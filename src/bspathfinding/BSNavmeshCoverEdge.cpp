@@ -8,7 +8,6 @@
 #include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1424f9d70
-namespace ns_BSNavmeshCoverEdge_ctor {
 struct Pair
 {
     uint16_t low;
@@ -26,10 +25,8 @@ Pair* BSNavmeshCoverEdge_ctor(Pair* self, uint16_t l, uint16_t h)
     w[1] = h;
     return self;
 }
-}   // namespace ns_BSNavmeshCoverEdge_ctor
 
 // @f4 0x1424f9e70
-namespace ns_BSNavmeshCoverEdge_GetVertexPositionIndex {
 extern volatile const float real_477fff00;
 
 // src: reasoned - scales input by real_477fff00 and truncates to int64
@@ -37,10 +34,8 @@ long long BSNavmeshCoverEdge_GetVertexPositionIndex(float value)
 {
     return (long long)(value * real_477fff00);
 }
-}   // namespace ns_BSNavmeshCoverEdge_GetVertexPositionIndex
 
 // @f4 0x1424f9e90
-namespace ns_BSNavmeshCoverEdge_Write {
 // BSNavmeshCoverEdge::Write  // src: PDB 1.10.155
 
 struct BSPathingStreamWrite;
@@ -65,10 +60,8 @@ void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* st
     stream->vtable->doWrite7(stream, edge->usVertexArray[1]);
     stream->vtable->doWrite5(stream, edge->uiData);
 }
-}   // namespace ns_BSNavmeshCoverEdge_Write
 
 // @f4 0x1424f9ee0
-namespace ns_BSNavmeshCoverEdge_Read {
 struct BSNavmeshCoverEdge_Read_VTable {
     void* unk00;
     void* unk08;
@@ -92,7 +85,6 @@ extern "C" void BSNavmeshCoverEdge_Read(void* dst, BSNavmeshCoverEdge_Read_Objec
     vt = obj->vtable;
     vt->unk20(obj, static_cast<uint8_t*>(dst) + 4);
 }
-}   // namespace ns_BSNavmeshCoverEdge_Read
 
 // @f4 0x1424f9f30
 namespace ns_BSNavmeshCoverEdge_SetHeight {
@@ -146,7 +138,6 @@ void BSNavmeshCoverEdge::SetConnectionData(bool abContinuousLeft, bool abContinu
 }   // namespace ns_BSNavmeshCoverEdge_SetConnectionData
 
 // @f4 0x1424fa040
-namespace ns_BSNavmeshCoverEdge_SetLOSDistance {
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_0_uiPosition;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_0_uiGranularity;
@@ -170,7 +161,6 @@ void BSNavmeshCoverEdge_SetLOSDistance(PackedRange* self, float minValue, float 
     self->packed = merged;
     self->packed = (merged & ~BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask) | (highPacked << BSNavmeshCoverEdgeBase_LOS_MASK_1_uiPosition);
 }
-}   // namespace ns_BSNavmeshCoverEdge_SetLOSDistance
 
 // @f4 0x1424fa0c0
 namespace ns_BSNavmeshCoverEdge_SetExtendEdge {
@@ -208,7 +198,6 @@ void BSNavmeshCoverEdge::SetExtendEdge(bool abExtendLeft, bool abExtendRight)
 }   // namespace ns_BSNavmeshCoverEdge_SetExtendEdge
 
 // @f4 0x1424fa110
-namespace ns_BSNavmeshCoverEdge_SetData {
 // The bit-field description: which bits the caller owns and where the value goes.
 struct DataMask {
     uint32_t clearMask;
@@ -227,7 +216,6 @@ void BSNavmeshCoverEdge_SetData(MaskedData* self, uint32_t data, const DataMask*
 {
     self->value = (self->value & ~mask->clearMask) | (data << mask->position);
 }
-}   // namespace ns_BSNavmeshCoverEdge_SetData
 
 // @f4 0x1424fa130
 namespace ns_BSNavmeshCoverUtilities_FindConnectedCoverEdge {

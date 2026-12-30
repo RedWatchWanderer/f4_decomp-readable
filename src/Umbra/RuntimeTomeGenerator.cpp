@@ -4468,7 +4468,6 @@ int RuntimeTomeGenerator::getCellBitEntry(int index, int scale, int bias)
 }   // namespace ns_Umbra_RuntimeTomeGenerator_getParentCell
 
 // @f4 0x1428edd00
-namespace ns_Umbra_RuntimeTomeGenerator_isGoodSplit {
 // One classified element: the per-component lower and upper bounds.  src: reasoned name
 struct FloatElement
 {
@@ -4514,7 +4513,6 @@ bool Umbra_RuntimeTomeGenerator_isGoodSplit(FloatTable* self, int component, flo
         return false;
     return true;
 }
-}   // namespace ns_Umbra_RuntimeTomeGenerator_isGoodSplit
 
 // @f4 0x1428eff80
 namespace ns_Umbra_RuntimeTomeGenerator_outputClusterPortals {

@@ -8,7 +8,6 @@
 #include <vector>
 
 // @f4 0x14262b450
-namespace ns_bnet_UgcCreationResult_ctor {
 // An entry built from an id, a moved name, and a moved value that is held in an optional slot.
 // src: reasoned names (Entry, Optional); the value's move constructor is bnet_Ugc_CreationClubAuthorData_ctor (unnamed).
 namespace bnet { namespace _impl { template <class T> class StdAllocator { };
@@ -34,10 +33,8 @@ Entry::Entry(int id, Name&& name, Value_bnet_Ugc_CreationClubAuthorData_ctor&& v
   : id(id), name(LocalMove(name)), value(LocalMove(value))
 {
 }
-}   // namespace ns_bnet_UgcCreationResult_ctor
 
 // @f4 0x14262ca40
-namespace ns_bnet_UgcCreationResult_dtor {
 extern void(*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Worker_14262ca40;
@@ -81,4 +78,3 @@ void bnet_UgcCreationResult_dtor(Owner_14262ca40* apOwner) {
     apOwner->worker.Stop();
     apOwner->block.Release();
 }
-}   // namespace ns_bnet_UgcCreationResult_dtor

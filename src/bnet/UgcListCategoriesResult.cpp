@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x14262fa70
-namespace ns_bnet_UgcListCategoriesResult_dtor {
 void bnet_impl_FixedVector_ClearStaticBuffer_64_40(void* self);
 void std_vector_clear_FixedString_64(void* self);
 void std_vector_Tidy_FixedString_64(void* self);
@@ -56,4 +55,3 @@ public:
 bnet::UgcListCategoriesResult::~UgcListCategoriesResult()
 {
 }
-}   // namespace ns_bnet_UgcListCategoriesResult_dtor

@@ -67,7 +67,6 @@ void init_hknpBodyQualityLibraryClass()
 }
 
 // @f4 0x142b0f630
-namespace ns_init_hknpBodyQualityLibraryTypeInfo {
 extern "C" {
 void* getVtablehknpBodyQualityLibrary();
 extern const char* hknpBodyQualityLibraryTypeInfo;
@@ -92,4 +91,3 @@ void RegisterHknpBodyQualityLibrary()
     hknpBodyQualityLibraryTypeInfo_m_cleanupLoadedObjectFunction = &cleanupLoadedObjecthknpBodyQualityLibrary;
     hknpBodyQualityLibraryTypeInfo_m_vtable = quality;
 }
-}   // namespace ns_init_hknpBodyQualityLibraryTypeInfo

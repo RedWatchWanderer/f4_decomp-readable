@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141ff74a0
-namespace ns_hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding {
 typedef hkcdPlanarGeometryPrimitives::Plane Plane;
 typedef hkSimdInt<256> Determinant;
 typedef hkSimdInt<512> Product;
@@ -54,10 +53,8 @@ int hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding(const Pl
     bcY.setAbs(bcY);
     return Product::compareFractions(abX, abY, bcX, bcY);
 }
-}   // namespace ns_hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding
 
 // @f4 0x141ff7f00
-namespace ns_hkInt128Vector4_less_3 {
 struct hkSimdInt128 {
     __m128i m_value;
 };
@@ -86,10 +83,8 @@ hkVector4fComparison const hkInt128Vector4Target::less(hkInt128Vector4 const& v)
     result.m_mask = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(t2), 31));
     return result;
 }
-}   // namespace ns_hkInt128Vector4_less_3
 
 // @f4 0x141ff86b0
-namespace ns_hkInt128Vector4_setUnsignedDiv_3 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -126,7 +121,6 @@ void hkInt128Vector4_setUnsignedDiv_3(Object3* apArg1, Object2* apArg2, Object* 
     hkSimdInt_128_setUnsignedDiv(&apArg1->m10, &apArg2->m10, &apArg3->m10);
     hkSimdInt_128_setUnsignedDiv(&apArg1->m20, &apArg2->m20, &apArg3->m20);
 }
-}   // namespace ns_hkInt128Vector4_setUnsignedDiv_3
 
 // @f4 0x141ffb620
 namespace ns_hkSimdInt_512_setSub {

@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142635ef0
-namespace ns_bnet_Ugc_ListProductsRequest_ApplyResponse {
 // The SDK's allocation and free hooks (StdAllocator calls through them).
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -257,4 +256,3 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Ugc_ListProductsRequest_App
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_Products>&&>(spPlatforms);
     return bnet_impl_UniquePtrFactory_StaticCast_128_8(&m_pCallback);
 }
-}   // namespace ns_bnet_Ugc_ListProductsRequest_ApplyResponse

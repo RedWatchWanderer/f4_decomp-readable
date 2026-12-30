@@ -122,7 +122,6 @@ DispatchObject* NiPSysEmitterSpeedCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c71ad0
-namespace ns_NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -175,7 +174,6 @@ bool NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c71b70
 namespace ns_NiPSysEmitterSpeedCtlr_GetTargetFloatValue {
@@ -295,7 +293,6 @@ const NiRTTI* NiPSysEmitterSpeedCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterSpeedCtlr_GetRTTI
 
 // @f4 0x141c71c20
-namespace ns_NiPSysEmitter_GetSpeed {
 struct C {
     long long unk00;
     long long unk08;
@@ -314,7 +311,6 @@ float NiPSysEmitter_GetSpeed(C* self)
 {
     return self->unk34;
 }
-}   // namespace ns_NiPSysEmitter_GetSpeed
 
 // @f4 0x141c71c30
 // movss dword ptr [rcx + 0x34], xmm1. // src: reasoned name

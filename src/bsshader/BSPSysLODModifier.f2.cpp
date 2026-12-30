@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1428c7dd0
-namespace ns_BSPSysLODModifier_IsEqual {
 extern "C" bool NiPSysModifier_IsEqual(void* self, void* other);
 
 struct Cls {
@@ -32,4 +31,3 @@ extern "C" bool BSPSysLODModifier_IsEqual(Cls* self, Cls* other)
     }
     return true;
 }
-}   // namespace ns_BSPSysLODModifier_IsEqual

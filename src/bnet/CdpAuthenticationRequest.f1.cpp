@@ -7,7 +7,6 @@
 #include "shared/HttpResp.h"
 
 // @f4 0x1426dc7d0
-namespace ns_bnet_CdpAuthenticationRequest_ApplyResponse {
 
 struct JsonObject;
 
@@ -195,4 +194,3 @@ bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback
     SetToken(bnet_impl_UniquePtrFactory_Create_bnet_CdpAuthenticationResult(new (allocation) HeapToken(std::move(tokenText))));
     return CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult(result);
 }
-}   // namespace ns_bnet_CdpAuthenticationRequest_ApplyResponse

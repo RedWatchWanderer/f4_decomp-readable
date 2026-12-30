@@ -3081,7 +3081,6 @@ void BSHash_MakeHashString(uint64_t self, uint64_t apString)
 }
 
 // @f4 0x141b69a30
-namespace ns_BSArchiveHeader_ctor {
 struct Object
 {
 	unsigned int u0;
@@ -3103,10 +3102,8 @@ Object* BSArchiveHeader_ctor(Object* apThis)
 	apThis->u4 = 0x68;
 	return apThis;
 }
-}   // namespace ns_BSArchiveHeader_ctor
 
 // @f4 0x141b69a60
-namespace ns_BSDirectoryEntry_IsFileEntryInDirectory {
 // src: reasoned; a 16-byte entry
 struct Entry {
     void* unk[2];
@@ -3124,7 +3121,6 @@ bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* en
 {
     return entry >= table->entries && entry < table->entries + table->count;
 }
-}   // namespace ns_BSDirectoryEntry_IsFileEntryInDirectory
 
 // @f4 0x141b69a90
 struct BSDirectoryEntry { uint64_t hash; unsigned fileCount; BSFileEntry* files; };
@@ -3149,7 +3145,6 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* file) const {
 }
 
 // @f4 0x141b69ad0
-namespace ns_BSArchiveHeader_ArchiveFlag_ctor {
 struct Integer {
     int value;
 };
@@ -3159,4 +3154,3 @@ Integer* BSArchiveHeader_ArchiveFlag_ctor(Integer* integer)
     integer->value = 0;
     return integer;
 }
-}   // namespace ns_BSArchiveHeader_ArchiveFlag_ctor

@@ -5,7 +5,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263de70
-namespace ns_bnet_UgcQueryRequest_ctor {
 extern unsigned char str_application_json[];
 extern unsigned char bnet_UgcQueryRequest_vftable[];
 void bnet_HttpRequest_ctor_bnet_std(__int64, int, __int64, __int64, int, __int64, unsigned char);
@@ -29,10 +28,8 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 arg3, int arg4, __int64 arg5
     bnet_BaseHttpRequest_AddUserToken_User_bool(self, value, 1);
     bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
 }
-}   // namespace ns_bnet_UgcQueryRequest_ctor
 
 // @f4 0x14263df00
-namespace ns_bnet_UgcQueryRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -58,10 +55,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcQueryRequest_dtor
 
 // @f4 0x14263dfe0
-namespace ns_bnet_UgcQueryRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -103,4 +98,3 @@ void* bnet_UgcQueryRequest_ApplyResponse(Owner* owner, void* output, Input* inpu
     }
     return output;
 }
-}   // namespace ns_bnet_UgcQueryRequest_ApplyResponse

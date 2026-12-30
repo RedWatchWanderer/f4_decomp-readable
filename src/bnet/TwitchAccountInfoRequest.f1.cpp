@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14265e100
-namespace ns_bnet_TwitchAccountInfoRequest_ApplyResponse {
 namespace bnet {
 template<class T> class UniquePtr {
 public:
@@ -106,4 +105,3 @@ UniquePtr<ServiceReply> HttpRequest::bnet_TwitchAccountInfoRequest_ApplyResponse
     response.ptr->status = status;
     return response;
 }
-}   // namespace ns_bnet_TwitchAccountInfoRequest_ApplyResponse

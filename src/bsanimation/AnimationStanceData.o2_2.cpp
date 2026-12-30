@@ -11,7 +11,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x1416b1940
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_AnimationStanceNodeLocationData_AnimationBoneTransform_Init {
 // Source: the game's disassembly and the PDB's class layouts for AnimationStanceNodeLocationData<AnimationBoneTransform>, AnimationBoneTransform, AnimationBoneTransformData and NiQuaternion; shared headers hkPlanarPrelude.h, BSTArray.h, BSTAlignedHeapArrayAllocator_16.h, BSFixedString.h, NiPoint3.h
 // The mask table at 0x142dc0960 is this object file's own copy (the code loads its X, Y and Z rows).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AnimationStanceData
@@ -88,5 +87,4 @@ void AnimationStanceNodeLocationData<AnimationBoneTransform>::Init(const Animati
         AnimationStanceDataUtils::ConvertTransformData(aTransformDataArray[i], NodeLocationArray[i]);
     }
 }
-}   // namespace ns_AnimationStanceNodeLocationData_AnimationBoneTransform_Init
 #pragma pop_macro("HK_MASKTOCMP_F")

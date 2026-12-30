@@ -818,7 +818,6 @@ void CombatMember_MergeData(LocalCombatMember* self, LocalCombatMember* op) {
 }   // namespace ns_CombatMember_MergeData
 
 // @f4 0x141024a20
-namespace ns_CombatMember_SaveGame {
 extern "C" {
     void CombatActor_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -829,7 +828,6 @@ void CombatMember_SaveGame(void* self, void* apSaveGameBuffer) {
     void* arg_rdx = *(void* *)&((fields::CombatMember *)self)->spCluster_m_pObject;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, arg_rdx);
 }
-}   // namespace ns_CombatMember_SaveGame
 
 // @f4 0x141024a60
 namespace ns_CombatMember_LoadGame {
@@ -893,7 +891,6 @@ void CombatRecord::CombatMember_LoadGame(LoadBuffer* buffer)
 }   // namespace ns_CombatMember_LoadGame
 
 // @f4 0x141024b30
-namespace ns_CombatSearchLocation_GetBaseScore {
 extern "C" {
     extern void* pCombatSearchLocationScoreArray[];
 }
@@ -913,7 +910,6 @@ float CombatSearchLocation_GetBaseScore(void* obj) {
     Target* target = (Target*)ptr;
     return target->val;
 }
-}   // namespace ns_CombatSearchLocation_GetBaseScore
 
 // @f4 0x141024b50
 namespace ns_CombatSearchLocation_GetScore {
@@ -1018,7 +1014,6 @@ int CombatSearchLocation_CalculatePriority(void *, float value) {
 }   // namespace ns_CombatSearchLocation_CalculatePriority
 
 // @f4 0x141024df0
-namespace ns_CombatSearchDoor_ctor_CombatGroup {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8AndA(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -1026,7 +1021,6 @@ uint8_t* InitializeFields0And8AndA(uint8_t* fields) {
     fields[10] = 0;
     return fields;
 }
-}   // namespace ns_CombatSearchDoor_ctor_CombatGroup
 
 // @f4 0x141024e10
 namespace ns_CombatSearchDoor_ctor_TESObjectREFR {
@@ -1292,12 +1286,10 @@ NiPoint3 CombatCluster::GetPosition(const NiPoint3& arLocation) const
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141025450
-namespace ns_CombatCluster_GetShapeID {
 // CombatCluster_GetShapeID: reads a global word.
 // src: reasoned â€” movzx of a DAT_-bound global.
 extern "C" unsigned short usCombatClusterShapeIDConst;
 unsigned short CombatCluster_GetShapeID(void* self) { return usCombatClusterShapeIDConst; }
-}   // namespace ns_CombatCluster_GetShapeID
 
 // @f4 0x141025580
 namespace ns_CombatCluster_LoadGame {
@@ -1731,13 +1723,11 @@ bool CombatGroup::IsTarget(ActorHandle actor) const
 }   // namespace ns_CombatGroup_IsTarget_BSPointerHandle
 
 // @f4 0x1410264d0
-namespace ns_CombatGroup_CopyTargets {
 extern "C" void BSTArray_CopyTo_CombatTarget(void* rcx, void* rdx);
 
 void CombatGroup_CopyTargets(void* rcx, void* rdx) {
     BSTArray_CopyTo_CombatTarget((uint8_t*)rdx + 8, (uint8_t*)rcx + 8);
 }
-}   // namespace ns_CombatGroup_CopyTargets
 
 // @f4 0x1410264f0
 namespace ns_CombatGroup_FillTargetArray {
@@ -2161,14 +2151,12 @@ bool CombatGroup_IsEmpty(Self* self)
 }   // namespace ns_CombatGroup_IsEmpty
 
 // @f4 0x141026cf0
-namespace ns_CombatGroup_IsLoaded {
 int CombatGroup_ForEachMemberT_lambda_509375cc(void *object, void *value, int mode);
 
 bool CombatGroup_IsLoaded(void *object) {
   void *value;
   return CombatGroup_ForEachMemberT_lambda_509375cc(object, &value, 0) == 0;
 }
-}   // namespace ns_CombatGroup_IsLoaded
 
 // @f4 0x141026d20
 namespace ns_CombatGroup_IncrementAttackerCount {
@@ -3648,7 +3636,6 @@ Actor* CombatGroup::FindTargetNearLocation(BGSWorldLocation const& arWorldLoc,
 }   // namespace ns_CombatGroup_FindTargetNearLocation
 
 // @f4 0x141029ec0
-namespace ns_CombatGroup_FindMembersNearLocation {
 // The array the results go into (BSTArray: data at 0x08, size at 0x18).
 struct CombatGroup_FindMembersNearLocation_Results
 {
@@ -3681,7 +3668,6 @@ bool CombatGroup_FindMembersNearLocation_Index::CombatGroup_FindMembersNearLocat
     CombatGroup_ForEachActiveMemberT_lambda_65dba650(&search, filter);
     return results->size != 0;
 }
-}   // namespace ns_CombatGroup_FindMembersNearLocation
 
 // @f4 0x141029f20
 namespace ns_CombatGroup_FindMemberNearActor {
@@ -4440,7 +4426,6 @@ fail:
 }   // namespace ns_CombatGroup_CheckTargetValid
 
 // @f4 0x14102b3d0
-namespace ns_CombatGroup_IsActorInCombatWithGroup {
 uint64_t CombatGroup_ForEachMemberT_lambda_22b9f726(uint64_t, uint64_t, uint32_t);
 
 bool CombatGroup_IsActorInCombatWithGroup(uint64_t self, uint64_t arActor)
@@ -4450,7 +4435,6 @@ bool CombatGroup_IsActorInCombatWithGroup(uint64_t self, uint64_t arActor)
     const uint64_t callResult1 = CombatGroup_ForEachMemberT_lambda_22b9f726(self, reinterpret_cast<uintptr_t>(&outputValue1), 0);
     return static_cast<uint32_t>(callResult1) == 0;
 }
-}   // namespace ns_CombatGroup_IsActorInCombatWithGroup
 
 // @f4 0x14102b4d0
 namespace ns_CombatGroup_ChangeGuardCombatToAlarm {
@@ -5313,7 +5297,6 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
 }   // namespace ns_CombatGroup_GetCombatGroupIsAggressor
 
 // @f4 0x14102ef00
-namespace ns_CombatGroup_ChangeMemberProcessLevel {
 void CombatGroup_AddDetectionListenerForMember(void* a_object, void* a_target);
 
 // A callback of four arguments: runs CombatGroup_AddDetectionListenerForMember on the first two only when the fourth is zero.
@@ -5322,7 +5305,6 @@ void CombatGroup_ChangeMemberProcessLevel(void* a_object, void* a_target, void* 
 	if (a_code == 0)
 		CombatGroup_AddDetectionListenerForMember(a_object, a_target);
 }
-}   // namespace ns_CombatGroup_ChangeMemberProcessLevel
 
 // @f4 0x14102ef20
 namespace ns_CombatGroup_SaveGame {
@@ -7242,7 +7224,6 @@ bool CombatGroup_lambda_4fc54297_operator_call(Object* object, void* target)
 }   // namespace ns_CombatGroup_lambda_4fc54297_operator_call
 
 // @f4 0x141031e60
-namespace ns_CombatGroup_lambda_22b9f726_operator_call {
 // Tests whether the object behind the handle is ready.  src: reasoned name
 extern "C" bool Actor_IsInCombatWithActor(void* object, void* arg2);
 
@@ -7251,7 +7232,6 @@ int CombatGroup_lambda_22b9f726_operator_call(void** self, void* arMember)
 {
     return !Actor_IsInCombatWithActor(*self, arMember);
 }
-}   // namespace ns_CombatGroup_lambda_22b9f726_operator_call
 
 // @f4 0x141031ea0
 namespace ns_CombatGroup_lambda_5a3e80a7_operator_call {
@@ -8248,7 +8228,6 @@ ScrapValueArray* ScrapValueArray::BSTArray_unsigned_int_BSScrapArrayAllocator_ct
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup
 
 // @f4 0x141032cb0
-namespace ns_BSScrapArray_float_ctor_uint_CombatGroup {
 void BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(void* apThis);
 
 void* BSScrapArray_float_ctor_CombatGroup(void* apThis)
@@ -8256,7 +8235,6 @@ void* BSScrapArray_float_ctor_CombatGroup(void* apThis)
 	BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_float_ctor_uint_CombatGroup
 
 // @f4 0x141032cd0
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup {
@@ -8469,7 +8447,6 @@ uint32_t LocationEntryScrapArray::Add(void* first, void* second, const NiPoint4&
 }   // namespace ns_BSTArray_Add_ClusterMember
 
 // @f4 0x141033280
-namespace ns_CombatBlackboard_Add_Actor {
 
 struct WriteLockScope
 {
@@ -8509,7 +8486,6 @@ void ItemRegistry::CombatBlackboard_Add_Actor(const void* owner, RegisteredItem*
     if (scope.lock)
         scope.lock->UnlockWrite();
 }
-}   // namespace ns_CombatBlackboard_Add_Actor
 
 // @f4 0x1410333c0
 namespace ns_BSTObjectArena_Add_CombatHandlePtr {
@@ -8643,7 +8619,6 @@ void ArrayQuickSortRecursive_BGSWorldLocation(Sorter* sorter, void* data, uint32
 }   // namespace ns_ArrayQuickSortRecursive_BGSWorldLocation
 
 // @f4 0x1410336c0
-namespace ns_CombatUtilities_CheckDistance_Actor_Actor {
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(uint64_t, uint64_t);
 
 uint64_t CombatUtilities_CheckDistance_Actor_Actor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -8655,10 +8630,8 @@ uint64_t CombatUtilities_CheckDistance_Actor_Actor(uint64_t arg1, uint64_t arg2,
     *reinterpret_cast<float*>(arg1) = callResult1;
     return arg1;
 }
-}   // namespace ns_CombatUtilities_CheckDistance_Actor_Actor
 
 // @f4 0x1410336f0
-namespace ns_CombatUtilities_CheckDistance_Actor_BGSWorldLocation {
 extern "C" {
     float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(void* param1, void* param2);
 }
@@ -8675,7 +8648,6 @@ void* CombatUtilities_CheckDistance_Actor_BGSWorldLocation(TargetObject* self, v
     self->unk_field_0 = result_xmm0;
     return self;
 }
-}   // namespace ns_CombatUtilities_CheckDistance_Actor_BGSWorldLocation
 
 // @f4 0x141033720
 namespace ns_BSTArray_ConstructItems_Actor_float {
@@ -12877,14 +12849,12 @@ ActorHandleSet& CombatBlackboard::GetData<ActorHandleSet>(const CombatBlackboard
 }   // namespace ns_CombatBlackboard_GetData_Actor
 
 // @f4 0x141036e10
-namespace ns_IsInArray_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int {
 int Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(void* self, void* arg0, int arg1, void* arg2);
 
 bool IsInArray_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(void* self, void* arValue, void* arFunctor)
 {
     return Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(self, arValue, 0, arFunctor) != -1;
 }
-}   // namespace ns_IsInArray_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int
 
 // @f4 0x141037010
 namespace ns_BSTScatterTableBase_KillTable_Actor_BSTSetKeyValuePolicy {
@@ -13512,7 +13482,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_C
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup
 
 // @f4 0x141037bf0
-namespace ns_SortedInsert_Actor_SecondObjectSortingFunctor {
 class SortedArray;
 struct ArrayEntry;
 
@@ -13526,7 +13495,6 @@ int32_t SortedInsert_Actor_SecondObjectSortingFunctor(SortedArray* entries, cons
         BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_Actor_SecondObjectSortingFunctor
 
 // @f4 0x141037c60
 namespace ns_AutoRegisterCombatObject_CombatCluster_ctor {
@@ -13945,7 +13913,6 @@ uint8_t* InitializeScrapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
 }   // namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_ctor
 
 // @f4 0x141038170
-namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -13958,10 +13925,8 @@ void* BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141038190
-namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -13974,10 +13939,8 @@ void* BSTArray_CombatMember_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1410381b0
-namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -13990,7 +13953,6 @@ void* BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1410381d0
 extern "C" {
@@ -14178,7 +14140,6 @@ template class CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointe
 }   // namespace ns_CombatBlackboardKey_ctor_Actor
 
 // @f4 0x141038550
-namespace ns_CombatBlackboardMember_ctor_Actor {
 // Base constructor of the object.
 void CombatBlackboardMemberBase_ctor(ConstructedObject* object);
 
@@ -14191,7 +14152,6 @@ ConstructedObject* CombatBlackboardMember_ctor_Actor(ConstructedObject* object)
     object->vtable = &CombatBlackboardMember_vftable_Actor;
     return object;
 }
-}   // namespace ns_CombatBlackboardMember_ctor_Actor
 
 // @f4 0x141038670
 namespace ns_BSPrecisionTimer_ctor {
@@ -14304,7 +14264,6 @@ CombatMember::CombatMember(Actor* apActor) : CombatActor(apActor)
 }   // namespace ns_CombatMember_ctor
 
 // @f4 0x141038a90
-namespace ns_CombatStrengthActorData_ctor {
 float TESObjectREFR_GetHealth(uint64_t);
 
 uint64_t CombatStrengthActorData_ctor(uint64_t self, uint64_t apCombatActor, uint64_t apActor)
@@ -14315,7 +14274,6 @@ uint64_t CombatStrengthActorData_ctor(uint64_t self, uint64_t apCombatActor, uin
     *reinterpret_cast<float*>(self + 0x10) = callResult1;
     return self;
 }
-}   // namespace ns_CombatStrengthActorData_ctor
 
 // @f4 0x141038ac0
 namespace ns_CombatTarget_ctor_CombatGroup {
@@ -14562,7 +14520,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMembe
 }   // namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32
 
 // @f4 0x141038e10
-namespace ns_BSTObjectArena_Page_ctor_BSTTuple3 {
 uint64_t BSTObjectArena_Page_ctor_BSTTuple3(uint64_t self, uint64_t appTail)
 {
     *reinterpret_cast<uint64_t*>(self + 0x600) = 0;
@@ -14571,10 +14528,8 @@ uint64_t BSTObjectArena_Page_ctor_BSTTuple3(uint64_t self, uint64_t appTail)
     *reinterpret_cast<uint64_t*>(appTail) = self + 0x600;
     return self;
 }
-}   // namespace ns_BSTObjectArena_Page_ctor_BSTTuple3
 
 // @f4 0x141038e30
-namespace ns_BSTObjectArena_Page_ctor_BSTTuple {
 // Appends the node to the intrusive list whose head/tail link is held in aLink.
 // The node's forward link lives at offset 0x200.
 void* BSTObjectArena_Page_ctor_BSTTuple(void* aNode, void** aLink)
@@ -14588,7 +14543,6 @@ void* BSTObjectArena_Page_ctor_BSTTuple(void* aNode, void** aLink)
     *aLink = nodeNext;
     return aNode;
 }
-}   // namespace ns_BSTObjectArena_Page_ctor_BSTTuple
 
 // @f4 0x141038e50
 namespace ns_AutoRegisterCombatObject_CombatCluster_dtor {
@@ -14962,7 +14916,6 @@ void CombatTargetArray::BSTArray_CombatTarget_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141039200
-namespace ns_BSTObjectArena_dtor_BSTTuple3 {
 // One queued 12-byte message.
 struct QueuedItem {
     uint32_t unk00;
@@ -15030,7 +14983,6 @@ void BlockMessageQueue::BSTObjectArena_dtor_BSTTuple3() {
     }
     allocator.BSTObjectArenaScrapAllocBase_dtor();
 }
-}   // namespace ns_BSTObjectArena_dtor_BSTTuple3
 
 // @f4 0x141039320
 namespace ns_BSTObjectArena_dtor_CombatMember {
@@ -15208,7 +15160,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
 }   // namespace ns_BSTSmartPointer_operator_assign_CombatGroup
 
 // @f4 0x1410396c0
-namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -15224,7 +15175,6 @@ OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destin
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup
 
 // @f4 0x141039700
 namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2 {
@@ -15301,7 +15251,6 @@ RefCell42a* NiPointer_CombatGroupDetectionListener_operator_assign(RefCell42a* s
 }   // namespace ns_NiPointer_CombatGroupDetectionListener_operator_assign
 
 // @f4 0x141039810
-namespace ns_CombatTarget_operator_assign {
 uint32_t * CombatTarget_operator_assign(uint32_t *argument1,uint32_t *argument2)
 
 {
@@ -15387,15 +15336,12 @@ uint32_t * CombatTarget_operator_assign(uint32_t *argument1,uint32_t *argument2)
   return argument1;
 
 }
-}   // namespace ns_CombatTarget_operator_assign
 
 // @f4 0x141039970
-namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_Actor {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_Actor()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_Actor
 
 // @f4 0x141039980
 namespace ns_BSTObjectArena_Iterator_operator_eq_BSTTuple3 {
@@ -15518,12 +15464,10 @@ bool NiObject::BSTArrayConstIterator_CombatTarget_operator_ne(const NiObject* ot
 }   // namespace ns_BSTArrayConstIterator_CombatTarget_operator_ne
 
 // @f4 0x141039a00
-namespace ns_NiPointer_CombatCluster_operator_ne {
 bool NiPointer_CombatCluster_operator_ne(const unsigned __int64* value, unsigned __int64 expected)
 {
     return *value != expected;
 }
-}   // namespace ns_NiPointer_CombatCluster_operator_ne
 
 // @f4 0x141039a10
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_Actor {
@@ -15675,12 +15619,10 @@ const uint32_t* GetDwordArrayEntryAt0StrideC(const uint32_t* const* fields, uint
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup_2
 
 // @f4 0x141039aa0
-namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_operator_index {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint64_t* GetQwordArrayEntryAt8Stride18(const uint64_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 3;
 }
-}   // namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_operator_index
 
 // @f4 0x141039ab0
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_operator_index_CombatGroup {
@@ -15773,7 +15715,6 @@ const uint8_t* GetArrayEntryAt0StrideD0(const uint8_t* const* fields, uint32_t i
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup_2
 
 // @f4 0x141039b30
-namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_BSPathingLOSGridMap {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 void* BSTSmartPointer_operator_cast_void_cdecl_void_BSPathingLOSGridMap(void** object)
@@ -15783,111 +15724,84 @@ void* BSTSmartPointer_operator_cast_void_cdecl_void_BSPathingLOSGridMap(void** o
         function = nullptr;
     return function;
 }
-}   // namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_BSPathingLOSGridMap
 
 // @f4 0x141039b50
-namespace ns_NiPointer_CombatCluster_operator_cast_CombatCluster {
 __int64 NiPointer_CombatCluster_operator_cast_CombatCluster(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_CombatCluster_operator_cast_CombatCluster
 
 // @f4 0x141039b60
-namespace ns_NiPointer_operator_cast_CombatGroupDetectionListener {
 __int64 NiPointer_operator_cast_CombatGroupDetectionListener(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_operator_cast_CombatGroupDetectionListener
 
 // @f4 0x141039b70
-namespace ns_NiPointer_CombatCluster_operator_arrow {
 __int64 NiPointer_CombatCluster_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_CombatCluster_operator_arrow
 
 // @f4 0x141039b80
-namespace ns_NiPointer_CombatGroupDetectionListener_operator_arrow {
 __int64 NiPointer_CombatGroupDetectionListener_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_CombatGroupDetectionListener_operator_arrow
 
 // @f4 0x141039b90
-namespace ns_BSTArrayConstIterator_CombatSearchDoor_operator_mul {
 __int64 BSTArrayConstIterator_CombatSearchDoor_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_CombatSearchDoor_operator_mul
 
 // @f4 0x141039ba0
-namespace ns_BSTArrayConstIterator_CombatStrengthActorData_operator_mul {
 __int64 BSTArrayConstIterator_CombatStrengthActorData_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_CombatStrengthActorData_operator_mul
 
 // @f4 0x141039bb0
-namespace ns_BSTArrayConstIterator_NiPointer_CombatCluster_operator_mul {
 __int64 BSTArrayConstIterator_NiPointer_CombatCluster_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_NiPointer_CombatCluster_operator_mul
 
 // @f4 0x141039bc0
-namespace ns_BSTArrayConstIterator_CombatSearchLocation_operator_mul {
 __int64 BSTArrayConstIterator_CombatSearchLocation_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_CombatSearchLocation_operator_mul
 
 // @f4 0x141039bd0
-namespace ns_BSTArrayConstIterator_CombatTarget_operator_mul {
 __int64 BSTArrayConstIterator_CombatTarget_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_CombatTarget_operator_mul
 
 // @f4 0x141039be0
-namespace ns_BSTArrayIterator_CombatStrengthActorData_operator_mul {
 __int64 BSTArrayIterator_CombatStrengthActorData_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_CombatStrengthActorData_operator_mul
 
 // @f4 0x141039bf0
-namespace ns_BSTArrayIterator_NiPointer_CombatCluster_operator_mul {
 __int64 BSTArrayIterator_NiPointer_CombatCluster_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_NiPointer_CombatCluster_operator_mul
 
 // @f4 0x141039c00
-namespace ns_BSTArrayIterator_CombatMember_operator_mul {
 __int64 BSTArrayIterator_CombatMember_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_CombatMember_operator_mul
 
 // @f4 0x141039c10
-namespace ns_BSTArrayIterator_CombatTarget_operator_mul {
 __int64 BSTArrayIterator_CombatTarget_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_CombatTarget_operator_mul
 
 // @f4 0x141039c20
 __int64 BSTSmartPointer_operator_mul_BSPathingLOSGridMap(const __int64* value)
@@ -15896,28 +15810,22 @@ __int64 BSTSmartPointer_operator_mul_BSPathingLOSGridMap(const __int64* value)
 }
 
 // @f4 0x141039c30
-namespace ns_NiPointer_CombatCluster_operator_mul {
 __int64 NiPointer_CombatCluster_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_CombatCluster_operator_mul
 
 // @f4 0x141039c40
-namespace ns_BSTObjectArena_Iterator_operator_mul_BSTTuple3 {
 __int64 BSTObjectArena_Iterator_operator_mul_BSTTuple3(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_BSTTuple3
 
 // @f4 0x141039c50
-namespace ns_BSTObjectArena_Iterator_operator_mul_Actor {
 __int64 BSTObjectArena_Iterator_operator_mul_Actor(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_Actor
 
 // @f4 0x141039c60
 namespace ns_BSTArrayConstIterator_CombatSearchDoor_operator_inc {
@@ -15928,12 +15836,10 @@ Self* BSTArrayConstIterator_CombatSearchDoor_operator_inc(Self* self) { self->va
 }   // namespace ns_BSTArrayConstIterator_CombatSearchDoor_operator_inc
 
 // @f4 0x141039c70
-namespace ns_BSTArrayConstIterator_CombatStrengthActorData_operator_inc {
 uint64_t *BSTArrayConstIterator_CombatStrengthActorData_operator_inc(uint64_t *value) {
   *value += 0x18;
   return value;
 }
-}   // namespace ns_BSTArrayConstIterator_CombatStrengthActorData_operator_inc
 
 // @f4 0x141039c80
 namespace ns_BSTArrayConstIterator_NiPointer_CombatCluster_operator_inc {
@@ -16045,7 +15951,6 @@ Range* BSTScatterTableBase_ConstIterator_operator_inc_Actor(Range* object)
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_Actor
 
 // @f4 0x141039d10
-namespace ns_BSTObjectArena_Iterator_operator_inc_BSTTuple3 {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorByCToBoundary600(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -16059,10 +15964,8 @@ uintptr_t* AdvanceChunkIteratorByCToBoundary600(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSTTuple3
 
 // @f4 0x141039d40
-namespace ns_BSTObjectArena_Iterator_operator_inc_Actor {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -16076,16 +15979,13 @@ uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_Actor
 
 // @f4 0x141039d70
-namespace ns_CombatDelegate_void_cdecl_CombatActorKilledEvent_operator_call {
 void CombatDelegate_void_cdecl_CombatActorKilledEvent_operator_call(__int64 self)
 {
     ((void (*)(__int64))(*(__int64*)((char*)((__int64)(self)) + 16)))((__int64)((__int64)(self)));
     return;
 }
-}   // namespace ns_CombatDelegate_void_cdecl_CombatActorKilledEvent_operator_call
 
 // @f4 0x141039d80
 namespace ns_CombatDelegate_void_cdecl_CombatGroupMergedEvent_operator_call {
@@ -16881,7 +16781,6 @@ uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(CombatTargetArray* arra
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Add_CombatGroup
 
 // @f4 0x14103a5b0
-namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Add_CombatGroup_2 {
 extern void BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -16895,7 +16794,6 @@ uint32_t InsertHeapArrayValueOfSizeD0(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Add_CombatGroup_2
 
 // @f4 0x14103a630
 namespace ns_CombatCluster_AddMember {
@@ -17175,7 +17073,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPoint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy
 
 // @f4 0x14103aa20
-namespace ns_BSTObjectArena_Begin_BSTTuple3 {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary600(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -17201,10 +17098,8 @@ uint64_t* BuildChunkIteratorAtBoundary600(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSTTuple3
 
 // @f4 0x14103aa90
-namespace ns_BSTObjectArena_Begin_CombatMember {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -17248,7 +17143,6 @@ inline CursorPair CursorLinkPair(CursorRange* range) {
 CursorPair CursorRange::BSTObjectArena_Begin_Actor() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
-}   // namespace ns_BSTObjectArena_Begin_CombatMember
 
 // @f4 0x14103ab40
 namespace ns_BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Clear {
@@ -17935,7 +17829,6 @@ template <> void BSTArray<CombatTarget, BSTArrayHeapAllocator>::ConstructDefault
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14103b420
-namespace ns_BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy {
 struct BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy_Pair
 {
     uint32_t id;     // 0x00
@@ -17951,7 +17844,6 @@ void BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy(BSTScatterT
         pair->object = object;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy
 
 // @f4 0x14103b430
 namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_Create {
@@ -18047,7 +17939,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_Actor(void*, void* 
 
 // @f4 0x14103b510
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -18058,5 +17949,4 @@ void BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy(void*, CombatObjec
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")

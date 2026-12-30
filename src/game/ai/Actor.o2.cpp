@@ -115,7 +115,6 @@ bool Actor_HasPerkEntries(void* self)
 }   // namespace ns_Actor_HasPerkEntries
 
 // @f4 0x140da66b0
-namespace ns_Actor_ForEachPerkEntry {
 void AIProcess_ForEachPerkEntry(void *nested);
 
 void Actor_ForEachPerkEntry(void *object) {
@@ -125,7 +124,6 @@ void Actor_ForEachPerkEntry(void *object) {
     AIProcess_ForEachPerkEntry(nested);
   }
 }
-}   // namespace ns_Actor_ForEachPerkEntry
 
 // @f4 0x140da66d0
 namespace ns_Actor_ResetCachedValuesForPerk {
@@ -534,7 +532,6 @@ void Actor::SetBodyPartHitGraphVariable(const HitData* hitData)
 }   // namespace ns_Actor_SetBodyPartHitGraphVariable
 
 // @f4 0x140da6df0
-namespace ns_Actor_SetActionSoundValue {
 extern float fActorAlertSoundTimer_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -544,7 +541,6 @@ void Actor_SetActionSoundValue(char* self, uint32_t aiValue)
     float value1 = fActorAlertSoundTimer_uValue_str;
     *reinterpret_cast<float*>((self + 0x3A0)) = value1;
 }
-}   // namespace ns_Actor_SetActionSoundValue
 
 // @f4 0x140da6e10
 namespace ns_Actor_SetRunOnceExtraPackage {
@@ -921,7 +917,6 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 }   // namespace ns_Actor_SetPlayerTeammate
 
 // @f4 0x140da73d0
-namespace ns_Actor_SetAttackOnSight {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask8000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -930,7 +925,6 @@ void SetDwordBitAt43CMask8000(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x8000;
     }
 }
-}   // namespace ns_Actor_SetAttackOnSight
 
 // @f4 0x140da73f0
 namespace ns_Actor_SetEssential {
@@ -945,7 +939,6 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetEssential
 
 // @f4 0x140da7410
-namespace ns_Actor_SetProtected {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -954,7 +947,6 @@ void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x80000;
     }
 }
-}   // namespace ns_Actor_SetProtected
 
 // @f4 0x140da7430
 namespace ns_Actor_SetSceneRotationHeadTrack {
@@ -969,7 +961,6 @@ void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetSceneRotationHeadTrack
 
 // @f4 0x140da7450
-namespace ns_Actor_SetCrimeSearch {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask1000000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -978,7 +969,6 @@ void SetDwordBitAt43CMask1000000(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x1000000;
     }
 }
-}   // namespace ns_Actor_SetCrimeSearch
 
 // @f4 0x140da7470
 namespace ns_Actor_SetMovingIntoLoadedArea {
@@ -993,7 +983,6 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
 
 // @f4 0x140da7490
-namespace ns_Actor_SetNotShowOnStealthMeter {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask4000000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1002,7 +991,6 @@ void SetDwordBitAt43CMask4000000(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x4000000;
     }
 }
-}   // namespace ns_Actor_SetNotShowOnStealthMeter
 
 // @f4 0x140da74b0
 namespace ns_Actor_GetCanDoFavor {
@@ -1132,7 +1120,6 @@ bool Actor::IsOnCeiling() const {
 }   // namespace ns_Actor_IsOnCeiling
 
 // @f4 0x140da7660
-namespace ns_Actor_IsChild {
 struct Actor_IsChild_Data
 {
     uint8_t  unk000[0x1a0];
@@ -1158,7 +1145,6 @@ bool Actor_IsChild_Owner::Actor_IsChild() const
         return data->IsBit2();
     return false;
 }
-}   // namespace ns_Actor_IsChild
 
 // @f4 0x140da7680
 namespace ns_Actor_CanChildUseObject {
@@ -1279,7 +1265,6 @@ void Actor_SetLastSeenTime(Actor* actor, int32_t updateTime)
 }   // namespace ns_Actor_SetLastSeenTime
 
 // @f4 0x140da8850
-namespace ns_Actor_IsTryingToEnterFurniture {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Actor_IsTryingToEnterFurniture(char* self)
 {
@@ -1290,7 +1275,6 @@ bool Actor_IsTryingToEnterFurniture(char* self)
     bool value5 = (value4 & 0xFFFFFFFD) == 0;
     return value5;
 }
-}   // namespace ns_Actor_IsTryingToEnterFurniture
 
 // @f4 0x140da8ad0
 namespace ns_Actor_IsInAir {
@@ -1702,7 +1686,6 @@ void Actor::SayToCallBack(void* apContext, bool abSucceeded)
 }   // namespace ns_Actor_SayToCallBack
 
 // @f4 0x140da9900
-namespace ns_Actor_ChangeDialogueAnimation {
 // Resolves a form by ID and updates the matching actor's state.  src: the callee
 // TESForm_GetFormByNumericID is the engine's form-ID lookup; the type byte and field offsets
 // follow the actor layout (RTTI and modding community).
@@ -1747,7 +1730,6 @@ void Actor_ChangeDialogueAnimation(unsigned int aFormId, bool aEnable)
     else
         actor->flags &= 0xefffffffu;
 }
-}   // namespace ns_Actor_ChangeDialogueAnimation
 
 // @f4 0x140da99e0
 namespace ns_Actor_SoundFileCallBack {
@@ -4149,7 +4131,6 @@ void Actor_RequestStopHover(void)
 }   // namespace ns_Actor_RequestStopHover
 
 // @f4 0x140dad130
-namespace ns_Actor_HasRequestedStopHover {
 void Actor_HasRequestedFlight();
 
 void Actor_HasRequestedStopHover(void)
@@ -4157,7 +4138,6 @@ void Actor_HasRequestedStopHover(void)
     Actor_HasRequestedFlight();
     return;
 }
-}   // namespace ns_Actor_HasRequestedStopHover
 
 // @f4 0x140dad2a0
 namespace ns_Actor_SetFlying {
@@ -7594,7 +7574,6 @@ BSContainer::ForEachResult Actor::OnPlayIdle(const MovementMessagePlayIdle& arPl
 }   // namespace ns_Actor_OnPlayIdle
 
 // @f4 0x140db1d90
-namespace ns_Actor_OnUpdateRequestImmediate {
 void BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -7603,7 +7582,6 @@ uint32_t Actor_OnUpdateRequestImmediate(char* self)
     BSTEventSource_MovementMessageUpdateRequestImmediate_Notify((self + 0x170));
     return 1;
 }
-}   // namespace ns_Actor_OnUpdateRequestImmediate
 
 // @f4 0x140db1f10
 namespace ns_Actor_OnPathFailed {
@@ -7737,7 +7715,6 @@ int Actor_OnApproachDoor(Object3* apArg1, Object* apArg2)
 }   // namespace ns_Actor_OnApproachDoor
 
 // @f4 0x140db2370
-namespace ns_Actor_OnWarpActorMultiple {
 // Processes one element and returns 1 to continue.  src: reasoned name
 extern "C" int Actor_OnWarpActor(void* aSelf, void* aElement);
 
@@ -7768,7 +7745,6 @@ void Actor_OnWarpActorMultiple(void* self, ElementContainer* container)
         result = Actor_OnWarpActor(self, &container->m_pElements[i]);
     }
 }
-}   // namespace ns_Actor_OnWarpActorMultiple
 
 // @f4 0x140db23d0
 namespace ns_Actor_OnPathCleared {
@@ -8670,7 +8646,6 @@ void Actor_IsHorse(Self* self)
 }   // namespace ns_Actor_IsHorse
 
 // @f4 0x140db4f00
-namespace ns_Actor_QSupportsMountDirectControl {
 struct FlagData {
     char pad[0x1d8];
     uint32_t flags;
@@ -8691,7 +8666,6 @@ bool Actor_QSupportsMountDirectControl(FlagOwner* owner)
     }
     return result;
 }
-}   // namespace ns_Actor_QSupportsMountDirectControl
 
 // @f4 0x140db4f20
 namespace ns_Actor_QMountCanEnterCombat {
@@ -11573,7 +11547,6 @@ bool Actor::GetMaximumAimAngles(float& yawLeft, float& yawRight, float& pitchDow
 }   // namespace ns_Actor_GetMaximumAimAngles
 
 // @f4 0x140db79c0
-namespace ns_Actor_GetFreezeGraphLocomotionChannel {
 extern "C" {
     bool AIProcess_GetFreezeGraphLocomotionChannel(void* param_rcx);
 }
@@ -11593,7 +11566,6 @@ bool Actor_GetFreezeGraphLocomotionChannel(void* self)
 
     return false;
 }
-}   // namespace ns_Actor_GetFreezeGraphLocomotionChannel
 
 // @f4 0x140db79f0
 namespace ns_Actor_FreezeGraphLocomotionChannel {
@@ -12092,7 +12064,6 @@ bool StateActor::Actor_SetFlyState(uint32_t newState)
 }   // namespace ns_Actor_SetFlyState
 
 // @f4 0x140db8440
-namespace ns_Actor_SetWantSprinting {
 extern "C" {
     extern uint8_t FixedStrings_strWantSprint;
     extern void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* rcx, void* rdx, uint32_t r8, uint64_t r9);
@@ -12105,7 +12076,6 @@ extern "C" void Actor_SetWantSprinting(void* rcx, uint8_t rdx_in, uint32_t r8_in
 
     IAnimationGraphManagerHolder_SetGraphVariable_bool(rcx_target, rdx_target, r8_val, r9_in);
 }
-}   // namespace ns_Actor_SetWantSprinting
 
 // @f4 0x140db8460
 namespace ns_Actor_GetWantSprinting {
@@ -12358,7 +12328,6 @@ extern "C" bool Actor_GetHadTimeToFindPathErrors(Cls* self)
 }   // namespace ns_Actor_GetHadTimeToFindPathErrors
 
 // @f4 0x140db87e0
-namespace ns_Actor_GetGraphSprinting {
 // src: reasoned name (asks the object embedded at offset 0x48, through its virtual slot 17, for item 0xB and
 // returns the bool it writes back, false if it writes nothing).
 bool Actor_GetGraphSprinting(void* object)
@@ -12369,7 +12338,6 @@ bool Actor_GetGraphSprinting(void* object)
     (*reinterpret_cast<Fn**>(member))[17](member, 0xB, &result);
     return result;
 }
-}   // namespace ns_Actor_GetGraphSprinting
 
 // @f4 0x140db8820
 namespace ns_Actor_GetDesiredSpeed {
@@ -12586,7 +12554,6 @@ extern "C" void Actor_ClearTweenerData(void* self)
 }   // namespace ns_Actor_ClearTweenerData
 
 // @f4 0x140db8de0
-namespace ns_Actor_IsMirrored {
 // src: reasoned name (asks the object embedded at offset 0x48, through its virtual slot 17, for item 0x22 and
 // returns the bool it writes back, false if it writes nothing).
 bool Actor_IsMirrored(void* object)
@@ -12597,7 +12564,6 @@ bool Actor_IsMirrored(void* object)
     (*reinterpret_cast<Fn**>(member))[17](member, 0x22, &result);
     return result;
 }
-}   // namespace ns_Actor_IsMirrored
 
 // @f4 0x140db8e20
 namespace ns_Actor_SetStance {
@@ -13341,7 +13307,6 @@ void Actor::OnCrippleLimb(BGSBodyPart *apBodyPart) {
 }   // namespace ns_Actor_OnCrippleLimb
 
 // @f4 0x140dba000
-namespace ns_Actor_GetWeight {
 void TESNPC_GetWeight(void*, void*, void*);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls TESNPC_GetWeight).
@@ -13349,7 +13314,6 @@ void Actor_GetWeight(void* self, void* arkWeight)
 {
     TESNPC_GetWeight(*reinterpret_cast<void**>(static_cast<char*>(self) + 0xE0), self, arkWeight);
 }
-}   // namespace ns_Actor_GetWeight
 
 // @f4 0x140dba020
 namespace ns_Actor_ProcessScriptedEquip {
@@ -13862,7 +13826,6 @@ void Actor_DeletePerks(void** self) {
 }   // namespace ns_Actor_DeletePerks
 
 // @f4 0x140dbb370
-namespace ns_Actor_CanSpeak {
 struct Cls_140dbb370 {
     uint8_t unk00[0x130];
     uint32_t unk130;
@@ -13906,7 +13869,6 @@ cont:
         self->unk43c &= 0xffffdfffU;
     }
 }
-}   // namespace ns_Actor_CanSpeak
 
 // @f4 0x140dbb4e0
 namespace ns_Actor_PostCreateAnimationGraphManager {
@@ -15353,7 +15315,6 @@ void Actor::ApplyMovementDelta(float deltaTime, const Point3A& translation, cons
 }   // namespace ns_Actor_ApplyMovementDelta
 
 // @f4 0x140dbd0e0
-namespace ns_Actor_UpdateCombatControllerSettings {
 void Actor_CheckInCombat(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -15365,7 +15326,6 @@ void Actor_UpdateCombatControllerSettings(char* self)
         Actor_CheckInCombat(self);
     }
 }
-}   // namespace ns_Actor_UpdateCombatControllerSettings
 
 // @f4 0x140dbd110
 namespace ns_Actor_UpdateFadeSettings {
@@ -15800,7 +15760,6 @@ int Actor_ProcessEvent_BSActiveGraphIfInactiveEvent(const Actor*)
 }   // namespace ns_Actor_ProcessEvent_BSActiveGraphIfInactiveEvent
 
 // @f4 0x140dbd6c0
-namespace ns_Actor_ProcessEvent_BSMovementDataChangedEvent {
 uint64_t AIProcess_QueueUpdateMovmentTypeCache(uint64_t, uint8_t);
 
 uint32_t Actor_ProcessEvent_BSMovementDataChangedEvent(uint64_t self)
@@ -15812,7 +15771,6 @@ uint32_t Actor_ProcessEvent_BSMovementDataChangedEvent(uint64_t self)
     AIProcess_QueueUpdateMovmentTypeCache(value1, 1);
     return 0;
 }
-}   // namespace ns_Actor_ProcessEvent_BSMovementDataChangedEvent
 
 // @f4 0x140dbd6f0
 namespace ns_Actor_ProcessEvent_BGSInventoryListEvent {
@@ -15826,7 +15784,6 @@ void Actor_ProcessEvent_BGSInventoryListEvent(void)
 }   // namespace ns_Actor_ProcessEvent_BGSInventoryListEvent
 
 // @f4 0x140dbd700
-namespace ns_Actor_ProcessEvent_BSSubGraphActivationUpdate {
 void AIProcess_DeactivateSubGraphIdleManagerRoot(char*, char*, char*);
 void AIProcess_ActivateSubGraphIdleManagerRoot(char*, char*, char*);
 
@@ -15845,7 +15802,6 @@ uint32_t Actor_ProcessEvent_BSSubGraphActivationUpdate(char* self, char* arEvent
     }
     return 0;
 }
-}   // namespace ns_Actor_ProcessEvent_BSSubGraphActivationUpdate
 
 // @f4 0x140dbe7b0
 namespace ns_Actor_ProcessEvent_bhkCharacterStateChangeEvent {
@@ -16126,7 +16082,6 @@ extern "C" void Actor_WornArmorChanged(Actor_WornArmorChanged_Struct* self, void
 }   // namespace ns_Actor_WornArmorChanged
 
 // @f4 0x140dc12d0
-namespace ns_Actor_SendContainerChangedEvent {
 uint64_t TESObjectREFR_SendContainerChangedEvent_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint16_t);
 uint64_t CombatController_SetInventoryDirty(uint64_t, uint8_t);
 
@@ -16139,7 +16094,6 @@ uint64_t Actor_SendContainerChangedEvent(uint64_t self, uint64_t apOldContainer,
     }
     return CombatController_SetInventoryDirty(value2, 1);
 }
-}   // namespace ns_Actor_SendContainerChangedEvent
 
 // @f4 0x140dc1320
 namespace ns_Actor_GetUpdateTimeSinceLastUpdate {
@@ -16983,7 +16937,6 @@ bool ActorSub::Actor_SetInIronSightsImpl(unsigned char value) {
 }   // namespace ns_Actor_SetInIronSightsImpl
 
 // @f4 0x140dc3060
-namespace ns_Actor_DoGetNumericID {
 // Actor, virtual function slot 1 of the base subobject at Actor + 0x114.
 // The incoming pointer sits 0x114 bytes inside the Actor; the value read is
 // the first dword of the Actor itself.
@@ -16991,7 +16944,6 @@ int32_t Actor_DoGetNumericID(void* subobject)
 {
     return *reinterpret_cast<int32_t*>(static_cast<char*>(subobject) - 0x114);
 }
-}   // namespace ns_Actor_DoGetNumericID
 
 // @f4 0x140dc3070
 namespace ns_Actor_DoGetPathingLocation {
@@ -17069,7 +17021,6 @@ float Actor_DoGetMovementSpeed(ComponentHost* host)
 }   // namespace ns_Actor_DoGetMovementSpeed
 
 // @f4 0x140dc31b0
-namespace ns_Actor_DoGetAnimationSpeed {
 extern "C" __m128 AIProcess_GetAnimationSpeed(void* self);
 
 extern "C" __m128 Actor_DoGetAnimationSpeed(void* self)
@@ -17083,7 +17034,6 @@ extern "C" __m128 Actor_DoGetAnimationSpeed(void* self)
 
     return _mm_setzero_ps();
 }
-}   // namespace ns_Actor_DoGetAnimationSpeed
 
 // @f4 0x140dc32c0
 namespace ns_Actor_DoGetCurrentMaxSpeeds {
@@ -17917,7 +17867,6 @@ void Actor::DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation)
 }   // namespace ns_Actor_DoGetFaceTargetSource
 
 // @f4 0x140dc3af0
-namespace ns_Actor_DoGetFaceTargetAllowRoll {
 
 extern "C" bool Actor_DoGetFaceTargetAllowRoll(TargetStruct* self)
 {
@@ -17931,7 +17880,6 @@ extern "C" bool Actor_DoGetFaceTargetAllowRoll(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_Actor_DoGetFaceTargetAllowRoll
 
 // @f4 0x140dc3bf0
 namespace ns_Actor_DoGetMaxAngles {
@@ -18033,7 +17981,6 @@ void FactionOwner::Actor_IntegrateFactionArrays(void* dest)
 }   // namespace ns_Actor_IntegrateFactionArrays
 
 // @f4 0x140dc3ef0
-namespace ns_Actor_GetSpeedBaseFromMoveMode {
 // The sub-object the value is applied to.  src: reasoned name
 struct ValueTarget {
     char pad00[0x128];
@@ -18058,7 +18005,6 @@ void Actor_GetSpeedBaseFromMoveMode(ValueOwner* self)
 
     IMovementState_DenormalizeSpeed(&self->target, value);
 }
-}   // namespace ns_Actor_GetSpeedBaseFromMoveMode
 
 // @f4 0x140dc4040
 namespace ns_Actor_FindHorsetoRide {
@@ -18118,7 +18064,6 @@ void Actor_NotifyAnimationGraphImpl(void)
 }   // namespace ns_Actor_NotifyAnimationGraphImpl
 
 // @f4 0x140dc4210
-namespace ns_Actor_GetGraphVariableCacheSize {
 // mov eax, dword ptr [rip -> uiAnimationVariableCacheSizeS_uValue_str]. // src: reasoned name
 
 extern "C" { extern int uiAnimationVariableCacheSizeS_uValue_str; }
@@ -18127,7 +18072,6 @@ int Actor_GetGraphVariableCacheSize(void)
 {
     return uiAnimationVariableCacheSizeS_uValue_str;
 }
-}   // namespace ns_Actor_GetGraphVariableCacheSize
 
 // @f4 0x140dc4220
 namespace ns_Actor_GetGraphVariableImpl_BSFixedString_bool {
@@ -18737,12 +18681,10 @@ bool Actor_GetBehaviorRootData(Actor *actor, unsigned char action, void *result)
 }   // namespace ns_Actor_GetBehaviorRootData
 
 // @f4 0x140dc49b0
-namespace ns_Actor_ValidateNewPath {
 // Does nothing (an empty override or callback).
 void Actor_ValidateNewPath()
 {
 }
-}   // namespace ns_Actor_ValidateNewPath
 
 // @f4 0x140dc55c0
 namespace ns_Actor_CancelTeleportPathFadeOut {
@@ -19058,7 +19000,6 @@ int Actor_lambda_0e9ff3fb_operator_call(void* self, Owner6* obj)
 }   // namespace ns_Actor_lambda_0e9ff3fb_operator_call
 
 // @f4 0x140dc5ac0
-namespace ns_Actor_lambda_0e9ff3fb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -19078,7 +19019,6 @@ int Actor_lambda_0e9ff3fb_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_Actor_lambda_0e9ff3fb_helper_func_cdecl
 
 // @f4 0x140dc5c10
 namespace ns_CachedUtils_GetCachedDPS {
@@ -20173,7 +20113,6 @@ uint32_t Actor_lambda_27e767d5_helper_func_cdecl(char* arEquippedWeapon)
 }   // namespace ns_Actor_lambda_27e767d5_helper_func_cdecl
 
 // @f4 0x140dc66e0
-namespace ns_CalcVelocityMult {
 float AiFormulas_GetWaterKnockdownMult(uint32_t);
 
 extern float fWaterKnockdownVelocity_uValue_str;
@@ -20191,7 +20130,6 @@ float CalcVelocityMult(uint64_t apRace)
         return (value271 * callResult221);
     }
 }
-}   // namespace ns_CalcVelocityMult
 
 // @f4 0x140dc6720
 namespace ns_Actor_lambda_777d0212_operator_call {
@@ -20600,7 +20538,6 @@ BSContainer::ForEachResult CanStrafeGraphVisitor::Actor_lambda_45bbf941_operator
 }   // namespace ns_Actor_lambda_45bbf941_operator_call
 
 // @f4 0x140dc6b40
-namespace ns_Actor_lambda_83310ab6_operator_call {
 // Actor_lambda_83310ab6_operator_call: records whether the current movement type allows strafing.
 
 extern void* BGSMovementType_GetMovementTypeFromID(const void* id);
@@ -20614,7 +20551,6 @@ int Actor_lambda_83310ab6_operator_call(uint8_t** flagOut, const void* id)
     result = (**flagOut == 0);
     return result;
 }
-}   // namespace ns_Actor_lambda_83310ab6_operator_call
 
 // @f4 0x140dc6bb0
 namespace ns_Actor_lambda_8fcb0e5b_operator_call {
@@ -22093,7 +22029,6 @@ void UnsubscribeControllerFromWorld(bhkCharacterController* apController)
 }   // namespace ns_UnsubscribeControllerFromWorld
 
 // @f4 0x140dc8e80
-namespace ns_Actor_lambda_f6b56162_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
 {
@@ -22107,7 +22042,6 @@ uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
     bool value7 = value6 == 0;
     return value7;
 }
-}   // namespace ns_Actor_lambda_f6b56162_operator_call
 
 // @f4 0x140dc8fe0
 namespace ns_Actor_lambda_f19ded63_operator_call {
@@ -22215,7 +22149,6 @@ extern "C" uint32_t Actor_lambda_86b9eb0a_operator_call(const Functor* self, uin
 }   // namespace ns_Actor_lambda_86b9eb0a_operator_call
 
 // @f4 0x140dc9140
-namespace ns_Actor_lambda_9f4591ff_operator_call {
 // Reasoned: passes the owner's value to the target (virtual at 0x168).
 class Actor_lambda_9f4591ff_operator_call_Target
 {
@@ -22277,7 +22210,6 @@ int32_t Actor_lambda_9f4591ff_operator_call(Actor_lambda_9f4591ff_operator_call_
     target->Receive(owner->value);
     return 0;
 }
-}   // namespace ns_Actor_lambda_9f4591ff_operator_call
 
 // @f4 0x140dc9170
 namespace ns_Actor_lambda_9e0ce77e_operator_call {

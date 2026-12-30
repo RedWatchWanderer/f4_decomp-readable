@@ -425,7 +425,6 @@ begin:
 }   // namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil
 
 // @f4 0x141895f20
-namespace ns_hkInplaceArray_unsigned_char_3_hkContainerHeapAllocator_dtor {
 // addr: 0x141895f20
 // src: reasoned buffer release sequence
 
@@ -453,4 +452,3 @@ void hkInplaceArray_unsigned_char_3_hkContainerHeapAllocator_dtor(ByteBuffer* bu
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkInplaceArray_unsigned_char_3_hkContainerHeapAllocator_dtor

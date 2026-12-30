@@ -4738,7 +4738,6 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_TextField(voi
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_TextField
 
 // @f4 0x14240c3c0
-namespace ns_Scaleform_HashSetBase_findIndexAlt_Text {
 struct StringData
 {
     size_t sizeAndFlags;
@@ -4786,7 +4785,6 @@ ptrdiff_t StringHashTable::Scaleform_HashSetBase_findIndexAlt_Text(const StringK
     const size_t hash = Scaleform_String_BernsteinHashFunctionCIS(data->text, data->Size(), 5381);
     return Scaleform_HashSetBase_findIndexCore_ImageDesc(this, key, table->indexMask & hash);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Text
 
 // @f4 0x14240c430
 namespace ns_Scaleform_HashSetBase_findIndexCore_AS3_Obj_Gfx_All {
@@ -14121,7 +14119,6 @@ void* Holder::Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_GetEventClass() co
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_GetEventClass
 
 // @f4 0x142412a70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_GetEventClass {
 void *Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_GetEventClass(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   void *first = *reinterpret_cast<void *const *>(bytes + 0x28);
@@ -14130,15 +14127,12 @@ void *Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_GetEventClass(const void *o
   return *reinterpret_cast<void *const *>(static_cast<const char *>(second) +
                                           0x350);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_GetEventClass
 
 // @f4 0x142412a90
-namespace ns_Scaleform_GFx_MovieImpl_GetFocusGroupCount {
 uint32_t Scaleform_GFx_MovieImpl_GetFocusGroupCount(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x2f50);
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_GetFocusGroupCount
 
 // @f4 0x142412aa0
 namespace ns_Scaleform_GFx_IMECandidateListStyle_GetFontSize {
@@ -20693,7 +20687,6 @@ void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_yvalueSet(Record* sel
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_yvalueSet
 
 // @f4 0x142b36c80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Gfx_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -20704,7 +20697,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Gfx_All
 
 // @f4 0x142b36cc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_1 {

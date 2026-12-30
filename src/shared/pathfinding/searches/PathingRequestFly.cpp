@@ -11,7 +11,6 @@
 #include "shared/BSPathingRequest.h"
 
 // @f4 0x1407924b0
-namespace ns_PathingRequestFly_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -25,10 +24,8 @@ PairB220* PathingRequestFly_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     self->second = second;
     return self;
 }
-}   // namespace ns_PathingRequestFly_lambda_3763db3e_ctor
 
 // @f4 0x1407924d0
-namespace ns_PathingRequestFly_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,7 +48,6 @@ bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PathingRequestFly_lambda_3763db3e_operator_call
 
 // @f4 0x140792510
 namespace ns_PathingRequestFly_ctor {
@@ -126,7 +122,6 @@ PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const Pathi
 }   // namespace ns_PathingRequestFly_ctor_2
 
 // @f4 0x1407925f0
-namespace ns_PathingRequestFly_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -139,7 +134,6 @@ void* PathingRequestFly_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFly_operator_assign
 
 // @f4 0x140792620
 namespace ns_PathingRequestFly_CopyTo {
@@ -725,7 +719,6 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 
 // @f4 0x140792f70
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -736,7 +729,6 @@ void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140792f90
@@ -756,7 +748,6 @@ Obj* PathingRequestFly_QRef(Obj* self) { return (Obj*)((char*)self + 0x140); }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0
-namespace ns_BSPathingRequest_SetMustQueue {
 // An object with 16-bit flags at +0xba.  src: reasoned name
 struct Flags {
     char unknown000[0xba];
@@ -773,7 +764,6 @@ void Flags::BSPathingRequest_SetMustQueue(bool on)
     else
         bits &= ~0x40;
 }
-}   // namespace ns_BSPathingRequest_SetMustQueue
 
 // @f4 0x140792fd0
 namespace ns_BSPathingRequest_SetProcessSynchronously {
@@ -849,7 +839,6 @@ void init_autoRegisterPathingRequestFly()
 }   // namespace ns_init_autoRegisterPathingRequestFly
 
 // @f4 0x142bbe3b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFly {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -864,7 +853,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFly
 
 // @f4 0x142bbe430
 namespace ns_atexit_autoRegisterPathingRequestFly {

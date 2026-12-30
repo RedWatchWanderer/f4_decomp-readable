@@ -5,7 +5,6 @@
 
 // @f4 0x1416a14c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_Expand {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern const hkSimdFloat32 epsilon_hkGeometryUtility;
 extern const char str_SphereFinder_SimplexBoundingSphere_Expan[], str_ConvexHull_hkGeometryUtility_cpp[];
@@ -153,5 +152,4 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
     }
   }
 }
-}   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_Expand
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

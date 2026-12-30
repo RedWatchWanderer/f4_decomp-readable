@@ -85,7 +85,6 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
 }   // namespace ns_AccumulatingValueModifierEffect_ctor
 
 // @f4 0x140c4d180
-namespace ns_AccumulatingValueModifierEffect_Instantiate {
 // AccumulatingValueModifierEffect_Instantiate: 173 bytes.
 // Allocates a 0xb8-byte object through the memory manager, constructs it with
 // the three given arguments, and returns it.  The allocation runs under the
@@ -130,7 +129,6 @@ void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void
 
     return memory;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_Instantiate
 
 // @f4 0x140c4d4b0
 namespace ns_AccumulatingValueModifierEffect_Finish {

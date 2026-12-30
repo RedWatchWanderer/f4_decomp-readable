@@ -9,7 +9,6 @@
 #include <stdlib.h>
 
 // @f4 0x142681e90
-namespace ns_bnet_DataMap_dtor {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
@@ -49,7 +48,6 @@ void bnet_DataMap_dtor(ManagedObject* object, uint64_t first, uint64_t second, u
     object->~ManagedObject();
 }
 
-}   // namespace ns_bnet_DataMap_dtor
 
 // @f4 0x142682dd0
 namespace ns_bnet_DataMap_GetRoot {

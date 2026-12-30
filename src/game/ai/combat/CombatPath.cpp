@@ -70,7 +70,6 @@
 #include "types/CombatPathingRequest.h"
 
 // @f4 0x1411d8d40
-namespace ns_CombatPath_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -84,10 +83,8 @@ PairB220* CombatPath_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatPath_lambda_3763db3e_ctor
 
 // @f4 0x1411d8d60
-namespace ns_CombatPath_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -104,17 +101,14 @@ bool CombatPath_lambda_3763db3e_operator_call(void*** self, void** other)
     }
     return *self[1] == 0;
 }
-}   // namespace ns_CombatPath_lambda_3763db3e_operator_call
 
 // @f4 0x1411d8da0
-namespace ns_CombatPath_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatPath_lambda_3917b636_ctor
 
 // @f4 0x1411d8db0
 namespace ns_CombatPath_lambda_3917b636_operator_call {
@@ -1673,7 +1667,6 @@ extern "C" void CombatPath_AddAvoidNode(Cls* self, void* arg)
 }   // namespace ns_CombatPath_AddAvoidNode
 
 // @f4 0x1411da5a0
-namespace ns_CombatPath_GetPathController {
 class KeyedNode
 {
 public:
@@ -1706,7 +1699,6 @@ KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t key)
     }
     return node;
 }
-}   // namespace ns_CombatPath_GetPathController
 
 // @f4 0x1411da5e0
 namespace ns_CombatPath_AddPathController {
@@ -2279,7 +2271,6 @@ float CombatPath::CalculateSpeed(Actor* apActor, SPEED aeSpeed, DIRECTION aeDire
 }   // namespace ns_CombatPath_CalculateSpeed_DIRECTION
 
 // @f4 0x1411dad10
-namespace ns_CombatPath_GetNormalizedSpeed {
 extern "C" {
     extern void* pCombatPathSpeedValues[];
 }
@@ -2293,7 +2284,6 @@ float CombatPath_GetNormalizedSpeed(int32_t index) {
     Target* target = (Target*)ptr;
     return target->val;
 }
-}   // namespace ns_CombatPath_GetNormalizedSpeed
 
 // @f4 0x1411dad30
 namespace ns_CombatPath_SetSearchRadius {
@@ -3087,7 +3077,6 @@ void CombatPath::SetState(STATE aeState)
 }   // namespace ns_CombatPath_SetState
 
 // @f4 0x1411dc630
-namespace ns_CombatPath_SetLastState {
 struct UnknownRecord
 {
     int unk00;
@@ -3102,7 +3091,6 @@ void CombatPath_SetLastState(UnknownRecord* record, int value)
 {
     record->unk18 = value;
 }
-}   // namespace ns_CombatPath_SetLastState
 
 // @f4 0x1411dc640
 namespace ns_CombatPathRequestWeightedMultiGoal_ctor {
@@ -3393,13 +3381,11 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
 }   // namespace ns_CombatPathRequestStraightPath_Build
 
 // @f4 0x1411dcb80
-namespace ns_CombatPathRequestFlight_ctor {
 Pointer* CombatPathRequestFlight_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_CombatPathRequestFlight_ctor
 
 // @f4 0x1411dcba0
 namespace ns_CombatPathRequestFlight_SetupRequest {
@@ -3441,16 +3427,13 @@ void CombatPathRequestFlight_SetupRequest(Outer* object, const Source* source)
 }   // namespace ns_CombatPathRequestFlight_SetupRequest
 
 // @f4 0x1411dcbe0
-namespace ns_CombatPathRequestOrbit_ctor {
 Pointer* CombatPathRequestOrbit_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_CombatPathRequestOrbit_ctor
 
 // @f4 0x1411dcc00
-namespace ns_CombatPathRequestOrbit_ctor_float {
 extern "C" void* CombatPathRequestOrbit_ctor_float(void* dest, float val)
 {
     struct Target {
@@ -3464,10 +3447,8 @@ extern "C" void* CombatPathRequestOrbit_ctor_float(void* dest, float val)
 
     return dest;
 }
-}   // namespace ns_CombatPathRequestOrbit_ctor_float
 
 // @f4 0x1411dcc20
-namespace ns_CombatPathRequestOrbit_SetupRequest {
 extern "C" void CombatPathRequestOrbit_SetupRequest(void* self, void* apPath)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
@@ -3485,7 +3466,6 @@ extern "C" void CombatPathRequestOrbit_SetupRequest(void* self, void* apPath)
         func(ref, 1);
     }
 }
-}   // namespace ns_CombatPathRequestOrbit_SetupRequest
 
 // @f4 0x1411dcd20
 namespace ns_CombatPathRequestOrbit_LoadGame {
@@ -3508,14 +3488,12 @@ void CombatPathRequestOrbit_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_CombatPathRequestOrbit_LoadGame
 
 // @f4 0x1411dcd60
-namespace ns_CombatPathRequestLanding_ctor {
 void** CombatPathRequestLanding_ctor(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_CombatPathRequestLanding_ctor
 
 // @f4 0x1411dcd80
 namespace ns_CombatPathRequestLanding_ctor_TESObjectREFR {
@@ -3843,17 +3821,14 @@ void CombatPathRequestHover_LoadGame(CombatPathRequestHover* aThis, BGSLoadGameB
 }   // namespace ns_CombatPathRequestHover_LoadGame
 
 // @f4 0x1411dd2f0
-namespace ns_CombatPathRequestFlyingAttack_ctor {
 void** CombatPathRequestFlyingAttack_ctor(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_CombatPathRequestFlyingAttack_ctor
 
 // @f4 0x1411dd310
-namespace ns_CombatPathRequestFlyingAttack_ctor_BSPointerHandle {
 // A pair of a pointer and a 32-bit value copied from another record.
 // src: reasoned name
 struct Slot {
@@ -3868,10 +3843,8 @@ extern "C" Slot* CombatPathRequestFlyingAttack_ctor_BSPointerHandle(Slot* self, 
     self->value = *source;
     return self;
 }
-}   // namespace ns_CombatPathRequestFlyingAttack_ctor_BSPointerHandle
 
 // @f4 0x1411dd330
-namespace ns_CombatPathRequestFlyingAttack_SetupRequest {
 struct ActionEvent
 {
     void* source;
@@ -3942,7 +3915,6 @@ void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent
         delete state;
     }
 }
-}   // namespace ns_CombatPathRequestFlyingAttack_SetupRequest
 
 // @f4 0x1411dd440
 namespace ns_CombatPathRequestFlyingAttack_LoadGame {
@@ -3970,7 +3942,6 @@ bool CombatPathRequestFlyingAttack_LoadGame(ReferenceSelection* selection, Refer
 }   // namespace ns_CombatPathRequestFlyingAttack_LoadGame
 
 // @f4 0x1411dd480
-namespace ns_CombatPathDestinationNone_SetupRequest {
 class DispatchInterface_a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4003,7 +3974,6 @@ uint64_t CombatPathDestinationNone_SetupRequest(uint64_t self, uint64_t apPath)
     *reinterpret_cast<uint8_t*>(callResult1 + 0x82) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x82) | 2);
     return callResult1;
 }
-}   // namespace ns_CombatPathDestinationNone_SetupRequest
 
 // @f4 0x1411dd4b0
 namespace ns_CombatPathDestinationLocation_SetupRequest {
@@ -4535,7 +4505,6 @@ void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) // 
 }   // namespace ns_CombatPathDestinationRef_LoadGame
 
 // @f4 0x1411ddc20
-namespace ns_CombatPathDestinationRef_CalculateRefLocation {
 extern "C" float fCombatAnticipateTime_uValue_str;
 extern "C" void CombatUtilities_CalculateAnticipatedLocation(void* self, float scale, void* out);
 extern "C" uint64_t TESObjectREFR_GetSpace(void* self);
@@ -4558,7 +4527,6 @@ extern "C" void CombatPathDestinationRef_CalculateRefLocation(void* a, float b, 
     out->z = tmp[2];
     out->unk10 = v;
 }
-}   // namespace ns_CombatPathDestinationRef_CalculateRefLocation
 
 // @f4 0x1411dddd0
 namespace ns_CombatPathDestinationRefs_SetupRequest {
@@ -4932,7 +4900,6 @@ extern "C" CombatPathDestinationActor* CombatPathDestinationActor_ctor(CombatPat
 }   // namespace ns_CombatPathDestinationActor_ctor
 
 // @f4 0x1411de2f0
-namespace ns_CombatPathDestinationActor_SetupRequest {
 extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 
 extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
@@ -4943,7 +4910,6 @@ extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
     void* result = reinterpret_cast<Fn>(vtable[0x88 / 8])(obj);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
-}   // namespace ns_CombatPathDestinationActor_SetupRequest
 
 // @f4 0x1411de330
 namespace ns_CombatPathDestinationActor_SaveGame {
@@ -5326,7 +5292,6 @@ bool CombatPathDestinationFollowActor::CombatPathDestinationFollowActor_UpdateRe
 }   // namespace ns_CombatPathDestinationFollowActor_UpdateRef
 
 // @f4 0x1411de7e0
-namespace ns_CombatPathController_SaveGame {
 extern "C" {
     void CombatObjectT_SaveGame_CombatObject(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -5337,7 +5302,6 @@ void CombatPathController_SaveGame(void* self, void* apSaveGameBuffer) {
     void* arg_rdx = *(void* *)&((fields::CombatPathController *)self)->spNextController_m_pObject;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, arg_rdx);
 }
-}   // namespace ns_CombatPathController_SaveGame
 
 // @f4 0x1411de820
 namespace ns_CombatPathController_LoadGame {
@@ -5453,7 +5417,6 @@ CombatPathManager::CombatPathManager()
 }   // namespace ns_CombatPathManager_ctor
 
 // @f4 0x1411de8d0
-namespace ns_CombatPathManager_dtor {
 extern "C" {
     void BSTScatterTableBase_dtor_CombatPath(void* param_rcx);
     extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -5465,7 +5428,6 @@ void CombatPathManager_dtor(void* self)
     BSTScatterTableBase_dtor_CombatPath(param_rcx_adj);
     BSTSingletonSDMBase_pinstanceS_CombatPathManager = 0;
 }
-}   // namespace ns_CombatPathManager_dtor
 
 // @f4 0x1411de900
 namespace ns_CombatPathManager_QueuePath {
@@ -6699,7 +6661,6 @@ int32_t CombatPath_lambda_fedd8e83_operator_call(Source* source, Target* target)
 }   // namespace ns_CombatPath_lambda_fedd8e83_operator_call
 
 // @f4 0x1411df960
-namespace ns_CombatPath_lambda_5bf1a0fa_operator_call {
 struct Caller
 {
     virtual void unknown000();
@@ -6716,7 +6677,6 @@ int CombatPath_lambda_5bf1a0fa_operator_call(void* const& value, Caller* source)
     source->unknown030(value);
     return 1;
 }
-}   // namespace ns_CombatPath_lambda_5bf1a0fa_operator_call
 
 // @f4 0x1411df9a0
 namespace ns_CombatPath_lambda_dbde230e_operator_call {
@@ -6963,7 +6923,6 @@ Copy* Copy::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSScrapArrayAlloca
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator
 
 // @f4 0x1411dfee0
-namespace ns_BSCRC32_CRC_CombatPath {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -6975,7 +6934,6 @@ uint32_t BSCRC32_CRC_CombatPath(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_CombatPath
 
 // @f4 0x1411dff00
 namespace ns_BSCRC32_CRC_CombatPath_BSIntToType {
@@ -7163,7 +7121,6 @@ void EventSource::CombatPath_ForEachPathController_lambda_5bf1a0fa(Event* const&
 }   // namespace ns_CombatPath_ForEachPathController_lambda_5bf1a0fa
 
 // @f4 0x1411e0130
-namespace ns_CombatPath_ForEachPathController_lambda_dbde230e {
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -7197,7 +7154,6 @@ void CombatPath_ForEachPathController_lambda_dbde230e(uint64_t self, uint64_t ar
         }
     }
 }
-}   // namespace ns_CombatPath_ForEachPathController_lambda_dbde230e
 
 // @f4 0x1411e0170
 namespace ns_CombatPath_ForEachPathController_lambda_fedd8e83 {
@@ -7883,7 +7839,6 @@ extern "C" void CombatPathManager_QueuedPathData_dtor(Cls* self)
 }   // namespace ns_CombatPathManager_QueuedPathData_dtor
 
 // @f4 0x1411e1230
-namespace ns_BSTSmartPointer_operator_assign_CombatPath {
 struct Shared
 {
     void* BSActorPathingMessageQueue_scalar_deleting_dtor(uint32_t flags); // deleting destructor
@@ -7918,10 +7873,8 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_CombatPath
 
 // @f4 0x1411e1270
-namespace ns_NiPointer_CombatPathController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7955,7 +7908,6 @@ RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, Ref
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatPathController_operator_assign
 
 // @f4 0x1411e12c0
 namespace ns_CombatPathManager_QueuedPathData_operator_assign {
@@ -8561,7 +8513,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* block)
 
 // @f4 0x1411e1940
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -8572,7 +8523,6 @@ void BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy(void*, Combat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1411e1960
@@ -8601,20 +8551,16 @@ void BSTScatterTableKernel_DestructEntry_CombatPath(Object* apThis)
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatPath
 
 // @f4 0x1411e1980
-namespace ns_BSTArray_DestructItems_BSTTuple_BGSWorldLocation {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTTuple_BGSWorldLocation()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTTuple_BGSWorldLocation
 
 // @f4 0x1411e1990
-namespace ns_CombatPathRequestAdapter_PathingRequestFly_GetAdaptedRequest {
 void* CombatPathRequestAdapter_PathingRequestFly_GetAdaptedRequest(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
-}   // namespace ns_CombatPathRequestAdapter_PathingRequestFly_GetAdaptedRequest
 
 // @f4 0x1411e19a0
 void* CombatPathRequestAdapter_PathingRequestFlyAction_GetAdaptedRequest(char** apThis)
@@ -8623,28 +8569,22 @@ void* CombatPathRequestAdapter_PathingRequestFlyAction_GetAdaptedRequest(char** 
 }
 
 // @f4 0x1411e19b0
-namespace ns_CombatPathRequestAdapter_PathingRequestFlyHover_GetAdaptedRequest {
 void* CombatPathRequestAdapter_PathingRequestFlyHover_GetAdaptedRequest(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
-}   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyHover_GetAdaptedRequest
 
 // @f4 0x1411e19c0
-namespace ns_CombatPathRequestAdapter_PathingRequestFlyLand_GetAdaptedRequest {
 void* CombatPathRequestAdapter_PathingRequestFlyLand_GetAdaptedRequest(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
-}   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyLand_GetAdaptedRequest
 
 // @f4 0x1411e19d0
-namespace ns_CombatPathRequestAdapter_PathingRequestFlyOrbit_GetAdaptedRequest {
 void* CombatPathRequestAdapter_PathingRequestFlyOrbit_GetAdaptedRequest(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
-}   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyOrbit_GetAdaptedRequest
 
 // @f4 0x1411e19e0
 namespace ns_CombatPathingRequestAdapter_GetAdaptedRequest {
@@ -8880,20 +8820,16 @@ int CombatAnimatedPath_GetPathingRequest(const CombatAnimatedPath*)
 }   // namespace ns_CombatAnimatedPath_GetPathingRequest
 
 // @f4 0x1411e1c20
-namespace ns_CombatPathRequest_CombatPathingRequestAdapter_GetRequest {
 __int64 CombatPathRequest_CombatPathingRequestAdapter_GetRequest(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_CombatPathRequest_CombatPathingRequestAdapter_GetRequest
 
 // @f4 0x1411e1c30
-namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_GetRequest {
 __int64 CombatPathRequest_CombatPathingRequestMultiGoal_GetRequest(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_GetRequest
 
 // @f4 0x1411e1c40
 namespace ns_CombatAnimatedPath_GetRequest {
@@ -8942,7 +8878,6 @@ void BSTScatterTableKernel_NoOpFunctor_CombatPath()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPath
 
 // @f4 0x1411e1e80
-namespace ns_CombatPathingRequestMultiGoal_QChosenGoal {
 struct C {
     long long unk00;
     long long unk08;
@@ -9002,15 +8937,12 @@ unsigned int CombatPathingRequestMultiGoal_QChosenGoal(C* self)
 {
     return self->unk198;
 }
-}   // namespace ns_CombatPathingRequestMultiGoal_QChosenGoal
 
 // @f4 0x1411e1e90
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatPath {
 void* BSTScatterTableDefaultKVStorage_QKey_CombatPath(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatPath
 
 // @f4 0x1411e1ea0
 void* BSTScatterTableEntry_QKey_CombatPath(void* value)
@@ -9032,7 +8964,6 @@ void* CombatPathController_QNextController(UnkObject* self) {
 }   // namespace ns_CombatPathController_QNextController
 
 // @f4 0x1411e1ec0
-namespace ns_CombatPath_QRequeuing {
 // Object whose state value at offset 0x14 is queried; earlier fields are unknown.
 struct Unk_Obj {
     int unk00;
@@ -9047,7 +8978,6 @@ struct Unk_Obj {
 bool CombatPath_QRequeuing(Unk_Obj* obj) {
     return obj->unk14 == 9;
 }
-}   // namespace ns_CombatPath_QRequeuing
 
 // @f4 0x1411e1ed0
 namespace ns_CombatPath_QRetrying {
@@ -9764,7 +9694,6 @@ uint32_t** Object::BSTArray_float_BSScrapArrayAllocator_end(uint32_t** result)
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_end
 
 // @f4 0x1411e2820
-namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_end {
 uint64_t BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
@@ -9776,7 +9705,6 @@ uint64_t BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_end(uint
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) << 5) + value2);
     return arg2;
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_end
 
 // @f4 0x1411e2840
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_end {
@@ -9829,7 +9757,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath
 
 // @f4 0x142ac0180
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPath {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -9837,7 +9764,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPath
 
 // @f4 0x142ac0190
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPath {
@@ -9884,7 +9810,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath
 
 // @f4 0x142ac01d0
-namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
@@ -9894,7 +9819,6 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID()
     CombatEventT_CombatPathStateChangeEvent_uiEventID = value;
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID
 
 // @f4 0x142ac01f0
 extern float DEG_1_CombatPath;
@@ -9930,7 +9854,6 @@ void init_DEG_5_CombatPath()
 }   // namespace ns_init_DEG_5_CombatPath
 
 // @f4 0x142ac0250
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPath {
 extern unsigned char EmptyIdentifierSC_CombatPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9938,7 +9861,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPath()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPath, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPath
 
 // @f4 0x142ac0260
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPath {

@@ -218,7 +218,6 @@ bool BSInstanceGroup::CullInstances(BSCullingProcess &arCuller) {
 }   // namespace ns_BSInstanceGroup_CullInstances_BSCullingProcess
 
 // @f4 0x1428a1b20
-namespace ns_BSInstanceGroup_Add {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -352,7 +351,6 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
     v_w_rsp = (__int64)(v1094);
     return (__int64)(v1028);
 }
-}   // namespace ns_BSInstanceGroup_Add
 
 // @f4 0x1428a1ca0
 namespace ns_BSInstanceGroup_Remove {
@@ -574,7 +572,6 @@ PassList *BSInstanceGroup_GetRenderPasses(InstanceGroup *group, unsigned techniq
 }   // namespace ns_BSInstanceGroup_GetRenderPasses
 
 // @f4 0x1428a2020
-namespace ns_BSInstanceGroupPass_dtor {
 struct Payload;
 
 void BSRenderPass_dtor(Payload* payload);
@@ -597,7 +594,6 @@ void BSInstanceGroupPass_dtor(PayloadOwner* owner)
     }
     owner->current = 0;
 }
-}   // namespace ns_BSInstanceGroupPass_dtor
 
 // @f4 0x1428a2080
 namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator {
@@ -742,7 +738,6 @@ uint32_t Find(BSGeometryPtrArray& array, BSGeometry*& key)
 }   // namespace ns_Find_BSGeometry_BSTArrayHeapAllocator_BSGeometry
 
 // @f4 0x1428a22c0
-namespace ns_BSInstanceGroupPass_ctor {
 struct Object {
     void* owner;      // 00
     void* pointer;    // 08
@@ -762,7 +757,6 @@ Object* BSInstanceGroupPass_ctor(Object* object, void* owner, uint32_t kind)
     memset(object->data, 0, sizeof(object->data));
     return object;
 }
-}   // namespace ns_BSInstanceGroupPass_ctor
 
 // @f4 0x1428a2300
 namespace ns_BSInstanceGroup_dtor {

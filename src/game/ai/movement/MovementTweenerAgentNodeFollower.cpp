@@ -17,17 +17,14 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x140f3edd0
-namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor {
 TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor
 
 // @f4 0x140f3edf0
-namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +47,6 @@ bool HolderStub::MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(
 
     return *this->slot == 0;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call
 
 // @f4 0x140f3ee30
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3917b636_ctor {
@@ -330,21 +326,17 @@ void* MovementTweenerAgentNodeFollower_QClassAgentType()
 }   // namespace ns_MovementTweenerAgentNodeFollower_QClassAgentType
 
 // @f4 0x140f3f180
-namespace ns_MovementTweenerAgentNodeFollower_GetAgentSaveType {
 unsigned char MovementTweenerAgentNodeFollower_GetAgentSaveType()
 {
     return 0x8d;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_GetAgentSaveType
 
 // @f4 0x140f3f190
-namespace ns_MovementTweenerAgentNodeFollower_QClassAgentSaveType {
 // Returns a fixed one-byte code.
 unsigned char MovementTweenerAgentNodeFollower_QClassAgentSaveType()
 {
     return 0x8D;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_QClassAgentSaveType
 
 // @f4 0x140f3f360
 class MovementTweenerAgentNodeFollower;
@@ -1142,7 +1134,6 @@ void init_DEG_1_MovementTweenerAgentNodeFollower()
 }   // namespace ns_init_DEG_1_MovementTweenerAgentNodeFollower
 
 // @f4 0x142aafed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAgentNodeFollower {
 extern unsigned char EmptyIdentifierSC_MovementTweenerAgentNodeFollower[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1150,7 +1141,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAgentNodeFollower()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementTweenerAgentNodeFollower, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAgentNodeFollower
 
 // @f4 0x142ab0000
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower {
@@ -1292,7 +1282,6 @@ void BSFixedString_dtor(void *object);
 void atexit_ITweenerNodeFollowerSetup_TypeString() { BSFixedString_dtor(&ITweenerNodeFollowerSetup_TypeString); }
 
 // @f4 0x142be57c0
-namespace ns_atexit_autoRegisterMovementTweenerAgentNodeFollower {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1302,7 +1291,6 @@ void atexit_autoRegisterMovementTweenerAgentNodeFollower()
 {
     autoRegisterMovementTweenerAgentNodeFollower = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementTweenerAgentNodeFollower
 
 // @f4 0x142be57d0
 namespace ns_atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString {

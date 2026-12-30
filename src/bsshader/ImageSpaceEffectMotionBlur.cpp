@@ -139,7 +139,6 @@ bool ImageSpaceEffectMotionBlur_IsActive(Object* object)
 }   // namespace ns_ImageSpaceEffectMotionBlur_IsActive
 
 // @f4 0x142871930
-namespace ns_ImageSpaceEffectMotionBlur_scalar_deleting_dtor {
 class ImageSpaceEffectMotionBlur;
 struct MemoryManager;
 
@@ -175,4 +174,3 @@ ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBl
     }
     return this;
 }
-}   // namespace ns_ImageSpaceEffectMotionBlur_scalar_deleting_dtor

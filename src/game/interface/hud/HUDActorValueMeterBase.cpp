@@ -63,7 +63,6 @@ bool HUDActorValueMeterBase_lambda_4b841932_operator_call(void* context, Entry**
 }   // namespace ns_HUDActorValueMeterBase_lambda_4b841932_operator_call
 
 // @f4 0x140a0dcf0
-namespace ns_HUDActorValueMeterBase_CalculatePercent {
 class ProvidedObject;
 
 void* HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(ProvidedObject* object);  // works on the provided object
@@ -95,7 +94,6 @@ void* ProviderObject::HUDActorValueMeterBase_CalculatePercent()
 {
     return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(Provide());
 }
-}   // namespace ns_HUDActorValueMeterBase_CalculatePercent
 
 // @f4 0x140a0dd10
 namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar {
@@ -143,12 +141,10 @@ void Object::HUDActorValueMeterBase_OnBeginFlashingMeter()
 }   // namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter
 
 // @f4 0x140a0dda0
-namespace ns_HUDActorValueMeterBase_OnFinishedFlashingMeter {
 // src: REASONED sets the field to the observed constant.
 void SetByteAt400To0(uint8_t* fields) {
     fields[1024] = 0x0;
 }
-}   // namespace ns_HUDActorValueMeterBase_OnFinishedFlashingMeter
 
 // @f4 0x140a0ddb0
 namespace ns_HUDActorValueMeterBase_onBarFlashedDark {
@@ -315,7 +311,6 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
 }   // namespace ns_HUDActorValueMeterBase_ProcessHUDMessage
 
 // @f4 0x140a0df40
-namespace ns_HUDActorValueMeterBase_GetValueInfo {
 // src: reasoned name. An object with a void* field at +0x3f8.
 struct FieldHolder_ptr_3f8 {
     char unk00[0x3f8];
@@ -327,7 +322,6 @@ void* HUDActorValueMeterBase_GetValueInfo(const FieldHolder_ptr_3f8* holder)
 {
     return holder->field;
 }
-}   // namespace ns_HUDActorValueMeterBase_GetValueInfo
 
 // @f4 0x140a0df50
 namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects {
@@ -352,7 +346,6 @@ void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
 
 // @f4 0x140a0df60
-namespace ns_HUDActorValueMeterBase_lambda_db0d8d6c_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& other);
@@ -366,7 +359,6 @@ Handle32& Handle32::HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& 
     value = other.value;
     return *this;
 }
-}   // namespace ns_HUDActorValueMeterBase_lambda_db0d8d6c_ctor
 
 // @f4 0x140a0df70
 namespace ns_HUDActorValueMeterBase_lambda_db0d8d6c_operator_call {
@@ -670,7 +662,6 @@ void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBaseView* ob
 }   // namespace ns_HUDActorValueMeterBase_scalar_deleting_dtor
 
 // @f4 0x140a0e4b0
-namespace ns_BSTFunction_HUDActorValueMeterBase_CallFlashFunction {
 struct VirtualTable
 {
     void* unk00;
@@ -688,10 +679,8 @@ void BSTFunction_HUDActorValueMeterBase_CallFlashFunction(void* self)
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
     func(static_cast<char*>(vtable->unk30) + vtable->unk28);
 }
-}   // namespace ns_BSTFunction_HUDActorValueMeterBase_CallFlashFunction
 
 // @f4 0x140a0e4c0
-namespace ns_HUDDataBase_IsType {
 // An object that holds a handle-like value at +0x18 (its earlier fields are not known here).
 struct HandleOwner
 {
@@ -708,7 +697,6 @@ bool HandleOwner::HUDDataBase_IsType(void* const& a_handle) const
 {
 	return m_handle == a_handle;
 }
-}   // namespace ns_HUDDataBase_IsType
 
 // @f4 0x142a782b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase {
@@ -731,7 +719,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase
 
 // @f4 0x142a782e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -739,7 +726,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase
 
 // @f4 0x142a782f0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -810,7 +796,6 @@ void init_DEG_1_HUDActorValueMeterBase()
 }   // namespace ns_init_DEG_1_HUDActorValueMeterBase
 
 // @f4 0x142a783b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase {
 extern unsigned char EmptyIdentifierSC_HUDActorValueMeterBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -818,7 +803,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActorValueMeterBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase
 
 // @f4 0x142a783c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase {
@@ -892,7 +876,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase()
 }
 
 // @f4 0x142bc7fa0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -907,7 +890,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase
 
 // @f4 0x142bc8000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase {

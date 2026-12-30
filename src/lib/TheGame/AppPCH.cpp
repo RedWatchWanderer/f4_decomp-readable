@@ -7,17 +7,14 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x140d0c500
-namespace ns_AppPCH_lambda_3763db3e_ctor {
 TwoPointers* AppPCH_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_AppPCH_lambda_3763db3e_ctor
 
 // @f4 0x140d0c520
-namespace ns_AppPCH_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -40,17 +37,14 @@ bool HolderStub::AppPCH_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_AppPCH_lambda_3763db3e_operator_call
 
 // @f4 0x140d0c560
-namespace ns_AppPCH_lambda_74cec5b6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AppPCH_lambda_74cec5b6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_AppPCH_lambda_74cec5b6_ctor
 
 // @f4 0x140d0c570
 namespace ns_AppPCH_lambda_74cec5b6_operator_call {
@@ -182,7 +176,6 @@ bool AppPCH_lambda_32d87dde_helper_func_cdecl(void* apArg)
 }   // namespace ns_AppPCH_lambda_32d87dde_helper_func_cdecl
 
 // @f4 0x140d0c8b0
-namespace ns_AppPCH_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -206,10 +199,8 @@ int AppPCH_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, voi
     }
     return true;
 }
-}   // namespace ns_AppPCH_lambda_b4f61d57_operator_call
 
 // @f4 0x140d0c910
-namespace ns_AppPCH_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -234,7 +225,6 @@ int AppPCH_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_AppPCH_lambda_8070c6ed_operator_call
 
 // @f4 0x140d0c9a0
 namespace ns_NiPointer_NiNode_vector_deleting_dtor {
@@ -372,7 +362,6 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
 }   // namespace ns_std_System_error_category_default_error_condition
 
 // @f4 0x140d0cb90
-namespace ns_std_System_error_category_name {
 // src: reasoned name
 
 extern unsigned char str_system[];
@@ -381,7 +370,6 @@ void* std_System_error_category_name()
 {
     return str_system;
 }
-}   // namespace ns_std_System_error_category_name
 
 // @f4 0x140d0cba0
 namespace ns_std_system_category {
@@ -473,7 +461,6 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
 
 // @f4 0x142a9de60
-namespace ns_init_std_num_put_id_char_AppPCH {
 // Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id_char and a zero
 // second argument, then returns its result.
 // src: reasoned name
@@ -485,7 +472,6 @@ void init_std_num_put_id_char_AppPCH()
 {
     imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0);
 }
-}   // namespace ns_init_std_num_put_id_char_AppPCH
 
 // @f4 0x142a9de80
 namespace ns_init_DEG_10_AppPCH {

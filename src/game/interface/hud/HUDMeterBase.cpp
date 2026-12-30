@@ -13,7 +13,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x140a4e2c0
-namespace ns_HUDMeterBase_ctor {
 class GFxObjectInterface;
 
 class GFxValue {
@@ -130,7 +129,6 @@ HUDMeterBase::HUDMeterBase(const GFxValue& parent, void* context, void* options)
     if (clip)
         children.Add(clip);
 }
-}   // namespace ns_HUDMeterBase_ctor
 
 // @f4 0x140a4e4f0
 namespace ns_HUDMeterBase_SetMeterPercent {
@@ -177,7 +175,6 @@ void HUDMeterBase_SetBackgroundPercent(PercentDisplayOwner* owner, float percent
 }   // namespace ns_HUDMeterBase_SetBackgroundPercent
 
 // @f4 0x140a4e600
-namespace ns_HUDMeterBase_SetMeterFlashing {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x1a8];
@@ -198,7 +195,6 @@ void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
         BSGFxDisplayObject_GotoAndStopI(&record->part, 1);
     }
 }
-}   // namespace ns_HUDMeterBase_SetMeterFlashing
 
 // @f4 0x140a4e630
 namespace ns_HUDMeter_ctor {
@@ -235,7 +231,6 @@ Object* HUDMeter_ctor(Object* apThis)
 }   // namespace ns_HUDMeter_ctor
 
 // @f4 0x140a4e6f0
-namespace ns_HUDMeter_CalculatePercent {
 extern float real_42c80000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -243,10 +238,8 @@ float HUDMeter_CalculatePercent()
 {
     return real_42c80000;
 }
-}   // namespace ns_HUDMeter_CalculatePercent
 
 // @f4 0x140a4e700
-namespace ns_HUDMeter_UpdateDisplayObject {
 // src: reasoned name. An object whose virtual at slot 9 (+0x48) takes its mode byte at +0x32c.
 class ModedObject {
 public:
@@ -274,10 +267,8 @@ void ModedObject::HUDMeter_UpdateDisplayObject()
     ApplyMode(mode);
     HUDComponentBase_UpdateDisplayObject();
 }
-}   // namespace ns_HUDMeter_UpdateDisplayObject
 
 // @f4 0x140a4e730
-namespace ns_HUDMeter_ProcessHUDMessage {
 struct CriticalMeterEvent {
     char unknown0[0x18];
     const void* source;
@@ -316,7 +307,6 @@ bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& even
     SetState(event.state);
     return true;
 }
-}   // namespace ns_HUDMeter_ProcessHUDMessage
 
 // @f4 0x140a4e780
 namespace ns_HUDMeterBase_lambda_c2edd99e_operator_call {
@@ -419,7 +409,6 @@ bool HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl(void* object) {
 }   // namespace ns_HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl
 
 // @f4 0x140a4eb30
-namespace ns_std_unique_ptr_operator_assign_BSGFxShaderFXTarget_unique_ptr {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -445,7 +434,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_BSGFxShaderFXTarget_unique_ptr
 
 // @f4 0x140a4ebb0
 namespace ns_HUDMeter_scalar_deleting_dtor {
@@ -567,7 +555,6 @@ bool BSTOptional_BSFixedStringCS_SetValueIfDifferent(Object* object, Object* sou
 }   // namespace ns_BSTOptional_BSFixedStringCS_SetValueIfDifferent
 
 // @f4 0x140a4eda0
-namespace ns_std_unique_ptr_reset_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned through the holder (virtual destructor in slot 0).
 class ResetOwnedObject {
 public:
@@ -589,7 +576,6 @@ void std_unique_ptr_reset_BSGFxShaderFXTarget(ResetOwningHolder* holder, ResetOw
         holder->object = object;
     }
 }
-}   // namespace ns_std_unique_ptr_reset_BSGFxShaderFXTarget
 
 // @f4 0x142a7adf0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase {
@@ -612,7 +598,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMet
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase
 
 // @f4 0x142a7ae20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMeterBase {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -620,10 +605,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMeterBase
 
 // @f4 0x142a7ae30
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMeterBase {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -636,7 +619,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMeterBase
 
 // @f4 0x142a7ae80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase {
@@ -661,7 +643,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase
 
 // @f4 0x142a7aea0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMeterBase {
 extern unsigned char EmptyIdentifierSC_HUDMeterBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -669,10 +650,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMeterBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMeterBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMeterBase
 
 // @f4 0x142bc96e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -687,7 +666,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase
 
 // @f4 0x142bc9740
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -7,7 +7,6 @@
 
 // @f4 0x1417a7770
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpAtomSolverFunctions_solveStableStiffSpring {
 #define g_vectorfConstants g_vectorfConstants_2
 
 struct hkpSolverInfo;
@@ -122,5 +121,4 @@ solveStableStiffSpring<hknpVelocityAccumulator, hkpSolverInfo,
     const hknpStableStiffSpringSchema &, hknpVelocityAccumulator *__restrict,
     hknpVelocityAccumulator *__restrict, hkpSolverElemTemp *__restrict);
 } // namespace hknpAtomSolverFunctions
-}   // namespace ns_hknpAtomSolverFunctions_solveStableStiffSpring
 #pragma pop_macro("g_vectorfConstants")

@@ -6,7 +6,6 @@
 #include "Setting.h"
 
 // @f4 0x140051060
-namespace ns_BGSMod_Template_Items_dtor {
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent() {}
@@ -39,4 +38,3 @@ BGSMod::Template::Items::~Items()
 {
     BGSMod_Template_Items_ClearDataComponent(this);
 }
-}   // namespace ns_BGSMod_Template_Items_dtor

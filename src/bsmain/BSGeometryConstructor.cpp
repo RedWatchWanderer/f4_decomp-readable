@@ -23,7 +23,6 @@
 #include "types/BSGeometryConstructor.h"
 
 // @f4 0x141ce1f20
-namespace ns_BSGeometryConstructor_ctor {
 uint64_t BSNiTriShapeConstructor_ctor();
 uint64_t BSNiLinesConstructor_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -42,7 +41,6 @@ uint64_t BSGeometryConstructor_ctor(uint64_t self, uint64_t apParent)
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apParent)->value);
     return self;
 }
-}   // namespace ns_BSGeometryConstructor_ctor
 
 // @f4 0x141ce1f70
 namespace ns_BSGeometryConstructor_dtor {
@@ -907,7 +905,6 @@ void BSGeometryConstructor_Flush(Object* apThis)
 }   // namespace ns_BSGeometryConstructor_Flush
 
 // @f4 0x141ce3e30
-namespace ns_BSGeometryConstructor_SetParentNode {
 struct Cls {
     RefCounted* unk00;
     uint8_t unk08[0x40];
@@ -955,10 +952,8 @@ extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* value
         DecRef(old50);
     }
 }
-}   // namespace ns_BSGeometryConstructor_SetParentNode
 
 // @f4 0x141ce4570
-namespace ns_BSGeometryConstructor_FillColorArray {
 void BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(uint64_t, uint32_t);
 
 void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uint32_t auiColorCount,uint32_t *arColor)
@@ -984,7 +979,6 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
   }
   return;
 }
-}   // namespace ns_BSGeometryConstructor_FillColorArray
 
 // @f4 0x141ce45e0
 namespace ns_BSScrapArray_NiColorA_ctor {
@@ -1494,7 +1488,6 @@ extern "C" bool BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWi
 }   // namespace ns_BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData
 
 // @f4 0x141ce5000
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_SetSize {
 extern "C" {
 bool __fastcall BSScrapArrayAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void* alloc, uint32_t newCap, uint32_t oldSize, uint32_t a4, uint32_t a5, uint32_t elemSize);
@@ -1553,7 +1546,6 @@ bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_SetSize
 
 // @f4 0x142af5410
 namespace ns_init_DEG_1_BSGeometryConstructor {

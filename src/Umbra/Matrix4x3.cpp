@@ -112,7 +112,6 @@ Vector3 Matrix4x3::getScale() const
 }   // namespace ns_Umbra_Matrix4x3_getScale
 
 // @f4 0x1428f9bb0
-namespace ns_Umbra_Matrix4x3_invert {
 struct AffineMatrix
 {
     float row[3][4];
@@ -171,7 +170,6 @@ AffineMatrix& Umbra_Matrix4x3_invert(AffineMatrix& inverse, const AffineMatrix& 
     inverse.row[2][3] = -(r20 * translateX + r21 * translateY + r22 * translateZ);
     return inverse;
 }
-}   // namespace ns_Umbra_Matrix4x3_invert
 
 // @f4 0x1428fa900
 namespace ns_Umbra_Matrix4x3_isUniform {

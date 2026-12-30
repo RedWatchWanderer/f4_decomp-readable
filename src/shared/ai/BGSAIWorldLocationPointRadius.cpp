@@ -122,7 +122,6 @@ float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatR
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom
 
 // @f4 0x140007e80
-namespace ns_BGSAIWorldLocationPointRadius_IsRefAt {
 // BGSAIWorldLocationPointRadius_IsRefAt: BGSAIWorldLocationPointRadius, virtual function slot 5 (point within radius test).
 
 struct Actor
@@ -163,7 +162,6 @@ bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(A
     }
     return result;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_IsRefAt
 
 // @f4 0x140007f10
 // BGSAIWorldLocationPointRadius, virtual function slot 6 (src: RTTI):
@@ -238,13 +236,11 @@ uint64_t BGSAIWorldLocationPointRadius_GetWorldSpace(const Object* object)
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetWorldSpace
 
 // @f4 0x140007f50
-namespace ns_BGSAIWorldLocationPointRadius_IsMobile {
 // Always answers false.
 bool BGSAIWorldLocationPointRadius_IsMobile()
 {
     return false;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_IsMobile
 
 // @f4 0x140007f60
 namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd {
@@ -264,7 +260,6 @@ unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(UnkObject
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd
 
 // @f4 0x140007f70
-namespace ns_BGSAIWorldLocationPointRadius_GetPathingOrientAtEndTolerance {
 extern float fDefaultAngleTolerance_uValue_str;
 extern const float DEG_TO_RAD_BGSAIWorldLocationPointRadius;
 
@@ -272,10 +267,8 @@ float BGSAIWorldLocationPointRadius_GetPathingOrientAtEndTolerance()
 {
     return DEG_TO_RAD_BGSAIWorldLocationPointRadius * fDefaultAngleTolerance_uValue_str;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_GetPathingOrientAtEndTolerance
 
 // @f4 0x140007f90
-namespace ns_BGSAIWorldLocationPointRadius_GetWorldLocation {
 struct WorldLocationPosition {
   WorldLocationPosition(float x, float y, float z) : x(x), y(y), z(z) {}
   float x;
@@ -306,7 +299,6 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
   output->position = position;
   return space != 0;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_GetWorldLocation
 
 // @f4 0x140007fd0
 namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing {
@@ -622,21 +614,17 @@ void BGSAIWorldLocationPointRadius_LoadGame(CellLoadData* data, Reader* reader)
 }   // namespace ns_BGSAIWorldLocationPointRadius_LoadGame
 
 // @f4 0x1400083e0
-namespace ns_BGSAIWorldLocationPointRadius_InitLoadGame {
 // BGSAIWorldLocationPointRadius virtual slot 26: empty implementation, returns immediately.
 void BGSAIWorldLocationPointRadius_InitLoadGame() {
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_InitLoadGame
 
 // @f4 0x1400083f0
-namespace ns_BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor {
 // Copies a 32-bit value from source to destination and returns the destination.
 uint32_t* BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor(uint32_t* destination, const uint32_t* source)
 {
     *destination = *source;
     return destination;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor
 
 // @f4 0x140008400
 namespace ns_BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call {
@@ -847,7 +835,6 @@ uint64_t BGSWorldLocation_GetSpace(const Object* object)
 }   // namespace ns_BGSWorldLocation_GetSpace
 
 // @f4 0x140008880
-namespace ns_TESObjectCELL_GetWorldSpace {
 struct AIWorldLocation  // src: field offsets from the executable
 {
     uint8_t pad00[0x40];
@@ -863,7 +850,6 @@ void* TESObjectCELL_GetWorldSpace(AIWorldLocation* self)
         return nullptr;
     return self->linkedLocation;
 }
-}   // namespace ns_TESObjectCELL_GetWorldSpace
 
 // @f4 0x1400088a0
 namespace ns_BGSLoadGameBuffer_LoadData_float {
@@ -980,7 +966,6 @@ void init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x14299fec0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPointRadius {
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationPointRadius[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -988,7 +973,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPointRadius()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIWorldLocationPointRadius, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPointRadius
 
 // @f4 0x142b51630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius {

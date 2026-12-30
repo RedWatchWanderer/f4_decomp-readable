@@ -120,7 +120,6 @@ void* RingQueuePop(DshRing* q)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next
 
 // @f4 0x140d30940
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next {
 // A lock-free ring of 8 pointers; each cursor sits on its own cache line.
 struct PointerRing8 {
     void* slots[8];
@@ -192,7 +191,6 @@ void* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(PointerRing8* rin
     }
     return 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next
 
 // @f4 0x140d309f0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096 {
@@ -609,7 +607,6 @@ void* RingQueuePop(RingQueue* q)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next
 
 // @f4 0x140d30f90
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next {
 struct LFQueue {
     void* slots[128];       // 0x000
     volatile uint32_t head;          // 0x400
@@ -641,7 +638,6 @@ void* LFQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next
     }
     return 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next
 
 // @f4 0x140d31040
 namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify {
@@ -898,7 +894,6 @@ void CleanupQueue_PostCleanup_TempEffectQueuePolicy()
 }   // namespace ns_CleanupQueue_PostCleanup_TempEffectQueuePolicy
 
 // @f4 0x140d32d60
-namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl {
 extern "C" void BSTempEffect_HandleDeferredDelete(void* self);
 
 
@@ -922,7 +917,6 @@ extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(vo
     }
     return true;
 }
-}   // namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl
 
 // @f4 0x140d32e40
 namespace ns_CleanupQueue_ProcessNextItem_ReferenceQueuePolicy {
@@ -1114,7 +1108,6 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 }   // namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy
 
 // @f4 0x140d33020
-namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
@@ -1135,10 +1128,8 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* 
     }
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow
 
 // @f4 0x140d33060
-namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
@@ -1159,7 +1150,6 @@ uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char
     }
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow
 
 // @f4 0x140d330b0
 namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow {
@@ -1173,7 +1163,6 @@ int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* a
 }   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow
 
 // @f4 0x140d330d0
-namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
@@ -1194,10 +1183,8 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
     }
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow
 
 // @f4 0x140d33140
-namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
@@ -1218,10 +1205,8 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, cha
     }
     return 0;
 }
-}   // namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow
 
 // @f4 0x140d33180
-namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* self)
 {
@@ -1230,10 +1215,8 @@ uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* self)
     bool value3 = result2 == 0;
     return value3;
 }
-}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow
 
 // @f4 0x140d331a0
-namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* self)
 {
@@ -1242,7 +1225,6 @@ uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* self)
     bool value3 = result2 == 0;
     return value3;
 }
-}   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow
 
 // @f4 0x140d33390
 namespace ns_CleanupQueue_PumpQueue_BaseObjectQueuePolicy {
@@ -1299,7 +1281,6 @@ bool CleanupQueue_PumpQueue_BaseObjectQueuePolicy(IGCQueue* self)
 }   // namespace ns_CleanupQueue_PumpQueue_BaseObjectQueuePolicy
 
 // @f4 0x140d33420
-namespace ns_CleanupQueue_PumpQueue_BipedAnimQueuePolicy {
 // Per-thread mode word at .tls offset 0x9c0.  src: reasoned name
 extern "C" { extern __declspec(thread) int32_t etMemContextS; }
 
@@ -1315,7 +1296,6 @@ bool CleanupQueue_PumpQueue_BipedAnimQueuePolicy(void* self)
     etMemContextS = saved;
     return result != 0;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_BipedAnimQueuePolicy
 
 // @f4 0x140d334f0
 namespace ns_CleanupQueue_PumpQueue_MovieResourceQueuePolicy {
@@ -1371,7 +1351,6 @@ uint8_t CleanupQueue_PumpQueue_ReferenceQueuePolicy(Queue* queue)
 }   // namespace ns_CleanupQueue_PumpQueue_ReferenceQueuePolicy
 
 // @f4 0x140d33840
-namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_Push {
 // ProcessQueuePolicyBase_ReferenceQueuePolicy_Push: 20 bytes.
 // Forwarder: steps the incoming pointer 0x80 bytes forward to the subobject
 // the callee works on. Always returns true.
@@ -1385,7 +1364,6 @@ bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object)
     QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80));
     return true;
 }
-}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_Push
 
 // @f4 0x140d33860
 namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push {
@@ -1400,7 +1378,6 @@ uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self)
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push
 
 // @f4 0x140d33880
-namespace ns_QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push {
 // src: reasoned name
 
 void QueueWithOverflow_MovieResource_4_Push();
@@ -1410,7 +1387,6 @@ bool QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push()
     QueueWithOverflow_MovieResource_4_Push();
     return 1;
 }
-}   // namespace ns_QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push
 
 // @f4 0x140d33890
 namespace ns_QueuePostCleanupPolicy_ReferenceQueuePolicy_Push {
@@ -2010,160 +1986,120 @@ void QueueWithOverflow_NiPointer_QueuedFile_64_Push(PointerQueue* queue, const C
 }   // namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Push
 
 // @f4 0x140d34630
-namespace ns_CleanupQueue_QueueSize_Actor3DQueuePolicy {
 // Reports the fixed block size of 64 bytes.
 int CleanupQueue_QueueSize_Actor3DQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_Actor3DQueuePolicy
 
 // @f4 0x140d34640
-namespace ns_CleanupQueue_QueueSize_AnimationQueuePolicy {
 // Reports the fixed block size of 64 bytes.
 int CleanupQueue_QueueSize_AnimationQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_AnimationQueuePolicy
 
 // @f4 0x140d34650
-namespace ns_CleanupQueue_QueueSize_BaseObjectQueuePolicy {
 // Reports the fixed block size of 64 bytes.
 int CleanupQueue_QueueSize_BaseObjectQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_BaseObjectQueuePolicy
 
 // @f4 0x140d34660
-namespace ns_CleanupQueue_QueueSize_BipedAnimQueuePolicy {
 // src: reasoned — constant 0x40
 int CleanupQueue_QueueSize_BipedAnimQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_BipedAnimQueuePolicy
 
 // @f4 0x140d34670
-namespace ns_CleanupQueue_QueueSize_CloneReserverQueuePolicy {
 // src: reasoned name - the queue's element capacity, a compile-time policy value.
 int CleanupQueue_QueueSize_CloneReserverQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_CloneReserverQueuePolicy
 
 // @f4 0x140d34680
-namespace ns_CleanupQueue_QueueSize_MovieResourceQueuePolicy {
 // Reports the fixed element size of 4 bytes.
 int CleanupQueue_QueueSize_MovieResourceQueuePolicy()
 {
     return 4;
 }
-}   // namespace ns_CleanupQueue_QueueSize_MovieResourceQueuePolicy
 
 // @f4 0x140d34690
-namespace ns_CleanupQueue_QueueSize_MuzzleFlashQueuePolicy {
 // src: reasoned name - the queue's element capacity, a compile-time policy value.
 int CleanupQueue_QueueSize_MuzzleFlashQueuePolicy()
 {
     return 0x20;
 }
-}   // namespace ns_CleanupQueue_QueueSize_MuzzleFlashQueuePolicy
 
 // @f4 0x140d346a0
-namespace ns_CleanupQueue_QueueSize_QueuedFileQueuePolicy {
 // src: reasoned name - the queue's element capacity, a compile-time policy value.
 int CleanupQueue_QueueSize_QueuedFileQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_QueuedFileQueuePolicy
 
 // @f4 0x140d346b0
-namespace ns_CleanupQueue_QueueSize_ReferenceQueuePolicy {
 // src: reasoned name - the queue's element capacity, a compile-time policy value.
 int CleanupQueue_QueueSize_ReferenceQueuePolicy()
 {
     return 0x840;
 }
-}   // namespace ns_CleanupQueue_QueueSize_ReferenceQueuePolicy
 
 // @f4 0x140d346c0
-namespace ns_CleanupQueue_QueueSize_TempEffectQueuePolicy {
 // Returns the fixed value 0x810; what the value means is not known yet.
 int CleanupQueue_QueueSize_TempEffectQueuePolicy()
 {
     return 0x810;
 }
-}   // namespace ns_CleanupQueue_QueueSize_TempEffectQueuePolicy
 
 // @f4 0x140d346d0
-namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize
 
 // @f4 0x140d346e0
-namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize
 
 // @f4 0x140d346f0
-namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize
 
 // @f4 0x140d34700
-namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize
 
 // @f4 0x140d34710
-namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize
 
 // @f4 0x140d34720
-namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize
 
 // @f4 0x140d34730
-namespace ns_DoNothingProcessPolicy_MuzzleFlashQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_MuzzleFlashQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_MuzzleFlashQueuePolicy_QueueSize
 
 // @f4 0x140d34740
-namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_QueueSize {
 // Returns zero.
 int DoNothingProcessPolicy_QueuedFileQueuePolicy_QueueSize() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_QueueSize
 
 // @f4 0x140d34750
-namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_QueueSize {
 // Returns the fixed size 0x800.
 int ProcessQueuePolicyBase_ReferenceQueuePolicy_QueueSize()
 {
     return 0x800;
 }
-}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_QueueSize
 
 // @f4 0x140d34760
-namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_QueueSize {
 // Returns the fixed size 0x800.
 int ProcessQueuePolicyBase_TempEffectQueuePolicy_QueueSize()
 {
     return 0x800;
 }
-}   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_QueueSize
 
 // @f4 0x140d34770
 namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink {
@@ -3132,7 +3068,6 @@ void* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(Qu
 }   // namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve
 
 // @f4 0x140d35460
-namespace ns_QueueInternals_ClearItem_MovieResource_1_Run {
 // A loaded Scaleform movie and its id.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct MovieResource {
     MovieResource() : movie(0), id(0) {}
@@ -3154,7 +3089,6 @@ void ClearItem<MovieResource, 1>::Run(MovieResource& item)
     item = MovieResource();
 }
 }
-}   // namespace ns_QueueInternals_ClearItem_MovieResource_1_Run
 
 // @f4 0x140d354c0
 namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer {
@@ -3309,7 +3243,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Deferr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter
 
 // @f4 0x142a9f010
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DeferredDeleter {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3317,7 +3250,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DeferredDeleter
 
 // @f4 0x142a9f020
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {
@@ -3415,7 +3347,6 @@ void init_DEG_1_DeferredDeleter()
 }   // namespace ns_init_DEG_1_DeferredDeleter
 
 // @f4 0x142a9f0c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter {
 extern unsigned char EmptyIdentifierSC_DeferredDeleter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3423,7 +3354,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DeferredDeleter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter
 
 // @f4 0x142a9f0d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DeferredDeleter {
@@ -3501,7 +3431,6 @@ void init_bhkConvert_vHk2BSScaleSC_DeferredDeleter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DeferredDeleter
 
 // @f4 0x142bd95b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3516,7 +3445,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter
 
 // @f4 0x142bd9610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {

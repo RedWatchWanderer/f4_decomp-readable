@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14266a1d0
-namespace ns_bnet_GameAccountExternalLinkConflictResolveFlow_ctor {
 
 extern char bnet_GameAccountExternalLinkConflictResolveFlow_vftable[];
 
@@ -159,4 +158,3 @@ GameAccountExternalLinkConflictResolveFlow::GameAccountExternalLinkConflictResol
 }
 }
 
-}   // namespace ns_bnet_GameAccountExternalLinkConflictResolveFlow_ctor

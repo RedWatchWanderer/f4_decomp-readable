@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1428f6b20
-namespace ns_Umbra_StreamReader_get_char {
 class Stream {
 public:
     virtual void Unk00();
@@ -26,10 +25,8 @@ void Umbra_StreamReader_get_char(Reader* reader, uint8_t* out)
         *out = value;
     }
 }
-}   // namespace ns_Umbra_StreamReader_get_char
 
 // @f4 0x1428f6f90
-namespace ns_Umbra_StreamReader_readLineAppend {
 namespace Umbra {
 // Growable array (reasoned name; size field at +0x14).
 template <class T>
@@ -80,4 +77,3 @@ int ReadLine(UmbraLineReader* reader, Umbra::Array<char>* out)  // src: reasoned
 	out->pushBack(item);
 	return count;
 }
-}   // namespace ns_Umbra_StreamReader_readLineAppend

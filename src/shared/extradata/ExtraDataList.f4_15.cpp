@@ -8,7 +8,6 @@
 #include "types/TBO_InstanceData.h"
 
 // @f4 0x140089dc0
-namespace ns_ExtraDataList_SetDisplayNameFromInstanceData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -146,4 +145,3 @@ void ExtraDataList::SetDisplayNameFromInstanceData(
         RemoveExtra(kExtraData_TextDisplayData);
     }
 }
-}   // namespace ns_ExtraDataList_SetDisplayNameFromInstanceData

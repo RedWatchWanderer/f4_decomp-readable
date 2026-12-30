@@ -323,7 +323,6 @@ void Scaleform::Render::PixelFilterRGBA32::Filter(
 }   // namespace ns_Scaleform_Render_PixelFilterRGBA32_Filter
 
 // @f4 0x14242eb50
-namespace ns_Scaleform_Render_ImageFilterLut_Normalize {
 // stand-in: a polyphase filter with 256 phases; coefficient (tap, phase) is at coefficients[tap * 256 + phase]
 struct PolyphaseFilter {
     void NormalizeCoefficients();
@@ -387,7 +386,6 @@ void PolyphaseFilter::NormalizeCoefficients()
         coefficients[half + i] = coefficients[half - i];
     coefficients[0] = coefficients[numTaps * 256 - 1];
 }
-}   // namespace ns_Scaleform_Render_ImageFilterLut_Normalize
 
 // @f4 0x14242ed60
 namespace ns_Scaleform_Render_PixelFilterBilinearGray8 {

@@ -581,7 +581,6 @@ void GameScript_mem_InputEnableLayer_IsSneakingEnabled(void*, void*, const unsig
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsSneakingEnabled
 
 // @f4 0x1413d0680
-namespace ns_GameScript_BindBSInputEnableLayerTypeToScript {
 // src: STRING "InputEnableLayer" (the script object type name it passes); reasoned name. It forwards the type id 0xA4 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
@@ -590,7 +589,6 @@ void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA4, "InputEnableLayer");
 }
-}   // namespace ns_GameScript_BindBSInputEnableLayerTypeToScript
 
 // @f4 0x1413d06a0
 namespace ns_GameScript_BindBSInputEnableLayerToScript {
@@ -2295,7 +2293,6 @@ bool BSScript_NativeFunction1_BSInputEnableLayer_void_bool_HasStub(Attached12ed*
 }   // namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_HasStub
 
 // @f4 0x1413d2e70
-namespace ns_BSScript_SelfTraits_BSInputEnableLayer_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BSInputEnableLayer_IsValid();
@@ -2307,7 +2304,6 @@ bool NiObject::BSScript_SelfTraits_BSInputEnableLayer_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BSInputEnableLayer_IsValid
 
 // @f4 0x1413d2e80
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BSInputEnableLayer {
@@ -2647,7 +2643,6 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(NativeFunct
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer
 
 // @f4 0x1413d3490
-namespace ns_BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo {
 void BSScript_TypeTraits_QTypeInfo_GameScript(void* apThis);
 
 void* BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo(void* apThis)
@@ -2655,7 +2650,6 @@ void* BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo(void* apThis)
 	BSScript_TypeTraits_QTypeInfo_GameScript(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo
 
 // @f4 0x1413d3530
 namespace ns_BSScript_TypeTraits_TypeMatches_GameScript {
@@ -2873,7 +2867,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSInputEnableLayerBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSInputEnableLayerBindings
 
 // @f4 0x142bf97c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInputEnableLayerBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2888,7 +2881,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInputEnableLayerBindings
 
 // @f4 0x142bf9850
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings {

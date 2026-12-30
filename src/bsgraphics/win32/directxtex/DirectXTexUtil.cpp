@@ -650,7 +650,6 @@ IWICImagingFactory* DirectX_GetWIC()
 }   // namespace ns_DirectX_GetWIC
 
 // @f4 0x141d387d0
-namespace ns_ScopedObject_IWICComponentInfo_dtor {
 
 struct ObjectHolder
 {
@@ -666,10 +665,8 @@ void ScopedObject_IWICComponentInfo_dtor(ObjectHolder* holder)
         holder->object = NULL;
     }
 }
-}   // namespace ns_ScopedObject_IWICComponentInfo_dtor
 
 // @f4 0x141d38800
-namespace ns_ScopedObject_IWICPixelFormatInfo_dtor {
 struct Virtual3
 {
 	virtual void F0();
@@ -685,4 +682,3 @@ void ScopedObject_IWICPixelFormatInfo_dtor(Virtual3** apObject)
 		*apObject = 0;
 	}
 }
-}   // namespace ns_ScopedObject_IWICPixelFormatInfo_dtor

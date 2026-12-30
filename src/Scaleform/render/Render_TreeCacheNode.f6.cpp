@@ -3,7 +3,6 @@
 #include "stddef.h"
 
 // @f4 0x142360ae0
-namespace ns_Scaleform_Render_TreeCacheMeshBase_ComputeFinalMatrix {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142360ae0
@@ -1079,4 +1078,3 @@ void TreeCacheMeshBase::ComputeFinalMatrix(const TransformArgs& t, TransformFlag
     }
 }
 }}
-}   // namespace ns_Scaleform_Render_TreeCacheMeshBase_ComputeFinalMatrix

@@ -274,14 +274,12 @@ void Manager::bhkThreadMemorySource_AttemptMergeAndDecommit()
 }   // namespace ns_bhkThreadMemorySource_AttemptMergeAndDecommit
 
 // @f4 0x141e22580
-namespace ns_bhkThreadMemorySource_GetName {
 extern void* pname_bhkThreadMemorySource_3;
 
 void* bhkThreadMemorySource_GetName()
 {
     return pname_bhkThreadMemorySource_3;
 }
-}   // namespace ns_bhkThreadMemorySource_GetName
 
 // @f4 0x141e22590
 class bhkThreadMemorySource;
@@ -292,13 +290,11 @@ unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
 }
 
 // @f4 0x141e225a0
-namespace ns_bhkThreadMemorySource_Size {
 uint64_t bhkThreadMemorySource_Size(void *, const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint64_t *>(bytes - 0x20) &
          0x1fffffffffffffffULL;
 }
-}   // namespace ns_bhkThreadMemorySource_Size
 
 // @f4 0x141e225c0
 namespace ns_bhkThreadMemorySource_GetMemoryStats {
@@ -630,7 +626,6 @@ uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
 }
 
 // @f4 0x141e229d0
-namespace ns_bhkThreadMemorySource_BlockPage_PushBlock {
 struct FreeList {
     char unused0[0x10];
     void* head;
@@ -645,10 +640,8 @@ void bhkThreadMemorySource_BlockPage_PushBlock(FreeList* list, void** block)
     ++list->count;
     list->head = block;
 }
-}   // namespace ns_bhkThreadMemorySource_BlockPage_PushBlock
 
 // @f4 0x141e229f0
-namespace ns_bhkThreadMemorySource_Row_RemoveFullPage {
 struct Node {
     Node* next;
     Node* prev;
@@ -694,10 +687,8 @@ extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
     self->unk10 -= size;
     self->unk18 += 0xFFFFE000U;
 }
-}   // namespace ns_bhkThreadMemorySource_Row_RemoveFullPage
 
 // @f4 0x141e22a40
-namespace ns_bhkThreadMemorySource_Row_AddPage {
 struct bhkThreadMemorySource_Row_AddPage_Item {
     bhkThreadMemorySource_Row_AddPage_Item* next;
 };
@@ -748,7 +739,6 @@ void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row_AddPage_Pool* p
     pool->freeTotal += count;
     pool->head = block;
 }
-}   // namespace ns_bhkThreadMemorySource_Row_AddPage
 
 // @f4 0x141e22bf0
 namespace ns_bhkThreadMemorySource_ConstructTables {
@@ -1961,7 +1951,6 @@ void bhkThreadMemorySource::CleanEndBlocks()
 }   // namespace ns_bhkThreadMemorySource_CleanEndBlocks
 
 // @f4 0x141e240e0
-namespace ns_bhkThreadMemorySource_DecommitPages {
 extern "C" {
 __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned long dwFreeType);
 }
@@ -1978,7 +1967,6 @@ void DecommitRegionTail(int /* managerState */, uint64_t* state) {
         *state |= 0x2000000000000000ULL;
     }
 }
-}   // namespace ns_bhkThreadMemorySource_DecommitPages
 
 // @f4 0x141e24150
 namespace ns_bhkThreadMemorySource_TryCommitPages {
@@ -2351,7 +2339,6 @@ bool IsSize1KTo8K(int size)
 }
 
 // @f4 0x141e24880
-namespace ns_MemoryManager_AutoEnableFailedAlloc_ctor {
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -2364,7 +2351,6 @@ Bool MemoryManager_AutoEnableFailedAlloc_ctor()
 {
     return Bool(MemoryManager_EnableFailedAlloc(true));
 }
-}   // namespace ns_MemoryManager_AutoEnableFailedAlloc_ctor
 
 // @f4 0x141e248c0
 namespace ns_bhkThreadMemorySource_scalar_deleting_dtor {

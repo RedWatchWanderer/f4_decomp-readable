@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142420890
-namespace ns_Scaleform_Render_DDS_DDSFileImageSource_Decode {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/DDS_ImageReader.cpp, DDSFileImageSource::Decode
 // src: PC_PDB_2019 0x142420890
 
@@ -208,4 +207,3 @@ bool DDSFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 
 }}}
 
-}   // namespace ns_Scaleform_Render_DDS_DDSFileImageSource_Decode

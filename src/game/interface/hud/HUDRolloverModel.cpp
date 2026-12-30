@@ -8098,7 +8098,6 @@ bool IsInArray_BSTEventSink_HUDReinitializedEvent(PointerArray* self, void* cons
 }   // namespace ns_IsInArray_BSTEventSink_HUDReinitializedEvent
 
 // @f4 0x140abf400
-namespace ns_IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor {
 struct EventListener;
 
 struct ListenerList
@@ -8121,7 +8120,6 @@ bool ListenerList::IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Arra
     }
     return found != missing;
 }
-}   // namespace ns_IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140abf460
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
@@ -8281,7 +8279,6 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray&
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140abf6a0
-namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent {
 // IsInArray<BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>*>  // src: PDB 1.10.155
 struct SinkArray {
     void** pBuffer;
@@ -8300,7 +8297,6 @@ bool IsInArray_BSTValueRequestEvent_PickRefStateChangedEvent(SinkArray* arArray,
     }
     return foundIndex != -1;
 }
-}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent
 
 // @f4 0x140abf700
 namespace ns_IsInArray_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor {
@@ -11269,7 +11265,6 @@ void BSTCachedCalculation_lambda_2a81b530_dtor(TargetObject* self) {
 }   // namespace ns_BSTCachedCalculation_lambda_2a81b530_dtor
 
 // @f4 0x140ac3e90
-namespace ns_BSTCachedCalculation_lambda_2b8d0fee_dtor {
 extern "C" {
     void MultiActivateManager_ButtonInfo_dtor(void* param);
 }
@@ -11280,7 +11275,6 @@ void BSTCachedCalculation_lambda_2b8d0fee_dtor(void* param) {
         ((uint8_t*)param)[0x20] = 0;
     }
 }
-}   // namespace ns_BSTCachedCalculation_lambda_2b8d0fee_dtor
 
 // @f4 0x140ac3f20
 namespace ns_BSTCachedCalculation_lambda_38c007ce_dtor {
@@ -13042,7 +13036,6 @@ void BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_dtor(RegisteredObject* se
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_dtor
 
 // @f4 0x140ac5b10
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_AutoLoadDoorRolloverEvent {
 // src: reasoned name. A resource embedded at +8.
 class EmbeddedResource {
 public:
@@ -13068,7 +13061,6 @@ void ResourceOwner::BSTValueEventSink_BSTEventValueData_dtor_AutoLoadDoorRollove
         held = false;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_AutoLoadDoorRolloverEvent
 
 // @f4 0x140ac5bd0
 namespace ns_HUDRolloverStateEvent_dtor {

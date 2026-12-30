@@ -53,7 +53,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiFloatExtraDataController_CreateClone
 
 // @f4 0x141c25890
-namespace ns_NiFloatExtraDataController_LoadBinary {
 void NiExtraDataController_LoadBinary();
 
 void NiFloatExtraDataController_LoadBinary(void)
@@ -61,7 +60,6 @@ void NiFloatExtraDataController_LoadBinary(void)
     NiExtraDataController_LoadBinary();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_LoadBinary
 
 // @f4 0x141c258a0
 void NiExtraDataController_LinkObject();
@@ -93,7 +91,6 @@ void NiFloatExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c258d0
-namespace ns_NiFloatExtraDataController_IsEqual {
 void NiExtraDataController_IsEqual();
 
 void NiFloatExtraDataController_IsEqual(void)
@@ -101,7 +98,6 @@ void NiFloatExtraDataController_IsEqual(void)
     NiExtraDataController_IsEqual();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_IsEqual
 
 // @f4 0x141c258e0
 namespace ns_NiFloatExtraDataController_CreateObject {
@@ -485,7 +481,6 @@ void Object::NiFloatExtraDataController_InterpolatorIsCorrectType(Inner* a_objec
 }   // namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType
 
 // @f4 0x141c25bf0
-namespace ns_CreateNS_NiFloatExtraDataController_Create {
 void NiFloatExtraDataController_CreateObject();
 
 void CreateNS_NiFloatExtraDataController_Create(void)
@@ -493,7 +488,6 @@ void CreateNS_NiFloatExtraDataController_Create(void)
     NiFloatExtraDataController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFloatExtraDataController_Create
 
 // @f4 0x141c25c00
 void NiExtraDataController_dtor();

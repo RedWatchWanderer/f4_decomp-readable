@@ -8,7 +8,6 @@
 #include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1401fe310
-namespace ns_Workshop_lambda_2bee5597_operator_call {
 // addr: 0x1401fe310
 // src: reasoned from the shipped code layout
 
@@ -85,10 +84,8 @@ int Workshop_lambda_2bee5597_operator_call(WorkshopEntryArray** capture, int rem
     }
     return 1;
 }
-}   // namespace ns_Workshop_lambda_2bee5597_operator_call
 
 // @f4 0x1401fe920
-namespace ns_ComputeBodyTransf_NiAVObject {
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 extern const __m128 DirectX_g_XMMask3;
@@ -264,10 +261,8 @@ void ComputeBodyTransf(NiAVObject *ap3D, const NiTransform &arCurTransf, const b
         ToPhysics(arBodyTransfOUT, curColTransf);
     }
 }
-}   // namespace ns_ComputeBodyTransf_NiAVObject
 
 // @f4 0x1401fec30
-namespace ns_ComputeBodyTransf_Workshop {
 
 
 struct TESObjectREFR  // src: PDB 1.10.155
@@ -431,10 +426,8 @@ void __fastcall ComputeBodyTransf_Workshop(const NiTransform* arCurTransf,
         ComputeBodyTransf_NiAVObject(body3D, arCurTransf, arBody, arBodyTransfOUT);
     }
 }
-}   // namespace ns_ComputeBodyTransf_Workshop
 
 // @f4 0x1401fec90
-namespace ns_ConnectPointNamesMatch {
 // FUN_ placeholder not needed: real name is in an anonymous namespace.
 class BSStringPoolEntry;
 extern const char str_Dif2[];
@@ -469,4 +462,3 @@ bool ConnectPointNamesMatch(const BSFixedString* apParentName, const BSFixedStri
 }
 
 }
-}   // namespace ns_ConnectPointNamesMatch

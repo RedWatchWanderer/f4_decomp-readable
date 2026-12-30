@@ -1508,7 +1508,6 @@ long long Writer_getWrittenClassId(SearchContext* context, LookupSource** source
 }   // namespace ns_Writer_getWrittenClassId
 
 // @f4 0x1417eab90
-namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_hasKey {
 
 // hkMapBase<hkDataObject_Handle, int, Writer::HandleOps> from the packfile writer; its operations class lives in an
 // anonymous namespace, so the members keep their placeholder names.
@@ -1531,10 +1530,8 @@ public:
 hkBool HandleIndexMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_hasKey(hkDataObject_Handle key) const {
     return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey(key) <= m_hashMod;
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_hasKey
 
 // @f4 0x1417eabe0
-namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init {
 // One entry of the map: an object handle and the value stored with it.
 struct hkMapPair
 {
@@ -1565,7 +1562,6 @@ void hkWriterMap::init(void* ptr, int sizeInBytes)
     for (int i = 0; i < numElems; ++i)
         m_elem[i].key = 0xFFFFFFFFFFFFFFFF;
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init
 
 // @f4 0x1417eac40
 namespace ns_hkMap_insert_Writer {
@@ -1697,7 +1693,6 @@ void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_isOk(const hkMap* self,
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_isOk
 
 // @f4 0x1417eae10
-namespace ns_Writer_mayContainPointers {
 class hkTypeManager {
 public:
     enum SubType { SUB_TYPE_POINTER = 6 };
@@ -1713,7 +1708,6 @@ public:
 unsigned int Writer_mayContainPointers(void* apWriter, hkTypeManager::Type* t) {
     return t->findTerminal()->m_subType == hkTypeManager::SUB_TYPE_POINTER;
 }
-}   // namespace ns_Writer_mayContainPointers
 
 // @f4 0x1417eae50
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkBinaryTagfileWriter {

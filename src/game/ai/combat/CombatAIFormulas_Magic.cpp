@@ -354,7 +354,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic
 
 // @f4 0x142ac1e10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Magic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -362,7 +361,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Magic
 
 // @f4 0x142ac1e20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Magic {
@@ -422,7 +420,6 @@ void init_DEG_1_CombatAIFormulas_Magic()
 }   // namespace ns_init_DEG_1_CombatAIFormulas_Magic
 
 // @f4 0x142ac1e90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Magic {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Magic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -430,7 +427,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Magic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Magic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Magic
 
 // @f4 0x142ac1ea0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Magic {
@@ -506,7 +502,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Magic()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Magic
 
 // @f4 0x142bee170
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -521,7 +516,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic
 
 // @f4 0x142bee1d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Magic {

@@ -759,7 +759,6 @@ void NiPick::Results::ClearArray(bool release)
 }   // namespace ns_NiPick_Results_ClearArray
 
 // @f4 0x141bdc130
-namespace ns_NiPick_Record_Initialize {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -807,11 +806,8 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
         }
     }
 }
-}   // namespace ns_NiPick_Record_Initialize
 
 // @f4 0x141bdc1c0
-namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt {
 // src: FNV sparse NiTArray SetAt reference; concrete template identity unknown.
 struct Array{void* vptr;void** data;unsigned short capacity,size,occupied,growth;void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned,void* const&);};
 void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned index,void* const& element){if(index>=size){size=(unsigned short)(index+1);if(element)++occupied;}else if(element){if(!data[index])++occupied;}else if(data[index])--occupied;data[index]=element;}
-}   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt

@@ -128,7 +128,6 @@ void MovementCorrection::SetupCorrectionTargetPosVelAndIdle(const IdleResultMove
 }   // namespace ns_MovementCorrection_SetupCorrectionTargetPosVelAndIdle
 
 // @f4 0x142536f60
-namespace ns_MovementCorrection_SetupCorrectionFixedDelta {
 // Rotation stored as a quaternion.
 struct Quaternion
 {
@@ -174,7 +173,6 @@ void MovementCorrection_SetupCorrectionFixedDelta(ShapeRecord* record, const Sou
     record->scale = source->scale;
     record->type = 2;
 }
-}   // namespace ns_MovementCorrection_SetupCorrectionFixedDelta
 
 // @f4 0x142537000
 struct IdleResultMovementData {
@@ -224,13 +222,11 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
 }
 
 // @f4 0x142537130
-namespace ns_MovementCorrection_ClearCorrection {
 struct Obj {
     int m_value;
 };
 
 void MovementCorrection_ClearCorrection(Obj* self) { self->m_value = 0; }
-}   // namespace ns_MovementCorrection_ClearCorrection
 
 // @f4 0x142537140
 bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(void* object, void* first, void* second);
@@ -251,7 +247,6 @@ bool MovementCorrection_ComputeCorrection(uint32_t* object, void* first, void* s
 }
 
 // @f4 0x142537170
-namespace ns_MovementCorrection_Write {
 struct Cls_142537170 {
     uint8_t unk00[0xc];
     float f0c[28];
@@ -294,7 +289,6 @@ extern "C" void MovementCorrection_Write(Cls_142537170* self, void* writer)
     v = *reinterpret_cast<Vtbl_142537170**>(writer);
     v->fn08(writer, self->f88);
 }
-}   // namespace ns_MovementCorrection_Write
 
 // @f4 0x142537250
 namespace ns_MovementCorrection_Read {
@@ -358,7 +352,6 @@ void MovementCorrection::Read(Object_142537250* arStream)
 }   // namespace ns_MovementCorrection_Read
 
 // @f4 0x142537330
-namespace ns_MovementCorrection_SetTargetLocation {
 struct Source_142537330 { int value0, value1, value2; };
 struct Target_142537330 { int status, value0, value1, value2; };
 
@@ -373,10 +366,8 @@ bool MovementCorrection_SetTargetLocation(Target_142537330* self, const Source_1
     }
     return ok;
 }
-}   // namespace ns_MovementCorrection_SetTargetLocation
 
 // @f4 0x142537e00
-namespace ns_BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source142537e00 {
     virtual void Slot0();
@@ -394,7 +385,6 @@ void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source1425
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE
 
 // @f4 0x142b3c5a0
 extern float DEG_1_MovementCorrection;

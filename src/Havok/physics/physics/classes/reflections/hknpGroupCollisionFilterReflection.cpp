@@ -121,7 +121,6 @@ Object* hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e06390
-namespace ns_hknpGroupCollisionFilterBase_operator_new {
 // src: PC_PDB_2019 0x141e06390
 class hknpGroupCollisionFilter {
 public:
@@ -132,15 +131,12 @@ void * hknpGroupCollisionFilter::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpGroupCollisionFilterBase_operator_new
 
 // @f4 0x141e063a0
-namespace ns_hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection {
 void* hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection
 
 // @f4 0x142b10d40
 namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class {

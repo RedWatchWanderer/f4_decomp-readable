@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_3 {
 // hkaQuantizedAnimation::sampleFullPose  // src: PC_PDB_2019 0x141fac8b0
 // Written after the Havok 2014.1.0 SDK: the declaration, the private helpers and the header struct are in
 // Animation/Animation/Animation/Quantized/hkaQuantizedAnimation.h (and .inl); the file that holds the body is not
@@ -381,7 +380,6 @@ void hkaQuantizedAnimation::sampleFullPose(const hkUint8* headerData, const hkUi
 		}
 	}
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_3
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

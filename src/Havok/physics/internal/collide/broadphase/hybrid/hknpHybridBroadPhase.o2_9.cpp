@@ -3,7 +3,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x14178afd0
-namespace ns_hknpHybridBroadPhase_markBodiesDirty {
 
 struct DirtyBodyBits
 {
@@ -46,10 +45,8 @@ void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
         m_maxDirtyBody = m_maxDirtyBody > ids[index].m_value ? m_maxDirtyBody : ids[index].m_value;
     }
 }
-}   // namespace ns_hknpHybridBroadPhase_markBodiesDirty
 
 // @f4 0x141795110
-namespace ns_hkMemoryAllocator_bufAlloc_hknpBodyId {
 struct Object {
     virtual void unknown000();
     virtual void unknown008();
@@ -64,4 +61,3 @@ void* hkMemoryAllocator_bufAlloc_hknpBodyId(Object* object, int& value)
     value = scaled / 4;
     return result;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hknpBodyId

@@ -9,7 +9,6 @@
 #include "types/MovieResource.h"
 
 // @f4 0x140d1d3f0
-namespace ns_BGSMoviePlayer_Destroy {
 void MoviePlayer_StopCurrentMovie(char*);
 extern char* pMoviePlayer;
 
@@ -25,7 +24,6 @@ void BGSMoviePlayer_Destroy()
     }
     pMoviePlayer = 0;
 }
-}   // namespace ns_BGSMoviePlayer_Destroy
 
 // @f4 0x140d1d430
 namespace ns_BGSMoviePlayer_ctor {
@@ -145,7 +143,6 @@ void* BGSMoviePlayer_UnlockRenderer(void) {
 }
 
 // @f4 0x140d1d5a0
-namespace ns_BGSMoviePlayer_GetScreenWidth {
 // mov eax, dword ptr [rip -> BSGraphics_gState_uiBackBufferWidth]. // src: reasoned name
 
 extern "C" { extern int BSGraphics_gState_uiBackBufferWidth; }
@@ -154,10 +151,8 @@ int BGSMoviePlayer_GetScreenWidth(void)
 {
     return BSGraphics_gState_uiBackBufferWidth;
 }
-}   // namespace ns_BGSMoviePlayer_GetScreenWidth
 
 // @f4 0x140d1d5b0
-namespace ns_BGSMoviePlayer_GetScreenHeight {
 // mov eax, dword ptr [rip -> BSGraphics_gState_uiBackBufferHeight]. // src: reasoned name
 
 extern "C" { extern int BSGraphics_gState_uiBackBufferHeight; }
@@ -166,20 +161,16 @@ int BGSMoviePlayer_GetScreenHeight(void)
 {
     return BSGraphics_gState_uiBackBufferHeight;
 }
-}   // namespace ns_BGSMoviePlayer_GetScreenHeight
 
 // @f4 0x140d1d5c0
-namespace ns_BGSMoviePlayer_IsRendererInsideFrame {
 extern uint8_t BSGraphics_gState_bInsideFrame;
 
 uint32_t BGSMoviePlayer_IsRendererInsideFrame()
 {
     return BSGraphics_gState_bInsideFrame;
 }
-}   // namespace ns_BGSMoviePlayer_IsRendererInsideFrame
 
 // @f4 0x140d1d5d0
-namespace ns_BGSMoviePlayer_QueueResourceDeletion {
 
 
 extern unsigned int Main_iFrameCounter;
@@ -194,10 +185,8 @@ void __fastcall BGSMoviePlayer_QueueResourceDeletion(void * /*this*/, BINKTEXTUR
     del.uiQueueFrame = Main_iFrameCounter;
     DeferredDeleter_Add_MovieResource(&del);
 }
-}   // namespace ns_BGSMoviePlayer_QueueResourceDeletion
 
 // @f4 0x140d1d600
-namespace ns_BGSMoviePlayer_GetMainThreadID {
 struct BGSMoviePlayer_GetMainThreadID_State
 {
     uint8_t  unk00[0x40];
@@ -214,10 +203,8 @@ uint32_t BGSMoviePlayer_GetMainThreadID()
         return state->value;
     return 0;
 }
-}   // namespace ns_BGSMoviePlayer_GetMainThreadID
 
 // @f4 0x140d1d620
-namespace ns_MovieResource_ctor {
 struct Object
 {
     Object* MovieResource_ctor(void* pointer, uint32_t value);
@@ -233,7 +220,6 @@ Object* Object::MovieResource_ctor(void* pointer, uint32_t value)
     this->value = value;
     return this;
 }
-}   // namespace ns_MovieResource_ctor
 
 // @f4 0x140d1d630
 void MoviePlayer_Shutdown(void* object);

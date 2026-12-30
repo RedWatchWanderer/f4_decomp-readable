@@ -141,7 +141,6 @@ void BGSHeadPart_dtor(BGSHeadPart* self)
 }   // namespace ns_BGSHeadPart_dtor
 
 // @f4 0x140566280
-namespace ns_BGSHeadPart_InitializeData {
 struct Cls {
     uint8_t unk00[0x70];
     uint8_t unk70;
@@ -172,7 +171,6 @@ extern "C" void BGSHeadPart_InitializeData(Cls* self)
         rbx += 0x30;
     } while (--count);
 }
-}   // namespace ns_BGSHeadPart_InitializeData
 
 // @f4 0x140566300
 namespace ns_BGSHeadPart_ClearData {
@@ -532,7 +530,6 @@ bool BGSHeadPart_IsPlayable(const Record* record)
 }   // namespace ns_BGSHeadPart_IsPlayable
 
 // @f4 0x140566bd0
-namespace ns_BGSHeadPart_SetPlayable {
 // Reasoned: sets or clears flag 1 of the byte at 0x70.
 struct BGSHeadPart_SetPlayable_Object
 {
@@ -549,10 +546,8 @@ void BGSHeadPart_SetPlayable_Object::BGSHeadPart_SetPlayable(bool on)
     else
         flags &= ~1;
 }
-}   // namespace ns_BGSHeadPart_SetPlayable
 
 // @f4 0x140566bf0
-namespace ns_BGSHeadPart_GetIsValidForRace {
 struct BGSHeadPart_GetIsValidForRace_Part;
 int32_t BGSListForm_GetItemIndex(BGSHeadPart_GetIsValidForRace_Part* part);
 
@@ -571,7 +566,6 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
         return BGSListForm_GetItemIndex(part) >= 0;
     return true;
 }
-}   // namespace ns_BGSHeadPart_GetIsValidForRace
 
 // @f4 0x140566c20
 // True for the values 1-4, 6, 8 and 9.  src: reasoned name
@@ -588,7 +582,6 @@ bool IsSelectedValue(int value)
 }
 
 // @f4 0x140566c50
-namespace ns_BGSHeadPart_GetUniqueHeadPartTypeAtIndex {
 // BGSHeadPart::GetUniqueHeadPartTypeAtIndex  // src: PDB 1.10.155
 // Maps a compact index to the nth head-part type that is its own unique type.
 unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
@@ -613,7 +606,6 @@ unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 
     return result;
 }
-}   // namespace ns_BGSHeadPart_GetUniqueHeadPartTypeAtIndex
 
 // @f4 0x140566ca0
 extern void* ppHeadPartTypeNamesA[];
@@ -642,14 +634,12 @@ void BGSHeadPart_CopyExtraPartsTo(Object* apArg1)
 }   // namespace ns_BGSHeadPart_CopyExtraPartsTo
 
 // @f4 0x140566cd0
-namespace ns_BGSHeadPart_lambda_a6354578_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSHeadPart_lambda_a6354578_ctor
 
 // @f4 0x140566ce0
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -864,7 +854,6 @@ bool BSTArray_CopyTo_BGSHeadPart(const Unknown_Array* source, Unknown_Array* tar
 }   // namespace ns_BSTArray_CopyTo_BGSHeadPart
 
 // @f4 0x140567100
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -875,7 +864,6 @@ Obj* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140567140
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_ctor {
@@ -956,7 +944,6 @@ template class ConcreteObjectFormFactory<BGSHeadPart, 15, 52, 5>;
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_ctor
 
 // @f4 0x1405671b0
-namespace ns_TESModelTri_ctor {
 extern char TESModelTri_vftable;
 
 void TESModel_ctor(VtableObject* object);
@@ -968,7 +955,6 @@ VtableObject* TESModelTri_ctor(VtableObject* object)
     object->vtable = &TESModelTri_vftable;
     return object;
 }
-}   // namespace ns_TESModelTri_ctor
 
 // @f4 0x1405671e0
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor {
@@ -1566,7 +1552,6 @@ void init_DEG_1_BGSHeadPart()
 }
 
 // @f4 0x1429d3b50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart {
 extern unsigned char EmptyIdentifierSC_BGSHeadPart[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1574,7 +1559,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHeadPart, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart
 
 // @f4 0x1429d3b60
 extern float DEG_15_BGSHeadPart;

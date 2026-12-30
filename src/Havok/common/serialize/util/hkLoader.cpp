@@ -258,7 +258,6 @@ void* hkSerializeUtil_ErrorDetails_ctor(Object* apArg1)
 }   // namespace ns_hkSerializeUtil_ErrorDetails_ctor
 
 // @f4 0x141748b20
-namespace ns_hkArrayBase_hkResource_reserve {
 struct HashTable
 {
     int unk00;
@@ -285,7 +284,6 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkResource_reserve
 
 // @f4 0x141748b70
 namespace ns_hkArrayBase_hkResource_setSize {

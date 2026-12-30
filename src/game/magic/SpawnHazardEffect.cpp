@@ -805,7 +805,6 @@ void init_DEG_1_SpawnHazardEffect()
 }   // namespace ns_init_DEG_1_SpawnHazardEffect
 
 // @f4 0x142aa3c50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect {
 extern unsigned char EmptyIdentifierSC_SpawnHazardEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -813,7 +812,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpawnHazardEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect
 
 // @f4 0x142aa3c60
 extern float fHk2BSScaleSC_SpawnHazardEffect;
@@ -900,7 +898,6 @@ void init_bhkConvert_vHk2BSScaleSC_SpawnHazardEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SpawnHazardEffect
 
 // @f4 0x142bdc660
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpawnHazardEffect {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -919,4 +916,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Spa
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpawnHazardEffect

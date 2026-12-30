@@ -59,7 +59,6 @@ unsigned int hclSimpleMeshBoneDeformOperator_spuElfsSupported(const hclSimpleMes
 }
 
 // @f4 0x141ebc740
-namespace ns_hclSimpleMeshBoneDeformOperator_spuSupported {
 // hclSimpleMeshBoneDeformOperator_spuSupported - hclSimpleMeshBoneDeformOperator, virtual function slot 4 (RTTI).
 // Checks the bone index stored on the deformer against the per-bone limits.
 
@@ -113,10 +112,8 @@ uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperat
     *out = (uint8_t)(bone->unk30 <= 0x400u);
     return out;
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_spuSupported
 
 // @f4 0x141ebc780
-namespace ns_hclSimpleMeshBoneDeformOperator_getBufferUsage {
 struct Object;
 
 struct Object
@@ -133,7 +130,6 @@ void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __i
 	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
 	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_getBufferUsage
 
 // @f4 0x141ebc7c0
 namespace ns_hclSimpleMeshBoneDeformOperator_getTransformSetUsage {

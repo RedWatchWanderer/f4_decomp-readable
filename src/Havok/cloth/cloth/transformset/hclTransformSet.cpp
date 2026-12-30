@@ -231,7 +231,6 @@ void hclTransformSet::updateInverseTransposesGeneric(hkBitField& transformsToUpd
 }   // namespace ns_hclTransformSet_updateInverseTransposesGeneric_hkBitField
 
 // @f4 0x141e19df0
-namespace ns_hclTransformSet_notifyBeginAccess {
 // A four-byte result returned through memory.
 struct Result
 {
@@ -250,4 +249,3 @@ Result Object::hclTransformSet_notifyBeginAccess()
 {
     return Result(0);
 }
-}   // namespace ns_hclTransformSet_notifyBeginAccess

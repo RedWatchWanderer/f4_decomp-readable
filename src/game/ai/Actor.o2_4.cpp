@@ -192,13 +192,11 @@ bool TESObjectWEAP_GetCantDrop_Object::TESObjectWEAP_GetCantDrop(const TESObject
 }   // namespace ns_TESObjectWEAP_GetCantDrop
 
 // @f4 0x140deae30
-namespace ns_TESForm_GetChildCanUse {
 // src: reasoned name (a flag test: bit 29 of the uint32_t at offset 0x10; its real name is not known yet).
 uint8_t TESForm_GetChildCanUse(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x10) & 0x20000000) != 0;
 }
-}   // namespace ns_TESForm_GetChildCanUse
 
 // @f4 0x140deae40
 namespace ns_TESRace_GetChildRace {
@@ -331,10 +329,8 @@ void* Actor_GetEditorLocation(Obj* self) { return self->m_value; }
 }   // namespace ns_Actor_GetEditorLocation
 
 // @f4 0x140deb070
-namespace ns_AIProcess_GetEmotionsDisposition {
 // Returns zero.
 int AIProcess_GetEmotionsDisposition() { return 0; }
-}   // namespace ns_AIProcess_GetEmotionsDisposition
 
 // @f4 0x140deb080
 namespace ns_AIProcess_GetEquippedWeapons {
@@ -392,14 +388,12 @@ void* Actor_GetExclusiveBranch(Obj* self) { return self->m_value; }
 }   // namespace ns_Actor_GetExclusiveBranch
 
 // @f4 0x140deb110
-namespace ns_BGSBodyPart_GetExplosionChance {
 // movzx eax, byte ptr [rcx + 0x118]. // src: reasoned name
 
 unsigned char BGSBodyPart_GetExplosionChance(void* self, void* a2)
 {
     return ((fields::BGSBodyPart *)self)->Data_cExplosionChance;
 }
-}   // namespace ns_BGSBodyPart_GetExplosionChance
 
 // @f4 0x140deb120
 namespace ns_BGSBodyPart_GetExplosionSpecialDebris {
@@ -431,13 +425,11 @@ float BGSBodyPart_GetExplosionSpecialDebrisScale(const void* self)
 }   // namespace ns_BGSBodyPart_GetExplosionSpecialDebrisScale
 
 // @f4 0x140deb140
-namespace ns_ActorPackage_GetFOEnableAggroRadiusBehavior {
 // src: reasoned name (a flag test: bit 6 of the uint8_t at offset 0x28; its real name is not known yet).
 uint8_t ActorPackage_GetFOEnableAggroRadiusBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x40) != 0;
 }
-}   // namespace ns_ActorPackage_GetFOEnableAggroRadiusBehavior
 
 // @f4 0x140deb150
 namespace ns_ActorPackage_GetFOEnableAvoidRadiationBehavior {
@@ -502,13 +494,11 @@ uint8_t ActorPackage_GetFOEnableFriendlyFireComments(const void* object)
 }   // namespace ns_ActorPackage_GetFOEnableFriendlyFireComments
 
 // @f4 0x140deb170
-namespace ns_ActorPackage_GetFOEnableGreetCorpseBehavior {
 // src: reasoned name (a flag test: bit 3 of the uint8_t at offset 0x28; its real name is not known yet).
 uint8_t ActorPackage_GetFOEnableGreetCorpseBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x8) != 0;
 }
-}   // namespace ns_ActorPackage_GetFOEnableGreetCorpseBehavior
 
 // @f4 0x140deb180
 namespace ns_ActorPackage_GetFOEnableHellosToPlayer {
@@ -597,13 +587,11 @@ bool Object::ActorPackage_GetFOEnableIdleChatterOffforScene() const
 }   // namespace ns_ActorPackage_GetFOEnableIdleChatterOffforScene
 
 // @f4 0x140deb1b0
-namespace ns_ActorPackage_GetFOEnableObserveCombatBehavior {
 // src: reasoned name (a flag test: bit 2 of the uint8_t at offset 0x28; its real name is not known yet).
 uint8_t ActorPackage_GetFOEnableObserveCombatBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x4) != 0;
 }
-}   // namespace ns_ActorPackage_GetFOEnableObserveCombatBehavior
 
 // @f4 0x140deb1c0
 namespace ns_ActorPackage_GetFOEnableRandomConversations {
@@ -615,13 +603,11 @@ uint8_t ActorPackage_GetFOEnableRandomConversations(const void* object)
 }   // namespace ns_ActorPackage_GetFOEnableRandomConversations
 
 // @f4 0x140deb1d0
-namespace ns_ActorPackage_GetFOEnableReactionToPlayerActions {
 // src: reasoned name (a flag test: bit 4 of the uint8_t at offset 0x28; its real name is not known yet).
 uint8_t ActorPackage_GetFOEnableReactionToPlayerActions(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x10) != 0;
 }
-}   // namespace ns_ActorPackage_GetFOEnableReactionToPlayerActions
 
 // @f4 0x140deb1e0
 namespace ns_ActorPackage_GetFOEnableWorldInteractions {
@@ -833,13 +819,11 @@ bool Actor_GetPowerAttackPercent(const Actor*)
 }   // namespace ns_Actor_GetPowerAttackPercent
 
 // @f4 0x140deb720
-namespace ns_TESActorBaseData_GetProtected {
 // src: reasoned name (a flag test: bit 11 of the uint32_t at offset 0x8; its real name is not known yet).
 uint8_t TESActorBaseData_GetProtected(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x8) & 0x800) != 0;
 }
-}   // namespace ns_TESActorBaseData_GetProtected
 
 // @f4 0x140deb730
 namespace ns_TESObjectWEAP_GetReach {
@@ -932,14 +916,12 @@ unsigned Actor_GetResetAI(Obj* self) { return (self->m_value >> 17) & 1; }
 }   // namespace ns_Actor_GetResetAI
 
 // @f4 0x140deb780
-namespace ns_ActorState_GetRunning {
 void ActorState_DoGetMoveModeBits(void*, int);
 
 void ActorState_GetRunning(void* apArg1)
 {
     ActorState_DoGetMoveModeBits(apArg1, 0x80);
 }
-}   // namespace ns_ActorState_GetRunning
 
 // @f4 0x140deb790
 namespace ns_TES_GetSaveGridXY {
@@ -1019,7 +1001,6 @@ void* Actor_GetSpeakingAnimArchType(Obj* self) { return self->m_value; }
 }   // namespace ns_Actor_GetSpeakingAnimArchType
 
 // @f4 0x140deb7d0
-namespace ns_ActorState_GetStanceModifier {
 // Reasoned: 1 when the 4-bit mode in bits 14-17 of the flags at 0x0c is 6 or 8, else 0.
 struct ActorState_GetStanceModifier_Object
 {
@@ -1036,7 +1017,6 @@ int32_t ActorState_GetStanceModifier_Object::ActorState_GetStanceModifier() cons
     bool result = mode == 6 || mode == 8;
     return result;
 }
-}   // namespace ns_ActorState_GetStanceModifier
 
 // @f4 0x140deb7f0
 namespace ns_PlayerCharacter_GetStealWarning {
@@ -1435,13 +1415,11 @@ Owner* Actor_GetTargetStatsObject(Member* member)
 }   // namespace ns_Actor_GetTargetStatsObject
 
 // @f4 0x140deb830
-namespace ns_TESFaction_GetTrackCrime {
 // src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x58; its real name is not known yet).
 uint8_t TESFaction_GetTrackCrime(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x58) & 0x40) != 0;
 }
-}   // namespace ns_TESFaction_GetTrackCrime
 
 // @f4 0x140deb840
 namespace ns_TrespassPackage_GetTrespassOwner {
@@ -1483,14 +1461,12 @@ BSNavmesh_GetTriangle_Safe_Entry* BSNavmesh_GetTriangle_Safe_Table::BSNavmesh_Ge
 }   // namespace ns_BSNavmesh_GetTriangle_Safe
 
 // @f4 0x140deb870
-namespace ns_bhkCharacterController_GetUseCharRB {
 extern uint8_t bhkCharacterController_bUseCharacterRBS_uValue_str;
 
 uint32_t bhkCharacterController_GetUseCharRB()
 {
     return bhkCharacterController_bUseCharacterRBS_uValue_str;
 }
-}   // namespace ns_bhkCharacterController_GetUseCharRB
 
 // @f4 0x140deb880
 namespace ns_DialogueResponse_GetUseEmotion {
@@ -1739,7 +1715,6 @@ void bhkCharacterController_HasPhysicsStepSubscriptions(Object* apArg1)
 }   // namespace ns_bhkCharacterController_HasPhysicsStepSubscriptions
 
 // @f4 0x140deb930
-namespace ns_BSTScatterTableKernel_HashToEntry_Actor {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1750,7 +1725,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t 
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor
 
 // @f4 0x140deb950
 namespace ns_BSTScatterTableKernel_HashToEntry_Actor_2 {
@@ -1767,7 +1741,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_2(void* rcx, uint64_
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_2
 
 // @f4 0x140deb970
-namespace ns_BSTScatterTableKernel_HashToEntry_BSPathingRequest {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathingRequest(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1778,7 +1751,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathingRequest(void* rcx
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSPathingRequest
 
 // @f4 0x140deb990
 namespace ns_BSTScatterTableKernel_HashToEntry_Actor_3 {
@@ -1795,7 +1767,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_3(void* rcx, uint64_
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_3
 
 // @f4 0x140deb9b0
-namespace ns_BSTScatterTableKernel_HashToEntry_Actor_4 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1806,7 +1777,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_4
 
 // @f4 0x140deb9d0
 namespace ns_BSTScatterTableKernel_HashToEntry_IHandlerFunctor {
@@ -1823,13 +1793,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IHandlerFunctor(void* rcx,
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_IHandlerFunctor
 
 // @f4 0x140deb9f0
-namespace ns_BSTScatterTableKernel_HashToIndex_BSTFreeListElem {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSTFreeListElem(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTFreeListElem
 
 // @f4 0x140deba00
 namespace ns_BSTScatterTableKernel_HashToIndex_BSResponse {
@@ -1841,13 +1809,11 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSResponse(unsigned int* ring, un
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSResponse
 
 // @f4 0x140deba10
-namespace ns_BSTScatterTableKernel_HashToIndex_IHandlerFunctor {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_IHandlerFunctor(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_IHandlerFunctor
 
 // @f4 0x140deba20
 namespace ns_PlayerCharacter_IncNumCrimes {
@@ -1867,14 +1833,12 @@ void PlayerCharacter_IncNumCrimes_Object::PlayerCharacter_IncNumCrimes(int32_t s
 }   // namespace ns_PlayerCharacter_IncNumCrimes
 
 // @f4 0x140deba30
-namespace ns_VATS_IncrementKillCount {
 // inc dword ptr [rcx + 0x80]. // src: reasoned name
 
 void VATS_IncrementKillCount(void* self, void* a2)
 {
     ++(((fields::VATS *)self)->iKillCount);
 }
-}   // namespace ns_VATS_IncrementKillCount
 
 // @f4 0x140deba40
 namespace ns_BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_Init {
@@ -2045,7 +2009,6 @@ void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t minimum,
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x140debe10
-namespace ns_MagicTarget_IsEffectTarget {
 // MagicTarget_IsEffectTarget: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
@@ -2055,7 +2018,6 @@ bool MagicTarget_IsEffectTarget()
 {
     return MagicTarget_FindEffect() != 0;
 }
-}   // namespace ns_MagicTarget_IsEffectTarget
 
 // @f4 0x140debf00
 namespace ns_ActorState_IsSleeping {
@@ -2541,7 +2503,6 @@ void Array::BSTArray_Actor_BSScrapArrayAllocator_MoveItems(uint32_t destIndex, u
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x140dec500
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -2565,7 +2526,6 @@ void BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uin
         stack_28
     );
 }
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x140dec530
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems {
@@ -2578,12 +2538,10 @@ void MoveInlineArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source
 }   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems
 
 // @f4 0x140dec570
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTFreeListElem {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTFreeListElem()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTFreeListElem
 
 // @f4 0x140dec580
 namespace ns_BSTEventSource_BGSFootstepEvent_Notify {
@@ -4905,7 +4863,6 @@ bool bhkCharacterController_QIsSwimming(char* self)
 }   // namespace ns_bhkCharacterController_QIsSwimming
 
 // @f4 0x140defdb0
-namespace ns_Actor_QLastRiddenMount {
 // Copies the current global value into the caller's output slot and returns that slot.
 extern int BSUntypedPointerHandle_21_5_hNull;
 
@@ -4913,7 +4870,6 @@ int* Actor_QLastRiddenMount(void* self, int* out) {
     *out = BSUntypedPointerHandle_21_5_hNull;
     return out;
 }
-}   // namespace ns_Actor_QLastRiddenMount
 
 // @f4 0x140defdc0
 namespace ns_MenuTopicManager_QLastSpeaker {
@@ -5166,13 +5122,11 @@ unsigned int MovementMessageSetStaticPath_QStaticPath(UnkObject* self) {
 }   // namespace ns_MovementMessageSetStaticPath_QStaticPath
 
 // @f4 0x140df02c0
-namespace ns_TESFaction_QStealCrimeGoldMult {
 float TESFaction_QStealCrimeGoldMult(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0x9c);
 }
-}   // namespace ns_TESFaction_QStealCrimeGoldMult
 
 // @f4 0x140df02d0
 namespace ns_bhkWorld_QStepTime {
@@ -5239,12 +5193,10 @@ unsigned int DialogueItem_QSubtitleShown(UnkObject* self) {
 }   // namespace ns_DialogueItem_QSubtitleShown
 
 // @f4 0x140df0310
-namespace ns_bhkCharacterController_QSwimFloatHeight {
 float bhkCharacterController_QSwimFloatHeight(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x344);
 }
-}   // namespace ns_bhkCharacterController_QSwimFloatHeight
 
 // @f4 0x140df0320
 namespace ns_FixedStrings_QSyncForwardState {
@@ -5480,12 +5432,10 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem
 
 // @f4 0x140df03d0
-namespace ns_BGSBodyPart_QTessellationFactor {
 float BGSBodyPart_QTessellationFactor(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe0);
 }
-}   // namespace ns_BGSBodyPart_QTessellationFactor
 
 // @f4 0x140df03e0
 namespace ns_bhkCharacterStateChangeEvent_QTo {
@@ -5545,13 +5495,11 @@ float AIProcess_QTrackedDamage(Self* self)
 }   // namespace ns_AIProcess_QTrackedDamage
 
 // @f4 0x140df0420
-namespace ns_PlayerCharacter_QTravelUseDoor {
 // src: reasoned name (a flag test: bit 2 of the uint8_t at offset 0xDFC; its real name is not known yet).
 uint8_t PlayerCharacter_QTravelUseDoor(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0xDFC) & 0x4) != 0;
 }
-}   // namespace ns_PlayerCharacter_QTravelUseDoor
 
 // @f4 0x140df0430
 namespace ns_TESFaction_QTrespassCrimeGold {
@@ -5650,7 +5598,6 @@ uint32_t MaskDwordAt1D8By1(const uint32_t* fields) {
 }   // namespace ns_TESRace_QUseVelocityObstacles
 
 // @f4 0x140df0490
-namespace ns_TESForm_QUsedAsMovingPlatform {
 // An object with a 32-bit flag word at +0x10 (its earlier fields are not known here).
 struct FlagMaskObject
 {
@@ -5666,7 +5613,6 @@ bool FlagMaskObject::TESForm_QUsedAsMovingPlatform() const
 {
 	return (m_flags & 0x800) > 0;
 }
-}   // namespace ns_TESForm_QUsedAsMovingPlatform
 
 // @f4 0x140df04a0
 namespace ns_TESRace_QUsesLargeActorPathing {
@@ -5832,14 +5778,12 @@ unsigned char TESFaction_QVendorBuysNonStolen(void* self, void* a2)
 }   // namespace ns_TESFaction_QVendorBuysNonStolen
 
 // @f4 0x140df0570
-namespace ns_TESFaction_QVendorBuysStolen {
 // movzx eax, byte ptr [rcx + 0xb0]. // src: reasoned name
 
 unsigned char TESFaction_QVendorBuysStolen(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::TESFaction *)self)->VendorData_VendorValues_bBuysStolen;
 }
-}   // namespace ns_TESFaction_QVendorBuysStolen
 
 // @f4 0x140df0580
 namespace ns_TESFaction_QVendorNotBuySell {
@@ -6987,7 +6931,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSResponse() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BSResponse
 
 // @f4 0x140df1c90
-namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPtr)
 {
@@ -7000,7 +6943,6 @@ void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPt
         }
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release
 
 // @f4 0x140df1ce0
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Remove {
@@ -7020,7 +6962,6 @@ void BSTArray_Actor_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uin
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Remove
 
 // @f4 0x140df1d50
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Remove {
 void BSTArray_TESPackage_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -7034,7 +6975,6 @@ void BSTArray_TESPackage_BSScrapArrayAllocator_Remove(void* self, uint32_t index
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Remove
 
 // @f4 0x140df1dc0
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Remove {
@@ -7417,7 +7357,6 @@ DelayIterator DelayArray::RemoveFast(DelayIterator aWhere)
 }   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator
 
 // @f4 0x140df2500
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_uint {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize10(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
@@ -7430,7 +7369,6 @@ void EraseInlineRangeByMovingTailOfItemSize10(uint8_t* fields, uint32_t first, u
     entries->MoveItems(items, first, from, moved, 0x10);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_uint
 
 // @f4 0x140df2560
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
@@ -8062,13 +8000,11 @@ void BSPathingRequest_SetActorHeight(Self* self, float value)
 }   // namespace ns_BSPathingRequest_SetActorHeight
 
 // @f4 0x140df2ad0
-namespace ns_HitData_SetAggressor {
 // Stores the 32-bit value pointed at by src into the object's field at offset 0x40.
 void HitData_SetAggressor(int* dest, const int* src)
 {
     dest[16] = *src;
 }
-}   // namespace ns_HitData_SetAggressor
 
 // @f4 0x140df2ae0
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_SetAllocSize {
@@ -8360,13 +8296,11 @@ void PlayerCharacter_SetCommandActorShouldRespond(char* self, uint8_t abTalk)
 }   // namespace ns_PlayerCharacter_SetCommandActorShouldRespond
 
 // @f4 0x140df31b0
-namespace ns_PlayerCharacter_SetCommandTimer {
 // src: reasoned - float setter at 0xcd8
 void PlayerCharacter_SetCommandTimer(void* self, float v)
 {
     ((fields::PlayerCharacter *)self)->fCommandTimer = v;
 }
-}   // namespace ns_PlayerCharacter_SetCommandTimer
 
 // @f4 0x140df31c0
 namespace ns_Crime_SetCrimeFaction {
@@ -8446,7 +8380,6 @@ void Script_SetCrimeVictim(uint64_t apform)
 }   // namespace ns_Script_SetCrimeVictim
 
 // @f4 0x140df3210
-namespace ns_Actor_SetDeadFlag {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask800(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8455,7 +8388,6 @@ void SetDwordBitAt2D0Mask800(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x800;
     }
 }
-}   // namespace ns_Actor_SetDeadFlag
 
 // @f4 0x140df3230
 namespace ns_Actor_SetDelayUpdateScenegraph {
@@ -8485,7 +8417,6 @@ void DetectionLevels_SetDetectionLevels(Self* self, short a, short b)
 }   // namespace ns_DetectionLevels_SetDetectionLevels
 
 // @f4 0x140df3260
-namespace ns_DetectionState_SetDetectionTime {
 // A float kept as a one-member struct.
 struct DetectionState_SetDetectionTime_Value
 {
@@ -8506,7 +8437,6 @@ void DetectionState_SetDetectionTime_Object::DetectionState_SetDetectionTime(flo
     DetectionState_SetDetectionTime_Value v = { value };
     stored = v;
 }
-}   // namespace ns_DetectionState_SetDetectionTime
 
 // @f4 0x140df3270
 namespace ns_TESPackage_SetDialogueWait {
@@ -8536,7 +8466,6 @@ void CachedValues_SetDirty(Self* self, unsigned int mask)
 }   // namespace ns_CachedValues_SetDirty
 
 // @f4 0x140df3290
-namespace ns_Actor_SetDoNotPadDuration {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask1000000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8545,7 +8474,6 @@ void SetDwordBitAt2D0Mask1000000(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x1000000;
     }
 }
-}   // namespace ns_Actor_SetDoNotPadDuration
 
 // @f4 0x140df32b0
 namespace ns_Actor_SetDoNotRunSayToCallBack {
@@ -8560,7 +8488,6 @@ void SetDwordBitAt2D0Mask400(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetDoNotRunSayToCallBack
 
 // @f4 0x140df32d0
-namespace ns_Actor_SetEVPBuffered {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8569,7 +8496,6 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x10000;
     }
 }
-}   // namespace ns_Actor_SetEVPBuffered
 
 // @f4 0x140df32f0
 namespace ns_ExtraDismemberedLimbs_SetEaten {
@@ -8612,13 +8538,11 @@ void BSSimpleScaleController_SetEndScale(ObjectWithFloat4c *object, float value)
 }   // namespace ns_BSSimpleScaleController_SetEndScale
 
 // @f4 0x140df3310
-namespace ns_BSSimpleScaleController_SetEndTime {
 // Stores value into the object's float slot at offset 0x50, its twenty-first float field.
 void BSSimpleScaleController_SetEndTime(float* fields, float value)
 {
     fields[20] = value;
 }
-}   // namespace ns_BSSimpleScaleController_SetEndTime
 
 // @f4 0x140df3320
 namespace ns_Actor_SetEquippedWeight {
@@ -8752,7 +8676,6 @@ void Flags::ActorPackage_SetFOEnableGreetCorpseBehavior(bool on)
 }   // namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x140df33f0
-namespace ns_ActorPackage_SetFOEnableHellosToPlayer {
 void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
 {
     char* property = static_cast<char*>(alphaProperty);
@@ -8762,7 +8685,6 @@ void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
     else
         flags &= ~1;
 }
-}   // namespace ns_ActorPackage_SetFOEnableHellosToPlayer
 
 // @f4 0x140df3410
 namespace ns_ActorPackage_SetFOEnableObserveCombatBehavior {
@@ -8822,7 +8744,6 @@ extern "C" void ActorPackage_SetFOEnableWorldInteractions(void* rcx, uint8_t r8)
 }   // namespace ns_ActorPackage_SetFOEnableWorldInteractions
 
 // @f4 0x140df3470
-namespace ns_Actor_SetFadingVoice {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8831,7 +8752,6 @@ void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
         fields[272] &= ~0x80;
     }
 }
-}   // namespace ns_Actor_SetFadingVoice
 
 // @f4 0x140df3490
 namespace ns_EquippedWeaponData_SetFireNode {
@@ -9012,7 +8932,6 @@ void Crime_SetGuardResponding(UnknownRecord* record, unsigned char value)
 }   // namespace ns_Crime_SetGuardResponding
 
 // @f4 0x140df3540
-namespace ns_Actor_SetHasSceneExtra {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9021,7 +8940,6 @@ void SetDwordBitAt2D0Mask8(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x8;
     }
 }
-}   // namespace ns_Actor_SetHasSceneExtra
 
 // @f4 0x140df3560
 namespace ns_Actor_SetHeadingFixed {
@@ -9050,7 +8968,6 @@ void BSPathingActorAttributes_SetHeight(Self* self, float value)
 }   // namespace ns_BSPathingActorAttributes_SetHeight
 
 // @f4 0x140df3590
-namespace ns_TargetEntry_SetHit {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt8Mask1(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9059,7 +8976,6 @@ void SetDwordBitAt8Mask1(uint32_t* fields, bool enabled) {
         fields[2] &= ~0x1;
     }
 }
-}   // namespace ns_TargetEntry_SetHit
 
 // @f4 0x140df35a0
 namespace ns_HitData_SetHitDirection {
@@ -9090,14 +9006,12 @@ extern "C" void HitData_SetHitDirection(TargetStruct* dest, SourceStruct* src)
 }   // namespace ns_HitData_SetHitDirection
 
 // @f4 0x140df35c0
-namespace ns_HitData_SetHitLocation {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
 }
-}   // namespace ns_HitData_SetHitLocation
 
 // @f4 0x140df35e0
 namespace ns_bhkCharacterControllerCinfo_SetImmobile {
@@ -9122,7 +9036,6 @@ void SetDwordBitAt440Mask8(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetInDialoguewithPlayer
 
 // @f4 0x140df3610
-namespace ns_Actor_SetInWater {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask40000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9131,7 +9044,6 @@ void SetDwordBitAt2D0Mask40000(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x40000;
     }
 }
-}   // namespace ns_Actor_SetInWater
 
 // @f4 0x140df3630
 namespace ns_ActorState_SetInWrongProcessLevel {
@@ -9206,7 +9118,6 @@ void SetByteBitAt10Mask2(uint8_t* fields, bool enabled) {
 }   // namespace ns_MagicTarget_SetInvisible
 
 // @f4 0x140df3690
-namespace ns_Actor_SetIsMount {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9215,7 +9126,6 @@ void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x2;
     }
 }
-}   // namespace ns_Actor_SetIsMount
 
 // @f4 0x140df36b0
 namespace ns_bhkCharacterControllerCinfo_SetKeepScaledCharacterStep {
@@ -9316,7 +9226,6 @@ void bhkCharacterControllerCinfo_SetPosition_Target::bhkCharacterControllerCinfo
 }   // namespace ns_bhkCharacterControllerCinfo_SetPosition
 
 // @f4 0x140df3c00
-namespace ns_Actor_SetSpeakingDone {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask20(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9325,7 +9234,6 @@ void SetDwordBitAt2D0Mask20(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x20;
     }
 }
-}   // namespace ns_Actor_SetSpeakingDone
 
 // @f4 0x140df3c20
 namespace ns_ActorState_SetSprinting {
@@ -9384,7 +9292,6 @@ void SetDwordBitAt2D0Mask100(uint32_t* fields, bool enabled) {
 }   // namespace ns_Actor_SetVoiceFileDone
 
 // @f4 0x140df3f90
-namespace ns_Actor_SetWasInFrustum {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -9393,7 +9300,6 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
         fields[180] &= ~0x200000;
     }
 }
-}   // namespace ns_Actor_SetWasInFrustum
 
 // @f4 0x140df3fb0
 namespace ns_bhkCharacterControllerCinfo_SetWorld {
@@ -9484,7 +9390,6 @@ bool Actor_ShouldDoCharacterUpdate(const Actor*)
 }   // namespace ns_Actor_ShouldDoCharacterUpdate
 
 // @f4 0x140df3ff0
-namespace ns_PlayerCharacter_ShouldFollowerSupressIdleChatter {
 // Reasoned: the top bit of the flag byte at 0xe01.
 struct PlayerCharacter_ShouldFollowerSupressIdleChatter_Object
 {
@@ -9499,7 +9404,6 @@ uint8_t PlayerCharacter_ShouldFollowerSupressIdleChatter_Object::PlayerCharacter
 {
     return top;
 }
-}   // namespace ns_PlayerCharacter_ShouldFollowerSupressIdleChatter
 
 // @f4 0x140df4000
 namespace ns_Actor_ShouldHandleEquipNow {
@@ -9544,11 +9448,9 @@ extern "C" bool ActorUtils_ArmorRatingVisitor_ShouldProcess(Cls* self, void* val
 }   // namespace ns_ActorUtils_ArmorRatingVisitor_ShouldProcess
 
 // @f4 0x140df4090
-namespace ns_NiPoint3_UnitizeVector {
 extern unsigned* NiPoint3_ms_pSqrtTable;
 static float ReciprocalLength(float f){unsigned* bits=reinterpret_cast<unsigned*>(&f);float reciprocal;if(*bits==0)reciprocal=0;else{short exponent=(short)((*bits>>23)-0x7f);*bits&=0x7fffff;if(exponent&1)*bits|=0x800000;exponent>>=1;*bits=NiPoint3_ms_pSqrtTable[*bits>>16]|((exponent+0x7f)<<23);reciprocal=1.0f/f;}return reciprocal;}
 void NiPoint3_UnitizeVector(float* v){float reciprocal=ReciprocalLength(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);v[0]*=reciprocal;v[1]*=reciprocal;v[2]*=reciprocal;}
-}   // namespace ns_NiPoint3_UnitizeVector
 
 // @f4 0x140df4140
 namespace ns_Calendar_UnpackDay {
@@ -10784,7 +10686,6 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink
 
 // @f4 0x140df54f0
-namespace ns_AddPackagesToListFunc_VisitPackage {
 struct Container
 {
     uint8_t unknown000[8];
@@ -10801,7 +10702,6 @@ int AddPackagesToListFunc_VisitPackage(Container* object, void* value)
     }
     return 1;
 }
-}   // namespace ns_AddPackagesToListFunc_VisitPackage
 
 // @f4 0x140df5520
 namespace ns_QualifyAsCurrentPackage_VisitPackage {
@@ -10824,7 +10724,6 @@ extern "C" int32_t QualifyAsCurrentPackage_VisitPackage(QualifyAsCurrentPackage_
 }   // namespace ns_QualifyAsCurrentPackage_VisitPackage
 
 // @f4 0x140df57f0
-namespace ns_BSTObjectArena_begin_BGSBodyPartDefs {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -10850,7 +10749,6 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_BGSBodyPartDefs
 
 // @f4 0x140df5bf0
 namespace ns_BSTObjectDictionary_getObjectDefinition_BSResponse {
@@ -10935,7 +10833,6 @@ uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t ar
 }   // namespace ns_BSResponse_handleEvent
 
 // @f4 0x140df5e20
-namespace ns_hkQuaternionf_mul {
 void hkQuaternionf_mul(__m128* a, const __m128* b)
 {
     __m128 va = *a;
@@ -10955,7 +10852,6 @@ void hkQuaternionf_mul(__m128* a, const __m128* b)
     __m128 w = _mm_sub_ps(_mm_mul_ps(bw, aw), sum);
     *a = _mm_shuffle_ps(r, _mm_unpackhi_ps(r, w), 0xc4);
 }
-}   // namespace ns_hkQuaternionf_mul
 
 // @f4 0x142aa4bb0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor {
@@ -10989,7 +10885,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Actor
 
 // @f4 0x142aa4bf0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11002,7 +10897,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor
 
 // @f4 0x142aa4c40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor {
@@ -11166,14 +11060,12 @@ void dynamic_initializer_for_BGSAttachReferenceEventSource() {
 }   // namespace ns_init_AttachReference_BGSAttachReferenceEventSource
 
 // @f4 0x142aa4dd0
-namespace ns_init_ChangeProcessLock {
 extern int ChangeProcessLock_uiLockCount;
 
 void init_ChangeProcessLock()
 {
     ChangeProcessLock_uiLockCount = 0;
 }
-}   // namespace ns_init_ChangeProcessLock
 
 // @f4 0x142aa4de0
 namespace ns_init_DEG_15_Actor {

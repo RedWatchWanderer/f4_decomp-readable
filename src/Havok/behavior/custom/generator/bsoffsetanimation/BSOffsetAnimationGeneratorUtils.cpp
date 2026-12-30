@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14200ce40
-namespace ns_BSOffsetAnimationGeneratorUtils_generateInternal {
 // src: reasoned partial layout of the generator base.
 class hkbGenerator
 {
@@ -172,4 +171,3 @@ void BSOffsetAnimationGeneratorUtils::generateInternal(
         }
     }
 }
-}   // namespace ns_BSOffsetAnimationGeneratorUtils_generateInternal

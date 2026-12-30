@@ -199,7 +199,6 @@ bool Owner::ChildSelectorBase_ValidateChildren(const uint64_t* key)
 }   // namespace ns_ChildSelectorBase_ValidateChildren
 
 // @f4 0x1410c38b0
-namespace ns_NextChildSelector_SelectChild {
 struct NextChildSelector_SelectChild_Array
 {
     uint8_t  unk00[0x20];
@@ -217,10 +216,8 @@ uint32_t NextChildSelector_SelectChild_Iterator::NextChildSelector_SelectChild(c
     uint32_t next = index + 1;
     return next >= array->size ? 0xFFFFFFFF : next;
 }
-}   // namespace ns_NextChildSelector_SelectChild
 
 // @f4 0x1410c38d0
-namespace ns_PriorityChildSelector_SelectChild {
 // src: RTTI
 class Candidate
 {
@@ -263,7 +260,6 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
     }
     return bestIndex;
 }
-}   // namespace ns_PriorityChildSelector_SelectChild
 
 // @f4 0x1410c3940
 namespace ns_PriorityChildSelector_Validate {
@@ -372,7 +368,6 @@ void WeightedRandomChildSelector_Validate(void* param)
 }   // namespace ns_WeightedRandomChildSelector_Validate
 
 // @f4 0x1410c3e10
-namespace ns_ValueChildSelector_SelectChild {
 // An indexed entry whose compared value is exposed through its virtual table.
 struct SearchEntry {
     virtual void slot0() {}
@@ -416,7 +411,6 @@ int ValueChildSelector_SelectChild(void*, SearchList* list, uint32_t start) {
     }
     return -1;
 }
-}   // namespace ns_ValueChildSelector_SelectChild
 
 // @f4 0x1410c3e90
 namespace ns_ValueChildSelector_Validate {
@@ -1440,7 +1434,6 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Abort
 
 // @f4 0x1410c4c80
-namespace ns_CombatBehaviorDynamicConditionalNode_SaveGame {
 extern "C" {
     void AITimer_SaveGame(void* param);
     void CombatBehaviorThread_Save(void* param1, void* param2);
@@ -1455,7 +1448,6 @@ void CombatBehaviorDynamicConditionalNode_SaveGame(void* self, void* apSaveGameB
     void* arg_rdx = *(void**)((uint8_t*)param_rbx);
     CombatBehaviorThread_Save(param_rdi, arg_rdx);
 }
-}   // namespace ns_CombatBehaviorDynamicConditionalNode_SaveGame
 
 // @f4 0x1410c4cc0
 namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame {
@@ -1532,7 +1524,6 @@ bool check_v48(BaseV48* self) {
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 
 // @f4 0x1410c4f10
-namespace ns_CombatBehaviorRepeat_SaveGame {
 struct SaveBuffer
 {
     void* unk00;
@@ -1579,7 +1570,6 @@ void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer)
     buffer->WriteValue(unk04);
     unk08.AITimer_SaveGame(buffer);
 }
-}   // namespace ns_CombatBehaviorRepeat_SaveGame
 
 // @f4 0x1410c4f80
 namespace ns_CombatBehaviorRepeat_LoadGame {
@@ -1754,14 +1744,12 @@ void CombatBehaviorPause_Enter(void)
 }   // namespace ns_CombatBehaviorPause_Enter
 
 // @f4 0x1410c5120
-namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_ctor
 
 // @f4 0x1410c5130
 namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call {
@@ -1970,7 +1958,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32
 }   // namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl
 
 // @f4 0x1410c5600
-namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
     Iterator(const Iterator& other) : ptr(other.ptr) {}
@@ -2015,7 +2002,6 @@ Iterator PointerArray::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remov
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x142abbb50
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl {
@@ -2038,7 +2024,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl
 
 // @f4 0x142abbb80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlowControl {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2046,7 +2031,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlowControl
 
 // @f4 0x142abbb90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
@@ -2103,7 +2087,6 @@ void init_DEG_1_CombatBehaviorFlowControl()
 }   // namespace ns_init_DEG_1_CombatBehaviorFlowControl
 
 // @f4 0x142abbc00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlowControl[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2111,7 +2094,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlowControl, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl
 
 // @f4 0x142abbc10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlowControl {

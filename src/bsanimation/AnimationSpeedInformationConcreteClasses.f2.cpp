@@ -883,7 +883,6 @@ bool DirectionCloseEnough(float* a, float* b)
 }
 
 // @f4 0x1416f1200
-namespace ns_Find_AnimationSpeedInformationTypes_RequestedSpeed {
 struct FloatArray
 {
     char pad00[8];
@@ -904,4 +903,3 @@ uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const fl
     }
     return found;
 }
-}   // namespace ns_Find_AnimationSpeedInformationTypes_RequestedSpeed

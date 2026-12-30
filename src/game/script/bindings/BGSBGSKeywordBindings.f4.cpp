@@ -253,7 +253,6 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 }   // namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait
 
 // @f4 0x1413a8580
-namespace ns_GameScript_BindBGSKeywordToScript {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -343,7 +342,6 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     }
     holder->vm->RegisterFunction(obj1);
 }
-}   // namespace ns_GameScript_BindBGSKeywordToScript
 
 // @f4 0x1413a8920
 namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR {

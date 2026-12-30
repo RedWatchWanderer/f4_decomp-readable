@@ -3504,7 +3504,6 @@ template void BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>::C
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ed1b64a1
 
 // @f4 0x141047090
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance {
 
 
 struct ObjInst {
@@ -3556,7 +3555,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance
 
 // @f4 0x141048330
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_a09df840 {

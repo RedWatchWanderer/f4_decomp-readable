@@ -105,12 +105,10 @@ Object* CombatBehaviorTree_TreeBuilder_operator_index(Object* apThis)
 }   // namespace ns_CombatBehaviorTree_TreeBuilder_operator_index
 
 // @f4 0x1410c94f0
-namespace ns_CombatBehaviorTree_TreeBuilder_GetNode {
 // src: REASONED reads the value at the referenced address.
 uintptr_t ReadIndirectValue(const uintptr_t* const* reference) {
     return **reference;
 }
-}   // namespace ns_CombatBehaviorTree_TreeBuilder_GetNode
 
 // @f4 0x1410c9500
 namespace ns_CombatBehaviorTree_ctor {
@@ -160,13 +158,11 @@ extern "C" void CombatBehaviorTree_dtor(CombatBehaviorTree* self)
 }   // namespace ns_CombatBehaviorTree_dtor
 
 // @f4 0x1410c9590
-namespace ns_CombatBehaviorTree_ValidateTree {
 // Always true (a trivial override).
 bool CombatBehaviorTree_ValidateTree()
 {
     return true;
 }
-}   // namespace ns_CombatBehaviorTree_ValidateTree
 
 // @f4 0x1410c95a0
 namespace ns_CombatBehaviorTree_AddNode {
@@ -497,7 +493,6 @@ void CombatBehaviorTreeLinkNode_dtor(Object* obj)
 }   // namespace ns_CombatBehaviorTreeLinkNode_dtor
 
 // @f4 0x1410c9cf0
-namespace ns_CombatBehaviorTreeLinkNode_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -522,7 +517,6 @@ void* CombatBehaviorTreeLinkNode_scalar_deleting_dtor(uint8_t* self, uint32_t fl
     }
     return self;
 }
-}   // namespace ns_CombatBehaviorTreeLinkNode_scalar_deleting_dtor
 
 // @f4 0x1410c9d60
 namespace ns_CombatBehaviorTreeRootNode_scalar_deleting_dtor {
@@ -610,7 +604,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree
 
 // @f4 0x142abc060
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTree {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -618,7 +611,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTree
 
 // @f4 0x142abc070
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree {
@@ -675,7 +667,6 @@ void init_DEG_1_CombatBehaviorTree()
 }   // namespace ns_init_DEG_1_CombatBehaviorTree
 
 // @f4 0x142abc0e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTree {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorTree[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -683,7 +674,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTree()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorTree, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTree
 
 // @f4 0x142abc0f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTree {
@@ -761,7 +751,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTree()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTree
 
 // @f4 0x142beb5a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -776,7 +765,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree
 
 // @f4 0x142beb600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree {

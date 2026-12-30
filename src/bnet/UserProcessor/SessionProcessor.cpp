@@ -11,7 +11,6 @@
 #include <string.h>
 
 // @f4 0x14264a9e0
-namespace ns_bnet_UserProcessor_SessionProcessor_OnPump {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* apText); // bnet::_impl::StringUtil::CodePointLength(const char*)
 
 namespace bnet
@@ -216,4 +215,3 @@ void bnet::UserProcessor::SessionProcessor::OnPump(UserProcessor& arUserProcesso
     arUserProcessor.m_flags |= 1;
     bnet_Session_Refresh(arInternalUser, bnet_MakeCallback_lambda_588386b9(lambda_588386b9a62f46a0d077492bf9f69e10(this, &arUserProcessor, &arInternalUser)));
 }
-}   // namespace ns_bnet_UserProcessor_SessionProcessor_OnPump

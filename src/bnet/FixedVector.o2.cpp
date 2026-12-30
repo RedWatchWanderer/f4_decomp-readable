@@ -420,7 +420,6 @@ FixedImageVector* bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Fix
 }   // namespace ns_bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2
 
 // @f4 0x1426aaf40
-namespace ns_bnet_impl_FixedVector_operator_assign_MediaLink {
 void bnet_impl_FixedVector_ClearStaticBuffer_MediaLink(void* a1);
 void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(void* a1, void* a2, void* a3);
 void bnet_impl_detail_FixedString_ctor_char_70(void* a1, void* a2);
@@ -503,7 +502,6 @@ FixedVector* bnet_impl_FixedVector_operator_assign_MediaLink(FixedVector* thisPt
     }
     return thisPtr;
 }
-}   // namespace ns_bnet_impl_FixedVector_operator_assign_MediaLink
 
 // @f4 0x1426ab060
 namespace ns_bnet_impl_FixedVector_operator_assign_VCCS_Price_8_2 {
@@ -695,7 +693,6 @@ ItemVector& ItemVector::operator=(ItemVector&& arSource)
 }   // namespace ns_bnet_impl_FixedVector_operator_assign_UgcReleaseNote
 
 // @f4 0x1426ab2b0
-namespace ns_bnet_impl_FixedVector_operator_assign_Platform_10 {
 // Vector of 32-bit values with an inline buffer; count tracks the values held inline.
 struct InlineValueBuffer
 {
@@ -735,7 +732,6 @@ InlineValueBuffer& InlineValueBuffer::bnet_impl_FixedVector_operator_assign_Plat
     }
     return *this;
 }
-}   // namespace ns_bnet_impl_FixedVector_operator_assign_Platform_10
 
 // @f4 0x1426acee0
 namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_UgcComment {
@@ -1745,12 +1741,10 @@ Entry10* bnet_impl_FixedVector_StaticBuffer_JsonSubString_40_1_2(Entry10* apThis
 }   // namespace ns_bnet_impl_FixedVector_StaticBuffer_JsonSubString_40_1_2
 
 // @f4 0x1426b0db0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_UgcComment {
 struct Obj {
     char m_pad[1];
 };
 void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { return (char*)self + 0x20 + i * 0x4a0; }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_UgcComment
 
 // @f4 0x1426b2420
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
@@ -1764,7 +1758,6 @@ uintptr_t LastSlotAddressStride710(const uintptr_t* fields) {
 }
 
 // @f4 0x1426b2450
-namespace ns_bnet_impl_FixedVector_back_UgcAuthor {
 struct bnet_impl_FixedVector_back_UgcAuthor_Element
 {
     uint8_t data[0x48];
@@ -1788,7 +1781,6 @@ bnet_impl_FixedVector_back_UgcAuthor_Element* bnet_impl_FixedVector_back_UgcAuth
         return &begin[count - 1];
     return &local[count - 1];
 }
-}   // namespace ns_bnet_impl_FixedVector_back_UgcAuthor
 
 // @f4 0x1426b2480
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
@@ -1956,7 +1948,6 @@ int64_t Range::bnet_impl_FixedVector_capacity_ElementNode_25()
 }   // namespace ns_bnet_impl_FixedVector_capacity_ElementNode_25
 
 // @f4 0x1426b2730
-namespace ns_bnet_impl_FixedVector_capacity_FixedString {
 // A block of 160-byte slots: the current pointer sits at 0x10.  src: reasoned name
 struct SlotBlock
 {
@@ -1973,7 +1964,6 @@ size_t SlotBlock_GetCount(const SlotBlock* block)
 
     return 16;
 }
-}   // namespace ns_bnet_impl_FixedVector_capacity_FixedString
 
 // @f4 0x1426b2770
 namespace ns_bnet_impl_FixedVector_capacity_JsonSubString_10 {
@@ -2549,7 +2539,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_20(void* self, const uint64_t* 
 }
 
 // @f4 0x1426b37e0
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_25 {
 // bnet_impl_FixedVector_push_back_ElementNode_25: push_back on a vector with 25 inline slots. While the heap vector is unused, the
 // value goes into the inline slots; when they run out, the contents move to the heap vector,
 // which then takes the value and defines the count.
@@ -2584,7 +2573,6 @@ void InlineVector::bnet_impl_FixedVector_push_back_ElementNode_25(void* const& a
     }
     count = last - first;
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_25
 
 // @f4 0x1426b3860
 namespace ns_bnet_impl_FixedVector_push_back_FixedString_128 {
@@ -2651,7 +2639,6 @@ void DynArray::push_back(Element&& item)
 }   // namespace ns_bnet_impl_FixedVector_push_back_FixedString_128
 
 // @f4 0x1426b3920
-namespace ns_bnet_impl_FixedVector_push_back_JsonSubString_10 {
 // A 16-byte item.  src: reasoned name
 struct PairItem {
     void* first;
@@ -2691,7 +2678,6 @@ void SmallPairVector::bnet_impl_FixedVector_push_back_JsonSubString_10(const Pai
         count = end - begin;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_JsonSubString_10
 
 // @f4 0x1426b39a0
 namespace ns_bnet_impl_FixedVector_push_back_Price {
@@ -3221,7 +3207,6 @@ void bnet_impl_FixedVector_reserve_VCCS(Vector* vector, size_t count)
 }   // namespace ns_bnet_impl_FixedVector_reserve_VCCS
 
 // @f4 0x1426b4590
-namespace ns_bnet_impl_FixedVector_reserve_UgcAuthor {
 // One record of the growable contiguous buffer: 72 bytes.
 struct ScrapRecord {
     uint8_t bytes[72];
@@ -3253,7 +3238,6 @@ void bnet_impl_FixedVector_reserve_UgcAuthor(RecordBuffer* buffer, size_t count)
     if (count > room)
         std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve(buffer, count);
 }
-}   // namespace ns_bnet_impl_FixedVector_reserve_UgcAuthor
 
 // @f4 0x1426b45e0
 namespace ns_bnet_impl_FixedVector_reserve_UgcComment {
@@ -3576,7 +3560,6 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_uchar_4000
 
 // @f4 0x1426b9140
-namespace ns_bnet_impl_FixedVector_push_back_uchar_4000 {
 // A growable character buffer: two pointers bound the active range, a count
 // tracks the number of stored characters, and short content lives inline.
 struct CharBuffer {
@@ -3615,7 +3598,6 @@ void bnet_impl_FixedVector_push_back_uchar_4000(CharBuffer* buffer, const char* 
     std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_push_back(buffer, text);
     buffer->count = (uint64_t)(buffer->end - buffer->begin);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_uchar_4000
 
 // @f4 0x1426b91b0
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(void* self, uint64_t newCap);

@@ -169,7 +169,6 @@ namespace Umbra
 }   // namespace ns_Umbra_Matrix3x3_invert
 
 // @f4 0x1428fa800
-namespace ns_Umbra_Matrix3x3_isUniform {
 class NiMatrix3 {
 public:
     float m_pEntry[3][3];
@@ -187,7 +186,6 @@ bool Umbra_Matrix3x3_isUniform(const NiMatrix3& arMatrix) {
     }
     return false;
 }
-}   // namespace ns_Umbra_Matrix3x3_isUniform
 
 // @f4 0x1428fb680
 namespace ns_Umbra_Matrix3x3_transform {

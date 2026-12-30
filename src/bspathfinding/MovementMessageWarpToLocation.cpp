@@ -141,7 +141,6 @@ int MovementMessageWarpToLocation_GetClassType()
 }
 
 // @f4 0x142535880
-namespace ns_MovementMessageWarpToLocation_Write {
 uint64_t BSPathingLocation_Write(uint64_t);
 class DispatchInterface_24 {
 public:
@@ -169,10 +168,8 @@ uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
     const float value9 = *reinterpret_cast<const float*>(self + 0x48);
     return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(value9);
 }
-}   // namespace ns_MovementMessageWarpToLocation_Write
 
 // @f4 0x1425358e0
-namespace ns_MovementMessageWarpToLocation_Read {
 uint64_t BSPathingLocation_Read(uint64_t);
 class DispatchInterface_23 {
 public:
@@ -197,7 +194,6 @@ uint64_t MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_30*>(arStream)->Invoke(self + 0x44);
     return reinterpret_cast<DispatchInterface_47*>(arStream)->Invoke(self + 0x48);
 }
-}   // namespace ns_MovementMessageWarpToLocation_Read
 
 // @f4 0x142535940
 namespace ns_MovementMessageWarpToLocation_FixupNumericID {
@@ -572,7 +568,6 @@ void* BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create()
 
 // @f4 0x142535d40
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -583,7 +578,6 @@ void BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c4b0

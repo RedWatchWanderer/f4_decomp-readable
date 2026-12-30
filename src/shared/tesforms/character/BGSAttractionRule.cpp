@@ -562,7 +562,6 @@ ENUM_FORM_ID GetBGSAttractionRuleFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormID
 
 // @f4 0x1402a2bb0
-namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -571,7 +570,6 @@ struct UnkObject {
 void* ConcreteFormFactory_BGSAttractionRule_151_GetFormName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormName
 
 // @f4 0x1402a2bc0
 namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectCategory {

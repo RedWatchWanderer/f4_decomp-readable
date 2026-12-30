@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x1429bbdb0
-namespace ns_init_fWorkshopShaderSolidBurstAmount {
 class Setting;
 
 class INISettingCollectionView {
@@ -32,7 +31,6 @@ void InitINISetting_fWorkshopShaderSolidBurstAmount_Workshop()
     etMemContextS = savedContext;
     atexit_atonexit(atexit_fWorkshopShaderSolidBurstAmount);
 }
-}   // namespace ns_init_fWorkshopShaderSolidBurstAmount
 
 // @f4 0x1429bc2f0
 // src: PC_PDB_2019 0x1429bc2f0: fWorkshopWireMaxLength. One definition, two functions: its dynamic initializer 0x1429bc2f0 and its atexit

@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x141de3660
-namespace ns_hkbBlendingTransitionEffect_dtor {
 // src: PC_PDB_2019 0x141de3660
 struct Allocator
 {
@@ -49,4 +48,3 @@ public:
 hkbBlendingTransitionEffect::~hkbBlendingTransitionEffect()
 {
 }
-}   // namespace ns_hkbBlendingTransitionEffect_dtor

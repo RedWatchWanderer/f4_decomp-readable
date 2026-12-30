@@ -2101,7 +2101,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Clone
 
 // @f4 0x14213f5c0
-namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ContextReleased {
 void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int64_t context)
 {
   *(uint64_t *)(*(int64_t *)(context + 0xa0) + 8) = *(uint64_t *)(context + 0xa8);
@@ -2112,7 +2111,6 @@ void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int
   *(uint8_t *)(context + 0x91) = 0;
   return;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ContextReleased
 
 // @f4 0x14213f610
 void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t self)
@@ -2127,11 +2125,9 @@ void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t sel
 }
 
 // @f4 0x14213f640
-namespace ns_Scaleform_Render_ContextImpl_RenderNotify_EntryChanges {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_RenderNotify_EntryChanges() {
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_EntryChanges
 
 // @f4 0x14213f650
 // Empty stub: returns immediately without touching any state.
@@ -2139,11 +2135,9 @@ void Scaleform_Render_ContextImpl_RenderNotify_EntryDestroy() {
 }
 
 // @f4 0x14213f660
-namespace ns_Scaleform_Render_ContextImpl_RenderNotify_EntryFlush {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_RenderNotify_EntryFlush() {
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_EntryFlush
 
 // @f4 0x14213f670
 namespace ns_Scaleform_Render_ContextImpl_Context_ForceUpdateImages {
@@ -2404,10 +2398,8 @@ void* Scaleform_Render_ContextImpl_EntryRef_GetDisplaySnapshotPage(Object* apArg
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetDisplaySnapshotPage
 
 // @f4 0x14213f950
-namespace ns_Scaleform_Render_ContextImpl_Entry_PropagateNode_GetEntry {
 struct LocalA { char pad[40]; int f; };
 LocalA* Scaleform_Render_ContextImpl_Entry_PropagateNode_GetEntry(int* p) { return (LocalA*)((char*)p - 40); }
-}   // namespace ns_Scaleform_Render_ContextImpl_Entry_PropagateNode_GetEntry
 
 // @f4 0x14213f960
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetEntryPage {
@@ -2731,7 +2723,6 @@ void* Obj::Scaleform_List_GetLast_ContextImpl()
 }   // namespace ns_Scaleform_List_GetLast_ContextImpl
 
 // @f4 0x14213fa40
-namespace ns_Scaleform_Render_ContextImpl_Entry_GetNative {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2742,7 +2733,6 @@ uint64_t Scaleform_Render_ContextImpl_Entry_GetNative(UnkObject* obj)
 {
     return obj->unk10 & ~(uint64_t)1;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Entry_GetNative
 
 // @f4 0x14213fa50
 namespace ns_Scaleform_List2_GetNext_Render_Context {
@@ -3351,7 +3341,6 @@ bool Scaleform_Render_PagedItemBuffer_IsEmpty(const PagedItemBuffer* object)
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_IsEmpty
 
 // @f4 0x14213fc50
-namespace ns_Scaleform_Render_ContextImpl_EntryChange_IsNewNode {
 // One flag of the object state word at 0x08: this accessor reads only the
 // highest bit of the word.
 class FlaggedObject
@@ -3367,7 +3356,6 @@ bool Scaleform_Render_ContextImpl_EntryChange_IsNewNode(FlaggedObject* pObject)
 {
     return pObject->HighBit;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_EntryChange_IsNewNode
 
 // @f4 0x14213fc60
 namespace ns_Scaleform_List2_IsNull {
@@ -4308,7 +4296,6 @@ void Scaleform_Render_ContextImpl_RenderNotify_NewCapture(ListNode* node, Contai
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_NewCapture
 
 // @f4 0x1421400b0
-namespace ns_Scaleform_Render_ContextImpl_Context_NextCapture {
 bool Scaleform_Render_ContextImpl_Context_nextCapture_LockScope(void* self, void** out, void* arg, int flags);
 void Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(void* self, void* found, void* arg);
 
@@ -4320,7 +4307,6 @@ bool Scaleform_Render_ContextImpl_Context_NextCapture(void* self, void* arg, int
         Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(self, found, arg);
     return result;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Context_NextCapture
 
 // @f4 0x142140390
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_NextSnapshot {
@@ -4436,11 +4422,9 @@ void Scaleform_Render_ContextImpl_ContextCaptureNotify_OnCapture() {
 }
 
 // @f4 0x142140510
-namespace ns_Scaleform_Render_ContextImpl_ContextCaptureNotify_OnNextCapture {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_ContextCaptureNotify_OnNextCapture() {
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextCaptureNotify_OnNextCapture
 
 // @f4 0x142140520
 // Empty stub: returns immediately without touching any state.
@@ -4695,7 +4679,6 @@ int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Obje
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate
 
 // @f4 0x142140cc0
-namespace ns_Scaleform_ListNode_RemoveNode_RenderNotify {
 void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4704,7 +4687,6 @@ void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_RemoveNode_RenderNotify
 
 // @f4 0x142140cf0
 void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(int64_t *self)
@@ -4717,7 +4699,6 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(in
 }
 
 // @f4 0x142140d20
-namespace ns_Scaleform_ListNode_RemoveNode_RTHandle {
 void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -4726,7 +4707,6 @@ void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_RemoveNode_RTHandle
 
 // @f4 0x142140d50
 void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
@@ -4739,7 +4719,6 @@ void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
 }
 
 // @f4 0x142140d80
-namespace ns_Scaleform_ListNode_RemoveNode_Entry {
 void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4748,7 +4727,6 @@ void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_RemoveNode_Entry
 
 // @f4 0x142140db0
 void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int64_t *self)
@@ -4761,7 +4739,6 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int
 }
 
 // @f4 0x142140de0
-namespace ns_Scaleform_ListNode_RemoveNode_ContextCaptureNotify {
 void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
 {
   *(int64_t *)(*self + 0x10) = self[1];
@@ -4770,7 +4747,6 @@ void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_RemoveNode_ContextCaptureNotify
 
 // @f4 0x142140ea0
 // Empty stub: returns immediately without touching any state.
@@ -4803,7 +4779,6 @@ void Entry::SetChange(EntryChange* p) {
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_SetChange
 
 // @f4 0x142140ec0
-namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit {
 void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *self,uint64_t arg)
 {
   uint64_t *value1;
@@ -4818,10 +4793,8 @@ void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *sel
   *value1 = *value1 | arg;
   return;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit
 
 // @f4 0x142140ee0
-namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit {
 struct FlagsArray
 {
     uint64_t unk00;
@@ -4837,7 +4810,6 @@ void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(FlagsArr
     obj->flags[index] &= 1;
     obj->flags[index] |= value;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit
 
 // @f4 0x142140ef0
 // Store the next-entry link on the given list node.
@@ -4846,7 +4818,6 @@ void Scaleform_List2_SetNext(BSSimpleList<void*>* self, BSSimpleList<void*>* wha
 }
 
 // @f4 0x142140f00
-namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_SetNext {
 // An entry in the context's doubly linked list. The list link occupies the
 // first two pointer-sized words, with the forward link at offset 8.
 struct FUN_Entry {
@@ -4864,7 +4835,6 @@ void Scaleform_Render_ContextImpl_EntryListAccessor_SetNext(FUN_Entry* self, FUN
 {
     self->pNext = what;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_SetNext
 
 // @f4 0x142140f10
 namespace ns_Scaleform_List2_SetPrev {

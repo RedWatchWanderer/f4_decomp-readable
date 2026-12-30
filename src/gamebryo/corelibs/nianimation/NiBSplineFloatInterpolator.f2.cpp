@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141c38790
-namespace ns_NiBSplineFloatInterpolator_IsEqual {
 struct NiBSplineFloatInterpolator { char pad0[0x30]; float m_fValue; int m_nValue; };
 bool NiBSplineInterpolator_IsEqual(const NiBSplineFloatInterpolator* a, const NiBSplineFloatInterpolator* b);
 bool NiBSplineFloatInterpolator_IsEqual(const NiBSplineFloatInterpolator* self, const NiBSplineFloatInterpolator* other)
@@ -17,10 +16,8 @@ bool NiBSplineFloatInterpolator_IsEqual(const NiBSplineFloatInterpolator* self, 
         return false;
     return (other->m_nValue == self->m_nValue) ? true : false;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_IsEqual
 
 // @f4 0x141c38930
-namespace ns_NiBSplineFloatInterpolator_Update {
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,float* output,int dimension,void* data,unsigned int start);
 };
@@ -48,4 +45,3 @@ bool Interpolator::NiBSplineFloatInterpolator_Update(float time,void*,float* out
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_Update

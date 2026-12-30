@@ -60,31 +60,25 @@ int IFormFactory::GetObjectName()
 }   // namespace ns_IFormFactory_GetObjectName
 
 // @f4 0x140151b20
-namespace ns_IFormFactory_GetObjectType {
 // Number of bytes in this record's serialised form.
 uint32_t IFormFactory_GetObjectType()
 {
     return 0x7e;
 }
-}   // namespace ns_IFormFactory_GetObjectType
 
 // @f4 0x140151b30
-namespace ns_IFormFactory_GetObjectCategory {
 // Returns the constant slot count 9.
 int IFormFactory_GetObjectCategory()
 {
     return 9;
 }
-}   // namespace ns_IFormFactory_GetObjectCategory
 
 // @f4 0x140151b40
-namespace ns_IFormFactory_GetPropertyBridge {
 // IFormFactory virtual slot 7 (src: RTTI): null stub that returns zero.
 int IFormFactory_GetPropertyBridge()
 {
     return 0;
 }
-}   // namespace ns_IFormFactory_GetPropertyBridge
 
 // @f4 0x140151b50
 namespace ns_IFormFactory_IFactoryVisitor_dtor {
@@ -379,28 +373,22 @@ uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 }   // namespace ns_TESForm_GetFormTypeName
 
 // @f4 0x140152130
-namespace ns_TESForm_InitializeData {
 // Does nothing (an empty override or callback).
 void TESForm_InitializeData()
 {
 }
-}   // namespace ns_TESForm_InitializeData
 
 // @f4 0x140152140
-namespace ns_TESForm_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void TESForm_InitializeDataComponent()
 {
 }
-}   // namespace ns_TESForm_InitializeDataComponent
 
 // @f4 0x140152220
-namespace ns_TESForm_ClearData {
 // Does nothing (an empty override or callback).
 void TESForm_ClearData()
 {
 }
-}   // namespace ns_TESForm_ClearData
 
 // @f4 0x140152230
 namespace ns_TESForm_ClearDataComponent {
@@ -638,7 +626,6 @@ uint32_t TESForm_GetFormComponentFromForm(void* context, uint32_t type, uint32_t
 }   // namespace ns_TESForm_GetFormComponentFromForm
 
 // @f4 0x140152520
-namespace ns_TESForm_GetDataSizeAdded {
 class TESValueForm {
 public:
     virtual ~TESValueForm() {}
@@ -671,7 +658,6 @@ int TESForm_GetDataSizeAdded(TESForm* form) {
     if (a) size += 2;
     return size;
 }
-}   // namespace ns_TESForm_GetDataSizeAdded
 
 // @f4 0x140152770
 namespace ns_TESForm_MakeUniqueEditorID {
@@ -813,22 +799,18 @@ void TESForm::RemoveChange(uint32_t changeFlags)
 }   // namespace ns_TESForm_RemoveChange
 
 // @f4 0x1401529e0
-namespace ns_TESForm_FindInFileFast {
 // Always false (a trivial override).
 bool TESForm_FindInFileFast()
 {
     return false;
 }
-}   // namespace ns_TESForm_FindInFileFast
 
 // @f4 0x1401529f0
-namespace ns_TESForm_CheckSaveGame {
 // Always true (a trivial override).
 bool TESForm_CheckSaveGame()
 {
     return true;
 }
-}   // namespace ns_TESForm_CheckSaveGame
 
 // @f4 0x140152a00
 namespace ns_TESForm_SaveGame {
@@ -980,28 +962,22 @@ void Form::TESForm_LoadGame(LoadBuffer* a_buffer)
 }   // namespace ns_TESForm_LoadGame
 
 // @f4 0x140152b90
-namespace ns_TESForm_InitLoadGame {
 // Does nothing (an empty override or callback).
 void TESForm_InitLoadGame()
 {
 }
-}   // namespace ns_TESForm_InitLoadGame
 
 // @f4 0x140152ba0
-namespace ns_TESForm_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void TESForm_FinishLoadGame()
 {
 }
-}   // namespace ns_TESForm_FinishLoadGame
 
 // @f4 0x140152bb0
-namespace ns_TESForm_Revert {
 // Does nothing (an empty override or callback).
 void TESForm_Revert()
 {
 }
-}   // namespace ns_TESForm_Revert
 
 // @f4 0x140152bc0
 namespace ns_TESForm_InitItem {
@@ -1928,7 +1904,6 @@ TESFile* TESForm::GetFile(int32_t index)
 }   // namespace ns_TESForm_GetFile
 
 // @f4 0x1401536c0
-namespace ns_TESForm_GetRevertFile {
 // name: TESForm vtable slot 23 (12 form classes); last entry of the file array at +8
 
 struct PointerArray {
@@ -1952,17 +1927,14 @@ void* TESForm_GetLastSourceFile(PointerArrayHolder* holder)
     }
     return nullptr;
 }
-}   // namespace ns_TESForm_GetRevertFile
 
 // @f4 0x1401536f0
-namespace ns_TESForm_GetOwnerMaster {
 void TESFileContainer_GetMaster(unsigned __int64, unsigned int);
 
 void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
 {
 	TESFileContainer_GetMaster(auiArg0 + 8, 0);
 }
-}   // namespace ns_TESForm_GetOwnerMaster
 
 // @f4 0x1401537f0
 namespace ns_TESForm_GetFormTypeFromFormString {
@@ -2031,7 +2003,6 @@ uint32_t TESForm_GetFormTypeFromString(const char* text)
 }   // namespace ns_TESForm_GetFormTypeFromString
 
 // @f4 0x1401538c0
-namespace ns_TESForm_ChunkIDToString {
 // TESForm::ChunkIDToString  // src: PDB 1.10.155
 // Writes the four bytes of a chunk id into a buffer as text, NUL terminated at [4].
 void TESForm_ChunkIDToString(int aeID, char *apBuffer, unsigned int uiBufSize)
@@ -2044,7 +2015,6 @@ void TESForm_ChunkIDToString(int aeID, char *apBuffer, unsigned int uiBufSize)
         apBuffer[3] = (char)((unsigned int)aeID >> 24);
     }
 }
-}   // namespace ns_TESForm_ChunkIDToString
 
 // @f4 0x1401538f0
 namespace ns_TESForm_GetFormDetailedString {
@@ -2376,7 +2346,6 @@ void Object::TESForm_SetInPlaceableWater(bool value)
 }   // namespace ns_TESForm_SetInPlaceableWater
 
 // @f4 0x140153bf0
-namespace ns_TESForm_GetHiResFirstPerson {
 struct Record {
     void* unk00;
     void* unk08;
@@ -2394,7 +2363,6 @@ bool TESForm_GetHiResFirstPerson(Record* record)
         result = (record->flags >> 30) & 1;
     return result;
 }
-}   // namespace ns_TESForm_GetHiResFirstPerson
 
 // @f4 0x140153c10
 namespace ns_TESForm_SetOnLocalMap {
@@ -2426,7 +2394,6 @@ void AlchemyItem::TESForm_SetOnLocalMap(bool enabled)
 }   // namespace ns_TESForm_SetOnLocalMap
 
 // @f4 0x140153c30
-namespace ns_TESForm_CanBeOnLocalMap {
 bool TESForm_CanBeOnLocalMap(int32_t type)
 {
     switch (type) {
@@ -2441,7 +2408,6 @@ bool TESForm_CanBeOnLocalMap(int32_t type)
         return false;
     }
 }
-}   // namespace ns_TESForm_CanBeOnLocalMap
 
 // @f4 0x140153c60
 namespace ns_TESForm_SetFormRetainsID {
@@ -2546,7 +2512,6 @@ void TESForm_IsCreated(Object* apThis)
 }   // namespace ns_TESForm_IsCreated
 
 // @f4 0x140153ce0
-namespace ns_TESForm_SetNonOccluder {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2555,10 +2520,8 @@ void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x10;
     }
 }
-}   // namespace ns_TESForm_SetNonOccluder
 
 // @f4 0x140153d00
-namespace ns_TESForm_SetMaster {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2567,7 +2530,6 @@ void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x1;
     }
 }
-}   // namespace ns_TESForm_SetMaster
 
 // @f4 0x140153d20
 namespace ns_TESForm_SetDelete {
@@ -2621,7 +2583,6 @@ void TESForm::SetDelete(bool deleted)
 }   // namespace ns_TESForm_SetDelete
 
 // @f4 0x140153d70
-namespace ns_TESForm_SetInitialized {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2630,7 +2591,6 @@ void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x8;
     }
 }
-}   // namespace ns_TESForm_SetInitialized
 
 // @f4 0x140153d90
 namespace ns_TESForm_SetAltered {
@@ -2689,7 +2649,6 @@ void TESForm_SetIgnore(TESForm* form, bool enabled)
 }   // namespace ns_TESForm_SetIgnore
 
 // @f4 0x140153e00
-namespace ns_TESForm_SetKnownFlag {
 class FlaggedObject
 {
 public:
@@ -2731,7 +2690,6 @@ void FlaggedObject::TESForm_SetKnownFlag(bool enable)
         Unk0D(1);
     }
 }
-}   // namespace ns_TESForm_SetKnownFlag
 
 // @f4 0x140153e50
 namespace ns_TESForm_SetUnlockedFlag {
@@ -2972,7 +2930,6 @@ void TESForm_SetLockMultiBound(TESForm* form, bool enabled)
 }   // namespace ns_TESForm_SetLockMultiBound
 
 // @f4 0x140154020
-namespace ns_TESForm_SetGlobalConstant {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2981,7 +2938,6 @@ void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x40;
     }
 }
-}   // namespace ns_TESForm_SetGlobalConstant
 
 // @f4 0x140154040
 namespace ns_TESForm_SetChildCanUse {
@@ -3185,7 +3141,6 @@ void TESForm_SetDestructible(TESForm* form, bool enabled)
 }   // namespace ns_TESForm_SetDestructible
 
 // @f4 0x140154180
-namespace ns_TESForm_SetVATSTargetOverride {
 class FlagOwner
 {
 public:
@@ -3224,7 +3179,6 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool state)
         owner->Refresh(1);
     }
 }
-}   // namespace ns_TESForm_SetVATSTargetOverride
 
 // @f4 0x1401541d0
 namespace ns_TESForm_SetHasResults {
@@ -3250,7 +3204,6 @@ void TESForm_SetHasResults(TESForm* form, bool enabled)
 }   // namespace ns_TESForm_SetHasResults
 
 // @f4 0x1401541f0
-namespace ns_TESForm_IsDefaultForm_uint {
 // Answers whether the value lies in the accepted window: one through 2047 inclusive.
 // Zero is not accepted, and neither is anything above the last accepted value, so the
 // window is written with both of its real bounds rather than as a pair of exclusions.
@@ -3263,10 +3216,8 @@ bool TESForm_IsDefaultForm_uint(unsigned int value)
 
     return false;
 }
-}   // namespace ns_TESForm_IsDefaultForm_uint
 
 // @f4 0x140154210
-namespace ns_TESForm_IsDefaultForm {
 // Reasoned: whether the id at 0x14 is in 1..2047.
 struct TESForm_IsDefaultForm_Object
 {
@@ -3280,7 +3231,6 @@ bool TESForm_IsDefaultForm_Object::TESForm_IsDefaultForm() const
 {
     return id - 1 <= 0x7FE ? true : false;
 }
-}   // namespace ns_TESForm_IsDefaultForm
 
 // @f4 0x1401544d0
 namespace ns_TESForm_LoadSoundTagComponent {
@@ -3378,7 +3328,6 @@ void TESForm_LoadSoundTagComponent(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_TESForm_LoadSoundTagComponent
 
 // @f4 0x140154520
-namespace ns_TESForm_LoadForm {
 // src: reasoned name
 
 void* TESFile_LoadForm(void*, void*);
@@ -3387,15 +3336,12 @@ void* TESForm_LoadForm(char* rcx, char* rdx)
 {
     return TESFile_LoadForm(rdx, rcx);
 }
-}   // namespace ns_TESForm_LoadForm
 
 // @f4 0x140154540
-namespace ns_TESForm_Copy {
 // Does nothing (an empty override or callback).
 void TESForm_Copy()
 {
 }
-}   // namespace ns_TESForm_Copy
 
 // @f4 0x140154610
 namespace ns_TESForm_CopyAllComponents {
@@ -3529,13 +3475,11 @@ void TESForm::CreateGroupData(FORM* header, FORM_GROUP* group)
 }   // namespace ns_TESForm_CreateGroupData
 
 // @f4 0x140154780
-namespace ns_TESForm_IsParentForm {
 // Always false (a trivial override).
 bool TESForm_IsParentForm()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsParentForm
 
 // @f4 0x140154790
 // Always false (a trivial override).
@@ -3586,15 +3530,12 @@ bool TESForm_SetInGameFormFlags(BitsOwner* self, uint16_t mask, bool setNotClear
 }   // namespace ns_TESForm_SetInGameFormFlags
 
 // @f4 0x1401547d0
-namespace ns_TESForm_GetFormIDWithoutIndex {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt14ByFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[5]) & 0xffffff;
 }
-}   // namespace ns_TESForm_GetFormIDWithoutIndex
 
 // @f4 0x1401547e0
-namespace ns_TESForm_FormIDMatchesWithoutIndex {
 // Reasoned: whether the form id at 0x14 matches in its low 24 bits (the same object in any file).
 struct TESForm_FormIDMatchesWithoutIndex_Form
 {
@@ -3608,7 +3549,6 @@ bool TESForm_FormIDMatchesWithoutIndex_Form::TESForm_FormIDMatchesWithoutIndex(u
 {
     return ((formID ^ id) & 0xFFFFFF) == 0;
 }
-}   // namespace ns_TESForm_FormIDMatchesWithoutIndex
 
 // @f4 0x1401549f0
 namespace ns_TESForm_AddCompileIndex {
@@ -3889,7 +3829,6 @@ void TESForm::FreeFormBuffer()
 }   // namespace ns_TESForm_FreeFormBuffer
 
 // @f4 0x140154e40
-namespace ns_TESForm_GetFilledSlots {
 extern "C" void* BGSBipedObjectForm_GetFormAsBipedObject(void* obj);
 
 struct Cls;
@@ -3915,23 +3854,18 @@ extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
     }
     return result;
 }
-}   // namespace ns_TESForm_GetFilledSlots
 
 // @f4 0x140154e80
-namespace ns_TESForm_GetFilledSlotsImpl {
 int TESForm_GetFilledSlotsImpl()
 {
     return -1;
 }
-}   // namespace ns_TESForm_GetFilledSlotsImpl
 
 // @f4 0x140154e90
-namespace ns_TESForm_GetDesirability {
 float TESForm_GetDesirability()
 {
     return 0.0f;
 }
-}   // namespace ns_TESForm_GetDesirability
 
 // @f4 0x140154ea0
 namespace ns_GetAsActor_TESForm {
@@ -3996,7 +3930,6 @@ bool TESFormUtils_IsSpellForm(Form* form)
 }   // namespace ns_TESFormUtils_IsSpellForm
 
 // @f4 0x140154f10
-namespace ns_BGSTypedFormValuePair_GetFormValuePair {
 struct KeyedEntry {
     void* key;
     void* value;
@@ -4025,7 +3958,6 @@ struct KeyedEntryArray {
 KeyedEntry* BGSTypedFormValuePair_GetFormValuePair(KeyedEntryArray* array, void* key) {
     return array ? array->Find(key) : 0;
 }
-}   // namespace ns_BGSTypedFormValuePair_GetFormValuePair
 
 // @f4 0x140154f60
 namespace ns_BGSTypedFormValuePair_GetFormValue {
@@ -4321,7 +4253,6 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 }   // namespace ns_BGSTypedFormValuePair_Clear
 
 // @f4 0x1401554f0
-namespace ns_BGSTypedFormValuePair_CountPairs {
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
     if (fields) {
@@ -4329,7 +4260,6 @@ uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
     }
     return 0;
 }
-}   // namespace ns_BGSTypedFormValuePair_CountPairs
 
 // @f4 0x140155510
 namespace ns_BGSTypedFormValuePair_FindIndexForForm {
@@ -4515,14 +4445,12 @@ void ChangeIntToFloat(FormValues*& values)
 }   // namespace ns_BGSTypedFormValuePair_ChangeIntToFloat
 
 // @f4 0x140155bb0
-namespace ns_TESForm_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESForm_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESForm_lambda_3917b636_ctor
 
 // @f4 0x140155bc0
 namespace ns_TESForm_lambda_3917b636_operator_call {
@@ -4762,7 +4690,6 @@ bool TESForm_lambda_e02b1662_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_TESForm_lambda_e02b1662_helper_func_cdecl
 
 // @f4 0x140156080
-namespace ns_BSCRC32_CRC_TESForm {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -4774,7 +4701,6 @@ uint32_t BSCRC32_CRC_TESForm(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESForm
 
 // @f4 0x1401560a0
 namespace ns_BSCRC32_CRC_TESForm_BSIntToType {
@@ -5349,7 +5275,6 @@ void BSTScatterTableBase::ForEachImpl(const FormIDSetForEachShim& aFunctor) cons
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e94a1810
 
 // @f4 0x140156840
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -5385,7 +5310,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESFor
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm
 
 // @f4 0x140156910
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm {
@@ -5927,7 +5851,6 @@ void* TESForm_AllFormsByEditorID_ctor(void* apArg1)
 }   // namespace ns_TESForm_AllFormsByEditorID_ctor
 
 // @f4 0x1401573c0
-namespace ns_BSVMLoadTask_ctor {
 // addr: 0x1401573c0
 // src: RTTI (BSVMLoadTask vtable)
 
@@ -5946,7 +5869,6 @@ LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* a, unsigned int b, void* c, vo
     *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = c;
     return self;
 }
-}   // namespace ns_BSVMLoadTask_ctor
 
 // @f4 0x1401574a0
 namespace ns_BSTArray_dtor_TESForm {
@@ -6678,7 +6600,6 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 }   // namespace ns_BSTArray_Add_TESForm
 
 // @f4 0x140157f10
-namespace ns_TESFileContainer_Add {
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
@@ -6694,7 +6615,6 @@ uint64_t TESFileContainer_Add(uint64_t self, uint64_t apFile)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     return callResult1;
 }
-}   // namespace ns_TESFileContainer_Add
 
 // @f4 0x140157f40
 namespace ns_BSTArray_AddUninitialized_BGSTypedFormValuePair {
@@ -6839,7 +6759,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVSto
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1401581b0
-namespace ns_BSVMLoadTask_Finish {
 extern void *pIOManager_2;
 void IOManager_AddPostProcessTask(void *manager, void *task);
 
@@ -6848,7 +6767,6 @@ void BSVMLoadTask_Finish(void *task)
 {
     IOManager_AddPostProcessTask(pIOManager_2, task);
 }
-}   // namespace ns_BSVMLoadTask_Finish
 
 // @f4 0x1401581c0
 namespace ns_TESDataHandler_GetActiveFile {
@@ -6901,7 +6819,6 @@ void BSTHashMapBase_GetAt_BSFixedString_TESForm(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm
 
 // @f4 0x1401581f0
-namespace ns_BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct HashEntry1581f0 {
     uint32_t key;
     uint32_t unk04;
@@ -6934,7 +6851,6 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTabl
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x140158240
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2 {
@@ -7455,7 +7371,6 @@ void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned ch
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140158b80
-namespace ns_BSTArray_Remove_TESForm {
 void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7473,7 +7388,6 @@ void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_TESForm
 
 // @f4 0x140158be0
 namespace ns_BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -7778,7 +7692,6 @@ bool BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy(HashTable* table, 
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy
 
 // @f4 0x140158f20
-namespace ns_TESFileContainer_RemoveLast {
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
 
 void TESFileContainer_RemoveLast(uint64_t self)
@@ -7794,7 +7707,6 @@ void TESFileContainer_RemoveLast(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     return;
 }
-}   // namespace ns_TESFileContainer_RemoveLast
 
 // @f4 0x140158f50
 namespace ns_TESFileContainer_RemoveNonMasters {
@@ -8085,7 +7997,6 @@ bool BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::SetSize(uint32_t newSi
 }   // namespace ns_BSTArray_SetSize_TESForm
 
 // @f4 0x1401595b0
-namespace ns_ObjectFactoryVisitor_VisitFactory {
 class VisitedObject
 {
 public:
@@ -8121,10 +8032,8 @@ int SkipTypeVisitor::Visit(VisitedObject* object)
     }
     return 1;
 }
-}   // namespace ns_ObjectFactoryVisitor_VisitFactory
 
 // @f4 0x140159600
-namespace ns_ObjectTypeFinder_VisitFactory {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -8145,7 +8054,6 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
     }
     return 1;
 }
-}   // namespace ns_ObjectTypeFinder_VisitFactory
 
 // @f4 0x140159640
 namespace ns_std_unique_ptr_Delete_BSStorageDefs {
@@ -8302,7 +8210,6 @@ void init_DEG_1_TESForm()
 }   // namespace ns_init_DEG_1_TESForm
 
 // @f4 0x1429abef0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESForm {
 extern unsigned char EmptyIdentifierSC_TESForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8310,7 +8217,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESForm
 
 // @f4 0x1429abf00
 namespace ns_init_ReservedUnloadedFormSet {

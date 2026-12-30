@@ -1068,12 +1068,10 @@ void BSShaderManager_RegisterShaderLoader()
 }   // namespace ns_BSShaderManager_RegisterShaderLoader
 
 // @f4 0x1427d6ee0
-namespace ns_BSShaderManager_UnregisterShaderLoader {
 // Does nothing (an empty override or callback).
 void BSShaderManager_UnregisterShaderLoader()
 {
 }
-}   // namespace ns_BSShaderManager_UnregisterShaderLoader
 
 // @f4 0x1427d6ef0
 namespace ns_BSShaderManager_SetLoadedRange {
@@ -3215,7 +3213,6 @@ void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1427d9270
-namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3233,7 +3230,6 @@ void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems(RefC
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1427d92e0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2 {
@@ -3666,7 +3662,6 @@ void init_BSShaderManager_IMap()
 }   // namespace ns_init_BSShaderManager_IMap
 
 // @f4 0x142b4adf0
-namespace ns_init_BSShaderManager_Instance {
 extern unsigned char BSShaderManager_Instance[];
 void BSShaderManager_ctor(void*);
 
@@ -3674,7 +3669,6 @@ void init_BSShaderManager_Instance()
 {
     BSShaderManager_ctor(BSShaderManager_Instance);
 }
-}   // namespace ns_init_BSShaderManager_Instance
 
 // @f4 0x142b4ae00
 namespace ns_init_BSShaderManager_InstanceGroups {

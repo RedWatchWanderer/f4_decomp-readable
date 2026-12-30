@@ -5,7 +5,6 @@
 #include "shared/BGSEquipIndex.h"
 
 // @f4 0x14040a190
-namespace ns_TESObjectREFR_RemoveAmmo {
 class Actor;
 class TESObjectREFR;
 
@@ -151,4 +150,3 @@ void TESObjectREFR::RemoveAmmo(BGSEquipIndex) {
     }
     TESAudio::LockAcousticSpace(false);
 }
-}   // namespace ns_TESObjectREFR_RemoveAmmo

@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x1426d8560
-namespace ns_bnet_VCCS_Converter_ConvertPrice {
 // Strings and data the function reads.
 extern const unsigned char str_empty[];
 extern const char str_price_id[];  // "price_id"
@@ -275,4 +274,3 @@ void bnet::VCCS::Converter::ConvertPrice(ElementNode& node, Price& price, BNetEr
             price.m_currencyInfo.Set(info);
     }
 }
-}   // namespace ns_bnet_VCCS_Converter_ConvertPrice

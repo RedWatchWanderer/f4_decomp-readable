@@ -11,7 +11,6 @@
 #include "types/BSThread.h"
 
 // @f4 0x141cb30c0
-namespace ns_BSTextureStreamer_Manager_dtor {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern void BSResource_UnregisterClearArchiveRegistryEventSink(void *);
@@ -282,4 +281,3 @@ Manager::~Manager() {
   BSTextureStreamer_HasAManager = false;
 }
 }
-}   // namespace ns_BSTextureStreamer_Manager_dtor

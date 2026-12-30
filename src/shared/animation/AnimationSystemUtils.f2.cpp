@@ -465,7 +465,6 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
 }   // namespace ns_AnimationSystemUtils_GetAnimationTimeForDistance
 
 // @f4 0x140801d30
-namespace ns_AnimationSystemUtils_GetActiveSyncInfo {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct Object
 {
@@ -515,7 +514,6 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
     }
     return positive;
 }
-}   // namespace ns_AnimationSystemUtils_GetActiveSyncInfo
 
 // @f4 0x140801dc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

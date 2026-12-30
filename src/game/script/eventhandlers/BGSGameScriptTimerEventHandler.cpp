@@ -2983,7 +2983,6 @@ extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_db3fb6
 }   // namespace ns_GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_db3fb666
 
 // @f4 0x141470c60
-namespace ns_Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2998,7 +2997,6 @@ int32_t Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntr
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x141470cb0
 namespace ns_Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntrusiveRefCount_BSTArray {
@@ -5226,7 +5224,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_ctor(CachedErrorM
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_ctor
 
 // @f4 0x1414723f0
-namespace ns_GameScript_Internal_ScriptTimer_ctor {
 void BSScript_Object_IncRef(void* object);
 
 struct Record {
@@ -5249,7 +5246,6 @@ Record* GameScript_Internal_ScriptTimer_ctor(Record* record, int a, int b, void*
     }
     return record;
 }
-}   // namespace ns_GameScript_Internal_ScriptTimer_ctor
 
 // @f4 0x1414724a0
 namespace ns_BSTArray_dtor_TimerEventHandler {
@@ -8226,7 +8222,6 @@ void init_DEG_1_BGSGameScriptTimerEventHandler()
 }   // namespace ns_init_DEG_1_BGSGameScriptTimerEventHandler
 
 // @f4 0x142adeb30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTimerEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptTimerEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8234,7 +8229,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTimerEventHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptTimerEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142adeb40
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptTimerEventHandler {

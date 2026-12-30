@@ -131,7 +131,6 @@ void nopShapeCast_Workshop()
 }
 
 // @f4 0x1401f93e0
-namespace ns_hknpClosestPointFuncs_convexVsConvex_Workshop {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 class hkcdVertex : public hkVector4f {};
@@ -507,7 +506,6 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 } // namespace hknpClosestPointFuncs
 } // namespace anon
-}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_Workshop
 
 // @f4 0x1401f9d40
 // Same code as 0x1414c2f30 (matched). Original name unknown.
@@ -590,7 +588,6 @@ void hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop(void* apA, void* ap
 }
 
 // @f4 0x1401f9e40
-namespace ns_hknpClosestPointFuncs_externMeshVsShape_Workshop {
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -679,4 +676,3 @@ void hknpClosestPointFuncs_externMeshVsShape_Workshop(Walker* walker, const Quer
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
-}   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Workshop

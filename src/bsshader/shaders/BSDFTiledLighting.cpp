@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x14286dbd0
-namespace ns_BSDFTiledLighting_AddLight {
 struct Vec3
 {
 	Vec3& operator=(const Vec3& other)
@@ -47,7 +46,6 @@ void BSDFTiledLighting_AddLight(int mode, const Vec3* a, float value, const Vec3
 	r->flags |= (f1 ? 2 : 0) | (f2 ? 4 : 0) | (f3 ? 8 : 0) | (f4 ? 0x10 : 0);
 	++count;
 }
-}   // namespace ns_BSDFTiledLighting_AddLight
 
 // @f4 0x14286dea0
 extern void* BSDFTiledLighting_pDFTLCS;

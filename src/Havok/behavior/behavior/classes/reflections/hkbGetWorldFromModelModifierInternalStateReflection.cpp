@@ -87,7 +87,6 @@ void* hkbGetWorldFromModelModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_dtor
 
 // @f4 0x141de4490
-namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new {
 class hkbGetWorldFromModelModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -97,7 +96,6 @@ void * hkbGetWorldFromModelModifierInternalState::operator new(unsigned __int64,
 {
     return arg1;
 }
-}   // namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new
 
 // @f4 0x141de44a0
 namespace ns_hkbGetWorldFromModelModifierInternalState_operator_delete {

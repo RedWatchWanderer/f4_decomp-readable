@@ -8,7 +8,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413e8f40
-namespace ns_GameScript_BindTESAmmoTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +17,6 @@ void GameScript_BindTESAmmoTypeToScript(Holder* holder)
 {
     holder->sink->Report(44, "Ammo");
 }
-}   // namespace ns_GameScript_BindTESAmmoTypeToScript
 
 // @f4 0x142ad9fa0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESAmmoBindings {

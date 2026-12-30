@@ -43,7 +43,6 @@ void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
 }
 
 // @f4 0x1404bea00
-namespace ns_BGSSoundDescriptor_Load {
 struct RecordReader;
 uint32_t TESFile_GetTESChunk(RecordReader* reader);
 bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
@@ -75,7 +74,6 @@ void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
         }
     }
 }
-}   // namespace ns_BGSSoundDescriptor_Load
 
 // @f4 0x1404bea80
 class BGSSoundDescriptor;

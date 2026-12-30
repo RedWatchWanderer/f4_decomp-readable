@@ -1128,12 +1128,10 @@ void BSDFLightShader::RestoreGeometry()
 }   // namespace ns_BSDFLightShader_RestoreGeometry
 
 // @f4 0x1428c43b0
-namespace ns_BSDFLightShader_GetShaderDeclFromID {
 int BSDFLightShader_GetShaderDeclFromID()
 {
     return 0;
 }
-}   // namespace ns_BSDFLightShader_GetShaderDeclFromID
 
 // @f4 0x1428c43c0
 namespace ns_BSDFLightShader_GetTechniqueName {
@@ -1205,7 +1203,6 @@ bool BSDFLightShader_lambda_f3711cc4_helper_func_cdecl(void* apArg)
 }
 
 // @f4 0x1428c4590
-namespace ns_DirectX_XMMATRIX_operator_mul_assign {
 struct Matrix {
     __m128 rows[4];
 };
@@ -1218,7 +1215,6 @@ Matrix* DirectX_XMMATRIX_operator_mul_assign(Matrix* matrix, const void* b)
     *matrix = *DirectX_XMMatrixMultiply(&product, matrix, b);
     return matrix;
 }
-}   // namespace ns_DirectX_XMMATRIX_operator_mul_assign
 
 // @f4 0x1428c45d0
 namespace ns_BSDFLightShader_scalar_deleting_dtor {

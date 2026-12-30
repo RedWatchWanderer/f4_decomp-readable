@@ -36,7 +36,6 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x140702040
-namespace ns_BGSProcedureTravel_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,10 +49,8 @@ PairB220* BGSProcedureTravel_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureTravel_lambda_3763db3e_ctor
 
 // @f4 0x140702060
-namespace ns_BGSProcedureTravel_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -76,17 +73,14 @@ bool HolderStub::BGSProcedureTravel_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureTravel_lambda_3763db3e_operator_call
 
 // @f4 0x1407020a0
-namespace ns_BGSProcedureTravel_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureTravel_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureTravel_lambda_3917b636_ctor
 
 // @f4 0x1407020b0
 namespace ns_BGSProcedureTravel_lambda_3917b636_operator_call {
@@ -772,7 +766,6 @@ void BGSProcedureTravelExecState::ResetTravel()
 }   // namespace ns_BGSProcedureTravelExecState_RecycleChildren
 
 // @f4 0x140702750
-namespace ns_BGSProcedureTravelExecState_Init {
 // The source object's vtable: slot 1 produces the value.  src: reasoned name
 struct SourceVtbl {
     void* m_pad00;
@@ -810,10 +803,8 @@ void BGSProcedureTravelExecState_Init(Self* self, SourceObject* pSource)
     self->m_bField28 = false;
     self->m_bField29 = false;
 }
-}   // namespace ns_BGSProcedureTravelExecState_Init
 
 // @f4 0x140702790
-namespace ns_BGSProcedureTravelExecState_Process {
 struct Arg1;
 struct Type1_0;
 struct Type2_0;
@@ -866,7 +857,6 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, A
 	}
 	return v1;
 }
-}   // namespace ns_BGSProcedureTravelExecState_Process
 
 // @f4 0x140702830
 namespace ns_BGSProcedureTravelExecState_SaveGame {
@@ -1318,7 +1308,6 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 }   // namespace ns_BGSProcedureTravelExecState_LoadGame
 
 // @f4 0x140702c50
-namespace ns_BGSProcedureTravelExecState_InitLoadGame {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
@@ -1365,7 +1354,6 @@ void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* arg)
     if (part)
         part->Handle(arg);
 }
-}   // namespace ns_BGSProcedureTravelExecState_InitLoadGame
 
 // @f4 0x140704780
 namespace ns_BGSProcedureTravelExecState_UpdateActorSpeed {
@@ -2372,7 +2360,6 @@ void* BGSProcedureTravelExecState_scalar_deleting_dtor(Object* apArg1, int apArg
 
 // @f4 0x1407055e0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2383,11 +2370,9 @@ void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140705600
-namespace ns_TESPackage_GetMustReachLocation {
 // Stand-in for the object whose flags word sits at +0x20.
 struct Unk705600 {
     void* unk00;
@@ -2402,10 +2387,8 @@ bool TESPackage_GetMustReachLocation(Unk705600* obj)
 {
     return ((obj->unk20 >> 1) & 1) ? true : false;
 }
-}   // namespace ns_TESPackage_GetMustReachLocation
 
 // @f4 0x140705610
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureTravelParamTypes {
 struct Entry18b
 {
 	unsigned char ucValue;
@@ -2417,10 +2400,8 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureTravelParamTypes(void
 {
 	return kProcedureTravelParamTypes_0_bRequired[auiIndex].ucValue;
 }
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureTravelParamTypes
 
 // @f4 0x140705630
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureTravelParamTypes {
 extern "C" {
     extern void* kProcedureTravelParamTypes_2[];
 }
@@ -2429,10 +2410,8 @@ extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureTravelParamTypes
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureTravelParamTypes_2[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureTravelParamTypes
 
 // @f4 0x140705650
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes {
 extern "C" {
     extern void* kProcedureTravelParamTypes_0_pTypeCheck[];
 }
@@ -2441,7 +2420,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureTravelParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes
 
 // @f4 0x140705670
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes {
@@ -2533,12 +2511,10 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_QTypeS
 
 // @f4 0x1407056c0
-namespace ns_PathingRequestFly_SetHeightOffsetMax {
 void PathingRequestFly_SetHeightOffsetMax(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x158) = value;
 }
-}   // namespace ns_PathingRequestFly_SetHeightOffsetMax
 
 // @f4 0x1407056d0
 void PathingRequestFly_SetHeightOffsetMin(void* self, float value)
@@ -2547,7 +2523,6 @@ void PathingRequestFly_SetHeightOffsetMin(void* self, float value)
 }
 
 // @f4 0x1407056e0
-namespace ns_BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter {
 // Stand-in for the object whose byte field at 0x1d is written.
 struct UnkObject {
     uint64_t unk00;
@@ -2561,7 +2536,6 @@ struct UnkObject {
 void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObject* self, char value) {
     self->unk1d = value;
 }
-}   // namespace ns_BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter
 
 // @f4 0x1407056f0
 namespace ns_PathingRequestFly_SetUseHeightOffset {
@@ -2594,7 +2568,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTravel
 
 // @f4 0x142a5fe80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureTravel {
 // The callee clears both dwords of a BSSpinLock and returns the pointer: a lock initializer.  src: reasoned name
 BSSpinLock* BSReadWriteLock_ctor(BSSpinLock* lock);
 
@@ -2605,7 +2578,6 @@ BSSpinLock* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManage
 {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureTravel
 
 // @f4 0x142a5fe90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureTravel {
@@ -2879,7 +2851,6 @@ void init_DEG_1_BGSProcedureTravel()
 }   // namespace ns_init_DEG_1_BGSProcedureTravel
 
 // @f4 0x142a600d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTravel {
 extern unsigned char EmptyIdentifierSC_BGSProcedureTravel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2887,7 +2858,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTravel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureTravel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTravel
 
 // @f4 0x142a600e0
 extern float fHk2BSScaleSC_BGSProcedureTravel;

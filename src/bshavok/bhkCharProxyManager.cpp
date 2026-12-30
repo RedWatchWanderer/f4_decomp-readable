@@ -703,7 +703,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController
 
 // @f4 0x141dd2ac0
-namespace ns_Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -718,7 +717,6 @@ int32_t Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer(BSTPointerArray*
     }
     return index;
 }
-}   // namespace ns_Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer
 
 // @f4 0x141dd2b10
 namespace ns_Find_bhkCharProxyController_NiPointer_BSTArray {
@@ -1508,7 +1506,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController(void* const&
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController
 
 // @f4 0x141dd39b0
-namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1522,7 +1519,6 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141dd3a20
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {

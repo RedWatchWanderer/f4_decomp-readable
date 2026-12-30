@@ -7,7 +7,6 @@
 // @f4 0x141fd2c40
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbMirrorModifierUtils_modifyInternal {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
@@ -266,6 +265,5 @@ void __cdecl hkbMirrorModifierUtils::modifyInternal(hkbMirrorModifier& mod, cons
         inOut.accessWorldFromModel().setMul(oldWorldFromModel, motion);
     }
 }
-}   // namespace ns_hkbMirrorModifierUtils_modifyInternal
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

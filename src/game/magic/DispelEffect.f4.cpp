@@ -6,7 +6,6 @@
 #include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140c5c180
-namespace ns_DispelEffect_Start {
 class ActiveEffect;
 struct EffectSlot {
   ActiveEffect *operator->() const { return ptr; }
@@ -154,4 +153,3 @@ void DispelEffect::Start()
         --list->ucIterating;
     }
 }
-}   // namespace ns_DispelEffect_Start

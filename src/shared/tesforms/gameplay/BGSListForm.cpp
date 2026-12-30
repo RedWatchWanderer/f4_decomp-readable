@@ -401,7 +401,6 @@ TESForm* BGSListForm_GetItemAtIndex_2(FormList* list, uint32_t index)
 }   // namespace ns_BGSListForm_GetItemAtIndex_2
 
 // @f4 0x1404b0940
-namespace ns_BGSListForm_GetItemAtFormListIndex {
 // BGSListForm_GetItemAtFormListIndex: entry a_index of the pointer array at +0x20, or null when a_index is not below the count at +0x30.
 // src: reasoned (name unknown)
 struct Object {
@@ -421,7 +420,6 @@ void* Object::BGSListForm_GetItemAtFormListIndex(uint32_t a_index)
 {
     return a_index < count ? data[a_index] : 0;
 }
-}   // namespace ns_BGSListForm_GetItemAtFormListIndex
 
 // @f4 0x1404b0960
 namespace ns_BGSListForm_ContainsOnlyType {
@@ -464,7 +462,6 @@ bool BGSListForm::ContainsOnlyType(uint32_t type) const
 }   // namespace ns_BGSListForm_ContainsOnlyType
 
 // @f4 0x1404b09c0
-namespace ns_BGSListForm_QSizeOfArray {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[48];
@@ -473,7 +470,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BGSListForm_QSizeOfArray(Owner* p) { return p->value; }
-}   // namespace ns_BGSListForm_QSizeOfArray
 
 // @f4 0x1404b0c70
 namespace ns_BGSListForm_RemoveScriptAddedForm {
@@ -977,7 +973,6 @@ void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lamb
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c
 
 // @f4 0x1404b1280
-namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_uint {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -992,7 +987,6 @@ int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* array, 
     }
     return index;
 }
-}   // namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_uint
 
 // @f4 0x1404b12d0
 namespace ns_ConcreteFormFactory_BGSListForm_94_ctor {

@@ -5,7 +5,6 @@
 
 // @f4 0x141f24590
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdPlanarGeometryPlanesCollection_createMergedCollection {
 // src: Havok 2014.1 SDK Geometry/Collide/DataStructures/Planar/Memory/hkcdPlanarGeometryPlanesCollection.h:20-165 and .inl:60-70
 // (getNumPlanes/getPositionOffset/getPositionScale/setPositionOffset/setPositionScale); body shape from the PDB line map.
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -91,5 +90,4 @@ hkcdPlanarGeometryPlanesCollection* hkcdPlanarGeometryPlanesCollection::createMe
     planesAB.swap(weldedPlanesAB);
     return planesColAB;
 }
-}   // namespace ns_hkcdPlanarGeometryPlanesCollection_createMergedCollection
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

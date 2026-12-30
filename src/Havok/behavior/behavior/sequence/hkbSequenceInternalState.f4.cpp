@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141a7aa50
-namespace ns_hkbSequenceInternalState_dtor {
 // src: PC_PDB_2019 0x141a7aa50
 
 // The allocator exposes a table of functions; the fifth entry frees a block.
@@ -56,4 +55,3 @@ hkbSequenceInternalState::~hkbSequenceInternalState() {
     m_nextSampleReals.release();
     m_nextSampleEvents.release();
 }
-}   // namespace ns_hkbSequenceInternalState_dtor

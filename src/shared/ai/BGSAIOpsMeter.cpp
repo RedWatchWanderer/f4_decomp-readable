@@ -124,7 +124,6 @@ void BGSAIOperationsMeter_NewFrame(StreamState* state)
 }   // namespace ns_BGSAIOperationsMeter_NewFrame
 
 // @f4 0x1406a2db0
-namespace ns_BGSAIOperationsMeter_CheckPermissionForPathing {
 extern "C" void* pPlayer_2;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 
@@ -149,7 +148,6 @@ extern "C" bool BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMe
     }
     return true;
 }
-}   // namespace ns_BGSAIOperationsMeter_CheckPermissionForPathing
 
 // @f4 0x1406a2df0
 namespace ns_BGSAIOperationsMeter_LogPathing {
@@ -224,7 +222,6 @@ void BGSAIOperationsMeter_LogEnumRefs(Owner* p) { p->value++; }
 }   // namespace ns_BGSAIOperationsMeter_LogEnumRefs
 
 // @f4 0x1406a2e50
-namespace ns_BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs {
 struct Obj
 {
     int unk00;
@@ -252,7 +249,6 @@ bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
     }
     return less;
 }
-}   // namespace ns_BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs
 
 // @f4 0x1406a2e70
 namespace ns_BGSAIOperationsMeter_LogUpdateDetection {
@@ -267,16 +263,13 @@ void BGSAIOperationsMeter_LogUpdateDetection(Owner* p) { p->value++; }
 }   // namespace ns_BGSAIOperationsMeter_LogUpdateDetection
 
 // @f4 0x1406a2e80
-namespace ns_BGSAIOperationsMeter_CheckPermissionForUpdateDetection {
 bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   uint32_t value = *reinterpret_cast<const uint32_t *>(bytes + 0x30);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x2c) < value;
 }
-}   // namespace ns_BGSAIOperationsMeter_CheckPermissionForUpdateDetection
 
 // @f4 0x1406a2e90
-namespace ns_BGSAIOperationsMeter_LogWanderPointsTried {
 struct TargetStruct {
     uint8_t unk00[0x34];
     uint32_t count;
@@ -297,7 +290,6 @@ extern "C" void BGSAIOperationsMeter_LogWanderPointsTried(TargetStruct* self, ui
         self->unk38++;
     }
 }
-}   // namespace ns_BGSAIOperationsMeter_LogWanderPointsTried
 
 // @f4 0x1406a2ec0
 // Copies the tracked counter into this cell and returns the cell.
@@ -425,14 +417,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIO
 }
 
 // @f4 0x142a55c70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIOpsMeter {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIOpsMeter(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIOpsMeter
 
 // @f4 0x142a55c80
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter;
@@ -482,7 +472,6 @@ void init_DEG_1_BGSAIOpsMeter()
 }
 
 // @f4 0x142a55cf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter {
 extern unsigned char EmptyIdentifierSC_BGSAIOpsMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -490,7 +479,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIOpsMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter
 
 // @f4 0x142a55d00
 extern float fHk2BSScaleSC_BGSAIOpsMeter;

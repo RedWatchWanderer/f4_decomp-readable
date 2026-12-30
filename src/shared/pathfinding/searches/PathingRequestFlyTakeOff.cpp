@@ -41,7 +41,6 @@ VtableObject* PathingRequestFlyTakeOff_ctor_2(VtableObject* object)
 }   // namespace ns_PathingRequestFlyTakeOff_ctor_2
 
 // @f4 0x140796100
-namespace ns_PathingRequestFlyTakeOff_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -54,10 +53,8 @@ void* PathingRequestFlyTakeOff_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlyTakeOff_operator_assign
 
 // @f4 0x140796130
-namespace ns_PathingRequestFlyTakeOff_CopyTo {
 void PathingRequestFly_CopyTo();
 
 void PathingRequestFlyTakeOff_CopyTo(void)
@@ -65,7 +62,6 @@ void PathingRequestFlyTakeOff_CopyTo(void)
     PathingRequestFly_CopyTo();
     return;
 }
-}   // namespace ns_PathingRequestFlyTakeOff_CopyTo
 
 // @f4 0x140796140
 extern int icrc_PathingRequestFlyTakeOff;
@@ -96,7 +92,6 @@ int PathingRequestFlyTakeOff_GetClassType()
 }   // namespace ns_PathingRequestFlyTakeOff_GetClassType
 
 // @f4 0x1407961c0
-namespace ns_PathingRequestFlyTakeOff_Write {
 void PathingRequestFly_Write();
 
 void PathingRequestFlyTakeOff_Write(void)
@@ -104,10 +99,8 @@ void PathingRequestFlyTakeOff_Write(void)
     PathingRequestFly_Write();
     return;
 }
-}   // namespace ns_PathingRequestFlyTakeOff_Write
 
 // @f4 0x1407961d0
-namespace ns_PathingRequestFlyTakeOff_Read {
 void PathingRequestFly_Read();
 
 void PathingRequestFlyTakeOff_Read(void)
@@ -115,7 +108,6 @@ void PathingRequestFlyTakeOff_Read(void)
     PathingRequestFly_Read();
     return;
 }
-}   // namespace ns_PathingRequestFlyTakeOff_Read
 
 // @f4 0x1407961e0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyTakeOff {
@@ -475,7 +467,6 @@ Result1* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create()
 
 // @f4 0x1407965b0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -486,7 +477,6 @@ void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a66410

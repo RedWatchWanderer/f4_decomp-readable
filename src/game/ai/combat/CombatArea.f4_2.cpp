@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x140fff1a0
-namespace ns_CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent {
 struct Callback;
 struct CallbackTable;
 
@@ -157,4 +156,3 @@ bool CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(Cal
     }
     return called;
 }
-}   // namespace ns_CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent

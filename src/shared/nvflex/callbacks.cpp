@@ -123,7 +123,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks
 
 // @f4 0x1429bd180
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_callbacks {
 extern unsigned char EmptyIdentifierSC_callbacks[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -131,7 +130,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_callbacks()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_callbacks, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_callbacks
 
 // @f4 0x1429bd190
 namespace ns_init_NVFlex_default_collisionDistance_callbacks {

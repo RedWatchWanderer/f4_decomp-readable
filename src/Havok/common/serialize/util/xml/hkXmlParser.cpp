@@ -19,7 +19,6 @@
 #include "types/hkStreamReader.h"
 
 // @f4 0x141943cb0
-namespace ns_hkXmlParser_StartElement_getAttribute {
 struct Slot {
     uint64_t key;
     uint64_t value;
@@ -58,7 +57,6 @@ void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, voi
     }
     return defaultValue;
 }
-}   // namespace ns_hkXmlParser_StartElement_getAttribute
 
 // @f4 0x141943e40
 namespace ns_hkXmlParser_ctor {
@@ -1804,7 +1802,6 @@ void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,
 }
 
 // @f4 0x141946550
-namespace ns_hkRefPtr_hkXmlParser_Node_val {
 // src: PC_PDB_2019 0x141946550  hkXmlParser::Node* hkRefPtr<hkXmlParser::Node>::val() const
 struct hkRefPtr_hkXmlParser_Node_val
 {
@@ -1816,4 +1813,3 @@ void* hkRefPtr_hkXmlParser_Node_val::getPtr() const
 {
     return ptr;
 }
-}   // namespace ns_hkRefPtr_hkXmlParser_Node_val

@@ -711,7 +711,6 @@ bool BSPathingSolution_FindPointOnPath(Object* apArg1, float apArg2, float apArg
 }   // namespace ns_BSPathingSolution_FindPointOnPath
 
 // @f4 0x14249e010
-namespace ns_BSPathingSolution_FindPointOnPathOnCylinder {
 struct Vec3 { float x, y, z; };
 
 struct Segment
@@ -737,7 +736,6 @@ void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, floa
     seg.end.z = center->z - halfHeight;
     BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(&seg, b, a, c, d, e, f);
 }
-}   // namespace ns_BSPathingSolution_FindPointOnPathOnCylinder
 
 // @f4 0x14249e0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2710,7 +2708,6 @@ extern "C" uint64_t BSPathingSolution_GetFirstNode(BSPathingSolution_GetFirstNod
 }   // namespace ns_BSPathingSolution_GetFirstNode
 
 // @f4 0x1424a3720
-namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution {
 struct BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry
 {
     uint8_t data[0x48];
@@ -2730,7 +2727,6 @@ BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BS
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution
 
 // @f4 0x1424a3740
 namespace ns_BSPathingSolution_GetLastNode {

@@ -172,7 +172,6 @@ void TESWorldSpace_GetMaximumCellCoord(FixedPointSource* source, int32_t* outX, 
 }   // namespace ns_TESWorldSpace_GetMaximumCellCoord
 
 // @f4 0x140493650
-namespace ns_TESWorldSpace_GetHideMapMarkers {
 extern "C" float real_bf800000;
 
 struct TESWorldSpace_GetHideMapMarkers_Struct {
@@ -197,7 +196,6 @@ extern "C" bool TESWorldSpace_GetHideMapMarkers(TESWorldSpace_GetHideMapMarkers_
 fail:
     return false;
 }
-}   // namespace ns_TESWorldSpace_GetHideMapMarkers
 
 // @f4 0x1404936d0
 namespace ns_TESWorldSpace_AdjustMapMarkerCoord {
@@ -399,7 +397,6 @@ void TESWorldSpace::EnumReferencesCloseToPoint(const NiPoint3& aPoint1, float af
 }   // namespace ns_TESWorldSpace_EnumReferencesCloseToPoint
 
 // @f4 0x14049bba0
-namespace ns_FindClosestPerchFunctor_operator_call {
 struct Object
 {
     float x;
@@ -432,4 +429,3 @@ bool FindClosestPerchFunctor_operator_call(Object* object, Other* other)
     }
     return true;
 }
-}   // namespace ns_FindClosestPerchFunctor_operator_call

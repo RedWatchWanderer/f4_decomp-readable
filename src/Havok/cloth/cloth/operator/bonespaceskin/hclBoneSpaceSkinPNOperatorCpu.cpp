@@ -13,7 +13,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e63420
-namespace ns_hclBoneSpaceSkinPNOperator_ctor_hclBoneSpaceSkinPNOperatorCpu {
 extern "C" {
     extern void* hclBoneSpaceSkinPNOperator_vftable[];
     void __fastcall hclBoneSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -52,7 +51,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x13) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Skin Operator (PN)");
 }
-}   // namespace ns_hclBoneSpaceSkinPNOperator_ctor_hclBoneSpaceSkinPNOperatorCpu
 
 // @f4 0x141e63490
 namespace ns_hclBoneSpaceSkinPNOperator_dtor {

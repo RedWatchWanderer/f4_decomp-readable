@@ -6,7 +6,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263f840
-namespace ns_bnet_UgcRemoveReleaseNoteRequest_ctor {
 extern unsigned char str_application_json[];
 extern unsigned char str_content_id[];
 extern unsigned char str_note_id[];
@@ -42,10 +41,8 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 value3, __in
     bnet_impl_JsonBuilder_AddKeyValue_int(self + 136664, (__int64)str_note_id, (unsigned int)bnet_ConversionUtil_ToInt(value3));
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
-}   // namespace ns_bnet_UgcRemoveReleaseNoteRequest_ctor
 
 // @f4 0x14263f930
-namespace ns_bnet_UgcRemoveReleaseNoteRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -71,10 +68,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcRemoveReleaseNoteRequest_dtor
 
 // @f4 0x14263fa10
-namespace ns_bnet_UgcRemoveReleaseNoteRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -116,4 +111,3 @@ void* bnet_UgcRemoveReleaseNoteRequest_ApplyResponse(Owner* owner, void* output,
     }
     return output;
 }
-}   // namespace ns_bnet_UgcRemoveReleaseNoteRequest_ApplyResponse

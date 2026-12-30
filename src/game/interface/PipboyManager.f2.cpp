@@ -239,7 +239,6 @@ void PipboyManager::HandleEvent(const MouseMoveEvent* apEvent)
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
 // @f4 0x140c20420
-namespace ns_PipboyManager_Update {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -357,7 +356,6 @@ void match(Target0C20420* self) {
     }
     PipboyRadioController_UpdateStationChase(self->m1ac);
 }
-}   // namespace ns_PipboyManager_Update
 
 // @f4 0x140c20fb0
 namespace ns_PipboyManager_SetInputGraphVariables {

@@ -505,7 +505,6 @@ void BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor(Object* object, c
 }   // namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor
 
 // @f4 0x1404b7260
-namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_PauseFunctor {
 struct SelectableEntry {
     virtual void Reserved0();
     virtual void Reserved1();
@@ -536,10 +535,8 @@ void EntrySelection::BGSMusicPaletteTrack_ForEachPlayingSubTrack_PauseFunctor()
         }
     }
 }
-}   // namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_PauseFunctor
 
 // @f4 0x1404b72c0
-namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_PlayFunctor {
 struct ComponentBase {
     virtual void unk00();
     virtual void unk08();
@@ -581,7 +578,6 @@ void BGSMusicPaletteTrack_ForEachPlayingSubTrack_PlayFunctor(ComponentOwner* own
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_PlayFunctor
 
 // @f4 0x1404b7320
 namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor {
@@ -679,7 +675,6 @@ void BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor(TrackCollection* coll
 }   // namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor
 
 // @f4 0x1404b73d0
-namespace ns_BSTScatterTableBase_KillTable_BSIMusicTrack {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool resetCount)
@@ -707,7 +702,6 @@ void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSIMusicTrack
 
 // @f4 0x1404b7460
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack {
@@ -1020,7 +1014,6 @@ void BGSMusicPaletteTrack_dtor(Object* apArg1)
 }   // namespace ns_BGSMusicPaletteTrack_dtor
 
 // @f4 0x1404b7b90
-namespace ns_FinishFunctor_operator_call {
 class FinishFunctor_operator_call_Target
 {
 public:
@@ -1045,7 +1038,6 @@ int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishF
     (*target)->Set(index, value);
     return 1;
 }
-}   // namespace ns_FinishFunctor_operator_call
 
 // @f4 0x1404b7bc0
 namespace ns_InitTrackFunctor_operator_call {
@@ -1346,7 +1338,6 @@ void* BGSMusicPaletteTrack_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMusicPaletteTrack_scalar_deleting_dtor
 
 // @f4 0x1404b7e70
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1366,7 +1357,6 @@ uint32_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add(KeywordPointerArray* a
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404b7ed0
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_AddUninitialized {
@@ -1446,7 +1436,6 @@ BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Cr
 
 // @f4 0x1404b7fd0
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
@@ -1457,7 +1446,6 @@ void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b7ff0
@@ -1467,12 +1455,10 @@ void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* rcx)
 }
 
 // @f4 0x1404b8000
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1404b8010
 // Does nothing (an empty override or callback).
@@ -1481,12 +1467,10 @@ void BSIMusicTrack_DoClearDucking()
 }
 
 // @f4 0x1404b8020
-namespace ns_BSIMusicTrack_DoSetDuckingAttenuation {
 // Does nothing (an empty override or callback).
 void BSIMusicTrack_DoSetDuckingAttenuation()
 {
 }
-}   // namespace ns_BSIMusicTrack_DoSetDuckingAttenuation
 
 // @f4 0x1404b8030
 namespace ns_BSIMusicTrack_Finish {
@@ -1554,7 +1538,6 @@ int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uin
 }
 
 // @f4 0x1404b8060
-namespace ns_BSIMusicTrack_GetMusicStatus {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner_1404b8060 {
     uint8_t unknown0[8];
@@ -1563,7 +1546,6 @@ struct Owner_1404b8060 {
 
 // Reads the value through argument 1.
 int BSIMusicTrack_GetMusicStatus(Owner_1404b8060* p) { return p->value; }
-}   // namespace ns_BSIMusicTrack_GetMusicStatus
 
 // @f4 0x1404b8070
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSIMusicTrack {
@@ -1619,7 +1601,6 @@ int BGSMusicPaletteTrack_GetType()
 }   // namespace ns_BGSMusicPaletteTrack_GetType
 
 // @f4 0x1404b8170
-namespace ns_BSIMusicTrack_IsFinished {
 // Reasoned: whether the kind (virtual 0x40) is 4.
 class BSIMusicTrack_IsFinished_Object
 {
@@ -1640,10 +1621,8 @@ bool BSIMusicTrack_IsFinished_Object::BSIMusicTrack_IsFinished()
 {
     return GetKind() == 4;
 }
-}   // namespace ns_BSIMusicTrack_IsFinished
 
 // @f4 0x1404b8190
-namespace ns_BSIMusicTrack_IsFinishing {
 // Reasoned: whether the kind (virtual 0x40) is 3.
 class BSIMusicTrack_IsFinishing_Object
 {
@@ -1664,10 +1643,8 @@ bool BSIMusicTrack_IsFinishing_Object::BSIMusicTrack_IsFinishing()
 {
     return GetKind() == 3;
 }
-}   // namespace ns_BSIMusicTrack_IsFinishing
 
 // @f4 0x1404b81b0
-namespace ns_BSIMusicTrack_IsPaused {
 // Reasoned: whether the kind (virtual 0x40) is 2.
 class BSIMusicTrack_IsPaused_Object
 {
@@ -1688,10 +1665,8 @@ bool BSIMusicTrack_IsPaused_Object::BSIMusicTrack_IsPaused()
 {
     return GetKind() == 2;
 }
-}   // namespace ns_BSIMusicTrack_IsPaused
 
 // @f4 0x1404b81d0
-namespace ns_BSIMusicTrack_IsPlaying {
 // Reasoned: whether the kind (virtual 0x40) is 1.
 class BSIMusicTrack_IsPlaying_Object
 {
@@ -1712,7 +1687,6 @@ bool BSIMusicTrack_IsPlaying_Object::BSIMusicTrack_IsPlaying()
 {
     return GetKind() == 1;
 }
-}   // namespace ns_BSIMusicTrack_IsPlaying
 
 // @f4 0x1404b81f0
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems {

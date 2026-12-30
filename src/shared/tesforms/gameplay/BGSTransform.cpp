@@ -337,7 +337,6 @@ ENUM_FORM_ID GetBGSTransformFactoryFormID(const IFormFactory*)
 }
 
 // @f4 0x1402e1190
-namespace ns_ConcreteFormFactory_BGSTransform_7_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
@@ -349,7 +348,6 @@ uint64_t ConcreteFormFactory_BGSTransform_7_GetFormName(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_ConcreteFormFactory_BGSTransform_7_GetFormName
 
 // @f4 0x1402e11a0
 namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectCategory {
@@ -364,7 +362,6 @@ OBJECT_CATEGORY_TYPE GetBGSTransformFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectCategory
 
 // @f4 0x1402e11b0
-namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -373,7 +370,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName
 
 // @f4 0x1402e11c0
 class IFormFactory;
@@ -386,7 +382,6 @@ OBJECT_TYPE GetBGSTransformFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1429c0e40
-namespace ns_init_sTransformFactory {
 extern void* sTransformFactory;
 extern void* ConcreteObjectFormFactory_BGSTransform_7_112_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -399,4 +394,3 @@ void init_sTransformFactory()
 	sTransformFactory = ConcreteObjectFormFactory_BGSTransform_7_112_4_vftable;
 	atexit_atonexit(atexit_sTransformFactory);
 }
-}   // namespace ns_init_sTransformFactory

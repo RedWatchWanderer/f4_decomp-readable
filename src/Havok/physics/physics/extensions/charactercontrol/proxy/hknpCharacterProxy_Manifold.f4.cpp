@@ -466,7 +466,6 @@ float hknpCharacterProxyInternals::compareContacts(const Contact& contactA, cons
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141a8b9f0
-namespace ns_hkLocalArray_hknpCharacterProxy_Contact_ctor {
 // class key unknown (no RTTI)
 struct hknpCharacterProxyContact {
     unsigned char data[0x40];
@@ -490,4 +489,3 @@ hkLocalArray<hknpCharacterProxyContact>::hkLocalArray(int capacity)
     m_localMemory = m_data;
     m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkLocalArray_hknpCharacterProxy_Contact_ctor

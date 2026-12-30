@@ -7,7 +7,6 @@
 #include <cmath>
 
 // @f4 0x141c2be10
-namespace ns_NiInterpolator_GetActiveTimeRange {
 struct RangeOwner {
     virtual void unk00();
     virtual void unk08();
@@ -83,7 +82,6 @@ void NiInterpolator_GetActiveTimeRange(RangeOwner* owner, float* minValue, float
         }
     }
 }
-}   // namespace ns_NiInterpolator_GetActiveTimeRange
 
 // @f4 0x142af1100
 extern "C" float real_3f758559;

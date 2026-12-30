@@ -225,7 +225,6 @@ bool SetCustomMapMarkerCommand_lambda_0a994bb0_helper_func_cdecl(ManagedObject* 
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_0a994bb0_helper_func_cdecl
 
 // @f4 0x1409fa420
-namespace ns_SetCustomMapMarkerCommand_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
@@ -245,7 +244,6 @@ void* SetCustomMapMarkerCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_SetCustomMapMarkerCommand_scalar_deleting_dtor
 
 // @f4 0x142a766c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand {

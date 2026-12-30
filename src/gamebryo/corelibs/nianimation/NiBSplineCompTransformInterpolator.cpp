@@ -10,7 +10,6 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141c37dd0
-namespace ns_NiBSplineCompTransformInterpolator_CopyMembers {
 extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* other);
 
 struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
@@ -34,10 +33,8 @@ extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTran
     other->unk70 = self->unk70;
     other->unk74 = self->unk74;
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_CopyMembers
 
 // @f4 0x141c37e20
-namespace ns_NiBSplineCompTransformInterpolator_LoadBinary {
 struct SplineInterp;
 
 struct TransformInterpArg {
@@ -65,7 +62,6 @@ void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, Transf
     SplineInterp* spline = arg->spline;
     spline->total += ((SplineFn)spline->vtable[5])(spline, self->buffer, 0x18u);
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_LoadBinary
 
 // @f4 0x141c37e70
 void NiBSplineTransformInterpolator_LinkObject();
@@ -141,7 +137,6 @@ void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* a_stream)
 }   // namespace ns_NiBSplineCompTransformInterpolator_SaveBinary
 
 // @f4 0x141c38030
-namespace ns_NiBSplineCompTransformInterpolator_ctor_NiBSplineData {
 struct Object;
 
 struct Object
@@ -165,7 +160,6 @@ Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64
 	apThis->u70 = 0x7f7fffff7f7fffff;
 	return apThis;
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c38080
 namespace ns_NiBSplineCompTransformInterpolator_ctor_NiQuatTransform {

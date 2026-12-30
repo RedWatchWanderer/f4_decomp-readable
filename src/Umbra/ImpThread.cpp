@@ -158,7 +158,6 @@ void Umbra_ImpThread_setState(Object* object, uint32_t value)
 }   // namespace ns_Umbra_ImpThread_setState
 
 // @f4 0x14291cbe0
-namespace ns_Umbra_ImpThread_threadMain {
 class Task {
 public:
     virtual void Unk00();
@@ -186,7 +185,6 @@ void Umbra_ImpThread_threadMain(Job* job)
     job->state = 2;
     LeaveCriticalSection(job->lock);
 }
-}   // namespace ns_Umbra_ImpThread_threadMain
 
 // @f4 0x14291cd20
 namespace ns_Umbra_ImpThread_waitToFinish {

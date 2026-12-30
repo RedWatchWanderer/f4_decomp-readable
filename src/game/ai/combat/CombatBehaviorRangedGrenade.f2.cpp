@@ -464,7 +464,6 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
 }   // namespace ns_CombatBehaviorGrenadeFlushTarget_Enter
 
 // @f4 0x140888e40
-namespace ns_CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call {
 struct Vec3 { float x; float y; float z; };
 struct ValueHolder { float value; };
 struct RadiusObj {
@@ -484,7 +483,6 @@ int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void
 
     return 1;
 }
-}   // namespace ns_CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call
 
 // @f4 0x14088d800
 // src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two

@@ -250,7 +250,6 @@ void hkIndexedTransformSet::calculateMatrix(int index, hkMatrix4f& matrixOut) co
 }
 
 // @f4 0x141ab7d10
-namespace ns_hkIndexedTransformSet_ctor_hkFinishLoadedObjectFlag {
 struct Object;
 
 struct Object
@@ -265,7 +264,6 @@ Object* hkIndexedTransformSet_ctor(Object* apArg1)
     apArg1->m0 = hkIndexedTransformSet_vftable;
     return apArg1;
 }
-}   // namespace ns_hkIndexedTransformSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ab7d20
 // Empty stub: returns immediately without touching any state.
@@ -351,7 +349,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkMatrix4f_reserve
 
 // @f4 0x141ab8010
-namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserveExactly {
 struct HashSlot;
 struct HashTable;
 
@@ -378,7 +375,6 @@ LocalHashSlot* hkArrayBase_hkMeshBoneIndexMapping_reserveExactly(LocalHashTable*
         slot->value = 0;
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserveExactly
 
 // @f4 0x141ab8060
 namespace ns_hkArrayBase_hkMatrix4f_reserveExactly {

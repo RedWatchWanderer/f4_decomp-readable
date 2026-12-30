@@ -10,7 +10,6 @@
 #include <assert.h>
 
 // @f4 0x1425e9150
-namespace ns_bnet_ConfigurationEntryString_ctor {
 // Bethesda.net growable string: an inline buffer that spills into a heap vector (layout as in Append 0x1425e9dc0).
 struct DynFixedString
 {
@@ -78,7 +77,6 @@ ConfigurationEntryString::ConfigurationEntryString(char* name, const char* value
 {
 }
 }
-}   // namespace ns_bnet_ConfigurationEntryString_ctor
 
 // @f4 0x1425e96b0
 namespace ns_bnet_ConfigurationEntryString_dtor {

@@ -13,7 +13,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413b4c40
-namespace ns_GameScript_BindBGSReferenceEffectTypeToScript {
 // src: STRING "VisualEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x3C and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSReferenceEffectTypeToScript(void** owner)
@@ -22,7 +21,6 @@ void GameScript_BindBGSReferenceEffectTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x3C, "VisualEffect");
 }
-}   // namespace ns_GameScript_BindBGSReferenceEffectTypeToScript
 
 // @f4 0x1413b4db0
 namespace ns_BGSBGSReferenceEffectBindings_lambda_caa65a6f_operator_call {
@@ -332,7 +330,6 @@ bool BSScript_NativeFunction3_HasStub_BGSReferenceEffect(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction3_HasStub_BGSReferenceEffect
 
 // @f4 0x1413b5640
-namespace ns_BSScript_SelfTraits_BGSReferenceEffect_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSReferenceEffect_IsValid();
@@ -344,7 +341,6 @@ bool NiObject::BSScript_SelfTraits_BGSReferenceEffect_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSReferenceEffect_IsValid
 
 // @f4 0x1413b5650
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSReferenceEffect {
@@ -618,7 +614,6 @@ void init_BSAttachTechniques_AttachTechniqueM_BGSBGSReferenceEffectBindings()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSBGSReferenceEffectBindings
 
 // @f4 0x142ad7d00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSReferenceEffectBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSReferenceEffectBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -626,7 +621,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSReferenceEffectBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSReferenceEffectBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSReferenceEffectBindings
 
 // @f4 0x142ad7d10
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSReferenceEffectBindings {
@@ -721,7 +715,6 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings
 
 // @f4 0x142bf8f20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSReferenceEffectBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -736,7 +729,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSReferenceEffectBindings
 
 // @f4 0x142bf8fa0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBGSReferenceEffectBindings {

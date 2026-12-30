@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c34200
-namespace ns_NiBoolInterpolator_Update_bool {
 extern unsigned char NiInterpolator_INVALID_BOOL;
 int __cdecl NiBoolKey_GenInterp(float fValue, void* uiArg1, unsigned int uiArg2, unsigned int uiArg3,
                                   void* pArg4, unsigned char ucArg5);
@@ -89,4 +88,3 @@ bool __thiscall BoolInterpolator::NiBoolInterpolator_Update_bool(float fValue, i
     return true;
 
 }
-}   // namespace ns_NiBoolInterpolator_Update_bool

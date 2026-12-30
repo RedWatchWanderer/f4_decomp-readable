@@ -10,7 +10,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1403607b0
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c1dcb444 {
 class TESModel
 {
 public:
@@ -333,4 +332,3 @@ typedef BSTScatterTableTraits<unsigned, unsigned, BSTScatterTableDefaultKVStorag
     BSTScatterTableDefaultHashPolicy<unsigned>, BSTScatterTableHeapAllocator<IdEntry>, 8> IdTraits;
 
 template void BSTScatterTableBase<IdTraits>::ForEachImpl(lambda_c1dcb44410c58d3568f01a458b617dd3&) const;
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c1dcb444

@@ -280,7 +280,6 @@ void NiIntegerExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bb55e0
-namespace ns_NiIntegerExtraData_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
 class DispatchInterface141bb55e0_2c {
 public:
@@ -301,7 +300,6 @@ uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }
-}   // namespace ns_NiIntegerExtraData_SaveBinary
 
 // @f4 0x141bb5630
 namespace ns_NiIntegerExtraData_IsEqual {

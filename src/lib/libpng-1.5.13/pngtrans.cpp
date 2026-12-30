@@ -14,7 +14,6 @@ void png_set_bgr(void* self)
 }
 
 // @f4 0x14247e400
-namespace ns_png_set_swap {
 // The object whose flag is raised.  src: reasoned name
 struct FlaggedObject {
     char pad00[0x15C];
@@ -29,10 +28,8 @@ void png_set_swap(FlaggedObject* self)
     if (self != NULL && self->kind == 0x10)
         self->flags |= 0x10;
 }
-}   // namespace ns_png_set_swap
 
 // @f4 0x14247e420
-namespace ns_png_set_packing {
 // src: reasoned - small state transition helper on a runtime object.
 
 struct AnimState
@@ -56,7 +53,6 @@ void png_set_packing(AnimState *self)
     self->flags |= 4u;
     self->nextStage = 8;
 }
-}   // namespace ns_png_set_packing
 
 // @f4 0x14247e440
 void png_set_packswap(uint64_t arg1)
@@ -148,7 +144,6 @@ void png_set_filler(DisplayState* state, uint16_t scale, uint32_t smoothing)
 }   // namespace ns_png_set_filler
 
 // @f4 0x14247e510
-namespace ns_png_set_add_alpha {
 struct ActorState {
     void* unk000;
     void* unk008;
@@ -262,7 +257,6 @@ void png_set_add_alpha(ActorState* state, uint16_t pose, int32_t mode)
         state->reaction = 2;
     state->stateFlags = flags | 0x1000000;
 }
-}   // namespace ns_png_set_add_alpha
 
 // @f4 0x14247e580
 namespace ns_png_set_swap_alpha {
@@ -332,7 +326,6 @@ DisplayResource* png_get_user_transform_ptr(const DisplayState* display)
 }   // namespace ns_png_get_user_transform_ptr
 
 // @f4 0x14247ebe0
-namespace ns_png_get_current_row_number {
 struct Header
 {
     uint8_t unknown000[0x20c];
@@ -345,7 +338,6 @@ uint32_t png_get_current_row_number(const Header* object)
         return object->unknown20c;
     return -1;
 }
-}   // namespace ns_png_get_current_row_number
 
 // @f4 0x14247ebf0
 namespace ns_png_get_current_pass_number {

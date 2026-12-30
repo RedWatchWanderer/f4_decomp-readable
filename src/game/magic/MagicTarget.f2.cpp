@@ -10,7 +10,6 @@
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
-namespace ns_MagicTarget_CheckAddiction {
 class Actor;
 class EffectItem;
 class TESFullName : public BaseFormComponent {
@@ -176,5 +175,4 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
   }
   return false;
 }
-}   // namespace ns_MagicTarget_CheckAddiction
 #pragma pop_macro("GetFormByNumericID")

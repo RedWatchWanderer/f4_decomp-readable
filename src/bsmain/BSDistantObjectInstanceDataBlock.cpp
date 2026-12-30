@@ -334,7 +334,6 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary
 
 // @f4 0x141d02b50
-namespace ns_BSDistantObjectInstanceDataBlock_LinkObject {
 void NiObject_LinkObject();
 
 void BSDistantObjectInstanceDataBlock_LinkObject(void)
@@ -342,7 +341,6 @@ void BSDistantObjectInstanceDataBlock_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_LinkObject
 
 // @f4 0x141d02b60
 void NiObject_RegisterStreamables();
@@ -532,7 +530,6 @@ void BSDistantObjectInstanceDataBlock_SaveBinary(Record* record, Stream* stream)
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 
 // @f4 0x141d02c30
-namespace ns_BSDistantObjectInstanceDataBlock_IsEqual {
 void NiObject_IsEqual();
 
 void BSDistantObjectInstanceDataBlock_IsEqual(void)
@@ -540,7 +537,6 @@ void BSDistantObjectInstanceDataBlock_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_IsEqual
 
 // @f4 0x141d02d00
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -553,7 +549,6 @@ void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
 }
 
 // @f4 0x141d02d10
-namespace ns_NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -570,10 +565,8 @@ uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t i
     *reinterpret_cast<uint64_t*>(is + 0x8) = (*reinterpret_cast<const uint64_t*>(is + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance
 
 // @f4 0x141d02d30
-namespace ns_NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance {
 class DispatchInterface_10 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -591,10 +584,8 @@ uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(uint64_t o
     *reinterpret_cast<uint64_t*>(os + 0x8) = (*reinterpret_cast<const uint64_t*>(os + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance
 
 // @f4 0x141d02d50
-namespace ns_NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance {
 class DispatchInterface_1a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -612,10 +603,8 @@ uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t k
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance
 
 // @f4 0x141d02d80
-namespace ns_NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance {
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -634,7 +623,6 @@ uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t a
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
-}   // namespace ns_NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance
 
 // @f4 0x141d02db0
 namespace ns_BSDistantObjectInstanceDataBlock_scalar_deleting_dtor {

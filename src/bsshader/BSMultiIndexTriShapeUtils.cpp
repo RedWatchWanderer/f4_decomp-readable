@@ -131,7 +131,6 @@ extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(Cls* s
 }   // namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty
 
 // @f4 0x1428418d0
-namespace ns_BSMultiIndexTriShapeUtils_ClearMultiIndexData {
 void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, Scratch* scratch);
 
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
@@ -140,7 +139,6 @@ void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* object)
     Scratch scratch;
     return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(object, &scratch);
 }
-}   // namespace ns_BSMultiIndexTriShapeUtils_ClearMultiIndexData
 
 // @f4 0x142841930
 namespace ns_BSMaterialObject_dtor {
@@ -703,7 +701,6 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(Object* object,
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty
 
 // @f4 0x1428422a0
-namespace ns_NiPointer_BSMultiIndexTriShape_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -737,7 +734,6 @@ RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, Ref
 
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiIndexTriShape_operator_assign
 
 // @f4 0x142842370
 namespace ns_BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call {

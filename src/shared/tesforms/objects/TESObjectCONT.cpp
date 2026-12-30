@@ -1513,7 +1513,6 @@ void* TESObjectCONT_GetOpenSound(Obj* self) { return self->m_value; }
 }   // namespace ns_TESObjectCONT_GetOpenSound
 
 // @f4 0x14033ac00
-namespace ns_TESObjectCONT_QShowOwner {
 // Reasoned: bit 2 of the signed flag byte at 0x149.
 struct TESObjectCONT_QShowOwner_Object
 {
@@ -1527,7 +1526,6 @@ uint32_t TESObjectCONT_QShowOwner_Object::TESObjectCONT_QShowOwner() const
 {
     return ((uint32_t)flags & 4) >> 2;
 }
-}   // namespace ns_TESObjectCONT_QShowOwner
 
 // @f4 0x14033ac10
 namespace ns_TESObjectCONT_SetCloseSound {
@@ -1540,7 +1538,6 @@ void TESObjectCONT_SetCloseSound(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20
-namespace ns_TESObjectCONT_SetOpenSound {
 class BGSVoiceType;
 
 class BGSTalkingActivator
@@ -1556,7 +1553,6 @@ void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
         *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
     objectVoiceType = voiceType;
 }
-}   // namespace ns_TESObjectCONT_SetOpenSound
 
 // @f4 0x14033ac30
 namespace ns_TESObjectCONT_SetTakeAllSound {
@@ -1589,14 +1585,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT
 
 // @f4 0x1429c5a60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT
 
 // @f4 0x1429c5a70
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1720,7 +1714,6 @@ void init_DefaultTakeAllSound()
 }   // namespace ns_init_DefaultTakeAllSound
 
 // @f4 0x1429c5bc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT {
 extern unsigned char EmptyIdentifierSC_TESObjectCONT[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1728,7 +1721,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectCONT, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT
 
 // @f4 0x1429c5bd0
 namespace ns_init_LootableChestKeyword_DO {

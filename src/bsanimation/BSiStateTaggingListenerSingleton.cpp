@@ -140,14 +140,12 @@ void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(void* object, Hold
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl
 
 // @f4 0x1416fd600
-namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor
 
 // @f4 0x1416fd610
 namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call {
@@ -285,7 +283,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton
 
 // @f4 0x142ae1000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton {
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingListenerSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -293,7 +290,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSiStateTaggingListenerSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton
 
 // @f4 0x142bfc890
 // Same code as 0x140043a30 (matched). Original name unknown.

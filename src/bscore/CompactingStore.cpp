@@ -70,17 +70,14 @@ namespace CompactingStore
 }   // namespace ns_CompactingStore_HandleType_Access
 
 // @f4 0x141b16c20
-namespace ns_CompactingStore_Accessor_ctor {
 TwoPointers* CompactingStore_Accessor_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_CompactingStore_Accessor_ctor
 
 // @f4 0x141b16c40
-namespace ns_CompactingStore_Accessor_ctor_StoreBlock {
 extern "C" {
     void* CompactingStore_Accessor_BeginStoreBlockAccess(void* param);
 }
@@ -95,7 +92,6 @@ TargetObject* CompactingStore_Accessor_ctor_StoreBlock(TargetObject* self, void*
     self->member_8 = CompactingStore_Accessor_BeginStoreBlockAccess(value);
     return self;
 }
-}   // namespace ns_CompactingStore_Accessor_ctor_StoreBlock
 
 // @f4 0x141b16ca0
 namespace ns_CompactingStore_Accessor_ctor_HandleType {
@@ -121,7 +117,6 @@ Pair* CompactingStore_Accessor_ctor_HandleType(Pair* pair, void* const* object)
 }   // namespace ns_CompactingStore_Accessor_ctor_HandleType
 
 // @f4 0x141b16ce0
-namespace ns_CompactingStore_Accessor_dtor {
 // src: reasoned; a held object with a reference count at +8
 struct Counted {
     void* vtable;            // 00
@@ -140,7 +135,6 @@ void CompactingStore_Accessor_dtor(const Holder* holder)
         _InterlockedDecrement(&object->refCount);
     }
 }
-}   // namespace ns_CompactingStore_Accessor_dtor
 
 // @f4 0x141b16d00
 namespace ns_CompactingStore_Accessor_operator_assign {
@@ -1299,7 +1293,6 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
 }   // namespace ns_CompactingStore_Store_GetHeapStats
 
 // @f4 0x141b17ea0
-namespace ns_CompactingStore_Store_ContainsBlockImpl {
 struct Pool {
     char unk000[0x28];
     const char* end;     // 28
@@ -1314,7 +1307,6 @@ bool CompactingStore_Store_ContainsBlockImpl(const Pool* pool, const char* addre
     return ((unsigned char)((unsigned char)(unsigned long long)address - (unsigned char)(unsigned long long)base) & 0xf) == 0
         && address >= base && address < pool->end;
 }
-}   // namespace ns_CompactingStore_Store_ContainsBlockImpl
 
 // @f4 0x141b17ed0
 namespace ns_CompactingStore_Store_RequestCompact {
@@ -1585,7 +1577,6 @@ void CompactingStore::Store::RemoveFreeBlock(BlockHeader* apFreeBlock, unsigned 
 }   // namespace ns_CompactingStore_Store_RemoveFreeBlock
 
 // @f4 0x141b18410
-namespace ns_CompactingStore_Store_InsertFreeBlock {
 struct FreeNode {
     void* unk0;
     FreeNode* prev;
@@ -1619,7 +1610,6 @@ void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size)
         ++self->count;
     }
 }
-}   // namespace ns_CompactingStore_Store_InsertFreeBlock
 
 // @f4 0x141b18620
 namespace ns_CompactingStore_Store_EndBatchDeallocate {
@@ -2229,7 +2219,6 @@ namespace CompactingStore
 }   // namespace ns_CompactingStore_Store_UpdateFree
 
 // @f4 0x141b18f80
-namespace ns_CompactingStore_Store_MergeBlockList {
 struct HeapBlock {
     size_t size;
     HeapBlock *previous;
@@ -2325,7 +2314,6 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
     }
     return result;
 }
-}   // namespace ns_CompactingStore_Store_MergeBlockList
 
 // @f4 0x141b192e0
 namespace ns_CompactingStore_Store_QBlockIsValid {
@@ -2775,12 +2763,10 @@ ChunkQueue::~ChunkQueue() {
 }   // namespace ns_BSTObjectArena_dtor_CompactingStore
 
 // @f4 0x141b19970
-namespace ns_CompactingStore_NoopMoveCallback_operator_call {
 // Does nothing (an empty override or callback).
 void CompactingStore_NoopMoveCallback_operator_call()
 {
 }
-}   // namespace ns_CompactingStore_NoopMoveCallback_operator_call
 
 // @f4 0x141b19980
 namespace ns_CompactingStore_HandleType_scalar_deleting_dtor {
@@ -3021,7 +3007,6 @@ uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const*
 }   // namespace ns_BSTObjectArena_Add_CompactingStore
 
 // @f4 0x141b19b80
-namespace ns_BSTObjectArena_Begin_CompactingStore {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3049,7 +3034,6 @@ Cursor* BSTObjectArena_Begin_CompactingStore(Container* container, Cursor* resul
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_CompactingStore
 
 // @f4 0x141b19bf0
 namespace ns_BSTObjectArena_Clear_CompactingStore {

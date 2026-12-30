@@ -625,7 +625,6 @@ void MovementControllerAI_PostUpdateSmallDelta(MovementControllerAI*)
 }   // namespace ns_MovementControllerAI_PostUpdateSmallDelta
 
 // @f4 0x1424ef0d0
-namespace ns_IMovementInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -636,10 +635,8 @@ void IMovementInterface_dtor(void* self)
 {
     *(void**)self = IMovementInterface_vftable;
 }
-}   // namespace ns_IMovementInterface_dtor
 
 // @f4 0x1424ef0f0
-namespace ns_IPipelineStageInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -650,10 +647,8 @@ void IPipelineStageInterface_dtor(void* self)
 {
     *(void**)self = IPipelineStageInterface_vftable;
 }
-}   // namespace ns_IPipelineStageInterface_dtor
 
 // @f4 0x1424ef110
-namespace ns_IMovementControllerDataTracker_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -664,10 +659,8 @@ void IMovementControllerDataTracker_dtor(void* self)
 {
     *(void**)self = IMovementControllerDataTracker_vftable;
 }
-}   // namespace ns_IMovementControllerDataTracker_dtor
 
 // @f4 0x1424ef130
-namespace ns_MovementControllerNullDataTracker_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -678,19 +671,15 @@ void MovementControllerNullDataTracker_dtor(void* self)
 {
     *(void**)self = IMovementControllerDataTracker_vftable;
 }
-}   // namespace ns_MovementControllerNullDataTracker_dtor
 
 // @f4 0x1424ef150
-namespace ns_MovementControllerNullDataTracker_TrackData {
 class MovementControllerNullDataTracker;
 
 void MovementControllerNullDataTracker_TrackData(MovementControllerNullDataTracker*)
 {
 }
-}   // namespace ns_MovementControllerNullDataTracker_TrackData
 
 // @f4 0x1424ef160
-namespace ns_IMovementQueryAnimDeltas_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -701,10 +690,8 @@ void IMovementQueryAnimDeltas_dtor(void* self)
 {
     *(void**)self = IMovementInterface_vftable;
 }
-}   // namespace ns_IMovementQueryAnimDeltas_dtor
 
 // @f4 0x1424ef180
-namespace ns_IMovementQueryDesiredDeltas_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -715,7 +702,6 @@ void IMovementQueryDesiredDeltas_dtor(void* self)
 {
     *(void**)self = IMovementInterface_vftable;
 }
-}   // namespace ns_IMovementQueryDesiredDeltas_dtor
 
 // @f4 0x1424ef1a0
 namespace ns_FindArbiterByNameFunctor {
@@ -2738,7 +2724,6 @@ ChunkQueue::~ChunkQueue() {
 }   // namespace ns_BSTObjectArena_dtor_ObstaclePolygon
 
 // @f4 0x1424f13c0
-namespace ns_MovementHandlerUpdateDataSmallDelta_dtor {
 extern "C" {
     void BSTObjectArena_dtor_ObstaclePolygon(void* param);
     void BSTObjectArena_dtor_ObstacleMovingSphere(void* param);
@@ -2748,7 +2733,6 @@ void MovementHandlerUpdateDataSmallDelta_dtor(void* self) {
     BSTObjectArena_dtor_ObstaclePolygon((uint8_t*)self + 0x40);
     BSTObjectArena_dtor_ObstacleMovingSphere(self);
 }
-}   // namespace ns_MovementHandlerUpdateDataSmallDelta_dtor
 
 // @f4 0x1424f13e0
 namespace ns_MovementUpdateDataLargeDelta_dtor {
@@ -2810,7 +2794,6 @@ void MovementUpdateDataSmallDelta_dtor(char* object)
 }   // namespace ns_MovementUpdateDataSmallDelta_dtor
 
 // @f4 0x1424f16d0
-namespace ns_RegisterWithController_MovementAgent_operator_call {
 struct MovementContext;
 struct MovementStage;
 
@@ -2840,7 +2823,6 @@ uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call
     stage->dispatch->setContext(stage, context);
     return 1;
 }
-}   // namespace ns_RegisterWithController_MovementAgent_operator_call
 
 // @f4 0x1424f16f0
 namespace ns_RegisterWithController_MovementArbiter_operator_call {
@@ -3720,10 +3702,8 @@ void BSTSmallArrayHeapAllocator_176_Allocate(void* apArg1, void* apArg2, void* a
 }   // namespace ns_BSTSmallArrayHeapAllocator_176_Allocate
 
 // @f4 0x1424f2190
-namespace ns_ArrayIndexMapping {
 // Returns the argument unchanged.
 int ArrayIndexMapping(int value) { return value; }
-}   // namespace ns_ArrayIndexMapping
 
 // @f4 0x1424f21a0
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear {
@@ -3754,7 +3734,6 @@ void ScratchArray::BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Cle
 }   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear
 
 // @f4 0x1424f21d0
-namespace ns_BSTArray_Clear_IMovementInterface {
 extern "C" {
 void BSFixedString_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
@@ -3804,7 +3783,6 @@ void SmallArr::ClearElements(bool freeMem) {
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_IMovementInterface
 
 // @f4 0x1424f2260
 namespace ns_BSTArray_Clear_MovementArbiter {
@@ -3847,7 +3825,6 @@ void BSTArray_Clear_MovementArbiter(RefObjectScrapArray* array, bool freeMemory)
 }   // namespace ns_BSTArray_Clear_MovementArbiter
 
 // @f4 0x1424f22e0
-namespace ns_BSTArray_Clear_ActiveAgentSmartPtr {
 struct RefObj
 {
     virtual void DeleteThis(int doFree);
@@ -3882,7 +3859,6 @@ void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
         count = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_ActiveAgentSmartPtr
 
 // @f4 0x1424f2370
 namespace ns_BSTArray_Clear_ActiveArbiterSmartPtr {
@@ -4192,12 +4168,10 @@ void BSTSmallArrayHeapAllocator_176_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_176_Deallocate
 
 // @f4 0x1424f2760
-namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1424f2770
 namespace ns_BSTArray_DestructItems_IMovementInterface {
@@ -4236,7 +4210,6 @@ void BSTArray_DestructItems_IMovementInterface(StringArray* object, uint32_t ind
 }   // namespace ns_BSTArray_DestructItems_IMovementInterface
 
 // @f4 0x1424f27c0
-namespace ns_BSTArray_DestructItems_MovementArbiter {
 // Base of reference-counted engine objects (NiRefObject).
 class NiRefObject
 {
@@ -4275,10 +4248,8 @@ void RefObjectArray::BSTArray_DestructItems_MovementArbiter(uint32_t first, uint
     for (uint32_t i = 0; i < count; ++i)
         item[i].~RefObjectPointer();
 }
-}   // namespace ns_BSTArray_DestructItems_MovementArbiter
 
 // @f4 0x1424f2810
-namespace ns_BSTArray_DestructItems_ActiveAgentSmartPtr {
 struct HkObject
 {
     virtual void Destroy(uint32_t flags);
@@ -4308,7 +4279,6 @@ void HkArray::BSTArray_DestructItems_MovementControllerAI(uint32_t first, uint32
         ++p;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_ActiveAgentSmartPtr
 
 // @f4 0x1424f2870
 namespace ns_BSTArray_DestructItems_ActiveArbiterSmartPtr {
@@ -4426,7 +4396,6 @@ bool ReserveInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t count) {
 }   // namespace ns_BSTArray_InitialReserve_ActiveArbiterSmartPtr
 
 // @f4 0x1424f29d0
-namespace ns_MovementControllerAI_KillArbiter {
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4507,7 +4476,6 @@ uint32_t MovementControllerAI_KillArbiter(uint64_t arArbiter)
     reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
     return 1;
 }
-}   // namespace ns_MovementControllerAI_KillArbiter
 
 // @f4 0x1424f2a20
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_MoveItems {
@@ -4686,7 +4654,6 @@ void ArrayStorage::BSTArray_Remove_IMovementInterface(unsigned int aiIndex, unsi
 }   // namespace ns_BSTArray_Remove_IMovementInterface
 
 // @f4 0x1424f2e20
-namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_RemoveFast {
 void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -4696,7 +4663,6 @@ void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_RemoveFast(void* 
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x10);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x1424f2e80
 namespace ns_BSTArray_RemoveFast_ActiveAgentSmartPtr {
@@ -4947,7 +4913,6 @@ int TupleFirstIndexMapping(void* p) { return *(int*)p; }
 }   // namespace ns_TupleFirstIndexMapping
 
 // @f4 0x1424f3210
-namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -4966,7 +4931,6 @@ extern "C" uint64_t* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAll
     }
     return dest;
 }
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_begin
 
 // @f4 0x1424f3230
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_end {

@@ -11,7 +11,6 @@
 #include "types/BSAnimNoteListener.h"
 
 // @f4 0x141c0c3c0
-namespace ns_NiControllerManager_RegisterStreamables {
 class NiAVObject;
 class NiCloningProcess;
 class NiStream;
@@ -236,4 +235,3 @@ bool NiControllerManager::RegisterStreamables(NiStream& kStream)
 
     return true;
 }
-}   // namespace ns_NiControllerManager_RegisterStreamables

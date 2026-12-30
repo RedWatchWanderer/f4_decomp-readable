@@ -181,7 +181,6 @@ bool hkbTestIdSelector::canSelect(hkbNodeType nodeType)
 }   // namespace ns_hkbTestIdSelector_canSelect
 
 // @f4 0x141def6d0
-namespace ns_hkbTestIdSelector_selectCustomId {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -191,7 +190,6 @@ public:
 int BGSActionData::hkbTestIdSelector_selectCustomId() {
     return 0;
 }
-}   // namespace ns_hkbTestIdSelector_selectCustomId
 
 // @f4 0x142b05380
 extern unsigned char hkbTestIdSelectorClass_Members[];

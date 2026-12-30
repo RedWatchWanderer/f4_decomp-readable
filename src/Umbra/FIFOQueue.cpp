@@ -7,7 +7,6 @@
 #include <stddef.h>
 
 // @f4 0x1428e4f30
-namespace ns_Umbra_FIFOQueue_ctor {
 namespace Umbra
 {
 
@@ -100,10 +99,8 @@ Array::Array(ArrayAllocator* allocator, int capacity)
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_FIFOQueue_ctor
 
 // @f4 0x1428e6190
-namespace ns_Umbra_FIFOQueue_dtor {
 class Allocator {
 public:
     virtual void Unk00();
@@ -123,4 +120,3 @@ void Umbra_FIFOQueue_dtor(Buffer* buffer)
         buffer->allocator->Deallocate(data - 0x10);
     }
 }
-}   // namespace ns_Umbra_FIFOQueue_dtor

@@ -1508,7 +1508,6 @@ void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, u
 }   // namespace ns_BSTArray_ConstructItems_HolotapeSaveData
 
 // @f4 0x140b84050
-namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415 {
 struct Manager;
 struct Lock {
     uint32_t owningThread;
@@ -1566,10 +1565,8 @@ void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* va
         }
     }
 }
-}   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415
 
 // @f4 0x140b84960
-namespace ns_TMenuFactory_CreateMenu_TerminalHolotapeMenu {
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct Allocator
@@ -1634,7 +1631,6 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
     }
     return result;
 }
-}   // namespace ns_TMenuFactory_CreateMenu_TerminalHolotapeMenu
 
 // @f4 0x140b84a20
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems {

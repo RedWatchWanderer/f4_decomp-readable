@@ -628,7 +628,6 @@ uint32_t BSCRC32_CRC_NiPoint3(Object* object, uint32_t value)
 }   // namespace ns_BSCRC32_CRC_NiPoint3
 
 // @f4 0x14027d490
-namespace ns_BSCRC32_CRC_NiPoint3_BSIntToType_12 {
 
 // class key unknown (no RTTI)
 
@@ -649,7 +648,6 @@ uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& data, uint32_t seed, BSIntToType<1
     BSCRC32_GenerateCRC(result, &data, 12, seed);
     return result;
 }
-}   // namespace ns_BSCRC32_CRC_NiPoint3_BSIntToType_12
 
 // @f4 0x14027d4f0
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructItems_NiPoint3 {

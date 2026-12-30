@@ -496,12 +496,10 @@ void BSShadowLight_SetGodrayEmitter(Obj* self, unsigned char v) { self->m_value 
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
 // @f4 0x1428c9aa0
-namespace ns_BSShadowLight_QIsGodrayEmitter {
 uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1dc);
 }
-}   // namespace ns_BSShadowLight_QIsGodrayEmitter
 
 // @f4 0x1428c9ab0
 void BSShadowLight_SetGodrayIntensity(void* self, float value)
@@ -510,12 +508,10 @@ void BSShadowLight_SetGodrayIntensity(void* self, float value)
 }
 
 // @f4 0x1428c9ac0
-namespace ns_BSShadowLight_QGodrayIntensity {
 float BSShadowLight_QGodrayIntensity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e0);
 }
-}   // namespace ns_BSShadowLight_QGodrayIntensity
 
 // @f4 0x1428c9ad0
 void BSShadowLight_SetGodrayNearClipDistance(void* self, float value)
@@ -524,12 +520,10 @@ void BSShadowLight_SetGodrayNearClipDistance(void* self, float value)
 }
 
 // @f4 0x1428c9ae0
-namespace ns_BSShadowLight_QGodrayNearClipDistance {
 float BSShadowLight_QGodrayNearClipDistance(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e4);
 }
-}   // namespace ns_BSShadowLight_QGodrayNearClipDistance
 
 // @f4 0x1428c9af0
 namespace ns_BSShadowLight_SetGodrayGridResolution {
@@ -596,7 +590,6 @@ bool BSShadowLight_lambda_3e471345_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl
 
 // @f4 0x1428c9c00
-namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -615,7 +608,6 @@ RecordArray* BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor(Rec
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1428c9c20
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor {
@@ -946,7 +938,6 @@ int BSShadowLight_GetPassExtraParam(const BSShadowLight*)
 }   // namespace ns_BSShadowLight_GetPassExtraParam
 
 // @f4 0x1428ca050
-namespace ns_BSShadowLight_GetProjection {
 struct BSShadowLight_GetProjection_Struct {
     uint8_t unk000[0x198];
     uint8_t* array;
@@ -964,4 +955,3 @@ extern "C" void BSShadowLight_GetProjection(BSShadowLight_GetProjection_Struct* 
     _mm_store_ps(reinterpret_cast<float*>(out + 0x20), v2);
     _mm_store_ps(reinterpret_cast<float*>(out + 0x30), v3);
 }
-}   // namespace ns_BSShadowLight_GetProjection

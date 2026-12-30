@@ -257,11 +257,9 @@ void MovementStateTweener_UnregisterWithController(Object* apArg1)
 }   // namespace ns_MovementStateTweener_UnregisterWithController
 
 // @f4 0x14254d940
-namespace ns_MovementStateTweener_GetBaseMovementState {
 void* MovementStateTweener_GetBaseMovementState(void* self) {
     return *(void**)((char*)self - 8);
 }
-}   // namespace ns_MovementStateTweener_GetBaseMovementState
 
 // @f4 0x14254d950
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -540,7 +538,6 @@ void MovementStateTweener::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 }   // namespace ns_MovementStateTweener_DoGetEulerAngles
 
 // @f4 0x14254df90
-namespace ns_MovementStateTweener_DoGetAnimationSpeed {
 struct ContainerAllocatorFunctor {
     virtual void unk00();
     virtual void unk08();
@@ -558,10 +555,8 @@ void MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
     ContainerAllocatorFunctor* functor = *(ContainerAllocatorFunctor**)((uint8_t*)allocator - 8);
     functor->unk30();
 }
-}   // namespace ns_MovementStateTweener_DoGetAnimationSpeed
 
 // @f4 0x14254dfb0
-namespace ns_MovementStateTweener_DoGetCurrentSpeed {
 // An object with at least eight virtual functions.
 struct VirtualOwner {
     virtual void unk00();
@@ -580,7 +575,6 @@ void MovementStateTweener_DoGetCurrentSpeed(char* self)
     VirtualOwner* owner = *(VirtualOwner**)(self - 8);
     owner->unk38();
 }
-}   // namespace ns_MovementStateTweener_DoGetCurrentSpeed
 
 // @f4 0x14254dfd0
 namespace ns_MovementStateTweener_DoGetRotationSpeed {
@@ -1151,7 +1145,6 @@ MovementStateTweener* CreateMovementStateTweener()
 
 // @f4 0x14254e6a0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1162,7 +1155,6 @@ void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, Movemen
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3eec0
@@ -1220,7 +1212,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener
 
 // @f4 0x142c03c20
-namespace ns_atexit_autoRegisterMovementStateTweener {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1230,7 +1221,6 @@ void atexit_autoRegisterMovementStateTweener()
 {
     autoRegisterMovementStateTweener = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementStateTweener
 
 // @f4 0x142c03c30
 // Same code as 0x142a62da0 (matched). Original name unknown.

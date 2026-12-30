@@ -6,7 +6,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x14002d460
-namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -73,7 +72,6 @@ inline EventSourceSingleton::EventSourceSingleton() {
 BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor
 
 // @f4 0x14002e8e0
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems {

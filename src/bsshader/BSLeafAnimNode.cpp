@@ -52,7 +52,6 @@ void BSLeafAnimNode_CopyMembers(void)
 }   // namespace ns_BSLeafAnimNode_CopyMembers
 
 // @f4 0x1427d3950
-namespace ns_BSLeafAnimNode_LoadBinary {
 void NiNode_LoadBinary();
 
 void BSLeafAnimNode_LoadBinary(void)
@@ -60,10 +59,8 @@ void BSLeafAnimNode_LoadBinary(void)
     NiNode_LoadBinary();
     return;
 }
-}   // namespace ns_BSLeafAnimNode_LoadBinary
 
 // @f4 0x1427d3960
-namespace ns_BSLeafAnimNode_LinkObject {
 void NiNode_LinkObject();
 
 void BSLeafAnimNode_LinkObject(void)
@@ -71,7 +68,6 @@ void BSLeafAnimNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_BSLeafAnimNode_LinkObject
 
 // @f4 0x1427d3970
 unsigned char NiNode_RegisterStreamables();
@@ -83,7 +79,6 @@ bool BSLeafAnimNode_RegisterStreamables()
 }
 
 // @f4 0x1427d3990
-namespace ns_BSLeafAnimNode_SaveBinary {
 void NiNode_SaveBinary();
 
 void BSLeafAnimNode_SaveBinary(void)
@@ -91,10 +86,8 @@ void BSLeafAnimNode_SaveBinary(void)
     NiNode_SaveBinary();
     return;
 }
-}   // namespace ns_BSLeafAnimNode_SaveBinary
 
 // @f4 0x1427d39a0
-namespace ns_BSLeafAnimNode_IsEqual {
 void NiNode_IsEqual();
 
 void BSLeafAnimNode_IsEqual(void)
@@ -102,7 +95,6 @@ void BSLeafAnimNode_IsEqual(void)
     NiNode_IsEqual();
     return;
 }
-}   // namespace ns_BSLeafAnimNode_IsEqual
 
 // @f4 0x1427d39b0
 namespace ns_BSLeafAnimNode_CreateObject {
@@ -205,7 +197,6 @@ void BSLeafAnimNode_dtor(DispatchObject* self)
 }
 
 // @f4 0x1427d3b10
-namespace ns_BSLeafAnimNode_OnVisible {
 // src: modding community (NiPoint3, NiBound: center and radius)
 struct LeafAnimPoint3 {
     float x;
@@ -263,10 +254,8 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
     }
     BSFadeNode_OnVisible_NiCullingProcess(node, data);
 }
-}   // namespace ns_BSLeafAnimNode_OnVisible
 
 // @f4 0x1427d3bc0
-namespace ns_BSLeafAnimNode_GetAdjustedAmplitude {
 extern float BSLeafAnimNode_fWindNoise;
 struct Object {
     char pad00[0x1c4];
@@ -278,7 +267,6 @@ float BSLeafAnimNode_GetAdjustedAmplitude(Object* object)
 {
     return BSLeafAnimNode_fWindNoise * object->value;
 }
-}   // namespace ns_BSLeafAnimNode_GetAdjustedAmplitude
 
 // @f4 0x1427d3be0
 namespace ns_CreateNS_BSLeafAnimNode_Create {

@@ -94,7 +94,6 @@ void BSResource::RegisterDBForExtension(unsigned int extension, IEntryDB* databa
 }   // namespace ns_BSResource_RegisterDBForExtension
 
 // @f4 0x141b7d3f0
-namespace ns_BSResource_GetStream {
 struct Service;
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Service* service);
 
@@ -116,7 +115,6 @@ uint32_t BSResource_GetStream(Request* request, Reply* reply)
 {
     return !BSResource_SDirectory2_Retrieve_ID_Stream(BSResource_SDirectory2_GetReader().service, request, reply);
 }
-}   // namespace ns_BSResource_GetStream
 
 // @f4 0x141b7d4b0
 namespace ns_BSResource_GetInfoAndLocation {
@@ -634,7 +632,6 @@ uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(Ob
 }   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor
 
 // @f4 0x141b7fa20
-namespace ns_BSResource_TraverseNameTextList_lambda_6be0af57 {
 extern "C" {
 extern uint8_t BSResource_LocationTree_vftable[];
 extern uint8_t BSResource_RegisterPrefix_Traverser_vftable[];
@@ -742,7 +739,6 @@ void RegisterResourcePrefixes(const char* str, RegisterPrefixCtx* ctx) {
         }
     }
 }
-}   // namespace ns_BSResource_TraverseNameTextList_lambda_6be0af57
 
 // @f4 0x141b7fb70
 namespace ns_BSResource_TraverseNameTextList_lambda_b53adc36 {

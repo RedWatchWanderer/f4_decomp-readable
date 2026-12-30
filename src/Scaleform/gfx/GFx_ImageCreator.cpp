@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x1422fcdb4
-namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_vector_deleting_dtor {
 namespace Scaleform {
 namespace GFx {
 
@@ -34,7 +33,6 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<Scaleform::GFx::ImageFileHandlerRegistry>();
-}   // namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_vector_deleting_dtor
 
 // @f4 0x1422fcdc0
 namespace ns_Scaleform_GFx_ImageCreator_scalar_deleting_dtor {
@@ -140,7 +138,6 @@ void* Object::Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor(int ap
 }   // namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor
 
 // @f4 0x1422fcea0
-namespace ns_Scaleform_GFx_ImageCreator_CreateImage {
 struct SourceData
 {
     uint32_t unk00;
@@ -194,7 +191,6 @@ void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, 
     param.unk20 = (source->unk14 == 3) ? 9 : 0;
     target->unk60(&param);
 }
-}   // namespace ns_Scaleform_GFx_ImageCreator_CreateImage
 
 // @f4 0x1422fd360
 // Name unknown; returns zero.

@@ -11,7 +11,6 @@
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaQuantizedAnimationBuilder_identifyRotations {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaQuantizedAnimationCtor
 #define g_vectorfConstants g_vectorfConstants_2
@@ -67,7 +66,6 @@ void hkaQuantizedAnimationBuilder::identifyRotations(hkUint16 track, hkUint16 bo
     s.m_value.m_vec.normalize<4>();
     staticElementsOut.pushBack(s);
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_identifyRotations
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

@@ -44,7 +44,6 @@ bool BGSReconstructFormsInAllFilesMap_lambda_4b841932_operator_call(void* contex
 }   // namespace ns_BGSReconstructFormsInAllFilesMap_lambda_4b841932_operator_call
 
 // @f4 0x140cd7b80
-namespace ns_BGSReconstructFormsInAllFilesMap_ctor {
 void BGSConstructFormsInAllFilesMap_ctor(void* apThis);
 
 void* BGSReconstructFormsInAllFilesMap_ctor(void* apThis)
@@ -52,7 +51,6 @@ void* BGSReconstructFormsInAllFilesMap_ctor(void* apThis)
 	BGSConstructFormsInAllFilesMap_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSReconstructFormsInAllFilesMap_ctor
 
 // @f4 0x140cd7ba0
 void BGSConstructFormsInAllFilesMap_dtor();
@@ -64,7 +62,6 @@ void BGSReconstructFormsInAllFilesMap_dtor(void)
 }
 
 // @f4 0x140cd7bb0
-namespace ns_BGSReconstructFormsInAllFilesMap_ReconstructForms {
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;   // thread flags
 
 struct ScopedThreadFlag
@@ -90,10 +87,8 @@ void Owner::BGSReconstructFormsInAllFilesMap_ReconstructForms(void* arg) throw()
     BGSConstructFormsInAllFilesMap_ConstructForms(this, arg);
     BGSConstructedForms_ForEach(member, BGSReconstructFormsInAllFilesMap_InitReconstructedForm);
 }
-}   // namespace ns_BGSReconstructFormsInAllFilesMap_ReconstructForms
 
 // @f4 0x140cd7c10
-namespace ns_BGSReconstructFormsInAllFilesMap_InitReconstructedForm {
 class Actor;
 class TESForm;
 class TESObjectREFR;
@@ -125,7 +120,6 @@ BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedFo
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_BGSReconstructFormsInAllFilesMap_InitReconstructedForm
 
 // @f4 0x140cd7cb0
 namespace ns_BGSReconstructFormsInAllFilesMap_lambda_692d05bb_operator_call {
@@ -244,7 +238,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRec
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c180
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSReconstructFormsInAllFilesMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -252,7 +245,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c190
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap();
@@ -334,7 +326,6 @@ void init_DEG_1_BGSReconstructFormsInAllFilesMap()
 }   // namespace ns_init_DEG_1_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap {
 extern unsigned char EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -342,7 +333,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c230
 extern float fHk2BSScaleSC_BGSReconstructFormsInAllFilesMap; // the divisor setting
@@ -416,7 +406,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSReconstructFormsInAllFilesMap()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142bd7e10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -431,7 +420,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142bd7e70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap {

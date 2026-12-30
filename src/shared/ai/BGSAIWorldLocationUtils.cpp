@@ -150,7 +150,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocat
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationUtils
 
 // @f4 0x142a55fa0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationUtils {
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -158,7 +157,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIWorldLocationUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationUtils
 
 // @f4 0x142bb8390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationUtils {

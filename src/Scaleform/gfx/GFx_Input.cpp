@@ -317,7 +317,6 @@ Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(Owner* owner, int ind
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent
 
 // @f4 0x14220af20
-namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseMove {
 struct Slot
 {
     uint32_t x;
@@ -340,7 +339,6 @@ void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t 
         container->slots[index].y = value->y;
     }
 }
-}   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseMove
 
 // @f4 0x14220af60
 namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseWheel {
@@ -1920,7 +1918,6 @@ void MouseState::UpdateState(const InputEventsQueue::QueueEntry& qe)
 }   // namespace ns_Scaleform_GFx_MouseState_UpdateState
 
 // @f4 0x142b1b100
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Input {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1936,4 +1933,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Input()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Input

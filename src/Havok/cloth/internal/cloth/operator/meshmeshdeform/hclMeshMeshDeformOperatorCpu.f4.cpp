@@ -8,7 +8,6 @@
 
 // @f4 0x141eb2270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclMeshMeshDeformOperator_executeCpu {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkMonitorStream;
@@ -279,5 +278,4 @@ void hclMeshMeshDeformOperator::executeCpu(const hclBuffer& inputMesh, const hcl
         hkMonitorStream::getInstancePtr()->addTimer("Et");
     }
 }
-}   // namespace ns_hclMeshMeshDeformOperator_executeCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -59,11 +59,9 @@ SettingT<INISettingCollection> fRThumbDeadzoneMax_G("fRThumbDeadzoneMax:Controls
 SettingT<INISettingCollection> fRThumbDeadzone_G("fRThumbDeadzone:Controls", 0.25f);
 
 // @f4 0x142bfdb50
-namespace ns_atexit_fThumbstickRepeatLong {
 // src: PC_PDB_2019 0x142aed990: fThumbstickRepeatLong. One definition, two functions: its dynamic initializer 0x142aed990 and its atexit
 // destructor 0x142bfdb50.
 SettingT<INISettingCollection> fThumbstickRepeatLong("fThumbstickRepeatLong:Controls", 0.5f);
-}   // namespace ns_atexit_fThumbstickRepeatLong
 
 // @f4 0x142bfdb90
 // src: PC_PDB_2019 0x142aeda00: fThumbstickRepeatShort. One definition, two functions: its dynamic initializer 0x142aeda00 and its atexit
@@ -71,11 +69,9 @@ SettingT<INISettingCollection> fThumbstickRepeatLong("fThumbstickRepeatLong:Cont
 SettingT<INISettingCollection> fThumbstickRepeatShort("fThumbstickRepeatShort:Controls", 0.1f);
 
 // @f4 0x142bfdbd0
-namespace ns_atexit_fTriggerDeadzone_G {
 // src: PC_PDB_2019 0x142aeda70: fTriggerDeadzone_G. One definition, two functions: its dynamic initializer 0x142aeda70 and its atexit
 // destructor 0x142bfdbd0.
 SettingT<INISettingCollection> fTriggerDeadzone_G("fTriggerDeadzone:Controls", 0.05f);
-}   // namespace ns_atexit_fTriggerDeadzone_G
 
 // @f4 0x142bfdc10
 // src: PC_PDB_2019 0x142aedae0: uRepeatsUntilShort. One definition, two functions: its dynamic initializer 0x142aedae0 and its atexit

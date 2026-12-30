@@ -38,7 +38,6 @@ PairB220* TESAmmo_lambda_3763db3e_ctor(PairB220* self, void* first, void* second
 }   // namespace ns_TESAmmo_lambda_3763db3e_ctor
 
 // @f4 0x14030c580
-namespace ns_TESAmmo_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,7 +60,6 @@ bool HolderStub::TESAmmo_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESAmmo_lambda_3763db3e_operator_call
 
 // @f4 0x14030c5c0
 namespace ns_TESAmmo_lambda_b4f61d57_ctor {
@@ -81,7 +79,6 @@ PairB220* TESAmmo_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second
 }   // namespace ns_TESAmmo_lambda_b4f61d57_ctor
 
 // @f4 0x14030c5e0
-namespace ns_TESAmmo_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -105,10 +102,8 @@ int TESAmmo_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_TESAmmo_lambda_b4f61d57_operator_call
 
 // @f4 0x14030c640
-namespace ns_TESAmmo_lambda_8070c6ed_operator_call {
 // TESAmmo_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -138,7 +133,6 @@ uint32_t Callback::TESAmmo_lambda_8070c6ed_operator_call(void* a_key, Item* a_it
     }
     return 1;
 }
-}   // namespace ns_TESAmmo_lambda_8070c6ed_operator_call
 
 // @f4 0x14030c880
 namespace ns_TESAmmo_dtor {
@@ -200,7 +194,6 @@ void TESAmmo_dtor(uint64_t *self)
 }   // namespace ns_TESAmmo_dtor
 
 // @f4 0x14030ca10
-namespace ns_TESAmmo_InitializeData {
 extern "C" void BGSLocalizedString_SetString(void* p, int zero);
 
 struct Blk {
@@ -226,7 +219,6 @@ void TESAmmo_InitializeData(Self* self)
     BGSLocalizedString_SetString(&self->b5.f38, 0);
     ((LocalCb*)((char*)self + 0x180))->invoke();
 }
-}   // namespace ns_TESAmmo_InitializeData
 
 // @f4 0x14030ca60
 namespace ns_TESAmmo_Load {
@@ -528,7 +520,6 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
 }   // namespace ns_TESAmmo_InitItemImpl
 
 // @f4 0x14030d040
-namespace ns_TESAmmo_Clone3D {
 class NiAVObject;
 
 class NiNodeController {
@@ -683,10 +674,8 @@ void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
         bhkUtilFunctions_MoveFirstCollisionObjectToRoot(*root, 0);
     }
 }
-}   // namespace ns_TESAmmo_Clone3D
 
 // @f4 0x14030d0f0
-namespace ns_TESAmmo_GetDefaultKeyword {
 // TESAmmo_GetDefaultKeyword: the pointer at +0x750 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -933,7 +922,6 @@ void* TESAmmo_GetDefaultKeyword()
 {
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
-}   // namespace ns_TESAmmo_GetDefaultKeyword
 
 // @f4 0x14030d110
 namespace ns_TESAmmo_GetInventoryAmmoTotal {
@@ -1014,7 +1002,6 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
 }   // namespace ns_TESAmmo_GetInventoryAmmoTotal
 
 // @f4 0x14030d220
-namespace ns_TESAmmo_GetReloadsWithAmmoRef {
 extern "C" {
     extern void* AmmoJunkJet_DO_pForm;
     extern void* AmmoSyringer_DO_pForm;
@@ -1032,7 +1019,6 @@ extern "C" bool TESAmmo_GetReloadsWithAmmoRef(void* self)
 
     return false;
 }
-}   // namespace ns_TESAmmo_GetReloadsWithAmmoRef
 
 // @f4 0x14030d250
 namespace ns_TESAmmo_SaveGame {
@@ -1167,7 +1153,6 @@ unsigned int TESAmmo_GetFilledSlotsImpl(const TESAmmo*)
 }   // namespace ns_TESAmmo_GetFilledSlotsImpl
 
 // @f4 0x14030d330
-namespace ns_TESAmmo_GetDesirability {
 float GamePlayFormulas_GetActorAmmoDesirability(uint16_t value); // a 16-bit value as a float
 
 // Reasoned: the float at 0x170 rounded through a 16-bit integer.
@@ -1183,7 +1168,6 @@ float TESAmmo_GetDesirability_Object::TESAmmo_GetDesirability() const
 {
     return GamePlayFormulas_GetActorAmmoDesirability((uint16_t)value);
 }
-}   // namespace ns_TESAmmo_GetDesirability
 
 // @f4 0x14030d350
 namespace ns_TESAmmo_ClearData {
@@ -1202,7 +1186,6 @@ void TESAmmo_ClearData(Obj* self) { self->m_base.target(); }
 }   // namespace ns_TESAmmo_ClearData
 
 // @f4 0x14030d370
-namespace ns_TESAmmo_lambda_6d0ff646_ctor {
 class StandIn {
 public:
     void* ptr1;
@@ -1218,7 +1201,6 @@ void* TESAmmo_lambda_6d0ff646_ctor(void* rcx, void* rdx, void* r8, void* r9)
     obj->ptr3 = r9;
     return rcx;
 }
-}   // namespace ns_TESAmmo_lambda_6d0ff646_ctor
 
 // @f4 0x14030d390
 namespace ns_TESAmmo_lambda_6d0ff646_operator_call {
@@ -2295,7 +2277,6 @@ ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESAmmo_44_dtor
 
 // @f4 0x14030e240
-namespace ns_bhkUtilFunctions_SystemIndexData_dtor {
 extern "C" {
     void BSScrapArrayAllocator_Deallocate(void* param);
     void BSTArrayBase_dtor(void* param);
@@ -2318,7 +2299,6 @@ void bhkUtilFunctions_SystemIndexData_dtor(TargetObject* self) {
 
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
-}   // namespace ns_bhkUtilFunctions_SystemIndexData_dtor
 
 // @f4 0x14030e330
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -2678,7 +2658,6 @@ void* ConcreteFormFactory_TESAmmo_44_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName
 
 // @f4 0x14030e7d0
-namespace ns_TESAmmo_GetIsPlayable {
 // Reasoned: true while bit 1 of the flag byte at 0x16c is clear.
 struct TESAmmo_GetIsPlayable_Object
 {
@@ -2695,7 +2674,6 @@ bool TESAmmo_GetIsPlayable_Object::TESAmmo_GetIsPlayable() const
 {
     return IsBit1() ? false : true;
 }
-}   // namespace ns_TESAmmo_GetIsPlayable
 
 // @f4 0x14030e7e0
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectCategory {
@@ -2901,14 +2879,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
 // @f4 0x1429c3120
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo
 
 // @f4 0x1429c3130
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo {
@@ -2967,7 +2943,6 @@ void init_AmmoSyringer_DO()
 }   // namespace ns_init_AmmoSyringer_DO
 
 // @f4 0x1429c31e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESAmmo {
 extern unsigned char EmptyIdentifierSC_TESAmmo[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2975,7 +2950,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESAmmo()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESAmmo, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESAmmo
 
 // @f4 0x1429c31f0
 namespace ns_init_NotJunkJetAmmo_DO {
@@ -3022,7 +2996,6 @@ void init_sAmmoFactory()
 }   // namespace ns_init_sAmmoFactory
 
 // @f4 0x142b63ad0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3037,7 +3010,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
 // @f4 0x142b63b30
 // Same code as 0x140043a30 (matched). Original name unknown.

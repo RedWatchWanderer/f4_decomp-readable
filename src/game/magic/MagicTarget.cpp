@@ -3541,7 +3541,6 @@ bool MagicTarget::AddTarget(AddTargetData &arData) {
 }   // namespace ns_MagicTarget_AddTarget
 
 // @f4 0x140c6cc60
-namespace ns_MagicTarget_GetTargetAsActor {
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3558,7 +3557,6 @@ uint64_t MagicTarget_GetTargetAsActor(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_MagicTarget_GetTargetAsActor
 
 // @f4 0x140c6cc90
 namespace ns_MagicTarget_EvaluateSpellConditions {
@@ -3805,7 +3803,6 @@ bool MagicTarget::IsAddicted(AlchemyItem* apAddictedToPotion)
 }   // namespace ns_MagicTarget_IsAddicted
 
 // @f4 0x140c6d130
-namespace ns_MagicTarget_TransferEffect {
 // Reasoned: runs the operation only with both arguments present.
 struct MagicTarget_TransferEffect_Owner
 {
@@ -3818,7 +3815,6 @@ void MagicTarget_TransferEffect_Owner::MagicTarget_TransferEffect(void* a, void*
     if (a && b)
         MagicTarget_QueueTransferEffect(a, b);
 }
-}   // namespace ns_MagicTarget_TransferEffect
 
 // @f4 0x140c6d150
 namespace ns_MagicTarget_FindEffect_MagicItem {
@@ -3959,7 +3955,6 @@ unsigned __int64 MagicTarget_FindEffect(Object* apThis, unsigned int auiArg1, un
 }   // namespace ns_MagicTarget_FindEffect_EffectArchetypes
 
 // @f4 0x140c6d260
-namespace ns_MagicTarget_GetMagicTargetFormID {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t MagicTarget_GetMagicTargetFormID(char* self)
 {
@@ -3974,7 +3969,6 @@ uint32_t MagicTarget_GetMagicTargetFormID(char* self)
     uint32_t value5 = *reinterpret_cast<uint32_t*>((result4 + 0x14));
     return value5;
 }
-}   // namespace ns_MagicTarget_GetMagicTargetFormID
 
 // @f4 0x140c6d2a0
 namespace ns_MagicTarget_GetMagicTargetByNumericID {
@@ -4022,14 +4016,12 @@ void MagicTarget_InvalidateCommandedActorEffect(MagicTarget* object)
 }   // namespace ns_MagicTarget_InvalidateCommandedActorEffect
 
 // @f4 0x140c6d370
-namespace ns_MagicTarget_CheckResistance {
 extern float real_3f800000;
 
 float MagicTarget_CheckResistance()
 {
     return real_3f800000;
 }
-}   // namespace ns_MagicTarget_CheckResistance
 
 // @f4 0x140c6d380
 namespace ns_MagicTarget_AdjustResistedEffects {
@@ -6258,7 +6250,6 @@ int Collector::MagicTarget_lambda_b810f9f5_operator_call(Object** pobj)
 }   // namespace ns_MagicTarget_lambda_b810f9f5_operator_call
 
 // @f4 0x140c6f0a0
-namespace ns_MagicTarget_lambda_f674adc1_operator_call {
 struct TargetObject
 {
     virtual ~TargetObject();
@@ -6282,10 +6273,8 @@ uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetO
     *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->Check());
     return *holder->found ? 0 : 1;
 }
-}   // namespace ns_MagicTarget_lambda_f674adc1_operator_call
 
 // @f4 0x140c6f100
-namespace ns_GetTargetObjectReference {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GetTargetObjectReference(char* arMagicTarget)
 {
@@ -6301,7 +6290,6 @@ void GetTargetObjectReference(char* arMagicTarget)
     char* value4 = *reinterpret_cast<char**>(arMagicTarget);
     (*reinterpret_cast<void (***)(char*)>(arMagicTarget))[2](arMagicTarget);
 }
-}   // namespace ns_GetTargetObjectReference
 
 // @f4 0x140c6f150
 namespace ns_MagicTarget_lambda_4204faf8_operator_call {
@@ -6354,7 +6342,6 @@ uint32_t EffectRefresher::MagicTarget_lambda_4204faf8_operator_call(ActiveEffect
 }   // namespace ns_MagicTarget_lambda_4204faf8_operator_call
 
 // @f4 0x140c6f230
-namespace ns_MagicTarget_lambda_028c0d67_operator_call {
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6385,7 +6372,6 @@ uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t self, uint64_t arspE
     reinterpret_cast<DispatchInterface_24*>(value1)->Invoke(value4, arbShouldDelete, self);
     return 1;
 }
-}   // namespace ns_MagicTarget_lambda_028c0d67_operator_call
 
 // @f4 0x140c6f280
 namespace ns_MagicTarget_lambda_644f30d0_operator_call {
@@ -7998,7 +7984,6 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_777eb10d()
 }   // namespace ns_ActiveEffectList_ForEach_lambda_777eb10d
 
 // @f4 0x140c70480
-namespace ns_BSTArray_ForEach_lambda_7d23c849 {
 class Element
 {
 public:
@@ -8034,7 +8019,6 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_7d23c849()
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_7d23c849
 
 // @f4 0x140c704e0
 namespace ns_ActiveEffectList_ForEach_lambda_7d23c849 {
@@ -11605,7 +11589,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmar
 }   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget
 
 // @f4 0x140c724d0
-namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -11626,7 +11609,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntr
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2
 
 // @f4 0x140c72580
 namespace ns_DispelEffectFunctor_operator_call {
@@ -11751,7 +11733,6 @@ ForEachResult LocalFindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFu
 }   // namespace ns_FindEffectKeywordOnTargetFunctor_operator_call
 
 // @f4 0x140c72670
-namespace ns_HasSameUsageEffect_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
 {
@@ -11778,7 +11759,6 @@ uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_HasSameUsageEffect_operator_call
 
 // @f4 0x140c726c0
 namespace ns_IsSpellTargetFunctor_operator_call {
@@ -12646,7 +12626,6 @@ void Array::BSTArray_InsertUninitialized_ActiveEffect(uint32_t count)
 }   // namespace ns_BSTArray_InsertUninitialized_ActiveEffect
 
 // @f4 0x140c72ee0
-namespace ns_EnchantmentItem_IsExtendDuration {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t EnchantmentItem_IsExtendDuration(char* self)
 {
@@ -12660,10 +12639,8 @@ uint32_t EnchantmentItem_IsExtendDuration(char* self)
     uint32_t value4 = reinterpret_cast<const Bits2*>((result2 + 0x4))->flag & 1;
     return value4;
 }
-}   // namespace ns_EnchantmentItem_IsExtendDuration
 
 // @f4 0x140c72f00
-namespace ns_ActiveEffectList_IsInList {
 struct ActiveEffectList_IsInList_Struct {
     uint64_t* data;
     uint32_t unk08;
@@ -12682,7 +12659,6 @@ extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self
     }
     return index < count;
 }
-}   // namespace ns_ActiveEffectList_IsInList
 
 // @f4 0x140c72f50
 namespace ns_MagicTarget_IsInvulnerable {
@@ -12922,7 +12898,6 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x140c732d0
-namespace ns_BSTArray_RemoveLast_ActiveEffect {
 class DispatchInterface_28 {
 public:
 
@@ -12943,7 +12918,6 @@ void BSTArray_RemoveLast_ActiveEffect(uint64_t self)
     }
     *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) - 1);
 }
-}   // namespace ns_BSTArray_RemoveLast_ActiveEffect
 
 // @f4 0x140c733a0
 namespace ns_BSTArray_SetSize_ActiveEffect {
@@ -13077,7 +13051,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicT
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget
 
 // @f4 0x142a96d90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicTarget {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -13085,10 +13058,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicTarget
 
 // @f4 0x142a96da0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MagicTarget {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -13101,7 +13072,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MagicTarget
 
 // @f4 0x142a96df0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget {
@@ -13185,7 +13155,6 @@ void init_DEG_1_MagicTarget()
 }   // namespace ns_init_DEG_1_MagicTarget
 
 // @f4 0x142a96e80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget {
 extern unsigned char EmptyIdentifierSC_MagicTarget[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -13193,7 +13162,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicTarget, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget
 
 // @f4 0x142a96e90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicTarget {
@@ -13269,7 +13237,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicTarget()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicTarget
 
 // @f4 0x142bd5680
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -13284,7 +13251,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget
 
 // @f4 0x142bd56e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget {

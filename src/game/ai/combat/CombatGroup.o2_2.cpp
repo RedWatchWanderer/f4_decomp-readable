@@ -9,7 +9,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x1410315b0
-namespace ns_CombatGroup_lambda_670f9290_operator_call {
 // src: PC_PDB_2019 0x1410315b0
 // <lambda_670f92901049c0ce28db5d4e4e716452>::operator()
 // Game/AI/Combat/CombatGroup.cpp
@@ -57,4 +56,3 @@ int lambda(Ctx* ctx, const Actor* actor) {
     *ctx->m_floatOut += scale;
     return 1;
 }
-}   // namespace ns_CombatGroup_lambda_670f9290_operator_call

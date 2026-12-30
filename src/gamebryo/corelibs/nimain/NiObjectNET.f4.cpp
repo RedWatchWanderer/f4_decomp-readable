@@ -316,7 +316,6 @@ void NiObjectNET::RemoveController(NiTimeController* pkControl)
 }   // namespace ns_NiObjectNET_RemoveController
 
 // @f4 0x141b98220
-namespace ns_NiExtraDataContainer_Add {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -361,7 +360,6 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
     }
     NiExtraDataContainer_CheckLargeSize(self);
 }
-}   // namespace ns_NiExtraDataContainer_Add
 
 // @f4 0x141b982b0
 namespace BSStringPool { struct Entry; }

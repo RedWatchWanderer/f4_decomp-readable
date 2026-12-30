@@ -12,7 +12,6 @@
 
 // @f4 0x1412453d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_FreeCameraState_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -216,7 +215,6 @@ void FreeCameraState::Update(BSTSmartPointer<TESCameraState>&)
         spcameraRoot->Update(update);
     }
 }
-}   // namespace ns_FreeCameraState_Update
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x142beebc0

@@ -12,7 +12,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a7790
-namespace ns_Umbra_GateStateVector_ctor {
 struct Holder {
     void* data;
 };
@@ -26,7 +25,6 @@ Holder* Umbra_GateStateVector_ctor(Holder* holder, void* data, size_t size, bool
     }
     return holder;
 }
-}   // namespace ns_Umbra_GateStateVector_ctor
 
 // @f4 0x1428aeb00
 namespace ns_Umbra_GateStateVector_getPtr {
@@ -51,7 +49,6 @@ void* GateStateVector::getPtr() const
 }   // namespace ns_Umbra_GateStateVector_getPtr
 
 // @f4 0x1428aed60
-namespace ns_Umbra_GateStateVector_getState {
 struct Bits {
     const uint32_t* words;
 };
@@ -61,7 +58,6 @@ bool Umbra_GateStateVector_getState(const Bits* bits, int32_t index)
 {
     return (bits->words[index >> 5] & (1 << (index & 0x1F))) != 0;
 }
-}   // namespace ns_Umbra_GateStateVector_getState
 
 // @f4 0x1428b8950
 namespace ns_Umbra_GateStateVector_setState {

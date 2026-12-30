@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142a9de70
-namespace ns_init_std_num_put_id_wchar_t_AppPCH {
 // src: the msvcp import std::locale::id::id(size_t) (declared by hand; the game calls the exported constructor)
 namespace std
 {
@@ -27,4 +26,3 @@ void init_std_num_put_id_wchar_t_AppPCH()
 {
     new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_AppPCH

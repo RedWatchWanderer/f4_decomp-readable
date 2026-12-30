@@ -8,7 +8,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413e8f80
-namespace ns_GameScript_BindTESCombatStyleTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +17,6 @@ void GameScript_BindTESCombatStyleTypeToScript(Holder* holder)
 {
     holder->sink->Report(83, "CombatStyle");
 }
-}   // namespace ns_GameScript_BindTESCombatStyleTypeToScript
 
 // @f4 0x142ada180
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESCombatStyleBindings {

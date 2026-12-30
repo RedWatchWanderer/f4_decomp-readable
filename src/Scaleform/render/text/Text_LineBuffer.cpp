@@ -1462,7 +1462,6 @@ void Owner::Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* bl
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine
 
 // @f4 0x1423eacb0
-namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetFormatData {
 // Record header: the top bit of the first word selects the short layout
 // (byte count at +0x1c, items from +0x1e) or the long one (dword count at +0x04, items from +0x2a).
 struct PackedRecord {
@@ -1490,7 +1489,6 @@ void* PackedRecord::Scaleform_Render_Text_LineBuffer_Line_GetFormatData() {
         return AlignUp(reinterpret_cast<uintptr_t>(reinterpret_cast<uint64_t*>(start) + shortCount));
     return AlignUp(reinterpret_cast<uintptr_t>(reinterpret_cast<uint64_t*>(start) + longCount));
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetFormatData
 
 // @f4 0x1423eacf0
 namespace ns_Scaleform_Render_Text_LineBuffer_GetLine {
@@ -1752,7 +1750,6 @@ unsigned LineBuffer::GetVScrollOffsetInFixp() const
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GetVScrollOffsetInFixp
 
 // @f4 0x1423eae00
-namespace ns_Scaleform_Render_Text_ImageDesc_GetXScale {
 // Reasoned: the length of a 2D vector made of the floats at 0x30 and 0x40.
 struct Scaleform_Render_Text_ImageDesc_GetXScale_Object
 {
@@ -1768,10 +1765,8 @@ float Scaleform_Render_Text_ImageDesc_GetXScale_Object::Scaleform_Render_Text_Im
 {
     return sqrtf(a * a + b * b);
 }
-}   // namespace ns_Scaleform_Render_Text_ImageDesc_GetXScale
 
 // @f4 0x1423eae20
-namespace ns_Scaleform_Render_Text_ImageDesc_GetYScale {
 // Reasoned: the length of a 2D vector made of the floats at 0x34 and 0x44.
 struct Scaleform_Render_Text_ImageDesc_GetYScale_Object
 {
@@ -1787,7 +1782,6 @@ float Scaleform_Render_Text_ImageDesc_GetYScale_Object::Scaleform_Render_Text_Im
 {
     return sqrtf(a * a + b * b);
 }
-}   // namespace ns_Scaleform_Render_Text_ImageDesc_GetYScale
 
 // @f4 0x1423eae40
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor {
@@ -2739,7 +2733,6 @@ int Scaleform::Render::Text::LineBuffer::LineYOffsetComparator::Less(const Line*
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineYOffsetComparator_Less
 
 // @f4 0x1423eb340
-namespace ns_Scaleform_Render_Text_LoadTextFieldParamFromTextFilter {
 // src: reasoned name unknown; kept as the placeholder (Scaleform::Render::Text::LoadTextFieldParamFromTextFilter).
 // Copies a text filter's blur and drop-shadow settings into text field parameters (sizes in 1/16 fixed point).
 
@@ -2804,7 +2797,6 @@ void Scaleform_Render_Text_LoadTextFieldParamFromTextFilter(TextFieldParam& para
         params.shadowOffsetY = filter.shadowOffsetY;
     }
 }
-}   // namespace ns_Scaleform_Render_Text_LoadTextFieldParamFromTextFilter
 
 // @f4 0x1423eb410
 namespace ns_Scaleform_Render_Text_RecalculateRectToFit16Bit {
@@ -3421,7 +3413,6 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* alloc, siz
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer
 
 // @f4 0x1423ebdc0
-namespace ns_Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine {
 struct ValueObject
 {
     uint64_t unk00;
@@ -3444,10 +3435,8 @@ void Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine(ValueObject* object, u
     *valueSlot = value;
     object->changed |= 1;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine
 
 // @f4 0x1423ebdd0
-namespace ns_Scaleform_Render_Text_LineBuffer_SetHScrollOffset {
 struct Record
 {
     int unk00;
@@ -3472,7 +3461,6 @@ void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(Record* record, int value
 {
     record->unk40 = value;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_SetHScrollOffset
 
 // @f4 0x1423ebde0
 namespace ns_Scaleform_Render_TextLayout_Builder_SetParam {

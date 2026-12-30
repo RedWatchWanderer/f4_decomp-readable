@@ -1265,7 +1265,6 @@ ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t uiCount)
 }   // namespace ns_hkLocalBuffer_unsigned_short_ctor
 
 // @f4 0x141fbd2a0
-namespace ns_IteratorAB_ctor {
 
 // src: PC_PDB_2019 0x141fbd2a0
 struct IteratorAB
@@ -1336,7 +1335,6 @@ IteratorAB::IteratorAB(const hkAabb16* pa, int numA, const hkAabb16* pb, int num
         potential = aIsBigger ? m_pa : m_pb;
     } while (m_numA > 0 && m_numB > 0);
 }
-}   // namespace ns_IteratorAB_ctor
 
 // @f4 0x141fbd4a0
 namespace ns_hkLocalBuffer_unsigned_short_dtor {

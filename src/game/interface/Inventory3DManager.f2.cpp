@@ -101,7 +101,6 @@ void Inventory3DManager::HandleEvent(const MouseMoveEvent* event)
 }   // namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent
 
 // @f4 0x14128bf20
-namespace ns_Inventory3DManager_RotateStoredAmount {
 extern "C" void Inventory3DManager_RotateModel(void* self, void* value);
 
 struct Inventory3DManager_RotateStoredAmount_Struct {
@@ -119,7 +118,6 @@ extern "C" void Inventory3DManager_RotateStoredAmount(Inventory3DManager_RotateS
         Inventory3DManager_RotateModel(self, &local);
     }
 }
-}   // namespace ns_Inventory3DManager_RotateStoredAmount
 
 // @f4 0x14128c410
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

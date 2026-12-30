@@ -9,7 +9,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x140285a90
-namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -23,10 +22,8 @@ PairB220* MovementTweenerAnimationUtils_lambda_3763db3e_ctor(PairB220* self, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_ctor
 
 // @f4 0x140285ab0
-namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -49,7 +46,6 @@ bool HolderStub::MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(voi
 
     return *this->slot == 0;
 }
-}   // namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_operator_call
 
 // @f4 0x140285af0
 namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData {
@@ -126,7 +122,6 @@ bool GetAnimationMovementData(TESObjectREFR const& object,
 }   // namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData
 
 // @f4 0x140285c30
-namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_uint {
 struct Arg4;
 
 struct Memberd0_Arg4
@@ -150,7 +145,6 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int6
 	BSFixedString_operator_assign(&apArg4->kd0, auiArg2);
 	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(auiArg0, auiArg3, apArg4, (unsigned char)auiArg5);
 }
-}   // namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_uint
 
 // @f4 0x140286020
 namespace ns_GetSplitAnimationTweenerData {
@@ -388,7 +382,6 @@ void init_DEG_1_MovementTweenerAnimationUtils()
 }   // namespace ns_init_DEG_1_MovementTweenerAnimationUtils
 
 // @f4 0x1429bf1c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAnimationUtils {
 extern unsigned char EmptyIdentifierSC_MovementTweenerAnimationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -396,7 +389,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAnimationUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementTweenerAnimationUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAnimationUtils
 
 // @f4 0x1429bf1d0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAnimationUtils {

@@ -234,15 +234,12 @@ UI::~UI()
 }   // namespace ns_UI_dtor
 
 // @f4 0x142042030
-namespace ns_UI_QItemMenuOpen {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt1E4Positive(const uint32_t* fields) {
     return fields[121] > 0;
 }
-}   // namespace ns_UI_QItemMenuOpen
 
 // @f4 0x142042050
-namespace ns_UI_OnEnterExitItemMenu {
 struct UI_OnEnterExitItemMenu_Struct
 {
     uint8_t unk00[0x1e4];
@@ -259,7 +256,6 @@ extern "C" void UI_OnEnterExitItemMenu(UI_OnEnterExitItemMenu_Struct* self, uint
 
     _InterlockedDecrement(&self->refCount);
 }
-}   // namespace ns_UI_OnEnterExitItemMenu
 
 // @f4 0x142042070
 namespace ns_UI_IsMenuVisible {
@@ -469,7 +465,6 @@ bool IsDwordAt1ECPositive(const uint32_t* fields) {
 }
 
 // @f4 0x1420422e0
-namespace ns_UI_UseFreezeFrameDuringGamePause {
 // UI_UseFreezeFrameDuringGamePause: true when the counter at +0x1f0 is non-zero.
 
 struct CountedState
@@ -484,7 +479,6 @@ bool CountedState::UI_UseFreezeFrameDuringGamePause() const
 {
     return count > 0;
 }
-}   // namespace ns_UI_UseFreezeFrameDuringGamePause
 
 // @f4 0x142042300
 namespace ns_UI_GetSavingAllowed {
@@ -566,12 +560,10 @@ bool Object::UI_GetSavingAllowed()
 }   // namespace ns_UI_GetSavingAllowed
 
 // @f4 0x142042320
-namespace ns_UI_QUseLargeCacheRenderMode {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt1FCPositive(const uint32_t* fields) {
     return fields[127] > 0;
 }
-}   // namespace ns_UI_QUseLargeCacheRenderMode
 
 // @f4 0x1420437b0
 namespace ns_UI_BeginRender {
@@ -627,7 +619,6 @@ bool UI_CustomRendererHasQuads(void* object, void* source)
 }
 
 // @f4 0x142043870
-namespace ns_UI_CustomRenderHasMenus {
 void UI_EnumerateMenuStack_lambda_b5de1dde(void* object, void** data);
 
 bool UI_CustomRenderHasMenus(void* object, void* source)
@@ -640,7 +631,6 @@ bool UI_CustomRenderHasMenus(void* object, void* source)
     UI_EnumerateMenuStack_lambda_b5de1dde(object, data);
     return result;
 }
-}   // namespace ns_UI_CustomRenderHasMenus
 
 // @f4 0x1420438b0
 void UI_EnumerateMenuStack_lambda_cac9fe86(void* object, void** data);
@@ -1998,7 +1988,6 @@ unsigned int UI_lambda_9442a515_operator_call(void*, Arg1* apArg1, Arg2* apArg2)
 }   // namespace ns_UI_lambda_9442a515_operator_call
 
 // @f4 0x142045110
-namespace ns_UI_lambda_9442a515_helper_func_cdecl {
 struct VirtualObject {
     virtual void Slot00() = 0;
     virtual void Slot01() = 0;
@@ -2025,7 +2014,6 @@ int UI_lambda_9442a515_helper_func_cdecl(ObjectHandle* handle, bool* result) {
     *result = true;
     return 1;
 }
-}   // namespace ns_UI_lambda_9442a515_helper_func_cdecl
 
 // @f4 0x142045150
 namespace ns_MenuStackCompare {
@@ -2144,7 +2132,6 @@ namespace
 }   // namespace ns_BubbleSortMenus
 
 // @f4 0x142045240
-namespace ns_UI_lambda_714bde53_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
 uint64_t UI_lambda_714bde53_operator_call(uint64_t *self,int64_t *arMenu)
@@ -2162,7 +2149,6 @@ uint64_t UI_lambda_714bde53_operator_call(uint64_t *self,int64_t *arMenu)
   return 1;
 
 }
-}   // namespace ns_UI_lambda_714bde53_operator_call
 
 // @f4 0x142045280
 namespace ns_UI_lambda_9d0c2f59_operator_call {
@@ -3186,7 +3172,6 @@ void UI_EnumerateMenuStack_lambda_fbafdd68(UI* ui)
 }   // namespace ns_UI_EnumerateMenuStack_lambda_fbafdd68
 
 // @f4 0x1420463c0
-namespace ns_Find_Scaleform {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3201,7 +3186,6 @@ int32_t Find_Scaleform(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_Scaleform
 
 // @f4 0x142046410
 namespace ns_FindFirstGreaterThanSorted_Scaleform {
@@ -3945,7 +3929,6 @@ void* BSTArray_ctor_MenuModeCounterChangedEvent(void* array)
 }
 
 // @f4 0x142046ce0
-namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3958,7 +3941,6 @@ void* BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_ctor(void* 
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142046d00
 extern "C" {
@@ -3975,7 +3957,6 @@ void* BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_ctor(void* array
 }
 
 // @f4 0x142046d20
-namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3988,7 +3969,6 @@ void* BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142046d40
 namespace ns_BSTArray_ctor_UIMessage {
@@ -5718,7 +5698,6 @@ void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems(PointerArr
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142048830
-namespace ns_BSTArray_DestructItems_UIMessage {
 struct Element
 {
     virtual void unknown000(int value);
@@ -5747,7 +5726,6 @@ void BSTArray_DestructItems_UIMessage(ElementArray* object, uint32_t index, uint
         ++current;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_UIMessage
 
 // @f4 0x142048920
 namespace ns_BSTHashMapBase_GetAt_UIMenuEntry {
@@ -5783,7 +5761,6 @@ bool BSTHashMapBase_GetAt_UIMenuEntry(TableOwner* owner, void* const& key, void*
 }   // namespace ns_BSTHashMapBase_GetAt_UIMenuEntry
 
 // @f4 0x142048980
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI_2 {
 // A bucket of the chained hash table. Buckets are stored contiguously with a
 // 40-byte stride; the key lives at offset 0 and the chain link at offset 0x20.
 struct LookupNode
@@ -5829,7 +5806,6 @@ LookupNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMe
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI_2
 
 // @f4 0x1420489e0
 namespace ns_BSTScatterTableBase_GetAtImpl_UIMenuEntry {
@@ -7320,7 +7296,6 @@ extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(Cls* self, Src* src)
 }   // namespace ns_BSTScatterTableEntry_SetValue_UIMenuEntry
 
 // @f4 0x142b14e90
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UI {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -7333,7 +7308,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UI
 
 // @f4 0x142b14ee0
 extern int GFxStateChangeLock_uiLockCount;

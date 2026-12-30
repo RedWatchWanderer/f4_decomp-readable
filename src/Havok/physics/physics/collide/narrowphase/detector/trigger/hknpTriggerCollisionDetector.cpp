@@ -287,7 +287,6 @@ void hknpTriggerCollisionDetector::destructCollisionCache(const hknpSimulationTh
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141789020
-namespace ns_hknpTriggerCollisionDetector_destructAndKillJacobian {
 class IForwarder
 {
 public:
@@ -300,7 +299,6 @@ void hknpTriggerCollisionDetector_destructAndKillJacobian(void* pThis, void* tl,
 {
     ((IForwarder*)pThis)->Forward(tl, sharedData, cacheToDestruct, childCdCacheStream, childCdCacheStreamPpu, cdBodyA, cdBodyB, reason);
 }
-}   // namespace ns_hknpTriggerCollisionDetector_destructAndKillJacobian
 
 // @f4 0x141789030
 namespace ns_hknpTriggerEvent_ctor {

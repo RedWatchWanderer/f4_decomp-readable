@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x1407ee2a0
-namespace ns_BGSStoryEventMember_ctor {
 struct SourceBuffer;
 
 // A handle to an attached source, initialised empty.
@@ -44,10 +43,8 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* 
     this->CodedEntry::CodedEntry(entryId, source, codeBytes);
     return this;
 }
-}   // namespace ns_BGSStoryEventMember_ctor
 
 // @f4 0x1407ee2f0
-namespace ns_BGSStoryEventMember_QName {
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x8, or "".
@@ -63,10 +60,8 @@ const char* BGSStoryEventMember_QName_Object::BGSStoryEventMember_QName() const
 {
     return name ? name : str_empty;
 }
-}   // namespace ns_BGSStoryEventMember_QName
 
 // @f4 0x1407ee310
-namespace ns_BGSStoryEventMember_ConvertStringIDToUniqueID {
 struct Object;
 
 struct Object
@@ -80,4 +75,3 @@ unsigned int BGSStoryEventMember_ConvertStringIDToUniqueID(Object* apThis)
 
 	return (apThis->u1 << 8) + apThis->u0;
 }
-}   // namespace ns_BGSStoryEventMember_ConvertStringIDToUniqueID

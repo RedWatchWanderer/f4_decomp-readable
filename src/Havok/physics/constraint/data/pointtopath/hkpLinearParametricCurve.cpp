@@ -165,7 +165,6 @@ float hkpLinearParametricCurve::getStart() const
 }   // namespace ns_hkpLinearParametricCurve_getStart
 
 // @f4 0x141f74d60
-namespace ns_hkpLinearParametricCurve_getEnd {
 struct CountHolder
 {
     uint8_t unk00[0x38];
@@ -176,7 +175,6 @@ float hkpLinearParametricCurve_getEnd(CountHolder* holder)
 {
     return (float)(holder->count - 1);
 }
-}   // namespace ns_hkpLinearParametricCurve_getEnd
 
 // @f4 0x141f74d80
 namespace ns_hkpLinearParametricCurve_getLengthFromStart {
@@ -313,7 +311,6 @@ void hkpLinearParametricCurve::getBinormal(float t, hkVector4f& up) const
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141f74f40
-namespace ns_hkpLinearParametricCurve_isClosedLoop {
 struct Object;
 struct Object2;
 
@@ -334,7 +331,6 @@ Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
     apArg2->m0 = apArg1->m14;
     return apArg2;
 }
-}   // namespace ns_hkpLinearParametricCurve_isClosedLoop
 
 // @f4 0x141f74f50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

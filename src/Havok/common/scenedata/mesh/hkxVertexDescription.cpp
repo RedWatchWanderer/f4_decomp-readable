@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141ac3260
-namespace ns_hkxVertexDescription_ctor {
 // src: PC_PDB_2019 0x141ac3260  hkxVertexDescription::hkxVertexDescription(hkFinishLoadedObjectFlag f)
 struct hkxVertexDescription_ctor
 {
@@ -14,10 +13,8 @@ struct hkxVertexDescription_ctor
 hkxVertexDescription_ctor::hkxVertexDescription_ctor()
 {
 }
-}   // namespace ns_hkxVertexDescription_ctor
 
 // @f4 0x141ac3270
-namespace ns_hkxVertexDescription_operator_eq {
 // src: PC_PDB_2019 0x141ac3270
 struct hkxVertexDescription {
   struct ElementDecl {
@@ -47,10 +44,8 @@ bool hkxVertexDescription::operator==(const hkxVertexDescription& other) const
   }
   return false;
 }
-}   // namespace ns_hkxVertexDescription_operator_eq
 
 // @f4 0x141ac32e0
-namespace ns_hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141ac32e0  hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase<hkxVertexDescription::ElementDecl>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor
 {
@@ -60,10 +55,8 @@ struct hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor
 hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor::hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor
 
 // @f4 0x141ac32f0
-namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_ctor {
 // src: PC_PDB_2019 0x141ac32f0  hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase<hkxVertexDescription::ElementDecl>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkxVertexDescription_ElementDecl_ctor
 {
@@ -73,7 +66,6 @@ struct hkArrayBase_hkxVertexDescription_ElementDecl_ctor
 hkArrayBase_hkxVertexDescription_ElementDecl_ctor::hkArrayBase_hkxVertexDescription_ElementDecl_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_ctor
 
 // @f4 0x141ac3300
 namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne {

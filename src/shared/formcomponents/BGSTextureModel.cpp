@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140147430
-namespace ns_BGSTextureModel_SetModel {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -35,4 +34,3 @@ void BGSTextureModel::SetModel(char* value)
     MemoryContextScope context(98);
     bSFixedString.BSFixedString_operator_shl(value);
 }
-}   // namespace ns_BGSTextureModel_SetModel

@@ -4,7 +4,6 @@
 #include "shared/SubgraphHandle.h"
 
 // @f4 0x140803b40
-namespace ns_AnimationSystemUtils_IsAnimationSubGraphLoaded {
 // src: PC_PDB_2019 0x140803b40
 // bool AnimationSystemUtils::IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager>&,
 // const BSTSmallArray<SubgraphHandle,2>&, const IO_TASK_PRIORITY&) (Shared/Animation/AnimationSystemUtils.cpp):
@@ -134,4 +133,3 @@ bool IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager, BS
 }
 
 }   // namespace AnimationSystemUtils
-}   // namespace ns_AnimationSystemUtils_IsAnimationSubGraphLoaded

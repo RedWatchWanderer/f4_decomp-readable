@@ -117,7 +117,6 @@ void BGSProcedureOrbitExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
 }   // namespace ns_BGSProcedureOrbitExecState_InitLoadGame
 
 // @f4 0x1406ebd00
-namespace ns_BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -174,4 +173,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create()
 {
     return new BGSProcedureOrbit();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create

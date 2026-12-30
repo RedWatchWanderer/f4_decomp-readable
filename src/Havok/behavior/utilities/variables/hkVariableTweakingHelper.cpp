@@ -541,7 +541,6 @@ hkVariableTweakingHelper::hkVariableTweakingHelper(hkbBehaviorGraph* behavior) t
 }   // namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph
 
 // @f4 0x141f556b0
-namespace ns_hkVariableTweakingHelper_ctor_hkFinishLoadedObjectFlag {
 struct hkEmptyArray
 {
     void Reset()
@@ -573,7 +572,6 @@ ArrayGroup* hkVariableTweakingHelper_ctor(ArrayGroup* group)
     group->fourth.Reset();
     return group;
 }
-}   // namespace ns_hkVariableTweakingHelper_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f55700
 namespace ns_hkVariableTweakingHelper_updateVariables {

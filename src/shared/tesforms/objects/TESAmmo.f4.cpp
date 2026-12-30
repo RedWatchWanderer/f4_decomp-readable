@@ -140,7 +140,6 @@ TESAmmo::TESAmmo() {
 // @f4 0x14030dc10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -269,7 +268,6 @@ bool bhkUtilFunctions::RecalcPhysicsSystem(const T& arObjects)
 
 
 template bool bhkUtilFunctions::RecalcPhysicsSystem<NiAVObject* [1]>(NiAVObject* const (&)[1]);
-}   // namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 

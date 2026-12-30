@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142905930
-namespace ns_Umbra_Cell_valid {
 namespace Umbra {
 
 // Cell: a reference to one cell of a tome (-1 fields mean "none").
@@ -24,4 +23,3 @@ bool Cell::valid() const
 }
 
 }  // namespace Umbra
-}   // namespace ns_Umbra_Cell_valid

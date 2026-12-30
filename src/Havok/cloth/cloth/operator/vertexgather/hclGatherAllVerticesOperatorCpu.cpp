@@ -83,7 +83,6 @@ Result Object::hclGatherAllVerticesOperator_spuSupported()
 }   // namespace ns_hclGatherAllVerticesOperator_spuSupported
 
 // @f4 0x141e25df0
-namespace ns_hclGatherAllVerticesOperator_getBufferUsage {
 extern "C" void hclBufferUsageTracker_flagVertexRead(void* self, int a, int b, int c);
 extern "C" void hclBufferUsageTracker_flagVertexWritten(void* self, int a, int b, int c);
 
@@ -118,7 +117,6 @@ extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg
         off += 1;
     } while (i < self->unk28);
 }
-}   // namespace ns_hclGatherAllVerticesOperator_getBufferUsage
 
 // @f4 0x141e25eb0
 class hclGatherAllVerticesOperator;

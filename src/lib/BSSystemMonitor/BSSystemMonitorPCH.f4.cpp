@@ -4,7 +4,6 @@
 #include "Setting.h"
 
 // @f4 0x142b50630
-namespace ns_init_std_num_put_id_wchar_t_BSSystemMonitorPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
 {
@@ -28,4 +27,3 @@ void init_std_num_put_id_wchar_t_BSSystemMonitorPCH()
 {
     new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_BSSystemMonitorPCH

@@ -13,7 +13,6 @@
 #include "fields/hkProcessFactory.h"
 
 // @f4 0x1419d1020
-namespace ns_hkProcessFactory_getProcessName {
 struct Element
 {
     uint64_t value;
@@ -38,7 +37,6 @@ uint64_t hkProcessFactory_getProcessName(Container* container, int index)
     LeaveCriticalSection(container->criticalSection);
     return result;
 }
-}   // namespace ns_hkProcessFactory_getProcessName
 
 // @f4 0x1419d1070
 namespace ns_hkProcessFactory_getProcessId {
@@ -501,7 +499,6 @@ void hkArrayBase<DynNodeCtx>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }   // namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clearAndDeallocate
 
 // @f4 0x1419d1680
-namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_reserve {
 struct HashTable
 {
     int unk00;
@@ -528,7 +525,6 @@ HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, H
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_reserve
 
 // @f4 0x1419d16d0
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clear {

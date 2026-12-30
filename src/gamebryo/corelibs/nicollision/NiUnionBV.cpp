@@ -477,9 +477,7 @@ bool NiUnionBV_UnionUnionTestIntersect(float f, List* listA, void* c, List* list
 }   // namespace ns_NiUnionBV_UnionUnionTestIntersect
 
 // @f4 0x141bf2840
-namespace ns_NiUnionBV_UnionTriTestIntersect {
 struct Container{void* field00;void* field08;void** children;unsigned short field18,count;unsigned field1c;unsigned found;void* At(unsigned i) const {return children[i];}};bool NiBoundingVolume_TestTriIntersect(float,void*,void*,void*,void*,void*,void*);bool NiUnionBV_UnionTriTestIntersect(float time,Container* object,void* a,void* b,void* c,void* d,void* e){for(unsigned i=0;i<object->count;++i){if(NiBoundingVolume_TestTriIntersect(time,object->At(i),a,b,c,d,e)){object->found=i;return true;}}return false;}
-}   // namespace ns_NiUnionBV_UnionTriTestIntersect
 
 // @f4 0x141bf2900
 namespace ns_NiUnionBV_UnionOtherFindIntersect {
@@ -828,7 +826,6 @@ unsigned int NiUnionBV_Type(const NiUnionBV*)
 }
 
 // @f4 0x141bf32a0
-namespace ns_NiUnionBV_WhichObjectIntersect {
 struct UnknownRecord
 {
     int unk00;
@@ -845,4 +842,3 @@ int NiUnionBV_WhichObjectIntersect(const UnknownRecord* record)
 {
     return record->unk20;
 }
-}   // namespace ns_NiUnionBV_WhichObjectIntersect

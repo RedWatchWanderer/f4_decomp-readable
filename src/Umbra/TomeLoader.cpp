@@ -24,7 +24,6 @@ extern "C" void Umbra_TomeLoader_freeTome(void* self, void* allocator)
 }
 
 // @f4 0x1428a5300
-namespace ns_Umbra_TomeLoader_loadFromBuffer {
 extern const void* const Umbra_MemInputStream_vftable[];
 
 namespace Umbra
@@ -64,4 +63,3 @@ const Tome* TomeLoader::loadFromBuffer(const unsigned char* buffer, size_t size,
     return load(stream, allocator);
 }
 }
-}   // namespace ns_Umbra_TomeLoader_loadFromBuffer

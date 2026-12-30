@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141597f70
-namespace ns_hkcdSimdTree_closestFromAabb_hknpCompressedMeshShapeInternals {
 // src: PC_PDB_2019 0x141597f70
 
 extern "C" { extern const signed char hkcdSimdTreeUtils_Tables_g_orderingTable[64][4]; }
@@ -296,4 +295,3 @@ void hkcdSimdTree::closestFromAabb<hknpCompressedMeshShapeInternals::GetClosestP
 		} while (0);
 	}
 }
-}   // namespace ns_hkcdSimdTree_closestFromAabb_hknpCompressedMeshShapeInternals

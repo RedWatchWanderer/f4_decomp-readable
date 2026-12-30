@@ -213,7 +213,6 @@ int NiOBBLeaf::FindIntersections(const NiPoint3& origin, const NiPoint3& dir, Ni
 }   // namespace ns_NiOBBLeaf_FindIntersections
 
 // @f4 0x141c062f0
-namespace ns_NiOBBLeaf_TentativeCollision {
 struct SweepPoint {
     float x, y, z;
 
@@ -405,7 +404,6 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
     }
     return 0;
 }
-}   // namespace ns_NiOBBLeaf_TentativeCollision
 
 // @f4 0x141c06c50
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

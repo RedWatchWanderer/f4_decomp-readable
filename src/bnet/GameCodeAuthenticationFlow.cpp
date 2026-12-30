@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14265a790
-namespace ns_bnet_GameCodeAuthenticationFlow_ctor {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern char bnet_GameCodeAuthenticationFlow_vftable[];
@@ -172,4 +171,3 @@ GameCodeAuthenticationFlow::GameCodeAuthenticationFlow(
     }
 }
 }
-}   // namespace ns_bnet_GameCodeAuthenticationFlow_ctor

@@ -145,7 +145,6 @@ void Owner::PipboyCommand_Validate()
 }   // namespace ns_PipboyCommand_Validate
 
 // @f4 0x1409f9630
-namespace ns_PipboyCommand_Execute {
 // src: reasoned name. An object that caches the answer of its virtual slot 3 at +0x18.
 class CachesSlot3 {
 public:
@@ -163,7 +162,6 @@ void PipboyCommand_Execute(CachesSlot3* object)
 {
     object->cached = object->Compute();
 }
-}   // namespace ns_PipboyCommand_Execute
 
 // @f4 0x1409f9650
 namespace ns_PipboyCommand_DoValidate {
@@ -371,7 +369,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCommand
 
 // @f4 0x142a76350
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -379,7 +376,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyCommand
 
 // @f4 0x142a76360
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand {
@@ -522,7 +518,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyCommand()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyCommand
 
 // @f4 0x142bc7450
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -537,7 +532,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCommand
 
 // @f4 0x142bc74b0
 // Same code as 0x140043a30 (matched). Original name unknown.

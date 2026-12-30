@@ -175,7 +175,6 @@ void NiString_dtor(Holder* holder)
 }   // namespace ns_NiString_dtor
 
 // @f4 0x142972530
-namespace ns_NiString_Length {
 // Returns the count stored 8 bytes before the data, or 0 for no data.
 uint32_t NiString_Length(char** holder)
 {
@@ -185,10 +184,8 @@ uint32_t NiString_Length(char** holder)
     }
     return *reinterpret_cast<uint32_t*>(data - 8);
 }
-}   // namespace ns_NiString_Length
 
 // @f4 0x142972550
-namespace ns_NiString_IsEmpty {
 struct StringHolder {
     uint64_t* data;
     bool NiString_IsEmpty() const;
@@ -199,7 +196,6 @@ bool StringHolder::NiString_IsEmpty() const
     uint64_t len = (data == nullptr ? 0 : data[-1]);
     return (uint32_t)len == 0;
 }
-}   // namespace ns_NiString_IsEmpty
 
 // @f4 0x142972580
 namespace ns_NiString_Empty {
@@ -385,7 +381,6 @@ bool NiString::EqualsNoCase(const char* text) const
 }   // namespace ns_NiString_EqualsNoCase
 
 // @f4 0x1429728f0
-namespace ns_NiString_GetSubstring_char {
 // src: PC_PDB_2019 0x1429728f0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t* imp_strpbrk;
@@ -422,7 +417,6 @@ uint8_t* NiString_GetSubstring_char(uint8_t* self, uint8_t* a1, uint32_t a2, uin
         return a1;
     }
 }
-}   // namespace ns_NiString_GetSubstring_char
 
 // @f4 0x142972990
 namespace ns_NiString_Find {

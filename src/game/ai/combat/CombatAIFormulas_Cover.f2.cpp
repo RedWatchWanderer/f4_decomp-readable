@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14123cc10
-namespace ns_CombatAIFormulas_CalcActiveCoverRanges {
 extern const float fCombatCoverActiveRangeMultMax_uValue_str;
 extern const float fCombatCoverActiveRangeOffsetMax_uValue_str;
 extern const float fCombatCoverActiveRangeMultMin_uValue_str;
@@ -54,10 +53,8 @@ void CombatAIFormulas_CalcActiveCoverRanges(RangeSource* source, void* context, 
         range->x = lower;
     }
 }
-}   // namespace ns_CombatAIFormulas_CalcActiveCoverRanges
 
 // @f4 0x14123cea0
-namespace ns_CombatAIFormulas_CalcCoverBlindFireChance {
 // Computes a value from CombatAIFormulas_CalcDefensiveMultOffset, reshapes it with CombatAIFormulas_Interpolate_3 and three settings, and scales it down when
 // the linked record's timestamp (+0x328 -> +0x48 -> +0x5c) is more recent than a settings window. Real name unknown.
 
@@ -106,4 +103,3 @@ float Scored::CombatAIFormulas_CalcCoverBlindFireChance()
     }
     return result;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverBlindFireChance

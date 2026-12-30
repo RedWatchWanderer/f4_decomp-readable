@@ -6,7 +6,6 @@
 #include <stdexcept>
 
 // @f4 0x14262e570
-namespace ns_bnet_UgcListContentRequest_ctor {
 struct CbBase;
 
 namespace bnet {
@@ -46,7 +45,6 @@ UgcListContentRequest::UgcListContentRequest(const void* options, const void* se
     bnet_BaseHttpRequest_AddLanguage();
 }
 }
-}   // namespace ns_bnet_UgcListContentRequest_ctor
 
 // @f4 0x14262e660
 namespace ns_bnet_UgcListContentRequest_dtor {

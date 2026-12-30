@@ -95,7 +95,6 @@ bool bhkCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) cons
 }   // namespace ns_bhkCollisionFilter_IsCollisionEnabled
 
 // @f4 0x141d88fd0
-namespace ns_bhkCollisionFilter_GetDebugColor {
 extern const float real_3b808081;
 
 struct Palette
@@ -114,7 +113,6 @@ void Palette::bhkCollisionFilter_GetDebugColor(uint32_t index, float* out)
     out[1] = (float)((c >> 8) & 0xff) * scale;
     out[2] = (float)((c >> 16) & 0xff) * scale;
 }
-}   // namespace ns_bhkCollisionFilter_GetDebugColor
 
 // @f4 0x141d89040
 namespace ns_bhkCollisionFilter_FindLayerByName {
@@ -1230,13 +1228,11 @@ int hknpBSCustomCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBod
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141d8b840
-namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_uchar {
 // Constant affirmative answer for the interior-cell world location query.
 bool hknpBSCustomCollisionFilter_isCollisionEnabled_uchar()
 {
     return true;
 }
-}   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_uchar
 
 // @f4 0x141d8b850
 // Constant affirmative answer for the interior-cell world location query.
@@ -1479,13 +1475,11 @@ void* BSTSingletonSDMBase_ctor_bhkCollisionFilter(void* object)
 }   // namespace ns_BSTSingletonSDMBase_ctor_bhkCollisionFilter
 
 // @f4 0x141d8ba20
-namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_ctor {
 // Returns its argument unchanged.
 void* BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_ctor(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_ctor
 
 // @f4 0x141d8ba30
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor {
@@ -1506,12 +1500,10 @@ void BSTSingletonSDMBase_dtor_bhkCollisionFilter()
 }
 
 // @f4 0x141d8ba50
-namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_dtor()
 {
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_dtor
 
 // @f4 0x141d8ba60
 namespace ns_bhkCollisionFilter_dtor {

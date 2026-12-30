@@ -7,7 +7,6 @@
 
 // @f4 0x140202550
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_Workshop_lambda_ad2bacf6_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class ActorValue {
@@ -131,5 +130,4 @@ unsigned CollectPowerNode::operator()(const PowerNode &arNode) const {
   }
   return 1;
 }
-}   // namespace ns_Workshop_lambda_ad2bacf6_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

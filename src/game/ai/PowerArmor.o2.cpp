@@ -13,7 +13,6 @@
 // @f4 0x1409d5820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PowerArmor_lambda_ccdf1139_operator_call {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 class TESBoundObject : public TESForm {};
@@ -155,6 +154,5 @@ int lambda_ccdf11394f32ab79a8fea2f7eef785f5::operator()(
   }
   return 1;
 }
-}   // namespace ns_PowerArmor_lambda_ccdf1139_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

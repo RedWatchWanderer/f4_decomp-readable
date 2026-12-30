@@ -103,7 +103,6 @@ uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 }
 
 // @f4 0x141769e90
-namespace ns_hknpDefaultBroadPhaseConfig_getLayerIndices {
 struct TableEntry
 {
     uint8_t unk00[0x40];
@@ -127,10 +126,8 @@ void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* 
         ++output;
     }
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_getLayerIndices
 
 // @f4 0x141769ee0
-namespace ns_hknpBroadPhaseConfig_Layer_ctor {
 // src: PC_PDB_2019 0x141769ee0  hknpBroadPhaseConfig::Layer::Layer()
 struct hknpBroadPhaseConfig_Layer_ctor
 {
@@ -140,7 +137,6 @@ struct hknpBroadPhaseConfig_Layer_ctor
 hknpBroadPhaseConfig_Layer_ctor::hknpBroadPhaseConfig_Layer_ctor()
 {
 }
-}   // namespace ns_hknpBroadPhaseConfig_Layer_ctor
 
 // @f4 0x141769ef0
 namespace ns_hknpBroadPhaseConfig_ctor {

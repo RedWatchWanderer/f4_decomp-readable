@@ -24,7 +24,6 @@
 #include "shared/RefPtr.h"
 
 // @f4 0x14031c630
-namespace ns_TESLevItem_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -38,10 +37,8 @@ PairB220* TESLevItem_lambda_b4f61d57_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_TESLevItem_lambda_b4f61d57_ctor
 
 // @f4 0x14031c650
-namespace ns_TESLevItem_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -65,10 +62,8 @@ int TESLevItem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_TESLevItem_lambda_b4f61d57_operator_call
 
 // @f4 0x14031c6b0
-namespace ns_TESLevItem_lambda_8070c6ed_operator_call {
 // TESLevItem_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -98,7 +93,6 @@ uint32_t Callback::TESLevItem_lambda_8070c6ed_operator_call(void* a_key, Item* a
     }
     return 1;
 }
-}   // namespace ns_TESLevItem_lambda_8070c6ed_operator_call
 
 // @f4 0x14031c720
 namespace ns_TESLevItem_ctor {
@@ -166,7 +160,6 @@ void TESLevItem_dtor(Object* apArg1)
 }   // namespace ns_TESLevItem_dtor
 
 // @f4 0x14031c7f0
-namespace ns_TESLevItem_GetMaxLevelDifference {
 // mov eax, dword ptr [rip -> TESLevItem_iLevItemLevelDifferenceMax_uValue_str]. // src: reasoned name
 
 extern "C" { extern int TESLevItem_iLevItemLevelDifferenceMax_uValue_str; }
@@ -175,7 +168,6 @@ int TESLevItem_GetMaxLevelDifference(void)
 {
     return TESLevItem_iLevItemLevelDifferenceMax_uValue_str;
 }
-}   // namespace ns_TESLevItem_GetMaxLevelDifference
 
 // @f4 0x14031c800
 namespace ns_TESLevItem_GetOverrideName {
@@ -247,7 +239,6 @@ const char* TESLevItem_GetOverrideName(const FullNameComponent* fullName)
 }   // namespace ns_TESLevItem_GetOverrideName
 
 // @f4 0x14031c8b0
-namespace ns_TESLevItem_GetCanContainFormsOfType {
 extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
 // src: RTTI for TESLevItem, reasoned acceptance of common changes and the
 // item-specific flag.
@@ -255,7 +246,6 @@ bool AcceptLeveledItemChange(void *item, uint32_t flags) {
   (void)item;
   return TESContainer_ContainerCanHoldType(flags) || flags == 8;
 }
-}   // namespace ns_TESLevItem_GetCanContainFormsOfType
 
 // @f4 0x14031c8e0
 namespace ns_TESLevItem_Load {
@@ -577,7 +567,6 @@ void TESLevItem::ClearData()
 }   // namespace ns_TESLevItem_ClearData
 
 // @f4 0x14031ce40
-namespace ns_TESLevItem_SaveGame {
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
@@ -586,10 +575,8 @@ void TESLevItem_SaveGame(void* apArg1, void* apArg2)
     TESForm_SaveGame(apArg1, apArg2);
     TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevItem_SaveGame
 
 // @f4 0x14031ce80
-namespace ns_TESLevItem_LoadGame {
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
@@ -598,10 +585,8 @@ void TESLevItem_LoadGame(void* apArg1, void* apArg2)
     TESForm_LoadGame(apArg1, apArg2);
     TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevItem_LoadGame
 
 // @f4 0x14031cec0
-namespace ns_TESLevItem_Revert {
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
@@ -610,10 +595,8 @@ void TESLevItem_Revert(void* apArg1, void* apArg2)
     TESForm_Revert(apArg1, apArg2);
     TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevItem_Revert
 
 // @f4 0x14031cef0
-namespace ns_BSCRC32_CRC_TESLevItem {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -625,7 +608,6 @@ uint32_t BSCRC32_CRC_TESLevItem(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESLevItem
 
 // @f4 0x14031cf10
 namespace ns_BSCRC32_CRC_TESLevItem_BSIntToType {
@@ -1441,12 +1423,10 @@ OBJECT_CATEGORY_TYPE GetTESLevItemFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectCategory
 
 // @f4 0x14031dc10
-namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectName {
 void* ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectName(void** block)
 {
     return block[1];
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectName
 
 // @f4 0x14031dc20
 namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectType {
@@ -1487,19 +1467,14 @@ void BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString()
 }
 
 // @f4 0x14031dcd0
-namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QKey
 
 // @f4 0x14031dce0
-namespace ns_BSTScatterTableEntry_QKey_TESLevItem_BGSLocalizedString {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESLevItem_BGSLocalizedString(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESLevItem_BGSLocalizedString
 
 // @f4 0x14031dcf0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLevItem_BGSLocalizedString {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESLevItem_BGSLocalizedString[];
@@ -1508,17 +1483,14 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESLevItem_BGSLocalizedString()
 {
     return BSTScatterTableKernel_deadbeef_TESLevItem_BGSLocalizedString;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLevItem_BGSLocalizedString
 
 // @f4 0x14031dd00
-namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QValue {
 // Returns the address of a field at offset 8. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QValue(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QValue
 
 // @f4 0x14031dd10
 namespace ns_BSTScatterTableEntry_QValue_TESLevItem_BGSLocalizedString {

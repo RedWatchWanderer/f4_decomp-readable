@@ -476,7 +476,6 @@ bool HandleKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BS
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
 
 // @f4 0x141dbb4d0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -506,7 +505,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
 
 // @f4 0x141dbb8c0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSThread {
@@ -1127,7 +1125,6 @@ void BSTSingletonSDM_KillSDM_HavokThreadMemorySink() {
 }   // namespace ns_BSTSingletonSDM_KillSDM_HavokThreadMemorySink
 
 // @f4 0x141dbc220
-namespace ns_BSTSingletonSDMBase_KillSDM_HavokThreadMemorySink {
 // `anonymous_namespace'::HavokThreadMemorySink: the singleton object (destroyed through its virtual destructor).
 class Anonymous_namespace_HavokThreadMemorySink {
 public:
@@ -1150,7 +1147,6 @@ void Anonymous_namespace_HavokThreadMemorySinkSDMBase::KillSDM()
         BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HavokThreadMemorySink
 
 // @f4 0x141dbc250
 // Does nothing (an empty override or callback).

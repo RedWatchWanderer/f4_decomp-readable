@@ -54,7 +54,6 @@ bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** recordSlo
 }   // namespace ns_ActionPoints_lambda_4b841932_operator_call
 
 // @f4 0x140699180
-namespace ns_ActionPoints_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -78,10 +77,8 @@ int ActionPoints_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unuse
     }
     return true;
 }
-}   // namespace ns_ActionPoints_lambda_b4f61d57_operator_call
 
 // @f4 0x1406991e0
-namespace ns_ActionPoints_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -106,10 +103,8 @@ int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, 
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_ActionPoints_lambda_8070c6ed_operator_call
 
 // @f4 0x140699220
-namespace ns_ActionPoints_GetAttackAction {
 // Maps 0 to 0, 5-6 to 2, 7 and 9 to 4, the other values up to 11 to 1, and anything above 11 to 12.
 // src: reasoned name
 // What the values stand for is not known yet.
@@ -131,7 +126,6 @@ int MapCategoryToGroup(int value)
     }
     return 12;
 }
-}   // namespace ns_ActionPoints_GetAttackAction
 
 // @f4 0x140699260
 namespace ns_ActionPoints_GetBaseActionPoints {
@@ -254,12 +248,10 @@ float GetWeaponAttackActionPoints(Weapon* self, uint8_t vats, uint8_t special)
 }   // namespace ns_ActionPoints_GetWeaponAttackActionPoints
 
 // @f4 0x140699520
-namespace ns_ActionPoints_IsAttackAction {
 bool ActionPoints_IsAttackAction(unsigned int value)
 {
     return value <= 0x4u;
 }
-}   // namespace ns_ActionPoints_IsAttackAction
 
 // @f4 0x140699530
 bool ActionPoints_IsMeleeAttackAction(unsigned int value)
@@ -268,14 +260,12 @@ bool ActionPoints_IsMeleeAttackAction(unsigned int value)
 }
 
 // @f4 0x140699540
-namespace ns_ActionPoints_lambda_2d731dcd_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ActionPoints_lambda_2d731dcd_ctor
 
 // @f4 0x140699550
 namespace ns_ActionPoints_lambda_2d731dcd_operator_call {
@@ -399,7 +389,6 @@ void init_DEG_1_ActionPoints()
 }
 
 // @f4 0x142a54d50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints {
 extern unsigned char EmptyIdentifierSC_ActionPoints[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -407,7 +396,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActionPoints, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints
 
 // @f4 0x142a55310
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints {

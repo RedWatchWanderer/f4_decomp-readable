@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141d09960
-namespace ns_BSGraphics_Context_ctor {
 // src: PC_PDB_2019 0x141d09960 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -89,4 +88,3 @@ BSGraphics::Context::Context()
     : pDeferredContext(0), ShadowState(), LastDrawCallShadowState(), uiCurrentDynamicVertexBuffer(0), uiCurrentDynamicVertexBufferOffset(0), InputLayoutMap((void*)BSTScatterTableKernel_deadbeef_ID3D11InputLayout), pParticleShaderInputLayout(0)
 {
 }
-}   // namespace ns_BSGraphics_Context_ctor

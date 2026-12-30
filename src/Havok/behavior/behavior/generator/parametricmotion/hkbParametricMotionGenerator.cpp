@@ -660,7 +660,6 @@ void hkbParametricMotionGenerator_cloneNode(uint64_t self)
 }   // namespace ns_hkbParametricMotionGenerator_cloneNode
 
 // @f4 0x1419b1c30
-namespace ns_hkbParametricMotionGenerator_getNumGenerators {
 struct Record
 {
     unsigned __int64 unk00;
@@ -689,10 +688,8 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkbParametricMotionGenerator_getNumGenerators
 
 // @f4 0x1419b1c40
-namespace ns_hkbParametricMotionGenerator_getGenerator {
 struct TableHolder
 {
     uint8_t unk00[0x98];
@@ -703,7 +700,6 @@ void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
 {
     return holder->entries[index];
 }
-}   // namespace ns_hkbParametricMotionGenerator_getGenerator
 
 // @f4 0x1419b1c60
 #pragma push_macro("g_vectorfConstants")
@@ -823,7 +819,6 @@ void hkbParametricMotionGenerator::computeBlendWeights(hkReal* blendWeightsOut) 
 #pragma pop_macro("s_alloc")
 
 // @f4 0x1419b1e60
-namespace ns_hkbParametricMotionGenerator_cleanup {
 struct Object;
 struct Object2;
 
@@ -849,7 +844,6 @@ void hkbParametricMotionGenerator_cleanup(Object* apArg1)
     }
     apArg1->md0 = 0;
 }
-}   // namespace ns_hkbParametricMotionGenerator_cleanup
 
 // @f4 0x1419b1ea0
 #pragma push_macro("hkSse_DP1")
@@ -866,7 +860,6 @@ void hkbParametricMotionGenerator_cleanup(Object* apArg1)
 #pragma push_macro("hkSse_sinCoeff0")
 #pragma push_macro("hkSse_sinCoeff1")
 #pragma push_macro("hkSse_sinCoeff2")
-namespace ns_hkbParametricMotionGenerator_paramToAnimationSpace {
 #define hkSse_signMask hkMath_hkSse_signMask
 #define hkSse_fourOverPi hkMath_hkSse_fourOverPi
 #define hkSse_intOne hkMath_hkSse_intOne
@@ -906,7 +899,6 @@ void hkbParametricMotionGenerator_paramToAnimationSpace(const CoordinateMapping*
         output = input;
     }
 }
-}   // namespace ns_hkbParametricMotionGenerator_paramToAnimationSpace
 #pragma pop_macro("hkSse_DP1")
 #pragma pop_macro("hkSse_DP2")
 #pragma pop_macro("hkSse_DP3")

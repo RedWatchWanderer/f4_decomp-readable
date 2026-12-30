@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141ac4f90
-namespace ns_hkTrackerRefPtrLayoutHandler_getReferences {
 struct EntryArray;
 
 struct PtrArray {
@@ -42,7 +41,6 @@ void hkTrackerRefPtrLayoutHandler_getReferences(Owner* unused, Owner* owner, uin
     array->data[(int64_t)(int32_t)array->unk08] = value;
     array->unk08++;
 }
-}   // namespace ns_hkTrackerRefPtrLayoutHandler_getReferences
 
 // @f4 0x141ac4ff0
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:

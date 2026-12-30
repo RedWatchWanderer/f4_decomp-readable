@@ -711,7 +711,6 @@ int WeightedRandom_BinarySearch(float* values, int count)
 }   // namespace ns_WeightedRandom_BinarySearch
 
 // @f4 0x141c5aeb0
-namespace ns_CreateNS_NiPSysMeshEmitter_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysMeshEmitter_CreateObject();
 
@@ -720,7 +719,6 @@ void CreateNS_NiPSysMeshEmitter_Create(void)
     NiPSysMeshEmitter_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysMeshEmitter_Create
 
 // @f4 0x141c5aec0
 namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
@@ -743,7 +741,6 @@ void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(Stream* apThis
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
 // @f4 0x141c5aee0
-namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType {
 // Data stream with a running position; reads go through its sixth virtual function.
 class DataStream
 {
@@ -765,7 +762,6 @@ void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint3
 {
     position += ReadBytes(value, sizeof(*value));
 }
-}   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 
 // @f4 0x141c5af00
 namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType {
@@ -1175,7 +1171,6 @@ void NiPSysMeshEmitter_operator_delete(void* block)
 }   // namespace ns_NiPSysMeshEmitter_operator_delete
 
 // @f4 0x141c5b410
-namespace ns_NiPointer_NiGeometry_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1191,7 +1186,6 @@ OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiGeometry_operator_assign
 
 // @f4 0x141c5b4a0
 namespace ns_NiPointer_BSTriShape_vector_deleting_dtor {
@@ -1951,7 +1945,6 @@ const NiRTTI* NiPSysMeshEmitter::GetRTTI() const
 }   // namespace ns_NiPSysMeshEmitter_GetRTTI
 
 // @f4 0x141c5bfc0
-namespace ns_NiTArray_GetSize_BSTriShape {
 // The owner class of this getter is not in the shared headers yet; declare the
 // fields the function touches, by name, at their offsets.
 class Struct
@@ -1971,17 +1964,14 @@ uint16_t Struct::NiTArray_GetSize_BSTriShape()
 {
     return unk12;
 }
-}   // namespace ns_NiTArray_GetSize_BSTriShape
 
 // @f4 0x141c5bfd0
-namespace ns_NiSymmetricRandom {
 void BSRandom_Float(float, float);
 
 void NiSymmetricRandom()
 {
     BSRandom_Float(-1.0f, 1.0f);
 }
-}   // namespace ns_NiSymmetricRandom
 
 // @f4 0x141c5bff0
 namespace ns_NiUnitRandom {
@@ -1995,7 +1985,6 @@ void NiUnitRandom(void)
 }   // namespace ns_NiUnitRandom
 
 // @f4 0x141c5c000
-namespace ns_BSPositionData_QData {
 struct Self {
     long long unk00, unk08, unk10;
     long long value;
@@ -2006,10 +1995,8 @@ long long BSPositionData_QData(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_BSPositionData_QData
 
 // @f4 0x141c5c010
-namespace ns_BSPositionData_QSkinningData {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -2057,7 +2044,6 @@ void * Object20::BSPositionData_QSkinningData()
 {
     return this->unk20;
 }
-}   // namespace ns_BSPositionData_QSkinningData
 
 // @f4 0x141c5c020
 namespace ns_NiPointer_NiGeometry_Release {

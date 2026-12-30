@@ -1099,7 +1099,6 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_PrimitiveFillManager(void* apT
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_PrimitiveFillManager
 
 // @f4 0x142324450
-namespace ns_Scaleform_Render_HALNotify_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_HALNotify_vftable;
@@ -1116,7 +1115,6 @@ UnkObject *Scaleform_Render_HALNotify_scalar_deleting_dtor(UnkObject *object, un
         operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_Scaleform_Render_HALNotify_scalar_deleting_dtor
 
 // @f4 0x142324480
 namespace ns_Scaleform_Render_MeshKeyManager_scalar_deleting_dtor {
@@ -1332,7 +1330,6 @@ uint64_t Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
 }
 
 // @f4 0x142324690
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_Back {
 // Array stored in pages of 16 pointer-sized items.
 struct PagedArray
 {
@@ -1351,7 +1348,6 @@ void*& PagedArray::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16
     size_t index = size - 1;
     return pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_Back
 
 // @f4 0x1423246b0
 namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay {
@@ -1386,7 +1382,6 @@ void Scaleform_Render_Renderer2DImpl_BeginDisplay(Owner* owner, const Handle* ha
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay
 
 // @f4 0x142324750
-namespace ns_Scaleform_Render_Renderer2DImpl_BeginFrame {
 extern "C" void Scaleform_Render_MeshKeyManager_ProcessKillList(void* self);
 extern "C" void Scaleform_Render_GlyphCache_OnBeginFrame(void* self);
 
@@ -1407,7 +1402,6 @@ extern "C" void Scaleform_Render_Renderer2DImpl_BeginFrame(Cls* self)
     void** vtbl = *reinterpret_cast<void***>(self->unk50);
     reinterpret_cast<void(*)(void*)>(vtbl[5])(self->unk50);
 }
-}   // namespace ns_Scaleform_Render_Renderer2DImpl_BeginFrame
 
 // @f4 0x142324b60
 namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay {
@@ -1477,7 +1471,6 @@ void Object::Scaleform_Render_Renderer2DImpl_EndFrame()
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame
 
 // @f4 0x142324e90
-namespace ns_Scaleform_Render_Renderer2DImpl_EntryDestroy {
 class DispatchInterface_1a {
 public:
 
@@ -1494,7 +1487,6 @@ void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     return;
 }
-}   // namespace ns_Scaleform_Render_Renderer2DImpl_EntryDestroy
 
 // @f4 0x142324ec0
 namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush {
@@ -1723,7 +1715,6 @@ bool Viewport::GetCullRectF(Rect<float>* prect, bool orient) const
 }   // namespace ns_Scaleform_Render_Viewport_GetCullRectF
 
 // @f4 0x142325030
-namespace ns_Scaleform_Render_VertexPath_GetLastX {
 struct Scaleform_Render_VertexPath_GetLastX_Entry
 {
     float    value;
@@ -1746,10 +1737,8 @@ float Scaleform_Render_VertexPath_GetLastX_Deque::Scaleform_Render_VertexPath_Ge
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_VertexPath_GetLastX
 
 // @f4 0x142325060
-namespace ns_Scaleform_Render_VertexPath_GetLastY {
 struct Scaleform_Render_VertexPath_GetLastY_Entry
 {
     float    first;
@@ -1772,7 +1761,6 @@ float Scaleform_Render_VertexPath_GetLastY_Deque::Scaleform_Render_VertexPath_Ge
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_VertexPath_GetLastY
 
 // @f4 0x142325090
 namespace ns_Scaleform_Render_ComplexMesh_UpdateNode_GetMesh {
@@ -1801,7 +1789,6 @@ void Scaleform_Render_VertexPath_GetMesh()
 }
 
 // @f4 0x1423250b0
-namespace ns_Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig {
 struct Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data
 {
     uint64_t unk00;
@@ -1889,7 +1876,6 @@ void* Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Object::Scaleform_Rende
     Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data* data = source->GetData();
     return data ? data->part : NULL;
 }
-}   // namespace ns_Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig
 
 // @f4 0x1423250e0
 // Returns zero.
@@ -1911,7 +1897,6 @@ void* Scaleform_Render_TreeCacheRoot_GetThis(void* object)
 }
 
 // @f4 0x142325120
-namespace ns_Scaleform_Render_HAL_GetThreadCommandQueue {
 // Stand-in for the class that owns Scaleform_Render_HAL_GetThreadCommandQueue; its layout is not yet in the
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
@@ -1941,7 +1926,6 @@ void* Unk::Scaleform_Render_HAL_GetThreadCommandQueue()
 {
     return unk78;
 }
-}   // namespace ns_Scaleform_Render_HAL_GetThreadCommandQueue
 
 // @f4 0x142325130
 // Does nothing (an empty override or callback).
@@ -1958,7 +1942,6 @@ int Scaleform_Render_VertexPath_GetVertexCount() { return 0; }
 int Scaleform_Render_VertexPath_GetVertices() { return 0; }
 
 // @f4 0x142325160
-namespace ns_Scaleform_Render_TreeRoot_NodeData_HasViewport {
 struct TargetStruct
 {
     uint8_t unk00[0xa0];
@@ -1975,7 +1958,6 @@ extern "C" bool Scaleform_Render_TreeRoot_NodeData_HasViewport(TargetStruct* sel
 
     return false;
 }
-}   // namespace ns_Scaleform_Render_TreeRoot_NodeData_HasViewport
 
 // @f4 0x142325180
 uint8_t Scaleform_Render_Rect_int_IntersectRect(uint64_t self, uint64_t pdest, uint64_t r)
@@ -2093,7 +2075,6 @@ bool Scaleform_List_IsNull_ComplexMesh(const void* a, const void* b)
 }
 
 // @f4 0x142325260
-namespace ns_Scaleform_Render_Viewport_IsValid {
 // Reasoned: whether both words are nonzero.
 struct Scaleform_Render_Viewport_IsValid_Pair
 {
@@ -2109,7 +2090,6 @@ bool Scaleform_Render_Viewport_IsValid_Pair::Scaleform_Render_Viewport_IsValid()
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_Viewport_IsValid
 
 // @f4 0x142325280
 namespace ns_Scaleform_Render_Renderer2DImpl_OnHALEvent {
@@ -2294,7 +2274,6 @@ void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(ItemOwner* owner)
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes
 
 // @f4 0x142b24630
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Renderer2DImpl {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -2310,4 +2289,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Renderer2DImpl()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Renderer2DImpl

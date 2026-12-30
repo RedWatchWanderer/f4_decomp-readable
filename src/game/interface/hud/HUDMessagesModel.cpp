@@ -425,7 +425,6 @@ unsigned HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent(HUDMessagesModel *m
 }   // namespace ns_HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent
 
 // @f4 0x140a49400
-namespace ns_HUDMessagesModel_ProcessEvent_HUDModeEvent {
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x128.
@@ -443,7 +442,6 @@ uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(CollectionAt128* object, For
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return 0;
 }
-}   // namespace ns_HUDMessagesModel_ProcessEvent_HUDModeEvent
 
 // @f4 0x140a49680
 namespace ns_HUDMessagesModel_lambda_d1c962d8_operator_call {
@@ -4870,7 +4868,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMes
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessagesModel
 
 // @f4 0x142a7abd0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMessagesModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -4878,10 +4875,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMessagesModel
 
 // @f4 0x142a7abe0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMessagesModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4894,7 +4889,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMessagesModel
 
 // @f4 0x142a7ac30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel {
@@ -4953,7 +4947,6 @@ void init_DEG_1_HUDMessagesModel()
 }   // namespace ns_init_DEG_1_HUDMessagesModel
 
 // @f4 0x142a7aca0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessagesModel {
 extern unsigned char EmptyIdentifierSC_HUDMessagesModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4961,7 +4954,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessagesModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMessagesModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessagesModel
 
 // @f4 0x142a7ad10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMessagesModel {

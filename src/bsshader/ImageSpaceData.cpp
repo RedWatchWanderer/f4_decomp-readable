@@ -137,7 +137,6 @@ void ImageSpaceBaseData_WeightedAdd(Object2* apArg1, Object* apArg2, float apArg
 }   // namespace ns_ImageSpaceBaseData_WeightedAdd
 
 // @f4 0x14284c8d0
-namespace ns_ImageSpaceBaseData_Blend {
 struct ImageSpaceBaseData {
   struct HDR {
     float eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale;
@@ -200,7 +199,6 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &result, const ImageSpaceBaseDa
   for (unsigned i = 0; i < 6; ++i)
     result.dofData[i] = remaining * from.dofData[i] + fraction * to.dofData[i];
 }
-}   // namespace ns_ImageSpaceBaseData_Blend
 
 // @f4 0x14284cb20
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -257,7 +255,6 @@ void LightState::ImageSpaceData_SetBaseData(const LightParams& source) {
 }   // namespace ns_ImageSpaceData_SetBaseData
 
 // @f4 0x14284cd30
-namespace ns_ImageSpaceData_ApplyBaseModifier {
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct BlendParameters
@@ -294,10 +291,8 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
 
     etMemContextS = previousContext;
 }
-}   // namespace ns_ImageSpaceData_ApplyBaseModifier
 
 // @f4 0x14284cf90
-namespace ns_ImageSpaceData_ApplyModifierData {
 struct Src {
     float f00;
     float f04;
@@ -405,4 +400,3 @@ extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* src)
 
     self->fa4 = src->f4c * self->fa4;
 }
-}   // namespace ns_ImageSpaceData_ApplyModifierData

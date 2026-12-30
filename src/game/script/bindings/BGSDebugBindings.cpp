@@ -26,7 +26,6 @@
 #include "types/Main.h"
 
 // @f4 0x1413b8f60
-namespace ns_BGSDebugBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,10 +39,8 @@ PairB220* BGSDebugBindings_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSDebugBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413b8f80
-namespace ns_BGSDebugBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -60,17 +57,14 @@ bool BGSDebugBindings_lambda_3763db3e_operator_call(void*** self, void** other)
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSDebugBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413b8fc0
-namespace ns_BGSDebugBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSDebugBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSDebugBindings_lambda_3917b636_ctor
 
 // @f4 0x1413b8fd0
 namespace ns_BGSDebugBindings_lambda_3917b636_operator_call {
@@ -135,7 +129,6 @@ int32_t BGSDebugBindings_lambda_c418db3e_operator_call(void** owner)
 }   // namespace ns_BGSDebugBindings_lambda_c418db3e_operator_call
 
 // @f4 0x1413b90d0
-namespace ns_BGSDebugBindings_lambda_9cd50435_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -152,10 +145,8 @@ int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSDebugBindings_lambda_9cd50435_operator_call
 
 // @f4 0x1413b9100
-namespace ns_BGSDebugBindings_lambda_9cd50435_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -175,7 +166,6 @@ int BGSDebugBindings_lambda_9cd50435_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSDebugBindings_lambda_9cd50435_helper_func_cdecl
 
 // @f4 0x1413b91f0
 namespace ns_GameScript_latentST_Debug_CenterOnCellAndWait {
@@ -1918,7 +1908,6 @@ uint32_t BGSDebugBindings_lambda_e515f5b9_operator_call(const FormTypeFilter* fi
 }   // namespace ns_BGSDebugBindings_lambda_e515f5b9_operator_call
 
 // @f4 0x1413bbed0
-namespace ns_BGSDebugBindings_lambda_3c123966_operator_call {
 // Callback: runs BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add on the object the captured reference points at; returns 1 (continue).
 
 struct CallbackTarget
@@ -1938,7 +1927,6 @@ uint32_t CallbackContext::BGSDebugBindings_lambda_3c123966_operator_call()
 	(*target)->BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add();
 	return 1;
 }
-}   // namespace ns_BGSDebugBindings_lambda_3c123966_operator_call
 
 // @f4 0x1413bbf00
 namespace ns_BGSDebugBindings_lambda_e4ed6564_operator_call {
@@ -3720,7 +3708,6 @@ bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_uint(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_uint
 
 // @f4 0x1413bde80
-namespace ns_BGSLocAlias_IsLocAlias_BGSDebugBindings {
 // Returns its argument when the object reached through the third virtual slot
 // refers to the shared target, and null otherwise.
 // src: no string or fourcc is loaded here and the pack gives no class/owner;
@@ -3753,7 +3740,6 @@ Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* node)
     }
     return result;
 }
-}   // namespace ns_BGSLocAlias_IsLocAlias_BGSDebugBindings
 
 // @f4 0x1413bdec0
 namespace ns_GameVM_LogMessage {
@@ -4639,7 +4625,6 @@ void init_DEG_1_BGSDebugBindings()
 }   // namespace ns_init_DEG_1_BGSDebugBindings
 
 // @f4 0x142ad8840
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebugBindings {
 extern unsigned char EmptyIdentifierSC_BGSDebugBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4647,7 +4632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebugBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDebugBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebugBindings
 
 // @f4 0x142ad88b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDebugBindings {
@@ -4706,14 +4690,12 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSDebugBindings()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDebugBindings
 
 // @f4 0x142ad8950
-namespace ns_init_GameScript_kAliasDumpLogLock {
 extern uint32_t kAliasDumpLogLock_uiLockCount;
 
 void init_GameScript_kAliasDumpLogLock()
 {
     kAliasDumpLogLock_uiLockCount = 0;
 }
-}   // namespace ns_init_GameScript_kAliasDumpLogLock
 
 // @f4 0x142ad8960
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSDebugBindings {

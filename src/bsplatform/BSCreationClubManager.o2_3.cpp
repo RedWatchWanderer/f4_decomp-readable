@@ -10,7 +10,6 @@
 #include "shared/BSStringT.h"
 
 // @f4 0x1425c3f60
-namespace ns_BSPlatform_BSCreationClubManager_ctor {
 // src: PC_PDB_2019 0x1425c3f60
 // BSPlatform::BSCreationClubManager::BSCreationClubManager(apParent, apAccountManager) (BSPlatform/BSCreationClubManager.cpp)
 
@@ -63,4 +62,3 @@ namespace BSPlatform
     {
     }
 }
-}   // namespace ns_BSPlatform_BSCreationClubManager_ctor

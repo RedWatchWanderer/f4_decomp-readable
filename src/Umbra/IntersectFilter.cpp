@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x142911b00
-namespace ns_Umbra_IntersectFilter_boundsCheck {
 // Umbra float vector and axis-aligned box.
 struct UmbraVec3
 {
@@ -68,4 +67,3 @@ unsigned char UmbraShapeInsideAABB(const UmbraShape* shape, const UmbraAABB* box
     }
     return true;
 }
-}   // namespace ns_Umbra_IntersectFilter_boundsCheck

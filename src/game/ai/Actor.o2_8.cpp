@@ -6,7 +6,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x140d729f0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_Actor_IsFalling {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor   // hkVector4fComparison mask table copy for this unit
 
 
@@ -91,5 +90,4 @@ bool Actor::IsFalling()
     }
     return bResult;
 }
-}   // namespace ns_Actor_IsFalling
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -1234,7 +1234,6 @@ void restoreStateMachineTransitions(
 }   // namespace ns_ApplyManualSelectorGeneratorData
 
 // @f4 0x141730650
-namespace ns_CopyToLookAtModifierBoneData {
 // Sixteen and forty-eight bytes of floats, copied whole.
 struct FloatBlock16
 {
@@ -1308,7 +1307,6 @@ void PackedState::CopyToLookAtModifierBoneData(StateTarget* a_target)
 	a_target->m_value200 = m_valueF4;
 	a_target->m_value204 = m_valueF8;
 }
-}   // namespace ns_CopyToLookAtModifierBoneData
 
 // @f4 0x141730760
 namespace ns_GetIdentifierForStateIndex {
@@ -2555,7 +2553,6 @@ uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
 }   // namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils
 
 // @f4 0x141731ad0
-namespace ns_BShkbUtils_SavedDirectAtModifierData_ctor {
 // BShkbUtils_SavedDirectAtModifierData_ctor: constructor-style initializer that copies nine arguments into
 // a fixed object layout. The three array blocks are copied with memcpy_s.
 struct BShkbUtils_SavedDirectAtModifierData_ctor {
@@ -2590,7 +2587,6 @@ BShkbUtils_SavedDirectAtModifierData_ctor::BShkbUtils_SavedDirectAtModifierData_
     memcpy_s(blockC, 0x10, aBlockC, 0x10);
     tail = aTail;
 }
-}   // namespace ns_BShkbUtils_SavedDirectAtModifierData_ctor
 
 // @f4 0x141731b60
 namespace ns_BShkbUtils_SavedHavokQsTransformData_ctor {
@@ -2627,7 +2623,6 @@ Block* BShkbUtils_SavedHavokQuaternionData_ctor(Block* destination, const Block*
 }   // namespace ns_BShkbUtils_SavedHavokQuaternionData_ctor
 
 // @f4 0x141731bc0
-namespace ns_BShkbUtils_SavedHavokVectorData_ctor {
 // A 16-byte value copied byte for byte (a copy assignment written through memcpy_s).
 struct Block16
 {
@@ -2644,7 +2639,6 @@ Block16* Block16::BShkbUtils_SavedHavokVectorData_ctor(const Block16* a_source)
 	memcpy_s(this, sizeof(Block16), a_source, sizeof(Block16));
 	return this;
 }
-}   // namespace ns_BShkbUtils_SavedHavokVectorData_ctor
 
 // @f4 0x141731bf0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils {
@@ -3087,7 +3081,6 @@ extern "C" unsigned int BSTObjectArena_Add_SavedIntervalTransitionInfo(BSTObject
 }   // namespace ns_BSTObjectArena_Add_SavedIntervalTransitionInfo
 
 // @f4 0x141733bb0
-namespace ns_IAnimationClipLoaderSingleton_CheckLoadingClip {
 struct QueryResult
 {
     QueryResult() {}
@@ -3115,7 +3108,6 @@ QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arContext, void
         result.flag = 1;
     return result;
 }
-}   // namespace ns_IAnimationClipLoaderSingleton_CheckLoadingClip
 
 // @f4 0x141733c10
 namespace ns_BSTHashMapBase_GetAt_SavedManualSelectorGeneratorData {

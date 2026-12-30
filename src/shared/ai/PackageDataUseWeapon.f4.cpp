@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1407241c0
-namespace ns_TESUseWeaponPackageData_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -50,4 +49,3 @@ TESUseWeaponPackageData::~TESUseWeaponPackageData() {
     delete target;
     target = 0;
 }
-}   // namespace ns_TESUseWeaponPackageData_dtor

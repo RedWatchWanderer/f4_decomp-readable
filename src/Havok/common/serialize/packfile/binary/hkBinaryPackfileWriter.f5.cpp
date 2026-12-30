@@ -8,7 +8,6 @@
 #include "types/hkClass.h"
 
 // @f4 0x1417dfe70
-namespace ns_hkBinaryPackfileWriter_save {
 // src: PC_PDB_2019 0x1417dfe70
 // src: Havok 2013.2 hkBinaryPackfileWriter.cpp:494
 
@@ -249,4 +248,3 @@ hkResult hkBinaryPackfileWriter::save(hkStreamWriter* origStream, const Options&
 
     return stream->isOk() ? HK_SUCCESS : HK_FAILURE;
 }
-}   // namespace ns_hkBinaryPackfileWriter_save

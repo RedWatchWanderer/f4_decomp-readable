@@ -5,7 +5,6 @@
 #include "hkAabb16.h"
 
 // @f4 0x14026c160
-namespace ns_NVFlex_Simulation_computeBounds_hkAabb16 {
 extern float fBS2HkScaleSC_Simulation;          // fBS2HkScaleSC
 extern hkQuadReal hkIntSpaceUtil_s_aabb16Max;     // hkIntSpaceUtil::s_aabb16Max
 extern hkQuadReal hkIntVector_setConvertF32toS32_two31;     // hkIntVector::setConvertF32toS32 two31
@@ -101,4 +100,3 @@ hkAabb* NVFlex::Simulation::computeBounds(hkAabb* bounds, hkAabb16& aabb)
 
     return bounds;
 }
-}   // namespace ns_NVFlex_Simulation_computeBounds_hkAabb16

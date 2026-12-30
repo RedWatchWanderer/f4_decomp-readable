@@ -383,7 +383,6 @@ void CursorMenu_RefreshInputContext()
 }
 
 // @f4 0x14126aea0
-namespace ns_CursorMenu_UpdateCustomRenderer {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
@@ -400,7 +399,6 @@ void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
         }
     }
 }
-}   // namespace ns_CursorMenu_UpdateCustomRenderer
 
 // @f4 0x14126af00
 extern unsigned char g_pCursorMenuNameA[];

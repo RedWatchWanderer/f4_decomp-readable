@@ -8,7 +8,6 @@
 #include "types/ShortVert.h"
 
 // @f4 0x142935730
-namespace ns_RunLengthEncode {
 // Source: disassembly of 0x142935730 + PC_PDB_2019 (ShortVert layout, RunLengthEncode parameter names)
 // + shared headers BSTArray.h, BSTArray_inst.h, BSScrapArray.h
 
@@ -102,4 +101,3 @@ void RunLengthEncode(BSScrapArray<ShortVert>& arDataA, unsigned int auiElements,
     arByteCount = uiByteCount;
     arVertCount = uiVertCount;
 }
-}   // namespace ns_RunLengthEncode

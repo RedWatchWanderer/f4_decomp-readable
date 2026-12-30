@@ -316,7 +316,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_
 }   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add
 
 // @f4 0x141ce8ee0
-namespace ns_BSTArray_Add_VirtualToPhysicalEntry {
 struct Object;
 struct Arg1;
 struct Elem2_0;
@@ -368,7 +367,6 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
 	}
 	return v2;
 }
-}   // namespace ns_BSTArray_Add_VirtualToPhysicalEntry
 
 // @f4 0x141ce8f70
 namespace ns_BSTArray_Add_BSTextureArray_MasterTexture {

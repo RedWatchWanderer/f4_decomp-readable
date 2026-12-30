@@ -139,7 +139,6 @@ void SetCameraShakeData(float value, float value2)
 }   // namespace ns_SetCameraShakeData
 
 // @f4 0x14082e070
-namespace ns_CameraShake_lambda_505546e7_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CameraShake_lambda_505546e7_ctor(const Handle32& other);
@@ -153,7 +152,6 @@ Handle32& Handle32::CameraShake_lambda_505546e7_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_CameraShake_lambda_505546e7_ctor
 
 // @f4 0x14082e080
 namespace ns_CameraShake_lambda_505546e7_operator_call {
@@ -411,7 +409,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake(void) 
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake
 
 // @f4 0x142a6d0d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CameraShake {
 extern unsigned char EmptyIdentifierSC_CameraShake[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -419,10 +416,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CameraShake()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CameraShake, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CameraShake
 
 // @f4 0x142bc2de0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CameraShake {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -437,7 +432,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CameraShake
 
 // @f4 0x142bc2e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake {

@@ -7,7 +7,6 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x140153710
-namespace ns_TESForm_SetFile {
 class TESFile
 {
 public:
@@ -114,4 +113,3 @@ void TESForm::SetFile(TESFile* apFile)
 	}
 	etMemContextS = ksaved.uiValue;
 }
-}   // namespace ns_TESForm_SetFile

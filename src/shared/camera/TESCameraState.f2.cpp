@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14082ec30
-namespace ns_TransitionState_CorrectQuaternion {
 // src: PC_PDB_2019 0x14082ec30
 
 class NiQuaternion
@@ -32,4 +31,3 @@ void TransitionState::CorrectQuaternion(NiQuaternion& arQuat1, NiQuaternion cons
     if (dot < 0.0f)
         arQuat1 = -arQuat1;
 }
-}   // namespace ns_TransitionState_CorrectQuaternion

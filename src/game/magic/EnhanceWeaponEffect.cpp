@@ -1787,14 +1787,12 @@ extern "C" void EnhanceWeaponEffect_FinishLoadGame(Cls* self, void* arg)
 }   // namespace ns_EnhanceWeaponEffect_FinishLoadGame
 
 // @f4 0x140d23c40
-namespace ns_EnhanceWeaponEffect_GetAdditionalActorValue {
 struct Obj {
     char m_pad_0x0[0xc0];
     void* m_value;
 };
 
 void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
-}   // namespace ns_EnhanceWeaponEffect_GetAdditionalActorValue
 
 // @f4 0x140d23c50
 namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment {
@@ -1822,7 +1820,6 @@ uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 }   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
 
 // @f4 0x140d23ca0
-namespace ns_EnhanceWeaponEffect_GetNoWeaponString {
 // Same code as 0x140043c10 (matched). Original name unknown.
 
 extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
@@ -1831,17 +1828,14 @@ void* EnhanceWeaponEffect_GetNoWeaponString()
 {
     return sMagicEnhanceWeaponNoWeapon_uValue_str;
 }
-}   // namespace ns_EnhanceWeaponEffect_GetNoWeaponString
 
 // @f4 0x140d23cb0
-namespace ns_EnhanceWeaponEffect_GetSecondaryAVWeight {
 extern float real_3f800000;
 
 float EnhanceWeaponEffect_GetSecondaryAVWeight()
 {
     return real_3f800000;
 }
-}   // namespace ns_EnhanceWeaponEffect_GetSecondaryAVWeight
 
 // @f4 0x140d23cc0
 namespace ns_EnhanceWeaponEffect_GetWeaponEnchantedString {
@@ -2202,7 +2196,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Enhanc
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
 
 // @f4 0x142a9ee00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2210,7 +2203,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect
 
 // @f4 0x142a9ee10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
@@ -2394,7 +2386,6 @@ void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect
 
 // @f4 0x142bd9510
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2409,7 +2400,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
 
 // @f4 0x142bd9570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {

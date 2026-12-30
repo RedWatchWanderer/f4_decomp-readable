@@ -11,7 +11,6 @@
 #include <string.h>
 
 // @f4 0x14250c330
-namespace ns_BSNavmeshGrid_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFieldsCAnd0And28(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 12) = 0x7f7fffff;
@@ -19,7 +18,6 @@ uint8_t* InitializeFieldsCAnd0And28(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 40) = 0;
     return fields;
 }
-}   // namespace ns_BSNavmeshGrid_ctor
 
 // @f4 0x14250c350
 namespace ns_BSNavmeshGrid_Clear {
@@ -91,7 +89,6 @@ void BSNavmeshGrid_GetTriangleDataForAABB_BSTArray(void)
 }
 
 // @f4 0x14250c520
-namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray {
 void BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
 
 void BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray(void)
@@ -99,7 +96,6 @@ void BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray(void)
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
     return;
 }
-}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray
 
 // @f4 0x14250c8c0
 namespace ns_BSNavmeshGrid_IsTriangleInGridCell_2 {
@@ -146,7 +142,6 @@ done:
 }   // namespace ns_BSNavmeshGrid_IsTriangleInGridCell_2
 
 // @f4 0x14250c920
-namespace ns_BSNavmeshGrid_GetGridPosition {
 struct Vec3
 {
     float x, y, z;
@@ -169,7 +164,6 @@ Vec3 GridMap::BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const
 {
     return Vec3((float)x * scaleX + offsetX, (float)y * scaleY + offsetY, height);
 }
-}   // namespace ns_BSNavmeshGrid_GetGridPosition
 
 // @f4 0x14250caf0
 namespace ns_BSNavmeshGrid_Write {
@@ -362,7 +356,6 @@ void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* heap, voi
 }   // namespace ns_HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
 // @f4 0x14250d9b0
-namespace ns_HeapSort_ushort {
 struct Comparison;
 struct IndexArray
 {
@@ -391,7 +384,6 @@ void IndexArray::HeapSort_ushort(const Comparison& compare)
         }
     }
 }
-}   // namespace ns_HeapSort_ushort
 
 // @f4 0x14250da50
 namespace ns_HeapSort_unsigned_short_BSScrapArrayAllocator {
@@ -682,7 +674,6 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor
 
 // @f4 0x14250e010
-namespace ns_BSTArray_Add_ushort {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -702,10 +693,8 @@ uint32_t BSTArray_Add_ushort(KeywordPointerArray* array, Keyword* const& keyword
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_Add_ushort
 
 // @f4 0x14250e070
-namespace ns_AddTriangleArray {
 // A grid cell; the grid stores them 0x18 bytes apart.  src: reasoned name
 struct Cell
 {
@@ -750,7 +739,6 @@ void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
     if (slot)
         *slot = cell;
 }
-}   // namespace ns_AddTriangleArray
 
 // @f4 0x14250e0f0
 namespace ns_BSTArray_AddUninitialized_ushort {
@@ -777,7 +765,6 @@ void MoveHeapArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, u
 }
 
 // @f4 0x14250e170
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast {
 void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -787,10 +774,8 @@ void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(void* self, uint32
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x2);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x14250e200
-namespace ns_BSPathingStream_Trait_Write_BSTArray_ushort {
 struct Stream;
 
 struct StreamVtbl {
@@ -821,4 +806,3 @@ bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
         stream->vtbl->unk30(stream, source->values[i]);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSTArray_ushort

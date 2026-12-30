@@ -388,11 +388,9 @@ void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
 }
 
 // @f4 0x142af6710
-namespace ns_init_BSGraphics_pAlphaTestZPrePassDrawDataA {
 struct Slot48 { void* pad; void* a; void* b; char rest[0x30]; };
 extern Slot48 BSGraphics_pAlphaTestZPrePassDrawDataA_0_pAlpha[];
 void ClearSlotTable() { Slot48* p = BSGraphics_pAlphaTestZPrePassDrawDataA_0_pAlpha; for (int i = 0x3fff; i >= 0; --i, ++p) { p->a = 0; p->b = 0; } }
-}   // namespace ns_init_BSGraphics_pAlphaTestZPrePassDrawDataA
 
 // @f4 0x142af6740
 extern unsigned char BSGraphics_pFPAlphaTestZPrePassDrawDataA_0_TexCoordTransform_b[];

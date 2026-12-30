@@ -15,17 +15,14 @@
 #include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f38bf0
-namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_ctor {
 TwoPointers* MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_ctor
 
 // @f4 0x140f38c10
-namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -48,7 +45,6 @@ bool HolderStub::MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_operat
 
     return *this->slot == 0;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_operator_call
 
 // @f4 0x140f38c50
 namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3917b636_ctor {
@@ -169,20 +165,16 @@ void* MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType
 
 // @f4 0x140f38e20
-namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_GetAgentSaveType {
 uint8_t MovementHandlerAgentPlayerControlsActionTrigger_GetAgentSaveType()
 {
     return 0x85;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_GetAgentSaveType
 
 // @f4 0x140f38e30
-namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentSaveType {
 uint8_t MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentSaveType()
 {
     return 0x85;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentSaveType
 
 // @f4 0x140f38e40
 namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_Activate {
@@ -948,7 +940,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaec90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentPlayerControlsAction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -956,7 +947,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaeca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentPlayerControlsAction {
@@ -1013,7 +1003,6 @@ void init_DEG_1_MovementHandlerAgentPlayerControlsAction()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaed10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentPlayerControlsAction {
 extern unsigned char EmptyIdentifierSC_MovementHandlerAgentPlayerControlsAction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1021,7 +1010,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentPlayerControls
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentPlayerControlsAction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaee40
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction {
@@ -1098,7 +1086,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142be51a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentPlayerControlsAction {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1113,7 +1100,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142be5200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentPlayerControlsAction {
@@ -1143,7 +1129,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142be5230
-namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1153,7 +1138,6 @@ void atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger()
 {
     autoRegisterMovementHandlerAgentPlayerControlsActionTrigger = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger
 
 // @f4 0x142be5240
 namespace ns_atexit_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType_typeString {

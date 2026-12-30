@@ -26,12 +26,10 @@
 #include "BSTEventSource.h"
 
 // @f4 0x140d0cbb0
-namespace ns_AppResourceCaching_CacheESMOp_NotifyCached {
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_NotifyCached()
 {
 }
-}   // namespace ns_AppResourceCaching_CacheESMOp_NotifyCached
 
 // @f4 0x140d0cbc0
 namespace ns_AppResourceCaching_InitSDM {
@@ -1207,7 +1205,6 @@ Op::~Op() throw()
 }   // namespace ns_BSResource_CacheDrive_Op_dtor
 
 // @f4 0x140d0e660
-namespace ns_BSTSmartPointer_operator_assign_Task {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1228,7 +1225,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_Task(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_Task
 
 // @f4 0x140d0e704
 namespace ns_AppResourceCaching_Manager_vector_deleting_dtor {
@@ -1537,7 +1533,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy(A
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140d0ef20
-namespace ns_BSTArray_Clear_LooseFileLocation {
 extern "C" {
 void BSFixedString_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
@@ -1587,7 +1582,6 @@ void SmallArr::ClearElements(bool freeMem) {
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_LooseFileLocation
 
 // @f4 0x140d0f090
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint {
@@ -2199,7 +2193,6 @@ void BSTSingletonSDM_KillSDM_AppResourceCaching() {
 }   // namespace ns_BSTSingletonSDM_KillSDM_AppResourceCaching
 
 // @f4 0x140d0fa40
-namespace ns_BSTSingletonSDMBase_KillSDM_AppResourceCaching {
 // AppResourceCaching::`anonymous_namespace'::Manager: the singleton object (destroyed through its virtual destructor).
 class AppResourceCaching_Anonymous_namespace_Manager {
 public:
@@ -2222,7 +2215,6 @@ void AppResourceCaching_Anonymous_namespace_ManagerSDMBase::KillSDM()
         BSTSingletonSDMBase_pinstanceS_AppResourceCaching_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_AppResourceCaching
 
 // @f4 0x140d0fa70
 namespace ns_BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol {
@@ -2247,60 +2239,46 @@ void BSTScatterTableKernel_NoOpFunctor_BSResource_ID()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSResource_ID
 
 // @f4 0x140d0faa0
-namespace ns_AppResourceCaching_CacheESMOp_OnComplete {
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_OnComplete()
 {
 }
-}   // namespace ns_AppResourceCaching_CacheESMOp_OnComplete
 
 // @f4 0x140d0fab0
-namespace ns_BSResource_CacheDrive_Op_OnComplete {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Op_OnComplete()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Op_OnComplete
 
 // @f4 0x140d0fac0
-namespace ns_BSResource_CacheDrive_Op_OnError {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Op_OnError()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Op_OnError
 
 // @f4 0x140d0fad0
-namespace ns_BSResource_CacheDrive_Op_OnInit {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Op_OnInit()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Op_OnInit
 
 // @f4 0x140d0fae0
-namespace ns_BSResource_CacheDrive_Op_OnPacketWrite {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Op_OnPacketWrite()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Op_OnPacketWrite
 
 // @f4 0x140d0faf0
-namespace ns_AppResourceCaching_CacheESMOp_OnValid {
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_OnValid()
 {
 }
-}   // namespace ns_AppResourceCaching_CacheESMOp_OnValid
 
 // @f4 0x140d0fb00
-namespace ns_BSResource_CacheDrive_Op_OnValid {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Op_OnValid()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Op_OnValid
 
 // @f4 0x140d0fe70
 namespace ns_AppResourceCaching_Manager_ProcessEvent_NameFoundEvent {
@@ -3717,7 +3695,6 @@ void BSTEventSource::BSTEventSource_TESDataHandlerPostBuildFileListEvent_Unregis
 }   // namespace ns_BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink
 
 // @f4 0x140d11160
-namespace ns_AppResourceCaching_Manager_UpcasePath {
 extern unsigned char imp_toupper[];
 unsigned char BSResource_QPathSeparator(int);
 
@@ -3784,7 +3761,6 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     v1039 = (__int64)(v1006);
     return (__int64)(v1039);
 }
-}   // namespace ns_AppResourceCaching_Manager_UpcasePath
 
 // @f4 0x142a9e0b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppResourceCaching {

@@ -35,7 +35,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_TelekinesisEffect_CreateSpring {
 // TelekinesisEffect::CreateSpring: grabs the effect's target with the player's mouse spring. When the effect hits
 // several objects, a small sphere query around the target collects the bodies next to it, and up to three of them
 // are grabbed as well, at the same distance from the player's eye as the target.
@@ -1464,7 +1463,6 @@ bool TelekinesisEffect::CreateSpring()
     }
     return bResult;
 }
-}   // namespace ns_TelekinesisEffect_CreateSpring
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

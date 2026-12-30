@@ -118,7 +118,6 @@ Object3* hclVolumeConstraint_createInstanceData()
 }   // namespace ns_hclVolumeConstraint_createInstanceData
 
 // @f4 0x141f90de0
-namespace ns_hclVolumeConstraint_spuSupported {
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -136,7 +135,6 @@ Bool LocalHclVolumeConstraint::hclVolumeConstraint_spuSupported() const
 {
     return Bool(static_cast<uint64_t>(count) * 32 <= 0x4000);
 }
-}   // namespace ns_hclVolumeConstraint_spuSupported
 
 // @f4 0x141f90e00
 class hclVolumeConstraint;

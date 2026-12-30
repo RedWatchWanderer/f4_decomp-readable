@@ -26,7 +26,6 @@ void cleanupLoadedObjecthkcdPlanarGeometryPrimitivesPlane() {
 }
 
 // @f4 0x141dea050
-namespace ns_hkcdPlanarGeometryPrimitives_Plane_operator_new {
 namespace hkcdPlanarGeometryPrimitives {
 class Plane {
 public:
@@ -38,7 +37,6 @@ void * hkcdPlanarGeometryPrimitives::Plane::operator new(unsigned __int64, void 
 {
     return arg1;
 }
-}   // namespace ns_hkcdPlanarGeometryPrimitives_Plane_operator_new
 
 // @f4 0x142b01ea0
 // src: reasoned

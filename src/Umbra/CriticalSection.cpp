@@ -6,7 +6,6 @@
 #include <process.h>
 
 // @f4 0x14291beb0
-namespace ns_Umbra_CriticalSection_ctor {
 namespace Umbra
 {
 class OutOfMemoryException
@@ -52,7 +51,6 @@ CriticalSection::CriticalSection(Allocator* allocator) : m_allocator(allocator)
     m_imp = imp;
 }
 }
-}   // namespace ns_Umbra_CriticalSection_ctor
 
 // @f4 0x14291c240
 namespace ns_Umbra_CriticalSection_dtor {

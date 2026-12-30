@@ -16,7 +16,6 @@
 // @f4 0x1403b7b30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
-namespace ns_TESObjectCELL_CalcCollectedObjectKeyForRef {
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -350,6 +349,5 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
     uikey |= 0x80000000;
   return uikey;
 }
-}   // namespace ns_TESObjectCELL_CalcCollectedObjectKeyForRef
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")

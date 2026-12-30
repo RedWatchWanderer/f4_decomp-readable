@@ -5,7 +5,6 @@
 
 // @f4 0x141a67290
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbParametricMotionTriangulator_triangulate {
 // src: PC_PDB_2019 0x141a67290
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -325,5 +324,4 @@ void hkbParametricMotionTriangulator::triangulate(const hkVector4f* points,int n
         }
     }
 }
-}   // namespace ns_hkbParametricMotionTriangulator_triangulate
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

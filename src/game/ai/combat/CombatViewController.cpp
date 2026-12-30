@@ -30,7 +30,6 @@
 #include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1409bbce0
-namespace ns_CombatViewController_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -44,10 +43,8 @@ PairB220* CombatViewController_lambda_3763db3e_ctor(PairB220* self, void* first,
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatViewController_lambda_3763db3e_ctor
 
 // @f4 0x1409bbd00
-namespace ns_CombatViewController_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -70,10 +67,8 @@ bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatViewController_lambda_3763db3e_operator_call
 
 // @f4 0x1409bbd40
-namespace ns_CombatViewController_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatViewController_lambda_3917b636_ctor(const Handle32& other);
@@ -87,7 +82,6 @@ Handle32& Handle32::CombatViewController_lambda_3917b636_ctor(const Handle32& ot
     value = other.value;
     return *this;
 }
-}   // namespace ns_CombatViewController_lambda_3917b636_ctor
 
 // @f4 0x1409bbd50
 namespace ns_CombatViewController_lambda_3917b636_operator_call {
@@ -201,15 +195,12 @@ extern "C" void CombatViewController_dtor(CombatViewController* self)
 }   // namespace ns_CombatViewController_dtor
 
 // @f4 0x1409bbe80
-namespace ns_CombatViewController_Update {
 // Does nothing (an empty override or callback).
 void CombatViewController_Update()
 {
 }
-}   // namespace ns_CombatViewController_Update
 
 // @f4 0x1409bbe90
-namespace ns_CombatViewController_SetView {
 struct PlacedObject
 {
     uint64_t unk00;
@@ -227,7 +218,6 @@ void CombatViewController_SetView(PlacedObject* object, const NiPoint3* newPosit
     *destination = *newPosition;
     object->dirtyFlags |= 1;
 }
-}   // namespace ns_CombatViewController_SetView
 
 // @f4 0x1409bbeb0
 namespace ns_CombatViewController_ClearView {
@@ -2121,12 +2111,10 @@ extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dt
 }
 
 // @f4 0x1409bdc30
-namespace ns_CombatViewController_ClearCombatController {
 void CombatViewController_ClearCombatController(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x20) = 0;
 }
-}   // namespace ns_CombatViewController_ClearCombatController
 
 // @f4 0x1409bdc40
 namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Create {
@@ -2512,7 +2500,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController
 
 // @f4 0x142a737e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatViewController {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2520,7 +2507,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatViewController
 
 // @f4 0x142a737f0
 void atexit_atonexit(void* object);
@@ -2588,7 +2574,6 @@ void init_DEG_1_CombatViewController()
 }   // namespace ns_init_DEG_1_CombatViewController
 
 // @f4 0x142a73880
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatViewController {
 extern unsigned char EmptyIdentifierSC_CombatViewController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2596,7 +2581,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatViewController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatViewController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatViewController
 
 // @f4 0x142a73890
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatViewController {

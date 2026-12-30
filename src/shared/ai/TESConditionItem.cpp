@@ -226,7 +226,6 @@ Result* CONDITION_ITEM_DATA_GetLinkedKeyword(Self* self)
 }   // namespace ns_CONDITION_ITEM_DATA_GetLinkedKeyword
 
 // @f4 0x14072bd10
-namespace ns_TESConditionItem_ctor {
 void TESConditionItem_SetDefaultDataForFunction(uint64_t, uint64_t, uint64_t);
 
 uint64_t * TESConditionItem_ctor(uint64_t *self)
@@ -243,7 +242,6 @@ uint64_t * TESConditionItem_ctor(uint64_t *self)
   TESConditionItem_SetDefaultDataForFunction((uint64_t)(self),(uint64_t)(0x1048),(uint64_t)(0));
   return self;
 }
-}   // namespace ns_TESConditionItem_ctor
 
 // @f4 0x14072bd60
 namespace ns_TESConditionItem_dtor {
@@ -889,7 +887,6 @@ float TESConditionItem::GetComparisonValue() const {
 }
 
 // @f4 0x14072c470
-namespace ns_TESConditionItem_GetComparisonValueGlobal {
 uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
     const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
@@ -899,10 +896,8 @@ uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_TESConditionItem_GetComparisonValueGlobal
 
 // @f4 0x14072c490
-namespace ns_TESConditionItem_SetComparisonValueFloat {
 // Reasoned: stores the value at 0x08 unless bit 2 of the signed flag byte at 0x30 is set.
 struct TESConditionItem_SetComparisonValueFloat_Object
 {
@@ -920,10 +915,8 @@ void TESConditionItem_SetComparisonValueFloat_Object::TESConditionItem_SetCompar
     if (!IsBit2())
         value = v;
 }
-}   // namespace ns_TESConditionItem_SetComparisonValueFloat
 
 // @f4 0x14072c4b0
-namespace ns_TESConditionItem_SetComparisonValueGlobal {
 // Reasoned: stores the object at 0x08 only while bit 2 of the signed flag byte at 0x30 is set.
 struct TESConditionItem_SetComparisonValueGlobal_Object
 {
@@ -941,10 +934,8 @@ void TESConditionItem_SetComparisonValueGlobal_Object::TESConditionItem_SetCompa
     if (IsBit2())
         object = value;
 }
-}   // namespace ns_TESConditionItem_SetComparisonValueGlobal
 
 // @f4 0x14072c4d0
-namespace ns_TESConditionItem_SetComparisonCondition {
 extern "C" void TESConditionItem_SetComparisonCondition(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0x30;
@@ -961,10 +952,8 @@ extern "C" void TESConditionItem_SetComparisonCondition(void* rcx, uint32_t edx)
 
     *target = (*target & 0x1F) | shifted;
 }
-}   // namespace ns_TESConditionItem_SetComparisonCondition
 
 // @f4 0x14072c4f0
-namespace ns_TESConditionItem_IsTrue_TESObjectREFR {
 struct Localm78;
 
 struct Localm78
@@ -981,10 +970,8 @@ void TESConditionItem_IsTrue_TESObjectREFR(unsigned __int64 auiArg0, unsigned __
 	ConditionCheckParams_ctor_TESForm(&kLocalm78, auiArg1, auiArg2, 0);
 	TESConditionItem_IsTrue_ConditionCheckParams(auiArg0, &kLocalm78);
 }
-}   // namespace ns_TESConditionItem_IsTrue_TESObjectREFR
 
 // @f4 0x14072ce00
-namespace ns_TESConditionItem_lambda_2ec5af14_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1004,10 +991,8 @@ int TESConditionItem_lambda_2ec5af14_operator_call(void* self, Closable21e* targ
     }
     return 1;
 }
-}   // namespace ns_TESConditionItem_lambda_2ec5af14_operator_call
 
 // @f4 0x14072ce30
-namespace ns_TESConditionItem_lambda_2ec5af14_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1027,7 +1012,6 @@ int TESConditionItem_lambda_2ec5af14_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESConditionItem_lambda_2ec5af14_helper_func_cdecl
 
 // @f4 0x14072ce70
 namespace ns_TESConditionItem_lambda_c9095acc_operator_call {
@@ -1225,7 +1209,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionItem
 
 // @f4 0x142a63860
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESConditionItem {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1233,7 +1216,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESConditionItem
 
 // @f4 0x142a63870
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem {
@@ -1329,7 +1311,6 @@ void init_DEG_1_TESConditionItem()
 }   // namespace ns_init_DEG_1_TESConditionItem
 
 // @f4 0x142a63910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionItem {
 extern unsigned char EmptyIdentifierSC_TESConditionItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1337,7 +1318,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESConditionItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionItem
 
 // @f4 0x142a63920
 extern float fHk2BSScaleSC_TESConditionItem;
@@ -1426,7 +1406,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESConditionItem()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESConditionItem
 
 // @f4 0x142bbcff0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionItem {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1441,7 +1420,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionItem
 
 // @f4 0x142bbd050
 // Same code as 0x140043a30 (matched). Original name unknown.

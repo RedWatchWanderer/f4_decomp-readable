@@ -10,7 +10,6 @@
 
 // @f4 0x14274a0c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSScript_Internal_VirtualMachine_LoadPendingLatentReturns {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern "C" {
@@ -301,5 +300,4 @@ bool BSScript::Internal::VirtualMachine::LoadPendingLatentReturns(BSStorage cons
 
     return bSuccess;
 }
-}   // namespace ns_BSScript_Internal_VirtualMachine_LoadPendingLatentReturns
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

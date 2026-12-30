@@ -36,7 +36,6 @@ float GetAngleDelta(float a, float b)
 }
 
 // @f4 0x1406c7e70
-namespace ns_BSPathingSpline_Interpolate {
 // A three-component vector.  src: reasoned name
 struct Vec3
 {
@@ -76,10 +75,8 @@ void BSPathingSpline_Interpolate(const Curve* self, float t, float* out)
     out[1] = y + self->m_kC3.y;
     out[2] = self->m_kC3.z + out[2];
 }
-}   // namespace ns_BSPathingSpline_Interpolate
 
 // @f4 0x1406c8120
-namespace ns_BSPathingRequest_SetGoalAngleToFace {
 extern const float real_00800000;  // FLT_MIN, "no value" sentinel
 
 struct TimedValueOwner
@@ -106,4 +103,3 @@ void BSPathingRequest_SetGoalAngleToFace(TimedValueOwner* owner, float value, fl
         owner->fValue = value;
     }
 }
-}   // namespace ns_BSPathingRequest_SetGoalAngleToFace

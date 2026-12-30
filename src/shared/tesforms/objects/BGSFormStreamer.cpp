@@ -10,7 +10,6 @@
 #include <intrin.h>
 
 // @f4 0x14030bb20
-namespace ns_BSStreamer_BGSFormStreamer_ctor {
 // addr: 0x14030bb20
 // src: reasoned (stream buffer constructor with two array members)
 
@@ -68,7 +67,6 @@ FormStreamer::FormStreamer(uint32_t a_size) : ScrapPart(a_size)
 {
     done = false;
 }
-}   // namespace ns_BSStreamer_BGSFormStreamer_ctor
 
 // @f4 0x14030bb80
 namespace ns_BSStreamer_BGSFormStreamer_WriteHeader {
@@ -318,7 +316,6 @@ void BGSFormStreamer::ReadHeader()
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadHeader
 
 // @f4 0x14030bfd0
-namespace ns_BSStreamer_BGSFormStreamer_WriteForm {
 struct Writer {
     uint64_t unk00;
     uint64_t unk08;
@@ -343,7 +340,6 @@ extern "C" void BSStreamer_BGSFormStreamer_WriteForm(Writer* self, Source* src)
     self->cursor[0] = bytes[3];
     ++self->cursor;
 }
-}   // namespace ns_BSStreamer_BGSFormStreamer_WriteForm
 
 // @f4 0x14030c030
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm {
@@ -430,7 +426,6 @@ void BSStreamer::BGSFormStreamer::ReadForm(TESForm*& arpForm) const
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm
 
 // @f4 0x14030c140
-namespace ns_BGSFormStreamer_lambda_401be432_operator_call {
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
@@ -444,7 +439,6 @@ int32_t BGSFormStreamer_lambda_401be432_operator_call(void* self, void* apFile)
 
     return 1;
 }
-}   // namespace ns_BGSFormStreamer_lambda_401be432_operator_call
 
 // @f4 0x14030c170
 extern "C" {

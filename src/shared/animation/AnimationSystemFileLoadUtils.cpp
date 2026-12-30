@@ -193,7 +193,6 @@ void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(Object* apArg1
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint
 
 // @f4 0x1407fea80
-namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_GetGraphManagerToLoad {
 struct TargetObject
 {
     uint8_t unk00[0x318];
@@ -212,7 +211,6 @@ extern "C" void* AnimationSystemUtils_QueuedReferenceAnimationTask_GetGraphManag
 
     return nullptr;
 }
-}   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_GetGraphManagerToLoad
 
 // @f4 0x1407feaa0
 namespace ns_AnimationSystemUtils_QueueAnimationsForProject_BSAutoQueuedResourceCollection {
@@ -634,7 +632,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils
 
 // @f4 0x142a6ba80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemFileLoadUtils {
 extern unsigned char EmptyIdentifierSC_AnimationSystemFileLoadUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -642,7 +639,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemFileLoadUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSystemFileLoadUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemFileLoadUtils
 
 // @f4 0x142bc23e0
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -8,7 +8,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x140fb7f30
-namespace ns_FlameProjectile_AddImpact {
 class TESObjectREFR;
 class HandleManager;
 
@@ -207,4 +206,3 @@ unsigned int FlameProjectile::AddImpact(const Projectile::ImpactCreation& arCDat
 
     return result;
 }
-}   // namespace ns_FlameProjectile_AddImpact

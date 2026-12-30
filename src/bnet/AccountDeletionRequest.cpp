@@ -8,7 +8,6 @@
 #include "shared/Input.h"
 
 // @f4 0x142655c70
-namespace ns_bnet_AccountDeletionRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -34,10 +33,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AccountDeletionRequest_dtor
 
 // @f4 0x142655d50
-namespace ns_bnet_AccountDeletionRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -79,10 +76,8 @@ void* bnet_AccountDeletionRequest_ApplyResponse(Owner* owner, void* output, Inpu
     }
     return output;
 }
-}   // namespace ns_bnet_AccountDeletionRequest_ApplyResponse
 
 // @f4 0x142655df0
-namespace ns_bnet_AccountDeletionRequest_GetAdditionalInfo {
 struct Object_6c4cf0;
 struct Object2_6c4cf0;
 
@@ -124,4 +119,3 @@ const void* bnet_AccountDeletionRequest_GetAdditionalInfo(Object_6c4cf0* apArg1,
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_AccountDeletionRequest_GetAdditionalInfo

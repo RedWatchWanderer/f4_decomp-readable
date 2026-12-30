@@ -6,7 +6,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1412c7840
-namespace ns_GameScript_BindBGSHeadPartTypeToScript {
 // src: STRING "HeadPart" (the script object type name it passes); reasoned name. It forwards the type id 0xF and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSHeadPartTypeToScript(void** owner)
@@ -15,7 +14,6 @@ void GameScript_BindBGSHeadPartTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xF, "HeadPart");
 }
-}   // namespace ns_GameScript_BindBGSHeadPartTypeToScript
 
 // @f4 0x142ad1f70
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings {

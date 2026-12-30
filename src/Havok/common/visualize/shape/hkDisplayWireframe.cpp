@@ -10,7 +10,6 @@
 #include "shared/ThreadData.h"
 
 // @f4 0x14192a4a0
-namespace ns_hkDisplayWireframe_ctor {
 // addr: 0x14192a4a0
 // src: reasoned constructor sequence
 
@@ -56,7 +55,6 @@ DisplayWireframe* hkDisplayWireframe_ctor(DisplayWireframe* self)
     self->f10 = 0;
     return self;
 }
-}   // namespace ns_hkDisplayWireframe_ctor
 
 // @f4 0x14192a510
 namespace ns_hkDisplayWireframe_getWireframeGeometry {

@@ -492,7 +492,6 @@ bool NiRollController_IsTransformController(const NiRollController*)
 }
 
 // @f4 0x141c445c0
-namespace ns_NiRollController_TargetIsRequiredType {
 struct Node;
 
 struct Child
@@ -532,7 +531,6 @@ bool NiRollController_TargetIsRequiredType(Object* object)
     } while (node != nullptr);
     return false;
 }
-}   // namespace ns_NiRollController_TargetIsRequiredType
 
 // @f4 0x142af1bd0
 struct TypeRegistration;

@@ -174,7 +174,6 @@ hknpHybridBroadPhaseTaskContext::hknpHybridBroadPhaseTaskContext()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14191ac10
-namespace ns_hknpHybridBroadPhaseTaskContext_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
@@ -213,7 +212,6 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
   } while (value3 != 0);
   return;
 }
-}   // namespace ns_hknpHybridBroadPhaseTaskContext_dtor
 
 // @f4 0x14191b540
 namespace ns_hknpHBPUpdateDirtyBodiesTask_process {

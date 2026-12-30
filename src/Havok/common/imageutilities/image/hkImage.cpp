@@ -666,7 +666,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkImage_scalar_deleting_dtor
 
 // @f4 0x142038f10
-namespace ns_hkArrayBase_hkImage_ChannelInfo_reserve {
 struct HashTable
 {
     int unk00;
@@ -693,7 +692,6 @@ HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* sl
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkImage_ChannelInfo_reserve
 
 // @f4 0x142038fc0
 namespace ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray {

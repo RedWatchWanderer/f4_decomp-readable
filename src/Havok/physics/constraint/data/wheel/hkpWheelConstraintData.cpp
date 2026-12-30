@@ -492,7 +492,6 @@ void hkpWheelConstraintData::setInBodySpace(hkVector4f const& pivotA, hkVector4f
 #pragma pop_macro("hkSse_signMask")
 
 // @f4 0x14192e490
-namespace ns_hkpWheelConstraintData_getType {
 struct Obj
 {
     int hkpWheelConstraintData_getType();
@@ -502,7 +501,6 @@ int Obj::hkpWheelConstraintData_getType()
 {
     return 9;
 }
-}   // namespace ns_hkpWheelConstraintData_getType
 
 // @f4 0x14192e4a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -643,7 +641,6 @@ void hkpWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpWheelConstraintData_getConstraintInfo
 
 // @f4 0x14192e5c0
-namespace ns_hkpWheelConstraintData_getRuntimeInfo {
 struct Result
 {
     uint32_t unk00;
@@ -663,7 +660,6 @@ void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* r
         result->unk04 = 0;
     }
 }
-}   // namespace ns_hkpWheelConstraintData_getRuntimeInfo
 
 // @f4 0x14192e5e0
 namespace ns_hkpWheelConstraintData_Atoms_ctor {

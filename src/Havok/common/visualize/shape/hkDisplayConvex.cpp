@@ -9,7 +9,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x1419292c0
-namespace ns_hkDisplayConvex_ctor {
 // addr: 0x1419292c0
 // src: reasoned constructor sequence
 
@@ -47,7 +46,6 @@ DisplayConvex* hkDisplayConvex_ctor(DisplayConvex* self, void* geom)
     self->f10 = geom;
     return self;
 }
-}   // namespace ns_hkDisplayConvex_ctor
 
 // @f4 0x141929320
 namespace ns_hkDisplayConvex_buildGeometry {

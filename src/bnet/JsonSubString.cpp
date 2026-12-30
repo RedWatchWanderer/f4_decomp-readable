@@ -602,22 +602,18 @@ FixedString1100 bnet::JsonSubString::str<FixedString1100>() const
 }   // namespace ns_bnet_JsonSubString_str_1100_1
 
 // @f4 0x14265d760
-namespace ns_bnet_JsonSubString_length {
 // Answers the block's secondary link.
 void* bnet_JsonSubString_length(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_JsonSubString_length
 
 // @f4 0x14265d770
-namespace ns_bnet_JsonSubString_size {
 // Answers the block's secondary link.
 void* bnet_JsonSubString_size(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_JsonSubString_size
 
 // @f4 0x1426629d0
 char bnet_JsonSubString_GetSpecialChar(char value);
@@ -1088,7 +1084,6 @@ FixedString64 bnet::JsonSubString::str<FixedString64>() const
 }   // namespace ns_bnet_JsonSubString_str_64_1
 
 // @f4 0x1426a97b0
-namespace ns_bnet_JsonSubString_ctor {
 extern "C" {
     void* bnet_impl_StringUtil_CodePointLength_char(void* param);
 }
@@ -1103,7 +1098,6 @@ TargetObject* bnet_JsonSubString_ctor(TargetObject* self, void* value) {
     self->member_8 = bnet_impl_StringUtil_CodePointLength_char(value);
     return self;
 }
-}   // namespace ns_bnet_JsonSubString_ctor
 
 // @f4 0x1426abc10
 namespace ns_bnet_JsonSubString_operator_eq {
@@ -1126,7 +1120,6 @@ bool bnet_JsonSubString_operator_eq(const Span* a, const Span* b)
 }   // namespace ns_bnet_JsonSubString_operator_eq
 
 // @f4 0x1426b09c0
-namespace ns_bnet_JsonSubString_GetSmallestSize {
 // src: reasoned name
 struct Range {
     void* unknown000;
@@ -1144,7 +1137,6 @@ uint64_t bnet_JsonSubString_GetSmallestSize(const Range* first, const Range* sec
     uint64_t b = second->size; uint64_t a = first->size; return Smaller(a, b);
 }
 
-}   // namespace ns_bnet_JsonSubString_GetSmallestSize
 
 // @f4 0x1426b2650
 namespace ns_bnet_JsonSubString_begin {

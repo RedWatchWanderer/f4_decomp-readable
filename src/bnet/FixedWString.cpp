@@ -654,7 +654,6 @@ WideString::WideString(const wchar_t* text)
 }   // namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char
 
 // @f4 0x14267dd90
-namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2 {
 
 // The growing part of the buffer; it frees itself when the rest of the constructor fails.
 struct RecordBuffer
@@ -692,7 +691,6 @@ RecordSlots* bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 	return record;
 }
 
-}   // namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2
 
 // @f4 0x14267dde0
 namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char {

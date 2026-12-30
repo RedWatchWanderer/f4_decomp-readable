@@ -282,7 +282,6 @@ void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointe
 }   // namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers
 
 // @f4 0x14146e420
-namespace ns_GameScript_TimerEventHandler_DumpTimerInfoToLog {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -349,7 +348,6 @@ void __fastcall LocalTarget(Obj_146e420* self) {
     Obj_146e420* tmp2 = self;
     BSTArray_ForEach_lambda_be1fd3be(self->sub90, &tmp2);
 }
-}   // namespace ns_GameScript_TimerEventHandler_DumpTimerInfoToLog
 
 // @f4 0x14146e560
 namespace ns_GameScript_TimerEventHandler_ForEachTimer {

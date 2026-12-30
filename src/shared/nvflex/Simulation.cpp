@@ -471,7 +471,6 @@ void NVFlex_Simulation_computeBounds(Object* object, Point4Pair* result)
 }   // namespace ns_NVFlex_Simulation_computeBounds_hkAabb
 
 // @f4 0x14026c710
-namespace ns_NVFlex_Simulation_finalize {
 void NVFlex_Simulation_updateInstances();
 
 void NVFlex_Simulation_finalize(void)
@@ -479,7 +478,6 @@ void NVFlex_Simulation_finalize(void)
     NVFlex_Simulation_updateInstances();
     return;
 }
-}   // namespace ns_NVFlex_Simulation_finalize
 
 // @f4 0x14026d0e0
 namespace ns_NVFlex_Simulation_updateForceFields {
@@ -1072,7 +1070,6 @@ void InstanceArray::BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex
 }   // namespace ns_BSTArray_ConstructItems_Instance
 
 // @f4 0x14026e770
-namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId {
 struct ValueArray
 {
     uint32_t* elements;
@@ -1091,10 +1088,8 @@ void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueAr
         ++entry;
     } while (--remaining != 0);
 }
-}   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId
 
 // @f4 0x14026e7a0
-namespace ns_hkIntVector_load_4 {
 // A 32-byte block whose first 16 bytes form an aligned 128-bit field.
 struct Unk32 {
     __m128i unk00;
@@ -1106,26 +1101,21 @@ struct Unk32 {
 void hkIntVector_load_4(Unk32* dst, const Unk32* src) {
     dst->unk00 = src->unk00;
 }
-}   // namespace ns_hkIntVector_load_4
 
 // @f4 0x14026e7b0
-namespace ns_hkIntVector_store_2 {
 // src: reasoned - stores the first component of a packed double vector.
 void StoreFirstDouble(const __m128d* value, double* output)
 {
     __m128d components = *value;
     _mm_store_sd(output, components);
 }
-}   // namespace ns_hkIntVector_store_2
 
 // @f4 0x14026e7c0
-namespace ns_hkIntVector_store_4 {
 // Copies the 16-byte-aligned 128-bit value pointed to by the first argument onto the second.
 void hkIntVector_store_4(const __m128i* src, __m128i* dst)
 {
     *dst = *src;
 }
-}   // namespace ns_hkIntVector_store_4
 
 // @f4 0x14026e7d0
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_Simulation {
@@ -1879,7 +1869,6 @@ void NiPoint4Array::BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14026f680
-namespace ns_NiPointer_NVFlex_DebrisRenderer_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1913,10 +1902,8 @@ RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisRenderer_operator_assign
 
 // @f4 0x14026f6c0
-namespace ns_NVFlex_Simulation_Instance_operator_assign {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1970,7 +1957,6 @@ uint64_t NVFlex_Simulation_Instance_operator_assign(uint64_t arg1, uint64_t arg2
     *reinterpret_cast<uint64_t*>(arg1 + 0x38) = value1231;
     return arg1;
 }
-}   // namespace ns_NVFlex_Simulation_Instance_operator_assign
 
 // @f4 0x14026f8e0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex {
@@ -2158,7 +2144,6 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add
 
 // @f4 0x14026fb60
-namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_Simulation {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -2179,7 +2164,6 @@ uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_Simulation
 
 // @f4 0x14026fbc0
 namespace ns_BSTArray_AddUninitialized_Simulation_Explosion {
@@ -2488,23 +2472,18 @@ void NiPoint4Array::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140270000
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_int_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140270010
-namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems
 
 // @f4 0x140270020
-namespace ns_BSTArray_ConstructDefaultItems_NVFlex {
 struct Entry
 {
     uint64_t value0;
@@ -2538,10 +2517,8 @@ void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t start, u
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_NVFlex
 
 // @f4 0x140270050
-namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems {
 // A 16-byte entry of the table.  src: reasoned name
 struct TableEntry {
     const void* first;   // 0x00
@@ -2569,29 +2546,22 @@ void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(Entr
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140270080
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140270090
-namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ConstructDefaultItems {
 // Empty no-op stub.
 void __stdcall BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ConstructDefaultItems() {}
-}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ConstructDefaultItems
 
 // @f4 0x1402700a0
-namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint4_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x1402700b0
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate {
@@ -2621,31 +2591,24 @@ void BSTArray_int_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x1402700d0
-namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_float_NVFlex_PinnedArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_DestructItems
 
 // @f4 0x1402700e0
-namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1402700f0
-namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_DestructItems
 
 // @f4 0x140270100
-namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems {
 struct RefCountedObject
 {
     virtual void unk00();
@@ -2682,7 +2645,6 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(Slo
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140270190
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_InitialReserve {
@@ -2803,7 +2765,6 @@ float FlexExtSmoothTimeStepper::Pull() const
 }
 
 // @f4 0x1402703d0
-namespace ns_FlexExtSmoothTimeStepper_Push {
 struct SampleBuffer
 {
     void FlexExtSmoothTimeStepper_Push(float value);
@@ -2821,7 +2782,6 @@ void SampleBuffer::FlexExtSmoothTimeStepper_Push(float value)
     samples[index] = value;
     ++count;
 }
-}   // namespace ns_FlexExtSmoothTimeStepper_Push
 
 // @f4 0x140270410
 namespace ns_CFilter_QNoCollision {
@@ -2917,7 +2877,6 @@ void Object::NiPointer_NVFlex_DebrisRenderer_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
 
 // @f4 0x140270480
-namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove {
 void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2935,7 +2894,6 @@ void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* sto
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140270660
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize {
@@ -3270,7 +3228,6 @@ bool NiPoint4Array::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x140270cb0
-namespace ns_hknpWorld_getBodyIterator {
 
 struct hknpBody
 {
@@ -3330,7 +3287,6 @@ hknpBodyManager::BodyIterator hknpWorld::getBodyIterator() const
 	ReadAccessGuard guard(const_cast<hknpThreadSafetyCheck&>(m_readWriteCheck));
 	return hknpBodyManager::BodyIterator(m_bodyManager);
 }
-}   // namespace ns_hknpWorld_getBodyIterator
 
 // @f4 0x1429bdd00
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation {
@@ -3353,14 +3309,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simula
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation
 
 // @f4 0x1429bdd30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Simulation {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Simulation(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Simulation
 
 // @f4 0x1429bdd40
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation;
@@ -3432,7 +3386,6 @@ void init_DEG_1_Simulation()
 }   // namespace ns_init_DEG_1_Simulation
 
 // @f4 0x1429bddd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Simulation {
 extern unsigned char EmptyIdentifierSC_Simulation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3440,7 +3393,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Simulation()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Simulation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Simulation
 
 // @f4 0x1429bdde0
 extern float default_radius_Simulation;

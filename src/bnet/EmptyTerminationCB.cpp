@@ -19,7 +19,6 @@ void bnet_EmptyTerminationCB_dtor(void* self)
 }
 
 // @f4 0x1425aff30
-namespace ns_bnet_EmptyTerminationCB_Call {
 namespace bnet {
 class EmptyTerminationCB;
 
@@ -27,7 +26,6 @@ void bnet_EmptyTerminationCB_Call(EmptyTerminationCB*)
 {
 }
 }
-}   // namespace ns_bnet_EmptyTerminationCB_Call
 
 // @f4 0x1425afff0
 namespace ns_bnet_EmptyTerminationCB_Clone {

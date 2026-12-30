@@ -13,7 +13,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c7fec0
-namespace ns_NiPSysModifierFloatCtlr_CopyMembers {
 void NiPSysModifierCtlr_CopyMembers();
 
 void NiPSysModifierFloatCtlr_CopyMembers(void)
@@ -21,10 +20,8 @@ void NiPSysModifierFloatCtlr_CopyMembers(void)
     NiPSysModifierCtlr_CopyMembers();
     return;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_CopyMembers
 
 // @f4 0x141c7fed0
-namespace ns_NiPSysModifierFloatCtlr_LoadBinary {
 // NiPSysModifierFloatCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller
 // data; files older than 10.1.0.104 also carry an interpolator link id.
 
@@ -44,7 +41,6 @@ void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream*
 	if (stream->fileVersion < 0x0A010068)
 		NiStream_ReadLinkID(stream);
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_LoadBinary
 
 // @f4 0x141c7ff10
 namespace ns_NiPSysModifierFloatCtlr_LinkObject {
@@ -62,7 +58,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables(void)
 }
 
 // @f4 0x141c7ffd0
-namespace ns_NiPSysModifierFloatCtlr_SaveBinary {
 void NiPSysModifierCtlr_SaveBinary();
 
 void NiPSysModifierFloatCtlr_SaveBinary(void)
@@ -70,7 +65,6 @@ void NiPSysModifierFloatCtlr_SaveBinary(void)
     NiPSysModifierCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_SaveBinary
 
 // @f4 0x141c7ffe0
 void NiPSysModifierCtlr_IsEqual();

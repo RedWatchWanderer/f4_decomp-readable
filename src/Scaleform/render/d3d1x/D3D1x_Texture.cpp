@@ -1923,7 +1923,6 @@ int Scaleform_ArrayConstPolicy_8_8_0_GetGranularity()
 }   // namespace ns_Scaleform_ArrayConstPolicy_8_8_0_GetGranularity
 
 // @f4 0x142143b10
-namespace ns_Scaleform_Render_D3D1x_Texture_GetImage {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -1939,7 +1938,6 @@ uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_Texture_GetImage
 
 // @f4 0x142143b20
 namespace ns_Scaleform_Render_Texture_GetImageFormat {
@@ -2282,7 +2280,6 @@ void* Scaleform_Render_DepthStencilSurface_GetTextureManager(Outer* obj)
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_GetTextureManager
 
 // @f4 0x142143c40
-namespace ns_Scaleform_Render_D3D1x_Texture_GetTextureSize {
 uint32_t * Scaleform_Render_D3D1x_Texture_GetTextureSize(int64_t argument1,uint32_t *argument2,uint32_t argument3)
 {
   uint32_t *value1;
@@ -2292,7 +2289,6 @@ uint32_t * Scaleform_Render_D3D1x_Texture_GetTextureSize(int64_t argument1,uint3
   argument2[1] = value1[1];
   return argument2;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_Texture_GetTextureSize
 
 // @f4 0x142143c60
 namespace ns_Scaleform_Render_D3D1x_TextureManager_GetTextureUseCaps {
@@ -2574,13 +2570,11 @@ template bool Scaleform::List<Scaleform::Render::Texture, Scaleform::Render::Tex
 }   // namespace ns_Scaleform_List_Scaleform_Render_Texture_Scaleform_Render_Texture_IsEmpty
 
 // @f4 0x1421443b0
-namespace ns_Scaleform_ConstructorMov_ID3D11Resource_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_ID3D11Resource_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_ID3D11Resource_IsMovable
 
 // @f4 0x1421443c0
 // Constant affirmative answer for the interior-cell world location query.

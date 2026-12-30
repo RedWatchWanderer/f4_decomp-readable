@@ -985,7 +985,6 @@ void* Unk::hkbInternal_hks_HksCharacterBuffer_getDataLen() {
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_getDataLen
 
 // @f4 0x141a1e730
-namespace ns_hkbInternal_hks_HksCharacterBuffer_setDataLen {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
@@ -1001,10 +1000,8 @@ public:
 void RefPtrHandle::hkbInternal_hks_HksCharacterBuffer_setDataLen(void* object) {
     unk18 = object;
 }
-}   // namespace ns_hkbInternal_hks_HksCharacterBuffer_setDataLen
 
 // @f4 0x141a1e740
-namespace ns_hkbInternal_hks_HksCharacterBuffer_replaceChar {
 struct ByteBuffer {
     uint64_t unk00;
     uint8_t* data;
@@ -1023,7 +1020,6 @@ void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t 
         } while (i < buffer->size);
     }
 }
-}   // namespace ns_hkbInternal_hks_HksCharacterBuffer_replaceChar
 
 // @f4 0x141a1e770
 namespace ns_hkbInternal_hks_CompilerReader_ctor {
@@ -1449,7 +1445,6 @@ void hkbInternal_hks_CompilerLexer_readToken(CompilerLexer* self)
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readToken
 
 // @f4 0x141a1ecf0
-namespace ns_hkbInternal_hks_CompilerLexer_getCurrentToken {
 struct Obj
 {
     char pad[96];
@@ -1460,7 +1455,6 @@ void* hkbInternal_hks_CompilerLexer_getCurrentToken(Obj* p)
 {
     return &p->f;
 }
-}   // namespace ns_hkbInternal_hks_CompilerLexer_getCurrentToken
 
 // @f4 0x141a1ed00
 namespace ns_hkbInternal_hks_CompilerLexer_getSourceName {
@@ -1480,7 +1474,6 @@ void* hkbInternal_hks_CompilerLexer_getSourceName(Object* apArg1)
 }   // namespace ns_hkbInternal_hks_CompilerLexer_getSourceName
 
 // @f4 0x141a1ed10
-namespace ns_hkbInternal_hks_CompilerLexer_getLineNumber {
 // src: PC_PDB_2019 0x141a1ed10  unsigned int hkbInternal::hks::CompilerLexer::getLineNumber() const
 struct hkbInternal_hks_CompilerLexer_getLineNumber
 {
@@ -1493,7 +1486,6 @@ int hkbInternal_hks_CompilerLexer_getLineNumber::get() const
 {
     return value;
 }
-}   // namespace ns_hkbInternal_hks_CompilerLexer_getLineNumber
 
 // @f4 0x141a1ed20
 namespace ns_hkbInternal_hks_CompilerLexer_getCurrentTokBuffer {

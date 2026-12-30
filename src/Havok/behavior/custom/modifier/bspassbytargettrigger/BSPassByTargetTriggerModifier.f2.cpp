@@ -5,7 +5,6 @@
 #include "hkbGeneratorOutput.h"
 
 // @f4 0x141f71770
-namespace ns_BSPassByTargetTriggerModifier_modify {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 
@@ -123,4 +122,3 @@ void BSPassByTargetTriggerModifier::modify(const hkbContext &context, hkbGenerat
     }
     hkMonitorStream::getInstance().timer(str_Et);
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_modify

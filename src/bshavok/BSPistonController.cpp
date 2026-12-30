@@ -217,7 +217,6 @@ void BSPistonController::CopyMembers(BSPistonController* pDest, NiCloningProcess
 }   // namespace ns_BSPistonController_CopyMembers
 
 // @f4 0x141dce510
-namespace ns_BSPistonController_ctor {
 struct Object;
 
 struct Object
@@ -243,7 +242,6 @@ Object* BSPistonController_ctor(Object* apThis)
 	apThis->u28 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPistonController_ctor
 
 // @f4 0x141dcecb0
 extern int MemoryManager_Instance_uiinitFence;
@@ -307,7 +305,6 @@ float BSPistonController_QShaftLength(void* self, void* a2)
 }
 
 // @f4 0x141dced50
-namespace ns_BSPistonController_SetEnabled {
 struct UnknownRecord
 {
     int unk00;
@@ -328,7 +325,6 @@ void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char value)
 {
     record->unk30 = value;
 }
-}   // namespace ns_BSPistonController_SetEnabled
 
 // @f4 0x142af9270
 struct TypeRegistration;

@@ -86,7 +86,6 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t arg
 }   // namespace ns_BSPlatform_BSUploadRequest_operator_assign
 
 // @f4 0x1425e60f0
-namespace ns_BSPlatform_BSUploadRequest_PrepareNextChunk {
 struct Target {
     virtual void unk00();
     virtual void unk08();
@@ -137,7 +136,6 @@ bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
     }
     return result;
 }
-}   // namespace ns_BSPlatform_BSUploadRequest_PrepareNextChunk
 
 // @f4 0x1425e6170
 #pragma push_macro("_VARIADIC_MAX")

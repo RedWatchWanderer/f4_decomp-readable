@@ -184,7 +184,6 @@ int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
 }
 
 // @f4 0x141e20940
-namespace ns_hkSolverAllocator_blockFree {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -193,7 +192,6 @@ void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, in
     if (address != nullptr && size != 0)
         allocator->bufFree(address, (size + 0x7f) & 0xffffff80);
 }
-}   // namespace ns_hkSolverAllocator_blockFree
 
 // @f4 0x141e20970
 void hkSolverAllocator_allocate(void*, void*, int);
@@ -318,7 +316,6 @@ void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
 }
 
 // @f4 0x141e20c20
-namespace ns_hkSolverAllocator_resetPeakMemoryStatistics {
 struct BufferState
 {
     uint64_t unk00;
@@ -333,7 +330,6 @@ void hkSolverAllocator_resetPeakMemoryStatistics(BufferState* state)
 {
     state->length = state->end - state->begin;
 }
-}   // namespace ns_hkSolverAllocator_resetPeakMemoryStatistics
 
 // @f4 0x141e20c40
 namespace ns_hkSolverAllocator_allocate {
@@ -498,7 +494,6 @@ int hkSolverAllocator_getAllocatedSize(int a, int b, int c) {
 }
 
 // @f4 0x141e20eb0
-namespace ns_hkArrayBase_hkSolverAllocator_Element_getCapacity {
 struct Object;
 
 struct Object
@@ -512,7 +507,6 @@ int hkArrayBase_hkSolverAllocator_Element_getCapacity(Object* apArg1)
 {
     return apArg1->mc & 0x3fffffff;
 }
-}   // namespace ns_hkArrayBase_hkSolverAllocator_Element_getCapacity
 
 // @f4 0x141e20ec0
 namespace ns_hkSolverAllocator_Element_getEnd {
@@ -638,7 +632,6 @@ void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int index)
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy
 
 // @f4 0x141e20f40
-namespace ns_hkArrayBase_hkSolverAllocator_Element_setDataUserFree {
 struct HkSolverAllocatorElement
 {
     char* m_start; // 0x00
@@ -660,4 +653,3 @@ void hkArrayBase_hkSolverAllocator_Element_setDataUserFree(HkArrayBaseElement* a
     apThis->m_size = aiSize;
     apThis->m_capacityAndFlags = aiCapacity | static_cast<int>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_hkSolverAllocator_Element_setDataUserFree

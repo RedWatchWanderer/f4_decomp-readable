@@ -79,7 +79,6 @@ hkpPulleyConstraintData::hkpPulleyConstraintData()
 }   // namespace ns_hkpPulleyConstraintData_ctor
 
 // @f4 0x141930e10
-namespace ns_hkpPulleyConstraintData_getType {
 struct Obj
 {
     int hkpPulleyConstraintData_getType();
@@ -89,7 +88,6 @@ int Obj::hkpPulleyConstraintData_getType()
 {
     return 0xf;
 }
-}   // namespace ns_hkpPulleyConstraintData_getType
 
 // @f4 0x141930e50
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);

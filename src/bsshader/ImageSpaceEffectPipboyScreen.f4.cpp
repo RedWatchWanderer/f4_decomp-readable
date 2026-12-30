@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x142895fe0
-namespace ns_ImageSpaceEffectPipboyScreen_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -173,7 +172,6 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffect_SetEffectInputs_3(this, 0, 1, 2, 3, 1, 2, 2);
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
-}   // namespace ns_ImageSpaceEffectPipboyScreen_Setup
 
 // @f4 0x142b4eb10
 namespace ns_init_fPAEffectColorB {
@@ -188,11 +186,9 @@ SettingT<INISettingCollection> fPAEffectColorB("fPAEffectColorB:Pipboy", 0.41f);
 SettingT<INISettingCollection> fPAEffectColorB("fPAEffectColorB:Pipboy", 0.41f);
 
 // @f4 0x142c0b360
-namespace ns_atexit_fPAEffectColorG {
 // src: PC_PDB_2019 0x142b4eb80: fPAEffectColorG. One definition, two functions: its dynamic initializer 0x142b4eb80 and its atexit
 // destructor 0x142c0b360.
 SettingT<INISettingCollection> fPAEffectColorG("fPAEffectColorG:Pipboy", 0.82f);
-}   // namespace ns_atexit_fPAEffectColorG
 
 // @f4 0x142c0b3e0
 // src: PC_PDB_2019 0x142b4ec60: fPipboyEffectColorB. One definition, two functions: its dynamic initializer 0x142b4ec60 and its atexit
@@ -200,11 +196,9 @@ SettingT<INISettingCollection> fPAEffectColorG("fPAEffectColorG:Pipboy", 0.82f);
 SettingT<INIPrefSettingCollection> fPipboyEffectColorB("fPipboyEffectColorB:Pipboy", 0.09f);
 
 // @f4 0x142c0b420
-namespace ns_atexit_fPipboyEffectColorG {
 // src: PC_PDB_2019 0x142b4ecd0: fPipboyEffectColorG. One definition, two functions: its dynamic initializer 0x142b4ecd0 and its atexit
 // destructor 0x142c0b420.
 SettingT<INIPrefSettingCollection> fPipboyEffectColorG("fPipboyEffectColorG:Pipboy", 1.0f);
-}   // namespace ns_atexit_fPipboyEffectColorG
 
 // @f4 0x142c0b460
 // src: PC_PDB_2019 0x142b4ed40: fPipboyEffectColorR. One definition, two functions: its dynamic initializer 0x142b4ed40 and its atexit

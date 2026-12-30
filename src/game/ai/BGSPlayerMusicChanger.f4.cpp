@@ -12,7 +12,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140e8ff20
-namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorCellEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -227,4 +226,3 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
     }
     return BSEventNotify_Continue;
 }
-}   // namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorCellEvent

@@ -45,7 +45,6 @@
 #include "types/SCRIPT_HEADER.h"
 
 // @f4 0x1404e05e0
-namespace ns_TESScript_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -59,10 +58,8 @@ PairB220* TESScript_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_TESScript_lambda_3763db3e_ctor
 
 // @f4 0x1404e0600
-namespace ns_TESScript_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -85,17 +82,14 @@ bool HolderStub::TESScript_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESScript_lambda_3763db3e_operator_call
 
 // @f4 0x1404e0640
-namespace ns_TESScript_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESScript_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESScript_lambda_3917b636_ctor
 
 // @f4 0x1404e0650
 namespace ns_TESScript_lambda_3917b636_operator_call {
@@ -2099,7 +2093,6 @@ uint8_t Script_RunPartialScript(uint64_t self, uint64_t aeCompilerIndex, uint64_
 }   // namespace ns_Script_RunPartialScript
 
 // @f4 0x1404e3000
-namespace ns_Script_FindVariable {
 // One name-keyed record: an identifier, a one-byte kind and an optional name.
 struct LookupEntry
 {
@@ -2147,7 +2140,6 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
     *outId = 0;
     return 0;
 }
-}   // namespace ns_Script_FindVariable
 
 // @f4 0x1404e3090
 namespace ns_Script_CopyReferencedObjectList {
@@ -2228,14 +2220,12 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
 }   // namespace ns_Script_CopyReferencedObjectList
 
 // @f4 0x1404e3320
-namespace ns_Script_InitItemImpl {
 void Script_InitItem(void*, void*);
 
 void Script_InitItemImpl(void* apArg1)
 {
     Script_InitItem(apArg1, apArg1);
 }
-}   // namespace ns_Script_InitItemImpl
 
 // @f4 0x1404e3610
 namespace ns_Script_CheckParentQuest {
@@ -3397,21 +3387,17 @@ readVariable:
 }   // namespace ns_Script_GetValue
 
 // @f4 0x1404e4400
-namespace ns_Script_PutNumericIDInFloat {
 // Script_PutNumericIDInFloat: copies the 32-bit value stored at src to the location dst points at.
 void Script_PutNumericIDInFloat(uint32_t* src, uint32_t* dst) {
     *dst = *src;
 }
-}   // namespace ns_Script_PutNumericIDInFloat
 
 // @f4 0x1404e4410
-namespace ns_Script_GetNumericIDFromFloat {
 // Script_GetNumericIDFromFloat: copy one 32-bit value from the source into the
 // destination.
 void Script_GetNumericIDFromFloat(int* dst, const int* src) {
   *dst = *src;
 }
-}   // namespace ns_Script_GetNumericIDFromFloat
 
 // @f4 0x1404e4670
 namespace ns_Script_AddPendingEnabledReference {
@@ -4112,7 +4098,6 @@ void Script::ClearAllReferenceObjects()
 }   // namespace ns_Script_ClearAllReferenceObjects
 
 // @f4 0x1404e5520
-namespace ns_TESScript_lambda_dc9725cb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -4132,10 +4117,8 @@ int TESScript_lambda_dc9725cb_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESScript_lambda_dc9725cb_operator_call
 
 // @f4 0x1404e5550
-namespace ns_TESScript_lambda_dc9725cb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -4155,7 +4138,6 @@ int TESScript_lambda_dc9725cb_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESScript_lambda_dc9725cb_helper_func_cdecl
 
 // @f4 0x1404e55b0
 namespace ns_ClearProfilerTimersFunctor {
@@ -5320,7 +5302,6 @@ ENUM_FORM_ID GetScriptFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_Script_22_GetFormID
 
 // @f4 0x1404e6820
-namespace ns_ConcreteFormFactory_Script_22_GetFormName {
 class ScriptFactory
 {
 public:
@@ -5335,31 +5316,22 @@ const char* ScriptFactory::ConcreteFormFactory_Script_22_GetFormName() const
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_Script_22_GetFormName
 
 // @f4 0x1404e6830
-namespace ns_BSSimpleList_ACTION_OBJECT_GetItem {
 // Returns the object itself.
 void* BSSimpleList_ACTION_OBJECT_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_ACTION_OBJECT_GetItem
 
 // @f4 0x1404e6840
-namespace ns_BSSimpleList_SCRIPT_LOCAL_GetItem {
 // Returns the object itself.
 void* BSSimpleList_SCRIPT_LOCAL_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_SCRIPT_LOCAL_GetItem
 
 // @f4 0x1404e6850
-namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetItem {
 // Returns the object itself.
 void* BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetItem
 
 // @f4 0x1404e6860
-namespace ns_BSSimpleList_ScriptVariable_GetItem {
 // Returns the object itself.
 void* BSSimpleList_ScriptVariable_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_ScriptVariable_GetItem
 
 // @f4 0x1404e6870
 namespace ns_ScriptLocals_GetLocalList_TESScript {
@@ -5796,14 +5768,12 @@ void* Script_QParentQuest(UnkObject* self) {
 }   // namespace ns_Script_QParentQuest
 
 // @f4 0x1404e6a50
-namespace ns_TESQuest_QStartingEventData {
 struct Obj {
     char m_pad_0x0[0x2c8];
     void* m_value;
 };
 
 void* TESQuest_QStartingEventData(Obj* self) { return self->m_value; }
-}   // namespace ns_TESQuest_QStartingEventData
 
 // @f4 0x1404e6a60
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove {
@@ -6269,7 +6239,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript
 
 // @f4 0x1429d14f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScript {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6277,10 +6246,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScript
 
 // @f4 0x1429d1500
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESScript {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6293,7 +6260,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESScript
 
 // @f4 0x1429d1550
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript {
@@ -6560,7 +6526,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESScript()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESScript
 
 // @f4 0x142b6c480
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6575,7 +6540,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript
 
 // @f4 0x142b6c4e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript {

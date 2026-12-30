@@ -31,7 +31,6 @@ void cleanupLoadedObjecthkbDetectCloseToGroundModifier(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier
 
 // @f4 0x141de1a20
-namespace ns_getVtablehkbDetectCloseToGroundModifier {
 // src: REASONED 0x141de1a20
 
 class hkFinishLoadedObjectFlag
@@ -56,7 +55,6 @@ void* getDefaulthkbDetectCloseToGroundModifierName()
     hkbDetectCloseToGroundModifier data(hkFinishLoadedObjectFlag(false));
     return data.m_name;
 }
-}   // namespace ns_getVtablehkbDetectCloseToGroundModifier
 
 // @f4 0x142afb320
 extern unsigned char hkbDetectCloseToGroundModifier_Members[];

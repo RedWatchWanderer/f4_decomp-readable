@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x140f631e0
-namespace ns_ActorLeftWeaponSpeedChannel_Actor_float_operator_call {
 // A reference-counted object deleted through its virtual destructor.
 class CountedRef {
 public:
@@ -35,10 +34,8 @@ void ActorLeftWeaponSpeedChannel_Actor_float_operator_call(void* unused1, void* 
     LookupResult result = actor->Actor_GetCurrentWeapon(1);
     *score = actor->CombatFormulas_CalcWeaponAnimationSpeed(result, 1);
 }
-}   // namespace ns_ActorLeftWeaponSpeedChannel_Actor_float_operator_call
 
 // @f4 0x140f64360
-namespace ns_BSTObjectArena_dtor_AnimationSpeedInformationTypes {
 // Destroys a paged object arena: destroys every queued item, frees every page and the free list.
 
 class BSFixedString
@@ -172,4 +169,3 @@ void BSTObjectArena<T, Allocator, PageSize>::Clear(bool abFreeMemory)
 
 // src: PC_PDB_2019 0x140f64360
 template BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::~BSTObjectArena();
-}   // namespace ns_BSTObjectArena_dtor_AnimationSpeedInformationTypes

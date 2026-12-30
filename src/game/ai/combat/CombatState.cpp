@@ -394,12 +394,10 @@ void CombatState_FiredProjectile(FloatHolder* holder)
 }   // namespace ns_CombatState_FiredProjectile
 
 // @f4 0x14108cdc0
-namespace ns_CombatState_ReloadingWeapon {
 // Does nothing (an empty override or callback).
 void CombatState_ReloadingWeapon()
 {
 }
-}   // namespace ns_CombatState_ReloadingWeapon
 
 // @f4 0x14108cdd0
 namespace ns_CombatState_PerformedMeleeAttack {
@@ -454,12 +452,10 @@ void Obj::CombatState_DamagedByAttacker(float unused, float delta) {
 }   // namespace ns_CombatState_DamagedByAttacker
 
 // @f4 0x14108ce60
-namespace ns_CombatState_PreActivateReference {
 // Does nothing (an empty override or callback).
 void CombatState_PreActivateReference()
 {
 }
-}   // namespace ns_CombatState_PreActivateReference
 
 // @f4 0x14108ce70
 namespace ns_CombatState_ActivatedReference {
@@ -1278,14 +1274,12 @@ bool CombatState_CheckTargetRecentlySeen_Owner::CombatState_CheckTargetRecentlyS
 }   // namespace ns_CombatState_CheckTargetRecentlySeen
 
 // @f4 0x14108e050
-namespace ns_CombatState_CheckMovement {
 bool CombatState_IsLocationUnreachable(void* a, void* b, float value);
 
 bool CombatState_CheckMovement(void* a, void* b)
 {
     return !CombatState_IsLocationUnreachable(a, b, -1.0f);
 }
-}   // namespace ns_CombatState_CheckMovement
 
 // @f4 0x14108e080
 namespace ns_CombatState_AddUnreachableLocation {
@@ -1647,7 +1641,6 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
 }   // namespace ns_CombatState_CheckShouldFlee
 
 // @f4 0x14108e4b0
-namespace ns_CombatState_IsHiding {
 extern uint32_t HidingBlackboardFlag_uiFlag;
 
 bool CombatState_IsHiding(uint64_t self)
@@ -1658,7 +1651,6 @@ bool CombatState_IsHiding(uint64_t self)
     const uint32_t value4 = HidingBlackboardFlag_uiFlag;
     return (value4 & value3) > 0;
 }
-}   // namespace ns_CombatState_IsHiding
 
 // @f4 0x14108e730
 namespace ns_CombatState_UpdateDetection {
@@ -2826,7 +2818,6 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_CombatThreat(Unknown_Array& other)
 }   // namespace ns_BSTArray_CopyTo_CombatThreat
 
 // @f4 0x14108fff0
-namespace ns_Find_NiPointer_CombatThreat {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2841,10 +2832,8 @@ int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_NiPointer_CombatThreat
 
 // @f4 0x141090040
-namespace ns_Find_lambda_2306ea0c {
 struct VirtualItem
 {
     virtual void unk00() = 0;
@@ -2881,7 +2870,6 @@ int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, ui
     }
     return found;
 }
-}   // namespace ns_Find_lambda_2306ea0c
 
 // @f4 0x1410900d0
 namespace ns_Find_lambda_8579c4c0 {
@@ -2954,7 +2942,6 @@ int Find_lambda_f9c15db3(SearchArray* object, SearchValue* target, uint32_t star
 }   // namespace ns_Find_lambda_f9c15db3
 
 // @f4 0x141090170
-namespace ns_BSTArray_ForEach_lambda_821059b4 {
 struct VisitedItem90170;
 
 // The visitor call for one element; it returns 1 to go on.
@@ -2990,7 +2977,6 @@ int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* a_visitor)
 	}
 	return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_821059b4
 
 // @f4 0x141090250
 namespace ns_IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor {
@@ -3087,7 +3073,6 @@ PointerListB* BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_ctor(Pointer
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_ctor
 
 // @f4 0x141090b40
-namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3100,10 +3085,8 @@ void* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141090b60
-namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3116,10 +3099,8 @@ void* BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141090b80
-namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3132,7 +3113,6 @@ void* BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141090c80
 namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_dtor {
@@ -3258,7 +3238,6 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141090e40
-namespace ns_NiPointer_CombatThreat_operator_assign_CombatState {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3274,10 +3253,8 @@ OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destina
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatThreat_operator_assign_CombatState
 
 // @f4 0x141090e80
-namespace ns_NiPointer_CombatThreat_operator_assign_CombatState_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3311,7 +3288,6 @@ RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* sel
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatThreat_operator_assign_CombatState_2
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {
@@ -3431,7 +3407,6 @@ uint32_t UnreachableLocationArray::AddUninitialized()
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1410911c0
-namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear {
 struct RefCountedObject {
     virtual void DeleteThis();
     virtual void DeleteThisWithFlag();
@@ -3476,7 +3451,6 @@ void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray
         array->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear
 
 // @f4 0x141091240
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Clear {
@@ -3751,7 +3725,6 @@ void UnreachableLocationArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141091890
-namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove {
 void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3769,7 +3742,6 @@ void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1410918f0
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast {
@@ -3808,7 +3780,6 @@ void PointerArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveF
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141091990
-namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3822,7 +3793,6 @@ void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage
                               moved, 32);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141091a00
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetAllocSize {

@@ -11,7 +11,6 @@
 #include "types/BGSKeyword.h"
 
 // @f4 0x1407ed030
-namespace ns_BGSStoryEventManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -69,7 +68,6 @@ struct CellBuffer : CellBufferBase {
 void BGSStoryEventManager_dtor(CellBuffer* buffer) {
     buffer->~CellBuffer();
 }
-}   // namespace ns_BGSStoryEventManager_dtor
 
 // @f4 0x1407ed370
 namespace ns_BGSStoryEventManager_BuildDisplayStringsForEvent {

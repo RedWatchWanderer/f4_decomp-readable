@@ -94,7 +94,6 @@ void HashSet::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(Object* const& key)
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem
 
 // @f4 0x14243bd40
-namespace ns_Scaleform_HashSetBase_add_MeshCacheItem {
 // src: PC_PDB_2019 0x14243bd40
 
 extern void Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(void* self, void* out, unsigned long long newCap);
@@ -167,7 +166,6 @@ void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long 
     b->key = hash;
     b->val = v;
 }
-}   // namespace ns_Scaleform_HashSetBase_add_MeshCacheItem
 
 // @f4 0x14243bf90
 namespace ns_Scaleform_Render_MeshCache_ctor {
@@ -284,20 +282,16 @@ Obj* Scaleform_Render_MeshCacheConfig_ctor(Obj* self) { self->m_value = &Scalefo
 }   // namespace ns_Scaleform_Render_MeshCacheConfig_ctor
 
 // @f4 0x14243c050
-namespace ns_Scaleform_Render_MeshCache_MeshResult_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Scaleform_Render_MeshCache_MeshResult_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_MeshResult_ctor
 
 // @f4 0x14243c060
-namespace ns_Scaleform_Render_MeshCache_MeshResult_ctor_ResultType {
 struct LocalS { int value00; };
 LocalS* Scaleform_Render_MeshCache_MeshResult_ctor_ResultType(LocalS* self, int value) { self->value00 = value; return self; }
-}   // namespace ns_Scaleform_Render_MeshCache_MeshResult_ctor_ResultType
 
 // @f4 0x14243c070
 namespace ns_Scaleform_Render_MeshStagingBuffer_ctor {
@@ -377,7 +371,6 @@ Subscription* Subscription::Scaleform_Render_MeshVertexOutput_ctor(SubscriptionO
 }   // namespace ns_Scaleform_Render_MeshVertexOutput_ctor
 
 // @f4 0x14243c0f0
-namespace ns_Scaleform_Render_MeshCache_StagingBufferPrep_ctor {
 // A shared resource counted by the scopes that hold it.
 struct PooledResource {
     uint8_t unknown00[0x28];
@@ -434,7 +427,6 @@ PooledResourceScope* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(PooledRes
     Scaleform_Render_MeshCache_StagingBufferPrep_GenerateMeshes(scope, 0);
     return scope;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_StagingBufferPrep_ctor
 
 // @f4 0x14243c190
 namespace ns_Scaleform_HashSet_dtor_MeshCacheItem {
@@ -761,7 +753,6 @@ MeshCache::StagingBufferPrep::~StagingBufferPrep()
 }   // namespace ns_Scaleform_Render_MeshCache_StagingBufferPrep_dtor
 
 // @f4 0x14243c410
-namespace ns_Scaleform_Render_VertexOutput_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -772,10 +763,8 @@ void Scaleform_Render_VertexOutput_dtor(void* self)
 {
     *(void**)self = Scaleform_Render_VertexOutput_vftable;
 }
-}   // namespace ns_Scaleform_Render_VertexOutput_dtor
 
 // @f4 0x14243c420
-namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index {
 // Reasoned: a strided array (data at 0x00, stride at 0x10); the pointer at the start of element i.
 struct Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array
 {
@@ -790,7 +779,6 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 {
     return *reinterpret_cast<void* const*>(data + index * stride);
 }
-}   // namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index
 
 // @f4 0x14243c440
 namespace ns_Scaleform_Render_MeshCacheItem_HashFunctor_operator_call {
@@ -1126,12 +1114,10 @@ bool Scaleform_Render_MeshCache_AreBuffersLocked()
 }
 
 // @f4 0x14243c7d0
-namespace ns_Scaleform_Render_MeshCache_BeginFrame {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MeshCache_BeginFrame()
 {
 }
-}   // namespace ns_Scaleform_Render_MeshCache_BeginFrame
 
 // @f4 0x14243c7e0
 namespace ns_Scaleform_Render_ComplexMeshVertexOutput_BeginOutput {
@@ -1931,7 +1917,6 @@ void MeshCacheListSet::EndFrame() {
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_EndFrame
 
 // @f4 0x14243d0f0
-namespace ns_Scaleform_Render_ComplexMeshVertexOutput_EndOutput {
 class Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Target
 {
 public:
@@ -1970,10 +1955,8 @@ void Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Owner::Scaleform_Render_
 {
     target->Handle(source->value);
 }
-}   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_EndOutput
 
 // @f4 0x14243d110
-namespace ns_Scaleform_Render_MeshVertexOutput_EndOutput {
 class Scaleform_Render_MeshVertexOutput_EndOutput_Target
 {
 public:
@@ -2010,7 +1993,6 @@ void Scaleform_Render_MeshVertexOutput_EndOutput_Owner::Scaleform_Render_MeshVer
     if (flags & 1)
         target->Handle(value);
 }
-}   // namespace ns_Scaleform_Render_MeshVertexOutput_EndOutput
 
 // @f4 0x14243d130
 namespace ns_Scaleform_Render_MeshCacheListSet_EvictAll {
@@ -2152,7 +2134,6 @@ void Scaleform::Render::MeshCacheListSet::EvictAll()
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_EvictAll
 
 // @f4 0x14243d220
-namespace ns_Scaleform_Render_MeshCacheListSet_EvictLRU {
 // Drains a circular queue: while the queue (sentinel node) is not empty, the handler processes its first node
 // (virtual slot 8; it unlinks what it handles) and the loop stops with true once the handler's result reaches the
 // limit. Returns false when the queue empties first. Real names unknown.
@@ -2192,7 +2173,6 @@ bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
     }
     return false;
 }
-}   // namespace ns_Scaleform_Render_MeshCacheListSet_EvictLRU
 
 // @f4 0x14243d290
 namespace ns_Scaleform_Render_MeshCacheListSet_EvictLRUTillLimit {
@@ -2636,12 +2616,10 @@ uint32_t Scaleform_Render_MeshCache_GetItemUseStatus(void* object, const Data* d
 }   // namespace ns_Scaleform_Render_MeshCache_GetItemUseStatus
 
 // @f4 0x14243d7b0
-namespace ns_Scaleform_List_GetLast_MeshStagingNode {
 __int64 Scaleform_List_GetLast_MeshStagingNode(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_List_GetLast_MeshStagingNode
 
 // @f4 0x14243d7c0
 namespace ns_Scaleform_List_GetLast_MeshCacheItem {
@@ -2707,7 +2685,6 @@ int Scaleform_Render_ComplexMeshVertexOutput_GetResult(const Record* record)
 }   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_GetResult
 
 // @f4 0x14243d800
-namespace ns_Scaleform_Render_MeshVertexOutput_GetResult {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2722,15 +2699,12 @@ struct UnkObject {
 void* Scaleform_Render_MeshVertexOutput_GetResult(UnkObject* self) {
     return &self->unk38;
 }
-}   // namespace ns_Scaleform_Render_MeshVertexOutput_GetResult
 
 // @f4 0x14243d810
-namespace ns_Scaleform_Render_MeshCache_GetStats {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MeshCache_GetStats()
 {
 }
-}   // namespace ns_Scaleform_Render_MeshCache_GetStats
 
 // @f4 0x14243d820
 namespace ns_Scaleform_Render_MeshCacheItem_GetUseStatus {
@@ -2813,13 +2787,11 @@ bool Scaleform_Render_MeshStagingBuffer_Initialize(MeshStagingBuffer* self, Memo
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_Initialize
 
 // @f4 0x14243d940
-namespace ns_Scaleform_Render_MeshCache_LockBuffers {
 // Always false (a trivial override).
 bool Scaleform_Render_MeshCache_LockBuffers()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_LockBuffers
 
 // @f4 0x14243d950
 namespace ns_Scaleform_Render_MeshCacheItem_NotifyMeshRelease {
@@ -2869,7 +2841,6 @@ void Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease(Obj* self) { self->
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease
 
 // @f4 0x14243d980
-namespace ns_Scaleform_Render_MeshStagingBuffer_PinMesh {
 struct Scaleform_Render_MeshStagingBuffer_PinMesh_Item
 {
     uint8_t  unk00[0x28];
@@ -2893,7 +2864,6 @@ void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStag
         total += item->size;
     ++item->count;
 }
-}   // namespace ns_Scaleform_Render_MeshStagingBuffer_PinMesh
 
 // @f4 0x14243d9a0
 namespace ns_Scaleform_Render_MeshCache_PrepareComplexMesh {
@@ -3354,7 +3324,6 @@ void MeshStagingBuffer::Reset()
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_Reset
 
 // @f4 0x14243ddd0
-namespace ns_Scaleform_Render_ComplexMeshVertexOutput_SetIndices {
 struct MeshGroup {
     uint8_t unk00[0x18];
     uint32_t firstIndex;
@@ -3385,7 +3354,6 @@ void DynamicMesh::Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t g
         memcpy(target, source, static_cast<size_t>(count) * sizeof(uint16_t));
     }
 }
-}   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_SetIndices
 
 // @f4 0x14243de10
 namespace ns_Scaleform_Render_MeshVertexOutput_SetIndices {
@@ -3490,7 +3458,6 @@ extern "C" void Scaleform_Render_MeshCacheItemUseNode_SetMeshItem(List* self, No
 }   // namespace ns_Scaleform_Render_MeshCacheItemUseNode_SetMeshItem
 
 // @f4 0x14243df60
-namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface {
 class DispatchInterface_35 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3539,7 +3506,6 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCa
     *reinterpret_cast<uint32_t*>(value9 + 0x10) = (*reinterpret_cast<const uint32_t*>(value9 + 0x10) | 1);
     return;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface
 
 // @f4 0x14243dfb0
 namespace ns_Scaleform_Render_ComplexMeshVertexOutput_SetVertices {
@@ -3641,15 +3607,12 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
 }   // namespace ns_Scaleform_Render_MeshVertexOutput_SetVertices
 
 // @f4 0x14243e0a0
-namespace ns_Scaleform_Render_MeshCache_UnlockBuffers {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MeshCache_UnlockBuffers()
 {
 }
-}   // namespace ns_Scaleform_Render_MeshCache_UnlockBuffers
 
 // @f4 0x14243e0b0
-namespace ns_Scaleform_Render_MeshStagingBuffer_UnpinMesh {
 void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, uint64_t pmesh)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(pmesh + 0x40);
@@ -3664,7 +3627,6 @@ void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, uint64_t pmesh)
     *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) - value3);
     return;
 }
-}   // namespace ns_Scaleform_Render_MeshStagingBuffer_UnpinMesh
 
 // @f4 0x14243e0d0
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem {
@@ -3987,7 +3949,6 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_MeshCacheItem
 
 // @f4 0x142b37f20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshCache {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -3998,4 +3959,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshCache

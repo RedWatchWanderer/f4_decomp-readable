@@ -276,7 +276,6 @@ void* SpellItem_GetMenuDisplayObject(UnkObject* self) {
 }   // namespace ns_SpellItem_GetMenuDisplayObject
 
 // @f4 0x14007d690
-namespace ns_SpellItem_IgnoreResistance {
 struct I {
     virtual void* f0();
     virtual void* f1();
@@ -415,7 +414,6 @@ uint32_t SpellItem_IgnoreResistance(I* self)
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 20) & 1;
 }
-}   // namespace ns_SpellItem_IgnoreResistance
 
 // @f4 0x14007d6c0
 namespace ns_SpellItem_IgnoreLOS {
@@ -844,7 +842,6 @@ uint32_t SpellItem_GetNoDualCastModifications(I* self)
 }   // namespace ns_SpellItem_GetNoDualCastModifications
 
 // @f4 0x14007d750
-namespace ns_SpellItem_SetCastingType {
 // An object whose state value at +0x118 is set and then acted on (its earlier fields are not known here).
 struct StatefulObject
 {
@@ -895,7 +892,6 @@ void StatefulObject::SpellItem_SetCastingType(int a_state)
 	m_state = a_state;
 	MagicItem_SetCastingType();
 }
-}   // namespace ns_SpellItem_SetCastingType
 
 // @f4 0x14007d770
 namespace ns_SpellItem_SetDelivery {
@@ -1465,14 +1461,12 @@ float SpellItem::GetChargeTime() const
 }   // namespace ns_SpellItem_GetChargeTime
 
 // @f4 0x14007dae0
-namespace ns_SpellItem_GetRange {
 struct Obj {
     char m_pad_0x0[0x124];
     float m_value;
 };
 
 float SpellItem_GetRange(Obj* self) { return self->m_value; }
-}   // namespace ns_SpellItem_GetRange
 
 // @f4 0x14007daf0
 namespace ns_SpellItem_IsTwoHanded {
@@ -1627,7 +1621,6 @@ void SpellItem_LoadChunkDataPostProcess(SDC00* a, DDC00* b)
 }   // namespace ns_SpellItem_LoadChunkDataPostProcess
 
 // @f4 0x14007dc20
-namespace ns_SpellItem_CopyMagicItemData {
 struct SDC20 {
     char pad0[0x1a];
     unsigned char tag;
@@ -1650,7 +1643,6 @@ void SpellItem_CopyMagicItemData(SDC20* dst, SDC20* src)
     dst->f124 = src->f124;
     dst->p128 = src->p128;
 }
-}   // namespace ns_SpellItem_CopyMagicItemData
 
 // @f4 0x14007dcb0
 namespace ns_SpellItem_Data_LoadFrom {
@@ -2229,7 +2221,6 @@ ENUM_FORM_ID GetSpellItemFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_SpellItem_25_GetFormID
 
 // @f4 0x14007e810
-namespace ns_ConcreteFormFactory_SpellItem_25_GetFormName {
 struct ValueBox {
     void* unk00;   // 0x00
     void* value;   // 0x08
@@ -2239,7 +2230,6 @@ void* ConcreteFormFactory_SpellItem_25_GetFormName(ValueBox* self)
 {
     return self->value;
 }
-}   // namespace ns_ConcreteFormFactory_SpellItem_25_GetFormName
 
 // @f4 0x14007e820
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectCategory {
@@ -2381,7 +2371,6 @@ float SpellItem_Data_QChargeTime(FloatValueAt0c* self)
 }   // namespace ns_SpellItem_Data_QChargeTime
 
 // @f4 0x14007e8c0
-namespace ns_SpellItem_Data_QRange {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x1c.
 struct FloatValueAt1c {
@@ -2397,7 +2386,6 @@ float SpellItem_Data_QRange(FloatValueAt1c* self)
 {
     return self->value1c;
 }
-}   // namespace ns_SpellItem_Data_QRange
 
 // @f4 0x14007e8d0
 namespace ns_SpellItem_Data_QSpellType {
@@ -2467,7 +2455,6 @@ void SpellItem_Data_SetCastingType(DepthNode* node, int depth)
 }   // namespace ns_SpellItem_Data_SetCastingType
 
 // @f4 0x14007e910
-namespace ns_SpellItem_Data_SetDelivery {
 // A node a visitor walks over.
 struct VisitNode
 {
@@ -2484,7 +2471,6 @@ void SpellItem_Data_SetDelivery(VisitNode* node, int index)
 {
     node->index = index;
 }
-}   // namespace ns_SpellItem_Data_SetDelivery
 
 // @f4 0x1429a5c50
 namespace ns_init_DEG_15_SpellItem {

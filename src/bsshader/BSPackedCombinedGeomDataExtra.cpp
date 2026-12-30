@@ -1505,7 +1505,6 @@ bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object,
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
 // @f4 0x1428476c0
-namespace ns_CreateNS_BSPackedCombinedSharedGeomDataExtra_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 
@@ -1514,7 +1513,6 @@ void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
     BSPackedCombinedSharedGeomDataExtra_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPackedCombinedSharedGeomDataExtra_Create
 
 // @f4 0x1428476f0
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call {
@@ -1777,7 +1775,6 @@ Object* BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(O
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra
 
 // @f4 0x142847cf0
-namespace ns_BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1789,7 +1786,6 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra(
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra
 
 // @f4 0x142847d10
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
@@ -1802,7 +1798,6 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, 
 }
 
 // @f4 0x142847d30
-namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1814,7 +1809,6 @@ uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(uint64_t*
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra
 
 // @f4 0x142847d50
 namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSIntToType {
@@ -3450,7 +3444,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraph
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2
 
 // @f4 0x142849700
-namespace ns_BSTScatterTableBase_GetAtImpl_BSGraphics {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -3480,7 +3473,6 @@ bool BSTScatterTableBase_GetAtImpl_BSGraphics(uint8_t* self, const uint64_t* key
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSGraphics
 
 // @f4 0x1428497a0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB {
@@ -3509,7 +3501,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB
 
 // @f4 0x142849800
-namespace ns_BSTScatterTableKernel_GetNewEntry_TriShape {
 // BSTScatterTableEntry<BSGraphics::TriShape*, uint>: one slot of the hash table.
 struct BSGraphics_TriShapeUintEntry {
     void* key;
@@ -3544,7 +3535,6 @@ BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BS
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TriShape
 
 // @f4 0x1428498a0
 namespace ns_BSPackedCombinedSharedGeomDataExtra_GetRTTI {

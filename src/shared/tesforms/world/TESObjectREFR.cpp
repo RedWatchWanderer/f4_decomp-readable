@@ -9076,7 +9076,6 @@ void TESObjectREFR::PostKeywordsModified()
 }   // namespace ns_TESObjectREFR_PostKeywordsModified
 
 // @f4 0x1403f7280
-namespace ns_TESObjectREFR_SetAttractionActive {
 struct TESObjectREFR_SetAttractionActive_Part;
 void ExtraDataList_RemoveIgnoredAttractionKeyword(TESObjectREFR_SetAttractionActive_Part* part, void* value);
 void ExtraDataList_AddIgnoredAttractionKeyword(TESObjectREFR_SetAttractionActive_Part* part, void* value);
@@ -9097,7 +9096,6 @@ void TESObjectREFR_SetAttractionActive_Owner::TESObjectREFR_SetAttractionActive(
     else
         ExtraDataList_AddIgnoredAttractionKeyword(part, value);
 }
-}   // namespace ns_TESObjectREFR_SetAttractionActive
 
 // @f4 0x1403f7380
 namespace ns_TESObjectREFR_IsFlightAvoidanceArea {
@@ -27164,7 +27162,6 @@ void RefrAudioUtils_RevertRefrLoopingSounds()
 }
 
 // @f4 0x140413210
-namespace ns_TESObjectREFR_lambda_12ff0d54_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -27184,7 +27181,6 @@ int TESObjectREFR_lambda_12ff0d54_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESObjectREFR_lambda_12ff0d54_operator_call
 
 // @f4 0x140413240
 namespace ns_TESObjectREFR_lambda_12ff0d54_helper_func_cdecl {

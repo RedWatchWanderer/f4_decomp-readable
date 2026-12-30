@@ -124,7 +124,6 @@ void* Obj::Scaleform_AtomicValueBase_Scaleform_GFx_ImportData_Load_Acquire()
 }   // namespace ns_Scaleform_AtomicValueBase_Scaleform_GFx_ImportData_Load_Acquire
 
 // @f4 0x1421fc0c0
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning {
 class StreamLog
 {
 public:
@@ -152,7 +151,6 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning(StreamLog* object, co
         va_end(args);
     }
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning
 
 // @f4 0x1421fc110
 namespace ns_Scaleform_GFx_MatchFileNames {
@@ -3572,7 +3570,6 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(uint8_t* self, uint
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState
 
 // @f4 0x1421fe820
-namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -3629,7 +3626,6 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     ((VObject2*)*(__int64*)((char*)obj + 8))->Unk_02(value, value2);
     return;
 }
-}   // namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit
 
 // @f4 0x1421ff110
 namespace ns_Scaleform_GFx_MovieDefImpl_WaitForFrame {

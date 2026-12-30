@@ -184,7 +184,6 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, SoundDe
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
 // @f4 0x1402cb4b0
-namespace ns_BGSAutoWeaponSoundDef_InitItem {
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t BGSSoundDescriptorForm_RTTI_Type_Descriptor[];
 extern uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -208,7 +207,6 @@ void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
   }
   return;
 }
-}   // namespace ns_BGSAutoWeaponSoundDef_InitItem
 
 // @f4 0x1402cb810
 namespace ns_BGSAutoWeaponSoundDef_DoGetType {
@@ -492,7 +490,6 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 }   // namespace ns_BGSAutoWeaponSoundDef_DoGetMultiResolves
 
 // @f4 0x1402cbb40
-namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
 void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount,uint32_t *aP0)
 
 {
@@ -538,10 +535,8 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStar
   return;
 
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef
 
 // @f4 0x1402cbb90
-namespace ns_BSTScatterTableBase_KillTable_BGSSoundDescriptor {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BGSSoundDescriptor(void* self, VisitFn fn, bool resetCount)
@@ -569,7 +564,6 @@ void BSTScatterTableBase_KillTable_BGSSoundDescriptor(void* self, VisitFn fn, bo
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSSoundDescriptor
 
 // @f4 0x1402cbc20
 namespace ns_BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef {
@@ -849,7 +843,6 @@ void* BSTSmallArray_BSAudioMonitor_Request_3_ctor(void* apArg1)
 }   // namespace ns_BSTSmallArray_BSAudioMonitor_Request_3_ctor
 
 // @f4 0x1402cc100
-namespace ns_BGSAudio_FXContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSAudio_FXContext_ctor(char* apThis, const char* apName)
@@ -857,7 +850,6 @@ void* BGSAudio_FXContext_ctor(char* apThis, const char* apName)
 	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "sound\\");
 	return apThis;
 }
-}   // namespace ns_BGSAudio_FXContext_ctor
 
 // @f4 0x1402cc160
 namespace ns_BSISoundDescriptor_Resolution_ctor {
@@ -1766,20 +1758,16 @@ void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSo
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Destroy
 
 // @f4 0x1402ccb90
-namespace ns_BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor {
 void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor
 
 // @f4 0x1402ccba0
-namespace ns_BSTArray_DestructItems_BGSAutoWeaponSoundDef {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSAutoWeaponSoundDef()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSAutoWeaponSoundDef
 
 // @f4 0x1402ccbb0
 namespace ns_BSTArray_DestructItems_BSISoundDescriptor {

@@ -4,7 +4,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x14262d400
-namespace ns_bnet_UgcEditRequest_ctor {
 namespace bnet_std { struct void_t; }
 extern const void *bnet_UgcEditRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
@@ -241,4 +240,3 @@ UgcEditRequest::UgcEditRequest(const User &user, const GlobalInfo &context, cons
     bnet_impl_JsonBuilder_ObjectEnd(&json);
 }
 }
-}   // namespace ns_bnet_UgcEditRequest_ctor

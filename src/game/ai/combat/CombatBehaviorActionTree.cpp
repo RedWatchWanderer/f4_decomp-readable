@@ -5318,12 +5318,10 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEquipRangedWeapon()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEquipRangedWeapon
 
 // @f4 0x1410dfc30
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_SaveGame
 
 // @f4 0x1410dfc40
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_SaveGame {

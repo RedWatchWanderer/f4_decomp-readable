@@ -10,7 +10,6 @@
 // @f4 0x14003e510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSObjectInstanceExtra_lambda_77bb5691_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -164,6 +163,5 @@ BSContainer::ForEachResult RemoveLambda::BGSObjectInstanceExtra_lambda_77bb5691_
     }
     return *pDone ? BSContainer::STOP : BSContainer::CONTINUE;
 }
-}   // namespace ns_BGSObjectInstanceExtra_lambda_77bb5691_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

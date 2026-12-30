@@ -10,7 +10,6 @@
 #include <memory>
 
 // @f4 0x14269ab40
-namespace ns_bnet_CdpFileInfoRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -36,10 +35,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_CdpFileInfoRequest_dtor
 
 // @f4 0x14269b570
-namespace ns_bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode {
 extern "C" int bnet_ElementNode_GetString(void* json, const char* key, void* out);
 extern "C" void bnet_JsonSubString_CopyTo_64_1(void* out, void* src);
 extern "C" int bnet_ElementNode_GetInteger(void* json, const char* key, void* out);
@@ -99,10 +96,8 @@ extern "C" uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(Cls* s
     out->unk08 = static_cast<uint64_t>(idx);
     return 0;
 }
-}   // namespace ns_bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode
 
 // @f4 0x14269ba90
-namespace ns_bnet_CdpFileInfoRequest_GetEndpoint {
 namespace bnet
 {
     // bnet's free hook (set at startup).
@@ -198,4 +193,3 @@ FixedString256 bnet::CdpFileInfoRequest::GetEndpoint(const FixedString32& projec
     path += "/tree/.json";
     return path;
 }
-}   // namespace ns_bnet_CdpFileInfoRequest_GetEndpoint

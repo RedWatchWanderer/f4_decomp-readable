@@ -132,7 +132,6 @@ BGSAIWorldLocationPrimitive* ConstructBGSAIWorldLocationPrimitive(
 }   // namespace ns_BGSAIWorldLocationPrimitive_ctor_NiPointer
 
 // @f4 0x140008e70
-namespace ns_BGSAIWorldLocationPrimitive_GetOrientation {
 extern "C" {
     void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 }
@@ -164,7 +163,6 @@ float BGSAIWorldLocationPrimitive_GetOrientation(void* self)
     }
     return v;
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_GetOrientation
 
 // @f4 0x140008ee0
 namespace ns_BGSAIWorldLocationPrimitive_GetLocationCoord {
@@ -241,7 +239,6 @@ Handle Object::BGSAIWorldLocationPrimitive_GetAsRef()
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetAsRef
 
 // @f4 0x140009240
-namespace ns_BGSAIWorldLocationPrimitive_GetPathingOrientAtEndTolerance {
 extern float fDefaultAngleTolerance_uValue_str, DEG_TO_RAD_BGSAIWorldLocationPrimitive;
 
 // Angle tolerance in radians, from a base value the base class stores in degrees.
@@ -249,7 +246,6 @@ float BGSAIWorldLocationPrimitive_GetPathingOrientAtEndTolerance()
 {
     return (DEG_TO_RAD_BGSAIWorldLocationPrimitive * fDefaultAngleTolerance_uValue_str);
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_GetPathingOrientAtEndTolerance
 
 // @f4 0x140009260
 namespace ns_BGSAIWorldLocationPrimitive_GetWorldLocation {
@@ -429,25 +425,20 @@ bool BGSAIWorldLocationPrimitive::IsValid() const
 }   // namespace ns_BGSAIWorldLocationPrimitive_IsValid
 
 // @f4 0x1400093c0
-namespace ns_BGSAIWorldLocationPrimitive_IsSpherical {
 // Always false (a trivial override).
 bool BGSAIWorldLocationPrimitive_IsSpherical()
 {
     return false;
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_IsSpherical
 
 // @f4 0x1400093d0
-namespace ns_BGSAIWorldLocationPrimitive_GetPreferSoftPathing {
 // Always reports true; BGSAIWorldLocationPrimitive virtual slot 14.
 bool BGSAIWorldLocationPrimitive_GetPreferSoftPathing()
 {
 	return true;
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_GetPreferSoftPathing
 
 // @f4 0x140009510
-namespace ns_BGSAIWorldLocationPrimitive_LoadGame {
 extern "C" {
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* context, void* member);
 void BGSLoadGameBuffer_LoadDataEndian(void* context, void* member, uint32_t first, uint32_t second);
@@ -458,7 +449,6 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5_wrap
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(context, self + 0x08);
     BGSLoadGameBuffer_LoadDataEndian(context, self + 0x70, 1, 1);
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_LoadGame
 
 // @f4 0x140009560
 namespace ns_BGSAIWorldLocationPrimitive_InitLoadGame {
@@ -820,7 +810,6 @@ Holder0b0* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrim
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2
 
 // @f4 0x14000a2c0
-namespace ns_NiPointer_TESObjectREFR_dtor {
 struct HandleReference
 {
     virtual void Destroy();
@@ -850,7 +839,6 @@ void NiPointer_TESObjectREFR_dtor(ObjectReference* const* reference)
             return handle->DeleteThis();
     }
 }
-}   // namespace ns_NiPointer_TESObjectREFR_dtor
 
 // @f4 0x14000a2f0
 namespace ns_BGSAIWorldLocationPrimitive_dtor {
@@ -864,7 +852,6 @@ void BGSAIWorldLocationPrimitive_dtor(void* self)
 }   // namespace ns_BGSAIWorldLocationPrimitive_dtor
 
 // @f4 0x14000a300
-namespace ns_BSPointerHandleManager_Entry_dtor {
 struct RefObj_a300 {
     virtual void vfunc0();
     virtual void vfunc1();
@@ -886,7 +873,6 @@ void BSPointerHandleManager_Entry_dtor(Holder_a300* self)
         return;
     ref->vfunc1();
 }
-}   // namespace ns_BSPointerHandleManager_Entry_dtor
 
 // @f4 0x14000a330
 namespace ns_FindTriangleForLocationFilter_dtor {
@@ -916,14 +902,12 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 }   // namespace ns_FindTriangleForLocationFilterCheckDeltaZ_dtor
 
 // @f4 0x14000a350
-namespace ns_BSPointerHandle_operator_assign {
 // Copies a 32-bit value from source to destination and returns the destination.
 uint32_t* BSPointerHandle_operator_assign(uint32_t* destination, const uint32_t* source)
 {
     *destination = *source;
     return destination;
 }
-}   // namespace ns_BSPointerHandle_operator_assign
 
 // @f4 0x14000a360
 namespace ns_NiPointer_BSHandleRefObject_operator_assign {
@@ -970,7 +954,6 @@ BSHandleRefObjectPtr& BSHandleRefObjectPtr::operator=(BSHandleRefObject* newObje
 }   // namespace ns_NiPointer_BSHandleRefObject_operator_assign
 
 // @f4 0x14000a3b0
-namespace ns_NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive {
 struct Ref3b0 {
     virtual void f0() {}
     virtual void f1() {}
@@ -1002,7 +985,6 @@ Holder3b0* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(H
         r->f1();
     return self;
 }
-}   // namespace ns_NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive
 
 // @f4 0x14000a490
 namespace ns_NiMatrix3_operator_mul_NiPoint3 {
@@ -1191,7 +1173,6 @@ void* FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_dtor(PolymorphicO
 }   // namespace ns_FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_dtor
 
 // @f4 0x14000a800
-namespace ns_vector_constructor_iterator {
 typedef void (*ElementConstructor)(void* element);
 
 void vector_constructor_iterator(void* storage, size_t elementSize, int32_t count,
@@ -1204,7 +1185,6 @@ void vector_constructor_iterator(void* storage, size_t elementSize, int32_t coun
         current += elementSize;
     }
 }
-}   // namespace ns_vector_constructor_iterator
 
 // @f4 0x14000a8a0
 namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle {
@@ -1570,7 +1550,6 @@ bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid
 
 // @f4 0x14000af40
-namespace ns_BSPointerHandleManager_Entry_IsValid {
 bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t idx)
 {
     uint32_t v = *handlePtr;
@@ -1578,7 +1557,6 @@ bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t idx)
         return false;
     return true;
 }
-}   // namespace ns_BSPointerHandleManager_Entry_IsValid
 
 // @f4 0x14000af90
 namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Lock {
@@ -1600,7 +1578,6 @@ void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock& aLock)
 }   // namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Lock
 
 // @f4 0x14000afb0
-namespace ns_BSUntypedPointerHandle_21_5_QAge {
 // A 32-bit flags word.
 struct Flags {
     uint32_t flags;
@@ -1613,25 +1590,20 @@ uint32_t Flags::BSUntypedPointerHandle_21_5_QAge() const
 {
     return flags & 0x3E00000;
 }
-}   // namespace ns_BSUntypedPointerHandle_21_5_QAge
 
 // @f4 0x14000afc0
-namespace ns_BSPointerHandleManager_Entry_QAge {
 // Returns bits 21-25 of a 32-bit flags word, left in place.
 uint32_t BSPointerHandleManager_Entry_QAge(const uint32_t* flags)
 {
     return *flags & 0x3E00000;
 }
-}   // namespace ns_BSPointerHandleManager_Entry_QAge
 
 // @f4 0x14000afd0
-namespace ns_TESObjectREFR_QExtra_BGSAIWorldLocationPrimitive {
 // Returns the pointer stored at offset 0x100 of an object.
 void* TESObjectREFR_QExtra_BGSAIWorldLocationPrimitive(void* const* object)
 {
     return object[0x100 / sizeof(void*)];
 }
-}   // namespace ns_TESObjectREFR_QExtra_BGSAIWorldLocationPrimitive
 
 // @f4 0x14000afe0
 namespace ns_BSHandleRefObject_QHandleEntryIndex {
@@ -1648,13 +1620,11 @@ unsigned int BSHandleRefObject_QHandleEntryIndex(Self* self)
 }   // namespace ns_BSHandleRefObject_QHandleEntryIndex
 
 // @f4 0x14000aff0
-namespace ns_BSUntypedPointerHandle_21_5_QIndex {
 // Returns the low 21 bits of a 32-bit flags word.
 uint32_t BSUntypedPointerHandle_21_5_QIndex(const uint32_t* flags)
 {
     return *flags & 0x1FFFFF;
 }
-}   // namespace ns_BSUntypedPointerHandle_21_5_QIndex
 
 // @f4 0x14000b000
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1688,13 +1658,11 @@ void** BSTSingletonSDMBase_QInstancePtr_Pathing()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_Pathing
 
 // @f4 0x14000b030
-namespace ns_BSPointerHandleManager_Entry_QNextFreeEntry {
 // Returns the low 21 bits of a 32-bit flags word.
 uint32_t BSPointerHandleManager_Entry_QNextFreeEntry(const uint32_t* flags)
 {
     return *flags & 0x1FFFFF;
 }
-}   // namespace ns_BSPointerHandleManager_Entry_QNextFreeEntry
 
 // @f4 0x14000b040
 namespace ns_BGSPrimitive_QRadii {
@@ -1712,7 +1680,6 @@ uint8_t* BGSPrimitive_QRadii(Object* object)
 }   // namespace ns_BGSPrimitive_QRadii
 
 // @f4 0x14000b050
-namespace ns_BSHandleRefObject_QRefCount {
 // Returns the low 10 bits of the word stored at offset 8.
 struct Unk {
     void* unk00;
@@ -1722,10 +1689,8 @@ struct Unk {
 unsigned int BSHandleRefObject_QRefCount(Unk* obj) {
     return obj->unk08 & 0x3ff;
 }
-}   // namespace ns_BSHandleRefObject_QRefCount
 
 // @f4 0x14000b060
-namespace ns_NiTransform_QTranslateScale {
 struct Record
 {
     __m128 field00, field10, field20;
@@ -1738,7 +1703,6 @@ __m128* CopyRecordVector(const Record* record, __m128* destination)
     *destination = record->value;
     return destination;
 }
-}   // namespace ns_NiTransform_QTranslateScale
 
 // @f4 0x14000b070
 namespace ns_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_QType {
@@ -1764,26 +1728,21 @@ const void* BGSTypedItem<BGSAIWorldLocationPrimitive, BGSAIWorldLocation>::QType
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_QType
 
 // @f4 0x14000b080
-namespace ns_NiMatrix3_QXMCol {
 void* NiMatrix3_QXMCol(__m128* src, void* dest, uint32_t idx)
 {
     __m128 v = src[idx];
     _mm_store_ps((float*)dest, v);
     return dest;
 }
-}   // namespace ns_NiMatrix3_QXMCol
 
 // @f4 0x14000b0a0
-namespace ns_NiPoint4_QXMVector {
 void* NiPoint4_QXMVector(const float* source, float* destination)
 {
     _mm_store_ps(destination, _mm_load_ps(source));
     return destination;
 }
-}   // namespace ns_NiPoint4_QXMVector
 
 // @f4 0x14000b0b0
-namespace ns_NiPointer_BSHandleRefObject_Release {
 struct RefObj_b0b0 {
     virtual void vfunc0();
     virtual void vfunc1();
@@ -1799,10 +1758,8 @@ void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
         return;
     obj->vfunc1();
 }
-}   // namespace ns_NiPointer_BSHandleRefObject_Release
 
 // @f4 0x14000b0e0
-namespace ns_NiPointer_TESObjectREFR_Release {
 struct RefObj_b0e0 {
     virtual void vfunc0();
     virtual void vfunc1();
@@ -1824,14 +1781,11 @@ void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
         return;
     ref->vfunc1();
 }
-}   // namespace ns_NiPointer_TESObjectREFR_Release
 
 // @f4 0x14000b110
-namespace ns_BSUntypedPointerHandle_21_5_Set {
 // BSUntypedPointerHandle_21_5_Set: OR two masks and store to the out dword.
 // src: reasoned â€” register operands show a plain int-or combine.
 void BSUntypedPointerHandle_21_5_Set(int* out, int a, int b) { *out = a | b; }
-}   // namespace ns_BSUntypedPointerHandle_21_5_Set
 
 // @f4 0x14000b120
 namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull {
@@ -1843,7 +1797,6 @@ void BSUntypedPointerHandle_21_5_SetBitwiseNull(Obj* self) { self->m_value = 0; 
 }   // namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull
 
 // @f4 0x14000b130
-namespace ns_BSHandleRefObject_SetHandleEntryIndex {
 struct Holder130a { void* ptr; uint32_t raw; };
 
 void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t value)
@@ -1851,7 +1804,6 @@ void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t value)
     self->raw &= 0x3ff;
     self->raw |= (value << 11) | (1u << 10);
 }
-}   // namespace ns_BSHandleRefObject_SetHandleEntryIndex
 
 // @f4 0x14000b150
 namespace ns_BSPointerHandleManager_Entry_SetInUse {
@@ -1868,7 +1820,6 @@ void BSPointerHandleManager_Entry_SetInUse(Self* self)
 }   // namespace ns_BSPointerHandleManager_Entry_SetInUse
 
 // @f4 0x14000b160
-namespace ns_NiTransform_SetTranslateScale {
 struct VectorHolder
 {
     uint8_t header[0x30];
@@ -1880,7 +1831,6 @@ void NiTransform_SetTranslateScale(VectorHolder* holder, const __m128* value)
 {
     holder->value = *value;
 }
-}   // namespace ns_NiTransform_SetTranslateScale
 
 // @f4 0x14000b170
 // Stores the vector at index.
@@ -1890,12 +1840,10 @@ void NiMatrix3_SetXMCol(__m128* vectors, uint32_t index, const __m128& value)
 }
 
 // @f4 0x14000b180
-namespace ns_NiPoint4_SetXMVector {
 // NiPoint4_SetXMVector: copy one aligned 16-byte SSE vector from src to dst.
 void NiPoint4_SetXMVector(__m128* dst, const __m128* src) {
     *dst = *src;
 }
-}   // namespace ns_NiPoint4_SetXMVector
 
 // @f4 0x14000b190
 namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Unlock {
@@ -1917,45 +1865,35 @@ void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Unlock(BSReadWriteLock& aLock)
 }   // namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Unlock
 
 // @f4 0x14000b1a0
-namespace ns_NiMatrix3_Verify {
 // Does nothing (an empty override or callback).
 void NiMatrix3_Verify()
 {
 }
-}   // namespace ns_NiMatrix3_Verify
 
 // @f4 0x14000b1b0
-namespace ns_DirectX_XMLoadFloat4A {
 // Returns the 128-bit vector stored at the argument.
 __m128 DirectX_XMLoadFloat4A(__m128* p)
 {
     return *p;
 }
-}   // namespace ns_DirectX_XMLoadFloat4A
 
 // @f4 0x14000b1c0
-namespace ns_DirectX_XMStoreFloat4A {
 void DirectX_XMStoreFloat4A(__m128* destination, const __m128* source)
 {
     *destination = *source;
 }
-}   // namespace ns_DirectX_XMStoreFloat4A
 
 // @f4 0x14000b1d0
-namespace ns_DirectX_XMVectorAdd {
 __m128 DirectX_XMVectorAdd(const __m128* left, const __m128* right)
 {
     return _mm_add_ps(*left, *right);
 }
-}   // namespace ns_DirectX_XMVectorAdd
 
 // @f4 0x14000b1e0
-namespace ns_DirectX_XMVectorMultiply {
 __m128 DirectX_XMVectorMultiply(const __m128* left, const __m128* right)
 {
     return _mm_mul_ps(*left, *right);
 }
-}   // namespace ns_DirectX_XMVectorMultiply
 
 // @f4 0x14000b1f0
 // Broadcast a scalar float across all four lanes of the vector.
@@ -1965,7 +1903,6 @@ __m128 DirectX_XMVectorReplicate(float f)
 }
 
 // @f4 0x14000b200
-namespace ns_NiPointer_BSHandleRefObject_getPtr {
 // Holds one pointer as its first member.
 struct FirstPointer
 {
@@ -1976,7 +1913,6 @@ void* NiPointer_BSHandleRefObject_getPtr(FirstPointer* self)
 {
     return self->unk00;
 }
-}   // namespace ns_NiPointer_BSHandleRefObject_getPtr
 
 // @f4 0x14299fed0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive {
@@ -2084,7 +2020,6 @@ void init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName()
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x14299ff70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPrimitive {
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationPrimitive[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2092,7 +2027,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPrimitive()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIWorldLocationPrimitive, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPrimitive
 
 // @f4 0x142b51680
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive {

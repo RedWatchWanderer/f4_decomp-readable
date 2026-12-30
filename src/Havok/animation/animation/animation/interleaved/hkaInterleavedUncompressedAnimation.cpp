@@ -100,7 +100,6 @@ hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const h
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141fa1390
-namespace ns_hkaInterleavedUncompressedAnimation_sampleTracks {
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
@@ -116,7 +115,6 @@ void hkaInterleavedUncompressedAnimation_sampleTracks(Self* object, float time, 
     const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<char*>(object) + 0x18);
     object->Run(time, values[0], argument, values[1], other);
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_sampleTracks
 
 // @f4 0x141fa13c0
 #pragma push_macro("g_vectorfConstants")

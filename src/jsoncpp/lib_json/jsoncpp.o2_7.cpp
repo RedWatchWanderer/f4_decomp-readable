@@ -13,7 +13,6 @@ unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int a
 }
 
 // @f4 0x1414a2440
-namespace ns_Json_valueToString_uint {
 struct Object1414a2440 {
     Object1414a2440* Json_valueToString_uint(uint32_t value, void* c, void* d);
 };
@@ -24,7 +23,6 @@ Object1414a2440* Object1414a2440::Json_valueToString_uint(uint32_t value, void* 
     Json_valueToString_uint64(this, value, c, d, 0);
     return this;
 }
-}   // namespace ns_Json_valueToString_uint
 
 // @f4 0x1414a2740
 namespace ns_Json_valueToString_bool {
@@ -37,7 +35,6 @@ std::string valueToString(bool value) { return value ? "true" : "false"; }
 }   // namespace ns_Json_valueToString_bool
 
 // @f4 0x1414a27a0
-namespace ns_Json_Exception_what {
 struct StandInStruct {
     uint8_t pad0[0x18];
     void* field18;
@@ -53,7 +50,6 @@ void* Json_Exception_what(StandInStruct* obj)
     }
     return result;
 }
-}   // namespace ns_Json_Exception_what
 
 // @f4 0x1414a27b0
 namespace ns_Json_BuiltStyledStreamWriter_write {

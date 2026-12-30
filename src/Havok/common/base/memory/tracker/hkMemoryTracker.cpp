@@ -126,11 +126,9 @@ Object* hkMemoryTracker_scalar_deleting_dtor(Object* apArg1)
 }   // namespace ns_hkMemoryTracker_scalar_deleting_dtor
 
 // @f4 0x141ac3580
-namespace ns_hkDummyMemoryTrackerImpl_addTypeDefinition {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_addTypeDefinition() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_addTypeDefinition
 
 // @f4 0x141ac3590
 // Empty stub: returns immediately without touching any state.
@@ -177,11 +175,9 @@ int BGSActionData::hkDummyMemoryTrackerImpl_getTypeDefinitions() {
 }   // namespace ns_hkDummyMemoryTrackerImpl_getTypeDefinitions
 
 // @f4 0x141ac35d0
-namespace ns_hkDummyMemoryTrackerImpl_onDeleteObject {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteObject() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onDeleteObject
 
 // @f4 0x141ac35e0
 // Empty stub: returns immediately without touching any state.
@@ -189,11 +185,9 @@ void hkDummyMemoryTrackerImpl_onDeleteRaw() {
 }
 
 // @f4 0x141ac35f0
-namespace ns_hkDummyMemoryTrackerImpl_onDeleteReferencedObject {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteReferencedObject() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onDeleteReferencedObject
 
 // @f4 0x141ac3600
 // Empty stub: returns immediately without touching any state.
@@ -201,11 +195,9 @@ void hkDummyMemoryTrackerImpl_onNewObject() {
 }
 
 // @f4 0x141ac3610
-namespace ns_hkDummyMemoryTrackerImpl_onNewRaw {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewRaw() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onNewRaw
 
 // @f4 0x141ac3620
 // Empty stub: returns immediately without touching any state.

@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1402553c0
-namespace ns_NVFlex_CollisionGeometryCache_dtor {
 struct FlexTriangleMesh;
 extern "C" void flexDestroyTriangleMesh(FlexTriangleMesh *);
 void BSTArrayBase_dtor(BSTArrayBase *);
@@ -111,4 +110,3 @@ CollisionGeometryCache::~CollisionGeometryCache() {
     flexDestroyTriangleMesh(it.entry->mesh);
 }
 } // namespace NVFlex
-}   // namespace ns_NVFlex_CollisionGeometryCache_dtor

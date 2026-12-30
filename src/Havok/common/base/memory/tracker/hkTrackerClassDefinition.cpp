@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141ac7950
-namespace ns_hkTrackerTypeInit_registerTypes {
 // A node of the singly linked list at hkTrackerTypeInit_s_initLinkedList.
 struct ListNode {
     void* item;               // 00
@@ -32,4 +31,3 @@ void hkTrackerTypeInit_registerTypes(Visitor* visitor)
         visitor->Visit(node->item);
     }
 }
-}   // namespace ns_hkTrackerTypeInit_registerTypes

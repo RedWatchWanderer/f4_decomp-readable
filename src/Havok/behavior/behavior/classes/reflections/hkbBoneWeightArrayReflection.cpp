@@ -75,13 +75,11 @@ Object* hkbBoneWeightArray_ctor(Object* apArg1)
 }   // namespace ns_hkbBoneWeightArray_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a89ff0
-namespace ns_hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection {
 // src: PC_PDB_2019 0x141a89ff0  static void* hkbBoneWeightArray::operator new(unsigned __int64, void* p)
 void* hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection
 
 // @f4 0x142ae92a0
 class hkClass;

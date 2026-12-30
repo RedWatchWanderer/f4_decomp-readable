@@ -5,7 +5,6 @@
 #include "types/BSLight.h"
 
 // @f4 0x14287c400
-namespace ns_BSSkyShaderProperty_GetRenderPasses {
 struct BSShaderAccumulator;
 struct BSSkyShaderProperty;
 struct NiTexture;
@@ -94,4 +93,3 @@ RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *geometry,
     result = &renderPasses;
   return result;
 }
-}   // namespace ns_BSSkyShaderProperty_GetRenderPasses

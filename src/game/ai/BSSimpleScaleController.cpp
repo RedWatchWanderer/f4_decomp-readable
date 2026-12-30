@@ -205,7 +205,6 @@ const NiRTTI* BSSimpleScaleController::GetRTTI() const
 }   // namespace ns_BSSimpleScaleController_GetRTTI
 
 // @f4 0x140e91c30
-namespace ns_NiTimeController_GetStartTime {
 struct C {
     long long unk00;
     long long unk08;
@@ -222,7 +221,6 @@ float NiTimeController_GetStartTime(C* self)
 {
     return self->unk24;
 }
-}   // namespace ns_NiTimeController_GetStartTime
 
 // @f4 0x140e91c40
 void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
@@ -239,7 +237,6 @@ void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
 }
 
 // @f4 0x140e91c70
-namespace ns_NiTFlags_unsigned_short_NiTimeController_SetField {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -258,7 +255,6 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     m_field = (unsigned short)((m_field & ~clear) | (value << shift));
     return this;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiTimeController_SetField
 
 // @f4 0x140e91c90
 namespace ns_NiTimeController_SetField {

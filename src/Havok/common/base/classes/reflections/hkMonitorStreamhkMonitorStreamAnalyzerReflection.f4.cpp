@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141aa93e0
-namespace ns_hkMonitorStreamColorTable_dtor {
 struct StringElem16 {
     hkStringPtr m_str;
     void* m_val;
@@ -17,4 +16,3 @@ public:
 
 DerivedWithStringArray::~DerivedWithStringArray() {
 }
-}   // namespace ns_hkMonitorStreamColorTable_dtor

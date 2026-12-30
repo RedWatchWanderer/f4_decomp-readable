@@ -6,7 +6,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x141242a50
-namespace ns_BleedoutCameraState_GetTargetPos {
 
 class TESForm {
 public:
@@ -230,7 +229,6 @@ void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* position
         }
     }
 }
-}   // namespace ns_BleedoutCameraState_GetTargetPos
 
 // @f4 0x142ac2aa0
 namespace ns_init_sDeathCameraEffect {

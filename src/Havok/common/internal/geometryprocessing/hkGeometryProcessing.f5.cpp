@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141808dc0
-namespace ns_hkGeometryProcessing_detachTriangles {
 struct hkGeometryTriangle {
     int m_a;
     int m_b;
@@ -33,4 +32,3 @@ void splitSharedVertices(hkGeometryData* geom) {
     geom->m_vertices.clearAndDeallocate();
     geom->m_vertices.append(newVerts);
 }
-}   // namespace ns_hkGeometryProcessing_detachTriangles

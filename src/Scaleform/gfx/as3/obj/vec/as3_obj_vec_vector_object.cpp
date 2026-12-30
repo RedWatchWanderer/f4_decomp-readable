@@ -20954,7 +20954,6 @@ bool Scaleform_GFx_AS3_VectorBase_CompareValuePtr_Equal_Value(Object* apArg1, vo
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_CompareValuePtr_Equal_Value
 
 // @f4 0x1422c1980
-namespace ns_Scaleform_GFx_AS3_VectorBase_long_ForEach {
 struct Visitor_1422c1980 {
     virtual void unk00();
     virtual void unk08(uint32_t index, uint32_t* value);
@@ -20979,10 +20978,8 @@ void Scaleform_GFx_AS3_VectorBase_long_ForEach(Container_1422c1980* container, V
         } while (offset < count);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_ForEach
 
 // @f4 0x1422c1a00
-namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_ForEach {
 struct Visitor_1422c1a00 {
     virtual void unk00();
     virtual void visit(uint32_t index, uint32_t* value);
@@ -21007,7 +21004,6 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_ForEach(Container_1422c1a00* con
         } while (offset < count);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_ForEach
 
 // @f4 0x1422c1a80
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_ForEach {

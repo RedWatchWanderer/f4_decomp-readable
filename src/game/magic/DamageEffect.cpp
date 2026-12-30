@@ -226,7 +226,6 @@ bool DamageEffect_lambda_07af6b5c_helper_func_cdecl(ManagedObject* const& object
 }
 
 // @f4 0x140c59b60
-namespace ns_DamageEffect_ctor {
 char* BSTSingletonImplicit_ActorValue_QInstance();
 void ValueModifierEffect_ctor_ActorValueInfo(char*, char*, char*, char*, char*);
 extern char DamageEffect_vftable[];
@@ -240,10 +239,8 @@ char* DamageEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffec
     *reinterpret_cast<char**>(self) = DamageEffect_vftable;
     return self;
 }
-}   // namespace ns_DamageEffect_ctor
 
 // @f4 0x140c59be0
-namespace ns_DamageEffect_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -266,7 +263,6 @@ void* ScalarDeletingDestructor(DamageEffect* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_DamageEffect_scalar_deleting_dtor
 
 // @f4 0x142a950f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect {
@@ -289,7 +285,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Damage
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect
 
 // @f4 0x142a95120
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DamageEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -297,7 +292,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DamageEffect
 
 // @f4 0x142a95130
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DamageEffect {
@@ -357,7 +351,6 @@ void init_DEG_1_DamageEffect()
 }   // namespace ns_init_DEG_1_DamageEffect
 
 // @f4 0x142a951a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect {
 extern unsigned char EmptyIdentifierSC_DamageEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -365,10 +358,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DamageEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect
 
 // @f4 0x142a951b0
-namespace ns_init_damageRegistrar {
 extern unsigned char damageRegistrar[];
 
 void DamageEffect_Instantiate();
@@ -379,7 +370,6 @@ void init_damageRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(damageRegistrar, 45, DamageEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_damageRegistrar
 
 // @f4 0x142a951e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DamageEffect {
@@ -455,7 +445,6 @@ void init_bhkConvert_vHk2BSScaleSC_DamageEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DamageEffect
 
 // @f4 0x142bd4c90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -470,7 +459,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect
 
 // @f4 0x142bd4cf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DamageEffect {

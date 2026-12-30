@@ -40,7 +40,6 @@ uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float weight, uint16_t index
 }   // namespace ns_BSTArray_Add_BSBoneLODSetting
 
 // @f4 0x141709000
-namespace ns_BSTArray_Add_hkRefPtr_hkbBehaviorGraph {
 typedef volatile long hkAtomicCount;
 
 
@@ -60,10 +59,8 @@ uint32_t RefPtrScrapArray::BSTArray_Add_hkRefPtr_hkbBehaviorGraph(hkReferencedOb
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_hkRefPtr_hkbBehaviorGraph
 
 // @f4 0x141709090
-namespace ns_BSTArray_Add_StateRecursionData {
 struct Object;
 struct Elem1_8;
 
@@ -100,7 +97,6 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 au
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_StateRecursionData
 
 // @f4 0x141709180
 namespace ns_AllocateSufficient_BSResource {

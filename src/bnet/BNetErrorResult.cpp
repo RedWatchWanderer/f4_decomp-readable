@@ -10,7 +10,6 @@
 #include <type_traits>
 
 // @f4 0x1425f1220
-namespace ns_bnet_BNetErrorResult_ctor {
 extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self, void* src, void* arg);
 
 struct Src {
@@ -36,10 +35,8 @@ extern "C" Dst* bnet_BNetErrorResult_ctor(Dst* self, Src* src)
     bnet_impl_detail_FixedString_Append_char_256_0_uint64(p, reinterpret_cast<uint8_t*>(src) + 0x18, reinterpret_cast<void*>(src->unk10));
     return self;
 }
-}   // namespace ns_bnet_BNetErrorResult_ctor
 
 // @f4 0x1425f1260
-namespace ns_bnet_BNetErrorResult_ctor_BNetError {
 extern "C" void bnet_impl_detail_FixedString_Append_char_256_0(void* self, void* arg);
 
 struct Cls {
@@ -60,10 +57,8 @@ extern "C" Cls* bnet_BNetErrorResult_ctor_BNetError(Cls* self, void* a, void* b)
     bnet_impl_detail_FixedString_Append_char_256_0(p, arg);
     return self;
 }
-}   // namespace ns_bnet_BNetErrorResult_ctor_BNetError
 
 // @f4 0x1425f4490
-namespace ns_bnet_BNetErrorResult_GetError {
 struct Object
 {
     uint64_t value; // 0x00
@@ -74,4 +69,3 @@ uint64_t bnet_BNetErrorResult_GetError(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_BNetErrorResult_GetError

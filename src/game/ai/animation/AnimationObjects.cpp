@@ -266,7 +266,6 @@ void* AnimationObject_ctor_BSPointerHandle(Object* apArg1, Object2* apArg2, void
 }   // namespace ns_AnimationObject_ctor_BSPointerHandle
 
 // @f4 0x140f8ca60
-namespace ns_AnimationObject_operator_assign {
 // src: PC_PDB_2019 0x140f8ca60 (declaration types; members are read and written at byte offsets)
 
 uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
@@ -318,7 +317,6 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     *(uint8_t*)(self + 0x40) = (uint8_t)*(uint8_t*)(a1 + 0x40);
     return self;
 }
-}   // namespace ns_AnimationObject_operator_assign
 
 // @f4 0x140f8cc10
 namespace ns_AnimationObjects_ctor {
@@ -1897,7 +1895,6 @@ RefCounted** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects_2(
 }   // namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects_2
 
 // @f4 0x140f8f570
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationObject {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1923,7 +1920,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationObject
 
 // @f4 0x140f8f5e0
 namespace ns_AnimationObject_scalar_deleting_dtor {
@@ -1952,7 +1948,6 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
 }   // namespace ns_AnimationObject_scalar_deleting_dtor
 
 // @f4 0x140f8f660
-namespace ns_BSTArray_AddUninitialized_AnimationObject {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1969,7 +1964,6 @@ uint32_t BSTArray_AddUninitialized_AnimationObject(BhkNPCollisionObjectPtrArray*
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_AnimationObject
 
 // @f4 0x140f8f6a0
 namespace ns_BSTArray_Clear_AnimationObject {
@@ -2012,7 +2006,6 @@ void BSTArray_Clear_AnimationObject(Array* array, uint8_t freeMemory)
 }   // namespace ns_BSTArray_Clear_AnimationObject
 
 // @f4 0x140f8f720
-namespace ns_BSTArray_DestructItems_AnimationObject {
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -2038,7 +2031,6 @@ void BSTArray_DestructItems_AnimationObject(RefArray* array, uint32_t startIndex
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_AnimationObject
 
 // @f4 0x140f8f780
 namespace ns_BSTArray_MoveItems_AnimationObject {
@@ -2057,7 +2049,6 @@ void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 }   // namespace ns_BSTArray_MoveItems_AnimationObject
 
 // @f4 0x140f8f800
-namespace ns_BSTArray_RemoveFast_AnimationObject {
 struct Ref {
     void* vtbl;
     uint8_t pad08[16];
@@ -2106,7 +2097,6 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_AnimationObject
 
 // @f4 0x142ab3750
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects {
@@ -2129,7 +2119,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Animat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
 // @f4 0x142ab3780
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AnimationObjects {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2137,7 +2126,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AnimationObjects
 
 // @f4 0x142ab3790
 void atexit_atonexit(void (*)());
@@ -2192,7 +2180,6 @@ void init_DEG_1_AnimationObjects()
 }
 
 // @f4 0x142ab3800
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationObjects {
 extern unsigned char EmptyIdentifierSC_AnimationObjects[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2200,7 +2187,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationObjects()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationObjects, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationObjects
 
 // @f4 0x142ab3810
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AnimationObjects {

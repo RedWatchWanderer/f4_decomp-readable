@@ -70,7 +70,6 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
 }   // namespace ns_BSEffectShaderPropertyFloatController_CreateClone
 
 // @f4 0x1428c5c00
-namespace ns_BSEffectShaderPropertyFloatController_CopyMembers {
 extern "C" {
     void NiFloatInterpController_CopyMembers(void* param);
 }
@@ -125,7 +124,6 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
     NiFloatInterpController_CopyMembers(self);
     target->unk_field_50 = self->unk_field_50;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_CopyMembers
 
 // @f4 0x1428c5c30
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
@@ -541,7 +539,6 @@ void BSEffectShaderPropertyFloatController_dtor(Container* container)
 }   // namespace ns_BSEffectShaderPropertyFloatController_dtor
 
 // @f4 0x1428c6070
-namespace ns_BSEffectShaderPropertyFloatController_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -569,7 +566,6 @@ void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, ui
     }
     return self;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_scalar_deleting_dtor
 
 // @f4 0x1428c60e0
 namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID {

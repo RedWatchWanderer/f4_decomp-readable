@@ -5,7 +5,6 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140788750
-namespace ns_CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create {
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& o)
         : qword00(o.qword00), word08(o.word08), pt(o.pt) {}
@@ -51,4 +50,3 @@ extern "C" NavAStarNode* CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_C
     void* mem = self->arena->AllocRaw();
     return new (mem) NavAStarNode(*loc);
 }
-}   // namespace ns_CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create

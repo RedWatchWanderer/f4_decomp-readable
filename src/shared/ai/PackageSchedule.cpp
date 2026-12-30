@@ -71,7 +71,6 @@ void PackageSchedule_dtor()
 }
 
 // @f4 0x140728f00
-namespace ns_PackageSchedule_GetPackageStartTime {
 extern "C" float real_3c888889;
 
 struct PackageSchedule_GetPackageStartTime_Struct {
@@ -86,7 +85,6 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
     float b = (float)self->unk03;
     return a + b;
 }
-}   // namespace ns_PackageSchedule_GetPackageStartTime
 
 // @f4 0x140728f30
 void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
@@ -108,7 +106,6 @@ void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
 }
 
 // @f4 0x140728f70
-namespace ns_PackageSchedule_Compare {
 struct Entry
 {
     uint8_t unknown000;
@@ -136,7 +133,6 @@ uint8_t PackageSchedule_Compare(Entry* first, Entry* second)
         return 1;
     return first->unknown008 != second->unknown008;
 }
-}   // namespace ns_PackageSchedule_Compare
 
 // @f4 0x140728fc0
 extern unsigned char str_Any[];
@@ -167,7 +163,6 @@ uint64_t PackageSchedule_GetMonthName(uint64_t self)
 }
 
 // @f4 0x140729020
-namespace ns_PackageSchedule_QStartMins {
 struct UnkObject {
     uint32_t unk00;
     uint8_t unk04;
@@ -176,7 +171,6 @@ struct UnkObject {
 unsigned int PackageSchedule_QStartMins(UnkObject* self) {
     return self->unk04;
 }
-}   // namespace ns_PackageSchedule_QStartMins
 
 // @f4 0x140729030
 // Stores a 32-bit value at offset 8 of the object.
@@ -219,7 +213,6 @@ void PackageSchedule_SetStartMins(unsigned char* object, unsigned char value)
 }
 
 // @f4 0x140729080
-namespace ns_PackageSchedule_SetStartMonth {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     bool flag;
@@ -230,4 +223,3 @@ void PackageSchedule_SetStartMonth(Owner* self, bool value)
 {
     self->flag = value;
 }
-}   // namespace ns_PackageSchedule_SetStartMonth

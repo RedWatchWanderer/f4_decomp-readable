@@ -208,7 +208,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleTransmission_scalar_deleting_dtor
 
 // @f4 0x142b129f0
-namespace ns_init_hknpVehicleDefaultTransmissionClass {
 extern unsigned char hknpVehicleDefaultTransmissionClass_Members[];
 extern unsigned char hknpVehicleTransmissionClass[];
 extern unsigned char hknpVehicleDefaultTransmissionClass[];
@@ -219,7 +218,6 @@ void init_hknpVehicleDefaultTransmissionClass()
 {
     hkClass_ctor(hknpVehicleDefaultTransmissionClass, "hknpVehicleDefaultTransmission", hknpVehicleTransmissionClass, 72, 0, 0, 0, 0, hknpVehicleDefaultTransmissionClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultTransmissionClass
 
 // @f4 0x142b12a60
 namespace ns_init_hknpVehicleDefaultTransmissionTypeInfo {

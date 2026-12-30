@@ -11,7 +11,6 @@
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_hknpConvexPolytopeShape_createFromVerticesInternal {
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -556,7 +555,6 @@ static_assert(sizeof(hknpConvexPolytopeShape) == 80, "polytope shape");
 static_assert(offsetof(hknpConvexPolytopeShape, m_planes) == 64, "plane array");
 static_assert(offsetof(hknpConvexPolytopeShape, m_faces) == 68, "face array");
 static_assert(offsetof(hknpConvexPolytopeShape, m_indices) == 72, "index array");
-}   // namespace ns_hknpConvexPolytopeShape_createFromVerticesInternal
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

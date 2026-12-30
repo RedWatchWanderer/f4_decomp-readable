@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141dfcb10
-namespace ns_finishLoadedObjecthclMoveParticlesOperator {
 // finishLoadedObjecthclMoveParticlesOperator: finishes a loaded hclMoveParticlesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -20,4 +19,3 @@ void finishLoadedObjecthclMoveParticlesOperator(void* a_object, uint32_t a_flag)
 {
     ::new (a_object) hclMoveParticlesOperator(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclMoveParticlesOperator

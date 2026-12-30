@@ -232,7 +232,6 @@ TESRegionData_ctor_2_* TESRegionDataObjects::Copy() const
 }   // namespace ns_TESRegionDataObjects_Copy
 
 // @f4 0x14028f240
-namespace ns_TESRegionDataObjects_Blend {
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -259,7 +258,6 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataObjects_Blend(TESRegion
     vt->func30(result, param, 2);
     return result;
 }
-}   // namespace ns_TESRegionDataObjects_Blend
 
 // @f4 0x14028f4e0
 namespace ns_TESRegionDataObjects_Validate {
@@ -361,7 +359,6 @@ void* TESRegionDataObjects::ScalarDeletingDestructor(unsigned int flags)  // src
 }   // namespace ns_TESRegionDataObjects_scalar_deleting_dtor
 
 // @f4 0x14028f670
-namespace ns_TESRegionDataObjects_GetGeneratedObjects {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -372,7 +369,6 @@ struct UnkObject {
 unsigned int TESRegionDataObjects_GetGeneratedObjects(UnkObject* self) {
     return self->unk18;
 }
-}   // namespace ns_TESRegionDataObjects_GetGeneratedObjects
 
 // @f4 0x14028f680
 class TESRegionDataObjects;
@@ -398,7 +394,6 @@ uint64_t TESRegionDataObjects_GetObjectList(const Object* object)
 }   // namespace ns_TESRegionDataObjects_GetObjectList
 
 // @f4 0x14028f6a0
-namespace ns_TESRegionDataObjects_SetGeneratedObjects {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[24];
@@ -407,4 +402,3 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void TESRegionDataObjects_SetGeneratedObjects(Owner* p, bool value) { p->value = value; }
-}   // namespace ns_TESRegionDataObjects_SetGeneratedObjects

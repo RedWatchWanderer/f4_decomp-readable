@@ -89,11 +89,9 @@ Scaleform::HeapMH::AllocEngineMH::AllocEngineMH(Scaleform::SysAlloc* sysAlloc, S
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_ctor
 
 // @f4 0x14211ec50
-namespace ns_Scaleform_LockSafe_TmpUnlocker_ctor {
 // Reference: saved FNV scoped-critical-section holder pattern. Target specifically calls LeaveCriticalSection, not enter.
 struct UnlockScope {CRITICAL_SECTION* section;UnlockScope* Scaleform_LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION*);};
 UnlockScope* UnlockScope::Scaleform_LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION* value){section=value;LeaveCriticalSection(section);return this;}
-}   // namespace ns_Scaleform_LockSafe_TmpUnlocker_ctor
 
 // @f4 0x14211ec90
 namespace ns_Scaleform_HeapMH_RootMH_AddToGlobalTree {
@@ -398,7 +396,6 @@ void Scaleform_HeapMH_AllocEngineMH_FreeAll()
 }
 
 // @f4 0x14211f1b0
-namespace ns_Scaleform_HeapMH_NodeMH_GetAlign {
 struct Tagged {
     uint64_t kind : 2;
     uint64_t rest : 62;
@@ -418,15 +415,12 @@ uint64_t Obj::Scaleform_HeapMH_NodeMH_GetAlign()
         return 1ull << (tag.kind + 2);
     return size;
 }
-}   // namespace ns_Scaleform_HeapMH_NodeMH_GetAlign
 
 // @f4 0x14211f1e0
-namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChild {
 unsigned __int64 Scaleform_HeapMH_TreeNodeAccessor_GetChild(const unsigned __int64* values, unsigned __int64 index)
 {
     return values[index + 1];
 }
-}   // namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChild
 
 // @f4 0x14211f1f0
 namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr {
@@ -457,7 +451,6 @@ extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
 }
 
 // @f4 0x14211f220
-namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH {
 // The cell this writes: three adjacent fields, each as wide as a pointer. Both ends are cleared and
 // the middle one takes the pointer that is handed in.
 struct Cell {
@@ -476,10 +469,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH(void* context, void* valu
     void*& slot = cell->field_08;
     slot = value;
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH
 
 // @f4 0x14211f230
-namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH {
 struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record
 {
     void* value;  // 0x00
@@ -499,10 +490,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_A
     record->third = NULL;
     new (&record->value) void*(value);
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH
 
 // @f4 0x14211f240
-namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH {
 struct Range {
     void*    unk00;
     uint8_t* end;
@@ -519,7 +508,6 @@ void Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* e
     range->length = end - begin;
     range->end = end;
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH
 
 // @f4 0x14211f260
 namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH {

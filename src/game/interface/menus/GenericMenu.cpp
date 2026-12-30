@@ -85,7 +85,6 @@ void GenericMenu_dtor(char* self)
 }
 
 // @f4 0x140b335f0
-namespace ns_GenericMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void GenericMenu_MapCodeObjectFunctions(void* apArg1)
@@ -94,7 +93,6 @@ void GenericMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "ExecuteCommand", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 3);
 }
-}   // namespace ns_GenericMenu_MapCodeObjectFunctions
 
 // @f4 0x140b33710
 extern uint8_t GenericMenu_bRendersOnGeometry;
@@ -228,7 +226,6 @@ void GenericMenu_ProcessConsoleLog()
 }
 
 // @f4 0x140b33ba0
-namespace ns_GenericMenu_ExecuteCommand {
 extern "C" void Script_ctor(void* self);
 extern "C" void TESForm_SetTemporary(void* self);
 extern "C" void Script_SetText(void* self, void* arg);
@@ -255,7 +252,6 @@ extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
     Script_CompileAndRun(buf, rdx, 1, r9);
     Script_dtor(buf);
 }
-}   // namespace ns_GenericMenu_ExecuteCommand
 
 // @f4 0x140b33c20
 namespace ns_PipboyOpeningSequenceMenu_dtor {
@@ -313,7 +309,6 @@ bool GenericMenu_lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
 }
 
 // @f4 0x140b33e10
-namespace ns_GenericMenu_lambda_30b4cc80_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -324,7 +319,6 @@ bool GenericMenu_lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_GenericMenu_lambda_30b4cc80_operator_call
 
 // @f4 0x140b33e90
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -339,7 +333,6 @@ bool GenericMenu_lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
 }
 
 // @f4 0x140b33f10
-namespace ns_GenericMenu_lambda_0ed49d34_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -350,7 +343,6 @@ bool GenericMenu_lambda_0ed49d34_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_GenericMenu_lambda_0ed49d34_operator_call
 
 // @f4 0x140b33f80
 namespace ns_GenericMenu_lambda_656d89e1_operator_call {

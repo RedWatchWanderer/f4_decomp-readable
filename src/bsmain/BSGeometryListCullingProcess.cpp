@@ -164,7 +164,6 @@ void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& geometry)
 }   // namespace ns_BSGeometryListCullingProcess_AppendVirtual
 
 // @f4 0x142977df0
-namespace ns_BSGeometryListCullingProcess_AppendNonAccum {
 // src: modding community (Gamebryo NiAVObject); slot 8 hands back the object as a node-like type, or null
 class CulledObject {
 public:
@@ -241,7 +240,6 @@ void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(Culled
     }
     geometry.PushBack(object);
 }
-}   // namespace ns_BSGeometryListCullingProcess_AppendNonAccum
 
 // @f4 0x142977e80
 namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry {
@@ -278,7 +276,6 @@ void BSGeometryListCullingProcess_ClearCollectedGeometry(Object* object)
 }   // namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry
 
 // @f4 0x142977ee0
-namespace ns_BSGeometryListCullingProcess_RegisterCollectedGeometry {
 class GroupedItemVisitor
 {
 public:
@@ -359,7 +356,6 @@ void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* lis
         }
     }
 }
-}   // namespace ns_BSGeometryListCullingProcess_RegisterCollectedGeometry
 
 // @f4 0x142977fb0
 namespace ns_BSGeometryListCullingProcess_CullCollectedGeometry {
@@ -486,7 +482,6 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* 
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
 
 // @f4 0x1429781a0
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProcess {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -506,7 +501,6 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProc
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProcess
 
 // @f4 0x142978200
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add {
@@ -530,7 +524,6 @@ uint32_t NiBoundPtrArray::Add(NiBound* const& item)
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add
 
 // @f4 0x142978260
-namespace ns_BSTArray_bool_BSTArrayHeapAllocator_Add {
 struct BSTArray_bool_BSTArrayHeapAllocator_Add_Array {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -549,7 +542,6 @@ uint32_t BSTArray_bool_BSTArrayHeapAllocator_Add(BSTArray_bool_BSTArrayHeapAlloc
     }
     return index;
 }
-}   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_Add
 
 // @f4 0x1429782c0
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_AddUninitialized {

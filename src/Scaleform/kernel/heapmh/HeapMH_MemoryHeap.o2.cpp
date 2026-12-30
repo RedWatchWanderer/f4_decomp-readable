@@ -4,7 +4,6 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 
 // @f4 0x14203a520
-namespace ns_Scaleform_MemoryHeapMH_SetLimitHandler {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 
@@ -69,4 +68,3 @@ void MemoryHeapMH::SetLimitHandler(LimitHandler* handler)
     GetEngine()->SetLimitHandler(handler);
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_SetLimitHandler

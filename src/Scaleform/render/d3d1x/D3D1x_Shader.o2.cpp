@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x14233a970
-namespace ns_Scaleform_Render_D3D1x_ShaderManager_ctor {
 struct PoolOwner;
 
 extern const void* Scaleform_Render_D3D1x_ShaderManager_vftable[];
@@ -58,4 +57,3 @@ SlotPool::SlotPool(PoolOwner* poolOwner) : PoolHeader(poolOwner) {
     memset(small, 0, sizeof(small));
     memset(large, 0, sizeof(large));
 }
-}   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_ctor

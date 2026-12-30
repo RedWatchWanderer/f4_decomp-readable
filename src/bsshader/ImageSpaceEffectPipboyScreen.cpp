@@ -238,14 +238,12 @@ void ImageSpaceEffectPipboyScreen::ReturnTextures()
 }
 
 // @f4 0x1428964c0
-namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor
 
 // @f4 0x1428964d0
 namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call {
@@ -334,7 +332,6 @@ void* ImageSpaceTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ImageSpaceTexture_scalar_deleting_dtor
 
 // @f4 0x142c0b3a0
-namespace ns_atexit_fPAEffectColorR {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -351,4 +348,3 @@ void DestroyINISetting_fPAEffectColorR_Pipboy()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPAEffectColorR));
 	Setting_dtor(&fPAEffectColorR);
 }
-}   // namespace ns_atexit_fPAEffectColorR

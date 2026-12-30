@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14296fbd0
-namespace ns_BGSJSONUtil_AddSliderData {
 // BGSJSONUtil::AddSliderData
 // src: PDB 1.10.155 0x14296fbd0
 
@@ -46,4 +45,3 @@ Json::Value& BGSJSONUtil_AddSliderData(Json::Value& parent, float value, float m
     parent[SLIDER_JSON_NAME] = slider;
     return parent;
 }
-}   // namespace ns_BGSJSONUtil_AddSliderData

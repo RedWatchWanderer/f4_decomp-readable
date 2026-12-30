@@ -142,7 +142,6 @@ void bnet_Optional_bnet_EntitlementsType_Status_1_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_Optional_bnet_EntitlementsType_Status_1_dtor
 
 // @f4 0x14260be30
-namespace ns_bnet_Optional_dtor {
 typedef void (*DataReleaser)(void* data);
 
 extern DataReleaser bnet_impl_detail_ToValue_ctor_helper_address;
@@ -170,7 +169,6 @@ void bnet_Optional_dtor(Buffer* buffer)
         buffer->active = 0;
     }
 }
-}   // namespace ns_bnet_Optional_dtor
 
 // @f4 0x14260beb0
 namespace ns_bnet_Optional_bnet_BNetServer_1_dtor {
@@ -208,7 +206,6 @@ void bnet_Optional_bnet_VCCS_Currency_Info_1_dtor(TargetObject* self) {
 }   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_dtor
 
 // @f4 0x14262b4b0
-namespace ns_bnet_Optional_bnet_Ugc_CreationClubAuthorData_1_ctor {
 void bnet_Ugc_CreationClubAuthorData_ctor(void* dest, const void* src);
 
 struct MetadataSlot {
@@ -228,7 +225,6 @@ OptionalMetadata* OptionalMetadata::bnet_Optional_bnet_Ugc_CreationClubAuthorDat
     ::new (dest) MetadataSlot(src);
     return this;
 }
-}   // namespace ns_bnet_Optional_bnet_Ugc_CreationClubAuthorData_1_ctor
 
 // @f4 0x1426597c0
 namespace ns_bnet_Optional_bnet_Language_1_dtor {
@@ -247,7 +243,6 @@ void bnet_Optional_bnet_Language_1_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_Optional_bnet_Language_1_dtor
 
 // @f4 0x14267d3a0
-namespace ns_bnet_Optional_ctor {
 void bnet_impl_detail_FixedString_Append_char_128(void* self, const char* text);
 
 struct Vec {
@@ -288,7 +283,6 @@ OptionalString* OptionalString::bnet_Optional_ctor(const char* const& text, void
     ::new (dest) FixedString128(text);
     return this;
 }
-}   // namespace ns_bnet_Optional_ctor
 
 // @f4 0x14268bec0
 namespace ns_bnet_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_1_dtor {
@@ -469,7 +463,6 @@ Optional& Optional::assign(const LocalStringRecord& other)
 }   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_2
 
 // @f4 0x1426e19f0
-namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor {
 struct bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional {
     uint32_t value;
     uint8_t hasValue;
@@ -485,7 +478,6 @@ bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional* bnet_Optional_b
     }
     return self;
 }
-}   // namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor
 
 // @f4 0x1426e1a10
 namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_NullOptT {

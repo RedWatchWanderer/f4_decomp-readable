@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f751a0
-namespace ns_hkpLinearParametricCurve_transformPoints {
 // Havok's four-float vector.
 class hkVector4f {
 public:
@@ -87,4 +86,3 @@ void hkpLinearParametricCurve::transformPoints(const hkTransformf& transformatio
         m_points[i].setTransformedPos(transformation, m_points[i]);
     }
 }
-}   // namespace ns_hkpLinearParametricCurve_transformPoints

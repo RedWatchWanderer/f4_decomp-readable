@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x142422410
-namespace ns_Scaleform_Render_PNG_FileWriter_Write {
 extern "C" {
 void* png_create_write_struct(const char* user_png_ver, void* error_ptr, void* error_fn, void* warn_fn);
 void Scaleform_Render_PNG_png_error_handler(void* png_ptr, const char* msg);
@@ -201,4 +200,3 @@ bool Scaleform::Render::PNG::FileWriter::Write(
     png_write_end(context.pPng, NULL);
     return true;
 }
-}   // namespace ns_Scaleform_Render_PNG_FileWriter_Write

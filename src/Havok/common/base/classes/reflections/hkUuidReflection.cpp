@@ -17,7 +17,6 @@ void cleanupLoadedObjecthkUuid() {
 }
 
 // @f4 0x141de8f50
-namespace ns_hkUuid_operator_new {
 class hkUuid {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -27,7 +26,6 @@ void * hkUuid::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkUuid_operator_new
 
 // @f4 0x142b00e50
 extern unsigned char hkUuid_Members[];

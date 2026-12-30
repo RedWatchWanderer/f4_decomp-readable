@@ -114,7 +114,6 @@ void NiTriStrips::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiTriStrips_LoadBinary
 
 // @f4 0x141bd7510
-namespace ns_NiTriStrips_LinkObject {
 void NiTriBasedGeom_LinkObject();
 
 void NiTriStrips_LinkObject(void)
@@ -122,7 +121,6 @@ void NiTriStrips_LinkObject(void)
     NiTriBasedGeom_LinkObject();
     return;
 }
-}   // namespace ns_NiTriStrips_LinkObject
 
 // @f4 0x141bd7520
 void NiTriBasedGeom_RegisterStreamables();
@@ -134,7 +132,6 @@ void NiTriStrips_RegisterStreamables(void)
 }
 
 // @f4 0x141bd7530
-namespace ns_NiTriStrips_SaveBinary {
 void NiTriBasedGeom_SaveBinary();
 
 void NiTriStrips_SaveBinary(void)
@@ -142,7 +139,6 @@ void NiTriStrips_SaveBinary(void)
     NiTriBasedGeom_SaveBinary();
     return;
 }
-}   // namespace ns_NiTriStrips_SaveBinary
 
 // @f4 0x141bd7540
 void NiTriBasedGeom_IsEqual();

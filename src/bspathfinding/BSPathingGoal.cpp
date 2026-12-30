@@ -41,7 +41,6 @@ float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
 }
 
 // @f4 0x1425038b0
-namespace ns_BSPathingGoal_ExtractFaceTarget {
 // Fills a light description from a light's settings: the light kind (bits 2-3 of +0x3b) picks the output type
 // (0, 1 with the first value as radius, or 2/3 with the position), and the intensity (+0xc) goes to both output
 // slots. Real names unknown.
@@ -86,10 +85,8 @@ void FillLightDesc(const LightSource& light, LightDesc& desc)
     }
     desc.intensity0 = desc.intensity1 = light.intensity;
 }
-}   // namespace ns_BSPathingGoal_ExtractFaceTarget
 
 // @f4 0x142503970
-namespace ns_BSPathingGoal_Write {
 uint64_t BSPathingLocation_Write(uint64_t);
 class DispatchInterface_24 {
 public:
@@ -145,10 +142,8 @@ uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
     const float value21 = *reinterpret_cast<const float*>(self + 0x48);
     return reinterpret_cast<DispatchInterface_81*>(arStream)->Invoke(value21);
 }
-}   // namespace ns_BSPathingGoal_Write
 
 // @f4 0x142503a00
-namespace ns_BSPathingGoal_Read {
 class Stream {
 public:
     virtual void Unk00();
@@ -178,4 +173,3 @@ void BSPathingGoal_Read(Obj* self, Stream* s) {
     s->Serialize(&self->f0c);
     s->Serialize(&self->f48);
 }
-}   // namespace ns_BSPathingGoal_Read

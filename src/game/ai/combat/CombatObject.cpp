@@ -43,7 +43,6 @@ void CombatObjectBase_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _Inte
 }   // namespace ns_CombatObjectBase_dtor
 
 // @f4 0x14108a550
-namespace ns_CombatObjectBase_GenerateClassType {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
@@ -54,7 +53,6 @@ uint32_t CombatObjectBase_GenerateClassType(const char* name)
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
-}   // namespace ns_CombatObjectBase_GenerateClassType
 
 // @f4 0x14108a580
 namespace ns_BSTScatterTableKernel_GetAt_CombatObject {
@@ -330,7 +328,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel
 
 // @f4 0x14108aa00
-namespace ns_NiPointer_CombatObjectBase_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -346,7 +343,6 @@ OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, Ow
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatObjectBase_operator_assign
 
 // @f4 0x14108aa70
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
@@ -370,7 +366,6 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, ui
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
 // @f4 0x14108aaf0
-namespace ns_BSTCreateFactoryManager_unsigned_int_CombatObjectBase_512_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -386,7 +381,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_CombatObjectBase_512_Create
 
 // @f4 0x14108ab40
 namespace ns_BSTHashMapBase_GetAt_CombatObjectBase {
@@ -617,7 +611,6 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_CombatObjectBase
 
 // @f4 0x14108adf0
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase {
 // BSTScatterTableEntry<unsigned___int64, NiPointer<CombatObjectBase>>: one slot of the hash table.
 struct UInt64NiPointerCombatObjectBaseEntry {
     uint64_t key;
@@ -652,7 +645,6 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase
 
 // @f4 0x14108ae50
 namespace ns_CombatObjectSaveLoadManager_GetObjectA {
@@ -1418,28 +1410,22 @@ CombatSharedObject *CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoad
 }   // namespace ns_CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager
 
 // @f4 0x14108b4b0
-namespace ns_CombatObjectT_LoadGame_CombatFormObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatFormObject()
 {
 }
-}   // namespace ns_CombatObjectT_LoadGame_CombatFormObject
 
 // @f4 0x14108b4c0
-namespace ns_CombatObjectT_LoadGame_CombatObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatObject()
 {
 }
-}   // namespace ns_CombatObjectT_LoadGame_CombatObject
 
 // @f4 0x14108b4d0
-namespace ns_CombatObjectT_LoadGame_CombatSharedObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatSharedObject()
 {
 }
-}   // namespace ns_CombatObjectT_LoadGame_CombatSharedObject
 
 // @f4 0x14108b4e0
 namespace ns_CombatObjectT_LoadPointer_CombatFormObject {
@@ -2316,20 +2302,16 @@ void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSav
 }   // namespace ns_CombatObjectT_Save_CombatSharedObject
 
 // @f4 0x14108be40
-namespace ns_CombatObjectT_SaveGame_CombatFormObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatFormObject()
 {
 }
-}   // namespace ns_CombatObjectT_SaveGame_CombatFormObject
 
 // @f4 0x14108be50
-namespace ns_CombatObjectT_SaveGame_CombatObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatObject()
 {
 }
-}   // namespace ns_CombatObjectT_SaveGame_CombatObject
 
 // @f4 0x14108be60
 // Does nothing (an empty override or callback).

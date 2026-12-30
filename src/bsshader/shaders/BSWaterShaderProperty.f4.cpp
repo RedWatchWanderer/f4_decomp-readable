@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x142831a00
-namespace ns_BSWaterShaderProperty_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -76,4 +75,3 @@ public:
 BSWaterShaderProperty::BSWaterShaderProperty() : uiWaterFlags(0), iStencilMask(0)
 {
 }
-}   // namespace ns_BSWaterShaderProperty_ctor

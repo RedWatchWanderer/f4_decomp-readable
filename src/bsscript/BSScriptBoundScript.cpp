@@ -300,7 +300,6 @@ void BSScript_BoundScript_SimpleValue_AsInt(const Variant* variant, uint32_t* re
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsInt
 
 // @f4 0x1426fdc70
-namespace ns_BSScript_BoundScript_SimpleValue_AsFloat {
 // Reasoned: a typed value (16-bit type at 0x00); reads its float payload (0 unless the type is 4).
 struct BSScript_BoundScript_SimpleValue_AsFloat_Value
 {
@@ -315,7 +314,6 @@ void BSScript_BoundScript_SimpleValue_AsFloat_Value::BSScript_BoundScript_Simple
 {
     *out = type == 4 ? value : 0.0f;
 }
-}   // namespace ns_BSScript_BoundScript_SimpleValue_AsFloat
 
 // @f4 0x1426fdc90
 namespace ns_BSScript_BoundScript_SimpleValue_AsString {
@@ -1023,7 +1021,6 @@ void BSScript_BoundScript_GetProperties(Source* source, Target* target, bool cle
 }   // namespace ns_BSScript_BoundScript_GetProperties
 
 // @f4 0x1426ff4c0
-namespace ns_BSScript_BoundScript_ctor {
 extern "C" {
 void BSFixedString_ctor(void* dst);
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -1076,7 +1073,6 @@ EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* source, uint32
     }
     return self;
 }
-}   // namespace ns_BSScript_BoundScript_ctor
 
 // @f4 0x1426ff5d0
 namespace ns_BSScript_MergedBoundScript_GetType {
@@ -1292,7 +1288,6 @@ uint32_t CountScriptEntryMatches(const ScriptEntryTables* tables)
 }   // namespace ns_BSScript_MergedBoundScript_GetPropertyCount
 
 // @f4 0x1426ff890
-namespace ns_BSScript_MergedBoundScript_GetMaxPropertyCount {
 struct Part {
     char pad00[0x10];
     uint32_t bits;  // 10
@@ -1309,7 +1304,6 @@ uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const Pair* pair)
     uint32_t second = pair->second ? pair->second->bits >> 3 : 0;
     return second + first;
 }
-}   // namespace ns_BSScript_MergedBoundScript_GetMaxPropertyCount
 
 // @f4 0x1426ffca0
 namespace ns_BSScriptBoundScript_lambda_ed52ef63_operator_call {
@@ -2866,7 +2860,6 @@ void Array::BSTArray_InitialReserve_PropertySetting(uint32_t a_count)
 }   // namespace ns_BSTArray_InitialReserve_PropertySetting
 
 // @f4 0x142701630
-namespace ns_BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -2878,7 +2871,6 @@ void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, 
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet
 
 // @f4 0x1427016b0
 namespace ns_BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet {
@@ -3019,7 +3011,6 @@ void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uin
 }
 
 // @f4 0x142701960
-namespace ns_BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -3030,7 +3021,6 @@ void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* items, uint32
     memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet
 
 // @f4 0x142b47ae0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript {

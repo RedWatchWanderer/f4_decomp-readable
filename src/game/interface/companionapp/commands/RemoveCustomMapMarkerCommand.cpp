@@ -51,7 +51,6 @@ bool RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call(void* context, M
 }   // namespace ns_RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409f9b70
-namespace ns_RemoveCustomMapMarkerCommand_ctor {
 extern char RemoveCustomMapMarkerCommand_vftable;
 
 void PipboyCommand_ctor(VtableObject* object);
@@ -63,7 +62,6 @@ VtableObject* RemoveCustomMapMarkerCommand_ctor(VtableObject* object)
     object->vtable = &RemoveCustomMapMarkerCommand_vftable;
     return object;
 }
-}   // namespace ns_RemoveCustomMapMarkerCommand_ctor
 
 // @f4 0x1409f9ba0
 namespace ns_RemoveCustomMapMarkerCommand_DoExecute {
@@ -271,7 +269,6 @@ void init_DEG_1_RemoveCustomMapMarkerCommand()
 }   // namespace ns_init_DEG_1_RemoveCustomMapMarkerCommand
 
 // @f4 0x142a765d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand {
 extern unsigned char EmptyIdentifierSC_RemoveCustomMapMarkerCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -279,7 +276,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RemoveCustomMapMarkerCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand
 
 // @f4 0x142a765e0
 extern float fHk2BSScaleSC_RemoveCustomMapMarkerCommand;
@@ -353,7 +349,6 @@ void init_bhkConvert_vHk2BSScaleSC_RemoveCustomMapMarkerCommand()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_RemoveCustomMapMarkerCommand
 
 // @f4 0x142bc7500
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RemoveCustomMapMarkerCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -368,4 +363,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RemoveCustomMapMarkerCommand

@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dee200
-namespace ns_getVtablehkbCustomTestGeneratorSimpleTypes {
 
 struct hkbCustomTestGeneratorSimpleTypes
 {
@@ -24,4 +23,3 @@ const void* getVtablehkbCustomTestGeneratorSimpleTypes()
     new (u.buf) hkbCustomTestGeneratorSimpleTypes(f);
     return u.ptr;
 }
-}   // namespace ns_getVtablehkbCustomTestGeneratorSimpleTypes

@@ -22,17 +22,14 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x140754f70
-namespace ns_PrecomputedNavmeshInfoPathMap_ctor {
 void BSPrecomputedNavmeshInfoPathMap_ctor();
 
 void *PrecomputedNavmeshInfoPathMap_ctor(void *object) {
   BSPrecomputedNavmeshInfoPathMap_ctor();
   return object;
 }
-}   // namespace ns_PrecomputedNavmeshInfoPathMap_ctor
 
 // @f4 0x140754f90
-namespace ns_PrecomputedNavmeshInfoPathMap_dtor {
 void BSPrecomputedNavmeshInfoPathMap_dtor(void*);
 void BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(void*);
 
@@ -41,7 +38,6 @@ void PrecomputedNavmeshInfoPathMap_dtor(void* apArg1)
     BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(apArg1);
     BSPrecomputedNavmeshInfoPathMap_dtor(apArg1);
 }
-}   // namespace ns_PrecomputedNavmeshInfoPathMap_dtor
 
 // @f4 0x140755390
 namespace ns_PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call {
@@ -188,7 +184,6 @@ int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const ui
 }
 
 // @f4 0x140755700
-namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath {
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -209,10 +204,8 @@ int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInf
     }
     return found;
 }
-}   // namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755750
-namespace ns_Find_TESObjectREFR_PrecomputedNavmeshInfoPath {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -275,7 +268,6 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     }
     return -1;
 }
-}   // namespace ns_Find_TESObjectREFR_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755830
 namespace ns_TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor {
@@ -1017,7 +1009,6 @@ void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ctor_PrecomputedN
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ctor_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755eb0
-namespace ns_FindRoadMarkersFunctor_ctor {
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 struct Cls {
@@ -1040,7 +1031,6 @@ extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
     }
     return self;
 }
-}   // namespace ns_FindRoadMarkersFunctor_ctor
 
 // @f4 0x140755f50
 namespace ns_BSScrapArray_BSNavmeshInfo_dtor_PrecomputedNavmeshInfoPath {
@@ -1246,7 +1236,6 @@ int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apRef)
 #pragma pop_macro("LocalBSTObjectArena")
 
 // @f4 0x140756260
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_PrecomputedNavmeshInfoPath {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -1265,7 +1254,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_PrecomputedNavmeshInfo
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407562c0
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath {
@@ -1577,7 +1565,6 @@ Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_Precomput
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_PrecomputedNavmeshInfoPath
 
 // @f4 0x142a64d30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath {
 extern unsigned char EmptyIdentifierSC_PrecomputedNavmeshInfoPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1585,4 +1572,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PrecomputedNavmeshInfoPath, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14263edd0
-namespace ns_bnet_UgcAddReleaseNoteRequest_ApplyResponse {
 // ApplyResponse: bnet::UgcAddReleaseNoteRequest, virtual function slot 3.
 
 namespace bnet
@@ -180,4 +179,3 @@ Result UgcAddReleaseNoteRequest::ApplyResponse(JsonValue* apJson)
     return bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(pData);
 }
 }  // namespace bnet
-}   // namespace ns_bnet_UgcAddReleaseNoteRequest_ApplyResponse

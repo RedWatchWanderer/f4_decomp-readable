@@ -7,7 +7,6 @@
 #include <cmath>
 
 // @f4 0x141bd2420
-namespace ns_NiParticlesData_LoadBinary {
 // NiParticlesData_LoadBinary: geometry data LoadBinary: reads the vertex count and flags, the vertex, normal,
 // bound, colour, texture-coordinate and extra data arrays from the stream (older stream versions keep
 // some arrays inline), then the consistency flags and the two radius values.
@@ -198,10 +197,8 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream* stream)
     StreamRead(stream, &self->unk88, 4);
     if ((self->flags & 0x100) && self->unk84 == self->unk88) self->flags &= 0xfeff;
 }
-}   // namespace ns_NiParticlesData_LoadBinary
 
 // @f4 0x141bd3460
-namespace ns_NiParticlesData_SortData_QuickSort {
 // Two arrays that belong to the same object: an array of 16-bit indexes, which this reorders, and
 // the array of values the indexes point at, which this only ever reads.  The indexes are the only
 // thing that moves.
@@ -275,7 +272,6 @@ void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
         ++left;
     }
 }
-}   // namespace ns_NiParticlesData_SortData_QuickSort
 
 // @f4 0x142aeff90
 extern "C" float real_3f758559;

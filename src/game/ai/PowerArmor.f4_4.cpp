@@ -10,7 +10,6 @@
 #include "types/BaseExtraList.h"
 
 // @f4 0x1409ce860
-namespace ns_PowerArmor_SwitchFromPowerArmorFurnitureLoaded {
 class TESForm {
 public:
     virtual ~TESForm();
@@ -236,4 +235,3 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
         }
     }
 }
-}   // namespace ns_PowerArmor_SwitchFromPowerArmorFurnitureLoaded

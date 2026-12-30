@@ -223,7 +223,6 @@ Arg1* hclBufferUsage_areTrianglesRead(Object* apThis, Arg1* apArg1)
 }   // namespace ns_hclBufferUsage_areTrianglesRead
 
 // @f4 0x141f807a0
-namespace ns_hclBufferUsage_isComponentUsed {
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -239,4 +238,3 @@ Bool Flags::hclBufferUsage_isComponentUsed(int index) const
 {
     return Bool(entries[index] != 0);
 }
-}   // namespace ns_hclBufferUsage_isComponentUsed

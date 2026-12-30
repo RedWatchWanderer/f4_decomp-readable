@@ -78,22 +78,18 @@ unsigned int BGSProcedureStayAway_GetNumParamsExpected(const BGSProcedureStayAwa
 }   // namespace ns_BGSProcedureStayAway_GetNumParamsExpected
 
 // @f4 0x1400276a0
-namespace ns_BGSProcedureStayAway_GetCanSucceed {
 // Always false (a trivial override).
 bool BGSProcedureStayAway_GetCanSucceed()
 {
     return false;
 }
-}   // namespace ns_BGSProcedureStayAway_GetCanSucceed
 
 // @f4 0x1400276b0
-namespace ns_BGSProcedureStayAway_GetMentalOnly {
 // Always true (a trivial override).
 bool BGSProcedureStayAway_GetMentalOnly()
 {
     return true;
 }
-}   // namespace ns_BGSProcedureStayAway_GetMentalOnly
 
 // @f4 0x1400276c0
 namespace ns_BGSProcedureStayAway_Process {
@@ -395,7 +391,6 @@ void BGSProcedureStayAway_ProcessHigh(void* self, A2* arContext)
 }   // namespace ns_BGSProcedureStayAway_ProcessHigh
 
 // @f4 0x140027cc0
-namespace ns_BGSProcedureStayAwayExecState_RecycleChildren {
 void FUN_0(BSTArrayHeapAllocator* allocators)
 {
     BSTArrayHeapAllocator* allocator = allocators + 2;
@@ -404,10 +399,8 @@ void FUN_0(BSTArrayHeapAllocator* allocators)
         reinterpret_cast<BSTArrayBase*>(allocator + 1)->size = 0;
     }
 }
-}   // namespace ns_BGSProcedureStayAwayExecState_RecycleChildren
 
 // @f4 0x140027cf0
-namespace ns_BGSProcedureStayAwayExecState_CleanUp {
 extern "C" void* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* p300; };
@@ -420,7 +413,6 @@ void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
     if (*(uint32_t*)((char*)r + 0xc0) != 50) return;
     Actor_EndInterruptPackage(s, 0);
 }
-}   // namespace ns_BGSProcedureStayAwayExecState_CleanUp
 
 // @f4 0x140027d30
 namespace ns_BGSProcedureStayAwayExecState_SaveGame {
@@ -854,15 +846,12 @@ void BGSProcedureStayAwayExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }   // namespace ns_BGSProcedureStayAwayExecState_LoadGame
 
 // @f4 0x140028060
-namespace ns_BGSProcedureStayAwayExecState_InitLoadGame {
 // Does nothing (an empty override or callback).
 void BGSProcedureStayAwayExecState_InitLoadGame()
 {
 }
-}   // namespace ns_BGSProcedureStayAwayExecState_InitLoadGame
 
 // @f4 0x140028260
-namespace ns_BGSProcedureStayAwayExecState_AddAvoidedRef {
 void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* value)
 {
     BSTArrayHeapAllocator* allocator =
@@ -886,7 +875,6 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* val
         }
     }
 }
-}   // namespace ns_BGSProcedureStayAwayExecState_AddAvoidedRef
 
 // @f4 0x140028300
 namespace ns_BGSProcedureStayAwayExecState_RemoveAvoidedRef {
@@ -1243,7 +1231,6 @@ int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFun
 }   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray
 
 // @f4 0x140028df0
-namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTArray {
 struct FormIdArray
 {
     uint32_t* entries;
@@ -1266,7 +1253,6 @@ uint32_t FormIdArray::Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_
     }
     return found;
 }
-}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTArray
 
 // @f4 0x140028e40
 namespace ns_IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway {
@@ -1850,7 +1836,6 @@ void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleti
 }   // namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor
 
 // @f4 0x1400296c0
-namespace ns_BSTArray_Add_BGSProcedureStayAway {
 // A growable array of 32-bit values: the heap block plus the element count.
 struct UInt32Array
 {
@@ -1872,7 +1857,6 @@ uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const uint32_t* v
 {
     return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_Add_BGSProcedureStayAway
 
 // @f4 0x140029720
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway {
@@ -2022,20 +2006,16 @@ void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* ob
 }   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy
 
 // @f4 0x140029990
-namespace ns_BSTArray_DestructItems_BGSProcedureStayAway {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSProcedureStayAway()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSProcedureStayAway
 
 // @f4 0x1400299a0
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400299b0
 namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_IAITarget {
@@ -2075,7 +2055,6 @@ uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_kProcedureStayAway
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes
 
 // @f4 0x1400299e0
-namespace ns_TESPackage_GetProcedureType {
 struct C {
     long long unk00;
     long long unk08;
@@ -2108,7 +2087,6 @@ unsigned int TESPackage_GetProcedureType(C* self)
 {
     return self->unkc0;
 }
-}   // namespace ns_TESPackage_GetProcedureType
 
 // @f4 0x1400299f0
 namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName {
@@ -2290,7 +2268,6 @@ void* BGSPackageDataObjectList_QTypeS()
 }   // namespace ns_BGSPackageDataObjectList_QTypeS
 
 // @f4 0x140029ba0
-namespace ns_BSTArray_Remove_BGSProcedureStayAway {
 void BSTArray_Remove_BGSProcedureStayAway(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2308,7 +2285,6 @@ void BSTArray_Remove_BGSProcedureStayAway(void* storage, uint32_t first, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BGSProcedureStayAway
 
 // @f4 0x140029c00
 namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {

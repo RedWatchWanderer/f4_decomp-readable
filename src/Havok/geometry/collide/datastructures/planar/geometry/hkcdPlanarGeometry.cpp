@@ -1238,7 +1238,6 @@ void hkInt128Vector4_setSub_3(Object3* apArg1, Object2* apArg2, Object* apArg3)
 }   // namespace ns_hkInt128Vector4_setSub_3
 
 // @f4 0x141f16480
-namespace ns_hkInt64Vector4_setUnsignedMul_128_2 {
 // The low 32 bits of each 64-bit lane.
 static inline __m128i lowHalves(__m128i v)
 {
@@ -1269,7 +1268,6 @@ void hkInt64Vector4_setUnsignedMul_128_2(hkQuadUlong* result, const hkQuadUlong&
     result->xy = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(low), 0xee));
     result->zw = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(low), 0x44));
 }
-}   // namespace ns_hkInt64Vector4_setUnsignedMul_128_2
 
 // @f4 0x141f16620
 namespace ns_hkInt128Vector4_subMul_3 {
@@ -2994,13 +2992,11 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPredicates_Orientation_setSize
 
 // @f4 0x141f18160
-namespace ns_hkVector4d_setTransformedPos {
 // src: PC_PDB_2019 0x141f18160
 void _setTransformedPos(hkVector4d& out, const hkTransformd& t, const hkVector4d& v)
 {
     out._setTransformedPos(t,v);
 }
-}   // namespace ns_hkVector4d_setTransformedPos
 
 // @f4 0x141f18240
 namespace ns_hkSimdInt_256_addMul {
@@ -3387,7 +3383,6 @@ hkBool32 hkcdPlanarGeometryPredicates_computeApproxDet3(const hkcdPlanarGeometry
 // @f4 0x141f1cf70
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkVector4d_distanceTo {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -3397,7 +3392,6 @@ hkSimdDouble64& hkVector4dDistanceTo(const hkVector4d& point, hkSimdDouble64& re
     result = point.distanceTo(other);
     return result;
 }
-}   // namespace ns_hkVector4d_distanceTo
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
@@ -3578,7 +3572,6 @@ void hkcdPlanarGeometryPlanesCollection_getPlane(const hkcdPlanarGeometryPlanesC
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_getPlane
 
 // @f4 0x141f1dfc0
-namespace ns_hkSimdInt_128_increment {
 extern const __m128i xmm_80000000800000008000000080000000;
 
 void hkSimdInt_128_increment(__m128i* value)
@@ -3607,7 +3600,6 @@ void hkSimdInt_128_increment(__m128i* value)
 
     *value = result;
 }
-}   // namespace ns_hkSimdInt_128_increment
 
 // @f4 0x141f1e460
 namespace ns_hkArray_pushBack_Plane {
@@ -3927,7 +3919,6 @@ void hkcdPlanarGeometryPolygonCollection_Polygon_setMaterialId(hkcdPlanarGeometr
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_Polygon_setMaterialId
 
 // @f4 0x141f20820
-namespace ns_hkSimdInt_256_setShiftLeft {
 void hkSimdInt_128_setShiftLeft(__m128i* output, const __m128i* input, uint32_t count);
 void hkSimdInt_128_setShiftRight(__m128i* output, const __m128i* input, uint32_t count);
 
@@ -3973,7 +3964,6 @@ void hkSimdInt_256_setShiftLeft(WideIntValue* result, const WideValue* value, in
     result->low = _mm_or_si128(work.first, work.second);
     hkSimdInt_128_setShiftLeft(&result->high, &work.part1, count);
 }
-}   // namespace ns_hkSimdInt_256_setShiftLeft
 
 // @f4 0x141f20f30
 namespace ns_hkArray_setSize_VertexIdDiscriminant {
@@ -4147,7 +4137,6 @@ void hkSimdInt_256_setSub(hkSimdInt256* obj, const hkSimdInt256& a, const hkSimd
 }   // namespace ns_hkSimdInt_256_setSub
 
 // @f4 0x141f21c30
-namespace ns_hkSimdInt128Impl_Shr_53_1_shr {
 struct BitField {
     uint8_t data[16];
 };
@@ -4162,7 +4151,6 @@ void hkSimdInt128Impl_Shr_53_1_shr(const BitField* source, BitField* dest)
     __m128i result = _mm_or_si128(_mm_castps_si128(highShuffled), low);
     _mm_store_si128((__m128i*)dest->data, result);
 }
-}   // namespace ns_hkSimdInt128Impl_Shr_53_1_shr
 
 // @f4 0x141f21cc0
 namespace ns_hkInt64Vector4_storeXy {
@@ -4202,7 +4190,6 @@ void hkInt64Vector4::storeZw(hkSimdInt<128>& x) const
 }   // namespace ns_hkInt64Vector4_storeZw
 
 // @f4 0x141f21e30
-namespace ns_hkcdMathErrorBoundsCalculator_ulp_hkSimdDouble64 {
 // src: PC_PDB_2019 0x141f21e30
 struct SimdDouble
 {
@@ -4234,4 +4221,3 @@ void hkcdMathErrorBoundsCalculator_ulp(const SimdDouble* xIn, SimdDouble* ulpOut
     x = _mm_shuffle_pd(x, x, 0);
     _mm_store_pd((double*)ulpOut, x);
 }
-}   // namespace ns_hkcdMathErrorBoundsCalculator_ulp_hkSimdDouble64

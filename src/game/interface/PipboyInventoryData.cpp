@@ -106,7 +106,6 @@ bool PipboyInventoryData_lambda_4b841932_operator_call(void* context, Entry** it
 }   // namespace ns_PipboyInventoryData_lambda_4b841932_operator_call
 
 // @f4 0x140c0a730
-namespace ns_PipboyInventoryData_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -130,7 +129,6 @@ int PipboyInventoryData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void
     }
     return true;
 }
-}   // namespace ns_PipboyInventoryData_lambda_b4f61d57_operator_call
 
 // @f4 0x140c0a790
 namespace ns_PipboyInventoryData_lambda_8070c6ed_operator_call {
@@ -914,7 +912,6 @@ void PipboyInventoryData_DoClearSink(PipboyInventoryData* data)
 }   // namespace ns_PipboyInventoryData_DoClearSink
 
 // @f4 0x140c0c0f0
-namespace ns_PipboyInventoryData_QCurrentSort {
 // mov eax, dword ptr [rip -> ItemSorter_G]. // src: reasoned name
 
 extern "C" { extern int ItemSorter_G; }
@@ -923,7 +920,6 @@ int PipboyInventoryData_QCurrentSort(void)
 {
     return ItemSorter_G;
 }
-}   // namespace ns_PipboyInventoryData_QCurrentSort
 
 // @f4 0x140c0c260
 namespace ns_PipboyInventoryData_GetIndexFromObjectID {
@@ -5387,7 +5383,6 @@ void ArrayQuickSortRecursive_PipboyObject(SortedRange* range, void* items, unsig
 }   // namespace ns_ArrayQuickSortRecursive_PipboyObject
 
 // @f4 0x140c14e90
-namespace ns_BSCRC32_CRC_BGSComponent_PipboyInventoryData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5399,7 +5394,6 @@ uint32_t BSCRC32_CRC_BGSComponent_PipboyInventoryData(uint64_t* value, uint32_t 
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSComponent_PipboyInventoryData
 
 // @f4 0x140c14eb0
 namespace ns_BSCRC32_CRC_BGSComponent_BSIntToType {
@@ -5423,7 +5417,6 @@ uint32_t BSCRC32_CRC_BGSComponent_BSIntToType(Key** key, int flags, Context* con
 }   // namespace ns_BSCRC32_CRC_BGSComponent_BSIntToType
 
 // @f4 0x140c14ed0
-namespace ns_BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5435,7 +5428,6 @@ uint32_t BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData(uint64_t* value,
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData
 
 // @f4 0x140c14ef0
 namespace ns_BSCRC32_CRC_BGSInventoryItem_Stack_BSIntToType {
@@ -7911,7 +7903,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_P
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData
 
 // @f4 0x140c16ef0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -7937,7 +7928,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData
 
 // @f4 0x140c16fc0
 namespace ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor {
@@ -9021,7 +9011,6 @@ extern "C" PipboyPrimitiveValue_bool* PipboyPrimitiveValue_bool_ctor(PipboyPrimi
 }   // namespace ns_PipboyPrimitiveValue_bool_ctor
 
 // @f4 0x140c18770
-namespace ns_PipboyInventoryData_StackEntry_ctor {
 void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -9034,7 +9023,6 @@ char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner)
     InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1);
     return self;
 }
-}   // namespace ns_PipboyInventoryData_StackEntry_ctor
 
 // @f4 0x140c187b0
 namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_dtor {
@@ -9235,7 +9223,6 @@ void PipboyInventoryData_ItemEntry_dtor(void* apArg1)
 }   // namespace ns_PipboyInventoryData_ItemEntry_dtor
 
 // @f4 0x140c18b10
-namespace ns_PipboyPrimitiveValue_int_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
 {
@@ -9247,10 +9234,8 @@ char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
     }
     return self;
 }
-}   // namespace ns_PipboyPrimitiveValue_int_operator_assign
 
 // @f4 0x140c18b30
-namespace ns_PipboyPrimitiveValue_unsigned_int_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aValue)
 {
@@ -9262,7 +9247,6 @@ char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aVa
     }
     return self;
 }
-}   // namespace ns_PipboyPrimitiveValue_unsigned_int_operator_assign
 
 // @f4 0x140c18b80
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_operator_assign {
@@ -9285,7 +9269,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* self, char* aVa
 }   // namespace ns_PipboyPrimitiveValue_BSFixedStringCS_operator_assign
 
 // @f4 0x140c18bc0
-namespace ns_PipboyPrimitiveValue_bool_operator_assign {
 // An option object that rebuilds itself when its setting changes; slot 5 applies the change.
 class Option
 {
@@ -9313,7 +9296,6 @@ Option& Option::PipboyPrimitiveValue_bool_operator_assign(bool value)
     }
     return *this;
 }
-}   // namespace ns_PipboyPrimitiveValue_bool_operator_assign
 
 // @f4 0x140c18db0
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5fb977fc_operator_call {
@@ -9329,7 +9311,6 @@ int BSTSetBase_SetForEachConstShimFunctor_lambda_5fb977fc_operator_call(Owner***
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5fb977fc_operator_call
 
 // @f4 0x140c19210
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9351,7 +9332,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem(void** self, ui
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem
 
 // @f4 0x140c19260
 namespace ns_PipboyPrimitiveValue_int_scalar_deleting_dtor {
@@ -10586,40 +10566,32 @@ Entry* BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID(Entry* a_begin, Entry* a_e
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID
 
 // @f4 0x140c1a5d0
-namespace ns_PipboyPrimitiveValue_int_GetType {
 unsigned char PipboyPrimitiveValue_int_GetType(void* self)
 {
     return 3;
 }
-}   // namespace ns_PipboyPrimitiveValue_int_GetType
 
 // @f4 0x140c1a5e0
-namespace ns_PipboyPrimitiveValue_unsigned_int_GetType {
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_unsigned_int_GetType()
 {
     return 4;
 }
-}   // namespace ns_PipboyPrimitiveValue_unsigned_int_GetType
 
 // @f4 0x140c1a5f0
-namespace ns_PipboyPrimitiveValue_float_GetType {
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_float_GetType()
 {
     return 5;
 }
-}   // namespace ns_PipboyPrimitiveValue_float_GetType
 
 // @f4 0x140c1a600
-namespace ns_PipboyPrimitiveValue_BSFixedStringCS_GetType {
 // Type-code accessor for the BSFixedStringCS specialization of
 // PipboyPrimitiveValue (virtual slot 4): the string primitive's code is 6.
 unsigned char PipboyPrimitiveValue_BSFixedStringCS_GetType()
 {
     return 6;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedStringCS_GetType
 
 // @f4 0x140c1a610
 namespace ns_PipboyPrimitiveValue_bool_GetType {
@@ -11810,7 +11782,6 @@ void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatt
 }   // namespace ns_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c1bcb0
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Remove {
 void BSTArray_PipboyObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11828,7 +11799,6 @@ void BSTArray_PipboyObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140c1bd10
 namespace ns_BSTHashMapBase_Remove_PipboyInventoryData {
@@ -14167,7 +14137,6 @@ void init_DEG_1_PipboyInventoryData()
 }   // namespace ns_init_DEG_1_PipboyInventoryData
 
 // @f4 0x142a8f780
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryData {
 extern unsigned char EmptyIdentifierSC_PipboyInventoryData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -14175,7 +14144,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyInventoryData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryData
 
 // @f4 0x142a8f790
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyInventoryData {
@@ -14405,7 +14373,6 @@ void atexit_PipboyInventoryData_HPGainKeySC() { BSFixedString_dtor(&PipboyInvent
 }   // namespace ns_atexit_PipboyInventoryData_HPGainKeySC
 
 // @f4 0x142bd2650
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryData {
 // One slot of the global table: an object pointer and its reserved companion word.
 struct CountedTableEntry {
     void* object;
@@ -14440,7 +14407,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryData
 
 // @f4 0x142bd26b0
 namespace ns_atexit_PipboyInventoryData_HandleIDKeySC {

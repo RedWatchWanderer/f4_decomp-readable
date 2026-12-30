@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141bdba60
-namespace ns_NiPick_Results_FindClosest {
 class NiPick {
 public:
     class Record {
@@ -64,4 +63,3 @@ void NiPick::Results::FindClosest() {
     SetAt(0, best);
     m_uiValidResults = 1;
 }
-}   // namespace ns_NiPick_Results_FindClosest

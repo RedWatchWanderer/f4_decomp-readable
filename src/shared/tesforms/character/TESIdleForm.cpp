@@ -1075,7 +1075,6 @@ afterPrev:
 }   // namespace ns_TESIdleForm_CheckParents
 
 // @f4 0x1405a9290
-namespace ns_TESIdleForm_CheckIdleEvent {
 extern "C" {
     int32_t BSFixedString_QLength(void* param_rcx);
 }
@@ -1087,7 +1086,6 @@ extern "C" bool TESIdleForm_CheckIdleEvent(void* self)
 
     return (result != 0);
 }
-}   // namespace ns_TESIdleForm_CheckIdleEvent
 
 // @f4 0x1405a92b0
 namespace ns_TESIdleForm_GetIdleToPlay {
@@ -1298,14 +1296,12 @@ bool TESIdleForm::CheckConditions(TESObjectREFR* apActionRef, TESObjectREFR* apT
 }   // namespace ns_TESIdleForm_CheckConditions
 
 // @f4 0x1405a94c0
-namespace ns_TESIdleForm_GetChildCount {
 struct Obj {
     char m_pad_0x0[0x30];
     char* m_value;
 };
 
 int TESIdleForm_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x14) : 0; }
-}   // namespace ns_TESIdleForm_GetChildCount
 
 // @f4 0x1405a94e0
 namespace ns_TESIdleForm_GetChildByIndex {
@@ -2003,7 +1999,6 @@ const char* TESIdleForm_GetFormEditorID_Object::TESIdleForm_GetFormEditorID() co
 }   // namespace ns_TESIdleForm_GetFormEditorID
 
 // @f4 0x1405a9dd0
-namespace ns_TESIdleForm_GetFormEditorIDLength {
 // Reasoned: the name length (0x68), measured from the text (0x60) when not cached (0xffff).
 struct TESIdleForm_GetFormEditorIDLength_Name
 {
@@ -2020,7 +2015,6 @@ size_t TESIdleForm_GetFormEditorIDLength_Name::TESIdleForm_GetFormEditorIDLength
         return strlen(text);
     return length;
 }
-}   // namespace ns_TESIdleForm_GetFormEditorIDLength
 
 // @f4 0x1405a9e00
 namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormID {
@@ -2123,7 +2117,6 @@ uint32_t Object::TESIdleForm_GetSequence() const
 }   // namespace ns_TESIdleForm_GetSequence
 
 // @f4 0x1405a9e60
-namespace ns_TESIdleForm_SetFlag {
 // Reasoned: sets or clears flag bits in the byte at 0x2a.
 struct TESIdleForm_SetFlag_Object
 {
@@ -2140,7 +2133,6 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
     else
         flags &= ~mask;
 }
-}   // namespace ns_TESIdleForm_SetFlag
 
 // @f4 0x1405a9e70
 // src: REASONED sets or clears one field bit according to the requested state.
@@ -2190,7 +2182,6 @@ void TESIdleForm_SetPrevIdle(UnkObject* self, void* value) {
 }   // namespace ns_TESIdleForm_SetPrevIdle
 
 // @f4 0x1405a9ea0
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin {
 struct BSTSmallString {
     uint32_t flags;
     uint32_t unk04;
@@ -2215,7 +2206,6 @@ const char** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin(BSTS
     }
     return out;
 }
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin
 
 // @f4 0x1405a9ed0
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end {

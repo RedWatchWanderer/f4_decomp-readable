@@ -64,14 +64,12 @@ void BSDFDecals_Compute_CompileShaders()
 }
 
 // @f4 0x1428603c0
-namespace ns_BSDFDecals_Compute_lambda_83ea7b8e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDFDecals_Compute_lambda_83ea7b8e_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSDFDecals_Compute_lambda_83ea7b8e_ctor
 
 // @f4 0x1428603d0
 namespace ns_BSDFDecals_Compute_lambda_83ea7b8e_operator_call {

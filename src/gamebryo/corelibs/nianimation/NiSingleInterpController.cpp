@@ -37,7 +37,6 @@
 #include "types/NiInterpController.h"
 
 // @f4 0x141c1f7e0
-namespace ns_NiSingleInterpController_CopyMembers {
 uint64_t NiInterpController_CopyMembers();
 uint64_t NiObject_CreateSharedClone(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -81,7 +80,6 @@ uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, ui
         return callResult241;
     }
 }
-}   // namespace ns_NiSingleInterpController_CopyMembers
 
 // @f4 0x141c1f850
 namespace ns_NiSingleInterpController_LoadBinary {
@@ -140,7 +138,6 @@ void NiSingleInterpController_LinkObject(void)
 }
 
 // @f4 0x141c1f8c0
-namespace ns_NiSingleInterpController_RegisterStreamables {
 struct SceneObject;
 struct UpdateContext;
 
@@ -175,7 +172,6 @@ bool NiSingleInterpController_RegisterStreamables(SceneObject* object, UpdateCon
     }
     return true;
 }
-}   // namespace ns_NiSingleInterpController_RegisterStreamables
 
 // @f4 0x141c1f910
 namespace ns_NiSingleInterpController_SaveBinary {
@@ -552,7 +548,6 @@ void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningPr
 }   // namespace ns_NiSingleInterpController_ProcessClone
 
 // @f4 0x141c1fb10
-namespace ns_NiSingleInterpController_ctor {
 struct Object
 {
 	void** pVtable;
@@ -569,7 +564,6 @@ Object* NiSingleInterpController_ctor(Object* apThis)
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_NiSingleInterpController_ctor
 
 // @f4 0x141c1fb40
 namespace ns_NiSingleInterpController_TargetIsRequiredType {

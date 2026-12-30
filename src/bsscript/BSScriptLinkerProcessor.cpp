@@ -3033,7 +3033,6 @@ int VisitedArraya0bf0::BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lamb
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ce12eb3e
 
 // @f4 0x1427a0c70
-namespace ns_BSTArray_ForEach_lambda_d986a7f5 {
 class Item;
 
 class ItemVisitor
@@ -3068,7 +3067,6 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_d986a7f5(ItemVisitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_d986a7f5
 
 // @f4 0x1427a0d00
 namespace ns_BSTScatterTableBase_ForEachImpl_uchar_BSTDefaultScrapScatterTable {
@@ -9955,7 +9953,6 @@ void* BSScript_UnlinkedTypes_ObjVariable_operator_assign(void* apArg1, void* apA
 }   // namespace ns_BSScript_UnlinkedTypes_ObjVariable_operator_assign
 
 // @f4 0x1427a7300
-namespace ns_BSTHashMapBase_CopyKV_operator_call_uchar_BSTDefaultScrapScatterTable {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uchar_BSScriptCompiledScriptLoader_2(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_uchar_BSTDefaultScrapScatterTable(void* apArg1)
@@ -9965,7 +9962,6 @@ int BSTHashMapBase_CopyKV_operator_call_uchar_BSTDefaultScrapScatterTable(void* 
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uchar_BSScriptCompiledScriptLoader_2(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_uchar_BSTDefaultScrapScatterTable
 
 // @f4 0x1427a7320
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap {
@@ -15184,7 +15180,6 @@ void* std_Func_impl_Do_call_lambda_42508bb0(void* apArg1, void* apArg2)
 }   // namespace ns_std_Func_impl_Do_call_lambda_42508bb0
 
 // @f4 0x1427ac1f0
-namespace ns_std_Func_impl_Do_call_lambda_ba854661 {
 class PinnedArrayAllocator;
 void BSScript_LinkerProcessor_ConvertVariableType(PinnedArrayAllocator* allocator);
 
@@ -15202,7 +15197,6 @@ void PinnedArrayAllocatorFunctor::std_Func_impl_Do_call_lambda_ba854661()
 {
     BSScript_LinkerProcessor_ConvertVariableType(allocator);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_ba854661
 
 // @f4 0x1427ac200
 namespace ns_std_Callable_base_lambda_193429bc_0_Get_BSScriptLinkerProcessor {
@@ -15238,10 +15232,8 @@ void* std_Callable_base_lambda_42508bb0_0_Get_BSScriptLinkerProcessor_2(void* se
 }   // namespace ns_std_Callable_base_lambda_42508bb0_0_Get_BSScriptLinkerProcessor_2
 
 // @f4 0x1427ac240
-namespace ns_std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor {
 // std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor: hands its argument back unchanged.
 void* std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor

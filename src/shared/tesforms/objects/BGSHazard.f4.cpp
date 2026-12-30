@@ -8,7 +8,6 @@
 #include "shared/SaveSource.h"
 
 // @f4 0x1402ef3a0
-namespace ns_TESFile_GetChunkDataStructStream_BGSHazardData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -52,7 +51,6 @@ bool TESFile_GetChunkDataStructStream_BGSHazardData(SaveSource* a_source, void* 
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_BGSHazardData
 
 // @f4 0x1402ef450
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_ctor {

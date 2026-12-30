@@ -354,7 +354,6 @@ void hkbTwistModifier_predictiveModify(Object* apArg1)
 }   // namespace ns_hkbTwistModifier_predictiveModify
 
 // @f4 0x141ef6b10
-namespace ns_hkbTwistModifier_getBonesForChain {
 struct RangeSource
 {
     char pad00[0x74];
@@ -372,7 +371,6 @@ void hkbTwistModifier_getBonesForChain(RangeSource* source, uint16_t* outLow, ui
         *outHigh = source->low;
     }
 }
-}   // namespace ns_hkbTwistModifier_getBonesForChain
 
 // @f4 0x141ef6b40
 namespace ns_hkbTwistModifier_ctor_hkFinishLoadedObjectFlag {

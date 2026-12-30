@@ -7,7 +7,6 @@
 
 // @f4 0x141b0cf80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSCompanionSocket_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x141b0cf80
@@ -72,5 +71,4 @@ BSCompanionSocket::BSCompanionSocket(uint64_t socket)
     bisConnected = (socket != (uint64_t)-1);
     this->socket = socket;
 }
-}   // namespace ns_BSCompanionSocket_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

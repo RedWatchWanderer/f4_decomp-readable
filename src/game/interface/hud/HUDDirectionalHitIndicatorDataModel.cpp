@@ -62,7 +62,6 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call(void* con
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call
 
 // @f4 0x140a26d10
-namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -86,10 +85,8 @@ int HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call(FlagHolder
     }
     return true;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call
 
 // @f4 0x140a26d70
-namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call {
 // HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -119,10 +116,8 @@ uint32_t Callback::HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_
     }
     return 1;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call
 
 // @f4 0x140a27690
-namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent {
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x58.
@@ -140,7 +135,6 @@ uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return 0;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent
 
 // @f4 0x140a276b0
 namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent {
@@ -2571,7 +2565,6 @@ void BSTArray_InitialReserve_HUDDirectionalHitIndicatorData(HeapArrayParts* arra
 }   // namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a2a3b0
-namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue {
 // src: reasoned name. What the check fills in (unused here).
 struct CheckScratch {
     void* value;  // 00
@@ -2596,7 +2589,6 @@ bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker
     }
     return false;
 }
-}   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue
 
 // @f4 0x140a2a3e0
 namespace ns_BSTSingletonSDM_KillSDM_HUDModeEvent {
@@ -3370,7 +3362,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b060
-namespace ns_BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent {
 void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3384,7 +3375,6 @@ void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b0c0
 namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData {
@@ -3760,7 +3750,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDir
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a798b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDDirectionalHitIndicatorDataModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3768,10 +3757,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a798c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDDirectionalHitIndicatorDataModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3784,7 +3771,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel {
@@ -3843,7 +3829,6 @@ void init_DEG_1_HUDDirectionalHitIndicatorDataModel()
 }   // namespace ns_init_DEG_1_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel {
 extern unsigned char EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3851,7 +3836,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataMode
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel {

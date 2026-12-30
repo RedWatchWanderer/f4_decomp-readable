@@ -4,7 +4,6 @@
 #include <cstdint>
 
 // @f4 0x14265cc40
-namespace ns_bnet_UsernameValidationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -30,10 +29,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UsernameValidationRequest_dtor
 
 // @f4 0x14265ce30
-namespace ns_bnet_UsernameValidationRequest_GetAdditionalInfo {
 // The text returned for the special message kind.
 // src: string in the executable ("Possible causes:")
 extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
@@ -72,4 +69,3 @@ char* MessageOwner_GetText(MessageOwner* self, int32_t kind)
     char* text = bnet_BaseHttpRequest_GetAdditionalInfo(self, kind);
     return text;
 }
-}   // namespace ns_bnet_UsernameValidationRequest_GetAdditionalInfo

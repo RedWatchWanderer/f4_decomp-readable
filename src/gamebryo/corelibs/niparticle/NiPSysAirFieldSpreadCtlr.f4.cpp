@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c69c30
-namespace ns_NiPSysAirFieldSpreadCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysAirFieldSpreadCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysAirFieldSpreadCtlr_CreateObject

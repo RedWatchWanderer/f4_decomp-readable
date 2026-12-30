@@ -6,7 +6,6 @@
 
 // @f4 0x141f84130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclConvexHeightFieldShape_getClosestPointWithDist {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
@@ -191,5 +190,4 @@ void hclConvexHeightFieldShape::_getClosestPointWithDist(const hkVector4f& local
 
 	normal.setRotatedInverseDir(m_localToMapTransform.getRotation(), localNormal);
 }
-}   // namespace ns_hclConvexHeightFieldShape_getClosestPointWithDist
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

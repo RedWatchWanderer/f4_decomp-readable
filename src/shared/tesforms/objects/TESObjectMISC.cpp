@@ -616,7 +616,6 @@ unsigned __int8 TESObjectMISC::GetDisplayIndex(BGSComponent* apComponent)
 }   // namespace ns_TESObjectMISC_GetDisplayIndex
 
 // @f4 0x140344d30
-namespace ns_TESObjectMISC_GetDefaultKeyword {
 // TESObjectMISC_GetDefaultKeyword: the pointer at +0x778 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -868,7 +867,6 @@ void* TESObjectMISC_GetDefaultKeyword()
 {
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
-}   // namespace ns_TESObjectMISC_GetDefaultKeyword
 
 // @f4 0x140344d50
 namespace ns_TESObjectMISC_SaveGame {
@@ -926,7 +924,6 @@ void TESObjectMISC::SaveGame(BGSSaveFormBuffer* buffer)
 }   // namespace ns_TESObjectMISC_SaveGame
 
 // @f4 0x140344d90
-namespace ns_TESObjectMISC_LoadGame {
 struct Arg;
 
 // src: reasoned name
@@ -951,7 +948,6 @@ void Owner::TESObjectMISC_LoadGame(Arg* arg)
     TESForm_LoadGame(this, arg);
     TESValueForm_LoadGame(&member, arg);
 }
-}   // namespace ns_TESObjectMISC_LoadGame
 
 // @f4 0x140344dd0
 namespace ns_TESObjectMISC_GetDefaultMod {
@@ -1264,12 +1260,9 @@ extern "C" void* GetComponentsMISC(void* self, uint32_t type)
 }   // namespace ns_GetComponentsMISC
 
 // @f4 0x140344fe0
-namespace ns_TESObjectMISC_lambda_caf8147c_ctor {
 void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESObjectMISC_lambda_caf8147c_ctor
 
 // @f4 0x140344ff0
-namespace ns_TESObjectMISC_lambda_caf8147c_operator_call {
 uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apForm, uint64_t auiCount)
 {
     if (apForm == 0) {
@@ -1284,7 +1277,6 @@ uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apF
     *reinterpret_cast<uint32_t*>(value3) = (*reinterpret_cast<const uint32_t*>(value3) + (value2 * static_cast<uint32_t>(auiCount)));
     return 1;
 }
-}   // namespace ns_TESObjectMISC_lambda_caf8147c_operator_call
 
 // @f4 0x140345020
 // Copies the tracked counter into this cell and returns the cell.
@@ -2232,7 +2224,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
 }
 
 // @f4 0x140345df0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2243,19 +2234,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2
 
 // @f4 0x140345e10
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSMod {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMod(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSMod
 
 // @f4 0x140345e20
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSMod {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2277,7 +2264,6 @@ void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** data)
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSMod
 
 // @f4 0x140345e40
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod {
@@ -2291,13 +2277,10 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod()
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMod_Attachment_Mod_QKey(void* self) { return self; }
 
 // @f4 0x140345e60
-namespace ns_BSTScatterTableEntry_QKey_BGSMod_Attachment {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMod_Attachment(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSMod_Attachment
 
 // @f4 0x140345e70
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMod_Attachment {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSMod_Attachment[];
@@ -2306,7 +2289,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMod_Attachment()
 {
     return BSTScatterTableKernel_deadbeef_BGSMod_Attachment;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMod_Attachment
 
 // @f4 0x140345e80
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment {
@@ -2523,7 +2505,6 @@ void init_DefaultModMap()
 }   // namespace ns_init_DefaultModMap
 
 // @f4 0x1429c6420
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectMISC {
 extern unsigned char EmptyIdentifierSC_TESObjectMISC[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2531,7 +2512,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectMISC()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectMISC, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectMISC
 
 // @f4 0x1429c6430
 extern unsigned char MISCregister[];

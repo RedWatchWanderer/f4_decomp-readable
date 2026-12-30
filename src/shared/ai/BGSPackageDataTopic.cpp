@@ -16,7 +16,6 @@
 #include "types/BGSPackageDataTopic.h"
 
 // @f4 0x1406b2350
-namespace ns_BGSPackageDataTopic_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* BGSPackageDataTopic_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSPackageDataTopic_lambda_3763db3e_ctor
 
 // @f4 0x1406b2370
-namespace ns_BGSPackageDataTopic_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,10 +53,8 @@ bool HolderStub::BGSPackageDataTopic_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSPackageDataTopic_lambda_3763db3e_operator_call
 
 // @f4 0x1406b23b0
-namespace ns_BGSPackageDataTopic_Copy {
 extern "C" void* BGSPackageDataTopic_RTTI_Type_Descriptor;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
@@ -72,7 +67,6 @@ extern "C" void BGSPackageDataTopic_Copy(void* self, void* obj)
         BGSTopicSubtypeUnion_Copy(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(result) + 0x10);
     }
 }
-}   // namespace ns_BGSPackageDataTopic_Copy
 
 // @f4 0x1406b2400
 namespace ns_BGSPackageDataTopic_Compare {
@@ -764,7 +758,6 @@ template IPackageData* BSTDerivedCreator<BGSPackageDataTopic, IPackageData>::Cre
 
 // @f4 0x1406b2d60
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -775,7 +768,6 @@ void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageD
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b2d80

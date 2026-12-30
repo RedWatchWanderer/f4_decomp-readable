@@ -16,17 +16,14 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1413e8fa0
-namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_ctor {
 TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413e8fc0
-namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -43,7 +40,6 @@ bool BGSTESEffectShaderBindings_lambda_3763db3e_operator_call(void*** self, void
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413e9170
 namespace ns_GameScript_mem_EffectShader_Stop {
@@ -167,7 +163,6 @@ void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t id, void* unuse
 }   // namespace ns_GameScript_mem_EffectShader_Stop
 
 // @f4 0x1413e9210
-namespace ns_GameScript_BindTESEffectShaderTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -177,7 +172,6 @@ void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
 {
     holder->sink->Report(88, "EffectShader");
 }
-}   // namespace ns_GameScript_BindTESEffectShaderTypeToScript
 
 // @f4 0x1413e9380
 namespace ns_BGSTESEffectShaderBindings_lambda_7ca04166_operator_call {
@@ -592,7 +586,6 @@ bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader
 
 // @f4 0x1413e9b70
-namespace ns_BSScript_SelfTraits_TESEffectShader_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESEffectShader_IsValid();
@@ -604,7 +597,6 @@ bool NiObject::BSScript_SelfTraits_TESEffectShader_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESEffectShader_IsValid
 
 // @f4 0x1413e9b80
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESEffectShader {
@@ -787,7 +779,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_TESEffectShader_TypeMatches
 
 // @f4 0x142ada2d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESEffectShaderBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -795,7 +786,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESEffectShaderBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings
 
 // @f4 0x142ada2e0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings {

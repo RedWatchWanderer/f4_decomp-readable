@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141dd40c0
-namespace ns_bhkCharRigidBodyManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -125,10 +124,8 @@ public:
 bhkCharRigidBodyManager::~bhkCharRigidBodyManager()
 {
 }
-}   // namespace ns_bhkCharRigidBodyManager_dtor
 
 // @f4 0x141dd4ce0
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController {
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;
@@ -192,4 +189,3 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController

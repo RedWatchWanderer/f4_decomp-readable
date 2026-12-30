@@ -8,7 +8,6 @@
 #include <bitset>
 
 // @f4 0x1425e6e00
-namespace ns_CryptLibrary_Allocator_Allocate {
 // A callback slot whose function pointer sits at +0x0.
 struct Callback
 {
@@ -22,4 +21,3 @@ void Callback::CryptLibrary_Allocator_Allocate(void* a_argument)
 {
 	m_function(a_argument);
 }
-}   // namespace ns_CryptLibrary_Allocator_Allocate

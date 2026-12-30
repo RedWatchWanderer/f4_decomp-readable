@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x1429b2910
-namespace ns_init_fDialogueHeadRollExaggeration {
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);
@@ -28,4 +27,3 @@ int init_fDialogueHeadRollExaggeration() {
     etMemContextS = prev;
     return atexit_atonexit(atexit_fDialogueHeadRollExaggeration);
 }
-}   // namespace ns_init_fDialogueHeadRollExaggeration

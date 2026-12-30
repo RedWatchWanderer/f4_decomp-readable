@@ -6,7 +6,6 @@
 #include "types/hkpConstraintData.h"
 
 // @f4 0x1419e7d40
-namespace ns_hkpBridgeConstraintAtom_init {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -25,10 +24,8 @@ void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom* object, hkpConstraint
     object->callData = &hkBridgeConstraintAtom_callData;
     object->constraintData = constraintData;
 }
-}   // namespace ns_hkpBridgeConstraintAtom_init
 
 // @f4 0x1419e7d60
-namespace ns_hkBridgeConstraintAtom_callData {
 struct Object;
 
 struct Object
@@ -62,4 +59,3 @@ void hkBridgeConstraintAtom_callData_hkpConstraintData_hkpConstraintQueryIn(Obje
 {
     apArg1->vf21();
 }
-}   // namespace ns_hkBridgeConstraintAtom_callData

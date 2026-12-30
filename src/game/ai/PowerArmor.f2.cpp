@@ -18,7 +18,6 @@ void PowerArmor_HandleActionPointsModified(void* object, float forward, float ch
 }
 
 // @f4 0x1409d06a0
-namespace ns_CalculateLimbArmorDamage {
 // addr: 0x1409d06a0
 
 class ActorValueInfo;
@@ -85,4 +84,3 @@ float CalculateLimbArmorDamage(Actor& arHitActor, const HitData& arHitData,
     }
     return arHitData.fTotalDamage;
 }
-}   // namespace ns_CalculateLimbArmorDamage

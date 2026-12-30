@@ -46,7 +46,6 @@ bool TESActorUtils_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_TESActorUtils_lambda_4b841932_operator_call
 
 // @f4 0x1401e6bd0
-namespace ns_ActorUtils_GetBodyPart3D_TESObject {
 struct Object;
 
 struct Object
@@ -79,7 +78,6 @@ unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __i
 	}
 	return v2;
 }
-}   // namespace ns_ActorUtils_GetBodyPart3D_TESObject
 
 // @f4 0x1401e6c30
 namespace ns_ActorUtils_GetWeaponBoneName {
@@ -202,14 +200,12 @@ bool ActorUtils::IsImmobile(const TESObjectREFR& ref)
 }   // namespace ns_ActorUtils_IsImmobile
 
 // @f4 0x1401e6d10
-namespace ns_TESActorUtils_lambda_f6d2f8fe_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESActorUtils_lambda_f6d2f8fe_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESActorUtils_lambda_f6d2f8fe_ctor
 
 // @f4 0x1401e6d20
 namespace ns_TESActorUtils_lambda_f6d2f8fe_operator_call {
@@ -400,7 +396,6 @@ void init_DEG_1_TESActorUtils()
 }
 
 // @f4 0x1429b3b20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorUtils {
 extern unsigned char EmptyIdentifierSC_TESActorUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -408,7 +403,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESActorUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActorUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorUtils
 
 // @f4 0x1429b3b30
 namespace ns_init_FastTravelFlightLandingLinkedRefKeyword_DO {

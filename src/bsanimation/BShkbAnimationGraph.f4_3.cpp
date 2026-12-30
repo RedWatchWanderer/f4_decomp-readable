@@ -12,7 +12,6 @@
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_BShkbAnimationGraph_InitImpl {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // Private stand-ins until include/ has the types. Layouts and prototypes are
@@ -1333,5 +1332,4 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
     }
     return bResult;
 }
-}   // namespace ns_BShkbAnimationGraph_InitImpl
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

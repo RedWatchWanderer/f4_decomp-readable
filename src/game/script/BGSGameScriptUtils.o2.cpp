@@ -4,7 +4,6 @@
 #include "shared/FixedString.h"
 
 // @f4 0x14136f900
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_6[];
@@ -13,10 +12,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_6;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10
 
 // @f4 0x14136f910
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments[];
@@ -25,10 +22,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11
 
 // @f4 0x14136f920
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_2[];
@@ -37,10 +32,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_2;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12
 
 // @f4 0x14136f930
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_10[];
@@ -49,10 +42,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_10;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13
 
 // @f4 0x14136f940
-namespace ns_std_Func_impl_Target_type_RefStoryEventArgConverter_BoolStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_RefStoryEventArgConverter_BoolStoryEventArgConverter[];
@@ -61,10 +52,8 @@ void* std_Func_impl_Target_type_RefStoryEventArgConverter_BoolStoryEventArgConve
 {
     return GameScript_StoryEventArguments_RefStoryEventArgConverter_BoolStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_RefStoryEventArgConverter_BoolStoryEventArgConverter
 
 // @f4 0x14136f950
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_11[];
@@ -73,10 +62,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_11;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14
 
 // @f4 0x14136f960
-namespace ns_std_Func_impl_Target_type_RefStoryEventArgConverter_FormStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_RefStoryEventArgConverter_FormStoryEventArgConverter[];
@@ -85,10 +72,8 @@ void* std_Func_impl_Target_type_RefStoryEventArgConverter_FormStoryEventArgConve
 {
     return GameScript_StoryEventArguments_RefStoryEventArgConverter_FormStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_RefStoryEventArgConverter_FormStoryEventArgConverter
 
 // @f4 0x14136f970
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter[];
@@ -97,10 +82,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15
 
 // @f4 0x14136f980
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_3[];
@@ -109,10 +92,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_3;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16
 
 // @f4 0x14136f990
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_16[];
@@ -121,10 +102,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_16;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17
 
 // @f4 0x14136f9a0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_7[];
@@ -133,10 +112,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_7;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18
 
 // @f4 0x14136f9b0
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19 {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_12[];
@@ -145,10 +122,8 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_12;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19
 
 // @f4 0x14136f9c0
-namespace ns_std_Func_impl_Target_type_UIntStoryEventArgConverter_EmptyStoryEventArgConverter {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_UIntStoryEventArgConverter_EmptyStoryEventArgConverter[];
@@ -157,7 +132,6 @@ void* std_Func_impl_Target_type_UIntStoryEventArgConverter_EmptyStoryEventArgCon
 {
     return GameScript_StoryEventArguments_UIntStoryEventArgConverter_EmptyStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_UIntStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136f9d0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
@@ -1424,14 +1398,12 @@ void BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStory
 }
 
 // @f4 0x142ad4960
-namespace ns_init_GameScript_ConverterLock {
 extern uint32_t GameScript_ConverterLock_uiLockCount;
 
 void init_GameScript_ConverterLock()
 {
     GameScript_ConverterLock_uiLockCount = 0;
 }
-}   // namespace ns_init_GameScript_ConverterLock
 
 // @f4 0x142ad4970
 namespace ns_init_DEG_15_BGSGameScriptUtils {
@@ -1457,7 +1429,6 @@ void init_DEG_1_BGSGameScriptUtils()
 }   // namespace ns_init_DEG_1_BGSGameScriptUtils
 
 // @f4 0x142ad49b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptUtils {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1465,10 +1436,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptUtils
 
 // @f4 0x142ad49c0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptUtils {
 extern float fHk2BSScaleSC_BGSGameScriptUtils;
 extern float fBS2HkScaleSC_BGSGameScriptUtils;
 
@@ -1477,7 +1446,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptUtils()
 {
     fBS2HkScaleSC_BGSGameScriptUtils = 1.0f / fHk2BSScaleSC_BGSGameScriptUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptUtils
 
 // @f4 0x142ad49e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptUtils {

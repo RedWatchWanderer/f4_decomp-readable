@@ -1025,7 +1025,6 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard(TableHeader* table, TableEntry
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard
 
 // @f4 0x1410021b0
-namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_2 {
 bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1051,7 +1050,6 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode*
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_2
 
 // @f4 0x141002220
 namespace ns_BSTScatterTableBase_KillTable_CombatBlackboardMemberBase_uint {
@@ -1329,7 +1327,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_CombatBlackboardMemberBase(void* apAr
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_CombatBlackboardMemberBase
 
 // @f4 0x1410027f0
-namespace ns_BSTScatterTableEntry_ctor_CombatBlackboardMemberBase {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1348,7 +1345,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBlackboardMemberBase(uint64_
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_CombatBlackboardMemberBase
 
 // @f4 0x1410028f0
 namespace ns_BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint {
@@ -1820,17 +1816,14 @@ void BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint
 
 // @f4 0x141003250
-namespace ns_BSTHashMapBase_QSize_CombatBlackboardMemberBase {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_CombatBlackboardMemberBase(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_CombatBlackboardMemberBase
 
 // @f4 0x141003260
-namespace ns_BSTScatterTableBase_QSizeImpl_CombatBlackboardMemberBase {
 struct Record
 {
     unsigned int unk00;
@@ -1841,7 +1834,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_CombatBlackboardMemberBase(const Reco
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_CombatBlackboardMemberBase
 
 // @f4 0x141003270
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBlackboardMemberBase {

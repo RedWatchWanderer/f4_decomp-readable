@@ -163,7 +163,6 @@ void Object::PipboyRadioData_DoClearData()
 }   // namespace ns_PipboyRadioData_DoClearData
 
 // @f4 0x140c4ba30
-namespace ns_PipboyRadioData_DoClearSink {
 extern "C" void RadioManager_UnregisterPipboyFrequencyDetectionSink(void* self);
 extern "C" void RadioManager_UnregisterPipboyRadioTuningSink(void* self);
 
@@ -175,10 +174,8 @@ extern "C" void PipboyRadioData_DoClearSink(void* self)
     void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
     RadioManager_UnregisterPipboyRadioTuningSink(second);
 }
-}   // namespace ns_PipboyRadioData_DoClearSink
 
 // @f4 0x140c4ba80
-namespace ns_PipboyRadioData_GetRadioStation {
 struct ObjectWithValue28;
 struct ArrayHolder {
     uint8_t pad0[0x18];
@@ -211,7 +208,6 @@ void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
     }
     return result;
 }
-}   // namespace ns_PipboyRadioData_GetRadioStation
 
 // @f4 0x140c4c080
 namespace ns_PipboyRadioData_lambda_321bd5c9_operator_call {
@@ -703,7 +699,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(cha
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call
 
 // @f4 0x140c4c560
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -725,7 +720,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy(void*
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy
 
 // @f4 0x140c4c5b0
 namespace ns_PipboyRadioData_scalar_deleting_dtor {
@@ -798,10 +792,8 @@ void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy
 
 // @f4 0x140c4c730
-namespace ns_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QKey {
 // src: reasoned name: pointer identity operation.
 void *PointerIdentity(void *value) { return value; }
-}   // namespace ns_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QKey
 
 // @f4 0x140c4c740
 // Returns the object itself so callers can use the instance as the result.
@@ -827,22 +819,18 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_fl
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy
 
 // @f4 0x140c4c760
-namespace ns_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QValue {
 // Returns the object itself so callers can use the instance as the result.
 void *BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QValue(void *object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x140c4c770
-namespace ns_BSTSetKeyValuePolicy_float_float_QValue {
 // Returns the object it was given; no other state is read.
 void* BSTSetKeyValuePolicy_float_float_QValue(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_float_float_QValue
 
 // @f4 0x142a93e30
 namespace ns_init_PipboyRadioData_StationActiveKeySC {

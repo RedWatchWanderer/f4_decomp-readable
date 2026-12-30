@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141eb1ae0
-namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu {
 struct Object;
 
 struct Object
@@ -40,7 +39,6 @@ void* hclMoveParticlesOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Move Some Particles");
     return apArg1;
 }
-}   // namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu
 
 // @f4 0x141eb1b50
 class hclMoveParticlesOperator;
@@ -51,7 +49,6 @@ unsigned int hclMoveParticlesOperator_spuElfsSupported(const hclMoveParticlesOpe
 }
 
 // @f4 0x141eb1b60
-namespace ns_hclMoveParticlesOperator_spuSupported {
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -82,7 +79,6 @@ Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const 
     }
     return Bool(true);
 }
-}   // namespace ns_hclMoveParticlesOperator_spuSupported
 
 // @f4 0x141eb1b90
 namespace ns_hclMoveParticlesOperator_getBufferUsage {

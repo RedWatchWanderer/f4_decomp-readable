@@ -1232,7 +1232,6 @@ bool MovementControllerNPC::GetGraphDriven()
 }   // namespace ns_MovementControllerNPC_GetGraphDriven
 
 // @f4 0x140f28be0
-namespace ns_MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed {
 uint64_t Actor_FreezeGraphLocomotionChannel(uint64_t, bool);
 
 void MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed(uint64_t self, uint64_t abAllowFeedback)
@@ -1242,7 +1241,6 @@ void MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed(uint64_t self
         Actor_FreezeGraphLocomotionChannel(value1, static_cast<uint8_t>(abAllowFeedback) == 0);
     }
 }
-}   // namespace ns_MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed
 
 // @f4 0x140f28c00
 namespace ns_MovementControllerNPC_GetAnimationDrivenMotionFeedbackAllowed {
@@ -1804,7 +1802,6 @@ void MovementControllerNPC_ClearDirectControl(MovementControllerNPCUpdateView* v
 }   // namespace ns_MovementControllerNPC_ClearDirectControl
 
 // @f4 0x140f2a280
-namespace ns_MovementControllerNPC_SetPlannerDirectControl {
 // src: reasoned layout: the controller's state object (slots 1-6 used here)
 class MovementControllerState18 {
 public:
@@ -1842,7 +1839,6 @@ void MovementControllerNPC_SetPlannerDirectControl(MovementControllerPart18* par
         }
     }
 }
-}   // namespace ns_MovementControllerNPC_SetPlannerDirectControl
 
 // @f4 0x140f2a300
 namespace ns_MovementControllerNPC_SetTargetDirection {
@@ -3823,7 +3819,6 @@ int32_t MovementControllerNPC_lambda_72653824_operator_call(void* context, Visit
 }   // namespace ns_MovementControllerNPC_lambda_72653824_operator_call
 
 // @f4 0x140f2b3d0
-namespace ns_MovementControllerNPC_lambda_72653824_helper_func_cdecl {
 extern "C" {
     void MovementControllerNPC_lambda_72653824_helper_func_cdecl_vtable_call(void* param_rax);
 }
@@ -3842,7 +3837,6 @@ int32_t MovementControllerNPC_lambda_72653824_helper_func_cdecl(TargetObject* se
 
     return 1;
 }
-}   // namespace ns_MovementControllerNPC_lambda_72653824_helper_func_cdecl
 
 // @f4 0x140f2b410
 namespace ns_MovementControllerNPC_lambda_2ba341cf_operator_call {
@@ -4988,7 +4982,6 @@ bool Stream::BSPathingStreamRead_Read_MovementMessage(ElementArray& array)
 }   // namespace ns_BSPathingStreamRead_Read_MovementMessage
 
 // @f4 0x140f2c7e0
-namespace ns_BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -5006,7 +4999,6 @@ void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* s
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE
 
 // @f4 0x140f2c8f0
 namespace ns_RemoveMessagesOfType_BSTArrayHeapAllocator {
@@ -7801,7 +7793,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_MovementMessage(uint32_t capacit
 }   // namespace ns_BSTArray_InitialReserve_MovementMessage
 
 // @f4 0x140f2f560
-namespace ns_BSTArray_MoveItems_MovementMessage_BSScrapArrayAllocator {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -7825,7 +7816,6 @@ void BSTArray_MoveItems_MovementMessage(BSTArrayBase* self, uint32_t aiDestIndex
         stack_28
     );
 }
-}   // namespace ns_BSTArray_MoveItems_MovementMessage_BSScrapArrayAllocator
 
 // @f4 0x140f2f590
 namespace ns_BSTArray_MoveItems_BSTSmartPointer_MovementMessage {
@@ -9453,7 +9443,6 @@ extern "C" bool BSPathingStream_Trait_Write_BSTSmartPointer(Cls* self, Cls** oth
 }   // namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer
 
 // @f4 0x140f309e0
-namespace ns_OptWarpToMessage_Write {
 // What values are written to, one after the other.
 class ValueWriter {
 public:
@@ -9495,7 +9484,6 @@ void WrittenObject::OptWarpToMessage_Write(ValueWriter* writer)
     writer->WriteFloat(unk38);
     writer->WriteUInt32(unk3C);
 }
-}   // namespace ns_OptWarpToMessage_Write
 
 // @f4 0x142aae7d0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC {

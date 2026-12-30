@@ -8,7 +8,6 @@
 #include "types/BGSTerrainNode.h"
 
 // @f4 0x1407afe80
-namespace ns_BGSDistantTreeBlock_ClearTrees {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -131,4 +130,3 @@ void BGSDistantTreeBlock::ClearTrees() {
     TreeGroups.Clear();
     InstanceMap.Clear();
 }
-}   // namespace ns_BGSDistantTreeBlock_ClearTrees

@@ -29,7 +29,6 @@ unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
 }
 
 // @f4 0x14241cd00
-namespace ns_Scaleform_HeapMH_BinNodeMH_GetNext {
 struct Record
 {
     unsigned __int64 field00;
@@ -41,7 +40,6 @@ unsigned __int64 GetValueWithoutLowTags(const Record* record)
 {
     return record->taggedValue & ~15ULL;
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetNext
 
 // @f4 0x14241cd10
 // Returns the stored pointer with its low tag bits cleared, i.e. rounded down
@@ -52,7 +50,6 @@ void* Scaleform_HeapMH_BinNodeMH_GetPrev(void* const* p)
 }
 
 // @f4 0x14241cd20
-namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBlocks {
 struct Source
 {
     uint32_t unknown000;
@@ -67,7 +64,6 @@ uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBlocks(Source* source)
     uint64_t low = source[-1].unknown000 & 0xf;
     return (high << 4) | low;
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBlocks
 
 // @f4 0x14241cd40
 uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t self)
@@ -595,7 +591,6 @@ void ListBinMH::Push(UByte* node)
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_Push
 
 // @f4 0x14241d310
-namespace ns_Scaleform_HeapMH_ListBinMH_Reset {
 struct Table
 {
     void Scaleform_HeapMH_ListBinMH_Reset();
@@ -609,7 +604,6 @@ void Table::Scaleform_HeapMH_ListBinMH_Reset()
     header = 0;
     memset(data, 0, sizeof(data));
 }
-}   // namespace ns_Scaleform_HeapMH_ListBinMH_Reset
 
 // @f4 0x14241d330
 namespace ns_Scaleform_HeapMH_BinNodeMH_SetBlocks {
@@ -647,7 +641,6 @@ void BinNodeMH::SetBlocks(unsigned __int64 blocks)
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_SetBlocks
 
 // @f4 0x14241d370
-namespace ns_Scaleform_HeapMH_BinNodeMH_SetNext {
 struct Object;
 
 struct Object
@@ -661,7 +654,6 @@ void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1
 	apThis->u8 = apThis->u8 & 0xf;
 	apThis->u8 = apThis->u8 | auiArg1;
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_SetNext
 
 // @f4 0x14241d380
 // Keep the low four bits of the word and merge in the supplied bits.

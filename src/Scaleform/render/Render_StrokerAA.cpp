@@ -92,7 +92,6 @@ Record* Scaleform_Render_StrokerAA_VertexType_ctor(Record* self, float x, float 
 }   // namespace ns_Scaleform_Render_StrokerAA_VertexType_ctor
 
 // @f4 0x1423899a0
-namespace ns_Scaleform_Render_StrokerAA_WidthsType_ctor {
 struct InputState
 {
     uint64_t inputSlots[7];
@@ -106,7 +105,6 @@ InputState* Scaleform_Render_StrokerAA_WidthsType_ctor(InputState* state)
     state->inputFlags = 0;
     return state;
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_WidthsType_ctor
 
 // @f4 0x1423899d0
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA {
@@ -197,7 +195,6 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexTy
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2
 
 // @f4 0x142389a50
-namespace ns_Scaleform_Render_StrokerAA_scalar_deleting_dtor {
 extern void* Scaleform_Render_TessBase_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -208,10 +205,8 @@ void** Scaleform_Render_StrokerAA_scalar_deleting_dtor(void** apThis, unsigned i
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_scalar_deleting_dtor
 
 // @f4 0x142389a80
-namespace ns_Scaleform_Render_StrokerAA_AddVertex {
 // Applies the point to the owner's sub-object.  src: reasoned name
 extern "C" void Scaleform_Render_StrokePath_AddVertex(void* aSub, float* aPoint);
 
@@ -231,7 +226,6 @@ void Scaleform_Render_StrokerAA_AddVertex(Self* self, float x, float y)
     point[2] = 0.0f;
     Scaleform_Render_StrokePath_AddVertex((char*)self + 0x40, point);
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_AddVertex
 
 // @f4 0x142389ab0
 namespace ns_Scaleform_Render_StrokerAA_Clear {
@@ -1537,7 +1531,6 @@ void StrokerAA::FinalizePath(unsigned, unsigned, bool, bool)
 }   // namespace ns_Scaleform_Render_StrokerAA_FinalizePath
 
 // @f4 0x14238a580
-namespace ns_Scaleform_Render_StrokerAA_GetLastX {
 struct Scaleform_Render_StrokerAA_GetLastX_Entry
 {
     float    value;
@@ -1560,10 +1553,8 @@ float Scaleform_Render_StrokerAA_GetLastX_Deque::Scaleform_Render_StrokerAA_GetL
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_GetLastX
 
 // @f4 0x14238a5b0
-namespace ns_Scaleform_Render_StrokerAA_GetLastY {
 struct Scaleform_Render_StrokerAA_GetLastY_Entry
 {
     float    first;
@@ -1587,7 +1578,6 @@ float Scaleform_Render_StrokerAA_GetLastY_Deque::Scaleform_Render_StrokerAA_GetL
     uint64_t i = count - 1;
     return map[i >> 4][i & 0xf].value;
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_GetLastY
 
 // @f4 0x14238a5e0
 namespace ns_Scaleform_Render_StrokerAA_GetMesh {

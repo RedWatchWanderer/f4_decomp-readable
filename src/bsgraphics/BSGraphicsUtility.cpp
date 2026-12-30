@@ -822,7 +822,6 @@ namespace Utility {
 }   // namespace ns_BSGraphics_Utility_CreateDynamicLineShape
 
 // @f4 0x141d27930
-namespace ns_BSGraphics_Utility_ConvertHALFToNiPoint3Stream {
 void DirectX_PackedVector_XMConvertHalfToFloatStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest,uint32_t auiCount,uint32_t auiStride)
@@ -838,10 +837,8 @@ void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest
   return;
 
 }
-}   // namespace ns_BSGraphics_Utility_ConvertHALFToNiPoint3Stream
 
 // @f4 0x141d279c0
-namespace ns_BSGraphics_Utility_ConvertNiPoint3ToHALFStream {
 uint64_t DirectX_PackedVector_XMConvertFloatToHalfStream(uint64_t, uint32_t, uint64_t, uint32_t, uint64_t);
 
 uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
@@ -851,7 +848,6 @@ uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t
     const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
     return callResult3;
 }
-}   // namespace ns_BSGraphics_Utility_ConvertNiPoint3ToHALFStream
 
 // @f4 0x141d27a40
 namespace ns_BSGraphics_Utility_ConvertFloatToHalfStream {
@@ -963,7 +959,6 @@ void ConvertUByteToFloatStream(float* apDestBuffer, unsigned int auiDestStride,
 }   // namespace ns_BSGraphics_Utility_ConvertUByteToFloatStream
 
 // @f4 0x141d28110
-namespace ns_BSGraphics_Utility_CopyNiColorAToFloat {
 // A 16-byte record of four 32-bit values.
 struct FourU32 {
     uint32_t a;
@@ -979,7 +974,6 @@ void BSGraphics_Utility_CopyNiColorAToFloat(FourU32* dst, const FourU32* src) {
     dst->c = src->c;
     dst->d = src->d;
 }
-}   // namespace ns_BSGraphics_Utility_CopyNiColorAToFloat
 
 // @f4 0x141d28130
 namespace ns_BSGraphics_Utility_CopyNiColorToFloat {
@@ -1452,7 +1446,6 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 }   // namespace ns_BSGraphics_Utility_ConvertBSDynamicTriShapeToBSTriShape_NiNode
 
 // @f4 0x141d28760
-namespace ns_BSGraphics_Utility_ConvertLineConnectivityListToIndexList {
 uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t count, const uint8_t* flags, uint16_t* out)
 {
     uint32_t outIndex = 0;
@@ -1475,7 +1468,6 @@ uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t coun
 
     return outIndex;
 }
-}   // namespace ns_BSGraphics_Utility_ConvertLineConnectivityListToIndexList
 
 // @f4 0x141d29fa0
 namespace ns_BSGraphics_Utility_SetClearColor {
@@ -3975,7 +3967,6 @@ unsigned int BSGraphicsUtility_lambda_35d00069_operator_call(SkinWriteContext *c
 }   // namespace ns_BSGraphicsUtility_lambda_35d00069_operator_call
 
 // @f4 0x141d2d280
-namespace ns_BSGraphics_Utility_PackVertexData_ProcessAttribute {
 // Records one 32-bit field into a bit-packed mask and advances the slot.
 // src: reasoned name
 void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint32_t* out, uint32_t* base,
@@ -3998,7 +3989,6 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
     *bits |= (uint64_t)0x100000000000ull << (index + flag * 10);
     *slot += value;
 }
-}   // namespace ns_BSGraphics_Utility_PackVertexData_ProcessAttribute
 
 // @f4 0x141d2d310
 namespace ns_BSGraphics_Utility_PackDynamicParticleData_ParticleVertex_AddVertex {
@@ -4820,7 +4810,6 @@ void* BSGraphicsUtility_lambda_9468df09_operator_call(void* aArray, Source* aSou
 }   // namespace ns_BSGraphicsUtility_lambda_9468df09_operator_call
 
 // @f4 0x141d2e530
-namespace ns_BSGraphicsUtility_lambda_4716c5ec_operator_call {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4846,7 +4835,6 @@ uint32_t BSGraphicsUtility_lambda_4716c5ec_operator_call(uint64_t self, uint64_t
     *reinterpret_cast<uint32_t*>(value3) = (*reinterpret_cast<const uint32_t*>(value3) + 1);
     return 0;
 }
-}   // namespace ns_BSGraphicsUtility_lambda_4716c5ec_operator_call
 
 // @f4 0x141d2e560
 namespace ns_BSGraphicsUtility_lambda_18debf14_operator_call {
@@ -5957,7 +5945,6 @@ BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
 }   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x141d2f3c0
-namespace ns_NiPointer_BSEyeCenterExtraData_dtor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -5971,7 +5958,6 @@ void NiPointer_BSEyeCenterExtraData_dtor(RefCounted** apObject)
 	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
 		pObject->DeleteThis();
 }
-}   // namespace ns_NiPointer_BSEyeCenterExtraData_dtor
 
 // @f4 0x141d2f560
 namespace ns_BSStaticStringT_128_operator_add_assign {
@@ -5985,7 +5971,6 @@ void* BSStaticStringT_128_operator_add_assign(void* apThis)
 }   // namespace ns_BSStaticStringT_128_operator_add_assign
 
 // @f4 0x141d2f580
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_operator_add_assign {
 extern "C" {
 bool __fastcall BSStringT_char_128_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -6038,7 +6023,6 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     }
     return *this;
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_operator_add_assign
 
 // @f4 0x141d2f720
 namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility {
@@ -6709,14 +6693,12 @@ void LocalF4::NiPick_Record_SetTriangleIndex(uint16_t value)
 }   // namespace ns_NiPick_Record_SetTriangleIndex
 
 // @f4 0x141d30720
-namespace ns_NiBinaryExtraData_SetValue {
 // Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
 void NiBinaryExtraData_SetValue(char *obj, int a, void *b)
 {
     *(int *)&((fields::NiBinaryExtraData *)obj)->m_uiSize = a;
     *(void * *)&((fields::NiBinaryExtraData *)obj)->m_pcBinaryData = b;
 }
-}   // namespace ns_NiBinaryExtraData_SetValue
 
 // @f4 0x141d30730
 namespace ns_DirectX_XMLoadFloat3A {
@@ -6730,7 +6712,6 @@ __m128 DirectX_XMLoadFloat3A(const __m128* value)
 }   // namespace ns_DirectX_XMLoadFloat3A
 
 // @f4 0x141d30740
-namespace ns_DirectX_PackedVector_XMLoadHalf2 {
 float DirectX_PackedVector_XMConvertHalfToFloat(uint16_t half); // half to float
 
 // Two packed halves.
@@ -6758,7 +6739,6 @@ __m128 DirectX_PackedVector_XMLoadHalf2(const Half2* value)
     result.f.zw = 0;
     return result.m;
 }
-}   // namespace ns_DirectX_PackedVector_XMLoadHalf2
 
 // @f4 0x141d307f0
 namespace ns_DirectX_XMQuaternionRotationAxis {

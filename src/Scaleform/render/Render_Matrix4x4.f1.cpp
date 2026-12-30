@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x142325ef0
-namespace ns_Scaleform_Render_Matrix4x4_float_TransformHomogeneousAndScaleCorners {
 // src: PC_PDB_2019 0x142325ef0
 // Scaleform::Render::Matrix4x4<float>::TransformHomogeneousAndScaleCorners,
 // from Scaleform/Render/Render_Matrix4x4.cpp.
@@ -177,4 +176,3 @@ void Matrix4x4<float>::TransformHomogeneousAndScaleCorners(const Rect<float>& bo
 }
 
 } } // Scaleform::Render
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_TransformHomogeneousAndScaleCorners

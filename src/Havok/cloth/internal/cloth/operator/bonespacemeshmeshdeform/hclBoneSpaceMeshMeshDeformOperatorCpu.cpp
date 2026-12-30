@@ -181,7 +181,6 @@ void BoneSpaceMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor()
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_dtor
 
 // @f4 0x141f7f020
-namespace ns_hclBoneSpaceMeshMeshDeformOperator_spuSupported {
 struct Item
 {
     uint8_t unknown000[0x18];
@@ -227,7 +226,6 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
     *result = 1;
     return result;
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_spuSupported
 
 // @f4 0x141f7f070
 class hclBoneSpaceMeshMeshDeformOperator;

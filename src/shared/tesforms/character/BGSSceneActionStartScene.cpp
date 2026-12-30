@@ -165,7 +165,6 @@ void BGSSceneActionStartScene::InitItem(BGSScene* scene)
 }   // namespace ns_BGSSceneActionStartScene_InitItem
 
 // @f4 0x1402c8850
-namespace ns_BGSSceneActionStartScene_ClearData {
 extern "C" {
     void BGSSceneAction_ClearData(void* param_rcx);
     void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(void* param_rcx, uint8_t param_rdx);
@@ -178,7 +177,6 @@ void BGSSceneActionStartScene_ClearData(void* self) {
 
     ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator((uint8_t*)rbx + 0x20, 1);
 }
-}   // namespace ns_BGSSceneActionStartScene_ClearData
 
 // @f4 0x1402c89d0
 namespace ns_BGSSceneActionStartScene_GetActionType {
@@ -209,7 +207,6 @@ void BGSSceneActionStartScene_EndAction(Object* apThis)
 }   // namespace ns_BGSSceneActionStartScene_EndAction
 
 // @f4 0x1402c8d30
-namespace ns_BGSSceneActionStartScene_ResetActionData {
 void BGSSceneAction_ResetActionData();
 
 void BGSSceneActionStartScene_ResetActionData(void)
@@ -217,7 +214,6 @@ void BGSSceneActionStartScene_ResetActionData(void)
     BGSSceneAction_ResetActionData();
     return;
 }
-}   // namespace ns_BGSSceneActionStartScene_ResetActionData
 
 // @f4 0x1402c8d40
 namespace ns_BGSSceneActionStartScene_LoadGame {
@@ -258,7 +254,6 @@ void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(void* arg, void
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
 
 // @f4 0x1402c8df0
-namespace ns_BGSSceneActionStartScene_SaveGame {
 struct ByteBufferWriter_1402c8df0 {
     void* vtable;
     char* data;
@@ -303,7 +298,6 @@ void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWrite
 
     BGSSceneAction_SaveGame(source, buffer);
 }
-}   // namespace ns_BGSSceneActionStartScene_SaveGame
 
 // @f4 0x1402c8e90
 namespace ns_BGSSceneActionStartScene_Revert {
@@ -324,7 +318,6 @@ void BGSSceneActionStartScene_Revert(Object* apThis)
 }   // namespace ns_BGSSceneActionStartScene_Revert
 
 // @f4 0x1402c8eb0
-namespace ns_BGSSceneActionStartScene_lambda_44aa3296_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -344,10 +337,8 @@ int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable2
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionStartScene_lambda_44aa3296_operator_call
 
 // @f4 0x1402c8ee0
-namespace ns_BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -367,7 +358,6 @@ int BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl(Closable221* self
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl
 
 // @f4 0x1402c8f20
 namespace ns_BGSSceneActionStartScene_lambda_34023c4f_operator_call {
@@ -468,7 +458,6 @@ bool BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl(void* const& ite
 }   // namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl
 
 // @f4 0x1402c9150
-namespace ns_BSCRC32_CRC_BGSScene_BGSSceneActionStartScene {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -480,7 +469,6 @@ uint32_t BSCRC32_CRC_BGSScene_BGSSceneActionStartScene(uint64_t* value, uint32_t
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSScene_BGSSceneActionStartScene
 
 // @f4 0x1402c9170
 namespace ns_BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene {
@@ -687,7 +675,6 @@ bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormRefe
 #pragma pop_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
 
 // @f4 0x1402c9420
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -698,7 +685,6 @@ Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1402c9460
 namespace ns_STARTSCENEACTIONDATA_ctor {
@@ -918,7 +904,6 @@ void STARTSCENEACTIONDATAPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1402c97e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -945,7 +930,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTabl
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator
 
 // @f4 0x1402c9840
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
@@ -1102,14 +1086,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
 // @f4 0x1429c0660
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene
 
 // @f4 0x1429c0670
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene {
@@ -1253,7 +1235,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene
 
 // @f4 0x142b62360
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1268,7 +1249,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
 // @f4 0x142b623c0
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -4,7 +4,6 @@
 #include "types/hknpShapeSignals.h"
 
 // @f4 0x141e25170
-namespace ns_hknpDummyShape_setAabb {
 extern void hkSignal1_unsigned_char_fire(void* signal, unsigned char value);
 
 
@@ -31,4 +30,3 @@ void hknpDummyShape::setAabb(const hkAabb& aabb)
         hkSignal1_unsigned_char_fire(&m_signals, 1);
     }
 }
-}   // namespace ns_hknpDummyShape_setAabb

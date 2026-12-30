@@ -5,7 +5,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x142010590
-namespace ns_hclCompressibleLinkConstraintSetMx_solveSingles {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 
@@ -84,4 +83,3 @@ void hclCompressibleLinkConstraintSetMx::_solveSingles(hkVector4f* positions, co
     }
     timer->recordTimer(str_Et);
 }
-}   // namespace ns_hclCompressibleLinkConstraintSetMx_solveSingles

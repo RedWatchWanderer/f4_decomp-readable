@@ -4,7 +4,6 @@
 #include "types/hkbRagdollController.h"
 
 // @f4 0x1419c1380
-namespace ns_hkbnpRagdollRigidBodyController_driveToPose {
 class hkaBone;
 class hknpPhysicsSystemData;
 class hknpWorld;
@@ -163,4 +162,3 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
         hkString::memCpy(boneWeights.begin(), data.m_boneWeights, numBones * sizeof(hkReal));
     }
 }
-}   // namespace ns_hkbnpRagdollRigidBodyController_driveToPose

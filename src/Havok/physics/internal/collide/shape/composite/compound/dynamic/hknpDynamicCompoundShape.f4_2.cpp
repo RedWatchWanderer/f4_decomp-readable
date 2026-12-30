@@ -10,7 +10,6 @@
 #include "types/hknpShapeSignals.h"
 
 // @f4 0x1415223a0
-namespace ns_hknpDynamicCompoundShape_updateAabb {
 
 
 
@@ -205,4 +204,3 @@ bool hknpDynamicCompoundShape::updateAabb()
     }
     return false;
 }
-}   // namespace ns_hknpDynamicCompoundShape_updateAabb

@@ -164,7 +164,6 @@ hkVector4f hkDisplaySemiCircle::getCenter()
 }
 
 // @f4 0x141aaa3f0
-namespace ns_hkDisplaySemiCircle_getPerp {
 // A 16-byte vector, 16-byte aligned like the engine's SSE values.
 struct Vec16
 {
@@ -188,7 +187,6 @@ Vec16* VecHolder::hkDisplaySemiCircle_getPerp(Vec16* out)
     *out = Value;
     return out;
 }
-}   // namespace ns_hkDisplaySemiCircle_getPerp
 
 // @f4 0x141aaa410
 namespace ns_hkDisplaySemiCircle_getThetaMin {
@@ -242,7 +240,6 @@ float hkDisplaySemiCircle_getRadius(Object* apArg1)
 }   // namespace ns_hkDisplaySemiCircle_getRadius
 
 // @f4 0x141aaa440
-namespace ns_hkDisplaySemiCircle_getNumSegments {
 struct Record
 {
     unsigned __int64 unk00;
@@ -273,7 +270,6 @@ int hkDisplaySemiCircle_getNumSegments(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkDisplaySemiCircle_getNumSegments
 
 // @f4 0x141aaa5d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

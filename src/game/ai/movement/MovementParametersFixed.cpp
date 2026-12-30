@@ -233,14 +233,12 @@ float MovementParametersFixed_GetDeceleration()
 }
 
 // @f4 0x1409c3dd0
-namespace ns_MovementParametersFixed_GetRotationSpeedMult {
 // src: REASONED copies the observed fields in order.
 void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[4];
     dest[1] = src[5];
     dest[2] = src[6];
 }
-}   // namespace ns_MovementParametersFixed_GetRotationSpeedMult
 
 // @f4 0x1409c3df0
 namespace ns_MovementParametersFixed_GetAngleAcceleration {
@@ -628,7 +626,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed()
 }
 
 // @f4 0x142bc61c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -643,7 +640,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
 
 // @f4 0x142bc6220
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -830,7 +830,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation
 
 // @f4 0x1423cdf60
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Cxform_ctor(uint64_t);
@@ -862,7 +861,6 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t sel
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet
 
 // @f4 0x1423cf880
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewSet {

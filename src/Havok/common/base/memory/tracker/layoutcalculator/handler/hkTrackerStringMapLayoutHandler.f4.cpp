@@ -5,7 +5,6 @@
 #include "shared/hkStringMapOperations.h"
 
 // @f4 0x141ac5000
-namespace ns_hkTrackerStringMapLayoutHandler_getReferences {
 struct hkSubString {
   const char *m_start;
   const char *m_end;
@@ -150,4 +149,3 @@ void hkTrackerStringMapLayoutHandler::getReferences(
     }
   }
 }
-}   // namespace ns_hkTrackerStringMapLayoutHandler_getReferences

@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdRayCastSphere {
 // hkcdRayCastSphere  // src: PC_PDB_2019 0x1415e8300
 // Written after the Havok 2014.1.0 SDK (Geometry/Internal/Algorithms/RayCast/hkcdRayCastSphere.h and .inl).
 // Casts a ray against a sphere (centre and radius in one vector): solves the quadratic around the point of the ray line
@@ -136,7 +135,6 @@ hkcdRayCastResult hkcdRayCastSphere(const hkcdRay& ray, const hkVector4f& sphere
 
     return hkcdRayCastResult(hkcdRayCastResult::BACK_FACE_HIT | (isInsideHitMask & hkcdRayCastResult::INSIDE_HIT));
 }
-}   // namespace ns_hkcdRayCastSphere
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_ACC_RAYCAST")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

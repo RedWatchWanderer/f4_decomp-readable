@@ -8,7 +8,6 @@
 #include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d4ea0
-namespace ns_ImageSpaceEffectMap_Setup {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -142,4 +141,3 @@ void ImageSpaceEffectMap::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
     SetEffectInputs(0, 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     SetEffect(0, pShader, pParam, 0);
 }
-}   // namespace ns_ImageSpaceEffectMap_Setup

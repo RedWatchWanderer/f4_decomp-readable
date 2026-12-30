@@ -377,7 +377,6 @@ uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t channel) const
 }   // namespace ns_NiBSplineColorInterpolator_GetDegree
 
 // @f4 0x141c368b0
-namespace ns_NiBSplineColorInterpolator_GetChannelPosed {
 // The check slot at 0x1e8.  src: reasoned name
 struct CheckVTable {
     void* unknown[0x3d];
@@ -398,7 +397,6 @@ bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
 
     return false;
 }
-}   // namespace ns_NiBSplineColorInterpolator_GetChannelPosed
 
 // @f4 0x141c368f0
 namespace ns_NiBSplineColorInterpolator_GetControlHandle {

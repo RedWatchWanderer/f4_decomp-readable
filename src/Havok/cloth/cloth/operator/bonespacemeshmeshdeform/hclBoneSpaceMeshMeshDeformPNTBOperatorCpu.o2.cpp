@@ -9,7 +9,6 @@
 #include "types/hclBuffer.h"
 
 // @f4 0x141eb6980
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hclBoneSpaceMeshMeshDeformPNTBOperatorCp {
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -48,7 +47,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x1d) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (PNTB)");
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hclBoneSpaceMeshMeshDeformPNTBOperatorCp
 
 // @f4 0x141eb69f0
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor {
@@ -144,7 +142,6 @@ void* hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* ap
 }
 
 // @f4 0x141eb6ae0
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage {
 struct Object;
 
 struct Object
@@ -169,7 +166,6 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsig
 	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 2);
 	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 3);
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage
 
 // @f4 0x141eb6b80
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu {

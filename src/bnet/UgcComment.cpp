@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x1426a9a50
-namespace ns_bnet_UgcComment_ctor {
 namespace bnet
 {
 namespace _impl
@@ -124,10 +123,8 @@ StringRecord::StringRecord(StringRecord&& source)
 {
 }
 }
-}   // namespace ns_bnet_UgcComment_ctor
 
 // @f4 0x1426a9b00
-namespace ns_bnet_UgcComment_ctor_2 {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -160,10 +157,8 @@ Holder* bnet_UgcComment_ctor_2(Holder* self) {
     self->b6.Init();
     return self;
 }
-}   // namespace ns_bnet_UgcComment_ctor_2
 
 // @f4 0x1426aa550
-namespace ns_bnet_UgcComment_dtor {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Cls {
@@ -239,10 +234,8 @@ extern "C" void bnet_UgcComment_dtor(Cls* self)
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = nullptr;
     }
 }
-}   // namespace ns_bnet_UgcComment_dtor
 
 // @f4 0x1426b06a0
-namespace ns_bnet_UgcComment_GetRefAuthorId {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -262,7 +255,6 @@ struct UnkObject {
 void* bnet_UgcComment_GetRefAuthorId(UnkObject* self) {
     return &self->unk60;
 }
-}   // namespace ns_bnet_UgcComment_GetRefAuthorId
 
 // @f4 0x1426b06c0
 namespace ns_bnet_UgcComment_GetRefAvatar {

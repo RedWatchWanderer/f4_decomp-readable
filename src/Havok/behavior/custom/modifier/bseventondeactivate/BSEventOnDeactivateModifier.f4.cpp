@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141f67130
-namespace ns_BSEventOnDeactivateModifier_ctor_2 {
 // BSEventOnDeactivateModifier copy constructor (src: RTTI vtable names stored). Copies the
 // event to send (id and payload).
 
@@ -105,4 +104,3 @@ BSEventOnDeactivateModifier::BSEventOnDeactivateModifier(const BSEventOnDeactiva
     }
     flags.Or(3);
 }
-}   // namespace ns_BSEventOnDeactivateModifier_ctor_2

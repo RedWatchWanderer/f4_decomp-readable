@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1426de7d0
-namespace ns_bnet_ConversionUtil_ConvertDoubleT_operator_call {
 // Reads one named value out of a JSON object and records a diagnostic on failure.
 // The context pointer is forwarded to the lookup helper.
 
@@ -40,4 +39,3 @@ bool bnet_ConversionUtil_ConvertDoubleT_operator_call(JSONField* field, const ch
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertDoubleT_operator_call

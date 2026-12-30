@@ -71,7 +71,6 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_I
 }   // namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY
 
 // @f4 0x141ca88f0
-namespace ns_BSQueuedResourceCollectionBase_Cancel {
 extern "C" bool BSResource_IEntryDB_PostFlushNotify_TryAbort(void* self);
 extern "C" void QueuedFile_Cancel(void* self, uint32_t a, void* b);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_Aborted(void* self);
@@ -92,7 +91,6 @@ extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t a, voi
         BSResource_IEntryDB_PostFlushNotify_Aborted(&self->unk60);
     }
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_Cancel
 
 // @f4 0x141ca8960
 void QueuedFile_Requeue();
@@ -361,7 +359,6 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnNotify
 
 // @f4 0x141ca8b50
-namespace ns_BSQueuedResourceCollectionBase_DoOnFinalize {
 struct RefCounted {
     void** vtable;
     uint8_t unk08[0x28];
@@ -384,10 +381,8 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnFinalize(void* rcx)
         }
     }
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoOnFinalize
 
 // @f4 0x141ca8b80
-namespace ns_BSQueuedResourceCollectionBase_DoOnTaskFinished {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -413,7 +408,6 @@ void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
     ((vc0*)((__int64)(self)))->s14();
     return;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoOnTaskFinished
 
 // @f4 0x141ca8b90
 class BGSQueuedGrassModelHandles;
@@ -430,7 +424,6 @@ void BSQueuedResourceCollectionBase_DoRequestHandles(BGSQueuedGrassModelHandles*
 }
 
 // @f4 0x141ca8bb0
-namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrPoll {
 class LODController {
 public:
     virtual void v00();
@@ -475,7 +468,6 @@ bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
     }
     return result == 0;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrPoll
 
 // @f4 0x141ca8c00
 namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrForce {

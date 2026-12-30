@@ -128,7 +128,6 @@ LocalMagicLight::LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj)
 }   // namespace ns_MagicLight_ctor_NiAVObject
 
 // @f4 0x140c6a330
-namespace ns_MagicLight_dtor {
 struct Object2;
 struct Object3;
 struct Object4;
@@ -290,7 +289,6 @@ void MagicLight_dtor(MagicLight* apThis)
         }
     }
 }
-}   // namespace ns_MagicLight_dtor
 
 // @f4 0x140c6a550
 namespace ns_MagicLight_Transfer_TESObjectREFR {
@@ -548,7 +546,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight
 
 // @f4 0x142a96d50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight {
 extern unsigned char EmptyIdentifierSC_MagicLight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -556,7 +553,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicLight, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight
 
 // @f4 0x142bd55f0
 // The handle table: 0x200000 entries ending at 0x1458cd038.

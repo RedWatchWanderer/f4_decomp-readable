@@ -306,13 +306,10 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 unsigned char MovementAgentPathFollowerVirtual_GetAgentSaveType() { return 14; }
 
 // @f4 0x142542a30
-namespace ns_MovementAgentPathFollowerVirtual_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementAgentPathFollowerVirtual_QClassAgentSaveType() { return 14; }
-}   // namespace ns_MovementAgentPathFollowerVirtual_QClassAgentSaveType
 
 // @f4 0x142542a40
-namespace ns_MovementAgentPathFollowerVirtual_GetPlannerAgentType {
 struct Virtual2
 {
 	virtual void F0();
@@ -323,10 +320,8 @@ void MovementAgentPathFollowerVirtual_GetPlannerAgentType(char* apThis)
 {
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_GetPlannerAgentType
 
 // @f4 0x142542a60
-namespace ns_MovementAgentPathFollowerVirtual_GetPathManagerAgentType {
 struct BSTArray
 {
     void* vftable;
@@ -341,7 +336,6 @@ void MovementAgentPathFollowerVirtual_GetPathManagerAgentType(BSTArray* self)
     BSTArray* other = (BSTArray*)((uint8_t*)self - 0x20);
     ((void (**)(BSTArray*))other->vftable)[1](other);
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_GetPathManagerAgentType
 
 // @f4 0x142542a80
 class MovementAgentPathFollowerVirtual;
@@ -802,7 +796,6 @@ bool MovementAgentPathFollowerVirtual_IsPathing(MovementAgentPathFollowerVirtual
 }   // namespace ns_MovementAgentPathFollowerVirtual_IsPathing
 
 // @f4 0x142542e50
-namespace ns_MovementAgentPathFollowerVirtual_IsMoving {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -818,7 +811,6 @@ void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
     ((vc0*)((__int64)(self)))->s4();
     return;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_IsMoving
 
 // @f4 0x142542e60
 namespace ns_MovementAgentPathFollowerVirtual_GetCurrentRequest {
@@ -1048,7 +1040,6 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
 }   // namespace ns_MovementAgentPathFollowerVirtual_LoadGame
 
 // @f4 0x142543760
-namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -1066,7 +1057,6 @@ void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* sour
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543790
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerVirtual {
@@ -1369,17 +1359,14 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30
-namespace ns_BSPathingRequest_GetWaitIfPlayerWaits {
 struct Obj {
     char m_pad_0x0[0xd8];
     unsigned m_value;
 };
 
 unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->m_value >> 7) & 1; }
-}   // namespace ns_BSPathingRequest_GetWaitIfPlayerWaits
 
 // @f4 0x142543b40
-namespace ns_BSPathingActorAttributes_QFlag {
 struct Record
 {
     unsigned int unk00;
@@ -1394,7 +1381,6 @@ bool BSPathingActorAttributes_QFlag(const Record* record, unsigned int mask)
 {
     return (record->unk18 & mask) != 0;
 }
-}   // namespace ns_BSPathingActorAttributes_QFlag
 
 // @f4 0x142b3d640
 namespace ns_init_DEG_15_MovementAgentPathFollowerVirtual {

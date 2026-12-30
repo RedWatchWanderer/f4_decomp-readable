@@ -641,7 +641,6 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t auiO
 }   // namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats
 
 // @f4 0x140cffe00
-namespace ns_BGSSaveLoadStatsMap_CloseFile {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
@@ -652,7 +651,6 @@ void BGSSaveLoadStatsMap_CloseFile(char* self)
     }
     *reinterpret_cast<char**>((self + 0x30)) = 0;
 }
-}   // namespace ns_BGSSaveLoadStatsMap_CloseFile
 
 // @f4 0x140cffe30
 namespace ns_BGSSaveLoadStatsMap_AddForm {
@@ -978,7 +976,6 @@ int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* obj)
 }   // namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_operator_call
 
 // @f4 0x140d021a0
-namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -998,7 +995,6 @@ int BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl
 
 // @f4 0x140d02250
 namespace ns_BGSSaveLoadStructs_lambda_6cfb874f_operator_call {
@@ -2985,7 +2981,6 @@ void NiTMapBase_ClearValue_ENUM_FORM_ID(NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID
 }   // namespace ns_NiTMapBase_ClearValue_ENUM_FORM_ID
 
 // @f4 0x140d04a80
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFormChanges {
 void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 
 {
@@ -3007,7 +3002,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
   return;
 
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFormChanges
 
 // @f4 0x140d04ab0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats {
@@ -3604,7 +3598,6 @@ bool Object::NiTMapBase_IsKeysEqual_ENUM_FORM_ID(uint32_t a_lhs, uint32_t a_rhs)
 }   // namespace ns_NiTMapBase_IsKeysEqual_ENUM_FORM_ID
 
 // @f4 0x140d057b0
-namespace ns_NiTMapBase_KeyToHashIndex_ENUM_FORM_ID {
 // Reasoned: the bucket of a signed key (key modulo the bucket count at 0x08).
 struct NiTMapBase_KeyToHashIndex_ENUM_FORM_ID_Table
 {
@@ -3618,7 +3611,6 @@ uint32_t NiTMapBase_KeyToHashIndex_ENUM_FORM_ID_Table::NiTMapBase_KeyToHashIndex
 {
     return (uint32_t)((uint64_t)(int64_t)key % (uint64_t)bucketCount);
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_ENUM_FORM_ID
 
 // @f4 0x140d057c0
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem {
@@ -3664,12 +3656,10 @@ void* BSTScatterTableDefaultKVStorage_TESForm_BGSSaveLoadBaseObjectStats_QKey(vo
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSSaveLoadBaseObjectStats_QKey
 
 // @f4 0x140d05830
-namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats {
 void* BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05840
 namespace ns_BSTHashMapBase_QSize_TESForm {
@@ -3682,7 +3672,6 @@ int BSTHashMapBase_QSize_TESForm(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace ns_BSTHashMapBase_QSize_TESForm
 
 // @f4 0x140d05850
-namespace ns_BSTScatterTableBase_QSizeImpl_TESForm {
 struct Record
 {
     unsigned int unk00;
@@ -3693,7 +3682,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_TESForm(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_TESForm
 
 // @f4 0x140d05860
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSFormChanges {
@@ -4371,7 +4359,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs
 
 // @f4 0x142a9d8f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadStructs {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4379,7 +4366,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadStructs
 
 // @f4 0x142a9d900
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs {

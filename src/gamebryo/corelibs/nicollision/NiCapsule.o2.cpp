@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bfe3b0
-namespace ns_NiCapsule_LoadBinary {
 // Stand-in for the accumulator object reached through parameter 2 at offset 0x398.
 // Only vtable slot 5 (byte 0x28) and the 64-bit running total at +0x08 are used;
 // the class is never constructed, so no vftable is emitted.
@@ -161,10 +160,8 @@ void NiCapsule_LoadBinary(State* self, Arg* arg)
     Accumulator* acc = arg->field398;
     acc->total += acc->v05(&self->field18, 4);
 }
-}   // namespace ns_NiCapsule_LoadBinary
 
 // @f4 0x141bfe400
-namespace ns_NiCapsule_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -200,4 +197,3 @@ void Record::NiCapsule_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_NiCapsule_SaveBinary

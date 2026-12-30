@@ -204,7 +204,6 @@ uint64_t NiBezFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 }   // namespace ns_NiBezFloatKey_SaveBinary
 
 // @f4 0x141c4afb0
-namespace ns_NiBezFloatKey_Copy {
 // Same code as 0x141d28110 (matched). Original name unknown.
 
 struct FourU32 {
@@ -220,7 +219,6 @@ void NiBezFloatKey_Copy(FourU32* dst, const FourU32* src) {
     dst->c = src->c;
     dst->d = src->d;
 }
-}   // namespace ns_NiBezFloatKey_Copy
 
 // @f4 0x141c4b070
 namespace ns_NiBezFloatKey_DeleteArray {

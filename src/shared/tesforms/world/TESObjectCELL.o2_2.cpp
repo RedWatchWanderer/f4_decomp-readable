@@ -136,12 +136,10 @@ uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_BSLeafAnimNode_getPtr
 
 // @f4 0x1403df280
-namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getPtr {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffc;
 }
-}   // namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getPtr
 
 // @f4 0x1403df290
 namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo {
@@ -440,7 +438,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL
 
 // @f4 0x1429cbf70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL {
 // Padded rows of the global orientation matrix, four floats per row.
 extern float Scaleform_Render_Matrix3x4_float_Identity[12];
 
@@ -454,7 +451,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL()
     memset(&Scaleform_Render_Matrix3x4_float_Identity[8], 0, 4 * sizeof(float));
     Scaleform_Render_Matrix3x4_float_Identity[10] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL
 
 // @f4 0x1429cbfc0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL();

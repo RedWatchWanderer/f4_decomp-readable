@@ -10,7 +10,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a5620
-namespace ns_GameScript_BindBGSAssociationTypeTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +19,6 @@ void GameScript_BindBGSAssociationTypeTypeToScript(Holder* holder)
 {
     holder->sink->Report(127, "AssociationType");
 }
-}   // namespace ns_GameScript_BindBGSAssociationTypeTypeToScript
 
 // @f4 0x142ad64b0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSAssociationTypeBindings {

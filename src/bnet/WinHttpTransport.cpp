@@ -447,7 +447,6 @@ uint32_t BlockReader::bnet_WinHttpTransport_GetChunkSize(uint64_t block) throw()
 }   // namespace ns_bnet_WinHttpTransport_GetChunkSize
 
 // @f4 0x1426b7b90
-namespace ns_bnet_WinHttpTransport_GetProgress {
 template <class T>
 inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }
 
@@ -504,7 +503,6 @@ float Secondary::bnet_WinHttpTransport_GetProgress()
     }
     return result;
 }
-}   // namespace ns_bnet_WinHttpTransport_GetProgress
 
 // @f4 0x1426b7e40
 namespace ns_bnet_WinHttpTransport_OnDataAvailable {

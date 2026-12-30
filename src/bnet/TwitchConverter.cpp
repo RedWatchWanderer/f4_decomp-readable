@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426c4e50
-namespace ns_bnet_TwitchConverter_CreateTwitchAccountData {
 namespace bnet {
 class ElementNode;
 enum BNetError : unsigned __int64 {
@@ -141,4 +140,3 @@ TwitchAccountPtr bnet::TwitchConverter::CreateTwitchAccountData(const ElementNod
     handle.account = 0;
     return TwitchAccountPtr(account, handle.deleter);
 }
-}   // namespace ns_bnet_TwitchConverter_CreateTwitchAccountData

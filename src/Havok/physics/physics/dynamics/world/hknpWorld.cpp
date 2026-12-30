@@ -5781,7 +5781,6 @@ void hknpWorldEx_removeBodiesWhichLeftTheBroadPhase(hknpWorld* world, void*, con
 }   // namespace ns_hknpWorldEx_removeBodiesWhichLeftTheBroadPhase
 
 // @f4 0x1414c5340
-namespace ns_hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase {
 // Default transform vector shared by the engine's transform tables.
 extern const float g_vectorfConstants_2_m128_f32_0[4];
 
@@ -5803,7 +5802,6 @@ void SetIndexedTransformAndState(void* owner, void* reserved, ElementHandle* han
     hknpWorld_setBodyVelocity(owner, handle->index, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
     hknpWorld_setBodyMotionProperties(owner, handle->index, 3);
 }
-}   // namespace ns_hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase
 
 // @f4 0x1414c5390
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
@@ -5933,7 +5931,6 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
 }   // namespace ns_setupModifierManager
 
 // @f4 0x1414c57a0
-namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_hknpWorld {
 // isCollisionEnabled_2_hknpShapeCastQuery_hknpWorld: sends a pair of messages to the sender's target through its virtual at +0x28 (kind 2): one built from
 // the sender's own key and extra value with the given data, the other from the given key, data and extra value; the
 // flag goes over inverted. True when there is no target or the target accepts. The sender, the target and the message
@@ -5996,7 +5993,6 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_hknpWorld(const MessageData
     }
     return true;
 }
-}   // namespace ns_isCollisionEnabled_2_hknpShapeCastQuery_hknpWorld
 
 // @f4 0x1414c5880
 namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_hknpWorld {
@@ -12637,7 +12633,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hkRefPtr_hknpInternalCommandProcessor_dtor
 
 // @f4 0x1414cc870
-namespace ns_hkRefPtr_hknpMaterialLibrary_dtor {
 struct RefObject {
     virtual void unk00() {}
     virtual void unk08() {}
@@ -12676,7 +12671,6 @@ void hkRefPtr_hknpMaterialLibrary_dtor(PointerHolder* holder)
         object->release();
     holder->object = nullptr;
 }
-}   // namespace ns_hkRefPtr_hknpMaterialLibrary_dtor
 
 // @f4 0x1414cc8d0
 namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_dtor {
@@ -18642,7 +18636,6 @@ void hkSignal2_hknpWorld_hknpMotionManager_fire(uint64_t* head, void* a, void* b
 }   // namespace ns_hkSignal2_hknpWorld_hknpMotionManager_fire
 
 // @f4 0x1414d1050
-namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire {
 struct ListNode_1414d1050;
 
 struct ListNodeVtbl_1414d1050 {
@@ -18683,7 +18676,6 @@ void hkSignal2_hknpWorld_hknpSolverData_fire(uint64_t* head, void* a, void* b)
     }
     *head &= ~(uint64_t)3;
 }
-}   // namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire
 
 // @f4 0x1414d1120
 namespace ns_hkSignal2_fire_hknpWorld {
@@ -20801,7 +20793,6 @@ void hknpBodyManager::destroyBody(hknpBodyId bodyId)
 }   // namespace ns_hknpBodyManager_destroyBody
 
 // @f4 0x1414d3240
-namespace ns_hknpConstraintManager_destroyConstraint {
 struct ConstraintId
 {
     unsigned int m_value;
@@ -20840,7 +20831,6 @@ void hknpConstraintManager_destroyConstraint(ConstraintManager* manager, Constra
     ++manager->m_numDestroyedConstraints;
     --manager->m_numAllocatedConstraints;
 }
-}   // namespace ns_hknpConstraintManager_destroyConstraint
 
 // @f4 0x1414d3290
 namespace ns_hknpSetShapeKeyACdDetector_destructAndKillJacobian {
@@ -22581,7 +22571,6 @@ void hkFlags_hknpConstraint_FlagsEnum_unsigned_char_orWith(uint8_t* flags, uint8
 }
 
 // @f4 0x1414d4600
-namespace ns_hknpMotionManager_overrideCellIndexInternal {
 struct UnknownRecord
 {
     int unk00;
@@ -22607,7 +22596,6 @@ void hknpMotionManager_overrideCellIndexInternal(UnknownRecord* record, unsigned
 {
     record->unk3e = value;
 }
-}   // namespace ns_hknpMotionManager_overrideCellIndexInternal
 
 // @f4 0x1414d4610
 class hkOstream;

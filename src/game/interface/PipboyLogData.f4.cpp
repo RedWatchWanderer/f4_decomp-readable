@@ -8,7 +8,6 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 
 // @f4 0x140c1d900
-namespace ns_PipboyLogData_PopulateStatsVisitor_Visit {
 // src: PC_PDB_2019 0x140c1d900
 // PipboyLogData::PopulateStatsVisitor::Visit
 
@@ -261,4 +260,3 @@ BSContainer::ForEachResult PipboyLogData::PopulateStatsVisitor::Visit(const BSFi
 	}
 	return BSContainer::kContinue;
 }
-}   // namespace ns_PipboyLogData_PopulateStatsVisitor_Visit

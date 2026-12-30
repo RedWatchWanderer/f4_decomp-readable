@@ -59,7 +59,6 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_ExternalAccountInfo_
 }   // namespace ns_bnet_UniquePtr_StaticCast_ExternalAccountInfo_BaseCallback
 
 // @f4 0x1426cf4f0
-namespace ns_bnet_UniquePtr_operator_assign_Entitlements {
 struct CallbackOwnedPointer {
     typedef void (*Release)(void*);
 
@@ -87,7 +86,6 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
     source->object = nullptr;
     return destination;
 }
-}   // namespace ns_bnet_UniquePtr_operator_assign_Entitlements
 
 // @f4 0x1426dbf60
 namespace ns_bnet_UniquePtr_StaticCast_CdpAuthenticationResult_BaseCallback {

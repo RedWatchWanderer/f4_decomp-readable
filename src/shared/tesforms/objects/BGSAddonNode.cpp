@@ -857,7 +857,6 @@ void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortableArray* array, 
 }   // namespace ns_ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e2870
-namespace ns_BSCRC32_CRC_BGSAddonNodeSoundHandleExtra {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -869,7 +868,6 @@ uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra(uint64_t* value, uint32_t seed
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e2890
 namespace ns_BSCRC32_CRC_BGSAddonNodeSoundHandleExtra_BSIntToType {
@@ -1336,7 +1334,6 @@ void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9
 
 // @f4 0x1402e2bd0
-namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode {
 
 struct HashTableHeader
 {
@@ -1366,7 +1363,6 @@ bool BSTScatterTableKernel_GetAt_BGSAddonNode(HashTableHeader* table, HashEntry*
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode
 
 // @f4 0x1402e2c40
 namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra {
@@ -2600,7 +2596,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*,
 }
 
 // @f4 0x1402e3fd0
-namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2627,7 +2622,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* ta
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode_2
 
 // @f4 0x1402e4030
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormID {
@@ -2654,7 +2648,6 @@ void* ConcreteFormFactory_BGSAddonNode_97_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormName
 
 // @f4 0x1402e4050
-namespace ns_BGSAddonNode_GetMasterParticleCap {
 // An object with a 16-bit field at offset 0xC0.
 struct Object1402e4050 {
     uint8_t unk000[0xC0];
@@ -2668,10 +2661,8 @@ uint16_t Object1402e4050::BGSAddonNode_GetMasterParticleCap()
 {
     return unkC0;
 }
-}   // namespace ns_BGSAddonNode_GetMasterParticleCap
 
 // @f4 0x1402e4060
-namespace ns_BSParticleSystemManager_GetMasterParticleSystemManager {
 // A global singleton pointer.
 extern void* BSParticleSystemManager_spInstance;
 
@@ -2680,7 +2671,6 @@ void* BSParticleSystemManager_GetMasterParticleSystemManager()
 {
     return BSParticleSystemManager_spInstance;
 }
-}   // namespace ns_BSParticleSystemManager_GetMasterParticleSystemManager
 
 // @f4 0x1402e4070
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra {
@@ -2755,7 +2745,6 @@ OBJECT_TYPE GetBGSAddonNodeFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1402e4100
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -2773,16 +2762,13 @@ Node140cd2190* BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra(No
         cur = (Node140cd2190*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e4120
-namespace ns_BSTSmartPointer_GetPtr_AddonLoopingSoundEntry {
 // Returns the first field of the object it is given.
 void* BSTSmartPointer_GetPtr_AddonLoopingSoundEntry(void* const* object)
 {
     return *object;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_AddonLoopingSoundEntry
 
 // @f4 0x1402e4130
 namespace ns_BGSAddonNodeSoundHandleExtra_GetRTTI {
@@ -2865,7 +2851,6 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e4270
-namespace ns_BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra {
 
 struct HashTableHeader_1402e4270
 {
@@ -2895,7 +2880,6 @@ bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHe
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e42e0
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra {

@@ -325,7 +325,6 @@ void NiObjectNET::NiObjectNET_SaveBinary(NiStream* stream)
 }   // namespace ns_NiObjectNET_SaveBinary
 
 // @f4 0x141b976f0
-namespace ns_NiObjectNET_IsEqual {
 extern "C" bool NiObject_IsEqual(void* self, void* other);
 extern "C" int NiTimeController_ItemsInList(void* self);
 
@@ -371,7 +370,6 @@ extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* other)
     }
     return true;
 }
-}   // namespace ns_NiObjectNET_IsEqual
 
 // @f4 0x141b977b0
 namespace ns_NiObjectNET_dtor {
@@ -779,7 +777,6 @@ void Holder::NiObjectNET_SetControllers(RefObject* other)
 }   // namespace ns_NiObjectNET_SetControllers
 
 // @f4 0x141b97d20
-namespace ns_NiObjectNET_RemoveAllControllers {
 class DispatchInterface141b97d20_1d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -800,7 +797,6 @@ void NiObjectNET_RemoveAllControllers(uint64_t self)
     reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->Invoke();
     return;
 }
-}   // namespace ns_NiObjectNET_RemoveAllControllers
 
 // @f4 0x141b97d50
 namespace ns_NiObjectNET_InsertExtraData {
@@ -905,7 +901,6 @@ void NiObjectNET_PostLinkObject(void)
 }
 
 // @f4 0x141b97e70
-namespace ns_NiObjectNET_ProcessClone {
 class Cloning_141b97e70;
 
 class Child_141b97e70
@@ -971,7 +966,6 @@ void NiProperty::NiObjectNET_ProcessClone(Cloning_141b97e70* cloning)
     if (child)
         child->Clone(cloning);
 }
-}   // namespace ns_NiObjectNET_ProcessClone
 
 // @f4 0x141b97ec0
 namespace ns_NiObjectNET_MoveExtraDataFrom {
@@ -1042,7 +1036,6 @@ void* BSStaticStringT_256_operator_add_assign(void* apThis)
 }
 
 // @f4 0x141b98000
-namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign {
 extern "C" {
 bool __fastcall BSStringT_char_256_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -1095,7 +1088,6 @@ BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
     }
     return *this;
 }
-}   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign
 
 // @f4 0x141b98190
 namespace ns_NiObjectNET_scalar_deleting_dtor {
@@ -1124,7 +1116,6 @@ const NiRTTI* NiObjectNET::GetRTTI() const
 }   // namespace ns_NiObjectNET_GetRTTI
 
 // @f4 0x141b98390
-namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_QLength {
 struct NameHolder
 {
     char pad[0x100];
@@ -1140,7 +1131,6 @@ uint64_t NameHolder::BSStringT_char_256_FixedLengthMemoryManagementPol_QLength()
         return (uint32_t)strlen(name);
     return length;
 }
-}   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_QLength
 
 // @f4 0x142aee9f0
 struct TypeRegistration;

@@ -96,23 +96,18 @@ void Object::BGSBipedObjectForm_InitializeDataComponent()
 }   // namespace ns_BGSBipedObjectForm_InitializeDataComponent
 
 // @f4 0x140138a20
-namespace ns_BGSBipedObjectForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSBipedObjectForm_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSBipedObjectForm_ClearDataComponent
 
 // @f4 0x140138a30
-namespace ns_BGSBipedObjectForm_InitComponent {
 // Does nothing (an empty override or callback).
 void BGSBipedObjectForm_InitComponent()
 {
 }
-}   // namespace ns_BGSBipedObjectForm_InitComponent
 
 // @f4 0x140138a40
-namespace ns_BGSBipedObjectForm_CopyComponent {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char BGSBipedObjectForm_RTTI_Type_Descriptor[];
@@ -128,10 +123,8 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
     return;
 }
-}   // namespace ns_BGSBipedObjectForm_CopyComponent
 
 // @f4 0x140138a90
-namespace ns_BGSBipedObjectForm_FillsMatchingBipedSlots {
 // An object with a 32-bit mask at +0x8.
 struct MaskHolder
 {
@@ -146,10 +139,8 @@ bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& a_
 {
 	return (m_mask & a_other.m_mask) != 0;
 }
-}   // namespace ns_BGSBipedObjectForm_FillsMatchingBipedSlots
 
 // @f4 0x140138aa0
-namespace ns_BGSBipedObjectForm_FillsBipedSlot {
 // A 32-bit set at +0x08.  src: reasoned name
 struct BitSet {
     char unknown000[8];
@@ -164,10 +155,8 @@ bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int bit) const
         return false;
     return (bits & (1 << bit)) ? true : false;
 }
-}   // namespace ns_BGSBipedObjectForm_FillsBipedSlot
 
 // @f4 0x140138ac0
-namespace ns_BGSBipedObjectForm_SetFillsBipedSlot {
 extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, uint8_t r8b)
 {
     struct TargetStruct {
@@ -187,10 +176,8 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, ui
         target->value &= ~mask;
     }
 }
-}   // namespace ns_BGSBipedObjectForm_SetFillsBipedSlot
 
 // @f4 0x140138af0
-namespace ns_BGSBipedObjectForm_GetFormAsBipedObject {
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
 void* SelectSubObject(void* self)
@@ -209,7 +196,6 @@ void* SelectSubObject(void* self)
     }
     return result;
 }
-}   // namespace ns_BGSBipedObjectForm_GetFormAsBipedObject
 
 // @f4 0x140138b20
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
@@ -232,14 +218,12 @@ void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
 }
 
 // @f4 0x140138b50
-namespace ns_BGSBipedObjectForm_lambda_feeadc0a_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBipedObjectForm_lambda_feeadc0a_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSBipedObjectForm_lambda_feeadc0a_ctor
 
 // @f4 0x140138b60
 namespace ns_BGSBipedObjectForm_lambda_feeadc0a_operator_call {
@@ -385,14 +369,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBip
 }
 
 // @f4 0x1429aa7f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSBipedObjectForm {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSBipedObjectForm(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSBipedObjectForm
 
 // @f4 0x1429aa800
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm {
@@ -448,7 +430,6 @@ void init_DEG_1_BGSBipedObjectForm()
 }   // namespace ns_init_DEG_1_BGSBipedObjectForm
 
 // @f4 0x1429aa870
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm {
 extern unsigned char EmptyIdentifierSC_BGSBipedObjectForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -456,7 +437,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBipedObjectForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm
 
 // @f4 0x1429aa880
 extern float fHk2BSScaleSC_BGSBipedObjectForm;

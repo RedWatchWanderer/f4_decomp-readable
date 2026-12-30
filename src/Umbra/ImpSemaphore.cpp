@@ -43,7 +43,6 @@ void Umbra_ImpSemaphore_dtor(HANDLE* handle)
 }
 
 // @f4 0x14291c630
-namespace ns_Umbra_ImpSemaphore_checkDown {
 extern "C" {
     typedef uint32_t (__stdcall *PFN_WaitForSingleObject)(void* hHandle, uint32_t dwMilliseconds);
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
@@ -56,10 +55,8 @@ bool Umbra_ImpSemaphore_checkDown(void* param_rcx)
 
     return (result == 0);
 }
-}   // namespace ns_Umbra_ImpSemaphore_checkDown
 
 // @f4 0x14291cc60
-namespace ns_Umbra_ImpSemaphore_tryDown {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
 struct Event
@@ -73,4 +70,3 @@ bool Event::Umbra_ImpSemaphore_tryDown(unsigned long milliseconds)
 {
     return WaitForSingleObject(handle, milliseconds) == 0;
 }
-}   // namespace ns_Umbra_ImpSemaphore_tryDown

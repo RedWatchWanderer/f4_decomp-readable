@@ -1684,7 +1684,6 @@ RecordArray* BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_ctor(RecordArray*
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1416a9b40
-namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1697,7 +1696,6 @@ void* BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1416a9d00
 namespace ns_LoadedIdleAnimData_ctor {
@@ -2339,7 +2337,6 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
 }   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton
 
 // @f4 0x1416aa470
-namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2 {
 void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2363,7 +2360,6 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2
 
 // @f4 0x1416aa5e0
 namespace ns_AnimationFileManagerSingleton_scalar_deleting_dtor {

@@ -14179,7 +14179,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BoneBaseScales() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BoneBaseScales
 
 // @f4 0x1406103c0
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -14197,7 +14196,6 @@ void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Remove(void* storage
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140610420
 namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Remove {

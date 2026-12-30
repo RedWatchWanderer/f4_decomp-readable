@@ -4,7 +4,6 @@
 
 // @f4 0x141ab3590
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_constructSchurMatrix_hkMatrix3d {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141ab3590
@@ -45,5 +44,4 @@ void constructSchurMatrix(const hkMatrix3d& M, int p, int q, Schur* S)
         S->m_s = 0.0;
     }
 }
-}   // namespace ns_constructSchurMatrix_hkMatrix3d
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

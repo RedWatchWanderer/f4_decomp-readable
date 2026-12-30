@@ -51,7 +51,6 @@ bool Sky_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
 }   // namespace ns_Sky_lambda_4b841932_operator_call
 
 // @f4 0x14064bdf0
-namespace ns_Sky_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -75,10 +74,8 @@ int Sky_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     }
     return true;
 }
-}   // namespace ns_Sky_lambda_b4f61d57_operator_call
 
 // @f4 0x14064be50
-namespace ns_Sky_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -103,10 +100,8 @@ int Sky_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ite
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_Sky_lambda_8070c6ed_operator_call
 
 // @f4 0x14064bec0
-namespace ns_SkySound_HandleCheckTime {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
 struct Cls {
@@ -129,10 +124,8 @@ extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t delta)
     }
     return false;
 }
-}   // namespace ns_SkySound_HandleCheckTime
 
 // @f4 0x14064d240
-namespace ns_Sky_StartSkyBlend {
 // One 0xE4-byte block.  src: reasoned name
 struct BlockE4
 {
@@ -222,7 +215,6 @@ void Sky_StartSkyBlend(InitObject* self)
     self->m_fField38 = 1.0e-5f;
     self->m_ui394 |= 0x800000;
 }
-}   // namespace ns_Sky_StartSkyBlend
 
 // @f4 0x14064d540
 // src: REASONED sets or clears one field bit according to the requested state.

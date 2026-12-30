@@ -366,7 +366,6 @@ void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<c
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
 // @f4 0x140781ee0
-namespace ns_Find_NavMeshSearchClosePoint {
 int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -380,7 +379,6 @@ int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint
     }
     return idx;
 }
-}   // namespace ns_Find_NavMeshSearchClosePoint
 
 // @f4 0x140781f30
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper {
@@ -1076,7 +1074,6 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint
 
 // @f4 0x140782b40
-namespace ns_AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_ctor {
 extern "C" {
     void memset_2(void* dest, void* src, size_t count);
 }
@@ -1113,7 +1110,6 @@ void* AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_ctor(void* sel
 
     return self;
 }
-}   // namespace ns_AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_ctor
 
 // @f4 0x140782b70
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor {
@@ -2891,7 +2887,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNav
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x140784220
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
     void* m_value;
@@ -2899,7 +2894,6 @@ struct Obj {
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 64); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate
 
 // @f4 0x140784230
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint_2 {
@@ -3353,7 +3347,6 @@ bool NavmeshSearchHighLevelSolutionFilter::CanCrossEdge(const NavmeshSearchTrave
 }   // namespace ns_NavmeshSearchHighLevelSolutionFilter_CanCrossEdge
 
 // @f4 0x140784760
-namespace ns_NavmeshSearchLedgeFilter_CanCrossEdge {
 // Asks which state one of an object's entries is in, and answers whether it is in one of the three
 // states this caller takes to mean the same thing: the entry does not apply here at all, or it is
 // in the lowest state, or in the third.  Any other state is refused.  Everything the answer turns on
@@ -3380,7 +3373,6 @@ bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* hold
 
     return state == -1 || state == 0 || state == 2;
 }
-}   // namespace ns_NavmeshSearchLedgeFilter_CanCrossEdge
 
 // @f4 0x1407847b0
 namespace ns_BSNavmeshFlagFilters_CanTraverse {
@@ -3949,7 +3941,6 @@ bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(c
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x140784e90
-namespace ns_BSNavmesh_GetKey {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3963,7 +3954,6 @@ uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
     return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
 }
-}   // namespace ns_BSNavmesh_GetKey
 
 // @f4 0x140784ee0
 namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint {

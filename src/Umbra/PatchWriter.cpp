@@ -44,7 +44,6 @@ bool Umbra_PatchWriter_finish(uint64_t *argument1)
 }   // namespace ns_Umbra_PatchWriter_finish
 
 // @f4 0x14291d500
-namespace ns_Umbra_PatchWriter_patch {
 namespace Umbra
 {
 class OutputStream
@@ -74,10 +73,8 @@ bool PatchWriter::patch(const void* location, const void* target)
     return m_stream->write(record, sizeof(record)) == sizeof(record);
 }
 }
-}   // namespace ns_Umbra_PatchWriter_patch
 
 // @f4 0x14291d560
-namespace ns_Umbra_PatchWriter_patch_int {
 struct Params {
     uint32_t a;
     uint32_t b;
@@ -95,4 +92,3 @@ bool Umbra_PatchWriter_patch(Obj* self, uint32_t edx, uint32_t r8, uint32_t r9, 
     Inner* inner = self->inner;
     return ((uint32_t (*)(Inner*, Params*, uint32_t))inner->vtable[1])(inner, &p, 12) == 12;
 }
-}   // namespace ns_Umbra_PatchWriter_patch_int

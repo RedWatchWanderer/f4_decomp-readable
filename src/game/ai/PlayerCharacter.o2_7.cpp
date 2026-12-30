@@ -527,7 +527,6 @@ int Lambda::PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* cons
 }
 
 // @f4 0x140ec68b0
-namespace ns_PlayerCharacter_lambda_505fc073_operator_call {
 extern "C" float bhkNPCollisionObject_GetMass(void* self);
 
 struct Obj {
@@ -547,10 +546,8 @@ extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* ar
     }
     return 0;
 }
-}   // namespace ns_PlayerCharacter_lambda_505fc073_operator_call
 
 // @f4 0x140ec6920
-namespace ns_PlayerCharacter_lambda_91616393_operator_call {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -603,7 +600,6 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     result = 1;
     return result;
 }
-}   // namespace ns_PlayerCharacter_lambda_91616393_operator_call
 
 // @f4 0x140ec69b0
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
@@ -678,7 +674,6 @@ int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apArg
 }   // namespace ns_PlayerCharacter_lambda_e76a39da_operator_call
 
 // @f4 0x140ec6ff0
-namespace ns_PlayerCharacter_lambda_50357a28_operator_call {
 // The shared state pointer.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
@@ -722,4 +717,3 @@ bool PlayerCharacter_lambda_50357a28_operator_call(Owner* owner, Argument* argum
 
     return owner->m_state00->m_bit3 != 0;
 }
-}   // namespace ns_PlayerCharacter_lambda_50357a28_operator_call

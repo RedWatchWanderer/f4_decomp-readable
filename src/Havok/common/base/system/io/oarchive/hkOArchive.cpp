@@ -122,7 +122,6 @@ void hkOArchive::write8u(uint8_t u) {
 }   // namespace ns_hkOArchive_write8
 
 // @f4 0x1417c5950
-namespace ns_hkOArchive_write8u {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void hkOArchive_write8u(int64_t self,uint8_t u)
@@ -131,7 +130,6 @@ void hkOArchive_write8u(int64_t self,uint8_t u)
   ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr), (uint64_t)(&u), (uint64_t)(1));
   return;
 }
-}   // namespace ns_hkOArchive_write8u
 
 // @f4 0x1417c5980
 namespace ns_hkOArchive_write16 {

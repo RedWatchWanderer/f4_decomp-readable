@@ -98,7 +98,6 @@ int NiPosKey_CreateFromStream()
 }   // namespace ns_NiPosKey_CreateFromStream
 
 // @f4 0x141c2e5f0
-namespace ns_NiPosKey_LoadBinary {
 struct Object;
 
 struct Member4_Object
@@ -120,19 +119,15 @@ void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiAnimationKey_LoadBinary();
 	NiPoint3_LoadBinary(&apThis->k4, auiArg1);
 }
-}   // namespace ns_NiPosKey_LoadBinary
 
 // @f4 0x141c2e630
-namespace ns_NiPosKey_SaveToStream {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_SaveToStream()
 {
 }
-}   // namespace ns_NiPosKey_SaveToStream
 
 // @f4 0x141c2e640
-namespace ns_NiPosKey_SaveBinary {
 struct Arg1;
 
 struct Member4_Arg1
@@ -154,7 +149,6 @@ void NiPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiAnimationKey_SaveBinary();
 	NiPoint3_SaveBinary(&apArg1->k4, auiArg0);
 }
-}   // namespace ns_NiPosKey_SaveBinary
 
 // @f4 0x141c2ebf0
 namespace ns_NiPosKey_GenInterpDefault {
@@ -219,31 +213,25 @@ void* NiPosKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiPosKeyautoloader_ctor
 
 // @f4 0x141c2ecf0
-namespace ns_NiPosKey_ComputeMaxCurvature {
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
-}   // namespace ns_NiPosKey_ComputeMaxCurvature
 
 // @f4 0x141c2ed00
-namespace ns_NiPosKey_Copy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_Copy()
 {
 }
-}   // namespace ns_NiPosKey_Copy
 
 // @f4 0x141c2ed10
-namespace ns_NiPosKey_CreateArray {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiPosKey_CreateArray()
 {
     return 0;
 }
-}   // namespace ns_NiPosKey_CreateArray
 
 // @f4 0x141c2ed20
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -253,13 +241,11 @@ void NiPosKey_DeleteArray()
 }
 
 // @f4 0x141c2ed30
-namespace ns_NiPosKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiPosKey_FillDerivedVals
 
 // @f4 0x141c2ed70
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -298,7 +284,6 @@ void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKe
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x142af1340
-namespace ns_init_NiPosKey_ms_fSampleDelta {
 extern int32_t NiPosKey_ms_iSampleSize;
 extern float real_3f800000;
 extern float NiPosKey_ms_fSampleDelta;
@@ -308,7 +293,6 @@ void init_NiPosKey_ms_fSampleDelta()
 {
     NiPosKey_ms_fSampleDelta = real_3f800000 / static_cast<float>(NiPosKey_ms_iSampleSize);
 }
-}   // namespace ns_init_NiPosKey_ms_fSampleDelta
 
 // @f4 0x142af1360
 namespace ns_init_NiPosKey_ms_kDefault {

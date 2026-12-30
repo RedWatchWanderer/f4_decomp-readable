@@ -383,7 +383,6 @@ bool BSStream::Save(const char* name) throw()
 }   // namespace ns_BSStream_Save_char
 
 // @f4 0x141ce01a0
-namespace ns_BSStream_Load_uint64 {
 void NiStream_Load_uint64();
 
 void BSStream_Load_uint64(void)
@@ -391,10 +390,8 @@ void BSStream_Load_uint64(void)
     NiStream_Load_uint64();
     return;
 }
-}   // namespace ns_BSStream_Load_uint64
 
 // @f4 0x141ce01b0
-namespace ns_BSStream_Save_uint64 {
 void NiStream_Save_uint64();
 
 void BSStream_Save_uint64(void)
@@ -402,7 +399,6 @@ void BSStream_Save_uint64(void)
     NiStream_Save_uint64();
     return;
 }
-}   // namespace ns_BSStream_Save_uint64
 
 // @f4 0x141ce01c0
 void NiStream_Load_NiBinaryStream();
@@ -1457,7 +1453,6 @@ extern "C" void BSReference_dtor(void* self)
 }   // namespace ns_BSReference_dtor
 
 // @f4 0x141ce13e0
-namespace ns_BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign {
 class DispatchInterface_21 {
 public:
 
@@ -1477,7 +1472,6 @@ uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(u
     reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(1);
     return self;
 }
-}   // namespace ns_BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign
 
 // @f4 0x141ce1410
 namespace ns_NiPointer_BSNodeReferences_operator_assign {

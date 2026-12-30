@@ -5,7 +5,6 @@
 #include "types/BSGrabIKNote.h"
 
 // @f4 0x141c48540
-namespace ns_BSGrabIKNote_IsEqual {
 
 // BSAnimNote::IsEqual // src: PDB 1.10.155
 bool BSAnimNote_IsEqual(void* pThis, NiObject* apObject);
@@ -20,4 +19,3 @@ bool BSGrabIKNote_IsEqual(BSGrabIKNote* pThis, NiObject* apObject)
         && pThis->fGain == pOther->fGain
         && pThis->eState == pOther->eState;
 }
-}   // namespace ns_BSGrabIKNote_IsEqual

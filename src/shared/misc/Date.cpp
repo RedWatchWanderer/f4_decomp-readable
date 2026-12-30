@@ -88,15 +88,12 @@ Object* Date_ctor_2(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Date_ctor_2
 
 // @f4 0x1401ce3a0
-namespace ns_Date_dtor {
 // Does nothing (an empty override or callback).
 void Date_dtor()
 {
 }
-}   // namespace ns_Date_dtor
 
 // @f4 0x1401ce3b0
-namespace ns_Date_GetDate {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint16_t value;
@@ -104,10 +101,8 @@ struct Owner {
 
 // Reads the value through argument 1.
 uint16_t Date_GetDate(Owner* p) { return p->value; }
-}   // namespace ns_Date_GetDate
 
 // @f4 0x1401ce3c0
-namespace ns_Date_GetYear {
 struct UnkObject {
     uint16_t unk00;
     uint16_t unk02;
@@ -116,7 +111,6 @@ struct UnkObject {
 unsigned int Date_GetYear(UnkObject* self) {
     return self->unk02;
 }
-}   // namespace ns_Date_GetYear
 
 // @f4 0x1401ce3d0
 namespace ns_Date_GetFullDate {
@@ -198,7 +192,6 @@ IndexLocation Date_GetMonth(const unsigned short* value)
 }   // namespace ns_Date_GetMonth
 
 // @f4 0x1401ce470
-namespace ns_Date_GetDayOfTheWeek {
 // Reasoned: the day of the week of the stored day count.
 struct Date_GetDayOfTheWeek_Date
 {
@@ -210,7 +203,6 @@ uint16_t Date_GetDayOfTheWeek_Date::Date_GetDayOfTheWeek() const
 {
     return (uint16_t)(days % 7);
 }
-}   // namespace ns_Date_GetDayOfTheWeek
 
 // @f4 0x1401ce4a0
 namespace ns_Date_IsHoliday {
@@ -343,7 +335,6 @@ extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* val)
 }   // namespace ns_Date_operator_eq
 
 // @f4 0x1401ce6e0
-namespace ns_Date_operator_ne {
 extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
 {
     if (self[0] == other[0] && self[1] == other[1])
@@ -353,10 +344,8 @@ extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
 
     return true;
 }
-}   // namespace ns_Date_operator_ne
 
 // @f4 0x1401ce700
-namespace ns_Date_operator_lt {
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_lt_Version
 {
@@ -374,10 +363,8 @@ bool Date_operator_lt_Version::Date_operator_lt(const Date_operator_lt_Version& 
         return false;
     return minor < other.minor ? true : false;
 }
-}   // namespace ns_Date_operator_lt
 
 // @f4 0x1401ce730
-namespace ns_Date_operator_le {
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_le_Version
 {
@@ -395,10 +382,8 @@ bool Date_operator_le_Version::Date_operator_le(const Date_operator_le_Version& 
         return false;
     return minor <= other.minor ? true : false;
 }
-}   // namespace ns_Date_operator_le
 
 // @f4 0x1401ce760
-namespace ns_Date_operator_gt {
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_gt_Version
 {
@@ -416,7 +401,6 @@ bool Date_operator_gt_Version::Date_operator_gt(const Date_operator_gt_Version& 
         return true;
     return minor > other.minor ? true : false;
 }
-}   // namespace ns_Date_operator_gt
 
 // @f4 0x1401ce790
 namespace ns_Date_operator_ge {
@@ -586,7 +570,6 @@ FullDate Date::CalculateFullDate(uint16_t dayOfYear)
 }   // namespace ns_Date_CalculateFullDate
 
 // @f4 0x1401ce9d0
-namespace ns_BSClamp_unsigned_short {
 // src: reasoned — clamps a stored unsigned word to an inclusive interval.
 void ClampStoredWord(uint16_t *value, uint16_t minimum, uint16_t maximum) {
   if (*value > maximum) {
@@ -595,4 +578,3 @@ void ClampStoredWord(uint16_t *value, uint16_t minimum, uint16_t maximum) {
     *value = minimum;
   }
 }
-}   // namespace ns_BSClamp_unsigned_short

@@ -18,7 +18,6 @@
 #include "fields/hkbCharacter.h"
 
 // @f4 0x14187e160
-namespace ns_hkbCharacter_getName {
 struct Owner
 {
     uint64_t unk00;
@@ -81,7 +80,6 @@ void* hkbCharacter_getName(Owner* self, void* result)
     hkStringPtr_ctor(result);
     return result;
 }
-}   // namespace ns_hkbCharacter_getName
 
 // @f4 0x14187e1e0
 namespace ns_hkbCharacter_getSpatialQueryInterface {
@@ -3093,7 +3091,6 @@ void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(RefCountedObject** slo
 }   // namespace ns_hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount
 
 // @f4 0x141881280
-namespace ns_hkRefPtr_hkbHandIkDriver_setAndDontIncrementRefCount {
 // Object whose control word at +8 packs a 16-bit count and a 16-bit flag.
 struct RefObject {
     void** vtable;
@@ -3123,7 +3120,6 @@ void hkRefPtr_hkbHandIkDriver_setAndDontIncrementRefCount(SmartPointer* self, Re
     }
     self->ptr = value;
 }
-}   // namespace ns_hkRefPtr_hkbHandIkDriver_setAndDontIncrementRefCount
 
 // @f4 0x1418812f0
 namespace ns_hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount {

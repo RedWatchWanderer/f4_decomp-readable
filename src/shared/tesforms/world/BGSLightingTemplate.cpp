@@ -167,7 +167,6 @@ int BGSLightingTemplate_GetDataDirectionalXY(Owner* p) { return p->value; }
 }   // namespace ns_BGSLightingTemplate_GetDataDirectionalXY
 
 // @f4 0x140378d50
-namespace ns_BGSLightingTemplate_SetDataDirectionalXY {
 // Reasoned: an angle in degrees, clamped to 360.
 struct BGSLightingTemplate_SetDataDirectionalXY_Object
 {
@@ -181,7 +180,6 @@ void BGSLightingTemplate_SetDataDirectionalXY_Object::BGSLightingTemplate_SetDat
 {
     angle = degrees > 360 ? 360 : degrees;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataDirectionalXY
 
 // @f4 0x140378d70
 uint32_t BGSLightingTemplate_GetDataDirectionalZ(const unsigned char* object)
@@ -207,7 +205,6 @@ void BGSLightingTemplate_SetDataDirectionalZ_Object::BGSLightingTemplate_SetData
 }   // namespace ns_BGSLightingTemplate_SetDataDirectionalZ
 
 // @f4 0x140378da0
-namespace ns_BGSLightingTemplate_GetDataDirectionalFade {
 // Stand-in for the object this getter reads.
 struct RatioOwnerA0
 {
@@ -226,7 +223,6 @@ float BGSLightingTemplate_GetDataDirectionalFade(RatioOwnerA0* owner)
 {
     return owner->ratio;
 }
-}   // namespace ns_BGSLightingTemplate_GetDataDirectionalFade
 
 // @f4 0x140378db0
 namespace ns_BGSLightingTemplate_SetDataDirectionalFade {
@@ -275,7 +271,6 @@ int BGSLightingTemplate_GetDataFogFar(Owner* p) { return p->value; }
 }   // namespace ns_BGSLightingTemplate_GetDataFogFar
 
 // @f4 0x140378de0
-namespace ns_BGSLightingTemplate_GetDataFogHighNear {
 struct C {
     long long unk00;
     long long unk08;
@@ -304,7 +299,6 @@ unsigned int BGSLightingTemplate_GetDataFogHighNear(C* self)
 {
     return self->unk84;
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogHighNear
 
 // @f4 0x140378df0
 namespace ns_BGSLightingTemplate_GetDataFogHighFar {
@@ -417,7 +411,6 @@ void BGSLightingTemplate_GetDataFogColorHighNear(ColorSource* source, ColorFloat
 }   // namespace ns_BGSLightingTemplate_GetDataFogColorHighNear
 
 // @f4 0x140378f20
-namespace ns_BGSLightingTemplate_GetDataFogColorHighFar {
 void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
     const uint32_t packed = static_cast<const uint32_t*>(self)[34];
     const float scale = 1.0f / 255.0f;
@@ -426,7 +419,6 @@ void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
     out[1] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(static_cast<uint16_t>(packed) >> 8))) * scale;
     out[2] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(packed >> 16))) * scale;
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogColorHighFar
 
 // @f4 0x140378f80
 namespace ns_BGSLightingTemplate_SetDataFogNear {
@@ -493,13 +485,11 @@ float BGSLightingTemplate_GetDataFogHighNearColorScale(const void* self)
 }
 
 // @f4 0x140378ff0
-namespace ns_BGSLightingTemplate_GetDataFogHighFarColorScale {
 float BGSLightingTemplate_GetDataFogHighFarColorScale(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0x9c);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogHighFarColorScale
 
 // @f4 0x140379000
 void BGSLightingTemplate_SetDataFogNearColorScale(void* self, float value)
@@ -522,12 +512,10 @@ void BGSLightingTemplate_SetDataFogHighNearColorScale(void* self, float value)
 }
 
 // @f4 0x140379030
-namespace ns_BGSLightingTemplate_SetDataFogHighFarColorScale {
 void BGSLightingTemplate_SetDataFogHighFarColorScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x9c) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogHighFarColorScale
 
 // @f4 0x140379040
 namespace ns_BGSLightingTemplate_GetDataFogNearPlane {
@@ -663,12 +651,10 @@ float BGSLightingTemplate_GetDataFogHeightRange(const void* self)
 }
 
 // @f4 0x1403790b0
-namespace ns_BGSLightingTemplate_SetDataFogHeightRange {
 void BGSLightingTemplate_SetDataFogHeightRange(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x80) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogHeightRange
 
 // @f4 0x1403790c0
 float BGSLightingTemplate_GetDataFogFarHeightMid(const void* self)
@@ -691,12 +677,10 @@ float BGSLightingTemplate_GetDataFogFarHeightRange(const void* self)
 }
 
 // @f4 0x1403790f0
-namespace ns_BGSLightingTemplate_SetDataFogFarHeightRange {
 void BGSLightingTemplate_SetDataFogFarHeightRange(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xa4) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogFarHeightRange
 
 // @f4 0x140379100
 namespace ns_BGSLightingTemplate_GetDataFogPower {
@@ -1255,7 +1239,6 @@ void* ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName(UnkOb
 }   // namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName
 
 // @f4 0x140379910
-namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectType {
 class LightingTemplateFormFactory
 {
 public:
@@ -1267,7 +1250,6 @@ unsigned int LightingTemplateFormFactory::ConcreteObjectFormFactory_BGSLightingT
 {
     return 87;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectType
 
 // @f4 0x140379920
 namespace ns_BGSDirectionalAmbientLightingColors_QColor {

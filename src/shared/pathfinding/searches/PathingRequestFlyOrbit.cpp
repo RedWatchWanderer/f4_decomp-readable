@@ -99,7 +99,6 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_2(co
 }   // namespace ns_PathingRequestFlyOrbit_ctor_2
 
 // @f4 0x140795b30
-namespace ns_PathingRequestFlyOrbit_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -112,10 +111,8 @@ void* PathingRequestFlyOrbit_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestFlyOrbit_operator_assign
 
 // @f4 0x140795b60
-namespace ns_PathingRequestFlyOrbit_CopyTo {
 struct Object;
 struct Arg1;
 
@@ -141,7 +138,6 @@ void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u164 = apThis->u164;
 	PathingRequestFly_CopyTo();
 }
-}   // namespace ns_PathingRequestFlyOrbit_CopyTo
 
 // @f4 0x140795b90
 namespace ns_PathingRequestFlyOrbit_GetType {
@@ -206,7 +202,6 @@ void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* stream)
 }   // namespace ns_PathingRequestFlyOrbit_Write
 
 // @f4 0x140795c60
-namespace ns_PathingRequestFlyOrbit_Read {
 uint64_t PathingRequestFly_Read();
 class DispatchInterface_22 {
 public:
@@ -233,7 +228,6 @@ uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
     *reinterpret_cast<uint32_t*>(self + 0x164) = value7;
     return value7;
 }
-}   // namespace ns_PathingRequestFlyOrbit_Read
 
 // @f4 0x140795cb0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyOrbit {
@@ -545,7 +539,6 @@ Result1* BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Create()
 
 // @f4 0x140796080
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -556,7 +549,6 @@ void BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy(void*, BS
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a663c0

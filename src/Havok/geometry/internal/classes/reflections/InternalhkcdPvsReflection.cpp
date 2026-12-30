@@ -32,7 +32,6 @@ void hkArrayUtil_destruct_hkcdStaticPvs_BlockHeader() {
 }
 
 // @f4 0x141def0d0
-namespace ns_hkArray_hkcdStaticPvs_BlockHeader_hkContainerHeapAllocator_ctor {
 class hkcdStaticPvs {
 public:
     hkcdStaticPvs(class hkFinishLoadedObjectFlag);
@@ -41,7 +40,6 @@ public:
 hkcdStaticPvs::hkcdStaticPvs(class hkFinishLoadedObjectFlag)
 {
 }
-}   // namespace ns_hkArray_hkcdStaticPvs_BlockHeader_hkContainerHeapAllocator_ctor
 
 // @f4 0x141def0e0
 namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_ctor {

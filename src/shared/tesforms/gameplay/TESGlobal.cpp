@@ -594,7 +594,6 @@ ENUM_FORM_ID GetTESGlobalFactoryFormID(const IFormFactory*)
 }
 
 // @f4 0x1404df670
-namespace ns_ConcreteFormFactory_TESGlobal_11_GetFormName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -603,7 +602,6 @@ struct UnkObject {
 void* ConcreteFormFactory_TESGlobal_11_GetFormName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_TESGlobal_11_GetFormName
 
 // @f4 0x1404df680
 namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectCategory {
@@ -618,14 +616,12 @@ OBJECT_CATEGORY_TYPE GetTESGlobalFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectCategory
 
 // @f4 0x1404df690
-namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName {
 struct ObjectWithPointer8 {
   void *unk00;
   void *pointer8;
 };
 
 void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointer8 *object) { return object->pointer8; }
-}   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName
 
 // @f4 0x1404df6a0
 class IFormFactory;

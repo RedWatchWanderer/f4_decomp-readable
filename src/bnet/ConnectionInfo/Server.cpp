@@ -21,7 +21,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1425f24f0
-namespace ns_bnet_ConnectionInfo_Server_dtor {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct bnet_ConnectionInfo_Server_dtor_Struct
@@ -63,7 +62,6 @@ extern "C" void bnet_ConnectionInfo_Server_dtor(bnet_ConnectionInfo_Server_dtor_
         self->unk10 = 0;
     }
 }
-}   // namespace ns_bnet_ConnectionInfo_Server_dtor
 
 // @f4 0x142620150
 void* bnet_ConnectionInfo_Server_GetUrl(void* value)
@@ -350,11 +348,9 @@ struct Part{void* field000;void* field008;void* field010;void* field018;void* fi
 }   // namespace ns_bnet_ConnectionInfo_Server_operator_eq
 
 // @f4 0x142647050
-namespace ns_bnet_ConnectionInfo_Server_GetProtocol {
 struct Obj {
     char m_pad_0x0[0x244];
     int m_value;
 };
 
 int bnet_ConnectionInfo_Server_GetProtocol(Obj* self) { return self->m_value; }
-}   // namespace ns_bnet_ConnectionInfo_Server_GetProtocol

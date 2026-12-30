@@ -34,7 +34,6 @@
 #include "types/BSNavmesh.h"
 
 // @f4 0x14252a0e0
-namespace ns_IPathSmootherRayCast_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -45,7 +44,6 @@ void IPathSmootherRayCast_dtor(void* self)
 {
     *(void**)self = IPathSmootherRayCast_vftable;
 }
-}   // namespace ns_IPathSmootherRayCast_dtor
 
 // @f4 0x14252a100
 namespace ns_PathSmootherRayCastUsePreferredTris_ctor {
@@ -357,7 +355,6 @@ void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(ElementOwner*
 }   // namespace ns_PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh
 
 // @f4 0x14252a4c0
-namespace ns_PathSmootherActorWidthCast_CheckArcAgainstNavMesh {
 void CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(void** object, void* first, void* second, void* third, void* fourth);
 
 // Calls CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor with the address of a local copy of the object pointer, passing the other four arguments through.
@@ -366,7 +363,6 @@ void PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* object, void* first
     void* target = object;
     CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(&target, first, second, third, fourth);
 }
-}   // namespace ns_PathSmootherActorWidthCast_CheckArcAgainstNavMesh
 
 // @f4 0x14252af20
 namespace ns_PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh {
@@ -472,7 +468,6 @@ void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* object, Arg* arg, E
 }   // namespace ns_BSPathSmootherRayCast_SimpleStraightLineRayCast
 
 // @f4 0x14252b090
-namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -484,7 +479,6 @@ uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast(uint64_t* value, ui
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast
 
 // @f4 0x14252b0b0
 namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSIntToType {
@@ -828,7 +822,6 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14252ccd0
-namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast {
 
 struct TableEntry {
     void* key;
@@ -865,7 +858,6 @@ bool BSTScatterTableKernel_GetAt_BSPathSmootherRayCast(Table* table, TableEntry*
     }
     return hit;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast
 
 // @f4 0x14252cd40
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshTriangle {
@@ -1350,7 +1342,6 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 }   // namespace ns_EdgeFilterFunctor_operator_call
 
 // @f4 0x14252d7d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1372,7 +1363,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, u
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle
 
 // @f4 0x14252d820
 namespace ns_PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor {
@@ -1563,7 +1553,6 @@ Entry* LookupTable::BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(Entry* b
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2
 
 // @f4 0x14252da60
-namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -1593,10 +1582,8 @@ bool BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle(uint8_t* self, const uint64
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle
 
 // @f4 0x14252db00
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle {
 // BSTScatterTableEntry<BSNavmeshTriangle*, uint>: one slot of the hash table.
 struct BSNavmeshTriangleUintEntry {
     void* key;
@@ -1631,7 +1618,6 @@ BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavm
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle
 
 // @f4 0x14252dc80
 namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash {
@@ -1763,12 +1749,10 @@ void* BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey(void* 
 }
 
 // @f4 0x14252ddc0
-namespace ns_BSTScatterTableEntry_QKey_BSNavmeshTriangle {
 void* BSTScatterTableEntry_QKey_BSNavmeshTriangle(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSNavmeshTriangle
 
 // @f4 0x14252ddd0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle {
@@ -1778,7 +1762,6 @@ char *BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle() { return &BSTSca
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle
 
 // @f4 0x14252dde0
-namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -1787,7 +1770,6 @@ struct UnkObject {
 void* BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue
 
 // @f4 0x14252ddf0
 namespace ns_BSTScatterTableEntry_QValue_BSNavmeshTriangle {

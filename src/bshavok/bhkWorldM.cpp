@@ -62,7 +62,6 @@ bhkWorldM::bhkWorldM(hknpWorldCinfo const& arInfo, hkVector4f const& arWorldSize
 }   // namespace ns_bhkWorldM_ctor
 
 // @f4 0x141db52c0
-namespace ns_bhkWorldM_scalar_deleting_dtor {
 struct Object;
 
 struct Object
@@ -91,7 +90,6 @@ void* bhkWorldM_scalar_deleting_dtor(Object* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bhkWorldM_scalar_deleting_dtor
 
 // @f4 0x141db5320
 namespace ns_bhkWorldM_GetRTTI {

@@ -117,7 +117,6 @@ void CalculateTargetTexCoordOffsets(const NiPoint3 *apNormalizedRelativeToEye,
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409beeb0
-namespace ns_PickRandomFromArray {
 // PickRandomFromArray: 38 bytes.
 // src: disasm analysis - array lookup with bitmask
 extern "C" uint32_t BSRandom_UnsignedInt(void*);
@@ -133,7 +132,6 @@ float PickRandomFromArray(SomeClass* this_, uint32_t mask)
     eax &= ebx;
     return this_->array[eax];
 }
-}   // namespace ns_PickRandomFromArray
 
 // @f4 0x1409bf5f0
 namespace ns_SwapEyeTrackingEntry {

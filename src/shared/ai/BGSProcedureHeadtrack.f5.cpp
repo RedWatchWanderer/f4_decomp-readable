@@ -13,7 +13,6 @@
 #include "shared/HandleManager.h"
 
 // @f4 0x14000f4c0
-namespace ns_BGSProcedureHeadtrack_Process {
 // BGSProcedureHeadtrack::Process  // src: PC_PDB_2019 0x14000f4c0
 
 class AIProcess;
@@ -670,4 +669,3 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
         arContext.SetNodeSucceeded();
     }
 }
-}   // namespace ns_BGSProcedureHeadtrack_Process

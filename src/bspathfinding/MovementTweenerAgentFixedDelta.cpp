@@ -313,25 +313,20 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 }   // namespace ns_MovementTweenerAgentFixedDelta_QClassAgentType
 
 // @f4 0x1424f83c0
-namespace ns_MovementTweenerAgentFixedDelta_GetAgentSaveType {
 // Returns the agent's fixed delta index.
 unsigned char MovementTweenerAgentFixedDelta_GetAgentSaveType()
 {
     return 0x13;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_GetAgentSaveType
 
 // @f4 0x1424f83d0
-namespace ns_MovementTweenerAgentFixedDelta_QClassAgentSaveType {
 // Returns the agent's fixed delta index.
 unsigned char MovementTweenerAgentFixedDelta_QClassAgentSaveType()
 {
     return 0x13;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_QClassAgentSaveType
 
 // @f4 0x1424f86c0
-namespace ns_MovementTweenerAgentFixedDelta_SaveGame {
 struct Object;
 class Arg1;
 
@@ -400,7 +395,6 @@ void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* apArg1)
 	apArg1->V1(apThis->f88);
 	apArg1->V1(apThis->f8c);
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_SaveGame
 
 // @f4 0x1424f8840
 namespace ns_MovementTweenerAgentFixedDelta_LoadGame {
@@ -498,7 +492,6 @@ void MovementTweenerAgentFixedDelta::LoadGame(BSPathingStreamRead& arStream)
 }   // namespace ns_MovementTweenerAgentFixedDelta_LoadGame
 
 // @f4 0x1424f89c0
-namespace ns_MovementTweenerAgentFixedDelta_SetCorrectionData {
 struct MovementCorrectionData
 {
     NiPoint3 TargetLocation;
@@ -548,7 +541,6 @@ extern "C" void MovementTweenerAgentFixedDelta_SetCorrectionData(void* thisPtr, 
         arCorrection->fCorrectionEndRotateTime,
         arCorrection->fTotalTime);
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_SetCorrectionData
 
 // @f4 0x1424f8a80
 class MovementTweenerAgentFixedDelta;
@@ -1075,7 +1067,6 @@ void atexit_IMovementSetCorrectionData_TypeString() { BSFixedString_dtor(&IMovem
 }   // namespace ns_atexit_IMovementSetCorrectionData_TypeString
 
 // @f4 0x142c02660
-namespace ns_atexit_autoRegisterMovementTweenerAgentFixedDelta {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1085,7 +1076,6 @@ void atexit_autoRegisterMovementTweenerAgentFixedDelta()
 {
     autoRegisterMovementTweenerAgentFixedDelta = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementTweenerAgentFixedDelta
 
 // @f4 0x142c026b0
 namespace ns_atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString {

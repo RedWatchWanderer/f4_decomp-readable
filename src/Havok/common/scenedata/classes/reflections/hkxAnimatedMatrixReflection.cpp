@@ -225,7 +225,6 @@ void init_hkxAnimatedMatrixClass()
 }
 
 // @f4 0x142aeadf0
-namespace ns_init_hkxAnimatedMatrixClass_Members {
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedMatrixClass_Members_1_m_enum;
 
@@ -233,7 +232,6 @@ void init_hkxAnimatedMatrixClass_Members()
 {
     hkxAnimatedMatrixClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
-}   // namespace ns_init_hkxAnimatedMatrixClass_Members
 
 // @f4 0x142aeae00
 namespace ns_init_hkxAnimatedMatrixTypeInfo {

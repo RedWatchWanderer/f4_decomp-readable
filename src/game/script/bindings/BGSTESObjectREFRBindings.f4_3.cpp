@@ -8,7 +8,6 @@
 // @f4 0x141403c20
 #pragma push_macro("VF_PAD")
 #pragma push_macro("VF_PAD10")
-namespace ns_GameScript_AttachRefHelper {
 // src: PC_PDB_2019 0x141403c20
 
 
@@ -126,6 +125,5 @@ void AttachRefHelper(TESObjectREFR* parent, TESObjectREFR* child) {
         child->AttachToParentRef3D();
     }
 }
-}   // namespace ns_GameScript_AttachRefHelper
 #pragma pop_macro("VF_PAD")
 #pragma pop_macro("VF_PAD10")

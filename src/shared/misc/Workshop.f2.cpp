@@ -2285,7 +2285,6 @@ void Workshop_UpdatePlacementItemTransl(const NiPoint3& position, const Placemen
 }   // namespace ns_Workshop_UpdatePlacementItemTransl
 
 // @f4 0x14020b290
-namespace ns_Workshop_UpdateItemHoldDistance {
 // Steps the current value (Workshop_PlacementItemTranslLS_y) up or down by the step rate (Workshop_fItemHoldDistantSpeed_uValue_str) times `delta`, clamped to the
 // maximum (Workshop_fMaxPushAwayDistance_uValue_str) going up and the minimum (Workshop_fKeepDistanceFromContextCamera) going down, then applies it (Workshop_CheckFreeMovePosition); when
 // applying fails the previous value is restored. Real names unknown.
@@ -2323,7 +2322,6 @@ void Handler::Step(bool increase, float delta)
     if (!Workshop_CheckFreeMovePosition())
         Workshop_PlacementItemTranslLS_y = previous;
 }
-}   // namespace ns_Workshop_UpdateItemHoldDistance
 
 // @f4 0x1402103f0
 namespace ns_Workshop_lambda_fda6ddcd_operator_call {
@@ -3241,7 +3239,6 @@ bool GroundInfo::ClampToGround(const PlacementItemData& item, NiPoint3& position
 }   // namespace ns_Workshop_GroundInfo_ClampToGround
 
 // @f4 0x1402419b0
-namespace ns_Workshop_GroundInfo_CorrectZLocation {
 // The timing block of a timed event (from offset 0x38 of the event).
 struct EventTiming
 {
@@ -3300,7 +3297,6 @@ void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float*
             *time = startTime + duration;
     }
 }
-}   // namespace ns_Workshop_GroundInfo_CorrectZLocation
 
 // @f4 0x140244840
 namespace ns_NiMatrix3_Inverse_Workshop {

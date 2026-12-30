@@ -96,7 +96,6 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
 }   // namespace ns_hkbnpCharacterRigidBodyController_ctor
 
 // @f4 0x1419c04d0
-namespace ns_hkbnpCharacterRigidBodyController_applyVelocityModifiers {
 void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
     hkVector4f const&, hkBinaryReal, float, hkVector4f&);
 
@@ -106,7 +105,6 @@ void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbCon
 {
     hkbnpCharacterController_applyVelocityModifiers(self, ctx, out, vec, br, n, result);
 }
-}   // namespace ns_hkbnpCharacterRigidBodyController_applyVelocityModifiers
 
 // @f4 0x1419c0510
 namespace ns_hkbnpCharacterRigidBodyController_integrate {
@@ -338,7 +336,6 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(Object* apArg1, Objec
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
 
 // @f4 0x1419c0690
-namespace ns_hkbnpCharacterRigidBodyController_checkSupport {
 extern float real_3f800000;
 
 struct SubObject0600
@@ -394,7 +391,6 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32
         *output = context->vector30;
     return enabled;
 }
-}   // namespace ns_hkbnpCharacterRigidBodyController_checkSupport
 
 // @f4 0x1419c06f0
 namespace ns_hkbnpCharacterRigidBodyController_getWorld {

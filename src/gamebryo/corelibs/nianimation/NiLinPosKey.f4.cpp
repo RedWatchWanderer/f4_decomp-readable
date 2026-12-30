@@ -71,7 +71,6 @@ NiAnimationKey* NiLinPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }   // namespace ns_NiLinPosKey_CreateFromStream
 
 // @f4 0x141c4f2d0
-namespace ns_NiLinPosKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -102,7 +101,6 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiLinPosKey_CreateArray
 
 // @f4 0x141c4f3d0
 namespace ns_NiLinPosKey_Insert {

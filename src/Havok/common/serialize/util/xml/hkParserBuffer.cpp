@@ -255,7 +255,6 @@ int hkParserBuffer::read(int size)
 }   // namespace ns_hkParserBuffer_read
 
 // @f4 0x141941cd0
-namespace ns_hkParserBuffer_lexemeCommit {
 struct BufferState {
     uint8_t unk00[0x14];
     int32_t offset;
@@ -280,7 +279,6 @@ void hkParserBuffer_lexemeCommit(BufferState* state)
     }
     state->offset = static_cast<int32_t>(state->end - state->base);
 }
-}   // namespace ns_hkParserBuffer_lexemeCommit
 
 // @f4 0x141941d10
 extern void hkString_memMove(uint64_t, uint64_t, uint32_t);

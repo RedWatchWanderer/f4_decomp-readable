@@ -228,7 +228,6 @@ extern "C" uint32_t PathManagerImpl_Release(Cls* self)
 }   // namespace ns_PathManagerImpl_Release
 
 // @f4 0x1424a6e70
-namespace ns_PathManagerImpl_SendMessageTo {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(void* sub, void* arg);
@@ -266,7 +265,6 @@ void LockedUpdater::UpdateMember(void* arg) {
     AutoLock guard(&lock);
     BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(sub, arg);
 }
-}   // namespace ns_PathManagerImpl_SendMessageTo
 
 // @f4 0x1424ab070
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingTaskData {
@@ -385,7 +383,6 @@ bool BSTScatterTableBase_GetAtImpl_PathingTaskData(HashTable* table, uint64_t* k
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PathingTaskData
 
 // @f4 0x1424ab2e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_PathingTaskData {
 // BSTScatterTableEntry<BSPathingRequest*, BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -420,10 +417,8 @@ BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEn
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PathingTaskData
 
 // @f4 0x1424ab340
-namespace ns_PathManagerServer_GetNextTask {
 // 198 B: spin-locked pop of a refcounted linked-list head with deferred release,
 // guarded unlock (mfence + xchg 0), returning whether a head existed.
 struct Node {
@@ -480,7 +475,6 @@ bool PathManagerServer_GetNextTask(S* self, void* arspTask)
     }
     return had;
 }
-}   // namespace ns_PathManagerServer_GetNextTask
 
 // @f4 0x1424ab460
 namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager {
@@ -575,15 +569,12 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next
 
 // @f4 0x1424ab5f0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PathingTaskData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_PathingTaskData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PathingTaskData
 
 // @f4 0x1424ab600
-namespace ns_PathManagerServer_OpenAttach {
 void PathManagerServer_OpenAttach(void *object) {
   char *bytes = static_cast<char *>(object);
   if (bytes[0x74] == 0) {
@@ -592,7 +583,6 @@ void PathManagerServer_OpenAttach(void *object) {
     bytes[0x74] = 1;
   }
 }
-}   // namespace ns_PathManagerServer_OpenAttach
 
 // @f4 0x1424ab650
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop {
@@ -738,7 +728,6 @@ uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_QAllocSize(const Object* o
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_QAllocSize
 
 // @f4 0x1424ab760
-namespace ns_PathingTaskData_QAttachFailed {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -760,7 +749,6 @@ struct UnkObject {
 unsigned int PathingTaskData_QAttachFailed(UnkObject* self) {
     return self->unk6C;
 }
-}   // namespace ns_PathingTaskData_QAttachFailed
 
 // @f4 0x1424ab770
 namespace ns_BSTHashMapBase_QContainsKey_BSPathingRequest {
@@ -781,7 +769,6 @@ void BSTHashMapBase_QContainsKey_BSPathingRequest(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSPathingRequest
 
 // @f4 0x1424ab780
-namespace ns_BSTScatterTableKernel_QContainsKey_BSPathingRequest {
 
 struct HashTableHeader
 {
@@ -811,7 +798,6 @@ bool BSTScatterTableKernel_QContainsKey_BSPathingRequest(HashTableHeader* table,
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSPathingRequest
 
 // @f4 0x1424ab7f0
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest {
@@ -954,7 +940,6 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release
 
 // @f4 0x1424abb70
-namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove {
 // BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
 union SmallArrayBuffer {
     unsigned char InternalA[8];
@@ -1006,7 +991,6 @@ void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove(BSTArra
         pThis->Base.size -= aiHowMany;
     }
 }
-}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove
 
 // @f4 0x1424abc20
 namespace ns_BSTHashMapBase_Remove_PathingTaskData {
@@ -1048,7 +1032,6 @@ uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void
 }
 
 // @f4 0x1424abc90
-namespace ns_BSTObjectArena_RemoveHeadPage_PathingTaskData {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -1080,7 +1063,6 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_PathingTaskData
 
 // @f4 0x1424abd10
 namespace ns_BSTScatterTableBase_RemoveImpl_PathingTaskData {
@@ -1097,7 +1079,6 @@ bool BSTScatterTableBase_RemoveImpl_PathingTaskData(HashMap* a_map, void** a_key
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PathingTaskData
 
 // @f4 0x1424abd60
-namespace ns_BSTObjectArena_Reserve_PathingTaskData {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
@@ -1125,7 +1106,6 @@ void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
     pool->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_PathingTaskData
 
 // @f4 0x1424abdf0
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
@@ -1213,7 +1193,6 @@ void BSTScatterTableBase_SetAtImpl_BSPathManager_2(HashMap* map, void** key, voi
 }
 
 // @f4 0x1424ac020
-namespace ns_PathingTaskData_SetPathBuilder {
 // A reference-counted object released with a one-shot flag.  src: reasoned name
 struct RefObject {
     virtual void Release(int flags);
@@ -1234,7 +1213,6 @@ void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
 
     self->object = value;
 }
-}   // namespace ns_PathingTaskData_SetPathBuilder
 
 // @f4 0x1424ac080
 namespace ns_BSPathManager_SetUpdateTime {
@@ -1262,7 +1240,6 @@ void BSPathManager_SetUpdateTime(Object* apThis, float afArg1)
 }   // namespace ns_BSPathManager_SetUpdateTime
 
 // @f4 0x1424ac100
-namespace ns_PathManagerServer_Shutdown {
 struct Task
 {
     uint8_t unknown000[0x60];
@@ -1278,7 +1255,6 @@ uint32_t PathManagerServer_Shutdown(Task* task)
     SetEvent(task->event);
     return WaitForSingleObjectEx(task->waitObject, (uint32_t)-1, FALSE);
 }
-}   // namespace ns_PathManagerServer_Shutdown
 
 // @f4 0x1424ac420
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop {

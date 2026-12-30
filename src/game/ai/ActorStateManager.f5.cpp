@@ -10,7 +10,6 @@
 #include <intrin.h>
 
 // @f4 0x140e246e0
-namespace ns_ActorStateManager_SetStatesAfterAction {
 // ActorStateManager::SetStatesAfterAction: after an action runs, puts the actor into the state the action's
 // outcome calls for. An idle that has a replay delay is queued for replay; a melee attack event (or the kill
 // event, with a kill move on the target) starts the matching attack state, the bow and firearm events advance
@@ -697,4 +696,3 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
 }
 
 }
-}   // namespace ns_ActorStateManager_SetStatesAfterAction

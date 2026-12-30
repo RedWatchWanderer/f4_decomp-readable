@@ -11,7 +11,6 @@
 #include <intrin.h>
 
 // @f4 0x1428b8610
-namespace ns_Umbra_QueryState_setGateStates {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -22,7 +21,6 @@ struct UnkObject {
 void Umbra_QueryState_setGateStates(UnkObject* self, void* value) {
     self->unk18 = value;
 }
-}   // namespace ns_Umbra_QueryState_setGateStates
 
 // @f4 0x142902a40
 namespace ns_Umbra_QueryState_ctor {
@@ -107,7 +105,6 @@ Object* Umbra_QueryState_ctor(Object* object, uint8_t* buffer, uint64_t size)
 }   // namespace ns_Umbra_QueryState_ctor
 
 // @f4 0x1429042f0
-namespace ns_Umbra_QueryState_findTomeByCluster {
 // A self-relative offset to data stored after the table (0 = none).
 struct RelOffset
 {
@@ -199,7 +196,6 @@ int Umbra_QueryState_findTomeByCluster(RangeLookup* self, int pos)
     }
     return lo;
 }
-}   // namespace ns_Umbra_QueryState_findTomeByCluster
 
 // @f4 0x1429043f0
 namespace ns_Umbra_QueryState_findTomeByClusterPortal {
@@ -339,7 +335,6 @@ TagManager QueryState::getTagManager() const
 }   // namespace ns_Umbra_QueryState_getTagManager
 
 // @f4 0x1429049e0
-namespace ns_Umbra_QueryState_getTileArray {
 // The object this accessor reads from; it hands back the pointer kept at 0x10.
 struct Rec {
     uint64_t unk00;   // 0x00
@@ -351,7 +346,6 @@ void* Umbra_QueryState_getTileArray(Rec* self)
 {
     return self->unk10;
 }
-}   // namespace ns_Umbra_QueryState_getTileArray
 
 // @f4 0x142904af0
 struct Object;

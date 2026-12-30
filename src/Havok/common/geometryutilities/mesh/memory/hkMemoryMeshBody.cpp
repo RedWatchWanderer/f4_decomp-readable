@@ -529,7 +529,6 @@ template void hkArrayBase<hkMeshVertexBuffer*>::_pushBack(hkMemoryAllocator& all
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack
 
 // @f4 0x141ac2e20
-namespace ns_hkArrayBase_hkMeshVertexBuffer_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -563,7 +562,6 @@ LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, Loc
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_reserve
 
 // @f4 0x141ac2e70
 namespace ns_hkArrayBase_hkMeshVertexBuffer_setSize {
@@ -637,11 +635,9 @@ void hkMemoryMeshBody_completeUpdate_hkMatrix4f() {
 }
 
 // @f4 0x141ac2f70
-namespace ns_hkMemoryMeshBody_completeUpdate {
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshBody_completeUpdate() {
 }
-}   // namespace ns_hkMemoryMeshBody_completeUpdate
 
 // @f4 0x141ac2f80
 namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity {
@@ -661,7 +657,6 @@ int hkArrayBase_hkMeshVertexBuffer_getCapacity(Object* apArg1)
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity
 
 // @f4 0x141ac2f90
-namespace ns_hkIndexedTransformSet_getIndexMappings {
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -682,7 +677,6 @@ uint64_t* hkIndexedTransformSet_getIndexMappings(Word50Holder* object)
 {
     return &object->unk50;
 }
-}   // namespace ns_hkIndexedTransformSet_getIndexMappings
 
 // @f4 0x141ac2fa0
 namespace ns_hkMemoryMeshBody_getIndexMappings {
@@ -847,7 +841,6 @@ void* Obj::hkMemoryMeshBody_getMeshShape()
 }   // namespace ns_hkMemoryMeshBody_getMeshShape
 
 // @f4 0x141ac3030
-namespace ns_hkMemoryMeshBody_getName {
 struct UnkObject {
     uint8_t unk00[0x70];
     uint64_t unk70;
@@ -857,7 +850,6 @@ uint64_t hkMemoryMeshBody_getName(UnkObject* obj)
 {
     return obj->unk70 & ~1ull;
 }
-}   // namespace ns_hkMemoryMeshBody_getName
 
 // @f4 0x141ac3040
 namespace ns_hkMeshBody_getName {
@@ -873,7 +865,6 @@ int BGSActionData::hkMeshBody_getName() {
 }   // namespace ns_hkMeshBody_getName
 
 // @f4 0x141ac3050
-namespace ns_hkMemoryMeshBody_getNumIndexMappings {
 struct Inner {
     char pad00[0x58];
     uint32_t value;
@@ -891,7 +882,6 @@ uint32_t hkMemoryMeshBody_getNumIndexMappings(Outer* object)
         return 0;
     return inner->value;
 }
-}   // namespace ns_hkMemoryMeshBody_getNumIndexMappings
 
 // @f4 0x141ac3060
 namespace ns_hkMeshBody_getNumIndexMappings {
@@ -950,7 +940,6 @@ int hkArrayBase::getSize() const
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getSize
 
 // @f4 0x141ac3090
-namespace ns_hkMemoryMeshBody_getTransform {
 struct SourceData {
     uint8_t unknown000[0x10];
     __m128 unknown010;
@@ -966,7 +955,6 @@ void hkMemoryMeshBody_getTransform(SourceData* source, __m128* destination)
     destination[2] = source->unknown030;
     destination[3] = source->unknown040;
 }
-}   // namespace ns_hkMemoryMeshBody_getTransform
 
 // @f4 0x141ac30b0
 namespace ns_hkMemoryMeshBody_getVertexBuffer {
@@ -1227,7 +1215,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_setSize
 
 // @f4 0x141ac3210
-namespace ns_hkMemoryMeshBody_setTransform {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -1243,7 +1230,6 @@ void hkMemoryMeshBody_setTransform(hkSimpleLocalFrame* object, const hkTransform
 {
     object->m_transform = transform;
 }
-}   // namespace ns_hkMemoryMeshBody_setTransform
 
 // @f4 0x141ac3230
 namespace ns_hkRefPtr_hkMeshShape_val_hkMemoryMeshBody {

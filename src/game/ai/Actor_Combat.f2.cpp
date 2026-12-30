@@ -668,7 +668,6 @@ bool Actor::CanUseCover() const
 }   // namespace ns_Actor_CanUseCover
 
 // @f4 0x140e04ce0
-namespace ns_Actor_GetStanceLocationOffset {
 
 // src: PDB 1.10.155
 struct AnimationStanceNodeLocationData {
@@ -710,7 +709,6 @@ bool Actor_GetStanceLocationOffset(Actor* actor, unsigned int aeStanceLocation, 
     }
     return result;
 }
-}   // namespace ns_Actor_GetStanceLocationOffset
 
 // @f4 0x140e0d710
 

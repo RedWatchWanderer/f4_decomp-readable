@@ -17,7 +17,6 @@
 #include "shared/Point3.h"
 
 // @f4 0x1428a78d0
-namespace ns_Umbra_ImpOcclusionBuffer_ctor {
 void UmbraMatrix4x4SetIdentity(float* matrix);
 void Umbra_Matrix4x4_ident(float* matrix);
 
@@ -69,7 +68,6 @@ Scene* Umbra_ImpOcclusionBuffer_ctor(Scene* scene)
 
     return scene;
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_ctor
 
 // @f4 0x1428a8d70
 namespace ns_Umbra_ImpOcclusionBuffer_operator_assign {
@@ -133,7 +131,6 @@ void Umbra_ImpOcclusionBuffer_setTransformer(void)
 }
 
 // @f4 0x1428ffaa0
-namespace ns_Umbra_ImpOcclusionBuffer_dumpDebugBuffer {
 struct ImageHeader {
     int32_t width;
     int32_t height;
@@ -166,7 +163,6 @@ int32_t Umbra_ImpOcclusionBuffer_dumpDebugBuffer(void* context, void* data, cons
         return 3;
     }
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_dumpDebugBuffer
 
 // @f4 0x1428ffb10
 namespace ns_Umbra_ImpOcclusionBuffer_dumpFloat {
@@ -651,7 +647,6 @@ bool Owner::Umbra_ImpOcclusionBuffer_isAARectFullyVisible(const void* first, con
 }   // namespace ns_Umbra_ImpOcclusionBuffer_isAARectFullyVisible
 
 // @f4 0x142900ce0
-namespace ns_Umbra_ImpOcclusionBuffer_isAARectVisible {
 // Handle to a navigation location; non-trivial, so it is returned through memory.
 struct LocationHandle
 {
@@ -685,4 +680,3 @@ bool PathQuery::Umbra_ImpOcclusionBuffer_isAARectVisible(const PositionInput* st
         weight = weight * 0.5f + 0.5f;
     return Umbra_ImpOcclusionBuffer_isPixelAARectVisible_0(Umbra_Transformer_transformClipXYToRaster(start, false), Umbra_Transformer_transformClipXYToRaster(goal, true), weight);
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_isAARectVisible

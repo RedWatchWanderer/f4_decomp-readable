@@ -3,7 +3,6 @@
 #include <stdlib.h>
 
 // @f4 0x14291d230
-namespace ns_Umbra_sha1Hash {
 namespace Umbra
 {
 struct Sha1Digest
@@ -39,4 +38,3 @@ Sha1Digest sha1Hash(const unsigned char* data, size_t size)
     return digest;
 }
 }
-}   // namespace ns_Umbra_sha1Hash

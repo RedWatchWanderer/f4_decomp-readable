@@ -9,7 +9,6 @@
 #include "types/NiPSysBoxEmitter.h"
 
 // @f4 0x141c6cc00
-namespace ns_NiPSysBoxEmitter_IsEqual {
 // NiPSysBoxEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysBoxEmitter fields are the same.
 
@@ -20,7 +19,6 @@ bool NiPSysBoxEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other)
 {
 	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterWidth == other->m_fEmitterWidth && self->m_fEmitterHeight == other->m_fEmitterHeight && self->m_fEmitterDepth == other->m_fEmitterDepth;
 }
-}   // namespace ns_NiPSysBoxEmitter_IsEqual
 
 // @f4 0x142af3080
 extern "C" float real_3f758559;

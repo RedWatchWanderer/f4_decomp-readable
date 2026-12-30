@@ -1136,7 +1136,6 @@ PathingStreamMasterFileRead* PathingStreamMasterFileRead::PathingStreamMasterFil
 }   // namespace ns_PathingStreamMasterFileRead_scalar_deleting_dtor
 
 // @f4 0x140288060
-namespace ns_BSTArray_AddUninitialized_BSNavmeshObstacleCoverData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1153,7 +1152,6 @@ uint32_t BSTArray_AddUninitialized_BSNavmeshObstacleCoverData(BhkNPCollisionObje
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSNavmeshObstacleCoverData
 
 // @f4 0x1402880a0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray {
@@ -1590,7 +1588,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstac
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf420
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager {
 extern unsigned char EmptyIdentifierSC_NavMeshObstacleCoverManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1598,7 +1595,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshObstacleCoverManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf430
 namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager {

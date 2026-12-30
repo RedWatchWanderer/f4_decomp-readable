@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x141c556c0
-namespace ns_NiBoolInterpController_CreatePoseInterpolator {
 // src: PC_PDB_2019 0x141c556c0
 class NiBoolInterpolator;
 class MemoryManager {
@@ -101,4 +100,3 @@ NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(unsigned short us
   GetBoolValue(&value);
   return new NiBoolInterpolator(value);
 }
-}   // namespace ns_NiBoolInterpController_CreatePoseInterpolator

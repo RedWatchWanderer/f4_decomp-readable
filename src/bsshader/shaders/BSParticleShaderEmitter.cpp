@@ -724,14 +724,12 @@ bool BSParticleShaderCubeEmitter_Generate(const BSParticleShaderCubeEmitter*)
 }
 
 // @f4 0x14284b480
-namespace ns_BSParticleShaderEmitter_lambda_632482ae_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSParticleShaderEmitter_lambda_632482ae_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSParticleShaderEmitter_lambda_632482ae_ctor
 
 // @f4 0x14284b490
 namespace ns_BSParticleShaderEmitter_lambda_632482ae_operator_call {
@@ -1260,7 +1258,6 @@ void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool freeMem) {
 }   // namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bd10
-namespace ns_BSFlattenedBoneSmartRef_ClearRef {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1296,7 +1293,6 @@ void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
         }
     }
 }
-}   // namespace ns_BSFlattenedBoneSmartRef_ClearRef
 
 // @f4 0x14284bdc0
 namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate {
@@ -1526,7 +1522,6 @@ const Transform* BSFlattenedBoneSmartRef_GetWorldRotate(const PartHandle* handle
 }   // namespace ns_BSFlattenedBoneSmartRef_GetWorldRotate
 
 // @f4 0x14284c1d0
-namespace ns_BSParticleShaderProperty_GetWorldSpace {
 // The object this accessor reads from; the byte it returns sits at 0x70.
 struct Rec {
     uint64_t unk00;   // 0x00
@@ -1550,7 +1545,6 @@ uint8_t BSParticleShaderProperty_GetWorldSpace(Rec* self)
 {
     return self->unk70;
 }
-}   // namespace ns_BSParticleShaderProperty_GetWorldSpace
 
 // @f4 0x14284c1e0
 namespace ns_BSFlattenedBoneSmartRef_GetWorldTranslate {
@@ -1713,7 +1707,6 @@ void NiTArrayNiNode::SetAt(unsigned int uiIndex, const NiPointer<NiNode>& elemen
 }   // namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt
 
 // @f4 0x14284c4e0
-namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow {
 struct StringArray
 {
     virtual ~StringArray();
@@ -1732,7 +1725,6 @@ unsigned int StringArray::NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_Ni
     NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(index, element);
     return index;
 }
-}   // namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow
 
 // @f4 0x142b4bfc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter {

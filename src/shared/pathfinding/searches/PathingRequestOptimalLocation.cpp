@@ -73,7 +73,6 @@ Object* PathingRequestOptimalLocation_ctor_2(Object* apThis, Source* apOther)
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
 // @f4 0x140797a30
-namespace ns_PathingRequestOptimalLocation_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -86,7 +85,6 @@ void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* apObj
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestOptimalLocation_operator_assign
 
 // @f4 0x140797a60
 namespace ns_PathingRequestOptimalLocation_CopyTo {
@@ -195,7 +193,6 @@ int PathingRequestOptimalLocation_GetClassType()
 }   // namespace ns_PathingRequestOptimalLocation_GetClassType
 
 // @f4 0x140797b40
-namespace ns_PathingRequestOptimalLocation_Write {
 uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
@@ -230,10 +227,8 @@ uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
     const float value12 = *reinterpret_cast<const float*>(self + 0x14c);
     return reinterpret_cast<DispatchInterface_60*>(arStream)->Invoke(value12);
 }
-}   // namespace ns_PathingRequestOptimalLocation_Write
 
 // @f4 0x140797bb0
-namespace ns_PathingRequestOptimalLocation_Read {
 uint64_t PathingRequest_Read();
 class DispatchInterface_22 {
 public:
@@ -264,7 +259,6 @@ uint64_t PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(self + 0x148);
     return reinterpret_cast<DispatchInterface_5c*>(arStream)->Invoke(self + 0x14c);
 }
-}   // namespace ns_PathingRequestOptimalLocation_Read
 
 // @f4 0x140797c10
 namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation {
@@ -581,31 +575,25 @@ void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(vo
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140798010
-namespace ns_PathingRequestOptimalLocation_GetAbsoluteMaxDistance {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x14C.
 float PathingRequestOptimalLocation_GetAbsoluteMaxDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x14C);
 }
-}   // namespace ns_PathingRequestOptimalLocation_GetAbsoluteMaxDistance
 
 // @f4 0x140798020
-namespace ns_PathingRequestOptimalLocation_GetAbsoluteMinDistance {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x148.
 float PathingRequestOptimalLocation_GetAbsoluteMinDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x148);
 }
-}   // namespace ns_PathingRequestOptimalLocation_GetAbsoluteMinDistance
 
 // @f4 0x140798030
-namespace ns_PathingRequestOptimalLocation_GetMaxDistance {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x144.
 float PathingRequestOptimalLocation_GetMaxDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x144);
 }
-}   // namespace ns_PathingRequestOptimalLocation_GetMaxDistance
 
 // @f4 0x140798040
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x140.
@@ -615,28 +603,22 @@ float PathingRequestOptimalLocation_GetMinDistance(void* object)
 }
 
 // @f4 0x140798050
-namespace ns_PathingRequestOptimalLocation_SetAbsoluteMaxDistance {
 void PathingRequestOptimalLocation_SetAbsoluteMaxDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
 }
-}   // namespace ns_PathingRequestOptimalLocation_SetAbsoluteMaxDistance
 
 // @f4 0x140798060
-namespace ns_PathingRequestOptimalLocation_SetAbsoluteMinDistance {
 void PathingRequestOptimalLocation_SetAbsoluteMinDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x148) = value;
 }
-}   // namespace ns_PathingRequestOptimalLocation_SetAbsoluteMinDistance
 
 // @f4 0x140798070
-namespace ns_PathingRequestOptimalLocation_SetMaxDistance {
 void PathingRequestOptimalLocation_SetMaxDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x144) = value;
 }
-}   // namespace ns_PathingRequestOptimalLocation_SetMaxDistance
 
 // @f4 0x140798080
 void PathingRequestOptimalLocation_SetMinDistance(void* self, float value)

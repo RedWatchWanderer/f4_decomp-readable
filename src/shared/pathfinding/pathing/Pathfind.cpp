@@ -981,7 +981,6 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(void* a, Cls* se
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForActorLocation
 
 // @f4 0x140768b20
-namespace ns_Pathing_FindClosestPointOnNavmesh_Pathfind {
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -989,7 +988,6 @@ void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsign
 {
 	Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
 }
-}   // namespace ns_Pathing_FindClosestPointOnNavmesh_Pathfind
 
 // @f4 0x140768e70
 namespace ns_Pathing_FindClosePoint {
@@ -1220,7 +1218,6 @@ void* Pathing_FindClosestReachableLocation(void* apThis, void* aStartLocation, v
 }   // namespace ns_Pathing_FindClosestReachableLocation
 
 // @f4 0x14076acd0
-namespace ns_Pathing_ComputeTeleportDoorPathLength {
 struct PathSearch;
 struct PathActor;
 struct PathFilter;
@@ -1261,7 +1258,6 @@ float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor
     TeleportPath_dtor(&path);
     return length;
 }
-}   // namespace ns_Pathing_ComputeTeleportDoorPathLength
 
 // @f4 0x14076ad80
 namespace ns_Pathing_BuildLowStraightLinePath {
@@ -1818,14 +1814,12 @@ bool Pathing_CheckNavmeshesConnected(void* aThis, const BSNavmeshInfo* apNavmesh
 }   // namespace ns_Pathing_CheckNavmeshesConnected
 
 // @f4 0x14076bfc0
-namespace ns_Pathing_GetExteriorCellWidth {
 extern float CELL_WIDTH_FLOAT;
 
 float Pathing_GetExteriorCellWidth()
 {
     return CELL_WIDTH_FLOAT;
 }
-}   // namespace ns_Pathing_GetExteriorCellWidth
 
 // @f4 0x14076c070
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
@@ -2434,7 +2428,6 @@ bool Pathing::GetPathingDoorFromCollision(NiAVObject* object, BSTSmartPointer<BS
 }   // namespace ns_Pathing_GetPathingDoorFromCollision
 
 // @f4 0x14076ca50
-namespace ns_Pathing_FindClosestLocationForSphere {
 // The search object built on the stack.  src: RTTI (NavMeshSearchFitSphere)
 struct NavMeshSearchFitSphere {
     uint8_t m_auData[0x1b0];
@@ -2460,7 +2453,6 @@ bool Pathing_FindClosestLocationForSphere(void* self, void* pArg, float f3, floa
     NavMeshSearchFitSphere_dtor(&search);
     return result;
 }
-}   // namespace ns_Pathing_FindClosestLocationForSphere
 
 // @f4 0x14076caf0
 namespace ns_Pathing_AddAvoidNodesForActorFunctor_ctor {
@@ -3280,7 +3272,6 @@ template unsigned int PathingCellPairArray::Add<unsigned __int64, BSTSmartPointe
 }   // namespace ns_BSTArray_Add_PathingCell
 
 // @f4 0x14076d9c0
-namespace ns_BSCRC32_CRC_PathingCellInfo_Pathfind {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -3292,7 +3283,6 @@ uint32_t BSCRC32_CRC_PathingCellInfo_Pathfind(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_PathingCellInfo_Pathfind
 
 // @f4 0x14076d9e0
 namespace ns_BSCRC32_CRC_PathingCellInfo_BSIntToType {
@@ -3385,7 +3375,6 @@ void BSTArray<float, BSScrapArrayAllocator>::ConstructItems<const float&>(
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ConstructItems_float
 
 // @f4 0x14076dbc0
-namespace ns_BSTArray_ConstructItems_ParentSpaceNode {
 // A 24-byte record copied by this routine.
 struct Elem {
     uint64_t field0;
@@ -3409,7 +3398,6 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t index, uint3
         ++dst;
     } while (--remaining != 0);
 }
-}   // namespace ns_BSTArray_ConstructItems_ParentSpaceNode
 
 // @f4 0x14076dc00
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
@@ -3581,7 +3569,6 @@ uint32_t Find_PathingCell(const PathingCellArray* arArray, const PathingCellInfo
 }   // namespace ns_Find_PathingCell
 
 // @f4 0x14076e270
-namespace ns_Find_BSNavmesh_BSTObjectArenaScrapAlloc {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -3644,10 +3631,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     }
     return -1;
 }
-}   // namespace ns_Find_BSNavmesh_BSTObjectArenaScrapAlloc
 
 // @f4 0x14076e340
-namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator {
 int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3661,7 +3646,6 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqu
     }
     return idx;
 }
-}   // namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14076e390
 namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
@@ -5648,7 +5632,6 @@ Object* BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor(Object* objec
 }   // namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor
 
 // @f4 0x140772240
-namespace ns_BSScrapArray_float_ctor_Pathfind {
 void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis);
 
 void* BSScrapArray_float_ctor_Pathfind(void* apThis)
@@ -5656,7 +5639,6 @@ void* BSScrapArray_float_ctor_Pathfind(void* apThis)
 	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_float_ctor_Pathfind
 
 // @f4 0x140772260
 namespace ns_BSScrapArray_BSNavmeshInfo_ctor_Pathfind {
@@ -5722,7 +5704,6 @@ Cls* Cls::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind()
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind
 
 // @f4 0x1407722e0
-namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_Pathfind {
 void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
 void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
@@ -5730,7 +5711,6 @@ void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
 	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_Pathfind
 
 // @f4 0x140772300
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind {
@@ -6448,7 +6428,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingCell_BSTSmart
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind
 
 // @f4 0x140773160
-namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -6469,7 +6448,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntru
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2
 
 // @f4 0x1407731a0
 namespace ns_BSTSmartPointer_operator_assign_PathingSpace_BSTSmartPointerIntrusiveRefCount {
@@ -6679,7 +6657,6 @@ uint32_t ResolveCollector::FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call(
 }   // namespace ns_FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call
 
 // @f4 0x1407738d0
-namespace ns_FetchNavmeshPtr_operator_call_BSTArray {
 struct FetchNavmeshPtr_operator_call_BSTArray_Element {
     uint8_t base[8];
     volatile long refCount;
@@ -6714,7 +6691,6 @@ uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BS
     }
     return 1;
 }
-}   // namespace ns_FetchNavmeshPtr_operator_call_BSTArray
 
 // @f4 0x140773940
 namespace ns_FetchNavmeshPtr_operator_call_BSTObjectArena {
@@ -7209,7 +7185,6 @@ void* Pathing_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Pathing_scalar_deleting_dtor
 
 // @f4 0x140774290
-namespace ns_PathingCoverLocation_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7234,7 +7209,6 @@ void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_PathingCoverLocation_scalar_deleting_dtor
 
 // @f4 0x140774360
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind {
@@ -7296,7 +7270,6 @@ uint32_t BSNavmeshInfoPtrArrayScrap::Add(BSNavmeshInfo*&& item)
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind
 
 // @f4 0x140774420
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -7316,7 +7289,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind(KeywordPointe
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind
 
 // @f4 0x140774480
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add {
@@ -7433,7 +7405,6 @@ uint32_t EntryPointerScrapArray::BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmart
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x1407745f0
-namespace ns_BSTArray_Add_BSTSmartPointer_Pathfind {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -7458,7 +7429,6 @@ uint32_t BSTArray_Add_Pathfind(CountedArray* array, Counted** value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTSmartPointer_Pathfind
 
 // @f4 0x140774660
 namespace ns_BSTObjectArena_Add_Pathfind {
@@ -7655,7 +7625,6 @@ void NiCamera::BSTArray_float_BSScrapArrayAllocator_Clear(bool enable)
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear
 
 // @f4 0x1407748c0
-namespace ns_BSTArray_Clear_PathingCell {
 // BSTArray_Clear_PathingCell: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
 // (the last release deletes it), gives the buffer back when asked, and sets the size to 0. The array uses include/
 // BSTArray.h; the entry, its counted pointer and the counted object are private stand-ins in own words.
@@ -7707,7 +7676,6 @@ void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_PathingCell
 
 // @f4 0x140774940
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear {
@@ -7839,7 +7807,6 @@ bool BSTHashMapBase_GetAt_PathingCellInfo(TableOwner* owner, void* const& key, v
 }   // namespace ns_BSTHashMapBase_GetAt_PathingCellInfo
 
 // @f4 0x140774bd0
-namespace ns_BSTScatterTableKernel_GetAt_Pathfind_2 {
 struct FormPair {
     __forceinline bool operator==(const FormPair& rhs) const { return first == rhs.first && second == rhs.second; }
 
@@ -7879,7 +7846,6 @@ PairEntry* PairMap::BSTScatterTableKernel_GetAt_Pathfind_2(PairEntry* entries, u
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_Pathfind_2
 
 // @f4 0x140774c40
 namespace ns_BSTScatterTableBase_GetAtImpl_PathingCellInfo {
@@ -8842,7 +8808,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfi
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind
 
 // @f4 0x142a652f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Pathfind {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -8850,7 +8815,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Pathfind
 
 // @f4 0x142a65300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind {
@@ -8942,7 +8906,6 @@ void init_DEG_1_Pathfind()
 }
 
 // @f4 0x142a653a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Pathfind {
 extern unsigned char EmptyIdentifierSC_Pathfind[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8950,7 +8913,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Pathfind()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Pathfind, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Pathfind
 
 // @f4 0x142a653b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Pathfind {

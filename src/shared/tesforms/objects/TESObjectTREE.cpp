@@ -10,7 +10,6 @@
 #include "shared/ScrapBuffer.h"
 
 // @f4 0x140346fb0
-namespace ns_TESObjectTREE_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -24,10 +23,8 @@ PairB220* TESObjectTREE_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_TESObjectTREE_lambda_3763db3e_ctor
 
 // @f4 0x140346fd0
-namespace ns_TESObjectTREE_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +47,6 @@ bool HolderStub::TESObjectTREE_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESObjectTREE_lambda_3763db3e_operator_call
 
 // @f4 0x140347010
 namespace ns_TESObjectTREE_ctor {
@@ -549,7 +545,6 @@ unsigned char TESObjectTREE_Activate(Object* apThis, unsigned __int64 auiArg1, u
 }   // namespace ns_TESObjectTREE_Activate
 
 // @f4 0x1403476d0
-namespace ns_TESObjectTREE_GetActivateText {
 class BSString;
 struct Ingredient;
 
@@ -591,7 +586,6 @@ bool TreeObject::TESObjectTREE_GetActivateText(ObjectReference* reference, BSStr
     }
     return false;
 }
-}   // namespace ns_TESObjectTREE_GetActivateText
 
 // @f4 0x140347760
 namespace ns_TESObjectTREE_ReplaceModel {
@@ -628,12 +622,10 @@ void TESObjectTREE_OnRemove3D()
 }   // namespace ns_TESObjectTREE_OnRemove3D
 
 // @f4 0x1403477e0
-namespace ns_TESObjectTREE_OnCheckModels {
 // Does nothing (an empty override or callback).
 void TESObjectTREE_OnCheckModels()
 {
 }
-}   // namespace ns_TESObjectTREE_OnCheckModels
 
 // @f4 0x1403477f0
 // Does nothing (an empty override or callback).
@@ -674,14 +666,12 @@ void* GetComponentsTREE(Object* object, uint32_t type)
 }   // namespace ns_GetComponentsTREE
 
 // @f4 0x140347860
-namespace ns_TESObjectTREE_lambda_38d5482e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectTREE_lambda_38d5482e_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectTREE_lambda_38d5482e_ctor
 
 // @f4 0x140347870
 namespace ns_TESObjectTREE_lambda_38d5482e_operator_call {
@@ -1176,7 +1166,6 @@ void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName(UnkObject* s
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName
 
 // @f4 0x140347f30
-namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectType {
 class TreeFormFactory
 {
 public:
@@ -1188,29 +1177,23 @@ unsigned int TreeFormFactory::ConcreteObjectFormFactory_TESObjectTREE_40_10_3_Ge
 {
     return 10;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectType
 
 // @f4 0x140347f40
-namespace ns_TESObjectTREE_QBranchFlexibility {
 float TESObjectTREE_QBranchFlexibility(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0xdc);
 }
-}   // namespace ns_TESObjectTREE_QBranchFlexibility
 
 // @f4 0x140347f50
-namespace ns_TESObjectTREE_QTrunkFlexibility {
 struct Obj {
     char m_pad_0x0[0xd8];
     float m_value;
 };
 
 float TESObjectTREE_QTrunkFlexibility(Obj* self) { return self->m_value; }
-}   // namespace ns_TESObjectTREE_QTrunkFlexibility
 
 // @f4 0x1429c6520
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectTREE {
 extern unsigned char EmptyIdentifierSC_TESObjectTREE[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1218,7 +1201,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectTREE()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectTREE, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectTREE
 
 // @f4 0x1429c6530
 namespace ns_init_TREEregister {

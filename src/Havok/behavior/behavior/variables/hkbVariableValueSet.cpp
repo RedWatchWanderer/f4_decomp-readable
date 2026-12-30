@@ -274,7 +274,6 @@ template class hkArrayBase<hkRefVariant>;
 }   // namespace ns_hkArrayBase_hkRefVariant_pushBack
 
 // @f4 0x1418df230
-namespace ns_hkArrayBase_hkRefVariant_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -308,7 +307,6 @@ LocalHashSlot* hkArrayBase_hkRefVariant_reserve(LocalHashTable* table, LocalHash
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkRefVariant_reserve
 
 // @f4 0x1418df280
 namespace ns_hkArrayBase_hkRefVariant_setSize {

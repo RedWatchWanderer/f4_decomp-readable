@@ -257,7 +257,6 @@ bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& stream
 }   // namespace ns_NiLookAtController_RegisterStreamables
 
 // @f4 0x141c3d440
-namespace ns_NiLookAtController_SaveBinary {
 extern "C" void NiTimeController_SaveBinary(void* self);
 
 struct Cls_141c3d440 {
@@ -283,7 +282,6 @@ extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440
     typedef void (*Fn58)(void*, uint64_t);
     reinterpret_cast<Fn58>(argVtable[11])(arg, self->unk50);
 }
-}   // namespace ns_NiLookAtController_SaveBinary
 
 // @f4 0x141c3d4a0
 namespace ns_NiLookAtController_IsEqual {
@@ -573,7 +571,6 @@ void __fastcall NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController(Ni
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController
 
 // @f4 0x141c3dd60
-namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController {
 class Stream_141c3dd60
 {
 public:
@@ -594,7 +591,6 @@ void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtContro
 {
     total += Write(buffer, count * 2);
 }
-}   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController
 
 // @f4 0x141c3dd80
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController {
@@ -754,7 +750,6 @@ void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
 }
 
 // @f4 0x141c3df30
-namespace ns_NiTFlags_unsigned_short_NiLookAtController_SetField {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -773,10 +768,8 @@ BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short value, un
     m_field = (unsigned short)((m_field & ~clear) | (value << shift));
     return this;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiLookAtController_SetField
 
 // @f4 0x141c3df50
-namespace ns_NiLookAtController_SetField {
 struct Object_141c3df50 {
     char unk00[0x48];
     unsigned short flags;  // 48
@@ -788,7 +781,6 @@ Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned
     object->flags = (value << shift) | (object->flags & ~mask);
     return object;
 }
-}   // namespace ns_NiLookAtController_SetField
 
 // @f4 0x141c3df70
 namespace ns_NiLookAtController_SetFlip {
@@ -816,7 +808,6 @@ void NiLookAtController_SetFlip(NiLookAtController* this_, bool bFlip)
 }   // namespace ns_NiLookAtController_SetFlip
 
 // @f4 0x141c3df90
-namespace ns_NiLookAtController_SetLookAt {
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long value;
@@ -827,10 +818,8 @@ void NiLookAtController_SetLookAt(C* self, long long value)
 {
     self->value = value;
 }
-}   // namespace ns_NiLookAtController_SetLookAt
 
 // @f4 0x141c3dfa0
-namespace ns_NiLookAtController_TargetIsRequiredType {
 struct Node;
 
 struct Child
@@ -870,7 +859,6 @@ bool NiLookAtController_TargetIsRequiredType(Object* object)
     } while (node != nullptr);
     return false;
 }
-}   // namespace ns_NiLookAtController_TargetIsRequiredType
 
 // @f4 0x142af19d0
 struct TypeRegistration;

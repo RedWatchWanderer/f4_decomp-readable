@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x141b00d90
-namespace ns_CXAPOParametersBase_GetParameters {
 struct XAPOParameterState
 {
     void* vftable;                                // 0x00
@@ -36,10 +35,8 @@ void XAPOParameterState::GetParameters(void* pParameters, unsigned int Parameter
     }
     memcpy(pParameters, m_pParameterBlocks + (m_uCurrentParametersIndex ^ 1) * m_uParameterBlockByteSize, ParameterByteSize);
 }
-}   // namespace ns_CXAPOParametersBase_GetParameters
 
 // @f4 0x141b00e20
-namespace ns_CXAPOParametersBase_SetParameters {
 class CXAPOBase
 {
 public:
@@ -88,4 +85,3 @@ void CXAPOParametersBase::SetParameters(const void* pParameters, unsigned int Pa
 	memcpy(m_pCurrentParametersInternal, pParameters, ParameterByteSize);
 	memcpy(m_pParameterBlocks + m_uParameterBlockByteSize * 2, pParameters, ParameterByteSize);
 }
-}   // namespace ns_CXAPOParametersBase_SetParameters

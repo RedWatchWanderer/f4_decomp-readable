@@ -45,7 +45,6 @@ bool StatsMenuUtils_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_StatsMenuUtils_lambda_4b841932_operator_call
 
 // @f4 0x140bc4b40
-namespace ns_nsStatsMenuUtils_ConditionBoyFunctor_operator_eq {
 struct Value
 {
     uint32_t component1;
@@ -57,10 +56,8 @@ bool nsStatsMenuUtils_ConditionBoyFunctor_operator_eq(const Value& left, const V
     return (left.component1 == right.component1)
         && (left.component2 == right.component2);
 }
-}   // namespace ns_nsStatsMenuUtils_ConditionBoyFunctor_operator_eq
 
 // @f4 0x140bc4ba0
-namespace ns_nsStatsMenuUtils_ShowConditionBoyIrradiated {
 class ActorValueInfo;
 class ActorValueOwner {
 public:
@@ -98,7 +95,6 @@ namespace nsStatsMenuUtils {
         return currentRads >= lethalRads * 0.6f;
     }
 }
-}   // namespace ns_nsStatsMenuUtils_ShowConditionBoyIrradiated
 
 // @f4 0x140bc4f60
 namespace ns_StatsMenuUtils_lambda_c70783ff_operator_call {
@@ -610,7 +606,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StatsM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StatsMenuUtils
 
 // @f4 0x142a8bc30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StatsMenuUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -618,10 +613,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StatsMenuUtils
 
 // @f4 0x142a8bc40
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StatsMenuUtils {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -634,7 +627,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StatsMenuUtils
 
 // @f4 0x142a8bc90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StatsMenuUtils {
@@ -702,7 +694,6 @@ void init_DEG_1_StatsMenuUtils()
 }   // namespace ns_init_DEG_1_StatsMenuUtils
 
 // @f4 0x142a8bd10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StatsMenuUtils {
 extern unsigned char EmptyIdentifierSC_StatsMenuUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -710,7 +701,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StatsMenuUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StatsMenuUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StatsMenuUtils
 
 // @f4 0x142a8bd20
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StatsMenuUtils {
@@ -788,7 +778,6 @@ void init_bhkConvert_vHk2BSScaleSC_StatsMenuUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StatsMenuUtils
 
 // @f4 0x142bd0ab0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StatsMenuUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -803,7 +792,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StatsMenuUtils
 
 // @f4 0x142bd0b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StatsMenuUtils {

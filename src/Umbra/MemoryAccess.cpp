@@ -24,7 +24,6 @@ void CopyDword0To0And4To4And8To8AndCToC(uint32_t* dest, const uint32_t* src) {
 }
 
 // @f4 0x1428a2d90
-namespace ns_Umbra_MemoryAccess_readElem_Umbra_ObjectBounds {
 struct Record {
     uint32_t values[6];
 };
@@ -34,7 +33,6 @@ void Umbra_MemoryAccess_readElem_Umbra_ObjectBounds(Record* to, const Record* fr
 {
     *to = *from;
 }
-}   // namespace ns_Umbra_MemoryAccess_readElem_Umbra_ObjectBounds
 
 // @f4 0x1428a2dc0
 namespace ns_Umbra_MemoryAccess_readElem_Umbra_SerializedTreeData {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1411fd110
-namespace ns_CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3 {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 operator-(const NiPoint3& rhs) const {
@@ -20,4 +19,3 @@ bool CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3(NiPoint3 *ar
   return (*arArg1 - *arArg3).SquaredLength() <
          (*arArg2 - *arArg3).SquaredLength();
 }
-}   // namespace ns_CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3

@@ -230,7 +230,6 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t ab
 }
 
 // @f4 0x1425b2480
-namespace ns_BSPlatform_BSBNetEnvironment_ApplyINIOverrides {
 extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -383,4 +382,3 @@ void BSBNetEnvironment::ApplyINIOverrides() {
         sModsURL = smodsURL;
 }
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_ApplyINIOverrides

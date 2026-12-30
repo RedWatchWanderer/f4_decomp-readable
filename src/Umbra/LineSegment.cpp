@@ -6,7 +6,6 @@
 #include "shared/TargetStruct.h"
 
 // @f4 0x14291da10
-namespace ns_Umbra_LineSegment_ctor_Vector3 {
 struct Arg1;
 struct Object;
 struct Arg2;
@@ -45,7 +44,6 @@ Object* Umbra_LineSegment_ctor_Vector3(Object* apThis, Arg1* apArg1, Arg2* apArg
 	apThis->u14 = apArg2->u8;
 	return apThis;
 }
-}   // namespace ns_Umbra_LineSegment_ctor_Vector3
 
 // @f4 0x14291da40
 extern "C" TargetStruct* Umbra_LineSegment_ctor(TargetStruct* self)

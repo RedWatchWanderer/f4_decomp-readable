@@ -110,11 +110,9 @@ void cleanupLoadedObjecthkbStateMachineTimeInterval() {
 }
 
 // @f4 0x141de7260
-namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTransitionInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfo
 
 // @f4 0x141de7270
 // Empty stub: returns immediately without touching any state.
@@ -122,11 +120,9 @@ void finishLoadedObjecthkbStateMachineTransitionInfoReference() {
 }
 
 // @f4 0x141de7280
-namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoReference {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTransitionInfoReference() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoReference
 
 // @f4 0x141de7290
 // Empty stub: returns immediately without touching any state.
@@ -134,7 +130,6 @@ void finishLoadedObjecthkbStateMachineActiveTransitionInfo() {
 }
 
 // @f4 0x141de72a0
-namespace ns_cleanupLoadedObjecthkbStateMachineActiveTransitionInfo {
 void hkbStateMachine_ActiveTransitionInfo_dtor();
 
 void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
@@ -142,7 +137,6 @@ void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
     hkbStateMachine_ActiveTransitionInfo_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineActiveTransitionInfo
 
 // @f4 0x141de72b0
 // Empty stub: returns immediately without touching any state.
@@ -150,11 +144,9 @@ void finishLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 }
 
 // @f4 0x141de72c0
-namespace ns_cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo
 
 // @f4 0x141de72f0
 namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoArray {
@@ -294,11 +286,9 @@ void cleanupLoadedObjecthkbStateMachineNestedStateMachineData() {
 }
 
 // @f4 0x141de7410
-namespace ns_finishLoadedObjecthkbStateMachineDelayedTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 }
-}   // namespace ns_finishLoadedObjecthkbStateMachineDelayedTransitionInfo
 
 // @f4 0x141de7420
 // Empty stub: returns immediately without touching any state.
@@ -343,7 +333,6 @@ void* getVtablehkbStateMachine()
 }
 
 // @f4 0x141de7520
-namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag {
 extern uint8_t hkbStateMachine_StateInfo_vftable[];
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -356,7 +345,6 @@ uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *self)
   hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint64_t)(self + 0xc));
   return self;
 }
-}   // namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142aff4e0
 extern uint64_t hkbStateMachineStartStateModeEnum;

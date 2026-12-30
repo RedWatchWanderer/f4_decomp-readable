@@ -15374,7 +15374,6 @@ BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 }   // namespace ns_BSStorage_PrepareStreamBuffer
 
 // @f4 0x140466660
-namespace ns_BSStorage_ReadString_BSFixedString {
 struct StringEntry;
 struct BinaryReader;
 
@@ -15403,7 +15402,6 @@ uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* d
     BSFixedStringCS_dtor(&wideString);
     return result;
 }
-}   // namespace ns_BSStorage_ReadString_BSFixedString
 
 // @f4 0x1404667b0
 namespace ns_BSTEventSource_BGSEventProcessedEvent_RegisterSink {

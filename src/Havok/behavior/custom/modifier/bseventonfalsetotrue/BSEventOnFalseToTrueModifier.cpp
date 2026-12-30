@@ -148,7 +148,6 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(hkFinishLoadedObjectF
 }   // namespace ns_BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f67450
-namespace ns_BSEventOnFalseToTrueModifier_update {
 struct Object;
 struct Object2;
 struct Object3;
@@ -274,7 +273,6 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
     apArg1->ma1 = ((apArg1->m70) && apArg1->m71);
     apArg1->ma2 = (!(apArg1->m88 != 0 && apArg1->m89 != 0) ? 0 : 1);
 }
-}   // namespace ns_BSEventOnFalseToTrueModifier_update
 
 // @f4 0x141f67610
 namespace ns_BSEventOnFalseToTrueModifier_cloneNode {

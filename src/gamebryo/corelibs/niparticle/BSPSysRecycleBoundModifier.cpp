@@ -26,7 +26,6 @@
 #include "types/BSPSysRecycleBoundModifier.h"
 
 // @f4 0x141c7eba0
-namespace ns_BSPSysRecycleBoundModifier_CopyMembers {
 extern "C" void NiPSysModifier_CopyMembers(void* self, void* other);
 
 struct Obj_141c7eba0 {
@@ -49,7 +48,6 @@ extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_
     other->unk40 = self->unk40;
     other->unk44 = self->unk44;
 }
-}   // namespace ns_BSPSysRecycleBoundModifier_CopyMembers
 
 // @f4 0x141c7ebf0
 namespace ns_BSPSysRecycleBoundModifier_LoadBinary {
@@ -128,7 +126,6 @@ void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream&
 }   // namespace ns_BSPSysRecycleBoundModifier_LinkObject
 
 // @f4 0x141c7eca0
-namespace ns_BSPSysRecycleBoundModifier_RegisterStreamables {
 extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141c7eca0 {
@@ -150,7 +147,6 @@ extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* se
     }
     return result;
 }
-}   // namespace ns_BSPSysRecycleBoundModifier_RegisterStreamables
 
 // @f4 0x141c7ecf0
 namespace ns_BSPSysRecycleBoundModifier_SaveBinary {

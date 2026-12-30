@@ -15,7 +15,6 @@
 #include "types/ControlsRemappedEvent.h"
 
 // @f4 0x141276af0
-namespace ns_HelpMessageManager_ResetHelpMessage {
 struct Actor_141276af0;
 struct Object_141276af0 {
     int HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(int, float, Actor_141276af0*);
@@ -26,7 +25,6 @@ void Object_141276af0::HelpMessageManager_ResetHelpMessage(int arg, float value,
 {
     HelpMessageManager_DeactivateMessageIndex(HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(arg, value, actor));
 }
-}   // namespace ns_HelpMessageManager_ResetHelpMessage
 
 // @f4 0x141276b20
 namespace ns_HelpMessageManager_DeactivateHelpMessage {
@@ -411,7 +409,6 @@ void HelpMessageManager::EndCurrentShowing()
 }   // namespace ns_HelpMessageManager_EndCurrentShowing
 
 // @f4 0x141277470
-namespace ns_HelpMessageManager_ProcessEvent {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -429,7 +426,6 @@ int HelpMessageManager_ProcessEvent(UnkObject* obj)
     obj->unk38 = 1;
     return 0;
 }
-}   // namespace ns_HelpMessageManager_ProcessEvent
 
 // @f4 0x141277480
 namespace ns_HelpMessageManager_Data_ctor_BGSMessage {
@@ -599,7 +595,6 @@ void Object::HelpMessageManager_Data_LoadGame(Buffer*b){b->BGSLoadGameBuffer_Loa
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
 // @f4 0x1412778c0
-namespace ns_HelpMessageManager_lambda_987a7f71_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -619,10 +614,8 @@ int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* ta
     }
     return 1;
 }
-}   // namespace ns_HelpMessageManager_lambda_987a7f71_operator_call
 
 // @f4 0x1412778f0
-namespace ns_HelpMessageManager_lambda_987a7f71_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -642,7 +635,6 @@ int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_HelpMessageManager_lambda_987a7f71_helper_func_cdecl
 
 // @f4 0x141277930
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);

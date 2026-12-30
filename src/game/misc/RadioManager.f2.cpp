@@ -722,7 +722,6 @@ int RadioManager_lambda_5df70e84_operator_call(RadioRegisterContext* context, Re
 }   // namespace ns_RadioManager_lambda_5df70e84_operator_call
 
 // @f4 0x140cc7b70
-namespace ns_RadioManager_lambda_57ffba7b_operator_call {
 extern "C" void ReceiverData_RecalcTunedFreq(void* other);
 
 // src: reasoned name
@@ -742,7 +741,6 @@ int RadioManager_lambda_57ffba7b_operator_call(void** a, uint32_t b, Other* othe
 
     return 1;
 }
-}   // namespace ns_RadioManager_lambda_57ffba7b_operator_call
 
 // @f4 0x140cc7e40
 namespace ns_RadioManager_lambda_a8793249_operator_call {

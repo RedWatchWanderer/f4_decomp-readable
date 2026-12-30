@@ -65,7 +65,6 @@ bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_GuideEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5d9f0
-namespace ns_GuideEffect_lambda_3b7089d2_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -82,10 +81,8 @@ int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_GuideEffect_lambda_3b7089d2_operator_call
 
 // @f4 0x140c5da20
-namespace ns_GuideEffect_lambda_3b7089d2_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -105,7 +102,6 @@ int GuideEffect_lambda_3b7089d2_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_GuideEffect_lambda_3b7089d2_helper_func_cdecl
 
 // @f4 0x140c5dc50
 namespace ns_GuideEffect_lambda_73202aea_operator_call {
@@ -340,7 +336,6 @@ void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(Table* table, v
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor
 
 // @f4 0x140c5e120
-namespace ns_PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
 // Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
@@ -391,7 +386,6 @@ void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveF
     BSAutoSpinLock locker(&lock);
     table.BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(visitor);
 }
-}   // namespace ns_PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor
 
 // @f4 0x140c5e1b0
 namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard {
@@ -639,7 +633,6 @@ void ArrayOwner::GuideEffect_dtor()
 }   // namespace ns_GuideEffect_dtor
 
 // @f4 0x140c5e560
-namespace ns_NiPointer_Hazard_operator_assign {
 struct FirstBase {
     virtual void unk00();
 
@@ -684,7 +677,6 @@ PtrHolder* PtrHolder::NiPointer_Hazard_operator_assign(RefObject* rhs)
     }
     return this;
 }
-}   // namespace ns_NiPointer_Hazard_operator_assign
 
 // @f4 0x140c5e730
 namespace ns_GuideEffect_scalar_deleting_dtor {
@@ -1390,7 +1382,6 @@ void init_DEG_1_GuideEffect()
 }   // namespace ns_init_DEG_1_GuideEffect
 
 // @f4 0x142a96020
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect {
 extern unsigned char EmptyIdentifierSC_GuideEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1398,7 +1389,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GuideEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect
 
 // @f4 0x142a96030
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GuideEffect {
@@ -1488,7 +1478,6 @@ void init_bhkConvert_vHk2BSScaleSC_GuideEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_GuideEffect
 
 // @f4 0x142bd5110
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1503,7 +1492,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect
 
 // @f4 0x142bd5170
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect {

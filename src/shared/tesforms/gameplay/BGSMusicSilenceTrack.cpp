@@ -208,7 +208,6 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPause()
 }   // namespace ns_BGSMusicSilenceTrack_DoPause
 
 // @f4 0x1404b8a90
-namespace ns_BGSMusicSilenceTrack_DoFinish {
 struct Object_1404b8a90
 {
     void BGSMusicSilenceTrack_DoFinish();
@@ -222,7 +221,6 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
 {
     value = 4;
 }
-}   // namespace ns_BGSMusicSilenceTrack_DoFinish
 
 // @f4 0x1404b8aa0
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
@@ -263,7 +261,6 @@ const void** AutoRegisterFactory_BGSMusicSilenceTrack(const void** creator, cons
 }
 
 // @f4 0x1404b8b50
-namespace ns_BGSMusicSilenceTrack_ctor {
 struct Object
 {
 	void** pVtable;
@@ -285,7 +282,6 @@ Object* BGSMusicSilenceTrack_ctor(Object* apThis)
 	apThis->u28 = 0;
 	return apThis;
 }
-}   // namespace ns_BGSMusicSilenceTrack_ctor
 
 // @f4 0x1404b8bc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSilenceTrack {
@@ -476,7 +472,6 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b8da0
-namespace ns_BGSMusicSilenceTrack_GetDurationImpl {
 struct C {
     long long unk00;
     long long unk08;
@@ -488,7 +483,6 @@ float BGSMusicSilenceTrack_GetDurationImpl(C* self)
 {
     return self->unk18;
 }
-}   // namespace ns_BGSMusicSilenceTrack_GetDurationImpl
 
 // @f4 0x1404b8db0
 extern int uiSilenceClassKey;

@@ -2011,7 +2011,6 @@ void ScopedObject_IWICBitmap_dtor(Virtual3** apObject)
 }   // namespace ns_ScopedObject_IWICBitmap_dtor
 
 // @f4 0x141d3e9b0
-namespace ns_ScopedObject_IWICBitmapDecoder_dtor {
 class Resource
 {
 public:
@@ -2032,10 +2031,8 @@ void ScopedObject_IWICBitmapDecoder_dtor(ResourceOwner* owner)
         owner->resource = 0;
     }
 }
-}   // namespace ns_ScopedObject_IWICBitmapDecoder_dtor
 
 // @f4 0x141d3e9e0
-namespace ns_ScopedObject_IWICBitmapEncoder_dtor {
 // A reference-counted object whose third virtual slot drops a reference.
 struct RefCounted {
     virtual void AddRef() = 0;
@@ -2056,7 +2053,6 @@ void RefOwner::ScopedObject_IWICBitmapEncoder_dtor() {
         ref = 0;
     }
 }
-}   // namespace ns_ScopedObject_IWICBitmapEncoder_dtor
 
 // @f4 0x141d3ea10
 namespace ns_ScopedObject_IWICBitmapEncoderInfo_dtor {
@@ -2154,7 +2150,6 @@ void ScopedObject_IWICFormatConverter_dtor(Virtual3** apObject)
 }   // namespace ns_ScopedObject_IWICFormatConverter_dtor
 
 // @f4 0x141d3eb00
-namespace ns_ScopedObject_IWICStream_dtor {
 // COM-style interface released through its third virtual.
 class ComInterface
 {
@@ -2181,7 +2176,6 @@ void ComPointer::ScopedObject_IWICStream_dtor()
         object = 0;
     }
 }
-}   // namespace ns_ScopedObject_IWICStream_dtor
 
 // @f4 0x141d3ecf0
 namespace ns_ScopedObject_IPropertyBag2_Reset {

@@ -9,7 +9,6 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x14083c460
-namespace ns_DialogueCameraState_UpdateActorsAndAction {
 class BGSCameraPath;
 class BGSCameraShot;
 class ImageSpaceModifierInstanceForm;
@@ -325,4 +324,3 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
             bChangedSpeakerAndListener = true;
     }
 }
-}   // namespace ns_DialogueCameraState_UpdateActorsAndAction

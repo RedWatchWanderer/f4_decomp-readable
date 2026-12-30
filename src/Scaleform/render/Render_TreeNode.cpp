@@ -1469,7 +1469,6 @@ TreeNode* Scaleform_Render_TreeContainer_NodeData_CloneCreate(const NodeData* se
 }   // namespace ns_Scaleform_Render_TreeContainer_NodeData_CloneCreate
 
 // @f4 0x1421cd5b0
-namespace ns_Scaleform_Render_TreeNode_NodeData_CloneCreate {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1479,7 +1478,6 @@ public:
 int BGSActionData::Scaleform_Render_TreeNode_NodeData_CloneCreate() {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_NodeData_CloneCreate
 
 // @f4 0x1421cd5c0
 namespace ns_Scaleform_Render_TreeContainer_NodeData_CloneInit {
@@ -2415,7 +2413,6 @@ Scaleform::Render::StateType Scaleform::Render::StateData::Interface::GetType() 
 }   // namespace ns_Scaleform_Render_StateData_Interface_GetType
 
 // @f4 0x1421ce160
-namespace ns_Scaleform_Render_State_GetType {
 struct TaggedPtr
 {
     uint64_t unk00;
@@ -2430,7 +2427,6 @@ uint32_t Scaleform_Render_State_GetType(const uint64_t* holder)
         return ptr->unk08;
     return 0;
 }
-}   // namespace ns_Scaleform_Render_State_GetType
 
 // @f4 0x1421ce170
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
@@ -5330,7 +5326,6 @@ void TreeNode::NodeData::updateOriginalBoundState(const RectF& bounds)
 }   // namespace ns_Scaleform_Render_TreeNode_NodeData_updateOriginalBoundState
 
 // @f4 0x142b1ae50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeNode {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -5346,4 +5341,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeNode()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeNode

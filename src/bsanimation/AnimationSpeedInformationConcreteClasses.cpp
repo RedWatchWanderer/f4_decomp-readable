@@ -452,7 +452,6 @@ void CollectionAnimationSpeedContour_dtor(Object* apThis)
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
 
 // @f4 0x1416efdc0
-namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 struct SpeedContour {
     char base[0x70];
     bool useAlternateContour;
@@ -469,7 +468,6 @@ void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
 
     return CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(contour, context, input, output, state, extraData);
 }
-}   // namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl
 
 // @f4 0x1416efe00
 namespace ns_CollectionAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl {
@@ -2838,7 +2836,6 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
 
 // @f4 0x1416f29d0
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
@@ -2849,7 +2846,6 @@ void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationS
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416f29f0
@@ -2868,7 +2864,6 @@ void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, Animat
 
 // @f4 0x1416f2a10
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
@@ -2879,7 +2874,6 @@ void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, Animatio
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416f2a30
@@ -2924,12 +2918,10 @@ void BSTArray_DestructItems_BSSpeedSampleStateData(EntryOwner* owner, uint32_t i
 }   // namespace ns_BSTArray_DestructItems_BSSpeedSampleStateData
 
 // @f4 0x1416f2aa0
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1416f2ab0
 __int64 BSTArray_GetFirst_BSTTuple(const __int64* value)
@@ -2938,12 +2930,10 @@ __int64 BSTArray_GetFirst_BSTTuple(const __int64* value)
 }
 
 // @f4 0x1416f2ac0
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst {
 __int64 BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst
 
 // @f4 0x1416f2ad0
 uint64_t BSTArray_GetLast_float(uint64_t self)
@@ -2954,14 +2944,12 @@ uint64_t BSTArray_GetLast_float(uint64_t self)
 }
 
 // @f4 0x1416f2ae0
-namespace ns_BSTArray_GetLast_BSTSmartPointer {
 uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
-}   // namespace ns_BSTArray_GetLast_BSTSmartPointer
 
 // @f4 0x1416f2af0
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast {
@@ -2983,7 +2971,6 @@ void** PointerArray::BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast() const
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast
 
 // @f4 0x1416f2b00
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32 {
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<AnimationSpeedContour>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorAnimationSpeedContourEntry {
     void* key;
@@ -3018,7 +3005,6 @@ BSFixedStringIBSTCreatorAnimationSpeedContourEntry* BSFixedStringIBSTCreatorAnim
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32
 
 // @f4 0x1416f2ba0
 namespace ns_BSTArray_Insert_AnimationSpeedInformationTypes {
@@ -3405,7 +3391,6 @@ void BSFixedString_dtor(void *object);
 void atexit_SpeedSampledAnimationSpeedContourNameSC() { BSFixedString_dtor(&SpeedSampledAnimationSpeedContourNameSC); }
 
 // @f4 0x142bfc800
-namespace ns_atexit_fMaxSpeedAdjustmentPercentS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3422,7 +3407,6 @@ void DestroyINISetting_fMaxSpeedAdjustmentPercent_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxSpeedAdjustmentPercentS));
 	Setting_dtor(&fMaxSpeedAdjustmentPercentS);
 }
-}   // namespace ns_atexit_fMaxSpeedAdjustmentPercentS
 
 // @f4 0x142bfc840
 // Same code as 0x141b0f540 (matched). Original name unknown.

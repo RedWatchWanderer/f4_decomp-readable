@@ -7,7 +7,6 @@
 #include "NiPointer.h"
 
 // @f4 0x1427bbd90
-namespace ns_BSShaderProperty_GetDebugRenderPasses {
 class BSGeometry;
 class BSLight;
 class BSRenderPass;
@@ -364,4 +363,3 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
     }
     return &kDebugRenderPassList;
 }
-}   // namespace ns_BSShaderProperty_GetDebugRenderPasses

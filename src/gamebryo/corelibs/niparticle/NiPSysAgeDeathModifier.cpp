@@ -188,7 +188,6 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6a0b0
-namespace ns_NiPSysAgeDeathModifier_SaveBinary {
 class OutputStream {
 public:
     virtual void Unk00();
@@ -243,7 +242,6 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     }
     context->WriteObject(child);
 }
-}   // namespace ns_NiPSysAgeDeathModifier_SaveBinary
 
 // @f4 0x141c6a120
 namespace ns_NiPSysAgeDeathModifier_IsEqual {
@@ -494,7 +492,6 @@ const NiRTTI* NiPSysAgeDeathModifier::GetRTTI() const
 }   // namespace ns_NiPSysAgeDeathModifier_GetRTTI
 
 // @f4 0x141c6a650
-namespace ns_NiParticleInfo_QLifeSpan {
 struct Self {
     void* f000; void* f008;
     float value;
@@ -505,7 +502,6 @@ float NiParticleInfo_QLifeSpan(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_NiParticleInfo_QLifeSpan
 
 // @f4 0x142af2f10
 struct TypeRegistration;

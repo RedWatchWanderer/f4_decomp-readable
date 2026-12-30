@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1422f0310
-namespace ns_Scaleform_GFx_FileOpener_OpenFileEx {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Log_LogError(uint64_t, uint64_t, uint64_t);
@@ -28,4 +27,3 @@ int64_t * Scaleform_GFx_FileOpener_OpenFileEx(int64_t *self,uint64_t pfilename,i
   }
   return (int64_t *)0x0;
 }
-}   // namespace ns_Scaleform_GFx_FileOpener_OpenFileEx

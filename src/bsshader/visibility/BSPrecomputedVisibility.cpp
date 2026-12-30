@@ -4683,7 +4683,6 @@ void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome
 
 // @f4 0x1427b5780
-namespace ns_BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -4694,7 +4693,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(vo
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility
 
 // @f4 0x1427b57a0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2 {

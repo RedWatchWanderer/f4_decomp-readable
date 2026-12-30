@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1423fa530
-namespace ns_Scaleform_Render_DICommand_ApplyFilter_ExecuteHWCopyAction {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_HW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423fa530
@@ -1507,4 +1506,3 @@ void DICommand_ApplyFilter::ExecuteHWCopyAction( DICommandContext& context, Rend
     context.pHAL->PopFilters();
 }
 }}
-}   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_ExecuteHWCopyAction

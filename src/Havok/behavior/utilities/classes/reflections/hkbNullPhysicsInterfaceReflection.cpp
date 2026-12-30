@@ -106,7 +106,6 @@ void* hkbNullPhysicsInterface_dtor(Object* apArg1)
 }   // namespace ns_hkbNullPhysicsInterface_dtor
 
 // @f4 0x141dee810
-namespace ns_hkbNullPhysicsInterface_operator_new {
 // src: PC_PDB_2019 0x141dee810
 class hkbNullPhysicsInterface {
 public:
@@ -117,7 +116,6 @@ void * hkbNullPhysicsInterface::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbNullPhysicsInterface_operator_new
 
 // @f4 0x141dee820
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x142652b00
-namespace ns_bnet_AccountQuickCreateFlow_dtor {
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
 extern void FUN_1426befa0(void*);
 struct JobStorage { virtual ~JobStorage(); __int64 field08; unsigned __int64 field10; };
@@ -22,10 +21,8 @@ bnet_AccountQuickCreateFlow_dtor::~bnet_AccountQuickCreateFlow_dtor()
     field20 = static_cast<unsigned __int64>(_InterlockedOr64(&static_cast<JobStorage*>(this)->field08, 0));
     bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(static_cast<OperationStorage*>(this));
 }
-}   // namespace ns_bnet_AccountQuickCreateFlow_dtor
 
 // @f4 0x142653260
-namespace ns_bnet_AccountQuickCreateFlow_GetProgress {
 extern float real_3f800000;
 extern float real_3f28f5c3;
 extern float real_3ea8f5c3;
@@ -44,10 +41,8 @@ float bnet_AccountQuickCreateFlow_GetProgress(void *self)
         f = bnet_AuthenticationFlow_GetProgress(self) * real_3ea8f5c3 + *reinterpret_cast<float *>(base + 0x64);
     return f;
 }
-}   // namespace ns_bnet_AccountQuickCreateFlow_GetProgress
 
 // @f4 0x142653450
-namespace ns_bnet_AccountQuickCreateFlow_OnRequiredLegalDocumentsForUserListed {
 struct _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult {
     void* ptr;
     void (*deleter)(void*);
@@ -87,4 +82,3 @@ void AuthFlowState::StartAuthStep(void* unused, void* arg3, uint64_t arg4) {
         bnet_AuthenticationFlow_OnBeamAuthenticated(this, field_128, &pair, arg4, field_1a0);
     }
 }
-}   // namespace ns_bnet_AccountQuickCreateFlow_OnRequiredLegalDocumentsForUserListed

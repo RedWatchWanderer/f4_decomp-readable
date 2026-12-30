@@ -9,7 +9,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1425693f0
-namespace ns_PathFollowerStateShortcut_dtor {
 struct Ref {
  virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void Release();
  union { long refs; struct { unsigned short count, flags; }; };
@@ -23,10 +22,8 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern void* PathFollowerStateShortcut_vftable[];
 struct Object {void** vtable;void* unknown;Ref* ref;void IPathFollowerState_dtor();void PathFollowerStateShortcut_dtor();};
 void Object::PathFollowerStateShortcut_dtor(){vtable=PathFollowerStateShortcut_vftable;{Context context(0x32);if(ref)ref->Drop();ref=0;}if(ref)ref->Drop();ref=0;IPathFollowerState_dtor();}
-}   // namespace ns_PathFollowerStateShortcut_dtor
 
 // @f4 0x142569b40
-namespace ns_PathFollowerStateShortcut_SubmitTrace {
 // This unit's copy of the internal-linkage header constant fBS2HkScaleSC (1 / Havok scale), set at startup.
 extern const float fBS2HkScaleSC_PathFollowerStateShortcut;
 
@@ -150,4 +147,3 @@ void PathFollowerStateShortcut::SubmitTrace(const NiPoint3& arOrigin, const NiPo
     bhkCollisionQueryRequest req(query, rot, 1);
     hCastResult = bhkCollisionQuery::RequestQuery(req);
 }
-}   // namespace ns_PathFollowerStateShortcut_SubmitTrace

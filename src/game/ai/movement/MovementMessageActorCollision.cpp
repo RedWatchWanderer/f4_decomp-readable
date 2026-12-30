@@ -779,7 +779,6 @@ void Destroy(BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>* 
 }   // namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy
 
 // @f4 0x140f3b9b0
-namespace ns_MovementMessage_GetMessageType {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -793,10 +792,8 @@ void MovementMessage_GetMessageType(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_MovementMessage_GetMessageType
 
 // @f4 0x140f3b9c0
-namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessage {
 // BSTScatterTableEntry<uint, IBSTCreator<MovementMessage>*>: one slot of the hash table.
 struct UintIBSTCreatorMovementMessageEntry {
     uint32_t key;
@@ -831,7 +828,6 @@ UintIBSTCreatorMovementMessageEntry* UintIBSTCreatorMovementMessageEntryKernel::
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessage
 
 // @f4 0x140f3ba60
 namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage {

@@ -819,7 +819,6 @@ void Object::BGSMusicTrackFormWrapper_DoClearDucking()
 }   // namespace ns_BGSMusicTrackFormWrapper_DoClearDucking
 
 // @f4 0x1404bac10
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper {
 struct TableEntry
 {
 	uint32_t key;
@@ -860,7 +859,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bac80
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor {
@@ -1291,7 +1289,6 @@ OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1404bb1f0
-namespace ns_BSIMusicTrack_GetTrackType {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1309,7 +1306,6 @@ void BSIMusicTrack_GetTrackType(__int64 self)
     ((vc0*)((__int64)(self)))->s6();
     return;
 }
-}   // namespace ns_BSIMusicTrack_GetTrackType
 
 // @f4 0x1404bb200
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIMusicTrack(void* rcx, uint64_t rdx, uint32_t r8) {

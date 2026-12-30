@@ -3,7 +3,6 @@
 #include <vector>
 
 // @f4 0x142682890
-namespace ns_bnet_HttpResponse_GetGeoLocation {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 namespace bnet {
@@ -171,4 +170,3 @@ GeoLocation HttpResponse::GetGeoLocation() const
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_HttpResponse_GetGeoLocation

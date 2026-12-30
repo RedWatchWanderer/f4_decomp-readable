@@ -603,7 +603,6 @@ void hkpRagdollConstraintData_getTarget(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpRagdollConstraintData_getTarget
 
 // @f4 0x1419303d0
-namespace ns_hkpRagdollConstraintData_getType {
 struct Obj
 {
     int hkpRagdollConstraintData_getType();
@@ -613,7 +612,6 @@ int Obj::hkpRagdollConstraintData_getType()
 {
     return 7;
 }
-}   // namespace ns_hkpRagdollConstraintData_getType
 
 // @f4 0x1419304c0
 namespace ns_hkpRagdollConstraintData_getConstraintInfo {
@@ -828,7 +826,6 @@ Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, 
 }   // namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x141930580
-namespace ns_hkpRagdollConstraintData_setInertiaStabilizationFactor {
 extern float real_3f800000;
 
 struct State
@@ -856,7 +853,6 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
     state->weight = _mm_cvtss_f32(clamped);
     return counter;
 }
-}   // namespace ns_hkpRagdollConstraintData_setInertiaStabilizationFactor
 
 // @f4 0x1419305d0
 namespace ns_hkpRagdollConstraintData_getRuntimeInfo {

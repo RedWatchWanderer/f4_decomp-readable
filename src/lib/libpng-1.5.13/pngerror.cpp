@@ -5,7 +5,6 @@
 // @f4 0x14245f5a0
 #pragma push_macro("PNG_WARNING_PARAMETER_COUNT")
 #pragma push_macro("PNG_WARNING_PARAMETER_SIZE")
-namespace ns_png_warning_parameter {
 // src: PDB 1.10.155 (libpng pngerror.c)
 #define PNG_WARNING_PARAMETER_SIZE 32
 #define PNG_WARNING_PARAMETER_COUNT 8
@@ -30,12 +29,10 @@ extern "C" void png_warning_parameter(png_warning_parameters p, int number, cons
     if (number > 0 && number <= PNG_WARNING_PARAMETER_COUNT)
         (void)png_safecat(p[number - 1], (sizeof p[number - 1]), 0, string);
 }
-}   // namespace ns_png_warning_parameter
 #pragma pop_macro("PNG_WARNING_PARAMETER_COUNT")
 #pragma pop_macro("PNG_WARNING_PARAMETER_SIZE")
 
 // @f4 0x14245f830
-namespace ns_png_set_longjmp_fn {
 struct TargetStruct
 {
     uint8_t unk00[0x100];
@@ -55,7 +52,6 @@ extern "C" TargetStruct* png_set_longjmp_fn(TargetStruct* self, void* val, uint6
 
     return nullptr;
 }
-}   // namespace ns_png_set_longjmp_fn
 
 // @f4 0x14245f870
 extern "C" void* iob_func();
@@ -81,7 +77,6 @@ void png_set_error_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4
 }
 
 // @f4 0x14245f8d0
-namespace ns_png_get_error_ptr {
 struct png_get_error_ptr_Object
 {
     uint8_t unk000[0x118];
@@ -95,7 +90,6 @@ void* png_get_error_ptr(const png_get_error_ptr_Object* object)
         return NULL;
     return object->data;
 }
-}   // namespace ns_png_get_error_ptr
 
 // @f4 0x14245f8e0
 namespace ns_png_warning {
@@ -194,7 +188,6 @@ void png_benign_error_2(Object* obj)
 }   // namespace ns_png_benign_error
 
 // @f4 0x14245fd30
-namespace ns_png_chunk_benign_error {
 struct png_chunk_benign_error_2_Object;
 void png_chunk_warning(png_chunk_benign_error_2_Object* object);
 __declspec(noreturn) void png_chunk_error();
@@ -215,4 +208,3 @@ void png_chunk_benign_error_2_Object::png_chunk_benign_error_2()
     else
         png_chunk_error();
 }
-}   // namespace ns_png_chunk_benign_error

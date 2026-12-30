@@ -15,7 +15,6 @@
 
 // @f4 0x1411e74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatPathBuilderUtilities_SmoothPath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
@@ -209,5 +208,4 @@ bool SmoothPath(CombatPathBuilder *apBuilder,
     return true;
 }
 } // namespace CombatPathBuilderUtilities
-}   // namespace ns_CombatPathBuilderUtilities_SmoothPath
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

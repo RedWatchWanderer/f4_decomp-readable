@@ -9,7 +9,6 @@
 #include "types/NiFloatInterpController.h"
 
 // @f4 0x141c56410
-namespace ns_NiFloatInterpController_CopyMembers {
 void NiSingleInterpController_CopyMembers();
 
 void NiFloatInterpController_CopyMembers(void)
@@ -17,10 +16,8 @@ void NiFloatInterpController_CopyMembers(void)
     NiSingleInterpController_CopyMembers();
     return;
 }
-}   // namespace ns_NiFloatInterpController_CopyMembers
 
 // @f4 0x141c56420
-namespace ns_NiFloatInterpController_LoadBinary {
 void NiSingleInterpController_LoadBinary();
 
 void NiFloatInterpController_LoadBinary(void)
@@ -28,10 +25,8 @@ void NiFloatInterpController_LoadBinary(void)
     NiSingleInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiFloatInterpController_LoadBinary
 
 // @f4 0x141c56430
-namespace ns_NiFloatInterpController_LinkObject {
 void NiSingleInterpController_LinkObject();
 
 void NiFloatInterpController_LinkObject(void)
@@ -39,10 +34,8 @@ void NiFloatInterpController_LinkObject(void)
     NiSingleInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatInterpController_LinkObject
 
 // @f4 0x141c56440
-namespace ns_NiFloatInterpController_RegisterStreamables {
 void NiSingleInterpController_RegisterStreamables();
 
 void NiFloatInterpController_RegisterStreamables(void)
@@ -50,10 +43,8 @@ void NiFloatInterpController_RegisterStreamables(void)
     NiSingleInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFloatInterpController_RegisterStreamables
 
 // @f4 0x141c56450
-namespace ns_NiFloatInterpController_SaveBinary {
 void NiSingleInterpController_SaveBinary();
 
 void NiFloatInterpController_SaveBinary(void)
@@ -61,10 +52,8 @@ void NiFloatInterpController_SaveBinary(void)
     NiSingleInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiFloatInterpController_SaveBinary
 
 // @f4 0x141c56460
-namespace ns_NiFloatInterpController_IsEqual {
 void NiSingleInterpController_IsEqual();
 
 void NiFloatInterpController_IsEqual(void)
@@ -72,7 +61,6 @@ void NiFloatInterpController_IsEqual(void)
     NiSingleInterpController_IsEqual();
     return;
 }
-}   // namespace ns_NiFloatInterpController_IsEqual
 
 // @f4 0x141c56470
 namespace ns_NiFloatInterpController_CreatePoseInterpolator {
@@ -194,7 +182,6 @@ void NiFloatInterpController_CreateBlendInterpolator(void* object, uint32_t inde
 }   // namespace ns_NiFloatInterpController_CreateBlendInterpolator
 
 // @f4 0x141c565e0
-namespace ns_NiFloatInterpController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiFloatInterpController_vftable[];
 
@@ -213,10 +200,8 @@ CombatInventoryItem* CombatInventoryItem::NiFloatInterpController_ctor()
     vftable = NiFloatInterpController_vftable;
     return this;
 }
-}   // namespace ns_NiFloatInterpController_ctor
 
 // @f4 0x141c56610
-namespace ns_NiFloatInterpController_InterpolatorIsCorrectType {
 // NiFloatInterpController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -281,7 +266,6 @@ void Object::NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
     a_object->Unk2F();
 }
-}   // namespace ns_NiFloatInterpController_InterpolatorIsCorrectType
 
 // @f4 0x141c56620
 namespace ns_NiFloatInterpController_scalar_deleting_dtor {

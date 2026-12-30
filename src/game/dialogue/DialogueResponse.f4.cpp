@@ -14,7 +14,6 @@
 #include "types/BGSCameraPath.h"
 
 // @f4 0x140ca1bf0
-namespace ns_DialogueResponse_ctor_TESTopic {
 class BSFixedStringCS {
 public:
   BSFixedStringCS();
@@ -227,4 +226,3 @@ DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
     bEndonSceneEnd = false;
   }
 }
-}   // namespace ns_DialogueResponse_ctor_TESTopic

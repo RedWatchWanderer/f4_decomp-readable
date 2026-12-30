@@ -7,7 +7,6 @@
 
 // @f4 0x1418a94a0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbPhysicsUtils_computeComVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern const float real_3f800000;
@@ -236,5 +235,4 @@ void hkbPhysicsUtils::computeComVelocity(hkbGenerator *generator, hkbContext &co
     }
   }
 }
-}   // namespace ns_hkbPhysicsUtils_computeComVelocity
 #pragma pop_macro("g_vectorfConstants")

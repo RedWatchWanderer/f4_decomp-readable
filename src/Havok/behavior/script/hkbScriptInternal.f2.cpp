@@ -1264,7 +1264,6 @@ void MemoryAllocationsByType::print(lua_State* L, const char* filename)
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_print
 
 // @f4 0x141a36d30
-namespace ns_hkbInternal_hks_toIntIndex {
 struct Value
 {
     uint32_t type;
@@ -1284,7 +1283,6 @@ int hkbInternal_hks_toIntIndex(const Value* v)
 
     return -1;
 }
-}   // namespace ns_hkbInternal_hks_toIntIndex
 
 // @f4 0x141a383e0
 namespace ns_hkbInternal_hks_base_tonumber {

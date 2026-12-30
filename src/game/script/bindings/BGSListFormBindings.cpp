@@ -11,7 +11,6 @@
 #include "types/BGSListForm.h"
 
 // @f4 0x1413d35c0
-namespace ns_GameScript_BindListFormTypeToScript {
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindListFormTypeToScript(void** owner)
@@ -20,7 +19,6 @@ void GameScript_BindListFormTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x5E, "FormList");
 }
-}   // namespace ns_GameScript_BindListFormTypeToScript
 
 // @f4 0x1413d35e0
 namespace ns_GameScript_mem_FormList_Find {
@@ -917,7 +915,6 @@ bool BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub(Attached12ed* sel
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub
 
 // @f4 0x1413d4a70
-namespace ns_BSScript_SelfTraits_BGSListForm_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSListForm_IsValid();
@@ -929,7 +926,6 @@ bool NiObject::BSScript_SelfTraits_BGSListForm_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSListForm_IsValid
 
 // @f4 0x1413d4a80
 namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_MarshallAndDispatch {

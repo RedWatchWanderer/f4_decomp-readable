@@ -65,7 +65,6 @@ void NiProperty_IsEqual(void)
 }
 
 // @f4 0x141baaf40
-namespace ns_NiProperty_Update {
 struct Node {
     void* vtable;
     uint64_t unk08;
@@ -98,7 +97,6 @@ extern "C" void NiProperty_Update(List* self, void* arg)
         } while (node != nullptr);
     }
 }
-}   // namespace ns_NiProperty_Update
 
 // @f4 0x142aeefa0
 struct TypeRegistration;

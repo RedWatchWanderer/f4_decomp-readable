@@ -67,7 +67,6 @@ void cleanupLoadedObjecthkxVertexDescription(void)
 }
 
 // @f4 0x141ab4a80
-namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor {
 // src: PC_PDB_2019 0x141ab4a80  hkEnum<hkxVertexDescription::DataUsage,unsigned short>::hkEnum<hkxVertexDescription::DataUsage,unsigned short>()
 struct hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor
 {
@@ -77,10 +76,8 @@ struct hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor
 hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor::hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor
 
 // @f4 0x141ab4a90
-namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor {
 // src: PC_PDB_2019 0x141ab4a90  hkEnum<hkxVertexDescription::DataUsage,unsigned short>::hkEnum<hkxVertexDescription::DataUsage,unsigned short>()
 struct hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor
 {
@@ -90,7 +87,6 @@ struct hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor
 hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor::hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor
 
 // @f4 0x141ab4aa0
 namespace ns_hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag {

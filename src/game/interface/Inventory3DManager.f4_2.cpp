@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1412906b0
-namespace ns_BSTArray_Add_LoadedInventoryModel {
 // A reference-counted object.  src: modding community (NiRefObject)
 class NiRefObject {
 public:
@@ -52,4 +51,3 @@ uint32_t EffectArray::BSTArray_Add_LoadedInventoryModel(void* first, void* secon
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_LoadedInventoryModel

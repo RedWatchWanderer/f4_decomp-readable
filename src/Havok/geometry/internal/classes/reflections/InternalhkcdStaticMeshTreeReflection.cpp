@@ -81,28 +81,21 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionSharedVertices() {
 }
 
 // @f4 0x141dee3c0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionPrimitives {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionPrimitives() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionPrimitives
 
 // @f4 0x141dee3d0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionDataRuns {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionDataRuns() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionDataRuns
 
 // @f4 0x141dee3e0
-namespace ns_finishLoadedObjecthkcdStaticMeshTreeBaseSection {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdStaticMeshTreeBaseSection() {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticMeshTreeBaseSection
 
 // @f4 0x141dee3f0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSection {
 // src: PC_PDB_2019 0x140060630 (twin 0x141dee3f0)
 
 
@@ -114,7 +107,6 @@ struct Elem {
 
 
 template struct hkArray<Elem>;
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSection
 
 // @f4 0x141dee460
 // Empty stub: returns immediately without touching any state.
@@ -122,7 +114,6 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitive() {
 }
 
 // @f4 0x141dee470
-namespace ns_finishLoadedObjecthkcdStaticMeshTreeBase {
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
 void finishLoadedObjecthkcdStaticMeshTreeBase(void* object)
@@ -130,7 +121,6 @@ void finishLoadedObjecthkcdStaticMeshTreeBase(void* object)
     if (object != 0)
         hkcdStaticMeshTreeBase_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticMeshTreeBase
 
 // @f4 0x141dee490
 namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBase {
@@ -144,11 +134,9 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBase(void)
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBase
 
 // @f4 0x141dee4a0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort
 
 // @f4 0x141dee4b0
 // Empty stub: returns immediately without touching any state.
@@ -156,7 +144,6 @@ void cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun() {
 }
 
 // @f4 0x141dee4c0
-namespace ns_hkcdStaticMeshTreeBase_Section_ctor {
 struct Obj
 {
     void* hkcdStaticMeshTreeBase_Section_ctor();
@@ -166,7 +153,6 @@ void* Obj::hkcdStaticMeshTreeBase_Section_ctor()
 {
     return this;
 }
-}   // namespace ns_hkcdStaticMeshTreeBase_Section_ctor
 
 // @f4 0x141dee4d0
 namespace ns_hkcdStaticMeshTreeBase_Section_operator_new {

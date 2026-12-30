@@ -4,7 +4,6 @@
 #include <cstring>
 
 // @f4 0x1425947f0
-namespace ns_bnet_impl_detail_FixedString_Append_char_512_1 {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
@@ -57,4 +56,3 @@ void DynFixedString::Append(const char* src, size_t count) {
         }
     }
 }
-}   // namespace ns_bnet_impl_detail_FixedString_Append_char_512_1

@@ -111,7 +111,6 @@ NiObject* NiPSysGrowFadeModifier::CreateObject()
 }   // namespace ns_NiPSysGrowFadeModifier_CreateObject
 
 // @f4 0x141c73d00
-namespace ns_NiPSysGrowFadeModifier_ctor_char {
 struct Object;
 
 class BSFixedString
@@ -150,4 +149,3 @@ Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, flo
 	apThis->u3c = (unsigned short)((unsigned short)auiArg5);
 	return apThis;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_ctor_char

@@ -5,7 +5,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1404bc3b0
-namespace ns_ConcreteFormFactory_BGSMusicType_113_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -76,4 +75,3 @@ TESForm* ConcreteFormFactory<BGSMusicType, 113>::Create()
 {
     return new BGSMusicType;
 }
-}   // namespace ns_ConcreteFormFactory_BGSMusicType_113_Create

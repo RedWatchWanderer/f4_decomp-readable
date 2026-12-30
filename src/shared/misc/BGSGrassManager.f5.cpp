@@ -19,7 +19,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_BGSGrassManager_CreateGrass {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -303,7 +302,6 @@ unsigned int BGSGrassManager::CreateGrass(const CreateGrassParams &arParams)
     }
     return uiIndex / NUM_FLOATS_PER_INSTANCE;
 }
-}   // namespace ns_BGSGrassManager_CreateGrass
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

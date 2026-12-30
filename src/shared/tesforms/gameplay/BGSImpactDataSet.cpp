@@ -40,14 +40,12 @@
 #include "types/TESModel.h"
 
 // @f4 0x1404ac700
-namespace ns_BGSImpactDataSet_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSImpactDataSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSImpactDataSet_lambda_3917b636_ctor
 
 // @f4 0x1404ac710
 namespace ns_BGSImpactDataSet_lambda_3917b636_operator_call {
@@ -696,7 +694,6 @@ void* ScatterTableFindValue(Owner* table, uint64_t key)
 }   // namespace ns_BGSImpactDataSet_GetImpactData_BGSMaterialType
 
 // @f4 0x1404ace70
-namespace ns_BGSImpactDataSet_GetImpactData_uint {
 extern "C" {
     void* BGSMaterialType_GetMaterialFromID(int32_t param_ecx, int32_t param_edx);
     void BGSImpactDataSet_GetImpactData_BGSMaterialType(void* param_rcx, void* param_rdx);
@@ -706,7 +703,6 @@ void BGSImpactDataSet_GetImpactData_uint(void* self, int32_t param_edx) {
     void* result = BGSMaterialType_GetMaterialFromID(param_edx, param_edx);
     BGSImpactDataSet_GetImpactData_BGSMaterialType(self, result);
 }
-}   // namespace ns_BGSImpactDataSet_GetImpactData_uint
 
 // @f4 0x1404acea0
 namespace ns_BGSImpactDataSet_TestHavokLayer {
@@ -1065,7 +1061,6 @@ void TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor(ListOwner* owner,
 }   // namespace ns_TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor
 
 // @f4 0x1404ad6e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet {
 bool BSTScatterTableKernel_GetAt_BGSImpactDataSet(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1091,7 +1086,6 @@ bool BSTScatterTableKernel_GetAt_BGSImpactDataSet(HashMapCtl* map, BucketNode** 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet
 
 // @f4 0x1404ad750
 namespace ns_BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect {
@@ -1209,7 +1203,6 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDet
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect
 
 // @f4 0x1404ada30
-namespace ns_BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect {
 struct BGSTextureSet;
 namespace TextureScrapSet {
 typedef BGSTextureSet *Key;
@@ -1321,7 +1314,6 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDet
 }
 
 } // namespace TextureScrapSet
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect
 
 // @f4 0x1404add10
 namespace ns_BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet {
@@ -2582,7 +2574,6 @@ void BSTBTreePolicy_DeleteNode_BGSTextureSet(void* apArg1, void* apArg2, uint8_t
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BGSTextureSet
 
 // @f4 0x1404af5e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2609,7 +2600,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSImpactDataSet_2(TableEntry
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet_2
 
 // @f4 0x1404af640
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSImpactData {
@@ -2812,7 +2802,6 @@ void BSTScatterTableBase_GetValueImpl_BGSMaterialType(uint64_t* a, StandInStruct
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_BGSMaterialType
 
 // @f4 0x1404af7f0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSImpactDataSet {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2823,10 +2812,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet(void* rcx
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSImpactDataSet
 
 // @f4 0x1404af810
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2837,7 +2824,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2(void* r
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2
 
 // @f4 0x1404af830
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
@@ -2847,7 +2833,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSImpactData(unsigned int* ring,
 }
 
 // @f4 0x1404af840
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSImpactData {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2869,7 +2854,6 @@ void BSTScatterTableKernel_InitializeTable_BGSImpactData(ArrayObject* obj, void*
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSImpactData
 
 // @f4 0x1404af860
 namespace ns_BSTBTreePolicy_MoveToNode_BGSImpactData {
@@ -2989,42 +2973,32 @@ void BSTScatterTableKernel_NoOpFunctor_BGSImpactData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSImpactData
 
 // @f4 0x1404afa10
-namespace ns_BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QKey
 
 // @f4 0x1404afa20
-namespace ns_BSTScatterTableEntry_QKey_BGSImpactData {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSImpactData(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSImpactData
 
 // @f4 0x1404afa30
-namespace ns_BSTScrapSet_Entry_QKey_BGSImpactData {
 // Returns the object itself.
 void* BSTScrapSet_Entry_QKey_BGSImpactData(void* self) { return self; }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BGSImpactData
 
 // @f4 0x1404afa40
 // Returns the object itself.
 void* BSTScrapSet_Entry_QKey_BGSTextureSet(void* self) { return self; }
 
 // @f4 0x1404afa50
-namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData {
 unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData(const unsigned __int64* values, unsigned int index)
 {
     return values[static_cast<unsigned __int64>(index) + 6];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData
 
 // @f4 0x1404afa60
-namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BGSTextureSet {
 unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSTextureSet(const unsigned __int64* values, unsigned int index)
 {
     return values[static_cast<unsigned __int64>(index) + 6];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BGSTextureSet
 
 // @f4 0x1404afa70
 namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BGSImpactData {
@@ -3097,16 +3071,12 @@ void* BSTScatterTableEntry_QValue_BGSImpactData(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSImpactData
 
 // @f4 0x1404afac0
-namespace ns_BSTScrapSet_Entry_QValue_BGSImpactData {
 // Returns the object itself.
 void* BSTScrapSet_Entry_QValue_BGSImpactData(void* self) { return self; }
-}   // namespace ns_BSTScrapSet_Entry_QValue_BGSImpactData
 
 // @f4 0x1404afad0
-namespace ns_BSTScrapSet_Entry_QValue_BGSTextureSet {
 // Returns the object itself.
 void* BSTScrapSet_Entry_QValue_BGSTextureSet(void* self) { return self; }
-}   // namespace ns_BSTScrapSet_Entry_QValue_BGSTextureSet
 
 // @f4 0x1404afae0
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -3419,7 +3389,6 @@ void BSTBTreePolicy_ShiftRight_BGSTextureSet(uint64_t* items, uint32_t index, ui
 }
 
 // @f4 0x1429cfdd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactDataSet {
 extern unsigned char EmptyIdentifierSC_BGSImpactDataSet[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3427,10 +3396,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactDataSet()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSImpactDataSet, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactDataSet
 
 // @f4 0x1429cfde0
-namespace ns_init_sImpactDataSetFactory {
 extern void* sImpactDataSetFactory;
 extern void* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -3443,4 +3410,3 @@ void init_sImpactDataSetFactory()
 	sImpactDataSetFactory = ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_vftable;
 	atexit_atonexit(atexit_sImpactDataSetFactory);
 }
-}   // namespace ns_init_sImpactDataSetFactory

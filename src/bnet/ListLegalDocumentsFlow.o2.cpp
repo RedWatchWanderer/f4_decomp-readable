@@ -32,7 +32,6 @@ bnet_ListLegalDocumentsFlow_dtor::~bnet_ListLegalDocumentsFlow_dtor(){Observable
 }   // namespace ns_bnet_ListLegalDocumentsFlow_dtor
 
 // @f4 0x14264f0f0
-namespace ns_bnet_ListLegalDocumentsFlow_Cancel {
 // A block with a pointer area followed by a byte flag at offset 0x41.
 struct OwnedBlockG {
     void* unk00;
@@ -52,7 +51,6 @@ void bnet_ListLegalDocumentsFlow_Cancel(OwnedBlockG* self)
 {
     self->flag41 = 1;
 }
-}   // namespace ns_bnet_ListLegalDocumentsFlow_Cancel
 
 // @f4 0x14264f1c0
 namespace ns_bnet_ListLegalDocumentsFlow_DoIsCompleted {
@@ -84,7 +82,6 @@ bool bnet::ListLegalDocumentsFlow::DoIsCompleted()
 }   // namespace ns_bnet_ListLegalDocumentsFlow_DoIsCompleted
 
 // @f4 0x14264f210
-namespace ns_bnet_ListLegalDocumentsFlow_DoPump {
 extern "C" {
     void bnet_Job_Abort(void* self);
     void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(void* self);
@@ -101,7 +98,6 @@ void bnet_ListLegalDocumentsFlow_DoPump(TargetObject* self) {
     }
     bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(self);
 }
-}   // namespace ns_bnet_ListLegalDocumentsFlow_DoPump
 
 // @f4 0x14264f250
 namespace ns_bnet_ListLegalDocumentsFlow_GetProgress {

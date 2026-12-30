@@ -6,7 +6,6 @@
 
 // @f4 0x141fa3bf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaPredictiveCompressedAnimation_build {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/PredictiveCompressed/hkaPredictiveCompressedAnimation.h and
@@ -982,5 +981,4 @@ void hkaPredictiveCompressedAnimation::build(const hkaAnimationBinding& binding,
 
     computeMaxCompressedBytesPerFrame();
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_build
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

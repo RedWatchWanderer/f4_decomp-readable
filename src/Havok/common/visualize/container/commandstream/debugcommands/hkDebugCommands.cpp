@@ -8,7 +8,6 @@
 #include "types/hkCommand.h"
 
 // @f4 0x141769bf0
-namespace ns_hkDebugCommandProcessor_exec {
 struct LocalizationRecord
 {
     uint32_t unk00;
@@ -33,7 +32,6 @@ void hkDebugCommandProcessor_exec(void* unused, LocalizationRecord* record)
                       record->unk08, 0, hkDebugDisplayProcess_m_tag);
     }
 }
-}   // namespace ns_hkDebugCommandProcessor_exec
 
 // @f4 0x141769c40
 namespace ns_hkDebugCommandProcessor_print {

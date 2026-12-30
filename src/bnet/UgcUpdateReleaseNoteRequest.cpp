@@ -6,7 +6,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263f580
-namespace ns_bnet_UgcUpdateReleaseNoteRequest_ctor {
 struct OptionalCharPtr {
     const char* value;
     bool has;
@@ -70,10 +69,8 @@ bnet::UgcUpdateReleaseNoteRequest::UgcUpdateReleaseNoteRequest(
     bnet_impl_JsonBuilder_ObjectEnd(params);
     __nop();
 }
-}   // namespace ns_bnet_UgcUpdateReleaseNoteRequest_ctor
 
 // @f4 0x14263f6b0
-namespace ns_bnet_UgcUpdateReleaseNoteRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -99,10 +96,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcUpdateReleaseNoteRequest_dtor
 
 // @f4 0x14263f790
-namespace ns_bnet_UgcUpdateReleaseNoteRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -144,4 +139,3 @@ void* bnet_UgcUpdateReleaseNoteRequest_ApplyResponse(Owner* owner, void* output,
     }
     return output;
 }
-}   // namespace ns_bnet_UgcUpdateReleaseNoteRequest_ApplyResponse

@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142874c80
-namespace ns_ImageSpaceEffectBokehDepthOfField_ctor {
 // src: PC_PDB_2019 0x142874c80
 // ImageSpaceEffectBokehDepthOfField::ImageSpaceEffectBokehDepthOfField: four texture slots and five options.
 
@@ -81,7 +80,6 @@ ImageSpaceEffectBokehDepthOfField::ImageSpaceEffectBokehDepthOfField()
     m_kTextures.SetSize(4);
     m_kOptions.SetSize(5);
 }
-}   // namespace ns_ImageSpaceEffectBokehDepthOfField_ctor
 
 // @f4 0x142b4d820
 namespace ns_init_bScreenSpaceBokeh {

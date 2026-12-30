@@ -2861,7 +2861,6 @@ bool SearchCtx::AdvanceSearch() {
 }   // namespace ns_AStarSearch_BuildPathStep_CombatNavmeshSearchNode
 
 // @f4 0x14086c010
-namespace ns_CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement {
 float GetAngleDelta_BGSProcedureActivate(float value);  // the measured offset
 
 // src: reasoned name. A value and its allowed range.
@@ -2875,7 +2874,6 @@ bool CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement(const T
 {
     return check->range * 0.5f > fabsf(GetAngleDelta_BGSProcedureActivate(check->value));
 }
-}   // namespace ns_CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement
 
 // @f4 0x14086d6e0
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
@@ -3784,7 +3782,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyWithdraw_Comb
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
 // @f4 0x140872870
-namespace ns_CombatPathingGoalPolicyLocation_GetHeuristic {
 // src: reasoned name. A position at +0x18 (this side) or +0x10 (the other side).
 struct PositionedA {
     char unk00[0x18];
@@ -3804,7 +3801,6 @@ float CombatPathingGoalPolicyLocation_GetHeuristic(const PositionedA* a, const P
     float dz = b->z - a->z;
     return sqrtf(dy * dy + dx * dx + dz * dz);
 }
-}   // namespace ns_CombatPathingGoalPolicyLocation_GetHeuristic
 
 // @f4 0x140872ab0
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {

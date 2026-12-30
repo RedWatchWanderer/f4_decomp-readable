@@ -720,7 +720,6 @@ hkBool hkgpConvexHull::isVertexUsed(const hkVector4f& point) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141818d90
-namespace ns_hkgpConvexHull_isPointInside {
 struct Holder {
     uint64_t unk00;
     uint64_t unk08;
@@ -735,7 +734,6 @@ bool* hkgpConvexHull_isPointInside(Holder* holder, bool* result, void* arg, bool
     *result = r;
     return result;
 }
-}   // namespace ns_hkgpConvexHull_isPointInside
 
 // @f4 0x141818dd0
 namespace ns_hkgpConvexHull_clipLine {
@@ -763,12 +761,10 @@ hkBool hkgpConvexHull::clipLine(const hkVector4f& a, const hkVector4f& b, float&
 }   // namespace ns_hkgpConvexHull_clipLine
 
 // @f4 0x141818f50
-namespace ns_hkgpConvexHull_getConfiguration {
 uint64_t hkgpConvexHull_getConfiguration(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkgpConvexHull_getConfiguration
 
 // @f4 0x141818f60
 namespace ns_hkgpConvexHull_getDimensions {
@@ -1252,13 +1248,11 @@ int hkgpConvexHull_8195c0::getIndex(const Triangle* triangle) const
 }   // namespace ns_hkgpConvexHull_getIndex_Triangle
 
 // @f4 0x141819680
-namespace ns_hkgpConvexHull_getNext_Triangle {
 // src: PC_PDB_2019 0x141819680  hkgpConvexHull::getNext
 void* hkgpConvexHull_getNext_Triangle(void* self, void* triangle)
 {
     return *(void**)triangle;
 }
-}   // namespace ns_hkgpConvexHull_getNext_Triangle
 
 // @f4 0x141819690
 namespace ns_hkgpConvexHull_getPlaneIndex {
@@ -1393,7 +1387,6 @@ hkgpConvexHull::Vertex* hkgpConvexHull::getVertex(const Triangle* triangle, int 
 }   // namespace ns_hkgpConvexHull_getVertex
 
 // @f4 0x1418198b0
-namespace ns_hkgpConvexHull_getNeighbour {
 struct UnkObject {
     uint8_t unk00[0x28];
     uint64_t entries[1];
@@ -1403,7 +1396,6 @@ uint64_t hkgpConvexHull_getNeighbour(UnkObject* unused, UnkObject* obj, int inde
 {
     return obj->entries[index] & 0xfffffffffffffffcULL;
 }
-}   // namespace ns_hkgpConvexHull_getNeighbour
 
 // @f4 0x1418198d0
 namespace ns_hkgpConvexHull_getWidth {
@@ -2993,7 +2985,6 @@ bool _intersectLineSphere(const hkVector4& dirOfLine, const hkVector4& pointOnLi
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14181b900
-namespace ns_intersectDiscDisc {
 static __forceinline bool clipLineToSphere(const hkVector4f& sphere, const hkVector4f& origin,
                                          const hkVector4f& direction,
                                          hkSimdFloat32& lo, hkSimdFloat32& hi) {
@@ -3047,7 +3038,6 @@ bool _intersectDiscDisc(const hkVector4f& sphereA, const hkVector4f& normalA,
   }
   return false;
 }
-}   // namespace ns_intersectDiscDisc
 
 // @f4 0x14181be60
 namespace ns_addUniqueEdge_0 {
@@ -11254,7 +11244,6 @@ void hkArray<hkVector4f, hkContainerTempAllocator>::pushBack(const hkVector4f& e
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_pushBack
 
 // @f4 0x14182ce30
-namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpConvexHullImpl {
 // Frees one element of a block-pooled list: unlinks the element from the owner's list of live elements, then drops
 // its block's use count; an unused 0xa20-byte block is unlinked from the owner's block list and returned to the
 // Havok container heap. Name unknown.
@@ -11320,10 +11309,8 @@ void hkgpAbstractMeshDefinitions_List_release_hkgpConvexHullImpl_Owner::hkgpAbst
         hkContainerHeapAllocator().get(pBlock).blockFree(pBlock, sizeof(hkgpAbstractMeshDefinitions_List_release_hkgpConvexHullImpl_Block));
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpConvexHullImpl
 
 // @f4 0x14182ceb0
-namespace ns_hkGeometryProcessing_PoolAllocator_release_Triangle {
 // Releases one element's hold on the 0x1020-byte block it was carved from. When the block's use count reaches zero
 // the block is unlinked from the owner's block list and returned to the Havok container heap. Name unknown.
 struct hkGeometryProcessing_PoolAllocator_release_hkgpConvexHullImpl_Block
@@ -11371,7 +11358,6 @@ void hkGeometryProcessing_PoolAllocator_release_hkgpConvexHullImpl_Owner::hkGeom
         }
     }
 }
-}   // namespace ns_hkGeometryProcessing_PoolAllocator_release_Triangle
 
 // @f4 0x14182cf20
 namespace ns_hkGeometryProcessing_PoolAllocator_release_Vertex {
@@ -11846,7 +11832,6 @@ void hkGeometryProcessing_PoolAllocator_releasePool_Vertex(Node** head, Node* no
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_releasePool_Vertex
 
 // @f4 0x14182d050
-namespace ns_hkPointerMap_remove_uint64 {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2)
@@ -11854,7 +11839,6 @@ void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2)
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_remove_uint64
 
 // @f4 0x14182d140
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_reserve {
@@ -12673,7 +12657,6 @@ void hkArray<VertexInfo, hkContainerHeapAllocator>::setSize(int size)
 }   // namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x14182ec10
-namespace ns_hkGeometryProcessing_tetrahedronVolume6 {
 void hkMatrix3f_getDeterminant(__m128* diffs, void* object);
 
 void* hkGeometryProcessing_tetrahedronVolume6(void* object, __m128* base, __m128* a, __m128* b, __m128* d)
@@ -12685,7 +12668,6 @@ void* hkGeometryProcessing_tetrahedronVolume6(void* object, __m128* base, __m128
     hkMatrix3f_getDeterminant(diffs, object);
     return object;
 }
-}   // namespace ns_hkGeometryProcessing_tetrahedronVolume6
 
 // @f4 0x14182ee10
 namespace ns_hkgpConvexHullImpl_translateInertia {

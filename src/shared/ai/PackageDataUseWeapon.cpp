@@ -562,7 +562,6 @@ void DefaultedValue::UseWeaponActorPackageData_InitLoadGame()
 }   // namespace ns_UseWeaponActorPackageData_InitLoadGame
 
 // @f4 0x140724ba0
-namespace ns_PackageDataUseWeapon_lambda_32413bb1_ctor {
 struct PointerAtStart {
   void *pointer;
 };
@@ -571,7 +570,6 @@ void *PackageDataUseWeapon_lambda_32413bb1_ctor(PointerAtStart *object, void *va
   object->pointer = value;
   return object;
 }
-}   // namespace ns_PackageDataUseWeapon_lambda_32413bb1_ctor
 
 // @f4 0x140724bb0
 namespace ns_PackageDataUseWeapon_lambda_32413bb1_operator_call {
@@ -966,7 +964,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon
 
 // @f4 0x142a63120
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageDataUseWeapon {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -974,7 +971,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageDataUseWeapon
 
 // @f4 0x142a63130
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon {
@@ -1044,12 +1040,10 @@ void init_DEG_1_PackageDataUseWeapon()
 }
 
 // @f4 0x142a631b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataUseWeapon {
 extern char EmptyIdentifierSC_PackageDataUseWeapon;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataUseWeapon() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PackageDataUseWeapon, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataUseWeapon
 
 // @f4 0x142a631c0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageDataUseWeapon {
@@ -1063,7 +1057,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageDataUseWeapon
 
 // @f4 0x142bbccd0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1078,7 +1071,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon
 
 // @f4 0x142bbcd30
 // Same code as 0x140043a30 (matched). Original name unknown.

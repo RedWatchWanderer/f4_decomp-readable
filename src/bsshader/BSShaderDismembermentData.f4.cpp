@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x14283a3c0
-namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_bool {
 class NiExtraData
 {
     unsigned int m_uiRefCount, m_flags;
@@ -43,4 +42,3 @@ BSShaderDismembermentExtraData::BSShaderDismembermentExtraData(bool abSeveredLim
     NiExtraData_SetName(this, BSDismember_BSShaderDismembermentExtraData_sTag);
 }
 }
-}   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_bool

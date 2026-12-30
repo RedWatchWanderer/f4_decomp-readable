@@ -44,7 +44,6 @@ PairB220* BSAttachRefController_lambda_3763db3e_ctor(PairB220* self, void* first
 }   // namespace ns_BSAttachRefController_lambda_3763db3e_ctor
 
 // @f4 0x1401c8fa0
-namespace ns_BSAttachRefController_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -67,7 +66,6 @@ bool HolderStub::BSAttachRefController_lambda_3763db3e_operator_call(void **item
 
     return *this->slot == 0;
 }
-}   // namespace ns_BSAttachRefController_lambda_3763db3e_operator_call
 
 // @f4 0x1401c8fe0
 namespace ns_BSAttachRefController_ctor {
@@ -278,7 +276,6 @@ extern "C" void BSAttachRefController_SetParent(Cls* self, RefCounted2* a, RefCo
 }   // namespace ns_BSAttachRefController_SetParent
 
 // @f4 0x1401c91a0
-namespace ns_BSAttachRefController_SetOffset {
 // addr: 0x1401c91a0
 // src: reasoned name
 
@@ -300,7 +297,6 @@ void LocalD::BSAttachRefController_SetOffset(const LocalS* src)
 
     m = src->m; n = src->n; o = src->o; p = src->p;
 }
-}   // namespace ns_BSAttachRefController_SetOffset
 
 // @f4 0x1401c9240
 namespace ns_BSAttachRefController_TargetIsRequiredType {
@@ -729,7 +725,6 @@ void RegisterType_BSAttachRefController()
 }   // namespace ns_init_BSAttachRefController_ms_RTTI
 
 // @f4 0x1429af920
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAttachRefController {
 extern unsigned char EmptyIdentifierSC_BSAttachRefController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -737,7 +732,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAttachRefController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAttachRefController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAttachRefController
 
 // @f4 0x142b59b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController {

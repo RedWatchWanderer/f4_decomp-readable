@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x142562110
-namespace ns_BSPathingActorAttributes_Write {
 class SaveStream {
 public:
     virtual void v00();
@@ -62,10 +61,8 @@ void PointRecord::BSPathingActorAttributes_Write(SaveStream* stream) {
     }
     stream->EndBlock(0);
 }
-}   // namespace ns_BSPathingActorAttributes_Write
 
 // @f4 0x1425621c0
-namespace ns_BSPathingActorAttributes_Read {
 class DispatchInterface_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -132,4 +129,3 @@ uint64_t BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
     const uint64_t callResult7 = reinterpret_cast<DispatchInterface_6f*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult7;
 }
-}   // namespace ns_BSPathingActorAttributes_Read

@@ -7,7 +7,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141e27de0
-namespace ns_hclUpdateAllVertexFramesOperator_ctor_hclUpdateAllVertexFramesOperatorCpu {
 struct Object;
 
 struct Object
@@ -80,7 +79,6 @@ void* hclUpdateAllVertexFramesOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Update All Vertex Frames");
     return apArg1;
 }
-}   // namespace ns_hclUpdateAllVertexFramesOperator_ctor_hclUpdateAllVertexFramesOperatorCpu
 
 // @f4 0x141e27eb0
 class hclUpdateAllVertexFramesOperator;
@@ -91,7 +89,6 @@ unsigned int hclUpdateAllVertexFramesOperator_spuElfsSupported(const hclUpdateAl
 }
 
 // @f4 0x141e27ec0
-namespace ns_hclUpdateAllVertexFramesOperator_spuSupported {
 extern "C" float real_3f8ccccd;
 
 struct Cls {
@@ -143,7 +140,6 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
     *out = (r10d <= 0x1e000U) ? 1 : 0;
     return out;
 }
-}   // namespace ns_hclUpdateAllVertexFramesOperator_spuSupported
 
 // @f4 0x141e27f70
 namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage {
@@ -196,7 +192,6 @@ void hclUpdateAllVertexFramesOperator_getTransformSetUsage(hclUpdateAllVertexFra
 }
 
 // @f4 0x141e28070
-namespace ns_hclUpdateAllVertexFramesOperator_executeCpu {
 struct Operator
 {
     uint8_t unk00[0x88];
@@ -323,10 +318,8 @@ void hclUpdateAllVertexFramesOperator_executeCpu(const Operator* oper, Buffer* b
         }
     }
 }
-}   // namespace ns_hclUpdateAllVertexFramesOperator_executeCpu
 
 // @f4 0x141e282b0
-namespace ns_hclNormalsFlipper_flip_8_normals_hclUpdateAllVertexFramesOperatorCpu {
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -370,7 +363,6 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N6.mul(f6);
     N7.mul(f7);
 }
-}   // namespace ns_hclNormalsFlipper_flip_8_normals_hclUpdateAllVertexFramesOperatorCpu
 
 // @f4 0x141e2a680
 namespace ns_hclUpdateAllVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {

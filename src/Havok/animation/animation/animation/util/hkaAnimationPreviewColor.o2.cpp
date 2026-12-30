@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f9e4d0
-namespace ns_hkaAnimationPreviewColorContainer_newPreviewColor {
 struct IntArray {
     int32_t* data;
     uint32_t unk08;
@@ -36,4 +35,3 @@ void hkaAnimationPreviewColorContainer_newPreviewColor(IntArrayOwner* owner, int
     array->data[(int64_t)(int32_t)array->unk08] = value;
     array->unk08++;
 }
-}   // namespace ns_hkaAnimationPreviewColorContainer_newPreviewColor

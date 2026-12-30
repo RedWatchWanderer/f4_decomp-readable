@@ -6,7 +6,6 @@
 #include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2d300
-namespace ns_BSInputEventQueue_StartInputProcessing {
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
@@ -40,4 +39,3 @@ void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
         arReceiver.ProcessEvent(BSInputEventQueue_GetQueueHead(self, &arReceiver.iLastEventTime));
     }
 }
-}   // namespace ns_BSInputEventQueue_StartInputProcessing

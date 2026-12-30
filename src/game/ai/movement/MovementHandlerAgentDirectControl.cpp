@@ -82,7 +82,6 @@ MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl()
 }   // namespace ns_MovementHandlerAgentDirectControl_ctor
 
 // @f4 0x140f37d00
-namespace ns_MovementHandlerAgentDirectControl_RegisterWithController {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -99,17 +98,14 @@ struct UnkObject {
 void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, void* value) {
     self->unk48 = value;
 }
-}   // namespace ns_MovementHandlerAgentDirectControl_RegisterWithController
 
 // @f4 0x140f37d10
-namespace ns_MovementHandlerAgentDirectControl_UnregisterWithController {
 struct Obj {
     char m_pad_0x0[0x48];
     void* m_value;
 };
 
 void MovementHandlerAgentDirectControl_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace ns_MovementHandlerAgentDirectControl_UnregisterWithController
 
 // @f4 0x140f37d30
 namespace ns_MovementHandlerAgentDirectControl_Init {
@@ -206,12 +202,10 @@ void* MovementHandlerAgentDirectControl_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentDirectControl_QClassAgentType
 
 // @f4 0x140f37e40
-namespace ns_MovementHandlerAgentDirectControl_GetAgentSaveType {
 uint8_t MovementHandlerAgentDirectControl_GetAgentSaveType()
 {
     return 0x84;
 }
-}   // namespace ns_MovementHandlerAgentDirectControl_GetAgentSaveType
 
 // @f4 0x140f37e50
 uint8_t MovementHandlerAgentDirectControl_QClassAgentSaveType()
@@ -565,7 +559,6 @@ void MovementHandlerAgentDirectControl_ClearForcedMovement(Agent* agent)
 }   // namespace ns_MovementHandlerAgentDirectControl_ClearForcedMovement
 
 // @f4 0x140f38680
-namespace ns_RampValueAndDecrementTimer_float {
 extern "C" void RampValueAndDecrementTimer_float(float* a, float* b, float* c, float d)
 {
     float cval = *c;
@@ -584,10 +577,8 @@ extern "C" void RampValueAndDecrementTimer_float(float* a, float* b, float* c, f
         *c = 0.0f;
     }
 }
-}   // namespace ns_RampValueAndDecrementTimer_float
 
 // @f4 0x140f386d0
-namespace ns_RampValueAndDecrementTimer_NiPoint3 {
 class NiPoint3
 {
 public:
@@ -619,7 +610,6 @@ void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arCurrent, const NiPoint3& ar
         arTimeLeft = 0.0f;
     }
 }
-}   // namespace ns_RampValueAndDecrementTimer_NiPoint3
 
 // @f4 0x140f387b0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl {

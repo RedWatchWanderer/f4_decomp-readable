@@ -823,7 +823,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_ActorValueInfo_float(ItemSour
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ActorValueInfo_float
 
 // @f4 0x1414376f0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSKeyword_0 {
 struct Variable_1414376f0 {
     uint64_t type;
     uint64_t raw;
@@ -910,7 +909,6 @@ bool CallStub_1414376f0(
     ResetToEmpty_1414376f0(outResult);
     return ok;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSKeyword_0
 
 // @f4 0x141437880
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_TESForm {
@@ -2093,7 +2091,6 @@ void GameScript_Anonymous_namespace_FadeStatusArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14143a020
-namespace ns_GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings {
 extern "C" void ExtraDataList_GetUniqueID(void* self, uint16_t* outWord, uint32_t* outDword);
 
 struct GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_Struct {
@@ -2108,7 +2105,6 @@ extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBi
     ExtraDataList_GetUniqueID(*(void**)((uint8_t*)arg + 0x18), &local30, &local38);
     return local30 == self->unk08;
 }
-}   // namespace ns_GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings
 
 // @f4 0x14143a0c0
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AddItemFunctor {
@@ -4360,7 +4356,6 @@ void* BSScript_TypeTraits_BGSEncounterZone_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_BGSEncounterZone_CreateVarFromValue
 
 // @f4 0x14143afb0
-namespace ns_BSScript_TypeTraits_BGSLocationRefType_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSLocationRefType(void* apThis);
 
 void* BSScript_TypeTraits_BGSLocationRefType_CreateVarFromValue(void* apThis)
@@ -4368,7 +4363,6 @@ void* BSScript_TypeTraits_BGSLocationRefType_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_BGSLocationRefType(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_CreateVarFromValue
 
 // @f4 0x14143afd0
 namespace ns_BSScript_TypeTraits_BGSScene_CreateVarFromValue {
@@ -4382,7 +4376,6 @@ void* BSScript_TypeTraits_BGSScene_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_BGSScene_CreateVarFromValue
 
 // @f4 0x14143aff0
-namespace ns_BSScript_TypeTraits_BGSVoiceType_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSVoiceType(void* apThis);
 
 void* BSScript_TypeTraits_BGSVoiceType_CreateVarFromValue(void* apThis)
@@ -4390,7 +4383,6 @@ void* BSScript_TypeTraits_BGSVoiceType_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_BGSVoiceType(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSVoiceType_CreateVarFromValue
 
 // @f4 0x14143b010
 namespace ns_BSScript_TypeTraits_TESKey_CreateVarFromValue {
@@ -4404,7 +4396,6 @@ void* BSScript_TypeTraits_TESKey_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESKey_CreateVarFromValue
 
 // @f4 0x14143b030
-namespace ns_BSScript_TypeTraits_TESObjectCELL_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESObjectCELL(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectCELL_CreateVarFromValue(void* apThis)
@@ -4412,7 +4403,6 @@ void* BSScript_TypeTraits_TESObjectCELL_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESObjectCELL(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESObjectCELL_CreateVarFromValue
 
 // @f4 0x14143b050
 namespace ns_BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue {
@@ -4472,7 +4462,6 @@ void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* a
 }   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR
 
 // @f4 0x14143b130
-namespace ns_BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy {
 extern "C" {
     void BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks();
     void BSTScatterTableBase_KillTable_AnimationCallbacks(void* param_rcx, void* param_rdx, uint8_t param_r8b);
@@ -4488,7 +4477,6 @@ void BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy(void* apPt
     BSTScatterTableBase_KillTable_AnimationCallbacks(param_rcx_adj, param_rdx, param_r8b);
     BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr = 0;
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy
 
 // @f4 0x14143b180
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_DestructItems {
@@ -5501,12 +5489,10 @@ uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<ForceAddRemoveRagdol
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_ForceAddRemoveRagdollFunctor
 
 // @f4 0x14143bde0
-namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_MoveToFunctor {
 int GameScript_ConcreteDelayFunctorFactory_GetFunctorType()
 {
     return 0;
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_MoveToFunctor
 
 // @f4 0x14143bdf0
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_MoveToNearestNavmeshLocFunctor {
@@ -5919,12 +5905,10 @@ uint32_t GetFunctorTypeID(const ForceAddRemoveRagdollFunctor*)
 }   // namespace ns_GameScript_ForceAddRemoveRagdollFunctor_GetType
 
 // @f4 0x14143bf70
-namespace ns_GameScript_MoveToFunctor_GetType {
 int GameScript_MoveToFunctor_GetType()
 {
     return 0;
 }
-}   // namespace ns_GameScript_MoveToFunctor_GetType
 
 // @f4 0x14143bf80
 namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_GetType {
@@ -8089,13 +8073,11 @@ bool ScrapPointerArray::BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Initia
 }   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14143c860
-namespace ns_GameScript_AddItemFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_AddItemFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_AddItemFunctor_IsLatent
 
 // @f4 0x14143c870
 namespace ns_GameScript_ApplyHavokImpulseFunctor_IsLatent {
@@ -8107,13 +8089,11 @@ bool GameScript_ApplyHavokImpulseFunctor_IsLatent()
 }   // namespace ns_GameScript_ApplyHavokImpulseFunctor_IsLatent
 
 // @f4 0x14143c880
-namespace ns_GameScript_ClearDestructionFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_ClearDestructionFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_ClearDestructionFunctor_IsLatent
 
 // @f4 0x14143c890
 // Always true (a trivial override).
@@ -8150,13 +8130,11 @@ uint32_t Object::GameScript_DisableFunctor_IsLatent() const
 }   // namespace ns_GameScript_DisableFunctor_IsLatent
 
 // @f4 0x14143c8c0
-namespace ns_GameScript_DropObjectFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_DropObjectFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_DropObjectFunctor_IsLatent
 
 // @f4 0x14143c8d0
 namespace ns_GameScript_DropRefFunctor_IsLatent {
@@ -8186,13 +8164,11 @@ uint32_t Object::GameScript_EnableFunctor_IsLatent() const
 }   // namespace ns_GameScript_EnableFunctor_IsLatent
 
 // @f4 0x14143c8f0
-namespace ns_GameScript_ForceAddRemoveRagdollFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_ForceAddRemoveRagdollFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_ForceAddRemoveRagdollFunctor_IsLatent
 
 // @f4 0x14143c900
 namespace ns_GameScript_MoveToBaseFunctor_IsLatent {
@@ -8204,13 +8180,11 @@ bool GameScript_MoveToBaseFunctor_IsLatent()
 }   // namespace ns_GameScript_MoveToBaseFunctor_IsLatent
 
 // @f4 0x14143c910
-namespace ns_GameScript_NonLatentDeleteFunctor_IsLatent {
 // Always false (a trivial override).
 bool GameScript_NonLatentDeleteFunctor_IsLatent()
 {
     return false;
 }
-}   // namespace ns_GameScript_NonLatentDeleteFunctor_IsLatent
 
 // @f4 0x14143c920
 namespace ns_GameScript_RemoveComponentFunctor_IsLatent {
@@ -8229,13 +8203,11 @@ bool GameScript_RemoveItemFunctor_IsLatent()
 }
 
 // @f4 0x14143c940
-namespace ns_GameScript_ResetFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_ResetFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_ResetFunctor_IsLatent
 
 // @f4 0x14143c950
 namespace ns_GameScript_SetMotionTypeFunctor_IsLatent {
@@ -8247,13 +8219,11 @@ bool GameScript_SetMotionTypeFunctor_IsLatent()
 }   // namespace ns_GameScript_SetMotionTypeFunctor_IsLatent
 
 // @f4 0x14143c960
-namespace ns_GameScript_SetScaleFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_SetScaleFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_SetScaleFunctor_IsLatent
 
 // @f4 0x14143c970
 namespace ns_GameScript_WaitFor3DFunctor_IsLatent {
@@ -8265,13 +8235,11 @@ bool GameScript_WaitFor3DFunctor_IsLatent()
 }   // namespace ns_GameScript_WaitFor3DFunctor_IsLatent
 
 // @f4 0x14143c980
-namespace ns_GameScript_WaitForResourceRecalcFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_WaitForResourceRecalcFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_WaitForResourceRecalcFunctor_IsLatent
 
 // @f4 0x14143c990
 namespace ns_BSScript_SelfTraits_GameScript_RefrOrInventoryObj_IsValid {

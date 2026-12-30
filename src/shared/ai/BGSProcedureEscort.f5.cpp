@@ -20,7 +20,6 @@
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSProcedureEscort_ProcessLow {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -449,7 +448,6 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   BSPathingLocation_dtor(&destLocation);
   BSPathingLocation_dtor(&leaderLocation);
 }
-}   // namespace ns_BGSProcedureEscort_ProcessLow
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

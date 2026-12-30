@@ -21,7 +21,6 @@
 
 // @f4 0x141f964f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpVehicleDefaultEngine_calcEngineInfo {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?calcEngineInfo@hknpVehicleDefaultEngine@@UEAAXMPEBVhknpVehicleInstance@@AEBUFilteredDriverInputOutput@hknpVehicleDriverInput@@AEBUTransmissionOutput@hknpVehicleTransmission@@AEAUEngineOutput@hknpVehicleEngine@@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
@@ -244,5 +243,4 @@ void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstan
     }
     engineOutput.m_torque = torque * throttle - resistance;
 }
-}   // namespace ns_hknpVehicleDefaultEngine_calcEngineInfo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

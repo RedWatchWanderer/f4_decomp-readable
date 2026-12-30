@@ -37,7 +37,6 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
 }
 
 // @f4 0x141a9dd90
-namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot {
 class hkTrackerLayoutCalculator;
 
 class hkTrackerTypeTreeCache : public hkReferencedObject
@@ -83,7 +82,6 @@ hkTrackerScanSnapshot* hkTrackerSnapshotUtil::createSnapshot(const hkTrackerSnap
 
     return scanCalc.createSnapshot(&snapshot, layoutCalc);
 }
-}   // namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot
 
 // @f4 0x141a9dec0
 extern "C" void hkTrackerSnapshot_init(void* snapshot, void** out, int a, int b);

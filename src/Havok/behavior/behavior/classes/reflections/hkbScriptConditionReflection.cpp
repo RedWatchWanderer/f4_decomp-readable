@@ -147,13 +147,11 @@ void hkbScriptCondition_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x141de64e0
-namespace ns_hkbScriptCondition_requiresLua {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbScriptCondition_requiresLua()
 {
     return true;
 }
-}   // namespace ns_hkbScriptCondition_requiresLua
 
 // @f4 0x142afecc0
 extern unsigned char hkbScriptConditionClass_Members[];

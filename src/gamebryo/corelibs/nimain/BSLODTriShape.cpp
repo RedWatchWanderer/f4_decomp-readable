@@ -7,7 +7,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141bd88f0
-namespace ns_BSLODTriShape_CopyMembers {
 extern "C" void NiTriShape_CopyMembers(void* self, void* other);
 
 struct Obj {
@@ -24,7 +23,6 @@ extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
     other->unk154 = self->unk154;
     other->unk158 = self->unk158;
 }
-}   // namespace ns_BSLODTriShape_CopyMembers
 
 // @f4 0x141bd8940
 namespace ns_BSLODTriShape_LoadBinary {
@@ -511,7 +509,6 @@ CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor()
 }   // namespace ns_BSLODTriShape_ctor
 
 // @f4 0x141bd8b40
-namespace ns_BSLODTriShape_GetStartIndex {
 struct ValueTable
 {
     uint8_t m_auGap00[0x150];
@@ -529,7 +526,6 @@ int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
     }
     return sum * 3;
 }
-}   // namespace ns_BSLODTriShape_GetStartIndex
 
 // @f4 0x141bd8bd0
 void BSLODTriShape_GetNumPrimitivesAtLodMode();

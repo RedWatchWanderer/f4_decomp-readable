@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418a53b0
-namespace ns_hkaPoseMatchingUtility_ctor {
 struct Object;
 struct Object2;
 
@@ -37,7 +36,6 @@ Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsig
     (&apArg1->m10)[0] = (&apArg5->m0)[0];
     return apArg1;
 }
-}   // namespace ns_hkaPoseMatchingUtility_ctor
 
 // @f4 0x1418a5980
 namespace ns_hkaPoseMatchingUtility_computeReferenceFrame {

@@ -5,7 +5,6 @@
 #include "shared/BShkNonTransformController.h"
 
 // @f4 0x142ab3df0
-namespace ns_init_registerFadeController {
 // A pooled, case-insensitive string handle.  src: modding community
 class BSFixedString {
 public:
@@ -80,4 +79,3 @@ void init_registerFadeController() {
     ConstructCreator(registerFadeController, BSFixedString("hkFade"));
     atexit_atonexit(atexit_registerFadeController);
 }
-}   // namespace ns_init_registerFadeController

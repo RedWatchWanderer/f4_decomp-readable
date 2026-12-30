@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141c07eb0
-namespace ns_NiOBBox_Transform {
 struct BoxVector
 {
     float x, y, z;
@@ -108,4 +107,3 @@ void NiOBBox_Transform(OrientedBoxFrames& box, const BoxTransform& transform)
     for (int axis = 0; axis < 3; ++axis)
         box.world.extent[axis] = box.model.extent[axis] * transform.scale;
 }
-}   // namespace ns_NiOBBox_Transform

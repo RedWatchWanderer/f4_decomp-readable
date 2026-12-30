@@ -288,7 +288,6 @@ bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlane
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141cc90f0
-namespace ns_BSOcclusionBox_CompletelyWithinFrustum {
 // A plane equation: normal and offset.  src: reasoned name
 struct Plane
 {
@@ -342,7 +341,6 @@ bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* pPlanes)
     }
     return true;
 }
-}   // namespace ns_BSOcclusionBox_CompletelyWithinFrustum
 
 // @f4 0x141cc91a0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

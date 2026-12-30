@@ -164,7 +164,6 @@ ExternalAccountInfoCallbackJob_bnet_BaseCallbackJob_dtor::~ExternalAccountInfoCa
 }   // namespace ns_bnet_BaseCallbackJob_dtor
 
 // @f4 0x142662260
-namespace ns_bnet_BaseCallbackJob_DoAbort {
 // BaseCallbackJob<...>::DoAbort: abort the composite job under its job lock,
 // then mark the job aborted.
 
@@ -204,10 +203,8 @@ void bnet_BaseCallbackJob_DoAbort(BaseCallbackJob_impl* self)
     }
     _InterlockedExchange(&self->abortFlag, 1);
 }
-}   // namespace ns_bnet_BaseCallbackJob_DoAbort
 
 // @f4 0x1426622b0
-namespace ns_bnet_BaseCallbackJob_DoIsCompleted {
 struct Guard;
 struct Record { unsigned char pad00[0x178]; long count; };
 extern void bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Record*,Guard*);
@@ -219,7 +216,6 @@ bool bnet_BaseCallbackJob_DoIsCompleted(Record* object) {
  { Guard guard(object); result=bnet_detail_Composite_DoIsCompleted(object); }
  return result && _InterlockedOr(&object->count,0) != 0;
 }
-}   // namespace ns_bnet_BaseCallbackJob_DoIsCompleted
 
 // @f4 0x142662330
 namespace ns_bnet_BaseCallbackJob_DoPump {
@@ -335,7 +331,6 @@ void BaseCallbackJob::DoPump()
 }   // namespace ns_bnet_BaseCallbackJob_DoPump
 
 // @f4 0x1426624b0
-namespace ns_bnet_BaseCallbackJob_IsCallbackReady {
 // Reasoned: atomically reads the flag (0x17c) and returns whether it is set.
 struct bnet_BaseCallbackJob_IsCallbackReady_Object
 {
@@ -349,10 +344,8 @@ bool bnet_BaseCallbackJob_IsCallbackReady_Object::bnet_BaseCallbackJob_IsCallbac
 {
     return _InterlockedOr(&flag, 0) != 0;
 }
-}   // namespace ns_bnet_BaseCallbackJob_IsCallbackReady
 
 // @f4 0x142662700
-namespace ns_bnet_BaseCallbackJob_SetCallbackData {
 struct Cls {
     uint8_t unk00[0x188];
     void* ptr188;
@@ -385,4 +378,3 @@ extern "C" void bnet_BaseCallbackJob_SetCallbackData(Cls* self, Cls_b* other)
         other->unk00 = nullptr;
     }
 }
-}   // namespace ns_bnet_BaseCallbackJob_SetCallbackData

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c70b10
-namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysEmitterInitialRadiusCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateObject

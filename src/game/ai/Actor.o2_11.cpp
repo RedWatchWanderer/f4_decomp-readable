@@ -15,7 +15,6 @@
 #include "types/BGSAction.h"
 
 // @f4 0x140dacfa0
-namespace ns_Actor_StartHover {
 class TESIdleForm;
 class TESConditionItem;
 
@@ -255,4 +254,3 @@ extern "C" void Actor_StartHover(Actor* actor)
     if (!BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData))
         Actor_SetFlyState(actor, kFlyStateHovering);
 }
-}   // namespace ns_Actor_StartHover

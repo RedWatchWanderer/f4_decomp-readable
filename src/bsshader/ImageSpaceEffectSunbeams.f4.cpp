@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x142870f10
-namespace ns_ImageSpaceEffectSunbeams_Setup {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
@@ -122,4 +121,3 @@ void ImageSpaceEffectSunbeams::Setup(ImageSpaceManager* apManager, ImageSpaceEff
     ImageSpaceEffect_SetEffectInputs_2(this, 1, 1, 3, 0, 0);
     ImageSpaceEffect_SetEffect(this, 1, shader, param, 0);
 }
-}   // namespace ns_ImageSpaceEffectSunbeams_Setup

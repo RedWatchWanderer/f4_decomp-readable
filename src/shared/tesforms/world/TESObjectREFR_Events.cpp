@@ -20,7 +20,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x140433f90
-namespace ns_TESObjectREFR_Events_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,10 +33,8 @@ PairB220* TESObjectREFR_Events_lambda_3763db3e_ctor(PairB220* self, void* first,
     self->second = second;
     return self;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_3763db3e_ctor
 
 // @f4 0x140433fb0
-namespace ns_TESObjectREFR_Events_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -60,17 +57,14 @@ bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_3763db3e_operator_call
 
 // @f4 0x140433ff0
-namespace ns_TESObjectREFR_Events_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_3917b636_ctor
 
 // @f4 0x140434000
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -115,7 +109,6 @@ bool TESObjectREFR_Events_lambda_4b841932_operator_call(void* unused, Record** r
 }   // namespace ns_TESObjectREFR_Events_lambda_4b841932_operator_call
 
 // @f4 0x1404340a0
-namespace ns_REFREventCallbacks_IEventCallback_dtor {
 // Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallback).
 struct REFREventCallbacks_IEventCallback {
     const void* const* vtable;
@@ -129,7 +122,6 @@ void ConstructREFREventCallbacks_IEventCallback(REFREventCallbacks_IEventCallbac
 {
     object->vtable = REFREventCallbacks_IEventCallback_vftable;
 }
-}   // namespace ns_REFREventCallbacks_IEventCallback_dtor
 
 // @f4 0x1404340c0
 namespace ns_REFREventCallbacks_IEventCallback_Save {
@@ -226,16 +218,13 @@ bool LocalIEventCallback::REFREventCallbacks_IEventCallback_Save(LocalBSStorage&
 }   // namespace ns_REFREventCallbacks_IEventCallback_Save
 
 // @f4 0x140434350
-namespace ns_REFREventCallbacks_IEventCallback_Load {
 // Always true (a trivial override).
 bool REFREventCallbacks_IEventCallback_Load()
 {
     return true;
 }
-}   // namespace ns_REFREventCallbacks_IEventCallback_Load
 
 // @f4 0x140434360
-namespace ns_REFREventCallbacks_IEventCallbackFactory_dtor {
 // Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallbackFactory).
 struct REFREventCallbacks_IEventCallbackFactory {
     const void* const* vtable;
@@ -249,7 +238,6 @@ void ConstructREFREventCallbacks_IEventCallbackFactory(REFREventCallbacks_IEvent
 {
     object->vtable = REFREventCallbacks_IEventCallbackFactory_vftable;
 }
-}   // namespace ns_REFREventCallbacks_IEventCallbackFactory_dtor
 
 // @f4 0x140434380
 namespace ns_REFREventCallbacks_IEventCallbackFactory_GetFactory {
@@ -494,7 +482,6 @@ void* TESHitEvent_GetMaterial(Object* apArg1)
 }   // namespace ns_TESHitEvent_GetMaterial
 
 // @f4 0x140434740
-namespace ns_TESHitEvent_GetProjectileFormID {
 // What the lookup returns: the cached value sits at +0x14.  src: reasoned name
 struct LookupResult
 {
@@ -533,7 +520,6 @@ uint32_t CachedValue::GetValue()
     }
     return m_uiCached;
 }
-}   // namespace ns_TESHitEvent_GetProjectileFormID
 
 // @f4 0x1404347b0
 struct Object;

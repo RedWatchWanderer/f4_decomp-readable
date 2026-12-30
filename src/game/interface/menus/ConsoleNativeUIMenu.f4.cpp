@@ -9,7 +9,6 @@
 #include "types/UIMessage.h"
 
 // @f4 0x141263490
-namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu {
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedMemoryContext
@@ -71,4 +70,3 @@ IMenu* TMenuFactory<T, Name>::CreateMenu(const UIMessage& arMessage)
 }
 
 template struct TMenuFactory<ConsoleNativeUIMenu, &g_pConsoleNativeUIMenuNameA>;
-}   // namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu

@@ -1417,7 +1417,6 @@ template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& 
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack
 
 // @f4 0x141778bd0
-namespace ns_hkArrayBase_hknpSpaceSplitter_Link_reserve {
 struct HashTable
 {
     int unk00;
@@ -1444,7 +1443,6 @@ HashSlot* hkArrayBase_hknpSpaceSplitter_Link_reserve(HashTable* table, HashSlot*
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_reserve
 
 // @f4 0x141778c20
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_setSize {

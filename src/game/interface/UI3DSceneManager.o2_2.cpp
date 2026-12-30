@@ -12,7 +12,6 @@
 #include "types/ShadowSceneNode.h"
 
 // @f4 0x1412b6870
-namespace ns_UI3DSceneManager_PushLightScheme {
 // src: PC_PDB_2019 0x1412b6870
 //
 // UI3DSceneManager::PushLightScheme drops the current menu light scheme, refreshes the queued
@@ -91,4 +90,3 @@ void UI3DSceneManager::PushLightScheme(INTERFACE_LIGHT_SCHEME aeScheme)
     SchemeStack.push(aeScheme);
     CurrentScheme = aeScheme;
 }
-}   // namespace ns_UI3DSceneManager_PushLightScheme

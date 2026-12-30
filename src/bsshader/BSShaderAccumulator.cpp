@@ -747,7 +747,6 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Standard
 
 // @f4 0x14282d670
-namespace ns_BSShaderAccumulator_RegisterObject_Interface {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry)
@@ -767,7 +766,6 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     *reinterpret_cast<uint64_t*>(apAccumulator + 0x20) = callResult251;
     return 1;
 }
-}   // namespace ns_BSShaderAccumulator_RegisterObject_Interface
 
 // @f4 0x14282d6e0
 // Same code as 0x1418d1c10 (matched). Original name unknown.
@@ -3385,7 +3383,6 @@ const NiRTTI* BSShaderAccumulator::GetRTTI() const
 }   // namespace ns_BSShaderAccumulator_GetRTTI
 
 // @f4 0x14282f9f0
-namespace ns_NiAlphaAccumulator_GetSortByClosestPoint {
 // NiAlphaAccumulator_GetSortByClosestPoint: byte getter at offset 0x51.
 // src: reasoned â€” movzx of a byte field.
 struct Self {
@@ -3398,7 +3395,6 @@ struct Self {
 unsigned char NiAlphaAccumulator_GetSortByClosestPoint(Self* self) {
     return self->value51;
 }
-}   // namespace ns_NiAlphaAccumulator_GetSortByClosestPoint
 
 // @f4 0x14282fa00
 namespace ns_BSBatchRenderer_IsAlphaGroupZPrePass {

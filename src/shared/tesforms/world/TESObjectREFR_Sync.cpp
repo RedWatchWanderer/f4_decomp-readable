@@ -1235,7 +1235,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync
 
 // @f4 0x1429ce6a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectREFR_Sync {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1243,7 +1242,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectREFR_Sync
 
 // @f4 0x1429ce6b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync {
@@ -1280,7 +1278,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync()
 }
 
 // @f4 0x1429ce6e0
-namespace ns_init_TESObjectREFRSync_REFRSyncController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t TESObjectREFRSync_REFRSyncController_ms_RTTI;
@@ -1292,7 +1289,6 @@ void RegisterType_REFRSyncController()
 {
     NiRTTI_ctor(&TESObjectREFRSync_REFRSyncController_ms_RTTI, "REFRSyncController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_TESObjectREFRSync_REFRSyncController_ms_RTTI
 
 // @f4 0x1429ce700
 namespace ns_init_DEG_15_TESObjectREFR_Sync {
@@ -1318,7 +1314,6 @@ void init_DEG_1_TESObjectREFR_Sync()
 }   // namespace ns_init_DEG_1_TESObjectREFR_Sync
 
 // @f4 0x1429ce740
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Sync {
 extern unsigned char EmptyIdentifierSC_TESObjectREFR_Sync[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1326,7 +1321,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Sync()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectREFR_Sync, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Sync
 
 // @f4 0x1429ce750
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync {
@@ -1406,7 +1400,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync
 
 // @f4 0x142b6ab60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1421,7 +1414,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync
 
 // @f4 0x142b6abc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync {

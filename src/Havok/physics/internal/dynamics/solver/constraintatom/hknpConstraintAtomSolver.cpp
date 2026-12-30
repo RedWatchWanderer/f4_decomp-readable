@@ -765,7 +765,6 @@ namespace hkSolver
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a4220
-namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange {
 typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
@@ -781,7 +780,6 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t 
     } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
     return jacRange_;
 }
-}   // namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange
 
 // @f4 0x1417a4510
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

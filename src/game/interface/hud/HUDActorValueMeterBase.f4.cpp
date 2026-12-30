@@ -6,7 +6,6 @@
 
 // @f4 0x140a0db00
 #pragma push_macro("SF_INLINE")
-namespace ns_HUDActorValueMeterBase_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -334,5 +333,4 @@ HUDActorValueMeterBase::HUDActorValueMeterBase(const ActorValueInfo& arInfo, con
     AddFunction(*this, &HUDActorValueMeterBase::onBarFlashedBright, BSFixedStringCS("onBarFlashedBright"), MeterBarInternal_mc);
     AddFunction(*this, &HUDActorValueMeterBase::onBarFlashingDone, BSFixedStringCS("onBarFlashingDone"), MeterBarInternal_mc);
 }
-}   // namespace ns_HUDActorValueMeterBase_ctor
 #pragma pop_macro("SF_INLINE")

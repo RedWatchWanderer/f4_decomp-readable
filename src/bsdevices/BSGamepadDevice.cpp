@@ -101,13 +101,11 @@ void NormalizeThumbstick(GamepadDevice* device, int rawX, int rawY, float* x, fl
 }   // namespace ns_BSGamepadDevice_NormalizeThumbstickValue
 
 // @f4 0x141b2e5a0
-namespace ns_BSGamepadDevice_FLerp {
 // Maps value from the range [inMin, inMax] onto [outMin, outMax] linearly.  src: reasoned name
 float RemapRange(float outMin, float outMax, float inMin, float inMax, float value)
 {
     return (value - inMin) / (inMax - inMin) * (outMax - outMin) + outMin;
 }
-}   // namespace ns_BSGamepadDevice_FLerp
 
 // @f4 0x141b2e5d0
 namespace ns_BSGamepadDevice_FLerp01 {
@@ -617,12 +615,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint
 
 // @f4 0x141b2ef30
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSInputDevice {
 void* BSTScatterTableDefaultKVStorage_QKey_BSInputDevice(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSInputDevice
 
 // @f4 0x141b2ef40
 void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey(void* value)

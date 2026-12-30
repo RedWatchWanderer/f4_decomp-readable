@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141c93b60
-namespace ns_BSUtilities_GetRotationZToVector {
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
 extern __m128 DirectX_g_XMIdentityR3;
@@ -105,4 +104,3 @@ void BSUtilities::GetRotationZToVector(const NiPoint3A& arVector, NiMatrix3& arR
     axes[1].v = _mm_shuffle_ps(t1, t2, 0xdd);
     axes[2].v = _mm_shuffle_ps(t3, t4, 0x88);
 }
-}   // namespace ns_BSUtilities_GetRotationZToVector

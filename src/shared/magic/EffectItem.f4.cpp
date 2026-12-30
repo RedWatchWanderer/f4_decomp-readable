@@ -5,7 +5,6 @@
 #include "TESForm.h"
 
 // @f4 0x14006cea0
-namespace ns_EffectItem_Copy {
 // src: PC_PDB_2019 0x14006cea0
 
 
@@ -137,7 +136,6 @@ void EffectItem::Copy(const EffectItem* apCopy)
     }
     RecalculateRawCost();
 }
-}   // namespace ns_EffectItem_Copy
 
 // @f4 0x1429a39e0
 namespace ns_init_sMagicDeliveryStrike {

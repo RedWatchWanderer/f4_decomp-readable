@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x142122a00
-namespace ns_Scaleform_String_ctor_NoConstructor {
 struct Obj
 {
     void* Scaleform_String_ctor_NoConstructor();
@@ -15,7 +14,6 @@ void* Obj::Scaleform_String_ctor_NoConstructor()
 {
     return this;
 }
-}   // namespace ns_Scaleform_String_ctor_NoConstructor
 
 // @f4 0x142122a10
 namespace ns_Scaleform_String_ctor_InitStruct {
@@ -3749,7 +3747,6 @@ void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
 }
 
 // @f4 0x142125020
-namespace ns_Scaleform_StringDataPtr_GetNextToken {
 struct ByteRange {
     const uint8_t* data;
     uint64_t length;
@@ -3776,7 +3773,6 @@ ByteRange* Scaleform_StringDataPtr_GetNextToken(const ByteRange* input, ByteRang
     result->data = data;
     return result;
 }
-}   // namespace ns_Scaleform_StringDataPtr_GetNextToken
 
 // @f4 0x142125060
 namespace ns_Scaleform_StringDataPtr_GetTruncateWhitespace {

@@ -90,7 +90,6 @@ bool Object::NVFlex_DebrisInstanceData_QEmpty()
 }   // namespace ns_NVFlex_DebrisInstanceData_QEmpty
 
 // @f4 0x1428dc2d0
-namespace ns_NVFlex_DebrisInstanceData_Write {
 // src: reasoned (the callable inside a VS2012 std::function: call in slot 2, delete in slot 4)
 class FuncImpl
 {
@@ -138,10 +137,8 @@ int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
     }
     return value;
 }
-}   // namespace ns_NVFlex_DebrisInstanceData_Write
 
 // @f4 0x1428dc350
-namespace ns_NVFlex_DebrisInstanceData_Read {
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -188,7 +185,6 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
         return;
     }
 }
-}   // namespace ns_NVFlex_DebrisInstanceData_Read
 
 // @f4 0x1428dc3c0
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
@@ -655,7 +651,6 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1428dc8b0
-namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -689,7 +684,6 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a*
 
     return self;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign
 
 // @f4 0x1428dc910
 namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData {
@@ -831,7 +825,6 @@ void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor(Object* apArg1, int ap
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor
 
 // @f4 0x1428dcab0
-namespace ns_BSTArray_AddUninitialized_DebrisInstanceData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -848,7 +841,6 @@ uint32_t BSTArray_AddUninitialized_NVFlex(BhkNPCollisionObjectPtrArray* array)
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceData
 
 // @f4 0x1428dcaf0
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
@@ -980,7 +972,6 @@ void BSTArray_InitialReserve_DebrisData(AlignedHeapArrayParts* array, uint32_t c
 }   // namespace ns_BSTArray_InitialReserve_DebrisData
 
 // @f4 0x1428dcc80
-namespace ns_BSTArray_RemoveLast_NVFlex {
 class Ref {
 public:
     virtual void Unk00();
@@ -1002,7 +993,6 @@ void BSTArray_RemoveLast_NVFlex(Stack* stack)
     }
     --stack->count;
 }
-}   // namespace ns_BSTArray_RemoveLast_NVFlex
 
 // @f4 0x142b502b0
 struct TypeRegistration;

@@ -92,7 +92,6 @@ float Scaleform_Alg_Random_GetUnitFloat(void)
 }
 
 // @f4 0x142355880
-namespace ns_Scaleform_Alg_Random_Generator_NextRandom {
 struct RandomGenerator {
     uint32_t Scaleform_Alg_Random_Generator_NextRandom();
 
@@ -114,7 +113,6 @@ uint32_t RandomGenerator::Scaleform_Alg_Random_Generator_NextRandom() {
     }
     return *slot = 0xfffffffe - value;
 }
-}   // namespace ns_Scaleform_Alg_Random_Generator_NextRandom
 
 // @f4 0x1423558d0
 namespace ns_Scaleform_Alg_Random_NextRandom {

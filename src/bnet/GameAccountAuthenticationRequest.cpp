@@ -3,7 +3,6 @@
 #include <type_traits>
 
 // @f4 0x1426c7c50
-namespace ns_bnet_GameAccountAuthenticationRequest_ctor {
 struct CbBase;
 
 class JsonWriter {
@@ -90,10 +89,8 @@ bnet::GameAccountAuthenticationRequest::GameAccountAuthenticationRequest(const v
     bnet_impl_JsonBuilder_AddKeyValue_char(&rJson, "language", bnet_LanguageEnumToString(RemapCodes8And11(bnet_GlobalInfo_GetLanguage(apContext))));
     bnet_impl_JsonBuilder_ObjectEnd(&rJson);
 }
-}   // namespace ns_bnet_GameAccountAuthenticationRequest_ctor
 
 // @f4 0x1426c7dd0
-namespace ns_bnet_GameAccountAuthenticationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -119,4 +116,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_GameAccountAuthenticationRequest_dtor

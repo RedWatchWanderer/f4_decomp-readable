@@ -14,7 +14,6 @@
 
 // @f4 0x141910a00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCollision2dUtil_computePlanesInA {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hknpCollision2dUtil_computePlanesInA (0x141910a00, 349 bytes). Inline this text into the source; keep the shared include.
 //
@@ -95,7 +94,6 @@ void hknpCollision2dUtil_computePlanesInA(int bothShapesAreConvexPolytope, hknpS
     }
     hkVector4fUtil::transformPlaneEquation(aTb, planeBinB, *planeBinAout);
 }
-}   // namespace ns_hknpCollision2dUtil_computePlanesInA
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141910db0
@@ -1142,7 +1140,6 @@ int findBestQuad(unsigned char* __restrict selectedVertices, int numSelectedVert
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419152c0
-namespace ns_hknpConvexShapeUtil_getSupportingFace {
 extern __declspec(align(16)) const hkUint32 g_intVectorConstants_5_0[4];
 
 class hknpConvexShapeUtil {
@@ -1187,7 +1184,6 @@ void hknpConvexShapeUtil::getSupportingFace(const hkVector4f* __restrict planeA,
     faceAOut = bestIndicesA.getComponentAtVectorMax(bestDotA);
 
 }
-}   // namespace ns_hknpConvexShapeUtil_getSupportingFace
 
 // @f4 0x1419154f0
 

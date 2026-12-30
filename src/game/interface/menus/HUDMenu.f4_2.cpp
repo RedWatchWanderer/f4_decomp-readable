@@ -9,7 +9,6 @@
 
 // @f4 0x141279ea0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PowerArmorGeometry_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class NiAVObject;
@@ -138,5 +137,4 @@ PowerArmorGeometry::PowerArmorGeometry()
   PreloadPowerArmor_QEventSource().RegisterSink(static_cast<BSTEventSink<PreloadPowerArmor::Event>*>(this));
   ExitPowerArmor_QEventSource().RegisterSink(static_cast<BSTEventSink<ExitPowerArmor::Event>*>(this));
 }
-}   // namespace ns_PowerArmorGeometry_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

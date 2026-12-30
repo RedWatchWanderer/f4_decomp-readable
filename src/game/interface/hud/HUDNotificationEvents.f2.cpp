@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140a64350
-namespace ns_ExperienceMeterDisplayData_operator_eq {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -29,10 +28,8 @@ extern "C" bool ExperienceMeterDisplayData_operator_eq(TargetStruct* self, Targe
 
     return false;
 }
-}   // namespace ns_ExperienceMeterDisplayData_operator_eq
 
 // @f4 0x140a64420
-namespace ns_ExperienceModelData_operator_eq {
 extern "C" bool XPChangeData_operator_eq(void* self, void* other);
 
 struct Cls {
@@ -58,4 +55,3 @@ extern "C" bool ExperienceModelData_operator_eq(Cls* self, Cls* other)
     }
     return false;
 }
-}   // namespace ns_ExperienceModelData_operator_eq

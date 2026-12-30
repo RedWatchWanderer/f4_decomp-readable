@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14069f6a0
-namespace ns_ActorValueInfo_ClampActorValue {
 class ActorValueInfo
 {
 public:
@@ -40,4 +39,3 @@ float ActorValueInfo::ClampActorValue(float afValue) const
     return afValue;
 }
 
-}   // namespace ns_ActorValueInfo_ClampActorValue

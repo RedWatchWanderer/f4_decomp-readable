@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142668cb0
-namespace ns_bnet_GameAccountLinkFlow_ctor {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern char bnet_GameAccountLinkFlow_vftable[];
@@ -168,4 +167,3 @@ GameAccountLinkFlow::GameAccountLinkFlow(
     }
 }
 }
-}   // namespace ns_bnet_GameAccountLinkFlow_ctor

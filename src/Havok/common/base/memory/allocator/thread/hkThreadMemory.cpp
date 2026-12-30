@@ -112,7 +112,6 @@ void hkThreadMemory_bufAlloc(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkThreadMemory_bufAlloc
 
 // @f4 0x141e21040
-namespace ns_hkThreadMemory_bufFree {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -126,7 +125,6 @@ void hkThreadMemory_bufFree(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_hkThreadMemory_bufFree
 
 // @f4 0x141e21050
 namespace ns_hkThreadMemory_bufRealloc {
@@ -836,7 +834,6 @@ void** hkThreadMemory_FreeList_get(FreeList* list)
 }   // namespace ns_hkThreadMemory_FreeList_get
 
 // @f4 0x141e21ab0
-namespace ns_hkThreadMemory_getRow {
 struct LookupTable
 {
     uint8_t unk000[0x16c];
@@ -857,10 +854,8 @@ int hkThreadMemory_getRow(LookupTable* table, int index)
         return (int)table->unk198[shifted];
     }
 }
-}   // namespace ns_hkThreadMemory_getRow
 
 // @f4 0x141e21af0
-namespace ns_hkThreadMemory_FreeList_put {
 // A node of an intrusive singly linked list: the link is its first member.
 struct ListNode
 {
@@ -883,7 +878,6 @@ void NodeStack::hkThreadMemory_FreeList_put(ListNode* a_node)
 	a_node->m_next = m_head;
 	m_head = a_node;
 }
-}   // namespace ns_hkThreadMemory_FreeList_put
 
 // @f4 0x141e21b00
 namespace ns_hkThreadMemory_rowToSize {

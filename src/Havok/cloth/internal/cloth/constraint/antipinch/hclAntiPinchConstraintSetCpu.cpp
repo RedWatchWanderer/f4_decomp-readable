@@ -1183,7 +1183,6 @@ void* DeletehclAntiPinchConstraintInstanceData(void* object, uint32_t flags) {
 }   // namespace ns_hclAntiPinchConstraintInstanceData_scalar_deleting_dtor
 
 // @f4 0x141f79560
-namespace ns_hkArrayBase_clearAndDeallocate_hclAntiPinchConstraintInstanceData {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -1198,7 +1197,6 @@ void Buffer::hkArrayBase_clearAndDeallocate_hkEnum(MemoryInterface& memory) thro
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*1);
  storage=0; capacityFlags=0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclAntiPinchConstraintInstanceData
 
 // @f4 0x141f79600
 namespace ns_hkArrayBase_reserve_hkEnum {

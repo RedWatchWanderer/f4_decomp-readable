@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x140f014f0
-namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}
     NiPoint3A(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
@@ -66,4 +65,3 @@ void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const DirectionTes
         }
     }
 }
-}   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism

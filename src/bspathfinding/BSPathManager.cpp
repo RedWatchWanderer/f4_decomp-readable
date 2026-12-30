@@ -82,7 +82,6 @@ bool BSPathManagerUtils::QIsTaskletThread()
 }   // namespace ns_BSPathManagerUtils_QIsTaskletThread
 
 // @f4 0x1424a4430
-namespace ns_BSActorPathingMessage_ctor_BSPathManager {
 struct TargetStruct
 {
     int32_t unk00;
@@ -98,7 +97,6 @@ extern "C" TargetStruct* BSActorPathingMessage_ctor_BSPathManager(TargetStruct* 
 
     return self;
 }
-}   // namespace ns_BSActorPathingMessage_ctor_BSPathManager
 
 // @f4 0x1424a4450
 namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE {
@@ -139,7 +137,6 @@ Object* BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE(Object* object, uint32_t
 }   // namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE
 
 // @f4 0x1424a4490
-namespace ns_BSActorPathingMessage_ctor_BSPathManager_2 {
 struct RefCountedA
 {
     void* vtable;
@@ -178,10 +175,8 @@ DestData* BSActorPathingMessage_ctor_BSPathManager_2(DestData* dest, const Sourc
         _InterlockedIncrement(&second->refCount);
     return dest;
 }
-}   // namespace ns_BSActorPathingMessage_ctor_BSPathManager_2
 
 // @f4 0x1424a44d0
-namespace ns_BSActorPathingMessage_operator_assign {
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* a, void* b);
 
 struct RefCounted {
@@ -217,7 +212,6 @@ extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk10, &other->unk10);
     return self;
 }
-}   // namespace ns_BSActorPathingMessage_operator_assign
 
 // @f4 0x1424a4540
 namespace ns_BSActorPathingMessageQueue_Push {
@@ -320,7 +314,6 @@ bool Owner::BSActorPathingMessageQueue_TryPush(void* argument)
 }   // namespace ns_BSActorPathingMessageQueue_TryPush
 
 // @f4 0x1424a4830
-namespace ns_BSPathManager_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields8And10And19And0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
@@ -329,7 +322,6 @@ uint8_t* InitializeFields8And10And19And0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     return fields;
 }
-}   // namespace ns_BSPathManager_ctor
 
 // @f4 0x1424a49e0
 namespace ns_BSPathManager_Release {
@@ -562,7 +554,6 @@ void Owner::Run(void* argument)
 }   // namespace ns_BSPathManager_Update
 
 // @f4 0x1424a5130
-namespace ns_BSPathManager_QPaused {
 // The object reached through the owner's first pointer field.
 struct InnerObject {
     void* unk00;
@@ -598,10 +589,8 @@ bool BSPathManager_QPaused(OuterObject* self)
     InnerObject* inner = self->inner;
     return inner->unk98 == 2;
 }
-}   // namespace ns_BSPathManager_QPaused
 
 // @f4 0x1424a51a0
-namespace ns_BSPathManager_QIdle {
 struct BSPathManager_QIdle_Data
 {
     uint8_t  unk00[0x98];
@@ -619,17 +608,14 @@ bool BSPathManager_QIdle_Ref::BSPathManager_QIdle() const
 {
     return data->count == 0;
 }
-}   // namespace ns_BSPathManager_QIdle
 
 // @f4 0x1424a5260
-namespace ns_BSPathManager_SetRequestPathBuilder {
 void PathManagerImpl_SetRequestPathBuilder(void*);
 
 void BSPathManager_SetRequestPathBuilder(void* apArg1)
 {
     PathManagerImpl_SetRequestPathBuilder(*(void**)apArg1);
 }
-}   // namespace ns_BSPathManager_SetRequestPathBuilder
 
 // @f4 0x1424a5270
 void PathManagerImpl_GetRequestPathBuilder(void*);
@@ -827,7 +813,6 @@ void MaterialBinding::PathingTaskData_Setup(const PropertyPointer& newProperty, 
 }   // namespace ns_PathingTaskData_Setup
 
 // @f4 0x1424a7570
-namespace ns_PathManagerImpl_DrawPath_NiAVObject {
 extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode, uint8_t flag)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
@@ -843,10 +828,8 @@ extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode
     fn(obj);
     return true;
 }
-}   // namespace ns_PathManagerImpl_DrawPath_NiAVObject
 
 // @f4 0x1424a75b0
-namespace ns_PathManagerImpl_DrawPath_NiNode {
 extern "C" bool PathManagerImpl_DrawPath_NiNode(void* self, uint32_t unused, bool flag)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
@@ -861,7 +844,6 @@ extern "C" bool PathManagerImpl_DrawPath_NiNode(void* self, uint32_t unused, boo
     fn(p);
     return true;
 }
-}   // namespace ns_PathManagerImpl_DrawPath_NiNode
 
 // @f4 0x1424a79b0
 namespace ns_PathManagerImpl_RequestPause {
@@ -1596,7 +1578,6 @@ uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t self, uint64_t arg
 }
 
 // @f4 0x1424a8770
-namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1608,7 +1589,6 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSPathManager(uint64_t* value, uint32_t se
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager
 
 // @f4 0x1424a8790
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
@@ -2257,7 +2237,6 @@ void TaskTable::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_86052b62
 
 // @f4 0x1424a8ee0
-namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
 {
@@ -2287,7 +2266,6 @@ bool BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousVa
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor
 
 // @f4 0x1424a8f50
 namespace ns_BSTScatterTableKernel_GetAt_BSPathManager {
@@ -2594,7 +2572,6 @@ void BSTScatterTableBase_SetAtImpl_BSPathManager(ScatterTable* table, const uint
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager
 
 // @f4 0x1424a9400
-namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2607,10 +2584,8 @@ void* BSTArray_BSRayCastPath_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424a9420
-namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2623,10 +2598,8 @@ void* BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424a9440
-namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2639,7 +2612,6 @@ void* BSTArray_PathManagerMessage_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424a9460
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor {
@@ -2788,7 +2760,6 @@ ObjQueueBase<
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512
 
 // @f4 0x1424a9860
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_ctor {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x1000];
@@ -2813,7 +2784,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_c
     count1180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_ctor
 
 // @f4 0x1424a9900
 namespace ns_PathManagerServer_ctor {

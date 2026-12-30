@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1425345b0
-namespace ns_BSPathingFaceTarget_Write {
 class DispatchInterface_18 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -62,10 +61,8 @@ uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
     const float value20 = *reinterpret_cast<const float*>(self + 0x18);
     return reinterpret_cast<DispatchInterface_76*>(arStream)->Invoke(value20);
 }
-}   // namespace ns_BSPathingFaceTarget_Write
 
 // @f4 0x142534630
-namespace ns_BSPathingFaceTarget_Read {
 class BSPathingStreamRead
 {
 public:
@@ -106,10 +103,8 @@ void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
     arStream.Read(&fAngleToleranceCCW);
     arStream.Read(&fAngleToleranceCW);
 }
-}   // namespace ns_BSPathingFaceTarget_Read
 
 // @f4 0x1425346c0
-namespace ns_BSPathingFaceTarget_HasFaceTarget {
 struct Object
 {
     bool BSPathingFaceTarget_HasFaceTarget() const;
@@ -122,10 +117,8 @@ bool Object::BSPathingFaceTarget_HasFaceTarget() const
 {
     return value != 0;
 }
-}   // namespace ns_BSPathingFaceTarget_HasFaceTarget
 
 // @f4 0x1425346d0
-namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState {
 struct Source {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -184,7 +177,6 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, Source*
 
     BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &fourth, &third, &first, &second, tag, valid);
 }
-}   // namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState
 
 // @f4 0x142b3c2b0
 extern float DEG_1_BSPathingFaceTarget;

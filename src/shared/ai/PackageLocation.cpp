@@ -394,7 +394,6 @@ void* PackageLocation_GetLocObject(Obj* self) { return self->m_type == 4 ? self-
 }   // namespace ns_PackageLocation_GetLocObject
 
 // @f4 0x1407267d0
-namespace ns_PackageLocation_GetLocInterruptData {
 // Returns the stored index when the record is of kind 0xA, otherwise -1.
 int PackageLocation_GetLocInterruptData(void* apRecord)
 {
@@ -402,10 +401,8 @@ int PackageLocation_GetLocInterruptData(void* apRecord)
         return *((int*)((char*)apRecord + 0x18));
     return -1;
 }
-}   // namespace ns_PackageLocation_GetLocInterruptData
 
 // @f4 0x1407267f0
-namespace ns_PackageLocation_GetPackageTargetUID {
 // Reasoned: a typed value (type at 0x08); the byte payload when the type is 11, else 0xFF.
 struct PackageLocation_GetPackageTargetUID_Value
 {
@@ -421,7 +418,6 @@ uint8_t PackageLocation_GetPackageTargetUID_Value::PackageLocation_GetPackageTar
 {
     return type == 11 ? value : 0xFF;
 }
-}   // namespace ns_PackageLocation_GetPackageTargetUID
 
 // @f4 0x140726810
 namespace ns_PackageLocation_GetLocObjectType {
@@ -519,7 +515,6 @@ void SetRecordKindFour(Record* record, void* object)
 }   // namespace ns_PackageLocation_SetLocObject
 
 // @f4 0x1407268d0
-namespace ns_PackageLocation_SetLocObjectType {
 // A typed value: the one-byte kind at 0x08 selects how the value at 0x18 is
 // read back. Kind 5 is a 32-bit value.
 struct KindValue
@@ -540,7 +535,6 @@ void KindValue::PackageLocation_SetLocObjectType(uint32_t value)
     unk08 = 5;
     unk18 = value;
 }
-}   // namespace ns_PackageLocation_SetLocObjectType
 
 // @f4 0x1407268e0
 namespace ns_PackageLocation_SetRefAlias {
@@ -614,7 +608,6 @@ void PackageLocation_SetLocAlias(PackageLocation_SetLocAlias_Arg* p, int v) {
 }   // namespace ns_PackageLocation_SetLocAlias
 
 // @f4 0x140726920
-namespace ns_PackageLocation_SetInterruptLoc {
 // Stand-in for the object PackageLocation_SetInterruptLoc writes into; named fields mark the
 // offsets it touches (a byte state tag at +8, a value at +0x18).
 struct St {
@@ -634,10 +627,8 @@ void PackageLocation_SetInterruptLoc(St* a, int b) {
   a->unk08 = 0xa;
   a->unk18 = b;
 }
-}   // namespace ns_PackageLocation_SetInterruptLoc
 
 // @f4 0x140726930
-namespace ns_PackageLocation_SetPackageTargetUID {
 // src: unknown; stores the type tag 11 and a one-byte value into a tagged value record.
 struct TaggedByteValue
 {
@@ -653,10 +644,8 @@ void PackageLocation_SetPackageTargetUID(TaggedByteValue* record, uint8_t value)
     record->type = 11;
     record->value = value;
 }
-}   // namespace ns_PackageLocation_SetPackageTargetUID
 
 // @f4 0x140726940
-namespace ns_PackageLocation_SetLocLinkedRefKeyword {
 // Reasoned: a typed value (type at 0x08); stores the pointer only for type 6.
 struct PackageLocation_SetLocLinkedRefKeyword_Value
 {
@@ -673,7 +662,6 @@ void PackageLocation_SetLocLinkedRefKeyword_Value::PackageLocation_SetLocLinkedR
     if (type == 6)
         object = value;
 }
-}   // namespace ns_PackageLocation_SetLocLinkedRefKeyword
 
 // @f4 0x140726960
 namespace ns_PackageLocation_Copy {
@@ -1795,7 +1783,6 @@ bool RelationCheck::PackageLocation_IsRefAtLocationTrigger(Arg* arg, void* other
 }   // namespace ns_PackageLocation_IsRefAtLocationTrigger
 
 // @f4 0x1407286c0
-namespace ns_PackageLocation_SaveGame {
 // A save-game buffer: its bytes at +0x08, capacity at +0x10 and used size at +0x14.
 struct TargetSaveBuffer {
     void* unk00;        // 00
@@ -1873,7 +1860,6 @@ void PackageLocation_SaveGame(SavedTarget* target, TargetSaveBuffer* buffer)
         break;
     }
 }
-}   // namespace ns_PackageLocation_SaveGame
 
 // @f4 0x140728860
 namespace ns_PackageLocation_LoadGame {
@@ -2024,9 +2010,7 @@ uint32_t PackageLocation_GetRadius(Object* obj)
 }   // namespace ns_PackageLocation_GetRadius
 
 // @f4 0x1407289e0
-namespace ns_PackageLocation_lambda_90df34cf_ctor {
 void* PackageLocation_lambda_90df34cf_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_PackageLocation_lambda_90df34cf_ctor
 
 // @f4 0x1407289f0
 namespace ns_PackageLocation_lambda_90df34cf_operator_call {
@@ -2055,7 +2039,6 @@ int PackageLocation_lambda_7776a817_operator_call(Target** slot)
 }   // namespace ns_PackageLocation_lambda_7776a817_operator_call
 
 // @f4 0x140728a40
-namespace ns_PackageLocation_lambda_00f37fc2_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -2075,10 +2058,8 @@ int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* targe
     }
     return 1;
 }
-}   // namespace ns_PackageLocation_lambda_00f37fc2_operator_call
 
 // @f4 0x140728a70
-namespace ns_PackageLocation_lambda_00f37fc2_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -2098,7 +2079,6 @@ int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PackageLocation_lambda_00f37fc2_helper_func_cdecl
 
 // @f4 0x140728ab0
 namespace ns_PackageLocation_lambda_9cef43e3_operator_call {
@@ -2332,7 +2312,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation
 
 // @f4 0x142a63210
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageLocation {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2340,7 +2319,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageLocation
 
 // @f4 0x142a63220
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation();
@@ -2510,7 +2488,6 @@ void init_DEG_1_PackageLocation()
 }   // namespace ns_init_DEG_1_PackageLocation
 
 // @f4 0x142a63340
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageLocation {
 extern unsigned char EmptyIdentifierSC_PackageLocation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2518,7 +2495,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PackageLocation()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PackageLocation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageLocation
 
 // @f4 0x142a63350
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageLocation {
@@ -2607,7 +2583,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageLocation()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageLocation
 
 // @f4 0x142bbcd70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2622,7 +2597,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation
 
 // @f4 0x142bbcdd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation {

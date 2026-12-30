@@ -8,7 +8,6 @@
 #include <new>
 
 // @f4 0x1413a6570
-namespace ns_GameScript_BindBGSConstructibleObjectTypeToScript {
 // The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
 extern "C" char str_ConstructibleObject[];
 
@@ -37,7 +36,6 @@ void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
 {
     pOwner->m_pRegistry->RegisterType(0x8F, str_ConstructibleObject);
 }
-}   // namespace ns_GameScript_BindBGSConstructibleObjectTypeToScript
 
 // @f4 0x142ad6690
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings {

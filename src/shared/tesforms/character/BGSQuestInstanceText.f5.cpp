@@ -7,7 +7,6 @@
 
 // @f4 0x1405769a0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_InstanceDataParserFunc_GetGlobalText {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class TESForm {
@@ -99,5 +98,4 @@ const char* InstanceDataParserFunc::GetGlobalText(const char* apSubTag, const ch
     }
     return pResult;
 }
-}   // namespace ns_InstanceDataParserFunc_GetGlobalText
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

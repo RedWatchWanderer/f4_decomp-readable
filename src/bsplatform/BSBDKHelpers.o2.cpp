@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1425a7f00
-namespace ns_std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller {
 struct Entry {
     uint64_t first;
     uint64_t second;
@@ -26,7 +25,6 @@ void std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller(Container* sel
     self = (Container*)((uint8_t*)self + 8);
     std_Sort_bnet_StringCountryPair_int64_lambda_57038108((Entry*)self, end, end - (Entry*)self, 0);
 }
-}   // namespace ns_std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller
 
 // @f4 0x1425a7f30
 int bnet_impl_StringUtil_Compare_char(const void* first, const void* second);

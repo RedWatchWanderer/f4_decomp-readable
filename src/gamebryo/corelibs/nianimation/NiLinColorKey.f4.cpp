@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x141c4e620
-namespace ns_NiLinColorKey_CreateArray {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -41,4 +40,3 @@ NiAnimationKey* NiLinColorKey::CreateArray(unsigned int uiNumKeys) throw()
 {
     return new NiLinColorKey[uiNumKeys];
 }
-}   // namespace ns_NiLinColorKey_CreateArray

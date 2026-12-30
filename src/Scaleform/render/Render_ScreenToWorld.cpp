@@ -264,7 +264,6 @@ template Matrix4x4<float> Matrix4x4<float>::GetInverse() const;
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_GetInverse
 
 // @f4 0x14239d4d0
-namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point {
 struct Localm18;
 struct Arg1;
 
@@ -292,7 +291,6 @@ void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0
 	apArg1->f0 = v0;
 	apArg1->f4 = v1;
 }
-}   // namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point
 
 // @f4 0x14239d500
 namespace ns_Scaleform_Render_Matrix4x4_float_SetInverse {

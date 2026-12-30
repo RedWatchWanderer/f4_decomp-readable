@@ -967,7 +967,6 @@ void BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8(void* self, Ar
 }   // namespace ns_BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8
 
 // @f4 0x14270b800
-namespace ns_Find_BSScript_LogEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -982,7 +981,6 @@ int32_t Find_LogEvent(BSTPointerArray* array, void* const* key, uint32_t startIn
     }
     return index;
 }
-}   // namespace ns_Find_BSScript_LogEvent_ArrayEqualFunctor
 
 // @f4 0x14270b850
 namespace ns_Find_BSTEventSink_BSScript_LogEvent {
@@ -1722,7 +1720,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptE
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger
 
 // @f4 0x14270be40
-namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1735,7 +1732,6 @@ void* BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_ctor(void* a
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14270bea0
 namespace ns_BSTEventSource_BSScript_LogEvent_ctor {
@@ -2164,7 +2160,6 @@ void* BSScript_ErrorLogger_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSScript_ErrorLogger_scalar_deleting_dtor
 
 // @f4 0x14270c600
-namespace ns_BSScript_ICachedErrorMessage_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2187,7 +2182,6 @@ void* BSScript_ICachedErrorMessage_scalar_deleting_dtor(void** self, uint32_t fl
     }
     return self;
 }
-}   // namespace ns_BSScript_ICachedErrorMessage_scalar_deleting_dtor
 
 // @f4 0x14270c650
 namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add {
@@ -2734,7 +2728,6 @@ void BSTScatterTableBase_Rehash_PerThreadErrorCounts(Table_BSTScatterTableBase_R
 }   // namespace ns_BSTScatterTableBase_Rehash_PerThreadErrorCounts
 
 // @f4 0x14270d040
-namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2748,7 +2741,6 @@ void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(vo
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14270d0b0
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTScatterTableHeapAllocator {

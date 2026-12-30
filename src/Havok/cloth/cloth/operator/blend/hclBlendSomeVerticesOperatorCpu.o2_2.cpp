@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141eb1780
-namespace ns_hclBlendSomeVerticesOperator_blend_vectors_simd_1 {
 
 class hclBlendSomeVerticesOperator : public hclOperator
 {
@@ -55,4 +54,3 @@ void hclBlendSomeVerticesOperator::_blend_vectors_simd<1>(const hkUint8* inputBu
         vC.addMul(cB, hkSimdFloat32(1.0f - weightA));
     }
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_blend_vectors_simd_1

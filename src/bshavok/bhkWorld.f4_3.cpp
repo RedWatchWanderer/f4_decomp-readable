@@ -14,7 +14,6 @@
 // @f4 0x141d741b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
-namespace ns_DeferredPhysicsWorld_AddCommand {
 // src: PC_PDB_2019 0x141d741b0
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -218,6 +217,5 @@ void AddCommand(const hknpApiCommand& arNPCommand,hknpBSWorld* apPhysicsWorld)
         apPhysicsWorld->addReference();
 }
 }
-}   // namespace ns_DeferredPhysicsWorld_AddCommand
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

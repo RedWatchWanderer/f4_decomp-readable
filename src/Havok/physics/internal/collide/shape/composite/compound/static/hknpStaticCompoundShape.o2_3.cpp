@@ -9,7 +9,6 @@
 #include "types/hkgpMeshBase.h"
 
 // @f4 0x14154c970
-namespace ns_hkcdDynamicTree_Tree_insert_uint64 {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;
@@ -129,4 +128,3 @@ hkUlong Tree<DynamicStoragePtr>::insert<hkUlong>(const hkAabb &aabb, hkUlong dat
     return leaf;
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_insert_uint64

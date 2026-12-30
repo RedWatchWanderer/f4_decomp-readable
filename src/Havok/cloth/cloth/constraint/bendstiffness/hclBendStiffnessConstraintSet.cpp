@@ -10,7 +10,6 @@
 #include "types/hclClothInstance.h"
 
 // @f4 0x141f7b190
-namespace ns_hclBendStiffnessConstraintSet_ctor {
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int flags);
 
 extern const char hclBendStiffnessConstraintSet_vftable;
@@ -43,7 +42,6 @@ ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* obj
     object->tail.enabled = 0;
     return object;
 }
-}   // namespace ns_hclBendStiffnessConstraintSet_ctor
 
 // @f4 0x141f7b1d0
 unsigned char* hclBendStiffnessConstraintSet_spuSupported(const void* context, unsigned char* value)

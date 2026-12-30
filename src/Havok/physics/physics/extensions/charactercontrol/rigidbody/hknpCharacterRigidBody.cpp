@@ -562,7 +562,6 @@ void hknpCharacterRigidBody_getGround(Object* apArg1, void* apArg2, void* apArg3
 }   // namespace ns_hknpCharacterRigidBody_getGround
 
 // @f4 0x141a721e0
-namespace ns_hknpCharacterRigidBody_setLinearAccelerationToMassModifier {
 // An object holding a 16-byte vector at +0x50 (its earlier fields are not known here).
 struct VectorHolder
 {
@@ -586,7 +585,6 @@ void VectorHolder::hknpCharacterRigidBody_setLinearAccelerationToMassModifier(co
 {
 	m_vector = a_vector;
 }
-}   // namespace ns_hknpCharacterRigidBody_setLinearAccelerationToMassModifier
 
 // @f4 0x141a721f0
 namespace ns_hknpCharacterRigidBody_setLinearVelocity {
@@ -1784,7 +1782,6 @@ extern "C" void hknpCharacterRigidBody_setPosition(Cls* self, void* src)
 }   // namespace ns_hknpCharacterRigidBody_setPosition
 
 // @f4 0x141a725c0
-namespace ns_hknpCharacterRigidBody_onPreCollideSignal {
 // Same code as 0x141f6acc0 (matched). Original name unknown.
 struct Obj {
     char m_pad_0x0[0x70];
@@ -1792,7 +1789,6 @@ struct Obj {
 };
 
 void hknpCharacterRigidBody_onPreCollideSignal(Obj* self) { self->m_value = 0; }
-}   // namespace ns_hknpCharacterRigidBody_onPreCollideSignal
 
 // @f4 0x141a72890
 namespace ns_hknpCharacterRigidBody_onPostSolveSignal {
@@ -1830,7 +1826,6 @@ void hknpCharacterRigidBody_onPostSolveSignal(Object* apArg1)
 }   // namespace ns_hknpCharacterRigidBody_onPostSolveSignal
 
 // @f4 0x141a728b0
-namespace ns_hknpCharacterRigidBody_onCollisionDetectedForwarder {
 // Same code as 0x1400d9800 (matched). Original name unknown.
 struct vc0 {
     virtual void s0();
@@ -1846,7 +1841,6 @@ void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
     ((vc0*)((__int64)(self)))->s4();
     return;
 }
-}   // namespace ns_hknpCharacterRigidBody_onCollisionDetectedForwarder
 
 // @f4 0x141a728c0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -3493,7 +3487,6 @@ Elem16* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne(hkArr
 }   // namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141a742d0
-namespace ns_hknpPaddedManifold_0_init {
 extern "C" {
 extern __declspec(align(16)) const __m128 g_vectorfConstants_2_m128_f32_0;
 extern __declspec(align(16)) const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -3562,7 +3555,6 @@ void hknpPaddedManifold0::init(const Vec4& normal, const Vec4& position, float d
     m_positions[3].m_quad = positionQuad;
     m_normal.m_quad = normal.m_quad;
 }
-}   // namespace ns_hknpPaddedManifold_0_init
 
 // @f4 0x141a74360
 namespace ns_hknpPaddedManifold_0_initCommon {
@@ -3598,7 +3590,6 @@ extern "C" void hknpPaddedManifold_0_initCommon(Blk* self)
 }   // namespace ns_hknpPaddedManifold_0_initCommon
 
 // @f4 0x141a743b0
-namespace ns_hknpManifoldProcessedEvent_involvesTriggerMaterial {
 struct Record {
     char unk00[0x24];
     unsigned int flags;  // 24
@@ -3614,7 +3605,6 @@ unsigned int hknpManifoldProcessedEvent_involvesTriggerMaterial(const View* view
 {
     return view->record->flags & 0x200000;
 }
-}   // namespace ns_hknpManifoldProcessedEvent_involvesTriggerMaterial
 
 // @f4 0x141a743c0
 namespace ns_hknpCharacterRigidBody_isActive {

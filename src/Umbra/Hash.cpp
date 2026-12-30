@@ -68,7 +68,6 @@ extern "C" Umbra_Hash_int_int_ctor_Struct* Umbra_Hash_unsigned_int_int_ctor(Umbr
 }   // namespace ns_Umbra_Hash_unsigned_int_int_ctor
 
 // @f4 0x1428e61b0
-namespace ns_Umbra_Hash_int_int_dtor {
 struct BlockAllocator
 {
 	virtual void Unk00();
@@ -101,7 +100,6 @@ void BufferPair::Umbra_Hash_int_int_dtor()
 	m_count = 0;
 	m_capacity = 0;
 }
-}   // namespace ns_Umbra_Hash_int_int_dtor
 
 // @f4 0x1428e6200
 namespace ns_Umbra_Hash_unsigned_int_int_dtor {
@@ -145,7 +143,6 @@ extern "C" void Umbra_Hash_unsigned_int_int_dtor(Umbra_Hash_unsigned_int_int_dto
 }   // namespace ns_Umbra_Hash_unsigned_int_int_dtor
 
 // @f4 0x1428e7580
-namespace ns_Umbra_Hash_int_int_clear {
 // src: reasoned (the object a handle part belongs to; the part sits at 0x10)
 struct HandleHead
 {
@@ -196,7 +193,6 @@ void HandlePair::Umbra_Hash_int_int_clear()
     unk1C = 0;
     unk20 = 0;
 }
-}   // namespace ns_Umbra_Hash_int_int_clear
 
 // @f4 0x1428e75d0
 namespace ns_Umbra_Hash_unsigned_int_int_clear {

@@ -90,7 +90,6 @@ float CombatFormulas_GetDamageSkillMultiplier(Object* apArg1, float apArg2)
 }   // namespace ns_CombatFormulas_GetDamageSkillMultiplier
 
 // @f4 0x14065f010
-namespace ns_CombatFormulas_CalcWeaponDamage {
 void CombatFormulas_CalcWeaponDamage_TESAmmo(void* a, void* b, void* c, float d, float e);
 
 // Reasoned: CombatFormulas_CalcWeaponDamage_TESAmmo without the third argument.
@@ -98,7 +97,6 @@ void CombatFormulas_CalcWeaponDamage(void* a, void* b, float d, float e)
 {
     CombatFormulas_CalcWeaponDamage_TESAmmo(a, b, NULL, d, e);
 }
-}   // namespace ns_CombatFormulas_CalcWeaponDamage
 
 // @f4 0x14065f030
 namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo {
@@ -656,7 +654,6 @@ float CombatFormulas_CalcBlock(float scale, float factor, float bonus, bool firs
 }   // namespace ns_CombatFormulas_CalcBlock
 
 // @f4 0x14065fff0
-namespace ns_CombatFormulas_CalcWeaponReach {
 extern "C" float fCombatDistance_uValue_str;
 
 float CombatFormulas_CalcWeaponReach(float scalar)
@@ -664,10 +661,8 @@ float CombatFormulas_CalcWeaponReach(float scalar)
     float factor = fCombatDistance_uValue_str;
     return scalar * factor;
 }
-}   // namespace ns_CombatFormulas_CalcWeaponReach
 
 // @f4 0x1406601f0
-namespace ns_CombatFormulas_CalcExplosionStagger {
 uint64_t CombatFormulas_CalcStagger(uint32_t, uint64_t, uint32_t, uint64_t);
 
 extern float fCombatExplosionStaggerPowerThreshold_uValue_str;
@@ -684,7 +679,6 @@ uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplo
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_CombatFormulas_CalcExplosionStagger
 
 // @f4 0x140660220
 namespace ns_CombatFormulas_CalcStagger {
@@ -1016,7 +1010,6 @@ float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSA
 }   // namespace ns_CombatFormulas_CalcAttackActionPointsDrain
 
 // @f4 0x1406604c0
-namespace ns_CombatFormulas_CalcBlockActionPointsDrain {
 extern "C" float fActionPointsBlockStaggerMult_uValue_str;
 extern "C" float fActionPointsBlockDmgMult_uValue_str;
 extern "C" float fActionPointsBlockBase_uValue_str;
@@ -1036,7 +1029,6 @@ extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBl
     float b = (float)self->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
     return a * fActionPointsBlockDmgMult_uValue_str + b;
 }
-}   // namespace ns_CombatFormulas_CalcBlockActionPointsDrain
 
 // @f4 0x140660500
 namespace ns_CombatFormulas_CheckKnockdown {
@@ -1290,7 +1282,6 @@ float CombatFormulas_CalcExplosionPower(float value, float upper, float limit)
 }   // namespace ns_CombatFormulas_CalcExplosionPower
 
 // @f4 0x140660ba0
-namespace ns_CombatFormulas_GetGrenadeBounceTime {
 extern float fCombatGrenadeBounceTimeMin_uValue_str;
 extern float fCombatGrenadeBounceTimeMax_uValue_str;
 
@@ -1298,18 +1289,14 @@ float CombatFormulas_GetGrenadeBounceTime()
 {
     return ((fCombatGrenadeBounceTimeMax_uValue_str - fCombatGrenadeBounceTimeMin_uValue_str) * 0.5f) + fCombatGrenadeBounceTimeMin_uValue_str;
 }
-}   // namespace ns_CombatFormulas_GetGrenadeBounceTime
 
 // @f4 0x140660bd0
-namespace ns_CombatFormulas_GetBaseChanceToHitFromSize {
 // Does nothing (an empty override or callback).
 void CombatFormulas_GetBaseChanceToHitFromSize()
 {
 }
-}   // namespace ns_CombatFormulas_GetBaseChanceToHitFromSize
 
 // @f4 0x140660c80
-namespace ns_CombatFormulas_GetScreenSplatterCount {
 extern float fBloodSplatterCountRandomMargin_uValue_str;
 extern float fBloodSplatterCountBase_uValue_str;
 extern float fBloodSplatterCountDamageMult_uValue_str;
@@ -1326,7 +1313,6 @@ int CombatFormulas_GetScreenSplatterCount(float level)
     int value = (int)((base + offset) + rnd);
     return value < 0 ? 0 : value;
 }
-}   // namespace ns_CombatFormulas_GetScreenSplatterCount
 
 // @f4 0x140661300
 namespace ns_CombatFormulas_CalculateActorAccuracyMult {
@@ -2493,7 +2479,6 @@ bool CombatFormulas_lambda_4b841932_operator_call(void* unused, Record** recordS
 }   // namespace ns_CombatFormulas_lambda_4b841932_operator_call
 
 // @f4 0x140662020
-namespace ns_CombatFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -2517,7 +2502,6 @@ int CombatFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     }
     return true;
 }
-}   // namespace ns_CombatFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x140662080
 namespace ns_CombatFormulas_lambda_8070c6ed_operator_call {
@@ -3408,16 +3392,13 @@ extern "C" float TESObjectWEAP_GetFullPowerSeconds(Obj* self, Sub* sub)
 }   // namespace ns_TESObjectWEAP_GetFullPowerSeconds
 
 // @f4 0x140663470
-namespace ns_BGSBodyPart_GetHealthPercent {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x116.
 uint8_t BGSBodyPart_GetHealthPercent(void* object)
 {
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x116);
 }
-}   // namespace ns_BGSBodyPart_GetHealthPercent
 
 // @f4 0x140663480
-namespace ns_TESObjectWEAP_GetHitBehavior {
 struct TargetStruct
 {
     uint64_t unk00[0x2b0 / 8];
@@ -3439,7 +3420,6 @@ extern "C" int32_t TESObjectWEAP_GetHitBehavior(TargetStruct* self, SourceStruct
 
     return (int32_t)self->unk2b0;
 }
-}   // namespace ns_TESObjectWEAP_GetHitBehavior
 
 // @f4 0x1406634a0
 namespace ns_TESObjectWEAP_GetMaxRange {
@@ -3484,7 +3464,6 @@ extern "C" float TESObjectWEAP_GetMinRange(Obj* self, Sub* sub)
 }   // namespace ns_TESObjectWEAP_GetMinRange
 
 // @f4 0x1406634e0
-namespace ns_BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData {
 class BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Source
 {
 public:
@@ -3594,28 +3573,22 @@ void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object::BGSObjectIn
         return source->GetValue();
     return NULL;
 }
-}   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData
 
 // @f4 0x140663500
-namespace ns_BGSBodyPart_GetToHitChance {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x117.
 uint8_t BGSBodyPart_GetToHitChance(void* object)
 {
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x117);
 }
-}   // namespace ns_BGSBodyPart_GetToHitChance
 
 // @f4 0x140663510
-namespace ns_ActorState_IsCrouching {
 bool ActorState_IsCrouching(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 11) & 7) - 1) <= 3;
 }
-}   // namespace ns_ActorState_IsCrouching
 
 // @f4 0x140663530
-namespace ns_TESObjectWEAP_IsVariablePowerWeapon {
 struct UnknownData
 {
     uint8_t unknown000[0xf8];
@@ -3631,15 +3604,12 @@ bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other
     return object->unknown2cf == 7 ||
            (other != nullptr ? other->unknown0f8 : object->unknown290) > 0.0f;
 }
-}   // namespace ns_TESObjectWEAP_IsVariablePowerWeapon
 
 // @f4 0x140663560
-namespace ns_NiMax_int {
 // Returns the larger of the two values.
 int NiMax(int a, int b) {
     return a > b ? a : b;
 }
-}   // namespace ns_NiMax_int
 
 // @f4 0x140663570
 namespace ns_ActorValue_QAIM_STABILITY {
@@ -5103,7 +5073,6 @@ void init_DeathclawAOEAttackExplosion()
 }   // namespace ns_init_DeathclawAOEAttackExplosion
 
 // @f4 0x142a14c10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas {
 extern unsigned char EmptyIdentifierSC_CombatFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5111,7 +5080,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatFormulas, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas
 
 // @f4 0x142a14c20
 namespace ns_init_FailSafeCameraPath_DO {
@@ -5501,7 +5469,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatFormulas()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatFormulas
 
 // @f4 0x142b92290
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatFormulas {
 struct HandleObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5535,7 +5502,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     } while (--index >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatFormulas
 
 // @f4 0x142b92330
 namespace ns_atexit_ActionAttackMissed {

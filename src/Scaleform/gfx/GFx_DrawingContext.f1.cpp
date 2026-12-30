@@ -445,7 +445,6 @@ bool DrawingContext::DefPointTestLocal(const Render::PointF& pt, bool testShape,
 }   // namespace ns_Scaleform_GFx_DrawingContext_DefPointTestLocal
 
 // @f4 0x142267300
-namespace ns_Scaleform_Render_PathDataDecoder_ReadEdge_ArrayDH {
 extern "C" {
 extern const uint8_t Scaleform_Render_PathDataDecoder_Sizes_ArrayDH[16];
 }
@@ -567,4 +566,3 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t idx, int32_t* edge) const {
     }
     return nb;
 }
-}   // namespace ns_Scaleform_Render_PathDataDecoder_ReadEdge_ArrayDH

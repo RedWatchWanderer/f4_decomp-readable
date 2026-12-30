@@ -4,7 +4,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140bc6090
-namespace ns_StreamingInstallMenu_UpdateVideoPlaylist {
 // StreamingInstallMenu::UpdateVideoPlaylist (src: PC_PDB_2019 0x140bc6090): shows the background unless a movie
 // is playing in the background and the delay has run, counts the delay down, and when it expires advances through
 // the random video playlist, builds the localized file suffix, and either preloads the next movie on the loading
@@ -301,4 +300,3 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
         }
     }
 }
-}   // namespace ns_StreamingInstallMenu_UpdateVideoPlaylist

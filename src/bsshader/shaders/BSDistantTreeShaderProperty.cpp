@@ -442,7 +442,6 @@ const NiRTTI* BSDistantTreeShaderProperty_GetRTTI(const BSDistantTreeShaderPrope
 }
 
 // @f4 0x142889360
-namespace ns_BSDistantTreeShaderProperty_GetTexture {
 struct Object
 {
     void* BSDistantTreeShaderProperty_GetTexture(uint32_t index) const;
@@ -456,16 +455,13 @@ void* Object::BSDistantTreeShaderProperty_GetTexture(uint32_t index) const
 {
     return items[index];
 }
-}   // namespace ns_BSDistantTreeShaderProperty_GetTexture
 
 // @f4 0x142889370
-namespace ns_BSShaderManager_IsSilhouetteRenderMode {
 // True for the values 22 and 23.
 bool BSShaderManager_IsSilhouetteRenderMode(uint32_t value)
 {
     return value - 22 <= 1;
 }
-}   // namespace ns_BSShaderManager_IsSilhouetteRenderMode
 
 // @f4 0x142b4e330
 namespace ns_init_BSDistantTreeShaderProperty_ms_RTTI {

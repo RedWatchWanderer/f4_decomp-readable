@@ -154,7 +154,6 @@ void SetOptionalObjectFlag26(void* object) {
 }
 
 // @f4 0x14245ffb0
-namespace ns_png_set_strip_16 {
 struct png_set_strip_16_Object
 {
     uint8_t  unk000[0x15c];
@@ -167,10 +166,8 @@ void png_set_strip_16(png_set_strip_16_Object* object)
     if (object)
         object->flags |= 0x400;
 }
-}   // namespace ns_png_set_strip_16
 
 // @f4 0x14245ffd0
-namespace ns_png_set_strip_alpha {
 struct png_set_strip_alpha_Object
 {
     uint8_t  unk000[0x15c];
@@ -183,7 +180,6 @@ void png_set_strip_alpha(png_set_strip_alpha_Object* object)
     if (object)
         object->flags |= 0x40000;
 }
-}   // namespace ns_png_set_strip_alpha
 
 // @f4 0x14245fff0
 extern "C" uint32_t translate_gamma_flags(void* self, uint32_t value, uint32_t flag)
@@ -199,7 +195,6 @@ extern "C" uint32_t translate_gamma_flags(void* self, uint32_t value, uint32_t f
 }
 
 // @f4 0x142460c20
-namespace ns_png_set_gamma_fixed {
 struct FunctionState
 {
     char pad0000[0x158];
@@ -233,7 +228,6 @@ void png_set_gamma_fixed(FunctionState* obj, uint32_t first, uint32_t second)
     obj->secondCode = second;
     obj->firstCode = first;
 }
-}   // namespace ns_png_set_gamma_fixed
 
 // @f4 0x142460db0
 namespace ns_png_set_expand {
@@ -272,7 +266,6 @@ void png_set_palette_to_rgb(ObjectState* state)
 }   // namespace ns_png_set_palette_to_rgb
 
 // @f4 0x142460df0
-namespace ns_png_set_expand_gray_1_2_4_to_8 {
 // The object whose flags are updated.  src: reasoned name
 struct FlagObject
 {
@@ -290,10 +283,8 @@ void png_set_expand_gray_1_2_4_to_8(FlagObject* self)
         self->m_uField158 &= ~0x40;
     }
 }
-}   // namespace ns_png_set_expand_gray_1_2_4_to_8
 
 // @f4 0x142460e10
-namespace ns_png_set_tRNS_to_alpha {
 struct Object;
 
 struct Object
@@ -308,7 +299,6 @@ void png_set_tRNS_to_alpha(Object* apThis)
 	apThis->u15c = apThis->u15c | 0x2001000;
 	apThis->u158 = apThis->u158 & 0xffffffbf;
 }
-}   // namespace ns_png_set_tRNS_to_alpha
 
 // @f4 0x142460e30
 void png_set_expand_16(uint64_t arg1)
@@ -321,7 +311,6 @@ void png_set_expand_16(uint64_t arg1)
 }
 
 // @f4 0x142460e60
-namespace ns_png_set_gray_to_rgb {
 struct FlaggedObject
 {
     uint8_t pad000[0x158];
@@ -338,7 +327,6 @@ void png_set_gray_to_rgb(FlaggedObject* object)
         object->flags &= ~0x40u;
     }
 }
-}   // namespace ns_png_set_gray_to_rgb
 
 // @f4 0x142461020
 int png_muldiv(uint32_t* handle, uint32_t first, uint32_t second, uint32_t timeout);
@@ -354,7 +342,6 @@ int png_gamma_threshold(uint32_t first, uint32_t second)
 }
 
 // @f4 0x142464d60
-namespace ns_png_do_expand_16 {
 struct PngRowInfo
 {
     uint32_t width;
@@ -380,4 +367,3 @@ void png_do_expand_16(PngRowInfo* info, uint8_t* row)
         info->pixelDepth = info->channels * 16;
     }
 }
-}   // namespace ns_png_do_expand_16

@@ -60,17 +60,14 @@
 #include "types/EquippedItemData.h"
 
 // @f4 0x14070ecc0
-namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor {
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
                         uint64_t second) {
   destination[0] = first;
   destination[1] = second;
   return destination;
 }
-}   // namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor
 
 // @f4 0x14070ece0
-namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -93,17 +90,14 @@ bool HolderStub::BGSProcedureUseWeapon_lambda_3763db3e_operator_call(void **item
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_operator_call
 
 // @f4 0x14070ed20
-namespace ns_BGSProcedureUseWeapon_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureUseWeapon_lambda_3917b636_ctor
 
 // @f4 0x14070ed30
 namespace ns_BGSProcedureUseWeapon_lambda_3917b636_operator_call {
@@ -163,7 +157,6 @@ uint32_t BGSProcedureUseWeapon::GetNumParamsExpected()
 }   // namespace ns_BGSProcedureUseWeapon_GetNumParamsExpected
 
 // @f4 0x14070f110
-namespace ns_BGSProcedureUseWeapon_InitActorLocation {
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* self, void* ptr);
 
 struct Cls_1 {
@@ -191,10 +184,8 @@ extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, void* arCont
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rdx);
     }
 }
-}   // namespace ns_BGSProcedureUseWeapon_InitActorLocation
 
 // @f4 0x14070f160
-namespace ns_BGSProcedureUseWeapon_Process {
 extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureUseWeapon_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* self, void* arg);
@@ -219,7 +210,6 @@ extern "C" void BGSProcedureUseWeapon_Process(void* self, void* arg)
     }
     BGSProcedureUseWeapon_ProcessHigh(self, arg);
 }
-}   // namespace ns_BGSProcedureUseWeapon_Process
 
 // @f4 0x14070f1d0
 namespace ns_BGSProcedureUseWeapon_InitSDM {
@@ -1689,7 +1679,6 @@ int32_t BGSProcedureUseWeapon_lambda_d1af22c5_operator_call(void** owner)
 }   // namespace ns_BGSProcedureUseWeapon_lambda_d1af22c5_operator_call
 
 // @f4 0x140712280
-namespace ns_BGSProcedureUseWeapon_lambda_44e31d93_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1709,10 +1698,8 @@ int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, Closable21e*
     }
     return 1;
 }
-}   // namespace ns_BGSProcedureUseWeapon_lambda_44e31d93_operator_call
 
 // @f4 0x1407122b0
-namespace ns_BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1732,7 +1719,6 @@ int BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl
 
 // @f4 0x140712330
 namespace ns_BGSProcedureUseWeapon_lambda_c90f35d1_operator_call {
@@ -2494,7 +2480,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1
 
 // @f4 0x140713100
-namespace ns_LoadedReferenceMap_ForEachRef_lambda_36a9ba64 {
 class LockedKeyCollection;
 class KeyTable;
 
@@ -2516,7 +2501,6 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
         BSReadWriteLock_UnlockRead(lock);
     }
 }
-}   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_36a9ba64
 
 // @f4 0x140713140
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeapon {
@@ -2893,7 +2877,6 @@ void ScrapArray::BSTArray_dtor_BGSAttackData()
 }   // namespace ns_BSTArray_dtor_BGSAttackData
 
 // @f4 0x140713530
-namespace ns_EquippedWeapon_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -2928,10 +2911,8 @@ void EquippedWeapon_dtor(uint64_t self)
         }
     }
 }
-}   // namespace ns_EquippedWeapon_dtor
 
 // @f4 0x140713580
-namespace ns_NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2947,7 +2928,6 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
     }
     return destination;
 }
-}   // namespace ns_NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon
 
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
@@ -3383,7 +3363,6 @@ template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAl
 
 // @f4 0x140713b80
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -3394,7 +3373,6 @@ void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedur
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140713ba0
@@ -3567,7 +3545,6 @@ bool AIProcess::GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon& arW
 }   // namespace ns_AIProcess_GetEquippedWeapon
 
 // @f4 0x140713ce0
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes {
 struct Entry18b
 {
 	unsigned char ucValue;
@@ -3579,7 +3556,6 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(v
 {
 	return kProcedureUseWeaponParamTypes_0_bRequired[auiIndex].ucValue;
 }
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes
 
 // @f4 0x140713d00
 namespace ns_BSTArray_InitialReserve_BGSAttackData {
@@ -3669,13 +3645,11 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTy
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes
 
 // @f4 0x140713dd0
-namespace ns_ActorState_QGunLowered {
 bool ActorState_QGunLowered(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 14) & 15) - 1) <= 2;
 }
-}   // namespace ns_ActorState_QGunLowered
 
 // @f4 0x140713df0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QType {
@@ -3788,7 +3762,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon
 
 // @f4 0x142a61250
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseWeapon {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3796,7 +3769,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseWeapon
 
 // @f4 0x142a61260
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseWeapon {
@@ -4120,7 +4092,6 @@ void init_DEG_90_BGSProcedureUseWeapon()
 }   // namespace ns_init_DEG_90_BGSProcedureUseWeapon
 
 // @f4 0x142a614e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseWeapon {
 extern unsigned char EmptyIdentifierSC_BGSProcedureUseWeapon[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4128,7 +4099,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseWeapon()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureUseWeapon, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseWeapon
 
 // @f4 0x142a614f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseWeapon {
@@ -4451,7 +4421,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon
 
 // @f4 0x142bbc210
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4466,7 +4435,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon
 
 // @f4 0x142bbc270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseWeapon {

@@ -56,7 +56,6 @@ void ImageSpaceData::NormalizeColors()
 }
 
 // @f4 0x14284d0d0
-namespace ns_ImageSpaceData_ApplyModifierDataLimited {
 struct Src {
     uint8_t unk00[0x98];
     float unk98;
@@ -86,4 +85,3 @@ extern "C" void ImageSpaceData_ApplyModifierDataLimited(Src* self, Dst* other)
         self->unk9c = d;
     }
 }
-}   // namespace ns_ImageSpaceData_ApplyModifierDataLimited

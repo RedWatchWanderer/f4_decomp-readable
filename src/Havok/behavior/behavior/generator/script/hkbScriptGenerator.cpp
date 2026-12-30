@@ -68,7 +68,6 @@ void* hkbScriptGenerator_ctor(Object* obj)
 }   // namespace ns_hkbScriptGenerator_ctor
 
 // @f4 0x141ef2d70
-namespace ns_hkbScriptGenerator_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -120,7 +119,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
         }
     }
 }
-}   // namespace ns_hkbScriptGenerator_getChildren
 
 // @f4 0x141ef2e60
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);

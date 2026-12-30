@@ -5,7 +5,6 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x14239d820
-namespace ns_Scaleform_GFx_TimelineDef_Frame_DestroyTags {
 struct Cls {
     void** data;
     uint32_t size;
@@ -26,7 +25,6 @@ extern "C" void Scaleform_GFx_TimelineDef_Frame_DestroyTags(Cls* self)
     self->data = nullptr;
     self->size = 0;
 }
-}   // namespace ns_Scaleform_GFx_TimelineDef_Frame_DestroyTags
 
 // @f4 0x14239d890
 // Does nothing (an empty override or callback).

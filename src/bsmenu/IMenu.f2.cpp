@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x14210f6f0
-namespace ns_IMenu_ShouldHandleEvent {
 // src: RTTI (IMenu, ButtonEvent); name from the reconstructed 1.10.984 PDB (modding community), paired by vtable slot
 struct ButtonEvent
 {
@@ -31,4 +30,3 @@ bool IMenu::ShouldHandleEvent(const ButtonEvent* event)
 {
     return event->eventType != 2 && event->handled == 0 && (event->IsDown() || event->IsUp());
 }
-}   // namespace ns_IMenu_ShouldHandleEvent

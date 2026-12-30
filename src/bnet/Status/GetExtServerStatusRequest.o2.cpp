@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x142695a80
-namespace ns_bnet_Status_GetExtServerStatusRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -34,4 +33,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Status_GetExtServerStatusRequest_dtor

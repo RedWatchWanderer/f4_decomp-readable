@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x14265efc0
-namespace ns_bnet_ResendVerificationRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,10 +30,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_ResendVerificationRequest_dtor
 
 // @f4 0x14265f0a0
-namespace ns_bnet_ResendVerificationRequest_ApplyResponse {
 uint64_t bnet_StatusCodeToUslError(uint32_t, uint32_t);
 uint32_t bnet_HttpResponse_GetCode(int64_t);
 uint64_t bnet_HttpResponse_GetData(int64_t);
@@ -93,4 +90,3 @@ Result_bnet_ResendVerificationRequest_ApplyResponse Handler_bnet_ResendVerificat
     *(uint64_t *)(pending->data + 0x18) = statusCodeToUslError;
     return *pending;
 }
-}   // namespace ns_bnet_ResendVerificationRequest_ApplyResponse

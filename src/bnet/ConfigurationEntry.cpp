@@ -12,7 +12,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x1425e8f80
-namespace ns_bnet_ConfigurationEntry_ctor {
 namespace bnet {
 
 class ConfigurationEntryBase_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_ctor
@@ -40,7 +39,6 @@ ConfigurationEntry::ConfigurationEntry(uint64_t first, uint64_t second) throw()
 }
 
 }
-}   // namespace ns_bnet_ConfigurationEntry_ctor
 
 // @f4 0x1425e9660
 extern const char bnet_ConfigurationEntry_vftable[];
@@ -56,14 +54,12 @@ void bnet_ConfigurationEntry_dtor(DispatchObject* self)
 char bnet_ConfigurationEntry_GetBooleanValue(void* self, char* out) { *out = 0; return 0; }
 
 // @f4 0x1425ea420
-namespace ns_bnet_ConfigurationEntry_GetDeleter {
 struct Obj {
     char m_pad_0x0[0x88];
     void* m_value;
 };
 
 void* bnet_ConfigurationEntry_GetDeleter(Obj* self) { return self->m_value; }
-}   // namespace ns_bnet_ConfigurationEntry_GetDeleter
 
 // @f4 0x1425ea450
 float bnet_ConfigurationEntry_GetFloatValue(const void* context, unsigned char* value)
@@ -79,7 +75,6 @@ int bnet_ConfigurationEntry_GetIntegerValue(void* self, char* out) { *out = 0; r
 int bnet_ConfigurationEntry_GetLongValue(void* self, char* out) { *out = 0; return 0; }
 
 // @f4 0x1425ea550
-namespace ns_bnet_ConfigurationEntry_GetName {
 struct Object {
     uint8_t pad0[0x80];
     void* field;
@@ -89,10 +84,8 @@ void* bnet_ConfigurationEntry_GetName(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_ConfigurationEntry_GetName
 
 // @f4 0x1425ea5a0
-namespace ns_bnet_ConfigurationEntry_GetStringValue {
 extern const char str_empty[]; // ""
 
 // Reasoned: a name provider with no name: empties the buffer and returns "".
@@ -106,7 +99,6 @@ const char* bnet_ConfigurationEntry_GetStringValue_Provider::bnet_ConfigurationE
     buffer[0] = 0;
     return str_empty;
 }
-}   // namespace ns_bnet_ConfigurationEntry_GetStringValue
 
 // @f4 0x1425eaac0
 // Always false (a trivial override).

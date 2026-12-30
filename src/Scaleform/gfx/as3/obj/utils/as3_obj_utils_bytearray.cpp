@@ -13891,7 +13891,6 @@ void ByteArray::writeUnsignedInt(const Scaleform::GFx::AS3::Value&, unsigned lon
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Value
 
 // @f4 0x142b21390
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Utils_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -13907,7 +13906,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Utils_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Utils_All
 
 // @f4 0x142b213d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong {

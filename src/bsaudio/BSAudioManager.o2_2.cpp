@@ -8,7 +8,6 @@
 #include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x141ad2190
-namespace ns_BSAudioManager_StartAudioThread {
 struct AudioThread {
     uint8_t unk00[0x40];
     uint32_t threadID;
@@ -48,7 +47,6 @@ void AudioSystem::BSAudioManager_StartAudioThread() {
         ReleaseSemaphore(thread->semaphore, 1, 0);
     }
 }
-}   // namespace ns_BSAudioManager_StartAudioThread
 
 // @f4 0x141ad23b0
 namespace ns_BSAudioManager_ClearMaps {

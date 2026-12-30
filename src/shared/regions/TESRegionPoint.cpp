@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x140296780
-namespace ns_TESRegionPoint_ctor {
 struct Record
 {
     unsigned int first;
@@ -21,7 +20,6 @@ Record* ClearRecordFields(Record* record)
     record->second = 0;
     return record;
 }
-}   // namespace ns_TESRegionPoint_ctor
 
 // @f4 0x140296790
 namespace ns_TESRegionPoint_ctor_2 {
@@ -61,7 +59,6 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
 }   // namespace ns_TESRegionPoint_ctor_NiPoint3
 
 // @f4 0x1402967e0
-namespace ns_TESRegionPoint_ctor_float {
 struct FloatPair {
     float x;
     float y;
@@ -73,10 +70,8 @@ FloatPair* TESRegionPoint_ctor_float(FloatPair* point, float x, float y)
     point->y = y;
     return point;
 }
-}   // namespace ns_TESRegionPoint_ctor_float
 
 // @f4 0x140296800
-namespace ns_TESRegionPoint_GetAsNiPoint3 {
 struct S {
     uint32_t a;
     uint32_t b;
@@ -91,7 +86,6 @@ S* TESRegionPoint_GetAsNiPoint3(const S* src, S* dst)
     dst->b = src->b;
     return dst;
 }
-}   // namespace ns_TESRegionPoint_GetAsNiPoint3
 
 // @f4 0x140296820
 namespace ns_TESRegionPoint_operator_assign {
@@ -228,7 +222,6 @@ bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* b)
 }   // namespace ns_TESRegionPoint_operator_eq_NiPoint3
 
 // @f4 0x140296990
-namespace ns_TESRegionPoint_operator_ne {
 // Two-component float vector (NiPoint2 layout).
 struct Point2
 {
@@ -255,7 +248,6 @@ bool TESRegionPoint_operator_ne(const Point2* point, const Point2* other)
 {
     return !(NearlyEqual(point->x, other->x) && NearlyEqual(point->y, other->y));
 }
-}   // namespace ns_TESRegionPoint_operator_ne
 
 // @f4 0x1402969f0
 namespace ns_TESRegionPoint_operator_ne_NiPoint2 {
@@ -324,7 +316,6 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* b)
 }   // namespace ns_TESRegionPoint_operator_ne_NiPoint3
 
 // @f4 0x140296ab0
-namespace ns_TESRegionPoint_Copy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -350,7 +341,6 @@ IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
     target->second = source->second;
     return target;
 }
-}   // namespace ns_TESRegionPoint_Copy
 
 // @f4 0x140296b70
 namespace ns_TESRegionPoint_GetDistanceSquared {

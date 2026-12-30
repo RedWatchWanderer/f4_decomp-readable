@@ -51,7 +51,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_BSNiAlphaPropertyTestRefController_CreateClone
 
 // @f4 0x1428c67f0
-namespace ns_BSNiAlphaPropertyTestRefController_LoadBinary {
 void NiFloatInterpController_LoadBinary();
 
 void BSNiAlphaPropertyTestRefController_LoadBinary(void)
@@ -59,7 +58,6 @@ void BSNiAlphaPropertyTestRefController_LoadBinary(void)
     NiFloatInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_LoadBinary
 
 // @f4 0x1428c6800
 namespace ns_BSNiAlphaPropertyTestRefController_LinkObject {
@@ -210,7 +208,6 @@ void BSNiAlphaPropertyTestRefController::GetTargetFloatValue(float* out) {
 }   // namespace ns_BSNiAlphaPropertyTestRefController_GetTargetFloatValue
 
 // @f4 0x1428c6a20
-namespace ns_CreateNS_BSNiAlphaPropertyTestRefController_Create {
 void BSNiAlphaPropertyTestRefController_CreateObject();
 
 void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
@@ -218,7 +215,6 @@ void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
     BSNiAlphaPropertyTestRefController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSNiAlphaPropertyTestRefController_Create
 
 // @f4 0x1428c6a30
 // Base constructor of the object.

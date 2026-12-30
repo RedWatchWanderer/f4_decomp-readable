@@ -5,7 +5,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f71c10
-namespace ns_BSPassByTargetTriggerModifier_scalar_deleting_dtor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -93,4 +92,3 @@ void* BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier_scalar_deleti
         operator delete(this, sizeof(*this));
     return this;
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_scalar_deleting_dtor

@@ -3,7 +3,6 @@
 #include <emmintrin.h>
 
 // @f4 0x14290a390
-namespace ns_Umbra_LineSegmentFinder_queryInternal_1 {
 // src: PDB 1.10.155 ??$queryInternal@$00@LineSegmentFinder@Umbra@@AEAA_NAEBVVector3@1@0AEAVCell@1@1PEAV?$UserList@H@1@@Z
 // Umbra occlusion runtime: walks the portal graph from the start cell along a line segment.
 // Names from the PDB: LineSegmentFinder, queryInternal, QueryContext, ArrayMapper, MappedTile, Portal, Cell, CellLocation, DataArray,
@@ -801,4 +800,3 @@ namespace Umbra
         return found;
     }
 }
-}   // namespace ns_Umbra_LineSegmentFinder_queryInternal_1

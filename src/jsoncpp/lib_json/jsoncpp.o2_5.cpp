@@ -127,7 +127,6 @@ Json::Value Json::Value::Json_Value_removeMember_jsoncpp(const char* key) {
 }   // namespace ns_Json_Value_removeMember_jsoncpp
 
 // @f4 0x14149e880
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_reserve {
 extern "C" bool std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(void* self, uint64_t index, uint8_t flag);
 
 struct std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Struct {
@@ -158,7 +157,6 @@ extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_re
     }
     data[length] = 0;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_reserve
 
 // @f4 0x14149e8d0
 namespace ns_std_vector_reserve_basic_string {

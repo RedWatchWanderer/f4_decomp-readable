@@ -69,7 +69,6 @@ bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** recordS
 }   // namespace ns_BSFaceGenModel_lambda_4b841932_operator_call
 
 // @f4 0x14067e890
-namespace ns_BSFaceGenModelMeshData_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -79,7 +78,6 @@ uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
     return fields;
 }
-}   // namespace ns_BSFaceGenModelMeshData_ctor
 
 // @f4 0x14067e970
 namespace ns_BSFaceGenModel_ctor {
@@ -433,7 +431,6 @@ bool BSFaceGenModel::GetMorph(NiPointer<BSFaceGenMorphData>& arspResult) const {
 }   // namespace ns_BSFaceGenModel_GetMorph
 
 // @f4 0x14067eca0
-namespace ns_BSFaceGenModel_LoadModel {
 void BSFaceGenModel_LoadModelMesh(void* a, void* b, void* c, void* d, bool e);
 
 // Reasoned: forwards to BSFaceGenModel_LoadModelMesh.
@@ -441,10 +438,8 @@ void BSFaceGenModel_LoadModel(void* a, void* b, void* c, void* d, bool e)
 {
     BSFaceGenModel_LoadModelMesh(a, b, c, d, e);
 }
-}   // namespace ns_BSFaceGenModel_LoadModel
 
 // @f4 0x14067eeb0
-namespace ns_BSFaceGenModel_ApplyMorphToNewMesh {
 struct ActionContext;
 struct ActionSource;
 struct ActionTarget;
@@ -470,7 +465,6 @@ bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* so
         return BSFaceGenModel_ApplyMorphToExistingMesh(context, source, argument, target, value, true);
     return false;
 }
-}   // namespace ns_BSFaceGenModel_ApplyMorphToNewMesh
 
 // @f4 0x14067f080
 namespace ns_BSFaceGenModel_UnloadMeshData {
@@ -556,7 +550,6 @@ void BSFaceGenModel::UnloadMeshData() {
 }   // namespace ns_BSFaceGenModel_UnloadMeshData
 
 // @f4 0x14067f4e0
-namespace ns_BSFaceGenModelExtraData_SetBoneName {
 // One 8-byte smart-pointer slot.
 struct RefSlot {
     void* ptr;
@@ -576,7 +569,6 @@ void BSFaceGenModelExtraData_SetBoneName(RefSlotArray* self, uint32_t index, voi
 {
     BSFixedString_operator_assign(&self->slots[index], value);
 }
-}   // namespace ns_BSFaceGenModelExtraData_SetBoneName
 
 // @f4 0x14067f500
 namespace ns_BSFaceGenModelExtraData_InitSDM {
@@ -846,7 +838,6 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel_2
 
 // @f4 0x14067fa40
-namespace ns_NiPointer_BSSkin_Instance_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -880,7 +871,6 @@ RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCount
 
     return self;
 }
-}   // namespace ns_NiPointer_BSSkin_Instance_operator_assign
 
 // @f4 0x14067fa80
 namespace ns_BSResource_RHandleType_operator_assign_BSFaceGenModel {
@@ -1097,7 +1087,6 @@ Part* Object::BSFaceGenModelMeshData_GetTri()
 }   // namespace ns_BSFaceGenModelMeshData_GetTri
 
 // @f4 0x14067fd30
-namespace ns_BSFaceGenDB_TRI_TriData_QData {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1107,10 +1096,8 @@ struct UnkObject {
 void* BSFaceGenDB_TRI_TriData_QData(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_BSFaceGenDB_TRI_TriData_QData
 
 // @f4 0x14067fd40
-namespace ns_BSFaceGenModelMeshData_QMorphData {
 struct InnerData
 {
     uint8_t unk00[0x58];
@@ -1141,7 +1128,6 @@ extern "C" uint64_t BSFaceGenModelMeshData_QMorphData(TargetStruct* self)
 
     return 0;
 }
-}   // namespace ns_BSFaceGenModelMeshData_QMorphData
 
 // @f4 0x14067fd60
 namespace ns_BSFaceGenModelMeshData_QTriData {

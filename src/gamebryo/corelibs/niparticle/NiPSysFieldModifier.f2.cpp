@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x141c80520
-namespace ns_NiPSysFieldModifier_IsEqual {
 // NiPSysFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the field object, magnitude, attenuation, max-distance flag and max distance are the same.
 
@@ -29,7 +28,6 @@ bool NiPSysFieldModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier*
 		&& other->m_bUseMaxDistance == self->m_bUseMaxDistance
 		&& other->m_fMaxDistance == self->m_fMaxDistance;
 }
-}   // namespace ns_NiPSysFieldModifier_IsEqual
 
 // @f4 0x142af4100
 extern "C" float real_3f758559;

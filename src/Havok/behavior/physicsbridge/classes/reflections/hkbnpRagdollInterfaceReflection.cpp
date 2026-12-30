@@ -78,7 +78,6 @@ void init_hkbnpRagdollInterfaceClass()
 }
 
 // @f4 0x142b0a5f0
-namespace ns_init_hkbnpRagdollInterfaceTypeInfo {
 // Registration record for the hkbnpRagdollInterface type. Returns the instance
 // obtained from the engine so the caller can use the same pointer.
 extern "C" {
@@ -105,4 +104,3 @@ void* init_hkbnpRagdollInterfaceTypeInfo()
     hkbnpRagdollInterfaceTypeInfo_m_cleanupLoadedObjectFunction = (void*)&cleanupLoadedObjecthkbnpRagdollInterface;
     return instance;
 }
-}   // namespace ns_init_hkbnpRagdollInterfaceTypeInfo

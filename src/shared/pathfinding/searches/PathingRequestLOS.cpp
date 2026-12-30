@@ -73,7 +73,6 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
 }   // namespace ns_PathingRequestLOS_ctor_2
 
 // @f4 0x140796db0
-namespace ns_PathingRequestLOS_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -86,7 +85,6 @@ void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* apObject)
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestLOS_operator_assign
 
 // @f4 0x140796de0
 namespace ns_PathingRequestLOS_CopyTo {
@@ -585,7 +583,6 @@ Owner_PathingRequestLOS_dtor::~Owner_PathingRequestLOS_dtor() throw()
 }   // namespace ns_PathingRequestLOS_dtor
 
 // @f4 0x140797470
-namespace ns_BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS {
 class ReferenceCountedObject
 {
 public:
@@ -619,7 +616,6 @@ ObjectReference& ObjectReference::BSTSmartPointer_operator_assign_BSPathingLOSGr
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS
 
 // @f4 0x1407974f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS {
@@ -816,7 +812,6 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140797730
-namespace ns_BSPathingLOSGridMap_IncRef {
 // src: unknown; atomically increments a reference count kept at +0x80.
 struct RefCountedAt80
 {
@@ -828,10 +823,8 @@ void BSPathingLOSGridMap_IncRef(RefCountedAt80* object)
 {
     _InterlockedIncrement(&object->refCount);
 }
-}   // namespace ns_BSPathingLOSGridMap_IncRef
 
 // @f4 0x140797740
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_QAllocSize {
 // An object with a 32-bit field at 0x08; the words below it are not read here.
 struct Word08Holder
 {
@@ -844,10 +837,8 @@ uint32_t BSTArray_NiPoint3_BSTArrayHeapAllocator_QAllocSize(Word08Holder* target
 {
     return target->word08;
 }
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x140797750
-namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Read {
 // The visitor whose virtual slots are called for each field.  src: reasoned name
 struct Visitor;
 
@@ -898,7 +889,6 @@ bool Visitor_VisitEntries(Visitor* visitor, Container* container)
 
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Read
 
 // @f4 0x140797810
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize {

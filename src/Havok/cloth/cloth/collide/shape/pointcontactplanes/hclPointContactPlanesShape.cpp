@@ -9,7 +9,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141ec3850
-namespace ns_hclPointContactPlanesShape_ctor {
 struct Object
 {
 	void** pVtable;
@@ -26,10 +25,8 @@ Object* hclPointContactPlanesShape_ctor(Object* apThis)
 	apThis->pVtable = hclPointContactPlanesShape_vftable;
 	return apThis;
 }
-}   // namespace ns_hclPointContactPlanesShape_ctor
 
 // @f4 0x141ec3870
-namespace ns_hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape {
 struct Self {
     int value;
 };
@@ -40,10 +37,8 @@ Self* hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape(Self* self, int va
     self->value = value;
     return self;
 }
-}   // namespace ns_hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape
 
 // @f4 0x141ec3880
-namespace ns_hclShape_ctor_hclShapeType {
 extern "C" void* hclShape_vftable;
 
 struct hclShape {
@@ -62,7 +57,6 @@ extern "C" hclShape* hclShape_ctor_hclShapeType(hclShape* self, uint32_t arg)
     self->m_type_m_storage = arg;
     return self;
 }
-}   // namespace ns_hclShape_ctor_hclShapeType
 
 // @f4 0x141ec38a0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -235,7 +229,6 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual
 
 // @f4 0x141ec3c80
-namespace ns_hclPointContactPlanesShape_getClosestPointVirtual {
 struct Vector4Table
 {
     uint8_t unk00[0x18];
@@ -262,4 +255,3 @@ void hclPointContactPlanesShape_getClosestPointVirtual(Vector4Table* table, cons
     __m128 delta = _mm_sub_ps(*lhs, _mm_mul_ps(*outTranslation, quarter));
     *outDelta = delta;
 }
-}   // namespace ns_hclPointContactPlanesShape_getClosestPointVirtual

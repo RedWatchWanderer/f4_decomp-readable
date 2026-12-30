@@ -103,7 +103,6 @@ void *NiBoolKey_CreateFromStream()
 }   // namespace ns_NiBoolKey_CreateFromStream
 
 // @f4 0x141c4d0a0
-namespace ns_NiBoolKey_LoadBinary {
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -136,7 +135,6 @@ void NiBoolKey_LoadBinary(uint64_t self, uint64_t stream)
     *reinterpret_cast<uint8_t*>(self + 0x4) = static_cast<uint8_t>(value9 != 0);
     return;
 }
-}   // namespace ns_NiBoolKey_LoadBinary
 
 // @f4 0x141c4d120
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -146,7 +144,6 @@ void NiBoolKey_SaveToStream()
 }
 
 // @f4 0x141c4d130
-namespace ns_NiBoolKey_SaveBinary {
 class Stream
 {
 public:
@@ -184,7 +181,6 @@ void Saver::NiBoolKey_SaveBinary(Data* data)
     Stream* s = stream;
     s->position += s->Write(&flag, 1);
 }
-}   // namespace ns_NiBoolKey_SaveBinary
 
 // @f4 0x141c4d180
 namespace ns_NiBoolKey_Equal {

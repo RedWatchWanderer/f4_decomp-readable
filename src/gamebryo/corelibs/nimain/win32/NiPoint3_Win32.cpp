@@ -145,7 +145,6 @@ void NiPoint3::PointsPlusEqualFloatTimesPoints(NiPoint3* pkDst, float f, const N
 }
 
 // @f4 0x141bc5c60
-namespace ns_NiPoint3_WeightedPointsPlusWeightedPoints {
 struct BlendPoint {
     float x, y, z;
 
@@ -177,4 +176,3 @@ void NiPoint3_WeightedPointsPlusWeightedPoints(BlendPoint* points, float weight,
         points[i] = target[i] * other + points[i] * weight;
     }
 }
-}   // namespace ns_NiPoint3_WeightedPointsPlusWeightedPoints

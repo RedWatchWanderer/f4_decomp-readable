@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14233faf0
-namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D {
 namespace Scaleform {
 namespace Render {
 template <class T> class Matrix2x4 {
@@ -108,4 +107,3 @@ void HMatrix::SetMatrix2D(const Matrix2x4<float>& matrix)
 }
 }
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D

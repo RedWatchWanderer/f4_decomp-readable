@@ -1122,7 +1122,6 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
 }   // namespace ns_SetComparisonDifference_float
 
 // @f4 0x140c18b50
-namespace ns_PipboyPrimitiveValue_float_operator_assign {
 class ScaledObject {
 public:
     virtual void Unk00();
@@ -1147,7 +1146,6 @@ ScaledObject* ScaledObject::PipboyPrimitiveValue_float_operator_assign(float new
     }
     return this;
 }
-}   // namespace ns_PipboyPrimitiveValue_float_operator_assign
 
 // @f4 0x140c1a9b0
 namespace ns_ItemEntrySorter_ItemCardValueSorter {

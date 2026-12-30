@@ -43,7 +43,6 @@ bool BGSTESRaceBindings_lambda_4b841932_operator_call(void* context, ManagedObje
 }   // namespace ns_BGSTESRaceBindings_lambda_4b841932_operator_call
 
 // @f4 0x14144d270
-namespace ns_GameScript_BindTESRaceTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -53,17 +52,14 @@ void GameScript_BindTESRaceTypeToScript(Holder* holder)
 {
     holder->sink->Report(17, "Race");
 }
-}   // namespace ns_GameScript_BindTESRaceTypeToScript
 
 // @f4 0x14144d290
-namespace ns_BGSTESRaceBindings_lambda_062ac3ec_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSTESRaceBindings_lambda_062ac3ec_ctor
 
 // @f4 0x14144d2a0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -159,7 +155,6 @@ void init_DEG_1_BGSTESRaceBindings()
 }   // namespace ns_init_DEG_1_BGSTESRaceBindings
 
 // @f4 0x142adcc50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESRaceBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -167,7 +162,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESRaceBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings
 
 // @f4 0x142adcc60
 extern float DEG_15_BGSTESRaceBindings;

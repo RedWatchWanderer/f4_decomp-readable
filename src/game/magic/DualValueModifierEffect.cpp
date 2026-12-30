@@ -283,14 +283,12 @@ void DualValueModifierEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_DualValueModifierEffect_LoadGame
 
 // @f4 0x140c5cd40
-namespace ns_DualValueModifierEffect_GetAdditionalActorValue {
 struct Obj {
     char m_pad_0x0[0xa8];
     void* m_value;
 };
 
 void* DualValueModifierEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
-}   // namespace ns_DualValueModifierEffect_GetAdditionalActorValue
 
 // @f4 0x140c5cd50
 namespace ns_DualValueModifierEffect_GetSecondaryMagnitude {
@@ -672,7 +670,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualVa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect
 
 // @f4 0x142a95c00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DualValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -680,7 +677,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DualValueModifierEffect
 
 // @f4 0x142a95c10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DualValueModifierEffect {
@@ -740,7 +736,6 @@ void init_DEG_1_DualValueModifierEffect()
 }
 
 // @f4 0x142a95c80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_DualValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -748,10 +743,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DualValueModifierEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect
 
 // @f4 0x142a95c90
-namespace ns_init_dualValueRegistrar {
 extern unsigned char dualValueRegistrar[];
 
 void DualValueModifierEffect_Instantiate();
@@ -762,7 +755,6 @@ void init_dualValueRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(dualValueRegistrar, 5, DualValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
-}   // namespace ns_init_dualValueRegistrar
 
 // @f4 0x142a95cc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect {
@@ -838,7 +830,6 @@ void init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect()
 }
 
 // @f4 0x142bd4ff0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -853,7 +844,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect
 
 // @f4 0x142bd5050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DualValueModifierEffect {

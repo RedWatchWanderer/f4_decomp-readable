@@ -599,7 +599,6 @@ bool BGSSaveLoadChangesMap_lambda_77f284c4_helper_func_cdecl(void* apArg)
 }
 
 // @f4 0x140cd8bd0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor {
 struct Pair16 { uint64_t a; uint64_t b; };
 
 struct ScatterEntry {
@@ -656,7 +655,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor
 
 // @f4 0x140cd8d60
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSFormChanges {
@@ -1095,13 +1093,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2(Ta
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2
 
 // @f4 0x140cd97b0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSFormChanges {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSFormChanges(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSFormChanges
 
 // @f4 0x140cd97c0
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges {

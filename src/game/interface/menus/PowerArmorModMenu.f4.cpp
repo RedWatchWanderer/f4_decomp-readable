@@ -986,7 +986,6 @@ void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 }   // namespace ns_PowerArmorModMenu_AddTemporaryItemsToPlayer
 
 // @f4 0x140ba4af0
-namespace ns_PowerArmorModMenu_lambda_c0906444_operator_call {
 struct NiExtraData {
     uint64_t pad0[5];
     uint32_t id;
@@ -1090,7 +1089,6 @@ int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2*
     }
     return 1;
 }
-}   // namespace ns_PowerArmorModMenu_lambda_c0906444_operator_call
 
 // @f4 0x140ba6c00
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_765d97b0 {
@@ -1217,7 +1215,6 @@ void TESObjectREFR_ForEachInventoryItem_lambda_e5813745(Holder* holder, void* va
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e5813745
 
 // @f4 0x140ba7f10
-namespace ns_TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu {
 struct Object;
 struct Object2;
 
@@ -1275,4 +1272,3 @@ Object2* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu()
     }
     return result;
 }
-}   // namespace ns_TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu

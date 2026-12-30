@@ -511,7 +511,6 @@ int Scaleform_GFx_AS3_VMAppDomain_IsEnabled()
 }
 
 // @f4 0x1420b37f0
-namespace ns_Scaleform_GFx_AS3_XMLSupport_IsEnabled {
 struct Record
 {
     unsigned __int64 unk00;
@@ -525,7 +524,6 @@ unsigned char Scaleform_GFx_AS3_XMLSupport_IsEnabled(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_XMLSupport_IsEnabled
 
 // @f4 0x1420b3800
 namespace ns_Scaleform_GFx_InteractiveObject_IsEnabledFlagSet {
@@ -3650,7 +3648,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNumberType
 
 // @f4 0x1420b4720
-namespace ns_Scaleform_GFx_AS3_Tracer_IsNumericType {
 struct NodeA
 {
     uint8_t unk00[0x20];
@@ -3699,7 +3696,6 @@ bool Scaleform_GFx_AS3_Tracer_IsNumericType(NodeA* root, void* value)
 found:
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNumericType
 
 // @f4 0x1420b4770
 namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All {
@@ -6370,7 +6366,6 @@ int Scaleform_GFx_DisplayObject_IsTimelineObjectFlagSet(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsTimelineObjectFlagSet
 
 // @f4 0x1420b58f0
-namespace ns_Scaleform_GFx_AS3_Traits_IsTmpBit {
 // src: PC_PDB_2019 0x1420b58f0
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -6390,7 +6385,6 @@ int Scaleform_GFx_AS3_Traits_IsTmpBit(const FlagHolder* pHolder)
 {
     return static_cast<int>((static_cast<unsigned __int64>(pHolder->m_flags) >> 7) & 1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Traits_IsTmpBit
 
 // @f4 0x1420b5900
 namespace ns_Scaleform_GFx_InteractiveObject_IsTrackAsMenuFlagSet {
@@ -7043,7 +7037,6 @@ int Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits(const Owner* a_self, cons
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits
 
 // @f4 0x1420b5ce0
-namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_KindType {
 // The AS3 Value kind discriminates the payload stored in a Value. Value 7 is the
 // vtable-indicator kind (a Value that encodes a VTable pointer rather than a
 // normal primitive/object).
@@ -7064,7 +7057,6 @@ bool Scaleform_GFx_AS3_Value_IsVTableInd_KindType(ValueKindType k)
 {
     return k == VKT_VTableInd;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_KindType
 
 // @f4 0x1420b5cf0
 namespace ns_Scaleform_Render_Matrix2x4_float_IsValid {
@@ -8402,7 +8394,6 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance(void** slot, Conte
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance
 
 // @f4 0x1420b7040
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance {
 struct Manager_1420b7040 {
     virtual void unk00();
     virtual void unk08();
@@ -8441,7 +8432,6 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance(void** slot, Conte
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance
 
 // @f4 0x1420b70b0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInstance {

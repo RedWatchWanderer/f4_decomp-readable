@@ -15,7 +15,6 @@
 #include "types/NiEulerRotKey.h"
 
 // @f4 0x141c4d4d0
-namespace ns_NiEulerRotKey_RegisterLoader {
 // src: reasoned name - runtime subsystem initializer that registers callbacks once.
 // Global slots bound by their image addresses; declarations only, no definitions here.
 extern "C" {
@@ -66,7 +65,6 @@ int InitializeModuleCallbacks() {
     NiAnimationKey_ms_inserts_16 = NiEulerRotKey_Insert;
     return 1;
 }
-}   // namespace ns_NiEulerRotKey_RegisterLoader
 
 // @f4 0x141c4d590
 namespace ns_NiEulerRotKey_RegisterSupportedFunctions {
@@ -726,7 +724,6 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
 }   // namespace ns_NiEulerRotKey_FillDerivedVals
 
 // @f4 0x141c4e180
-namespace ns_NiEulerRotKey_CleanUp {
 extern void (*NiAnimationKey_ms_deletes[])(void*);
 
 struct SlotTable
@@ -764,7 +761,6 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
         --remaining;
     }
 }
-}   // namespace ns_NiEulerRotKey_CleanUp
 
 // @f4 0x141c4e200
 
@@ -785,7 +781,6 @@ void __fastcall NiEulerRotKey::ReplaceKeys(
 }
 
 // @f4 0x141c4e270
-namespace ns_NiEulerRotKey_GetActiveTimeRange {
 struct BoundsSource {
     uint8_t unk00[0x14];
     uint32_t counts[3];
@@ -831,7 +826,6 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_NiEulerRotKey_GetActiveTimeRange
 
 // @f4 0x141c4e310
 namespace ns_NiEulerRotKeyautoloader_ctor {

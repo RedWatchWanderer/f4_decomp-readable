@@ -31,7 +31,6 @@ PArrayPoint* PArrayPoint_CreateClone(PArrayPoint* self)
 }   // namespace ns_PArrayPoint_CreateClone
 
 // @f4 0x141cc1630
-namespace ns_PArrayPoint_CopyMembers {
 void NiExtraData_CopyMembers();
 
 void PArrayPoint_CopyMembers(void)
@@ -39,7 +38,6 @@ void PArrayPoint_CopyMembers(void)
     NiExtraData_CopyMembers();
     return;
 }
-}   // namespace ns_PArrayPoint_CopyMembers
 
 // @f4 0x141cc1640
 namespace ns_PArrayPoint_CreateObject {
@@ -233,7 +231,6 @@ void BSPSysArrayEmitter::CopyMembers(BSPSysArrayEmitter* apDest, NiCloningProces
 }   // namespace ns_BSPSysArrayEmitter_CopyMembers
 
 // @f4 0x141cc1830
-namespace ns_BSPSysArrayEmitter_LoadBinary {
 void NiPSysVolumeEmitter_LoadBinary();
 
 void BSPSysArrayEmitter_LoadBinary(void)
@@ -241,10 +238,8 @@ void BSPSysArrayEmitter_LoadBinary(void)
     NiPSysVolumeEmitter_LoadBinary();
     return;
 }
-}   // namespace ns_BSPSysArrayEmitter_LoadBinary
 
 // @f4 0x141cc1840
-namespace ns_BSPSysArrayEmitter_LinkObject {
 void NiPSysVolumeEmitter_LinkObject();
 
 void BSPSysArrayEmitter_LinkObject(void)
@@ -252,10 +247,8 @@ void BSPSysArrayEmitter_LinkObject(void)
     NiPSysVolumeEmitter_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysArrayEmitter_LinkObject
 
 // @f4 0x141cc1850
-namespace ns_BSPSysArrayEmitter_RegisterStreamables {
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void BSPSysArrayEmitter_RegisterStreamables(void)
@@ -263,10 +256,8 @@ void BSPSysArrayEmitter_RegisterStreamables(void)
     NiPSysVolumeEmitter_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysArrayEmitter_RegisterStreamables
 
 // @f4 0x141cc1860
-namespace ns_BSPSysArrayEmitter_SaveBinary {
 void NiPSysVolumeEmitter_SaveBinary();
 
 void BSPSysArrayEmitter_SaveBinary(void)
@@ -274,10 +265,8 @@ void BSPSysArrayEmitter_SaveBinary(void)
     NiPSysVolumeEmitter_SaveBinary();
     return;
 }
-}   // namespace ns_BSPSysArrayEmitter_SaveBinary
 
 // @f4 0x141cc1870
-namespace ns_BSPSysArrayEmitter_IsEqual {
 void NiPSysVolumeEmitter_IsEqual();
 
 void BSPSysArrayEmitter_IsEqual(void)
@@ -285,7 +274,6 @@ void BSPSysArrayEmitter_IsEqual(void)
     NiPSysVolumeEmitter_IsEqual();
     return;
 }
-}   // namespace ns_BSPSysArrayEmitter_IsEqual
 
 // @f4 0x141cc1880
 namespace ns_BSPSysArrayEmitter_CreateObject {
@@ -571,7 +559,6 @@ NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
 }   // namespace ns_BSPSysArrayEmitter_Add
 
 // @f4 0x141cc1e40
-namespace ns_BSPSysArrayEmitter_ClearAll {
 struct ItemObject
 {
     virtual void unk00() = 0;
@@ -607,7 +594,6 @@ void BSPSysArrayEmitter_ClearAll(ItemArray* array)
     array->count = 0;
     array->unk94 = 0;
 }
-}   // namespace ns_BSPSysArrayEmitter_ClearAll
 
 // @f4 0x141cc1eb0
 namespace ns_BSPSysArrayEmitter_ctor {
@@ -735,7 +721,6 @@ void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arVel)
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint
 
 // @f4 0x141cc22c0
-namespace ns_CreateNS_BSPSysArrayEmitter_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysArrayEmitter_CreateObject();
 
@@ -744,7 +729,6 @@ void CreateNS_BSPSysArrayEmitter_Create(void)
     BSPSysArrayEmitter_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysArrayEmitter_Create
 
 // @f4 0x141cc22d0
 namespace ns_NiTArray_ctor_NiPointer_NiAVObject {
@@ -1123,7 +1107,6 @@ const NiRTTI* PArrayPoint::GetRTTI() const
 }   // namespace ns_PArrayPoint_GetRTTI
 
 // @f4 0x141cc27f0
-namespace ns_NiTArray_GetSize_NiAVObject_NiTMallocInterface {
 // Stand-in for the object layout this getter reads: a 16-bit field at offset 0x12.
 struct S {
     uint32_t unk00;
@@ -1141,10 +1124,8 @@ static_assert(offsetof(S, unk12) == 0x12, "");
 int NiTArray_GetSize_NiAVObject_NiTMallocInterface(S *obj) {
     return obj->unk12;
 }
-}   // namespace ns_NiTArray_GetSize_NiAVObject_NiTMallocInterface
 
 // @f4 0x141cc2800
-namespace ns_NiTArray_RemoveAll_NiTMallocInterface {
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -1179,7 +1160,6 @@ void NiTArray_RemoveAll_NiTMallocInterface(UnkPointerArray* self) {
     self->size = 0;
     self->growBy = 0;
 }
-}   // namespace ns_NiTArray_RemoveAll_NiTMallocInterface
 
 // @f4 0x141cc2860
 namespace ns_NiTArray_RemoveAt_NiTMallocInterface {

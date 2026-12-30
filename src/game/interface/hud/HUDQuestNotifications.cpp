@@ -30,7 +30,6 @@
 #include "BSTEventSink.h"
 
 // @f4 0x140a83b30
-namespace ns_HUDQuestVaultBoy_ctor {
 uint64_t nsHUDModes_QQuestUpdateModesA();
 uint64_t HUDComponentBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(uint64_t);
@@ -53,7 +52,6 @@ uint64_t HUDQuestVaultBoy_ctor(uint64_t self, uint64_t arFlashObject, uint64_t a
     *reinterpret_cast<float*>(self + 0xe8) = value8;
     return self;
 }
-}   // namespace ns_HUDQuestVaultBoy_ctor
 
 // @f4 0x140a841a0
 namespace ns_HUDObjectiveUpdates_dtor {
@@ -3687,7 +3685,6 @@ void BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived(LockedValueFi
 }   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived
 
 // @f4 0x140a88670
-namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived {
 struct EventData {
     uint64_t f00;
     uint64_t f08;
@@ -3725,7 +3722,6 @@ void __fastcall HUDObjectiveSink::OnEventReceived(const EventData* src) {
     }
     dirty = 1;
 }
-}   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived
 
 // @f4 0x140a88700
 namespace ns_BSTValueEventSink_ShowingExperienceEvent_OnEventReceived {
@@ -3784,7 +3780,6 @@ int BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent()
 }
 
 // @f4 0x140a887b0
-namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent {
 void BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived();
 
 int BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent()
@@ -3792,7 +3787,6 @@ int BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent()
     BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent
 
 // @f4 0x140a887c0
 namespace ns_BSTValueEventSink_ShowingExperienceEvent_ProcessEvent {
@@ -4536,7 +4530,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP(void* storage,
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP
 
 // @f4 0x140a89410
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ObjectivesInWayOfXP {
 void BSTArray_RemoveFast_BSTEventSink_ObjectivesInWayOfXP(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4550,7 +4543,6 @@ void BSTArray_RemoveFast_BSTEventSink_ObjectivesInWayOfXP(void* storage, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ObjectivesInWayOfXP
 
 // @f4 0x140a895d0
 namespace ns_BSTEventSource_UnregisterSink_CanDisplayNextHUDObjective {
@@ -5079,7 +5071,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQue
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuestNotifications
 
 // @f4 0x142a807a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDQuestNotifications {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -5087,10 +5078,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDQuestNotifications
 
 // @f4 0x142a807b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuestNotifications {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5103,7 +5092,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuestNotifications
 
 // @f4 0x142a80800
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuestNotifications {
@@ -5126,7 +5114,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifi
 }
 
 // @f4 0x142a80820
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuestNotifications {
 extern unsigned char EmptyIdentifierSC_HUDQuestNotifications[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5134,7 +5121,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuestNotifications()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDQuestNotifications, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuestNotifications
 
 // @f4 0x142bca910
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuestNotifications {

@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 // @f4 0x142698580
-namespace ns_bnet_UgcChunkUploadRequest_ctor {
 struct CbBase;
 struct LocalContainer;
 struct Container;
@@ -122,4 +121,3 @@ bnet::UgcChunkUploadRequest::UgcChunkUploadRequest(const void* apBody, const voi
     bnet_impl_detail_FixedString_format_wchar_t_4048(&chunkIndex, str_llu, auiChunkIndex);
     AppendKV(reinterpret_cast<Container*>(this), str_X_Upload_Id, &chunkIndex);
 }
-}   // namespace ns_bnet_UgcChunkUploadRequest_ctor

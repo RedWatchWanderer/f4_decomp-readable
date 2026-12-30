@@ -259,7 +259,6 @@ int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
 }
 
 // @f4 0x141a99ef0
-namespace ns_hkArrayUtil_construct_hkxAttribute {
 struct Item16
 {
     uint8_t unk00[0x10];
@@ -282,10 +281,8 @@ void hkArrayUtil_construct_hkxAttribute(Item16* items, int count)
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_hkArrayUtil_construct_hkxAttribute
 
 // @f4 0x141a99fc0
-namespace ns_hkxAttribute_ctor_hkxAttributeGroup {
 struct RefTarget
 {
     uint32_t unk00;
@@ -338,7 +335,6 @@ Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
     result->target = source->target;
     return result;
 }
-}   // namespace ns_hkxAttribute_ctor_hkxAttributeGroup
 
 // @f4 0x141a9a040
 namespace ns_hkArrayBase_hkxAttribute_insertAt {

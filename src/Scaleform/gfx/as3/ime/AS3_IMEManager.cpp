@@ -1026,7 +1026,6 @@ bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t self, uint64_t candid
 }
 
 // @f4 0x14241ace0
-namespace ns_Scaleform_GFx_StateBag_GetURLBuilder {
 class DispatchInterface_11 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1041,7 +1040,6 @@ uint64_t Scaleform_GFx_StateBag_GetURLBuilder(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg2) = callResult1;
     return arg2;
 }
-}   // namespace ns_Scaleform_GFx_StateBag_GetURLBuilder
 
 // @f4 0x14241ad00
 // Scaleform_GFx_ASIMEManager_HandleFocus: unknown purpose; returns 0.
@@ -1366,14 +1364,12 @@ bool Scaleform_GFx_AS3_IMEManager_SetCompositionString()
 }
 
 // @f4 0x14241be70
-namespace ns_Scaleform_GFx_ASIMEManager_SetIMEManager {
 struct Obj {
     char m_pad_0x0[0x98];
     void* m_value;
 };
 
 void Scaleform_GFx_ASIMEManager_SetIMEManager(Obj* self, void* v) { self->m_value = v; }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_SetIMEManager
 
 // @f4 0x14241be80
 // Does nothing (an empty override or callback).

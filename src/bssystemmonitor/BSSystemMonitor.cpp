@@ -21,7 +21,6 @@
 #include "types/BSSystemMonitorMessage.h"
 
 // @f4 0x142924b50
-namespace ns_IntersectScreenBounds {
 struct Bounds {
     int min[4];
 };
@@ -59,7 +58,6 @@ Bounds* IntersectScreenBounds(Bounds* result, const Bounds* left, const Bounds* 
 
     return result;
 }
-}   // namespace ns_IntersectScreenBounds
 
 // @f4 0x142924bd0
 namespace ns_UnionScreenBounds {
@@ -85,7 +83,6 @@ NiRectI UnionScreenBounds(const NiRectI& a, const NiRectI& b)
 }   // namespace ns_UnionScreenBounds
 
 // @f4 0x142924da0
-namespace ns_SetBitRange {
 // Sets the bits [start, end) of a bit array.
 void SetBitRange(uint32_t* bits, int32_t start, int32_t end) {
     uint32_t* word = bits + (start >> 5);
@@ -104,7 +101,6 @@ void SetBitRange(uint32_t* bits, int32_t start, int32_t end) {
         word[words] |= ((1u << (end & 0x1f)) - 1) & mask;
     }
 }
-}   // namespace ns_SetBitRange
 
 // @f4 0x1429268d0
 namespace ns_BSSystemMonitor_Destroy {
@@ -586,7 +582,6 @@ int MemOpsThread::ThreadProc()
 }   // namespace ns_BSSystemMonitor_MemOpsThread_ThreadProc
 
 // @f4 0x142927ce0
-namespace ns_BSSystemMonitor_lambda_1e10ab1c_operator_call {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -618,7 +613,6 @@ uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t self, uint64_t a
     }
     return 0;
 }
-}   // namespace ns_BSSystemMonitor_lambda_1e10ab1c_operator_call
 
 // @f4 0x142927d40
 namespace ns_BSSystemMonitor_lambda_ca053472_operator_call {
@@ -1275,7 +1269,6 @@ LockedLists1429284B0::LockedLists1429284B0() : flag(false)
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_ctor
 
 // @f4 0x142928550
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemMonitorMessageMemOps {
 void BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemMonitorMessageMemOps(void* apThis)
@@ -1283,7 +1276,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemMonitorMessageMemOps(void* 
 	BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemMonitorMessageMemOps
 
 // @f4 0x142928570
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps {
@@ -1349,7 +1341,6 @@ template <> ObjQueueBase<PointerQueue, BSSystemMonitorMessageMemOps::MemOp, 1024
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps
 
 // @f4 0x142928750
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageMemOps {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x4000];
@@ -1374,7 +1365,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageM
     count4180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageMemOps
 
 // @f4 0x142928880
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ctor {
@@ -1416,7 +1406,6 @@ BSSystemMonitorMessageModelInfoSendPacket::BSSystemMonitorMessageModelInfoSendPa
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ctor
 
 // @f4 0x142928910
-namespace ns_BSSystemMonitorMessageScreenshotData_ctor {
 struct Message {
     uint32_t kind;     // 00
     uint32_t flags;    // 04
@@ -1438,7 +1427,6 @@ Message* BSSystemMonitorMessageScreenshotData_ctor(Message* message, void* sende
     memcpy_s(message->data, 0x1000, data, size);
     return message;
 }
-}   // namespace ns_BSSystemMonitorMessageScreenshotData_ctor
 
 // @f4 0x1429289b0
 namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_ctor {
@@ -1642,7 +1630,6 @@ CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
 }   // namespace ns_BSSystemMonitor_SocketThread_ctor
 
 // @f4 0x142928bb0
-namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_ctor {
 struct ShaderGroup {
     __forceinline ShaderGroup()
         : unk108(0), unk110(0), unk118(0), unk120(0), unk128(0), unk130(0), unk138(0), unk140(0) {}
@@ -1677,7 +1664,6 @@ ShaderState* ShaderState::BSSystemMonitorMessageTextureInfoSendPacket_TextureInf
     this->ShaderState::ShaderState();
     return this;
 }
-}   // namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_ctor
 
 // @f4 0x142928c30
 namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor {
@@ -2178,7 +2164,6 @@ void AppendRecord(RecordList* self)
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_AddInfo
 
 // @f4 0x142929320
-namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_AddInfo {
 // A record stored in the table below: a 256-character name, an 8-character extension and the
 // per-record data that follows them.
 struct TableEntry {
@@ -2218,7 +2203,6 @@ void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, cons
     BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, entry);
     table->count++;
 }
-}   // namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_AddInfo
 
 // @f4 0x142929350
 namespace ns_BSSystemMonitorMessageMemOps_AddMemOp {
@@ -2332,7 +2316,6 @@ void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t dest
 }   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
 
 // @f4 0x1429295e0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps {
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -2376,7 +2359,6 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 
     return nullptr;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps
 
 // @f4 0x1429296a0
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify {
@@ -2692,7 +2674,6 @@ void init_Umbra_shrinkBoxMask_xy() {
 }
 
 // @f4 0x142b503c0
-namespace ns_init_Umbra_edgeSetup_epsilon {
 extern __m128 xmm_34000000340000003400000034000000;
 extern __m128 Umbra_RasterizerImpl_edgeSetup_data_4;
 
@@ -2700,10 +2681,8 @@ extern __m128 Umbra_RasterizerImpl_edgeSetup_data_4;
 void init_Umbra_edgeSetup_epsilon() {
     Umbra_RasterizerImpl_edgeSetup_data_4 = xmm_34000000340000003400000034000000;
 }
-}   // namespace ns_init_Umbra_edgeSetup_epsilon
 
 // @f4 0x142b503d0
-namespace ns_init_Umbra_edgeSetup_minusHalf {
 extern __m128 xmm_bf000000bf000000bf000000bf000000;
 extern __m128 Umbra_RasterizerImpl_edgeSetup_data;
 
@@ -2711,10 +2690,8 @@ extern __m128 Umbra_RasterizerImpl_edgeSetup_data;
 void init_Umbra_edgeSetup_minusHalf() {
     Umbra_RasterizerImpl_edgeSetup_data = xmm_bf000000bf000000bf000000bf000000;
 }
-}   // namespace ns_init_Umbra_edgeSetup_minusHalf
 
 // @f4 0x142b503e0
-namespace ns_init_Umbra_edgeSetup_minus31_5 {
 extern __m128 xmm_c1fc0000c1fc0000c1fc0000c1fc0000;
 extern __m128 Umbra_RasterizerImpl_edgeSetup_data_2;
 
@@ -2722,10 +2699,8 @@ extern __m128 Umbra_RasterizerImpl_edgeSetup_data_2;
 void init_Umbra_edgeSetup_minus31_5() {
     Umbra_RasterizerImpl_edgeSetup_data_2 = xmm_c1fc0000c1fc0000c1fc0000c1fc0000;
 }
-}   // namespace ns_init_Umbra_edgeSetup_minus31_5
 
 // @f4 0x142b503f0
-namespace ns_init_Umbra_edgeSetup_oneThirtySecond {
 extern __m128 xmm_3d0000003d0000003d0000003d000000;
 extern __m128 Umbra_RasterizerImpl_edgeSetup_data_3;
 
@@ -2733,10 +2708,8 @@ extern __m128 Umbra_RasterizerImpl_edgeSetup_data_3;
 void init_Umbra_edgeSetup_oneThirtySecond() {
     Umbra_RasterizerImpl_edgeSetup_data_3 = xmm_3d0000003d0000003d0000003d000000;
 }
-}   // namespace ns_init_Umbra_edgeSetup_oneThirtySecond
 
 // @f4 0x142b50400
-namespace ns_init_Umbra_iterateTiles_four {
 extern __m128 xmm_40800000408000004080000040800000;
 extern __m128 Umbra_RasterizerImpl_iterateTiles_data;
 
@@ -2744,10 +2717,8 @@ extern __m128 Umbra_RasterizerImpl_iterateTiles_data;
 void init_Umbra_iterateTiles_four() {
     Umbra_RasterizerImpl_iterateTiles_data = xmm_40800000408000004080000040800000;
 }
-}   // namespace ns_init_Umbra_iterateTiles_four
 
 // @f4 0x142b50410
-namespace ns_init_Umbra_processTileBlocks_offsets {
 extern __m128 xmm_40400000400000003f80000000000000;
 extern __m128 Umbra_RasterizerImpl_processTileBlocks_data;
 
@@ -2755,10 +2726,8 @@ extern __m128 Umbra_RasterizerImpl_processTileBlocks_data;
 void init_Umbra_processTileBlocks_offsets() {
     Umbra_RasterizerImpl_processTileBlocks_data = xmm_40400000400000003f80000000000000;
 }
-}   // namespace ns_init_Umbra_processTileBlocks_offsets
 
 // @f4 0x142b50420
-namespace ns_init_Umbra_rasterize_sixteen {
 // Static initializer: copies the 16-byte vector constant xmm_41800000418000004180000041800000 into Umbra_RasterizerImpl_rasterize_data.
 
 extern const __m128 xmm_41800000418000004180000041800000;
@@ -2768,7 +2737,6 @@ void init_Umbra_rasterize_sixteen()
 {
 	Umbra_RasterizerImpl_rasterize_data = xmm_41800000418000004180000041800000;
 }
-}   // namespace ns_init_Umbra_rasterize_sixteen
 
 // @f4 0x142b50430
 void atexit_atonexit(void* object);

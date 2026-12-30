@@ -5,7 +5,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142667b20
-namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_ctor {
 // src: reasoned from the request descriptor and callback arguments.
 extern const void* bnet_ENDPOINT_10;
 struct CbBase;
@@ -237,10 +236,8 @@ AccountUpgradeAnonymousToQuickRequest::AccountUpgradeAnonymousToQuickRequest(Glo
     bnet_impl_JsonBuilder_ObjectEnd(&writer);
 }
 }
-}   // namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_ctor
 
 // @f4 0x1426681b0
-namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_ApplyResponse {
 struct BNetResponseData;
 
 struct BNetResultPtr {
@@ -327,4 +324,3 @@ BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
     bnet_Callback_SetData_FixedString_2000(this->result, val.bnet_JsonSubString_str_2000_1());
     return *reinterpret_cast<BNetResultPtr*>(&this->result);
 }
-}   // namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_ApplyResponse

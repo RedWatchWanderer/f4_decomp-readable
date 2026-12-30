@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141df5630
-namespace ns_finishLoadedObjecthclBlendSomeVerticesOperator {
 // finishLoadedObjecthclBlendSomeVerticesOperator: finishes a loaded hclBlendSomeVerticesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -20,4 +19,3 @@ void finishLoadedObjecthclBlendSomeVerticesOperator(void* a_object, uint32_t a_f
 {
     ::new (a_object) hclBlendSomeVerticesOperator(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclBlendSomeVerticesOperator

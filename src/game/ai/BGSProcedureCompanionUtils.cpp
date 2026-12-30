@@ -63,7 +63,6 @@ bool BGSProcedureCompanionUtils_lambda_4b841932_operator_call(void* context, Ent
 }   // namespace ns_BGSProcedureCompanionUtils_lambda_4b841932_operator_call
 
 // @f4 0x140837520
-namespace ns_CompanionWarpUtil_ctor {
 // src: reasoned name. A best-so-far record: the smallest distance seen (starts at the largest float), a second float
 // and a count.
 struct NearestRecord {
@@ -80,10 +79,8 @@ NearestRecord* CompanionWarpUtil_ctor(NearestRecord* record)
     record->count = 0;
     return record;
 }
-}   // namespace ns_CompanionWarpUtil_ctor
 
 // @f4 0x140837540
-namespace ns_CompanionWarpUtil_Initialize {
 // src: reasoned name. A float and four 16-bit fields.
 struct FloatAndWords {
     float value;     // 00
@@ -104,10 +101,8 @@ void CompanionWarpUtil_Initialize(FloatAndWords* fields, uint16_t w6, float valu
         fields->w4 = 0;
     }
 }
-}   // namespace ns_CompanionWarpUtil_Initialize
 
 // @f4 0x140837570
-namespace ns_CompanionWarpUtil_ClearFailCount {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x4];
@@ -123,10 +118,8 @@ void CompanionWarpUtil_ClearFailCount(Record* record)
     record->used = 0;
     record->current = record->initial;
 }
-}   // namespace ns_CompanionWarpUtil_ClearFailCount
 
 // @f4 0x140837590
-namespace ns_CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun {
 // src: reasoned name. A 16-bit use count at +8.
 struct HalfWordCounter {
     char unk00[8];
@@ -143,7 +136,6 @@ bool CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(HalfWordCounter* counte
     }
     return empty;
 }
-}   // namespace ns_CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun
 
 // @f4 0x1408375b0
 namespace ns_CompanionWarpUtil_ProcessPathFailureWarpRequest {
@@ -273,7 +265,6 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
 }   // namespace ns_CompanionWarpUtil_CalculatePathToStraightLineRatio
 
 // @f4 0x140837b90
-namespace ns_CompanionWarpUtil_IsInAirCheck {
 uint64_t Actor_IsInAir(uint64_t);
 
 uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t self,int64_t aWarpSubject,int64_t aWarpToTarget)
@@ -297,7 +288,6 @@ uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t self,int64_t aWarpSubject,int64_
   }
   return static_cast<uint8_t>(1);
 }
-}   // namespace ns_CompanionWarpUtil_IsInAirCheck
 
 // @f4 0x140837c00
 namespace ns_CompanionWarpUtil_CheckTargetCellForFollowerWarping {
@@ -345,7 +335,6 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls* self, v
 }   // namespace ns_CompanionWarpUtil_CheckTargetCellForFollowerWarping
 
 // @f4 0x140838980
-namespace ns_CompanionWarpUtil_CheckIsOutOfLos {
 // src: reasoned name. The object measured, with its part at +0xd0.
 struct MeasuredWithPart {
     char unk00[0xd0];
@@ -361,7 +350,6 @@ void CompanionWarpUtil_CheckIsOutOfLos(void* owner, MeasuredWithPart* object)
     float value = Actor_GetRadius(object);
     CompanionWarpUtil_CheckSphereOutOfLos(owner, object->part, value);
 }
-}   // namespace ns_CompanionWarpUtil_CheckIsOutOfLos
 
 // @f4 0x1408389c0
 namespace ns_CompanionWarpUtil_CheckSphereOutOfLos {
@@ -661,7 +649,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils
 
 // @f4 0x142a6e6c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureCompanionUtils {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -669,7 +656,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureCompanionUtils
 
 // @f4 0x142a6e6d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureCompanionUtils {
@@ -753,7 +739,6 @@ void init_DEG_1_BGSProcedureCompanionUtils()
 }
 
 // @f4 0x142a6e760
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureCompanionUtils {
 extern unsigned char EmptyIdentifierSC_BGSProcedureCompanionUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -761,7 +746,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureCompanionUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureCompanionUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureCompanionUtils
 
 // @f4 0x142a6e830
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureCompanionUtils {

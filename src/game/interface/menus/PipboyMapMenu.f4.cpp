@@ -2856,11 +2856,9 @@ SettingT<INISettingCollection> uiLocalMapRenderDelay("uiLocalMapRenderDelay:MapM
 SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius("fLocalCompanionMapLoadedAreaRadius:MapMenu", 4096.0f);
 
 // @f4 0x142bcea70
-namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius_Interior {
 // src: PC_PDB_2019 0x142a872d0: fLocalCompanionMapLoadedAreaRadius_Interior. One definition, two functions: its dynamic initializer 0x142a872d0 and its atexit
 // destructor 0x142bcea70.
 SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius_Interior("fLocalCompanionMapLoadedAreaRadius_Interior:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius_Interior
 
 // @f4 0x142bceab0
 // src: PC_PDB_2019 0x142a87340: fLocalCompanionMapMinFrustumWidth_G. One definition, two functions: its dynamic initializer 0x142a87340 and its atexit
@@ -2880,11 +2878,9 @@ SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_Interior_G("fLo
 SettingT<INISettingCollection> fLocalCompanionMapRatio("fLocalCompanionMapRatio:MapMenu", 0.63f);
 
 // @f4 0x142bceb70
-namespace ns_atexit_fLocalMapLoadedAreaRadius {
 // src: PC_PDB_2019 0x142a87490: fLocalMapLoadedAreaRadius. One definition, two functions: its dynamic initializer 0x142a87490 and its atexit
 // destructor 0x142bceb70.
 SettingT<INISettingCollection> fLocalMapLoadedAreaRadius("fLocalMapLoadedAreaRadius:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalMapLoadedAreaRadius
 
 // @f4 0x142bcebb0
 // src: PC_PDB_2019 0x142a87500: fLocalMapLoadedAreaRadius_Interior. One definition, two functions: its dynamic initializer 0x142a87500 and its atexit
@@ -2904,11 +2900,9 @@ SettingT<INISettingCollection> fLocalMapMinFrustumWidth_G("fLocalMapMinFrustumWi
 SettingT<INISettingCollection> fLocalMapMinFrustumWidth_Interior_G("fLocalMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
 
 // @f4 0x142bcec70
-namespace ns_atexit_fMapMoveSpeedMult_G {
 // src: PC_PDB_2019 0x142a87650: fMapMoveSpeedMult_G. One definition, two functions: its dynamic initializer 0x142a87650 and its atexit
 // destructor 0x142bcec70.
 SettingT<INISettingCollection> fMapMoveSpeedMult_G("fMapMoveSpeedMult_G:MapMenu", 65.0f);
-}   // namespace ns_atexit_fMapMoveSpeedMult_G
 
 // @f4 0x142bcecc0
 // src: PC_PDB_2019 0x142a87720: uiLocalMapRenderDelay. One definition, two functions: its dynamic initializer 0x142a87720 and its atexit

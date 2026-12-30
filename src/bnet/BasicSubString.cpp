@@ -21,7 +21,6 @@
 #include "shared/StringView.h"
 
 // @f4 0x14262ed60
-namespace ns_bnet_BasicSubString_char_CopyTo_bnet_JsonSubString {
 struct Object;
 struct Arg1;
 
@@ -44,7 +43,6 @@ void bnet_BasicSubString_char_CopyTo_bnet_JsonSubString(Object* apThis, Arg1* ap
 	apArg1->u0 = v1;
 	apArg1->u8 = v0;
 }
-}   // namespace ns_bnet_BasicSubString_char_CopyTo_bnet_JsonSubString
 
 // @f4 0x142643940
 namespace ns_bnet_BasicSubString_char_ctor {
@@ -165,7 +163,6 @@ int bnet_BasicSubString_char_Compare(const StringView* a, const StringView* b)
 }
 
 // @f4 0x142682e90
-namespace ns_bnet_BasicSubString_char_LTrim {
 struct SourceStruct
 {
     char* ptr;
@@ -191,7 +188,6 @@ extern "C" SourceStruct* bnet_BasicSubString_char_LTrim(SourceStruct* self)
 
     return pSelf;
 }
-}   // namespace ns_bnet_BasicSubString_char_LTrim
 
 // @f4 0x142683610
 namespace ns_bnet_BasicSubString_char_Trim {
@@ -293,7 +289,6 @@ String View::bnet_BasicSubString_str_32() const
 }   // namespace ns_bnet_BasicSubString_str_32
 
 // @f4 0x1426b6220
-namespace ns_bnet_BasicSubString_wchar_t_ctor {
 extern "C" {
     void* bnet_impl_StringUtil_CodePointLength_wchar_t(void* param);
 }
@@ -308,10 +303,8 @@ TargetObject* bnet_BasicSubString_wchar_t_ctor(TargetObject* self, void* value) 
     self->member_8 = bnet_impl_StringUtil_CodePointLength_wchar_t(value);
     return self;
 }
-}   // namespace ns_bnet_BasicSubString_wchar_t_ctor
 
 // @f4 0x1426c9a40
-namespace ns_bnet_BasicSubString_char_LTrim_lambda_0c139dae {
 struct TextCursor
 {
     const char* text;
@@ -333,7 +326,6 @@ TextCursor* TextCursor::bnet_BasicSubString_char_LTrim_lambda_0c139dae()
     }
     return this;
 }
-}   // namespace ns_bnet_BasicSubString_char_LTrim_lambda_0c139dae
 
 // @f4 0x1426c9aa0
 namespace ns_bnet_BasicSubString_char_LTrim_lambda_5e995de1 {
@@ -384,7 +376,6 @@ StrSlice* bnet_BasicSubString_char_LTrim_lambda_7322c27f(StrSlice* self) {
 }   // namespace ns_bnet_BasicSubString_char_LTrim_lambda_7322c27f
 
 // @f4 0x1426ca010
-namespace ns_bnet_BasicSubString_char_RTrim_lambda_0c139dae {
 struct TrimmedString
 {
     char* data;
@@ -412,7 +403,6 @@ TrimmedString* bnet_BasicSubString_char_RTrim_lambda_0c139dae(TrimmedString* str
     str->length = index;
     return str;
 }
-}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_0c139dae
 
 // @f4 0x1426ca070
 
@@ -449,7 +439,6 @@ StringView* bnet_BasicSubString_char_RTrim_lambda_7322c27f(StringView* text)
 }
 
 // @f4 0x1426ca130
-namespace ns_bnet_BasicSubString_char_Trim_lambda_0c139dae {
 // A string view the trim works on.  src: reasoned name
 struct TextView {
     const char* data;  // +0x00
@@ -482,7 +471,6 @@ TextView* bnet_BasicSubString_char_Trim_lambda_0c139dae(TextView* self)
     self->length = static_cast<size_t>(index + 1);
     return self;
 }
-}   // namespace ns_bnet_BasicSubString_char_Trim_lambda_0c139dae
 
 // @f4 0x1426ca1d0
 namespace ns_bnet_BasicSubString_char_Trim_lambda_5e995de1 {

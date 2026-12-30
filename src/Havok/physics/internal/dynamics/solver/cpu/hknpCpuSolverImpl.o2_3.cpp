@@ -8,7 +8,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hknpInternalMotionUtilFunctions_calcMxAngDeltaU8_1_hknpCpuSolverImpl {
 // hkMath::hkSse_floatThree and hkMath::hkSse_floatHalf are not bound in the shared map yet. Their 16-byte constants
 // (3.0f x4 and 0.5f x4) sit at 0x142db9ea0 and 0x142db9eb0, so the prelude's declarations are named by placeholder.
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -49,7 +48,6 @@ namespace hknpInternalMotionUtilFunctions
 		angDeltaU8Out->setConvertF32toU32(angVel);
 	}
 }
-}   // namespace ns_hknpInternalMotionUtilFunctions_calcMxAngDeltaU8_1_hknpCpuSolverImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

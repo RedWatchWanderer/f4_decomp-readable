@@ -86,7 +86,6 @@ void* hkbCameraShakeEventPayload_dtor(Object* apArg1)
 }   // namespace ns_hkbCameraShakeEventPayload_dtor
 
 // @f4 0x141dedd10
-namespace ns_hkbCameraShakeEventPayload_operator_new {
 // src: PC_PDB_2019 0x141dedd10
 class hkbCameraShakeEventPayload {
 public:
@@ -97,7 +96,6 @@ void * hkbCameraShakeEventPayload::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbCameraShakeEventPayload_operator_new
 
 // @f4 0x141dedd20
 namespace ns_hkbCameraShakeEventPayload_operator_delete {

@@ -9,7 +9,6 @@
 #include <intrin.h>
 
 // @f4 0x14255afc0
-namespace ns_BSNavmeshVertex_Write {
 struct FloatWriter {
     virtual void Finish();
     virtual void WriteFloat(float value);
@@ -28,10 +27,8 @@ void Vector3::BSNavmeshVertex_Write(FloatWriter* writer) const
     writer->WriteFloat(y);
     return writer->WriteFloat(z);
 }
-}   // namespace ns_BSNavmeshVertex_Write
 
 // @f4 0x14255b010
-namespace ns_BSNavmeshVertex_Read {
 struct Stream {
     virtual void Unused0();
     virtual void Transfer(void* value);
@@ -44,4 +41,3 @@ void BSNavmeshVertex_Read(uint32_t* values, Stream* stream)
     stream->Transfer(values + 1);
     stream->Transfer(values + 2);
 }
-}   // namespace ns_BSNavmeshVertex_Read

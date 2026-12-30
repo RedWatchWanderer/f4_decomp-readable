@@ -27,7 +27,6 @@ char* BSResource_RemapTable_ctor(char* table) {
 }
 
 // @f4 0x141b6efb0
-namespace ns_BSResource_FileID_ctor_uint {
 // A pair of 32-bit values at +0x0 and +0x4.
 struct IntPair
 {
@@ -44,7 +43,6 @@ IntPair* IntPair::BSResource_FileID_ctor_uint(int a_first, int a_second)
 	m_second = a_second;
 	return this;
 }
-}   // namespace ns_BSResource_FileID_ctor_uint
 
 // @f4 0x141b6efc0
 namespace ns_BSResource_FileID_ctor_char {

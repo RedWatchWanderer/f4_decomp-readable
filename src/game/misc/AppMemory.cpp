@@ -10,7 +10,6 @@
 #include "shared/Handler.h"
 
 // @f4 0x140d0b160
-namespace ns_MemoryManager_RegisterMemoryManager {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -41,17 +40,14 @@ void MemoryManager_RegisterMemoryManager()
     NiStaticDataManager_ms_pkInitOptions = memory ? NiInitOptions_ctor(memory, CreatePart()) : 0;
     NiMemManager_SDMInit();
 }
-}   // namespace ns_MemoryManager_RegisterMemoryManager
 
 // @f4 0x140d0b230
-namespace ns_MemoryManager_SpecifyPools {
 void MemoryManager_CreatePoolStore(void*, int, int);
 
 void MemoryManager_SpecifyPools(void* apArg1)
 {
     MemoryManager_CreatePoolStore(apArg1, 0x40000000, 0x400000);
 }
-}   // namespace ns_MemoryManager_SpecifyPools
 
 // @f4 0x140d0b250
 namespace ns_MemoryManager_ProcessMemoryProblemImpl {
@@ -1004,7 +1000,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory()
 }
 
 // @f4 0x142a9dd70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AppMemory {
 extern unsigned char EmptyIdentifierSC_AppMemory[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1012,7 +1007,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AppMemory()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AppMemory, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AppMemory
 
 // @f4 0x142a9dd80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AppMemory {

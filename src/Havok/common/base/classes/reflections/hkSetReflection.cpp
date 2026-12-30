@@ -7,25 +7,19 @@
 #include "shared/hkArr.h"
 
 // @f4 0x141de7a80
-namespace ns_finishLoadedObjecthkIntRealPair {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkIntRealPair() {
 }
-}   // namespace ns_finishLoadedObjecthkIntRealPair
 
 // @f4 0x141de7a90
-namespace ns_cleanupLoadedObjecthkIntRealPair {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkIntRealPair() {
 }
-}   // namespace ns_cleanupLoadedObjecthkIntRealPair
 
 // @f4 0x141de7aa0
-namespace ns_finishLoadedObjecthkSetIntFloatPair {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetIntFloatPair() {
 }
-}   // namespace ns_finishLoadedObjecthkSetIntFloatPair
 
 // @f4 0x141de7ab0
 namespace ns_cleanupLoadedObjecthkSetIntFloatPair {
@@ -109,11 +103,9 @@ void cleanupLoadedObjecthkSetUint32(void* p) {
 }   // namespace ns_cleanupLoadedObjecthkSetUint32
 
 // @f4 0x141de7ba0
-namespace ns_finishLoadedObjecthkSetUint64 {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetUint64() {
 }
-}   // namespace ns_finishLoadedObjecthkSetUint64
 
 // @f4 0x141de7bb0
 namespace ns_cleanupLoadedObjecthkSetUint64 {
@@ -154,11 +146,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetUint64
 
 // @f4 0x141de7c20
-namespace ns_finishLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair() {
 }
-}   // namespace ns_finishLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair
 
 // @f4 0x141de7c30
 namespace ns_cleanupLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair {
@@ -199,11 +189,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair
 
 // @f4 0x141de7ca0
-namespace ns_finishLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint() {
 }
-}   // namespace ns_finishLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint
 
 // @f4 0x141de7cb0
 namespace ns_cleanupLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint {

@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141c372d0
-namespace ns_NiBSplineCompFloatInterpolator_IsEqual {
 // Compares a compressed float B-spline interpolator with another: equal when their base data are equal and both
 // compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -67,10 +66,8 @@ bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiOb
     }
     return true;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_IsEqual
 
 // @f4 0x141c37470
-namespace ns_NiBSplineCompFloatInterpolator_Update {
 struct Spline {
     void NiBSplineData_GetCompactedValueDegree3(float time,float* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };
@@ -98,4 +95,3 @@ bool Interpolator::NiBSplineCompFloatInterpolator_Update(float time,void*,float*
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update

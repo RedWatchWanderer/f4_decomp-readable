@@ -110,7 +110,6 @@ void BSShadowDirectionalLight_Accumulate(BSShadowDirectionalLight*)
 }   // namespace ns_BSShadowDirectionalLight_Accumulate
 
 // @f4 0x1428ca710
-namespace ns_BSShadowDirectionalLight_Render {
 // src: reasoned layout: one 0xF0-byte shadow cascade of the light
 struct ShadowCascade {
     uint8_t unk00[0xf0];
@@ -190,7 +189,6 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
         }
     }
 }
-}   // namespace ns_BSShadowDirectionalLight_Render
 
 // @f4 0x1428ca780
 int BSShadowDirectionalLight_GetPassExtraParam(int handle, int value)
@@ -200,7 +198,6 @@ int BSShadowDirectionalLight_GetPassExtraParam(int handle, int value)
 }
 
 // @f4 0x1428ca790
-namespace ns_BSShadowDirectionalLight_ResetShadowMapScale {
 struct Entry {
     char pad00[0xc8];
     float value;  // C8
@@ -220,7 +217,6 @@ void BSShadowDirectionalLight_ResetShadowMapScale(Object* object)
         object->entries[i].value = 0.01f;
     }
 }
-}   // namespace ns_BSShadowDirectionalLight_ResetShadowMapScale
 
 // @f4 0x1428cd090
 namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call {
@@ -347,7 +343,6 @@ void BSCullingProcess_SetRecurseToGeometry(Obj* self, unsigned char v) { self->m
 }   // namespace ns_BSCullingProcess_SetRecurseToGeometry
 
 // @f4 0x1428cd280
-namespace ns_DirectX_XMMatrixTransformation {
 struct XMVECTORF32 {
   union {
     float f[4];
@@ -565,7 +560,6 @@ XMMATRIX XMMatrixTransformation(FXMVECTOR ScalingOrigin,
 }
 
 } // namespace DirectX
-}   // namespace ns_DirectX_XMMatrixTransformation
 
 // @f4 0x142c0b930
 

@@ -5,7 +5,6 @@
 
 // @f4 0x141fd36d0
 #pragma push_macro("NDEBUG")
-namespace ns_hkbRotateCharacterModifierUtils_modifyInternal {
 #ifndef NDEBUG
 #define NDEBUG
 #endif
@@ -94,5 +93,4 @@ void hkbRotateCharacterModifierUtils::modifyInternal(
     worldFromModel.m_rotation.normalize();
     worldFromModelInOut = worldFromModel;
 }
-}   // namespace ns_hkbRotateCharacterModifierUtils_modifyInternal
 #pragma pop_macro("NDEBUG")

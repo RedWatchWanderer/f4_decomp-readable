@@ -5159,7 +5159,6 @@ void* bnet_NetworkLoop_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_NetworkLoop_scalar_deleting_dtor
 
 // @f4 0x142649d60
-namespace ns_bnet_MakeCallback_lambda_588386b9 {
 void bnet_CallbackWrapper_ctor_4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 bnet_MakeCallback_lambda_588386b9(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -5167,7 +5166,6 @@ unsigned __int64 bnet_MakeCallback_lambda_588386b9(unsigned __int64 auiArg0, uns
 	bnet_CallbackWrapper_ctor_4(auiArg0, auiArg1, auiArg2, auiArg3, 0);
 	return auiArg0;
 }
-}   // namespace ns_bnet_MakeCallback_lambda_588386b9
 
 // @f4 0x14264a5f0
 namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_588386b9 {

@@ -68,7 +68,6 @@ inline void WriteBackListOwner::ClearPendingEntry(WriteBackEntry* entry)
 }   // namespace ns_Umbra_DepthBuffer_ctor
 
 // @f4 0x1428fea30
-namespace ns_Umbra_DepthBuffer_dtor {
 // src: reasoned names: neither class is named by RTTI or by a string, so both are stand-ins. The owner holds a
 // two-entry array (0x18 bytes each) whose element destructor at 0x1428fea10 undoes a registered write-back. That
 // destructor has no name of its own, so its stand-in type carries the function's placeholder name: the eh vector
@@ -114,10 +113,8 @@ HeldEntry::~HeldEntry()
     if (entry)
         entry->~WriteBack_Umbra_DepthBuffer_CachedBlockRow_dtor();
 }
-}   // namespace ns_Umbra_DepthBuffer_dtor
 
 // @f4 0x142906cd0
-namespace ns_Umbra_DepthBuffer_clear {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 struct Umbra_DepthBuffer_clear_Struct {
@@ -136,4 +133,3 @@ extern "C" void Umbra_DepthBuffer_clear(Umbra_DepthBuffer_clear_Struct* self)
     }
     self->unk10 = 0;
 }
-}   // namespace ns_Umbra_DepthBuffer_clear

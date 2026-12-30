@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x1419d2820
-namespace ns_hknpMxJacobianSorter_getJacobianLocation {
 struct ArenaBlock {
     uint64_t unk00;
     char* data;
@@ -39,4 +38,3 @@ int hknpMxJacobianSorter_getJacobianLocation(ArenaOwner* owner, int unused, void
     ++block2->count;
     return 0;
 }
-}   // namespace ns_hknpMxJacobianSorter_getJacobianLocation

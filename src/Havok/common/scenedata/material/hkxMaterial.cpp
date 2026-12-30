@@ -116,7 +116,6 @@ hkBool hkxMaterial::hasProperty(int key) const
 }   // namespace ns_hkxMaterial_hasProperty
 
 // @f4 0x141ab6630
-namespace ns_hkxMaterial_TextureStage_operator_assign {
 struct Object;
 struct Object2;
 
@@ -189,7 +188,6 @@ void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
     apArg1->mc = apArg2->mc;
     return apArg1;
 }
-}   // namespace ns_hkxMaterial_TextureStage_operator_assign
 
 // @f4 0x141ab67c0
 namespace ns_hkArrayBase_hkxMaterial_Property_expandBy {

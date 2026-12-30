@@ -103,7 +103,6 @@ SuspendFlow::SuspendFlow(void* arg1, void** arg2, Arg3* arg3)
 }   // namespace ns_bnet_SuspendFlow_ctor
 
 // @f4 0x1425fc610
-namespace ns_bnet_SuspendFlow_Cancel {
 // A polymorphic object whose fifth virtual function takes one 64-bit argument.
 struct VirtualTarget {
     virtual void unk00();
@@ -119,10 +118,8 @@ void bnet_SuspendFlow_Cancel(char* self)
     VirtualTarget* owner = (VirtualTarget*)(self - 0x120);
     owner->unk20(0x3000000000008ULL);
 }
-}   // namespace ns_bnet_SuspendFlow_Cancel
 
 // @f4 0x1425fc6f0
-namespace ns_bnet_SuspendFlow_DoIsCompleted {
 extern "C" {
     bool bnet_detail_Composite_DoIsCompleted(void* param);
 }
@@ -180,7 +177,6 @@ bool bnet_SuspendFlow_DoIsCompleted(TargetObject* self) {
     }
     return false;
 }
-}   // namespace ns_bnet_SuspendFlow_DoIsCompleted
 
 // @f4 0x1425fc7e0
 namespace ns_bnet_SuspendFlow_DoPump {
@@ -260,7 +256,6 @@ void LogoutFlow::Update() {
 }   // namespace ns_bnet_SuspendFlow_DoPump
 
 // @f4 0x1425fcaa0
-namespace ns_bnet_SuspendFlow_GetProgress {
 extern "C" float real_3f7d70a4;
 extern "C" float real_3f800000;
 
@@ -289,4 +284,3 @@ extern "C" float bnet_SuspendFlow_GetProgress(TargetStruct* self)
 
     return val;
 }
-}   // namespace ns_bnet_SuspendFlow_GetProgress

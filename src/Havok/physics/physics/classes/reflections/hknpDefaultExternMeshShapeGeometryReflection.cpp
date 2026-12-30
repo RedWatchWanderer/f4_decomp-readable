@@ -60,12 +60,10 @@ void* getVtablehknpDefaultExternMeshShapeGeometry()
 }   // namespace ns_getVtablehknpDefaultExternMeshShapeGeometry
 
 // @f4 0x141e05b10
-namespace ns_hkRefPtr_hkGeometry_ctor {
 void* hkRefPtr_hkGeometry_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hkGeometry_ctor
 
 // @f4 0x141e05b20
 extern const char hknpDefaultExternMeshShapeGeometry_vftable[];
@@ -77,7 +75,6 @@ DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
 }
 
 // @f4 0x141e05b30
-namespace ns_hknpExternMeshShapeGeometry_ctor {
 extern const char hknpExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -85,7 +82,6 @@ DispatchObject* hknpExternMeshShapeGeometry_ctor(DispatchObject* self)
     self->dispatch = hknpExternMeshShapeGeometry_vftable;
     return self;
 }
-}   // namespace ns_hknpExternMeshShapeGeometry_ctor
 
 // @f4 0x141e05b40
 namespace ns_hkRefPtr_hkGeometry_dtor {
@@ -448,16 +444,13 @@ void hknpDefaultExternMeshShapeGeometry_getTriangleVertices(const hknpDefaultExt
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleVertices
 
 // @f4 0x141e05e70
-namespace ns_hknpExternMeshShapeGeometry_isMutable {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpExternMeshShapeGeometry_isMutable()
 {
     return false;
 }
-}   // namespace ns_hknpExternMeshShapeGeometry_isMutable
 
 // @f4 0x142b10500
-namespace ns_init_hknpDefaultExternMeshShapeGeometryClass {
 extern unsigned char hknpDefaultExternMeshShapeGeometryClass_Members[];
 extern unsigned char hknpExternMeshShapeGeometryClass[];
 extern unsigned char hknpDefaultExternMeshShapeGeometryClass[];
@@ -468,7 +461,6 @@ void init_hknpDefaultExternMeshShapeGeometryClass()
 {
     hkClass_ctor(hknpDefaultExternMeshShapeGeometryClass, "hknpDefaultExternMeshShapeGeometry", hknpExternMeshShapeGeometryClass, 32, 0, 0, 0, 0, hknpDefaultExternMeshShapeGeometryClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDefaultExternMeshShapeGeometryClass
 
 // @f4 0x142b10570
 extern const char* hknpDefaultExternMeshShapeGeometryTypeInfo;

@@ -123,7 +123,6 @@ void init_hkbGeneratorSyncInfoSyncPointClass()
 }
 
 // @f4 0x142afe980
-namespace ns_init_hkbReferencedGeneratorSyncInfoClass {
 class hkClassMember;
 
 class hkClass
@@ -145,7 +144,6 @@ void init_hkbReferencedGeneratorSyncInfoClass()
     hkbReferencedGeneratorSyncInfoClass.hkClass_ctor("hkbReferencedGeneratorSyncInfo", &hkReferencedObjectClass_2, 0xb8, 0, 0, 0, 0,
                                 hkbReferencedGeneratorSyncInfoClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbReferencedGeneratorSyncInfoClass
 
 // @f4 0x142afe9f0
 extern const char* hkbReferencedGeneratorSyncInfoTypeInfo;

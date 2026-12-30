@@ -73,7 +73,6 @@ void* BSShaderResourceManager_CreateTriShapeRendererData(void) {
 }   // namespace ns_BSShaderResourceManager_CreateTriShapeRendererData
 
 // @f4 0x1428e08c0
-namespace ns_BSShaderResourceManager_CreateSubIndexTriShape {
 void BSGraphics_Utility_CreateSubIndexTriShape(int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
                    void* l, void* m, void* n, void* o, void* p);
 
@@ -83,7 +82,6 @@ void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, v
 {
     BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
 }
-}   // namespace ns_BSShaderResourceManager_CreateSubIndexTriShape
 
 // @f4 0x1428e0990
 namespace ns_BSShaderResourceManager_IncRefTriShape {
@@ -232,7 +230,6 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor* visit
 
 // @f4 0x1428e0c40
 // src: PC_PDB_2019 BSShaderResourceManager::ApplyMaterials (bsshaderresourcemanager.cpp)
-namespace ns_BSShaderResourceManager_ApplyMaterials {
 // src: Forwards the root to BSShaderData_ApplyMaterials.
 extern void BSShaderData_ApplyMaterials(void* value);
 
@@ -240,7 +237,6 @@ void BSShaderResourceManager_ApplyMaterials(void*, void* value)
 {
     BSShaderData_ApplyMaterials(value);
 }
-}   // namespace ns_BSShaderResourceManager_ApplyMaterials
 
 // @f4 0x1428e0c50
 namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags {
@@ -1234,7 +1230,6 @@ void* BSShaderResourceManager_UpdateIndexBufferForInstancing(void) {
 }
 
 // @f4 0x1428e18b0
-namespace ns_BSShaderResourceManager_FindIntersectionsTriShapeFastPath {
 void* BSGraphics_Utility_FindIntersectionsTriShapeFastPath(void* a, void* b, void* c, void* d);
 
 // Calls BSGraphics_Utility_FindIntersectionsTriShapeFastPath with the arguments rotated (the first one dropped).
@@ -1242,27 +1237,22 @@ void* BSShaderResourceManager_FindIntersectionsTriShapeFastPath(void* unused, vo
 {
     return BSGraphics_Utility_FindIntersectionsTriShapeFastPath(a, b, c, d);
 }
-}   // namespace ns_BSShaderResourceManager_FindIntersectionsTriShapeFastPath
 
 // @f4 0x1428e18d0
-namespace ns_BSShaderResourceManager_GetShaderFrameCount {
 extern float BSShaderManager_St_fTimerValues_4;
 
 float BSShaderResourceManager_GetShaderFrameCount()
 {
     return BSShaderManager_St_fTimerValues_4;
 }
-}   // namespace ns_BSShaderResourceManager_GetShaderFrameCount
 
 // @f4 0x1428e18e0
-namespace ns_BSShaderResourceManager_GetShaderTimerDelta {
 extern float BSShaderManager_St_fTimerValues_1;
 
 float BSShaderResourceManager_GetShaderTimerDelta()
 {
     return BSShaderManager_St_fTimerValues_1;
 }
-}   // namespace ns_BSShaderResourceManager_GetShaderTimerDelta
 
 // @f4 0x1428e18f0
 namespace ns_BSShaderResourceManager_GetFadeNodeSettings {
@@ -1389,14 +1379,12 @@ void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& first, NiPoi
 }   // namespace ns_BSShaderResourceManager_GetCameraVectors
 
 // @f4 0x1428e1a50
-namespace ns_BSShaderResourceManager_lambda_ebb22b8b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSShaderResourceManager_lambda_ebb22b8b_ctor
 
 // @f4 0x1428e1a60
 namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call {
@@ -1569,7 +1557,6 @@ void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428e20f0
-namespace ns_ClearBitRange {
 // Clears the bits in [first, last) of a packed bit array.
 void ClearBitRange(uint32_t* bits, int first, int last)
 {
@@ -1593,10 +1580,8 @@ void ClearBitRange(uint32_t* bits, int first, int last)
     if (remaining != 0)
         *word &= ~(((1u << (last & 0x1f)) - 1) & mask);
 }
-}   // namespace ns_ClearBitRange
 
 // @f4 0x1428e4610
-namespace ns_ReadBits {
 // The count bits starting at bit index of the word array (the field may span two words).
 uint32_t ReadBits(const uint32_t* words, int index, uint32_t count)
 {
@@ -1604,7 +1589,6 @@ uint32_t ReadBits(const uint32_t* words, int index, uint32_t count)
     uint32_t shift = index & 0x1F;
     return ((~((1 << (0x1F - shift)) - 1) & (words[word + 1] << (0x20 - shift))) | (words[word] >> shift)) & ((1 << count) - 1);
 }
-}   // namespace ns_ReadBits
 
 // @f4 0x1428e4ca0
 namespace f4m_1428e4ca0 {
@@ -1618,12 +1602,10 @@ void ExchangeDwordFieldsAt0And0(uint32_t* a, uint32_t* b) {
 }   // namespace f4m_1428e4ca0
 
 // @f4 0x1428e9370
-namespace ns_DoNothingCallback {
 // Does nothing (an empty override or callback).
 void DoNothingCallback()
 {
 }
-}   // namespace ns_DoNothingCallback
 
 // @f4 0x1428ea360
 namespace f4m_1428ea360 {
@@ -1658,7 +1640,6 @@ static __int64* ProjectPointToGrid_2(__int64* apOut, const float* apFaceRect, co
 }   // namespace f4m_1428ea360
 
 // @f4 0x1428ea3d0
-namespace ns_ProjectPointToGrid {
 extern const float real_477fff00;
 
 // Maps a point's coordinates into 16-bit integers over the selected bounds range.
@@ -1689,10 +1670,8 @@ __int64* ProjectPointToGrid(__int64* result, const float* point, const float* bo
     result[1] = high;
     return result;
 }
-}   // namespace ns_ProjectPointToGrid
 
 // @f4 0x1428efb40
-namespace ns_MergeLinkedRectangles {
 struct Point2i {
   int x, y;
   __m128i vector() const { return _mm_setr_epi32(x, y, 0, 0); }
@@ -1802,7 +1781,6 @@ void MergeLinkedRectangles(RectList &list, int &head, int stop, int group,
     }
   } while (merged);
 }
-}   // namespace ns_MergeLinkedRectangles
 
 // @f4 0x1428f4ce0
 namespace f4m_1428f4ce0 {
@@ -1863,7 +1841,6 @@ bool BoxesOverlapI32(__m128i aMin, __m128i aMax, __m128i bMin, __m128i bMax)
 }   // namespace f4m_1428f4d50
 
 // @f4 0x1428f4f60
-namespace ns_ReadBitsUnionFind {
 // The count bits starting at bit index of the word array (the field may span two words).
 uint32_t ReadBitsUnionFind(const uint32_t* words, int index, uint32_t count)
 {
@@ -1871,25 +1848,20 @@ uint32_t ReadBitsUnionFind(const uint32_t* words, int index, uint32_t count)
     uint32_t shift = index & 0x1F;
     return ((~((1 << (0x1F - shift)) - 1) & (words[word + 1] << (0x20 - shift))) | (words[word] >> shift)) & ((1 << count) - 1);
 }
-}   // namespace ns_ReadBitsUnionFind
 
 // @f4 0x1428fbbc0
-namespace ns_MaxFloatRef {
 // Returns the one of the two with the larger value (the first on a tie).
 const float* MaxFloatRef(const float* a, const float* b)
 {
     return *a >= *b ? a : b;
 }
-}   // namespace ns_MaxFloatRef
 
 // @f4 0x1428fbbd0
-namespace ns_MinIntRefQuad {
 // Returns the one of the two with the smaller value (the first on a tie).
 const int32_t* MinIntRefQuad(const int32_t* a, const int32_t* b)
 {
     return *a <= *b ? a : b;
 }
-}   // namespace ns_MinIntRefQuad
 
 // @f4 0x1428fbbe0
 // Returns the one of the two with the smaller value (the first on a tie).
@@ -1899,7 +1871,6 @@ const float* MinFloatRef(const float* a, const float* b)
 }
 
 // @f4 0x1428fc7f0
-namespace ns_FindSmallestGrid {
 struct Pair
 {
     uint32_t first;
@@ -1935,7 +1906,6 @@ Pair* FindSmallestGrid(Pair* result, int value)
     }
     return current;
 }
-}   // namespace ns_FindSmallestGrid
 
 // @f4 0x142b50300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
@@ -1971,7 +1941,6 @@ void init_Umbra_g_intScale() {
 }   // namespace ns_init_Umbra_g_intScale
 
 // @f4 0x142b50330
-namespace ns_init_Umbra_generatePortals_mask {
 extern const __m128i xmm_0000ffff0000ffff0000ffff0000ffff;
 extern __m128i Umbra_RuntimeTomeGenerator_generatePortals_data;
 
@@ -1980,7 +1949,6 @@ void init_Umbra_generatePortals_mask()
 {
     Umbra_RuntimeTomeGenerator_generatePortals_data = xmm_0000ffff0000ffff0000ffff0000ffff;
 }
-}   // namespace ns_init_Umbra_generatePortals_mask
 
 // @f4 0x142b50350
 namespace ns_init_Umbra_copyLeafPortals_scale {
@@ -1994,7 +1962,6 @@ void init_Umbra_copyLeafPortals_scale() {
 }   // namespace ns_init_Umbra_copyLeafPortals_scale
 
 // @f4 0x142b50360
-namespace ns_init_Umbra_shrinkBoxMask_z {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 // init_Umbra_shrinkBoxMask_z: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
@@ -2006,10 +1973,8 @@ void init_Umbra_shrinkBoxMask_z()
 {
     Umbra_Transformer_frustumShrinkBox_data = _mm_castsi128_ps(_mm_set_epi32(0, -1, 0, 0));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_z
 
 // @f4 0x142b50370
-namespace ns_init_Umbra_shrinkBoxMask_y {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 // init_Umbra_shrinkBoxMask_y: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
@@ -2021,7 +1986,6 @@ void init_Umbra_shrinkBoxMask_y()
 {
     Umbra_Transformer_frustumShrinkBox_data_4 = _mm_castsi128_ps(_mm_set_epi32(0, 0, -1, 0));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_y
 
 // @f4 0x142b50380
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
@@ -2037,7 +2001,6 @@ void init_Umbra_shrinkBoxMask_yz()
 }
 
 // @f4 0x142b50390
-namespace ns_init_Umbra_shrinkBoxMask_x {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 // init_Umbra_shrinkBoxMask_x: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
@@ -2049,10 +2012,8 @@ void init_Umbra_shrinkBoxMask_x()
 {
     Umbra_Transformer_frustumShrinkBox_data_2 = _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_x
 
 // @f4 0x142b503a0
-namespace ns_init_Umbra_shrinkBoxMask_xz {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 // init_Umbra_shrinkBoxMask_xz: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
@@ -2064,7 +2025,6 @@ void init_Umbra_shrinkBoxMask_xz()
 {
     Umbra_Transformer_frustumShrinkBox_data_6 = _mm_castsi128_ps(_mm_set_epi32(0, -1, 0, -1));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_xz
 
 // @f4 0x142c0bc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {

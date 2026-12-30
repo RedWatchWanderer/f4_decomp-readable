@@ -158,7 +158,6 @@ Scaleform::Render::Text::HighlighterRangeIterator::HighlighterRangeIterator(Scal
 }   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_ctor
 
 // @f4 0x1423e78c0
-namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_operator_mul {
 struct Src {
     uint64_t unk00;
     uint64_t unk08;
@@ -202,10 +201,8 @@ extern "C" Dst* Scaleform_Render_Text_HighlighterRangeIterator_operator_mul(Src*
     out->unk38 = self->unk50;
     return out;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_operator_mul
 
 // @f4 0x1423e7910
-namespace ns_Scaleform_Render_Text_HighlighterPosIterator_operator_inc {
 extern "C" {
     extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* rcx);
 }
@@ -227,10 +224,8 @@ extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_inc(Scalef
         Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(self);
     }
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterPosIterator_operator_inc
 
 // @f4 0x1423e7930
-namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_operator_inc {
 extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc(void* obj);
 
 struct TargetStruct
@@ -256,10 +251,8 @@ extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_operator_inc(Targ
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_operator_inc
 
 // @f4 0x1423e7950
-namespace ns_Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign {
 extern "C" {
     extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* rcx);
 }
@@ -284,7 +277,6 @@ extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign
 
 // @f4 0x1423e7970
 namespace ns_Scaleform_Render_Text_Highlighter_Add {
@@ -1770,7 +1762,6 @@ bool HighlightInfo::IsEqualWithFlags(const HighlightInfo& right, unsigned int fl
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_IsEqualWithFlags
 
 // @f4 0x1423e87a0
-namespace ns_Scaleform_Render_Text_HighlighterPosIterator_IsFinished {
 // Reasoned: whether the cursor (0x08) has reached the end (0x10).
 struct Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader
 {
@@ -1785,10 +1776,8 @@ bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader::Scaleform_R
 {
     return cursor >= end;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterPosIterator_IsFinished
 
 // @f4 0x1423e87b0
-namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_IsFinished {
 struct Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Data
 {
     uint64_t unk00;
@@ -1813,7 +1802,6 @@ bool Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Reader::Scaleform
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_IsFinished
 
 // @f4 0x1423e87d0
 // Always true (a trivial override).
@@ -1823,7 +1811,6 @@ bool Scaleform_ConstructorMov_Scaleform_Render_Text_HighlightDesc_IsMovable()
 }
 
 // @f4 0x1423e87e0
-namespace ns_Scaleform_Render_Text_IdComparator_Less {
 // Reasoned: whether the stamp at 0x28 is before the given one (wrap-around compare).
 struct Scaleform_Render_Text_IdComparator_Less_Object
 {
@@ -1837,7 +1824,6 @@ int32_t Scaleform_Render_Text_IdComparator_Less_Object::Scaleform_Render_Text_Id
 {
     return current - stamp < 0;
 }
-}   // namespace ns_Scaleform_Render_Text_IdComparator_Less
 
 // @f4 0x1423e87f0
 namespace ns_Scaleform_Render_Text_HighlightInfo_Prepend {
@@ -3051,7 +3037,6 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t id
 }
 
 // @f4 0x1423e8e30
-namespace ns_Scaleform_Render_Text_Highlighter_SetSelectColor {
 // 64-byte record; the dword at +0x2C is set for every record at once.
 struct Record {
     uint64_t unk00;
@@ -3088,7 +3073,6 @@ void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t
     unk30 = 0;
     unk31 = 0;
 }
-}   // namespace ns_Scaleform_Render_Text_Highlighter_SetSelectColor
 
 // @f4 0x1423e8e60
 namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor {
@@ -3116,7 +3100,6 @@ void Scaleform_Render_Text_HighlightInfo_SetUnderlineColor(Object* apThis, Arg1*
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 
 // @f4 0x1423e8e70
-namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle {
 // Reasoned: a 3-bit field in the low bits of the byte at 0x0c.
 struct Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle_Object
 {
@@ -3131,7 +3114,6 @@ void Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle_Object::Scaleform_Ren
 {
     mode = value;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle
 
 // @f4 0x1423e8e80
 namespace ns_Scaleform_Render_Text_Highlighter_UpdateGlyphIndices {

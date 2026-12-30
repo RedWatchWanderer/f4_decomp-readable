@@ -4,7 +4,6 @@
 #include "types/ControlMap.h"
 
 // @f4 0x140bc0bf0
-namespace ns_nsStartMenu_InputMapping_RemapHandler_PerformInputProcessing {
 namespace Scaleform {
 namespace GFx {
 class ObjectInterface;
@@ -176,4 +175,3 @@ void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
   }
 }
 } // namespace nsStartMenu_InputMapping
-}   // namespace ns_nsStartMenu_InputMapping_RemapHandler_PerformInputProcessing

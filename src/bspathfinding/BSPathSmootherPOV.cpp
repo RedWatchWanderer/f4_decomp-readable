@@ -686,7 +686,6 @@ void BSPathSmootherPOVSearch::CreatePathingNodes(const BSScrapArray<BSPathSmooth
 }   // namespace ns_BSPathSmootherPOVSearch_CreatePathingNodes
 
 // @f4 0x1424cf490
-namespace ns_BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes {
 namespace NavEdges {
 struct Point {
     float x, y, z;
@@ -776,10 +775,8 @@ bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(Query* query) {
     return selected;
 }
 }
-}   // namespace ns_BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes
 
 // @f4 0x1424cff50
-namespace ns_BSPathSmootherPOVSearch_CheckAndAddNodeConnections {
 void BSPathSmootherPOVSearch_CheckAndAddNodeConnection(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(uint64_t self,int64_t arArray,int64_t apNode,uint64_t arRetNodes)
@@ -819,7 +816,6 @@ void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(uint64_t self,int64_t ar
   return;
 
 }
-}   // namespace ns_BSPathSmootherPOVSearch_CheckAndAddNodeConnections
 
 // @f4 0x1424d1540
 namespace ns_FindValidTangents {
@@ -1488,7 +1484,6 @@ void ArcArray::ConstructItems(unsigned aiStartIndex, unsigned aiCount,
 }   // namespace ns_BSTArray_ConstructItems_AngleSinCosArc
 
 // @f4 0x1424d2370
-namespace ns_Find_BSNavmesh_BSScrapArrayAllocator {
 // An array of pointer-sized items held after an 8-byte header:
 // data +8, capacity +0x10, size +0x18.
 struct PtrArray {
@@ -1510,10 +1505,8 @@ int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t s
     }
     return result;
 }
-}   // namespace ns_Find_BSNavmesh_BSScrapArrayAllocator
 
 // @f4 0x1424d23c0
-namespace ns_Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh {
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -1534,7 +1527,6 @@ int Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh(PointerArray* array, LookupKe
     }
     return found;
 }
-}   // namespace ns_Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh
 
 // @f4 0x1424d2410
 namespace ns_Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator {
@@ -1577,7 +1569,6 @@ uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(En
 }   // namespace ns_Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x1424d2470
-namespace ns_Find_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_BSTArray {
 // 24-byte record addressed by the array; only the first three fields take part
 // in the equality test performed here.
 struct SearchRecord {
@@ -1621,7 +1612,6 @@ int RecordArray::Find_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_BSTArray(con
     }
     return index;
 }
-}   // namespace ns_Find_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_BSTArray
 
 // @f4 0x1424d24d0
 namespace ns_BSTArray_ForEach_BSPathSmootherPOV {
@@ -2329,7 +2319,6 @@ void* BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmoo
 }
 
 // @f4 0x1424d3000
-namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor {
 // Sets the first float to -1 and clears the 0xA0 bytes after it (from +0x8); returns the object.
 char* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor(char* object)
 {
@@ -2337,7 +2326,6 @@ char* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor(char* object)
     memset(object + 8, 0, 0xA0);
     return object;
 }
-}   // namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor
 
 // @f4 0x1424d3030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -4038,7 +4026,6 @@ AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* AStarSearch<BSPathSmoot
 }   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildNodePath
 
 // @f4 0x1424d4c00
-namespace ns_AStarSearch_BuildPathStart_BSPathSmootherPOVNode {
 void* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront(void* member);
 
 // Creates the object's cached entry from its member at +0x68 (AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront) unless it exists; stores it at +0x118
@@ -4051,10 +4038,8 @@ void AStarSearch_BuildPathStart_BSPathSmootherPOVNode(char* object)
         *reinterpret_cast<void**>(object + 0x110) = entry;
     }
 }
-}   // namespace ns_AStarSearch_BuildPathStart_BSPathSmootherPOVNode
 
 // @f4 0x1424d4e20
-namespace ns_AStarSearch_CheckSearchTimer_BSPathSmootherPOVNode {
 int64_t BSPrecisionTimer_GetTimer();  // the current tick count
 
 // Answers whether the timer's limit (+0x130) is set and more ticks than that have passed since its start (+0x128).
@@ -4066,7 +4051,6 @@ bool AStarSearch_CheckSearchTimer_BSPathSmootherPOVNode(char* object)
     }
     return false;
 }
-}   // namespace ns_AStarSearch_CheckSearchTimer_BSPathSmootherPOVNode
 
 // @f4 0x1424d4e60
 namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear {
@@ -4246,7 +4230,6 @@ void NiCamera::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool e
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear
 
 // @f4 0x1424d4f90
-namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear {
 struct BufferHolder
 {
     void* unk00;
@@ -4268,7 +4251,6 @@ void BufferHolder::BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear(bool releas
         count = 0;
     }
 }
-}   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear
 
 // @f4 0x1424d4fc0
 namespace ns_BSTObjectArena_Clear_BSPathSmootherPOVNode {
@@ -4575,13 +4557,11 @@ void AngleSinCos::DivideBy2()
 }
 
 // @f4 0x1424d5340
-namespace ns_AngleSinCos_GetAngle {
 // src: reasoned - atan2f(self[1], self[0])
 float AngleSinCos_GetAngle(float* self)
 {
     return atan2f(self[1], self[0]);
 }
-}   // namespace ns_AngleSinCos_GetAngle
 
 // @f4 0x1424d53f0
 namespace ns_BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode {
@@ -4640,7 +4620,6 @@ bool BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(const BTreeMap* map, const u
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode
 
 // @f4 0x1424d5570
-namespace ns_AngleSinCosArc_GetLength {
 float AngleSinCosArc_GetAngleLength(void* object, float value);
 
 // Returns AngleSinCosArc_GetAngleLength's result for the value, scaled by the value again.
@@ -4648,7 +4627,6 @@ float AngleSinCosArc_GetLength(void* object, float value)
 {
     return AngleSinCosArc_GetAngleLength(object, value) * value;
 }
-}   // namespace ns_AngleSinCosArc_GetLength
 
 // @f4 0x1424d56b0
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV {
@@ -4838,12 +4816,10 @@ int BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_QAllocSize(const Record
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_QAllocSize
 
 // @f4 0x1424d5a20
-namespace ns_BSPathSmootherPOV_QAvoidActor {
 bool BSPathSmootherPOV_QAvoidActor(const unsigned int* value)
 {
     return *value == 0x5u;
 }
-}   // namespace ns_BSPathSmootherPOV_QAvoidActor
 
 // @f4 0x1424d5a30
 namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost {
@@ -4879,29 +4855,23 @@ bool Object::BSTObjectArena_QEmpty_AStarNode()
 }   // namespace ns_BSTObjectArena_QEmpty_AStarNode
 
 // @f4 0x1424d5a50
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QFitness {
 // Returns the sum of the two floats at the start of the object (the second plus the first).
 float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QFitness(const float* pair)
 {
     return pair[1] + pair[0];
 }
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QFitness
 
 // @f4 0x1424d5a60
-namespace ns_BSPathSmootherPOV_QGoal {
 bool BSPathSmootherPOV_QGoal(const unsigned int* value)
 {
     return *value == 0x3u;
 }
-}   // namespace ns_BSPathSmootherPOV_QGoal
 
 // @f4 0x1424d5a70
-namespace ns_BSPathSmootherPOV_QGoalAvoidHelper {
 bool BSPathSmootherPOV_QGoalAvoidHelper(const unsigned int* value)
 {
     return *value == 0x9u;
 }
-}   // namespace ns_BSPathSmootherPOV_QGoalAvoidHelper
 
 // @f4 0x1424d5a80
 bool BSPathSmootherPOV_QGoalEdgeHelper(const unsigned int* value)
@@ -4910,20 +4880,16 @@ bool BSPathSmootherPOV_QGoalEdgeHelper(const unsigned int* value)
 }
 
 // @f4 0x1424d5a90
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic {
 struct LocalS { int f00; float value04; };
 float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic(LocalS* self) { return self->value04; }
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic
 
 // @f4 0x1424d5aa0
-namespace ns_BSTSingletonExplicit_IStaticAvoidNodeManager_QInitialized {
 extern void* BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 
 bool BSTSingletonExplicit_IStaticAvoidNodeManager_QInitialized()
 {
     return BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS != 0;
 }
-}   // namespace ns_BSTSingletonExplicit_IStaticAvoidNodeManager_QInitialized
 
 // @f4 0x1424d5ab0
 namespace ns_AStarSearch_MapEntry_QKey {
@@ -4940,13 +4906,11 @@ uint64_t AStarSearch_MapEntry_QKey(const Object* object)
 }   // namespace ns_AStarSearch_MapEntry_QKey
 
 // @f4 0x1424d5ac0
-namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_uint64 {
 // Returns pointer `index` of the pointer table at offset 0x540 of the object.
 void* BSTBTreePolicy_Node_QLeftEntryNode_uint64(void* object, unsigned int index)
 {
     return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[index];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_uint64
 
 // @f4 0x1424d5ad0
 namespace ns_BSPathSmootherPOV_QLeftVert {
@@ -4998,30 +4962,24 @@ void* AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2(UnkObj
 }   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2
 
 // @f4 0x1424d5b10
-namespace ns_BSTBTreePolicy_Node_QRightEntryNode_uint64 {
 // Returns the pointer that follows entry `index` in the pointer table at offset 0x540 of the object.
 void* BSTBTreePolicy_Node_QRightEntryNode_uint64(void* object, unsigned int index)
 {
     return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_uint64
 
 // @f4 0x1424d5b20
-namespace ns_BSPathSmootherPOV_QRightVert {
 bool BSPathSmootherPOV_QRightVert(const unsigned int* value)
 {
     return *value == 0x1u;
 }
-}   // namespace ns_BSPathSmootherPOV_QRightVert
 
 // @f4 0x1424d5b30
-namespace ns_AStarSearch_QSearchFinished {
 // Answers whether the object's pointer at offset 0x118 is null.
 bool AStarSearch_QSearchFinished(void* object)
 {
     return *reinterpret_cast<void**>(static_cast<char*>(object) + 0x118) == 0;
 }
-}   // namespace ns_AStarSearch_QSearchFinished
 
 // @f4 0x1424d5b40
 namespace ns_AStarSearch_QSearchStarted {
@@ -5034,20 +4992,16 @@ bool AStarSearch_QSearchStarted(Obj* self) { return self->m_value != 0; }
 }   // namespace ns_AStarSearch_QSearchStarted
 
 // @f4 0x1424d5b50
-namespace ns_BSPathSmootherPOV_QStart {
 bool BSPathSmootherPOV_QStart(const unsigned int* value)
 {
     return *value == 0x2u;
 }
-}   // namespace ns_BSPathSmootherPOV_QStart
 
 // @f4 0x1424d5b60
-namespace ns_BSPathSmootherPOV_QStartAvoidHelper {
 bool BSPathSmootherPOV_QStartAvoidHelper(const unsigned int* value)
 {
     return *value == 0x8u;
 }
-}   // namespace ns_BSPathSmootherPOV_QStartAvoidHelper
 
 // @f4 0x1424d5b70
 bool BSPathSmootherPOV_QStartEdgeHelper(const unsigned int* value)
@@ -5068,12 +5022,10 @@ void* AStarSearch_MapEntry_QValue(UnkObject* self) {
 }   // namespace ns_AStarSearch_MapEntry_QValue
 
 // @f4 0x1424d5b90
-namespace ns_BSPathSmootherPOV_QVert {
 bool BSPathSmootherPOV_QVert(const unsigned int* value)
 {
     return *value <= 0x1u;
 }
-}   // namespace ns_BSPathSmootherPOV_QVert
 
 // @f4 0x1424d5ba0
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast {

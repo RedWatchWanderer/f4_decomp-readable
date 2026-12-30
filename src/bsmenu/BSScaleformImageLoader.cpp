@@ -98,7 +98,6 @@ void BSScaleformImageLoader_dtor(ImageLoaderState* object)
 }   // namespace ns_BSScaleformImageLoader_dtor
 
 // @f4 0x1422e5ab0
-namespace ns_BSScaleformImageLoader_CreateImage {
 struct GlobalState {
     uint8_t unk000[0x1e0];
     uint32_t unk1e0;
@@ -114,7 +113,6 @@ uint32_t BSScaleformImageLoader_CreateImage()
         return Scaleform_GFx_ImageCreator_CreateImage();
     return 0;
 }
-}   // namespace ns_BSScaleformImageLoader_CreateImage
 
 // @f4 0x1422e5ad0
 namespace ns_BSScaleformImageLoader_AddTexture {
@@ -518,7 +516,6 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
 }   // namespace ns_BSScaleformImageLoader_AddTexture
 
 // @f4 0x1422e5fb0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader {
 extern "C" {
 void __fastcall Scaleform_RefCountImpl_Release(void*);
 }
@@ -586,7 +583,6 @@ bool RmScatterTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader
 
 // @f4 0x1422e60b0
 namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader {
@@ -1544,7 +1540,6 @@ void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t self,uint32_t 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader
 
 // @f4 0x1422e6be0
-namespace ns_Scaleform_GFx_ImageCreator_GetBindKey {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1554,7 +1549,6 @@ public:
 int BGSActionData::Scaleform_GFx_ImageCreator_GetBindKey() {
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_ImageCreator_GetBindKey
 
 // @f4 0x1422e6bf0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader {
@@ -1601,13 +1595,11 @@ void BSTScatterTableKernel_NoOpFunctor_BSScaleformImageLoader()
 }
 
 // @f4 0x1422e6ce0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSScaleformImageLoader {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSScaleformImageLoader(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSScaleformImageLoader
 
 // @f4 0x1422e6cf0
 // Returns its argument unchanged.
@@ -1648,14 +1640,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader
 
 // @f4 0x1422e6d20
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSScaleformImageLoader {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSScaleformImageLoader(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSScaleformImageLoader
 
 // @f4 0x1422e6d30
 // lea rax, [rcx + 8]. // src: reasoned name

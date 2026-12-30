@@ -15,7 +15,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiCapsuleBV_CapsuleTriFindIntersect {
 // 0x141bed850: NiCapsuleBV::CapsuleTriFindIntersect (1,775 B)
 // Shared headers: kit f4_common.h, NiPoint3.h (opt-in special members, ops, math, copy)
 // src: PC_PDB_2019 0x141bed850 (class layouts, signature, line map nicapsulebv.cpp:380-531)
@@ -240,7 +239,6 @@ bool NiCapsuleBV::CapsuleTriFindIntersect(float fTime, const NiBoundingVolume& k
 
     return false;
 }
-}   // namespace ns_NiCapsuleBV_CapsuleTriFindIntersect
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -45,7 +45,6 @@ void* getVtablehknpCharacterProxyCinfo()
 }
 
 // @f4 0x1419c81b0
-namespace ns_hkRangeInt32Attribute_ctor {
 // src: PC_PDB_2019 0x1419c81b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -64,7 +63,6 @@ hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin
     : m_absmin((int)absmin), m_absmax((int)absmax), m_softmin((int)softmin), m_softmax((int)softmax)
 {
 }
-}   // namespace ns_hkRangeInt32Attribute_ctor
 
 // @f4 0x1419c81d0
 namespace ns_hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag {
@@ -85,13 +83,11 @@ Object* hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419c81e0
-namespace ns_hknpCharacterProxyCinfo_operator_new {
 // src: PC_PDB_2019 0x1419c81e0  static void* hknpCharacterProxyCinfo::operator new(unsigned __int64, void* p)
 void* hknpCharacterProxyCinfo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpCharacterProxyCinfo_operator_new
 
 // @f4 0x142ae5da0
 extern unsigned char hknpCharacterProxyCinfoClass_Members[];

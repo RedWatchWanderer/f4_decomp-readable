@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de9110
-namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141de9110 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -25,4 +24,3 @@ hkMemoryResourceHandle::ExternalLink::ExternalLink(hkFinishLoadedObjectFlag f)
     : m_memberName(f), m_externalId(f)
 {
 }
-}   // namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkFinishLoadedObjectFlag

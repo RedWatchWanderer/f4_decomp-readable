@@ -63,12 +63,10 @@ void TESEnchantableForm::TESEnchantableForm_InitializeDataComponent()
 }   // namespace ns_TESEnchantableForm_InitializeDataComponent
 
 // @f4 0x140150470
-namespace ns_TESEnchantableForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESEnchantableForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESEnchantableForm_ClearDataComponent
 
 // @f4 0x140150480
 namespace ns_TESEnchantableForm_InitComponent {
@@ -307,7 +305,6 @@ bool TESEnchantableForm_lambda_6e8c59af_helper_func_cdecl(ManagedObject* const& 
 }
 
 // @f4 0x1401508b0
-namespace ns_TESEnchantableForm_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -333,7 +330,6 @@ void* TESEnchantableForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     return object;
 }
-}   // namespace ns_TESEnchantableForm_scalar_deleting_dtor
 
 // @f4 0x140150900
 namespace ns_TESEnchantableForm_GetCastingType {

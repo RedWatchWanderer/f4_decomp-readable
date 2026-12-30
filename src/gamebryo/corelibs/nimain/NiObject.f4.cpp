@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141b94b00
-namespace ns_NiObject_Clone {
 
 void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* map);
 void BSTScatterTableBase_dtor_NiObject_bool_256(void* map);
@@ -108,4 +107,3 @@ void* NiObject_Clone(RequestTarget* target)
     target->Unk20(data);
     return result;
 }
-}   // namespace ns_NiObject_Clone

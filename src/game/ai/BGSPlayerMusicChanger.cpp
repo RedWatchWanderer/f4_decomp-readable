@@ -170,7 +170,6 @@ void BGSPlayerMusicChanger_Revert(Owner* owner)
 }   // namespace ns_BGSPlayerMusicChanger_Revert
 
 // @f4 0x140e90170
-namespace ns_BGSPlayerMusicChanger_SaveGame {
 struct Object;
 
 struct Object
@@ -185,7 +184,6 @@ void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 {
 	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u18, 0);
 }
-}   // namespace ns_BGSPlayerMusicChanger_SaveGame
 
 // @f4 0x140e90190
 namespace ns_BGSPlayerMusicChanger_LoadGame {
@@ -342,7 +340,6 @@ bool BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl(ManagedObject* cons
 }   // namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl
 
 // @f4 0x140e90510
-namespace ns_Find_BGSActorDeathEvent_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -355,7 +352,6 @@ int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t star
     }
     return result;
 }
-}   // namespace ns_Find_BGSActorDeathEvent_ArrayEqualFunctor
 
 // @f4 0x140e90560
 namespace ns_Find_BSTEventSink_BGSActorDeathEvent {
@@ -564,7 +560,6 @@ void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void
 }   // namespace ns_BSTEventSource_BGSActorDeathEvent_RegisterSink
 
 // @f4 0x140e90920
-namespace ns_BSTArray_RemoveFast_BGSActorDeathEvent {
 void BSTArray_RemoveFast_BGSActorDeathEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -578,7 +573,6 @@ void BSTArray_RemoveFast_BGSActorDeathEvent(void* storage, uint32_t first, uint3
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BGSActorDeathEvent
 
 // @f4 0x142aa9240
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPlayerMusicChanger {
@@ -601,7 +595,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPla
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPlayerMusicChanger
 
 // @f4 0x142aa9270
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPlayerMusicChanger {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -609,7 +602,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPlayerMusicChanger
 
 // @f4 0x142aa9280
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPlayerMusicChanger {
@@ -693,7 +685,6 @@ void init_DEG_1_BGSPlayerMusicChanger()
 }   // namespace ns_init_DEG_1_BGSPlayerMusicChanger
 
 // @f4 0x142aa9310
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPlayerMusicChanger {
 extern unsigned char EmptyIdentifierSC_BGSPlayerMusicChanger[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -701,7 +692,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPlayerMusicChanger()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPlayerMusicChanger, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPlayerMusicChanger
 
 // @f4 0x142aa9320
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPlayerMusicChanger {

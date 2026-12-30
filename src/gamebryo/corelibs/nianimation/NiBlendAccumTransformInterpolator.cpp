@@ -212,7 +212,6 @@ void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpola
 }   // namespace ns_NiBlendAccumTransformInterpolator_SaveBinary
 
 // @f4 0x141c27ba0
-namespace ns_NiBlendAccumTransformInterpolator_IsEqual {
 struct AccumulatedTransform
 {
     float rotation[4];
@@ -261,7 +260,6 @@ bool BlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_IsEqual(
         static_cast<const BlendAccumTransformInterpolator*>(other);
     return !NiQuatTransform_operator_ne(&accumulatedTransform, &accumulation->accumulatedTransform);
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_IsEqual
 
 // @f4 0x141c27c80
 namespace ns_NiBlendAccumTransformInterpolator_dtor {
@@ -534,7 +532,6 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
 }   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign
 
 // @f4 0x141c29800
-namespace ns_NiQuaternion_operator_mul_float {
 struct Vector4 {
     float x;
     float y;
@@ -549,10 +546,8 @@ Vector4* NiQuaternion_operator_mul_float(const Vector4* source, Vector4* destina
     NiQuaternion_ctor(destination, source->x * scale, source->y * scale, source->z * scale, source->w * scale);
     return destination;
 }
-}   // namespace ns_NiQuaternion_operator_mul_float
 
 // @f4 0x141c29840
-namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary {
 // The stream reader the two loaders read from.  src: reasoned name
 struct Reader;
 
@@ -579,7 +574,6 @@ void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* sel
     NiQuatTransform_LoadBinary(self->second, reader);
     NiMatrix3_LoadBinary(self->third, reader);
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary
 
 // @f4 0x141c29880
 extern "C" void NiQuatTransform_SaveBinary(void* object, void* argument);

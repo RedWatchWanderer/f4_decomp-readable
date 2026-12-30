@@ -10,7 +10,6 @@
 #include "types/BSIReverbType.h"
 
 // @f4 0x1404bc6f0
-namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -34,10 +33,8 @@ int BGSReverbParameters_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void
     }
     return true;
 }
-}   // namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call
 
 // @f4 0x1404bc750
-namespace ns_BGSReverbParameters_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -62,7 +59,6 @@ int BGSReverbParameters_lambda_8070c6ed_operator_call(CheckAll* state, Unused* u
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BGSReverbParameters_lambda_8070c6ed_operator_call
 
 // @f4 0x1404bc790
 namespace ns_BGSReverbParameters_ctor {
@@ -456,7 +452,6 @@ unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1*
 }   // namespace ns_BGSReverbParameters_ReverbParams_operator_eq
 
 // @f4 0x1404bcb60
-namespace ns_BGSReverbParameters_QReverbClassCount {
 // mov eax, dword ptr [rip -> uiReverbClassCount_uValue_str]. // src: reasoned name
 
 extern "C" { extern int uiReverbClassCount_uValue_str; }
@@ -465,7 +460,6 @@ int BGSReverbParameters_QReverbClassCount(void)
 {
     return uiReverbClassCount_uValue_str;
 }
-}   // namespace ns_BGSReverbParameters_QReverbClassCount
 
 // @f4 0x1404bcb70
 namespace ns_BGSReverbParameters_DoGetRoomLevel {

@@ -152,7 +152,6 @@ void hkbModifierList::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }   // namespace ns_hkbModifierList_getChildren
 
 // @f4 0x141ef06b0
-namespace ns_hkbModifierList_isValid {
 struct ModifierList {
     uint8_t unk00[0x58];
     void** modifiers;
@@ -178,7 +177,6 @@ bool hkbModifierList_isValid(ModifierList* list, void* unused, void* log)
     }
     return true;
 }
-}   // namespace ns_hkbModifierList_isValid
 
 // @f4 0x141ef0700
 namespace ns_hkbModifierList_cloneNode {

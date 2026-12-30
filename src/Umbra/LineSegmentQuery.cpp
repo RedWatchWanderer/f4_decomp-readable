@@ -10,7 +10,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a9060
-namespace ns_Umbra_LineSegmentQuery_operator_assign {
 // A 64-byte block kept in 8-byte aligned storage.
 struct Umbra_LineSegmentQuery_operator_assign_Block
 {
@@ -28,7 +27,6 @@ void* Umbra_LineSegmentQuery_operator_assign(void* destination, void* source)
     *Umbra_LineSegmentQuery_operator_assign_Align(destination) = *Umbra_LineSegmentQuery_operator_assign_Align(source);
     return destination;
 }
-}   // namespace ns_Umbra_LineSegmentQuery_operator_assign
 
 // @f4 0x1428aed40
 extern "C" uintptr_t Umbra_LineSegmentQuery_getStart(void* self)

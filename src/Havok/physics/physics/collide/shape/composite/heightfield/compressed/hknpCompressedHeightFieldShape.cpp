@@ -147,7 +147,6 @@ unsigned short hknpCompressedHeightFieldShape_getShapeTagAt(
 }   // namespace ns_hknpCompressedHeightFieldShape_getShapeTagAt
 
 // @f4 0x1414febb0
-namespace ns_hkMemoryAllocator_bufAlloc_unsigned_short {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -158,7 +157,6 @@ unsigned short* hkMemoryAllocator_bufAlloc_unsigned_short(hkMemoryAllocator* obj
     reqNumInOut = n / 2;
     return (unsigned short*)result;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_unsigned_short
 
 // @f4 0x1414fec60
 namespace ns_hknpCompositeShape_ctor_hkFinishLoadedObjectFlag {
@@ -668,7 +666,6 @@ int Obj::hknpCompressedHeightFieldShape_getType()
 }   // namespace ns_hknpCompressedHeightFieldShape_getType
 
 // @f4 0x1414ff2e0
-namespace ns_hkArrayBase_unsigned_short_isEmpty {
 // src: reasoned layout: a count at +8
 struct Counted {
     void* unk00;  // 00
@@ -681,7 +678,6 @@ bool* hkArrayBase_unsigned_short_isEmpty(const Counted* object, bool* result)
     *result = object->count == 0;
     return result;
 }
-}   // namespace ns_hkArrayBase_unsigned_short_isEmpty
 
 // @f4 0x1414ff2f0
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpCompressedHeightFieldShape {

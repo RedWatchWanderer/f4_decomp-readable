@@ -3832,7 +3832,6 @@ Obj* bnet_CallbackBind_ctor_Balance(Obj* self, Obj* other) {
 }   // namespace ns_bnet_CallbackBind_ctor_Balance
 
 // @f4 0x1425d1ae0
-namespace ns_bnet_CallbackBind_ctor_Catalog {
 struct CatalogCallback
 {
     const void* dispatch;
@@ -3873,7 +3872,6 @@ CatalogCallbackBinding* CatalogCallbackBinding::bnet_CallbackBind_ctor_Catalog(c
     handler = source.handler;
     return this;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_Catalog
 
 // @f4 0x1425d1c20
 namespace ns_bnet_CallbackBind_ctor_PurchaseResult {

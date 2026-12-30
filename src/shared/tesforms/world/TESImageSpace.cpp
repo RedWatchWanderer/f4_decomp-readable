@@ -595,7 +595,6 @@ OBJECT_TYPE GetTESImageSpaceFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1429cb350
-namespace ns_init_sImageSpaceFactory {
 extern void *sImageSpaceFactory;
 extern const unsigned __int64 ConcreteObjectFormFactory_TESImageSpace_92_59_6_vftable;
 
@@ -609,4 +608,3 @@ void __fastcall init_sImageSpaceFactory(void)
 	sImageSpaceFactory = (void *)&ConcreteObjectFormFactory_TESImageSpace_92_59_6_vftable;
 	atexit_atonexit(atexit_sImageSpaceFactory);
 }
-}   // namespace ns_init_sImageSpaceFactory

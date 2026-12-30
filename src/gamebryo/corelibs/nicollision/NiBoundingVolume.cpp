@@ -143,7 +143,6 @@ bool NiBoundingVolume::TestIntersect(float fTime, const NiBoundingVolume& kBV0, 
 }   // namespace ns_NiBoundingVolume_TestIntersect
 
 // @f4 0x141bf3690
-namespace ns_NiBoundingVolume_FindIntersect {
 struct Operand
 {
     virtual void unk00();
@@ -172,7 +171,6 @@ void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Oper
         handler(value, second, data1, first, mid, data2, data3, flags, data5, data4);
     }
 }
-}   // namespace ns_NiBoundingVolume_FindIntersect
 
 // @f4 0x141bf37f0
 namespace ns_NiBoundingVolume_TestTriIntersect {

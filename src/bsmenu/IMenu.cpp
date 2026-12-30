@@ -66,7 +66,6 @@ void IMenu_dtor(uint8_t* self)
 }
 
 // @f4 0x14210ee50
-namespace ns_IMenu_ProcessMessage {
 struct ContainerMovie;
 struct ContainerMessageData;
 
@@ -110,7 +109,6 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
         return 2;
     }
 }
-}   // namespace ns_IMenu_ProcessMessage
 
 // @f4 0x14210eed0
 namespace ns_IMenu_AdvanceMovie {
@@ -531,7 +529,6 @@ extern "C" void IMenu_DisplayMenu(void* self, bool enable)
 }   // namespace ns_IMenu_DisplayMenu
 
 // @f4 0x14210f4f0
-namespace ns_IMenu_ShutdownRendering {
 extern "C" {
     void IMenu_ShutdownRendering_VirtualMethod(void* rcx, uint32_t edx);
 }
@@ -559,10 +556,8 @@ extern "C" void IMenu_ShutdownRendering(void* rcx)
         ((void (*)(void*, uint32_t))method_ptr)(target, 0);
     }
 }
-}   // namespace ns_IMenu_ShutdownRendering
 
 // @f4 0x14210f510
-namespace ns_IMenu_IsShutdownRenderingComplete {
 class IMenu_IsShutdownRenderingComplete_Check
 {
 public:
@@ -612,7 +607,6 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
         return check->Passes();
     return true;
 }
-}   // namespace ns_IMenu_IsShutdownRenderingComplete
 
 // @f4 0x14210f530
 namespace ns_IMenu_UpdateFlag {
@@ -779,7 +773,6 @@ uint32_t IMenu_ReleaseMenu(uint64_t self)
 }   // namespace ns_IMenu_ReleaseMenu
 
 // @f4 0x14210f680
-namespace ns_IMenu_IsMenuDisplayEnabled {
 // Reasoned: whether both flags (0x60, 0x61) are set.
 struct IMenu_IsMenuDisplayEnabled_Object
 {
@@ -796,7 +789,6 @@ bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
         return true;
     return false;
 }
-}   // namespace ns_IMenu_IsMenuDisplayEnabled
 
 // @f4 0x14210f6a0
 namespace ns_IMenu_CanAdvanceMovie {
@@ -820,7 +812,6 @@ bool GameMenuBase::CanAdvanceMovie(bool paused)
 }   // namespace ns_IMenu_CanAdvanceMovie
 
 // @f4 0x14210f6c0
-namespace ns_IMenu_SetMenuCanBeVisible {
 // Reasoned: sets the flag at 0x61 and notifies (virtual 0x50) when it changes.
 class IMenu_SetMenuCanBeVisible_Object
 {
@@ -850,7 +841,6 @@ void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool value)
         OnFlagChanged(value);
     }
 }
-}   // namespace ns_IMenu_SetMenuCanBeVisible
 
 // @f4 0x14210f6e0
 class BarterMenu;
@@ -861,7 +851,6 @@ bool IMenu_CanHandleWhenDisabled(const BarterMenu*)
 }
 
 // @f4 0x14210f9c0
-namespace ns_IMenu_CacheShaderFXQuadsForRenderer {
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -889,7 +878,6 @@ uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x62) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_IMenu_CacheShaderFXQuadsForRenderer
 
 // @f4 0x14210f9f0
 namespace ns_IMenu_ProcessScaleformEvent {

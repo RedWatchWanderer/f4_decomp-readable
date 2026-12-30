@@ -261,7 +261,6 @@ LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureGuard_CreateExe
 }   // namespace ns_BGSProcedureGuard_CreateExecState
 
 // @f4 0x1406e1c40
-namespace ns_BGSProcedureGuard_InitExecState {
 extern "C" {
 void* BGSProcedureBase_AllocateLocation(const void*, void*, uint32_t, void**);
 void* BGSProcedureBase_ParameterArray_GetParam_2(const void*, uint32_t, void*);
@@ -349,7 +348,6 @@ extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx
         BGSProcessContext_SetNodeFailed(ctx);
     }
 }
-}   // namespace ns_BGSProcedureGuard_InitExecState
 
 // @f4 0x1406e1da0
 namespace ns_BGSProcedureGuard_Process {
@@ -2988,7 +2986,6 @@ BGSProcedureGuardExecState_scalar_deleting_dtor::BGSProcedureGuardExecState_scal
 
 // @f4 0x1406e3be0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2999,7 +2996,6 @@ void BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy(void*, IProcedure* p
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e3c00
@@ -3343,14 +3339,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureGuard
 
 // @f4 0x142a5c070
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureGuard {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureGuard(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureGuard
 
 // @f4 0x142a5c080
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureGuard {

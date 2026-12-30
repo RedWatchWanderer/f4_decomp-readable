@@ -51,12 +51,10 @@ void BGSPerkRankArray_dtor(Object* apThis)
 }   // namespace ns_BGSPerkRankArray_dtor
 
 // @f4 0x140146430
-namespace ns_BGSPerkRankArray_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPerkRankArray_InitializeDataComponent()
 {
 }
-}   // namespace ns_BGSPerkRankArray_InitializeDataComponent
 
 // @f4 0x140146440
 namespace ns_BGSPerkRankArray_ClearDataComponent {
@@ -215,7 +213,6 @@ void BGSPerkRankArray::Load(TESFile* apFile)
 }   // namespace ns_BGSPerkRankArray_Load
 
 // @f4 0x1401468f0
-namespace ns_BGSPerkRankArray_ForEachPerk {
 struct VisitEntry
 {
     const void* key;
@@ -249,7 +246,6 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
         }
     }
 }
-}   // namespace ns_BGSPerkRankArray_ForEachPerk
 
 // @f4 0x140146ae0
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -325,7 +321,6 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int
 
 // @f4 0x140146d10
-namespace ns_InitItemPerkRankDataVisitor_operator_call {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -357,7 +352,6 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg2) = callResult4;
     return 1;
 }
-}   // namespace ns_InitItemPerkRankDataVisitor_operator_call
 
 // @f4 0x140146d80
 namespace ns_BGSPerkRankArray_scalar_deleting_dtor {

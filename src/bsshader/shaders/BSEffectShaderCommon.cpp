@@ -95,7 +95,6 @@ int BSEffectShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t type) {
 }
 
 // @f4 0x1428df2f0
-namespace ns_BSEffectShaderPixelConstants_GetString {
 // src: PC_PDB_2019 0x1428df2f0
 namespace BSEffectShaderPixelConstants
 {
@@ -162,7 +161,6 @@ const char* GetString(unsigned int auiIndex)
     }
 }
 }
-}   // namespace ns_BSEffectShaderPixelConstants_GetString
 
 // @f4 0x1428df470
 uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t index)
@@ -216,7 +214,6 @@ const char* BSEffectShaderSamplers_GetString(uint32_t index)
 }
 
 // @f4 0x1428df5b0
-namespace ns_BSEffectShaderMacros_Get {
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -384,7 +381,6 @@ ShaderMacro* BSEffectShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     macros[count].definition = 0;
     return macros;
 }
-}   // namespace ns_BSEffectShaderMacros_Get
 
 // @f4 0x1428df990
 uint32_t BSEffectShaderMacros_GetVertexShaderID(uint32_t value)

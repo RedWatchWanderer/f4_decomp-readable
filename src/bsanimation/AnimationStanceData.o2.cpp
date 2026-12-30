@@ -9,7 +9,6 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 // @f4 0x1416adec0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AnimationStanceData
 
 #define g_vectorfConstants g_vectorfConstants_2
@@ -80,6 +79,5 @@ void ConvertTransformData(const AnimationBoneTransformData& source, AnimationBon
     result.rotation.Set(transform.getRotation());
 }
 }
-}   // namespace ns_AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

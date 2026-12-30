@@ -8,7 +8,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x140660e70
-namespace ns_CombatFormulas_GetVATSChanceToHit {
 extern SettingT<GameSettingCollection> fVATSChanceArmConditionBase;
 extern SettingT<GameSettingCollection> fVATSChanceArmConditionMult;
 extern SettingT<GameSettingCollection> fVATSChanceBodyPartMultiplier;
@@ -303,4 +302,3 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
         fchanceToHit = 0;
     return fchanceToHit;
 }
-}   // namespace ns_CombatFormulas_GetVATSChanceToHit

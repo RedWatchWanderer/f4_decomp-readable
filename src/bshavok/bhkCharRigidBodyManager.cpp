@@ -1777,14 +1777,12 @@ bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t newSize)
 }   // namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager
 
 // @f4 0x141dd5be0
-namespace ns_CharRigidBodyBetweenCollideAndSolveTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void CharRigidBodyBetweenCollideAndSolveTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Character Rigid Body BetweenCollideAndSolve");
 }
-}   // namespace ns_CharRigidBodyBetweenCollideAndSolveTask_getName
 
 // @f4 0x141dd5bf0
 namespace ns_CharRigidBodyBetweenCollideAndSolveTask_process {

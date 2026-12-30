@@ -11,7 +11,6 @@
 #include "types/MapMarkerData.h"
 
 // @f4 0x140a645d0
-namespace ns_HUDNotificationEvent_ctor_TESQuest_XPChangeData {
 // Builds a HUD notification for a quest: its title is the quest's name with the instance text filled in; an
 // unnamed quest makes a suppressed notification.
 
@@ -178,4 +177,3 @@ HUDNotificationEvent::HUDNotificationEvent(TESQuest& arQuest, const XPChangeData
         MessageTitle = tempTitleString;
     }
 }
-}   // namespace ns_HUDNotificationEvent_ctor_TESQuest_XPChangeData

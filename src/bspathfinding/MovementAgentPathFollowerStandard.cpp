@@ -241,7 +241,6 @@ int IMovementQueryPathFollowing_GetLastNodeIndex(const IMovementQueryPathFollowi
 }   // namespace ns_IMovementQueryPathFollowing_GetLastNodeIndex
 
 // @f4 0x142503be0
-namespace ns_IMovementQueryPathFollowing_INodeVisitor_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -252,7 +251,6 @@ void IMovementQueryPathFollowing_INodeVisitor_dtor(void* self)
 {
     *(void**)self = IMovementQueryPathFollowing_INodeVisitor_vftable;
 }
-}   // namespace ns_IMovementQueryPathFollowing_INodeVisitor_dtor
 
 // @f4 0x142503c00
 namespace ns_IMovementQueryPathFollowing_IterateOverNextNodes {
@@ -1296,13 +1294,11 @@ unsigned char MovementAgentPathFollowerStandard_GetAgentSaveType()
 }   // namespace ns_MovementAgentPathFollowerStandard_GetAgentSaveType
 
 // @f4 0x142504a10
-namespace ns_MovementAgentPathFollowerStandard_QClassAgentSaveType {
 // Returns a small constant tag.
 unsigned char MovementAgentPathFollowerStandard_QClassAgentSaveType()
 {
     return 0x0D;
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_QClassAgentSaveType
 
 // @f4 0x142504a20
 namespace ns_MovementAgentPathFollowerStandard_GetPlannerAgentType {
@@ -1481,7 +1477,6 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
 }   // namespace ns_MovementAgentPathFollowerStandard_PathManagerUpdate
 
 // @f4 0x142505820
-namespace ns_MovementAgentPathFollowerStandard_AddRestrictionsForRepath {
 bool MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(char* follower, void* point);
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable, a secondary base at +0x20); the function's name is
@@ -1495,7 +1490,6 @@ void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, char
         *reinterpret_cast<float*>(target + 0x40) = 3.402823466e+38f;
     }
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_AddRestrictionsForRepath
 
 // @f4 0x1425059c0
 namespace ns_MovementAgentPathFollowerStandard_GetTweenerAgentType {
@@ -2436,7 +2430,6 @@ bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* result)
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentPathDirection
 
 // @f4 0x142506d10
-namespace ns_MovementAgentPathFollowerStandard_GetNumNodesRemaining {
 struct PathPoints
 {
     uint8_t unk00[0xa0];
@@ -2464,7 +2457,6 @@ int32_t PathFollower::MovementAgentPathFollowerStandard_GetNumNodesRemaining() c
     }
     return result;
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_GetNumNodesRemaining
 
 // @f4 0x142506e80
 namespace ns_MovementAgentPathFollowerStandard_IsPathFollowerTurningInPlace {
@@ -3295,7 +3287,6 @@ void MovementAgentPathFollowerStandard_StartWaitForPathUpdateState(Object* apThi
 }   // namespace ns_MovementAgentPathFollowerStandard_StartWaitForPathUpdateState
 
 // @f4 0x142508b70
-namespace ns_MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation {
 extern "C" void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(void* self);
 
 extern "C" void MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation(void* self)
@@ -3310,7 +3301,6 @@ extern "C" void MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation
     PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(ptr);
     *reinterpret_cast<void**>(p + 0x1D8) = ptr;
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation
 
 // @f4 0x14250a100
 namespace ns_MovementAgentPathFollowerStandard_ShouldRotateAtGoal {
@@ -4204,7 +4194,6 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameterImpl
 
 // @f4 0x14250afe0
-namespace ns_Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator {
 int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -4218,7 +4207,6 @@ int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(con
     }
     return idx;
 }
-}   // namespace ns_Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14250b030
 namespace ns_Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray {
@@ -4531,7 +4519,6 @@ ICheckEndReachedFunctorPtrScrapBSTArray* ICheckEndReachedFunctorPtrScrapBSTArray
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_ctor
 
 // @f4 0x14250b390
-namespace ns_BSTSmartPointer_ctor_MovementAgentPathFollowerStandard {
 extern "C" {
     void BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount_Callee(void* param);
 }
@@ -4550,7 +4537,6 @@ TargetObject* BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrus
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_ctor_MovementAgentPathFollowerStandard
 
 // @f4 0x14250b3d0
 namespace ns_CheckEndReachedFunctorMapper_ctor {
@@ -5464,7 +5450,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerStandard, Movem
 
 // @f4 0x14250c0b0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -5475,7 +5460,6 @@ void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, Movement
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14250c0d0
@@ -5528,12 +5512,10 @@ int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedF
 }   // namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex
 
 // @f4 0x14250c140
-namespace ns_BSPathingRequest_GetGoalZDelta {
 float BSPathingRequest_GetGoalZDelta(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x88);
 }
-}   // namespace ns_BSPathingRequest_GetGoalZDelta
 
 // @f4 0x14250c150
 namespace ns_BSPathingNode_HasActionAtNode {

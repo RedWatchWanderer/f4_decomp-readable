@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416a5780
-namespace ns_BSAnimGraphVisit_BShkbVisitor_TraverseAnimationGraphNodes {
 // src: Havok 2014.1.0 SDK Common/Base/Container/LocalArray/hkLocalArray.h
 template <typename T>
 class hkLocalArray : public hkArray<T>
@@ -182,4 +181,3 @@ namespace BSAnimGraphVisit
         return control;
     }
 }
-}   // namespace ns_BSAnimGraphVisit_BShkbVisitor_TraverseAnimationGraphNodes

@@ -7,7 +7,6 @@
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")
 #pragma push_macro("HK_TIMER_INTERN")
-namespace ns_hkbBlendingTransitionEffectUtils_generateInternal {
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbGenerator;
@@ -696,7 +695,6 @@ void hkbBlendingTransitionEffectUtils::generateInternal(
 
     HK_TIMER_END();
 }
-}   // namespace ns_hkbBlendingTransitionEffectUtils_generateInternal
 #pragma pop_macro("HK_TIMER_BEGIN")
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")

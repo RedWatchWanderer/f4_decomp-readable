@@ -10,7 +10,6 @@
 #include "types/ImageSpaceEffectVatsTarget.h"
 
 // @f4 0x142833a40
-namespace ns_ImageSpaceEffectVatsTarget_ctor {
 struct Object
 {
 	void** pVtable;
@@ -29,7 +28,6 @@ Object* ImageSpaceEffectVatsTarget_ctor(Object* apThis)
 	apThis->ub8 = 0;
 	return apThis;
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_ctor
 
 // @f4 0x142833a80
 namespace ns_ImageSpaceEffectVatsTarget_dtor {
@@ -242,14 +240,12 @@ void ImageSpaceEffectVatsTarget_ClearOverrideColor()
 }   // namespace ns_ImageSpaceEffectVatsTarget_ClearOverrideColor
 
 // @f4 0x142834190
-namespace ns_ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor
 
 // @f4 0x1428341a0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;

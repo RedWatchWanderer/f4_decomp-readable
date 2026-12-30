@@ -473,7 +473,6 @@ void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_NiBillboardNode_OnVisible
 
 // @f4 0x141bb8e70
-namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode {
 struct Stream
 {
 	virtual void F0();
@@ -489,10 +488,8 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* apThis, 
 {
 	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
-}   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode
 
 // @f4 0x141bb8e90
-namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiBillboardNode {
 
 // src: RTTI (class key)
 
@@ -542,7 +539,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiBillboardNode>>(NiBinaryStream& str
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiBillboardNode>);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiBillboardNode
 
 // @f4 0x141bb8eb0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode {

@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x140e8f480
-namespace ns_BGSFootstepManager_ProcessEvent {
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
 extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
 
@@ -32,7 +31,6 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
     etMemContextS = state.m_uSaved;
     return 0;
 }
-}   // namespace ns_BGSFootstepManager_ProcessEvent
 
 // @f4 0x140e8f4d0
 namespace ns_BGSFootstepManager_IsFootstepEvent {
@@ -357,7 +355,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager
 
 // @f4 0x142aa9210
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager {
 extern unsigned char EmptyIdentifierSC_BGSFootstepManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -365,7 +362,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSFootstepManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager
 
 // @f4 0x142aa9220
 namespace ns_init_ValidFootstepTags {

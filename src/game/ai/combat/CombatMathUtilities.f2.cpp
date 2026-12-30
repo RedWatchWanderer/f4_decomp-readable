@@ -41713,7 +41713,6 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(const Swe
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere
 
 // @f4 0x1409291f0
-namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere {
 namespace PatchAgainstRoundedPatch {
 struct SupportPoint {
   float x, y, z;
@@ -41783,10 +41782,8 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(const 
   return first - second;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere
 
 // @f4 0x14092a600
-namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere {
 namespace RoundedPatchPair {
 
 struct SupportPoint {
@@ -41857,7 +41854,6 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere(const Rounde
   return first - second;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere
 
 // @f4 0x14092a8e0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB {

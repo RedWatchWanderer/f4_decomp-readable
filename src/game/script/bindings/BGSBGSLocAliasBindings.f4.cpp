@@ -16,7 +16,6 @@
 #include "types/BGSLocation.h"
 
 // @f4 0x1413a9700
-namespace ns_GameScript_mem_LocationAlias_ForceLocationTo {
 class BSFixedString {
 public:
     BSFixedString();
@@ -150,10 +149,8 @@ void mem_LocationAlias_ForceLocationTo(BSScript::IVirtualMachine* apVM, unsigned
 void (*const GameScript_mem_LocationAlias_ForceLocationTo_ref)(BSScript::IVirtualMachine*, unsigned int, BGSLocAlias*, BGSLocation*) = &mem_LocationAlias_ForceLocationTo;
 
 }
-}   // namespace ns_GameScript_mem_LocationAlias_ForceLocationTo
 
 // @f4 0x1413a9e50
-namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
 
@@ -203,7 +200,6 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocAli
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor
 
 // @f4 0x1413aa0a0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation {

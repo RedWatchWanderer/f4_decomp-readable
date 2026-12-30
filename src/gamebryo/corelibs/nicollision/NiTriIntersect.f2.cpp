@@ -780,7 +780,6 @@ bool NiTriIntersect::TestE1xF1()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141bf56e0
-namespace ns_NiTriIntersect_TestE1xF2 {
 struct Cls {
     uint8_t unk00[0xa4];
     float f0a4;
@@ -841,10 +840,8 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
     }
     return true;
 }
-}   // namespace ns_NiTriIntersect_TestE1xF2
 
 // @f4 0x141bf5780
-namespace ns_NiTriIntersect_TestE2xF0 {
 struct MotionState
 {
     uint64_t unk00;
@@ -972,7 +969,6 @@ bool NiTriIntersect_TestE2xF0(MotionState* object)
     }
     return true;
 }
-}   // namespace ns_NiTriIntersect_TestE2xF0
 
 // @f4 0x141bf58d0
 namespace ns_NiTriIntersect_TestE2xF2 {

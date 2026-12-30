@@ -9,16 +9,13 @@
 #include "NiAVObject.h"
 
 // @f4 0x141bdc680
-namespace ns_NiCollisionTraversals_CreateWorldNormals {
 // src: saved recursive attachment reference; target virtual dispatch, allocation and child count/layout decoded independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Node;struct Ctor_NiCollisionData_ctor_NiAVObject{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;Ctor_NiCollisionData_ctor_NiAVObject(Node*);void NiCollisionData_CreateWorldNormals();};
 struct Node{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Node* AsNode();virtual void v5();virtual void v6();virtual void v7();virtual void* AsGeometry();void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;void* fe0;void* fe8;void* ff0;void* ff8;Ctor_NiCollisionData_ctor_NiAVObject* attachment;void* f108;void* f110;void* f118;void* f120;Node** children;unsigned short capacity,count;};
 void NiCollisionTraversals_CreateWorldNormals(Node* node){if(!node)return;if(!node->attachment){if(node->AsGeometry()){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiCollisionData_ctor_NiAVObject),0,false);Ctor_NiCollisionData_ctor_NiAVObject* value=memory?new(memory)Ctor_NiCollisionData_ctor_NiAVObject(node):0;value->NiCollisionData_CreateWorldNormals();}}else node->attachment->NiCollisionData_CreateWorldNormals();if(node->AsNode()){for(unsigned i=0;i<node->count;++i)if(node->children[i])NiCollisionTraversals_CreateWorldNormals(node->children[i]);}}
-}   // namespace ns_NiCollisionTraversals_CreateWorldNormals
 
 // @f4 0x141bddb20
-namespace ns_NiCollisionTraversals_FindIntersectionsNode {
 class NiNode;
 class NiPick;
 
@@ -263,4 +260,3 @@ bool NiCollisionTraversals::FindIntersectionsNode(const NiPoint3& kOrigin, const
     }
     return bIntersects;
 }
-}   // namespace ns_NiCollisionTraversals_FindIntersectionsNode

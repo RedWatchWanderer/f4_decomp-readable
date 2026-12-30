@@ -200,7 +200,6 @@ void* Scaleform_GFx_KeyboardState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Scaleform_GFx_KeyboardState_scalar_deleting_dtor
 
 // @f4 0x1421ad130
-namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Get {
 // src: PC_PDB_2019 0x1421ad130
 
 struct Entry
@@ -248,7 +247,6 @@ bool Reader::ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned
 
     return false;
 }
-}   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Get
 
 // @f4 0x1421ad1d0
 namespace ns_Scaleform_GFx_KeyboardState_GetKeyModifiers {
@@ -561,7 +559,6 @@ bool Scaleform::GFx::KeyboardState::IsKeyDown(int code) const {
 }   // namespace ns_Scaleform_GFx_KeyboardState_IsKeyDown
 
 // @f4 0x1421ad290
-namespace ns_Scaleform_GFx_KeyboardState_IsKeyToggled {
 struct SettingsObject
 {
     uint8_t unk000[0x682];
@@ -584,7 +581,6 @@ uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(SettingsObject* object, int id)
         return 0;
     }
 }
-}   // namespace ns_Scaleform_GFx_KeyboardState_IsKeyToggled
 
 // @f4 0x1421ad2c0
 namespace ns_Scaleform_GFx_KeyboardState_NotifyListeners {
@@ -928,7 +924,6 @@ void Scaleform::GFx::KeyboardState::SetKeyUp(int key, unsigned char charCode, Sc
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyUp
 
 // @f4 0x1421ad5a0
-namespace ns_Scaleform_GFx_KeyboardState_SetListener {
 struct Obj
 {
     char pad[16];
@@ -940,10 +935,8 @@ void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 v)
 {
     f = v;
 }
-}   // namespace ns_Scaleform_GFx_KeyboardState_SetListener
 
 // @f4 0x1421ad5b0
-namespace ns_Scaleform_KeyModifiers_SetNumToggled {
 struct FlagsByte
 {
     uint8_t flags;
@@ -956,7 +949,6 @@ void Scaleform_KeyModifiers_SetNumToggled(FlagsByte* obj, uint8_t set)
     else
         obj->flags &= 0xef;
 }
-}   // namespace ns_Scaleform_KeyModifiers_SetNumToggled
 
 // @f4 0x1421ad5c0
 namespace ns_Scaleform_KeyModifiers_SetScrollToggled {
@@ -985,7 +977,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_KeyModifiers_SetScrollToggled
 
 // @f4 0x1421ad5d0
-namespace ns_Scaleform_KeyModifiers_SetShiftPressed {
 struct FlagByte
 {
     uint8_t flags;
@@ -998,7 +989,6 @@ void Scaleform_KeyModifiers_SetShiftPressed(FlagByte* object, bool set)
     else
         object->flags &= 0xfe;
 }
-}   // namespace ns_Scaleform_KeyModifiers_SetShiftPressed
 
 // @f4 0x1421ad5e0
 namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners {
@@ -1038,7 +1028,6 @@ void KeyboardState::UpdateListeners(const EventId& event)
 }   // namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners
 
 // @f4 0x142b19a70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Event {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1054,4 +1043,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Event()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Event

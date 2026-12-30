@@ -82,13 +82,11 @@ uint64_t BGSComponent_ctor(uint64_t self)
 }   // namespace ns_BGSComponent_ctor
 
 // @f4 0x1402cd480
-namespace ns_BGSComponent_InitializeData {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields98AndA0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
     *reinterpret_cast<uint64_t*>(fields + 160) = 0;
 }
-}   // namespace ns_BGSComponent_InitializeData
 
 // @f4 0x1402cd4a0
 namespace ns_BGSComponent_Load {
@@ -429,7 +427,6 @@ void BGSComponent::InitItemImpl()
 }   // namespace ns_BGSComponent_InitItemImpl
 
 // @f4 0x1402cd880
-namespace ns_BGSComponent_GetModScrapItemScalar {
 struct Settings {
     uint8_t unk00[0x30];
     float value;
@@ -449,7 +446,6 @@ float BGSComponent_GetModScrapItemScalar(Owner* owner)
         return owner->settings->value;
     return real_3f800000;
 }
-}   // namespace ns_BGSComponent_GetModScrapItemScalar
 
 // @f4 0x1402cd8b0
 namespace ns_GetComponentsCMPO {
@@ -467,14 +463,12 @@ extern "C" void* GetComponentsCMPO(void* self, uint32_t type)
 }   // namespace ns_GetComponentsCMPO
 
 // @f4 0x1402cd8d0
-namespace ns_BGSComponent_lambda_2994c79b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSComponent_lambda_2994c79b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSComponent_lambda_2994c79b_ctor
 
 // @f4 0x1402cd8e0
 namespace ns_BGSComponent_lambda_2994c79b_operator_call {
@@ -999,7 +993,6 @@ void init_DEG_1_BGSComponent()
 }   // namespace ns_init_DEG_1_BGSComponent
 
 // @f4 0x1429c09d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSComponent {
 extern unsigned char EmptyIdentifierSC_BGSComponent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1007,7 +1000,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSComponent()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSComponent, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSComponent
 
 // @f4 0x1429c09e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent {
@@ -1055,7 +1047,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSComponent()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSComponent
 
 // @f4 0x1429c0a60
-namespace ns_init_sComponentFactory {
 extern void* sComponentFactory;
 extern void* ConcreteObjectFormFactory_BGSComponent_8_109_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1068,7 +1059,6 @@ void init_sComponentFactory()
 	sComponentFactory = ConcreteObjectFormFactory_BGSComponent_8_109_4_vftable;
 	atexit_atonexit(atexit_sComponentFactory);
 }
-}   // namespace ns_init_sComponentFactory
 
 // @f4 0x1429c0a90
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSComponent {
@@ -1105,7 +1095,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSComponent
 
 // @f4 0x142b62450
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSComponent {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1120,4 +1109,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSComponent

@@ -108,7 +108,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_Render_StateData_Interface_V
 }   // namespace ns_Scaleform_Render_StateData_Interface_Value_ctor
 
 // @f4 0x142326330
-namespace ns_Scaleform_Render_State_ctor {
 struct Scaleform_Render_State_ctor_Struct {
     void* unk00;
     void* unk08;
@@ -128,7 +127,6 @@ extern "C" Scaleform_Render_State_ctor_Struct* Scaleform_Render_State_ctor(Scale
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_State_ctor
 
 // @f4 0x1423263d0
 namespace ns_Scaleform_Render_MaskNodeState_Interface_scalar_deleting_dtor {
@@ -187,24 +185,20 @@ void** Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor(void** ap
 }   // namespace ns_Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor
 
 // @f4 0x142326490
-namespace ns_Scaleform_Render_MaskNodeState_Interface_AddRef {
 void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
     if (!(static_cast<uint32_t>(b) == 1)) {
         *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
-}   // namespace ns_Scaleform_Render_MaskNodeState_Interface_AddRef
 
 // @f4 0x1423264a0
-namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_AddRef {
 void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
     if (!(static_cast<uint32_t>(b) == 1)) {
         *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
-}   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_AddRef
 
 // @f4 0x1423264b0
 extern void Scaleform_RefCountImpl_AddRef(void* value);
@@ -215,15 +209,12 @@ void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* value
 }
 
 // @f4 0x1423264c0
-namespace ns_Scaleform_Render_StateData_Interface_Value_AddRef {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_Interface_Value_AddRef()
 {
 }
-}   // namespace ns_Scaleform_Render_StateData_Interface_Value_AddRef
 
 // @f4 0x1423264d0
-namespace ns_Scaleform_Render_FilterState_GetFilter {
 class PinnedArrayAllocator;
 void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator);
 
@@ -241,10 +232,8 @@ void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter()
 {
     Scaleform_Render_FilterSet_GetFilter(allocator);
 }
-}   // namespace ns_Scaleform_Render_FilterState_GetFilter
 
 // @f4 0x1423264e0
-namespace ns_Scaleform_Render_FilterState_GetFilterCount {
 uint32_t Scaleform_Render_FilterSet_GetFilterCount(void* object);
 
 // Reasoned: Scaleform_Render_FilterSet_GetFilterCount of the object at 0x08, widened.
@@ -260,10 +249,8 @@ uint64_t Scaleform_Render_FilterState_GetFilterCount_Owner::Scaleform_Render_Fil
 {
     return Scaleform_Render_FilterSet_GetFilterCount(object);
 }
-}   // namespace ns_Scaleform_Render_FilterState_GetFilterCount
 
 // @f4 0x142326500
-namespace ns_Scaleform_Render_FilterState_GetFilters {
 // Stand-in for the object whose pointer field at offset 8 this accessor returns.
 struct Unk {
     void* unk00;
@@ -274,18 +261,14 @@ struct Unk {
 void* Scaleform_Render_FilterState_GetFilters(Unk* obj) {
     return obj->unk08;
 }
-}   // namespace ns_Scaleform_Render_FilterState_GetFilters
 
 // @f4 0x142326510
-namespace ns_Scaleform_Render_StateData_InitDefaultStates_ForceLink {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink()
 {
 }
-}   // namespace ns_Scaleform_Render_StateData_InitDefaultStates_ForceLink
 
 // @f4 0x142326520
-namespace ns_Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode {
 // True for the values 2, 7, 13 and 14.  src: reasoned name
 // What the values stand for is not known yet.
 bool IsInValueSet2_7_13_14(unsigned int value)
@@ -300,7 +283,6 @@ bool IsInValueSet2_7_13_14(unsigned int value)
         return false;
     }
 }
-}   // namespace ns_Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode
 
 // @f4 0x142326540
 namespace ns_Scaleform_Render_MaskNodeState_Interface_Release {
@@ -340,7 +322,6 @@ void Scaleform_Render_OrigScale9ParentState_Interface_Release(void *, void *obje
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_Release
 
 // @f4 0x142326580
-namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_Release {
 void Scaleform_RefCountImpl_Release(void* object); // releases a reference
 
 // Reasoned: releases the object unless the mode is 2 (the owner is not used).
@@ -354,15 +335,12 @@ void Scaleform_Render_StateData_Interface_RefCountImpl_Release_Owner::Scaleform_
     if (mode != 2)
         Scaleform_RefCountImpl_Release(object);
 }
-}   // namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_Release
 
 // @f4 0x142326590
-namespace ns_Scaleform_Render_StateData_Interface_Value_Release {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_Interface_Value_Release()
 {
 }
-}   // namespace ns_Scaleform_Render_StateData_Interface_Value_Release
 
 // @f4 0x142b24670
 namespace ns_init_Scaleform_Render_BlendState_InterfaceImpl {

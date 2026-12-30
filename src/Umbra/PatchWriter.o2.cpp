@@ -57,7 +57,6 @@ size_t PatchWriter::computeSize(int count)
 }   // namespace ns_Umbra_PatchWriter_computeSize
 
 // @f4 0x14291d4f0
-namespace ns_Umbra_PatchWriter_init {
 struct Object
 {
     void Umbra_PatchWriter_init(void* first, void* second);
@@ -72,4 +71,3 @@ void Object::Umbra_PatchWriter_init(void* first, void* second)
     this->first = first;
     this->second = second;
 }
-}   // namespace ns_Umbra_PatchWriter_init

@@ -273,7 +273,6 @@ void hkpRackAndPinionConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, O
 }   // namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo
 
 // @f4 0x141f77060
-namespace ns_hkpRackAndPinionConstraintData_Atoms_ctor {
 // A partially initialised description record: two 16-bit type codes.  src: reasoned name
 struct Record {
     uint16_t first;           // 0x00
@@ -288,7 +287,6 @@ Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
     self->second = 0x15;
     return self;
 }
-}   // namespace ns_hkpRackAndPinionConstraintData_Atoms_ctor
 
 // @f4 0x141f77080
 namespace ns_hkpRackAndPinionConstraintAtom_ctor {

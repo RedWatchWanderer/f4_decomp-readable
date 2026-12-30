@@ -25,14 +25,12 @@ bhkNPCollisionObject* bhkNPCollisionObject_IsbhkNPCollisionObject(bhkNPCollision
 }
 
 // @f4 0x141d7f270
-namespace ns_bhkNPCollisionObject_Getbhk_hknpBody {
 struct Obj {
     char m_pad_0x0[0x88];
     void* m_value;
 };
 
 void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* self) { return self->m_value; }
-}   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBody
 
 // @f4 0x141d7f280
 namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld {
@@ -117,7 +115,6 @@ void* bhkNPCollisionObject_Getbhk_bhkWorld(TableOwner* owner, const int* handle)
 }   // namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld
 
 // @f4 0x141d7f370
-namespace ns_bhkNPCollisionObject_GetbhkNPCollisionObject {
 struct bhkNPCollisionObject_GetbhkNPCollisionObject_Object
 {
     uint8_t unk00[0x100];
@@ -147,7 +144,6 @@ extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObje
 
     return 0;
 }
-}   // namespace ns_bhkNPCollisionObject_GetbhkNPCollisionObject
 
 // @f4 0x141d7f3a0
 namespace ns_bhkNPCollisionObject_CreateInstance {
@@ -751,7 +747,6 @@ bool ApplyContextLimit(LookupContext* self, void* callback)
 }   // namespace ns_bhkNPCollisionObject_SetLinearVelocity
 
 // @f4 0x141d7f9c0
-namespace ns_bhkNPCollisionObject_GetAngularVelocity {
 // The number of a body in a physics world; 0x7FFFFFFF means no body.
 struct BodyId {
     BodyId() {}
@@ -793,7 +788,6 @@ bool BodyHolder::bhkNPCollisionObject_GetAngularVelocity(void* argument)
     }
     return false;
 }
-}   // namespace ns_bhkNPCollisionObject_GetAngularVelocity
 
 // @f4 0x141d7fa50
 namespace ns_bhkNPCollisionObject_SetAngularVelocity {

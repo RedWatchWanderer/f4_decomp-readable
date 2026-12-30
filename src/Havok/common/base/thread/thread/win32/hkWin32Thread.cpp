@@ -7,7 +7,6 @@
 #include "types/hkThread.h"
 
 // @f4 0x14174e1a0
-namespace ns_hkThread_ctor {
 struct Object;
 
 struct Object
@@ -21,7 +20,6 @@ Object* hkThread_ctor(Object* apArg1)
     apArg1->m0 = 0;
     return apArg1;
 }
-}   // namespace ns_hkThread_ctor
 
 // @f4 0x14174e1c0
 namespace ns_hkThread_dtor {

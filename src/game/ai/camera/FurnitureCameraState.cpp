@@ -338,7 +338,6 @@ void FurnitureCameraState_End(FurnitureCameraStateView* state)
 }   // namespace ns_FurnitureCameraState_End
 
 // @f4 0x141246cd0
-namespace ns_FurnitureCameraState_SaveGame {
 void ThirdPersonState_SaveGame();
 
 void FurnitureCameraState_SaveGame(void)
@@ -346,10 +345,8 @@ void FurnitureCameraState_SaveGame(void)
     ThirdPersonState_SaveGame();
     return;
 }
-}   // namespace ns_FurnitureCameraState_SaveGame
 
 // @f4 0x141246ce0
-namespace ns_FurnitureCameraState_LoadGame {
 void ThirdPersonState_LoadGame();
 
 void FurnitureCameraState_LoadGame(void)
@@ -357,10 +354,8 @@ void FurnitureCameraState_LoadGame(void)
     ThirdPersonState_LoadGame();
     return;
 }
-}   // namespace ns_FurnitureCameraState_LoadGame
 
 // @f4 0x141246cf0
-namespace ns_FurnitureCameraState_Revert {
 void ThirdPersonState_Revert();
 
 void FurnitureCameraState_Revert(void)
@@ -368,7 +363,6 @@ void FurnitureCameraState_Revert(void)
     ThirdPersonState_Revert();
     return;
 }
-}   // namespace ns_FurnitureCameraState_Revert
 
 // @f4 0x141246d00
 namespace ns_FurnitureCameraState_GetRotation {
@@ -646,7 +640,6 @@ void FurnitureCameraState_GetRotation(FurnitureCameraStateRotationView* state, C
 }   // namespace ns_FurnitureCameraState_GetRotation
 
 // @f4 0x141246dc0
-namespace ns_FurnitureCameraState_GetTranslation {
 extern "C" void NiQuaternion_ToRotation(void* self, void* out);
 extern "C" void FurnitureCameraState_GetTranslation_NiMatrix3(void* self, void* arg, void* out);
 
@@ -667,7 +660,6 @@ extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arg)
     NiQuaternion_ToRotation(buf20, buf30);
     FurnitureCameraState_GetTranslation_NiMatrix3(self, arg, buf30);
 }
-}   // namespace ns_FurnitureCameraState_GetTranslation
 
 // @f4 0x141246e10
 namespace ns_FurnitureCameraState_SetFurniture {
@@ -1008,7 +1000,6 @@ void init_DEG_360_FurnitureCameraState()
 }   // namespace ns_init_DEG_360_FurnitureCameraState
 
 // @f4 0x142ac39b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FurnitureCameraState {
 extern unsigned char EmptyIdentifierSC_FurnitureCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1016,7 +1007,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FurnitureCameraState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FurnitureCameraState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FurnitureCameraState
 
 // @f4 0x142ac39c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState {
@@ -1091,7 +1081,6 @@ void InitPoint()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FurnitureCameraState
 
 // @f4 0x142beed10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FurnitureCameraState {
 // atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FurnitureCameraState: exit-time teardown of the global handle table. Walks the 0x200000 entries from
 // last to first and drops each entry's reference.
 
@@ -1129,7 +1118,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fur
         entry->~HandleEntry();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FurnitureCameraState
 
 // @f4 0x142beeda0
 namespace ns_atexit_FurnitureCameraState_Update_camTarget {

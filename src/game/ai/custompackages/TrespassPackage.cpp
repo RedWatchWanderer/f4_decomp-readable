@@ -182,7 +182,6 @@ extern "C" void TrespassPackage_dtor(void* self)
 }   // namespace ns_TrespassPackage_dtor
 
 // @f4 0x140f5be40
-namespace ns_TrespassPackage_ModWarning {
 struct Record
 {
     int unk00;
@@ -242,10 +241,8 @@ void TrespassPackage_ModWarning(Record* record, int value)
 {
     record->unkcc += value;
 }
-}   // namespace ns_TrespassPackage_ModWarning
 
 // @f4 0x140f5be50
-namespace ns_TrespassPackage_SaveGame {
 extern "C" void TESPackage_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t a);
@@ -313,10 +310,8 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
 
     BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->p_d0, 0);
 }
-}   // namespace ns_TrespassPackage_SaveGame
 
 // @f4 0x140f5bf70
-namespace ns_TrespassPackage_LoadGame {
 class TrespassPackageLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(TrespassPackageLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 void BGSLoadGameBuffer_LoadFormID(TrespassPackageLoadBuffer* buffer, uint32_t* formID);                                  // reads a form ID
@@ -349,7 +344,6 @@ void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageL
     BGSLoadGameBuffer_LoadFormID(buffer, &formID);
     package->unkD0 = TESForm_GetFormByNumericID(formID);
 }
-}   // namespace ns_TrespassPackage_LoadGame
 
 // @f4 0x140f5c050
 struct Target;
@@ -565,7 +559,6 @@ uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** for
 }   // namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call
 
 // @f4 0x140f5c4a0
-namespace ns_Find_Trespass_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -578,10 +571,8 @@ int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_Trespass_Event_ArrayEqualFunctor
 
 // @f4 0x140f5c4f0
-namespace ns_Find_BSTEventSink_Trespass_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -598,7 +589,6 @@ int32_t Find_BSTEventSink_Trespass_Event(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSTEventSink_Trespass_Event
 
 // @f4 0x140f5c540
 namespace ns_IsInArray_Trespass_Event_ArrayEqualFunctor {
@@ -1292,7 +1282,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Trespa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage
 
 // @f4 0x142ab24e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TrespassPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1300,7 +1289,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TrespassPackage
 
 // @f4 0x142ab24f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {
@@ -1365,7 +1353,6 @@ void init_DEG_1_TrespassPackage()
 }   // namespace ns_init_DEG_1_TrespassPackage
 
 // @f4 0x142ab2570
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage {
 extern unsigned char EmptyIdentifierSC_TrespassPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1373,7 +1360,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TrespassPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage
 
 // @f4 0x142ab2580
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TrespassPackage {
@@ -1462,7 +1448,6 @@ void init_bhkConvert_vHk2BSScaleSC_TrespassPackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TrespassPackage
 
 // @f4 0x142be6a90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1477,7 +1462,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage
 
 // @f4 0x142be6af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {

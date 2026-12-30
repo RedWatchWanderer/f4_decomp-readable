@@ -1032,7 +1032,6 @@ void _createNewCvxCvxCollisionCache(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141786280
-namespace ns_hkAlgorithm_explicitStackQuickSort_bool {
 // src: PC_PDB_2019 0x141786280
 
 // src: PC_PDB_2019 0x141786280
@@ -1126,10 +1125,8 @@ namespace hkAlgorithm
     template void _explicitStackQuickSort<unsigned int, bool (__cdecl*)(unsigned int, unsigned int)>(
         unsigned int*, int, bool (__cdecl*)(unsigned int, unsigned int));
 }
-}   // namespace ns_hkAlgorithm_explicitStackQuickSort_bool
 
 // @f4 0x141786580
-namespace ns_hknpModifierManager_fireWeldingModifier {
 struct vc0 {
     virtual void s0();
     virtual void s1(void*, void*, void*, void*, void*, void*, int);
@@ -1161,7 +1158,6 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
         wInfo->s1(tl, sharedData, &flagsCopy, cdBodyA, cdBodyB, manifolds, numManifolds);
     }
 }
-}   // namespace ns_hknpModifierManager_fireWeldingModifier
 
 // @f4 0x141786610
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5,int64_t argument6)

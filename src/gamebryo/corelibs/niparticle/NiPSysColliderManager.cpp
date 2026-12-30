@@ -19,7 +19,6 @@
 #include "types/NiParticles.h"
 
 // @f4 0x141c6d1d0
-namespace ns_NiPSysColliderManager_CopyMembers {
 uint64_t NiPSysModifier_CopyMembers();
 class DispatchInterface141c6d1d0_2c {
 public:
@@ -93,7 +92,6 @@ uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint6
         return callResult241;
     }
 }
-}   // namespace ns_NiPSysColliderManager_CopyMembers
 
 // @f4 0x141c6d240
 // NiPSysColliderManager::LoadBinary (vtable slot 27): loads the base modifier data, then reads
@@ -112,7 +110,6 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* str
 }
 
 // @f4 0x141c6d270
-namespace ns_NiPSysColliderManager_LinkObject {
 
 
 struct LoadSource;
@@ -143,10 +140,8 @@ void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* a_sour
 	NiPSysModifier_LinkObject(this, a_source);
 	m_object = NiStream_GetObjectFromLinkID(a_source);
 }
-}   // namespace ns_NiPSysColliderManager_LinkObject
 
 // @f4 0x141c6d2d0
-namespace ns_NiPSysColliderManager_RegisterStreamables {
 // An object reached through the owner's field at 0x30.  src: reasoned name
 struct InnerObject {
     void** vtbl;  // 0x00
@@ -172,7 +167,6 @@ bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
     }
     return true;
 }
-}   // namespace ns_NiPSysColliderManager_RegisterStreamables
 
 // @f4 0x141c6d320
 namespace ns_NiPSysColliderManager_SaveBinary {
@@ -430,7 +424,6 @@ bool NiPSysColliderManager::Update(float time, NiPSysData* data, NiPoint3* posit
 }   // namespace ns_NiPSysColliderManager_Update
 
 // @f4 0x141c6d6c0
-namespace ns_NiPSysColliderManager_ProcessClone {
 uint64_t NiPSysModifier_ProcessClone();
 class DispatchInterface141c6d6c0_24 {
 public:
@@ -479,7 +472,6 @@ uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(kCloning);
     return callResult2;
 }
-}   // namespace ns_NiPSysColliderManager_ProcessClone
 
 // @f4 0x141c6d700
 namespace ns_NiPSysColliderManager_ctor {
@@ -539,7 +531,6 @@ void NiPSysColliderManager_dtor(Object* apThis)
 }   // namespace ns_NiPSysColliderManager_dtor
 
 // @f4 0x141c6d7b0
-namespace ns_NiPointer_NiPSysCollider_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -573,7 +564,6 @@ RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounte
 
     return self;
 }
-}   // namespace ns_NiPointer_NiPSysCollider_operator_assign
 
 // @f4 0x141c6d810
 namespace ns_NiPSysColliderManager_scalar_deleting_dtor {
@@ -641,7 +631,6 @@ const NiRTTI* NiPSysColliderManager::GetRTTI() const
 }   // namespace ns_NiPSysColliderManager_GetRTTI
 
 // @f4 0x141c6d8b0
-namespace ns_NiPointer_NiPSysCollider_Release {
 // NiPointer_NiPSysCollider_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -665,10 +654,8 @@ void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* a_objec
         a_object->Unk01();
     }
 }
-}   // namespace ns_NiPointer_NiPSysCollider_Release
 
 // @f4 0x141c6d8d0
-namespace ns_NiPSysCollider_SetManager {
 struct C {
     long long unk00;
     long long unk08;
@@ -683,7 +670,6 @@ void NiPSysCollider_SetManager(C* self, void* value)
 {
     self->unk30 = value;
 }
-}   // namespace ns_NiPSysCollider_SetManager
 
 // @f4 0x141c6d8e0
 namespace ns_NiPSysCollider_SetNext {

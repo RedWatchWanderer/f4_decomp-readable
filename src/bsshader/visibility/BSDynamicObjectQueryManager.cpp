@@ -18,7 +18,6 @@
 #include "types/BSLight.h"
 
 // @f4 0x14286e550
-namespace ns_BSDynamicObjectQueryManager_SetEnabled {
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char BSDynamicObjectQueryManager_Enabled; }
@@ -27,7 +26,6 @@ void BSDynamicObjectQueryManager_SetEnabled(char v)
 {
     BSDynamicObjectQueryManager_Enabled = v;
 }
-}   // namespace ns_BSDynamicObjectQueryManager_SetEnabled
 
 // @f4 0x14286e560
 namespace ns_BSDynamicObjectQueryManager_QEnabled {
@@ -571,7 +569,6 @@ int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(Pair* p)
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
 
 // @f4 0x14286eda0
-namespace ns_BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks {
 struct Element;
 
 struct ElementPart
@@ -623,7 +620,6 @@ void ElementList::BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks()
 		}
 	}
 }
-}   // namespace ns_BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks
 
 // @f4 0x14286ee20
 namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call {
@@ -1705,7 +1701,6 @@ Holder* Holder::BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor()
 }   // namespace ns_BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor
 
 // @f4 0x14286fba0
-namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1718,7 +1713,6 @@ void* BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_ctor(void* 
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14286fbc0
 namespace ns_BSTArray_ctor_BSDynamicObjectQueryManager {
@@ -1744,7 +1738,6 @@ PointerListB* BSTArray_ctor_BSDynamicObjectQueryManager(PointerListB* self)
 }   // namespace ns_BSTArray_ctor_BSDynamicObjectQueryManager
 
 // @f4 0x14286fbf0
-namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1757,7 +1750,6 @@ void* BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14286fcb0
 namespace ns_BSDynamicObjectQueryManager_JobData_ctor {

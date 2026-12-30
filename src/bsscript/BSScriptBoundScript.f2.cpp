@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426fe0a0
-namespace ns_BSScript_BoundScript_SimpleValue_operator_eq {
 namespace BSScript
 {
     class BoundScript
@@ -134,4 +133,3 @@ bool BSScript::BoundScript::SimpleValue::operator==(const SimpleValue& arOther) 
     }
     return bResult;
 }
-}   // namespace ns_BSScript_BoundScript_SimpleValue_operator_eq

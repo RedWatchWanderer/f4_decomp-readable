@@ -79,11 +79,9 @@ void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int
 }
 
 // @f4 0x141c4e590
-namespace ns_NiLinColorKey_SaveToStream {
 struct Element20 { uint32_t v[5]; };
 void NiColorKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiColorKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiLinColorKey_SaveToStream
 
 // @f4 0x141c4e5f0
 namespace ns_NiLinColorKey_Copy {
@@ -120,7 +118,6 @@ void NiLinColorKey_DeleteArray(void* apArg1)
 }
 
 // @f4 0x141c4e920
-namespace ns_NiLinColorKey_Interpolate {
 // src: PC_PDB_2019 0x141c4e920
 
 
@@ -172,7 +169,6 @@ void NiLinColorKey::Interpolate(float fTime, NiAnimationKey const* pkKey0,
 
     *result = key1->m_Color * fTime + key0->m_Color * (1.0f - fTime);
 }
-}   // namespace ns_NiLinColorKey_Interpolate
 
 // @f4 0x141c4e9f0
 namespace ns_NiLinColorKeyautoloader_ctor {

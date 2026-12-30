@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141abc6b0
-namespace ns_hkTrackerTypeTreeCache_newNamedNode_hkSubString {
 // Havok 2014.1 hkSubString.h
 struct hkSubString
 {
@@ -95,4 +94,3 @@ const hkTrackerTypeTreeCache::Node* hkTrackerTypeTreeCache::newNamedNode(Type ty
 	buffer[len] = 0;
 	return newNamedNode(type, buffer.begin());
 }
-}   // namespace ns_hkTrackerTypeTreeCache_newNamedNode_hkSubString

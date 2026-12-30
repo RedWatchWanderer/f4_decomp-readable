@@ -338,7 +338,6 @@ bool NiAdditionalGeometryData::RemoveDataBlock(bool bRemoveAssociatedStreams)
 }   // namespace ns_NiAdditionalGeometryData_RemoveDataBlock
 
 // @f4 0x141bd9800
-namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary {
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -435,7 +434,6 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(uint64_t self, uint
     *reinterpret_cast<uint64_t*>(value31 + 0x8) = (*reinterpret_cast<const uint64_t*>(value31 + 0x8) + callResult7);
     return callResult7;
 }
-}   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary
 
 // @f4 0x141bd9920
 namespace ns_NiAdditionalGeometryData_NiAGDDataStream_SaveBinary {
@@ -823,7 +821,6 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 
 // @f4 0x141bda090
-namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_IsEqual {
 struct SizedData {
   uint32_t size;
   const void *data;
@@ -836,10 +833,8 @@ bool EqualSizedData(const SizedData *left, const SizedData *right) {
   }
   return memcmp(left->data, right->data, left->size) == 0;
 }
-}   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_IsEqual
 
 // @f4 0x141bda0e0
-namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer_Struct {
@@ -864,7 +859,6 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(NiAdditionalG
     self->unk12 = 0;
     self->unk10 = 0;
 }
-}   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer
 
 // @f4 0x141bda130
 namespace ns_NiBinaryStreamLoad_NiTFlags {
@@ -965,7 +959,6 @@ void Reader::NiStreamSaveBinary(void* buffer)
 }   // namespace ns_NiStreamSaveBinary
 
 // @f4 0x141bda230
-namespace ns_NiAdditionalGeometryData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -993,7 +986,6 @@ Object* NiAdditionalGeometryData_ctor(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_NiAdditionalGeometryData_ctor
 
 // @f4 0x141bda290
 namespace ns_NiAdditionalGeometryData_scalar_deleting_dtor {
@@ -1044,7 +1036,6 @@ const NiRTTI* NiAdditionalGeometryData::GetRTTI() const
 }   // namespace ns_NiAdditionalGeometryData_GetRTTI
 
 // @f4 0x141bda380
-namespace ns_NiAdditionalGeometryData_IncRevisionID {
 struct UnknownRecord
 {
     int unk00;
@@ -1057,10 +1048,8 @@ void NiAdditionalGeometryData_IncRevisionID(UnknownRecord* record)
 {
     ++record->unk10;
 }
-}   // namespace ns_NiAdditionalGeometryData_IncRevisionID
 
 // @f4 0x141bda390
-namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData {
 struct Processor
 {
     virtual void unk00() = 0;
@@ -1081,7 +1070,6 @@ void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* processor, void* arg
 
     processor->accumulated += processor->unk28(arg, sum * factor);
 }
-}   // namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData
 
 // @f4 0x141bda430
 namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData {

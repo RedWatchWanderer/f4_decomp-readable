@@ -8,7 +8,6 @@
 #include "types/PackageTarget.h"
 
 // @f4 0x1406a23e0
-namespace ns_GuardUtils_FindActorToWarn_operator_call {
 // src: PC_PDB_2019 0x1406a23e0
 
 namespace BSContainer
@@ -370,4 +369,3 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
     }
     return eResult;
 }
-}   // namespace ns_GuardUtils_FindActorToWarn_operator_call

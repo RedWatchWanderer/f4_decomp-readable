@@ -156,7 +156,6 @@ void MovementErrorTracker::AddNewFrameInternal(MovementErrorFrame& aNewFrame)
 }
 
 // @f4 0x14256b930
-namespace ns_MovementErrorFrame_GetErrorAmount {
 struct Vec3
 {
     float x, y, z;
@@ -182,7 +181,6 @@ float MovementErrorFrame_GetErrorAmount(Seg *self)
     sum += dz * dz;
     return sqrtf(sum);
 }
-}   // namespace ns_MovementErrorFrame_GetErrorAmount
 
 // @f4 0x14256b970
 namespace ns_MovementErrorFrame_GetErrorAmountXY {

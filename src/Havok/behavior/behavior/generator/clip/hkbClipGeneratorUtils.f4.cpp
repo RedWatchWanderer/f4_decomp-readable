@@ -4,7 +4,6 @@
 #include "types/hkaAnimation.h"
 
 // @f4 0x1419ad250
-namespace ns_hkbClipGeneratorUtils_generateInternal {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/QsTransform/hkQsTransformf.h and the
 // container/memory headers in hkPlanarPrelude.h (hkQsTransformf, hkVector4f,
 // hkQuaternionf, hkArray, hkLifoAllocator, hkMemoryRouter, hkString::memSet,
@@ -644,4 +643,3 @@ void hkbClipGeneratorUtils::generateInternal(const hkbClipGenerator& clip, const
             output.m_tracks->m_trackInfos[2].m_flags |= (unsigned char)poseAdditiveFlag;
     }
 }
-}   // namespace ns_hkbClipGeneratorUtils_generateInternal

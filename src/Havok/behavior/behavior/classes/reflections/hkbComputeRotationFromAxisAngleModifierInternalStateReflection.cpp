@@ -85,13 +85,11 @@ void* hkbComputeRotationFromAxisAngleModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_dtor
 
 // @f4 0x141de1440
-namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de1440  static void* hkbComputeRotationFromAxisAngleModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbComputeRotationFromAxisAngleModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new
 
 // @f4 0x141de1450
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -138,7 +136,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afad70
-namespace ns_init_hkbComputeRotationFromAxisAngleModifierInternalStateClass {
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalStateClass[];
@@ -149,7 +146,6 @@ void init_hkbComputeRotationFromAxisAngleModifierInternalStateClass()
 {
     hkClass_ctor(hkbComputeRotationFromAxisAngleModifierInternalStateClass, "hkbComputeRotationFromAxisAngleModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbComputeRotationFromAxisAngleModifierInternalStateClass
 
 // @f4 0x142afade0
 namespace ns_init_hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo {

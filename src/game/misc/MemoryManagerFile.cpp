@@ -88,7 +88,6 @@ uint32_t MemoryManagerFile_Size(char* self)
 }
 
 // @f4 0x140d552d0
-namespace ns_MemoryManagerFile_Seek {
 extern "C" int BSSystemFile_DoSeek(void* field, int64_t offset, uint32_t zero, void* out);
 
 // src: reasoned name
@@ -105,7 +104,6 @@ void MemoryManagerFile_Seek(Self* self, int32_t offset)
     int result = BSSystemFile_DoSeek(&self->m_uFlags, offset, 0, &newPosition);
     self->m_uFlags = (self->m_uFlags & 0x80000000) | result;
 }
-}   // namespace ns_MemoryManagerFile_Seek
 
 // @f4 0x140d553e0
 extern int MemoryManager_Instance_uiinitFence;
@@ -212,7 +210,6 @@ Object* MemoryManagerFileFactory_scalar_deleting_dtor(Object* apThis, unsigned i
 }   // namespace ns_MemoryManagerFileFactory_scalar_deleting_dtor
 
 // @f4 0x140d55570
-namespace ns_MemoryManagerFileFactory_CloseSingletonFile {
 // src: PC_PDB_2019 0x140d55570 = `anonymous namespace'::MemoryManagerFileFactory::CloseSingletonFile (facts: Mathisto). Kept as FUN_: the anonymous-namespace decorated name carries a per-file hash (?A0x89b154ec) that cannot be reproduced here.
 
 struct Task {
@@ -236,7 +233,6 @@ bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
     }
     return closed;
 }
-}   // namespace ns_MemoryManagerFileFactory_CloseSingletonFile
 
 // @f4 0x140d556a0
 namespace ns_MemoryManagerFileFactory_OpenSingletonFile {

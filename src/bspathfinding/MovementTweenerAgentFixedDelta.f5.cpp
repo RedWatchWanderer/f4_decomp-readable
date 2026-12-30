@@ -6,7 +6,6 @@
 #include "shared/IMovementQueryTweenerState.h"
 
 // @f4 0x1424f83e0
-namespace ns_MovementTweenerAgentFixedDelta_Update {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -120,4 +119,3 @@ void MovementTweenerAgentFixedDelta::Update(const MovementHandlerOutputDataSmall
     arRetData.translation = worldOutVel * arUpdateData.deltaTime;
     arRetData.rotation = worldOutRotVel * arUpdateData.deltaTime;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_Update

@@ -30,7 +30,6 @@ void NonMorphFaceManagement_InstanceData_dtor(void* const* holder)
 }   // namespace ns_NonMorphFaceManagement_InstanceData_dtor
 
 // @f4 0x1409c4350
-namespace ns_NonMorphFaceManagement_InstanceData_ctor {
 void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
 {
     void* temp = *static_cast<void**>(rdx);
@@ -38,7 +37,6 @@ void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
     *static_cast<void**>(rdx) = nullptr;
     return rcx;
 }
-}   // namespace ns_NonMorphFaceManagement_InstanceData_ctor
 
 // @f4 0x1409c4370
 namespace ns_NonMorphFaceManagement_InstanceData_operator_assign {
@@ -653,7 +651,6 @@ NMFM_InternalInstanceData::~NMFM_InternalInstanceData()
 }   // namespace ns_NMFM_InternalInstanceData_dtor
 
 // @f4 0x1409c5310
-namespace ns_EachGraphMgrFunctor_operator_call {
 class VisitedItem;
 class VisitContext;
 
@@ -672,7 +669,6 @@ uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* item)
     BSAnimationGraphManager_ForEachAnimationGraph_float(item, context);
     return 1;
 }
-}   // namespace ns_EachGraphMgrFunctor_operator_call
 
 // @f4 0x1409c5330
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager {
@@ -758,7 +754,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagem
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement
 
 // @f4 0x142a73da0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement {
 extern unsigned char EmptyIdentifierSC_NonMorphFaceManagement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -766,7 +761,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NonMorphFaceManagement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement
 
 // @f4 0x142a73db0
 extern int ProtectInternalDataLock_uiLockCount_NonMorphFaceManagement;

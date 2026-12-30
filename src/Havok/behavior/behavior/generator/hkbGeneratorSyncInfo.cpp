@@ -32,7 +32,6 @@ int64_t hkbGeneratorSyncInfo_ctor(int64_t self)
 }
 
 // @f4 0x1418bbad0
-namespace ns_hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418bbad0  hkbGeneratorSyncInfo::hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag flag)
 struct hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag
 {
@@ -42,7 +41,6 @@ struct hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag
 hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag::hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418bbae0
 namespace ns_hkbGeneratorSyncInfo_ActiveInterval_ctor {
@@ -260,7 +258,6 @@ Object* hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(Object* apA
 }   // namespace ns_hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418bc560
-namespace ns_hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418bc560  hkbGeneratorSyncInfo::SyncPoint::SyncPoint()
 struct hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag
 {
@@ -270,10 +267,8 @@ struct hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag
 hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag::hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkbGeneratorSyncInfo_ActiveInterval_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418bc570
-namespace ns_hkbGeneratorSyncInfo_SyncPoint_ctor {
 // src: PC_PDB_2019 0x1418bc570  hkbGeneratorSyncInfo::SyncPoint::SyncPoint()
 struct hkbGeneratorSyncInfo_SyncPoint_ctor
 {
@@ -283,7 +278,6 @@ struct hkbGeneratorSyncInfo_SyncPoint_ctor
 hkbGeneratorSyncInfo_SyncPoint_ctor::hkbGeneratorSyncInfo_SyncPoint_ctor()
 {
 }
-}   // namespace ns_hkbGeneratorSyncInfo_SyncPoint_ctor
 
 // @f4 0x1418bc580
 namespace ns_hkbGeneratorSyncInfo_ctor_2 {

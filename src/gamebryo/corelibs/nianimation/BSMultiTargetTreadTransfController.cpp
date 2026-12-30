@@ -514,7 +514,6 @@ void BSMultiTargetTreadTransfController::Update(const float &time) {
 }   // namespace ns_BSMultiTargetTreadTransfController_Update
 
 // @f4 0x141c1af30
-namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorCount {
 // BSMultiTargetTreadTransfController::GetInterpolatorCount  // src: PDB 1.10.155
 // Only the fields needed by this accessor are declared; the NiInterpController
 // base occupies the first 0x48 bytes.
@@ -523,7 +522,6 @@ unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTarg
 {
     return self->usNumInterps;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorCount
 
 // @f4 0x141c1af40
 uint64_t BSFixedString_QString(uint64_t, uint64_t, uint64_t, uint64_t);

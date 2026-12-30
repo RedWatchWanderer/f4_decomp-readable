@@ -518,7 +518,6 @@ void* MagicTarget_IPostCreationModification_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_MagicTarget_IPostCreationModification_scalar_deleting_dtor
 
 // @f4 0x140c57d50
-namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear {
 struct RefCountedObject {
     virtual void vslot_0();
     virtual void vslot_1();
@@ -560,7 +559,6 @@ void BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear(ItemContainer* contain
         container->count = 0;
     }
 }
-}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear
 
 // @f4 0x140c57de0
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
@@ -617,7 +615,6 @@ bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialRe
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140c57e80
-namespace ns_CloakEffectCallbackFunctor_ModifyActiveEffect {
 void ActiveEffect_EnableAudioVisuals(char*, uint32_t);
 void ActiveEffect_Adjust(char*, float, uint32_t);
 extern float real_3f800000;
@@ -635,7 +632,6 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
         ActiveEffect_Adjust(apEffect, value5, 0);
     }
 }
-}   // namespace ns_CloakEffectCallbackFunctor_ModifyActiveEffect
 
 // @f4 0x142a948e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect {
@@ -726,7 +722,6 @@ void init_DEG_1_CloakEffect()
 }   // namespace ns_init_DEG_1_CloakEffect
 
 // @f4 0x142a94990
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect {
 extern unsigned char EmptyIdentifierSC_CloakEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -734,7 +729,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CloakEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect
 
 // @f4 0x142a949a0
 namespace ns_init_cloakRegistrar {

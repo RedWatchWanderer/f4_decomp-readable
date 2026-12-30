@@ -19,7 +19,6 @@
 #include "types/BGSLocation.h"
 
 // @f4 0x1407ec4e0
-namespace ns_BGSStoryEvent_ctor {
 struct Object
 {
 	unsigned __int64 u0;
@@ -43,7 +42,6 @@ Object* BGSStoryEvent_ctor(Object* apThis)
 	apThis->u30 = 0;
 	return apThis;
 }
-}   // namespace ns_BGSStoryEvent_ctor
 
 // @f4 0x1407ec510
 namespace ns_BGSStoryEvent_ctor_2 {
@@ -69,7 +67,6 @@ Record *BGSStoryEvent_ctor_2(Record *output, const Record *input) {
 }   // namespace ns_BGSStoryEvent_ctor_2
 
 // @f4 0x1407ec690
-namespace ns_BGSStoryEvent_operator_assign {
 uint64_t BGSStoryEvent_operator_assign(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
@@ -79,17 +76,14 @@ uint64_t BGSStoryEvent_operator_assign(uint64_t arg1, uint64_t arg2)
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((arg1 + 8)), static_cast<size_t>(0x30), reinterpret_cast<const void*>(arg2 + 0x8), static_cast<size_t>(0x30)));
     return arg1;
 }
-}   // namespace ns_BGSStoryEvent_operator_assign
 
 // @f4 0x1407ec6d0
-namespace ns_BGSStoryEvent_QRef {
 uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 8) + 0x8);
     *reinterpret_cast<uint32_t*>(arg2) = value1;
     return arg2;
 }
-}   // namespace ns_BGSStoryEvent_QRef
 
 // @f4 0x1407ec6f0
 namespace ns_BGSStoryEvent_QForm {
@@ -165,7 +159,6 @@ void* BGSStoryEvent_QBaseForm(PointerTable* table, uint32_t index)
 }   // namespace ns_BGSStoryEvent_QBaseForm
 
 // @f4 0x1407ec740
-namespace ns_BGSStoryEvent_AssignNextID {
 extern volatile long BGSStoryEvent_uiNextID; // the last id handed out
 
 // Reasoned: an id assigned on first use.
@@ -181,7 +174,6 @@ int32_t BGSStoryEvent_AssignNextID_Id::BGSStoryEvent_AssignNextID()
         value = _InterlockedIncrement(&BGSStoryEvent_uiNextID);
     return value;
 }
-}   // namespace ns_BGSStoryEvent_AssignNextID
 
 // @f4 0x1407ec760
 namespace ns_BGSStoryEvent_SaveGame {
@@ -713,7 +705,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent()
 }
 
 // @f4 0x142bc1e40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEvent {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -732,4 +723,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEvent

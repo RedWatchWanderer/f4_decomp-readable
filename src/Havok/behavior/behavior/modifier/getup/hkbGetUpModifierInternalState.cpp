@@ -79,7 +79,6 @@ void hkbGetUpModifier_setInternalState(int64_t self,int64_t internalStateIn)
 }
 
 // @f4 0x141fcbf00
-namespace ns_hkbGetUpModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -96,7 +95,6 @@ Object* hkbGetUpModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbGetUpModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbGetUpModifierInternalState_ctor
 
 // @f4 0x141fcbf20
 namespace ns_hkbGetUpModifierInternalState_operator_new {

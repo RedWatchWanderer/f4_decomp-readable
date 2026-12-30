@@ -328,7 +328,6 @@ void* BGSNote_GetNoteTerminal_Object::BGSNote_GetNoteTerminal() const
 }   // namespace ns_BGSNote_GetNoteTerminal
 
 // @f4 0x14056eb30
-namespace ns_BGSNote_SetHasBeenRead {
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -380,7 +379,6 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
     }
     return;
 }
-}   // namespace ns_BGSNote_SetHasBeenRead
 
 // @f4 0x14056eb60
 extern void* pPlayer_2;
@@ -448,7 +446,6 @@ void BGSNote::LoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_BGSNote_LoadGame
 
 // @f4 0x14056ebd0
-namespace ns_BGSNote_Revert {
 struct UpdateContext
 {
     unsigned char state[0x44];
@@ -469,10 +466,8 @@ void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
     if ((update.flags & 0x80000000u) != 0)
         handler->active = false;
 }
-}   // namespace ns_BGSNote_Revert
 
 // @f4 0x14056ec10
-namespace ns_BGSNote_lambda_dd51502d_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -492,10 +487,8 @@ int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_BGSNote_lambda_dd51502d_operator_call
 
 // @f4 0x14056ec40
-namespace ns_BGSNote_lambda_dd51502d_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -515,7 +508,6 @@ int BGSNote_lambda_dd51502d_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSNote_lambda_dd51502d_helper_func_cdecl
 
 // @f4 0x14056ec80
 namespace ns_BGSNote_lambda_934dd06e_operator_call {
@@ -997,7 +989,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSNote()
 }
 
 // @f4 0x142b6d4b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNote {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1012,7 +1003,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNote
 
 // @f4 0x142b6d550
 // Same code as 0x142a62da0 (matched). Original name unknown.

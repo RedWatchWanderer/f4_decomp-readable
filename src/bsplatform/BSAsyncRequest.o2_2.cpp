@@ -114,7 +114,6 @@ void std_Alloc_construct_Fn_bnet_BNetErrorResult_int_2(void* a, void* b, W* dest
 }   // namespace ns_std_Alloc_construct_Fn_bnet_BNetErrorResult_int_2
 
 // @f4 0x1425ef250
-namespace ns_std_Move_UniquePtr {
 struct Element {
     void* ptr;
     void (*deleter)(void*);
@@ -145,7 +144,6 @@ extern "C" Element* std_Move_UniquePtr(Element* first, Element* last, Element* d
 
     return dest;
 }
-}   // namespace ns_std_Move_UniquePtr
 
 // @f4 0x1425ef2e0
 namespace ns_std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult {
@@ -358,7 +356,6 @@ void std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter(void* out, PINST* ptr)
 }   // namespace ns_std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425ef610
-namespace ns_std_shared_ptr_Resetp_ModuleDeleter {
 extern "C" {
     extern void* (*bnet_impl_Memory_s_allocator)(size_t);
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -406,10 +403,8 @@ void std_shared_ptr_Resetp_ModuleDeleter(void* out, HMODULE* ptr)
         throw;
     }
 }
-}   // namespace ns_std_shared_ptr_Resetp_ModuleDeleter
 
 // @f4 0x1425ef680
-namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base {
 class Control
 {
 public:
@@ -440,7 +435,6 @@ void SharedPtr::std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base(const SharedPtr
     object = newObject;
     control = newControl;
 }
-}   // namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base
 
 // @f4 0x1425ef6d0
 namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ref_count_base {
@@ -1089,7 +1083,6 @@ void std_allocator_traits_construct_bnet_BNetErrorResult_2(void* allocator, Entr
 }   // namespace ns_std_allocator_traits_construct_bnet_BNetErrorResult_2
 
 // @f4 0x1425effb0
-namespace ns_std_Wrap_alloc_destroy_BaseCallback {
 // A held resource and the routine that releases it.
 struct ReleasableResource
 {
@@ -1112,10 +1105,8 @@ void ResourceOwner::std_Wrap_alloc_destroy_BaseCallback(ReleasableResource* a_re
 		a_resource->m_data = 0;
 	}
 }
-}   // namespace ns_std_Wrap_alloc_destroy_BaseCallback
 
 // @f4 0x1425effe0
-namespace ns_std_allocator_traits_destroy_BaseCallback {
 struct CleanupObject
 {
     void* pointer;
@@ -1131,7 +1122,6 @@ void std_allocator_traits_destroy_BaseCallback(void* context, CleanupObject* obj
         release(object->pointer);
     object->pointer = NULL;
 }
-}   // namespace ns_std_allocator_traits_destroy_BaseCallback
 
 // @f4 0x1425f02f0
 namespace ns_stdext_make_checked_array_iterator_bnet_BNetErrorResult {
@@ -1214,7 +1204,6 @@ Triplet* stdext_checked_array_iterator_bnet_BNetErrorResult_ctor(Triplet* result
 }   // namespace ns_stdext_checked_array_iterator_bnet_BNetErrorResult_ctor
 
 // @f4 0x1425f1160
-namespace ns_std_shared_ptr_HINSTANCE_ctor_nullptr_t {
 extern "C" {
     void std_shared_ptr_HINSTANCE_Resetp_HINSTANCE(void* self, uint32_t param);
 }
@@ -1231,7 +1220,6 @@ void* std_shared_ptr_HINSTANCE_ctor_nullptr_t(void* self) {
     std_shared_ptr_HINSTANCE_Resetp_HINSTANCE(self, 0);
     return self;
 }
-}   // namespace ns_std_shared_ptr_HINSTANCE_ctor_nullptr_t
 
 // @f4 0x1425f1b50
 namespace ns_std_bad_weak_ptr_ctor_bad_weak_ptr {
@@ -1251,7 +1239,6 @@ extern "C" Cls* std_bad_weak_ptr_ctor_bad_weak_ptr(Cls* self, const void* other)
 }   // namespace ns_std_bad_weak_ptr_ctor_bad_weak_ptr
 
 // @f4 0x1425f1b80
-namespace ns_std_bad_weak_ptr_ctor_char {
 extern "C" {
     extern void* imp_0exception_std_QEAA_XZ;
     extern void* std_bad_weak_ptr_vftable;
@@ -1269,10 +1256,8 @@ extern "C" BadWeakPtr* std_bad_weak_ptr_ctor_char(BadWeakPtr* self)
     self->vtable = &std_bad_weak_ptr_vftable;
     return self;
 }
-}   // namespace ns_std_bad_weak_ptr_ctor_char
 
 // @f4 0x1425f5fb0
-namespace ns_std_Ptr_base_HINSTANCE_Assign_rv {
 // Reasoned: swaps two (first, second) pairs.
 struct std_Ptr_base_HINSTANCE_Assign_rv_Pair
 {
@@ -1289,7 +1274,6 @@ void std_Ptr_base_HINSTANCE_Assign_rv_Pair::std_Ptr_base_HINSTANCE_Assign_rv(std
         std::swap(first, other->first);
     }
 }
-}   // namespace ns_std_Ptr_base_HINSTANCE_Assign_rv
 
 // @f4 0x1425f5fe0
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Buy {
@@ -1418,7 +1402,6 @@ void std_Ptr_base_HINSTANCE_Decref(RefHolder* holder)
 }   // namespace ns_std_Ptr_base_HINSTANCE_Decref
 
 // @f4 0x1425f6190
-namespace ns_std_Ref_count_HINSTANCE_Delete_this {
 // An object destroyed through virtual 0x10.
 class std_Ref_count_HINSTANCE_Delete_this_Object
 {
@@ -1434,7 +1417,6 @@ void std_Ref_count_HINSTANCE_Delete_this(std_Ref_count_HINSTANCE_Delete_this_Obj
     if (object)
         object->Destroy(1);
 }
-}   // namespace ns_std_Ref_count_HINSTANCE_Delete_this
 
 // @f4 0x1425f61b0
 namespace ns_std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A {
@@ -1455,7 +1437,6 @@ void std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A(Object* objec
 }   // namespace ns_std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425f61e0
-namespace ns_std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter {
 // std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter: virtual function slot 1 of
 // ?$_Ref_count_del_alloc@PEAUHINSTANCE__@@U?$MemoryDeleter@PEAUHINSTANCE__@@@_impl@bnet@@V?$StdAllocator@X@34@@std
 // src: RTTI (owner symbol).  Destroys the held object when the control block is non-null,
@@ -1479,7 +1460,6 @@ void std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter(RefCountDelBloc
     }
     bnet_impl_detail_ToValue_ctor_helper_address(self);
 }
-}   // namespace ns_std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425f6210
 namespace ns_std_Ref_count_del_alloc_Delete_this_ModuleDeleter {
@@ -1500,7 +1480,6 @@ void std_Ref_count_del_alloc_Delete_this_ModuleDeleter(Object* object)
 }   // namespace ns_std_Ref_count_del_alloc_Delete_this_ModuleDeleter
 
 // @f4 0x1425f6240
-namespace ns_std_Ref_count_HINSTANCE_Destroy {
 void FreeDefaultAlignedAllocation(void* a_memory);
 
 // An object owning an aligned allocation at +0x10.
@@ -1518,7 +1497,6 @@ void AlignedOwner::std_Ref_count_HINSTANCE_Destroy()
 {
 	FreeDefaultAlignedAllocation(m_memory);
 }
-}   // namespace ns_std_Ref_count_HINSTANCE_Destroy
 
 // @f4 0x1425f6250
 namespace ns_std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A {
@@ -1593,7 +1571,6 @@ void std_Ref_count_del_alloc_Destroy_ModuleDeleter(Object* object)
 }   // namespace ns_std_Ref_count_del_alloc_Destroy_ModuleDeleter
 
 // @f4 0x1425f62c0
-namespace ns_std_vector_Destroy_BaseCallback {
 struct CallbackEntry
 {
     void *context;
@@ -1616,7 +1593,6 @@ void std_vector_Destroy_BaseCallback(void *owner, CallbackEntry *first, Callback
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_BaseCallback
 
 // @f4 0x1425f6390
 extern "C" void* bnet_impl_MemoryDeleter_SECURITY_FUNCTION_TABLE_A_RTTI_Type_Descriptor;
@@ -1664,13 +1640,10 @@ void* std_Ref_count_del_alloc_Get_deleter_ModuleDeleter(Object* object, const vo
 }   // namespace ns_std_Ref_count_del_alloc_Get_deleter_ModuleDeleter
 
 // @f4 0x1425f6450
-namespace ns_std_Ref_count_base_Get_deleter {
 // Returns zero.
 int std_Ref_count_base_Get_deleter() { return 0; }
-}   // namespace ns_std_Ref_count_base_Get_deleter
 
 // @f4 0x1425f6460
-namespace ns_std_Ref_count_base_Get_uses {
 struct Record
 {
     int unk00;
@@ -1681,32 +1654,25 @@ int std_Ref_count_base_Get_uses(const Record* record)
 {
     return record->unk08;
 }
-}   // namespace ns_std_Ref_count_base_Get_uses
 
 // @f4 0x1425f6470
-namespace ns_std_Vector_alloc_Getal_UniquePtr {
 void* std_Vector_alloc_Getal_UniquePtr(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_UniquePtr
 
 // @f4 0x1425f6480
-namespace ns_std_Vector_alloc_Getal_BNetErrorResult {
 // Returns its second argument unchanged.
 void* std_Vector_alloc_Getal_BNetErrorResult(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_BNetErrorResult
 
 // @f4 0x1425f6490
-namespace ns_std_Vector_alloc_Getal_uint64 {
 void* std_Vector_alloc_Getal_uint64(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_uint64
 
 // @f4 0x1425f64a0
 namespace ns_std_vector_Grow_to_OneToManyObserver {
@@ -1762,7 +1728,6 @@ extern "C" uint64_t std_vector_Grow_to_UniquePtr(Cls* self, uint64_t requested)
 }   // namespace ns_std_vector_Grow_to_UniquePtr
 
 // @f4 0x1425f6520
-namespace ns_std_vector_Grow_to_BNetErrorResult {
 size_t std_vector_Grow_to_BNetErrorResult(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 280);
@@ -1777,7 +1742,6 @@ size_t std_vector_Grow_to_BNetErrorResult(const uint8_t* const* vec, size_t coun
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_BNetErrorResult
 
 // @f4 0x1425f6580
 namespace ns_std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Grow_to {
@@ -1809,7 +1773,6 @@ size_t PointerVector::std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_
 }   // namespace ns_std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Grow_to
 
 // @f4 0x1425f65c0
-namespace ns_std_Ref_count_base_Incref {
 // Object with an intrusive reference count at 0x08.
 struct CountedObject
 {
@@ -1824,7 +1787,6 @@ void CountedObject::std_Ref_count_base_Incref()
 {
     _InterlockedIncrement(&refCount);
 }
-}   // namespace ns_std_Ref_count_base_Incref
 
 // @f4 0x1425f65d0
 namespace ns_std_Ref_count_base_Incref_nz {
@@ -1888,7 +1850,6 @@ void Range::std_uniform_real_param_type_Init(double a, double b)
 }   // namespace ns_std_uniform_real_param_type_Init
 
 // @f4 0x1425f6620
-namespace ns_std_Init_atomic_counter {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     int value;
@@ -1896,7 +1857,6 @@ struct Owner {
 
 // Stores the incoming value into the object's field.
 void std_Init_atomic_counter(Owner* self, int value) { self->value = value; }
-}   // namespace ns_std_Init_atomic_counter
 
 // @f4 0x1425f6630
 namespace ns_std_vector_Inside_OneToManyObserver {
@@ -1976,12 +1936,10 @@ Result Object::std_vector_Make_iter_BNetErrorResult(void* a_value)
 }   // namespace ns_std_vector_Make_iter_BNetErrorResult
 
 // @f4 0x1425f66d0
-namespace ns_std_vector_Orphan_range_OneToManyObserver {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_OneToManyObserver()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_OneToManyObserver
 
 // @f4 0x1425f66e0
 // Does nothing (an empty override or callback).
@@ -1990,20 +1948,16 @@ void std_vector_Orphan_range_UniquePtr()
 }
 
 // @f4 0x1425f66f0
-namespace ns_std_vector_Orphan_range_BNetErrorResult {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_BNetErrorResult()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_BNetErrorResult
 
 // @f4 0x1425f6700
-namespace ns_std_vector_Orphan_range_uint64 {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_uint64()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_uint64
 
 // @f4 0x1425f6710
 namespace ns_std_vector_Reallocate_OneToManyObserver {

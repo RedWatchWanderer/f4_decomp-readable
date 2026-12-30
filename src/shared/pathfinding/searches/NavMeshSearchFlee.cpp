@@ -60,7 +60,6 @@ extern "C" void NavMeshSearchFlee_dtor(Cls* self)
 }   // namespace ns_NavMeshSearchFlee_dtor
 
 // @f4 0x140789260
-namespace ns_NavMeshSearchFlee_BuildNodePath {
 extern float real_43800000;
 
 struct NiBound {
@@ -218,10 +217,8 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
     }
     return result;
 }
-}   // namespace ns_NavMeshSearchFlee_BuildNodePath
 
 // @f4 0x140789ef0
-namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchFlee {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -254,7 +251,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(co
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchFlee
 
 // @f4 0x140789f40
 namespace ns_NavMeshSearchFlee_scalar_deleting_dtor {

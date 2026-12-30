@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x1413b84b0
-namespace ns_GameScript_BindBGSTalkingActivatorTypeToScript {
 // src: STRING "TalkingActivator" (the script object type name it passes); reasoned name. It forwards the type id 0x1C and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
@@ -17,7 +16,6 @@ void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x1C, "TalkingActivator");
 }
-}   // namespace ns_GameScript_BindBGSTalkingActivatorTypeToScript
 
 // @f4 0x142ad8250
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings {

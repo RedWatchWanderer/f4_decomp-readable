@@ -8,7 +8,6 @@
 // @f4 0x140c890c0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_TelekinesisEffect_lambda_0804e018_operator_call {
 // The unit's float comparison mask table (the SDK declares it 16 byte aligned).
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TelekinesisEffect
@@ -45,6 +44,5 @@ int lambda_0804e018db01211287b2a60eebab23ea::operator()(const hkRefPtr<hknpBSMou
 
     return 0;
 }
-}   // namespace ns_TelekinesisEffect_lambda_0804e018_operator_call
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

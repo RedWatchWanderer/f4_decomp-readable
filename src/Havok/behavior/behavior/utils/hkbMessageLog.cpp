@@ -59,7 +59,6 @@ void hkbMessageLog_dtor(int64_t *self)
 }
 
 // @f4 0x141f2b0c0
-namespace ns_hkbMessageLog_getNumMessages {
 struct Node
 {
     unsigned int unk00;
@@ -74,7 +73,6 @@ unsigned int hkbMessageLog_getNumMessages(const Record* record)
 {
     return record->target->value;
 }
-}   // namespace ns_hkbMessageLog_getNumMessages
 
 // @f4 0x141f2b0d0
 uint64_t hkbMessageLog_getMessage(uint64_t *self,int i)

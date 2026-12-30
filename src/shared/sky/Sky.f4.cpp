@@ -2359,11 +2359,9 @@ SettingT<GameSettingCollection> fAuroraFadeOut("fAutoraFadeOut", 5.5f);
 }   // namespace ns_atexit_fAuroraFadeOut
 
 // @f4 0x142b70d50
-namespace ns_atexit_fAuroraFadeOutStart {
 // src: PC_PDB_2019 0x1429da9d0: fAuroraFadeOutStart. One definition, two functions: its dynamic initializer 0x1429da9d0 and its atexit
 // destructor 0x142b70d50.
 SettingT<GameSettingCollection> fAuroraFadeOutStart("fAuroraFadeOutStart", 5.0f);
-}   // namespace ns_atexit_fAuroraFadeOutStart
 
 // @f4 0x142b70d90
 // src: PC_PDB_2019 0x1429daa80: fLightingTransitionDuration. One definition, two functions: its dynamic initializer 0x1429daa80 and its atexit
@@ -2378,11 +2376,9 @@ SettingT<GameSettingCollection> fMasserAngleFadeEnd("fMasserAngleFadeEnd", 10.0f
 }   // namespace ns_atexit_fMasserAngleFadeEnd
 
 // @f4 0x142b70e10
-namespace ns_atexit_fMasserAngleFadeStart {
 // src: PC_PDB_2019 0x1429dab60: fMasserAngleFadeStart. One definition, two functions: its dynamic initializer 0x1429dab60 and its atexit
 // destructor 0x142b70e10.
 SettingT<GameSettingCollection> fMasserAngleFadeStart("fMasserAngleFadeStart", 5.0f);
-}   // namespace ns_atexit_fMasserAngleFadeStart
 
 // @f4 0x142b70e50
 namespace ns_atexit_fMasserAngleShadowEarlyFade {

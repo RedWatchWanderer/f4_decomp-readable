@@ -11,7 +11,6 @@ void finishLoadedObjecthknpConstraintCinfo()
 }
 
 // @f4 0x141a6a680
-namespace ns_cleanupLoadedObjecthknpConstraintCinfo {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
@@ -46,7 +45,6 @@ hkRefPtr::~hkRefPtr() {
     }
     m_pntr = nullptr;
 }
-}   // namespace ns_cleanupLoadedObjecthknpConstraintCinfo
 
 // @f4 0x142ae8480
 extern unsigned char hknpConstraintCinfoClass_Members[];

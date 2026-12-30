@@ -215,7 +215,6 @@ bool LocalHUDActionPointMeter::HUDActionPointMeter_CanBeVisible()
 }   // namespace ns_HUDActionPointMeter_CanBeVisible
 
 // @f4 0x140a03900
-namespace ns_HUDActionPointMeter_SetColor {
 extern float real_3f800000;
 
 class AnimationGraph;
@@ -242,7 +241,6 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(phonemes, 5, value);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(jaw, 5, value);
 }
-}   // namespace ns_HUDActionPointMeter_SetColor
 
 // @f4 0x140a03990
 namespace ns_HUDActionPointMeter_GetValueInfo {
@@ -333,7 +331,6 @@ void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
 }   // namespace ns_HUDActionPointMeter_SetPercent
 
 // @f4 0x140a03a70
-namespace ns_HUDActionPointMeter_ProcessEvent {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0xd0];
@@ -346,10 +343,8 @@ uint32_t HUDActionPointMeter_ProcessEvent(Record* record)
     record->flag = false;
     return 0;
 }
-}   // namespace ns_HUDActionPointMeter_ProcessEvent
 
 // @f4 0x140a03a80
-namespace ns_HUDActionPointMeter_lambda_19ec1712_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& other);
@@ -363,7 +358,6 @@ Handle32& Handle32::HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& oth
     value = other.value;
     return *this;
 }
-}   // namespace ns_HUDActionPointMeter_lambda_19ec1712_ctor
 
 // @f4 0x140a03a90
 namespace ns_HUDActionPointMeter_lambda_19ec1712_operator_call {
@@ -1939,7 +1933,6 @@ uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Ad
 }   // namespace ns_BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a056a0
-namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1959,7 +1952,6 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add(KeywordPointerAr
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a05700
 namespace ns_BSTArray_AddUninitialized_MeleeAttackJustReleasedEvent {
@@ -2173,7 +2165,6 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems(StringElementArray
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140a059c0
-namespace ns_BSTOptional_BSFixedStringCS_DestructValue {
 extern "C" {
     void BSFixedStringCS_dtor(void* param);
 }
@@ -2182,7 +2173,6 @@ void BSTOptional_BSFixedStringCS_DestructValue(void* param) {
     BSFixedStringCS_dtor(param);
     ((uint8_t*)param)[8] = 0;
 }
-}   // namespace ns_BSTOptional_BSFixedStringCS_DestructValue
 
 // @f4 0x140a059e0
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs {
@@ -2923,12 +2913,10 @@ void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_RegisterSink
 
 // @f4 0x140a06580
-namespace ns_HUDComponentBase_Reinitialize {
 // Does nothing (an empty override or callback).
 void HUDComponentBase_Reinitialize()
 {
 }
-}   // namespace ns_HUDComponentBase_Reinitialize
 
 // @f4 0x140a06590
 namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent {
@@ -2948,7 +2936,6 @@ void BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(void* storage, uint32_t fi
 }   // namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent
 
 // @f4 0x140a065f0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2962,7 +2949,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* sto
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
 // @f4 0x140a06650
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent {
@@ -2982,7 +2968,6 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(void* storage, ui
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent
 
 // @f4 0x140a066b0
-namespace ns_HUDMeter_SetForceVisible {
 // src: reasoned name. An object with a uint8_t field at +0x32c.
 struct FieldHolder_u8_32c {
     char unk00[0x32c];
@@ -2994,7 +2979,6 @@ void HUDMeter_SetForceVisible(FieldHolder_u8_32c* holder, uint8_t value)
 {
     holder->field = value;
 }
-}   // namespace ns_HUDMeter_SetForceVisible
 
 // @f4 0x140a066c0
 namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink {
@@ -3220,7 +3204,6 @@ void init_DEG_1_HUDActionPointMeter()
 }
 
 // @f4 0x142a77d80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActionPointMeter {
 extern unsigned char EmptyIdentifierSC_HUDActionPointMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3228,7 +3211,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActionPointMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActionPointMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActionPointMeter
 
 // @f4 0x142a77d90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter {

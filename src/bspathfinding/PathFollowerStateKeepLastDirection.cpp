@@ -59,7 +59,6 @@ void PathFollowerStateKeepLastDirection_dtor(DispatchObject* self)
 }
 
 // @f4 0x142569060
-namespace ns_PathFollowerStateKeepLastDirection_Init_float {
 struct QueryState
 {
     void* owner;
@@ -78,7 +77,6 @@ void QueryState::PathFollowerStateKeepLastDirection_Init_float(const __m128& que
     distance = queryDistance;
     context = queryContext;
 }
-}   // namespace ns_PathFollowerStateKeepLastDirection_Init_float
 
 // @f4 0x142569080
 // Stores a 16-byte vector into the object's member at offset 0x10.
@@ -88,7 +86,6 @@ void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* value)
 }
 
 // @f4 0x142569210
-namespace ns_PathFollowerStateKeepLastDirection_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class KeepDirectionSaveStream {
 public:
@@ -129,7 +126,6 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     uint32_t id = ids->GetID(state->target);
     stream->WriteUInt32(id);
 }
-}   // namespace ns_PathFollowerStateKeepLastDirection_SaveGame
 
 // @f4 0x142569290
 namespace ns_PathFollowerStateKeepLastDirection_LoadGame {

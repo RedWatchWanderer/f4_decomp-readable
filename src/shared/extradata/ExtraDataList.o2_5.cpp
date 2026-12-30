@@ -6,7 +6,6 @@
 #include "BSExtraData.h"
 
 // @f4 0x14008b010
-namespace ns_ExtraDataList_GetOwnerAsNPC {
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 const BSExtraData* ExtraDataList_GetExtraData(const class ExtraDataList* apList, uint8_t aeType);
@@ -81,4 +80,3 @@ TESNPC* ExtraDataList::GetOwnerAsNPC() const
     }
     return pNPC;
 }
-}   // namespace ns_ExtraDataList_GetOwnerAsNPC

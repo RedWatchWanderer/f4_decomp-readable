@@ -11,7 +11,6 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140738ec0
-namespace ns_BSTempEffectWeaponBlood_GetEffectForWeapon {
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -170,7 +169,6 @@ BSTempEffectWeaponBlood *BSTempEffectWeaponBlood::GetEffectForWeapon(NiAVObject 
   }
   return peffect;
 }
-}   // namespace ns_BSTempEffectWeaponBlood_GetEffectForWeapon
 
 // @f4 0x142bbd5f0
 // src: PC_PDB_2019 0x142a642d0: fWeaponBloodAlphaToRGBScale. One definition, two functions: its dynamic initializer 0x142a642d0 and its atexit

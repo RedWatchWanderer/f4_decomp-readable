@@ -6,7 +6,6 @@
 
 // @f4 0x141578420
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpSphereShape_buildSurfaceGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hknpShapeProperties;
@@ -160,5 +159,4 @@ hkResult hknpSphereShape::buildSurfaceGeometry(const hknpShape::BuildSurfaceGeom
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hknpSphereShape_buildSurfaceGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

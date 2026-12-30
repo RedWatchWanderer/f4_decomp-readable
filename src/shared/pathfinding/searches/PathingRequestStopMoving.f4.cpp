@@ -12,7 +12,6 @@
 #include "types/BSPathingGoal.h"
 
 // @f4 0x140798ff0
-namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
@@ -89,4 +88,3 @@ BSPathingRequest* BSTDerivedCreator<PathingRequestStopMoving, BSPathingRequest>:
 {
     return new PathingRequestStopMoving;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Create

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413a4e20
-namespace ns_GameScript_BindActorValueTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,25 +18,20 @@ void GameScript_BindActorValueTypeToScript(Holder* holder)
 {
     holder->sink->Report(98, "ActorValue");
 }
-}   // namespace ns_GameScript_BindActorValueTypeToScript
 
 // @f4 0x1413a4e40
-namespace ns_GameScript_BindActorValueToScript {
 // Does nothing (an empty override or callback).
 void GameScript_BindActorValueToScript()
 {
 }
-}   // namespace ns_GameScript_BindActorValueToScript
 
 // @f4 0x1413a4e50
-namespace ns_BGSActorValueBindings_lambda_3be798f6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSActorValueBindings_lambda_3be798f6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSActorValueBindings_lambda_3be798f6_ctor
 
 // @f4 0x1413a4e60
 namespace ns_BGSActorValueBindings_lambda_3be798f6_operator_call {

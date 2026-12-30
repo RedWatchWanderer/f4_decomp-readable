@@ -415,7 +415,6 @@ void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _Fi
 }   // namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x140271f70
-namespace ns_std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // Max-heap upward sift helper matching std::_Push_heap with strcmp comparator.
 void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, __int64 hole, __int64 top, const char*&& val)
 {
@@ -426,7 +425,6 @@ void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
     }
     first[hole] = val;
 }
-}   // namespace ns_std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x140272020
 namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar {
@@ -482,7 +480,6 @@ void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _Firs
 }   // namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x1402722d0
-namespace ns_std_vector_char_std_allocator_char_Umove_char_Timer {
 // src: moves a range of eight-byte entries and returns the end of the destination range.
 uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
 {
@@ -490,7 +487,6 @@ uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uin
     uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
     return copied + count;
 }
-}   // namespace ns_std_vector_char_std_allocator_char_Umove_char_Timer
 
 // @f4 0x1402725e0
 namespace ns_std_Uninit_move_char_char_char_Timer {
@@ -1593,13 +1589,11 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(Container* self)
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_Timer
 
 // @f4 0x140273890
-namespace ns_std_vector_char_std_allocator_char_Xlen_Timer {
 // src: the executable passes "vector<T> too long" to the Visual C++ runtime.
 void ReportVectorLengthError()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_char_std_allocator_char_Xlen_Timer
 
 // @f4 0x1402738b0
 namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Timer {
@@ -2591,7 +2585,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer
 
 // @f4 0x1429be390
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Timer {
 extern unsigned char EmptyIdentifierSC_Timer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2599,7 +2592,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Timer()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Timer, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Timer
 
 // @f4 0x1429be3a0
 namespace ns_init_NVFlex_timeStack {

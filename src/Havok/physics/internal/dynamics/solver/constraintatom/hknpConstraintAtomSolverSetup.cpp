@@ -27,7 +27,6 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1418f6eb0
-namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_ctor {
 struct Object;
 
 struct Object
@@ -47,7 +46,6 @@ Object* hknpConstraintAtomSolverSetup_ConstraintStates_ctor(Object* apArg1)
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_ctor
 
 // @f4 0x1418f6ed0
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate {

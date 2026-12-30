@@ -6,7 +6,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x14144f010
-namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings {
 struct _14144f010_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -149,7 +148,6 @@ _14144f010_Variable* BindScriptObject_14144f010(_14144f010_Variable* out, void* 
     }
     return out;
 }
-}   // namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings
 
 // @f4 0x14144f240
 namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings {

@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14070d8a0
-namespace ns_BGSProcedureUseMagic_lambda_3dd6173c_operator_call {
 // A point (NiPoint3).
 struct D8A0Point {
     float x;   // 00
@@ -305,4 +304,3 @@ uint32_t BGSProcedureUseMagic_lambda_3dd6173c_operator_call(D8A0Capture* capture
     }
     return keepGoing;
 }
-}   // namespace ns_BGSProcedureUseMagic_lambda_3dd6173c_operator_call

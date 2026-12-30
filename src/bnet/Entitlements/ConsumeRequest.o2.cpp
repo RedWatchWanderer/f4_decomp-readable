@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x142672e70
-namespace ns_bnet_Entitlements_ConsumeRequest_dtor {
 struct Member_142672e70 {
     ~Member_142672e70();   // 0x14260c2a0
 };
@@ -32,4 +31,3 @@ HttpRequest_142672e70::~HttpRequest_142672e70() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Entitlements_ConsumeRequest_dtor

@@ -430,7 +430,6 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 }   // namespace ns_StimpakEffect_scalar_deleting_dtor
 
 // @f4 0x140c84cc0
-namespace ns_StimpakEffect_Finish {
 // Reasoned: runs the update only while the flag at 0xb8 is clear.
 struct StimpakEffect_Finish_Object
 {
@@ -446,7 +445,6 @@ void StimpakEffect_Finish_Object::StimpakEffect_Finish()
     if (!disabled)
         ValueModifierEffect_Finish();
 }
-}   // namespace ns_StimpakEffect_Finish
 
 // @f4 0x140c84cd0
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
@@ -522,7 +520,6 @@ StimpakEffect* StimpakEffect_Instantiate(void* a, void* b, void* c)
 }   // namespace ns_StimpakEffect_Instantiate
 
 // @f4 0x140c84dd0
-namespace ns_StimpakEffect_LoadGame {
 void DualValueModifierEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 
@@ -536,7 +533,6 @@ void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0xB8), 1, 1);
     }
 }
-}   // namespace ns_StimpakEffect_LoadGame
 
 // @f4 0x140c84e20
 namespace ns_StimpakEffect_ModifyActorValue {
@@ -655,7 +651,6 @@ void LocalStimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float af
 }   // namespace ns_StimpakEffect_ModifyActorValue
 
 // @f4 0x140c84f10
-namespace ns_StimpakEffect_SaveGame {
 extern "C" void DualValueModifierEffect_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -682,7 +677,6 @@ extern "C" void StimpakEffect_SaveGame(Cls* self, Vec* vec)
     vec->data[vec->size] = value;
     vec->size = newSize;
 }
-}   // namespace ns_StimpakEffect_SaveGame
 
 // @f4 0x142a98aa0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect {
@@ -705,7 +699,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stimpa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect
 
 // @f4 0x142a98ad0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StimpakEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -713,7 +706,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StimpakEffect
 
 // @f4 0x142a98ae0
 void atexit_atonexit(void (*)());
@@ -782,7 +774,6 @@ void init_DEG_1_StimpakEffect()
 }   // namespace ns_init_DEG_1_StimpakEffect
 
 // @f4 0x142a98b80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StimpakEffect {
 extern unsigned char EmptyIdentifierSC_StimpakEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -790,7 +781,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StimpakEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StimpakEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StimpakEffect
 
 // @f4 0x142a98b90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect {
@@ -864,7 +854,6 @@ void init_bhkConvert_vHk2BSScaleSC_StimpakEffect()
 }
 
 // @f4 0x142bd61a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -879,7 +868,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect
 
 // @f4 0x142bd6200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect {

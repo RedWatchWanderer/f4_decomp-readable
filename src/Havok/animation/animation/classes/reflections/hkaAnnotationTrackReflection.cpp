@@ -33,7 +33,6 @@ void cleanupLoadedObjecthkaAnnotationTrack(void)
 }
 
 // @f4 0x141a68db0
-namespace ns_hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141a68db0  hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase<hkaAnnotationTrack::Annotation>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor
 {
@@ -43,10 +42,8 @@ struct hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor
 hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor::hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor
 
 // @f4 0x141a68dc0
-namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_ctor {
 // src: PC_PDB_2019 0x141a68dc0  hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase<hkaAnnotationTrack::Annotation>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkaAnnotationTrack_Annotation_ctor
 {
@@ -56,7 +53,6 @@ struct hkArrayBase_hkaAnnotationTrack_Annotation_ctor
 hkArrayBase_hkaAnnotationTrack_Annotation_ctor::hkArrayBase_hkaAnnotationTrack_Annotation_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_ctor
 
 // @f4 0x141a68dd0
 namespace ns_hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag {

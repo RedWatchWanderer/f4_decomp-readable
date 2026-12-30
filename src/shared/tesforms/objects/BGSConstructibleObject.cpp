@@ -36,7 +36,6 @@
 #include "types/ContainerItemExtra.h"
 
 // @f4 0x1402e74c0
-namespace ns_BGSConstructibleObject_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,10 +49,8 @@ PairB220* BGSConstructibleObject_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSConstructibleObject_lambda_3763db3e_ctor
 
 // @f4 0x1402e74e0
-namespace ns_BGSConstructibleObject_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -76,17 +73,14 @@ bool HolderStub::BGSConstructibleObject_lambda_3763db3e_operator_call(void **ite
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSConstructibleObject_lambda_3763db3e_operator_call
 
 // @f4 0x1402e7520
-namespace ns_BGSConstructibleObject_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSConstructibleObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSConstructibleObject_lambda_3917b636_ctor
 
 // @f4 0x1402e7530
 namespace ns_BGSConstructibleObject_lambda_3917b636_operator_call {
@@ -125,7 +119,6 @@ bool BGSConstructibleObject_lambda_4b841932_operator_call(void* context, Managed
 }   // namespace ns_BGSConstructibleObject_lambda_4b841932_operator_call
 
 // @f4 0x1402e75f0
-namespace ns_BGSConstructibleObject_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -149,7 +142,6 @@ int BGSConstructibleObject_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     }
     return true;
 }
-}   // namespace ns_BGSConstructibleObject_lambda_b4f61d57_operator_call
 
 // @f4 0x1402e7650
 namespace ns_BGSConstructibleObject_lambda_8070c6ed_operator_call {
@@ -2015,7 +2007,6 @@ bool BGSConstructibleObject_lambda_c1c634d1_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_BGSConstructibleObject_lambda_c1c634d1_helper_func_cdecl
 
 // @f4 0x1402e8f30
-namespace ns_BSCRC32_CRC_BGSConstructibleObject {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2027,7 +2018,6 @@ uint32_t BSCRC32_CRC_BGSConstructibleObject(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSConstructibleObject
 
 // @f4 0x1402e8f50
 namespace ns_BSCRC32_CRC_BGSConstructibleObject_BSIntToType {
@@ -2051,7 +2041,6 @@ uint32_t BSCRC32_CRC_BGSConstructibleObject_BSIntToType(Key** key, int flags, Co
 }   // namespace ns_BSCRC32_CRC_BGSConstructibleObject_BSIntToType
 
 // @f4 0x1402e8f70
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2100,7 +2089,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject
 
 // @f4 0x1402e9160
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder {
@@ -2355,7 +2343,6 @@ bool Map::BSTScatterTableKernel_GetAt_BGSConstructibleObject(Node* buckets, uint
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject
 
 // @f4 0x1402e94f0
-namespace ns_TESFile_GetChunkFormID_BGSArtObject {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
 extern "C" bool TESFile_GetChunkFormID_BGSArtObject(void* self, uint64_t* out)
@@ -2367,7 +2354,6 @@ extern "C" bool TESFile_GetChunkFormID_BGSArtObject(void* self, uint64_t* out)
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkFormID_BGSArtObject
 
 // @f4 0x1402e9550
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
@@ -2878,7 +2864,6 @@ template void InstantiateVtable<BGSConstructibleObject>();
 }   // namespace ns_BGSConstructibleObject_vector_deleting_dtor_2
 
 // @f4 0x1402e9ef0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSArtObject {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2900,7 +2885,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSArtObject(void** self, uint32
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSArtObject
 
 // @f4 0x1402e9f40
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -3374,35 +3358,28 @@ void* RecipeFinder_QFound(UnkObject* self) {
 }   // namespace ns_RecipeFinder_QFound
 
 // @f4 0x1402ea6b0
-namespace ns_ComponentFinder_QHasRequired {
 struct Obj {
     char m_pad_0x0[0x1c];
     int m_value;
 };
 
 bool ComponentFinder_QHasRequired(Obj* self) { return self->m_value == 0; }
-}   // namespace ns_ComponentFinder_QHasRequired
 
 // @f4 0x1402ea6c0
-namespace ns_BSTScatterTableDefaultKVStorage_BGSConstructibleObject_BGSArtObject_QKey {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_BGSConstructibleObject_BGSArtObject_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSConstructibleObject_BGSArtObject_QKey
 
 // @f4 0x1402ea6d0
-namespace ns_BSTScatterTableEntry_QKey_BGSConstructibleObject {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableEntry_QKey_BGSConstructibleObject(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSConstructibleObject
 
 // @f4 0x1402ea6e0
-namespace ns_ComponentFinder_QStillNeeded {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[28];
@@ -3411,10 +3388,8 @@ struct Owner {
 
 // Reads the value through argument 1.
 int ComponentFinder_QStillNeeded(Owner* p) { return p->value; }
-}   // namespace ns_ComponentFinder_QStillNeeded
 
 // @f4 0x1402ea6f0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSConstructibleObject {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSArtObject[];
@@ -3423,7 +3398,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSConstructibleObject()
 {
     return BSTScatterTableKernel_deadbeef_BGSArtObject;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSConstructibleObject
 
 // @f4 0x1402ea700
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSConstructibleObject {
@@ -3673,7 +3647,6 @@ void init_DEG_1_BGSConstructibleObject()
 }   // namespace ns_init_DEG_1_BGSConstructibleObject
 
 // @f4 0x1429c12e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSConstructibleObject {
 extern unsigned char EmptyIdentifierSC_BGSConstructibleObject[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3681,7 +3654,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSConstructibleObject()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSConstructibleObject, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSConstructibleObject
 
 // @f4 0x1429c12f0
 namespace ns_init_NukaColaRecipe_DO {
@@ -3879,7 +3851,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConstructibleObject()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConstructibleObject
 
 // @f4 0x142b629a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructibleObject {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -3898,7 +3869,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructibleObject
 
 // @f4 0x142b62a40
 namespace ns_atexit_CraftedItemDLC03_DO {

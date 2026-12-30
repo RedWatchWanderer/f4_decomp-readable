@@ -374,7 +374,6 @@ float ValidPortalLink::CalculateScore()
 
 // @f4 0x1424e4db0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_CanBreakEdgeNearPoint {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 namespace {
@@ -425,5 +424,4 @@ bool CanBreakEdgeNearPoint(const NiPoint3A& arPoint, const NiPoint3A& arSegmentS
     return true;
 }
 }
-}   // namespace ns_CanBreakEdgeNearPoint
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

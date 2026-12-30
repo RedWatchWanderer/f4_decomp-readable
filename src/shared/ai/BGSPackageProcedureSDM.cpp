@@ -30,7 +30,6 @@
 #include "types/BGSProcedureDoneExecState.h"
 
 // @f4 0x1406b2da0
-namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -44,10 +43,8 @@ PairB220* BGSPackageProcedureSDM_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_ctor
 
 // @f4 0x1406b2dc0
-namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -70,17 +67,14 @@ bool HolderStub::BGSPackageProcedureSDM_lambda_3763db3e_operator_call(void **ite
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_operator_call
 
 // @f4 0x1406b2e00
-namespace ns_BGSPackageProcedureSDM_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSPackageProcedureSDM_lambda_3917b636_ctor
 
 // @f4 0x1406b2e10
 namespace ns_BGSPackageProcedureSDM_lambda_3917b636_operator_call {
@@ -1057,9 +1051,7 @@ void BGSPackageProcedureSDM_KillSDM()
 }   // namespace ns_BGSPackageProcedureSDM_KillSDM
 
 // @f4 0x1406b54c0
-namespace ns_BGSPackageProcedureSDM_lambda_132ad914_ctor {
 void* BGSPackageProcedureSDM_lambda_132ad914_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSPackageProcedureSDM_lambda_132ad914_ctor
 
 // @f4 0x1406b54d0
 namespace ns_BGSPackageProcedureSDM_lambda_132ad914_operator_call {
@@ -1240,7 +1232,6 @@ int BGSPackageProcedureSDM_lambda_ed48c094_operator_call(TypeMatcher* matcher, F
 }   // namespace ns_BGSPackageProcedureSDM_lambda_ed48c094_operator_call
 
 // @f4 0x1406b5880
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1280,7 +1271,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM
 
 // @f4 0x1406b58f0
 namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeExecState {
@@ -4308,7 +4298,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t a, con
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem
 
 // @f4 0x1406b8510
-namespace ns_BGSProcedureDialogueExecState_ctor {
 extern "C" void* BGSProcedureDialogueExecState_vftable;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BGSTopicSubtypeUnion_ctor(void* self);
@@ -4333,7 +4322,6 @@ extern "C" BGSProcedureDialogueExecState* BGSProcedureDialogueExecState_ctor(BGS
     self->bCompleted = 0;
     return self;
 }
-}   // namespace ns_BGSProcedureDialogueExecState_ctor
 
 // @f4 0x1406b8610
 namespace ns_BGSProcedureTreeBranch_ctor {
@@ -10288,7 +10276,6 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }   // namespace ns_IProcedureTreeItem_scalar_deleting_dtor
 
 // @f4 0x1406bd0b0
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedureSDM {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -10308,7 +10295,6 @@ uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedu
     }
     return index;
 }
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedureSDM
 
 // @f4 0x1406bd110
 namespace ns_BGSProcedureTreeBranch_AddChild {
@@ -10418,7 +10404,6 @@ void BGSProcedureDoneExecState::CleanUp()
 }   // namespace ns_BGSProcedureDoneExecState_CleanUp
 
 // @f4 0x1406bd210
-namespace ns_BGSProcedureTreeOneChildExecState_CleanUp {
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -10435,7 +10420,6 @@ void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
     object->Unknown08();
   }
 }
-}   // namespace ns_BGSProcedureTreeOneChildExecState_CleanUp
 
 // @f4 0x1406bd230
 namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp {
@@ -12197,7 +12181,6 @@ void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destr
 
 // @f4 0x1406be310
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
@@ -12208,12 +12191,10 @@ void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLoc
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be330
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
@@ -12224,12 +12205,10 @@ void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be350
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
@@ -12240,12 +12219,10 @@ void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be370
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
@@ -12256,12 +12233,10 @@ void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be390
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12272,12 +12247,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTre
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be3b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureActivateExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12288,12 +12261,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTr
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureActivateExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be3d0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12304,12 +12275,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IPro
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be3f0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12320,12 +12289,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTr
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be410
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDoneExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12336,12 +12303,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeEx
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDoneExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be430
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEatExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12352,12 +12317,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEatExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be450
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEscortExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12368,12 +12331,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTree
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEscortExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be470
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFindExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12384,12 +12345,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeEx
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFindExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be490
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFleeExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12400,12 +12359,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeEx
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFleeExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be4b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12416,12 +12373,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedure
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be4d0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFollowExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12432,12 +12387,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTree
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFollowExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be4f0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureGuardExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12448,12 +12401,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureGuardExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be510
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12464,12 +12415,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureT
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be530
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12480,12 +12429,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedu
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be550
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoverExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12496,12 +12443,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoverExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be570
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12512,12 +12457,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedur
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be590
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12528,12 +12471,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedure
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be5b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12544,12 +12485,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be5d0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12560,12 +12499,10 @@ void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTree
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be5f0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12576,12 +12513,10 @@ void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTr
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be610
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureRangeExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12592,12 +12527,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureRangeExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be630
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12608,12 +12541,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTre
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be650
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSayExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12624,12 +12555,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSayExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be670
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12640,12 +12569,10 @@ void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTr
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406be690
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
@@ -12656,5 +12583,4 @@ void BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState(void*, IProcedureTr
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")

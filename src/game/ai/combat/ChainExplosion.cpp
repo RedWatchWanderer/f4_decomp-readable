@@ -63,7 +63,6 @@ bool ChainExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_ChainExplosion_lambda_4b841932_operator_call
 
 // @f4 0x140d204a0
-namespace ns_ChainExplosion_Initialize {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void Explosion_Manager_Add(void*, void*);
 
@@ -71,7 +70,6 @@ void ChainExplosion_Initialize(void* apArg1)
 {
     Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_Explosion, apArg1);
 }
-}   // namespace ns_ChainExplosion_Initialize
 
 // @f4 0x140d20770
 namespace ns_ChainExplosion_LoadGame {
@@ -188,7 +186,6 @@ void ChainExplosion::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_ChainExplosion_LoadGame
 
 // @f4 0x140d208a0
-namespace ns_ChainExplosion_InitLoadGame {
 void Explosion_InitLoadGame();
 
 void ChainExplosion_InitLoadGame(void)
@@ -196,10 +193,8 @@ void ChainExplosion_InitLoadGame(void)
     Explosion_InitLoadGame();
     return;
 }
-}   // namespace ns_ChainExplosion_InitLoadGame
 
 // @f4 0x140d208b0
-namespace ns_ChainExplosion_FinishLoadGame {
 void Explosion_FinishLoadGame();
 
 void ChainExplosion_FinishLoadGame(void)
@@ -207,7 +202,6 @@ void ChainExplosion_FinishLoadGame(void)
     Explosion_FinishLoadGame();
     return;
 }
-}   // namespace ns_ChainExplosion_FinishLoadGame
 
 // @f4 0x140d208c0
 namespace ns_ChainExplosion_Revert {
@@ -446,7 +440,6 @@ bool ChainExplosion_lambda_98aadadc_helper_func_cdecl(void* apArg)
 }   // namespace ns_ChainExplosion_lambda_98aadadc_helper_func_cdecl
 
 // @f4 0x140d214a0
-namespace ns_Find_BeamProjectileImpactEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -461,7 +454,6 @@ int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array,
     }
     return index;
 }
-}   // namespace ns_Find_BeamProjectileImpactEvent_ArrayEqualFunctor
 
 // @f4 0x140d214f0
 namespace ns_Find_BSTEventSink_BeamProjectileImpactEvent {
@@ -591,7 +583,6 @@ bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5
 
 // @f4 0x140d21700
-namespace ns_BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5 {
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
@@ -623,7 +614,6 @@ void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(LocalBG
             ref->DeleteThis();
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5
 
 // @f4 0x140d217b0
 namespace ns_ConcreteExplosionFactory_ChainExplosion_1_ctor {
@@ -723,7 +713,6 @@ void* ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor(Object* apA
 }   // namespace ns_ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor
 
 // @f4 0x140d219c0
-namespace ns_ActorTargetCheck_scalar_deleting_dtor_ChainExplosion {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -746,7 +735,6 @@ void* ActorTargetCheck_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_ActorTargetCheck_scalar_deleting_dtor_ChainExplosion
 
 // @f4 0x140d21a10
 namespace ns_ChainExplosion_scalar_deleting_dtor {
@@ -1223,7 +1211,6 @@ void init_DEG_1_ChainExplosion()
 }   // namespace ns_init_DEG_1_ChainExplosion
 
 // @f4 0x142a9ec50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion {
 extern unsigned char EmptyIdentifierSC_ChainExplosion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1231,7 +1218,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ChainExplosion, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion
 
 // @f4 0x142a9ecc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ChainExplosion {
@@ -1329,7 +1315,6 @@ void init_bhkConvert_vHk2BSScaleSC_ChainExplosion()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ChainExplosion
 
 // @f4 0x142bd9410
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChainExplosion {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1344,7 +1329,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChainExplosion
 
 // @f4 0x142bd94e0
 namespace ns_atexit_sDefaultChainExplosionFactory {

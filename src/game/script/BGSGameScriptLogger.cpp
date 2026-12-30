@@ -62,7 +62,6 @@ GameScript::Logger::~Logger() throw()
 }   // namespace ns_GameScript_Logger_dtor
 
 // @f4 0x14131bb70
-namespace ns_GameScript_Logger_Flush {
 struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
 Obj* GameScript_Logger_GetLog();
 void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
@@ -73,7 +72,6 @@ void GameScript_Logger_Flush()
     if (p)
         BSLog_FlushBuffer(p, p->f28, true);
 }
-}   // namespace ns_GameScript_Logger_Flush
 
 // @f4 0x14131bba0
 namespace ns_GameScript_Logger_PostErrorImpl {

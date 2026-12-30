@@ -6,7 +6,6 @@
 
 // @f4 0x141982370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkgpConvexHullImpl_flushPending {
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
 
 class hkFourTransposedPointsf
@@ -494,5 +493,4 @@ bool hkgpConvexHullImpl::flushPending()
 	}
 	return found;
 }
-}   // namespace ns_hkgpConvexHullImpl_flushPending
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

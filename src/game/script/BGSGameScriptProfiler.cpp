@@ -732,7 +732,6 @@ void __fastcall LocalTarget(Obj_1343ef0* self, uint32_t a2, uint32_t a3, void* a
 }   // namespace ns_GameScript_Profiler_StackFramePopQueued
 
 // @f4 0x141344ab0
-namespace ns_GameScript_FixupFilename {
 // GameScript_FixupFilename
 void GameScript_FixupFilename(char* name, uint32_t length)
 {
@@ -747,7 +746,6 @@ void GameScript_FixupFilename(char* name, uint32_t length)
         }
     }
 }
-}   // namespace ns_GameScript_FixupFilename
 
 // @f4 0x141344ca0
 namespace ns_BGSGameScriptProfiler_lambda_9744c104_operator_call {
@@ -2144,7 +2142,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor(void* apArg1, voi
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor
 
 // @f4 0x141346560
-namespace ns_BSTScatterTableEntry_ctor_BSLog {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -2163,7 +2160,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSLog(uint64_t a, const void* s, c
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSLog
 
 // @f4 0x1413465e0
 namespace ns_BSTTuple_BSFixedString_unsigned_int64_ctor_BGSGameScriptProfiler {
@@ -2907,7 +2903,6 @@ void* BSTScatterTableHeapAllocator_Allocate_uint64_BSLog(ArrayAllocator*, uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSLog
 
 // @f4 0x1413474e0
-namespace ns_BSScript_Object_BoundCObjectToString {
 extern "C" void* BSScript_Object_GetHandle(void* self);
 extern "C" void* BSScript_Object_pHandlePolicy;
 
@@ -2920,7 +2915,6 @@ extern "C" void BSScript_Object_BoundCObjectToString(void* self, void* arg)
     void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x78);
     reinterpret_cast<void(*)(void*, void*, void*)>(fn)(target, result, arg);
 }
-}   // namespace ns_BSScript_Object_BoundCObjectToString
 
 // @f4 0x141347520
 namespace ns_GameScript_ProfileCallQueryTranslator_CallQuery {
@@ -3552,7 +3546,6 @@ void* GameScript_RawProfileCallQuery_GetScriptName(UnkObject* self) {
 }   // namespace ns_GameScript_RawProfileCallQuery_GetScriptName
 
 // @f4 0x141347ee0
-namespace ns_GameScript_ProfileCallQueryTranslator_GetSelfVariable {
 extern "C" {
     void GameScript_ProfileCallQueryTranslator_CallQuery(void* param1);
     void BSScript_Variable_Assign(void* param1, void* param2);
@@ -3569,7 +3562,6 @@ void GameScript_ProfileCallQueryTranslator_GetSelfVariable(void* self, void* ark
 
     BSScript_Variable_Assign(arg_rcx, arg_rdx);
 }
-}   // namespace ns_GameScript_ProfileCallQueryTranslator_GetSelfVariable
 
 // @f4 0x141347f10
 namespace ns_GameScript_RawProfileCallQuery_GetSelfVariable {
@@ -3610,7 +3602,6 @@ void* GameScript_RawProfileCallQuery_GetStateName(UnkObject* self) {
 }   // namespace ns_GameScript_RawProfileCallQuery_GetStateName
 
 // @f4 0x141347f50
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3621,7 +3612,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(void
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler
 
 // @f4 0x141347f70
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(void* rcx, uint64_t rdx, uint32_t r8) {
@@ -3636,7 +3626,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(vo
 }
 
 // @f4 0x141347f90
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3647,10 +3636,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler
 
 // @f4 0x141347fb0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3661,10 +3648,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2
 
 // @f4 0x141347fd0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3675,10 +3660,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler
 
 // @f4 0x141347ff0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3689,34 +3672,27 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2
 
 // @f4 0x141348010
-namespace ns_BSTScatterTableKernel_HashToIndex_BSLog_BSTScatterTableHeapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSLog_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSLog_BSTScatterTableHeapAllocator
 
 // @f4 0x141348020
-namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BSLog {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSLog(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BSLog
 
 // @f4 0x141348030
-namespace ns_BSTScatterTableKernel_HashToIndex_uint64_BSLog {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_uint64_BSLog(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_uint64_BSLog
 
 // @f4 0x141348040
 namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_Init {
@@ -3737,7 +3713,6 @@ void InitializeFields28And30(uint8_t* fields) {
 }   // namespace ns_BSStringT_char_37_FixedLengthMemoryManagementPol_Init
 
 // @f4 0x141348060
-namespace ns_BSTScatterTableKernel_InitializeTable_uint_BSLog {
 struct ArrayObject
 {
     int32_t unk0;
@@ -3759,7 +3734,6 @@ void BSTScatterTableKernel_InitializeTable_uint_BSLog(ArrayObject* obj, void** d
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_uint_BSLog
 
 // @f4 0x141348080
 namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_BSLog {
@@ -3816,12 +3790,10 @@ void Table::BSTScatterTableKernel_InitializeTable_uint64_BSLog(Entry* a_entries)
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_uint64_BSLog
 
 // @f4 0x1413480c0
-namespace ns_BSTArray_MoveItems_BSFixedString_uint64 {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
 }
-}   // namespace ns_BSTArray_MoveItems_BSFixedString_uint64
 
 // @f4 0x1413480f0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSLog {
@@ -3848,52 +3820,40 @@ void BSTScatterTableKernel_NoOpFunctor_uint64_BSLog()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSLog
 
 // @f4 0x141348120
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSLog_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSLog_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSLog_QKey
 
 // @f4 0x141348130
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_QKey {
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_QKey
 
 // @f4 0x141348140
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSLog_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_BSLog_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSLog_QKey
 
 // @f4 0x141348150
-namespace ns_BSTScatterTableEntry_QKey_uint_BSLog {
 void* BSTScatterTableEntry_QKey_uint_BSLog(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BSLog
 
 // @f4 0x141348160
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSLog {
 void* BSTScatterTableEntry_QKey_BSFixedString_BSLog(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSLog
 
 // @f4 0x141348170
-namespace ns_BSTScatterTableEntry_QKey_uint64_BSLog {
 void* BSTScatterTableEntry_QKey_uint64_BSLog(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSLog
 
 // @f4 0x141348180
 namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_QMaxLength {
@@ -3952,7 +3912,6 @@ int BSTHashMapBase_QSize_uint64_BSLog(Obj* self) { return self->m_a - self->m_b;
 }   // namespace ns_BSTHashMapBase_QSize_uint64_BSLog
 
 // @f4 0x1413481c0
-namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSLog {
 // Counter of total and used slots.
 struct SlotCounter
 {
@@ -3968,10 +3927,8 @@ uint32_t SlotCounter::BSTScatterTableBase_QSizeImpl_BSFixedString_BSLog() const
 {
     return total - used;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSLog
 
 // @f4 0x1413481d0
-namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSLog {
 struct Record
 {
     unsigned int unk00;
@@ -3982,10 +3939,8 @@ unsigned int BSTScatterTableBase_QSizeImpl_uint64_BSLog(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSLog
 
 // @f4 0x1413481e0
-namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_QString {
 // BSStringT_char_36_FixedLengthMemoryManagementPol_QString: returns the name string stored at +0x28, or "" when none is set.
 
 struct NamedEntry
@@ -4000,7 +3955,6 @@ const char* NamedEntry::BSStringT_char_36_FixedLengthMemoryManagementPol_QString
 {
     return name ? name : "";
 }
-}   // namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x141348200
 namespace ns_BSStringT_char_37_FixedLengthMemoryManagementPol_QString {

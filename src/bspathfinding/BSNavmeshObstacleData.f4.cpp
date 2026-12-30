@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1424fb140
-namespace ns_BSNavmeshObstacleCoverData_dtor {
 // The live count that NiRefObject's destructor drops.
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -47,4 +46,3 @@ public:
 BSNavmeshObstacleCoverData::~BSNavmeshObstacleCoverData()
 {
 }
-}   // namespace ns_BSNavmeshObstacleCoverData_dtor

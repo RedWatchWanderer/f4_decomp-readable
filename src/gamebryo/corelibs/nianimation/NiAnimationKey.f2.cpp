@@ -12,7 +12,6 @@ bool NiAnimationKey_Equal(float* a, float* b)
 }
 
 // @f4 0x141c2c4b0
-namespace ns_NiAnimationKey_GuaranteeKeyAtStartAndEnd {
 class NiAnimationKey
 {
 public:
@@ -106,7 +105,6 @@ void NiAnimationKey::GuaranteeKeyAtStartAndEnd(KeyContent eContent, KeyType eTyp
     pfnInsert(fStartTime, pkKeys, uiNumKeys);
     pfnInsert(fEndTime, pkKeys, uiNumKeys);
 }
-}   // namespace ns_NiAnimationKey_GuaranteeKeyAtStartAndEnd
 
 // @f4 0x142af1150
 extern "C" float real_3f758559;

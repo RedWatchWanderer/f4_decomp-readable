@@ -5,7 +5,6 @@
 #include <stddef.h>
 
 // @f4 0x14019b7b0
-namespace ns_InteractionUtils_GetNearestUnobstructedFurnitureExitPosition {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -145,4 +144,3 @@ bool InteractionUtils_GetNearestUnobstructedFurnitureExitPosition(TESObjectREFR 
   }
   return found;
 }
-}   // namespace ns_InteractionUtils_GetNearestUnobstructedFurnitureExitPosition

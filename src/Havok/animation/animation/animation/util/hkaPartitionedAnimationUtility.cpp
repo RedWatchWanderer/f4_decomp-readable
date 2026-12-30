@@ -243,7 +243,6 @@ void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBP
 }   // namespace ns_hkaPartitionedAnimationUtility_getMappedPartitionIndices
 
 // @f4 0x141989700
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray_hkContainerHeapAllocator_short {
 struct Source {
     void* data;
     uint32_t count;
@@ -256,7 +255,6 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** ta
     void* target = *targetPtr;
     hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, transformsIn, numTransformsIn, transformsOut);
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray_hkContainerHeapAllocator_short
 
 // @f4 0x141989730
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short {
@@ -399,7 +397,6 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkArray<hk
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray
 
 // @f4 0x141989880
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_short {
 struct Object {
     void* first;
     uint32_t second;
@@ -412,7 +409,6 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArra
 {
     hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(*handle, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_short
 
 // @f4 0x1419898d0
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_short_uchar {
@@ -580,7 +576,6 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(const
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar
 
 // @f4 0x141989be0
-namespace ns_hkaPartitionedAnimationUtility_hasValidPartitions {
 struct ShortArrayOwner
 {
     char unk00[0x40];
@@ -616,10 +611,8 @@ bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, L
 
     return true;
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_hasValidPartitions
 
 // @f4 0x141989f10
-namespace ns_hkArrayUtil_construct_hkStringPtr {
 extern void hkStringPtr_ctor(uint64_t);
 
 void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
@@ -638,7 +631,6 @@ void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hkStringPtr
 
 // @f4 0x141989f50
 namespace ns_hkAllocateStack_hkStringPtr {

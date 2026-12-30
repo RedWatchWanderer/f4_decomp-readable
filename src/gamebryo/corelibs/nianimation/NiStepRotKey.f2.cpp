@@ -6,7 +6,6 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141c520a0
-namespace ns_NiStepRotKey_Interpolate {
 
 class NiRotKey : public NiAnimationKey
 {
@@ -27,7 +26,6 @@ void NiStepRotKey::Interpolate(float fraction, const NiAnimationKey* startKey, c
     else
         *static_cast<NiQuaternion*>(result) = static_cast<const NiStepRotKey*>(endKey)->rotation;
 }
-}   // namespace ns_NiStepRotKey_Interpolate
 
 // @f4 0x142af21b0
 extern "C" float real_3f758559;

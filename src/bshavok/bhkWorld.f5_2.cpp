@@ -15,7 +15,6 @@
 
 // @f4 0x141d6ec00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_bhkWorld_Update {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -525,5 +524,4 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
     rootStream.timer("Et");
     return bUpdated;
 }
-}   // namespace ns_bhkWorld_Update
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

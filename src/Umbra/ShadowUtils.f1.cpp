@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x142918bb0
-namespace ns_Umbra_ShadowUtils_getAABB {
 struct Box { float x0, y0, z0, x1, y1, z1; };
 void Umbra_ShadowUtils_getAABB_Vector3(void* a, void* b, const float* pts, int n);
 // src: PC_PDB_2019 0x142918bb0
@@ -23,7 +22,6 @@ void Umbra_ShadowUtils_getAABB(void* a, void* b, const Box* box)
     }
     Umbra_ShadowUtils_getAABB_Vector3(a, b, &p[0][0], 8);
 }
-}   // namespace ns_Umbra_ShadowUtils_getAABB
 
 // @f4 0x142919750
 namespace ns_Umbra_ShadowUtils_getLightSpaceAABB {

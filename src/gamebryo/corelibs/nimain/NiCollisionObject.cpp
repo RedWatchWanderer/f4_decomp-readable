@@ -30,9 +30,7 @@ void NiCollisionObject_LoadBinary(void* apArg1, void* apArg2)
 }
 
 // @f4 0x142971c60
-namespace ns_NiCollisionObject_LinkObject {
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* target;void NiObject_LinkObject(Stream*);void NiCollisionObject_LinkObject(Stream*);};void Controller::NiCollisionObject_LinkObject(Stream* stream){NiObject_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
-}   // namespace ns_NiCollisionObject_LinkObject
 
 // @f4 0x142971ca0
 namespace ns_NiCollisionObject_RegisterStreamables {
@@ -271,7 +269,6 @@ void NiCollisionObject_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _Int
 }   // namespace ns_NiCollisionObject_dtor
 
 // @f4 0x142971e40
-namespace ns_NiCollisionObject_SetSceneGraphObject {
 struct UserObject;
 struct SelfObject;
 
@@ -318,7 +315,6 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
     if (user->self != NULL && user->self->owner != user)
         return user->self->vtbl->adopted(user->self, user);
 }
-}   // namespace ns_NiCollisionObject_SetSceneGraphObject
 
 // @f4 0x142971eb0
 namespace ns_NiCollisionObject_ctor {

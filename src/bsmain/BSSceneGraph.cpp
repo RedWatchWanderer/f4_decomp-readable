@@ -237,14 +237,12 @@ float BSSceneGraph_GetFarDistance(Object* object)
 }   // namespace ns_BSSceneGraph_GetFarDistance
 
 // @f4 0x141cde7f0
-namespace ns_BSSceneGraph_GetNearDistance {
 extern float BSSceneGraph_fNearDistance_uValue_str;
 
 float BSSceneGraph_GetNearDistance()
 {
     return BSSceneGraph_fNearDistance_uValue_str;
 }
-}   // namespace ns_BSSceneGraph_GetNearDistance
 
 // @f4 0x141cde9b0
 extern int MemoryManager_Instance_uiinitFence;

@@ -913,7 +913,6 @@ hkbHandIkModifier::hkbHandIkModifier(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ee4160
-namespace ns_hkArrayUtil_destruct_hkbHandIkModifier_Hand {
 void hkStringPtr_dtor(void* entry);
 
 struct Entry {
@@ -932,7 +931,6 @@ void hkArrayUtil_destruct_hkbHandIkModifier_Hand(Table* table, int count)
         hkStringPtr_dtor(&table->entries[index]);
     }
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbHandIkModifier_Hand
 
 // @f4 0x141ee42f0
 // src: PC_PDB_2019 0x141ee42f0 (declaration types; members are read and written at byte offsets)

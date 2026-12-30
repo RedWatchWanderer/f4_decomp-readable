@@ -10,7 +10,6 @@
 #include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140d0a930
-namespace ns_BGSUnloadedFormBuffer_Save {
 enum SIZE_TYPE {
     SIZE_TYPE_0 = 0
 };
@@ -68,7 +67,6 @@ void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* file, uint32_
         file->Write(cur, sz1);
     }
 }
-}   // namespace ns_BGSUnloadedFormBuffer_Save
 
 // @f4 0x140d0aa30
 namespace ns_BGSUnloadedFormBuffer_Load {
@@ -250,7 +248,6 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 }
 
 // @f4 0x140d0b0e0
-namespace ns_BGSLoadGameBuffer_QBufferPtr {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -259,7 +256,6 @@ struct UnkObject {
 void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BGSLoadGameBuffer_QBufferPtr
 
 // @f4 0x140d0b0f0
 __int64 BGSSaveLoadScrapBuffer_QBufferPtr(const __int64* value)

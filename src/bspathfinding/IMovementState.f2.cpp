@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1424cb880
-namespace ns_IMovementState_GetCurrentWalkRunPercent {
 
 extern float real_407b53d2;
 extern float real_40afede0;
@@ -91,4 +90,3 @@ bool IMovementState_GetCurrentWalkRunPercent(IMovementState* self, float& walkPe
     }
     return false;
 }
-}   // namespace ns_IMovementState_GetCurrentWalkRunPercent

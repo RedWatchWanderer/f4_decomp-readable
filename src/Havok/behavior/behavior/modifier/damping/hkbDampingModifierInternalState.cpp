@@ -52,7 +52,6 @@ void* hkbDampingModifier_createInternalState()
 }   // namespace ns_hkbDampingModifier_createInternalState
 
 // @f4 0x141fcb100
-namespace ns_hkbDampingModifier_getInternalState {
 struct Source
 {
     uint8_t unknown000[0x6c];
@@ -85,10 +84,8 @@ void hkbDampingModifier_getInternalState(const Source* source, Destination* dest
     destination->unknown044 = source->unknown0b0;
     destination->unknown048 = source->unknown0b4;
 }
-}   // namespace ns_hkbDampingModifier_getInternalState
 
 // @f4 0x141fcb140
-namespace ns_hkbDampingModifier_setInternalState {
 struct SourceData
 {
     uint8_t unk00[0x10];
@@ -124,7 +121,6 @@ void hkbDampingModifier_setInternalState(DestData* dest, const SourceData* src)
     dest->valueB0 = src->value44;
     dest->valueB4 = src->value48;
 }
-}   // namespace ns_hkbDampingModifier_setInternalState
 
 // @f4 0x141fcb180
 namespace ns_hkbDampingModifierInternalState_ctor {

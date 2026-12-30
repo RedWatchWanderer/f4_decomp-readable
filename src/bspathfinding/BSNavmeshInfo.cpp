@@ -231,7 +231,6 @@ void BSNavmeshInfo_FixupNumericIDs(Owner* owner, Visitor* visitor)
 }   // namespace ns_BSNavmeshInfo_FixupNumericIDs
 
 // @f4 0x14250edb0
-namespace ns_BSNavmeshInfo_GetNavMesh_BSTSmartPointer {
 struct Counted {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
@@ -255,20 +254,16 @@ bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
     }
     return *out != 0;
 }
-}   // namespace ns_BSNavmeshInfo_GetNavMesh_BSTSmartPointer
 
 // @f4 0x14250ee00
-namespace ns_BSNavmeshInfo_GetNavMesh {
 // Copies the object's pointer at offset 0x40 into *out and answers whether it is set.
 bool BSNavmeshInfo_GetNavMesh(char* object, void** out)
 {
     *out = *reinterpret_cast<void**>(object + 0x40);
     return *reinterpret_cast<void**>(object + 0x40) != 0;
 }
-}   // namespace ns_BSNavmeshInfo_GetNavMesh
 
 // @f4 0x14250ee20
-namespace ns_BSNavmeshInfo_SetNavMesh {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -284,10 +279,8 @@ struct UnkObject {
 void BSNavmeshInfo_SetNavMesh(UnkObject* self, void* value) {
     self->unk40 = value;
 }
-}   // namespace ns_BSNavmeshInfo_SetNavMesh
 
 // @f4 0x14250ee30
-namespace ns_BSNavmeshInfo_GetBounds {
 struct NavigationQuery;
 
 struct NavigationContext
@@ -306,7 +299,6 @@ uint32_t BSNavmeshInfo_GetBounds(NavigationContext* context)
         BSCompressedNavmeshBounds_ToBSNavmeshBounds(query);
     return available;
 }
-}   // namespace ns_BSNavmeshInfo_GetBounds
 
 // @f4 0x14250ef40
 namespace ns_BSNavmeshInfo_RemoveAdjacentMeshByIndex {
@@ -365,7 +357,6 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
 }   // namespace ns_BSNavmeshInfo_RemoveAdjacentMeshByIndex
 
 // @f4 0x14250f060
-namespace ns_BSNavmeshInfo_PrintDebugText {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 struct FormEntry { uint32_t formID; };
@@ -375,7 +366,6 @@ void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* out, uint32_t size) {
     FormatTextBuffer(name, sizeof(name), "<Unknown Cell>");
     FormatTextBuffer(out, size, "0x%08x (%s)", form->formID, name);
 }
-}   // namespace ns_BSNavmeshInfo_PrintDebugText
 
 // @f4 0x14250f0d0
 namespace ns_BSNavmeshArrayLock_ctor {
@@ -480,7 +470,6 @@ BSNavmeshArrayLock::BSNavmeshArrayLock(const BSScrapArray<const BSNavmeshInfo*>&
 }   // namespace ns_BSNavmeshArrayLock_ctor
 
 // @f4 0x14250f190
-namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int {
 class Writer
 {
 public:
@@ -493,10 +482,8 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int(Writer* wr
     for (uint32_t i = 0; i < count; ++i)
         writer->unk08(&values[i]);
 }
-}   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int
 
 // @f4 0x14250f1e0
-namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer {
 class ArrayItem
 {
 public:
@@ -513,7 +500,6 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer(void* c
     for (uint32_t i = 0; i < count; ++i)
         items[i]->unk28(context);
 }
-}   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer
 
 // @f4 0x14250f230
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo {
@@ -628,7 +614,6 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(Cls
 }   // namespace ns_BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator
 
 // @f4 0x14250f390
-namespace ns_BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator {
 struct Stream_140250f390;
 
 struct Source_140250f390 {
@@ -663,7 +648,6 @@ bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(Stream_14025
     }
     return true;
 }
-}   // namespace ns_BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator
 
 // @f4 0x14250f400
 namespace ns_BSTArray_ctor_BSNavmesh_256 {
@@ -899,7 +883,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSPathingDoor(uint32_t capacity)
 }   // namespace ns_BSTArray_InitialReserve_BSPathingDoor
 
 // @f4 0x14250f770
-namespace ns_BSTArray_InitialSetup_BSPathingDoor {
 struct AttenIndexArray
 {
     BSScrapArrayAllocator allocator;
@@ -943,7 +926,6 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
     }
     return result;
 }
-}   // namespace ns_BSTArray_InitialSetup_BSPathingDoor
 
 // @f4 0x14250f7f0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingDoor {
@@ -1191,7 +1173,6 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
 }   // namespace ns_BSTArray_SetSize_BSNavmesh
 
 // @f4 0x14250fad0
-namespace ns_BSTPathingFactoryManager_Write_BSPathingDoor {
 // BSTPathingFactoryManager_Write_BSPathingDoor: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
 // virtual at +0x20, then the object itself (its virtual at +0x18); for no object only a 0 is written. Always returns
 // true. The stream and the object are private stand-ins with their virtuals named by offset.
@@ -1229,10 +1210,8 @@ bool BSTPathingFactoryManager_Write_BSPathingDoor(SaveStream& stream, SavedObjec
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingDoor
 
 // @f4 0x14250fb30
-namespace ns_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator {
 // Writes a count followed by each entry's type id and the entry itself
 // (a null entry writes a zero id).
 
@@ -1276,10 +1255,8 @@ bool BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator(Saver_BSPat
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator
 
 // @f4 0x14250fbc0
-namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor {
 struct RecordWriter
 {
     virtual ~RecordWriter();
@@ -1311,4 +1288,3 @@ bool BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor(RecordWriter* str
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor

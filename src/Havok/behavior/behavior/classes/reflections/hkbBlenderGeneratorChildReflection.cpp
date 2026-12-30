@@ -51,7 +51,6 @@ void* getVtablehkbBlenderGeneratorChild()
 }   // namespace ns_getVtablehkbBlenderGeneratorChild
 
 // @f4 0x141a6b700
-namespace ns_hkRefPtr_hkbBoneWeightArray_ctor {
 // src: PC_PDB_2019 0x141a6b700
 struct hkRefPtr_hkbBoneWeightArray_ctor
 {
@@ -61,7 +60,6 @@ struct hkRefPtr_hkbBoneWeightArray_ctor
 hkRefPtr_hkbBoneWeightArray_ctor::hkRefPtr_hkbBoneWeightArray_ctor()
 {
 }
-}   // namespace ns_hkRefPtr_hkbBoneWeightArray_ctor
 
 // @f4 0x141a6b710
 namespace ns_hkbBlenderGeneratorChild_ctor_hkFinishLoadedObjectFlag {

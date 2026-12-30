@@ -408,7 +408,6 @@ void MovementErrorFrame::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_MovementErrorFrame_Read
 
 // @f4 0x14256b110
-namespace ns_BSTArray_ConstructItems_MovementErrorFrame {
 struct Vector3 {
     float x, y, z;
     Vector3(const Vector3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -428,7 +427,6 @@ void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned fi
     for (unsigned index = 0; index < count; ++index, ++next)
         new (next) MovementSample(value);
 }
-}   // namespace ns_BSTArray_ConstructItems_MovementErrorFrame
 
 // @f4 0x14256b370
 namespace ns_BSPathingStreamRead_Read_MovementErrorFrame {
@@ -535,7 +533,6 @@ void MovementErrorFrameArray::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14256b6b0
-namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add {
 // A 52-byte array element; its fields are copied as 13 dwords.  src: reasoned (layout from the copy)
 struct Item34 {
     uint32_t field00;
@@ -568,7 +565,6 @@ uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* arra
     new (slot) Item34(item);
     return index;
 }
-}   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add
 
 // @f4 0x14256b760
 extern void BSTArray_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
@@ -664,7 +660,6 @@ void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x14256b9a0
-namespace ns_MovementErrorFrame_GetErrorDelta {
 struct Vec3 {
     float x;
     float y;
@@ -685,7 +680,6 @@ extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* out)
     out->y -= self->offset.y;
     out->z -= self->offset.z;
 }
-}   // namespace ns_MovementErrorFrame_GetErrorDelta
 
 // @f4 0x14256b9e0
 // src: reasoned name

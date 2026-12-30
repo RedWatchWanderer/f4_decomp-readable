@@ -29,7 +29,6 @@ Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int6
 }   // namespace ns_Scaleform_Render_FileHeaderReader_8_ctor
 
 // @f4 0x142421190
-namespace ns_Scaleform_Render_PNG_MemoryBufferImage_ctor {
 extern const unsigned char Scaleform_Render_PNG_MemoryBufferImage_vftable[]; // Scaleform::Render::PNG::MemoryBufferImage vftable // src: PDB 1.10.155
 
 struct ImageUpdateSync;
@@ -49,7 +48,6 @@ void* Scaleform_Render_PNG_MemoryBufferImage_ctor(void* pThis, int format, const
     *(const unsigned char**)pThis = Scaleform_Render_PNG_MemoryBufferImage_vftable;
     return pThis;
 }
-}   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_ctor
 
 // @f4 0x1424211e0
 namespace ns_Scaleform_MemoryFile_ctor_String {
@@ -643,22 +641,18 @@ int Scaleform_Render_PNG_FileReader_GetFormat()
 }
 
 // @f4 0x142422090
-namespace ns_Scaleform_Render_PNG_FileWriter_GetFormat {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileWriter_GetFormat()
 {
     return 0x4;
 }
-}   // namespace ns_Scaleform_Render_PNG_FileWriter_GetFormat
 
 // @f4 0x1424220a0
-namespace ns_Scaleform_Render_PNG_PNGFileImageSource_GetMipmapCount {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_PNG_PNGFileImageSource_GetMipmapCount()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_PNG_PNGFileImageSource_GetMipmapCount
 
 // @f4 0x1424220b0
 namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr {
@@ -675,14 +669,12 @@ uint64_t Scaleform_Render_FileHeaderReaderImpl_GetPtr(const Object* object)
 }   // namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr
 
 // @f4 0x1424220c0
-namespace ns_Scaleform_Render_PNG_LibPNGInput_GetSize {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[6];
     dest[1] = src[7];
     return dest;
 }
-}   // namespace ns_Scaleform_Render_PNG_LibPNGInput_GetSize
 
 // @f4 0x1424220d0
 // src: REASONED reads an unsigned field at a fixed offset.
@@ -691,16 +683,13 @@ uint8_t ReadByteAt1A0(const uint8_t* fields) {
 }
 
 // @f4 0x1424220e0
-namespace ns_Scaleform_Render_ImageFileWriter_IsWriter {
 // Always true (a trivial override).
 bool Scaleform_Render_ImageFileWriter_IsWriter()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_ImageFileWriter_IsWriter
 
 // @f4 0x142422160
-namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadData {
 // Scaleform_Render_PNG_LibPNGInput_ReadData: 23 bytes.
 
 // The callee operates on a stored object at offset +8 of the receiver.
@@ -717,7 +706,6 @@ int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
     png_read_image(self->object);
     return true;
 }
-}   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadData
 
 // @f4 0x142422230
 namespace ns_Scaleform_Render_PNG_FileReader_ReadImageSource {

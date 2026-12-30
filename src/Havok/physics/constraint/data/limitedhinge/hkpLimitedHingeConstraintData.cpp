@@ -25,7 +25,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData(const Vecto
 }
 
 // @f4 0x14192a6c0
-namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
 struct GridLayout
 {
     uint64_t unk00;
@@ -69,7 +68,6 @@ GridLayout* hkpLimitedHingeConstraintData_Atoms_ctor(GridLayout* layout, int pre
 
     return layout;
 }
-}   // namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192a880
 #pragma push_macro("hkSse_floatHalf")
@@ -638,7 +636,6 @@ uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeC
 }
 
 // @f4 0x14192af50
-namespace ns_hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2 {
 // src: PC_PDB_2019 0x14192af50  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()
 struct hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2
 {
@@ -648,7 +645,6 @@ struct hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeCons
 hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2::hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2()
 {
 }
-}   // namespace ns_hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2
 
 // @f4 0x14192af60
 namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData {
@@ -657,7 +653,6 @@ Obj::Obj(int e) { f = (unsigned char)e; }
 }   // namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData
 
 // @f4 0x14192af70
-namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData_2 {
 // src: PC_PDB_2019 0x14192af70  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()
 struct hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor
 {
@@ -667,7 +662,6 @@ struct hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor
 hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor::hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData_2
 
 // @f4 0x14192af80
 namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor {

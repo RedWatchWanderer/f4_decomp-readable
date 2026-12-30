@@ -95,7 +95,6 @@ void hkbDetectCloseToGroundModifier::setInternalState(const hkbDetectCloseToGrou
 }   // namespace ns_hkbDetectCloseToGroundModifier_setInternalState
 
 // @f4 0x141fcb3e0
-namespace ns_hkbDetectCloseToGroundModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -112,7 +111,6 @@ Object* hkbDetectCloseToGroundModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbDetectCloseToGroundModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbDetectCloseToGroundModifierInternalState_ctor
 
 // @f4 0x141fcb400
 namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new_2 {

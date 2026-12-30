@@ -4,7 +4,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c2530
-namespace ns_bnet_AnonymousAuthRequest_ctor {
 // src: RTTI (??_7AnonymousAuthRequest@bnet@@6B@) + the "/login/anonymous" string.
 // Builds the anonymous login request: the JSON body carries the account id, the client id when there is one, and the
 // session's language. Without a client id (and no ready session) the request fails at once with an error message.
@@ -119,10 +118,8 @@ namespace bnet
         bnet_impl_JsonBuilder_ObjectEnd(&Body());
     }
 }
-}   // namespace ns_bnet_AnonymousAuthRequest_ctor
 
 // @f4 0x1426c2680
-namespace ns_bnet_AnonymousAuthRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -148,4 +145,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AnonymousAuthRequest_dtor

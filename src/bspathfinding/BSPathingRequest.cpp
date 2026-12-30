@@ -308,12 +308,10 @@ BSPathingRequest::~BSPathingRequest()
 }   // namespace ns_BSPathingRequest_dtor
 
 // @f4 0x1424c2210
-namespace ns_BSPathingRequest_InitSDM {
 // Does nothing (an empty override or callback).
 void BSPathingRequest_InitSDM()
 {
 }
-}   // namespace ns_BSPathingRequest_InitSDM
 
 // @f4 0x1424c2220
 // Does nothing (an empty override or callback).
@@ -879,10 +877,8 @@ void Owner::BSPathingRequest_SetActorLockData(const NiPointer<NiRefObject>& obje
 }   // namespace ns_BSPathingRequest_SetActorLockData
 
 // @f4 0x1424c28a0
-namespace ns_BSPathingRequest_QActorAvoidanceParameters {
 struct Obj { char m_pad[1]; };
 Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
-}   // namespace ns_BSPathingRequest_QActorAvoidanceParameters
 
 // @f4 0x1424c28b0
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
@@ -917,7 +913,6 @@ void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, ui
 }
 
 // @f4 0x1424c2930
-namespace ns_BSPathingRequest_PrintDebugText {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint8_t str_Origin_s[];
@@ -935,10 +930,8 @@ void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
   (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Destination_s), (uint64_t)(value1));
   return;
 }
-}   // namespace ns_BSPathingRequest_PrintDebugText
 
 // @f4 0x1424c29d0
-namespace ns_BSPathingRequest_GetSmoothingParameters {
 
 // Counted pointer (NiPointer): assignment takes the new reference before dropping the old one.
 struct RefPointer
@@ -989,7 +982,6 @@ void BSPathingRequest_GetSmoothingParameters(StateSource* source, SourceState* s
     state->enabled = source->enabled;
     state->pending = (source->flags & 0xc) == 4;
 }
-}   // namespace ns_BSPathingRequest_GetSmoothingParameters
 
 // @f4 0x1424c2a60
 namespace ns_BSPathingRequest_GetPathBuilderTracker {
@@ -1078,7 +1070,6 @@ bool BSPathingRequest::IsValid() const
 }   // namespace ns_BSPathingRequest_IsValid
 
 // @f4 0x1424c2ad0
-namespace ns_BSPathingRequest_GetLargeCreature {
 extern const float fPathingLargeActorRadius_uValue_str;  // a float setting
 
 // Answers true when flag 0x10 of the byte at +0xDC is set, or when the value at +0xC0 reaches fPathingLargeActorRadius_uValue_str.
@@ -1089,7 +1080,6 @@ bool BSPathingRequest_GetLargeCreature(const char* object)
     }
     return false;
 }
-}   // namespace ns_BSPathingRequest_GetLargeCreature
 
 // @f4 0x1424c2b00
 namespace ns_BSPathingRequest_AddOptionalStart {
@@ -1159,9 +1149,7 @@ bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
 }
 
 // @f4 0x1424c2bf0
-namespace ns_BSPathingRequest_lambda_6dea40eb_ctor {
 void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSPathingRequest_lambda_6dea40eb_ctor
 
 // @f4 0x1424c2c00
 // Stores into *result whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
@@ -1619,7 +1607,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingRequest(con
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest
 
 // @f4 0x1424c34a0
-namespace ns_BSPathingActorAttributes_operator_assign {
 struct SharedRefCount {
     virtual void unk00(int flags);
 
@@ -1661,7 +1648,6 @@ ValueRecord* BSPathingActorAttributes_operator_assign(ValueRecord* dest, ValueRe
     dest->flag = src->flag;
     return dest;
 }
-}   // namespace ns_BSPathingActorAttributes_operator_assign
 
 // @f4 0x1424c3510
 namespace ns_BSPathingRestrictions_operator_assign {
@@ -2560,7 +2546,6 @@ Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1424c4040
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Item {
     uint8_t unk00[0x24];
 };
@@ -2588,7 +2573,6 @@ Item** BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIter
     }
     return out;
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1424c40f0
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint {
@@ -2720,7 +2704,6 @@ bool BSPathingStartArray::SetSize(uint32_t aiNewSize)
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1424c42c0
-namespace ns_BSTPathingFactoryManager_Write_IMovementParameters {
 class Listener;
 
 class Source {
@@ -2757,7 +2740,6 @@ bool Listener::BSTPathingFactoryManager_Write_IMovementParameters(Source** sourc
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_IMovementParameters
 
 // @f4 0x142b38ff0
 namespace ns_init_DEG_15_BSPathingRequest {

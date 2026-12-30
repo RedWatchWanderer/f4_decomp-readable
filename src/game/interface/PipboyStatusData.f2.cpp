@@ -5,7 +5,6 @@
 #include "types/BSBinarySerializer.h"
 
 // @f4 0x140c452b0
-namespace ns_PipboyStatusData_Update {
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }
@@ -164,4 +163,3 @@ void PipboyStatusData::Update()
     effectColor->GetPrimitiveMember<float>(1)->SetValue(fPipboyEffectColorG.uValue.f);
     effectColor->GetPrimitiveMember<float>(2)->SetValue(fPipboyEffectColorB.uValue.f);
 }
-}   // namespace ns_PipboyStatusData_Update

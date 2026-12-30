@@ -6,7 +6,6 @@
 #include <type_traits>
 
 // @f4 0x142682600
-namespace ns_bnet_CustomArrayAllocator_bnet_ElementNode_DeleteArray {
 // One 0x48-byte record handed to the sub-object reset.  src: reasoned name
 struct Record
 {
@@ -34,10 +33,8 @@ void bnet_CustomArrayAllocator_bnet_ElementNode_DeleteArray(void** ppOwner, Reco
     void* pOwner = *ppOwner;
     ((void (__fastcall*)(void*, Record*))(*(void***)pOwner)[1])(pOwner, pRecords);
 }
-}   // namespace ns_bnet_CustomArrayAllocator_bnet_ElementNode_DeleteArray
 
 // @f4 0x142682eb0
-namespace ns_bnet_CustomArrayAllocator_bnet_ElementNode_NewArray {
 // Allocator interface whose first virtual allocates raw bytes.
 struct LocalAllocator
 {
@@ -81,4 +78,3 @@ Entry* bnet_CustomArrayAllocator_bnet_ElementNode_NewArray(Owner* pOwner, size_t
     }
     return pEntries;
 }
-}   // namespace ns_bnet_CustomArrayAllocator_bnet_ElementNode_NewArray

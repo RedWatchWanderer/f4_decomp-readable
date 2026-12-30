@@ -7,7 +7,6 @@
 
 // @f4 0x14026c060
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NVFlex_Simulation_addExplosion {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -59,5 +58,4 @@ namespace NVFlex
             new (&static_cast<Explosion*>(rExplosions.data)[uiIndex]) Explosion(kPosition, radius, strengthMin, strengthMax, bias, lifetime);
     }
 }
-}   // namespace ns_NVFlex_Simulation_addExplosion
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

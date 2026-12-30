@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x141c31ab0
-namespace ns_NiBlendColorInterpolator_CopyMembers {
 class NiCloningProcess;
 
 // src: reasoned - Gamebryo-style CopyMembers: base members first, then this class's five fields.
@@ -34,7 +33,6 @@ void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* a_dest, Ni
 	a_dest->value54 = value54;
 	a_dest->flag58 = flag58;
 }
-}   // namespace ns_NiBlendColorInterpolator_CopyMembers
 
 // @f4 0x141c31b80
 namespace ns_NiBlendColorInterpolator_LinkObject {
@@ -225,7 +223,6 @@ extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor(NiB
 }   // namespace ns_NiBlendColorInterpolator_ctor
 
 // @f4 0x141c31e60
-namespace ns_NiBlendColorInterpolator_InterpolatorIsCorrectType {
 // NiBlendColorInterpolator_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c31e60 {
@@ -293,7 +290,6 @@ void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_
 {
     a_object->Unk32();
 }
-}   // namespace ns_NiBlendColorInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c32190
 // Same code as 0x14019c020 (matched). Original name unknown.

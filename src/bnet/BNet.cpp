@@ -243,13 +243,11 @@ extern "C" void bnet_BNet_InitializeCryptLibrary()
 }   // namespace ns_bnet_BNet_InitializeCryptLibrary
 
 // @f4 0x1425b07c0
-namespace ns_bnet_BNet_Log {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void bnet_BNet_Log()
 {
 }
-}   // namespace ns_bnet_BNet_Log
 
 // @f4 0x1425b0830
 namespace ns_bnet_BNet_Pump {
@@ -413,7 +411,6 @@ void bnet_BNet_SetConfiguration_float(unsigned __int64 auiArg0, float afArg1)
 }   // namespace ns_bnet_BNet_SetConfiguration_float
 
 // @f4 0x1425b0a30
-namespace ns_bnet_BNet_SetConfiguration_int64 {
 extern "C" {
     void* bnet_Configuration_GetInstance(void* param_rcx);
     void bnet_Configuration_SetVariable_int64(void* param_rcx, void* param_rdx, void* param_r8);
@@ -427,7 +424,6 @@ void bnet_BNet_SetConfiguration_int64(void* param_rcx, void* param_rdx) {
 
     bnet_Configuration_SetVariable_int64(arg_rcx, arg_rdx, arg_r8);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_int64
 
 // @f4 0x1425b0a60
 extern void *bnet_Configuration_GetInstance();

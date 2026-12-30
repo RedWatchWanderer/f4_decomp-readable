@@ -619,7 +619,6 @@ void BSImagespaceShader_ReloadShaders(void)
 }
 
 // @f4 0x1428c8b10
-namespace ns_BSImagespaceShader_GetTechniqueName {
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes "Imagespace" into the buffer.
@@ -627,7 +626,6 @@ void BSImagespaceShader_GetTechniqueName(void* unused1, void* unused2, void* buf
 {
     BSsprintf_char_uint64(buffer, size, "Imagespace");
 }
-}   // namespace ns_BSImagespaceShader_GetTechniqueName
 
 // @f4 0x1428c8d90
 namespace ns_BSImagespaceShader_Dispatch {
@@ -782,12 +780,10 @@ void BSImagespaceShader::Shutdown() {
 }   // namespace ns_BSImagespaceShader_Shutdown
 
 // @f4 0x1428c8ff0
-namespace ns_BSImagespaceShader_GetImagespaceFXMacros {
 struct Obj {
     char m_pad[1];
 };
 void* BSImagespaceShader_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShader_GetImagespaceFXMacros
 
 // @f4 0x1428c9000
 namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader {

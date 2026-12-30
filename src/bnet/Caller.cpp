@@ -111,7 +111,6 @@ UniquePtr Caller::BaseClone() const
 }   // namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_BaseClone
 
 // @f4 0x1425faa40
-namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_Call {
 struct Object
 {
     void bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_Call();
@@ -126,4 +125,3 @@ void Object::bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_Call()
 {
     callback(context);
 }
-}   // namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_Call

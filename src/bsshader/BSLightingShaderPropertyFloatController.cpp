@@ -70,7 +70,6 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
 }   // namespace ns_BSLightingShaderPropertyFloatController_CreateClone
 
 // @f4 0x1428c47f0
-namespace ns_BSLightingShaderPropertyFloatController_CopyMembers {
 extern "C" {
     void NiFloatInterpController_CopyMembers(void* param);
 }
@@ -125,7 +124,6 @@ void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, Tar
     NiFloatInterpController_CopyMembers(self);
     target->unk_field_50 = self->unk_field_50;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_CopyMembers
 
 // @f4 0x1428c4820
 namespace ns_BSLightingShaderPropertyFloatController_LoadBinary {
@@ -180,7 +178,6 @@ void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderProperty
 }   // namespace ns_BSLightingShaderPropertyFloatController_LinkObject
 
 // @f4 0x1428c48c0
-namespace ns_BSLightingShaderPropertyFloatController_RegisterStreamables {
 void NiFloatInterpController_RegisterStreamables();
 
 void BSLightingShaderPropertyFloatController_RegisterStreamables(void)
@@ -188,7 +185,6 @@ void BSLightingShaderPropertyFloatController_RegisterStreamables(void)
     NiFloatInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_RegisterStreamables
 
 // @f4 0x1428c48d0
 namespace ns_BSLightingShaderPropertyFloatController_SaveBinary {
@@ -229,7 +225,6 @@ void BSLightingShaderPropertyFloatController_SaveBinary(Source* object, Holder* 
 }   // namespace ns_BSLightingShaderPropertyFloatController_SaveBinary
 
 // @f4 0x1428c4920
-namespace ns_BSLightingShaderPropertyFloatController_IsEqual {
 void NiFloatInterpController_IsEqual();
 
 void BSLightingShaderPropertyFloatController_IsEqual(void)
@@ -237,7 +232,6 @@ void BSLightingShaderPropertyFloatController_IsEqual(void)
     NiFloatInterpController_IsEqual();
     return;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_IsEqual
 
 // @f4 0x1428c4930
 namespace ns_BSLightingShaderPropertyFloatController_CreateObject {
@@ -569,14 +563,12 @@ void CreateNS_BSLightingShaderPropertyFloatController_Create(void)
 }   // namespace ns_CreateNS_BSLightingShaderPropertyFloatController_Create
 
 // @f4 0x1428c4cf0
-namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor
 
 // @f4 0x1428c4d00
 namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call {
@@ -662,7 +654,6 @@ void BSLightingShaderPropertyFloatController_dtor(Container* container)
 }   // namespace ns_BSLightingShaderPropertyFloatController_dtor
 
 // @f4 0x1428c4e10
-namespace ns_BSLightingShaderPropertyFloatController_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -690,7 +681,6 @@ void* BSLightingShaderPropertyFloatController_scalar_deleting_dtor(void** self, 
     }
     return self;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_scalar_deleting_dtor
 
 // @f4 0x1428c4e80
 namespace ns_BSLightingShaderPropertyFloatController_GetCtlrID {
@@ -774,7 +764,6 @@ float* BSLightingShaderPropertyFloatController_QTarget(FloatController* self)
 }   // namespace ns_BSLightingShaderPropertyFloatController_QTarget
 
 // @f4 0x1428c4ec0
-namespace ns_BSShaderManager_QTextureTransformFlipMode {
 // mov eax, dword ptr [rip -> BSShaderManager_St_uiTextureTransformFlipMode]. // src: reasoned name
 
 extern "C" { extern int BSShaderManager_St_uiTextureTransformFlipMode; }
@@ -783,7 +772,6 @@ int BSShaderManager_QTextureTransformFlipMode(void)
 {
     return BSShaderManager_St_uiTextureTransformFlipMode;
 }
-}   // namespace ns_BSShaderManager_QTextureTransformFlipMode
 
 // @f4 0x1428c4ed0
 namespace ns_BSLightingShaderPropertyFloatController_QType {
@@ -820,7 +808,6 @@ int BSLightingShaderPropertyFloatController_QType(Holder* self)
 }   // namespace ns_BSLightingShaderPropertyFloatController_QType
 
 // @f4 0x1428c4ee0
-namespace ns_BSLightingShaderPropertyFloatController_SetType {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -838,7 +825,6 @@ struct UnkObject {
 void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int value) {
     self->unk50 = value;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_SetType
 
 // @f4 0x142b4fb60
 struct TypeRegistration;

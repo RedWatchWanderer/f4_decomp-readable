@@ -14,7 +14,6 @@
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("HK_ON_DEBUG")
-namespace ns_hkInertiaTensorComputer_computeGeometryVolumeMassPropertiesChecked {
 // src: Havok 2013.2 Source/Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp:1564-1658
 // src: PC_PDB_2019 0x1417678c0
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -587,7 +586,6 @@ hkResult hkInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked(con
 
 	return HK_SUCCESS;
 }
-}   // namespace ns_hkInertiaTensorComputer_computeGeometryVolumeMassPropertiesChecked
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_ASSERT2")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

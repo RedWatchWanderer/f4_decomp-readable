@@ -355,7 +355,6 @@ void NiPSysModifier_HandleReset(NiPSysMeshEmitter*)
 }
 
 // @f4 0x141c65070
-namespace ns_NiPSysModifier_SetSystemPointer {
 struct C {
     long long unk00;
     long long unk08;
@@ -368,10 +367,8 @@ void NiPSysModifier_SetSystemPointer(C* self, void* value)
 {
     self->unk20 = value;
 }
-}   // namespace ns_NiPSysModifier_SetSystemPointer
 
 // @f4 0x141c65080
-namespace ns_NiPSysModifier_ProcessClone {
 class LocalNiObject
 {
 public:
@@ -496,7 +493,6 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
     GetAt(cloning, emitterObject, clone);
     destination->SetEmitterObject(clone);
 }
-}   // namespace ns_NiPSysModifier_ProcessClone
 
 // @f4 0x141c65180
 namespace ns_NiPSysModifier_ctor {

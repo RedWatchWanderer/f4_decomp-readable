@@ -80,7 +80,6 @@ NiObject* BSPSysLODModifier::CreateObject()
 }   // namespace ns_BSPSysLODModifier_CreateObject
 
 // @f4 0x1428c7f00
-namespace ns_BSPSysLODModifier_ctor_char {
 struct Object;
 
 class BSFixedString
@@ -115,4 +114,3 @@ Object* BSPSysLODModifier_ctor_char(Object* apThis, const char* apArg1, float af
 	apThis->f3c = afArg5;
 	return apThis;
 }
-}   // namespace ns_BSPSysLODModifier_ctor_char

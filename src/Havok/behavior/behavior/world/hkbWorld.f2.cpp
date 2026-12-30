@@ -6,7 +6,6 @@
 #include "shared/hkbEvent.h"
 
 // @f4 0x1418c3f40
-namespace ns_hkbWorld_singleStepCharacter {
 class hkbCharacter;
 class hkbPhysicsInterface;
 class hkbRagdollDriver;
@@ -160,4 +159,3 @@ void hkbWorld::singleStepCharacter(hkbCharacter *character, hkReal deltaTime) {
   }
   if (m_simulationState == 2) m_simulationState = 1;
 }
-}   // namespace ns_hkbWorld_singleStepCharacter

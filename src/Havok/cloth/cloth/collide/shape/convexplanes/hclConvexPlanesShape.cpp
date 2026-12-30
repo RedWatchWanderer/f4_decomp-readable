@@ -152,7 +152,6 @@ void hclConvexPlanesShape_dtor(hclConvexPlanesShape* shape)
 }   // namespace ns_hclConvexPlanesShape_dtor
 
 // @f4 0x141f84f10
-namespace ns_hclConvexPlanesShape_createTransformedShape {
 struct Transform
 {
     float values[4];
@@ -183,4 +182,3 @@ Node* hclConvexPlanesShape_createTransformedShape(void* self, const Transform* s
     hkTransformf_setInverse(&node->unk30, source);
     return node;
 }
-}   // namespace ns_hclConvexPlanesShape_createTransformedShape

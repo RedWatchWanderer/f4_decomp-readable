@@ -200,7 +200,6 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptUtils()
 }
 
 // @f4 0x142ad52e0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils {
 extern float fBS2HkScaleSC_BGSGameScriptUtils;
 extern float vBS2HkScaleSC_BGSGameScriptUtils;
 extern float vBS2HkScaleSC_m128_f32_1_BGSGameScriptUtils;
@@ -212,7 +211,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils()
 	vBS2HkScaleSC_m128_f32_1_BGSGameScriptUtils = fBS2HkScaleSC_BGSGameScriptUtils;
 	vBS2HkScaleSC_m128_f32_2_BGSGameScriptUtils = fBS2HkScaleSC_BGSGameScriptUtils;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils
 
 // @f4 0x142ad5310
 extern float fHk2BSScaleSC_BGSGameScriptUtils;
@@ -228,7 +226,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptUtils()
 }
 
 // @f4 0x142bf7b30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptUtils {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -247,7 +244,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptUtils
 
 // @f4 0x142bf7bc0
 // Same code as 0x142a62da0 (matched). Original name unknown.

@@ -155,7 +155,6 @@ void png_write_info_before_PLTE(PngStruct* png_ptr, PngInfo* info_ptr) // png_wr
 }   // namespace ns_png_write_info_before_PLTE
 
 // @f4 0x14245d8b0
-namespace ns_png_convert_from_time_t {
 // The C runtime's broken-down time and its UTC conversion (declared here: <time.h> marks it deprecated).
 struct tm
 {
@@ -194,7 +193,6 @@ void png_convert_from_time_t(DateTime* a_out, int64_t a_time)
 	a_out->minute = (uint8_t)utc->tm_min;
 	a_out->second = (uint8_t)utc->tm_sec;
 }
-}   // namespace ns_png_convert_from_time_t
 
 // @f4 0x14245dc80
 namespace ns_png_set_filter {
@@ -289,7 +287,6 @@ void png_set_filter(PngState* state, int method, int filters)
 }   // namespace ns_png_set_filter
 
 // @f4 0x14245de80
-namespace ns_png_reset_filter_heuristics {
 struct Tag {};
 
 struct Object;
@@ -329,7 +326,6 @@ void png_reset_filter_heuristics(Object* apArg1, Tag)
         png_free(apArg1, value3);
     }
 }
-}   // namespace ns_png_reset_filter_heuristics
 
 // @f4 0x14245e660
 uint8_t png_warning(int64_t, char *);
@@ -429,7 +425,6 @@ void png_set_text_compression_method(png_struct *png_ptr, int compression_method
 }   // namespace ns_png_set_text_compression_method
 
 // @f4 0x14245f220
-namespace ns_png_write_png {
 extern "C" void png_write_info(void* self);
 extern "C" void png_set_invert_mono(void* self);
 extern "C" void png_set_shift(void* self, void* arg);
@@ -494,4 +489,3 @@ extern "C" void png_write_png(Cls* self, Cls* other, uint32_t flags)
     }
     png_write_end(self, other);
 }
-}   // namespace ns_png_write_png

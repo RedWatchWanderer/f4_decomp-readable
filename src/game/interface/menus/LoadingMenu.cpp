@@ -1123,7 +1123,6 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
 }   // namespace ns_LoadingMenu_SetForegroundModel
 
 // @f4 0x14129a140
-namespace ns_LoadingMenu_lambda_bb8dd456_operator_call {
 extern const float real_3727c5ac;
 extern float fLoadingModel_MinScreenThresholdX_uValue_str;
 
@@ -1177,7 +1176,6 @@ int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
         return -1;
     return screenX > fLoadingModel_MinScreenThresholdX_uValue_str;
 }
-}   // namespace ns_LoadingMenu_lambda_bb8dd456_operator_call
 
 // @f4 0x14129a3a0
 namespace ns_LoadingMenu_lambda_8039c3bc_operator_call {
@@ -2290,7 +2288,6 @@ void* UserEvents_QVATS()
 }   // namespace ns_UserEvents_QVATS
 
 // @f4 0x14129bdd0
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2308,7 +2305,6 @@ void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142acb660
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {

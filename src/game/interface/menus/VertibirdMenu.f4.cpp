@@ -197,7 +197,6 @@ VertibirdMenu::VertibirdMenu(const UIMessage&)
 }   // namespace ns_VertibirdMenu_ctor
 
 // @f4 0x140be9660
-namespace ns_VertibirdMenu_Call {
 struct MountPtr {
     __int64 m_p;
     ~MountPtr();
@@ -258,7 +257,6 @@ void VertibirdMenu_Call(__int64 self, __int64 params)
         }
     }
 }
-}   // namespace ns_VertibirdMenu_Call
 
 // @f4 0x140be9c30
 namespace ns_TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu {

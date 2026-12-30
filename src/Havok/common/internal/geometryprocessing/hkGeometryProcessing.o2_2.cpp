@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141811320
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_update {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;
@@ -153,4 +152,3 @@ void Tree<DynamicStoragePtr>::update(hkUlong leaf, const hkAabb &aabb) {
     internalInsert(leaf, m_root);
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_update

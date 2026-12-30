@@ -3535,7 +3535,6 @@ BSContainer::ForEachResult Main_lambda_ac06c835_operator_call_lambda::Main_lambd
 }   // namespace ns_Main_lambda_ac06c835_operator_call
 
 // @f4 0x140d43200
-namespace ns_BSTArray_ConditionalRemove_lambda_5101354c {
 struct Cell {
     uint8_t pad0[0x44];
     uint8_t state;
@@ -3615,7 +3614,6 @@ void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool remov
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_5101354c
 
 // @f4 0x140d43940
 namespace ns_TESDataHandler_ForEachFormOfType_FindStartingWorld {
@@ -5248,11 +5246,9 @@ SettingT<INISettingCollection> bUseWindowsMessageBox("bUseWindowsMessageBox:MESS
 SettingT<INISettingCollection> fDefaultMasterVolume("fDefaultMasterVolume:Audio", 1.0f);
 
 // @f4 0x142bda8b0
-namespace ns_atexit_fLODFadeOutActorMultCity {
 // src: PC_PDB_2019 0x142aa0d30: fLODFadeOutActorMultCity. One definition, two functions: its dynamic initializer 0x142aa0d30 and its atexit
 // destructor 0x142bda8b0.
 SettingT<INISettingCollection> fLODFadeOutActorMultCity("fLODFadeOutActorMultCity:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutActorMultCity
 
 // @f4 0x142bda8f0
 // src: PC_PDB_2019 0x142aa0da0: fLODFadeOutActorMultComplex. One definition, two functions: its dynamic initializer 0x142aa0da0 and its atexit
@@ -5260,11 +5256,9 @@ SettingT<INISettingCollection> fLODFadeOutActorMultCity("fLODFadeOutActorMultCit
 SettingT<INISettingCollection> fLODFadeOutActorMultComplex("fLODFadeOutActorMultComplex:LOD", 1.0f);
 
 // @f4 0x142bda930
-namespace ns_atexit_fLODFadeOutActorMultInterior {
 // src: PC_PDB_2019 0x142aa0e10: fLODFadeOutActorMultInterior. One definition, two functions: its dynamic initializer 0x142aa0e10 and its atexit
 // destructor 0x142bda930.
 SettingT<INISettingCollection> fLODFadeOutActorMultInterior("fLODFadeOutActorMultInterior:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutActorMultInterior
 
 // @f4 0x142bda970
 // src: PC_PDB_2019 0x142aa0e80: fLODFadeOutItemMultCity. One definition, two functions: its dynamic initializer 0x142aa0e80 and its atexit
@@ -5272,11 +5266,9 @@ SettingT<INISettingCollection> fLODFadeOutActorMultInterior("fLODFadeOutActorMul
 SettingT<INISettingCollection> fLODFadeOutItemMultCity("fLODFadeOutItemMultCity:LOD", 1.0f);
 
 // @f4 0x142bda9b0
-namespace ns_atexit_fLODFadeOutItemMultComplex {
 // src: PC_PDB_2019 0x142aa0ef0: fLODFadeOutItemMultComplex. One definition, two functions: its dynamic initializer 0x142aa0ef0 and its atexit
 // destructor 0x142bda9b0.
 SettingT<INISettingCollection> fLODFadeOutItemMultComplex("fLODFadeOutItemMultComplex:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutItemMultComplex
 
 // @f4 0x142bda9f0
 // src: PC_PDB_2019 0x142aa0f60: fLODFadeOutItemMultInterior. One definition, two functions: its dynamic initializer 0x142aa0f60 and its atexit
@@ -5284,11 +5276,9 @@ SettingT<INISettingCollection> fLODFadeOutItemMultComplex("fLODFadeOutItemMultCo
 SettingT<INISettingCollection> fLODFadeOutItemMultInterior("fLODFadeOutItemMultInterior:LOD", 1.0f);
 
 // @f4 0x142bdaa30
-namespace ns_atexit_fLODFadeOutObjectMultCity {
 // src: PC_PDB_2019 0x142aa0fd0: fLODFadeOutObjectMultCity. One definition, two functions: its dynamic initializer 0x142aa0fd0 and its atexit
 // destructor 0x142bdaa30.
 SettingT<INISettingCollection> fLODFadeOutObjectMultCity("fLODFadeOutObjectMultCity:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutObjectMultCity
 
 // @f4 0x142bdaa70
 // src: PC_PDB_2019 0x142aa1040: fLODFadeOutObjectMultComplex. One definition, two functions: its dynamic initializer 0x142aa1040 and its atexit
@@ -5296,11 +5286,9 @@ SettingT<INISettingCollection> fLODFadeOutObjectMultCity("fLODFadeOutObjectMultC
 SettingT<INISettingCollection> fLODFadeOutObjectMultComplex("fLODFadeOutObjectMultComplex:LOD", 1.0f);
 
 // @f4 0x142bdaab0
-namespace ns_atexit_fLODFadeOutObjectMultInterior {
 // src: PC_PDB_2019 0x142aa10b0: fLODFadeOutObjectMultInterior. One definition, two functions: its dynamic initializer 0x142aa10b0 and its atexit
 // destructor 0x142bdaab0.
 SettingT<INISettingCollection> fLODFadeOutObjectMultInterior("fLODFadeOutObjectMultInterior:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutObjectMultInterior
 
 // @f4 0x142bdaaf0
 // src: PC_PDB_2019 0x142aa1120: fLODLandDropAmount. One definition, two functions: its dynamic initializer 0x142aa1120 and its atexit
@@ -5308,11 +5296,9 @@ SettingT<INISettingCollection> fLODFadeOutObjectMultInterior("fLODFadeOutObjectM
 SettingT<INISettingCollection> fLODLandDropAmount("fLODLandDropAmount:LOD", 230.0f);
 
 // @f4 0x142bdab30
-namespace ns_atexit_fLODLandVerticalBias {
 // src: PC_PDB_2019 0x142aa1190: fLODLandVerticalBias. One definition, two functions: its dynamic initializer 0x142aa1190 and its atexit
 // destructor 0x142bdab30.
 SettingT<INISettingCollection> fLODLandVerticalBias("fLODLandVerticalBias:LOD", 0.0f);
-}   // namespace ns_atexit_fLODLandVerticalBias
 
 // @f4 0x142bdab70
 // src: PC_PDB_2019 0x142aa1200: fLODTreeMipMapLODBiasINI. One definition, two functions: its dynamic initializer 0x142aa1200 and its atexit
@@ -5320,11 +5306,9 @@ SettingT<INISettingCollection> fLODLandVerticalBias("fLODLandVerticalBias:LOD", 
 SettingT<INISettingCollection> fLODTreeMipMapLODBiasINI("fLODTreeMipMapLODBias:SpeedTree", -0.75f);
 
 // @f4 0x142bdabb0
-namespace ns_atexit_fLocalTreeMipMapLODBiasINI {
 // src: PC_PDB_2019 0x142aa1270: fLocalTreeMipMapLODBiasINI. One definition, two functions: its dynamic initializer 0x142aa1270 and its atexit
 // destructor 0x142bdabb0.
 SettingT<INISettingCollection> fLocalTreeMipMapLODBiasINI("fLocalTreeMipMapLODBias:SpeedTree", -0.25f);
-}   // namespace ns_atexit_fLocalTreeMipMapLODBiasINI
 
 // @f4 0x142bdac30
 // src: PC_PDB_2019 0x142aa1390: fMaxFocusShadowMapDistance. One definition, two functions: its dynamic initializer 0x142aa1390 and its atexit
@@ -5332,11 +5316,9 @@ SettingT<INISettingCollection> fLocalTreeMipMapLODBiasINI("fLocalTreeMipMapLODBi
 SettingT<INIPrefSettingCollection> fMaxFocusShadowMapDistance("fMaxFocusShadowMapDistance:Display", 450.0f);
 
 // @f4 0x142bdac70
-namespace ns_atexit_fPlayerFlyMountCellUpdateCustomGridCenterSpeed {
 // src: PC_PDB_2019 0x142aa1400: fPlayerFlyMountCellUpdateCustomGridCenterSpeed. One definition, two functions: its dynamic initializer 0x142aa1400 and its atexit
 // destructor 0x142bdac70.
 SettingT<INISettingCollection> fPlayerFlyMountCellUpdateCustomGridCenterSpeed("fPlayerFlyMountCellUpdateCustomGridCenterSpeed:General", 600.0f);
-}   // namespace ns_atexit_fPlayerFlyMountCellUpdateCustomGridCenterSpeed
 
 // @f4 0x142bdacb0
 // src: PC_PDB_2019 0x142aa1470: fPlayerFlyMountMinSpeed. One definition, two functions: its dynamic initializer 0x142aa1470 and its atexit
@@ -5344,11 +5326,9 @@ SettingT<INISettingCollection> fPlayerFlyMountCellUpdateCustomGridCenterSpeed("f
 SettingT<INISettingCollection> fPlayerFlyMountMinSpeed("fPlayerFlyMountMinSpeed:General", 0.4f);
 
 // @f4 0x142bdacf0
-namespace ns_atexit_fScopeScissorAmount {
 // src: PC_PDB_2019 0x142aa14e0: fScopeScissorAmount. One definition, two functions: its dynamic initializer 0x142aa14e0 and its atexit
 // destructor 0x142bdacf0.
 SettingT<INISettingCollection> fScopeScissorAmount("fScopeScissorAmount:Display", 0.3f);
-}   // namespace ns_atexit_fScopeScissorAmount
 
 // @f4 0x142bdad30
 // src: PC_PDB_2019 0x142aa1590: fTaskQueueBudgetMS. One definition, two functions: its dynamic initializer 0x142aa1590 and its atexit
@@ -5356,11 +5336,9 @@ SettingT<INISettingCollection> fScopeScissorAmount("fScopeScissorAmount:Display"
 SettingT<INISettingCollection> fTaskQueueBudgetMS("fTaskQueueBudgetMS:General", 5.0f);
 
 // @f4 0x142bdad70
-namespace ns_atexit_fVegetationCollisionActorBaseInfluence {
 // src: PC_PDB_2019 0x142aa1600: fVegetationCollisionActorBaseInfluence. One definition, two functions: its dynamic initializer 0x142aa1600 and its atexit
 // destructor 0x142bdad70.
 SettingT<INISettingCollection> fVegetationCollisionActorBaseInfluence("fVegetationCollisionActorBaseInfluence:General", 1.5f);
-}   // namespace ns_atexit_fVegetationCollisionActorBaseInfluence
 
 // @f4 0x142bdadb0
 // src: PC_PDB_2019 0x142aa1670: fVegetationCollisionPAMultiplier. One definition, two functions: its dynamic initializer 0x142aa1670 and its atexit
@@ -5368,11 +5346,9 @@ SettingT<INISettingCollection> fVegetationCollisionActorBaseInfluence("fVegetati
 SettingT<INISettingCollection> fVegetationCollisionPAMultiplier("fVegetationCollisionPAMultiplier:General", 0.5f);
 
 // @f4 0x142bdadf0
-namespace ns_atexit_fVegetationCollisionRunningAttenuation {
 // src: PC_PDB_2019 0x142aa16e0: fVegetationCollisionRunningAttenuation. One definition, two functions: its dynamic initializer 0x142aa16e0 and its atexit
 // destructor 0x142bdadf0.
 SettingT<INISettingCollection> fVegetationCollisionRunningAttenuation("fVegetationCollisionRunningAttenuation:General", 0.2f);
-}   // namespace ns_atexit_fVegetationCollisionRunningAttenuation
 
 // @f4 0x142bdae30
 // src: PC_PDB_2019 0x142aa1750: hAsyncReadPriorityThreshold. One definition, two functions: its dynamic initializer 0x142aa1750 and its atexit

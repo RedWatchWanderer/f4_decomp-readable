@@ -43,7 +43,6 @@ int BGSLocAlias_lambda_95457f20_operator_call(void* self, Closable21e* target)
 }   // namespace ns_BGSLocAlias_lambda_95457f20_operator_call
 
 // @f4 0x14056a690
-namespace ns_BGSLocAlias_lambda_95457f20_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -63,7 +62,6 @@ int BGSLocAlias_lambda_95457f20_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSLocAlias_lambda_95457f20_helper_func_cdecl
 
 // @f4 0x14056a6c0
 namespace ns_BGSLocAlias_ctor {
@@ -577,7 +575,6 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(Cls* self)
 }   // namespace ns_BGSLocAlias_UpdateFromExternalAlias
 
 // @f4 0x14056b090
-namespace ns_BGSLocAlias_GetLinkedAlias {
 extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 // src: RTTI for BGSLocAlias, reasoned resolution through the alias owner.
 void *ResolveLocationAlias(void *alias) {
@@ -590,7 +587,6 @@ void *ResolveLocationAlias(void *alias) {
                              static_cast<const uint8_t *>(alias) + 0x54));
   return 0;
 }
-}   // namespace ns_BGSLocAlias_GetLinkedAlias
 
 // @f4 0x14056b0d0
 namespace ns_BGSLocAlias_lambda_a5f71077_operator_call {
@@ -1247,7 +1243,6 @@ void BGSBaseAliasPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14056bbe0
-namespace ns_BGSLocAlias_ClearExternalQuest {
 // BGSLocAlias_ClearExternalQuest: clears the pointer at +0x38.
 // src: reasoned (name unknown)
 struct Object {
@@ -1267,7 +1262,6 @@ void Object::BGSLocAlias_ClearExternalQuest()
 {
     value = 0;
 }
-}   // namespace ns_BGSLocAlias_ClearExternalQuest
 
 // @f4 0x14056bbf0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSBaseAlias {
@@ -1402,7 +1396,6 @@ void BGSBaseAlias::DetachFromAlias(BGSBaseAlias* apAlias)
 }
 
 // @f4 0x14056be00
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1443,7 +1436,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_B
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2
 
 // @f4 0x14056be60
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray {
@@ -1567,10 +1559,8 @@ void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey
 
 // @f4 0x14056c080
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias
 
 // @f4 0x14056c090
 namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint {
@@ -1750,7 +1740,6 @@ void BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag>::Grow() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint
 
 // @f4 0x14056c210
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1768,7 +1757,6 @@ void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14056c270
 namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint {

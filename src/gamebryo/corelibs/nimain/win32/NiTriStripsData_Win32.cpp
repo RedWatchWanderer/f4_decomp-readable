@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bdb4c0
-namespace ns_NiTriStripsData_CalculateNormals {
 // Source: FNV nitristripsdata_console.cpp; target lookup-table normalization.
 extern unsigned int* NiPoint3_ms_pSqrtTable;
 class NiPoint3_S
@@ -153,4 +152,3 @@ void StripData::NiTriStripsData_CalculateNormals()
     NiGeometryData_MarkAsChanged(2);
 
 }
-}   // namespace ns_NiTriStripsData_CalculateNormals

@@ -4,7 +4,6 @@
 #include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417f46c0
-namespace ns_Context_writeObject {
 // src: RTTI
 class hkDataClassImpl
 {
@@ -71,4 +70,3 @@ void Context::writeObject(const hkDataObject& obj, hkOstream& os)
     Context_writeObjectMembers(this, obj, os);
     hkOstream_printf(&os, str_s_object, unk00);
 }
-}   // namespace ns_Context_writeObject

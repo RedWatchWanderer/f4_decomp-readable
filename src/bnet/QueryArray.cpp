@@ -8,7 +8,6 @@
 #include "shared/TextBuffer.h"
 
 // @f4 0x14263d080
-namespace ns_bnet_QueryArray_ctor {
 
 
 struct Buffer
@@ -46,7 +45,6 @@ bnet_QueryArray_ctor::bnet_QueryArray_ctor(const bnet_QueryArray_ctor& arOther)
 {
 }
 
-}   // namespace ns_bnet_QueryArray_ctor
 
 // @f4 0x14263d3a0
 namespace ns_bnet_QueryArray_dtor {
@@ -160,7 +158,6 @@ void bnet_QueryArray_Push(Writer* writer, Text* text)
 }   // namespace ns_bnet_QueryArray_Push
 
 // @f4 0x1426b55f0
-namespace ns_bnet_QueryArray_Push_char {
 // JSON-style writer: writes a value as a quoted item, preceded by a comma unless it is the first item.
 
 struct JsonWriter;
@@ -257,7 +254,6 @@ void JsonWriter::bnet_QueryArray_Push_char(WritableValue* a_value)
 	a_value->bnet_impl_StringUtil_PercentEncode_500(this);
 	bnet_impl_detail_FixedString_Append_500_uint64("\"", 1);
 }
-}   // namespace ns_bnet_QueryArray_Push_char
 
 // @f4 0x1426b5680
 namespace ns_bnet_QueryArray_Push_NoQuotesT {

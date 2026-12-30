@@ -160,7 +160,6 @@ SpellItem::SpellItem()
 }   // namespace ns_SpellItem_ctor
 
 // @f4 0x14007e450
-namespace ns_TESFile_GetChunkDataStructStream_SpellItem_Data {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -204,7 +203,6 @@ bool TESFile_GetChunkDataStructStream_SpellItem_Data(SaveSource* a_source, void*
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_SpellItem_Data
 
 // @f4 0x142b542e0
 namespace ns_atexit_sSpellItemFactory {

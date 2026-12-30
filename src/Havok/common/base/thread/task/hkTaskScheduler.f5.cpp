@@ -5,7 +5,6 @@
 #include "types/hkTask.h"
 
 // @f4 0x1418e6260
-namespace ns_hkTaskScheduler_reshuffleTasks {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) {
@@ -93,4 +92,3 @@ void hkTaskScheduler::reshuffleTasks(hkArrayBase<int> &remapTable) {
   hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(&m_taskInfos, tasksRemap);
   hkArray_swap_ushort(&m_children, childrenRemap);
 }
-}   // namespace ns_hkTaskScheduler_reshuffleTasks

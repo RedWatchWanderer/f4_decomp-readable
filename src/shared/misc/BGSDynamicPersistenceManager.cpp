@@ -535,7 +535,6 @@ void LockedPointerArray::BGSDynamicPersistenceManager_RemoveTask(void* a_item)
 }   // namespace ns_BGSDynamicPersistenceManager_RemoveTask
 
 // @f4 0x14018c890
-namespace ns_BGSDynamicPersistenceManager_Resume {
 // Reasoned: drops a reference (count at 0x20) and destroys the object with the last one.
 struct BGSDynamicPersistenceManager_Resume_Object
 {
@@ -551,7 +550,6 @@ void BGSDynamicPersistenceManager_Resume_Object::BGSDynamicPersistenceManager_Re
     if (_InterlockedDecrement(&refCount) == 0)
         BGSDynamicPersistenceManager_QueuePausedTasks();
 }
-}   // namespace ns_BGSDynamicPersistenceManager_Resume
 
 // @f4 0x14018c8b0
 namespace ns_BGSDynamicPersistenceManager_QueuePausedTasks {
@@ -1478,14 +1476,12 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet
 
 // @f4 0x14018db60
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_uint_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void BSTBTreePolicy_SetAtIfNotPresentImpl_uint_NoOpFunctor(void* first, void* second, void* third, void* fourth)
 {
     BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(first, second, third, fourth, 1);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_uint_NoOpFunctor
 
 // @f4 0x14018db90
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -2400,7 +2396,6 @@ uint32_t NiPointerQueuedPromoteReferencesTaskArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask
 
 // @f4 0x14018e930
-namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry {
 extern void (*imp_memcpy_s)(void*, size_t, const void*, size_t);
 
 struct Stream {
@@ -2418,10 +2413,8 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry(Stream* dst, Buf
     imp_memcpy_s(dst, 4, &buf->vals[idx], 4);
     dst->unk08 = buf->ptrs[idx + 1];
 }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry
 
 // @f4 0x14018e980
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Begin {
 // A two-pointer value: the position a chunk cursor reports and the queue it
 // belongs to.
 struct QueuePosition {
@@ -2488,7 +2481,6 @@ QueuePosition* BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Begin(
     *out = (cursor->unk30 == cursor->unk28) ? AtBlockEnd(cursor) : AtElement(cursor);
     return out;
 }
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x14018e9f0
 namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Clear {
@@ -2809,15 +2801,12 @@ void BSTArray_QueuedDemote_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14018ede0
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14018edf0
-namespace ns_BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -2847,7 +2836,6 @@ void BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAl
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator
 
 // @f4 0x14018ee40
 namespace ns_BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask {
@@ -2970,7 +2958,6 @@ void* BSTBTreePolicy_NewNode_uint_BSTScrapSet(void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_uint_BSTScrapSet
 
 // @f4 0x14018f170
-namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Remove {
 struct ArrayEntry;
 
 struct EntryArray
@@ -2998,7 +2985,6 @@ void BSTArray_QueuedDemote_BSTArrayHeapAllocator_Remove(EntryArray* array, uint3
                   count - index - removeCount, 0x10);
     count -= removeCount;
 }
-}   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14018f1d0
 namespace ns_BSTArray_RemoveFast_QueuedPromoteReferencesTask {
@@ -3338,14 +3324,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDyn
 }
 
 // @f4 0x1429ae110
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDynamicPersistenceManager {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDynamicPersistenceManager(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae120
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDynamicPersistenceManager {

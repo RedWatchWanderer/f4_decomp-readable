@@ -691,7 +691,6 @@ bool NiExtraDataController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 }   // namespace ns_NiExtraDataController_InterpTargetIsCorrectType
 
 // @f4 0x141c55510
-namespace ns_NiPointer_NiExtraData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -725,7 +724,6 @@ RefCell42a* NiPointer_NiExtraData_operator_assign(RefCell42a* self, RefCounted42
 
     return self;
 }
-}   // namespace ns_NiPointer_NiExtraData_operator_assign
 
 // @f4 0x141c55550
 namespace ns_NiExtraDataController_scalar_deleting_dtor {

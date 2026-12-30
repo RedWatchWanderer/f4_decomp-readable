@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x142613ea0
-namespace ns_bnet_CMS_ListMessages {
 // src: reasoned CmsListMessagesRequest wrapper 0x142613ea0
 struct RequestOwner
 {
@@ -69,10 +68,8 @@ bnet::AsyncOperationProxy bnet_CMS_ListMessages(int a_type, int a_count, void* a
     int product = bnet_GetCurrentPlatform();
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryFiveArgs::PlacementNew<CmsListMessagesRequest, void*, int, int, int, void*>(bnet_impl_Memory_s_allocator(0x22668), &tag, product, a_type, a_count, a_callback)));
 }
-}   // namespace ns_bnet_CMS_ListMessages
 
 // @f4 0x142693bf0
-namespace ns_bnet_CMS_ListMessagesRequest_scalar_deleting_dtor {
 extern "C" {
     void operator_delete_BGSAIWorldLocation(void* p);
 }
@@ -108,7 +105,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CMS_ListMessagesRequest_scalar_deleting_dtor
 
 // @f4 0x142693c70
 void bnet_CMS_Message_dtor(void* apArg1, int apArg2);

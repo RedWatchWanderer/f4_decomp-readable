@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142395c80
-namespace ns_Scaleform_Render_Math2D_CubicToQuadratic {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HitTest.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142395c80
@@ -167,4 +166,3 @@ template void CubicToQuadratic<QuadCurvePath>(float x1, float y1, float x2, floa
                                              float x3, float y3, float x4, float y4, QuadCurvePath& path);
 }
 }}
-}   // namespace ns_Scaleform_Render_Math2D_CubicToQuadratic

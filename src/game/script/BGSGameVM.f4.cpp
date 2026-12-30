@@ -3913,7 +3913,6 @@ void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSF
 }   // namespace ns_BGSGameVM_lambda_452e3826_operator_call
 
 // @f4 0x14137a2c0
-namespace ns_TESObjectCELL_ForEachReference_lambda_d9281a0a {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();
@@ -3958,7 +3957,6 @@ int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) 
     }
     return 1;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_lambda_d9281a0a
 
 // @f4 0x14137bd30
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_83 {

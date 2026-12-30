@@ -854,7 +854,6 @@ hkLocalBuffer<hkMatrix4f>::~hkLocalBuffer()
 }   // namespace ns_hkLocalBuffer_hkMatrix4f_dtor
 
 // @f4 0x1419d0c00
-namespace ns_hkArrayBase_hkDisplayGeometry_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -879,7 +878,6 @@ void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Alloc
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_hkDisplayGeometry_clearAndDeallocate
 
 // @f4 0x1419d0c90
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_clearAndDeallocate {

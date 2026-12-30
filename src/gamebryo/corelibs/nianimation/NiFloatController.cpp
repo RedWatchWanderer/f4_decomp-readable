@@ -8,7 +8,6 @@
 #include "NiRefObject.h"
 
 // @f4 0x141c566a0
-namespace ns_NiFloatController_CopyMembers {
 uint64_t NiTimeController_CopyMembers();
 class DispatchInterface_2c {
 public:
@@ -82,7 +81,6 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
         return callResult241;
     }
 }
-}   // namespace ns_NiFloatController_CopyMembers
 
 // @f4 0x141c56710
 void NiTimeController_LoadBinary(void*, void*);
@@ -228,7 +226,6 @@ bool NiFloatController_RegisterStreamables(NiFloatController* controller, NiStre
 }   // namespace ns_NiFloatController_RegisterStreamables
 
 // @f4 0x141c567f0
-namespace ns_NiFloatController_SaveBinary {
 class BinaryStream {
 public:
     virtual void Slot0();
@@ -257,7 +254,6 @@ void NiFloatController_SaveBinary(FloatController* controller, BinaryStream* str
     NiTimeController_SaveBinary(controller, stream);
     stream->WriteControllerData(controller->controllerData);
 }
-}   // namespace ns_NiFloatController_SaveBinary
 
 // @f4 0x141c56830
 namespace ns_NiFloatController_IsEqual {

@@ -4,7 +4,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x140fafd30
-namespace ns_Explosion_AttachLight {
 extern "C" float appTimer_fDelta;
 extern "C" float fHitEffectThresholdMod_uValue_str;
 extern "C" void* TESObjectLIGH_GenDynamic(void* a, void* b, void* c, int d, uint8_t e, uint8_t f, void* g, float h, uint8_t i);
@@ -45,4 +44,3 @@ extern "C" void Explosion_AttachLight(Cls* self)
         }
     }
 }
-}   // namespace ns_Explosion_AttachLight

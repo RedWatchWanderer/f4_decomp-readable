@@ -441,7 +441,6 @@ int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
 }
 
 // @f4 0x141fa34d0
-namespace ns_hkaLosslessCompressedAnimation_getNumOriginalFrames {
 struct Record
 {
     unsigned __int64 unk00;
@@ -477,7 +476,6 @@ int hkaLosslessCompressedAnimation_getNumOriginalFrames(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_getNumOriginalFrames
 
 // @f4 0x141fa34e0
 namespace ns_hkaLosslessCompressedAnimation_getFrameTransform {
@@ -877,7 +875,6 @@ void hkaLosslessCompressedAnimation::setType(uint64_t* values, int index, uint8_
 }   // namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_int64
 
 // @f4 0x141fa3970
-namespace ns_hkArrayBase_hkQuaternionf_operator_index {
 struct Table
 {
     void* data;
@@ -887,10 +884,8 @@ void* hkArrayBase_hkQuaternionf_operator_index(Table* table, int32_t index)
 {
     return (uint8_t*)table->data + (int64_t)index * 16;
 }
-}   // namespace ns_hkArrayBase_hkQuaternionf_operator_index
 
 // @f4 0x141fa3980
-namespace ns_hkArrayBase_hkQuaternionf_pushBack {
 struct Object;
 
 struct Object
@@ -912,7 +907,6 @@ void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aAr
     _mm_store_ps((float*)value2, aArg3);
     apArg1->m8 = apArg1->m8 + 1;
 }
-}   // namespace ns_hkArrayBase_hkQuaternionf_pushBack
 
 // @f4 0x141fa39e0
 namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_pushBack {

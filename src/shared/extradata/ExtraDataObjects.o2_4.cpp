@@ -8,7 +8,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1400c74d0
-namespace ns_ExtraObjectBreakable_AttachBodiesBasedOnHealth {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) {
@@ -281,4 +280,3 @@ bool ExtraObjectBreakable::AttachBodiesBasedOnHealth(NiAVObject &ar3d) const
   VisitScene(root, UpdateWorldVisitor());
   return valid;
 }
-}   // namespace ns_ExtraObjectBreakable_AttachBodiesBasedOnHealth

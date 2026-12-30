@@ -12,7 +12,6 @@
 #include <atomic>
 
 // @f4 0x14260ea40
-namespace ns_bnet_HttpResponse_GetStatusCode {
 // Returns the 32-bit field at offset 4. Name unknown.
 struct bnet_HttpResponse_GetStatusCode_Object
 {
@@ -24,7 +23,6 @@ unsigned int bnet_HttpResponse_GetStatusCode(const bnet_HttpResponse_GetStatusCo
 {
     return apObject->uiField04;
 }
-}   // namespace ns_bnet_HttpResponse_GetStatusCode
 
 // @f4 0x142681c50
 namespace ns_bnet_HttpResponse_ctor {
@@ -594,7 +592,6 @@ void bnet_HttpResponse_SetStatusCategory(int* result, char code)
 }
 
 // @f4 0x1426b6c30
-namespace ns_bnet_HttpResponse_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* pBlock);
 void bnet_impl_Array_dtor_ElementNode(void* pObject);
 
@@ -666,4 +663,3 @@ public:
 bnet_HttpResponse_dtor::~bnet_HttpResponse_dtor()
 {
 }
-}   // namespace ns_bnet_HttpResponse_dtor

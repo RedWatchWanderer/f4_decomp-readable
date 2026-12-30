@@ -23,7 +23,6 @@ void NiParticleMeshesData_LoadBinary(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141bd3af0
-namespace ns_NiParticleMeshesData_LinkObject {
 uint64_t NiParticlesData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -62,7 +61,6 @@ uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
         }
     }
 }
-}   // namespace ns_NiParticleMeshesData_LinkObject
 
 // @f4 0x141bd3b50
 namespace ns_NiParticleMeshesData_RegisterStreamables {

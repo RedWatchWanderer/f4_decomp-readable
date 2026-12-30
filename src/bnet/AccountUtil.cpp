@@ -130,7 +130,6 @@ Url bnet::AccountUtil::GenerateDeletionUrl(const char* basePath, const char* acc
 }   // namespace ns_bnet_AccountUtil_GenerateDeletionUrl
 
 // @f4 0x1426bc6b0
-namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo {
 struct Source {
     char pad00[8];
     uint32_t id;  // 08
@@ -143,7 +142,6 @@ void* bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo(void* result, voi
     bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme(result, a, source->id, b, 0);
     return result;
 }
-}   // namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo
 
 // @f4 0x1426bc6e0
 namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme {

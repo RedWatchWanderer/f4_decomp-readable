@@ -353,7 +353,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Misc
 
 // @f4 0x142ac2150
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Misc {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -361,7 +360,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Misc
 
 // @f4 0x142ac2160
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Misc();
@@ -421,7 +419,6 @@ void init_DEG_1_CombatAIFormulas_Misc()
 }   // namespace ns_init_DEG_1_CombatAIFormulas_Misc
 
 // @f4 0x142ac21d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Misc {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Misc[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -429,7 +426,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Misc()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Misc, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Misc
 
 // @f4 0x142ac21e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Misc {

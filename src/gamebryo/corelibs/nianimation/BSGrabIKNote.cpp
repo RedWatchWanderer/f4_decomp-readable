@@ -9,7 +9,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141c483f0
-namespace ns_BSGrabIKNote_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -67,7 +66,6 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
     PairLoadBinary(stream, object->value1C);
     PairLoadBinary(stream, object->value20);
 }
-}   // namespace ns_BSGrabIKNote_LoadBinary
 
 // @f4 0x141c48480
 void BSAnimNote_LinkObject();

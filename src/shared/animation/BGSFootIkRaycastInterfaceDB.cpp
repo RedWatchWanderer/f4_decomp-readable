@@ -756,7 +756,6 @@ hkbSpatialQueryInterface* BGSFootIkRaycastInterfaceDB::RequestImpl(const hkbChar
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140807f00
-namespace ns_BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl {
 extern float real_3f800000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -764,7 +763,6 @@ float BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl()
 {
     return real_3f800000;
 }
-}   // namespace ns_BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl
 
 // @f4 0x140808250
 namespace ns_CachedRaycastData_castRay_uint {
@@ -891,7 +889,6 @@ bool BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_helper_func_cdecl(void* const& 
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_helper_func_cdecl
 
 // @f4 0x1408086d0
-namespace ns_BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -903,7 +900,6 @@ uint32_t BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB(uint64_t* value, u
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x1408086f0
 namespace ns_BSCRC32_CRC_hkbCharacter_BSIntToType {
@@ -3158,7 +3154,6 @@ void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t a
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
 // @f4 0x14080a280
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
@@ -3184,7 +3179,6 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(int64_t *self,char a
   }
   return;
 }
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14080a2f0
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -3217,7 +3211,6 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(int6
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14080a340
-namespace ns_BSTScatterTableKernel_ConstructEntry_hkbCharacter {
 void BSTScatterTableKernel_ConstructEntry_hkbCharacter(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 {
   if (apEntry != (uint64_t *)0x0) {
@@ -3228,7 +3221,6 @@ void BSTScatterTableKernel_ConstructEntry_hkbCharacter(uint64_t *apEntry,uint64_
   }
   return;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_hkbCharacter
 
 // @f4 0x14080a360
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create {
@@ -3539,7 +3531,6 @@ int BShkbAnimationGraph_QFootIKEnabled(Object* apArg1)
 }   // namespace ns_BShkbAnimationGraph_QFootIKEnabled
 
 // @f4 0x14080a730
-namespace ns_TESRace_QFootIKUseWorldRaycasts {
 struct UnkObject {
     uint8_t unk000[0x1a0];
     uint32_t flags;
@@ -3549,7 +3540,6 @@ bool TESRace_QFootIKUseWorldRaycasts(UnkObject* obj)
 {
     return (obj->flags >> 17) & 1;
 }
-}   // namespace ns_TESRace_QFootIKUseWorldRaycasts
 
 // @f4 0x14080a740
 namespace ns_CachedRaycastData_QFree {
@@ -4204,20 +4194,16 @@ void CachedRaycastData_getNearbyRigidBodies()
 }
 
 // @f4 0x14080ae30
-namespace ns_CachedRaycastData_lock {
 // Does nothing (an empty override or callback).
 void CachedRaycastData_lock()
 {
 }
-}   // namespace ns_CachedRaycastData_lock
 
 // @f4 0x14080ae40
-namespace ns_CachedRaycastData_unlock {
 // Does nothing (an empty override or callback).
 void CachedRaycastData_unlock()
 {
 }
-}   // namespace ns_CachedRaycastData_unlock
 
 // @f4 0x142a6c320
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB {
@@ -4240,14 +4226,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFoo
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c350
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c360
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB {
@@ -4311,7 +4295,6 @@ void init_DEG_1_BGSFootIkRaycastInterfaceDB()
 }   // namespace ns_init_DEG_1_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c3e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB {
 extern unsigned char EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4319,7 +4302,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c3f0
 namespace ns_init_FootIKEnabledNameSC {

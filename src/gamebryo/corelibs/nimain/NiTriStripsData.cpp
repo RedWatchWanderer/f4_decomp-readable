@@ -81,7 +81,6 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiTriStripsData_LoadBinary
 
 // @f4 0x141bd6720
-namespace ns_NiTriStripsData_LinkObject {
 void NiTriBasedGeomData_LinkObject();
 
 void NiTriStripsData_LinkObject(void)
@@ -89,7 +88,6 @@ void NiTriStripsData_LinkObject(void)
     NiTriBasedGeomData_LinkObject();
     return;
 }
-}   // namespace ns_NiTriStripsData_LinkObject
 
 // @f4 0x141bd6730
 void NiTriBasedGeomData_RegisterStreamables();
@@ -969,7 +967,6 @@ void NiTriStripsData::Replace(unsigned short usStrips, unsigned short* pusStripL
 }   // namespace ns_NiTriStripsData_Replace
 
 // @f4 0x141bd7220
-namespace ns_NiTriStripsData_GetStripData {
 extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_t* out1, uint64_t* out2, uint32_t* out3)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -980,7 +977,6 @@ extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_
     uint16_t b = *reinterpret_cast<uint16_t*>(p + 0x80);
     *out3 = static_cast<uint32_t>(static_cast<uint16_t>(a + b + b));
 }
-}   // namespace ns_NiTriStripsData_GetStripData
 
 // @f4 0x141bd7260
 namespace ns_NiTriStripsData_GetBlockAllocationSize {

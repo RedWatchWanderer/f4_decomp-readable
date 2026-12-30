@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142ab5c20
-namespace ns_init_Projectile_fMostCommonRadius1S {
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 struct MemoryContextScope
@@ -36,4 +35,3 @@ int init_Projectile_fMostCommonRadius1S()
     etMemContextS = previous;
     return atexit_atonexit(atexit_Projectile_fMostCommonRadius1S);
 }
-}   // namespace ns_init_Projectile_fMostCommonRadius1S

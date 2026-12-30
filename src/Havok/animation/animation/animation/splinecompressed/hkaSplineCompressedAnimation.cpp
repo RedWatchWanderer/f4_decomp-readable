@@ -140,7 +140,6 @@ float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizatio
 }
 
 // @f4 0x141ec40a0
-namespace ns_hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk {
 // One validation record; the callee inspects its scalar fields.
 struct ValidationRecord {
     char bytes[0x1c];
@@ -166,7 +165,6 @@ bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(ValidationArra
     *out = true;
     return out;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk
 
 // @f4 0x141ec4120
 namespace ns_hkaSplineCompressedAnimation_sampleTracks {
@@ -1794,7 +1792,6 @@ void hkaSplineCompressedAnimation::readNURBSQuaternion<5>(const unsigned char* _
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_5
 
 // @f4 0x141ec6ec0
-namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_1 {
 struct SourceElement
 {
     uint64_t unk00;
@@ -1825,7 +1822,6 @@ void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferSt
     ++index;
     state->data += index * 5;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_1
 
 // @f4 0x141ec6f50
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2 {

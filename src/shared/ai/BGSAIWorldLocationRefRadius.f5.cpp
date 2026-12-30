@@ -25,7 +25,6 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x14000b6f0
-namespace ns_BGSAIWorldLocationRefRadius_IsRefAt {
 
 class TESFileArray;
 
@@ -130,4 +129,3 @@ bool BGSAIWorldLocationRefRadius::IsRefAt(TESObjectREFR* apThatRef) const
     }
     return atLocation;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_IsRefAt

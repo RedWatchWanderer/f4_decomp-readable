@@ -1934,12 +1934,10 @@ void IOManager_InstallSystemTask(PendingRegistry* registry, PendingEntry* entry)
 }   // namespace ns_IOManager_InstallSystemTask
 
 // @f4 0x141ca45c0
-namespace ns_IOManager_SetThreadAffinityEnabled {
 // Does nothing (an empty override or callback).
 void IOManager_SetThreadAffinityEnabled()
 {
 }
-}   // namespace ns_IOManager_SetThreadAffinityEnabled
 
 // @f4 0x141ca45d0
 namespace ns_IOManager_OnTaskLoopExit {
@@ -2729,13 +2727,11 @@ bool IOTask_GetDescription(void* receiver, char* dest, unsigned int count)
 }   // namespace ns_IOTask_GetDescription
 
 // @f4 0x141ca4c80
-namespace ns_IOTask_Run {
 class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
 
 void IOTask_Run(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
 {
 }
-}   // namespace ns_IOTask_Run
 
 // @f4 0x141ca4c90
 namespace ns_IOTask_Cancel {
@@ -2747,14 +2743,12 @@ void IOTask_Cancel(AttachDistant3DTask*)
 }   // namespace ns_IOTask_Cancel
 
 // @f4 0x141ca4ca0
-namespace ns_IOTask_Process {
 class AddCellGrassTask;
 
 bool IOTask_Process(const AddCellGrassTask*)
 {
     return false;
 }
-}   // namespace ns_IOTask_Process
 
 // @f4 0x141ca4cb0
 namespace ns_IOTask_PostProcess {
@@ -2802,7 +2796,6 @@ void IOTask::GenerateKey() {
 }   // namespace ns_IOTask_GenerateKey
 
 // @f4 0x141ca4d30
-namespace ns_IOTask_TryCompleteTask {
 class Task {
 public:
     virtual void Slot00();
@@ -2816,7 +2809,6 @@ bool IOTask_TryCompleteTask(Task* task)
     task->Slot02();
     return true;
 }
-}   // namespace ns_IOTask_TryCompleteTask
 
 // @f4 0x141ca4d50
 namespace ns_IOSystemTask_ctor {
@@ -3566,7 +3558,6 @@ bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& array, BSTEventSinkB
 }   // namespace ns_IsInArray_BSTEventSink_BSTaskManagerWaitAction
 
 // @f4 0x141ca5570
-namespace ns_BSTIntrusiveRBTree_Iterate_IOTask {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3595,7 +3586,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_IOTask
 
 // @f4 0x141ca55e0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
@@ -3788,7 +3778,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
 // @f4 0x141ca59b0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3857,7 +3846,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft
 
 // @f4 0x141ca5b00
 namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
@@ -3928,12 +3916,10 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 }
 
 // @f4 0x141ca5be0
-namespace ns_std_move_IOTask {
 void* std_move_IOTask(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_IOTask
 
 // @f4 0x141ca5bf0
 namespace ns_BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent {
@@ -3974,7 +3960,6 @@ void* BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor(v
 }   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141ca5c30
-namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3987,7 +3972,6 @@ void* BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141ca5cb0
 namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_ctor {
@@ -4840,7 +4824,6 @@ void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::MoveItems(uint32_t 
 }   // namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent
 
 // @f4 0x141ca6940
-namespace ns_BSTArray_MoveItems_BSTaskManagerWaitAction {
 struct ArrayEntry;
 
 int BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry** entries,
@@ -4859,7 +4842,6 @@ int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t destinatio
 {
     return BSTArrayBase_MoveItems(&count, entries, destination, source, moveCount, sizeof(*entries));
 }
-}   // namespace ns_BSTArray_MoveItems_BSTaskManagerWaitAction
 
 // @f4 0x141ca6970
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next {
@@ -5361,7 +5343,6 @@ void BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent(BSTArray_EventSinkPt
 }   // namespace ns_BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent
 
 // @f4 0x141ca72e0
-namespace ns_BSTArray_RemoveFast_BSTaskManagerWaitAction {
 void BSTArray_RemoveFast_BSTaskManagerWaitAction(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5375,7 +5356,6 @@ void BSTArray_RemoveFast_BSTaskManagerWaitAction(void* storage, uint32_t first, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTaskManagerWaitAction
 
 // @f4 0x141ca79d0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd {
@@ -5474,7 +5454,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager
 
 // @f4 0x142bfe3a0
-namespace ns_atexit_fBSTaskTime {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5491,4 +5470,3 @@ void DestroyINISetting_fBSTaskTime_General()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fBSTaskTime));
 	Setting_dtor(&fBSTaskTime);
 }
-}   // namespace ns_atexit_fBSTaskTime

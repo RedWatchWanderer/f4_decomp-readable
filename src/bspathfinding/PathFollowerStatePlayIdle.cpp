@@ -10,7 +10,6 @@
 #include "fields/PathFollowerStatePlayIdle.h"
 
 // @f4 0x142567a40
-namespace ns_PathIdleData_Write {
 uint64_t MovementCorrection_Write(uint64_t);
 uint64_t IdleResultMovementData_Write(uint64_t, uint64_t);
 class DispatchInterface142567a40_36 {
@@ -58,10 +57,8 @@ uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
     return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->Invoke(static_cast<uint32_t>(value10));
 }
-}   // namespace ns_PathIdleData_Write
 
 // @f4 0x142567ab0
-namespace ns_PathIdleData_Read {
 struct BSPathingStreamRead {
     virtual void vf0() = 0;
     virtual void DoRead_2(float* out) = 0;
@@ -95,7 +92,6 @@ void PathIdleData_Read(PathIdleData* self, BSPathingStreamRead* arStream) { // P
     arStream->DoRead_11(&self->UsingGoalAngle);
     arStream->DoRead_11(&self->StrafingIdle);
 }
-}   // namespace ns_PathIdleData_Read
 
 // @f4 0x142567b20
 namespace ns_PathFollowerStatePlayIdle_ctor {
@@ -253,7 +249,6 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdleView* follower, Pl
 }   // namespace ns_PathFollowerStatePlayIdle_Update
 
 // @f4 0x142567eb0
-namespace ns_PathFollowerStatePlayIdle_SaveGame {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
@@ -279,7 +274,6 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
   return;
 
 }
-}   // namespace ns_PathFollowerStatePlayIdle_SaveGame
 
 // @f4 0x142567f20
 namespace ns_PathFollowerStatePlayIdle_LoadGame {
@@ -351,7 +345,6 @@ void PathFollowerStatePlayIdle_LoadGame(TargetObject_142567f20* target, SourceOb
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame
 
 // @f4 0x142567fe0
-namespace ns_BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source142567fe0 {
     virtual void Slot0();
@@ -369,7 +362,6 @@ void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567f
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE
 
 // @f4 0x142568010
 namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle {

@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df24f0
-namespace ns_getVtablehkpLinearClearanceConstraintData {
 // src: PC_PDB_2019 0x141df24f0
 
 
@@ -37,4 +36,3 @@ const void* getVtablehkpLinearClearanceConstraintData() {
     new (u.buf) hkpLinearClearanceConstraintData(hkFinishLoadedObjectFlag());
     return u.ptr;
 }
-}   // namespace ns_getVtablehkpLinearClearanceConstraintData

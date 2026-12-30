@@ -8,7 +8,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14175eab0
-namespace ns_hkBlockStreamBase_Range_setEndPoint {
 namespace hkBlockStreamBase
 {
 	struct Block
@@ -68,4 +67,3 @@ void hkBlockStreamBase::Range::setEndPoint(const Writer* __restrict it)
 	}
 	m_numElements = numElements;
 }
-}   // namespace ns_hkBlockStreamBase_Range_setEndPoint

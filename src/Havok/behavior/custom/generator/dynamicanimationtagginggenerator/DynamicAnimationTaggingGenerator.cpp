@@ -11,7 +11,6 @@
 #include "hkbGeneratorOutput.h"
 
 // @f4 0x141f770b0
-namespace ns_DynamicAnimationTaggingGenerator_ctor {
 // Minimal stand-ins for Havok generator types; fields sit at their exact offsets.
 struct GeneratorPartitionInfoStandIn {
     unsigned char bytes[0x28];
@@ -45,7 +44,6 @@ GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) 
     self->defaultGenerator = nullptr;
     return self;
 }
-}   // namespace ns_DynamicAnimationTaggingGenerator_ctor
 
 // @f4 0x141f77110
 namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag {

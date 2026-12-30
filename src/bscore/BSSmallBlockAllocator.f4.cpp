@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141b1c3a0
-namespace ns_BSSmallBlockAllocator_RequestDecommit {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
 
@@ -31,4 +30,3 @@ void BSSmallBlockAllocator_RequestDecommit(Heap* heap)
     SectionLock lock(heap->section);
     BSSmallBlockAllocator_PopUnusedBlockPages(heap);
 }
-}   // namespace ns_BSSmallBlockAllocator_RequestDecommit

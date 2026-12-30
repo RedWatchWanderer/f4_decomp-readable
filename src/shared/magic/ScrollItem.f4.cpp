@@ -4,7 +4,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x142b54200
-namespace ns_atexit_sScrollItemFactory {
 // Destroys the global ConcreteFormFactory<ScrollItem, 26>: clears the factory slot of form type 26 (0x1a), then
 // destroys the base part.  src: RTTI (the vtable it stores)
 
@@ -33,4 +32,3 @@ void atexit_sScrollItemFactory()
 {
     sScrollItemFactory.ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
 }
-}   // namespace ns_atexit_sScrollItemFactory

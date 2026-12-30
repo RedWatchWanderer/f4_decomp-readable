@@ -11,7 +11,6 @@
 #include "types/ImageSpaceTexture.h"
 
 // @f4 0x142874940
-namespace ns_ImageSpaceEffectTemporalAA_Render {
 
 
 
@@ -180,7 +179,6 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
     }
     ImageSpaceEffectTemporalAA_HandleSceneChangeS = false;
 }
-}   // namespace ns_ImageSpaceEffectTemporalAA_Render
 
 // @f4 0x142c0a6f0
 // src: PC_PDB_2019 0x142b4d5f0: fTAAHighFreq. One definition, two functions: its dynamic initializer 0x142b4d5f0 and its atexit

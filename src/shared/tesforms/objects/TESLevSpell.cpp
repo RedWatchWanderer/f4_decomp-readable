@@ -520,7 +520,6 @@ bool TESLevSpell::IsSpecialCategory(unsigned int value)
 }   // namespace ns_TESLevSpell_GetCanContainFormsOfType
 
 // @f4 0x14031ed40
-namespace ns_TESLevSpell_SaveGame {
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
@@ -529,10 +528,8 @@ void TESLevSpell_SaveGame(void* apArg1, void* apArg2)
     TESForm_SaveGame(apArg1, apArg2);
     TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevSpell_SaveGame
 
 // @f4 0x14031ed80
-namespace ns_TESLevSpell_LoadGame {
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
@@ -541,10 +538,8 @@ void TESLevSpell_LoadGame(void* apArg1, void* apArg2)
     TESForm_LoadGame(apArg1, apArg2);
     TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevSpell_LoadGame
 
 // @f4 0x14031edc0
-namespace ns_TESLevSpell_Revert {
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
@@ -553,7 +548,6 @@ void TESLevSpell_Revert(void* apArg1, void* apArg2)
     TESForm_Revert(apArg1, apArg2);
     TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
 }
-}   // namespace ns_TESLevSpell_Revert
 
 // @f4 0x14031ee00
 namespace ns_TESLevSpell_CalculateCurrentForm {
@@ -1141,10 +1135,8 @@ void* ConcreteFormFactory_TESLevSpell_85_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormName
 
 // @f4 0x14031f860
-namespace ns_BSSimpleList_SpellItem_GetItem {
 // Returns the object itself.
 void* BSSimpleList_SpellItem_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_SpellItem_GetItem
 
 // @f4 0x14031f870
 namespace ns_BSSimpleList_SpellItem_GetNext {
@@ -1318,7 +1310,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLevSpell()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevSpell
 
 // @f4 0x1429c41a0
-namespace ns_init_sLeveledSpellFactory {
 extern void* sLeveledSpellFactory;
 extern void* ConcreteObjectFormFactory_TESLevSpell_85_27_2_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1331,7 +1322,6 @@ void init_sLeveledSpellFactory()
 	sLeveledSpellFactory = ConcreteObjectFormFactory_TESLevSpell_85_27_2_vftable;
 	atexit_atonexit(atexit_sLeveledSpellFactory);
 }
-}   // namespace ns_init_sLeveledSpellFactory
 
 // @f4 0x1429c41d0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLevSpell {

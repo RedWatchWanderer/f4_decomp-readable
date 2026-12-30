@@ -70,7 +70,6 @@ DispatchObject* hknpSurfaceVelocity_ctor(DispatchObject* self)
 }
 
 // @f4 0x141e04460
-namespace ns_hknpCircularSurfaceVelocity_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -81,7 +80,6 @@ void hknpCircularSurfaceVelocity_dtor(void* self)
 {
     *(void**)self = hkBaseObject_vftable;
 }
-}   // namespace ns_hknpCircularSurfaceVelocity_dtor
 
 // @f4 0x141e04470
 // Returns its second argument unchanged.
@@ -148,7 +146,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpCircularSurfaceVelocity_scalar_deleting_dtor
 
 // @f4 0x142b0fcb0
-namespace ns_init_hknpCircularSurfaceVelocityClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -166,7 +163,6 @@ void init_hknpCircularSurfaceVelocityClass()
     hkClass_ctor(hknpCircularSurfaceVelocityClass, "hknpCircularSurfaceVelocity", hknpSurfaceVelocityClass, 0x40,
                   0, 0, 0, 0, hknpCircularSurfaceVelocityClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCircularSurfaceVelocityClass
 
 // @f4 0x142b0fd20
 namespace ns_init_hknpCircularSurfaceVelocityTypeInfo {

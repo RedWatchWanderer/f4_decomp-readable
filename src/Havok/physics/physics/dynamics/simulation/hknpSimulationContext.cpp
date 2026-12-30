@@ -36,7 +36,6 @@ int hknpSimulationContext::getCurrentThreadNumber()
 }   // namespace ns_hknpSimulationContext_getCurrentThreadNumber
 
 // @f4 0x141774f50
-namespace ns_hknpSimulationContext_init {
 struct Entry
 {
     uint64_t m0;
@@ -152,7 +151,6 @@ void SimulationContext::hknpSimulationContext_init(World* world, const StepInput
     }
     m_deferredCommandStreamAllocator = 0;
 }
-}   // namespace ns_hknpSimulationContext_init
 
 // @f4 0x1417750d0
 namespace ns_hknpSimulationContext_clear {

@@ -439,7 +439,6 @@ bool BSAnimationGraphManager_AddDependentManager(Record* context, void* const* o
 }   // namespace ns_BSAnimationGraphManager_AddDependentManager_bool
 
 // @f4 0x141608c80
-namespace ns_BSAnimationGraphManager_IsAlreadyDependentManager {
 // src: REASONED searches for the key after clearing the tag bit on each stored value.
 bool ContainsUntaggedKeyAt58(const uintptr_t* fields, const uintptr_t* key) {
     uint32_t result = UINT32_MAX;
@@ -451,7 +450,6 @@ bool ContainsUntaggedKeyAt58(const uintptr_t* fields, const uintptr_t* key) {
     }
     return result != UINT32_MAX;
 }
-}   // namespace ns_BSAnimationGraphManager_IsAlreadyDependentManager
 
 // @f4 0x141608ce0
 namespace ns_BSAnimationGraphManager_RemoveDependentManager {
@@ -799,7 +797,6 @@ void BSAnimationGraphManager::UpdateChannels()
 }   // namespace ns_BSAnimationGraphManager_UpdateChannels
 
 // @f4 0x141609670
-namespace ns_IPostAnimationChannelUpdateFunctor_dtor {
 // src: RTTI
 class IPostAnimationChannelUpdateFunctor
 {
@@ -815,7 +812,6 @@ void IPostAnimationChannelUpdateFunctor::IPostAnimationChannelUpdateFunctor_dtor
 {
     this->IPostAnimationChannelUpdateFunctor::IPostAnimationChannelUpdateFunctor();
 }
-}   // namespace ns_IPostAnimationChannelUpdateFunctor_dtor
 
 // @f4 0x141609690
 namespace ns_ChannelFindFunctor {
@@ -847,7 +843,6 @@ bool ChannelFindFunctor(RefObject** ppObject, const uint64_t* puiIdentity)
 }   // namespace ns_ChannelFindFunctor
 
 // @f4 0x1416096e0
-namespace ns_ScrapLoadDataForType {
 extern "C" void* BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper();
 extern "C" void* BSTFactoryManager_GetFactory_BSAnimationGraphLoadScrapper(void* self, void* key);
 
@@ -862,7 +857,6 @@ extern "C" void ScrapLoadDataForType(void* self, void* arg)
         fn(found, arg);
     }
 }
-}   // namespace ns_ScrapLoadDataForType
 
 // @f4 0x141609730
 namespace ns_BSAnimationGraphManager_lambda_ef7c0a6e_operator_call {
@@ -1362,7 +1356,6 @@ uint32_t EntryArray::Find_BSAnimationGraphChannel(SearchContext* context, uint32
 }   // namespace ns_Find_BSAnimationGraphChannel
 
 // @f4 0x14160a300
-namespace ns_Find_BSAnimationGraphManager_DependentManagerSmartPtr_ArrayEqualFunctor {
 // src: REASONED searches for the key after clearing the tag bit on each stored value.
 uint32_t FindUntaggedKeyAt0(const BSTArrayHeapAllocator* entries, const uintptr_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -1375,10 +1368,8 @@ uint32_t FindUntaggedKeyAt0(const BSTArrayHeapAllocator* entries, const uintptr_
     }
     return result;
 }
-}   // namespace ns_Find_BSAnimationGraphManager_DependentManagerSmartPtr_ArrayEqualFunctor
 
 // @f4 0x14160a350
-namespace ns_Find_BSAnimationGraphManager_DependentManagerSmartPtr_BSTSmartPointer {
 // An element of the dependent-manager array is an intrusive smart pointer;
 // its low bit is a tag that must be cleared before comparing.
 struct AnimationGraphManagerSmartPtr {
@@ -1416,10 +1407,8 @@ int Find_DependentManagerSmartPtr(const DependentManagerArray* arArray,
     }
     return result;
 }
-}   // namespace ns_Find_BSAnimationGraphManager_DependentManagerSmartPtr_BSTSmartPointer
 
 // @f4 0x14160a3a0
-namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager {
 struct PointerEntry
 {
     const void* key;
@@ -1467,7 +1456,6 @@ bool PointerTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEn
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager
 
 // @f4 0x14160a410
 int Find_BSAnimationGraphChannel(void* a, void* b, void* c, void* d);
@@ -1633,7 +1621,6 @@ template unsigned int ReverseFind<ChannelPtr, ChannelPredicate, BSTArrayHeapAllo
 }   // namespace ns_ReverseFind
 
 // @f4 0x14160bbc0
-namespace ns_IAnimationStreamWrite_Write_BSFixedString {
 // A script variable: the runtime value handle.  BSFixedString_QString returns the
 // payload pointer for one.  src: reasoned name (BSScript variable layout)
 struct BSScriptVariable {
@@ -1662,7 +1649,6 @@ void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* vari
     void* value = BSFixedString_QString(variable);
     self->vtbl->reportValue(self, &value);
 }
-}   // namespace ns_IAnimationStreamWrite_Write_BSFixedString
 
 // @f4 0x14160bbf0
 namespace ns_BSScrapArray_BSTTuple_BSFixedString_BSFixedString_ctor {
@@ -2842,12 +2828,10 @@ void BShkbAnimationGraph_Deactivate(void)
 }
 
 // @f4 0x14160ceb0
-namespace ns_StaticAllocator_Deallocate_BSAnimationGraphLoadScrapper {
 // Does nothing (an empty override or callback).
 void StaticAllocator_Deallocate_BSAnimationGraphLoadScrapper()
 {
 }
-}   // namespace ns_StaticAllocator_Deallocate_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160cec0
 namespace ns_BSTScatterTableKernel_DestructEntry_BSAnimationGraphLoadScrapper {
@@ -2949,7 +2933,6 @@ void target(InlineArr* self, uint32_t startIdx, uint32_t count) {
 }   // namespace ns_BSTArray_DestructItems_BShkbAnimationGraph_8
 
 // @f4 0x14160cfc0
-namespace ns_BSTArray_DestructItems_BSAnimationGraphManager {
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -2974,10 +2957,8 @@ void BSTArray_DestructItems_BSAnimationGraphManager(TaggedPointerArray* array, u
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSAnimationGraphManager
 
 // @f4 0x14160d070
-namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3004,7 +2985,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(Tab
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2
 
 // @f4 0x14160d0d0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSAnimationGraphLoadScrapper {
@@ -3815,12 +3795,10 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 }
 
 // @f4 0x142adff00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager {
 extern char EmptyIdentifierSC_BSAnimationGraphManager;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_BSAnimationGraphManager, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager
 
 // @f4 0x142bfc090
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -17,7 +17,6 @@
 // @f4 0x141dd2380
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -263,12 +262,10 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumTh
         pStream->m_end = reinterpret_cast<char*>(pCommand + 1);
     }
 }
-}   // namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141dd2d40
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController {
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;
@@ -332,4 +329,3 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController

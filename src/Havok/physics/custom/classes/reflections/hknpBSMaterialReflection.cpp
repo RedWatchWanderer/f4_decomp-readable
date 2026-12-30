@@ -187,7 +187,6 @@ Object* hknpBSMaterialProperties_ctor(Object* apArg1)
 }   // namespace ns_hknpBSMaterialProperties_ctor
 
 // @f4 0x141e12650
-namespace ns_hknpBSMaterial_operator_new {
 // src: PC_PDB_2019 0x141e12650
 class hknpBSMaterialProperties {
 public:
@@ -198,7 +197,6 @@ void * hknpBSMaterialProperties::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpBSMaterial_operator_new
 
 // @f4 0x141e12660
 void* hknpBSMaterialProperties_operator_new_hknpBSMaterialReflection(__int64, void* p)

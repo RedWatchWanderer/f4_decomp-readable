@@ -761,7 +761,6 @@ bool RasterOps::rasterizePortal(BlockRasterBuffer &destination, const Vector4i &
 }   // namespace ns_Umbra_RasterOps_rasterizePortal
 
 // @f4 0x142924990
-namespace ns_Umbra_RasterOps_rasterizeQuad {
 // src: Reasoned names from the packed grid bounds and row addressing.
 struct PackedGrid
 {
@@ -826,7 +825,6 @@ bool Umbra_RasterOps_rasterizeQuad(PackedGrid* destination, const GridRect& rect
     }
     return changed != 0;
 }
-}   // namespace ns_Umbra_RasterOps_rasterizeQuad
 
 // @f4 0x142924fb0
 namespace ns_Umbra_RasterOps_testRectAny {

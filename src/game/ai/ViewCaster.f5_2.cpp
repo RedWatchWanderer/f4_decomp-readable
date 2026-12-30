@@ -21,7 +21,6 @@
 // @f4 0x1409de450
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_ViewCaster_UpdatePickRef {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -1465,6 +1464,5 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
     }
     Publish(this, nextViewCasterData, hitPoint);
 }
-}   // namespace ns_ViewCaster_UpdatePickRef
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

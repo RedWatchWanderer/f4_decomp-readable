@@ -8,7 +8,6 @@
 
 // @f4 0x140a64ff0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_HUDNotificationsModel_dtor {
 // src: PC_PDB_2019 0x140a64ff0
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -305,5 +304,4 @@ HUDNotificationsModel::~HUDNotificationsModel()
     if (GlobalSource<HUDExperienceUpdateEvent>::Get())
         GlobalSource<HUDExperienceUpdateEvent>::Get()->kSource.UnregisterSink(this);
 }
-}   // namespace ns_HUDNotificationsModel_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

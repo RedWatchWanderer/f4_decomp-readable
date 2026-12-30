@@ -8,7 +8,6 @@
 #include "types/BSTreadTransfInterpolator.h"
 
 // @f4 0x141c4a3b0
-namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform {
 
 
 
@@ -50,7 +49,6 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
     thisPtr->m_fLastTime = currentTime;
     return true;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af1e60
 extern float real_3f758559;

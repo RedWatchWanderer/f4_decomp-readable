@@ -8,7 +8,6 @@
 #include <atomic>
 
 // @f4 0x1425df560
-namespace ns_bnet_SessionExternalAccountInfo_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 struct ObservedLayout1 {
@@ -60,7 +59,6 @@ void bnet_SessionExternalAccountInfo_dtor(ObservedLayout1* typed1)
         typed1->field10 = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_SessionExternalAccountInfo_dtor
 
 // @f4 0x1425febf0
 namespace ns_bnet_SessionExternalAccountInfo_ctor {

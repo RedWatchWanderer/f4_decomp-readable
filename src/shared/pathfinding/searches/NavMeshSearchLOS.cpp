@@ -616,7 +616,6 @@ void* NavMeshSearchLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x14078be20
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add {
 struct Object;
 struct Arg1;
 struct Elem2_0;
@@ -662,7 +661,6 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	}
 	return v1;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add
 
 // @f4 0x14078bea0
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized {

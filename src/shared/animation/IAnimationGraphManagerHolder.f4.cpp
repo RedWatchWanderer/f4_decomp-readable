@@ -67,7 +67,6 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName
 
 // @f4 0x14081cf50
-namespace ns_IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData {
 class RefCounted {
 public:
     virtual ~RefCounted();
@@ -137,7 +136,6 @@ bool PackageBuilder::IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BS
     }
     return result;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData
 
 // @f4 0x14081d5f0
 namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraphManager_char {

@@ -494,7 +494,6 @@ void scePadTerminate()
 }   // namespace ns_scePadTerminate
 
 // @f4 0x141b33830
-namespace ns_BSPCOrbisGamepadDevice_Initialize {
 extern "C" void NiMemStream_ctor_uint64(void* self, void* src, uint32_t size);
 extern "C" void BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(void* self, void* src);
 extern "C" void ControlMap_SwitchGamepadBindings(void* self, uint32_t flag);
@@ -510,7 +509,6 @@ extern "C" void BSPCOrbisGamepadDevice_Initialize(void* self)
     ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
     NiMemStream_dtor(buf);
 }
-}   // namespace ns_BSPCOrbisGamepadDevice_Initialize
 
 // @f4 0x141b33c40
 namespace ns_BSPCOrbisGamepadDevice_Shutdown {
@@ -2159,22 +2157,18 @@ int libpadSetLightBar2_helper(void* context, void* param, uint32_t index)
 }   // namespace ns_libpadSetLightBar2_helper
 
 // @f4 0x141b34740
-namespace ns_get2BytesLe {
 // src: reasoned; reads a little-endian 16-bit value. Name unknown.
 unsigned int get2BytesLe(const unsigned char* bytes)
 {
     return (bytes[1] << 8) | bytes[0];
 }
-}   // namespace ns_get2BytesLe
 
 // @f4 0x141b34750
-namespace ns_get4BytesLe {
 // src: reasoned; reads a little-endian 32-bit value. Name unknown.
 unsigned int get4BytesLe(const unsigned char* bytes)
 {
     return (((((bytes[3] << 8) | bytes[2]) << 8) | bytes[1]) << 8) | bytes[0];
 }
-}   // namespace ns_get4BytesLe
 
 // @f4 0x141b34770
 namespace ns_libpadAppendReceiveData {
@@ -2515,7 +2509,6 @@ int32_t libpadFreeHandle(uint32_t id) {
 }   // namespace ns_libpadFreeHandle
 
 // @f4 0x141b34e60
-namespace ns_libpadGetBcd {
 // Converts a four-digit binary-coded decimal value to an integer; a nibble above 9 counts as 9.  src: reasoned name
 unsigned int BcdToDecimal(unsigned short bcd)
 {
@@ -2525,10 +2518,8 @@ unsigned int BcdToDecimal(unsigned short bcd)
     unsigned int thousands = (bcd & 0xF000) > 0x9000 ? 9 : bcd >> 12;
     return ((thousands * 10 + hundreds) * 10 + tens) * 10 + ones;
 }
-}   // namespace ns_libpadGetBcd
 
 // @f4 0x141b34f10
-namespace ns_libpadGetDcb {
 // Packs 1 to 9999 as four binary-coded decimal digits.
 uint16_t libpadGetDcb(int aiValue)
 {
@@ -2543,7 +2534,6 @@ uint16_t libpadGetDcb(int aiValue)
     aiValue %= 10;
     return result + aiValue;
 }
-}   // namespace ns_libpadGetDcb
 
 // @f4 0x141b34fa0
 namespace ns_libpadGetHandle {
@@ -2626,7 +2616,6 @@ unsigned long long libpadGetSystemTime()
 }   // namespace ns_libpadGetSystemTime
 
 // @f4 0x141b35060
-namespace ns_libpadGetbitLe {
 unsigned int libpadGetbitLe(const unsigned char* buf, int pos, int count, bool signExtend) {
     unsigned int result = 0;
     unsigned int bit = 0;
@@ -2641,7 +2630,6 @@ unsigned int libpadGetbitLe(const unsigned char* buf, int pos, int count, bool s
     }
     return result;
 }
-}   // namespace ns_libpadGetbitLe
 
 // @f4 0x141b35120
 namespace ns_libpadInitializeAllDevice {
@@ -2861,7 +2849,6 @@ bool isJedi(uint16_t a, uint16_t b, int32_t c)
 }   // namespace ns_isJedi
 
 // @f4 0x141b355e0
-namespace ns_isJediPlus {
 // Validates an id triple: the two leading words must equal fixed markers, the third must be
 // at least 0x3000 and its high nibble must not be one of the reserved type codes.
 bool isJediPlus(unsigned short marker1, unsigned short marker2, unsigned short type)
@@ -2884,10 +2871,8 @@ bool isJediPlus(unsigned short marker1, unsigned short marker2, unsigned short t
     }
     return result;
 }
-}   // namespace ns_isJediPlus
 
 // @f4 0x141b35640
-namespace ns_scale {
 int32_t scale_int(int32_t value, int32_t lowerBound, int32_t upperBound, int32_t startValue, int32_t endValue)
 {
     int32_t span = upperBound;
@@ -2904,7 +2889,6 @@ int32_t scale_int(int32_t value, int32_t lowerBound, int32_t upperBound, int32_t
     int32_t numerator = span / 2 + value * delta;
     return numerator / span + startValue;
 }
-}   // namespace ns_scale
 
 // @f4 0x141b35680
 namespace ns_setSystemColor {
@@ -3170,14 +3154,12 @@ void InitializeFields0And8(uint8_t* fields) {
 }
 
 // @f4 0x141b35a20
-namespace ns_libpadResetIdentity {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsCAnd0And8(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 12) = 0x3f800000;
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
 }
-}   // namespace ns_libpadResetIdentity
 
 // @f4 0x141b35a30
 namespace ns_libpadSetMotionFilter {
@@ -3682,7 +3664,6 @@ void std_allocator_traits_construct_myallocator(void* owner, WorkItem* item, voi
 }   // namespace ns_std_allocator_traits_construct_myallocator
 
 // @f4 0x141b368a0
-namespace ns_std_Wrap_alloc_destroy_myallocator {
 // Optional replacement for free used by the wide-string allocator.
 extern void (*std_Alloc_destroy_Fn_data)(void* memory);
 
@@ -3718,7 +3699,6 @@ void WideStringAllocator::std_Wrap_alloc_destroy_myallocator(WideStringData* str
     string->size = 0;
     string->buffer[0] = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_myallocator
 
 // @f4 0x141b368e0
 namespace ns_std_allocator_destroy_wchar_t {
@@ -3858,7 +3838,6 @@ Object* std_basic_string_ctor_basic_string(Object* apThis)
 }   // namespace ns_std_basic_string_ctor_basic_string
 
 // @f4 0x141b36b40
-namespace ns_std_basic_string_ctor {
 extern "C" void std_basic_string_assign(void* self, const uint16_t* str, uint64_t len);
 
 struct Str {
@@ -3884,7 +3863,6 @@ extern "C" Str* std_basic_string_ctor(Str* self, const uint16_t* str)
     std_basic_string_assign(self, str, len);
     return self;
 }
-}   // namespace ns_std_basic_string_ctor
 
 // @f4 0x141b36bc0
 namespace ns_std_set_ctor_wchar_t {
@@ -3939,7 +3917,6 @@ void std_Tree_dtor_wchar_t(Self* self)
 }   // namespace ns_std_Tree_dtor_wchar_t
 
 // @f4 0x141b36c90
-namespace ns_std_basic_string_dtor {
 extern void (*std_Alloc_destroy_Fn_data)(void *memory);
 
 void std_basic_string_dtor(void *object) {
@@ -3956,7 +3933,6 @@ void std_basic_string_dtor(void *object) {
   *reinterpret_cast<uint64_t *>(bytes + 0x10) = 0;
   *reinterpret_cast<uint16_t *>(bytes) = 0;
 }
-}   // namespace ns_std_basic_string_dtor
 
 // @f4 0x141b36cd0
 namespace ns_std_set_dtor_wchar_t {
@@ -3997,14 +3973,12 @@ void Tree::std_set_dtor_wchar_t()
 }   // namespace ns_std_set_dtor_wchar_t
 
 // @f4 0x141b36e50
-namespace ns_std_Tree_const_iterator_operator_dec_wchar_t {
 void std_Tree_unchecked_const_iterator_operator_dec_wchar_t();
 
 void *std_Tree_const_iterator_operator_dec_wchar_t(void *object) {
   std_Tree_unchecked_const_iterator_operator_dec_wchar_t();
   return object;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_dec_wchar_t
 
 // @f4 0x141b36e70
 namespace ns_std_Tree_unchecked_const_iterator_operator_dec_wchar_t {
@@ -4396,12 +4370,10 @@ Node* std_Tree_val_Min_basic_string(Node* node)
 }   // namespace ns_std_Tree_val_Min_basic_string
 
 // @f4 0x141b375f0
-namespace ns_std_Tree_unchecked_const_iterator_Mynode_basic_string {
 __int64 std_Tree_unchecked_const_iterator_Mynode_basic_string(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_Mynode_basic_string
 
 // @f4 0x141b37600
 namespace ns_std_String_val_std_Simple_types_wchar_t_Myptr {

@@ -10,7 +10,6 @@
 #include <math.h>
 
 // @f4 0x1428a8370
-namespace ns_Umbra_QueryWrapper_ctor {
 extern "C" void* Umbra_StackAlloc_allocate(void* self, uint32_t size, uint32_t align);
 
 struct Cls {
@@ -47,10 +46,8 @@ extern "C" Cls* Umbra_QueryWrapper_ctor(Cls* self, uint8_t* arg)
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax2) + 0x20) = 0;
     return self;
 }
-}   // namespace ns_Umbra_QueryWrapper_ctor
 
 // @f4 0x1428a8a80
-namespace ns_Umbra_QueryWrapper_dtor {
 extern "C" void Umbra_StackAlloc_deallocate(void* self, void* ptr);
 
 struct Umbra_QueryWrapper_dtor_Struct {
@@ -75,10 +72,8 @@ extern "C" void Umbra_QueryWrapper_dtor(Umbra_QueryWrapper_dtor_Struct* self)
         Umbra_StackAlloc_deallocate(reinterpret_cast<uint8_t*>(self->unk00) + 8, adjusted);
     }
 }
-}   // namespace ns_Umbra_QueryWrapper_dtor
 
 // @f4 0x1428b2fb0
-namespace ns_Umbra_QueryWrapper_put {
 // One 0x28-byte list entry.  src: reasoned name
 struct Entry {
     uint32_t field0;    // 0x00
@@ -132,4 +127,3 @@ void Umbra_QueryWrapper_put(Self* self, void* arg2, uint32_t arg3)
 
     ++self->list->count;
 }
-}   // namespace ns_Umbra_QueryWrapper_put

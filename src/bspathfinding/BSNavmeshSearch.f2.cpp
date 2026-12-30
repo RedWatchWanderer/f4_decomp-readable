@@ -5,7 +5,6 @@
 #include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14251a600
-namespace ns_BSNavmeshSearch_BuildNodePath {
 struct BSFastNavmeshEdgeHandle;
 class BSNavmesh {
   public:
@@ -178,4 +177,3 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     pFilters = 0;
     return complete;
 }
-}   // namespace ns_BSNavmeshSearch_BuildNodePath

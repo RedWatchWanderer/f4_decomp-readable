@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1426db360
-namespace ns_bnet_LegalConverter_CreateLegalDocs {
 // The SDK's allocation and free hooks (StdAllocator calls through them).
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -310,4 +309,3 @@ LegalDocumentsPtr bnet::LegalConverter::CreateLegalDocs(const ElementNodes& arNo
     }
     return static_cast<bnet::UniquePtr<LegalDocuments>&&>(spDocuments);
 }
-}   // namespace ns_bnet_LegalConverter_CreateLegalDocs

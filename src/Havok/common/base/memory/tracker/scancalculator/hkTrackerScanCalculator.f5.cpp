@@ -9,7 +9,6 @@
 #include "types/hkFreeList.h"
 
 // @f4 0x141ac0ee0
-namespace ns_hkTrackerScanCalculator_createSnapshot_2 {
 
 
 // Havok 2014.1 hkTrackerTypeTreeParser.h
@@ -244,4 +243,3 @@ hkTrackerScanSnapshot* hkTrackerScanCalculator::_createSnapshot(const hkTrackerS
 
 	return m_scanSnapshot;
 }
-}   // namespace ns_hkTrackerScanCalculator_createSnapshot_2

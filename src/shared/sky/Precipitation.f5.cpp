@@ -14,7 +14,6 @@
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_Precipitation_ComputeProjection {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -186,7 +185,6 @@ void Precipitation::ComputeProjection(NiPointer<NiCamera> aspCamera) const {
     aspCamera->SetViewFrustum(kfrustum);
     aspCamera->Update(kupdate);
 }
-}   // namespace ns_Precipitation_ComputeProjection
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")

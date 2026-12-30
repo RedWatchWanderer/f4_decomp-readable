@@ -7,7 +7,6 @@
 // @f4 0x1402704e0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NVFlex_Rotate {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -39,6 +38,5 @@ namespace NVFlex
         return x * (2.0f * q.w * q.w - 1.0f) + qVec.Cross(x) * q.w * 2.0f + qVec * qVec.Dot(x) * 2.0f;
     }
 }
-}   // namespace ns_NVFlex_Rotate
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

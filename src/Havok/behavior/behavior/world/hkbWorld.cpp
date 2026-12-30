@@ -206,7 +206,6 @@ void hkbWorld::removeCharacter(hkbCharacter* character, bool deactivate, bool de
 }   // namespace ns_hkbWorld_removeCharacter
 
 // @f4 0x1418c2060
-namespace ns_hkbWorld_activateAllCharacters {
 struct ItemArray {
     uint64_t unk00;
     uint64_t unk08;
@@ -225,10 +224,8 @@ void hkbWorld_activateAllCharacters(ItemArray* array)
         hkbCharacter_activate(array->items[i]);
     }
 }
-}   // namespace ns_hkbWorld_activateAllCharacters
 
 // @f4 0x1418c20b0
-namespace ns_hkbWorld_deactivateAllCharacters {
 void hkbCharacter_deactivate(void* item, int arg);
 
 struct Container {
@@ -247,7 +244,6 @@ void hkbWorld_deactivateAllCharacters(Container* container)
         hkbCharacter_deactivate(container->items[i], 0);
     }
 }
-}   // namespace ns_hkbWorld_deactivateAllCharacters
 
 // @f4 0x1418c2100
 namespace ns_hkbWorld_addListener {
@@ -279,7 +275,6 @@ void hkbWorld_addListener(PtrArrayOwner* owner, void* value)
 }   // namespace ns_hkbWorld_addListener
 
 // @f4 0x1418c21c0
-namespace ns_hkbWorld_getListeners {
 struct Obj
 {
     char pad[48];
@@ -291,7 +286,6 @@ void* Obj::hkbWorld_getListeners()
 {
     return &f;
 }
-}   // namespace ns_hkbWorld_getListeners
 
 // @f4 0x1418c21d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
@@ -874,7 +868,6 @@ void hkbWorld::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 }   // namespace ns_hkbWorld_setPhysicsInterface
 
 // @f4 0x1418c2d20
-namespace ns_hkbWorld_unlink {
 struct SubObject;
 
 struct Owner
@@ -971,7 +964,6 @@ void hkbWorld_unlink(void* unused, Owner* owner)
         hkbBehaviorLinkingUtils_removeAnnotationTriggers(sub);
     }
 }
-}   // namespace ns_hkbWorld_unlink
 
 // @f4 0x1418c2d60
 namespace ns_hkbWorld_getEventId {

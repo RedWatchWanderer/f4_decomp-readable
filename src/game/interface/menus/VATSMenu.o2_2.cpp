@@ -12,7 +12,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_VATSMenuPrivate_GetTargetPosition {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_VATSMenu
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -54,7 +53,6 @@ void GetTargetPosition(const TESObjectREFR &arTarget, NiPoint3 &arPos) {
   arPos = arTarget.data.Location;
 }
 } // namespace VATSMenuPrivate
-}   // namespace ns_VATSMenuPrivate_GetTargetPosition
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

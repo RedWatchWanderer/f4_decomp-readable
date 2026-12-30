@@ -728,7 +728,6 @@ const NiRTTI* NiMorphData::GetRTTI() const
 }   // namespace ns_NiMorphData_GetRTTI
 
 // @f4 0x141c40230
-namespace ns_NiMorphData_GetTarget {
 struct Record
 {
     uint8_t storage[32];
@@ -751,10 +750,8 @@ Record* RecordArray::NiMorphData_GetTarget(uint32_t index) const
         return records + index;
     return 0;
 }
-}   // namespace ns_NiMorphData_GetTarget
 
 // @f4 0x141c40250
-namespace ns_NiMorphData_MorphTarget_GetTargetVert {
 struct Triple_141c40250
 {
     uint32_t a, b, c;
@@ -774,7 +771,6 @@ Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* a
     out->c = d[i + 2];
     return out;
 }
-}   // namespace ns_NiMorphData_MorphTarget_GetTargetVert
 
 // @f4 0x141c40280
 __int64 NiMorphData_MorphTarget_GetTargetVerts(const __int64* value)
@@ -783,7 +779,6 @@ __int64 NiMorphData_MorphTarget_GetTargetVerts(const __int64* value)
 }
 
 // @f4 0x141c40290
-namespace ns_NiMorphData_SetRelativeTargets {
 struct UnknownRecord
 {
     int unk00;
@@ -800,7 +795,6 @@ void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char value)
 {
     record->unk20 = value;
 }
-}   // namespace ns_NiMorphData_SetRelativeTargets
 
 // @f4 0x142af1ab0
 struct TypeRegistration;

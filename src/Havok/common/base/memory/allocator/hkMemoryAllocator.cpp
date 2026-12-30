@@ -78,7 +78,6 @@ void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSi
 }
 
 // @f4 0x14174cab0
-namespace ns_hkMemoryAllocator_blockFreeBatch {
 struct Receiver
 {
     virtual void unk00() = 0;
@@ -102,4 +101,3 @@ void hkMemoryAllocator_blockFreeBatch(Receiver* receiver, void** items, uint32_t
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_hkMemoryAllocator_blockFreeBatch

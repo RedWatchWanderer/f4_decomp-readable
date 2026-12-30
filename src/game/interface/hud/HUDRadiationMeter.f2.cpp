@@ -8,7 +8,6 @@
 #include "types/HUDComponentBase.h"
 
 // @f4 0x140aa76e0
-namespace ns_HUDRadiationMeter_OnDamagedByRadiation {
 extern "C" const char str_empty[];
 
 
@@ -83,4 +82,3 @@ void HUDRadiationMeter::OnDamagedByRadiation(float aRadsMagnitude)
         RadsNumber_tf.SetText(CurrentRadsText.c_str());
     }
 }
-}   // namespace ns_HUDRadiationMeter_OnDamagedByRadiation

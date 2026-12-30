@@ -95,7 +95,6 @@
 #include "types/CombatController.h"
 
 // @f4 0x14089c520
-namespace ns_CombatController_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -109,10 +108,8 @@ PairB220* CombatController_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatController_lambda_3763db3e_ctor
 
 // @f4 0x14089c540
-namespace ns_CombatController_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -135,10 +132,8 @@ bool HolderStub::CombatController_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatController_lambda_3763db3e_operator_call
 
 // @f4 0x14089c580
-namespace ns_CombatController_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatController_lambda_3917b636_ctor(const Handle32& other);
@@ -152,7 +147,6 @@ Handle32& Handle32::CombatController_lambda_3917b636_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_CombatController_lambda_3917b636_ctor
 
 // @f4 0x14089c590
 namespace ns_CombatController_lambda_3917b636_operator_call {
@@ -847,7 +841,6 @@ void* CombatController_DamagedByAttacker(ForwardOwner48* owner)
 }   // namespace ns_CombatController_DamagedByAttacker
 
 // @f4 0x14089dda0
-namespace ns_CombatController_ActivatedReference {
 class ForwardedTarget;
 
 // src: reasoned name. An object forwarding to the target it holds at +0x48.
@@ -863,7 +856,6 @@ void CombatController_ActivatedReference(ForwardingOwner48* owner, void* a, void
 {
     CombatState_ActivatedReference(owner->target, a, b, c, flag);
 }
-}   // namespace ns_CombatController_ActivatedReference
 
 // @f4 0x14089ddc0
 namespace ns_CombatController_TargetChanged {
@@ -1125,7 +1117,6 @@ bool Owner::CombatController_IsActoraCombatTarget()
 }   // namespace ns_CombatController_IsActoraCombatTarget
 
 // @f4 0x14089e230
-namespace ns_CombatController_IsFighting {
 // src: reasoned name. The object tested: a flag at +0x6d.
 struct TestedState230 {
     char unk00[0x6d];
@@ -1149,7 +1140,6 @@ bool CombatController_IsFighting(StateOwner230* owner)
     }
     return false;
 }
-}   // namespace ns_CombatController_IsFighting
 
 // @f4 0x14089e260
 namespace ns_CombatController_IsFleeing {
@@ -1167,7 +1157,6 @@ bool CombatController_IsFleeing(void* const* holder)
 }   // namespace ns_CombatController_IsFleeing
 
 // @f4 0x14089e270
-namespace ns_CombatController_IsSearching {
 struct Counter {
     uint64_t unk00;
 };
@@ -1191,7 +1180,6 @@ bool CombatController_IsSearching(CounterOwner* owner) {
     }
     return result;
 }
-}   // namespace ns_CombatController_IsSearching
 
 // @f4 0x14089e7d0
 namespace ns_CombatController_UpdateTarget {
@@ -1431,7 +1419,6 @@ bool CombatController_ChangeStance(Unk* obj, int value) {
 }   // namespace ns_CombatController_ChangeStance
 
 // @f4 0x14089ed50
-namespace ns_CombatController_ForceStance {
 // Stand-in for the object that keeps two copies of the same value.
 struct TwoField
 {
@@ -1446,7 +1433,6 @@ void CombatController_ForceStance(TwoField* self, uint32_t value)
     self->unk78 = value;
     self->unk74 = value;
 }
-}   // namespace ns_CombatController_ForceStance
 
 // @f4 0x14089ed60
 namespace ns_CombatController_ClearStance {
@@ -1480,7 +1466,6 @@ extern "C" void CombatController_ProcessEvent(void* self, Param* param)
 }   // namespace ns_CombatController_ProcessEvent
 
 // @f4 0x14089ef90
-namespace ns_CombatController_SetInventoryDirty {
 struct RuntimeObject
 {
     int16_t& StateFlags()
@@ -1514,10 +1499,8 @@ void ObjectController::CombatController_SetInventoryDirty(bool enabled)
         object->StateFlags() &= ~enabledFlag;
     }
 }
-}   // namespace ns_CombatController_SetInventoryDirty
 
 // @f4 0x14089fe70
-namespace ns_CombatController_FinishLoadGame {
 // Element type of the four listener arrays; only the slots called here are named.
 class Listener {
 public:
@@ -1585,7 +1568,6 @@ void ListenerOwner::CombatController_FinishLoadGame(void* arg)
         fourth.data[i]->Slot08(arg);
     }
 }
-}   // namespace ns_CombatController_FinishLoadGame
 
 // @f4 0x14089ff80
 namespace ns_CombatController_PauseCombat {
@@ -2368,7 +2350,6 @@ void CombatController_RemoveViewController(CallOwner* self, void* arg)
 }   // namespace ns_CombatController_RemoveViewController
 
 // @f4 0x1408a0ac0
-namespace ns_CombatController_GetViewLocation {
 struct Vec3
 {
     float x;
@@ -2396,7 +2377,6 @@ bool CombatController_GetViewLocation(Source* source, Vec3* out)
 
     return source->data != 0;
 }
-}   // namespace ns_CombatController_GetViewLocation
 
 // @f4 0x1408a0b00
 namespace ns_CombatController_CheckCombatArea {
@@ -2721,7 +2701,6 @@ void CombatController_RemoveCombatObject(Object* object, void* value)
 }   // namespace ns_CombatController_RemoveCombatObject
 
 // @f4 0x1408a10f0
-namespace ns_CombatController_CheckMovement_NiPoint3 {
 // src: reasoned name. The helper asked (virtual slot 7).
 class AskedHelperSlot7 {
 public:
@@ -2750,10 +2729,8 @@ bool CombatController_CheckMovement_NiPoint3(HelperAtf8_7* object)
     }
     return true;
 }
-}   // namespace ns_CombatController_CheckMovement_NiPoint3
 
 // @f4 0x1408a1120
-namespace ns_CombatController_CheckMovement_BGSWorldLocation {
 // src: reasoned name. The helper asked (virtual slot 6).
 class AskedHelperSlot6 {
 public:
@@ -2781,7 +2758,6 @@ bool CombatController_CheckMovement_BGSWorldLocation(HelperAtf8_6* object)
     }
     return true;
 }
-}   // namespace ns_CombatController_CheckMovement_BGSWorldLocation
 
 // @f4 0x1408a1150
 namespace ns_CombatController_CheckMovement_BSPathingSolution {
@@ -3457,7 +3433,6 @@ bool DirectionQuery::PreferSecondDirection(const NiPoint3& firstDirection,
 }   // namespace ns_CombatController_ChooseBestMovementDirection
 
 // @f4 0x1408a22e0
-namespace ns_CombatController_CacheActorHandles {
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 
 void CombatController_CacheActorHandles(uint64_t self)
@@ -3469,7 +3444,6 @@ void CombatController_CacheActorHandles(uint64_t self)
     }
     *reinterpret_cast<uint32_t*>(self + 0x170) = (*reinterpret_cast<const uint32_t*>(self + 0x170) + 1);
 }
-}   // namespace ns_CombatController_CacheActorHandles
 
 // @f4 0x1408a2330
 
@@ -4630,7 +4604,6 @@ int CompareTargetSelectors(const CombatTargetSelector* left, const CombatTargetS
 }   // namespace ns_SortTargetSelectors
 
 // @f4 0x1408a33b0
-namespace ns_CombatController_lambda_4d0f87c4_operator_call {
 // src: reasoned name. The object visited (virtual slot 5) unless its flag bit 1 is set.
 class VisitedUnlessBit1 {
 public:
@@ -4654,10 +4627,8 @@ uint32_t CombatController_lambda_4d0f87c4_operator_call(void* functor, VisitedUn
     }
     return 1;
 }
-}   // namespace ns_CombatController_lambda_4d0f87c4_operator_call
 
 // @f4 0x1408a33e0
-namespace ns_CombatController_lambda_4d0f87c4_helper_func_cdecl {
 // src: reasoned name. An object with a flags word at +0x2c; virtual slot 5 starts it.
 class FlaggedStarter {
 public:
@@ -4686,10 +4657,8 @@ uint32_t CombatController_lambda_4d0f87c4_helper_func_cdecl(FlaggedStarter* obje
     }
     return 1;
 }
-}   // namespace ns_CombatController_lambda_4d0f87c4_helper_func_cdecl
 
 // @f4 0x1408a3430
-namespace ns_CombatController_lambda_97f61ca6_operator_call {
 // src: reasoned name. An object with a key at +0x18 and a kind (vtable slot 2).
 class KeyedKindObject {
 public:
@@ -4715,10 +4684,8 @@ bool CombatController_lambda_97f61ca6_operator_call(KindMatcher* matcher, KeyedK
     }
     return false;
 }
-}   // namespace ns_CombatController_lambda_97f61ca6_operator_call
 
 // @f4 0x1408a34d0
-namespace ns_CombatController_lambda_7a02edfb_operator_call {
 // src: reasoned name. The part asked (virtual slot 5).
 class AskedPart {
 public:
@@ -4747,7 +4714,6 @@ uint32_t CombatController_lambda_7a02edfb_operator_call(PartTestFunctor* functor
 {
     return functor->owner->part->Test(argument, 0.0f) ? 1 : 0;
 }
-}   // namespace ns_CombatController_lambda_7a02edfb_operator_call
 
 // @f4 0x1408a3510
 namespace ns_CombatController_lambda_7425715b_operator_call {
@@ -5170,7 +5136,6 @@ int CombatController_lambda_8c019724_operator_call(TypeMatcher* matcher, Form** 
 }   // namespace ns_CombatController_lambda_8c019724_operator_call
 
 // @f4 0x1408a3c70
-namespace ns_CombatMathUtilities_GenericShape_ctor_Box {
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_60 {
     char bytes[0xa0];
@@ -5184,10 +5149,8 @@ BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor_Box(const void* so
     memcpy_s(this, 0xa0, source, 0x60);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_Box
 
 // @f4 0x1408a3ca0
-namespace ns_CombatMathUtilities_GenericShape_ctor_Sphere {
 // src: reasoned name. A 0xa0-byte record whose first 0x14 bytes are copied from a smaller source.
 struct BlockA0_14 {
     char bytes[0xa0];
@@ -5201,7 +5164,6 @@ BlockA0_14* BlockA0_14::CombatMathUtilities_GenericShape_ctor_Sphere(const void*
     memcpy_s(this, 0xa0, source, 0x14);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_Sphere
 
 // @f4 0x1408a3ce0
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Add_CombatArea {
@@ -6793,7 +6755,6 @@ bool IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_4
 }   // namespace ns_IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48
 
 // @f4 0x1408a5250
-namespace ns_IsInArray_CombatDelegateBase {
 struct ConditionKey {
     void* form;
     uint32_t index;
@@ -6832,7 +6793,6 @@ bool ConditionKeyArray::IsInArray_CombatDelegateBase(const ConditionKey& key) co
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_CombatDelegateBase
 
 // @f4 0x1408a5690
 namespace ns_BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2 {
@@ -7475,7 +7435,6 @@ bool RemoveFirstEqual_CombatViewController(NodeArray* nodes, PathNode* const& ta
 }   // namespace ns_RemoveFirstEqual_CombatViewController
 
 // @f4 0x1408a6770
-namespace ns_RemoveFirstEqual_NiPointer_CombatObject_ArrayEqualFunctor {
 // RemoveFirstEqual_CombatObject: removes the first element equal to the given pointer from a pointer array;
 // returns whether one was found.
 
@@ -7501,7 +7460,6 @@ bool PointerBSTArray::RemoveFirstEqual_CombatObject(void* const* a_item)
     }
     return found != -1;
 }
-}   // namespace ns_RemoveFirstEqual_NiPointer_CombatObject_ArrayEqualFunctor
 
 // @f4 0x1408a67e0
 namespace ns_RemoveFirstEqual_NiPointer_CombatObject {
@@ -7821,7 +7779,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_Comb
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_CombatController
 
 // @f4 0x1408a6e60
-namespace ns_BSTScatterTableEntry_ctor_CombatController {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -7840,7 +7797,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatController(uint64_t a, const
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_CombatController
 
 // @f4 0x1408a6f40
 namespace ns_BSTSmallArray_CombatDelegateBase_16_ctor {
@@ -9562,28 +9518,22 @@ void SmallArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clea
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clear
 
 // @f4 0x1408a8b90
-namespace ns_CombatArea_ClearCombatController {
 void CombatArea_ClearCombatController(void* rcx)
 {
     *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
-}   // namespace ns_CombatArea_ClearCombatController
 
 // @f4 0x1408a8ba0
-namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_CombatAimController_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x1408a8bb0
-namespace ns_BSTArray_ConstructDefaultItems_CombatTargetSelector {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatTargetSelector()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatTargetSelector
 
 // @f4 0x1408a8bc0
 // Does nothing (an empty override or callback).
@@ -9626,7 +9576,6 @@ void BSTArray_ConstructDefaultItems_CombatObject(PointerArray* array, uint32_t s
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatObject
 
 // @f4 0x1408a8c30
-namespace ns_BSTArray_ConstructDefaultItems_CombatDelegateBase {
 struct BSTArray_ConstructDefaultItems_CombatDelegateBase_Array {
     uint32_t flags;
     uint32_t pad04;
@@ -9663,7 +9612,6 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_Const
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatDelegateBase
 
 // @f4 0x1408a8c80
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatController {
@@ -9951,7 +9899,6 @@ uint32_t CombatAreaHoldPosition_GetClassType()
 }   // namespace ns_CombatAreaHoldPosition_GetClassType
 
 // @f4 0x1408a9130
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatController {
 // BSTScatterTableEntry<BSFixedString, CombatBehaviorTree*>: one slot of the hash table.
 struct BSFixedStringCombatBehaviorTreeEntry {
     void* key;
@@ -9986,7 +9933,6 @@ BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatController
 
 // @f4 0x1408a9290
 namespace ns_CombatGroup_IsSearching {
@@ -10093,7 +10039,6 @@ void BSTScatterTableKernel_NoOpFunctor_CombatController_2()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2
 
 // @f4 0x1408a93c0
-namespace ns_CombatAimController_QActive {
 // A holder of package-style state. Only the state at +0x34 is read here, and it is read two ways:
 // as the single flag bit that gates the answer, and as a whole word, so the byte and the word are
 // the same storage.
@@ -10118,10 +10063,8 @@ bool CombatAimController_QActive(const StateHolder* holder)
 
     return false;
 }
-}   // namespace ns_CombatAimController_QActive
 
 // @f4 0x1408a93e0
-namespace ns_CombatArea_QActive {
 // src: reasoned name. An object with a uint8_t field at +0x2d.
 struct FieldHolder_u8_2d {
     char unk00[0x2d];
@@ -10133,7 +10076,6 @@ uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatArea_QActive
 
 // @f4 0x1408a93f0
 unsigned CombatTargetSelector_QActive(unsigned* values) {
@@ -10141,14 +10083,11 @@ unsigned CombatTargetSelector_QActive(unsigned* values) {
 }
 
 // @f4 0x1408a9400
-namespace ns_CombatViewController_QActive {
 unsigned CombatViewController_QActive(unsigned* values) {
     return values[11] & 1u;
 }
-}   // namespace ns_CombatViewController_QActive
 
 // @f4 0x1408a9410
-namespace ns_CombatController_QActiveAimController {
 // src: reasoned name. An object with a void* field at +0xb0.
 struct FieldHolder_ptr_b0 {
     char unk00[0xb0];
@@ -10160,10 +10099,8 @@ void* CombatController_QActiveAimController(const FieldHolder_ptr_b0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatController_QActiveAimController
 
 // @f4 0x1408a9420
-namespace ns_TESRace_QAimAngleTolerance {
 // src: reasoned name. An object with a float field at +0x1c8.
 struct FieldHolder_f32_1c8 {
     char unk00[0x1c8];
@@ -10175,7 +10112,6 @@ float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
 {
     return holder->field;
 }
-}   // namespace ns_TESRace_QAimAngleTolerance
 
 // @f4 0x1408a9430
 namespace ns_CombatAimController_QAimEnabled {
@@ -10216,7 +10152,6 @@ bool CombatAimController_QAimEnabled(RequestFlags34* request)
 }   // namespace ns_CombatAimController_QAimEnabled
 
 // @f4 0x1408a9460
-namespace ns_CombatAimController_QAimLocation {
 // src: reasoned name. An owner with an embedded member at +0x18.
 struct MemberOwner18 {
     char unk00[0x18];
@@ -10228,26 +10163,20 @@ void* CombatAimController_QAimLocation(MemberOwner18* owner)
 {
     return owner->member;
 }
-}   // namespace ns_CombatAimController_QAimLocation
 
 // @f4 0x1408a9470
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_QAllocSize {
 unsigned BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_QAllocSize(unsigned* value)
 {
     return *value & 0x7FFFFFFFu;
 }
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_QAllocSize
 
 // @f4 0x1408a9480
-namespace ns_BSTSmallArrayHeapAllocator_384_QAllocSize {
 unsigned BSTSmallArrayHeapAllocator_384_QAllocSize(unsigned* value)
 {
     return *value & 0x7FFFFFFFu;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_384_QAllocSize
 
 // @f4 0x1408a9490
-namespace ns_CombatPathStateChangeEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0
@@ -10258,7 +10187,6 @@ void* CombatPathStateChangeEvent_QAttacker(const FieldHolder_ptr_0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatPathStateChangeEvent_QAttacker
 
 // @f4 0x1408a94a0
 namespace ns_CombatController_QAttackerHandle {
@@ -10296,7 +10224,6 @@ Handle Object::CombatController_QAttackerHandle()
 }   // namespace ns_CombatController_QAttackerHandle
 
 // @f4 0x1408a94b0
-namespace ns_CombatCluster_QBox {
 // src: reasoned name. An owner with an embedded member at +0x30.
 struct MemberOwner30 {
     char unk00[0x30];
@@ -10308,7 +10235,6 @@ void* CombatCluster_QBox(MemberOwner30* owner)
 {
     return owner->member;
 }
-}   // namespace ns_CombatCluster_QBox
 
 // @f4 0x1408a94c0
 namespace ns_BSTSmallArrayHeapAllocator_384_QBuffer {
@@ -10332,7 +10258,6 @@ void* Cls::BSTSmallArrayHeapAllocator_384_QBuffer()
 }   // namespace ns_BSTSmallArrayHeapAllocator_384_QBuffer
 
 // @f4 0x1408a94e0
-namespace ns_Projectile_QCastingSource {
 // src: reasoned name. An object with a uint32_t field at +0x1d0.
 struct FieldHolder_u32_1d0 {
     char unk00[0x1d0];
@@ -10344,10 +10269,8 @@ uint32_t Projectile_QCastingSource(const FieldHolder_u32_1d0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_Projectile_QCastingSource
 
 // @f4 0x1408a94f0
-namespace ns_CombatCluster_QCenter {
 // src: reasoned name. An owner with an embedded member at +0x70.
 struct MemberOwner70 {
     char unk00[0x70];
@@ -10359,10 +10282,8 @@ void* CombatCluster_QCenter(MemberOwner70* owner)
 {
     return owner->member;
 }
-}   // namespace ns_CombatCluster_QCenter
 
 // @f4 0x1408a9500
-namespace ns_CombatArea_QEnabled {
 // src: reasoned name. An object with a uint8_t field at +0x2c.
 struct FieldHolder_u8_2c {
     char unk00[0x2c];
@@ -10374,10 +10295,8 @@ uint8_t CombatArea_QEnabled(const FieldHolder_u8_2c* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatArea_QEnabled
 
 // @f4 0x1408a9510
-namespace ns_CombatViewController_QEnabled {
 // src: reasoned name. An object with a flags word at +0x2c.
 struct FlagsAt2c {
     char unk00[0x2c];
@@ -10389,7 +10308,6 @@ uint32_t CombatViewController_QEnabled(const FlagsAt2c* object)
 {
     return (uint8_t)~(object->flags >> 1) & 1;
 }
-}   // namespace ns_CombatViewController_QEnabled
 
 // @f4 0x1408a9520
 namespace ns_AITimer_QEndTime {
@@ -10553,7 +10471,6 @@ bool CombatViewController_QFlag(unsigned* flags, uint32_t mask)
 }
 
 // @f4 0x1408a9590
-namespace ns_CombatState_QFleeing {
 // src: reasoned name. An object with a uint8_t field at +0x6d.
 struct FieldHolder_u8_6d {
     char unk00[0x6d];
@@ -10565,10 +10482,8 @@ uint8_t CombatState_QFleeing(const FieldHolder_u8_6d* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatState_QFleeing
 
 // @f4 0x1408a95a0
-namespace ns_CombatMathUtilities_Box_QHalfExtents {
 // src: reasoned name. An owner with an embedded member at +0x4c.
 struct MemberOwner4c {
     char unk00[0x4c];
@@ -10580,10 +10495,8 @@ void* CombatMathUtilities_Box_QHalfExtents(MemberOwner4c* owner)
 {
     return owner->member;
 }
-}   // namespace ns_CombatMathUtilities_Box_QHalfExtents
 
 // @f4 0x1408a95b0
-namespace ns_CombatController_QInactive {
 // src: reasoned name. An object with a uint8_t field at +0x18c.
 struct FieldHolder_u8_18c {
     char unk00[0x18c];
@@ -10595,7 +10508,6 @@ uint8_t CombatController_QInactive(const FieldHolder_u8_18c* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatController_QInactive
 
 // @f4 0x1408a95c0
 namespace ns_BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance {
@@ -10802,7 +10714,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatController() {
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatController
 
 // @f4 0x1408a9af0
-namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove {
 void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10820,10 +10731,8 @@ void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, ui
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1408a9b50
-namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove {
 void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10841,10 +10750,8 @@ void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1408a9bb0
-namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove {
 void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10862,7 +10769,6 @@ void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1408a9c10
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove {
@@ -11529,7 +11435,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController
 
 // @f4 0x142a71c80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatController {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -11537,7 +11442,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatController
 
 // @f4 0x142a71c90
 void atexit_atonexit(void* object);

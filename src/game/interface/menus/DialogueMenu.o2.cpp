@@ -50,7 +50,6 @@ bool DialogueMenu_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_DialogueMenu_lambda_4b841932_operator_call
 
 // @f4 0x14126b780
-namespace ns_DialogueMenu_ShouldHandleEvent {
 struct Object;
 bool IMenu_ShouldHandleEvent(Object* object, void* item); // base check
 bool BSInputDeviceManager_QUsingGamepad(void* manager);
@@ -73,10 +72,8 @@ bool Object::DialogueMenu_ShouldHandleEvent(Item* item)
 {
     return IMenu_ShouldHandleEvent(this, item) || (item->kind == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
 }
-}   // namespace ns_DialogueMenu_ShouldHandleEvent
 
 // @f4 0x14126ba80
-namespace ns_DialogueMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void DialogueMenu_MapCodeObjectFunctions(void* apArg1)
@@ -85,7 +82,6 @@ void DialogueMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonRelease", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "OnSpeechChallengeAnimComplete", 2);
 }
-}   // namespace ns_DialogueMenu_MapCodeObjectFunctions
 
 // @f4 0x14126bad0
 namespace ns_DialogueMenu_Call {
@@ -412,7 +408,6 @@ void DialogueMenu::SetIsLookingAtSpeaker(bool looking)
 }   // namespace ns_DialogueMenu_SetIsLookingAtSpeaker
 
 // @f4 0x14126bd10
-namespace ns_DialogueMenu_SetClipColorByDifficulty {
 struct ColorEffect;
 
 extern uint32_t iDialogueSC_Easy_TintR_uValue_str;
@@ -455,7 +450,6 @@ void EffectController::DialogueMenu_SetClipColorByDifficulty(ColorEffect* effect
             break;
     }
 }
-}   // namespace ns_DialogueMenu_SetClipColorByDifficulty
 
 // @f4 0x14126bf00
 namespace ns_DialogueMenu_OnSpeechChallengeAnimComplete {
@@ -826,7 +820,6 @@ void* BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAni
 }   // namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x14126c6f0
-namespace ns_DialogueMenu_scalar_deleting_dtor {
 extern "C" void DialogueMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -846,7 +839,6 @@ void *ObjectStub::DialogueMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_DialogueMenu_scalar_deleting_dtor
 
 // @f4 0x14126c730
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent {
@@ -1379,7 +1371,6 @@ void init_DEG_1_DialogueMenu()
 }
 
 // @f4 0x142ac7ec0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu {
 extern unsigned char EmptyIdentifierSC_DialogueMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1387,7 +1378,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu
 
 // @f4 0x142ac7f30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueMenu {
@@ -1480,7 +1470,6 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueMenu()
 }
 
 // @f4 0x142bf1140
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1495,7 +1484,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueMenu
 
 // @f4 0x142bf11d0
 namespace ns_atexit_UserEvents_QMultiActivateA_MultiActivateAStr {

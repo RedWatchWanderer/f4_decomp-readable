@@ -367,7 +367,6 @@ int Scaleform_Render_SIF_FileReader_GetFormat()
 }
 
 // @f4 0x142422ca0
-namespace ns_Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount {
 // The target object is only accessed at offset 0x8a; the preceding storage is
 // represented by named stand-in fields so the access keeps its real offset.
 struct TargetState {
@@ -398,7 +397,6 @@ int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *self)
     unsigned int value = self->count;
     return value < 1U ? 1U : value;
 }
-}   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount
 
 // @f4 0x142422cc0
 namespace ns_Scaleform_Render_ImageData_GetPitch {

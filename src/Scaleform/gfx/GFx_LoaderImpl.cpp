@@ -1046,7 +1046,6 @@ SWFProcessInfo::~SWFProcessInfo()
 }   // namespace ns_Scaleform_GFx_SWFProcessInfo_dtor
 
 // @f4 0x14212b2c0
-namespace ns_Scaleform_Array_operator_assign {
 struct IntArray {
     uint32_t* data;
     uint64_t size;
@@ -1064,7 +1063,6 @@ IntArray* Scaleform_Array_operator_assign(IntArray* dest, IntArray* source)
 
     return dest;
 }
-}   // namespace ns_Scaleform_Array_operator_assign
 
 // @f4 0x14212b310
 namespace ns_Scaleform_ArrayBase_operator_assign_AllocatorGH {
@@ -1134,7 +1132,6 @@ void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1
 }   // namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl
 
 // @f4 0x14212b3b0
-namespace ns_Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign {
 struct RefTarget {
     virtual void unk00();
     virtual void unk08();
@@ -1153,7 +1150,6 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder*
     holder->target = value;
     return holder;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign
 
 // @f4 0x14212b3f0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl {
@@ -2397,7 +2393,6 @@ Render::ImageFileFormat GFx::LoaderImpl::FileFormat2RenderImageFile(
 }   // namespace ns_Scaleform_GFx_LoaderImpl_FileFormat2RenderImageFile
 
 // @f4 0x14212db40
-namespace ns_Scaleform_GFx_MovieHeaderData_GetMovieInfo {
 struct MovieInfo {
     unsigned int Version; // +0x00
     unsigned int Flags; // +0x04
@@ -2456,7 +2451,6 @@ void HeaderInfo::GetMovieInfo(MovieInfo* pinfo) const {
         pinfo->ExporterFlags = 0;
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieHeaderData_GetMovieInfo
 
 // @f4 0x14212dbc0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr {
@@ -2603,7 +2597,6 @@ const char* Scaleform::GFx::ResourceLib::BindHandle::GetResolveError() const
 }   // namespace ns_Scaleform_GFx_ResourceLib_BindHandle_GetResolveError
 
 // @f4 0x14212dc40
-namespace ns_Scaleform_ArrayBase_GetSize_ulong {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2623,7 +2616,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ulon
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_ulong
 
 // @f4 0x14212dc50
 namespace ns_Scaleform_HashSetBase_GetSize_GFx {
@@ -2685,7 +2677,6 @@ template class HashSetBase<GFx::StateBagImpl::StatePtr, GFx::StateBagImpl::State
 }   // namespace ns_Scaleform_HashSetBase_GetSize_GFx
 
 // @f4 0x14212dc60
-namespace ns_Scaleform_GFx_LoaderImpl_GetStateBagImpl {
 struct Child
 {
     uint8_t unknown000[0x10];
@@ -2705,10 +2696,8 @@ uint8_t* Scaleform_GFx_LoaderImpl_GetStateBagImpl(Target* object)
         return &target->unknown010;
     return nullptr;
 }
-}   // namespace ns_Scaleform_GFx_LoaderImpl_GetStateBagImpl
 
 // @f4 0x14212dc70
-namespace ns_Scaleform_GFx_MovieDataDef_GetTagCount {
 struct Inner
 {
     uint8_t unk00[0xF0];
@@ -2725,7 +2714,6 @@ uint32_t Scaleform_GFx_MovieDataDef_GetTagCount(Outer* self)
 {
     return self->inner->value;
 }
-}   // namespace ns_Scaleform_GFx_MovieDataDef_GetTagCount
 
 // @f4 0x14212dc80
 namespace ns_Scaleform_GFx_MovieBindProcess_GetTempBindData {
@@ -2943,7 +2931,6 @@ void LogBase<LogState>::LogError(const char* pfmt, ...) const
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogError
 
 // @f4 0x14212e760
-namespace ns_Scaleform_Log_LogMessage {
 struct Formatter
 {
     virtual void unk00();
@@ -2956,7 +2943,6 @@ void Scaleform_Log_LogMessage(Formatter* self, const char* format, ...)
     uint32_t flags = 0x1000;
     self->format(&flags, format, args);
 }
-}   // namespace ns_Scaleform_Log_LogMessage
 
 // @f4 0x14212e7a0
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParse {
@@ -3927,7 +3913,6 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
 }
 
 // @f4 0x142b15dc0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoaderImpl {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3943,4 +3928,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoaderImpl()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoaderImpl

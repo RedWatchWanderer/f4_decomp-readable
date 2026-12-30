@@ -1852,7 +1852,6 @@ uint32_t Actor_lambda_23c36457_operator_call(char* self, uint32_t auiStackID)
 }   // namespace ns_Actor_lambda_23c36457_operator_call
 
 // @f4 0x140dccf70
-namespace ns_CalculateIntegerDirection {
 extern float TWOPI_Actor;
 extern float DEG_90_Actor;
 extern float DEG_45_Actor;
@@ -1874,7 +1873,6 @@ unsigned int CalculateIntegerDirection(float afDirection) // src: PDB 1.10.155
 
     return (unsigned int)(int)(fAngle / DEG_90_Actor);
 }
-}   // namespace ns_CalculateIntegerDirection
 
 // @f4 0x140dcd0d0
 namespace ns_Actor_lambda_1f3cc53e_operator_call {
@@ -11479,7 +11477,6 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_UpdateRagdollCon
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_UpdateRagdollConstraints
 
 // @f4 0x140dd5900
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941 {
 
 class ObjectSource {
 public:
@@ -11504,7 +11501,6 @@ void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941(ObjectSo
         delete released;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941
 
 // @f4 0x140dd5950
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_df9493e8 {
@@ -14690,7 +14686,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_5f10216f(Rel* self, void* arFunctor)
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_5f10216f
 
 // @f4 0x140dd88d0
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_620db403 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_78a1ec2e(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -14700,7 +14695,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_620db403(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_78a1ec2e(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_620db403
 
 // @f4 0x140dd88f0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_74ec4ce6 {
@@ -17614,7 +17608,6 @@ void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallba
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTFreeListElem
 
 // @f4 0x140ddb9e0
-namespace ns_BSTGlobalEvent_Notify_PlayerCommandTypeEvent {
 struct Singleton
 {
     uint8_t unknown000[0x10];
@@ -17638,7 +17631,6 @@ void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
     }
     return BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
 }
-}   // namespace ns_BSTGlobalEvent_Notify_PlayerCommandTypeEvent
 
 // @f4 0x140ddc1f0
 namespace ns_CombatController_QueueNotify_CombatAnimationEvent {

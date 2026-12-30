@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141dd5da0
-namespace ns_bhkBipedOrientationController_SetSizeImpl {
 // SetSizeImpl: bhkBipedOrientationController, virtual slot 1 (src: RTTI).
 // Stand-in types: only the fields this function uses are named.
 
@@ -156,10 +155,8 @@ void bhkBipedOrientationController::SetSizeImpl(OrientationState* state, float v
         state->unk380 = 2;
     }
 }
-}   // namespace ns_bhkBipedOrientationController_SetSizeImpl
 
 // @f4 0x141dd5f50
-namespace ns_bhkBipedOrientationController_CalculatePitchAndRollImpl {
 struct RotationMatrix
 {
     __m128 columns[4];
@@ -240,4 +237,3 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraControl
         state->yaw -= state->yaw * state->interpolation;
     }
 }
-}   // namespace ns_bhkBipedOrientationController_CalculatePitchAndRollImpl

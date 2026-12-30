@@ -464,7 +464,6 @@ void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(uint64_t *self
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call
 
 // @f4 0x1412e93d0
-namespace ns_BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -481,7 +480,6 @@ uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* self
     etMemContextS = value1;
     return 1;
 }
-}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call
 
 // @f4 0x1412e9470
 namespace ns_BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call {
@@ -650,7 +648,6 @@ template void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::ConstructItems<const O
 }   // namespace ns_BSTArray_ConstructItems_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x1412e9670
-namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -665,10 +662,8 @@ int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_Ar
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x1412e96c0
-namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -685,7 +680,6 @@ int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BS
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x1412e97d0
 namespace ns_BSTArray_ForEach_lambda_54439b4d {
@@ -1044,7 +1038,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220
 
 // @f4 0x1412e9aa0
-namespace ns_BSTArray_ctor_BSScript_Object {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1057,7 +1050,6 @@ void* BSTArray_ctor_BSScript_Object(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSScript_Object
 
 // @f4 0x1412e9af0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor {
@@ -1106,7 +1098,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor
 
 // @f4 0x1412e9b70
-namespace ns_BSScript_AutoMultiDispatchCallback_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
 {
@@ -1123,7 +1114,6 @@ char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
     }
     return self;
 }
-}   // namespace ns_BSScript_AutoMultiDispatchCallback_ctor
 
 // @f4 0x1412e9bb0
 namespace ns_BSTArray_dtor_BSScript_Object {
@@ -1190,7 +1180,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor(CachedErrorMe
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor
 
 // @f4 0x1412e9c30
-namespace ns_BSScript_AutoMultiDispatchCallback_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
@@ -1209,7 +1198,6 @@ void BSScript_AutoMultiDispatchCallback_dtor(char* self)
         return;
     }
 }
-}   // namespace ns_BSScript_AutoMultiDispatchCallback_dtor
 
 // @f4 0x1412e9d00
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_Object {

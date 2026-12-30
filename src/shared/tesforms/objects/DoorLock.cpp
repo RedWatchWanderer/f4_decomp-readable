@@ -20,7 +20,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x14030a220
-namespace ns_DoorLock_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,10 +33,8 @@ PairB220* DoorLock_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     self->second = second;
     return self;
 }
-}   // namespace ns_DoorLock_lambda_3763db3e_ctor
 
 // @f4 0x14030a240
-namespace ns_DoorLock_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -60,17 +57,14 @@ bool HolderStub::DoorLock_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_DoorLock_lambda_3763db3e_operator_call
 
 // @f4 0x14030a280
-namespace ns_DoorLock_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* DoorLock_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_DoorLock_lambda_3917b636_ctor
 
 // @f4 0x14030a290
 namespace ns_DoorLock_lambda_3917b636_operator_call {
@@ -109,7 +103,6 @@ bool DoorLock_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }   // namespace ns_DoorLock_lambda_4b841932_operator_call
 
 // @f4 0x14030a330
-namespace ns_DoorLock_ctor {
 struct Object
 {
 	volatile unsigned char u0;
@@ -140,7 +133,6 @@ Object* DoorLock_ctor(Object* apThis)
 	apThis->u30 = 0xffffffff;
 	return apThis;
 }
-}   // namespace ns_DoorLock_ctor
 
 // @f4 0x14030a360
 namespace ns_DoorLock_ctor_TESObjectREFR {
@@ -220,7 +212,6 @@ DoorLock::DoorLock(TESObjectREFR* apDoorRef)
 }   // namespace ns_DoorLock_ctor_TESObjectREFR
 
 // @f4 0x14030a420
-namespace ns_DoorLock_SetFromDoorRef {
 struct Info_14030a420
 {
     union { uint8_t b; uint64_t w; } kind;      // 0x00
@@ -274,10 +265,8 @@ void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
     f30 = TESObjectREFR_GetOwnershipRank(src);
     f38 = TESObjectREFR_GetOwnershipGlobal(src);
 }
-}   // namespace ns_DoorLock_SetFromDoorRef
 
 // @f4 0x14030a4c0
-namespace ns_DoorLock_CanActorIgnoreDoorLock_Actor {
 struct Actor;
 
 struct ActorGroup {
@@ -351,7 +340,6 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
     }
     return result;
 }
-}   // namespace ns_DoorLock_CanActorIgnoreDoorLock_Actor
 
 // @f4 0x14030aaf0
 // DoorLock_CanActorUnlockDoorLock_ActorLockData - DoorLock::CanActorUnlockDoorLock
@@ -743,7 +731,6 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_GatherKeysFunctor(Unknown_Gather&
 }   // namespace ns_BSTArray_ForEach_GatherKeysFunctor
 
 // @f4 0x14030b550
-namespace ns_BGSInventoryList_ForEach_GatherKeysFunctor {
 struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead() throw(); // locks for reading
@@ -788,7 +775,6 @@ void Owner::BGSInventoryList_ForEach_GatherKeysFunctor(void* argument)
     ReadLocker locker(&lock);
     table.BSTArray_ForEach_GatherKeysFunctor(argument);
 }
-}   // namespace ns_BGSInventoryList_ForEach_GatherKeysFunctor
 
 // @f4 0x14030b5a0
 namespace ns_TESContainer_ForEachContainerObject_lambda_2172e985 {
@@ -1271,7 +1257,6 @@ void init_DEG_1_DoorLock()
 }   // namespace ns_init_DEG_1_DoorLock
 
 // @f4 0x1429c2ff0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DoorLock {
 extern unsigned char EmptyIdentifierSC_DoorLock[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1279,7 +1264,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DoorLock()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DoorLock, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DoorLock
 
 // @f4 0x1429c3000
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock {
@@ -1357,7 +1341,6 @@ void init_bhkConvert_vHk2BSScaleSC_DoorLock()
 }
 
 // @f4 0x142b63a00
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DoorLock {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1372,4 +1355,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DoorLock

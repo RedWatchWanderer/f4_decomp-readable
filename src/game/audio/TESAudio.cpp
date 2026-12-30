@@ -456,7 +456,6 @@ bool TESAudio_SoundDistanceTest(BGSSoundDescriptorForm const& arSound, TESObject
 }   // namespace ns_TESAudio_SoundDistanceTest
 
 // @f4 0x140c8d100
-namespace ns_TESAudio_AudioThreadPostProc {
 namespace BSResource {
 class IEntryDB
 {
@@ -471,7 +470,6 @@ void TESAudio_AudioThreadPostProc()
 {
     BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->LoadIfSameOrBetter(1, true);
 }
-}   // namespace ns_TESAudio_AudioThreadPostProc
 
 // @f4 0x140c8d120
 namespace ns_TESAudio_HandleParentedSoundMarkers {
@@ -1661,7 +1659,6 @@ void TESAudio_SaveGame(void* object)
 }   // namespace ns_TESAudio_SaveGame
 
 // @f4 0x140c8ea30
-namespace ns_TESAudio_LoadGame {
 extern "C" {
     extern uint8_t hPlayerStatusSoundHandle;
     extern uint8_t BGSSoundDescriptorForm_RTTI_Type_Descriptor;
@@ -1706,10 +1703,8 @@ extern "C" int TESAudio_LoadGame(void* reader)
     TESAudio_SnapshotLoadGame(reader);
     return BGSAcousticSpaceListener_LoadGame(reader);
 }
-}   // namespace ns_TESAudio_LoadGame
 
 // @f4 0x140c8eae0
-namespace ns_TESAudio_Revert {
 struct EntryC8EAE0 {
     uint64_t m00;
     void* ptr;
@@ -1792,10 +1787,8 @@ void Match() {
     BGSAnimSoundStateManager_Revert();
     BGSAddonNodeSoundHandleExtra_RevertLoopingSounds();
 }
-}   // namespace ns_TESAudio_Revert
 
 // @f4 0x140c8ec40
-namespace ns_TESAudio_QMasterAudioVolumeSetting {
 extern char TESAudio_fAudioMasterVolume;
 
 class BGSProcedureRangeExecState
@@ -1808,7 +1801,6 @@ const void* BGSProcedureRangeExecState::TESAudio_QMasterAudioVolumeSetting() con
 {
     return &TESAudio_fAudioMasterVolume;
 }
-}   // namespace ns_TESAudio_QMasterAudioVolumeSetting
 
 // @f4 0x140c8ec50
 namespace ns_TESAudio_ApplyAllCategoryPrefSettings {
@@ -1921,7 +1913,6 @@ namespace TESAudio
 }   // namespace ns_TESAudio_ApplyAllCategoryPrefSettings
 
 // @f4 0x140c8ed50
-namespace ns_TESAudio_QRadioCategoryPaused {
 extern uint32_t MenuModeHandler_RadioPauseCounter;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1931,7 +1922,6 @@ uint32_t TESAudio_QRadioCategoryPaused()
     bool value2 = value1 > 0;
     return value2;
 }
-}   // namespace ns_TESAudio_QRadioCategoryPaused
 
 // @f4 0x140c8ee70
 namespace ns_TESAudio_ScriptedMusicState_ctor {
@@ -2501,7 +2491,6 @@ void (*g_keep)(AcousticSpace*) = ApplyWeatherAtten;
 }   // namespace ns_ApplyWeatherAtten
 
 // @f4 0x140c8f4b0
-namespace ns_RandomizeXZPosition {
 float BSRandom_Float(float low, float high);
 uint32_t BSRandom_UnsignedInt();
 
@@ -2529,7 +2518,6 @@ void Offset2D::RandomizeXZPosition(float low, float high)
     }
     y += deltaY;
 }
-}   // namespace ns_RandomizeXZPosition
 
 // @f4 0x140c8f540
 namespace ns_PauseUnpauseCategory {
@@ -4080,7 +4068,6 @@ int TESAudio_lambda_c2931b7d_operator_call(WriterRef* ctx, FloatField* src)
 }   // namespace ns_TESAudio_lambda_c2931b7d_operator_call
 
 // @f4 0x140c91830
-namespace ns_TESAudio_VoiceCategoryMgmt_IsInterestingScene {
 // src: RTTI
 struct Other;
 
@@ -4123,10 +4110,8 @@ pass:
 fail:
     return false;
 }
-}   // namespace ns_TESAudio_VoiceCategoryMgmt_IsInterestingScene
 
 // @f4 0x140c91920
-namespace ns_TESAudio_VoiceCategoryMgmt_TopicIsNotInteresting {
 // The tested object: a flags byte and a form-type word.
 // src: reasoned name
 struct TypedObject {
@@ -4158,7 +4143,6 @@ bool TypedObject_IsUsable(TypedObject* self)
     }
     return !excluded;
 }
-}   // namespace ns_TESAudio_VoiceCategoryMgmt_TopicIsNotInteresting
 
 // @f4 0x140c91960
 namespace ns_TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI {
@@ -6202,7 +6186,6 @@ int Find_TESRegionSound(SearchArray* array, SearchValue* target, uint32_t startI
 }   // namespace ns_Find_TESRegionSound
 
 // @f4 0x140c93a60
-namespace ns_Find_MenuModeCounterChangedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6217,7 +6200,6 @@ int32_t Find_MenuModeCounterChangedEvent_ArrayEqualFunctor(BSTPointerArray* arra
     }
     return index;
 }
-}   // namespace ns_Find_MenuModeCounterChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140c93ab0
 namespace ns_Find_BSTEventSink_MenuModeCounterChangedEvent {
@@ -6240,7 +6222,6 @@ int32_t Find_BSTEventSink_MenuModeCounterChangedEvent(PointerArray* array, void*
 }   // namespace ns_Find_BSTEventSink_MenuModeCounterChangedEvent
 
 // @f4 0x140c93b00
-namespace ns_Find_BGSMusicType {
 uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -6255,7 +6236,6 @@ uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_BGSMusicType
 
 // @f4 0x140c93b70
 namespace ns_BSTSetBase_ForEach_TESAudio {
@@ -6441,7 +6421,6 @@ void BSTSetBase_ForEach_TESAudio(const DuckingTypeSet* apSet, const RaiseToMinim
 }   // namespace ns_BSTSetBase_ForEach_TESAudio
 
 // @f4 0x140c93c00
-namespace ns_BSTSetBase_ForEach_lambda_34daa4db {
 void BSTScatterTableBase_ForEachImpl_lambda_34daa4db(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_34daa4db(void* self, void* value)
@@ -6449,7 +6428,6 @@ void BSTSetBase_ForEach_lambda_34daa4db(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_34daa4db((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_34daa4db
 
 // @f4 0x140c93c30
 namespace ns_BSTSetBase_ForEach_lambda_5856d309 {
@@ -9691,7 +9669,6 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
 }   // namespace ns_BSTBinaryHeap_ctor_TESAudio
 
 // @f4 0x140c96920
-namespace ns_BSTDefaultBinaryHeap_ctor_TESAudio {
 // Internal helpers of the array/allocator pair, called by placeholder address.
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* base);
@@ -9720,7 +9697,6 @@ void* BSTDefaultBinaryHeap_ctor_TESAudio(void* array, uint32_t count)
     BSTArrayBase_InitialReserve(&self->allocator, functor, count, sizeof(BSTArrayHeapAllocator));
     return self;
 }
-}   // namespace ns_BSTDefaultBinaryHeap_ctor_TESAudio
 
 // @f4 0x140c96a20
 namespace ns_BSTDefaultScrapScatterTable_BGSScene_float_ctor {
@@ -10888,36 +10864,28 @@ void BSTScatterTableEntry_dtor_TESAudio(char* self)
 }   // namespace ns_BSTScatterTableEntry_dtor_TESAudio
 
 // @f4 0x140c988d0
-namespace ns_BSTScatterTableKernel_dtor_ChildMarkerSet {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_ChildMarkerSet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_ChildMarkerSet
 
 // @f4 0x140c988e0
-namespace ns_BSTScatterTableKernel_dtor_RepeaterData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_RepeaterData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_RepeaterData
 
 // @f4 0x140c988f0
-namespace ns_BSTScatterTableKernel_dtor_CategoryDuckingType {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_CategoryDuckingType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_CategoryDuckingType
 
 // @f4 0x140c98900
-namespace ns_BSTScatterTableScrapAllocator_dtor_BGSScene {
 // Does nothing (an empty override or callback).
 void BSTScatterTableScrapAllocator_dtor_BGSScene()
 {
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_dtor_BGSScene
 
 // @f4 0x140c98910
 namespace ns_BSTScrapHashMap_BGSScene_float_dtor {
@@ -11065,28 +11033,22 @@ BSTSetBase<DuckingTraits>::~BSTSetBase()
 }   // namespace ns_BSTSetBase_dtor_TESAudio
 
 // @f4 0x140c98960
-namespace ns_BSTSetKeyValuePolicy_BGSSoundCategory_BGSSoundCategory_dtor {
 // Does nothing (an empty override or callback).
 void BSTSetKeyValuePolicy_BGSSoundCategory_BGSSoundCategory_dtor()
 {
 }
-}   // namespace ns_BSTSetKeyValuePolicy_BGSSoundCategory_BGSSoundCategory_dtor
 
 // @f4 0x140c98970
-namespace ns_BSTSetKeyValuePolicy_dtor_TESAudio {
 // Does nothing (an empty override or callback).
 void BSTSetKeyValuePolicy_dtor_TESAudio()
 {
 }
-}   // namespace ns_BSTSetKeyValuePolicy_dtor_TESAudio
 
 // @f4 0x140c98980
-namespace ns_BSTSingletonImplicit_BGSPlayerMusicChanger_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonImplicit_BGSPlayerMusicChanger_dtor()
 {
 }
-}   // namespace ns_BSTSingletonImplicit_BGSPlayerMusicChanger_dtor
 
 // @f4 0x140c98990
 namespace ns_BSTSingletonSDM_dtor_TESAudio {
@@ -11109,12 +11071,10 @@ void BSTSingletonSDMBase_dtor_TESAudio()
 }   // namespace ns_BSTSingletonSDMBase_dtor_TESAudio
 
 // @f4 0x140c989b0
-namespace ns_BSTSingletonSDMOpStaticBuffer_TESAudio_ScriptedMusicState_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_TESAudio_ScriptedMusicState_dtor()
 {
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_TESAudio_ScriptedMusicState_dtor
 
 // @f4 0x140c989c0
 namespace ns_BSTSmallArray_BGSMusicType_2_dtor {
@@ -11378,15 +11338,12 @@ void AllocatorArray::NotInRegionFinder_dtor()
 }   // namespace ns_NotInRegionFinder_dtor
 
 // @f4 0x140c98e30
-namespace ns_TESAudio_VoiceCategoryMgmt_SpeechEntry_dtor {
 // Does nothing (an empty override or callback).
 void TESAudio_VoiceCategoryMgmt_SpeechEntry_dtor()
 {
 }
-}   // namespace ns_TESAudio_VoiceCategoryMgmt_SpeechEntry_dtor
 
 // @f4 0x140c98e40
-namespace ns_TESAudioInitialLoadListener_dtor {
 // Object whose vtable is installed here (src: RTTI BSTEventSink<MainStatus::StageEvent>).
 struct BSTEventSink_MainStatus_StageEvent {
     const void* const* vtable;
@@ -11400,7 +11357,6 @@ void ConstructBSTEventSink_MainStatus_StageEvent(BSTEventSink_MainStatus_StageEv
 {
     object->vtable = BSTEventSink_MainStatus_StageEvent_vftable;
 }
-}   // namespace ns_TESAudioInitialLoadListener_dtor
 
 // @f4 0x140c98e50
 namespace ns_BSTArrayIterator_operator_assign {
@@ -13275,7 +13231,6 @@ void BSTPriorityQueue_Clear_TESAudio(BGSKeywordPtrArray* array, bool freeMemory)
 }   // namespace ns_BSTPriorityQueue_Clear_TESAudio
 
 // @f4 0x140c9aab0
-namespace ns_BSTBinaryHeap_ClearImpl_TESAudio {
 // src: REASONED; Clears the array and optionally frees its storage.
 void BSTBinaryHeap_ClearImpl_TESAudio(void* array, bool releaseStorage) {
     if (static_cast<BSTArrayHeapAllocator*>(array)->data) {
@@ -13286,7 +13241,6 @@ void BSTBinaryHeap_ClearImpl_TESAudio(void* array, bool releaseStorage) {
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
-}   // namespace ns_BSTBinaryHeap_ClearImpl_TESAudio
 
 // @f4 0x140c9ac70
 namespace ns_BSTSingletonSDMOpStaticBuffer_TESAudio_ScriptedMusicState_Create {
@@ -13443,20 +13397,16 @@ void BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType(void*, void* bl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType
 
 // @f4 0x140c9af50
-namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140c9af60
-namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140c9af70
 namespace ns_BSTArray_DestructItems_TESAudio {
@@ -14164,12 +14114,10 @@ void* NonDialogSubCategory_GetDebugID(UnkObject* self) {
 }   // namespace ns_NonDialogSubCategory_GetDebugID
 
 // @f4 0x140c9b990
-namespace ns_BSTArray_GetIndex_TESAudio {
 int64_t BSTArray_GetIndex_TESAudio(const uint64_t *const *left,
                       const uint64_t *const *right) {
   return *right - *left;
 }
-}   // namespace ns_BSTArray_GetIndex_TESAudio
 
 // @f4 0x140c9b9a0
 namespace ns_BSTSetBase_GetIsElement_BGSSoundCategory {
@@ -15078,14 +15026,12 @@ void BSTEventSinkMenuModeCounterChangedEventPtrArray::MoveItems(uint32_t destInd
 }   // namespace ns_BSTArray_MoveItems_MenuModeCounterChangedEvent
 
 // @f4 0x140c9c7c0
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_MoveItems
 
 // @f4 0x140c9c800
 namespace ns_BSTArray_MoveItems_TESAudio {
@@ -15226,20 +15172,16 @@ void BSTScatterTableKernel_NoOpFunctor_DuckingMgmt()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DuckingMgmt
 
 // @f4 0x140c9c950
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ChildMarkerSet {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ChildMarkerSet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ChildMarkerSet
 
 // @f4 0x140c9c960
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESAudio_RepeaterData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESAudio_RepeaterData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESAudio_RepeaterData
 
 // @f4 0x140c9c970
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CategoryDuckingType {

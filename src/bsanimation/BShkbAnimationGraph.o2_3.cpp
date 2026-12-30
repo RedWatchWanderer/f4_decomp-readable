@@ -8,7 +8,6 @@
 #include <new>
 
 // @f4 0x14163fd10
-namespace ns_BSTArray_ConstructDefaultItems_SavedLookAtModifierBoneData {
 extern const hkVector4 xmm_00000000000000003f80000000000000;
 
 namespace BShkbUtils {
@@ -94,4 +93,3 @@ void BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::C
     for (uint32_t i = 0; i < aiCount; ++i, ++item)
         new (item) BShkbUtils::SavedLookAtModifierBoneData;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_SavedLookAtModifierBoneData

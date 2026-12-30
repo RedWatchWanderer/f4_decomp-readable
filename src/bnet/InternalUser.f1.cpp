@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1425dfcd0
-namespace ns_bnet_InternalUser_Logout {
 // src: PC_PDB_2019 0x1425dfcd0
 // Target: bnet::InternalUser::Logout(class bnet::User const &)  [bnet_InternalUser_Logout]
 
@@ -59,4 +58,3 @@ void __cdecl bnet_InternalUser_Logout(bnet::InternalUser* pthis, const bnet::Use
 {
     pthis->Logout(user, bnet_MakeCallback_lambda_bcae189c(LogoutFunctor()));
 }
-}   // namespace ns_bnet_InternalUser_Logout

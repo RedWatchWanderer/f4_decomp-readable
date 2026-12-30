@@ -513,7 +513,6 @@ void Owner::BGSBodyPartData_ClearParts()
 }   // namespace ns_BGSBodyPartData_ClearParts
 
 // @f4 0x14055f600
-namespace ns_BGSBodyPartData_GetBodyPart_BGSBodyPartDefs {
 uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t self, uint64_t aType)
 {
     if (!(static_cast<uint32_t>(aType) > 0x19)) {
@@ -522,7 +521,6 @@ uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t self, uint64_t aTy
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_BGSBodyPartData_GetBodyPart_BGSBodyPartDefs
 
 // @f4 0x14055f620
 namespace ns_BGSBodyPartData_GetBodyPart_ActorValueInfo {
@@ -570,7 +568,6 @@ BGSBodyPart* BGSBodyPartData::GetBodyPart(const ActorValueInfo* apInfo) const
 }   // namespace ns_BGSBodyPartData_GetBodyPart_ActorValueInfo
 
 // @f4 0x14055f660
-namespace ns_BGSBodyPartData_GetBodyPart_BGSEquipSlot {
 struct FilterKey;
 struct FilterSet;
 
@@ -631,7 +628,6 @@ FilterSlot* FilterLookup::BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterS
     }
     return result;
 }
-}   // namespace ns_BGSBodyPartData_GetBodyPart_BGSEquipSlot
 
 // @f4 0x14055f6d0
 namespace ns_BGSBodyPartData_AddBodyPart {
@@ -679,7 +675,6 @@ void BGSBodyPartData_AddBodyPart(FormDataRegistry* registry, FormData* data)
 }   // namespace ns_BGSBodyPartData_AddBodyPart
 
 // @f4 0x14055f760
-namespace ns_BGSBodyPartData_TestHavokLayer {
 uint64_t BGSBodyPart_TestHavokLayer(uint64_t);
 
 void BGSBodyPartData_TestHavokLayer(uint64_t self)
@@ -698,7 +693,6 @@ void BGSBodyPartData_TestHavokLayer(uint64_t self)
         }
     }
 }
-}   // namespace ns_BGSBodyPartData_TestHavokLayer
 
 // @f4 0x14055f7a0
 namespace ns_BGSBodyPartData_GenerateDefaultBodyPartData {
@@ -824,7 +818,6 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 }   // namespace ns_BGSBodyPartData_GenerateDefaultBodyPartData
 
 // @f4 0x14055f980
-namespace ns_BGSBodyPartData_QueueModelsImpl {
 struct BodyPart;
 struct FormLoadContext;
 struct FormLoadState;
@@ -848,7 +841,6 @@ void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* context, uin
             BGSBodyPart_QueueModels(part, context, flags, state);
     }
 }
-}   // namespace ns_BGSBodyPartData_QueueModelsImpl
 
 // @f4 0x14055fa30
 namespace ns_BGSBodyPartData_lambda_be26e286_operator_call {
@@ -1224,14 +1216,12 @@ void* ConcreteFormFactory_BGSBodyPartData_96_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormName
 
 // @f4 0x140560190
-namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory {
 // Virtual slot 6 of the body-part-data object form factory (RTTI). This
 // override reports a constant zero.
 int ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory()
 {
     return 0;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory
 
 // @f4 0x1405601a0
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName {
@@ -1345,7 +1335,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData
 
 // @f4 0x1429d2cb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPartData {
 extern unsigned char EmptyIdentifierSC_BGSBodyPartData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1353,7 +1342,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPartData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBodyPartData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPartData
 
 // @f4 0x1429d2cc0
 namespace ns_init_sBodyPartDataFactory {

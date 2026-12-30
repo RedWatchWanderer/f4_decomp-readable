@@ -13,7 +13,6 @@
 #include <cassert>
 
 // @f4 0x1425ecce0
-namespace ns_bnet_Job_IsCompleted {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -30,7 +29,6 @@ void bnet_Job_IsCompleted(__int64 a0)
     ((vc0*)((__int64)(a0)))->s5();
     return;
 }
-}   // namespace ns_bnet_Job_IsCompleted
 
 // @f4 0x1425eccf0
 namespace ns_bnet_Job_IsLaunched {
@@ -101,7 +99,6 @@ void bnet_Job_dtor(void* self)
 }
 
 // @f4 0x1426427e0
-namespace ns_bnet_Job_Abort {
 // Reasoned: runs the start (virtual 0x18) only the first time.
 class bnet_Job_Abort_Object
 {
@@ -123,7 +120,6 @@ void bnet_Job_Abort_Object::bnet_Job_Abort()
     if (_InterlockedExchange(&started, 1) == 0)
         Start();
 }
-}   // namespace ns_bnet_Job_Abort
 
 // @f4 0x142642800
 // Does nothing (an empty override or callback).
@@ -157,7 +153,6 @@ void bnet_Job_DoPump()
 }
 
 // @f4 0x142642860
-namespace ns_bnet_Job_DoSetError {
 // Reasoned: claims the slot (0x08) for the owner once and starts (virtual at 0x18) if not already started (0x14).
 class bnet_Job_DoSetError_Task
 {
@@ -179,7 +174,6 @@ void bnet_Job_DoSetError_Task::bnet_Job_DoSetError(void* newOwner)
     if (_InterlockedCompareExchangePointer(&owner, newOwner, NULL) == NULL && _InterlockedExchange(&started, 1) == 0)
         Start();
 }
-}   // namespace ns_bnet_Job_DoSetError
 
 // @f4 0x142642880
 // Does nothing (an empty override or callback).
@@ -220,7 +214,6 @@ void bnet_Job_Pump(Object* apArg1)
 }   // namespace ns_bnet_Job_Pump
 
 // @f4 0x1426428f0
-namespace ns_bnet_Job_SetIfNoError {
 class DispatchInterface_1d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -244,4 +237,3 @@ uint8_t bnet_Job_SetIfNoError(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_bnet_Job_SetIfNoError

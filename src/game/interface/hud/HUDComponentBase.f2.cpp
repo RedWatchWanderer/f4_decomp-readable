@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140a22b10
-namespace ns_HUDComponentBase_UpdateDisplayObject {
 extern float appTimer_fRealTimeDelta;
 extern float real_3f800000;
 extern float real_bf800000;
@@ -59,4 +58,3 @@ void HUDComponentBase_UpdateDisplayObject(StateObject* object)
             object->state = 3;
     }
 }
-}   // namespace ns_HUDComponentBase_UpdateDisplayObject

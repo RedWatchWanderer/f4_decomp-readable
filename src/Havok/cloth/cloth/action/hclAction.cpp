@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89d90
-namespace ns_hclAction_ctor {
 struct Object
 {
 	void** pVtable;
@@ -23,7 +22,6 @@ Object* hclAction_ctor(Object* apThis)
 	apThis->pVtable = hclAction_vftable;
 	return apThis;
 }
-}   // namespace ns_hclAction_ctor
 
 // @f4 0x141f89db0
 class hclAction;

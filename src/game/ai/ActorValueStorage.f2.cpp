@@ -13,7 +13,6 @@ bool Modifiers_operator_eq(const float* first, const float* second)
 }
 
 // @f4 0x140e258a0
-namespace ns_Modifiers_GetAllZero {
 // Reasoned: whether all three components are zero.
 struct Modifiers_GetAllZero_Vector
 {
@@ -33,10 +32,8 @@ bool Modifiers_GetAllZero_Vector::Modifiers_GetAllZero() const
     }
     return zero;
 }
-}   // namespace ns_Modifiers_GetAllZero
 
 // @f4 0x140e264c0
-namespace ns_ActorValueStorage_Compare {
 
 // Takes a read lock on a lock and drops it again when the guard goes out of scope.
 class BSReadLockGuard
@@ -140,4 +137,3 @@ bool ActorValueStorage::Compare(const ActorValueStorage& arSource) const
 
 	return !bSame;
 }
-}   // namespace ns_ActorValueStorage_Compare

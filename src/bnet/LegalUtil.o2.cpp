@@ -6,7 +6,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1426ba370
-namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_Legal {
 int RemapCodes8And11(int code);
 const char* bnet_LanguageEnumToString(int language);
 
@@ -24,4 +23,3 @@ Result_bnet_ListRequiredUrl_Legal bnet_LegalUtil_GenerateListRequiredUrl_Legal(v
 	const char* lang = bnet_LanguageEnumToString(RemapCodes8And11(code));
 	return Result_bnet_ListRequiredUrl_Legal(a, b, lang, extra, flag);
 }
-}   // namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_Legal

@@ -159,7 +159,6 @@ void hkDefaultError_enableAll(Object* apArg1)
 }   // namespace ns_hkDefaultError_enableAll
 
 // @f4 0x1419972d0
-namespace ns_hkDefaultError_setMinimumMessageLevel {
 // src: PC_PDB_2019 0x1419972d0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
 struct hkDefaultError_setMinimumMessageLevel
 {
@@ -172,10 +171,8 @@ void hkDefaultError_setMinimumMessageLevel::set(int v)
 {
     value = v;
 }
-}   // namespace ns_hkDefaultError_setMinimumMessageLevel
 
 // @f4 0x1419972e0
-namespace ns_hkDefaultError_getMinimumMessageLevel {
 // src: PC_PDB_2019 0x1419972e0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
 struct hkDefaultError_getMinimumMessageLevel
 {
@@ -188,7 +185,6 @@ int hkDefaultError_getMinimumMessageLevel::get() const
 {
     return value;
 }
-}   // namespace ns_hkDefaultError_getMinimumMessageLevel
 
 // @f4 0x1419972f0
 namespace ns_hkDefaultError_message {
@@ -311,7 +307,6 @@ void hkDefaultError_sectionBegin(IntArrayOwner* owner, int32_t value)
 }   // namespace ns_hkDefaultError_sectionBegin
 
 // @f4 0x141997430
-namespace ns_hkDefaultError_sectionEnd {
 // src: PC_PDB_2019 0x141997430  virtual void hkDefaultError::sectionEnd()
 struct hkDefaultError_sectionEnd
 {
@@ -324,7 +319,6 @@ void hkDefaultError_sectionEnd::dec()
 {
     --value;
 }
-}   // namespace ns_hkDefaultError_sectionEnd
 
 // @f4 0x1419975a0
 namespace ns_hkDefaultError_dtor {

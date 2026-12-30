@@ -92,7 +92,6 @@ void Obj::hkMemorySystem_garbageCollectShared()
 }   // namespace ns_hkMemorySystem_garbageCollectShared
 
 // @f4 0x141a7ea90
-namespace ns_hkMemorySystem_garbageCollect {
 // addr: 0x141a7ea90
 // src: reasoned
 
@@ -123,7 +122,6 @@ void hkMemorySystem_garbageCollect(DispatchObject* self)
     self->first(value);
     self->second();
 }
-}   // namespace ns_hkMemorySystem_garbageCollect
 
 // @f4 0x141a7ead0
 extern void* hkMemorySystem_s_instance;

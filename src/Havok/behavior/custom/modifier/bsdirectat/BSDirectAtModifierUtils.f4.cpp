@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x142007960
-namespace ns_GetSourceBonePose {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -67,4 +66,3 @@ void GetSourceBonePose(BSDirectAtModifier &arMod, const hkaSkeleton &arSkeleton,
         arMod.m_sourceBonePose = source;
     }
 }
-}   // namespace ns_GetSourceBonePose

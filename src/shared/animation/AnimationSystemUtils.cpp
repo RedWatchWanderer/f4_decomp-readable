@@ -81,7 +81,6 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** i
 }   // namespace ns_AnimationSystemUtils_lambda_4b841932_operator_call
 
 // @f4 0x1407ff7e0
-namespace ns_AnimationSystemUtils_UtilsClipData_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -90,7 +89,6 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
-}   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor
 
 // @f4 0x1407ff800
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData {
@@ -117,7 +115,6 @@ Object* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimation
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData
 
 // @f4 0x1407ff820
-namespace ns_AnimationSystemUtils_UtilsClipData_ctor_float {
 // Two pointers followed by three floats.
 struct Record {
     void* first;
@@ -137,7 +134,6 @@ Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* first,
     self->z = z;
     return self;
 }
-}   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor_float
 
 // @f4 0x1407ff850
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2 {
@@ -325,7 +321,6 @@ bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float tim
 }   // namespace ns_AnimationSystemUtils_SumAnimationDataToTime
 
 // @f4 0x140800120
-namespace ns_AnimationSystemUtils_GetEventTimeFromClipData {
 class MeasureSource;
 class MeasureTarget;
 
@@ -338,7 +333,6 @@ bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* source, Measur
     float unused;
     return AnimationSystemUtils_GetTimesForClipDataFromEvent(source, target, primary, &unused, flag);
 }
-}   // namespace ns_AnimationSystemUtils_GetEventTimeFromClipData
 
 // @f4 0x140800520
 namespace ns_AnimationSystemUtils_GetAnimationTranslation {
@@ -969,7 +963,6 @@ bool AnimationSystemUtils::GetContourInformation(IAnimationGraphManagerHolder co
 }   // namespace ns_AnimationSystemUtils_GetContourInformation
 
 // @f4 0x140802260
-namespace ns_AnimationSystemUtils_GetProjectFromModel {
 // A point in the lookup result.  src: reasoned name
 struct Point {
     float x, y, z;
@@ -1000,7 +993,6 @@ bool AnimationSystemUtils_GetProjectFromModel(void* path, void* name)
 
     return false;
 }
-}   // namespace ns_AnimationSystemUtils_GetProjectFromModel
 
 // @f4 0x1408025e0
 namespace ns_AnimationSystemUtils_ActivateGamebryoSequence {
@@ -1058,7 +1050,6 @@ bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* arg)
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 
 // @f4 0x1408026b0
-namespace ns_AnimationSystemUtils_SyncFromTargetFunctor_operator_call {
 class VisitedItem6B0;
 void BShkbAnimationGraph_SyncFromTargetImpl(VisitedItem6B0* item);  // visits the item
 
@@ -1077,10 +1068,8 @@ uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0*
     }
     return 1;
 }
-}   // namespace ns_AnimationSystemUtils_SyncFromTargetFunctor_operator_call
 
 // @f4 0x1408026e0
-namespace ns_AnimationSystemUtils_GetAnimCharacterFunctor_operator_call {
 // src: reasoned name. An owner with a member at +0x1c8 that callers take the address of.
 struct MemberOwner1C8 {
     char unk000[0x1c8];
@@ -1095,10 +1084,8 @@ uint32_t AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(char** resul
     *result = member;
     return member == 0;
 }
-}   // namespace ns_AnimationSystemUtils_GetAnimCharacterFunctor_operator_call
 
 // @f4 0x140802700
-namespace ns_AnimationSystemUtils_GetMotionStateFunctor_operator_call {
 class TestedItem700;
 bool BShkbAnimationGraph_GetStateImpl(TestedItem700* item, void* argument);  // the test
 
@@ -1116,7 +1103,6 @@ void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* fu
         functor->result = BShkbAnimationGraph_GetStateImpl(*item, functor->argument);
     }
 }
-}   // namespace ns_AnimationSystemUtils_GetMotionStateFunctor_operator_call
 
 // @f4 0x140802730
 namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call {
@@ -2615,7 +2601,6 @@ void BSTArray_ConstructItems_BSFixedString_32(ElementArray* object, uint32_t ind
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString_32
 
 // @f4 0x140804850
-namespace ns_BSTArray_ForEach_lambda_9f7e6d3f {
 // src: reasoned name. One 0x20-byte entry of the walked array.
 struct WalkedEntry20 {
     char bytes[0x20];
@@ -2655,10 +2640,8 @@ uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_9f7e6d3f
 
 // @f4 0x1408048c0
-namespace ns_BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df {
 extern "C" {
     void BSTBTreePolicy_IterateNode_SubgraphIdentifier(void* param_rcx, void* param_rdx);
 }
@@ -2673,7 +2656,6 @@ void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* self, void* ar
         BSTBTreePolicy_IterateNode_SubgraphIdentifier(param_rcx_10, &param_rdx_ptr);
     }
 }
-}   // namespace ns_BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df
 
 // @f4 0x140804900
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor {
@@ -3833,7 +3815,6 @@ uint32_t GetSyncInfoFunctor_operator_call(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_GetSyncInfoFunctor_operator_call
 
 // @f4 0x140805cc0
-namespace ns_GraphInTransitionFunctor_operator_call {
 // src: reasoned name. An element whose part at +0x1c8 is tested.
 struct TestedPartOwner {
     char unk000[0x1c8];
@@ -3854,7 +3835,6 @@ uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedP
     visitor->any = visitor->any || BShkbUtils_IsGraphInTransition(element->part);
     return 1;
 }
-}   // namespace ns_GraphInTransitionFunctor_operator_call
 
 // @f4 0x140805d10
 namespace ns_SubBehaviorLoadedQueryFunctor_operator_call {
@@ -4154,7 +4134,6 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x140806280
-namespace ns_BSTObjectArena_Begin_BSFixedString_float {
 // src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
 struct QueueBlock200 {
     char items[0x200];    // 000
@@ -4207,7 +4186,6 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
     return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
                                          : QueuePosition(first ? writePosition : 0, first);
 }
-}   // namespace ns_BSTObjectArena_Begin_BSFixedString_float
 
 // @f4 0x1408062f0
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {
@@ -5219,7 +5197,6 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems(SmallArray1
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems
 
 // @f4 0x140807330
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFast {
 struct SmallArray
 {
     uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
@@ -5247,7 +5224,6 @@ void SmallArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFas
     base.MoveItems(Data(), index, src, count, 8);
     base.size -= total;
 }
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFast
 
 // @f4 0x140807390
 namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData {
@@ -5292,7 +5268,6 @@ void PopFrontPage(ChunkQueue* queue, bool freePages) {
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData
 
 // @f4 0x140807490
-namespace ns_BSTObjectArena_begin_AnimationGraphData {
 // src: reasoned name. A block of a chunked queue: 0x600 bytes of items, then the link to the next block.
 struct QueueBlock600 {
     char items[0x600];    // 000
@@ -5345,7 +5320,6 @@ QueuePosition600 ChunkedQueue600Reader::BSTObjectArena_begin_AnimationGraphData(
     return writePosition == readPosition ? QueuePosition600(ReadStart(), 0)
                                          : QueuePosition600(first ? writePosition : 0, first);
 }
-}   // namespace ns_BSTObjectArena_begin_AnimationGraphData
 
 // @f4 0x142a6ba90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils {
@@ -5579,7 +5553,6 @@ void init_DEG_1_AnimationSystemUtils()
 }   // namespace ns_init_DEG_1_AnimationSystemUtils
 
 // @f4 0x142a6be40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemUtils {
 extern unsigned char EmptyIdentifierSC_AnimationSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5587,7 +5560,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSystemUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemUtils
 
 // @f4 0x142a6bea0
 namespace ns_init_IdleFemaleFrontBodyMenuDO_SC {

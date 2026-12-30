@@ -183,7 +183,6 @@ void LocalBGSLensFlare::BGSLensFlare_ClearData()
 }   // namespace ns_BGSLensFlare_ClearData
 
 // @f4 0x1402efc20
-namespace ns_BSTArray_Add_BSLensFlareSpriteRenderData {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -214,7 +213,6 @@ unsigned int BSTArray_Add_BSLensFlareSpriteRenderData(RefArray* array, RefCounte
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSLensFlareSpriteRenderData
 
 // @f4 0x1402efcc0
 namespace ns_BSTArray_ctor_BSLensFlareSpriteRenderData {
@@ -476,7 +474,6 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f0070
-namespace ns_BSTArray_AddUninitialized_BSLensFlareSpriteRenderData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -493,7 +490,6 @@ uint32_t BSTArray_AddUninitialized_BSLensFlareSpriteRenderData(BhkNPCollisionObj
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSLensFlareSpriteRenderData
 
 // @f4 0x1402f00b0
 namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData {
@@ -618,7 +614,6 @@ TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create
 
 // @f4 0x1402f01d0
-namespace ns_BSTArray_DestructItems_BSLensFlareSpriteRenderData {
 // A reference-counted object: vtable at offset 0, refcount at offset 8.
 // Destroy is the second virtual function (vtable slot 1).
 struct RefObject {
@@ -644,7 +639,6 @@ void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uin
             obj->Destroy();
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSLensFlareSpriteRenderData
 
 // @f4 0x1402f0220
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormID {
@@ -705,7 +699,6 @@ OBJECT_TYPE GetBGSLensFlareFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectType
 
 // @f4 0x1402f0270
-namespace ns_NiPointer_BSLensFlareSpriteRenderData_Release {
 // NiPointer_BSLensFlareSpriteRenderData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -729,7 +722,6 @@ void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* a_object)
         a_object->Unk01();
     }
 }
-}   // namespace ns_NiPointer_BSLensFlareSpriteRenderData_Release
 
 // @f4 0x1429c17b0
 extern void* sLensFlareFactory;

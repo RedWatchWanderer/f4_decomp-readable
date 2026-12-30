@@ -40,7 +40,6 @@ void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* ap
 }
 
 // @f4 0x141fd2b50
-namespace ns_hkbManualSelectorTransitionEffect_setInternalState {
 struct Source
 {
     uint8_t unk00[0x10];
@@ -57,10 +56,8 @@ void hkbManualSelectorTransitionEffect_setInternalState(Dest* dest, Source* sour
 {
     dest->value = source->value;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_setInternalState
 
 // @f4 0x141fd2b60
-namespace ns_hkbManualSelectorTransitionEffectInternalState_ctor {
 struct Object;
 
 struct Object
@@ -77,7 +74,6 @@ Object* hkbManualSelectorTransitionEffectInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbManualSelectorTransitionEffectInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffectInternalState_ctor
 
 // @f4 0x141fd2b80
 namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new_2 {

@@ -131,7 +131,6 @@ __m128 hkMath_sin_hclSimpleWindAction(float input)
 
 
 // @f4 0x141e24d30
-namespace ns_hclSimpleWindAction_step {
 // An object with a float accumulator at +0x40.
 struct Accumulator
 {
@@ -155,10 +154,8 @@ void Accumulator::hclSimpleWindAction_step(float a_delta)
 	m_value += a_delta;
 	hclSimpleWindAction_updateAirVelocity();
 }
-}   // namespace ns_hclSimpleWindAction_step
 
 // @f4 0x141e24d50
-namespace ns_hclSimpleWindAction_getCurrentAirVelocity {
 struct C {
     long long unk00;
     long long unk08;
@@ -173,7 +170,6 @@ void* hclSimpleWindAction_getCurrentAirVelocity(C* self)
 {
     return &self->unk30;
 }
-}   // namespace ns_hclSimpleWindAction_getCurrentAirVelocity
 
 // @f4 0x141e24ee0
 class hclBSClothParameterizedWindAction;

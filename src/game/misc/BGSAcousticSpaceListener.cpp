@@ -946,7 +946,6 @@ template unsigned Find(const BSTArray<ASpaceRefData, BSTSmallArrayHeapAllocator<
 }   // namespace ns_Find_ASpaceRefData_TESObjectREFR_64
 
 // @f4 0x140d13230
-namespace ns_Find_ASpaceRefData_64_TESObjectREFR {
 struct IdArrayOwner {
     uint32_t flags;
     uint32_t unk04;
@@ -969,7 +968,6 @@ uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const uint32_t* id)
     }
     return found;
 }
-}   // namespace ns_Find_ASpaceRefData_64_TESObjectREFR
 
 // @f4 0x140d13290
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_ctor {
@@ -1208,17 +1206,14 @@ Entry** List::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast()
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast
 
 // @f4 0x140d135c0
-namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x48)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_MoveItems
 
 // @f4 0x140d13620
-namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Remove {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x48);
@@ -1237,7 +1232,6 @@ void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_
     entries->MoveItems(items, first, first + count, remaining, 0x8);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Remove
 
 // @f4 0x140d136a0
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveAt {
@@ -1372,7 +1366,6 @@ ASpaceRefIterator ASpaceRefArray::RemoveFast(ASpaceRefIterator aWhere)
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveFast_BSTArrayIterator
 
 // @f4 0x140d137e0
-namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveFast_uint {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x48);
@@ -1385,7 +1378,6 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
     entries->MoveItems(items, first, from, moved, 0x8);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveFast_uint
 
 // @f4 0x140d13840
 namespace ns_BSTArray_SetSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
@@ -1477,7 +1469,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAco
 }
 
 // @f4 0x142a9e2a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAcousticSpaceListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1485,7 +1476,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAcousticSpaceListener
 
 // @f4 0x142a9e2b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAcousticSpaceListener {
@@ -1569,7 +1559,6 @@ void init_DEG_1_BGSAcousticSpaceListener()
 }
 
 // @f4 0x142a9e340
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAcousticSpaceListener {
 extern unsigned char EmptyIdentifierSC_BGSAcousticSpaceListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1577,7 +1566,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAcousticSpaceListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAcousticSpaceListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAcousticSpaceListener
 
 // @f4 0x142a9e350
 namespace ns_init_SpaceDataLock {

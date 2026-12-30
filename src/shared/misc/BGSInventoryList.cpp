@@ -40,7 +40,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1401aafd0
-namespace ns_BGSInventoryList_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -54,10 +53,8 @@ PairB220* BGSInventoryList_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSInventoryList_lambda_3763db3e_ctor
 
 // @f4 0x1401aaff0
-namespace ns_BGSInventoryList_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -80,17 +77,14 @@ bool HolderStub::BGSInventoryList_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSInventoryList_lambda_3763db3e_operator_call
 
 // @f4 0x1401ab030
-namespace ns_BGSInventoryList_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSInventoryList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSInventoryList_lambda_3917b636_ctor
 
 // @f4 0x1401ab040
 namespace ns_BGSInventoryList_lambda_3917b636_operator_call {
@@ -216,7 +210,6 @@ BGSInventoryList::BGSInventoryList(const TESContainer* apContainer, BSPointerHan
 }   // namespace ns_BGSInventoryList_ctor
 
 // @f4 0x1401ab250
-namespace ns_BGSInventoryList_InventoryWeightFunctor_operator_call {
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -230,10 +223,8 @@ uint32_t BGSInventoryList_InventoryWeightFunctor_operator_call(uint64_t arg1)
     *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
     return 1;
 }
-}   // namespace ns_BGSInventoryList_InventoryWeightFunctor_operator_call
 
 // @f4 0x1401ab280
-namespace ns_BGSInventoryList_IsQuestObjectFunctor_operator_call {
 extern "C" uint8_t BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
 struct BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct {
@@ -250,7 +241,6 @@ extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInven
     }
     return 1;
 }
-}   // namespace ns_BGSInventoryList_IsQuestObjectFunctor_operator_call
 
 // @f4 0x1401ab2c0
 namespace ns_BGSInventoryList_CanUnequipObjectFunctor_operator_call {
@@ -1258,7 +1248,6 @@ void BGSInventoryList::RemoveQuestAlias(
 }   // namespace ns_BGSInventoryList_RemoveQuestAlias
 
 // @f4 0x1401ad950
-namespace ns_BGSInventoryList_lambda_43104165_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1278,10 +1267,8 @@ int BGSInventoryList_lambda_43104165_operator_call(void* self, Closable21e* targ
     }
     return 1;
 }
-}   // namespace ns_BGSInventoryList_lambda_43104165_operator_call
 
 // @f4 0x1401ad980
-namespace ns_BGSInventoryList_lambda_43104165_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1301,7 +1288,6 @@ int BGSInventoryList_lambda_43104165_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSInventoryList_lambda_43104165_helper_func_cdecl
 
 // @f4 0x1401ad9c0
 namespace ns_BGSInventoryList_lambda_3e19872c_operator_call {
@@ -2302,7 +2288,6 @@ uint32_t BSTArray_Add_BGSInventoryList(InventoryArray* inventory, InventoryForm*
 }   // namespace ns_BSTArray_Add_BGSInventoryList
 
 // @f4 0x1401aeb00
-namespace ns_BSTArray_ConstructItems_ExtraDataList {
 void BGSInventoryItem_ctor_ExtraDataList(void* target, void* source, void* context, uint32_t flags);
 
 struct Slot16
@@ -2326,7 +2311,6 @@ void BSTArray_ConstructItems_ExtraDataList(SlotArrayOwner* owner, uint32_t index
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_ExtraDataList
 
 // @f4 0x1401aeb80
 namespace ns_BSTArray_ConstructItems_BGSInventoryList {
@@ -2415,7 +2399,6 @@ uint32_t Find_BSTEventSink_BGSInventoryListEvent_Event(BSTEventSinkBGSInventoryL
 }   // namespace ns_Find_BSTEventSink_BGSInventoryListEvent_Event
 
 // @f4 0x1401aec90
-namespace ns_Find_lambda_5334efd6 {
 // Element of a keyed array: the lookup key is the first 64-bit field.
 struct KeyedEntry {
     uint64_t key;
@@ -2438,7 +2421,6 @@ int Find_lambda_5334efd6(KeyedArray* self, const uint64_t* key, uint32_t start) 
     }
     return found;
 }
-}   // namespace ns_Find_lambda_5334efd6
 
 // @f4 0x1401aece0
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0a80f8ba {
@@ -4394,7 +4376,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_ed0f6f7e
 
 // @f4 0x1401aff50
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4420,7 +4401,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BG
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList
 
 // @f4 0x1401affc0
 namespace ns_IsInArray_BGSInventoryListEvent_Event_ArrayEqualFunctor {
@@ -4855,7 +4835,6 @@ uint32_t BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add(ScrapPointerA
 }   // namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add
 
 // @f4 0x1401b06e0
-namespace ns_BSTArray_AddUninitialized_BGSInventoryListEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -4872,7 +4851,6 @@ uint32_t BSTArray_AddUninitialized_BGSInventoryListEvent(BhkNPCollisionObjectPtr
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSInventoryListEvent
 
 // @f4 0x1401b0720
 namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_AddUninitialized {
@@ -5119,7 +5097,6 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems(Owner* owner,
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1401b0a30
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5146,7 +5123,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefA
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2
 
 // @f4 0x1401b0b50
 namespace ns_BSTArray_MoveItems_BGSInventoryListEvent {
@@ -5410,22 +5386,17 @@ void* ProcessWeaponStrikeMagicFunctor_QFoundPoison(UnkObject* self) {
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
 
 // @f4 0x1401b0f40
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QKey {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QKey
 
 // @f4 0x1401b0f50
-namespace ns_BSTScatterTableEntry_QKey_BGSMessage {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMessage(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSMessage
 
 // @f4 0x1401b0f60
-namespace ns_SetTimeLeftFunctor_QTime {
 // The object this accessor reads from; the float it returns sits at 0x10.
 struct Rec {
     uint64_t unk00;   // 0x00
@@ -5437,7 +5408,6 @@ float SetTimeLeftFunctor_QTime(Rec* self)
 {
     return self->unk10;
 }
-}   // namespace ns_SetTimeLeftFunctor_QTime
 
 // @f4 0x1401b0f70
 namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue {
@@ -5542,7 +5512,6 @@ extern "C" void ModTimeLeftFunctor_WriteDataImpl(void* self, void* unused, void*
 }   // namespace ns_ModTimeLeftFunctor_WriteDataImpl
 
 // @f4 0x1401b1130
-namespace ns_ProcessWeaponStrikeMagicFunctor_WriteDataImpl {
 struct Record_1401b1130
 {
     unsigned __int64 unk00;
@@ -5557,7 +5526,6 @@ void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, con
 {
     ExtraDataList_RemovePoison(record->data);
 }
-}   // namespace ns_ProcessWeaponStrikeMagicFunctor_WriteDataImpl
 
 // @f4 0x1401b1140
 namespace ns_RemoveQuestAliasFunctor_WriteDataImpl {
@@ -5699,7 +5667,6 @@ void SetTimeLeftFunctor::SetTimeLeftFunctor_WriteDataImpl(TESBoundObject&, Inven
 }   // namespace ns_SetTimeLeftFunctor_WriteDataImpl
 
 // @f4 0x1401b1200
-namespace ns_BSTArray_begin_BGSInventoryListEvent {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner_1401b1200 {
     void* unk00;       // +0x00
@@ -5716,10 +5683,8 @@ void* BSTArray_begin_BGSInventoryListEvent(Owner_1401b1200* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_begin_BGSInventoryListEvent
 
 // @f4 0x1401b1220
-namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner_1401b1220 {
     void* unk00;       // +0x00
@@ -5736,10 +5701,8 @@ void* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_begin(Owner_1401b1220* sel
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_begin
 
 // @f4 0x1401b1240
-namespace ns_BSTArray_end_BGSInventoryListEvent {
 extern "C" uint64_t* BSTArray_end_BGSInventoryListEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -5753,10 +5716,8 @@ extern "C" uint64_t* BSTArray_end_BGSInventoryListEvent(SourceStruct* self, uint
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_BGSInventoryListEvent
 
 // @f4 0x1401b1270
-namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end {
 uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
@@ -5768,7 +5729,6 @@ uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end(uint64_t arg1, uint
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) << 4) + value2);
     return arg2;
 }
-}   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end
 
 // @f4 0x1429af0e0
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -5789,14 +5749,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInv
 }
 
 // @f4 0x1429af110
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryList {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryList(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryList
 
 // @f4 0x1429af120
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList {

@@ -48,7 +48,6 @@
 #include "types/GROUP_REACTION.h"
 
 // @f4 0x1405a42e0
-namespace ns_TESFaction_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -62,10 +61,8 @@ PairB220* TESFaction_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_TESFaction_lambda_3763db3e_ctor
 
 // @f4 0x1405a4300
-namespace ns_TESFaction_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -88,17 +85,14 @@ bool HolderStub::TESFaction_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESFaction_lambda_3763db3e_operator_call
 
 // @f4 0x1405a4340
-namespace ns_TESFaction_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESFaction_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESFaction_lambda_3917b636_ctor
 
 // @f4 0x1405a4350
 namespace ns_TESFaction_lambda_3917b636_operator_call {
@@ -143,7 +137,6 @@ bool TESFaction_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
 }   // namespace ns_TESFaction_lambda_4b841932_operator_call
 
 // @f4 0x1405a4410
-namespace ns_TESFaction_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -167,7 +160,6 @@ int TESFaction_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_TESFaction_lambda_b4f61d57_operator_call
 
 // @f4 0x1405a4470
 namespace ns_TESFaction_lambda_8070c6ed_operator_call {
@@ -881,7 +873,6 @@ char const* TESFaction::GetRankName(SEX aiSex, RANK_DATA* apRankData) const
 }   // namespace ns_TESFaction_GetRankName
 
 // @f4 0x1405a53f0
-namespace ns_TESFaction_GetRankInsignia {
 struct NamedString {
     void* data;  // 00
 
@@ -929,7 +920,6 @@ const char* EntryOwner::TESFaction_GetRankInsignia(uint32_t index)
         return found->name.BSFixedString_QString();
     return 0;
 }
-}   // namespace ns_TESFaction_GetRankInsignia
 
 // @f4 0x1405a5470
 namespace ns_TESFaction_SetRankInsignia {
@@ -2130,7 +2120,6 @@ void TESFaction::CheckFactionReactions()
 }   // namespace ns_TESFaction_CheckFactionReactions
 
 // @f4 0x1405a61c0
-namespace ns_TESFaction_SetFlag {
 // Reasoned: sets or clears flags (0x58) and notifies (virtual at 0x68, with 2).
 class TESFaction_SetFlag_Object
 {
@@ -2163,7 +2152,6 @@ void TESFaction_SetFlag_Object::TESFaction_SetFlag(uint32_t mask, bool set)
         flags &= ~mask;
     Notify(2);
 }
-}   // namespace ns_TESFaction_SetFlag
 
 // @f4 0x1405a61f0
 namespace ns_TESFaction_ClearRankDataList {
@@ -2587,7 +2575,6 @@ bool TESFaction_lambda_b10d39e0_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_TESFaction_lambda_b10d39e0_helper_func_cdecl
 
 // @f4 0x1405a68d0
-namespace ns_BSCRC32_CRC_TESNPC_TESFaction {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2599,7 +2586,6 @@ uint32_t BSCRC32_CRC_TESNPC_TESFaction(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESNPC_TESFaction
 
 // @f4 0x1405a68f0
 namespace ns_BSCRC32_CRC_TESNPC_BSIntToType {
@@ -2614,7 +2600,6 @@ uint32_t BSCRC32_CRC_TESNPC_BSIntToType(uint64_t* source, uint32_t scale, uint32
 }   // namespace ns_BSCRC32_CRC_TESNPC_BSIntToType
 
 // @f4 0x1405a6910
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2663,7 +2648,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor
 
 // @f4 0x1405a69e0
 namespace ns_TESReactionForm_ForEachReaction_ReactionsFunctor {
@@ -3634,7 +3618,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESFaction_2(ScatterTable24* table, 
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESFaction_2
 
 // @f4 0x1405a7a00
-namespace ns_BSTScatterTableBase_GetAtImpl_TESNPC_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -3664,7 +3647,6 @@ bool BSTScatterTableBase_GetAtImpl_TESNPC_uint(uint8_t* self, const uint64_t* ke
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESNPC_uint
 
 // @f4 0x1405a7aa0
 namespace ns_ConcreteFormFactory_TESFaction_14_GetFormID {
@@ -3695,10 +3677,8 @@ void* ConcreteFormFactory_TESFaction_14_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESFaction_14_GetFormName
 
 // @f4 0x1405a7ac0
-namespace ns_BSSimpleList_RANK_DATA_GetItem {
 // Returns the object itself.
 void* BSSimpleList_RANK_DATA_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_RANK_DATA_GetItem
 
 // @f4 0x1405a7ad0
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESNPC_uint {
@@ -3793,10 +3773,8 @@ OBJECT_TYPE GetObjectType(const TESFactionObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESFaction_14_53_5_GetObjectType
 
 // @f4 0x1405a7b70
-namespace ns_TESFaction_GetRankDataList {
 struct Obj { char m_pad[1]; };
 Obj* TESFaction_GetRankDataList(Obj* self) { return (Obj*)((char*)self + 0xe0); }
-}   // namespace ns_TESFaction_GetRankDataList
 
 // @f4 0x1405a7b80
 namespace ns_BSTScatterTableDefaultHashPolicy_TESNPC_Hash {
@@ -3922,7 +3900,6 @@ unsigned char TESFaction_QIgnorePickpocket(const Record* record)
 }   // namespace ns_TESFaction_QIgnorePickpocket
 
 // @f4 0x1405a7c90
-namespace ns_TESFaction_QIgnoreStealing {
 struct FlagsHolder {
     void* unk00;
     void* unk08;
@@ -3943,7 +3920,6 @@ bool TESFaction_QIgnoreStealing(const FlagsHolder* self)
     if ((self->flags >> 9) & 1) return true;
     return false;
 }
-}   // namespace ns_TESFaction_QIgnoreStealing
 
 // @f4 0x1405a7ca0
 namespace ns_TESFaction_QIgnoreTrespass {
@@ -3970,25 +3946,19 @@ unsigned char TESFaction_QIgnoreTrespass(const Record* record)
 }   // namespace ns_TESFaction_QIgnoreTrespass
 
 // @f4 0x1405a7cb0
-namespace ns_BSTScatterTableDefaultKVStorage_TESNPC_unsigned_int_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESNPC_unsigned_int_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESNPC_unsigned_int_QKey
 
 // @f4 0x1405a7cc0
-namespace ns_BSTScatterTableEntry_QKey_TESNPC {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESNPC(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESNPC
 
 // @f4 0x1405a7cd0
-namespace ns_BSTHashMapBase_QSize_TESNPC {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_TESNPC(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_TESNPC
 
 // @f4 0x1405a7ce0
 namespace ns_BSTScatterTableBase_QSizeImpl_TESNPC {
@@ -4453,7 +4423,6 @@ void init_DEG_1_TESFaction()
 }   // namespace ns_init_DEG_1_TESFaction
 
 // @f4 0x1429d5a70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFaction {
 extern unsigned char EmptyIdentifierSC_TESFaction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4461,7 +4430,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESFaction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESFaction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFaction
 
 // @f4 0x1429d5a80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFaction {
@@ -4509,7 +4477,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESFaction()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESFaction
 
 // @f4 0x1429d5b60
-namespace ns_init_sFactionFactory {
 extern void* sFactionFactory;
 extern void* ConcreteObjectFormFactory_TESFaction_14_53_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -4522,7 +4489,6 @@ void init_sFactionFactory()
 	sFactionFactory = ConcreteObjectFormFactory_TESFaction_14_53_5_vftable;
 	atexit_atonexit(atexit_sFactionFactory);
 }
-}   // namespace ns_init_sFactionFactory
 
 // @f4 0x1429d5b90
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESFaction {
@@ -4555,7 +4521,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFaction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFaction
 
 // @f4 0x142b6e280
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFaction {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4570,4 +4535,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFaction

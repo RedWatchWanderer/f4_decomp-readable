@@ -5724,7 +5724,6 @@ void* Scaleform_GFx_TextField_GetCSSData(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_TextField_GetCSSData
 
 // @f4 0x1422931f0
-namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -5744,7 +5743,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
 {
     return form;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text
 
 // @f4 0x142293200
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Point(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
@@ -7858,7 +7856,6 @@ void Scaleform_RangeDataArray_InsertRange(void* apArg1, void* apArg2, void* apAr
 }   // namespace ns_Scaleform_RangeDataArray_InsertRange
 
 // @f4 0x1422955a0
-namespace ns_Scaleform_RangeDataArray_Iterator_IsFinished_GFx {
 // src: PC_PDB_2019 0x1422955a0
 
 // A range array keeps its element count in the second member; its iterator holds
@@ -7880,7 +7877,6 @@ bool Scaleform_RangeDataArray_Iterator_IsFinished_GFx(const RangeIterator* itera
 {
     return iterator->m_index < 0 || (unsigned long long)iterator->m_index >= iterator->m_array->m_size;
 }
-}   // namespace ns_Scaleform_RangeDataArray_Iterator_IsFinished_GFx
 
 // @f4 0x1422955c0
 namespace ns_Scaleform_GFx_TextField_IsFocusAllowed {
@@ -8468,7 +8464,6 @@ uint32_t Scaleform_GFx_TextFieldDef_IsReadOnly(const UnkObject* obj)
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsReadOnly
 
 // @f4 0x142295880
-namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_IsResultHtml {
 // src: PC_PDB_2019 0x142295880
 
 // The translation record the text field fills in; only the flags byte this accessor reads is
@@ -8487,7 +8482,6 @@ bool TranslateInfo::IsResultHtml() const
 {
     return (m_flags >> 1) & 1;
 }
-}   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_IsResultHtml
 
 // @f4 0x142295890
 namespace ns_Scaleform_GFx_Text_EditorKit_IsSelectable {
@@ -10766,7 +10760,6 @@ void Scaleform_GFx_TextField_SetBorderColor_ulong(int64_t self,uint32_t rgb)
 }
 
 // @f4 0x142297d70
-namespace ns_Scaleform_GFx_TextField_SetCSSData {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_TextField_SetCSSData(int64_t self,uint64_t *css)
@@ -10784,7 +10777,6 @@ void Scaleform_GFx_TextField_SetCSSData(int64_t self,uint64_t *css)
   *(bool *)(self + 0x110) = css != (uint64_t *)0x0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_TextField_SetCSSData
 
 // @f4 0x142297de0
 namespace ns_Scaleform_GFx_TextField_SetCandidateListFont {
@@ -13232,7 +13224,6 @@ bool Scaleform_Render_Text_DocView_DocumentListener_View_PrepareBidiText()
 }
 
 // @f4 0x142b21350
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextField {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -13248,4 +13239,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextField()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextField

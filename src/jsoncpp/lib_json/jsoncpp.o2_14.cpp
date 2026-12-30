@@ -5,7 +5,6 @@
 #include <ostream>
 
 // @f4 0x1414a58e0
-namespace ns_Json_BuiltStyledStreamWriter_writeWithIndent {
 // src: PC_PDB_2019 0x1414a58e0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (BuiltStyledStreamWriter::writeWithIndent)
 
@@ -43,7 +42,6 @@ void BuiltStyledStreamWriter::writeWithIndent(std::string const& value) {
   indented_ = false;
 }
 }
-}   // namespace ns_Json_BuiltStyledStreamWriter_writeWithIndent
 
 // @f4 0x1414a5940
 namespace ns_Json_StyledStreamWriter_writeWithIndent {
@@ -73,7 +71,6 @@ void StyledStreamWriter::writeWithIndent(const std::string& value)
 }   // namespace ns_Json_StyledStreamWriter_writeWithIndent
 
 // @f4 0x1414a59a0
-namespace ns_Json_StyledWriter_writeWithIndent {
 struct Owner_1414a59a0
 {
     char pad00[0x20];
@@ -88,4 +85,3 @@ void Json_StyledWriter_writeWithIndent(Owner_1414a59a0* owner, const char* value
     Json_StyledWriter_writeIndent(owner, value);
     std_basic_string_char_std_char_traits_char_std_allocator_char_append_basic_string(owner->text, value, 0, (size_t)-1);
 }
-}   // namespace ns_Json_StyledWriter_writeWithIndent

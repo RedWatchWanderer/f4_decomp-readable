@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1426c61f0
-namespace ns_bnet_UserConverter_ConvertAccountInfoResult {
 // src: reasoned (a JSON value handle: document node and allocator, empty until a lookup fills it)
 struct JsonValue
 {
@@ -89,4 +88,3 @@ void ConvertAccountInfoResult(const JsonObject* json, AccountInfo* info, ResultC
     }
     bnet_ConversionUtil_ConvertBoolT_operator_call(&context, "verified", &info->verified, false);
 }
-}   // namespace ns_bnet_UserConverter_ConvertAccountInfoResult

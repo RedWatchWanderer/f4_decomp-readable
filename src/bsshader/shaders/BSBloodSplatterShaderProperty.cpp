@@ -79,7 +79,6 @@ unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderPr
 }
 
 // @f4 0x142832860
-namespace ns_BSBloodSplatterShaderProperty_GetRenderPasses {
 // src: modding community (BSRenderPass: its pass-group byte at +0x4C)
 struct BloodSplatterRenderPass {
     uint8_t unk00[0x4c];
@@ -134,7 +133,6 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
     }
     return &property->renderPasses;
 }
-}   // namespace ns_BSBloodSplatterShaderProperty_GetRenderPasses
 
 // @f4 0x142832910
 namespace ns_BSBloodSplatterShaderProperty_ForEachTexture {
@@ -217,7 +215,6 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
 }
 
 // @f4 0x142832ae0
-namespace ns_BSBloodSplatterShaderProperty_GetBaseTexture {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -239,7 +236,6 @@ struct UnkObject {
 void* BSBloodSplatterShaderProperty_GetBaseTexture(UnkObject* self) {
     return self->unk70;
 }
-}   // namespace ns_BSBloodSplatterShaderProperty_GetBaseTexture
 
 // @f4 0x142832af0
 namespace ns_BSBloodSplatterShaderProperty_GetRTTI {
@@ -276,14 +272,12 @@ void* Object::BSBloodSplatterShaderProperty_QTexture(uint32_t index) const
 }   // namespace ns_BSBloodSplatterShaderProperty_QTexture
 
 // @f4 0x142832b10
-namespace ns_BSBloodSplatterShaderProperty_SetAlphaSource {
 struct Obj {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
 void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* v) { self->m_value = v; }
-}   // namespace ns_BSBloodSplatterShaderProperty_SetAlphaSource
 
 // @f4 0x142b4bca0
 struct TypeRegistration;

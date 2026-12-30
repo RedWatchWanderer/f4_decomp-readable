@@ -8,7 +8,6 @@
 // @f4 0x141fde410
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectordConstants")
-namespace ns_hkcdVertexGeometry_weldVertices {
 // src: PC_PDB_2019 0x141fde410 (names of locals, unit flags)
 // src: Havok 2013.2 hkcdVertexGeometry.cpp:546 hkcdVertexGeometry::weldVertices (structure, names); the game's build welds through
 //      hkcdPlanarGeometryWeldUtil::getPotentiallyCollidingPoints and hkUnionFind, as its calls and the PDB locals show
@@ -273,6 +272,5 @@ void hkcdVertexGeometry::weldVertices()
         verticesOut[vi].accessPlanes().setComponent<3>(vi);
     }
 }
-}   // namespace ns_hkcdVertexGeometry_weldVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectordConstants")

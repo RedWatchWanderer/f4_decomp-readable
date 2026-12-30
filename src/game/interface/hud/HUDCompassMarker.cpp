@@ -250,7 +250,6 @@ void Object::HUDCompassMarker_SetCompassMarkerDataInvalid()
 }   // namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid
 
 // @f4 0x140a21da0
-namespace ns_HUDCompassMarker_lambda_684490c1_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other);
@@ -264,7 +263,6 @@ Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other)
     value = other.value;
     return *this;
 }
-}   // namespace ns_HUDCompassMarker_lambda_684490c1_ctor
 
 // @f4 0x140a21db0
 namespace ns_HUDCompassMarker_lambda_684490c1_operator_call {
@@ -370,7 +368,6 @@ bool HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl(void* object) {
 }
 
 // @f4 0x140a22000
-namespace ns_UIUtils_IfDifferentThenUpdate_BSFixedStringCS {
 // src: modding community (BSFixedString: equal strings share one pool entry)
 class BSFixedString {
 public:
@@ -388,10 +385,8 @@ bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* string, const 
     }
     return false;
 }
-}   // namespace ns_UIUtils_IfDifferentThenUpdate_BSFixedStringCS
 
 // @f4 0x140a220e0
-namespace ns_Scaleform_GFx_Value_ctor_HUDCompassMarker {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
@@ -424,7 +419,6 @@ Obj::Obj(const Obj& o) {
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
-}   // namespace ns_Scaleform_GFx_Value_ctor_HUDCompassMarker
 
 // @f4 0x140a221a0
 namespace ns_HUDCompassDirectionMarker_dtor {
@@ -510,7 +504,6 @@ void NamedResources::HUDCompassMarker_dtor()
 }   // namespace ns_HUDCompassMarker_dtor
 
 // @f4 0x140a22240
-namespace ns_std_unique_ptr_operator_assign_BSGFxDisplayObject {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -536,7 +529,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_BSGFxDisplayObject
 
 // @f4 0x140a22338
 // src: RTTI, display state inferred from the event sink's position
@@ -790,7 +782,6 @@ bool HUDCompassDirectionMarker_CanStickToSides(const HUDCompassDirectionMarker*)
 }   // namespace ns_HUDCompassDirectionMarker_CanStickToSides
 
 // @f4 0x140a22510
-namespace ns_HUDCompassMarker_CanStickToSides {
 // src: reasoned name. An object with a 32-bit kind at +0xdc.
 struct KindAtdc {
     char unk00[0xdc];
@@ -802,10 +793,8 @@ bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
 {
     return object->kind - 1 <= 1;
 }
-}   // namespace ns_HUDCompassMarker_CanStickToSides
 
 // @f4 0x140a22520
-namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom {
 // A fixed-capacity buffer: data at 0x20, capacity at 0x2a.
 struct Buffer
 {
@@ -829,19 +818,15 @@ int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t off
     }
     return memcpy_s(destination, size, source, count);
 }
-}   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom
 
 // @f4 0x140a22560
-namespace ns_FixedLengthMemoryManagementPol_char_32_Deallocate {
 // Clears the 64-bit slot pointed to by the second argument.
 void FixedLengthMemoryManagementPol_char_32_Deallocate(void* context, int64_t* value)
 {
     *value = 0;
 }
-}   // namespace ns_FixedLengthMemoryManagementPol_char_32_Deallocate
 
 // @f4 0x140a22570
-namespace ns_HUDMarkerData_DisplaysMarkerDistance {
 // src: reasoned name. An object with a 32-bit kind at +0x24.
 struct KindAt24 {
     char unk00[0x24];
@@ -853,10 +838,8 @@ bool HUDMarkerData_DisplaysMarkerDistance(const KindAt24* object)
 {
     return object->kind - 1 <= 2;
 }
-}   // namespace ns_HUDMarkerData_DisplaysMarkerDistance
 
 // @f4 0x140a22580
-namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_Init {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x20];
@@ -870,7 +853,6 @@ void BSStringT_char_32_FixedLengthMemoryManagementPol_Init(Record* record)
     record->pointer = 0;
     record->count = 0;
 }
-}   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_Init
 
 // @f4 0x140a22590
 namespace ns_HUDCompassDirectionMarker_IsDirectionMarker {
@@ -914,7 +896,6 @@ bool Object::HUDMarkerData_IsTargetTypeValid()
 }   // namespace ns_HUDMarkerData_IsTargetTypeValid
 
 // @f4 0x140a225c0
-namespace ns_HUDCompassDirectionMarker_QHeading {
 // src: reasoned name. An object with a float field at +0x108.
 struct FieldHolder_f32_108 {
     char unk00[0x108];
@@ -926,10 +907,8 @@ float HUDCompassDirectionMarker_QHeading(const FieldHolder_f32_108* holder)
 {
     return holder->field;
 }
-}   // namespace ns_HUDCompassDirectionMarker_QHeading
 
 // @f4 0x140a225d0
-namespace ns_HUDCompassMarker_QHeading {
 // src: reasoned name. An object with a float field at +0xd0.
 struct FieldHolder_f32_d0 {
     char unk00[0xd0];
@@ -941,10 +920,8 @@ float HUDCompassMarker_QHeading(const FieldHolder_f32_d0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_HUDCompassMarker_QHeading
 
 // @f4 0x140a225e0
-namespace ns_HUDMarkerData_QIsHostile {
 // src: reasoned name. An object with a uint8_t field at +0x35.
 struct FieldHolder_u8_35 {
     char unk00[0x35];
@@ -956,10 +933,8 @@ uint8_t HUDMarkerData_QIsHostile(const FieldHolder_u8_35* holder)
 {
     return holder->field;
 }
-}   // namespace ns_HUDMarkerData_QIsHostile
 
 // @f4 0x140a225f0
-namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_QMaxLength {
 // src: reasoned name. An object with a uint16_t field at +0x2a.
 struct FieldHolder_u16_2a {
     char unk00[0x2a];
@@ -971,10 +946,8 @@ uint16_t BSStringT_char_32_FixedLengthMemoryManagementPol_QMaxLength(const Field
 {
     return holder->field;
 }
-}   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_QMaxLength
 
 // @f4 0x140a22600
-namespace ns_HUDMarkerData_QQuestMarkerDisplayDistance {
 // src: reasoned name. An object with a float field at +0x20.
 struct FieldHolder_f32_20 {
     char unk00[0x20];
@@ -986,10 +959,8 @@ float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder
 {
     return holder->field;
 }
-}   // namespace ns_HUDMarkerData_QQuestMarkerDisplayDistance
 
 // @f4 0x140a22610
-namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_QString {
 extern const char str_empty[];  // the empty text
 
 // src: reasoned name. An object with an optional name at +0x20.
@@ -1008,10 +979,8 @@ const char* BSStringT_char_32_FixedLengthMemoryManagementPol_QString(const Named
     }
     return result;
 }
-}   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140a22630
-namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list arguments);  // the va_list form
 
 // src: reasoned name (one instance of a variadic forwarder). Collects the arguments after the format and hands
@@ -1022,7 +991,6 @@ void BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
     va_start(arguments, format);
     BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(target, format, arguments);
 }
-}   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140a22660
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_Set {
@@ -1150,7 +1118,6 @@ int BSString::Format(char* fmt, va_list args) {
 }   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x140a22920
-namespace ns_std_unique_ptr_reset_BSGFxDisplayObject {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1165,7 +1132,6 @@ void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apOb
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_BSGFxDisplayObject
 
 // @f4 0x142a78b30
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -1186,7 +1152,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
 }
 
 // @f4 0x142a78b60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompassMarker {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1194,10 +1159,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompassMarker
 
 // @f4 0x142a78b70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCompassMarker {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1210,7 +1173,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCompassMarker
 
 // @f4 0x142a78bc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {
@@ -1279,7 +1241,6 @@ void init_DEG_1_HUDCompassMarker()
 }
 
 // @f4 0x142a78c50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker {
 extern unsigned char EmptyIdentifierSC_HUDCompassMarker[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1287,7 +1248,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCompassMarker, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker
 
 // @f4 0x142a78c60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker {

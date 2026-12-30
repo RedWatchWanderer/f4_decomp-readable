@@ -537,7 +537,6 @@ void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphS
 }   // namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call
 
 // @f4 0x1416fd1e0
-namespace ns_BehaviorGraphSwapSetupFunctor_operator_call {
 void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
@@ -547,7 +546,6 @@ void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, u
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
     }
 }
-}   // namespace ns_BehaviorGraphSwapSetupFunctor_operator_call
 
 // @f4 0x1416fd200
 namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_scalar_deleting_dtor {

@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x141d44bb0
-namespace ns_DirectX_TableEncodeGamma22 {
 extern "C" const float g_fEncodeGamma22[257];
 
 // src: PC_PDB_2019 0x141d44bb0
@@ -27,4 +26,3 @@ __m128 _TableEncodeGamma22(const __m128& v)
     return _mm_loadu_ps(f);
 }
 }
-}   // namespace ns_DirectX_TableEncodeGamma22

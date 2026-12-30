@@ -13,7 +13,6 @@
 #include "shared/hkStringMapOperations.h"
 
 // @f4 0x1419b0560
-namespace ns_hkbExpressionCondition_ctor {
 struct Object;
 
 struct Object
@@ -37,7 +36,6 @@ void* hkbExpressionCondition_ctor(Object* apArg1)
     apArg1->m18 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbExpressionCondition_ctor
 
 // @f4 0x1419b0690
 namespace ns_hkbExpressionCondition_compile {

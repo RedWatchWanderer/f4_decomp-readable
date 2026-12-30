@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1401e7030
-namespace ns_TESCalendar_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -28,10 +27,8 @@ int TESCalendar_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_TESCalendar_lambda_b4f61d57_operator_call
 
 // @f4 0x1401e7090
-namespace ns_TESCalendar_lambda_8070c6ed_operator_call {
 // TESCalendar_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -61,7 +58,6 @@ uint32_t Callback::TESCalendar_lambda_8070c6ed_operator_call(void* a_key, Item* 
     }
     return 1;
 }
-}   // namespace ns_TESCalendar_lambda_8070c6ed_operator_call
 
 // @f4 0x1429b55b0
 namespace ns_init_sTimeSpanSunset {

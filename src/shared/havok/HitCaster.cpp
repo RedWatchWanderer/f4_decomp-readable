@@ -34,7 +34,6 @@ PairB220* HitCaster_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
 }   // namespace ns_HitCaster_lambda_3763db3e_ctor
 
 // @f4 0x140635dd0
-namespace ns_HitCaster_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,10 +56,8 @@ bool HolderStub::HitCaster_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_HitCaster_lambda_3763db3e_operator_call
 
 // @f4 0x140635e10
-namespace ns_hkMath_quadReciprocal_HitCaster {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_HitCaster(const __m128* values)
 {
@@ -68,7 +65,6 @@ __m128 hkMath_quadReciprocal_HitCaster(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_HitCaster
 
 // @f4 0x140635e30
 namespace ns_HitCaster_lambda_b4f61d57_ctor {
@@ -88,7 +84,6 @@ PairB220* HitCaster_lambda_b4f61d57_ctor(PairB220* self, void* first, void* seco
 }   // namespace ns_HitCaster_lambda_b4f61d57_ctor
 
 // @f4 0x140635e50
-namespace ns_HitCaster_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -112,10 +107,8 @@ int HitCaster_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_HitCaster_lambda_b4f61d57_operator_call
 
 // @f4 0x140635eb0
-namespace ns_HitCaster_lambda_8070c6ed_operator_call {
 // HitCaster_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -145,7 +138,6 @@ uint32_t Callback::HitCaster_lambda_8070c6ed_operator_call(void* a_key, Item* a_
     }
     return 1;
 }
-}   // namespace ns_HitCaster_lambda_8070c6ed_operator_call
 
 // @f4 0x1406361f0
 namespace ns_HitCaster_lambda_9614dfab_operator_call {
@@ -268,7 +260,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster(voi
 }
 
 // @f4 0x1429d9600
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HitCaster {
 extern unsigned char EmptyIdentifierSC_HitCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -276,7 +267,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HitCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HitCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HitCaster
 
 // @f4 0x1429d9610
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HitCaster {

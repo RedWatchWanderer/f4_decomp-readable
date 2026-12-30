@@ -20,7 +20,6 @@
 #include "types/TBO_InstanceData.h"
 
 // @f4 0x1402f9580
-namespace ns_BGSProjectile_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,10 +33,8 @@ PairB220* BGSProjectile_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProjectile_lambda_3763db3e_ctor
 
 // @f4 0x1402f95a0
-namespace ns_BGSProjectile_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -60,17 +57,14 @@ bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProjectile_lambda_3763db3e_operator_call
 
 // @f4 0x1402f95e0
-namespace ns_BGSProjectile_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProjectile_lambda_3917b636_ctor
 
 // @f4 0x1402f95f0
 namespace ns_BGSProjectile_lambda_3917b636_operator_call {
@@ -109,7 +103,6 @@ bool BGSProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_BGSProjectile_lambda_4b841932_operator_call
 
 // @f4 0x1402f96b0
-namespace ns_BGSProjectile_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -133,10 +126,8 @@ int BGSProjectile_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_BGSProjectile_lambda_b4f61d57_operator_call
 
 // @f4 0x1402f9710
-namespace ns_BGSProjectile_lambda_8070c6ed_operator_call {
 // BGSProjectile_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -166,7 +157,6 @@ uint32_t Callback::BGSProjectile_lambda_8070c6ed_operator_call(void* a_key, Item
     }
     return 1;
 }
-}   // namespace ns_BGSProjectile_lambda_8070c6ed_operator_call
 
 // @f4 0x1402f9850
 namespace ns_BGSProjectileData_LoadFrom {
@@ -1161,7 +1151,6 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
 }   // namespace ns_BGSProjectile_Clone3D
 
 // @f4 0x1402fab60
-namespace ns_BGSProjectile_UnClone3D {
 void TESObject_UnClone3D(void*, void*);
 void TESObject_ClearRequesterHandle(void*, void*);
 
@@ -1173,17 +1162,14 @@ void BGSProjectile_UnClone3D(void* apArg1, void* apArg2)
         TESObject_UnClone3D(apArg1, apArg2);
     }
 }
-}   // namespace ns_BGSProjectile_UnClone3D
 
 // @f4 0x1402faba0
-namespace ns_BGSProjectile_GetRicochetSound {
 extern void* DefaultRicochetSound_DO_pForm;
 
 void* BGSProjectile_GetRicochetSound()
 {
     return DefaultRicochetSound_DO_pForm;
 }
-}   // namespace ns_BGSProjectile_GetRicochetSound
 
 // @f4 0x1402fabb0
 namespace ns_BGSProjectile_GetRelaunchInterval {
@@ -1205,7 +1191,6 @@ float BGSProjectile_GetRelaunchInterval(const BGSProjectile_GetRelaunchInterval_
 }   // namespace ns_BGSProjectile_GetRelaunchInterval
 
 // @f4 0x1402fabd0
-namespace ns_BGSProjectile_GetCollisionLayer {
 struct BGSProjectile_GetCollisionLayer_Data
 {
     uint8_t  unk00[0x38];
@@ -1227,14 +1212,11 @@ uint32_t BGSProjectile_GetCollisionLayer_Object::BGSProjectile_GetCollisionLayer
         return data->value;
     return 6;
 }
-}   // namespace ns_BGSProjectile_GetCollisionLayer
 
 // @f4 0x1402fabf0
-namespace ns_BGSProjectile_GetDefaultCollisionLayer {
 // BGSProjectile_GetDefaultCollisionLayer: returns the constant 6.
 // src: reasoned â€” immediate-return shape.
 int BGSProjectile_GetDefaultCollisionLayer(void* self) { return 6; }
-}   // namespace ns_BGSProjectile_GetDefaultCollisionLayer
 
 // @f4 0x1402fac00
 namespace ns_BGSProjectile_CollidesWithSmallTransparentLayer {
@@ -1263,7 +1245,6 @@ bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
 }   // namespace ns_BGSProjectile_CollidesWithSmallTransparentLayer
 
 // @f4 0x1402fac40
-namespace ns_BGSProjectile_SetFlag {
 // Reasoned: sets or clears flag bits in the word at 0xc0.
 struct BGSProjectile_SetFlag_Object
 {
@@ -1280,7 +1261,6 @@ void BGSProjectile_SetFlag_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
     else
         flags &= ~mask;
 }
-}   // namespace ns_BGSProjectile_SetFlag
 
 // @f4 0x1402fac60
 namespace ns_BGSProjectile_GetProjectileRefFormType {
@@ -1328,7 +1308,6 @@ int BGSProjectile_GetProjectileRefFormType(Object* object)
 }   // namespace ns_BGSProjectile_GetProjectileRefFormType
 
 // @f4 0x1402face0
-namespace ns_BGSProjectile_UsesCollisionRadius {
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
 {
 	if ((unsigned int)auiArg0 != 0x10000)
@@ -1346,7 +1325,6 @@ unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
 	}
 	return 1;
 }
-}   // namespace ns_BGSProjectile_UsesCollisionRadius
 
 // @f4 0x1402fad10
 namespace ns_BGSProjectile_GetSoundLevelValue {
@@ -1580,7 +1558,6 @@ unsigned int BGSProjectile::GetPreCloneCount(const BGSObjectInstanceT<TESObjectW
 }   // namespace ns_BGSProjectile_GetPreCloneCount
 
 // @f4 0x1402fb240
-namespace ns_BGSProjectile_QueueModelsImpl {
 struct VirtualTarget {
     virtual void unk00();
     virtual void unk08();
@@ -1688,7 +1665,6 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
     if (host)
         host->unkc0.unk38(argument, count, tag, 0);
 }
-}   // namespace ns_BGSProjectile_QueueModelsImpl
 
 // @f4 0x1402fb340
 namespace ns_BGSProjectile_lambda_733ac7e1_operator_call {
@@ -2092,7 +2068,6 @@ ENUM_FORM_ID GetBGSProjectileFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormID
 
 // @f4 0x1402fbb20
-namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormName {
 class BGSProjectileFactory
 {
 public:
@@ -2107,10 +2082,8 @@ const char* BGSProjectileFactory::ConcreteFormFactory_BGSProjectile_51_GetFormNa
 {
     return formName;
 }
-}   // namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormName
 
 // @f4 0x1402fbb30
-namespace ns_BGSProjectile_GetHasExplosion {
 // Reasoned: bit 1 of the flags at 0xc0.
 struct BGSProjectile_GetHasExplosion_Object
 {
@@ -2127,7 +2100,6 @@ bool BGSProjectile_GetHasExplosion_Object::BGSProjectile_GetHasExplosion() const
 {
     return IsBit1();
 }
-}   // namespace ns_BGSProjectile_GetHasExplosion
 
 // @f4 0x1402fbb40
 namespace ns_BGSProjectile_GetHitScan {
@@ -2397,7 +2369,6 @@ OBJECT_CATEGORY_TYPE GetBGSProjectileFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectCategory
 
 // @f4 0x1402fbb90
-namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2406,7 +2377,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectName
 
 // @f4 0x1402fbba0
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectType {
@@ -2468,13 +2438,11 @@ int BGSProjectile_GetSoundLevel(Obj* self) { return self->m_value; }
 }   // namespace ns_BGSProjectile_GetSoundLevel
 
 // @f4 0x1402fbbd0
-namespace ns_Projectile_IsFlagSet {
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
     return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
-}   // namespace ns_Projectile_IsFlagSet
 
 // @f4 0x1402fbbe0
 namespace ns_Projectile_QAmmoSource {
@@ -2487,7 +2455,6 @@ void* Projectile_QAmmoSource(Obj* self) { return self->m_value; }
 }   // namespace ns_Projectile_QAmmoSource
 
 // @f4 0x1402fbbf0
-namespace ns_BGSCollisionLayer_QCollisionIdx {
 struct UnknownRecord
 {
     __int64 unk00;
@@ -2503,16 +2470,13 @@ int BGSCollisionLayer_QCollisionIdx(const UnknownRecord* record)
 {
     return record->unk38;
 }
-}   // namespace ns_BGSCollisionLayer_QCollisionIdx
 
 // @f4 0x1402fbc00
-namespace ns_BGSProjectile_QCollisionLayer {
 uintptr_t BGSProjectile_QCollisionLayer(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_BGSProjectile_QCollisionLayer
 
 // @f4 0x1402fbc10
 namespace ns_BGSProjectile_QRelaunchInterval {
@@ -2592,7 +2556,6 @@ void init_DefaultRicochetSound_DO()
 }   // namespace ns_init_DefaultRicochetSound_DO
 
 // @f4 0x1429c2360
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile {
 extern unsigned char EmptyIdentifierSC_BGSProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2600,7 +2563,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile
 
 // @f4 0x1429c2530
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProjectile {
@@ -2696,7 +2658,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
 }
 
 // @f4 0x142b63400
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProjectile {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2715,7 +2676,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProjectile
 
 // @f4 0x142b63490
 namespace ns_atexit_DefaultRicochetSound_DO {

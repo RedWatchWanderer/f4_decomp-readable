@@ -1558,7 +1558,6 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 }   // namespace ns_BSCullingProcess_dtor
 
 // @f4 0x141ccdf70
-namespace ns_BSCullingProcess_SetAccumulator {
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -1586,7 +1585,6 @@ void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
             old->DeleteThis();
     }
 }
-}   // namespace ns_BSCullingProcess_SetAccumulator
 
 // @f4 0x141ccdfb0
 namespace ns_BSCullingProcess_Process {
@@ -3391,7 +3389,6 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 }   // namespace ns_CullingJob_SubGroupScrapHeap_dtor
 
 // @f4 0x141cd0250
-namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3407,7 +3404,6 @@ OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess
 
 // @f4 0x141cd0290
 namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2 {
@@ -5177,7 +5173,6 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destr
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy
 
 // @f4 0x141cd1c60
-namespace ns_BSTArray_DestructItems_CullingJob {
 
 
 // A 104-byte element that holds one counted object.
@@ -5213,7 +5208,6 @@ void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count
         ++item;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_CullingJob
 
 // @f4 0x141cd2540
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2 {
@@ -5565,7 +5559,6 @@ void BSTSingletonSDM_KillSDM_CullerArenaScrapHeap()
 }   // namespace ns_BSTSingletonSDM_KillSDM_CullerArenaScrapHeap
 
 // @f4 0x141cd2a30
-namespace ns_BSTSingletonSDM_KillSDM_SubGroupScrapHeap {
 extern "C" {
     void ScrapHeap_dtor(void* arg1);
 }
@@ -5584,7 +5577,6 @@ void BSTSingletonSDM_KillSDM_SubGroupScrapHeap()
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_SubGroupScrapHeap
 
 // @f4 0x141cd2a60
 namespace ns_BSTSingletonSDMBase_KillSDM_BatchCull {
@@ -5723,13 +5715,11 @@ unsigned char BSCuller_QBeginGroupingAlphas(const Table* table, unsigned int i)
 }   // namespace ns_BSCuller_QBeginGroupingAlphas
 
 // @f4 0x141cd2b70
-namespace ns_BSFadeNode_FlattenedGeometryData_QBound {
 // Returns the pointer it was given unchanged.
 void* BSFadeNode_FlattenedGeometryData_QBound(void* p)
 {
     return p;
 }
-}   // namespace ns_BSFadeNode_FlattenedGeometryData_QBound
 
 // @f4 0x141cd2b80
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer {
@@ -5999,12 +5989,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SubGrou
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap
 
 // @f4 0x141cd2cb0
-namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_bool_QKey {
 void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_bool_QKey
 
 // @f4 0x141cd2cc0
 namespace ns_BSTScatterTableEntry_QKey_NiAVObject_bool {
@@ -6125,14 +6113,12 @@ unsigned char NiCullingProcess_QUseCustomCullPlanes(void* self, void* a2)
 }   // namespace ns_NiCullingProcess_QUseCustomCullPlanes
 
 // @f4 0x141cd2d40
-namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue
 
 // @f4 0x141cd2d50
 namespace ns_BSTScatterTableEntry_QValue_NiAVObject_bool {

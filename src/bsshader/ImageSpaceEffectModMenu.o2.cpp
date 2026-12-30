@@ -363,14 +363,12 @@ void ImageSpaceEffectModMenu::ReturnTextures()
 }
 
 // @f4 0x142890a90
-namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor
 
 // @f4 0x142890aa0
 namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call {

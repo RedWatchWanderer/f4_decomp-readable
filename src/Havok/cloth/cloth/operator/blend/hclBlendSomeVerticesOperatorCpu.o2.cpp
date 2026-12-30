@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141eb0e50
-namespace ns_hclBlendSomeVerticesOperator_blend_buffers_1 {
 struct hclVectorBuffer {
     void *m_bufferStart;
     unsigned m_numElements;
@@ -108,4 +107,3 @@ void hclBlendSomeVerticesOperator::_blend_buffers<1>(const hclVectorBuffer &buff
         _blend_vectors<1>(a, b, c, sa, sb, sc, cFromA, cFromB);
     }
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_blend_buffers_1

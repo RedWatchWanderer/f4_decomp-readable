@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x140e91af0
-namespace ns_BSSimpleScaleController_Update {
 extern float fCellAppTime;  // the current game time
 
 // src: reasoned layout. The object whose scale is driven (the scale at +0x6C, NiAVObject's local scale).
@@ -81,4 +80,3 @@ void Update(BSSimpleScaleController* controller)
         target->scale = fabsf(t * (controller->endScale - controller->startScale) + controller->startScale);
     }
 }
-}   // namespace ns_BSSimpleScaleController_Update

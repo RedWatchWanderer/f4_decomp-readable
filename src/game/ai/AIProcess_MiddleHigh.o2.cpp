@@ -113,7 +113,6 @@ bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* v
 }   // namespace ns_IsInObjectArena_SubgraphIdentifier
 
 // @f4 0x140e8b050
-namespace ns_BGSLoadGameBuffer_LoadFormID_TESAmmo {
 // src: RTTI
 class TESAmmo : public TESForm {
 };
@@ -130,7 +129,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** out)
     *out = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(formID));
     return result;
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESAmmo
 
 // @f4 0x140e8b0b0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712 {
@@ -163,7 +161,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712
 
 // @f4 0x140e8b180
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc {
 
 
 
@@ -241,7 +238,6 @@ namespace BSVisit
 
     template BSVisitControl TraverseScenegraphAVObjects(NiAVObject*, const CollectClothExtraData&);
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc
 
 // @f4 0x140e8b240
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7 {
@@ -319,7 +315,6 @@ void hkArrayUtil_construct_hknpMotionCinfo(Record* record, int count)
 }   // namespace ns_hkArrayUtil_construct_hknpMotionCinfo
 
 // @f4 0x140e8b360
-namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_bool {
 struct BitArray {
     void* data;
     void* unk08;
@@ -354,7 +349,6 @@ BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t
 
     return array;
 }
-}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_bool
 
 // @f4 0x140e8b3e0
 namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_ctor {
@@ -1465,7 +1459,6 @@ RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, RefCo
 }   // namespace ns_NiPointer_EquippedWeaponData_operator_assign
 
 // @f4 0x140e8c320
-namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1481,7 +1474,6 @@ OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh
     }
     return destination;
 }
-}   // namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh
 
 // @f4 0x140e8c360
 namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2 {
@@ -1656,7 +1648,6 @@ bool Owner::DamageRootNodeSetter_operator_call(Obj* obj)
 }   // namespace ns_DamageRootNodeSetter_operator_call
 
 // @f4 0x140e8c900
-namespace ns_SetAmmoItemInfoFunctor_operator_call {
 extern "C" void InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(void* self, uint32_t unused, void* r8, void* r9);
 extern "C" void* InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage;
 extern "C" void* InventoryUserUIUtils_ItemChangeComparator_iAmmoValue;
@@ -1669,7 +1660,6 @@ extern "C" int32_t SetAmmoItemInfoFunctor_operator_call(void** self, void** othe
     }
     return 1;
 }
-}   // namespace ns_SetAmmoItemInfoFunctor_operator_call
 
 // @f4 0x140e8c940
 namespace ns_BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_NiPoint3 {
@@ -2764,7 +2754,6 @@ void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_DestructItems(Array* ar
 }   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140e8d830
-namespace ns_EquippedWeaponData_GetClassType {
 extern "C" uint32_t EquippedWeaponData_GetClassType_local_static_guard;
 extern "C" uint32_t EquippedWeaponData_GetClassType_uitype;
 extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(void* out, const char* name, uint32_t r8, uint32_t r9);
@@ -2781,7 +2770,6 @@ extern "C" uint32_t EquippedWeaponData_GetClassType()
     }
     return EquippedWeaponData_GetClassType_uitype;
 }
-}   // namespace ns_EquippedWeaponData_GetClassType
 
 // @f4 0x140e8db20
 namespace ns_BSTArray_MoveItems_ActorInventoryEvent {
@@ -3418,7 +3406,6 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(Blo
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x140e8e8a0
-namespace ns_BGSSaveGameBuffer_SaveData_hkVector4f {
 int32_t BGSSaveGameBuffer_SaveDataEndian(void* a, void* b, void* c, uint32_t size, uint32_t d);   // the general form
 
 // src: the function's name is not known. BGSSaveGameBuffer_SaveDataEndian with a size of 4.
@@ -3426,7 +3413,6 @@ int32_t BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* b, void* c, uint32_
 {
     return BGSSaveGameBuffer_SaveDataEndian(a, b, c, 4, d);
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_hkVector4f
 
 // @f4 0x140e8e910
 namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize {
@@ -3994,7 +3980,6 @@ void init_DEG_90_AIProcess_MiddleHigh()
 }   // namespace ns_init_DEG_90_AIProcess_MiddleHigh
 
 // @f4 0x142aa8bd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_MiddleHigh {
 extern unsigned char EmptyIdentifierSC_AIProcess_MiddleHigh[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4002,7 +3987,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_MiddleHigh()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AIProcess_MiddleHigh, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_MiddleHigh
 
 // @f4 0x142aa8be0
 namespace ns_init_MountNodeCreateLock {
@@ -4216,7 +4200,6 @@ void atexit_EditorDeadClothCacheExtraData_ExtraDataStr() { BSFixedString_dtor(&E
 }   // namespace ns_atexit_EditorDeadClothCacheExtraData_ExtraDataStr
 
 // @f4 0x142bdfa00
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_MiddleHigh {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4231,7 +4214,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_MiddleHigh
 
 // @f4 0x142bdfac0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh {

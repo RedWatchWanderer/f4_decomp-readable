@@ -59,7 +59,6 @@ bool GuardPackage_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_GuardPackage_lambda_4b841932_operator_call
 
 // @f4 0x140f567f0
-namespace ns_GuardPackageData_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
@@ -103,7 +102,6 @@ extern "C" void GuardPackageData_SaveGame(Src* src, Dst* dst)
     dst->data[dst->size] = b;
     dst->size = idx;
 }
-}   // namespace ns_GuardPackageData_SaveGame
 
 // @f4 0x140f568a0
 namespace ns_GuardPackageData_LoadGame {
@@ -418,7 +416,6 @@ void GuardActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_GuardActorPackageData_SaveGame
 
 // @f4 0x140f56d00
-namespace ns_GuardActorPackageData_InitLoadGame {
 class GuardPackageBuffer;
 
 // src: reasoned layout from this function: the package data's members (slot 26 takes the buffer)
@@ -486,20 +483,16 @@ void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPa
         data->unk38->v26(buffer);
     }
 }
-}   // namespace ns_GuardActorPackageData_InitLoadGame
 
 // @f4 0x140f56df0
-namespace ns_GuardActorPackageData_SetAreas {
 // src: REASONED stores the three arguments in the observed fields.
 void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t first, uint64_t second, uint64_t third) {
     fields[3] = first;
     fields[4] = second;
     fields[5] = third;
 }
-}   // namespace ns_GuardActorPackageData_SetAreas
 
 // @f4 0x140f56ee0
-namespace ns_GuardActorPackageData_SetWarnFromLoc {
 class Cloneable
 {
 public:
@@ -525,7 +518,6 @@ void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* source)
     if (source)
         object = source->Clone();
 }
-}   // namespace ns_GuardActorPackageData_SetWarnFromLoc
 
 // @f4 0x140f56f40
 namespace ns_GuardPackage_lambda_4b021c5f_operator_call {
@@ -799,7 +791,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardP
 }
 
 // @f4 0x142ab1f20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuardPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -807,7 +798,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuardPackage
 
 // @f4 0x142ab1f30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage {

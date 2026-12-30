@@ -366,7 +366,6 @@ bool Pool::BSAnimNoteListener_UnregisterAll()
 }   // namespace ns_BSAnimNoteListener_UnregisterAll
 
 // @f4 0x141c271c0
-namespace ns_BSAnimNoteListener_Update {
 class DispatchInterface_39 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -400,7 +399,6 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
         }
     }
 }
-}   // namespace ns_BSAnimNoteListener_Update
 
 // @f4 0x141c27260
 namespace ns_NiTArray_ctor_BSAnimNoteListener {

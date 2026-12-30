@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141c67f70
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateObject {
 struct Object {
     void* vtable;
 };
@@ -40,4 +39,3 @@ Object* NiPSysAirFieldInheritVelocityCtlr_CreateObject()
     }
     return result;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateObject

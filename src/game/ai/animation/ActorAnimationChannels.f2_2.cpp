@@ -5,7 +5,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x140f63f00
-namespace ns_PlayerControllerXSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 // src: PDB 1.10.155
 struct ActorMovementDeltaSmoothedChannel
 {
@@ -74,4 +73,3 @@ float PlayerControllerXSmoothedChannel::GetCurrentMovementDelta(const Actor* act
     }
     return 0.0f;
 }
-}   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_GetCurrentMovementDelta

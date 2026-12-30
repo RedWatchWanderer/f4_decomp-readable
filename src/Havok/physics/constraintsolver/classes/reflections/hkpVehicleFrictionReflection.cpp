@@ -6,12 +6,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfebf0
-namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription
 
 // @f4 0x141dfec00
 namespace ns_finishLoadedObjecthkpVehicleFrictionDescription {
@@ -57,12 +55,10 @@ void* getVtablehkpVehicleFrictionDescription()
 }
 
 // @f4 0x141dfec40
-namespace ns_finishLoadedObjecthkpVehicleFrictionStatusAxisStatus {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpVehicleFrictionStatusAxisStatus
 
 // @f4 0x141dfec50
 // Does nothing (an empty override or callback).
@@ -71,12 +67,10 @@ void cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 }
 
 // @f4 0x141dfec60
-namespace ns_finishLoadedObjecthkpVehicleFrictionStatus {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpVehicleFrictionStatus()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpVehicleFrictionStatus
 
 // @f4 0x141dfec70
 // Does nothing (an empty override or callback).
@@ -85,13 +79,11 @@ void cleanupLoadedObjecthkpVehicleFrictionStatus()
 }
 
 // @f4 0x141dfec80
-namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag {
 // Returns its argument unchanged.
 void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag(void* object)
 {
     return object;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfec90
 void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection(void* value)
@@ -133,13 +125,11 @@ void* hkpVehicleFrictionStatus_AxisStatus_operator_new(const void* context, void
 }
 
 // @f4 0x141dfece0
-namespace ns_hkpVehicleFrictionDescription_operator_new {
 // Returns its second argument unchanged.
 void* hkpVehicleFrictionDescription_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionDescription_operator_new
 
 // @f4 0x141dfecf0
 void* hkpVehicleFrictionStatus_operator_new(const void* context, void* value)

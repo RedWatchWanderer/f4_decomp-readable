@@ -4,7 +4,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x142bc2050
-namespace ns_atexit_sBranchNodeFactory {
 // Destroys the global ConcreteFormFactory<BGSStoryManagerBranchNode, 116>: clears the factory slot of form type 116 (0x74), then
 // destroys the base part.  src: RTTI (the vtable it stores)
 
@@ -33,4 +32,3 @@ void atexit_sBranchNodeFactory()
 {
     sBranchNodeFactory.ConcreteFormFactory<BGSStoryManagerBranchNode, 116>::~ConcreteFormFactory();
 }
-}   // namespace ns_atexit_sBranchNodeFactory

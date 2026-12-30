@@ -480,7 +480,6 @@ int BSTObjectArena_Add_char_uint64(EntryTable* self, void* first, void* second)
 }   // namespace ns_BSTObjectArena_Add_char_uint64
 
 // @f4 0x141b46170
-namespace ns_BSTObjectArena_ctor_char {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -508,7 +507,6 @@ void* BSTObjectArena_ctor_char(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_char
 
 // @f4 0x141b46220
 namespace ns_BSTObjectArena_dtor_char {
@@ -580,7 +578,6 @@ void BSTObjectArena_dtor_char(ObjectArena* arena)
 }   // namespace ns_BSTObjectArena_dtor_char
 
 // @f4 0x141b463a0
-namespace ns_BSTObjectArena_Begin_char {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -624,7 +621,6 @@ inline CursorPair CursorLinkPair(CursorRange* range) {
 CursorPair CursorRange::BSTObjectArena_Begin_char() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
-}   // namespace ns_BSTObjectArena_Begin_char
 
 // @f4 0x141b46410
 namespace ns_BSTObjectArena_Clear_char {

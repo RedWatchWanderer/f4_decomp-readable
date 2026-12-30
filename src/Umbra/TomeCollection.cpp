@@ -549,7 +549,6 @@ void TomeCollection::getBounds(Vector3& mn, Vector3& mx) const
 }   // namespace ns_Umbra_TomeCollection_getBounds
 
 // @f4 0x1428a40b0
-namespace ns_Umbra_TomeCollection_getGateCount {
 struct Umbra_TomeCollection_getGateCount_Data
 {
     uint8_t  unk00[0x68];
@@ -571,7 +570,6 @@ uint32_t Umbra_TomeCollection_getGateCount(void* storage)
         return 0;
     return data->value;
 }
-}   // namespace ns_Umbra_TomeCollection_getGateCount
 
 // @f4 0x1428a4100
 namespace ns_Umbra_TomeCollection_getGateStateSize {
@@ -757,7 +755,6 @@ void TomeCollection::getObjectBounds(int index, Vector3& mn, Vector3& mx) const
 }   // namespace ns_Umbra_TomeCollection_getObjectBounds
 
 // @f4 0x1428a4520
-namespace ns_Umbra_TomeCollection_getObjectCount {
 struct Umbra_TomeCollection_getObjectCount_Data
 {
     uint8_t  unk00[0x40];
@@ -779,7 +776,6 @@ uint32_t Umbra_TomeCollection_getObjectCount(void* storage)
         return 0;
     return data->value;
 }
-}   // namespace ns_Umbra_TomeCollection_getObjectCount
 
 // @f4 0x1428a4620
 extern "C" int32_t Umbra_TomeCollection_getObjectUserID(void* self, int32_t index)
@@ -842,7 +838,6 @@ uint32_t Umbra_TomeCollection_getSize(char* buffer)
 }   // namespace ns_Umbra_TomeCollection_getSize
 
 // @f4 0x1428a4d30
-namespace ns_Umbra_TomeCollection_getTome {
 struct BlockHeader {
     uint8_t unk00[0x30];
     uint8_t unk30;
@@ -863,7 +858,6 @@ void* Umbra_TomeCollection_getTome(void* handle, uint32_t index)
         return header->data;
     return 0;
 }
-}   // namespace ns_Umbra_TomeCollection_getTome
 
 // @f4 0x1428a4f50
 namespace ns_Umbra_TomeCollection_init_Allocator {

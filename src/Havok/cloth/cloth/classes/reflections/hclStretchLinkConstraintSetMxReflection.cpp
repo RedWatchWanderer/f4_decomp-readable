@@ -316,7 +316,6 @@ void hkArrayBase<hclStretchLinkConstraintSetMx::Batch>::_clearAndDeallocate(hkMe
 }   // namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Batch_clearAndDeallocate
 
 // @f4 0x141e03690
-namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate {
 struct Element { void* agent; void* collidable; };
 
 struct Allocator
@@ -343,7 +342,6 @@ void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141e03710
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch {

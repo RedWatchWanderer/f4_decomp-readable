@@ -99,7 +99,6 @@ bool NiMemStream_operator_cast_bool(const NiMemStream*)
 }
 
 // @f4 0x141b40360
-namespace ns_NiMemStream_GetBufferInfo {
 struct Object;
 struct Arg1;
 
@@ -131,7 +130,6 @@ void NiMemStream_GetBufferInfo(Object* apThis, Arg1* apArg1)
 	unsigned __int64 u182 = apThis->u18;
 	apArg1->u28 = u182;
 }
-}   // namespace ns_NiMemStream_GetBufferInfo
 
 // @f4 0x141b403a0
 namespace ns_NiMemStream_Seek {
@@ -174,7 +172,6 @@ void NiMemStream::Seek(int64_t offset)
 }   // namespace ns_NiMemStream_Seek
 
 // @f4 0x141b403c0
-namespace ns_NiMemStream_Str {
 struct Record
 {
     unsigned __int64 field00, field08;
@@ -191,10 +188,8 @@ void* GetObjectAndMarkAccessed(Record* record)
     record->accessed = 1;
     return object;
 }
-}   // namespace ns_NiMemStream_Str
 
 // @f4 0x141b403d0
-namespace ns_NiMemStream_Freeze {
 struct UnknownRecord
 {
     int unk00;
@@ -216,7 +211,6 @@ void NiMemStream_Freeze(UnknownRecord* record, unsigned char value)
 {
     record->unk31 = value;
 }
-}   // namespace ns_NiMemStream_Freeze
 
 // @f4 0x141b403e0
 namespace ns_NiMemStream_DoRead {

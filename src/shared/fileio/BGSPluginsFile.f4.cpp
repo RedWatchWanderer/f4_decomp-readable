@@ -6,7 +6,6 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x140046610
-namespace ns_PluginsFile_CollectFiles {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -95,4 +94,3 @@ void CollectFiles(BSTArray<BSFixedString, BSTArrayHeapAllocator>& aFilesList, bo
     }
 }
 }
-}   // namespace ns_PluginsFile_CollectFiles

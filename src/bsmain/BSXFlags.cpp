@@ -21,7 +21,6 @@ BSXFlags* BSXFlags_CreateClone(BSXFlags* self)
 }   // namespace ns_BSXFlags_CreateClone
 
 // @f4 0x141cadd10
-namespace ns_BSXFlags_CopyMembers {
 void NiIntegerExtraData_CopyMembers();
 
 void BSXFlags_CopyMembers(void)
@@ -29,10 +28,8 @@ void BSXFlags_CopyMembers(void)
     NiIntegerExtraData_CopyMembers();
     return;
 }
-}   // namespace ns_BSXFlags_CopyMembers
 
 // @f4 0x141cadd20
-namespace ns_BSXFlags_LoadBinary {
 void NiIntegerExtraData_LoadBinary();
 
 void BSXFlags_LoadBinary(void)
@@ -40,10 +37,8 @@ void BSXFlags_LoadBinary(void)
     NiIntegerExtraData_LoadBinary();
     return;
 }
-}   // namespace ns_BSXFlags_LoadBinary
 
 // @f4 0x141cadd30
-namespace ns_BSXFlags_LinkObject {
 void NiIntegerExtraData_LinkObject();
 
 void BSXFlags_LinkObject(void)
@@ -51,10 +46,8 @@ void BSXFlags_LinkObject(void)
     NiIntegerExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSXFlags_LinkObject
 
 // @f4 0x141cadd40
-namespace ns_BSXFlags_RegisterStreamables {
 unsigned char NiIntegerExtraData_RegisterStreamables();
 
 bool BSXFlags_RegisterStreamables()
@@ -62,10 +55,8 @@ bool BSXFlags_RegisterStreamables()
     unsigned char result = NiIntegerExtraData_RegisterStreamables();
     return result == 0;
 }
-}   // namespace ns_BSXFlags_RegisterStreamables
 
 // @f4 0x141cadd60
-namespace ns_BSXFlags_SaveBinary {
 void NiIntegerExtraData_SaveBinary();
 
 void BSXFlags_SaveBinary(void)
@@ -73,10 +64,8 @@ void BSXFlags_SaveBinary(void)
     NiIntegerExtraData_SaveBinary();
     return;
 }
-}   // namespace ns_BSXFlags_SaveBinary
 
 // @f4 0x141cadd70
-namespace ns_BSXFlags_IsEqual {
 void NiIntegerExtraData_IsEqual();
 
 void BSXFlags_IsEqual(void)
@@ -84,7 +73,6 @@ void BSXFlags_IsEqual(void)
     NiIntegerExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSXFlags_IsEqual
 
 // @f4 0x141cadd80
 namespace ns_BSXFlags_CreateObject {

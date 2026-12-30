@@ -53,7 +53,6 @@ void BSMasterParticleSystem_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
 // @f4 0x141cf9dc0
-namespace ns_BSMasterParticleSystem_LoadBinary {
 // Node: vptr at 0, accumulator at +0x08; Slot5 at vtable+0x28.
 class Node118 {
 public:
@@ -93,7 +92,6 @@ void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* self)
     n->f08 += v;
     NiStream_ReadMultipleLinkIDs(self);
 }
-}   // namespace ns_BSMasterParticleSystem_LoadBinary
 
 // @f4 0x141cf9e20
 namespace ns_BSMasterParticleSystem_LinkObject {
@@ -385,7 +383,6 @@ void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t value)
 }
 
 // @f4 0x141cfa3f0
-namespace ns_BSMasterParticleSystem_AddEmitterObj {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
 
@@ -437,7 +434,6 @@ void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
         }
     }
 }
-}   // namespace ns_BSMasterParticleSystem_AddEmitterObj
 
 // @f4 0x141cfa4a0
 namespace ns_BSMasterParticleSystem_ClearAllEmitterObj {
@@ -1427,7 +1423,6 @@ void* BSMasterParticleSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141cfb260
-namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1447,7 +1442,6 @@ uint32_t BSTArray_NiParticles_BSTArrayHeapAllocator_Add(KeywordPointerArray* arr
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Add
 
 // @f4 0x141cfb2c0
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_AddUninitialized {
@@ -1506,7 +1500,6 @@ const NiRTTI* BSMasterParticleSystem::GetRTTI() const
 }   // namespace ns_BSMasterParticleSystem_GetRTTI
 
 // @f4 0x141cfb380
-namespace ns_BSValueNode_GetUsePlayerAdjust {
 // An object with packed flags at +0x140.  src: reasoned name
 struct Flags {
     char unknown000[0x140];
@@ -1520,7 +1513,6 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 {
     return (bits >> 1) & 1;
 }
-}   // namespace ns_BSValueNode_GetUsePlayerAdjust
 
 // @f4 0x141cfb390
 namespace ns_BSPSysMultiTargetEmitterCtlr_QMaxEmitters {
@@ -1632,7 +1624,6 @@ template BSTArrayIterator<NiPointer<NiAVObject> > BSTArray<NiPointer<NiAVObject>
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x141cfb4f0
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct RefCounted;
 
 struct ReferenceDispatch
@@ -1696,7 +1687,6 @@ EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocato
         return EntryIterator(0);
     return EntryIterator(entries + index);
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141cfb5c0
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize {

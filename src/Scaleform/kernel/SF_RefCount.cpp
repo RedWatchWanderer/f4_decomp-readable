@@ -9,7 +9,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x14210ead0
-namespace ns_Scaleform_RefCountImplCore_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,7 +19,6 @@ void Scaleform_RefCountImplCore_dtor(void* self)
 {
     *(void**)self = Scaleform_RefCountImplCore_vftable;
 }
-}   // namespace ns_Scaleform_RefCountImplCore_dtor
 
 // @f4 0x14210eae0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -180,7 +178,6 @@ void* RefCountWeakSupportImpl::Scaleform_RefCountWeakSupportImpl_scalar_deleting
 }   // namespace ns_Scaleform_RefCountWeakSupportImpl_scalar_deleting_dtor
 
 // @f4 0x14210ebf0
-namespace ns_Scaleform_RefCountImpl_AddRef {
 // Reasoned: adds a reference; returns the previous count.
 struct Scaleform_RefCountImpl_AddRef_RefCounted
 {
@@ -194,7 +191,6 @@ uint32_t Scaleform_RefCountImpl_AddRef_RefCounted::Scaleform_RefCountImpl_AddRef
 {
     return _InterlockedExchangeAdd(&refCount, 1);
 }
-}   // namespace ns_Scaleform_RefCountImpl_AddRef
 
 // @f4 0x14210ec00
 

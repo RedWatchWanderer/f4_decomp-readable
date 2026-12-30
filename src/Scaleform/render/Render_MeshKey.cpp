@@ -28,7 +28,6 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0() {
 }
 
 // @f4 0x14236d720
-namespace ns_Scaleform_Construct_Scaleform_Render_MeshKey {
 // Constructs a record in the given memory (null stays null): clears its two pointers and count and sets its
 // reference count to one.
 
@@ -54,7 +53,6 @@ CountedRecord* Scaleform_Construct_Scaleform_Render_MeshKey(void* a_memory)
 {
 	return new (a_memory) CountedRecord();
 }
-}   // namespace ns_Scaleform_Construct_Scaleform_Render_MeshKey
 
 // @f4 0x14236d740
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase {
@@ -421,7 +419,6 @@ void Object::Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear()
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear
 
 // @f4 0x14236ddf0
-namespace ns_Scaleform_Render_MeshBase_ClearProvider {
 class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -440,7 +437,6 @@ void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     return;
 }
-}   // namespace ns_Scaleform_Render_MeshBase_ClearProvider
 
 // @f4 0x14236de40
 namespace ns_Scaleform_Render_MeshKeySet_CreateKey {
@@ -542,7 +538,6 @@ MeshKey* MeshKeySet::CreateKey(const float* keyData, unsigned int flags)
 }   // namespace ns_Scaleform_Render_MeshKeySet_CreateKey
 
 // @f4 0x14236df10
-namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshKeySet {
 struct Result0;
 
 struct Result0
@@ -565,7 +560,6 @@ void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 a
 	}
 	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, (unsigned int)auiArg3);
 }
-}   // namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshKeySet
 
 // @f4 0x14236e190
 namespace ns_Scaleform_Render_MeshKeySet_DestroyAllKeys {
@@ -1206,7 +1200,6 @@ void Owner::Scaleform_Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_sec
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillMatrix
 
 // @f4 0x14236e3c0
-namespace ns_Scaleform_List_GetFirst_MeshKey {
 // Returns the pointer field at offset 8. Name unknown.
 struct Scaleform_List_GetFirst_MeshKey_Object
 {
@@ -1218,10 +1211,8 @@ void* Scaleform_List_GetFirst_MeshKey(const Scaleform_List_GetFirst_MeshKey_Obje
 {
     return apObject->pField08;
 }
-}   // namespace ns_Scaleform_List_GetFirst_MeshKey
 
 // @f4 0x14236e3d0
-namespace ns_Scaleform_List_GetFirst_MeshKeySet {
 struct Getter {
     void* f00;
     void* value08;
@@ -1230,7 +1221,6 @@ struct Getter {
 void* Scaleform_List_GetFirst_MeshKeySet(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_List_GetFirst_MeshKeySet
 
 // @f4 0x14236e3e0
 namespace ns_Scaleform_Render_MeshKeySet_GetIdentityBounds {
@@ -1438,7 +1428,6 @@ bool Scaleform::Render::MeshKeySet::HitTestShape(const Scaleform::Matrix2x4F& ma
 }   // namespace ns_Scaleform_Render_MeshKeySet_HitTestShape
 
 // @f4 0x14236e460
-namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty {
 // True when the link at offset 8 points back at the node itself
 // (the usual empty test of an intrusive circular list head). Name unknown.
 struct Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty_Node
@@ -1451,7 +1440,6 @@ bool Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty(co
 {
     return apNode->pNext == apNode;
 }
-}   // namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty
 
 // @f4 0x14236e470
 // Checks whether the object's owner field points at its container.

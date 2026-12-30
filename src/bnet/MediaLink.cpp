@@ -7,7 +7,6 @@
 #include <algorithm>
 
 // @f4 0x1426227f0
-namespace ns_bnet_MediaLink_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* buffer);
 
 struct Buffer
@@ -40,10 +39,8 @@ void bnet_MediaLink_dtor(BufferedRecord* record)
     record->output.Release();
     record->input.Release();
 }
-}   // namespace ns_bnet_MediaLink_dtor
 
 // @f4 0x1426a9960
-namespace ns_bnet_MediaLink_ctor {
 // An entry's move constructor: two strings moved through their base move constructors, the value copied.
 // src: reasoned names (Entry, Moved); the string move constructors are from the shared map.
 struct LocalFixedString { __int64 data[0x68 / 8]; LocalFixedString(LocalFixedString&& other); ~LocalFixedString(); };
@@ -62,10 +59,8 @@ Entry::Entry(Entry&& other)
   : name(LocalMove(other.name)), value(other.value), text(LocalMove(other.text))
 {
 }
-}   // namespace ns_bnet_MediaLink_ctor
 
 // @f4 0x1426aba50
-namespace ns_bnet_MediaLink_operator_assign {
 namespace bnet
 {
 	namespace _impl
@@ -170,4 +165,3 @@ Record& Record::operator=(Record&& arOther)
 	kSecond = static_cast<DynFixedString&&>(arOther.kSecond);
 	return *this;
 }
-}   // namespace ns_bnet_MediaLink_operator_assign

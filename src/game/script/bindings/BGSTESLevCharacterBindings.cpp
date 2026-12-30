@@ -13,12 +13,9 @@
 #include "shared/TESLeveledList.h"
 
 // @f4 0x1413f2200
-namespace ns_BGSTESLevCharacterBindings_lambda_e192f167_ctor {
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSTESLevCharacterBindings_lambda_e192f167_ctor
 
 // @f4 0x1413f2210
-namespace ns_BGSTESLevCharacterBindings_lambda_e192f167_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, char* apForm)
 {
@@ -28,7 +25,6 @@ uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, ch
     bool value4 = value3 != value2;
     return value4;
 }
-}   // namespace ns_BGSTESLevCharacterBindings_lambda_e192f167_operator_call
 
 // @f4 0x1413f2230
 namespace ns_GameScript_mem_LeveledActor_AddForm {
@@ -162,7 +158,6 @@ void GameScript_mem_LeveledActor_AddForm(VirtualMachine* vm, unsigned int stackI
 }   // namespace ns_GameScript_mem_LeveledActor_AddForm
 
 // @f4 0x1413f2330
-namespace ns_GameScript_BindTESLevCharacterTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -172,11 +167,9 @@ void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
 {
     holder->sink->Report(46, "LeveledActor");
 }
-}   // namespace ns_GameScript_BindTESLevCharacterTypeToScript
 
 // @f4 0x1413f24c0
 #pragma push_macro("F4_LEVELED_LIST_DECL")
-namespace ns_GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor_Revert {
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
 #endif
@@ -186,7 +179,6 @@ void GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor
 {
     owner->list.RemoveAllScriptAddedLeveledObjects();
 }
-}   // namespace ns_GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor_Revert
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
 // @f4 0x1413f24d0
@@ -532,7 +524,6 @@ bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter
 
 // @f4 0x1413f2a10
-namespace ns_BSScript_SelfTraits_TESLevCharacter_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevCharacter_IsValid();
@@ -544,7 +535,6 @@ bool NiObject::BSScript_SelfTraits_TESLevCharacter_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESLevCharacter_IsValid
 
 // @f4 0x1413f2a20
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_MarshallAndDispatch {

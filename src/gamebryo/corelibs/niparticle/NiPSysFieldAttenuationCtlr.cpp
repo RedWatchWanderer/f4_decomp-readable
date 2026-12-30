@@ -149,7 +149,6 @@ DispatchObject* NiPSysFieldAttenuationCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c71e80
-namespace ns_NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -202,7 +201,6 @@ bool NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTa
     }
     return false;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c71f20
 namespace ns_NiPSysFieldAttenuationCtlr_GetTargetFloatValue {

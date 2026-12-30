@@ -62,16 +62,13 @@
 #include "types/ClipGeneratorData.h"
 
 // @f4 0x14160e020
-namespace ns_AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath {
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
 const char* GetMeshesAnimTextDataAnimationOffsetsPath()
 {
     return "Meshes\\AnimTextData\\AnimationOffsets";
 }
-}   // namespace ns_AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath
 
 // @f4 0x14160e030
-namespace ns_AnimationClipDataSingletonUtils_GetPersistantSubgraphInfoAndOffsetDataFilename {
 // src: reasoned name
 
 extern unsigned char PersistantSubgraphInfoAndOffsetDataFilenameSC[];
@@ -80,7 +77,6 @@ void* AnimationClipDataSingletonUtils_GetPersistantSubgraphInfoAndOffsetDataFile
 {
     return PersistantSubgraphInfoAndOffsetDataFilenameSC;
 }
-}   // namespace ns_AnimationClipDataSingletonUtils_GetPersistantSubgraphInfoAndOffsetDataFilename
 
 // @f4 0x14160e040
 namespace ns_AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName {
@@ -274,7 +270,6 @@ void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void* unused, const u
 }   // namespace ns_AnimationClipDataSingleton_QueueSubgraphAndOffsetData
 
 // @f4 0x14160eec0
-namespace ns_AnimationClipDataSingleton_ReadSubgraphAndOffsetData {
 struct Out {
     uint64_t data[2];
 };
@@ -285,7 +280,6 @@ void AnimationClipDataSingleton_ReadSubgraphAndOffsetData(void* a, void* b, void
     Out out;
     AnimationClipDataSingleton_ReadSubgraphDataHelper(a, b, c, &out, true, false, g);
 }
-}   // namespace ns_AnimationClipDataSingleton_ReadSubgraphAndOffsetData
 
 // @f4 0x14160fc90
 namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper {
@@ -2489,7 +2483,6 @@ int SortedEntryGroupOwner::SortAll()
 }   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ForEach_lambda_e9eb76da
 
 // @f4 0x1416139f0
-namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton {
 bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2515,10 +2508,8 @@ bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, Buc
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton
 
 // @f4 0x141613a60
-namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2 {
 bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2544,7 +2535,6 @@ bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2(HashMapCtl* map, B
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2
 
 // @f4 0x141613ad0
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_3 {
@@ -5970,12 +5960,10 @@ bool NiObject::BSTArrayConstIterator_AnimBoundDataTemp_operator_ne(const NiObjec
 }   // namespace ns_BSTArrayConstIterator_AnimBoundDataTemp_operator_ne
 
 // @f4 0x1416171c0
-namespace ns_BSTSmartPointer_operator_ne_BoundAnimationData {
 bool BSTSmartPointer_operator_ne_BoundAnimationData(const unsigned __int64* value, unsigned __int64 expected)
 {
     return *value != expected;
 }
-}   // namespace ns_BSTSmartPointer_operator_ne_BoundAnimationData
 
 // @f4 0x1416171d0
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_bool {
@@ -6103,28 +6091,22 @@ uint64_t* Object::BSTArray_operator_index_BoundAnimationData(uint32_t a_index)
 }   // namespace ns_BSTArray_operator_index_BoundAnimationData
 
 // @f4 0x141617240
-namespace ns_BSTArrayConstIterator_BSTTuple_float_BSFixedString_operator_arrow {
 __int64 BSTArrayConstIterator_BSTTuple_float_BSFixedString_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_BSTTuple_float_BSFixedString_operator_arrow
 
 // @f4 0x141617250
-namespace ns_BSTSmartPointer_operator_arrow_BoundAnimationData {
 __int64 BSTSmartPointer_operator_arrow_BoundAnimationData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_operator_arrow_BoundAnimationData
 
 // @f4 0x141617260
-namespace ns_BSTArrayIterator_AnimBoundDataTemp_operator_mul {
 __int64 BSTArrayIterator_AnimBoundDataTemp_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_AnimBoundDataTemp_operator_mul
 
 // @f4 0x141617270
 namespace ns_BSTArrayConstIterator_BSTTuple_float_BSFixedString_operator_inc {
@@ -6217,7 +6199,6 @@ void DefaultPlusAndMultiplyCalculationPolicy<NiPoint3>::operator()(const NiPoint
 }   // namespace ns_DefaultPlusAndMultiplyCalculationPolicy_NiPoint3_operator_call
 
 // @f4 0x141617330
-namespace ns_TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call {
 int TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call(void* object, const float& left, const float& right)
 {
     int result = 0;
@@ -6227,7 +6208,6 @@ int TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call(void*
         result = -1;
     return result;
 }
-}   // namespace ns_TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call
 
 // @f4 0x141617350
 namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphClipData {
@@ -6911,7 +6891,6 @@ uint32_t BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Add(BSTTupl
 }   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Add
 
 // @f4 0x141617bf0
-namespace ns_BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add {
 
 // One 0x14-byte element.
 // src: reasoned name
@@ -6947,7 +6926,6 @@ uint32_t BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add(ScrapArr
         *element = *src;
     return index;
 }
-}   // namespace ns_BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add
 
 // @f4 0x141617c70
 namespace ns_BSTArray_Add_BSTSmartPointer_BoundAnimationData {
@@ -7549,7 +7527,6 @@ void BSTScatterTableHeapAllocator_Deallocate_ClipGeneratorData(void*, void* bloc
 
 // @f4 0x1416185a0
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
@@ -7560,7 +7537,6 @@ void BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416185c0
@@ -7843,7 +7819,6 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_7(HashTable* ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_8
 
 // @f4 0x1416189b0
-namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_9 {
 struct RegistryEntry
 {
     const void* key;
@@ -7882,7 +7857,6 @@ RegistryEntry* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_8(const Re
     }
     return match;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_9
 
 // @f4 0x141618a10
 namespace ns_BSTScatterTableKernel_GetAt_BSTTuple_float_bool_BSTScatterTableScrapAllocator {
@@ -8649,7 +8623,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSTTuple_float()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTTuple_float
 
 // @f4 0x141619660
-namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_QAllocSize {
 struct UnknownRecord
 {
     int unk00;
@@ -8662,15 +8635,12 @@ int BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_QAllocSize(const UnknownRec
 {
     return record->unk10;
 }
-}   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_QAllocSize
 
 // @f4 0x141619670
-namespace ns_ClipGeneratorData_QBoundAnimation {
 void* ClipGeneratorData_QBoundAnimation(void* value)
 {
     return value;
 }
-}   // namespace ns_ClipGeneratorData_QBoundAnimation
 
 // @f4 0x141619680
 namespace ns_BSTHashMapBase_QContainsKey_LoadedGraphData {

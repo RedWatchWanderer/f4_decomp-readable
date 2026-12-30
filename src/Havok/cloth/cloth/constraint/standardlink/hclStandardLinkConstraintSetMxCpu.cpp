@@ -7,7 +7,6 @@
 #include "types/hclClothInstance.h"
 
 // @f4 0x141f8a140
-namespace ns_hclStandardLinkConstraintSetMx_ctor_hclStandardLinkConstraintSetMxCpu {
 extern void* hclStandardLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
@@ -53,7 +52,6 @@ ConstraintSet* ConstraintSet::hclStandardLinkConstraintSetMx_ctor()
     extra.Init();
     return this;
 }
-}   // namespace ns_hclStandardLinkConstraintSetMx_ctor_hclStandardLinkConstraintSetMxCpu
 
 // @f4 0x141f8a190
 unsigned char* hclStandardLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)

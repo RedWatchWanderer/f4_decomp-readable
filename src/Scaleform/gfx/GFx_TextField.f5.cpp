@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x142298af0
-namespace ns_Scaleform_RangeDataArray_SetRange_GFx_TextField {
 // src: PC_PDB_2019 0x142298af0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -560,4 +559,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_SetRange_GFx_TextField

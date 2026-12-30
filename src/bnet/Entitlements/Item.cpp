@@ -136,7 +136,6 @@ bnet_Entitlements_Item_ctor::bnet_Entitlements_Item_ctor(const bnet_Entitlements
 }   // namespace ns_bnet_Entitlements_Item_ctor
 
 // @f4 0x142670aa0
-namespace ns_bnet_Entitlements_Item_ctor_2 {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -181,10 +180,8 @@ Holder* bnet_Entitlements_Item_ctor_2(Holder* self) {
     self->q1.Init();
     return self;
 }
-}   // namespace ns_bnet_Entitlements_Item_ctor_2
 
 // @f4 0x142670eb0
-namespace ns_bnet_Entitlements_Item_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 // The heap block of a string, freed when it has one.
@@ -247,4 +244,3 @@ struct Record
 Record::~Record()
 {
 }
-}   // namespace ns_bnet_Entitlements_Item_dtor

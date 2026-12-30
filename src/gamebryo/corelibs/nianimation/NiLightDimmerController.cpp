@@ -9,7 +9,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c3c920
-namespace ns_NiLightDimmerController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -52,7 +51,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
     NiFloatInterpController_CopyMembers(self, obj, arg);
     return obj;
 }
-}   // namespace ns_NiLightDimmerController_CreateClone
 
 // @f4 0x141c3ca00
 void NiFloatInterpController_LoadBinary();

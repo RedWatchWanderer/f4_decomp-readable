@@ -65,7 +65,6 @@ void DynamicNavmesh_Shutdown(uint8_t* self)
 }   // namespace ns_DynamicNavmesh_Shutdown
 
 // @f4 0x1424d7c40
-namespace ns_DynamicNavmesh_RemoveNavmeshesForCreatedObjects {
 extern __declspec(thread) uint32_t etMemContextS;
 
 extern uint64_t appTimer_uiLastTime;
@@ -124,10 +123,8 @@ void TimedOwner::DynamicNavmesh_RemoveNavmeshesForCreatedObjects()
     }
     etMemContextS = saved.value;
 }
-}   // namespace ns_DynamicNavmesh_RemoveNavmeshesForCreatedObjects
 
 // @f4 0x1424d7f40
-namespace ns_DynamicNavmesh_ForceUpdate {
 void DynamicNavmesh_Update(char* object);
 
 // Sets the flag at offset 0x9C, clears the 32-bit value at offset 0x98 and continues in DynamicNavmesh_Update.
@@ -137,7 +134,6 @@ void DynamicNavmesh_ForceUpdate(char* object)
     *reinterpret_cast<unsigned int*>(object + 0x98) = 0;
     DynamicNavmesh_Update(object);
 }
-}   // namespace ns_DynamicNavmesh_ForceUpdate
 
 // @f4 0x1424d8370
 namespace ns_DynamicNavmesh_OperationRecord_operator_assign {
@@ -347,7 +343,6 @@ void DynamicNavmesh_BuildThread_ClearTask(BlockOwner* owner)
 }   // namespace ns_DynamicNavmesh_BuildThread_ClearTask
 
 // @f4 0x1424d9fd0
-namespace ns_DynamicNavmesh_BuildThread_GetTaskCompleted {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms);
 
 struct Waiter
@@ -362,7 +357,6 @@ bool Waiter::DynamicNavmesh_BuildThread_GetTaskCompleted()
 {
     return WaitForSingleObject(handle, 0) == 0;
 }
-}   // namespace ns_DynamicNavmesh_BuildThread_GetTaskCompleted
 
 // @f4 0x1424da020
 namespace ns_DynamicNavmesh_BuildThread_Shutdown {
@@ -543,7 +537,6 @@ DynamicNavmesh::BuildThread::GetNavmeshReplacementRecord(unsigned int aNavmeshID
 }   // namespace ns_DynamicNavmesh_BuildThread_GetNavmeshReplacementRecord_uint
 
 // @f4 0x1424dd190
-namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3 {
 struct Vec3
 {
     Vec3(const Vec3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -567,7 +560,6 @@ float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(
     uint16_t id = BSNavmesh_AddVertex(target, pos);
     return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(target, a, id, extra);
 }
-}   // namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3
 
 // @f4 0x1424deee0
 namespace ns_DisableTriangle {
@@ -1115,7 +1107,6 @@ int DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CompareSco
 }   // namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CompareScores
 
 // @f4 0x1424e0e60
-namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CreatePortal {
 struct Request {
     void* object;
     uint16_t first;
@@ -1135,7 +1126,6 @@ void DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CreatePor
 {
     BSNavmesh_CreatePortal(request->object, request->first, request->second, request->third, request->fourth, request->fifth);
 }
-}   // namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CreatePortal
 
 // @f4 0x1424e1230
 namespace ns_BSDynamicNavmesh_lambda_04502ff3_operator_call {
@@ -1385,7 +1375,6 @@ bool BSDynamicNavmesh_lambda_c2059022_helper_func_cdecl(Asset* const& entry)
 }   // namespace ns_BSDynamicNavmesh_lambda_c2059022_helper_func_cdecl
 
 // @f4 0x1424e16d0
-namespace ns_BSDynamicNavmesh_lambda_905bb86d_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -1409,7 +1398,6 @@ int BSDynamicNavmesh_lambda_905bb86d_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_BSDynamicNavmesh_lambda_905bb86d_operator_call
 
 // @f4 0x1424e1730
 namespace ns_BSDynamicNavmesh_lambda_3b5ab9fd_operator_call {
@@ -2017,33 +2005,26 @@ uint64_t* Object::BSTArray_operator_index_InjectNewNavmeshes(uint32_t index) con
 }   // namespace ns_BSTArray_operator_index_InjectNewNavmeshes
 
 // @f4 0x1424e4210
-namespace ns_BSTArray_operator_index_NavmeshPartition {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint32_t* GetDwordArrayEntryAt8Stride24(const uint32_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 9;
 }
-}   // namespace ns_BSTArray_operator_index_NavmeshPartition
 
 // @f4 0x1424e4220
-namespace ns_BSTArray_operator_index_NavmeshReplacementRecord {
 // src: reasoned - returns *self + idx*48
 void* BSTArray_operator_index_NavmeshReplacementRecord(void* self, int idx)
 {
     return (char*)*(void**)self + (unsigned long long)(unsigned int)idx * 48ULL;
 }
-}   // namespace ns_BSTArray_operator_index_NavmeshReplacementRecord
 
 // @f4 0x1424e4230
-namespace ns_BSTArray_operator_index_OperationRecord {
 // src: reasoned - returns *self + idx*192
 void* BSTArray_operator_index_OperationRecord(void* self, int idx)
 {
     return (char*)*(void**)self + (unsigned long long)(unsigned int)idx * 192ULL;
 }
-}   // namespace ns_BSTArray_operator_index_OperationRecord
 
 // @f4 0x1424e4240
-namespace ns_BSTArray_operator_index_PrecutActivationRecord {
 struct Entry128 {
     char bytes[0x80];
 };
@@ -2053,15 +2034,12 @@ Entry128* BSTArray_operator_index_PrecutActivationRecord(Entry128** entries, uns
 {
     return *entries + index;
 }
-}   // namespace ns_BSTArray_operator_index_PrecutActivationRecord
 
 // @f4 0x1424e4250
-namespace ns_BSTArray_operator_index_ConnectExternalPortals {
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
 const uint8_t* GetArrayEntryAt8Stride38(const uint8_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 0x38;
 }
-}   // namespace ns_BSTArray_operator_index_ConnectExternalPortals
 
 // @f4 0x1424e4260
 namespace ns_BSTArray_operator_index_BSDynamicNavmesh {
@@ -2098,7 +2076,6 @@ uint64_t* Object::BSTArray_operator_index_BSDynamicNavmesh_2(uint32_t index) con
 }   // namespace ns_BSTArray_operator_index_BSDynamicNavmesh_2
 
 // @f4 0x1424e4280
-namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_DynamicNavmesh {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*TestFunction)();
@@ -2111,31 +2088,24 @@ TestFunction BSTSmartPointer_operator_cast_void_cdecl_void_DynamicNavmesh(void**
     }
     return &BSTSmartPointerPrivate_IfHelperDummy;
 }
-}   // namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_DynamicNavmesh
 
 // @f4 0x1424e42a0
-namespace ns_BSTSmartPointer_operator_arrow_DynamicNavmesh {
 __int64 BSTSmartPointer_operator_arrow_DynamicNavmesh(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_operator_arrow_DynamicNavmesh
 
 // @f4 0x1424e42b0
-namespace ns_BSTArrayConstIterator_DynamicNavmesh_OperationRecord_operator_mul {
 __int64 BSTArrayConstIterator_DynamicNavmesh_OperationRecord_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_DynamicNavmesh_OperationRecord_operator_mul
 
 // @f4 0x1424e42c0
-namespace ns_BSTArrayConstIterator_NiPointer_BSNavmeshObstacleData_operator_mul {
 __int64 BSTArrayConstIterator_NiPointer_BSNavmeshObstacleData_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_NiPointer_BSNavmeshObstacleData_operator_mul
 
 // @f4 0x1424e42d0
 namespace ns_BSTArrayIterator_NavMeshInfo_operator_mul {
@@ -2158,20 +2128,16 @@ __int64 BSTArrayIterator_BSFastNavmeshEdgeHandle_operator_mul(const __int64* val
 }
 
 // @f4 0x1424e42f0
-namespace ns_BSTArrayIterator_operator_mul_InjectedNavmeshRecord {
 __int64 BSTArrayIterator_operator_mul_InjectedNavmeshRecord(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_operator_mul_InjectedNavmeshRecord
 
 // @f4 0x1424e4300
-namespace ns_BSTArrayIterator_operator_mul_InjectNewNavmeshes {
 __int64 BSTArrayIterator_operator_mul_InjectNewNavmeshes(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_operator_mul_InjectNewNavmeshes
 
 // @f4 0x1424e4310
 namespace ns_BSTArrayIterator_DynamicNavmesh_NavmeshPartition_operator_mul {
@@ -2188,28 +2154,22 @@ uint64_t BSTArrayIterator_DynamicNavmesh_NavmeshPartition_operator_mul(const Obj
 }   // namespace ns_BSTArrayIterator_DynamicNavmesh_NavmeshPartition_operator_mul
 
 // @f4 0x1424e4320
-namespace ns_BSTArrayIterator_operator_mul_NavmeshReplacementRecord {
 __int64 BSTArrayIterator_operator_mul_NavmeshReplacementRecord(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_operator_mul_NavmeshReplacementRecord
 
 // @f4 0x1424e4330
-namespace ns_BSTArrayIterator_DynamicNavmesh_OperationRecord_operator_mul {
 __int64 BSTArrayIterator_DynamicNavmesh_OperationRecord_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_DynamicNavmesh_OperationRecord_operator_mul
 
 // @f4 0x1424e4340
-namespace ns_BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_mul {
 __int64 BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_mul
 
 // @f4 0x1424e4350
 namespace ns_BSTObjectArena_Iterator_operator_mul_BSTSmartPointer {
@@ -2331,17 +2291,14 @@ Object& Object::BSTArrayIterator_DynamicNavmesh_OperationRecord_operator_inc()
 }   // namespace ns_BSTArrayIterator_DynamicNavmesh_OperationRecord_operator_inc
 
 // @f4 0x1424e43f0
-namespace ns_BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_inc {
 // BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_inc: adds 0x80 to the qword it points to, returns the pointer.
 __int64 *BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_inc(__int64 *x)
 {
     *x += 0x80;
     return x;
 }
-}   // namespace ns_BSTArrayIterator_DynamicNavmesh_PrecutActivationRecord_operator_inc
 
 // @f4 0x1424e4400
-namespace ns_BSTObjectArena_Iterator_operator_inc_BSTSmartPointer {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy8ToBoundary100(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -2355,7 +2312,6 @@ uintptr_t* AdvanceChunkIteratorBy8ToBoundary100(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSTSmartPointer
 
 // @f4 0x1424e4430
 extern int MemoryManager_Instance_uiinitFence;
@@ -2720,7 +2676,6 @@ uint32_t BSTArray_Add_NavmeshReplacementRecord(ReplacementArray* array, const Na
 }   // namespace ns_BSTArray_Add_NavmeshReplacementRecord
 
 // @f4 0x1424e48f0
-namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Add_BSDynamicNavmesh {
 extern void BSTArray_ConstructItems_DynamicNavmesh(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -2734,7 +2689,6 @@ uint32_t InsertHeapArrayValueOfSizeC0(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Add_BSDynamicNavmesh
 
 // @f4 0x1424e4a20
 namespace ns_BSTArray_DynamicNavmesh_PrecutActivationRecord_BSTArrayHeapAllocator_Add {
@@ -2833,7 +2787,6 @@ unsigned int BSTArray_Add_ConnectExternalPortals(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSTArray_Add_ConnectExternalPortals
 
 // @f4 0x1424e4b00
-namespace ns_BSNavmeshInfo_AddAdjacentDynamicMesh {
 void AddUnique_unsigned_int_BSTArrayHeapAllocator(void* member, const uint32_t* key);
 
 // Hands the key it is given, by address, to AddUnique_unsigned_int_BSTArrayHeapAllocator for the object's member at +0x20.
@@ -2841,7 +2794,6 @@ void BSNavmeshInfo_AddAdjacentDynamicMesh(char* object, uint32_t key)
 {
     AddUnique_unsigned_int_BSTArrayHeapAllocator(object + 0x20, &key);
 }
-}   // namespace ns_BSNavmeshInfo_AddAdjacentDynamicMesh
 
 // @f4 0x1424e4b20
 namespace ns_BSTArray_NavMeshInfo_BSTArrayHeapAllocator_AddUninitialized {
@@ -3593,20 +3545,16 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort(HashTa
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort
 
 // @f4 0x1424e5a20
-namespace ns_BSTSmartPointer_GetPtr_DynamicNavmesh {
 __int64 BSTSmartPointer_GetPtr_DynamicNavmesh(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_DynamicNavmesh
 
 // @f4 0x1424e5a30
-namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_GetPtr {
 __int64 BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_GetPtr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_GetPtr
 
 // @f4 0x1424e5a40
 namespace ns_BSNavmesh_GetVertexArray {
@@ -3622,7 +3570,6 @@ void* BSNavmesh_GetVertexArray(UnkObject* self) {
 }   // namespace ns_BSNavmesh_GetVertexArray
 
 // @f4 0x1424e5a50
-namespace ns_BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3633,7 +3580,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh
 
 // @f4 0x1424e5a70
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* rcx, uint64_t rdx, uint32_t r8)
@@ -3648,13 +3594,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* r
 }
 
 // @f4 0x1424e5a90
-namespace ns_BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh
 
 // @f4 0x1424e5aa0
 namespace ns_BSTArray_InitialReserve_BSNavmeshObstacleData {
@@ -3705,12 +3649,10 @@ void DynamicNavmesh_OperationRecordArray::MoveItems(uint32_t destIndex, uint32_t
 }   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1424e5ba0
-namespace ns_BSTArray_MoveItems_ConnectExternalPortals {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x38);
 }
-}   // namespace ns_BSTArray_MoveItems_ConnectExternalPortals
 
 // @f4 0x1424e5bd0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort {
@@ -3721,12 +3663,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort
 
 // @f4 0x1424e5be0
-namespace ns_BSTObjectArena_PageEndT_NavMesh {
 void* BSTObjectArena_PageEndT_NavMesh(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_NavMesh
 
 // @f4 0x1424e5bf0
 namespace ns_DynamicNavmesh_QActivePrecuts {
@@ -3793,12 +3733,10 @@ bool NiAVObject::BSTObjectArena_QEmpty_NavMesh()
 }   // namespace ns_BSTObjectArena_QEmpty_NavMesh
 
 // @f4 0x1424e5c30
-namespace ns_NavMeshObstacleManager_QIsPaused {
 bool NavMeshObstacleManager_QIsPaused(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x2a8) == 0x3u;
 }
-}   // namespace ns_NavMeshObstacleManager_QIsPaused
 
 // @f4 0x1424e5c40
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ushort_BSTScatterTableScrapAllocator {
@@ -3968,7 +3906,6 @@ void BSTArray_Remove_ConnectExternalPortals(void* self, uint32_t index, uint32_t
 }
 
 // @f4 0x1424e5f00
-namespace ns_BSNavmeshInfo_RemoveAdjacentDynamicMesh {
 struct DWordList {
     uint64_t unk00;
     uint64_t unk08;
@@ -3998,7 +3935,6 @@ void BSNavmeshInfo_RemoveAdjacentDynamicMesh(DWordList* list, uint32_t value)
         }
     }
 }
-}   // namespace ns_BSNavmeshInfo_RemoveAdjacentDynamicMesh
 
 // @f4 0x1424e5f90
 namespace ns_BSTArray_RemoveAt_DynamicNavmesh {
@@ -4028,7 +3964,6 @@ extern "C" void** BSTArray_RemoveAt_DynamicNavmesh(Container* self, void** resul
 }   // namespace ns_BSTArray_RemoveAt_DynamicNavmesh
 
 // @f4 0x1424e6020
-namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveAt {
 // One element of the table; 0xc0 bytes each.  src: reasoned name
 struct TableElement {
     char pad00[0xc0];
@@ -4058,7 +3993,6 @@ TableElement** FindElement(ElementTable* self, TableElement** out, TableElement*
 
     return out;
 }
-}   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1424e60b0
 namespace ns_BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_BSTArrayIterator {
@@ -4315,7 +4249,6 @@ bool BSTScatterTableKernel_SetAt_BSDynamicNavmesh_2(SetTable* table, SetEntry* e
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSDynamicNavmesh_2
 
 // @f4 0x1424e6580
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 } // namespace BSCRC32
@@ -4407,7 +4340,6 @@ typedef BSTScatterTableTraits<unsigned short, unsigned short, BSTScatterTableDef
 
 // src: PC_PDB_2019 0x1424e6580
 template bool BSTScatterTableBase<ShortScrapTraits>::SetAtImpl(const unsigned short& aKey, const unsigned short& aValue);
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
 // @f4 0x1424e6610
 namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_SetSize {
@@ -4672,7 +4604,6 @@ void init_DEG_1_BSDynamicNavmesh()
 }   // namespace ns_init_DEG_1_BSDynamicNavmesh
 
 // @f4 0x142b394a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDynamicNavmesh {
 extern unsigned char EmptyIdentifierSC_BSDynamicNavmesh[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4680,7 +4611,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDynamicNavmesh()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDynamicNavmesh, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDynamicNavmesh
 
 // @f4 0x142b394b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDynamicNavmesh {

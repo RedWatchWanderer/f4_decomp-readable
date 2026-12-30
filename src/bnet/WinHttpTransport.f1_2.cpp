@@ -5,7 +5,6 @@
 #include <stdexcept>
 
 // @f4 0x1426b8630
-namespace ns_bnet_WinHttpTransport_StartRequest {
 typedef void *HINTERNET;
 typedef unsigned long DWORD;
 typedef size_t DWORD_PTR;
@@ -264,4 +263,3 @@ void bnet::WinHttpTransport::StartRequest() {
   if (!request->handle)
     _InterlockedExchange(&request->sending, 0);
 }
-}   // namespace ns_bnet_WinHttpTransport_StartRequest

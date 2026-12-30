@@ -480,7 +480,6 @@ int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData
 }   // namespace ns_hkpHingeConstraintData_setInertiaStabilizationFactor
 
 // @f4 0x14192ee40
-namespace ns_hkpHingeConstraintData_getRuntimeInfo {
 struct SizeInfo
 {
     uint32_t size;
@@ -500,7 +499,6 @@ void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, SizeIn
         info->kind = 0;
     }
 }
-}   // namespace ns_hkpHingeConstraintData_getRuntimeInfo
 
 // @f4 0x14192ee60
 #pragma push_macro("HK_FORCE_INLINE")

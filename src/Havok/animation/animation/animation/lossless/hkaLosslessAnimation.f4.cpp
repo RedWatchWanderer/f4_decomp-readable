@@ -6,7 +6,6 @@
 
 // @f4 0x141fa2110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaLosslessCompressedAnimation_ctor_hkaInterleavedUncompressedAnimation {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: reasoned (hkQsTransformf::getIdentity() reads the float array hkQsTransformf_identityStorage, which has no map
@@ -219,5 +218,4 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
     m_floats.setSize(animation.m_floats.getSize());
     hkArrayBase<float>::copy(m_floats.begin(), animation.m_floats.begin(), m_floats.getSize());
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_ctor_hkaInterleavedUncompressedAnimation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

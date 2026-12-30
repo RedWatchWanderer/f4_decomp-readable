@@ -6,7 +6,6 @@
 #include "types/TESRegionObject.h"
 
 // @f4 0x14028f280
-namespace ns_TESRegionDataObjects_BlendInto {
 class TESRegionObjectList : public BSSimpleList<TESRegionObject *> {
 public:
   virtual ~TESRegionObjectList();
@@ -85,4 +84,3 @@ void TESRegionDataObjects::BlendInto(TESRegionData const *apRegionData,
     }
   }
 }
-}   // namespace ns_TESRegionDataObjects_BlendInto

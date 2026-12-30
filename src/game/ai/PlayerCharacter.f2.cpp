@@ -109,7 +109,6 @@ void PlayerCharacter_UpdateISM(LocalPlayerCharacter* pThis, unsigned short aInde
 }   // namespace ns_PlayerCharacter_UpdateISM
 
 // @f4 0x140ea1ca0
-namespace ns_PlayerCharacter_UpdateLevel {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
@@ -145,7 +144,6 @@ extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
     }
     return result;
 }
-}   // namespace ns_PlayerCharacter_UpdateLevel
 
 // @f4 0x140ea2360
 #pragma push_macro("F4_PSLOT")
@@ -479,7 +477,6 @@ float PlayerCharacter_ModPickPocketWarning(uint64_t self)
 }
 
 // @f4 0x140eb1d30
-namespace ns_PlayerCharacter_QWarnToLeave {
 extern "C" {
     extern float AITimer_fTimer;
 }
@@ -500,7 +497,6 @@ extern "C" bool PlayerCharacter_QWarnToLeave(Target* self)
     }
     return true;
 }
-}   // namespace ns_PlayerCharacter_QWarnToLeave
 
 // @f4 0x140eb1e40
 namespace ns_PlayerCharacter_IsStandingOnFurniture {
@@ -1028,7 +1024,6 @@ void PlayerCharacter::SetVATSCriticalCharge(float afCharge)
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCharge
 
 // @f4 0x140eba430
-namespace ns_PlayerCharacter_LockOutOfTerminal {
 extern "C" {
 extern int iTerminalLockoutTime_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -1059,7 +1054,6 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
     float result = Calendar_GetHoursPassedExact(global) + scaled;
     BSTArray_Add_PlayerCharacter(&entity->unkdb0, &value, result);
 }
-}   // namespace ns_PlayerCharacter_LockOutOfTerminal
 
 // @f4 0x140ebd2f0
 // src: PC_PDB_2019 0x140ebd2f0 (declaration types; members are read and written at byte offsets)
@@ -2402,7 +2396,6 @@ bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, fl
 }   // namespace ns_HandleShowTutorialMenu
 
 // @f4 0x140ec71e0
-namespace ns_ChangeColorSaturation {
 
 extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
     float g = self->g;
@@ -2413,7 +2406,6 @@ extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
     self->g = (g - lum) * sat + lum;
     self->b = (b - lum) * sat + lum;
 }
-}   // namespace ns_ChangeColorSaturation
 
 // @f4 0x140ec72e0
 namespace ns_PlayerCharacter_lambda_81515686_operator_call {

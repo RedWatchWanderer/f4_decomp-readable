@@ -706,7 +706,6 @@ void BGSStoryManagerQuestFinder::Revert() {
 }   // namespace ns_BGSStoryManagerQuestFinder_Revert
 
 // @f4 0x1407f35f0
-namespace ns_BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -723,10 +722,8 @@ int BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call(void* self, Owner6*
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call
 
 // @f4 0x1407f3620
-namespace ns_BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -746,7 +743,6 @@ int BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl(Closable221* se
     }
     return 1;
 }
-}   // namespace ns_BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl
 
 // @f4 0x1407f3660
 namespace ns_BGSStoryManagerQuestFinder_lambda_d637b4e9_operator_call {
@@ -884,7 +880,6 @@ uint32_t BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Add_TESQuest(Poi
 }   // namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Add_TESQuest
 
 // @f4 0x1407f3950
-namespace ns_BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -896,7 +891,6 @@ uint32_t BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder(uint64_
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder
 
 // @f4 0x1407f3970
 namespace ns_BSCRC32_CRC_BGSStoryManagerQuestNode_BSIntToType {
@@ -920,7 +914,6 @@ uint32_t BSCRC32_CRC_BGSStoryManagerQuestNode_BSIntToType(Key** key, int flags, 
 }   // namespace ns_BSCRC32_CRC_BGSStoryManagerQuestNode_BSIntToType
 
 // @f4 0x1407f3990
-namespace ns_BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -932,7 +925,6 @@ uint32_t BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder(uint64_t* value, uint32
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder
 
 // @f4 0x1407f39b0
 namespace ns_BSCRC32_CRC_TESQuest_BSIntToType {
@@ -956,7 +948,6 @@ uint32_t BSCRC32_CRC_TESQuest_BSIntToType(Key** key, int flags, Context* context
 }   // namespace ns_BSCRC32_CRC_TESQuest_BSIntToType
 
 // @f4 0x1407f3a30
-namespace ns_Find_BGSStoryManagerTreeForm {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -971,7 +962,6 @@ int32_t Find_BGSStoryManagerTreeForm(BSTPointerArray* array, void* const* key, u
     }
     return index;
 }
-}   // namespace ns_Find_BGSStoryManagerTreeForm
 
 // @f4 0x1407f3a80
 namespace ns_Find_TESQuest_BSTArrayHeapAllocator_BGSStoryManagerTreeForm {
@@ -1331,7 +1321,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TESQuest_BSTSetKeyValuePolicy(ArrayA
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESQuest_BSTSetKeyValuePolicy
 
 // @f4 0x1407f4200
-namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManagerQuestFinder_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1372,10 +1361,8 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSStoryManagerQuestFinder_2(Scatter
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManagerQuestFinder_2
 
 // @f4 0x1407f42b0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSStoryManagerQuestNode {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -1405,7 +1392,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSStoryManagerQuestNode(uint8_t* self, const
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSStoryManagerQuestNode
 
 // @f4 0x1407f4350
 namespace ns_BSTScatterTableBase_GetAtImpl_TESQuest_BSTSetKeyValuePolicy {
@@ -1577,7 +1563,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy(HashT
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy
 
 // @f4 0x1407f4530
-namespace ns_BGSStoryManagerQuestNode_GetQuestDaysUntilReset {
 extern float real_3d2aaaab;
 float BGSStoryManagerQuestNode_GetQuestHoursUntilReset();
 
@@ -1585,7 +1570,6 @@ float BGSStoryManagerQuestNode_GetQuestDaysUntilReset()
 {
     return BGSStoryManagerQuestNode_GetQuestHoursUntilReset() * real_3d2aaaab;
 }
-}   // namespace ns_BGSStoryManagerQuestNode_GetQuestDaysUntilReset
 
 // @f4 0x1407f4550
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSStoryManagerQuestNode_Hash {
@@ -1961,7 +1945,6 @@ void init_DEG_1_BGSStoryManagerQuestFinder()
 }   // namespace ns_init_DEG_1_BGSStoryManagerQuestFinder
 
 // @f4 0x142a6b310
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManagerQuestFinder {
 extern unsigned char EmptyIdentifierSC_BGSStoryManagerQuestFinder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1969,7 +1952,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManagerQuestFinder()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryManagerQuestFinder, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManagerQuestFinder
 
 // @f4 0x142a6b320
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryManagerQuestFinder {
@@ -2047,7 +2029,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryManagerQuestFinder()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryManagerQuestFinder
 
 // @f4 0x142bc20c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManagerQuestFinder {
 struct HandleReference
 {
     virtual ~HandleReference();
@@ -2082,4 +2063,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
             reference->Release();
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManagerQuestFinder

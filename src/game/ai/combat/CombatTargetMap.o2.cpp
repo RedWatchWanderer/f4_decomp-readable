@@ -5,7 +5,6 @@
 #include "shared/NiRefObj.h"
 
 // @f4 0x142aba9f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -13,7 +12,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetMap
 
 // @f4 0x142abaa00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {
@@ -106,7 +104,6 @@ void init_DEG_60_CombatTargetMap()
 }   // namespace ns_init_DEG_60_CombatTargetMap
 
 // @f4 0x142abaad0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap {
 extern unsigned char EmptyIdentifierSC_CombatTargetMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -114,7 +111,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap
 
 // @f4 0x142abaae0
 namespace ns_init_autoRegisterCombatPathingRequestFindTargetLocation {
@@ -279,7 +275,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetMap()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetMap
 
 // @f4 0x142beacb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetMap {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -294,7 +289,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetMap
 
 // @f4 0x142bead10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {

@@ -28,7 +28,6 @@ void cleanupLoadedObjecthknpMaterial(void)
 }
 
 // @f4 0x141a5e4b0
-namespace ns_finishLoadedObjecthknpMaterialDescriptor {
 void hknpMaterialDescriptor_ctor(void* object);
 
 void finishLoadedObjecthknpMaterialDescriptor(void* object)
@@ -36,7 +35,6 @@ void finishLoadedObjecthknpMaterialDescriptor(void* object)
     if (object != 0)
         hknpMaterialDescriptor_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpMaterialDescriptor
 
 // @f4 0x141a5e4d0
 namespace ns_cleanupLoadedObjecthknpMaterialDescriptor {

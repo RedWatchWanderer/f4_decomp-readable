@@ -213,7 +213,6 @@ void bnet::UserProcessorCollection::bnet_UserProcessorCollection_AddUser(User* a
 }   // namespace ns_bnet_UserProcessorCollection_AddUser
 
 // @f4 0x14264a830
-namespace ns_bnet_UserProcessorCollection_DoIsCompleted {
 struct Guard;
 struct Record { unsigned __int64 field00; unsigned __int64 field08; unsigned int field10; long count; };
 extern void bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Record*,Guard*);
@@ -225,4 +224,3 @@ bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
  { Guard guard(object); result=bnet_detail_Composite_DoIsCompleted(object); }
  return result && _InterlockedOr(&object->count,0) != 0;
 }
-}   // namespace ns_bnet_UserProcessorCollection_DoIsCompleted

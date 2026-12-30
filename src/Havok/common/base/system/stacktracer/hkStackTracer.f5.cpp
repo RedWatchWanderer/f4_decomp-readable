@@ -3,7 +3,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418e48f0
-namespace ns_hkStackTracer_CallTree_swap {
 namespace hkStackTracer
 {
     struct CallTreeNode
@@ -72,4 +71,3 @@ void hkStackTracer::CallTree::swap(hkStackTracer::CallTree& rhs)
     hkAlgorithm::swap(m_firstFreeNode, rhs.m_firstFreeNode);
     hkAlgorithm::swap(m_allocator, rhs.m_allocator);
 }
-}   // namespace ns_hkStackTracer_CallTree_swap

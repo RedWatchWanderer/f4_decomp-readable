@@ -9,7 +9,6 @@
 #include "types/hknpSurfaceVelocity.h"
 
 // @f4 0x14177f8d0
-namespace ns_hknpSurfaceVelocityModifier_ctor {
 struct Object;
 
 struct Object
@@ -24,7 +23,6 @@ Object* hknpSurfaceVelocityModifier_ctor(Object* apArg1)
     apArg1->m0 = hknpSurfaceVelocityModifier_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpSurfaceVelocityModifier_ctor
 
 // @f4 0x14177f8f0
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -198,7 +196,6 @@ void* hknpSurfaceVelocityModifier_scalar_deleting_dtor(hknpModifier* self, unsig
 }   // namespace ns_hknpSurfaceVelocityModifier_scalar_deleting_dtor
 
 // @f4 0x14177fbe0
-namespace ns_hknpSurfaceVelocityModifier_getEnabledFunctions {
 struct Obj
 {
     int hknpSurfaceVelocityModifier_getEnabledFunctions();
@@ -208,4 +205,3 @@ int Obj::hknpSurfaceVelocityModifier_getEnabledFunctions()
 {
     return 0xc;
 }
-}   // namespace ns_hknpSurfaceVelocityModifier_getEnabledFunctions

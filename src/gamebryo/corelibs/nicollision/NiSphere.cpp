@@ -16,7 +16,6 @@ extern "C" bool NiSphere_operator_eq(const float* self, const float* other)
 }
 
 // @f4 0x141c02670
-namespace ns_NiSphere_operator_ne {
 // A four-float vector.  src: reasoned name
 struct Vec4 {
     float m_fX, m_fY, m_fZ, m_fW;
@@ -30,4 +29,3 @@ bool NiSphere_operator_ne(const Vec4* a, const Vec4* b)
 
     return (uint8_t)nEqual == 0;
 }
-}   // namespace ns_NiSphere_operator_ne

@@ -16,7 +16,6 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x14147f7e0
-namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,10 +29,8 @@ PairB220* BGSGameScriptWaitEventHandler_lambda_3763db3e_ctor(PairB220* self, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_ctor
 
 // @f4 0x14147f800
-namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,7 +53,6 @@ bool HolderStub::StoreIfPicksAgree(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_operator_call
 
 // @f4 0x14147f840
 namespace ns_GameScript_WaitEventHandler_ctor {
@@ -979,28 +975,22 @@ void std_Func_impl_Do_call_lambda_4d6e63e2(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_4d6e63e2
 
 // @f4 0x141481110
-namespace ns_std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler {
 void* std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler
 
 // @f4 0x141481120
-namespace ns_std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler_2 {
 void* std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4c3a9600_0_Get_BGSGameScriptWaitEventHandler_2
 
 // @f4 0x141481130
-namespace ns_std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler {
 void* std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler
 
 // @f4 0x141481140
 void* std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler_2(void* value)
@@ -1137,7 +1127,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4d6e63e2_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_4d6e63e2
 
 // @f4 0x141481270
-namespace ns_std_Func_impl_Target_type_lambda_4c3a9600 {
 // src: reasoned name
 
 extern unsigned char lambda_4c3a9600_RTTI_Type_Descriptor[];
@@ -1146,10 +1135,8 @@ void* std_Func_impl_Target_type_lambda_4c3a9600()
 {
     return lambda_4c3a9600_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_4c3a9600
 
 // @f4 0x141481280
-namespace ns_std_Func_impl_Target_type_lambda_4d6e63e2 {
 // src: reasoned name
 
 extern unsigned char lambda_4d6e63e2_RTTI_Type_Descriptor[];
@@ -1158,7 +1145,6 @@ void* std_Func_impl_Target_type_lambda_4d6e63e2()
 {
     return lambda_4d6e63e2_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_4d6e63e2
 
 // @f4 0x141481290
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_4c3a9600 {
@@ -1259,7 +1245,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_4d6e63e2(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_4d6e63e2
 
 // @f4 0x142adf270
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptWaitEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptWaitEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1267,7 +1252,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptWaitEventHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptWaitEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142adf280
 extern float fHk2BSScaleSC_BGSGameScriptWaitEventHandler;

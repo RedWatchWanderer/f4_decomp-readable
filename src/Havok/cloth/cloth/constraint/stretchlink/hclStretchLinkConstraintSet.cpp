@@ -62,7 +62,6 @@ unsigned int hclStretchLinkConstraintSet_spuElfsSupported(const hclStretchLinkCo
 }
 
 // @f4 0x141f8c500
-namespace ns_solveStretchLinkBatch {
 namespace hclSimClothData {
 struct ParticleData {
 	float m_mass;
@@ -106,4 +105,3 @@ void solveStretchLinkBatch(int batchSize, hkVector4f* positions, hclSimClothData
 		posB.addMul(scale, dir);
 	}
 }
-}   // namespace ns_solveStretchLinkBatch

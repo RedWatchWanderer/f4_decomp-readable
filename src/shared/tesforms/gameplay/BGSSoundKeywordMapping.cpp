@@ -205,7 +205,6 @@ void* ScatterTableFindValue(Owner* table, uint32_t key)
 }   // namespace ns_BGSSoundKeywordMapping_GetReverbDescriptor
 
 // @f4 0x1402db150
-namespace ns_BGSSoundKeywordMapping_InitializeData {
 extern float fDefaultVATSDescriptorThreshold_uValue_str;
 
 float BGSSoundKeywordMapping_InitializeData(uint64_t self)
@@ -217,7 +216,6 @@ float BGSSoundKeywordMapping_InitializeData(uint64_t self)
     *reinterpret_cast<float*>(self + 0x98) = value4;
     return value4;
 }
-}   // namespace ns_BGSSoundKeywordMapping_InitializeData
 
 // @f4 0x1402db180
 namespace ns_BGSSoundKeywordMapping_ClearData {
@@ -1394,7 +1392,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_e2569c66(BSTScatterTableBase* set, c
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e2569c66
 
 // @f4 0x1402dc570
-namespace ns_BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping {
 struct TableEntry
 {
 	uint32_t key;
@@ -1435,7 +1432,6 @@ bool BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping(TableHeader* table, Tabl
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping
 
 // @f4 0x1402dc5e0
 namespace ns_TESFile_GetChunkDataStructStream_BGSSoundKeywordMapping {
@@ -2883,14 +2879,12 @@ OBJECT_CATEGORY_TYPE GetBGSSoundKeywordMappingFactoryObjectCategory(const IFormF
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundKeywordMapping
 
 // @f4 0x1402ddf40
-namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectName {
 // ConcreteObjectFormFactory virtual slot 4: returns a stored pointer. // src: RTTI (owner in pack.json)
 
 void* ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectName(void* self)
 {
     return *(void**)((char*)self + 8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectName
 
 // @f4 0x1402ddf50
 namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType {
@@ -2905,7 +2899,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType
 
 // @f4 0x1402ddf60
-namespace ns_BSTScatterTableKernel_GetOccupied_uint_BGSSoundDescriptorForm {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -2923,7 +2916,6 @@ Node* BSTScatterTableKernel_GetOccupied_uint_BGSSoundDescriptorForm(Node* cur, N
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_uint_BGSSoundDescriptorForm
 
 // @f4 0x1402ddf80
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping {
@@ -2950,7 +2942,6 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping(Entry* a_begin, 
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping
 
 // @f4 0x1402ddfa0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2961,10 +2952,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(voi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping
 
 // @f4 0x1402ddfc0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2975,7 +2964,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(v
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2
 
 // @f4 0x1402ddfe0
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeyword_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
@@ -2990,22 +2978,18 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeyword_BSTSetKeyValueP
 }
 
 // @f4 0x1402de000
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
 // @f4 0x1402de010
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy
 
 // @f4 0x1402de020
 namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping {
@@ -3035,44 +3019,34 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping
 
 // @f4 0x1402de0c0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSSoundDescriptorForm_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSSoundDescriptorForm_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSSoundDescriptorForm_QKey
 
 // @f4 0x1402de0d0
-namespace ns_BSTScatterTableEntry_QKey_uint_BGSSoundDescriptorForm {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSSoundDescriptorForm(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSSoundDescriptorForm
 
 // @f4 0x1402de0e0
 // Returns the object itself.
 void* BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QKey(void* self) { return self; }
 
 // @f4 0x1402de0f0
-namespace ns_BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QKey {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QKey(void* self) { return self; }
-}   // namespace ns_BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QKey
 
 // @f4 0x1402de100
-namespace ns_BSTHashMapBase_QSize_uint_BGSSoundDescriptorForm {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_uint_BGSSoundDescriptorForm(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_uint_BGSSoundDescriptorForm
 
 // @f4 0x1402de110
-namespace ns_BSTSetBase_QSize_BGSKeyword {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_BGSKeyword(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTSetBase_QSize_BGSKeyword
 
 // @f4 0x1402de120
 namespace ns_BSTScatterTableBase_QSizeImpl_uint_BGSSoundDescriptorForm {
@@ -3127,7 +3101,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BSTSetKeyValuePolicy
 
 // @f4 0x1402de160
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint_BGSSoundDescriptorForm {
 struct Accessor
 {
     void* unk00;
@@ -3138,7 +3111,6 @@ void** BSTScatterTableDefaultKVStorage_QValue_uint_BGSSoundDescriptorForm(Access
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint_BGSSoundDescriptorForm
 
 // @f4 0x1402de170
 namespace ns_BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm {
@@ -3156,16 +3128,12 @@ uint8_t* BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm(Object* object)
 }   // namespace ns_BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm
 
 // @f4 0x1402de180
-namespace ns_BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QValue {
 // Returns the object itself.
 void* BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QValue(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x1402de190
-namespace ns_BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QValue {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QValue(void* self) { return self; }
-}   // namespace ns_BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QValue
 
 // @f4 0x1402de1a0
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -3524,7 +3492,6 @@ void BSTArrayInternal_SwapItems_BSTTuple_unsigned_int_BGSKeyword_16_Swap(Arg* a,
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_unsigned_int_BGSKeyword_16_Swap
 
 // @f4 0x1429c0dd0
-namespace ns_init_sSoundKeywordMappingFactory {
 extern void* sSoundKeywordMappingFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -3537,4 +3504,3 @@ void init_sSoundKeywordMappingFactory()
 	sSoundKeywordMappingFactory = ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_vftable;
 	atexit_atonexit(atexit_sSoundKeywordMappingFactory);
 }
-}   // namespace ns_init_sSoundKeywordMappingFactory

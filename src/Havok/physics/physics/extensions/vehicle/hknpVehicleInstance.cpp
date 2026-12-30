@@ -1579,7 +1579,6 @@ void hknpVehicleInstance::updateWheels(float deltaTime, const hknpVehicleWheelCo
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141f98d40
-namespace ns_hknpVehicleInstance_updateDriverInput {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64_t filteredDriverInputInfo)
@@ -1590,10 +1589,8 @@ void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64
   *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool = *(uint8_t *)(filteredDriverInputInfo + 0xd);
   return;
 }
-}   // namespace ns_hknpVehicleInstance_updateDriverInput
 
 // @f4 0x141f98f20
-namespace ns_hknpVehicleInstance_updateTransmission {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int64_t transmissionInfo)
@@ -1613,7 +1610,6 @@ void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int6
   *(uint32_t *)&((fields::hknpVehicleInstance *)self)->m_clutchDelayCountdown = *(uint32_t *)(transmissionInfo + 0x14);
   return;
 }
-}   // namespace ns_hknpVehicleInstance_updateTransmission
 
 // @f4 0x141f98fb0
 namespace ns_hknpVehicleInstance_updateEngine {
@@ -5684,7 +5680,6 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide
 
 // @f4 0x141f9b940
-namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -5718,7 +5713,6 @@ LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable*
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_reserve
 
 // @f4 0x141f9b990
 namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize {

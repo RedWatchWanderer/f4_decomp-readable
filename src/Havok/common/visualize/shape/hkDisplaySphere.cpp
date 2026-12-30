@@ -11,7 +11,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x1419280f0
-namespace ns_hkDisplaySphere_ctor {
 struct Pair16
 {
     uint64_t low;
@@ -78,7 +77,6 @@ Object* hkDisplaySphere_ctor(Object* object, const __m128* vec, uint32_t value)
     shape->field30 = *vec;
     return object;
 }
-}   // namespace ns_hkDisplaySphere_ctor
 
 // @f4 0x1419281a0
 namespace ns_hkDisplaySphere_buildGeometry {

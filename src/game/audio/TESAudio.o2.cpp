@@ -77,7 +77,6 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(RefCounted* se
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio
 
 // @f4 0x140c9e140
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Remove {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
@@ -96,7 +95,6 @@ void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_
     entries->MoveItems(items, first, first + count, remaining, 0x8);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Remove
 
 // @f4 0x140c9e1c0
 namespace ns_BSTArray_Remove_TESAudio {
@@ -631,7 +629,6 @@ void BSTArray_RemoveFast_MenuModeCounterChangedEvent(void* storage, uint32_t fir
 }   // namespace ns_BSTArray_RemoveFast_MenuModeCounterChangedEvent
 
 // @f4 0x140c9e770
-namespace ns_BSTArray_RemoveFast_TESAudio {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -682,7 +679,6 @@ Iterator Array::BSTArray_RemoveFast_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTAr
     BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveFast_TESAudio
 
 // @f4 0x140c9e7e0
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTSmartPointerIntrusiveRefCount_uint {
@@ -816,7 +812,6 @@ void* BSTScatterTableBase_RemoveImpl_CategoryDuckingType(UnkMap* map, const uint
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CategoryDuckingType
 
 // @f4 0x140c9ea30
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF {
 // BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF: variadic wrapper that forwards its arguments as a va_list.
 void BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
@@ -826,10 +821,8 @@ void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(void* target, con
     va_start(args, format);
     BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140c9ea80
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x80];
     char* data;
@@ -884,7 +877,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     }
     return slen != 0;
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140c9ec00
 namespace ns_BSTScatterTableKernel_SetAt_BSSoundHandle_BSTScatterTableHeapAllocator {
@@ -1589,7 +1581,6 @@ void BSTScatterTableBase_SetAtImpl_TESAudio_6(HashMap_140c9fb00* map, const uint
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESAudio_6
 
 // @f4 0x140c9fb90
-namespace ns_NonDialogSubCategory_SetCategoryAttenuation {
 // Reasoned: six 16-bit slots at 0x10; sets one when the index is in range.
 struct NonDialogSubCategory_SetCategoryAttenuation_Object
 {
@@ -1604,18 +1595,14 @@ void NonDialogSubCategory_SetCategoryAttenuation_Object::NonDialogSubCategory_Se
     if (index < 6)
         slots[(uint32_t)index] = value;
 }
-}   // namespace ns_NonDialogSubCategory_SetCategoryAttenuation
 
 // @f4 0x140c9fba0
-namespace ns_NonDialogSubCategory_SetCategoryFrequency {
 // Does nothing (an empty override or callback).
 void NonDialogSubCategory_SetCategoryFrequency()
 {
 }
-}   // namespace ns_NonDialogSubCategory_SetCategoryFrequency
 
 // @f4 0x140c9fbb0
-namespace ns_NonDialogSubCategory_SetCategoryMute {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t abExclusive)
 {
@@ -1625,10 +1612,8 @@ void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t a
     }
     *reinterpret_cast<uint8_t*>((self + 0x1F)) = abMuted;
 }
-}   // namespace ns_NonDialogSubCategory_SetCategoryMute
 
 // @f4 0x140c9fbc0
-namespace ns_NonDialogSubCategory_SetCategoryPaused {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void NonDialogSubCategory_SetCategoryPaused(char* self, uint8_t abPaused, uint8_t abExclusive)
 {
@@ -1638,18 +1623,14 @@ void NonDialogSubCategory_SetCategoryPaused(char* self, uint8_t abPaused, uint8_
     }
     *reinterpret_cast<uint8_t*>((self + 0x1D)) = abPaused;
 }
-}   // namespace ns_NonDialogSubCategory_SetCategoryPaused
 
 // @f4 0x140c9fbd0
-namespace ns_NonDialogSubCategory_SetCategoryVolume {
 // Does nothing (an empty override or callback).
 void NonDialogSubCategory_SetCategoryVolume()
 {
 }
-}   // namespace ns_NonDialogSubCategory_SetCategoryVolume
 
 // @f4 0x140c9fbe0
-namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_SetCooldownMS {
 // The state the setter stores into.
 struct UnkState_140c9fbe0 {
     int32_t unk00;  // +0x00
@@ -1661,10 +1642,8 @@ void TESAudio_VoiceCategoryMgmt_DuckingModeManager_SetCooldownMS(UnkState_140c9f
 {
     state->unk08 = value;
 }
-}   // namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_SetCooldownMS
 
 // @f4 0x140c9fbf0
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SetLength {
 struct Object_141d306b0 {
     char unk00[0x88];
     unsigned short width;   // 18
@@ -1676,10 +1655,8 @@ void BSStringT_char_128_FixedLengthMemoryManagementPol_SetLength(Object_141d306b
 {
     object->width = (unsigned short)(width <= 0xffff ? width : 0xffff);
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SetLength
 
 // @f4 0x140c9fc10
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength {
 // Reasoned: a 16-bit count at 0x8a, clamped.
 struct BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object
 {
@@ -1693,7 +1670,6 @@ void BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object::BSSt
 {
     count = (uint16_t)(value <= 0xFFFF ? value : 0xFFFF);
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength
 
 // @f4 0x140c9fc30
 namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_SetSize {
@@ -2068,7 +2044,6 @@ void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(BSActiveTimeState* sta
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update
 
 // @f4 0x140ca0310
-namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal {
 struct Arg1;
 struct Object;
 
@@ -2093,7 +2068,6 @@ void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1
 	unsigned __int64 v1 = clampAttenDecibels;
 	apThis->u20 = (unsigned short)v1;
 }
-}   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal
 
 // @f4 0x140ca0340
 
@@ -2185,7 +2159,6 @@ void UpdateHeartbeatSound(float afHealthRatio, BSSoundHandle& arHandle)
 } // namespace
 
 // @f4 0x140ca0490
-namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF {
 struct BSString {
     uint8_t inlineBuf[0x80];
     char* data;
@@ -2232,17 +2205,14 @@ int BSString::Format(char* fmt, va_list args) {
     }
     return r;
 }
-}   // namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x142a99640
-namespace ns_init_TESAudio_DuckingMgmt_InstancedIni_IILookupLock {
 extern int TESAudio_DuckingMgmt_InstancedIni_IILookupLock_uiLockCount;
 
 void init_TESAudio_DuckingMgmt_InstancedIni_IILookupLock()
 {
     TESAudio_DuckingMgmt_InstancedIni_IILookupLock_uiLockCount = 0;
 }
-}   // namespace ns_init_TESAudio_DuckingMgmt_InstancedIni_IILookupLock
 
 // @f4 0x142a99650
 namespace ns_init_TESAudio_DuckingMgmt_InstancedIni_IILookupMap {
@@ -2257,7 +2227,6 @@ void init_TESAudio_DuckingMgmt_InstancedIni_IILookupMap()
 }   // namespace ns_init_TESAudio_DuckingMgmt_InstancedIni_IILookupMap
 
 // @f4 0x142a99660
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESAudio {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2270,7 +2239,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESAudio
 
 // @f4 0x142a996b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio {
@@ -2345,14 +2313,12 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio
 
 // @f4 0x142a99710
-namespace ns_init_AcousticChildLock {
 extern int AcousticChildLock_uiLockCount;
 
 void init_AcousticChildLock()
 {
     AcousticChildLock_uiLockCount = 0;
 }
-}   // namespace ns_init_AcousticChildLock
 
 // @f4 0x142a99720
 namespace ns_init_AcousticChildMarkerMap {
@@ -2379,14 +2345,12 @@ void init_TESAudio_DuckingMgmt_ActiveDuckingTypes()
 }   // namespace ns_init_TESAudio_DuckingMgmt_ActiveDuckingTypes
 
 // @f4 0x142a99740
-namespace ns_init_AllAudioPauseLock {
 extern int AllAudioPauseLock_uiLockCount;
 
 void init_AllAudioPauseLock()
 {
     AllAudioPauseLock_uiLockCount = 0;
 }
-}   // namespace ns_init_AllAudioPauseLock
 
 // @f4 0x142a99750
 namespace ns_init_MenuModeHandler_AudioIgnoresMenu {
@@ -2506,7 +2470,6 @@ void init_TESAudio_DuckingMgmt_DuckingLock()
 }   // namespace ns_init_TESAudio_DuckingMgmt_DuckingLock
 
 // @f4 0x142a99860
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESAudio {
 extern unsigned char EmptyIdentifierSC_TESAudio[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2514,7 +2477,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESAudio()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESAudio, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESAudio
 
 // @f4 0x142a99870
 namespace ns_init_TESAudio_DuckingMgmt_HighlightAttenSettings {
@@ -2725,24 +2687,20 @@ void init_TESAudio_SnapTransitionM()
 }   // namespace ns_init_TESAudio_SnapTransitionM
 
 // @f4 0x142a99a80
-namespace ns_init_TESAudio_SnapshotLock {
 extern int TESAudio_SnapshotLock_at_4;
 
 void init_TESAudio_SnapshotLock()
 {
     TESAudio_SnapshotLock_at_4 = 0;
 }
-}   // namespace ns_init_TESAudio_SnapshotLock
 
 // @f4 0x142a99a90
-namespace ns_init_SpaceLock {
 extern int SpaceLock_uiLockCount;
 
 void init_SpaceLock()
 {
     SpaceLock_uiLockCount = 0;
 }
-}   // namespace ns_init_SpaceLock
 
 // @f4 0x142a99aa0
 namespace ns_init_TESAudio_VoiceCategoryMgmt_SpeakingA {
@@ -2776,14 +2734,12 @@ void init_TESAudio_VoiceCategoryMgmt_SpeakingA()
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_SpeakingA
 
 // @f4 0x142a99b00
-namespace ns_init_TESAudio_VoiceCategoryMgmt_SpeechLock {
 extern int TESAudio_VoiceCategoryMgmt_SpeechLock_uiLockCount;
 
 void init_TESAudio_VoiceCategoryMgmt_SpeechLock()
 {
     TESAudio_VoiceCategoryMgmt_SpeechLock_uiLockCount = 0;
 }
-}   // namespace ns_init_TESAudio_VoiceCategoryMgmt_SpeechLock
 
 // @f4 0x142a99b10
 namespace ns_init_PlayerOPMMgr_TheHotloadRefresher {
@@ -2957,7 +2913,6 @@ void InitINISetting_fRegionLoopFadeOutTime_Audio()
 }   // namespace ns_init_fRegionLoopFadeOutTime
 
 // @f4 0x142a9a410
-namespace ns_init_fRegionUpdateTimeSecC {
 extern float fSecondsPerMillisecondC_TESAudio;
 extern float real_43fa0000;
 extern float fRegionUpdateTimeSecC;
@@ -2966,7 +2921,6 @@ void init_fRegionUpdateTimeSecC()
 {
 	fRegionUpdateTimeSecC = real_43fa0000 * fSecondsPerMillisecondC_TESAudio;
 }
-}   // namespace ns_init_fRegionUpdateTimeSecC
 
 // @f4 0x142a9a4a0
 namespace ns_init_Movement_Constants_fSmallAngleS_TESAudio {
@@ -3065,7 +3019,6 @@ void InitINISetting_fVoiceCategoryChangeFadeSecs_Audio()
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fVoiceCategoryChangeFadeSecs
 
 // @f4 0x142a9a630
-namespace ns_init_hCurrentSpaceRef {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int hCurrentSpaceRef;
 
@@ -3073,7 +3026,6 @@ void init_hCurrentSpaceRef()
 {
 	hCurrentSpaceRef = BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_init_hCurrentSpaceRef
 
 // @f4 0x142a9a640
 namespace ns_init_uAudioThreadSleepTimeGameMode {
@@ -3214,7 +3166,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESAudio()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESAudio
 
 // @f4 0x142bd6520
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAudio {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3229,7 +3180,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAudio
 
 // @f4 0x142bd6580
 namespace ns_atexit_TESAudio_DuckingMgmt_InstancedIni_IILookupMap {

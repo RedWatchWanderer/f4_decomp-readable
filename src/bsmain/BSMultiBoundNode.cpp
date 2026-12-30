@@ -98,7 +98,6 @@ uint32_t BSMultiBoundNode_CopyMembers(uint64_t self, uint64_t pDest, uint64_t ar
 }   // namespace ns_BSMultiBoundNode_CopyMembers
 
 // @f4 0x141cd8560
-namespace ns_BSMultiBoundNode_LoadBinary {
 uint64_t NiNode_LoadBinary();
 uint64_t NiStream_ReadLinkID(uint64_t);
 class DispatchInterface141cd8560_3d {
@@ -124,7 +123,6 @@ uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, uint64_t arStream)
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult3);
     return callResult3;
 }
-}   // namespace ns_BSMultiBoundNode_LoadBinary
 
 // @f4 0x141cd85c0
 namespace ns_BSMultiBoundNode_LinkObject {
@@ -169,7 +167,6 @@ uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
 }   // namespace ns_BSMultiBoundNode_LinkObject
 
 // @f4 0x141cd8620
-namespace ns_BSMultiBoundNode_RegisterStreamables {
 extern "C" bool NiNode_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141cd8620 {
@@ -189,7 +186,6 @@ extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* 
     fn(obj, arg);
     return true;
 }
-}   // namespace ns_BSMultiBoundNode_RegisterStreamables
 
 // @f4 0x141cd8670
 namespace ns_BSMultiBoundNode_SaveBinary {
@@ -456,14 +452,12 @@ BSMultiBoundNode::~BSMultiBoundNode() throw()
 }   // namespace ns_BSMultiBoundNode_dtor
 
 // @f4 0x141cd8880
-namespace ns_BSMultiBoundNode_IsMultiBoundNode {
 class BSMultiBoundRoom;
 
 BSMultiBoundRoom* BSMultiBoundNode_IsMultiBoundNode(BSMultiBoundRoom* self)
 {
     return self;
 }
-}   // namespace ns_BSMultiBoundNode_IsMultiBoundNode
 
 // @f4 0x141cd8a20
 namespace ns_BSMultiBoundNode_UpdateWorldBound {
@@ -895,7 +889,6 @@ void CreateNS_BSMultiBoundNode_Create(void)
 }   // namespace ns_CreateNS_BSMultiBoundNode_Create
 
 // @f4 0x141cd8e30
-namespace ns_NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType {
 // Writes a 4-byte value from a_data through virtual 0x28 and advances the stream position by the bytes written.
 
 class Stream141cd8e30
@@ -917,10 +910,8 @@ void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(co
 {
 	position += Write(a_data, 4);
 }
-}   // namespace ns_NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType
 
 // @f4 0x141cd8e50
-namespace ns_NiBinaryStreamSaveEnum_BSCullingProcess_BSCPCullingType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -934,10 +925,8 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_BSCullingProcess_BSCPCullingType
 
 // @f4 0x141cd8e70
-namespace ns_NiStreamLoadEnum_BSCullingProcess_BSCPCullingType {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -963,7 +952,6 @@ void Reader::NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_BSCullingProcess_BSCPCullingType
 
 // @f4 0x141cd8ea0
 namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType {
@@ -1106,14 +1094,12 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 }
 
 // @f4 0x141cd8fb0
-namespace ns_BSMultiBoundNode_QCullingMode {
 struct Obj {
     char m_pad[0x148];
     int m_value;
 };
 
 int BSMultiBoundNode_QCullingMode(Obj* self) { return self->m_value; }
-}   // namespace ns_BSMultiBoundNode_QCullingMode
 
 // @f4 0x142af4df0
 namespace ns_init_BSMultiBoundNode_ms_RTTI {

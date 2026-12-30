@@ -8,7 +8,6 @@
 #include "BSTArray.h"
 
 // @f4 0x141cd5a70
-namespace ns_BSParticleSystemManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -44,4 +43,3 @@ public:
 BSParticleSystemManager::BSParticleSystemManager() : NiNode(0)
 {
 }
-}   // namespace ns_BSParticleSystemManager_ctor

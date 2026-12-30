@@ -10,11 +10,9 @@ void fr2Error()
 }
 
 // @f4 0x1429367b0
-namespace ns_fr2Assert {
 typedef uint64_t code_t(...);
 
 void fr2Assert(void)
 {
   return;
 }
-}   // namespace ns_fr2Assert

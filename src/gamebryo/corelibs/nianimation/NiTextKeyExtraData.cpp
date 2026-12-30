@@ -16,7 +16,6 @@ void NiTextKeyExtraData_LinkObject(void)
 }
 
 // @f4 0x141c46b00
-namespace ns_NiTextKeyExtraData_RegisterStreamables {
 // Validates the owner before iterating.  src: reasoned name
 extern "C" bool NiExtraData_RegisterStreamables(void* self, void* arg2);
 // Applies arg2 to one element.  src: reasoned name
@@ -45,10 +44,8 @@ bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
         NiTextKey_RegisterStreamables(&self->data[i], stream);
     return true;
 }
-}   // namespace ns_NiTextKeyExtraData_RegisterStreamables
 
 // @f4 0x141c46b70
-namespace ns_NiTextKeyExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -116,7 +113,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
         NiTextKey_SaveBinary(&data->keys[i], stream);
     }
 }
-}   // namespace ns_NiTextKeyExtraData_SaveBinary
 
 // @f4 0x141c46d50
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -317,7 +313,6 @@ bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
 }
 
 // @f4 0x141c46fe0
-namespace ns_NiTextKeyExtraData_SetKeys {
 struct Record
 {
     unsigned __int64 field00, field08, field10;
@@ -332,10 +327,8 @@ void SetRecordValueAndPointer(Record* record, void* object, unsigned int value)
     record->value = value;
     record->object = object;
 }
-}   // namespace ns_NiTextKeyExtraData_SetKeys
 
 // @f4 0x141c46ff0
-namespace ns_NiTextKey_SetTime {
 struct Self {
     float value;
 };
@@ -345,7 +338,6 @@ void NiTextKey_SetTime(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiTextKey_SetTime
 
 // @f4 0x142af1d10
 struct TypeRegistration;

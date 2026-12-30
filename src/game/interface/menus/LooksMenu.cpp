@@ -33,7 +33,6 @@
 #include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b3bab0
-namespace ns_LooksMenu_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -47,10 +46,8 @@ PairB220* LooksMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_LooksMenu_lambda_3763db3e_ctor
 
 // @f4 0x140b3bad0
-namespace ns_LooksMenu_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,10 +70,8 @@ bool HolderStub::LooksMenu_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_LooksMenu_lambda_3763db3e_operator_call
 
 // @f4 0x140b3bb10
-namespace ns_LooksMenu_lambda_3917b636_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
 void* LooksMenu_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
@@ -84,7 +79,6 @@ void* LooksMenu_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* a3,
     *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
-}   // namespace ns_LooksMenu_lambda_3917b636_ctor
 
 // @f4 0x140b3bb20
 namespace ns_LooksMenu_lambda_3917b636_operator_call {
@@ -121,7 +115,6 @@ bool LooksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }   // namespace ns_LooksMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b3bc00
-namespace ns_LooksMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -145,10 +138,8 @@ int LooksMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_LooksMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x140b3bc60
-namespace ns_LooksMenu_lambda_8070c6ed_operator_call {
 // LooksMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -178,7 +169,6 @@ uint32_t Callback::LooksMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_
     }
     return 1;
 }
-}   // namespace ns_LooksMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x140b3bca0
 namespace ns_LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset {
@@ -546,7 +536,6 @@ void LooksInputRepeatHandler::SetBumpersRepeat(bool abVal)
 }   // namespace ns_LooksInputRepeatHandler_SetBumpersRepeat
 
 // @f4 0x140b3e2c0
-namespace ns_LooksMenu_ShouldHandleEvent {
 struct StateRequest
 {
     uint64_t unk00;
@@ -574,10 +563,8 @@ bool LooksMenu_ShouldHandleEvent(void* unused, StateRequest* request)
     }
     return true;
 }
-}   // namespace ns_LooksMenu_ShouldHandleEvent
 
 // @f4 0x140b3ef50
-namespace ns_LooksMenu_ProcessEvent {
 extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueLooksMenuPick(void*);
@@ -587,10 +574,8 @@ int LooksMenu_ProcessEvent()
     TaskQueueInterface_QueueLooksMenuPick(TaskQueueInterface_pInstance);
     return 0;
 }
-}   // namespace ns_LooksMenu_ProcessEvent
 
 // @f4 0x140b3ef70
-namespace ns_LooksMenu_MapCodeObjectFunctions {
 // Registers the character editing menu's script callbacks by name, each with its own index.
 
 struct CharacterMenu;
@@ -639,7 +624,6 @@ void LooksMenu_MapCodeObjectFunctions(CharacterMenu* menu)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ClearPickData", 37);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "WeightPointChange", 38);
 }
-}   // namespace ns_LooksMenu_MapCodeObjectFunctions
 
 // @f4 0x140b41160
 namespace ns_LooksMenu_CommitCharacterPresetChange {
@@ -2381,7 +2365,6 @@ int BSTHashMapBase_CopyKV_operator_call_BGSHeadPart(void* apArg1)
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart
 
 // @f4 0x140b44440
-namespace ns_LooksMenuUtils_ChangePresetConfirmCallback_operator_call {
 void LooksMenu_CommitCharacterPresetChange(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -2393,7 +2376,6 @@ void LooksMenuUtils_ChangePresetConfirmCallback_operator_call(char* arg0, uint8_
         LooksMenu_CommitCharacterPresetChange(value2, value1);
     }
 }
-}   // namespace ns_LooksMenuUtils_ChangePresetConfirmCallback_operator_call
 
 // @f4 0x140b44540
 namespace ns_BSTEventSink_ChargenCharacterUpdateEvent_scalar_deleting_dtor {
@@ -2429,7 +2411,6 @@ void* ScalarDeletingDestructor(BSTEventSink<ChargenCharacterUpdateEvent>* object
 }   // namespace ns_BSTEventSink_ChargenCharacterUpdateEvent_scalar_deleting_dtor
 
 // @f4 0x140b44590
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2451,7 +2432,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType(void** self, uint32
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType
 
 // @f4 0x140b445e0
 namespace ns_BGSChargenUtils_scalar_deleting_dtor {
@@ -2689,7 +2669,6 @@ void* ScalarDeletingDestructor(LooksInputRepeatHandler* object, unsigned int fla
 }   // namespace ns_LooksInputRepeatHandler_scalar_deleting_dtor
 
 // @f4 0x140b44860
-namespace ns_LooksMenu_scalar_deleting_dtor {
 extern "C" void LooksMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -2709,7 +2688,6 @@ void *ObjectStub::LooksMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_LooksMenu_scalar_deleting_dtor
 
 // @f4 0x140b448a0
 namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent {
@@ -2884,23 +2862,18 @@ void BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b44cb0
-namespace ns_BSTArray_DestructItems_ChargenCharacterUpdateEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ChargenCharacterUpdateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_ChargenCharacterUpdateEvent
 
 // @f4 0x140b44cc0
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b44cd0
-namespace ns_BSTScatterTableBase_EndImpl_BGSHeadPart {
 struct SourceContainer
 {
     uint8_t unk00[0x20];
@@ -2932,7 +2905,6 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer
     out_result->field_0x08 = 0;
     return out_result;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_BGSHeadPart
 
 // @f4 0x140b44d00
 namespace ns_BGSChargenUtils_GetHairColor {
@@ -3055,14 +3027,12 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSHeadPart(Entry* a_begin, Entry* a_en
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSHeadPart
 
 // @f4 0x140b44dc0
-namespace ns_IDEvent_HasIDCode {
 class IDEvent;
 
 bool IDEvent_HasIDCode(const IDEvent*)
 {
     return true;
 }
-}   // namespace ns_IDEvent_HasIDCode
 
 // @f4 0x140b44dd0
 namespace ns_InputEvent_HasIDCode {
@@ -3423,7 +3393,6 @@ void* UserEvents_QUp()
 }   // namespace ns_UserEvents_QUp
 
 // @f4 0x140b45630
-namespace ns_IDEvent_QUserEvent {
 struct TargetStruct {
     uint8_t unk00[0x34];
     uint8_t flag_34;
@@ -3440,7 +3409,6 @@ extern "C" void* IDEvent_QUserEvent(TargetStruct* self) {
     }
     return (void*)((uintptr_t)self + 0x28);
 }
-}   // namespace ns_IDEvent_QUserEvent
 
 // @f4 0x140b45650
 namespace ns_InputEvent_QUserEvent {
@@ -3654,7 +3622,6 @@ void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t fir
 }   // namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent
 
 // @f4 0x140b459f0
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3668,7 +3635,6 @@ void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast(void*
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140b45a50
 namespace ns_LooksMenuEventHelper_SendEvent {
@@ -3931,7 +3897,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 }
 
 // @f4 0x142a84b90
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LooksMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3944,7 +3909,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LooksMenu
 
 // @f4 0x142a84be0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {
@@ -4082,7 +4046,6 @@ void InitializeBDoNotInterruptFixedString()
 }   // namespace ns_init_DoNotInterruptSC
 
 // @f4 0x142a84d00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu {
 extern unsigned char EmptyIdentifierSC_LooksMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4090,7 +4053,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LooksMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu
 
 // @f4 0x142a84d10
 namespace ns_init_LooksMenuUtils_FaceRegionPickMask {
@@ -4332,7 +4294,6 @@ void init_bhkConvert_vHk2BSScaleSC_LooksMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LooksMenu
 
 // @f4 0x142bcc960
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4347,7 +4308,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu
 
 // @f4 0x142bcc9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {

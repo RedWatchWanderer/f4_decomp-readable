@@ -150,13 +150,11 @@ void* MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType()
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType
 
 // @f4 0x14253f2e0
-namespace ns_MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType {
 // Virtual slot 2: the loaded-area monitor's stage index.
 unsigned char MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType()
 {
     return 0x11;
 }
-}   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType
 
 // @f4 0x14253f2f0
 // Returns a small constant stage index.
@@ -696,7 +694,6 @@ MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedA
 
 // @f4 0x14253fb70
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -707,7 +704,6 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3cf40
@@ -763,7 +759,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentLoadedAre
 }
 
 // @f4 0x142c03420
-namespace ns_atexit_autoRegisterMovementPathManagerAgentLoadedAreaMonitor {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -773,7 +768,6 @@ void atexit_autoRegisterMovementPathManagerAgentLoadedAreaMonitor()
 {
     autoRegisterMovementPathManagerAgentLoadedAreaMonitor = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x142c03430
 namespace ns_atexit_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType_typeString {

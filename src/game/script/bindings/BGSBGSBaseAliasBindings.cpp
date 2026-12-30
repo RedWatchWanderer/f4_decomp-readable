@@ -13,7 +13,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1413a5640
-namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -33,10 +32,8 @@ int BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call(void* self, Closable21
     }
     return 1;
 }
-}   // namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call
 
 // @f4 0x1413a5670
-namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -56,7 +53,6 @@ int BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl
 
 // @f4 0x1413a56a0
 namespace ns_GameScript_mem_Alias_StartObjectProfiling {
@@ -195,7 +191,6 @@ void ProfileSource::GameScript_mem_Alias_StopObjectProfiling(unsigned int a_stac
 }   // namespace ns_GameScript_mem_Alias_StopObjectProfiling
 
 // @f4 0x1413a5840
-namespace ns_GameScript_BindBGSBaseAliasTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -205,7 +200,6 @@ void GameScript_BindBGSBaseAliasTypeToScript(Holder* holder)
 {
     holder->sink->Report(160, "Alias");
 }
-}   // namespace ns_GameScript_BindBGSBaseAliasTypeToScript
 
 // @f4 0x1413a5860
 namespace ns_GameScript_BindBGSBaseAliasToScript {
@@ -920,7 +914,6 @@ bool BSScript_NativeFunction0_BGSBaseAlias_void_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_BGSBaseAlias_void_HasStub
 
 // @f4 0x1413a6330
-namespace ns_BSScript_SelfTraits_BGSBaseAlias_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSBaseAlias_IsValid();
@@ -932,7 +925,6 @@ bool NiObject::BSScript_SelfTraits_BGSBaseAlias_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSBaseAlias_IsValid
 
 // @f4 0x1413a6340
 namespace ns_BSScript_NativeFunction0_BGSBaseAlias_TESQuest_MarshallAndDispatch {

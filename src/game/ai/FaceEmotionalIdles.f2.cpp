@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x1409c1820
-namespace ns_BlendInHelper {
 // src: PC_PDB_2019 0x1409c1820
 extern float* state_pStateDataA;
 namespace
@@ -77,4 +76,3 @@ StateTransitionResult BlendInHelper(float* apCurrentValues, InternalInstanceData
     return eResult;
 }
 }
-}   // namespace ns_BlendInHelper

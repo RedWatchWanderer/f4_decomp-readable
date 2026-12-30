@@ -14,7 +14,6 @@
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_BSShaderUtil_RenderSceneDeferred {
 // Names and layouts: src: PC_PDB_2019
 #define NIPOINT4_SPECIAL_MEMBERS
 
@@ -1009,5 +1008,4 @@ void BSShaderUtil::RenderSceneDeferred(
 
     apAccumulator->RenderGeometryGroup(18, false);
 }
-}   // namespace ns_BSShaderUtil_RenderSceneDeferred
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")

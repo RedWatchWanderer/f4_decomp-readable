@@ -171,7 +171,6 @@ uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t self)
 }   // namespace ns_BSTempEffectGeometryDecal_GetWaitingOnCSWrite
 
 // @f4 0x140731f90
-namespace ns_BSTempEffectGeometryDecal_Get3D {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -187,7 +186,6 @@ struct UnkObject {
 void* BSTempEffectGeometryDecal_Get3D(UnkObject* self) {
     return self->unk40;
 }
-}   // namespace ns_BSTempEffectGeometryDecal_Get3D
 
 // @f4 0x140731fa0
 namespace ns_BSTempEffectGeometryDecal_StartFading {
@@ -1488,7 +1486,6 @@ uint32_t BSTempEffectGeometryDecal::GetType()
 }   // namespace ns_BSTempEffectGeometryDecal_GetType
 
 // @f4 0x140733f60
-namespace ns_FixedStrings_QDecal {
 // src: reasoned name
 
 extern unsigned char FixedStrings_strDecal[];
@@ -1497,10 +1494,8 @@ void* FixedStrings_QDecal()
 {
     return FixedStrings_strDecal;
 }
-}   // namespace ns_FixedStrings_QDecal
 
 // @f4 0x140733f70
-namespace ns_BSEffectShaderProperty_SetClampMode {
 struct Inner {
     char pad[0xb4];
     uint8_t value;
@@ -1515,15 +1510,12 @@ struct Obj {
 void Obj::BSEffectShaderProperty_SetClampMode(uint8_t v) {
     inner->value = v;
 }
-}   // namespace ns_BSEffectShaderProperty_SetClampMode
 
 // @f4 0x140733f80
-namespace ns_NiAVObject_SetWorldScale {
 void NiAVObject_SetWorldScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xac) = value;
 }
-}   // namespace ns_NiAVObject_SetWorldScale
 
 // @f4 0x140733f90
 namespace ns_DirectX_XMConvertVectorUIntToFloat {
@@ -1561,7 +1553,6 @@ namespace DirectX
 }   // namespace ns_DirectX_XMConvertVectorUIntToFloat
 
 // @f4 0x140733fd0
-namespace ns_DirectX_XMLoadFloat3 {
 // src: Gamebryo NiPoint3
 struct LocalNiPoint3
 {
@@ -1574,7 +1565,6 @@ __m128 DirectX_XMLoadFloat3(const LocalNiPoint3& p)
     __m128 xy = _mm_unpacklo_ps(_mm_load_ss(&p.x), _mm_load_ss(&p.y));
     return _mm_movelh_ps(xy, _mm_load_ss(&p.z));
 }
-}   // namespace ns_DirectX_XMLoadFloat3
 
 // @f4 0x140734220
 namespace ns_DirectX_PackedVector_XMStoreHalf2 {
@@ -1665,7 +1655,6 @@ void init_BSTempEffectGeometryDecal_ms_RTTI()
 }   // namespace ns_init_BSTempEffectGeometryDecal_ms_RTTI
 
 // @f4 0x142a63f80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectGeometryDecal {
 extern unsigned char EmptyIdentifierSC_BSTempEffectGeometryDecal[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1673,7 +1662,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectGeometryDecal()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectGeometryDecal, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectGeometryDecal
 
 // @f4 0x142a63ff0
 namespace ns_init_sSkinnedDecalTempEffectFactory {

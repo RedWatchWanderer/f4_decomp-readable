@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14083d820
-namespace ns_VATSCamera_BaseCamera_Update {
 struct Point {
     float x, y, z;
 
@@ -171,4 +170,3 @@ void Camera::VATSCamera_BaseCamera_Update(float delta) {
 
     current.set(view);
 }
-}   // namespace ns_VATSCamera_BaseCamera_Update

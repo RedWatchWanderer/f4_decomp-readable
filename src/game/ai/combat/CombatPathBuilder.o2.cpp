@@ -14,7 +14,6 @@
 // @f4 0x1411e3880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatPathBuilder_FindCloseEdges {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -321,6 +320,5 @@ bool CombatPathBuilder::FindCloseEdges(BSPathingLocation& arLocation, float afRa
         potentialNavmeshArray, afRadius, arEdgeArray);
     return found;
 }
-}   // namespace ns_CombatPathBuilder_FindCloseEdges
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

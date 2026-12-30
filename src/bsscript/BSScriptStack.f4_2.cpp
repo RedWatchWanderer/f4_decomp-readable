@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x1427074b0
-namespace ns_BSScript_BuildUnlinkedFunction {
 // The engine's interned string handle.  src: modding community
 class BSFixedString
 {
@@ -167,4 +166,3 @@ bool Binder::BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result*
     }
     return result;
 }
-}   // namespace ns_BSScript_BuildUnlinkedFunction

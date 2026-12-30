@@ -6,7 +6,6 @@
 
 // @f4 0x1416d06e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_StreamContactSolver_solvePairNormals_0_1_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Havok 2014.1 contact solver types, as far as this function needs them.
@@ -280,5 +279,4 @@ namespace StreamContactSolver
     // src: PC_PDB_2019 0x1416d06e0
     template void solvePairNormals<0, 1, 1, 1>(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* header, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats);
 }
-}   // namespace ns_StreamContactSolver_solvePairNormals_0_1_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

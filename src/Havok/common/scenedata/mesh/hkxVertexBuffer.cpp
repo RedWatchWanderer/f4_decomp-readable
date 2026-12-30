@@ -349,7 +349,6 @@ void hkxVertexBuffer::copyVertex( const hkxVertexBuffer& other, int vertFrom, in
 }   // namespace ns_hkxVertexBuffer_copyVertex
 
 // @f4 0x141ab53a0
-namespace ns_hkxVertexBuffer_VertexData_clear {
 struct Object;
 
 struct Object
@@ -383,7 +382,6 @@ int hkxVertexBuffer_VertexData_clear(Object* apArg1)
     apArg1->m60 = 0;
     return 0;
 }
-}   // namespace ns_hkxVertexBuffer_VertexData_clear
 
 // @f4 0x141ab53d0
 namespace ns_hkxVertexBuffer_VertexData_setSize {
@@ -500,7 +498,6 @@ void hkxVertexBuffer::operator delete(void* p, size_t nbytes) {
 }   // namespace ns_hkxVertexBuffer_operator_delete
 
 // @f4 0x141ab58a0
-namespace ns_hkArrayBase_unsigned_short_expandBy {
 struct LocalHashSlot;
 struct HashTable;
 
@@ -531,7 +528,6 @@ uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta
     table->size += delta;
     return data + index;
 }
-}   // namespace ns_hkArrayBase_unsigned_short_expandBy
 
 // @f4 0x141ab5990
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy {

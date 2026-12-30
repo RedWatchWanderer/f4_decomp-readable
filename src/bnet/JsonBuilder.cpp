@@ -12,7 +12,6 @@
 #include <cstdarg>
 
 // @f4 0x14260c2a0
-namespace ns_bnet_impl_JsonBuilder_dtor {
 // src: PC_PDB_2019 0x14260c2a0
 // Releases the two owned heap blocks of the request payload and empties them.
 
@@ -63,10 +62,8 @@ RequestData::~RequestData()
 {
 }
 
-}   // namespace ns_bnet_impl_JsonBuilder_dtor
 
 // @f4 0x142674c10
-namespace ns_bnet_impl_JsonBuilder_ctor_char {
 struct FixedString {
     std::vector<char> heapBuf;
     void* extra;
@@ -99,7 +96,6 @@ bnet_impl_JsonBuilder_ctor_char::bnet_impl_JsonBuilder_ctor_char(const char* str
     , stateCapacity(0)
     , stateAllocator(0) {
 }
-}   // namespace ns_bnet_impl_JsonBuilder_ctor_char
 
 // @f4 0x142674c80
 uint64_t * bnet_impl_JsonBuilder_ctor(uint64_t *argument1)
@@ -457,7 +453,6 @@ extern "C" void bnet_impl_JsonBuilder_ArrayEnd(Cls* self)
 }   // namespace ns_bnet_impl_JsonBuilder_ArrayEnd
 
 // @f4 0x142675d20
-namespace ns_bnet_impl_JsonBuilder_IsEmpty {
 struct TargetStruct
 {
     uint8_t unk00[0x18];
@@ -474,10 +469,8 @@ extern "C" bool bnet_impl_JsonBuilder_IsEmpty(TargetStruct* self)
     }
     return true;
 }
-}   // namespace ns_bnet_impl_JsonBuilder_IsEmpty
 
 // @f4 0x142675d50
-namespace ns_bnet_impl_JsonBuilder_IsSeparatorNeeded {
 // One entry of the small array: a 32-bit key and a flag byte.  src: reasoned name
 struct SmallArrayEntry {
     uint32_t m_key;   // +0x00
@@ -508,7 +501,6 @@ uint8_t GetCurrentFlag(const SmallArrayList* self)
         items = self->m_inline;
     return items[self->m_uiCount - 1].m_flag;
 }
-}   // namespace ns_bnet_impl_JsonBuilder_IsSeparatorNeeded
 
 // @f4 0x142675d90
 namespace ns_bnet_impl_JsonBuilder_ObjectBegin_char {

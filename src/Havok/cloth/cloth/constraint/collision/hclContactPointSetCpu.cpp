@@ -18,7 +18,6 @@ uint8_t* InitializeFields0And8And28(uint8_t* fields) {
 }
 
 // @f4 0x141ec3100
-namespace ns_hclContactPointSet_apply {
 // src: PC_PDB_2019 0x141ec3100
 // void hclContactPointSet::apply(hclSimClothInstance*, float) const (Havok/Cloth/.../hclContactPointSetCpu.cpp):
 // pushes every particle with a contact point back out of the contact plane and applies friction to its motion.
@@ -155,4 +154,3 @@ void hclContactPointSet::apply(hclSimClothInstance* simClothInstance, float time
 
     hkMonitorStream::getInstance().timerBegin("Et");
 }
-}   // namespace ns_hclContactPointSet_apply

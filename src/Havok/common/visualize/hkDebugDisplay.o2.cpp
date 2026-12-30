@@ -7,7 +7,6 @@ extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison
 // @f4 0x1418e87f0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkDebugDisplay_displayPlane {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkDebugDisplay
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
@@ -48,6 +47,5 @@ void hkDebugDisplay::displayPlane(const hkVector4f& plane, const hkVector4f& off
     pt1.setMul(size, plane);
     displayArrow(pos, pt1, color, id, tag);
 }
-}   // namespace ns_hkDebugDisplay_displayPlane
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")

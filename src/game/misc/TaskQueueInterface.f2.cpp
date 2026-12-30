@@ -6,7 +6,6 @@
 #include "types/BGSLocation.h"
 
 // @f4 0x140d59480
-namespace ns_TaskQueueInterface_QueueActorKill {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 class NiPoint3 {
@@ -221,4 +220,3 @@ void TaskQueueInterface::QueueActorKill(Actor* __restrict apActor, float afDamag
             TaskUnpackFunc(task);
     }
 }
-}   // namespace ns_TaskQueueInterface_QueueActorKill

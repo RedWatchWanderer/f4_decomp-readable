@@ -117,7 +117,6 @@ void BSBlendTreadTransfInterpolator_dtor(Obj* self) { self->m_value = &BSBlendTr
 }   // namespace ns_BSBlendTreadTransfInterpolator_dtor
 
 // @f4 0x141c2b820
-namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuatTransform {
 class NiObjectNET;
 struct NiQuatTransform;
 
@@ -150,7 +149,6 @@ bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, 
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c2b8a0
 namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
@@ -284,7 +282,6 @@ const NiRTTI* BSBlendTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSBlendTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c2bc60
-namespace ns_BSTreadTransfInterpolator_QDiffLerp {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020;
     float value;
@@ -295,7 +292,6 @@ float BSTreadTransfInterpolator_QDiffLerp(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_BSTreadTransfInterpolator_QDiffLerp
 
 // @f4 0x141c2bc70
 void NiInterpolator_Update();

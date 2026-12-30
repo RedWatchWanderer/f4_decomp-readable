@@ -402,7 +402,6 @@ NiExtraData::~NiExtraData() throw()
 }   // namespace ns_NiExtraData_dtor
 
 // @f4 0x141b966b0
-namespace ns_NiExtraData_GetName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -412,7 +411,6 @@ struct UnkObject {
 void* NiExtraData_GetName(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_NiExtraData_GetName
 
 // @f4 0x141b966c0
 namespace ns_NiExtraData_SetName {
@@ -463,7 +461,6 @@ void NiExtraData_ClearName(void* rcx)
 }
 
 // @f4 0x141b96910
-namespace ns_NiExtraDataContainer_ProcessClone {
 class Argument;
 class Element;
 
@@ -526,7 +523,6 @@ void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
             element->unknown100(source);
     }
 }
-}   // namespace ns_NiExtraDataContainer_ProcessClone
 
 // @f4 0x141b96980
 namespace ns_NiExtraDataContainer_Remove {

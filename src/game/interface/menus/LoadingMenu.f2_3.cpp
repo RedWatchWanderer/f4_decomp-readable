@@ -4,7 +4,6 @@
 #include "types/NiCamera.h"
 
 // @f4 0x14129aef0
-namespace ns_BinarySearch_lambda_b87e4430 {
 extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
 
@@ -75,4 +74,3 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingEval
     }
     return (aMin + aMax) * 0.5f;
 }
-}   // namespace ns_BinarySearch_lambda_b87e4430

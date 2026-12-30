@@ -5,7 +5,6 @@
 #include <cmath>
 
 // @f4 0x141c73bd0
-namespace ns_NiPSysGrowFadeModifier_IsEqual {
 // NiPSysGrowFadeModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and the grow/fade times and generations are the same.
 
@@ -27,10 +26,8 @@ bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFade
 {
 	return NiPSysModifier_IsEqual(self, other) && self->growTime == other->growTime && self->growGeneration == other->growGeneration && self->fadeTime == other->fadeTime && self->baseScale == other->baseScale && self->fadeGeneration == other->fadeGeneration;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_IsEqual
 
 // @f4 0x141c73d90
-namespace ns_NiPSysGrowFadeModifier_Update {
 // Reference: FNV nipsysgrowfademodifier.cpp; target data layout and result adapted.
 extern const float NiPSysModifier_ms_fEpsilon;
 struct Particle {float field0,field4,field8,age,lifeSpan,field14;unsigned short generation,field1a;unsigned int field1c;};
@@ -137,7 +134,6 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, Data* data)
 
     return true;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_Update
 
 // @f4 0x142af3810
 extern float real_3f758559;

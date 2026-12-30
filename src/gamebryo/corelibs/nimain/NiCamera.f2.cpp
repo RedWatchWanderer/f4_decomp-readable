@@ -15,17 +15,14 @@
 #include "types/NiAlphaProperty.h"
 
 // @f4 0x141bac250
-namespace ns_NiCamera_IsEqual {
 // src: FO3 base-plus-float equality reference; target helper and eleven scalar comparison offsets/order recovered independently.
 struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;float field160;float field164;float field168;float field16c;float field170;float field174;float field178;float field17c;float field180;float field184;float field188;float field18c;float field190;float field194;bool NiAVObject_IsEqual(Object*);bool NiCamera_IsEqual(Object*);};
 bool Object::NiCamera_IsEqual(Object* other){if(!NiAVObject_IsEqual(other))return false;if(field160==other->field160&&field164==other->field164&&field168==other->field168&&field16c==other->field16c&&field170==other->field170&&field174==other->field174&&field184==other->field184&&field188==other->field188&&field18c==other->field18c&&field190==other->field190&&field194==other->field194)return true;return false;}
-}   // namespace ns_NiCamera_IsEqual
 
 // @f4 0x141bac740
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiCamera_LookAtWorldPoint {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -159,13 +156,11 @@ bool NiCamera::LookAtWorldPoint(const NiPoint3& kWorldPt, const NiPoint3& kWorld
     UpdateWorldBound();
     return true;
 }
-}   // namespace ns_NiCamera_LookAtWorldPoint
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141bace50
-namespace ns_NiCamera_ScreenSpaceBoundBound {
 struct CameraPoint {
     float x, y, z;
 
@@ -278,7 +273,6 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const Camera
     upper.y = upper.x = 1.0f;
     clip(lower.z, upper.z, 0.0f);
 }
-}   // namespace ns_NiCamera_ScreenSpaceBoundBound
 
 // @f4 0x142aef060
 extern float real_3f758559;

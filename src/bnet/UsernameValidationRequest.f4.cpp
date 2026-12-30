@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14265cd20
-namespace ns_bnet_UsernameValidationRequest_ApplyResponse {
 namespace bnet
 {
     typedef uint64_t ErrorCode;
@@ -98,4 +97,3 @@ bnet::RequestContinuation bnet::UsernameValidationRequest::OnResponse(HttpRespon
     callback->validation.valid = valid;
     return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(result);
 }
-}   // namespace ns_bnet_UsernameValidationRequest_ApplyResponse

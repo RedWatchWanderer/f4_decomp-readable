@@ -66,7 +66,6 @@ unsigned char* hkOffsetOnlyStreamWriter_seekTellSupported(const void* context, u
 }
 
 // @f4 0x141934840
-namespace ns_hkOffsetOnlyStreamWriter_seek {
 struct Gauge
 {
     uint64_t unk00;
@@ -96,10 +95,8 @@ int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value
     gauge->maximum = max;
     return out;
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_seek
 
 // @f4 0x141934890
-namespace ns_hkOffsetOnlyStreamWriter_tell {
 // src: PC_PDB_2019 0x141934890  virtual int hkOffsetOnlyStreamWriter::tell() const
 struct hkOffsetOnlyStreamWriter_tell
 {
@@ -112,7 +109,6 @@ int hkOffsetOnlyStreamWriter_tell::get() const
 {
     return value;
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_tell
 
 // @f4 0x1419348a0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

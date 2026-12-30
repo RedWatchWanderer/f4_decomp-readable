@@ -310,7 +310,6 @@ unsigned char NiBSplineInterpolator_RegisterStreamables(Object* apThis, unsigned
 }   // namespace ns_NiBSplineInterpolator_RegisterStreamables
 
 // @f4 0x141c55af0
-namespace ns_NiBSplineInterpolator_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class SplineBinaryStream {
 public:
@@ -367,7 +366,6 @@ void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& str
     stream.SaveLinkID(interpolator->splineData);
     stream.SaveLinkID(interpolator->basisData);
 }
-}   // namespace ns_NiBSplineInterpolator_SaveBinary
 
 // @f4 0x141c55c40
 namespace ns_NiBSplineInterpolator_dtor {
@@ -558,7 +556,6 @@ void NiBSplineInterpolator_Collapse(NiBSplineColorInterpolator*)
 }
 
 // @f4 0x141c55dd0
-namespace ns_NiBSplineInterpolator_GetData {
 struct Self {
     long long unk00, unk08, unk10, unk18;
     long long value;
@@ -569,7 +566,6 @@ long long NiBSplineInterpolator_GetData(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_NiBSplineInterpolator_GetData
 
 // @f4 0x141c55de0
 
@@ -670,7 +666,6 @@ void NiBSplineInterpolator_GetActiveTimeRangeImpl(Object* apThis, Arg1* apArg1, 
 }   // namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x141c55f30
-namespace ns_NiPointer_NiBSplineBasisData_ctor {
 struct RefObject
 {
     void* m_vtable;
@@ -684,14 +679,11 @@ RefObject** NiPointer_NiBSplineBasisData_ctor(RefObject** slot, RefObject* objec
         _InterlockedIncrement(&object->m_refCount);
     return slot;
 }
-}   // namespace ns_NiPointer_NiBSplineBasisData_ctor
 
 // @f4 0x141c55f50
-namespace ns_NiPointer_NiBSplineData_ctor {
 struct RefObj { void* vt; volatile long refCount; };
 struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
 RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
-}   // namespace ns_NiPointer_NiBSplineData_ctor
 
 // @f4 0x141c55f70
 namespace ns_NiPointer_NiBSplineBasisData_dtor {
@@ -728,7 +720,6 @@ void NiPointer_NiBSplineData_dtor(RefCounted** apObject)
 }   // namespace ns_NiPointer_NiBSplineData_dtor
 
 // @f4 0x141c55fb0
-namespace ns_NiPointer_NiBSplineBasisData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -762,7 +753,6 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
 
     return self;
 }
-}   // namespace ns_NiPointer_NiBSplineBasisData_operator_assign
 
 // @f4 0x141c55ff0
 // src: REASONED; Retains the new reference before releasing the old one.

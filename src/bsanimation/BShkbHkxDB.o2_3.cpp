@@ -38,7 +38,6 @@ void init_DEG_1_BShkbHkxDB()
 }   // namespace ns_init_DEG_1_BShkbHkxDB
 
 // @f4 0x142adf740
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB {
 extern unsigned char EmptyIdentifierSC_BShkbHkxDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -46,7 +45,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbHkxDB, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB
 
 // @f4 0x142adf750
 class BSFixedString;

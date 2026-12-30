@@ -21,7 +21,6 @@ hkBool hkStreamWriter::isBuffered() const
 }   // namespace ns_hkStreamWriter_seekTellSupported
 
 // @f4 0x1416dc4d0
-namespace ns_hkStreamWriter_seek {
 struct Object;
 
 struct Object
@@ -35,7 +34,6 @@ Object* hkStreamWriter_seek(void* apArg1, Object* apArg2)
     apArg2->m0 = 1;
     return apArg2;
 }
-}   // namespace ns_hkStreamWriter_seek
 
 // @f4 0x1416dc4e0
 namespace ns_hkStreamWriter_tell {

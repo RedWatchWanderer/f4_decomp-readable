@@ -911,7 +911,6 @@ unsigned char Projectile_Manager_IsProjectileCellAttached(Object* apThis)
 }   // namespace ns_Projectile_Manager_IsProjectileCellAttached
 
 // @f4 0x140fc92f0
-namespace ns_Projectile_Manager_Update_float {
 struct Params { float value; float extra; void* p1; void* p2; };
 void Projectile_Manager_Update_RunAnimationsParams(void*, Params*);
 void Projectile_Manager_Update_float(void* self, float value) {
@@ -922,7 +921,6 @@ void Projectile_Manager_Update_float(void* self, float value) {
     p.p2 = 0;
     Projectile_Manager_Update_RunAnimationsParams(self, &p);
 }
-}   // namespace ns_Projectile_Manager_Update_float
 
 // @f4 0x140fc9700
 namespace ns_Projectile_Manager_AddWobbleControl {
@@ -2247,7 +2245,6 @@ bool Projectile_IsMine(const ArrowProjectile*)
 }   // namespace ns_Projectile_IsMine
 
 // @f4 0x140fcd570
-namespace ns_Projectile_Load {
 void TESObjectREFR_Load();
 
 void Projectile_Load(void)
@@ -2255,7 +2252,6 @@ void Projectile_Load(void)
     TESObjectREFR_Load();
     return;
 }
-}   // namespace ns_Projectile_Load
 
 // @f4 0x140fcdf10
 namespace ns_Projectile_InitLoadGame {
@@ -2488,11 +2484,9 @@ void Projectile::FinishLoadGame(void* arg)
 }   // namespace ns_Projectile_FinishLoadGame
 
 // @f4 0x140fce280
-namespace ns_Projectile_GetProjectileBase {
 // Projectile_GetProjectileBase: qword field getter at far offset 0xe0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Projectile_GetProjectileBase(void* self) { return *(long long*)((char*)self + 0xe0); }
-}   // namespace ns_Projectile_GetProjectileBase
 
 // @f4 0x140fce5e0
 namespace ns_Projectile_GetTotalDamage {
@@ -2717,7 +2711,6 @@ float Projectile::GetPowerSpeedMult() const
 }   // namespace ns_Projectile_GetPowerSpeedMult
 
 // @f4 0x140fce850
-namespace ns_Projectile_GetWeaponSpeedMult {
 extern "C" float real_3f800000;
 
 // src: reasoned - getter for a global float
@@ -2725,10 +2718,8 @@ float Projectile_GetWeaponSpeedMult()
 {
     return real_3f800000;
 }
-}   // namespace ns_Projectile_GetWeaponSpeedMult
 
 // @f4 0x140fce860
-namespace ns_Projectile_SetCollisionController {
 struct RefCountedObject
 {
     void* vtable;
@@ -2765,14 +2756,11 @@ extern "C" void Projectile_SetCollisionController(RefCountedObject* self, RefCou
         }
     }
 }
-}   // namespace ns_Projectile_SetCollisionController
 
 // @f4 0x140fce8a0
-namespace ns_Projectile_QCollisionController {
 // Projectile_QCollisionController: qword field getter at far offset 0x170.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Projectile_QCollisionController(void* self) { return *(long long*)((char*)self + 0x170); }
-}   // namespace ns_Projectile_QCollisionController
 
 // @f4 0x140fce8b0
 namespace ns_Projectile_SetActorCause {
@@ -2819,11 +2807,9 @@ void Projectile::SetActorCause(ActorCause* cause)
 }   // namespace ns_Projectile_SetActorCause
 
 // @f4 0x140fce8e0
-namespace ns_Projectile_GetActorCause {
 // Projectile_GetActorCause: qword field getter at far offset 0x1a0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Projectile_GetActorCause(void* self) { return *(long long*)((char*)self + 0x1a0); }
-}   // namespace ns_Projectile_GetActorCause
 
 // @f4 0x140fce8f0
 namespace ns_Projectile_GetImpactData_TESObjectREFR {
@@ -3152,7 +3138,6 @@ void Projectile::AttachLight()
 }   // namespace ns_Projectile_AttachLight
 
 // @f4 0x140fceab0
-namespace ns_Projectile_DetachLight {
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 class DispatchInterface_46 {
 public:
@@ -3182,10 +3167,8 @@ void Projectile_DetachLight(uint64_t self)
     reinterpret_cast<DispatchInterface_46*>(value4)->Invoke();
     return;
 }
-}   // namespace ns_Projectile_DetachLight
 
 // @f4 0x140fceb10
-namespace ns_Projectile_TurnOffTracer {
 // Stand-in for the flag-bearing object with virtual dispatch at slot 0x668.
 class FlagOwner {
 public:
@@ -3409,7 +3392,6 @@ void Projectile_TurnOffTracer(FlagOwner* self)
         self->vm205();
     }
 }
-}   // namespace ns_Projectile_TurnOffTracer
 
 // @f4 0x140fceb40
 namespace ns_Projectile_TurnOffParticles {
@@ -4008,7 +3990,6 @@ extern "C" void Projectile_GetPosition(Cls* self, __m128* out)
 }   // namespace ns_Projectile_GetPosition
 
 // @f4 0x140fd0a70
-namespace ns_Projectile_SetHeading {
 void TESObjectREFR_SetAngleOnReferenceZ();
 
 void Projectile_SetHeading(void)
@@ -4016,10 +3997,8 @@ void Projectile_SetHeading(void)
     TESObjectREFR_SetAngleOnReferenceZ();
     return;
 }
-}   // namespace ns_Projectile_SetHeading
 
 // @f4 0x140fd0c20
-namespace ns_Projectile_HandleNew3D {
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4075,17 +4054,14 @@ uint64_t Projectile_HandleNew3D(uint64_t self, uint64_t ap3D)
     const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
     return callResult3;
 }
-}   // namespace ns_Projectile_HandleNew3D
 
 // @f4 0x140fd0c70
-namespace ns_Projectile_GetKillOnCollision {
 class FlameProjectile;
 
 bool Projectile_GetKillOnCollision(const FlameProjectile*)
 {
     return true;
 }
-}   // namespace ns_Projectile_GetKillOnCollision
 
 // @f4 0x140fd0c80
 class BarrierProjectile;
@@ -4154,14 +4130,12 @@ bool Object::Projectile_ShouldBeRemoved()
 }   // namespace ns_Projectile_ShouldBeRemoved
 
 // @f4 0x140fd0d10
-namespace ns_Projectile_GetLinearVelocity {
 // src: REASONED copies the observed fields in order.
 void CopyDword18CTo0And190To4And194To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[99];
     dest[1] = src[100];
     dest[2] = src[101];
 }
-}   // namespace ns_Projectile_GetLinearVelocity
 
 // @f4 0x140fd0d40
 namespace ns_Projectile_CalcVelocityVector {
@@ -5842,7 +5816,6 @@ void Projectile::AddInitialVelocity()
 }   // namespace ns_Projectile_AddInitialVelocity
 
 // @f4 0x140fd5350
-namespace ns_Projectile_SetMovementDelta {
 // The object the vector is stored in.  src: reasoned name
 struct VectorOwner {
     char pad00[0x180];
@@ -5870,7 +5843,6 @@ void Projectile_SetMovementDelta(VectorOwner* self, const Vector3* vector, bool 
         self->f254 = length;
     }
 }
-}   // namespace ns_Projectile_SetMovementDelta
 
 // @f4 0x140fd60b0
 namespace ns_Projectile_SpawnMuzzleFlash {
@@ -6257,7 +6229,6 @@ bool Projectile_ShouldUseDesiredTarget(const ArrowProjectile*)
 }   // namespace ns_Projectile_ShouldUseDesiredTarget
 
 // @f4 0x140fd7ad0
-namespace ns_Projectile_AnimationsLoadedCallback {
 struct Record { unsigned char unknown[0x269]; bool enabled; };
 
 void Projectile_AnimationsLoadedCallback(Record* self)
@@ -6265,7 +6236,6 @@ void Projectile_AnimationsLoadedCallback(Record* self)
     if (self)
         self->enabled = true;
 }
-}   // namespace ns_Projectile_AnimationsLoadedCallback
 
 // @f4 0x140fd7af0
 namespace ns_HealthDamageFunctor_operator_call {
@@ -9222,7 +9192,6 @@ uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** form)
 }   // namespace ns_Projectile_lambda_05db31bb_operator_call
 
 // @f4 0x140fdaf60
-namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile {
 extern void BSTArray_ConstructItems_WobbleControl(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -9236,7 +9205,6 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile
 
 // @f4 0x140fdafd0
 namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle {
@@ -9406,7 +9374,6 @@ int32_t Find_BSTEventSink_InventoryKill_Event(PointerArray* array, void* const& 
 }   // namespace ns_Find_BSTEventSink_InventoryKill_Event
 
 // @f4 0x140fdbb30
-namespace ns_Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -9421,7 +9388,6 @@ int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array
     }
     return index;
 }
-}   // namespace ns_Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x140fdbb80
 namespace ns_Find_BSTEventSink_ProjectileBeginUpdateEvent {
@@ -9460,7 +9426,6 @@ int Find_BSPointerHandleSmartPointer_Projectile(Arr* arr, void* key, uint32_t st
 }   // namespace ns_Find_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fdbc20
-namespace ns_Find_lambda_e7f9581a {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -9473,7 +9438,6 @@ uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries,
     }
     return result;
 }
-}   // namespace ns_Find_lambda_e7f9581a
 
 // @f4 0x140fdbc70
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3 {
@@ -10227,7 +10191,6 @@ bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Proje
 }   // namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor
 
 // @f4 0x140fdc490
-namespace ns_IsInArray_Projectile {
 struct SceneObject;
 
 struct ObjectArray
@@ -10251,7 +10214,6 @@ bool IsInArray_Projectile(const ObjectArray* array, SceneObject* const& object)
     }
     return found != uint32_t(-1);
 }
-}   // namespace ns_IsInArray_Projectile
 
 // @f4 0x140fdc4f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSExplosion {
@@ -12963,7 +12925,6 @@ ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140fdefd0
-namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -12977,7 +12938,6 @@ void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint(voi
                               moved, 64);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140fdf040
 namespace ns_BSTArray_SetAllocSize_BSPointerHandleSmartPointer {
@@ -13363,7 +13323,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projec
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile
 
 // @f4 0x142ab5bb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Projectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -13371,7 +13330,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Projectile
 
 // @f4 0x142ab5bc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile {
@@ -13517,7 +13475,6 @@ void init_DEG_360_Projectile()
 }   // namespace ns_init_DEG_360_Projectile
 
 // @f4 0x142ab5e10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Projectile {
 extern unsigned char EmptyIdentifierSC_Projectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -13525,7 +13482,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Projectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Projectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Projectile
 
 // @f4 0x142ab5e20
 namespace ns_init_ProjectilePowerStr {

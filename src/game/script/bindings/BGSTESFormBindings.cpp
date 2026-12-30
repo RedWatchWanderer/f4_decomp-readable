@@ -25,17 +25,14 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1413edcc0
-namespace ns_BGSTESFormBindings_lambda_3763db3e_ctor {
 TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BGSTESFormBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413edce0
-namespace ns_BGSTESFormBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -52,7 +49,6 @@ bool BGSTESFormBindings_lambda_3763db3e_operator_call(void*** self, void** other
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSTESFormBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413edd20
 namespace ns_GameScript_HasKeywordsImpl_TESForm {
@@ -692,7 +688,6 @@ void GameScript_BindTESFormToScript(VirtualMachine*& machine)
 }   // namespace ns_GameScript_BindTESFormToScript
 
 // @f4 0x1413ee8c0
-namespace ns_GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID {
 struct Record
 {
     unsigned char unknown[0x14];
@@ -703,7 +698,6 @@ unsigned GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID(void*,
 {
     return self->value;
 }
-}   // namespace ns_GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID
 
 // @f4 0x1413ee8d0
 namespace ns_GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows {
@@ -890,7 +884,6 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(Cls* self, vo
 }   // namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a
 
 // @f4 0x1413eecb0
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ctor {
 struct Node {
     char pad00[8];
     void* link08;
@@ -916,7 +909,6 @@ Node* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ctor(Node* self)
     self->unk38 = 0;
     return self;
 }
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x1413eecf0
 namespace ns_BSScript_NativeFunction0_TESForm_int_ctor {
@@ -1966,7 +1958,6 @@ bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub
 
 // @f4 0x1413efd40
-namespace ns_BSScript_SelfTraits_TESForm_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESForm_IsValid();
@@ -1978,7 +1969,6 @@ bool NiObject::BSScript_SelfTraits_TESForm_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESForm_IsValid
 
 // @f4 0x1413efd50
 namespace ns_BSScript_NativeFunction0_TESForm_int_MarshallAndDispatch {
@@ -2488,7 +2478,6 @@ Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin(Container* c
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x142ada830
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFormBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESFormBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2496,7 +2485,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFormBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESFormBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFormBindings
 
 // @f4 0x142ada840
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings {

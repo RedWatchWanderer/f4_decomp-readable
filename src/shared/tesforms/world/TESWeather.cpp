@@ -27,7 +27,6 @@
 #include "types/BGSMaterialSwap.h"
 
 // @f4 0x14048bd70
-namespace ns_WeatherUtils_AverageColors {
 uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
 {
     uint32_t result = 0;
@@ -46,7 +45,6 @@ uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
 
     return result;
 }
-}   // namespace ns_WeatherUtils_AverageColors
 
 // @f4 0x14048be80
 namespace ns_TESWeather_WeatherSoundList_FlushList {
@@ -154,7 +152,6 @@ void TESWeather_SpellData_LoadFrom(RecordData* record, RecordReader* reader)
 }   // namespace ns_TESWeather_SpellData_LoadFrom
 
 // @f4 0x14048c060
-namespace ns_TESWeather_CheckApplySpell {
 uint64_t TESWeather_CheckApplySpell(uint64_t self, uint64_t aeContext, float afData)
 {
     uint64_t result;
@@ -171,7 +168,6 @@ uint64_t TESWeather_CheckApplySpell(uint64_t self, uint64_t aeContext, float afD
     }
     return result;
 }
-}   // namespace ns_TESWeather_CheckApplySpell
 
 // @f4 0x14048c090
 namespace ns_TESWeather_ctor {
@@ -345,7 +341,6 @@ TESWeather::~TESWeather() {
 }   // namespace ns_TESWeather_dtor
 
 // @f4 0x14048c220
-namespace ns_TESWeather_GetCloudColor {
 class TESWeather_GetCloudColor_Class
 {
 public:
@@ -375,10 +370,8 @@ uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t index
     }
     return result;
 }
-}   // namespace ns_TESWeather_GetCloudColor
 
 // @f4 0x14048c280
-namespace ns_TESWeather_SetCloudColor {
 // Reasoned: a table of 32-bit values with 8 columns at 0x268 (row count at 0xdf0); sets one in range.
 struct TESWeather_SetCloudColor_Table
 {
@@ -395,7 +388,6 @@ void TESWeather_SetCloudColor_Table::TESWeather_SetCloudColor(uint32_t row, int3
     if (row < rows)
         values[row][column] = value;
 }
-}   // namespace ns_TESWeather_SetCloudColor
 
 // @f4 0x14048c2b0
 namespace ns_TESWeather_GetCloudAlpha {
@@ -882,7 +874,6 @@ void TESWeather_MakeDefault(TESWeather* weather)
 }   // namespace ns_TESWeather_MakeDefault
 
 // @f4 0x14048dde0
-namespace ns_AverageDataColors {
 // src: the weather loader interpolates two time-of-day color slots in each row.
 void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
                            uint32_t destination, uint32_t first, uint32_t second) {
@@ -895,7 +886,6 @@ void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
         }
     }
 }
-}   // namespace ns_AverageDataColors
 
 // @f4 0x14048dec0
 namespace ns_TESWeather_lambda_b5eec0c4_operator_call {
@@ -1020,14 +1010,12 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& item)
 }   // namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl
 
 // @f4 0x14048e170
-namespace ns_AverageData_float {
 // src: the weather loader fills intermediate time-of-day slots in cloud alpha rows.
 void BlendWeatherAlphaRows(float* row, uint32_t rows, uint32_t stride,
                            uint32_t destination, uint32_t first, uint32_t second) {
     for (uint32_t i = 0; i < rows; ++i, row += stride)
         row[destination] = (row[first] + row[second]) * 0.5f;
 }
-}   // namespace ns_AverageData_float
 
 // @f4 0x14048e270
 #pragma push_macro("LocalTESForm")
@@ -1299,7 +1287,6 @@ uint32_t RemoveAllEqual_TESObjectSTAT(MaterialSwapArray& arArray, BGSMaterialSwa
 }   // namespace ns_RemoveAllEqual_TESObjectSTAT
 
 // @f4 0x14048e690
-namespace ns_ShuffleData_unsigned_int {
 // Copies count packed 32-bit values into rows of width values, stepping stride values between row starts.
 void ShuffleData_unsigned_int(const uint32_t* source, uint32_t count, uint32_t* destination, uint32_t width, uint32_t stride)
 {
@@ -1312,10 +1299,8 @@ void ShuffleData_unsigned_int(const uint32_t* source, uint32_t count, uint32_t* 
         destination += stride;
     }
 }
-}   // namespace ns_ShuffleData_unsigned_int
 
 // @f4 0x14048e6e0
-namespace ns_ShuffleData_float {
 // src: the weather loader expands compact cloud alpha rows to their in-memory stride.
 void ExpandWeatherAlphaRows(const float* source, uint32_t count, float* row,
                             uint32_t width, uint32_t stride) {
@@ -1326,7 +1311,6 @@ void ExpandWeatherAlphaRows(const float* source, uint32_t count, float* row,
         row += stride;
     }
 }
-}   // namespace ns_ShuffleData_float
 
 // @f4 0x14048e7e0
 namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_ctor {
@@ -1703,7 +1687,6 @@ void* TESWeather_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESWeather_scalar_deleting_dtor
 
 // @f4 0x14048ee80
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1723,7 +1706,6 @@ uint32_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Add(KeywordPointerArray* a
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Add
 
 // @f4 0x14048eee0
 namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail {
@@ -1780,7 +1762,6 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, 
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 
 // @f4 0x14048efb0
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1797,7 +1778,6 @@ uint32_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_AddUninitialized(BhkNPColl
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x14048eff0
 namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Clear {
@@ -1884,30 +1864,24 @@ void* ConcreteFormFactory_TESWeather_57_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESWeather_57_GetFormName
 
 // @f4 0x14048f0b0
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x14048f0c0
-namespace ns_BSSimpleList_TESWeather_WeatherSound_GetItem {
 // Returns the object itself.
 void* BSSimpleList_TESWeather_WeatherSound_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_TESWeather_WeatherSound_GetItem
 
 // @f4 0x14048f0d0
-namespace ns_TESTexture1024_GetMaxAllowedSize {
 class TESTexture1024;
 
 unsigned int TESTexture1024_GetMaxAllowedSize(const TESTexture1024*)
 {
     return 0x400u;
 }
-}   // namespace ns_TESTexture1024_GetMaxAllowedSize
 
 // @f4 0x14048f0e0
 namespace ns_BSSimpleList_TESWeather_WeatherSound_GetNext {
@@ -1974,7 +1948,6 @@ void TESObjectSTATPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uin
 }   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x14048f150
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1992,7 +1965,6 @@ void BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14048f1b0
 namespace ns_BSSimpleList_TESWeather_WeatherSound_RemoveAll {
@@ -2038,7 +2010,6 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer dispo
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_RemoveAll
 
 // @f4 0x14048f280
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt {
 struct ArrayEntry;
 
 class EntryIterator
@@ -2089,10 +2060,8 @@ EntryIterator EntryArray::BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt(
     }
     return EntryIterator(entries + index);
 }
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1429ce960
-namespace ns_init_TESWeather_kImageSpaceBaseData {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -2103,7 +2072,6 @@ void init_TESWeather_kImageSpaceBaseData()
 {
     ImageSpaceBaseData_ctor(TESWeather_kImageSpaceBaseData);
 }
-}   // namespace ns_init_TESWeather_kImageSpaceBaseData
 
 // @f4 0x1429ce970
 namespace ns_init_TESWeather_kImageSpaceLUTData {

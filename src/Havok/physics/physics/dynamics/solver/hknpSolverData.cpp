@@ -1205,7 +1205,6 @@ void hknpSolverData::addImmediateContactConstraintUsingJacobian(const hknpContac
 }   // namespace ns_hknpSolverData_addImmediateContactConstraintUsingJacobian
 
 // @f4 0x1418f5130
-namespace ns_hknpSingleThreadedSolverData_ctor {
 struct SolverData
 {
     const void* vtable;
@@ -1221,7 +1220,6 @@ SolverData* hknpSingleThreadedSolverData_ctor(SolverData* self, void* tl, void* 
     self->vtable = &hknpSingleThreadedSolverData_vftable;
     return self;
 }
-}   // namespace ns_hknpSingleThreadedSolverData_ctor
 
 // @f4 0x1418f52b0
 namespace ns_hknpMxContactJacobianBase_1_copyFrom_1 {

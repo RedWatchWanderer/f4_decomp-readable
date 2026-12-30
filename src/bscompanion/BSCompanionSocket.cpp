@@ -263,7 +263,6 @@ void BSCompanionSocket_NotifyOnDisconnect(Owner* owner)
 }   // namespace ns_BSCompanionSocket_NotifyOnDisconnect
 
 // @f4 0x141b0d210
-namespace ns_Find_OnCompanionDisconnected_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -278,10 +277,8 @@ int32_t Find_OnCompanionDisconnected_Event_ArrayEqualFunctor(BSTPointerArray* ar
     }
     return index;
 }
-}   // namespace ns_Find_OnCompanionDisconnected_Event_ArrayEqualFunctor
 
 // @f4 0x141b0d260
-namespace ns_Find_BSTEventSink_OnCompanionDisconnected_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -298,7 +295,6 @@ int32_t Find_BSTEventSink_OnCompanionDisconnected_Event(PointerArray* array, voi
     }
     return index;
 }
-}   // namespace ns_Find_BSTEventSink_OnCompanionDisconnected_Event
 
 // @f4 0x141b0d2b0
 namespace ns_IsInArray_OnCompanionDisconnected_Event_ArrayEqualFunctor {

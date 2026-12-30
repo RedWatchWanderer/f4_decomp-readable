@@ -4,7 +4,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c2bb0
-namespace ns_bnet_SessionQuickCreateRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -30,4 +29,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionQuickCreateRequest_dtor

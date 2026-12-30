@@ -36,7 +36,6 @@ void cleanupLoadedObjecthclBufferLayout() {
 }
 
 // @f4 0x141e07100
-namespace ns_hclBufferLayout_BufferElement_ctor {
 struct Obj
 {
     void* hclBufferLayout_BufferElement_ctor();
@@ -46,7 +45,6 @@ void* Obj::hclBufferLayout_BufferElement_ctor()
 {
     return this;
 }
-}   // namespace ns_hclBufferLayout_BufferElement_ctor
 
 // @f4 0x141e07110
 namespace ns_hclBufferLayout_Slot_ctor {

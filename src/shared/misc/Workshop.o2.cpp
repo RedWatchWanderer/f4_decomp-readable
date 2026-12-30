@@ -515,7 +515,6 @@ PairB220* BSTObjectArena_Iterator_ctor_TESObjectREFR_Page(PairB220* self, void* 
 }   // namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_Page
 
 // @f4 0x140236070
-namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_32 {
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_TESObjectREFR_32(TargetStruct* self, TargetStruct* source)
 {
@@ -524,7 +523,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_TESObjectREFR_32(TargetStr
 
     return self;
 }
-}   // namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_32
 
 // @f4 0x140236090
 namespace ns_BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_Page {
@@ -653,7 +651,6 @@ Workshop::MainStatusHandler* Workshop_MainStatusHandler_ctor(Workshop::MainStatu
 }   // namespace ns_Workshop_MainStatusHandler_ctor
 
 // @f4 0x140236160
-namespace ns_Workshop_MatchingConnectPoint_ctor {
 void NiTransform_MakeIdentity(void* bounds);
 
 struct BoundedValue
@@ -680,7 +677,6 @@ BoundedValue* Workshop_MatchingConnectPoint_ctor(BoundedValue* self)
     NiTransform_MakeIdentity(bounds);
     return self;
 }
-}   // namespace ns_Workshop_MatchingConnectPoint_ctor
 
 // @f4 0x140236390
 namespace ns_Workshop_PlacementItemData_ctor_TESObjectREFR {
@@ -5660,7 +5656,6 @@ hknpClosestConnectPointCollector::~hknpClosestConnectPointCollector()
 }   // namespace ns_Workshop_hknpClosestConnectPointCollector_dtor
 
 // @f4 0x14023ae60
-namespace ns_hknpCollisionQueryContext_dtor {
 
 // An object holding two reference-counted Havok objects (+0x10, +0x18) and a flag at +0x20.  src: reasoned
 struct HavokReferencePairOwner {
@@ -5680,7 +5675,6 @@ void HavokReferencePairOwner::ReleaseReferences()
         second->removeReference();
     }
 }
-}   // namespace ns_hknpCollisionQueryContext_dtor
 
 // @f4 0x14023afc0
 namespace ns_hknpShapeInstance_dtor {
@@ -6319,7 +6313,6 @@ int64_t Workshop_GroundInfo_operator_assign(int64_t argument1,int64_t argument2)
 }   // namespace ns_Workshop_GroundInfo_operator_assign
 
 // @f4 0x14023b6c0
-namespace ns_BSFile_operator_shr {
 class DispatchInterface_12 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6337,7 +6330,6 @@ uint64_t BSFile_operator_shr(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg1 + 0x170) = callResult1;
     return arg1;
 }
-}   // namespace ns_BSFile_operator_shr
 
 // @f4 0x14023b6f0
 namespace ns_BSFile_operator_shl_uint {
@@ -9410,7 +9402,6 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(ScrapPointerArray* arr
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add
 
 // @f4 0x14023ec90
-namespace ns_BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -9430,7 +9421,6 @@ uint32_t BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Add(PointerArr
     }
     return index;
 }
-}   // namespace ns_BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Add
 
 // @f4 0x14023ecf0
 namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_Add_Workshop {
@@ -10473,7 +10463,6 @@ uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_Begin_PowerUtils
 
 // @f4 0x14023ff90
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -10499,7 +10488,6 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x140240100
 namespace ns_PowerUtils_PowerGrid_CachePoweredItems {
@@ -12425,12 +12413,10 @@ void BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140241c50
-namespace ns_BSTArray_hknpShape_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_hknpShape_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_hknpShape_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140241c60
 namespace ns_BSTArray_DestructItems_BSTTuple3_TESObjectREFR {
@@ -12457,12 +12443,10 @@ void BSTArray_DestructItems_BSTTuple_TESBoundObject()
 }   // namespace ns_BSTArray_DestructItems_BSTTuple_TESBoundObject
 
 // @f4 0x140241c90
-namespace ns_BSTArray_DestructItems_TESForm {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_TESForm()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_TESForm
 
 // @f4 0x140241ca0
 namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems {
@@ -12526,7 +12510,6 @@ void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHand
 }   // namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR
 
 // @f4 0x140241dd0
-namespace ns_BSInputEnableLayer_EnableUserEvent {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_EnableUserEvent(uint64_t manager, uint32_t first, uint32_t second, uint8_t flag, uint32_t fourth);
@@ -12535,7 +12518,6 @@ void BSInputEnableLayer_EnableUserEvent(const uint32_t& source, uint32_t second,
 {
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, second, flag, fourth);
 }
-}   // namespace ns_BSInputEnableLayer_EnableUserEvent
 
 // @f4 0x140241fe0
 namespace ns_BGSTypedKeywordValueArray_9_FindKeyword {
@@ -13557,7 +13539,6 @@ float NiAVObject_GetWorldBoundRadius(Obj* self) { return self->m_value; }
 }   // namespace ns_NiAVObject_GetWorldBoundRadius
 
 // @f4 0x140243a80
-namespace ns_HK2NI_NiMatrix3 {
 extern "C" {
     extern __m128 DirectX_g_XMMask3;
 }
@@ -13583,7 +13564,6 @@ extern "C" HK2NI_NiMatrix3_Struct* HK2NI_NiMatrix3(HK2NI_NiMatrix3_Struct* self,
 
     return self;
 }
-}   // namespace ns_HK2NI_NiMatrix3
 
 // @f4 0x140243ab0
 namespace ns_HK2NI_NiPoint3 {

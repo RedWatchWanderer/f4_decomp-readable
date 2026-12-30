@@ -187,7 +187,6 @@ void RegisterProcedureSayFactory() // src: RTTI
 }   // namespace ns_BGSProcedureSay_InitSDM
 
 // @f4 0x1406fe230
-namespace ns_BGSProcedureSayExecState_dtor {
 // The destructor of IProcedureTreeExecState: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -199,7 +198,6 @@ public:
 IProcedureTreeExecState::~IProcedureTreeExecState()
 {
 }
-}   // namespace ns_BGSProcedureSayExecState_dtor
 
 // @f4 0x1406fe250
 namespace ns_BGSProcedureSayExecState_RecycleChildren {
@@ -218,7 +216,6 @@ void BGSProcedureSayExecState::RecycleChildren()
 }   // namespace ns_BGSProcedureSayExecState_RecycleChildren
 
 // @f4 0x1406fe260
-namespace ns_BGSProcedureSayExecState_SaveGame {
 struct BoolSource {
     void* unk00;
     uint8_t value;
@@ -242,7 +239,6 @@ void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* buf
     buffer->data[buffer->position] = value;
     buffer->position = newPosition;
 }
-}   // namespace ns_BGSProcedureSayExecState_SaveGame
 
 // @f4 0x1406fe2b0
 namespace ns_BGSProcedureSayExecState_LoadGame {
@@ -279,9 +275,7 @@ void BGSProcedureSayExecState::InitLoadGame()
 }   // namespace ns_BGSProcedureSayExecState_InitLoadGame
 
 // @f4 0x1406fe2e0
-namespace ns_BGSProcedureSay_lambda_0ca4d36f_ctor {
 void* BGSProcedureSay_lambda_0ca4d36f_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSProcedureSay_lambda_0ca4d36f_ctor
 
 // @f4 0x1406fe2f0
 namespace ns_BGSProcedureSay_lambda_0ca4d36f_operator_call {
@@ -920,7 +914,6 @@ void* BGSProcedureSay::BGSProcedureSay_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1406feb10
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -931,7 +924,6 @@ void BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy(void*, IProcedure* pro
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406feb30
@@ -1019,7 +1011,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes(const v
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes
 
 // @f4 0x1406feb90
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes {
 extern "C" {
     extern void* kProcedureSayParamTypes_0_pTypeCheck[];
 }
@@ -1028,7 +1019,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes(vo
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureSayParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes
 
 // @f4 0x1406febb0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSayParamTypes {
@@ -1113,7 +1103,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSay
 
 // @f4 0x142a5f4e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSay {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1121,7 +1110,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSay
 
 // @f4 0x142a5f4f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSay {
@@ -1375,7 +1363,6 @@ void init_DEG_1_BGSProcedureSay()
 }   // namespace ns_init_DEG_1_BGSProcedureSay
 
 // @f4 0x142a5f710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSay {
 extern unsigned char EmptyIdentifierSC_BGSProcedureSay[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1383,7 +1370,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSay()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureSay, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSay
 
 // @f4 0x142a5f720
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSay {
@@ -1551,7 +1537,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureSay()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureSay
 
 // @f4 0x142bbb890
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSay {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1566,7 +1551,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSay
 
 // @f4 0x142bbb8f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSay {

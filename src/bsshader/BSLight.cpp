@@ -1328,13 +1328,11 @@ void NiTPointerListBase_NewItem_BSFadeNode(Object* apArg1)
 }   // namespace ns_NiTPointerListBase_NewItem_BSFadeNode
 
 // @f4 0x14285f2b0
-namespace ns_BSDFLightShader_QBoxShape {
 uintptr_t BSDFLightShader_QBoxShape(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
-}   // namespace ns_BSDFLightShader_QBoxShape
 
 // @f4 0x14285f2c0
 float BSLight_QFalloffPower(const void* self)
@@ -1395,7 +1393,6 @@ void* BSLight_QShapeRotation(UnkObject* self) {
 }   // namespace ns_BSLight_QShapeRotation
 
 // @f4 0x14285f320
-namespace ns_BSLight_QShapeScale {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[43];
@@ -1403,7 +1400,6 @@ uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
     dest[2] = src[45];
     return dest;
 }
-}   // namespace ns_BSLight_QShapeScale
 
 // @f4 0x14285f340
 void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
@@ -1497,7 +1493,6 @@ void Cls::BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast(uint32_t idx, uint32
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14285f670
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1511,7 +1506,6 @@ void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_RemoveFast(void* storage, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14285f6d0
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast {
@@ -1903,7 +1897,6 @@ void GuardedQueue::BSLight_AddFadeNodeLocked(Request* request)
 }   // namespace ns_BSLight_AddFadeNodeLocked
 
 // @f4 0x14285b8d0
-namespace ns_BSLight_RemoveObject {
 class Item {
 public:
     virtual void Unk00();
@@ -1924,7 +1917,6 @@ void BSLight_RemoveObject(void* object, Item* item)
         }
     }
 }
-}   // namespace ns_BSLight_RemoveObject
 
 // @f4 0x14285b910
 namespace ns_BSLight_RemoveFadeNode {

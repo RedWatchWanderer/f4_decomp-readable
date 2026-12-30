@@ -237,7 +237,6 @@ void hkDisplaySerializeIStream_readAabb(void* apArg1, Object* apArg2)
 }   // namespace ns_hkDisplaySerializeIStream_readAabb
 
 // @f4 0x141a95a60
-namespace ns_hkResource_getContents_hkMemoryMeshBody {
 struct GlobalVtbl
 {
     uint8_t unk00[0x20];
@@ -272,7 +271,6 @@ void* hkResource_getContents_hkMemoryMeshBody(Target* self)
     void* a = hkClass_getName(hkMemoryMeshBody_staticClass());
     return vtbl->invoke(self, a, global);
 }
-}   // namespace ns_hkResource_getContents_hkMemoryMeshBody
 
 // @f4 0x141a95ac0
 namespace ns_hkDisplayAABB_operator_new {

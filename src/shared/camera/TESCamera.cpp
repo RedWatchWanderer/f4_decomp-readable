@@ -89,7 +89,6 @@ void TESCamera_dtor(uint64_t self)
 }   // namespace ns_TESCamera_dtor
 
 // @f4 0x14082e780
-namespace ns_TESCamera_SetCameraRoot {
 struct RefObject
 {
     void* vtable;
@@ -130,10 +129,8 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* rdx)
         }
     }
 }
-}   // namespace ns_TESCamera_SetCameraRoot
 
 // @f4 0x14082e7c0
-namespace ns_TESCamera_GetCameraRoot {
 
 extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
 {
@@ -154,10 +151,8 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
     }
     return *out != nullptr;
 }
-}   // namespace ns_TESCamera_GetCameraRoot
 
 // @f4 0x14082e810
-namespace ns_TESCamera_SetEnabled {
 // src: reasoned name. An object with a uint8_t field at +0x30.
 struct FieldHolder_u8_30 {
     char unk00[0x30];
@@ -169,7 +164,6 @@ void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t value)
 {
     holder->field = value;
 }
-}   // namespace ns_TESCamera_SetEnabled
 
 // @f4 0x14082e930
 namespace ns_TESCamera_SetState {

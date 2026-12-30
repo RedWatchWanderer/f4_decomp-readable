@@ -88,7 +88,6 @@ uint64_t BGSInstanceNamingRules_ctor(uint64_t self, uint64_t arg2, uint64_t arg3
 }   // namespace ns_BGSInstanceNamingRules_ctor
 
 // @f4 0x1402d26c0
-namespace ns_BGSInstanceNamingRules_InitializeData {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -108,7 +107,6 @@ void BGSInstanceNamingRules_InitializeData(__int64 self)
     ((vc0*)((__int64)(self)))->s8();
     return;
 }
-}   // namespace ns_BGSInstanceNamingRules_InitializeData
 
 // @f4 0x1402d26d0
 namespace ns_BGSInstanceNamingRules_InitItemImpl {
@@ -2114,7 +2112,6 @@ int BSTArray_ForEach_lambda_586ec1f8(const ClipArray& clips, ClipCollector* coll
 }   // namespace ns_BSTArray_ForEach_lambda_586ec1f8
 
 // @f4 0x1402d4b20
-namespace ns_BSTArray_ForEach_lambda_76c3c6ee {
 struct Event;
 struct EventHandle
 {
@@ -2173,7 +2170,6 @@ uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event)
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_76c3c6ee
 
 // @f4 0x1402d4ba0
 namespace ns_BSTArray_ForEach_lambda_95f940ff {
@@ -2430,7 +2426,6 @@ template <> void BGSKeywordForm::ForEachKeyword<lambda_58078e5e59719004ea5cd80b3
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_58078e5e
 
 // @f4 0x1402d4e60
-namespace ns_BGSKeywordForm_ForEachKeyword_lambda_ce548e73 {
 struct Context {
     virtual void* unk00();
     virtual void* unk08();
@@ -2475,7 +2470,6 @@ void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackSta
     if (remaining != 0)
         *state->flag = (*state->matcher)->iface.unk08(remaining, *state->arg);
 }
-}   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_ce548e73
 
 // @f4 0x1402d5090
 namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52 {
@@ -2983,7 +2977,6 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BGSInstanceNamingRules_RuleData_scalar_deleting_dtor
 
 // @f4 0x1402d57a0
-namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -3003,10 +2996,8 @@ uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Add(KeywordPointe
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Add
 
 // @f4 0x1402d58d0
-namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -3023,7 +3014,6 @@ uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_AddUninitialized(
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1402d5910
 namespace ns_BSTArray_AddUninitialized_BGSInstanceNamingRules {
@@ -3275,7 +3265,6 @@ OBJECT_CATEGORY_TYPE GetBGSInstanceNamingRulesFactoryObjectCategory(const IFormF
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSInstanceNamingRules
 
 // @f4 0x1402d5bb0
-namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3284,7 +3273,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectName
 
 // @f4 0x1402d5bc0
 namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectType {
@@ -3299,7 +3287,6 @@ OBJECT_TYPE GetBGSInstanceNamingRulesFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectType
 
 // @f4 0x1402d5bd0
-namespace ns_TESBoundObject_GetPropertyBridge_uchar {
 extern "C" {
     void* IFormFactory_GetFormFactory();
 }
@@ -3322,7 +3309,6 @@ extern "C" void TESBoundObject_GetPropertyBridge_uchar()
         func(obj);
     }
 }
-}   // namespace ns_TESBoundObject_GetPropertyBridge_uchar
 
 // @f4 0x1402d5c00
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert {
@@ -3665,7 +3651,6 @@ bool BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize(PointerArray*
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429c0cd0
-namespace ns_init_sInstNRFactory {
 extern void* sInstNRFactory;
 extern void* ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -3678,4 +3663,3 @@ void init_sInstNRFactory()
 	sInstNRFactory = ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_vftable;
 	atexit_atonexit(atexit_sInstNRFactory);
 }
-}   // namespace ns_init_sInstNRFactory

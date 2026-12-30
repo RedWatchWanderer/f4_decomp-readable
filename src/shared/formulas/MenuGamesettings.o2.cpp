@@ -10,7 +10,6 @@
 #include <string.h>
 
 // @f4 0x140666480
-namespace ns_MenuGamesettings_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -34,10 +33,8 @@ int MenuGamesettings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_MenuGamesettings_lambda_b4f61d57_operator_call
 
 // @f4 0x1406664e0
-namespace ns_MenuGamesettings_lambda_8070c6ed_operator_call {
 // MenuGamesettings_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -67,7 +64,6 @@ uint32_t Callback::MenuGamesettings_lambda_8070c6ed_operator_call(void* a_key, I
     }
     return 1;
 }
-}   // namespace ns_MenuGamesettings_lambda_8070c6ed_operator_call
 
 // @f4 0x140666520
 namespace ns_MenuGameSettings_IsStimpak {
@@ -130,7 +126,6 @@ extern "C" bool MenuGameSettings_IsRepairKit(TargetStruct* self, void* unused)
 }   // namespace ns_MenuGameSettings_IsRepairKit
 
 // @f4 0x140666560
-namespace ns_PipboyStatusDataUtils_GetMinigameHolotapeFormIDs {
 struct TESForm {
     char baseFields[0x14];
     uint32_t formID;
@@ -167,7 +162,6 @@ void AppendGlobalFormIDs(FormIDArray& ids) {
     ids.Append(Grognak_HolotapeGame_DO_pForm);
     ids.Append(DLC_HolotapeGame1_DO_pForm);
 }
-}   // namespace ns_PipboyStatusDataUtils_GetMinigameHolotapeFormIDs
 
 // @f4 0x142a3c6e0
 namespace ns_init_AtomicCommand_HolotapeGame_DO {

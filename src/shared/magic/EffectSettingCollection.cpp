@@ -304,7 +304,6 @@ void EffectSettingCollection_EnableEffect(const char* name)
 }
 
 // @f4 0x140072810
-namespace ns_EffectSettingCollection_SortByName {
 inline const char *QueryComparableText(const void *owner) {
   const void *component = static_cast<const uint8_t *>(owner) + 0x20;
   typedef const char *(*Query)(const void *);
@@ -318,7 +317,6 @@ int CompareEmbeddedInterfaceText(const void *first, const void *second) {
   const char *left = QueryComparableText(first);
   return strcmp(left, right);
 }
-}   // namespace ns_EffectSettingCollection_SortByName
 
 // @f4 0x140072880
 namespace ns_EffectSettingCollection_ClearData {
@@ -588,13 +586,11 @@ EffectSetting* GetSharedEffectSetting()
 }
 
 // @f4 0x140072cf0
-namespace ns_EffectSettingCollection_ctor {
 // src: reasoned name; clears two adjacent eight-byte values.
 void* ClearValuePairStorage(void* storage)
 {
     return memset(storage, 0, 2 * sizeof(uint64_t));
 }
-}   // namespace ns_EffectSettingCollection_ctor
 
 // @f4 0x140072d10
 struct EffectCollection;

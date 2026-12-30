@@ -3,7 +3,6 @@
 #include "types/PipboyRadioController.h"
 
 // @f4 0x140b9b250
-namespace ns_PipboyRadioMenu_ToggleRadioMode {
 extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope {
@@ -104,4 +103,3 @@ void PipboyRadioMenu::ToggleRadioMode()
     bRadioModeOn = !bRadioModeOn;
     scope.Leave();
 }
-}   // namespace ns_PipboyRadioMenu_ToggleRadioMode

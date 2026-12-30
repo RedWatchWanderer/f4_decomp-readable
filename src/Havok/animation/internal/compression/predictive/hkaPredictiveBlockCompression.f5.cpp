@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142015bf0
-namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment {
 // Havok Animation, hkaPredictiveBlockCompression scalar encoder (same unit as encodeBlock 0x142015770 and writeBits
 // 0x142015ad0). The target and its fit test have no PDB names: both are written under their FUN_ addresses.
 namespace hkaPredictiveBlockCompression {
@@ -42,4 +41,3 @@ int hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(short *data, int n
         *out++ = buffer[nbytes - 1 - k];
     return nbytes;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment

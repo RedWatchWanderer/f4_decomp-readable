@@ -22,7 +22,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MovementPlannerArbiter_ModifyTranslationForObstacles {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -450,7 +449,6 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
         State.fTimeBlocked += appTimer_fDelta;
     }
 }
-}   // namespace ns_MovementPlannerArbiter_ModifyTranslationForObstacles
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

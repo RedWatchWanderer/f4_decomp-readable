@@ -10,7 +10,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141d99310
-namespace ns_bhkCharacterController_GetFallDistance {
 // src: reasoned - clamps a sensor range against a bounds component.
 
 
@@ -51,10 +50,8 @@ float bhkCharacterController_GetFallDistance(Obj* self)
 
     return 0.0f;
 }
-}   // namespace ns_bhkCharacterController_GetFallDistance
 
 // @f4 0x141d997a0
-namespace ns_bhkCharacterController_UpdateLODDistance {
 // The world bounding sphere of a scene graph object.
 struct NiBound
 {
@@ -91,7 +88,6 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObjec
         distanceToBound = distance > 0.0f ? distance : 0.0f;
     }
 }
-}   // namespace ns_bhkCharacterController_UpdateLODDistance
 
 // @f4 0x141d9a7a0
 // Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
@@ -104,7 +100,6 @@ void bhkCharacterController_SetRotationModifier(char* object, float impulse, flo
 }
 
 // @f4 0x141d9a7e0
-namespace ns_bhkCharacterController_ApplyRotationModifier {
 extern float real_3d4ccccd;
 
 struct Object
@@ -138,10 +133,8 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float value, 
         return value;
     }
 }
-}   // namespace ns_bhkCharacterController_ApplyRotationModifier
 
 // @f4 0x141d9a940
-namespace ns_bhkCharacterController_CalculatePitchAndRoll {
 // Movement update step of a Havok-side controller object (bhk code area; class and name unknown, so the class here is
 // a descriptive stand-in and the function keeps its placeholder name). Clamps the speed and notifies the listener.
 
@@ -192,7 +185,6 @@ bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
     }
     return false;
 }
-}   // namespace ns_bhkCharacterController_CalculatePitchAndRoll
 
 // @f4 0x141d9a9d0
 #pragma push_macro("hkSse_floatHalf")
@@ -641,7 +633,6 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 }   // namespace ns_bhkCharacterController_HandleBumpedObject
 
 // @f4 0x141d9dd50
-namespace ns_bhkCharacterController_IntegrateStep {
 struct bhkCharacterController_IntegrateStep_Struct {
     void* vtable;
     uint8_t unk08[0x150];
@@ -666,4 +657,3 @@ extern "C" void bhkCharacterController_IntegrateStep(bhkCharacterController_Inte
     void** vtable = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(bhkCharacterController_IntegrateStep_Struct*)>(vtable[0x3C])(self);
 }
-}   // namespace ns_bhkCharacterController_IntegrateStep

@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142633fe0
-namespace ns_bnet_Ugc_ListPlatformsRequest_ApplyResponse {
 // The SDK's allocation and free hooks (StdAllocator calls through them).
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -252,4 +251,3 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Ugc_ListPlatformsRequest_Ap
     m_pCallback->kData = static_cast<bnet::UniquePtr<SmallUIntArray>&&>(spPlatforms);
     return bnet_impl_UniquePtrFactory_StaticCast_Platform(&m_pCallback);
 }
-}   // namespace ns_bnet_Ugc_ListPlatformsRequest_ApplyResponse

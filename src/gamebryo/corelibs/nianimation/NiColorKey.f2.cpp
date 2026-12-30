@@ -44,7 +44,6 @@ bool NiColorKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
 }
 
 // @f4 0x141c2d860
-namespace ns_NiColorKey_GenInterp {
 struct KeyColor {
   float r, g, b, a;
   KeyColor() : r(0), g(0), b(0), a(0) {}
@@ -101,7 +100,6 @@ KeyColor NiColorKey_GenInterp(float time, const ColorKey *keys, int type,
   lastIndex = first;
   return result;
 }
-}   // namespace ns_NiColorKey_GenInterp
 
 // @f4 0x141c2da80
 namespace ns_NiColorKey_GenInterpDefault {

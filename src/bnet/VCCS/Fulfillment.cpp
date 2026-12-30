@@ -228,7 +228,6 @@ bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(voi
 }   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements
 
 // @f4 0x14268a8a0
-namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_scalar_deleting_dtor {
 extern "C" {
     void operator_delete_BGSAIWorldLocation(void* p);
 }
@@ -264,7 +263,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_scalar_deleting_dtor
 
 // @f4 0x1426e2070
 namespace ns_bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum {

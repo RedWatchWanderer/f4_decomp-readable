@@ -46,7 +46,6 @@ void* getVtablehkbBehaviorGraphData()
 }
 
 // @f4 0x1419b3fe0
-namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419b3fe0  hkArrayBase<hkbVariableBounds>::hkArrayBase<hkbVariableBounds>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor
 {
@@ -56,10 +55,8 @@ struct hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor
 hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor::hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419b3ff0
-namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419b3ff0  hkArray<hkbEventInfo,hkContainerHeapAllocator>::hkArray<hkbEventInfo,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor
 {
@@ -69,10 +66,8 @@ struct hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor
 hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor::hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419b4000
-namespace ns_hkArrayBase_hkbVariableBounds_ctor {
 // src: PC_PDB_2019 0x1419b4000  hkRefPtr<hkbBehaviorGraphStringData>::hkRefPtr<hkbBehaviorGraphStringData>(hkFinishLoadedObjectFlag)
 struct hkArrayBase_hkbVariableBounds_ctor
 {
@@ -82,10 +77,8 @@ struct hkArrayBase_hkbVariableBounds_ctor
 hkArrayBase_hkbVariableBounds_ctor::hkArrayBase_hkbVariableBounds_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbVariableBounds_ctor
 
 // @f4 0x1419b4010
-namespace ns_hkArrayBase_hkbEventInfo_ctor {
 // src: PC_PDB_2019 0x1419b4010  hkArrayBase<hkbEventInfo>::hkArrayBase<hkbEventInfo>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbEventInfo_ctor
 {
@@ -95,10 +88,8 @@ struct hkArrayBase_hkbEventInfo_ctor
 hkArrayBase_hkbEventInfo_ctor::hkArrayBase_hkbEventInfo_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbEventInfo_ctor
 
 // @f4 0x1419b4020
-namespace ns_hkRefPtr_hkbBehaviorGraphStringData_ctor {
 // src: PC_PDB_2019 0x1419b4020
 struct hkRefPtr_hkbBehaviorGraphStringData_ctor
 {
@@ -108,7 +99,6 @@ struct hkRefPtr_hkbBehaviorGraphStringData_ctor
 hkRefPtr_hkbBehaviorGraphStringData_ctor::hkRefPtr_hkbBehaviorGraphStringData_ctor()
 {
 }
-}   // namespace ns_hkRefPtr_hkbBehaviorGraphStringData_ctor
 
 // @f4 0x1419b4030
 namespace ns_hkbBehaviorGraphData_ctor_hkFinishLoadedObjectFlag {
@@ -129,13 +119,11 @@ Object* hkbBehaviorGraphData_ctor(Object* apArg1)
 }   // namespace ns_hkbBehaviorGraphData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419b4040
-namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection {
 // src: PC_PDB_2019 0x1419b4040  static void* hkbBehaviorGraphData::operator new(unsigned __int64, void* p)
 void* hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection
 
 // @f4 0x142ae4f30
 extern unsigned char hkbBehaviorGraphData_Members[];

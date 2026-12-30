@@ -122,7 +122,6 @@ DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c70880
-namespace ns_NiPSysEmitterDeclinationVarCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -175,7 +174,6 @@ bool NiPSysEmitterDeclinationVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2*
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterDeclinationVarCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c70920
 namespace ns_NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue {
@@ -296,7 +294,6 @@ const NiRTTI* NiPSysEmitterDeclinationVarCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetRTTI
 
 // @f4 0x141c709d0
-namespace ns_NiPSysEmitter_SetDeclinationVar {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float value;
@@ -307,7 +304,6 @@ void NiPSysEmitter_SetDeclinationVar(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiPSysEmitter_SetDeclinationVar
 
 // @f4 0x142af3320
 struct TypeRegistration;

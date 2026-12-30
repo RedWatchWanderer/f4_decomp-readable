@@ -425,7 +425,6 @@ void libpadFreeHandle_helper(const TargetRecord* record)
 }   // namespace ns_libpadFreeHandle_helper
 
 // @f4 0x141b35a90
-namespace ns_libpadUpdateMotion {
 struct Vec2 {
     float x, y;
 };
@@ -514,7 +513,6 @@ void libpadUpdateMotion(PositionCodec* codec, PacketSink* sink, const PacketSour
         codec->resetCount++;
     }
 }
-}   // namespace ns_libpadUpdateMotion
 
 // @f4 0x141b37a90
 namespace ns_libpadDisconnect {

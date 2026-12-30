@@ -291,7 +291,6 @@ void hkBlockStreamBase_Writer_finalize(Stream* stream)
 }   // namespace ns_hkBlockStreamBase_Writer_finalize
 
 // @f4 0x14175e7b0
-namespace ns_hkBlockStreamBase_Writer_allocateAndAccessNewBlock {
 struct Node {
     uint32_t packedValue;
     uint32_t unk04;
@@ -334,7 +333,6 @@ uint64_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Cursor* cursor)
 
     return &result->payload;
 }
-}   // namespace ns_hkBlockStreamBase_Writer_allocateAndAccessNewBlock
 
 // @f4 0x14175e810
 namespace ns_hkBlockStreamBase_Consumer_setToStartOfStream {
@@ -716,7 +714,6 @@ unsigned short hkBlockStreamBase_Block_getBytesUsed(Obj* p)
 }   // namespace ns_hkBlockStreamBase_Block_getBytesUsed
 
 // @f4 0x14175ea70
-namespace ns_hkBlockStreamBase_Consumer_getCurrentBlock {
 // src: PC_PDB_2019 0x14175ea70  hkBlockStreamBase::Consumer::getCurrentBlock
 struct Consumer
 {
@@ -728,7 +725,6 @@ void* Consumer::getCurrentBlock()
 {
     return currentBlock;
 }
-}   // namespace ns_hkBlockStreamBase_Consumer_getCurrentBlock
 
 // @f4 0x14175ea80
 namespace ns_hkBlockStreamBase_Block_setBytesUsed {

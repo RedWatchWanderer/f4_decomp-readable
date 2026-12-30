@@ -5,7 +5,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1418f8530
-namespace ns_initVelocityAccumulator {
 
 // src: PDB 1.10.155
 struct hkpVelocityAccumulator2
@@ -63,4 +62,3 @@ void _initVelocityAccumulator(const hknpMotion* __restrict motion, hkpVelocityAc
 }
 
 } // namespace
-}   // namespace ns_initVelocityAccumulator

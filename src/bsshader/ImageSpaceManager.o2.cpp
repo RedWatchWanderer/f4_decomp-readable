@@ -906,7 +906,6 @@ Descriptor* BSImagespaceShaderVLSComposite_GetImagespaceFXMacros(Describer* desc
 }   // namespace ns_BSImagespaceShaderVLSComposite_GetImagespaceFXMacros
 
 // @f4 0x142803940
-namespace ns_BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros {
 struct ShaderVariant
 {
     const char* name;
@@ -925,7 +924,6 @@ ShaderVariant* BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros(const Sha
     variant->pixelShader = 0;
     return variant;
 }
-}   // namespace ns_BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros
 
 // @f4 0x142803970
 namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros {
@@ -1463,7 +1461,6 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, unsigned
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_VertexShader
 
 // @f4 0x142803e60
-namespace ns_ImageSpaceEffect_IsActive {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -1472,7 +1469,6 @@ struct UnkObject {
 unsigned int ImageSpaceEffect_IsActive(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ImageSpaceEffect_IsActive
 
 // @f4 0x142803e70
 namespace ns_BSImagespaceShader_PostRender {
@@ -1866,12 +1862,10 @@ void BSShadowLight::QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes& akPla
 }   // namespace ns_BSShadowLight_QClipPlanes
 
 // @f4 0x142804230
-namespace ns_BSLight_QCosSpotlightAngle {
 float BSLight_QCosSpotlightAngle(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
 }
-}   // namespace ns_BSLight_QCosSpotlightAngle
 
 // @f4 0x142804240
 void* NiColor_QFloatPtr(void* self) {
@@ -1895,7 +1889,6 @@ void BSShadowFrustumLight_QNearAndFarClip(Object* object, uint32_t* width, uint3
 }   // namespace ns_BSShadowFrustumLight_QNearAndFarClip
 
 // @f4 0x142804270
-namespace ns_ImageSpaceManager_QScreenTriShape {
 // Stand-in for the object whose pointer field at +0x28 is handed back.
 struct SlotRef28 {
     void* unk00;    // +0x00
@@ -1910,10 +1903,8 @@ void* ImageSpaceManager_QScreenTriShape(SlotRef28* self)
 {
     return self->ptr28;
 }
-}   // namespace ns_ImageSpaceManager_QScreenTriShape
 
 // @f4 0x142804280
-namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_RemoveAll {
 struct EntryArray
 {
     uint8_t unknown000[0x8];
@@ -1932,7 +1923,6 @@ void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_RemoveAll(Ent
     object->count = 0;
     object->unknown014 = 0;
 }
-}   // namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_RemoveAll
 
 // @f4 0x1428042b0
 namespace ns_BSImagespaceShaderCopyShadowMapToArray_Render {
@@ -2378,7 +2368,6 @@ void BSImagespaceShaderDownsampleDepth::Render(BSTriShape* apGeometry, ImageSpac
 }   // namespace ns_BSImagespaceShaderDownsampleDepth_Render
 
 // @f4 0x142804b10
-namespace ns_BSImagespaceShaderFXAA_Render {
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
 extern uint32_t BSGraphics_gState_uiBackBufferHeight;
 
@@ -2469,7 +2458,6 @@ void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* arg)
     constants.ImageSpaceShaderParam_SetPixelConstant_2(3, texelX * 8.0f, texelY * 8.0f, texelX * -4.0f, texelY * -4.0f);
     BSImagespaceShader_Render(arg, &constants);
 }
-}   // namespace ns_BSImagespaceShaderFXAA_Render
 
 // @f4 0x142804cd0
 namespace ns_BSImagespaceShaderSSLRBlurH_Render {
@@ -3563,7 +3551,6 @@ void Object::BSGraphics_ShaderMacro_Set(void* first, void* second)
 }   // namespace ns_BSGraphics_ShaderMacro_Set
 
 // @f4 0x142805c10
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_ImageSpaceManager {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -3579,7 +3566,6 @@ void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_ImageSpaceManager(u
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_ImageSpaceManager
 
 // @f4 0x142805cf0
 namespace ns_ImageSpaceEffect_SetRenderStates {
@@ -3592,7 +3578,6 @@ bool ImageSpaceEffect_SetRenderStates(const BSImagespaceShaderVatsTargetDebug*)
 }   // namespace ns_ImageSpaceEffect_SetRenderStates
 
 // @f4 0x142805d00
-namespace ns_NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
@@ -3645,7 +3630,6 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Poi
 
     NiFree_NiMemoryDefines(oldData);
 }
-}   // namespace ns_NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize
 
 // @f4 0x142805df0
 namespace ns_BSGraphics_Renderer_SetTexture_TextureAddressMode {
@@ -4129,13 +4113,11 @@ void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
 }   // namespace ns_BSImagespaceShaderGammaCorrectResize_SetupGeometry
 
 // @f4 0x142806570
-namespace ns_BSImagespaceShaderHUDGlassClear_SetupGeometry {
 class BSImagespaceShaderHUDGlassClear;
 
 void BSImagespaceShaderHUDGlassClear_SetupGeometry(BSImagespaceShaderHUDGlassClear*)
 {
 }
-}   // namespace ns_BSImagespaceShaderHUDGlassClear_SetupGeometry
 
 // @f4 0x142806580
 namespace ns_BSImagespaceShaderHUDGlassMarkers_SetupGeometry {
@@ -5867,12 +5849,10 @@ bool ImageSpaceEffect_UpdateParams(const BSImagespaceShaderVatsTargetDebug*)
 }
 
 // @f4 0x142809150
-namespace ns_ImageSpaceEffect_UseDynamicResolution {
 uint32_t ImageSpaceEffect_UseDynamicResolution(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xa8);
 }
-}   // namespace ns_ImageSpaceEffect_UseDynamicResolution
 
 // @f4 0x142b4b290
 extern char ImageSpaceManager_kBaseDataLock;

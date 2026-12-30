@@ -8,7 +8,6 @@
 #include "types/hclWorld.h"
 
 // @f4 0x141e1ffc0
-namespace ns_hclFullClothJobCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Ot[]; // "Ot" timer object-name marker
@@ -272,4 +271,3 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
 
     return jobQueue.finishJobAndGetNextJob(&jobInOut, jobInOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
 }
-}   // namespace ns_hclFullClothJobCpu

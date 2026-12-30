@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14171d6d0
-namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator {
 struct LumHandle {
     uint32_t field0;
     uint32_t field4;
@@ -23,7 +22,6 @@ LumHandle* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator(LumHandl
     handle->field8 = 0xffffffff;
     return handle;
 }
-}   // namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator
 
 // @f4 0x14171d6f0
 // src: PC_PDB_2019 0x14171d6f0  BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
@@ -38,7 +36,6 @@ BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEvent
     : m_fTime(afTime), m_Event(aiEventID) {}
 
 // @f4 0x14171d840
-namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2 {
 
 
 struct RefSlot {
@@ -65,7 +62,6 @@ RefSlot* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(RefSlot*
     self->object = obj;
     return self;
 }
-}   // namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2
 
 // @f4 0x14171d8e0
 namespace ns_BGSGamebryoSequenceGenerator_ctor {
@@ -353,7 +349,6 @@ void SequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 }   // namespace ns_BGSGamebryoSequenceGenerator_deactivate
 
 // @f4 0x14171e070
-namespace ns_BGSGamebryoSequenceGenerator_isValid {
 void* hkStringPtr_operator_assign_char(void* text, const char* message);
 
 struct Object {
@@ -370,7 +365,6 @@ bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_isValid
 
 // @f4 0x14171e0b0
 namespace ns_BGSGamebryoSequenceGenerator_cloneNode {
@@ -393,7 +387,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BGSGamebryoSequenceGenerator_cloneNode
 
 // @f4 0x14171e100
-namespace ns_BGSGamebryoSequenceGenerator_GetBlendPercentage {
 struct FadeState {
     char pad[0x90];
     int8_t direction;
@@ -420,7 +413,6 @@ float GetFadeAlpha(const FadeState* state)
     }
     return ClampFloat(alpha, 0.0f, 1.0f);
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_GetBlendPercentage
 
 // @f4 0x14171e160
 namespace ns_BGSGamebryoSequenceGenerator_ctor_2 {
@@ -1052,7 +1044,6 @@ void hkbGeneratorOutput::clearPoseData()
 }   // namespace ns_hkbGeneratorOutput_clearPoseData
 
 // @f4 0x14171ea10
-namespace ns_BGSGamebryoSequenceGenerator_setLocalTime {
 struct Record
 {
     unsigned int unk00;
@@ -1105,4 +1096,3 @@ void BGSGamebryoSequenceGenerator_setLocalTime(Record* record, unsigned int cont
 {
     record->value = value;
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_setLocalTime

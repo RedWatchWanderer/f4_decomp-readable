@@ -35,7 +35,6 @@ uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t value)
 }
 
 // @f4 0x1428db9e0
-namespace ns_BSDFLightShaderPixelConstants_GetString {
 namespace BSDFLightShaderPixelConstants {
     const char* GetString(uint32_t index);
 }
@@ -83,7 +82,6 @@ const char* BSDFLightShaderPixelConstants::GetString(uint32_t index)
         return "Add-your-constant-to-BSDFLightShaderPixelConstants::GetString()";
     }
 }
-}   // namespace ns_BSDFLightShaderPixelConstants_GetString
 
 // @f4 0x1428dbae0
 // Maps a type code (with its flag byte) to a category: 9 depends on flag bit 1
@@ -107,7 +105,6 @@ uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiType, uint8_t aucFlag
 }
 
 // @f4 0x1428dbb70
-namespace ns_BSDFLightShaderSamplers_GetString {
 extern unsigned char str_DiffuseAlbedoSpecPowSampler[];
 extern unsigned char str_NormalSampler[];
 extern unsigned char str_AmbientMatIDSampler[];
@@ -162,10 +159,8 @@ Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
     }
     }
 }
-}   // namespace ns_BSDFLightShaderSamplers_GetString
 
 // @f4 0x1428dbc10
-namespace ns_BSDFLightShaderMacros_Get {
 // One keyword pair the light-keyword builder appends: a shader keyword and its
 // value (the value is empty for boolean flags).  src: reasoned name from the
 // keyword strings the builder emits.
@@ -275,7 +270,6 @@ LightKeyword* BuildLightKeywordList(unsigned int flags, LightKeyword* out)
     out[count].value = 0;
     return out;
 }
-}   // namespace ns_BSDFLightShaderMacros_Get
 
 // @f4 0x1428dbfb0
 int BSDFLightShaderMacros_GetVertexShaderID()

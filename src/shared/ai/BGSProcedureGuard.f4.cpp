@@ -8,7 +8,6 @@
 #include "TESForm.h"
 
 // @f4 0x1406e2450
-namespace ns_BGSProcedureGuardExecState_ProcessHigh {
 class Actor;
 class BGSKeyword;
 class IAIWorldLocation;
@@ -352,7 +351,6 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
             suspiciousOf, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
     }
 }
-}   // namespace ns_BGSProcedureGuardExecState_ProcessHigh
 
 // @f4 0x1406e3aa0
 namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create {

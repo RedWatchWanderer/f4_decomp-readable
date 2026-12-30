@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f72bf0
-namespace ns_BSRetargetBodyBlend_ctor {
 // Havok node type tags.  src: PC_PDB_2019 (hkbNodeType)
 enum hkbNodeType
 {
@@ -78,7 +77,6 @@ BSRetargetBodyBlend::BSRetargetBodyBlend()
     m_pDefaultGenerator = NULL;
     m_pTargetGenerator = NULL;
 }
-}   // namespace ns_BSRetargetBodyBlend_ctor
 
 // @f4 0x141f72c50
 namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag {
@@ -246,7 +244,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSRetargetBodyBlend_cloneNode
 
 // @f4 0x141f72df0
-namespace ns_BSRetargetBodyBlend_generate {
 struct Arg2;
 
 struct Arg2
@@ -262,7 +259,6 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
 	BSRetargetBodyBlendUtils_generateInternal(auiArg1, auiArg0, apArg2, auiArg3);
 }
-}   // namespace ns_BSRetargetBodyBlend_generate
 
 // @f4 0x141f72e50
 namespace ns_BSRetargetBodyBlend_ctor_2 {

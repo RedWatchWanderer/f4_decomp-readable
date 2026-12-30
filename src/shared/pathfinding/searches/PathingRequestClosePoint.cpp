@@ -90,7 +90,6 @@ PathingRequestClosePoint::PathingRequestClosePoint() :
 }   // namespace ns_PathingRequestClosePoint_ctor
 
 // @f4 0x14078e650
-namespace ns_PathingRequestClosePoint_ctor_2 {
 extern "C" void PathingRequest_ctor_2(void* self, void* other);
 extern "C" void BSPathingLocation_ctor_2(void* dst, void* src);
 extern "C" void* PathingRequestClosePoint_vftable;
@@ -125,10 +124,8 @@ extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
     self->unk183 = other->unk183;
     return self;
 }
-}   // namespace ns_PathingRequestClosePoint_ctor_2
 
 // @f4 0x14078e700
-namespace ns_PathingRequestClosePoint_CopyTo {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -207,10 +204,8 @@ void GraphData::PathingRequestClosePoint_CopyTo(GraphData* target) {
     target->flag182 = flag182;
     target->flag183 = flag183;
 }
-}   // namespace ns_PathingRequestClosePoint_CopyTo
 
 // @f4 0x14078e7e0
-namespace ns_PathingRequestClosePoint_ValidateGoal {
 class PathingRequestClosePoint_ValidateGoal_Check
 {
 public:
@@ -233,7 +228,6 @@ bool PathingRequestClosePoint_ValidateGoal_Owner::PathingRequestClosePoint_Valid
         return check->Passes();
     return true;
 }
-}   // namespace ns_PathingRequestClosePoint_ValidateGoal
 
 // @f4 0x14078e800
 namespace ns_PathingRequestClosePoint_GetType {
@@ -266,7 +260,6 @@ int PathingRequestClosePoint_GetClassType()
 }   // namespace ns_PathingRequestClosePoint_GetClassType
 
 // @f4 0x14078e880
-namespace ns_PathingRequestClosePoint_Write {
 uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
@@ -353,10 +346,8 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
     const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
     return reinterpret_cast<DispatchInterface_8d*>(arStream)->Invoke(static_cast<uint32_t>(value19));
 }
-}   // namespace ns_PathingRequestClosePoint_Write
 
 // @f4 0x14078e920
-namespace ns_PathingRequestClosePoint_Read {
 class Arg1;
 struct Object;
 class Type2_140;
@@ -457,7 +448,6 @@ void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 	apArg1->V10(&apThis->k182);
 	apArg1->V10(&apThis->k183);
 }
-}   // namespace ns_PathingRequestClosePoint_Read
 
 // @f4 0x14078e9e0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestClosePoint {
@@ -642,7 +632,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestCloseP
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint
 
 // @f4 0x14078ec10
-namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -663,7 +652,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefOb
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2
 
 // @f4 0x14078ec90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint {
@@ -865,7 +853,6 @@ PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingR
 
 // @f4 0x14078eec0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -876,11 +863,9 @@ void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x14078eee0
-namespace ns_PathingRequestClosePoint_SetValidateGoalFunctor {
 
 extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, RefCounted** src)
 {
@@ -902,7 +887,6 @@ extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, R
         }
     }
 }
-}   // namespace ns_PathingRequestClosePoint_SetValidateGoalFunctor
 
 // @f4 0x142a65e50
 extern int icrc_PathingRequestClosePoint;

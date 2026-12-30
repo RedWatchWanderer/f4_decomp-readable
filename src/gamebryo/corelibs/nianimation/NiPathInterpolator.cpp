@@ -290,7 +290,6 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 }   // namespace ns_NiPathInterpolator_CopyMembers
 
 // @f4 0x141c213c0
-namespace ns_NiPathInterpolator_LoadBinary {
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface141c213c0_31 {
 public:
@@ -360,7 +359,6 @@ uint64_t NiPathInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiStream_ReadLinkID(kStream);
     return NiStream_ReadLinkID(kStream);
 }
-}   // namespace ns_NiPathInterpolator_LoadBinary
 
 // @f4 0x141c214a0
 namespace ns_NiPathInterpolator_LinkObject {
@@ -572,7 +570,6 @@ bool NiPathInterpolator::NiPathInterpolator_RegisterStreamables(NiStream& stream
 }   // namespace ns_NiPathInterpolator_RegisterStreamables
 
 // @f4 0x141c21600
-namespace ns_NiPathInterpolator_SaveBinary {
 uint64_t NiKeyBasedInterpolator_SaveBinary();
 class DispatchInterface141c21600_31 {
 public:
@@ -678,7 +675,6 @@ uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(value26);
 }
-}   // namespace ns_NiPathInterpolator_SaveBinary
 
 // @f4 0x141c218b0
 namespace ns_NiPathInterpolator_CreateObject {
@@ -1787,7 +1783,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathInterpolator>>(NiBinaryStream& 
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator
 
 // @f4 0x141c23560
-namespace ns_NiBinaryStreamSaveEnum_NiPathInterpolator_BankDir {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1801,7 +1796,6 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_NiPathInterpolator_BankDir
 
 // @f4 0x141c23580
 namespace ns_NiStreamLoadBinary_short_NiPathInterpolator {
@@ -1954,7 +1948,6 @@ Object* NiPosData_ctor(Object* apThis)
 }   // namespace ns_NiPosData_ctor
 
 // @f4 0x141c23720
-namespace ns_NiPointer_NiPosData_operator_assign_NiPathInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1988,7 +1981,6 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
 
     return self;
 }
-}   // namespace ns_NiPointer_NiPosData_operator_assign_NiPathInterpolator
 
 // @f4 0x141c23790
 extern int MemoryManager_Instance_uiinitFence;
@@ -2085,7 +2077,6 @@ float NiAnimationKey_GetTime(const float* value)
 }
 
 // @f4 0x141c23a90
-namespace ns_NiQuatTransform_MakeInvalid {
 struct Quaternion
 {
     float w;
@@ -2108,10 +2099,8 @@ void NiQuatTransform_MakeInvalid(AnimationTransform* transform)
     transform->translation.x = invalid;
     transform->scale = invalid;
 }
-}   // namespace ns_NiQuatTransform_MakeInvalid
 
 // @f4 0x141c23ab0
-namespace ns_NiPointer_NiPosData_Release {
 // A reference-counted object: vtable pointer at offset 0, 32-bit refcount at offset 8.
 struct RefCounted {
     void** vtable;
@@ -2129,7 +2118,6 @@ void NiPointer_NiPosData_Release(void*, RefCounted* obj)
     typedef void (*DestroyFn)(RefCounted*);
     ((DestroyFn)obj->vtable[1])(obj);
 }
-}   // namespace ns_NiPointer_NiPosData_Release
 
 // @f4 0x141c23ad0
 namespace ns_NiPathInterpolator_SetAllowFlip {

@@ -36,7 +36,6 @@ void ConstructGridArray(GridArray* object)
 }   // namespace ns_GridArray_dtor
 
 // @f4 0x1401d2750
-namespace ns_GridArray_Init {
 struct Object
 {
 	char pad00[0x8];
@@ -50,7 +49,6 @@ void GridArray_Init(Object* apThis)
 	apThis->uc = 0xffffd8f0;
 	apThis->u8 = 0xffffd8f0;
 }
-}   // namespace ns_GridArray_Init
 
 // @f4 0x1401d2770
 namespace ns_GridArray_DetachAll {
@@ -87,7 +85,6 @@ void GridArray::GridArray_DetachAll()
 }   // namespace ns_GridArray_DetachAll
 
 // @f4 0x1401d27e0
-namespace ns_GridArray_KillAll {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -100,7 +97,6 @@ void GridArray_KillAll(__int64 self)
     ((vc0*)((__int64)(self)))->s1();
     return;
 }
-}   // namespace ns_GridArray_KillAll
 
 // @f4 0x1401d27f0
 namespace ns_GridArray_SetCenter {

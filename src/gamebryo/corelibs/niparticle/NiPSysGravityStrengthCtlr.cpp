@@ -133,7 +133,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysGravityStrengthCtlr_ctor()
 }   // namespace ns_NiPSysGravityStrengthCtlr_ctor
 
 // @f4 0x141c73750
-namespace ns_NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysGravityModifier_ms_RTTI[];
 
 struct RTTI {
@@ -186,10 +185,8 @@ bool NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     }
     return false;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c737f0
-namespace ns_NiPSysGravityStrengthCtlr_GetTargetFloatValue {
 struct Inner
 {
     uint8_t unk00[0x48];
@@ -209,7 +206,6 @@ void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) cons
 {
     *value = inner->value;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_GetTargetFloatValue
 
 // @f4 0x141c73800
 void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float value) {

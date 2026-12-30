@@ -102,7 +102,6 @@ void hkbCharacterData::setMirroredSkeletonInfo(hkbMirroredSkeletonInfo* mirrored
 }
 
 // @f4 0x14198db90
-namespace ns_hkbCharacterData_getNumBoneAttachments {
 struct Inner
 {
     uint8_t unk00[0x28];
@@ -129,7 +128,6 @@ int hkbCharacterData_getNumBoneAttachments(Outer* outer)
     }
     return 0;
 }
-}   // namespace ns_hkbCharacterData_getNumBoneAttachments
 
 // @f4 0x14198dbc0
 namespace ns_hkbCharacterData_ctor_hkFinishLoadedObjectFlag {

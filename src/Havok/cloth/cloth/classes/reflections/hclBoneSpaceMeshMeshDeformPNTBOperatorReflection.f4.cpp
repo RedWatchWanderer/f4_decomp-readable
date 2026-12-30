@@ -5,7 +5,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141df6b20
-namespace ns_getVtablehclBoneSpaceMeshMeshDeformPNTBOperator {
 // getVtablehclBoneSpaceMeshMeshDeformPNTBOperator: returns the vtable of hclBoneSpaceMeshMeshDeformPNTBOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -22,4 +21,3 @@ const void* getVtablehclBoneSpaceMeshMeshDeformPNTBOperator()
     hclBoneSpaceMeshMeshDeformPNTBOperator* object = ::new (buffer) hclBoneSpaceMeshMeshDeformPNTBOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
-}   // namespace ns_getVtablehclBoneSpaceMeshMeshDeformPNTBOperator

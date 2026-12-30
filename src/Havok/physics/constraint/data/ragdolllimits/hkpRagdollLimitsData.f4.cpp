@@ -6,7 +6,6 @@
 
 // @f4 0x14192c350
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkpRagdollLimitsData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -118,5 +117,4 @@ hkpRagdollLimitsData::hkpRagdollLimitsData()
     m_atoms.m_planesLimit.m_maxAngle = 0.025f;
     m_atoms.m_planesLimit.m_angularLimitsTauFactor = 0.8f;
 }
-}   // namespace ns_hkpRagdollLimitsData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

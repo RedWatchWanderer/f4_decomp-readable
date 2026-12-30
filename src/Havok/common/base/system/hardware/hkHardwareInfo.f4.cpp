@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141891710
-namespace ns_hkHardwareInfo_ctor {
 extern int hkHardwareInfo_calcNumHardwareThreads();
 extern int get_cpuid(int, unsigned*, unsigned*, unsigned*, unsigned*);
 extern int hkString_strCmp(const char*, const char*);
@@ -106,4 +105,3 @@ hkHardwareInfo::hkHardwareInfo() : m_cpuFeatures(FeatureBASELINE)
         hkError_messageWarning(0x4fa4b98c, assertBuf, "System\\Hardware\\hkHardwareInfo.cpp", 154);
     }
 }
-}   // namespace ns_hkHardwareInfo_ctor

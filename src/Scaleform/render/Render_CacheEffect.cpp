@@ -2016,7 +2016,6 @@ Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Objec
 }   // namespace ns_Scaleform_Render_UserDataEffect_ctor
 
 // @f4 0x14244f040
-namespace ns_Scaleform_Render_CacheEffectChain_dtor {
 class VirtualObject
 {
 public:
@@ -2040,7 +2039,6 @@ void Scaleform_Render_CacheEffectChain_dtor(ObjectList* root)
         current->unknown000(1);
     }
 }
-}   // namespace ns_Scaleform_Render_CacheEffectChain_dtor
 
 // @f4 0x14244f4c0
 namespace ns_Scaleform_Render_BlendModeEffect_scalar_deleting_dtor {
@@ -2534,7 +2532,6 @@ void Object::Scaleform_Render_ProjectionMatrix3DEffect_ChainNext(List* list)
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext
 
 // @f4 0x14244f8a0
-namespace ns_Scaleform_Render_UserDataEffect_ChainNext {
 // A singly linked list node with a link to the next node and two cleared state fields.
 struct LinkNode
 {
@@ -2585,7 +2582,6 @@ void BracketedList::Scaleform_Render_UserDataEffect_ChainNext(LinkList* list)
     list->tail = last;
     list->count = total;
 }
-}   // namespace ns_Scaleform_Render_UserDataEffect_ChainNext
 
 // @f4 0x14244f8f0
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_ChainNext {
@@ -3117,7 +3113,6 @@ int Scaleform_Render_ViewMatrix3DEffect_GetType()
 }
 
 // @f4 0x14244fb60
-namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat {
 // addr: 0x14214d4b0
 // src: reasoned
 
@@ -3149,10 +3144,8 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat(Holder** holder)
     uint32_t entry = Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[(other->flags & 0xf) * 5];
     return (uint8_t*)data + ((int64_t)(int32_t)(entry << 4) + 0x10);
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat
 
 // @f4 0x14244fba0
-namespace ns_Scaleform_Render_BundleEntryRange_Init {
 // src: reasoned
 struct Triple
 {
@@ -3170,7 +3163,6 @@ void Triple::Scaleform_Render_BundleEntryRange_Init(void* a, void* b, uint32_t c
     second = b;
     third = c;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_Init
 
 // @f4 0x14244fbb0
 namespace ns_Scaleform_Render_StateBag_IsEmpty {
@@ -3577,7 +3569,6 @@ void Scaleform_Render_UserDataEffect_rebuildBundles(Owner* owner, Source* source
 }   // namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles
 
 // @f4 0x142450b90
-namespace ns_Scaleform_Render_CacheEffectChain_updateBundleChain {
 class ChainNode {
 public:
     virtual void Unk00();
@@ -3596,7 +3587,6 @@ void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNod
     }
     node->Visit(first, second);
 }
-}   // namespace ns_Scaleform_Render_CacheEffectChain_updateBundleChain
 
 // @f4 0x142b37fa0
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

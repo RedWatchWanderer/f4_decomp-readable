@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x14256bc60
-namespace ns_BSPathingSearchAreaRestrictions_Write {
 struct Cls {
     float f00;
     float f04;
@@ -32,10 +31,8 @@ extern "C" void BSPathingSearchAreaRestrictions_Write(Cls* self, void* obj)
     vtbl = *reinterpret_cast<Vtbl**>(obj);
     vtbl->fn08(obj, self->f0c);
 }
-}   // namespace ns_BSPathingSearchAreaRestrictions_Write
 
 // @f4 0x14256bcc0
-namespace ns_BSPathingSearchAreaRestrictions_Read {
 class DispatchInterface_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -64,4 +61,3 @@ uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(self + 0x8);
     return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(self + 0xc);
 }
-}   // namespace ns_BSPathingSearchAreaRestrictions_Read

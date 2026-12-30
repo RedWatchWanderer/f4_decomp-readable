@@ -7,7 +7,6 @@
 #include "shared/IMenu.h"
 
 // @f4 0x140be9f00
-namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu {
 namespace Scaleform {
 
 class SysAllocPaged;
@@ -79,4 +78,3 @@ IMenu* TMenuFactory<VignetteMenu, &g_pVignetteMenuName>::CreateMenu(UIMessage& m
     }
     return 0;
 }
-}   // namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu

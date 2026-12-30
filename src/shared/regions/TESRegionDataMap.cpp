@@ -155,7 +155,6 @@ void TESRegionDataMap::TESRegionDataMap_dtor()
 }   // namespace ns_TESRegionDataMap_dtor
 
 // @f4 0x14028e770
-namespace ns_TESRegionDataMap_LoadRegionDataMap {
 extern "C" uint32_t TESFile_GetTESChunk(void* self);
 extern "C" void BGSLocalizedString_LoadChunk(void* self, void* ptr);
 
@@ -174,7 +173,6 @@ extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* ptr)
     }
     return false;
 }
-}   // namespace ns_TESRegionDataMap_LoadRegionDataMap
 
 // @f4 0x14028e7c0
 namespace ns_TESRegionDataMap_GetID {
@@ -216,7 +214,6 @@ void* TESRegionDataMap_Copy(void* source)
 }   // namespace ns_TESRegionDataMap_Copy
 
 // @f4 0x14028e860
-namespace ns_TESRegionDataMap_Blend {
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -243,7 +240,6 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataMap_Blend(TESRegionData
     vt->func30(result, param, 2);
     return result;
 }
-}   // namespace ns_TESRegionDataMap_Blend
 
 // @f4 0x14028ea00
 namespace ns_TESRegionDataMap_Validate {

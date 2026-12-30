@@ -28,7 +28,6 @@ void* EffectArchetypes_GetArchetypeName(int idx)
 }   // namespace ns_EffectArchetypes_GetArchetypeName
 
 // @f4 0x14006c3a0
-namespace ns_EffectArchetypes_GetFixedActorValue {
 struct E {
     void* ptr;
     uint64_t unk08;
@@ -43,10 +42,8 @@ void* EffectArchetypes_GetFixedActorValue(int idx)
 {
     return EffectArchetypes_Archetypes_0_pFixedActorValue[idx].ptr;
 }
-}   // namespace ns_EffectArchetypes_GetFixedActorValue
 
 // @f4 0x14006c3c0
-namespace ns_EffectArchetypes_IsFlagSet {
 // One 0x28-byte entry of a static type table; the first dword holds flag bits.
 struct TypeTableEntry {
     uint32_t flags;
@@ -60,7 +57,6 @@ bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask)
 {
     return (EffectArchetypes_Archetypes_0_iFlags[index].flags & mask) != 0;
 }
-}   // namespace ns_EffectArchetypes_IsFlagSet
 
 // @f4 0x14006c3e0
 namespace ns_EffectArchetypes_GetEffectSettingFlags {
@@ -84,7 +80,6 @@ void EffectArchetypes_GetEffectSettingFlags(int idx, uint32_t* out1, uint32_t* o
 }   // namespace ns_EffectArchetypes_GetEffectSettingFlags
 
 // @f4 0x14006c410
-namespace ns_EffectArchetypes_GetAssociatedFormType {
 struct Entry40 {
     int value;
     char pad[36];
@@ -96,7 +91,6 @@ int EffectArchetypes_GetAssociatedFormType(int aeID)
 {
     return EffectArchetypes_Archetypes_0_eAssociatedForm[aeID].value;
 }
-}   // namespace ns_EffectArchetypes_GetAssociatedFormType
 
 // @f4 0x14006c430
 namespace ns_EffectArchetypes_InitArchetypeActorValuePointers {
@@ -302,7 +296,6 @@ void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject*
 }   // namespace ns_BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor
 
 // @f4 0x14006c810
-namespace ns_EffectArchetypes_MainStatusHandler_scalar_deleting_dtor {
 // ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -332,7 +325,6 @@ EffectArchetypes_MainStatusHandler_scalar_deleting_dtor::EffectArchetypes_MainSt
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
     }
 }
-}   // namespace ns_EffectArchetypes_MainStatusHandler_scalar_deleting_dtor
 
 // @f4 0x14006c880
 namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent {

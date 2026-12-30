@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x140138860
-namespace ns_BGSBehaviorGraphModel_SetModel {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -36,4 +35,3 @@ void BGSBehaviorGraphModel::SetModel(char* value)
     MemoryContextScope context(98);
     bSFixedString.BSFixedString_operator_shl(value);
 }
-}   // namespace ns_BGSBehaviorGraphModel_SetModel

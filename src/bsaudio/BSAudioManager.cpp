@@ -5692,7 +5692,6 @@ uint32_t BSCRC32_CRC_BSISoundCategory_BSIntToType(uint64_t* source, uint32_t sca
 }   // namespace ns_BSCRC32_CRC_BSISoundCategory_BSIntToType
 
 // @f4 0x141ad5630
-namespace ns_BSCRC32_CRC_BSISoundOutputModel_BSAudioManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5704,7 +5703,6 @@ uint32_t BSCRC32_CRC_BSISoundOutputModel_BSAudioManager(uint64_t* value, uint32_
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSISoundOutputModel_BSAudioManager
 
 // @f4 0x141ad5650
 namespace ns_BSCRC32_CRC_BSISoundOutputModel_BSIntToType {
@@ -9432,7 +9430,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager
 
 // @f4 0x141ad7fc0
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_4 {
 bool BSTScatterTableKernel_GetAt_BSAudioManager_4(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -9458,7 +9455,6 @@ bool BSTScatterTableKernel_GetAt_BSAudioManager_4(HashMapCtl* map, BucketNode** 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_4
 
 // @f4 0x141ad8090
 namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_5 {
@@ -13252,7 +13248,6 @@ extern "C" Cls* PendingAudioIO_ctor_uint64(Cls* self, void* allocator, uint32_t 
 }   // namespace ns_PendingAudioIO_ctor_uint64
 
 // @f4 0x141add420
-namespace ns_BSAudioManager_SyncedPlaybackManager_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -13265,7 +13260,6 @@ void* BSAudioManager_SyncedPlaybackManager_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSAudioManager_SyncedPlaybackManager_ctor
 
 // @f4 0x141add4c0
 namespace ns_VolumeFadeDesc_ctor {
@@ -14709,12 +14703,10 @@ void BSTScatterTableKernel_dtor_NiPointer_NiAVObject()
 }
 
 // @f4 0x141adec80
-namespace ns_BSTScatterTableKernel_dtor_BSISoundCategory {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_BSISoundCategory()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_BSISoundCategory
 
 // @f4 0x141adec90
 namespace ns_BSTScatterTableKernel_dtor_float {
@@ -14741,12 +14733,10 @@ void BSTScatterTableKernel_dtor_NiPoint3()
 }   // namespace ns_BSTScatterTableKernel_dtor_NiPoint3
 
 // @f4 0x141adecc0
-namespace ns_BSTScatterTableKernel_dtor_IBSTCreator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_IBSTCreator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_IBSTCreator
 
 // @f4 0x141adecd0
 namespace ns_BSTScatterTableKernel_dtor_BSISoundCategoryUtils {
@@ -17847,7 +17837,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils(ArrayAllocator
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils
 
 // @f4 0x141ae1c30
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -17875,7 +17864,6 @@ Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin(Container* 
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x141ae1ee0
 namespace ns_VolumeFadeDesc_CalcCurrentVolume {

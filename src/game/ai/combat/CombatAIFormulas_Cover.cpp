@@ -53,7 +53,6 @@ bool CombatAIFormulas_Cover_lambda_4b841932_operator_call(void* context, Managed
 }   // namespace ns_CombatAIFormulas_Cover_lambda_4b841932_operator_call
 
 // @f4 0x14123cb40
-namespace ns_CombatAIFormulas_CalcCoverRanges {
 class MovementControllerNPC;
 class TESPackage;
 
@@ -150,10 +149,8 @@ void CombatAIFormulas::CalcCoverRanges(Actor* apActor, const NiPoint3& arTargetL
     const float clampedMin = scaledMin > fCombatCoverMinimumRange.uValue.f ? scaledMin : fCombatCoverMinimumRange.uValue.f;
     arCoverRange.fMinRange = !(clampedMin >= coverMax) ? clampedMin : coverMax;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverRanges
 
 // @f4 0x14123ccd0
-namespace ns_CombatAIFormulas_CalcCoverSearchDistance {
 uint64_t Actor_GetCombatStyle();
 float CombatAIFormulas_Interpolate(float, float, float);
 
@@ -172,7 +169,6 @@ float CombatAIFormulas_CalcCoverSearchDistance()
         return CombatAIFormulas_Interpolate(value121, value331, value251);
     }
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverSearchDistance
 
 // @f4 0x14123cd10
 namespace ns_CombatAIFormulas_CalcCoverWaitTime {
@@ -216,7 +212,6 @@ float CombatAIFormulas_CalcCoverAttackTime()
 }   // namespace ns_CombatAIFormulas_CalcCoverAttackTime
 
 // @f4 0x14123cdf0
-namespace ns_CombatAIFormulas_CalcCoverAttackStopChance {
 extern float fCombatCoverAttackStopHealthPercentageMin_uValue_str;
 extern float fCombatCoverAttackStopHealthPercentageMax_uValue_str;
 extern float fCombatCoverAttackStopChanceMin_uValue_str;
@@ -255,7 +250,6 @@ float Obj::CombatAIFormulas_CalcCoverAttackStopChance()
     }
     return 0.0f;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverAttackStopChance
 
 // @f4 0x14123cf10
 namespace ns_CombatAIFormulas_CalcCoverBlindFireTime {
@@ -270,7 +264,6 @@ void CombatAIFormulas_CalcCoverBlindFireTime()
 }   // namespace ns_CombatAIFormulas_CalcCoverBlindFireTime
 
 // @f4 0x14123cf30
-namespace ns_CombatAIFormulas_CalcCoverChangeStanceChance {
 extern "C" const float fCombatCoverChangeStanceChance_uValue_str;
 
 // src: reasoned - return the float constant at fCombatCoverChangeStanceChance_uValue_str
@@ -278,7 +271,6 @@ float CombatAIFormulas_CalcCoverChangeStanceChance()
 {
     return fCombatCoverChangeStanceChance_uValue_str;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverChangeStanceChance
 
 // @f4 0x14123cf40
 extern float fCombatCoverChangePositionChance_uValue_str;
@@ -319,14 +311,12 @@ void CombatAIFormulas_CalcCoverFlankChance()
 }   // namespace ns_CombatAIFormulas_CalcCoverFlankChance
 
 // @f4 0x14123cfb0
-namespace ns_CombatAIFormulas_CalcCoverChangeCoverChance {
 extern float fCombatCoverChangeCoverChance_uValue_str;
 
 float CombatAIFormulas_CalcCoverChangeCoverChance()
 {
     return fCombatCoverChangeCoverChance_uValue_str;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverChangeCoverChance
 
 // @f4 0x14123cfc0
 namespace ns_CombatAIFormulas_CalcCoverPairedRushChance {
@@ -470,7 +460,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comba
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Cover
 
 // @f4 0x142ac1ad0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Cover {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -478,7 +467,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Cover
 
 // @f4 0x142ac1ae0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Cover {

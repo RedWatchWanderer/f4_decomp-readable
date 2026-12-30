@@ -1909,11 +1909,9 @@ SettingT<INISettingCollection> fDebugCombatProjectileLOSTime("fDebugCombatProjec
 SettingT<INISettingCollection> fDebugCombatTextSize("fDebugCombatTextSize:Combat", 0.5f);
 
 // @f4 0x142beb230
-namespace ns_atexit_fLowPerfCombatantVoiceDistance {
 // src: PC_PDB_2019 0x142abb650: fLowPerfCombatantVoiceDistance. One definition, two functions: its dynamic initializer 0x142abb650 and its atexit
 // destructor 0x142beb230.
 SettingT<INISettingCollection> fLowPerfCombatantVoiceDistance("fLowPerfCombatantVoiceDistance", 1000.0f);
-}   // namespace ns_atexit_fLowPerfCombatantVoiceDistance
 
 // @f4 0x142beb270
 // src: PC_PDB_2019 0x142abb700: fMountedAttackRangeMultiplier. One definition, two functions: its dynamic initializer 0x142abb700 and its atexit

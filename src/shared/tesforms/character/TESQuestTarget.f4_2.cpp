@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1405fad80
-namespace ns_TESQuestTarget_dtor {
 // src: PDB 1.10.155  TESQuestTarget::~TESQuestTarget
 
 class TESCondition {
@@ -68,4 +67,3 @@ TESQuestTarget::~TESQuestTarget() {
     this->refs.ForEach(deleter);
     this->refs.clear();
 }
-}   // namespace ns_TESQuestTarget_dtor

@@ -45,7 +45,6 @@
 #include "types/VATS.h"
 
 // @f4 0x140f42340
-namespace ns_HeldStateHandler_UpdateHeldStateActive {
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
 // src: reasoned (field offsets from the function's loads)
 struct Record {
@@ -66,7 +65,6 @@ void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* record)
     int valid = (record->value38 == 0.0f) && (record->value3c >= 0.0f);
     out->flag = static_cast<char>(valid) == 0;
 }
-}   // namespace ns_HeldStateHandler_UpdateHeldStateActive
 
 // @f4 0x140f437f0
 namespace ns_PlayerControls_ProcessLookInput {
@@ -2445,7 +2443,6 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
 }   // namespace ns_ReadyWeaponHandler_HandleEvent
 
 // @f4 0x140f4a0c0
-namespace ns_RunHandler_HandleEvent {
 struct Sub {
     uint8_t pad00[0x45];
     bool flag45;
@@ -2476,7 +2473,6 @@ void RunHandler_HandleEvent(Self* self, Arg* arg) {
     }
     arg->state24 = 2;
 }
-}   // namespace ns_RunHandler_HandleEvent
 
 // @f4 0x140f4a200
 extern uint64_t pPlayer_2;

@@ -150,7 +150,6 @@ Obj* BGSExplosion_GetData(Obj* self) { return (Obj*)((char*)self + 0xd8); }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0
-namespace ns_BGSExplosion_InitializeData {
 // src: PC_PDB_2019 0x1402ed3d0 (declaration types; members are read and written at byte offsets)
 
 extern float NiPoint3_ZERO;
@@ -176,7 +175,6 @@ void BGSExplosion_InitializeData(uint8_t* self)
     *(uint64_t*)(self + 0x114) = (uint64_t)0;
     *(uint64_t*)(self + 0x13c) = (uint64_t)0;
 }
-}   // namespace ns_BGSExplosion_InitializeData
 
 // @f4 0x1402ed470
 namespace ns_BGSExplosion_Load {
@@ -613,7 +611,6 @@ void BGSExplosion::UnClone3D(TESObjectREFR* requester)
 }   // namespace ns_BGSExplosion_UnClone3D
 
 // @f4 0x1402edb00
-namespace ns_BGSExplosion_GetSoundLevelValue {
 struct Object;
 
 struct Object
@@ -628,10 +625,8 @@ void BGSExplosion_GetSoundLevelValue(Object* apThis)
 {
 	AiFormulas_GetSoundLevelValue(apThis->u138, 1.0f);
 }
-}   // namespace ns_BGSExplosion_GetSoundLevelValue
 
 // @f4 0x1402edb20
-namespace ns_BGSExplosion_SetFlag {
 // An object with 32-bit flags at +0x134.  src: reasoned name
 struct Flags {
     char unknown000[0x134];
@@ -648,10 +643,8 @@ void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
     else
         bits &= ~mask;
 }
-}   // namespace ns_BGSExplosion_SetFlag
 
 // @f4 0x1402edb40
-namespace ns_BGSExplosion_GetDecalTextureSet {
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
@@ -667,7 +660,6 @@ uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_BGSExplosion_GetDecalTextureSet
 
 // @f4 0x1402edb90
 namespace ns_BGSExplosion_TestHavokLayer {
@@ -688,7 +680,6 @@ extern "C" void BGSExplosion_TestHavokLayer(void* self)
 }   // namespace ns_BGSExplosion_TestHavokLayer
 
 // @f4 0x1402edbd0
-namespace ns_BGSExplosion_QueueModelsImpl {
 // addr: 0x1402edbd0
 // src: reasoned name, PC_PDB_2019 0x1402edbd0
 // BGSExplosion::QueueModelsImpl: the explosion queues its own model, hands the
@@ -854,7 +845,6 @@ void BGSExplosion_1402edbd0::BGSExplosion_QueueModelsImpl(QueuedCollection_1402e
     if (pShared)
         arQueued.BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()->TESModelDB_TESQueuedHandles_AddRequest(pShared, ArgsType_1402edbd0(TES_1402edbd0::TES_GetLODMult(this)));
 }
-}   // namespace ns_BGSExplosion_QueueModelsImpl
 
 // @f4 0x1402edcf0
 namespace ns_BGSExplosion_lambda_cb6eb174_operator_call {
@@ -1266,15 +1256,12 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectT
 }
 
 // @f4 0x1402ee360
-namespace ns_Explosion_IsFlagSet {
 bool Explosion_IsFlagSet(const void *object, uint32_t mask) {
   const char *bytes = static_cast<const char *>(object);
   return (*reinterpret_cast<const uint32_t *>(bytes + 0x5f8) & mask) != 0;
 }
-}   // namespace ns_Explosion_IsFlagSet
 
 // @f4 0x1429c1620
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSExplosion {
 extern unsigned char EmptyIdentifierSC_BGSExplosion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1282,10 +1269,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSExplosion()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSExplosion, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSExplosion
 
 // @f4 0x1429c1630
-namespace ns_init_sExplosionFactory {
 extern void* sExplosionFactory;
 extern void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1298,4 +1283,3 @@ void init_sExplosionFactory()
 	sExplosionFactory = ConcreteObjectFormFactory_BGSExplosion_90_34_6_vftable;
 	atexit_atonexit(atexit_sExplosionFactory);
 }
-}   // namespace ns_init_sExplosionFactory

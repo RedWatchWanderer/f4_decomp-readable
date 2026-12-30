@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1400dee20
-namespace ns_MultiBoundMarkerData_Compare {
 struct FloatCompareStruct
 {
     float field_00;
@@ -22,7 +21,6 @@ extern "C" bool MultiBoundMarkerData_Compare(const FloatCompareStruct* self, con
 
     return true;
 }
-}   // namespace ns_MultiBoundMarkerData_Compare
 
 // @f4 0x1400dee70
 // The "not set" sentinel component, 100.0f.

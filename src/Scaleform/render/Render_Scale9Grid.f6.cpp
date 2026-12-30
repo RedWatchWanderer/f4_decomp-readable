@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x142369380
-namespace ns_Scaleform_Render_Scale9GridTess_ctor {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Scale9Grid.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142369380
@@ -631,4 +630,3 @@ Scale9GridTess::Scale9GridTess(MemoryHeap* heap, const Scale9GridInfo& s9g, cons
     }
 }
 }}
-}   // namespace ns_Scaleform_Render_Scale9GridTess_ctor

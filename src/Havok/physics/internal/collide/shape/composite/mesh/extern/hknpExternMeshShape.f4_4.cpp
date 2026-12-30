@@ -6,7 +6,6 @@
 
 // @f4 0x14167bbc0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStorage32 {
 #define g_vectorfConstants g_vectorfConstants_2
 
 namespace hkcdDynamicTree {
@@ -94,5 +93,4 @@ void Tree<DynamicStorage6>::convertFromDynamicTree<DynamicTree>(
   }
 }
 } // namespace hkcdStaticTree
-}   // namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStorage32
 #pragma pop_macro("g_vectorfConstants")

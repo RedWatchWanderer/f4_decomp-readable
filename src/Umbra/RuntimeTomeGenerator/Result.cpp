@@ -18,7 +18,6 @@ void Umbra_RuntimeTomeGenerator_Result_dtor(void* first)
 }
 
 // @f4 0x1428e57e0
-namespace ns_Umbra_RuntimeTomeGenerator_Result_ctor {
 namespace Umbra {
 
 class Tome;
@@ -43,7 +42,6 @@ RuntimeTomeGenerator::Result::Result() : tome(nullptr), data(nullptr), size(0), 
 }
 
 }  // namespace Umbra
-}   // namespace ns_Umbra_RuntimeTomeGenerator_Result_ctor
 
 // @f4 0x1428e7690
 namespace ns_Umbra_RuntimeTomeGenerator_Result_clear {

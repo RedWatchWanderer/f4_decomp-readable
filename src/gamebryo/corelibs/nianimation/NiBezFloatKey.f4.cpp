@@ -76,7 +76,6 @@ NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 }   // namespace ns_NiBezFloatKey_CreateFromStream
 
 // @f4 0x141c4afd0
-namespace ns_NiBezFloatKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -107,7 +106,6 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiBezFloatKey_CreateArray
 
 // @f4 0x141c4b0d0
 namespace ns_NiBezFloatKey_Insert {

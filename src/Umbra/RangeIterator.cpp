@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x142908600
-namespace ns_Umbra_RangeIterator_next {
 // src: reasoned names from the word buffer and bit cursor.
 struct PackedWordReader
 {
@@ -95,10 +94,8 @@ uint32_t NextPackedRunValue(PackedRunIterator* runs)
     --runs->runRemaining;
     return runs->nextValue++;
 }
-}   // namespace ns_Umbra_RangeIterator_next
 
 // @f4 0x142908bd0
-namespace ns_Umbra_RangeIterator_setArray {
 struct Src
 {
     uint8_t* data;      // 0x00
@@ -139,4 +136,3 @@ void Dst::Umbra_RangeIterator_setArray(const Src* src, uint32_t a_, uint32_t b_,
     wide = n > 31;
     d = d_;
 }
-}   // namespace ns_Umbra_RangeIterator_setArray

@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x141bd0fa0
-namespace ns_NiColorExtraData_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned int etMemContextS;
@@ -93,4 +92,3 @@ NiObject* NiColorExtraData::CreateObject()
     ScopedMemoryContext kContext(0x3c);
     return new NiColorExtraData;
 }
-}   // namespace ns_NiColorExtraData_CreateObject

@@ -129,7 +129,6 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(const hkbCharacte
 }   // namespace ns_hkbCharacterControllerModifier_ctor_2
 
 // @f4 0x141ecdb60
-namespace ns_hkbCharacterControllerModifier_activate {
 typedef void (*Callback1V)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t hkbContext_getPhysicsInterface(uint64_t);
@@ -147,10 +146,8 @@ void hkbCharacterControllerModifier_activate(int64_t self,uint64_t context)
   *(uint8_t *)&((fields::hkbCharacterControllerModifier *)self)->m_isInitialVelocityAdded_m_bool = 0;
   return;
 }
-}   // namespace ns_hkbCharacterControllerModifier_activate
 
 // @f4 0x141ecdbd0
-namespace ns_hkbCharacterControllerModifier_update {
 struct Object;
 struct Object2;
 struct Object3;
@@ -181,7 +178,6 @@ void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
         apArg1->m85 = hkbCharacterControllerDriver_isSupported(apArg2->m0->m50, apArg2);
     }
 }
-}   // namespace ns_hkbCharacterControllerModifier_update
 
 // @f4 0x141ecdc00
 namespace ns_hkbCharacterControllerModifier_cloneNode {

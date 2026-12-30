@@ -236,7 +236,6 @@ int Scaleform_HashNode_NodeRef_GetHash_ASString_Value(Object* apArg1)
 }   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_ASString_Value
 
 // @f4 0x1420a6fc0
-namespace ns_Scaleform_HashNode_NodeRef_GetHash_Abc {
 struct StringStub
 {
     const char* m_data;
@@ -256,7 +255,6 @@ unsigned __int64 Scaleform_HashNode_NodeRef_GetHash_Abc(const StringStub& str)
     } while (length);
     return hash;
 }
-}   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_Abc
 
 // @f4 0x1420a6ff0
 namespace ns_Scaleform_GFx_ASStringNode_GetHashCode {
@@ -1171,7 +1169,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashSetBase_ConstItera
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_GetIndex
 
 // @f4 0x1420a72e0
-namespace ns_Scaleform_GFx_AS3_Abc_ConstValue_GetIndex {
 struct Record
 {
     unsigned short unk00;
@@ -1181,7 +1178,6 @@ unsigned short Scaleform_GFx_AS3_Abc_ConstValue_GetIndex(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_ConstValue_GetIndex
 
 // @f4 0x1420a72f0
 namespace ns_Scaleform_GFx_AS3_Abc_ValueDetail_GetIndex {
@@ -1908,7 +1904,6 @@ InstanceTraits::Traits& VM::GetInstanceTraits(const Value& v) const
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetInstanceTraits
 
 // @f4 0x1420a7560
-namespace ns_Scaleform_GFx_AS3_Value_GetInstanceTraits {
 // Returns the pointer field at offset 0x10. Name unknown.
 struct Scaleform_GFx_AS3_Value_GetInstanceTraits_Object
 {
@@ -1921,7 +1916,6 @@ void* Scaleform_GFx_AS3_Value_GetInstanceTraits(const Scaleform_GFx_AS3_Value_Ge
 {
     return apObject->pField10;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_GetInstanceTraits
 
 // @f4 0x1420a7570
 namespace ns_Scaleform_GFx_AS3_Instances_Function_GetInstanceTraitsFunction {
@@ -3217,7 +3211,6 @@ unsigned int Scaleform::GFx::AS3::Traits::GetMemSize() const
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetMemSize
 
 // @f4 0x1420a8560
-namespace ns_Scaleform_GFx_AS3_MovieRoot_GetMemoryContext {
 // Stand-in for the object whose word at offset 0x40 this accessor reads.
 struct AccessorTarget {
     uint64_t unk00; // +0x00
@@ -3234,10 +3227,8 @@ struct AccessorTarget {
 uint64_t Scaleform_GFx_AS3_MovieRoot_GetMemoryContext(AccessorTarget* self) {
     return self->unk40;
 }
-}   // namespace ns_Scaleform_GFx_AS3_MovieRoot_GetMemoryContext
 
 // @f4 0x1420a8570
-namespace ns_Scaleform_GFx_AS3_VM_GetMemoryHeap {
 // Getter returning the qword field at offset 0x30 of the object.
 struct TargetObj {
     uint32_t unk00;
@@ -3256,7 +3247,6 @@ struct TargetObj {
 };
 
 uint64_t Scaleform_GFx_AS3_VM_GetMemoryHeap(TargetObj* p) { return p->unk30; }
-}   // namespace ns_Scaleform_GFx_AS3_VM_GetMemoryHeap
 
 // @f4 0x1420a8580
 namespace ns_Scaleform_MsgFormat_GetMemoryPool {
@@ -7209,7 +7199,6 @@ Scaleform::GFx::Resource::ResourceType Scaleform::GFx::Resource::GetResourceType
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceType
 
 // @f4 0x1420abb60
-namespace ns_Scaleform_GFx_ImageResource_GetResourceTypeCode {
 struct FlagsOwner
 {
     char         Unknown000[0x60];
@@ -7221,7 +7210,6 @@ unsigned int Scaleform_GFx_ImageResource_GetResourceTypeCode(const FlagsOwner* o
 {
     return owner->Flags | 0x100;
 }
-}   // namespace ns_Scaleform_GFx_ImageResource_GetResourceTypeCode
 
 // @f4 0x1420abb70
 namespace ns_Scaleform_GFx_Resource_GetResourceTypeCode {
@@ -10185,7 +10173,6 @@ void* Scaleform_GFx_AS3_Abc_TraitInfo_GetTypeName(Node* node, Context* context)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_GetTypeName
 
 // @f4 0x1420ae150
-namespace ns_Scaleform_GFx_AS3_VM_GetUI {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -10233,7 +10220,6 @@ void * Object20::Scaleform_GFx_AS3_VM_GetUI()
 {
     return this->unk20;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_GetUI
 
 // @f4 0x1420ae160
 namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_GetUInt {
@@ -11930,7 +11916,6 @@ void Scaleform_GFx_InteractiveObject_GotoFrame() {
 }
 
 // @f4 0x1420af800
-namespace ns_Scaleform_GFx_AS3_Stage_GotoFrame {
 struct GotoFrameTarget
 {
     virtual void unknown000();
@@ -12058,7 +12043,6 @@ void Scaleform_GFx_AS3_Stage_GotoFrame(StageObject* object, unsigned int frame)
     if (target != NULL)
         target->unknown370();
 }
-}   // namespace ns_Scaleform_GFx_AS3_Stage_GotoFrame
 
 // @f4 0x1420af820
 namespace ns_Scaleform_GFx_AS3_GreaterThan {
@@ -13341,7 +13325,6 @@ void Scaleform_GFx_AS3_Classes_UDBase_InitPrototype(void)
 }
 
 // @f4 0x1420b08a0
-namespace ns_Scaleform_GFx_AS3_Class_InitPrototypeFromVTableCheckType {
 // addr: 0x1420b08a0
 // src: reasoned
 
@@ -13362,7 +13345,6 @@ void Scaleform_GFx_AS3_Class_InitPrototypeFromVTableCheckType(void* this_ptr, vo
     As3MethodPair copy = pair;
     Scaleform_GFx_AS3_Class_InitPrototypeFromVTable(this_ptr, obj, &copy);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Class_InitPrototypeFromVTableCheckType
 
 // @f4 0x1420b1340
 namespace ns_Scaleform_GFx_AS3_Object_InitializeOnDemand {
@@ -13672,7 +13654,6 @@ ActionEntry* ActionQueueType::InsertEntry(ActionLevel level)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionQueueType_InsertEntry
 
 // @f4 0x1420b1650
-namespace ns_Scaleform_Render_Matrix2x4_float_Invert {
 struct Vec8 {
     float x;
     float y;
@@ -13700,7 +13681,6 @@ Vec8* Scaleform_Render_Matrix2x4_float_Invert(Vec8* self)
     Scaleform_Render_Matrix2x4_float_SetInverse(self, &copy);
     return self;
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_Invert
 
 // @f4 0x1420b18a0
 namespace ns_Scaleform_GFx_AS3_MovieRoot_Invoke_AS3_All {
@@ -14278,7 +14258,6 @@ bool PropRef::IsAsValue() const
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_IsAsValue
 
 // @f4 0x1420b2ed0
-namespace ns_Scaleform_GFx_AS3_Multiname_IsAttr {
 struct FlagsObject {
     uint32_t flags;
 };
@@ -14287,7 +14266,6 @@ bool Scaleform_GFx_AS3_Multiname_IsAttr(FlagsObject* obj)
 {
     return (obj->flags >> 3) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Multiname_IsAttr
 
 // @f4 0x1420b2ee0
 namespace ns_Scaleform_GFx_TextField_IsAutoSize {
@@ -15099,7 +15077,6 @@ bool Object::IsDynamic() const
 }   // namespace ns_Scaleform_GFx_AS3_Object_IsDynamic
 
 // @f4 0x1420b3540
-namespace ns_Scaleform_GFx_AS3_Traits_IsDynamic {
 // The flag word the accessor reads: a 32-bit field at +0x70 of the object.
 struct FlagHolder {
     unsigned int m_prefix[28];   // +0x00 .. +0x6F
@@ -15112,7 +15089,6 @@ unsigned int Scaleform_GFx_AS3_Traits_IsDynamic(const FlagHolder* self)
     unsigned __int64 flags = self->m_flags;
     return (unsigned int)((flags >> 1) & 1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Traits_IsDynamic
 
 // @f4 0x1420b3550
 namespace ns_Scaleform_GFx_AS3_ClassInfo_IsDynamicObject {

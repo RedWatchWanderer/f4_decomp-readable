@@ -74,7 +74,6 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess* cloning)
 }   // namespace ns_NiPSysData_CreateClone
 
 // @f4 0x141c63f40
-namespace ns_NiPSysData_LinkObject {
 void NiParticlesData_LinkObject();
 
 void NiPSysData_LinkObject(void)
@@ -82,7 +81,6 @@ void NiPSysData_LinkObject(void)
     NiParticlesData_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysData_LinkObject
 
 // @f4 0x141c63f50
 void NiParticlesData_RegisterStreamables();
@@ -608,7 +606,6 @@ unsigned int NiParticlesData_QVelocityOrientation(Object* apThis)
 }   // namespace ns_NiParticlesData_QVelocityOrientation
 
 // @f4 0x141c64740
-namespace ns_NiParticlesData_SetAspectRatio {
 struct Self141c64740 {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
     float value;
@@ -619,10 +616,8 @@ void NiParticlesData_SetAspectRatio(Self141c64740* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiParticlesData_SetAspectRatio
 
 // @f4 0x141c64750
-namespace ns_NiParticlesData_SetInitialRotationFromVelocity {
 // NiParticlesData_SetInitialRotationFromVelocity: sets or clears flag 0x2 of the 16-bit flags at +0x8C.
 // src: reasoned (name unknown)
 struct Object_141c64750 {
@@ -657,10 +652,8 @@ void Object_141c64750::NiParticlesData_SetInitialRotationFromVelocity(bool a_set
         flags &= ~0x2;
     }
 }
-}   // namespace ns_NiParticlesData_SetInitialRotationFromVelocity
 
 // @f4 0x141c64770
-namespace ns_NiParticlesData_SetSpeedToAspectAspect2 {
 // NiParticlesData_SetSpeedToAspectAspect2: sets the float at +0x80.
 // src: reasoned (name unknown)
 struct Object_141c64770 {
@@ -689,10 +682,8 @@ void Object_141c64770::NiParticlesData_SetSpeedToAspectAspect2(float a_value)
 {
     value = a_value;
 }
-}   // namespace ns_NiParticlesData_SetSpeedToAspectAspect2
 
 // @f4 0x141c64780
-namespace ns_NiParticlesData_SetSpeedToAspectEnabled {
 // NiParticlesData_SetSpeedToAspectEnabled: sets or clears flag 0x100 of the 16-bit flags at +0x8C.
 // src: reasoned (name unknown)
 struct Object_141c64780 {
@@ -727,10 +718,8 @@ void Object_141c64780::NiParticlesData_SetSpeedToAspectEnabled(bool a_set)
         flags &= ~0x100;
     }
 }
-}   // namespace ns_NiParticlesData_SetSpeedToAspectEnabled
 
 // @f4 0x141c647a0
-namespace ns_NiParticlesData_SetSpeedToAspectSpeed1 {
 // NiParticlesData_SetSpeedToAspectSpeed1: sets the float at +0x84.
 // src: reasoned (name unknown)
 struct Object_141c647a0 {
@@ -760,10 +749,8 @@ void Object_141c647a0::NiParticlesData_SetSpeedToAspectSpeed1(float a_value)
 {
     value = a_value;
 }
-}   // namespace ns_NiParticlesData_SetSpeedToAspectSpeed1
 
 // @f4 0x141c647b0
-namespace ns_NiParticlesData_SetSpeedToAspectSpeed2 {
 // NiParticlesData_SetSpeedToAspectSpeed2: sets the float at +0x88.
 // src: reasoned (name unknown)
 struct Object_141c647b0 {
@@ -793,10 +780,8 @@ void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float a_value)
 {
     value = a_value;
 }
-}   // namespace ns_NiParticlesData_SetSpeedToAspectSpeed2
 
 // @f4 0x141c647c0
-namespace ns_NiParticlesData_SetVelocityOrientation {
 // NiParticlesData_SetVelocityOrientation: sets or clears flag bit 0 of the 16-bit flags at +0x8c.
 
 struct FlaggedNode
@@ -815,7 +800,6 @@ void FlaggedNode::NiParticlesData_SetVelocityOrientation(bool a_set)
         flags &= 0xfffe;
     }
 }
-}   // namespace ns_NiParticlesData_SetVelocityOrientation
 
 // @f4 0x142af2ab0
 namespace ns_init_NiPSysData_ms_RTTI {

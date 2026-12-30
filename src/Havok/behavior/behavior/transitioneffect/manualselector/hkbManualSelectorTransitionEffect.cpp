@@ -401,7 +401,6 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 }   // namespace ns_hkbManualSelectorTransitionEffect_getChildren
 
 // @f4 0x141eeea70
-namespace ns_hkbManualSelectorTransitionEffect_isValid {
 // src: PC_PDB_2019 0x141eeea70
 
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
@@ -432,7 +431,6 @@ bool Validate(Validator* self, void* dummy, void* out) {
     if ((int)self->max >= n) { hkStringPtr_operator_assign_char(out, str_The_selection_Id_is_outside_the_availabl); return false; }
     return true;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_isValid
 
 // @f4 0x141eeeb10
 namespace ns_hkbManualSelectorTransitionEffect_cloneNode {

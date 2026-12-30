@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14186ec10
-namespace ns_hkcdSimdTreeUtils_BufferedQuery_dtor {
 // src: PC_PDB_2019 0x14186ec10 (hkcdSimdTreeUtils::BufferedQuery::~BufferedQuery, Havok/Geometry/Internal/DataStructures/SimdTree/hkcdSimdTreeOutOfLine.cpp)
 // Checks both lane stacks' overflow guards, then hands the pairs still buffered to the collector.
 
@@ -59,4 +58,3 @@ namespace hkcdSimdTreeUtils
         }
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_dtor

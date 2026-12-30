@@ -40,7 +40,6 @@
 #include "TESForm.h"
 
 // @f4 0x14131be20
-namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -54,10 +53,8 @@ PairB220* BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor(PairB220* self, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor
 
 // @f4 0x14131be40
-namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -74,10 +71,8 @@ bool BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call(void*** self, v
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call
 
 // @f4 0x14131be80
-namespace ns_BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -97,10 +92,8 @@ int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, Clos
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call
 
 // @f4 0x14131beb0
-namespace ns_BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -120,7 +113,6 @@ int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl(Closable221*
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl
 
 // @f4 0x14131c310
 namespace ns_GameScript_ObjectBindPolicy_StartSaveLoad {
@@ -1237,7 +1229,6 @@ void ObjectLoader::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context,
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadAliases
 
 // @f4 0x14131f100
-namespace ns_GameScript_ObjectBindPolicy_ReadFragment {
 void BSScript_ObjectBindPolicy_ReadString(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1253,10 +1244,8 @@ void GameScript_ObjectBindPolicy_ReadFragment(char* akStorage, char* arsObjName,
     BSScript_ObjectBindPolicy_ReadString(akStorage, arsFuncName);
     etMemContextS = value1;
 }
-}   // namespace ns_GameScript_ObjectBindPolicy_ReadFragment
 
 // @f4 0x14131f190
-namespace ns_GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call {
 struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source
 {
     uint64_t unknown000;
@@ -1301,7 +1290,6 @@ int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScr
     }
     return 1;
 }
-}   // namespace ns_GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call
 
 // @f4 0x14131f1e0
 namespace ns_GameScript_ObjectBindPolicy_ResolveObjectListFunctor_operator_call {
@@ -2294,7 +2282,6 @@ template bool ObjectBindKernel::ConditionalRemoveAt<ObjectBindKernel::AlwaysMatc
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy
 
 // @f4 0x141321670
-namespace ns_Find_uint64_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2309,7 +2296,6 @@ int32_t Find_uint64_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, 
     }
     return index;
 }
-}   // namespace ns_Find_uint64_ArrayEqualFunctor
 
 // @f4 0x1413216c0
 namespace ns_Find_unsigned_int64_BSTArrayHeapAllocator_unsigned_int64 {
@@ -7076,7 +7062,6 @@ void Container::BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Cle
 }   // namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Clear
 
 // @f4 0x141324eb0
-namespace ns_GameScript_UniqueIDCompareFunctor_CompareData_BGSGameScriptObjectBindPolicy {
 
 // One stack of an inventory item.
 struct InventoryStack {
@@ -7103,7 +7088,6 @@ bool UniqueIDCompareFunctor::CompareData(const InventoryStack& stack) const
     stack.extra->GetUniqueID(stackID, baseID);
     return stackID == uniqueID;
 }
-}   // namespace ns_GameScript_UniqueIDCompareFunctor_CompareData_BGSGameScriptObjectBindPolicy
 
 // @f4 0x141325020
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ObjectBindPolicy {
@@ -8085,68 +8069,52 @@ bool BSScript_MergedBoundScript_QHasData(Object* object)
 }   // namespace ns_BSScript_MergedBoundScript_QHasData
 
 // @f4 0x141325ba0
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QKey
 
 // @f4 0x141325bb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_SimpleValue {
 void* BSTScatterTableDefaultKVStorage_QKey_SimpleValue(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SimpleValue
 
 // @f4 0x141325bc0
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_Variable_QKey {
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_Variable_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_Variable_QKey
 
 // @f4 0x141325bd0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_ObjectBindPolicy {
 void* BSTScatterTableDefaultKVStorage_QKey_ObjectBindPolicy(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ObjectBindPolicy
 
 // @f4 0x141325be0
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_uint {
 void* BSTScatterTableEntry_QKey_BSFixedString_uint(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_uint
 
 // @f4 0x141325bf0
-namespace ns_BSTScatterTableEntry_QKey_SimpleValue {
 void* BSTScatterTableEntry_QKey_SimpleValue(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_SimpleValue
 
 // @f4 0x141325c00
-namespace ns_BSTScatterTableEntry_QKey_Variable {
 void* BSTScatterTableEntry_QKey_Variable(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Variable
 
 // @f4 0x141325c10
-namespace ns_BSTScatterTableEntry_QKey_ObjectBindPolicy {
 void* BSTScatterTableEntry_QKey_ObjectBindPolicy(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ObjectBindPolicy
 
 // @f4 0x141325c20
 namespace ns_BSScript_StructTypeInfo_QName {
@@ -8162,7 +8130,6 @@ void* BSScript_StructTypeInfo_QName(UnkObject* self) {
 }   // namespace ns_BSScript_StructTypeInfo_QName
 
 // @f4 0x141325c30
-namespace ns_GameScript_ConvertPropertyFunctor_QNonConvertedProperties {
 struct UnknownRecord
 {
     int unk00;
@@ -8181,19 +8148,15 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 {
     return record->unk28;
 }
-}   // namespace ns_GameScript_ConvertPropertyFunctor_QNonConvertedProperties
 
 // @f4 0x141325c40
-namespace ns_BSScript_BoundScript_QProperty {
 // src: reasoned - returns a 32-byte record address after a 24-byte prefix.
 unsigned char* GetRecord32Address(unsigned char* base, unsigned int index)
 {
     return base + (static_cast<unsigned __int64>(index) * 32 + 24);
 }
-}   // namespace ns_BSScript_BoundScript_QProperty
 
 // @f4 0x141325c50
-namespace ns_BSScript_BoundScript_QPropertyCount {
 struct Record
 {
     unsigned int unk00;
@@ -8206,10 +8169,8 @@ unsigned int BSScript_BoundScript_QPropertyCount(const Record* record)
 {
     return record->unk10 >> 0x3u;
 }
-}   // namespace ns_BSScript_BoundScript_QPropertyCount
 
 // @f4 0x141325c60
-namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy {
 void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy(void* rcx)
 {
     if (*(uint32_t*)rcx > 1) {
@@ -8218,10 +8179,8 @@ void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameS
         return (void*)((uintptr_t)rcx + 8);
     }
 }
-}   // namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy
 
 // @f4 0x141325c70
-namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy_2 {
 void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy_2(void* rcx)
 {
     if (*(uint32_t*)rcx > 1) {
@@ -8230,7 +8189,6 @@ void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameS
         return (void*)((uintptr_t)rcx + 8);
     }
 }
-}   // namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameScriptObjectBindPolicy_2
 
 // @f4 0x141325c80
 namespace ns_BSScript_Struct_QStructType {
@@ -8311,7 +8269,6 @@ unsigned short BSScript_BoundScript_SimpleValue_QType(const unsigned short* valu
 }
 
 // @f4 0x141325cf0
-namespace ns_BSScript_TypeTraits_QTypeInfo_Struct {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BSScript_TypeTraits_QTypeInfo_BSTSmartPointer(char* p0)
 {
@@ -8319,7 +8276,6 @@ char* BSScript_TypeTraits_QTypeInfo_BSTSmartPointer(char* p0)
     *reinterpret_cast<uint32_t*>(p0) = 0x7;
     return p0;
 }
-}   // namespace ns_BSScript_TypeTraits_QTypeInfo_Struct
 
 // @f4 0x141325d10
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue {
@@ -8620,7 +8576,6 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Struct_Release
 
 // @f4 0x141325ff0
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove {
 void BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -8638,7 +8593,6 @@ void BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove
 
 // @f4 0x141326050
 namespace ns_BSTHashMapBase_RemoveAt_ObjectBindPolicy {
@@ -8889,7 +8843,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedAr
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy_2
 
 // @f4 0x142ad3450
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptObjectBindPolicy {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptObjectBindPolicy[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8897,7 +8850,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptObjectBindPolicy()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptObjectBindPolicy, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptObjectBindPolicy
 
 // @f4 0x142ad3460
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptObjectBindPolicy {
@@ -9020,7 +8972,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptObjectBindPolicy()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptObjectBindPolicy
 
 // @f4 0x142bf7470
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptObjectBindPolicy {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -9039,7 +8990,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptObjectBindPolicy
 
 // @f4 0x142bf7500
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy {

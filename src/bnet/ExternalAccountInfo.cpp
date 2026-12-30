@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x1426c6b00
-namespace ns_bnet_ExternalAccountInfo_ctor {
 struct Object;
 
 struct Object
@@ -67,10 +66,8 @@ Object* bnet_ExternalAccountInfo_ctor(Object* apArg1)
     apArg1->m104 = 0;
     return apArg1;
 }
-}   // namespace ns_bnet_ExternalAccountInfo_ctor
 
 // @f4 0x1426c6c90
-namespace ns_bnet_ExternalAccountInfo_dtor {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct Cls {
@@ -123,4 +120,3 @@ extern "C" void bnet_ExternalAccountInfo_dtor(Cls* self)
         self->unk10 = nullptr;
     }
 }
-}   // namespace ns_bnet_ExternalAccountInfo_dtor

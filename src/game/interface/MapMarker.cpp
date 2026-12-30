@@ -72,9 +72,7 @@ void* MapMarker_DeletePlayerMarker(void) {
 }   // namespace ns_MapMarker_DeletePlayerMarker
 
 // @f4 0x140af92f0
-namespace ns_MapMarker_lambda_4960f988_ctor {
 void* MapMarker_lambda_4960f988_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_MapMarker_lambda_4960f988_ctor
 
 // @f4 0x140af93e0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -193,7 +191,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMar
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker
 
 // @f4 0x142a82710
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MapMarker {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -201,7 +198,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MapMarker
 
 // @f4 0x142a82720
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker {
@@ -384,7 +380,6 @@ void init_bhkConvert_vHk2BSScaleSC_MapMarker()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MapMarker
 
 // @f4 0x142bcb860
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -399,7 +394,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker
 
 // @f4 0x142bcb8c0
 // Same code as 0x140043a30 (matched). Original name unknown.

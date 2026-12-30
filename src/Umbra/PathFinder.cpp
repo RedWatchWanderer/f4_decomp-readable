@@ -933,7 +933,6 @@ void PathFinder::find(ImpPath& p, const Vector3& start, const Vector3& end, floa
 }   // namespace ns_Umbra_PathFinder_find
 
 // @f4 0x14290e060
-namespace ns_Umbra_PathFinder_getMemoryRequirement {
 struct AllocBuffer {
     uint64_t limit;
     void* data;
@@ -956,7 +955,6 @@ void* Umbra_PathFinder_getMemoryRequirement()
     Umbra_StatsAlloc_allocate(&buffer, (size_t)count * 2 + 0x10, false);
     return buffer.data;
 }
-}   // namespace ns_Umbra_PathFinder_getMemoryRequirement
 
 // @f4 0x14290ec20
 namespace ns_Umbra_PathFinder_outputPath {
@@ -1175,7 +1173,6 @@ void Umbra_PathFinder_outputPath(PathSearch *search, Path &path, float scale, co
 }   // namespace ns_Umbra_PathFinder_outputPath
 
 // @f4 0x14290f4e0
-namespace ns_Umbra_PathFinder_reversePath {
 struct FreeListOwner {
     uint8_t unk0000[0x5EC8];
     uint16_t* links;
@@ -1199,4 +1196,3 @@ void Umbra_PathFinder_reversePath(FreeListOwner* owner)
 
     owner->links[owner->head] = 0xFFFF;
 }
-}   // namespace ns_Umbra_PathFinder_reversePath

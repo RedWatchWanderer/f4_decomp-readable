@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141884740
-namespace ns_hknpEaseConstraintsAction_restoreConstraints {
 class hkContext;
 
 // Havok array header: data, size, capacity and flags.
@@ -35,4 +34,3 @@ void hkTimedArrays::hknpEaseConstraintsAction_restoreConstraints(hkContext* cont
     if (newTime == 0.0f)
         hknpEaseConstraintsAction_restoreLimits(context, &first, &second);
 }
-}   // namespace ns_hknpEaseConstraintsAction_restoreConstraints

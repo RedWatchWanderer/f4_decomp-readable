@@ -67,7 +67,6 @@ void BSTObjectArenaScrapAllocBase_dtor()
 }
 
 // @f4 0x141b138a0
-namespace ns_BSTObjectArenaScrapAlloc_Allocate {
 
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 
@@ -81,14 +80,11 @@ void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t count)
 {
     return ScrapHeap_Allocate(self->heap, count, 8);
 }
-}   // namespace ns_BSTObjectArenaScrapAlloc_Allocate
 
 // @f4 0x141b138c0
-namespace ns_BSTObjectArenaScrapAlloc_Deallocate {
 void ScrapHeap_Deallocate(void*);
 
 void BSTObjectArenaScrapAlloc_Deallocate(void* apArg1)
 {
     ScrapHeap_Deallocate(*(void**)apArg1);
 }
-}   // namespace ns_BSTObjectArenaScrapAlloc_Deallocate

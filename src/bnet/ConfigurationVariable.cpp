@@ -10,7 +10,6 @@
 #include <stdexcept>
 
 // @f4 0x1425f08a0
-namespace ns_bnet_ConfigurationVariable_int_ctor {
 // src: RTTI ConfigurationVariable<int> (vtable ??_7?$ConfigurationVariable@H@bnet@@6B@) and the assert text of ConfigurationVariable.h
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
@@ -119,7 +118,6 @@ ConfigurationVariable<int>::ConfigurationVariable(const char* apName, int aDefau
                  L"c:\\projects\\tools\\bethesdanet\\current\\bnet-sdk-cpp\\src\\network\\../configuration/ConfigurationVariable.h", 26);
 }
 }
-}   // namespace ns_bnet_ConfigurationVariable_int_ctor
 
 // @f4 0x1425f1d20
 void bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor();
@@ -131,7 +129,6 @@ void bnet_ConfigurationVariable_int_dtor(void)
 }
 
 // @f4 0x1425f54b0
-namespace ns_bnet_ConfigurationVariable_int_OnNotify {
 extern "C" const wchar_t str_success_type_conversion_not_2[];
 extern "C" const wchar_t str_c_projects_tools_bethesdanet_cu[];
 extern "C" void* imp_wassert;
@@ -161,4 +158,3 @@ extern "C" void bnet_ConfigurationVariable_int_OnNotify(Target* self, Object* ob
         assertFn(str_success_type_conversion_not_2, str_c_projects_tools_bethesdanet_cu, 0x21);
     }
 }
-}   // namespace ns_bnet_ConfigurationVariable_int_OnNotify

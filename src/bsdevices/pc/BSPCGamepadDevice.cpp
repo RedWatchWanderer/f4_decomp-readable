@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141b32510
-namespace ns_BSPCGamepadDevice_Initialize {
 struct Object;
 
 struct Object
@@ -38,16 +37,13 @@ void BSPCGamepadDevice_Initialize(Object* apThis)
 	apThis->uf8 = 0;
 	apThis->u100 = 0;
 }
-}   // namespace ns_BSPCGamepadDevice_Initialize
 
 // @f4 0x141b32900
-namespace ns_BSPCGamepadDevice_Shutdown {
 class BSPCGamepadDevice;
 
 void BSPCGamepadDevice_Shutdown(BSPCGamepadDevice*)
 {
 }
-}   // namespace ns_BSPCGamepadDevice_Shutdown
 
 // @f4 0x141b32910
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -65,7 +61,6 @@ void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* f
 }
 
 // @f4 0x141b32960
-namespace ns_BSPCGamepadDevice_SetVibration {
 uint64_t XInputSetState_2(uint32_t, uint64_t);
 
 uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float afSmallMotor)
@@ -80,7 +75,6 @@ uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float a
     const uint64_t callResult1 = XInputSetState_2(0, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_BSPCGamepadDevice_SetVibration
 
 // @f4 0x141b32990
 namespace ns_GetMinimumTimerPeriod {

@@ -607,7 +607,6 @@ extern "C" void TESTopic_SetTopicPriority(void* self, float value)
 }   // namespace ns_TESTopic_SetTopicPriority
 
 // @f4 0x140619620
-namespace ns_TESTopic_IsNonMenuTopic {
 struct TESTopic_IsNonMenuTopic_Info
 {
     uint8_t flag;
@@ -629,7 +628,6 @@ bool TESTopic_IsNonMenuTopic_Object::TESTopic_IsNonMenuTopic() const
 {
     return pTopicSubtypeData_0_bIsMenuTopic[type].flag == 0;
 }
-}   // namespace ns_TESTopic_IsNonMenuTopic
 
 // @f4 0x140619640
 namespace ns_TESTopic_GetInfoByID {
@@ -1329,7 +1327,6 @@ void TESTopic_ResetChallengeInfos_Owner::TESTopic_ResetChallengeInfos() {
 }   // namespace ns_TESTopic_ResetChallengeInfos
 
 // @f4 0x14061ab60
-namespace ns_TESTopic_ResetTopics {
 struct TESTopic_ResetTopics_Sub {
     virtual void TESTopic_ResetTopics_vf0();
     virtual void TESTopic_ResetTopics_vf1();
@@ -1392,7 +1389,6 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
         item->TESTopic_ResetTopics_vf41(0);
     }
 }
-}   // namespace ns_TESTopic_ResetTopics
 
 // @f4 0x14061abb0
 namespace ns_TESTopic_GetFormEditorID {
@@ -1923,7 +1919,6 @@ void SiftDown(BSTArrayHeapAllocator* allocator, uint32_t index, uint32_t count, 
 }   // namespace ns_ArrayBuildHeap_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator
 
 // @f4 0x14061c910
-namespace ns_BSCRC32_CRC_TESTopic {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1935,7 +1930,6 @@ uint32_t BSCRC32_CRC_TESTopic(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESTopic
 
 // @f4 0x14061c930
 namespace ns_BSCRC32_CRC_TESTopic_BSIntToType {
@@ -2906,7 +2900,6 @@ void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*cre
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
 // @f4 0x14061dcd0
-namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2923,7 +2916,6 @@ uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_AddUninitialized(BhkNPColli
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x14061dd10
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage {
@@ -3466,12 +3458,10 @@ void* Object::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd()
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x14061e500
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT {
 void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x14061e510
 namespace ns_TESTopic_QDoAllBeforeRepeating {
@@ -3619,7 +3609,6 @@ bool FlagHolder::BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const
 }   // namespace ns_BGSDialogueBranch_QFlagIsSet
 
 // @f4 0x14061e570
-namespace ns_TESTopicInfo_QHasSaidOnceBeforeRepeat {
 // Reasoned: bit 15 of the 16-bit flags at 0x44.
 struct TESTopicInfo_QHasSaidOnceBeforeRepeat_Object
 {
@@ -3635,7 +3624,6 @@ bool TESTopicInfo_QHasSaidOnceBeforeRepeat_Object::TESTopicInfo_QHasSaidOnceBefo
 {
     return IsTop();
 }
-}   // namespace ns_TESTopicInfo_QHasSaidOnceBeforeRepeat
 
 // @f4 0x14061e580
 namespace ns_TESTopicInfo_QHasTimeUntilReset {
@@ -3760,7 +3748,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESTopic_uint()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESTopic_uint
 
 // @f4 0x14061e630
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSScene {
 extern void* BSTScatterTableKernel_deadbeef_TESTopic_BGSScene;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437178f0.
@@ -3768,7 +3755,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSScene()
 {
     return &BSTScatterTableKernel_deadbeef_TESTopic_BGSScene;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSScene
 
 // @f4 0x14061e640
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue {
@@ -4604,7 +4590,6 @@ void atexit_TESTopic_AllTopicInSceneMap() { BSTScatterTableBase_dtor_TESTopic_BG
 }   // namespace ns_atexit_TESTopic_AllTopicInSceneMap
 
 // @f4 0x142b6f970
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4619,7 +4604,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic
 
 // @f4 0x142b6f9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic {

@@ -7,7 +7,6 @@
 #include <cstdint>
 
 // @f4 0x14184be40
-namespace ns_hkcdSimdTree_aabbOverlaps_OutOfLine {
 struct CallbackTarget
 {
     virtual void unk00() = 0;
@@ -33,10 +32,8 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget*
     if (count > 0)
         buffer.target->unk08(&buffer, count);
 }
-}   // namespace ns_hkcdSimdTree_aabbOverlaps_OutOfLine
 
 // @f4 0x14184be90
-namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine {
 struct Handler {
     virtual void unk00() = 0;
     virtual void unk08(void* data, int32_t count) = 0;
@@ -60,7 +57,6 @@ void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* second, Hand
     if (count > 0)
         context.handler->unk08(context.buffer, count);
 }
-}   // namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine
 
 // @f4 0x14184bef0
 namespace ns_hkcdSimdTree_treeOverlaps {
@@ -3124,7 +3120,6 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(Object* apArg1)
 }   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0
 
 // @f4 0x14186f080
-namespace ns_hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded {
 struct BufferOwner
 {
     uint8_t unk00[0x400];
@@ -3149,4 +3144,3 @@ void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner* owner)
         owner->count = 0;
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded

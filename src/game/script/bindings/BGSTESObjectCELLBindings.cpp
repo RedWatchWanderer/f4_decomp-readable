@@ -127,7 +127,6 @@ void GameScript_mem_Cell_SetFogColor(void* apVM, uint32_t auiStackID, void* apSe
 }
 
 // @f4 0x1413f7d70
-namespace ns_GameScript_BindTESObjectCELLTypeToScript {
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -143,7 +142,6 @@ void GameScript_BindTESObjectCELLTypeToScript(void *object) {
   VirtualObject *nested = *reinterpret_cast<VirtualObject **>(object);
   nested->GetName(0x3f, "Cell");
 }
-}   // namespace ns_GameScript_BindTESObjectCELLTypeToScript
 
 // @f4 0x1413f7d90
 namespace ns_GameScript_BindTESObjectCELLToScript {
@@ -2181,7 +2179,6 @@ bool TESFile::BSScript_NativeFunction6_HasStub_TESObjectCELL()
 }   // namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL
 
 // @f4 0x1413fa3a0
-namespace ns_BSScript_SelfTraits_TESObjectCELL_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectCELL_IsValid();
@@ -2193,7 +2190,6 @@ bool NiObject::BSScript_SelfTraits_TESObjectCELL_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESObjectCELL_IsValid
 
 // @f4 0x1413fa3b0
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_MarshallAndDispatch {

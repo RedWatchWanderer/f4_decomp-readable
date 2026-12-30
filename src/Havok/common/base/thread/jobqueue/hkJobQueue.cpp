@@ -14,14 +14,12 @@
 #include "types/hkJob.h"
 
 // @f4 0x1418f0010
-namespace ns_hkJobQueue_getNextJob {
 void hkJobQueue_finishJobAndGetNextJob(void*, int, void*, int);
 
 void hkJobQueue_getNextJob(void* apArg1, void* apArg2, int apArg3)
 {
     hkJobQueue_finishJobAndGetNextJob(apArg1, 0, apArg2, apArg3);
 }
-}   // namespace ns_hkJobQueue_getNextJob
 
 // @f4 0x1418f0190
 namespace ns_hkJobQueue_finishJobAndGetNextJob {
@@ -624,12 +622,10 @@ int defaultFinishDispatchFunc(JobQueue& queue, DynamicData* data,
 }   // namespace ns_defaultFinishDispatchFunc
 
 // @f4 0x1418f0730
-namespace ns_hkDefaultPopJobFunc {
 int hkDefaultPopJobFunc()
 {
     return 0;
 }
-}   // namespace ns_hkDefaultPopJobFunc
 
 // @f4 0x1418f0740
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
@@ -2133,7 +2129,6 @@ hkJobQueue::JobStatus hkJobQueue::processAllJobs(bool addTimers) {
 }   // namespace ns_hkJobQueue_processAllJobs
 
 // @f4 0x1418efe80
-namespace ns_hkJobQueue_registerJobHandler {
 struct Data
 {
     uint64_t unk00;
@@ -2152,7 +2147,6 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
 {
     table->rows[index] = *source;
 }
-}   // namespace ns_hkJobQueue_registerJobHandler
 
 // @f4 0x1418efec0
 namespace ns_hkJobQueue_addJob_hkJob {

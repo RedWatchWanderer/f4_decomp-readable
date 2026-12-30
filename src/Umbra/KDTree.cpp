@@ -25,7 +25,6 @@ int32_t Umbra_KDTree_getNodeArraySize(int32_t value)
 }
 
 // @f4 0x1428e20b0
-namespace ns_Umbra_KDTree_buildLut {
 struct Options {
   void *object;
   uint32_t value;
@@ -39,10 +38,8 @@ void Umbra_KDTree_buildLut(void *object, void *source, uint32_t value) {
   options.value = value;
   Umbra_KDRankLUT_construct(&options);
 }
-}   // namespace ns_Umbra_KDTree_buildLut
 
 // @f4 0x1428e28f0
-namespace ns_Umbra_KDTree_getLUTSize {
 namespace Umbra
 {
 class KDTree
@@ -61,7 +58,6 @@ int KDTree::getLUTSize(int numNodes)
     return (int)((level16 + ((level8 - level16 + 1) >> 1) + ((level4 - level8 + 3) >> 2)) * sizeof(unsigned int));
 }
 }
-}   // namespace ns_Umbra_KDTree_getLUTSize
 
 // @f4 0x1428e2920
 namespace ns_Umbra_KDTree_getLeftChildIdx {

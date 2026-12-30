@@ -2206,7 +2206,6 @@ uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 }   // namespace ns_MenuCursor_GetShouldForceOSCursor
 
 // @f4 0x140d4d210
-namespace ns_TESObjectCELL_GetSkyLightShadows {
 // TESObjectCELL_GetSkyLightShadows: tests two status bits packed into the 16-bit word at offset 0x40.
 // src: reasoned name (the word holds flag bits 8 and 11 of the object's status).
 bool TESObjectCELL_GetSkyLightShadows(const void* object) {
@@ -2217,7 +2216,6 @@ bool TESObjectCELL_GetSkyLightShadows(const void* object) {
     uint8_t second = static_cast<uint8_t>(flags >> 11);
     return (first & 1) && (second & 1);
 }
-}   // namespace ns_TESObjectCELL_GetSkyLightShadows
 
 // @f4 0x140d4d230
 namespace ns_Sun_GetSunQueryGeo {

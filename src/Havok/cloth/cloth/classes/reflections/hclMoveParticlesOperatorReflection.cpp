@@ -7,12 +7,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfcb00
-namespace ns_cleanupLoadedObjecthclMoveParticlesOperatorVertexParticlePair {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclMoveParticlesOperatorVertexParticlePair()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclMoveParticlesOperatorVertexParticlePair
 
 // @f4 0x141dfcb50
 namespace ns_cleanupLoadedObjecthclMoveParticlesOperator {
@@ -269,7 +267,6 @@ hkReferencedObject* hclMoveParticlesOperator_scalar_deleting_dtor(hkReferencedOb
 }   // namespace ns_hclMoveParticlesOperator_scalar_deleting_dtor
 
 // @f4 0x141dfcdb0
-namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator {
 typedef float Element;
 struct Allocator {
     virtual void slot0();
@@ -292,7 +289,6 @@ void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& a
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator
 
 // @f4 0x141dfce20
 namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator {

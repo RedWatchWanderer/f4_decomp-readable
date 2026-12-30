@@ -3,7 +3,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f9a980
-namespace ns_hknpVehicleInstance_getExtraTorqueFactor {
 // void hknpVehicleInstance::getExtraTorqueFactor(float deltaTime, hkpVelocityAccumulator& accumulatorForChassis) const
 // src: PC_PDB_2019 0x141f9a980
 struct hknpVehicleData
@@ -43,4 +42,3 @@ void LocalHknpVehicleInstance::hknpVehicleInstance_getExtraTorqueFactor(float de
         accumulatorForChassis.m_angularVel = _mm_add_ps(v, accumulatorForChassis.m_angularVel);
     }
 }
-}   // namespace ns_hknpVehicleInstance_getExtraTorqueFactor

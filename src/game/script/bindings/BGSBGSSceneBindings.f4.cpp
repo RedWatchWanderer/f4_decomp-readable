@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1413b6270
-namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings {
 struct _1413b6270_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -147,7 +146,6 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
     }
     return out;
 }
-}   // namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings
 
 // @f4 0x1413b6ac0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest {
@@ -218,7 +216,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(Variable_14
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest
 
 // @f4 0x1413b6de0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2 {
 class BGSScene;
 
 namespace BSScript {
@@ -352,4 +349,3 @@ public:
 template bool NativeFunction1<BGSScene, bool, unsigned int>::StubHandler<bool, unsigned int, false, NativeFunction1<BGSScene, bool, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, BGSScene*, unsigned int), unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2

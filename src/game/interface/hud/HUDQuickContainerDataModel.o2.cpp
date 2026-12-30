@@ -139,7 +139,6 @@ void InventoryUserUIInterfaceEntry::AddStackID(unsigned int auiStackID)
 }   // namespace ns_InventoryUserUIInterfaceEntry_AddStackID
 
 // @f4 0x140aa0a60
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -149,7 +148,6 @@ uint32_t AppendInlineEntryOfSize2(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x2);
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x140aa0aa0
 namespace ns_BSTArray_AddUninitialized_InvInterfaceStateChangeEvent {
@@ -705,7 +703,6 @@ void BSTEventSinkIsPipboyActiveEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140aa12b0
-namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateRequiresUpdate {
 struct Buffer
 {
     void* data;
@@ -724,7 +721,6 @@ void BSTArray_Clear_QuickContainerStateRequiresUpdate(Buffer* buffer, bool relea
         buffer->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateRequiresUpdate
 
 // @f4 0x140aa12e0
 namespace ns_BSTArray_Clear_BSTEventSink_RolloverSuppressedEvent {
@@ -748,7 +744,6 @@ void BSTEventSinkRolloverSuppressedEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BSTEventSink_RolloverSuppressedEvent
 
 // @f4 0x140aa1310
-namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_HUDQuickContainerDataModel {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -771,7 +766,6 @@ void NiCamera::BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clea
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_HUDQuickContainerDataModel
 
 // @f4 0x140aa1340
 namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_Clear {
@@ -928,7 +922,6 @@ extern "C" void BSTArray_Clear_MultiActivateManager(Cls* self, uint8_t flag)
 }   // namespace ns_BSTArray_Clear_MultiActivateManager
 
 // @f4 0x140aa1550
-namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_ClearValue {
 extern "C" {
     void MultiActivateManager_ButtonInfo_dtor(void* param);
 }
@@ -939,10 +932,8 @@ void BSTOptional_MultiActivateManager_ButtonInfo_ClearValue(void* param) {
         ((uint8_t*)param)[0x20] = 0;
     }
 }
-}   // namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_ClearValue
 
 // @f4 0x140aa1570
-namespace ns_BSTOptional_ClearValue {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
 class HandleRefObjectPart {
@@ -980,7 +971,6 @@ void BSTOptional_ClearValue(OptionalHandleRef* optional)
         optional->present = false;
     }
 }
-}   // namespace ns_BSTOptional_ClearValue
 
 // @f4 0x140aa15e0
 namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_ClearValue {
@@ -1347,84 +1337,64 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_RolloverSuppre
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_RolloverSuppressedEvent
 
 // @f4 0x140aa1a90
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_DestructItems
 
 // @f4 0x140aa1aa0
-namespace ns_BSTArray_DestructItems_InvInterfaceStateChangeEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_InvInterfaceStateChangeEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_InvInterfaceStateChangeEvent
 
 // @f4 0x140aa1ab0
-namespace ns_BSTArray_DestructItems_OpenContainerMenuEventData {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_OpenContainerMenuEventData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_OpenContainerMenuEventData
 
 // @f4 0x140aa1ac0
-namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_BlockPipboyOpeningEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_BlockPipboyOpeningEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_BlockPipboyOpeningEvent
 
 // @f4 0x140aa1ad0
-namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_IsPipboyActiveEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_IsPipboyActiveEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_IsPipboyActiveEvent
 
 // @f4 0x140aa1ae0
-namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_RolloverSuppressedEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_RolloverSuppressedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_RolloverSuppressedEvent
 
 // @f4 0x140aa1af0
-namespace ns_BSTArray_DestructItems_BSTEventSink_BlockPipboyOpeningEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_BlockPipboyOpeningEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTEventSink_BlockPipboyOpeningEvent
 
 // @f4 0x140aa1b00
-namespace ns_BSTArray_DestructItems_BSTEventSink_IsPipboyActiveEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_IsPipboyActiveEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTEventSink_IsPipboyActiveEvent
 
 // @f4 0x140aa1b10
-namespace ns_BSTArray_DestructItems_MenuModeChangeEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_MenuModeChangeEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_MenuModeChangeEvent
 
 // @f4 0x140aa1b20
-namespace ns_BSTArray_DestructItems_QuickContainerStateRequiresUpdate {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_QuickContainerStateRequiresUpdate()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_QuickContainerStateRequiresUpdate
 
 // @f4 0x140aa1b30
 // Does nothing (an empty override or callback).
@@ -1433,20 +1403,16 @@ void BSTArray_DestructItems_BSTEventSink_RolloverSuppressedEvent()
 }
 
 // @f4 0x140aa1b40
-namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_HUDQuickContainerDataModel {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_HUDQuickContainerDataModel
 
 // @f4 0x140aa1b50
-namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140aa1b60
 namespace ns_BSTArray_DestructItems_BGSInventoryItem {
@@ -1580,7 +1546,6 @@ void Object::BSTOptional_MultiActivateManager_ButtonInfo_DestructValue()
 }   // namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_DestructValue
 
 // @f4 0x140aa1d60
-namespace ns_BSTOptional_DestructValue {
 extern "C" void BSTOptional_DestructValue(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -1597,7 +1562,6 @@ extern "C" void BSTOptional_DestructValue(void* self)
     }
     p[8] = 0;
 }
-}   // namespace ns_BSTOptional_DestructValue
 
 // @f4 0x140aa1e00
 namespace ns_BSTValueEventSink_IsPipboyActiveEvent_HasValueAndValueIs {
@@ -3446,7 +3410,6 @@ void BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived(ValueEventSinkFields<
 }   // namespace ns_BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived
 
 // @f4 0x140aa3c60
-namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -3486,7 +3449,6 @@ void __fastcall LocalTarget(Obj_aa3c60* self, Opt_aa3c60* src) {
     }
     self->flag48 = 1;
 }
-}   // namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived
 
 // @f4 0x140aa3d00
 namespace ns_BSTValueEventSink_IsPipboyActiveEvent_ProcessEvent {
@@ -3500,7 +3462,6 @@ int BSTValueEventSink_IsPipboyActiveEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_IsPipboyActiveEvent_ProcessEvent
 
 // @f4 0x140aa3d10
-namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_ProcessEvent {
 void BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived();
 
 int BSTValueEventSink_ViewCasterUpdateEvent_ProcessEvent()
@@ -3508,7 +3469,6 @@ int BSTValueEventSink_ViewCasterUpdateEvent_ProcessEvent()
     BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_ProcessEvent
 
 // @f4 0x140aa3d20
 namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_ProcessEvent {
@@ -4988,7 +4948,6 @@ void BSTEventSource_ViewCasterUpdateEvent_RegisterSink(RegistrationLists* lists,
 }   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_RegisterSink
 
 // @f4 0x140aa5760
-namespace ns_BSTArray_RemoveFast_InvInterfaceStateChangeEvent {
 void BSTArray_RemoveFast_InvInterfaceStateChangeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5002,7 +4961,6 @@ void BSTArray_RemoveFast_InvInterfaceStateChangeEvent(void* storage, uint32_t fi
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_InvInterfaceStateChangeEvent
 
 // @f4 0x140aa57c0
 namespace ns_BSTArray_RemoveFast_OpenContainerMenuEventData {
@@ -5039,7 +4997,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_BlockPipboyOpeningEvent(void* stor
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_BlockPipboyOpeningEvent
 
 // @f4 0x140aa5880
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5053,7 +5010,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(void* storage,
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent
 
 // @f4 0x140aa58e0
 void BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent(void* storage, uint32_t first, uint32_t count)
@@ -5071,7 +5027,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent(void* stor
 }
 
 // @f4 0x140aa5940
-namespace ns_BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent {
 void BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5085,7 +5040,6 @@ void BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent(void* storage, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent
 
 // @f4 0x140aa59a0
 namespace ns_BSTArray_RemoveFast_BSTEventSink_IsPipboyActiveEvent {
@@ -5122,7 +5076,6 @@ void BSTArray_RemoveFast_MenuModeChangeEvent(void* storage, uint32_t first, uint
 }   // namespace ns_BSTArray_RemoveFast_MenuModeChangeEvent
 
 // @f4 0x140aa5a60
-namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateRequiresUpdate {
 void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateRequiresUpdate(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5136,10 +5089,8 @@ void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateRequiresUpdate(void* st
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateRequiresUpdate
 
 // @f4 0x140aa5ac0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_RolloverSuppressedEvent {
 void BSTArray_RemoveFast_BSTEventSink_RolloverSuppressedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5153,7 +5104,6 @@ void BSTArray_RemoveFast_BSTEventSink_RolloverSuppressedEvent(void* storage, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_RolloverSuppressedEvent
 
 // @f4 0x140aa5b20
 namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetAllocSize {
@@ -6298,7 +6248,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQui
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel
 
 // @f4 0x142a80ab0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDQuickContainerDataModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -6306,10 +6255,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDQuickContainerDataModel
 
 // @f4 0x142a80ac0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainerDataModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6322,7 +6269,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainerDataModel
 
 // @f4 0x142a80b10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel {
@@ -6412,7 +6358,6 @@ void init_DEG_1_HUDQuickContainerDataModel()
 }
 
 // @f4 0x142a80bb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainerDataModel {
 extern unsigned char EmptyIdentifierSC_HUDQuickContainerDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6420,7 +6365,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainerDataModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDQuickContainerDataModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainerDataModel
 
 // @f4 0x142a80bc0
 namespace ns_init_craft_SC {
@@ -6596,7 +6540,6 @@ int init_workshop_SC()
 }   // namespace ns_init_workshop_SC
 
 // @f4 0x142bcaa90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6611,7 +6554,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel
 
 // @f4 0x142bcaaf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel {

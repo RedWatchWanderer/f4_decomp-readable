@@ -4,7 +4,6 @@
 #include "Setting.h"
 
 // @f4 0x142896670
-namespace ns_BSShaderRenderTargets_GetSAOZMipCount {
 // mov eax, dword ptr [rip -> BSShaderRenderTargets_saoZMipCount]. // src: reasoned name
 
 extern "C" { extern int BSShaderRenderTargets_saoZMipCount; }
@@ -13,7 +12,6 @@ int BSShaderRenderTargets_GetSAOZMipCount(void)
 {
     return BSShaderRenderTargets_saoZMipCount;
 }
-}   // namespace ns_BSShaderRenderTargets_GetSAOZMipCount
 
 // @f4 0x142896680
 namespace ns_BSShaderRenderTargets_Create {

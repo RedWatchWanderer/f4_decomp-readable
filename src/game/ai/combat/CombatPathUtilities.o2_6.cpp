@@ -1275,7 +1275,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathUtilities
 
 // @f4 0x142ac0b60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathUtilities {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1283,7 +1282,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathUtilities
 
 // @f4 0x142ac0b70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities {
@@ -1319,7 +1317,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities
 
 // @f4 0x142ac0ba0
-namespace ns_init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathUtilities {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathTeleportEvent_uiEventID;
 
@@ -1329,7 +1326,6 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathUtilities()
     CombatEventT_CombatPathTeleportEvent_uiEventID = value;
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathUtilities
 
 // @f4 0x142ac0bc0
 extern float DEG_1_CombatPathUtilities;
@@ -1365,7 +1361,6 @@ void init_DEG_360_CombatPathUtilities()
 }   // namespace ns_init_DEG_360_CombatPathUtilities
 
 // @f4 0x142ac0c20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities {
 extern unsigned char EmptyIdentifierSC_CombatPathUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1373,7 +1368,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPathUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities
 
 // @f4 0x142ac0c30
 namespace ns_init_autoRegisterCombatPathMovementMessageTeleportEvent {

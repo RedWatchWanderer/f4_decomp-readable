@@ -21,7 +21,6 @@ void cleanupLoadedObjecthkQTransformf() {
 }
 
 // @f4 0x141de8c20
-namespace ns_hkQTransformf_operator_new {
 class hkQTransformf {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -31,7 +30,6 @@ void * hkQTransformf::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkQTransformf_operator_new
 
 // @f4 0x142b009d0
 extern unsigned char hkQTransformfClass_Members[];

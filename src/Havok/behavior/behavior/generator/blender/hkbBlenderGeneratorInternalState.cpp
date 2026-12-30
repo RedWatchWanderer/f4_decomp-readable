@@ -48,7 +48,6 @@ hkReferencedObject* hkbBlenderGenerator::createInternalState() {
 }   // namespace ns_hkbBlenderGenerator_createInternalState
 
 // @f4 0x1419b9fd0
-namespace ns_hkbBlenderGenerator_getInternalState {
 typedef uint64_t code_t(...);
 
 
@@ -119,7 +118,6 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   *(uint8_t *)(internalStateOut + 0x3d) = *(uint8_t *)&((fields::hkbBlenderGenerator *)self)->m_doSubtractiveBlend_m_bool;
   return;
 }
-}   // namespace ns_hkbBlenderGenerator_getInternalState
 
 // @f4 0x1419ba170
 namespace ns_hkbBlenderGenerator_setInternalState {

@@ -101,7 +101,6 @@ bool AnimationEventHandlers_lambda_4b841932_operator_call(void* context, Managed
 }   // namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call
 
 // @f4 0x140f67460
-namespace ns_AnimationEventHandlers_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -125,7 +124,6 @@ int AnimationEventHandlers_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     }
     return true;
 }
-}   // namespace ns_AnimationEventHandlers_lambda_b4f61d57_operator_call
 
 // @f4 0x140f674c0
 namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call {
@@ -4755,7 +4753,6 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }   // namespace ns_ArrowDetachHandler_executeHandler
 
 // @f4 0x140f6cdd0
-namespace ns_InterruptCastHandler_executeHandler {
 uint64_t Actor_InterruptCast(uint64_t, uint8_t);
 
 uint8_t InterruptCastHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -4764,7 +4761,6 @@ uint8_t InterruptCastHandler_executeHandler(uint64_t self, uint64_t arActor)
     Actor_InterruptCast(arActor, ((~static_cast<uint8_t>((value1 >> 9))) & 1));
     return 1;
 }
-}   // namespace ns_InterruptCastHandler_executeHandler
 
 // @f4 0x140f6ce00
 namespace ns_EndSummonAnimationHandler_executeHandler {
@@ -7846,7 +7842,6 @@ bool PipboyBootSequenceHandler_executeHandler()
 }   // namespace ns_PipboyBootSequenceHandler_executeHandler
 
 // @f4 0x140f6f120
-namespace ns_FaceEmotionalIdleHandler_executeHandler {
 uint64_t AIProcess_TransitionToExpression(uint64_t);
 
 uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -7858,7 +7853,6 @@ uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
     }
     return 0;
 }
-}   // namespace ns_FaceEmotionalIdleHandler_executeHandler
 
 // @f4 0x140f6f270
 namespace ns_UseStealthBoyHandler_executeHandler {
@@ -11547,7 +11541,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f725e0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -11577,7 +11570,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f72680
 namespace ns_AutoRegisterCreator_ctor_ActionActivateDoneHandler {
@@ -23684,7 +23676,6 @@ AutoRegisterFactory<BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<A
 }   // namespace ns_AutoRegisterFactory_ctor_DisableCollisionHandler
 
 // @f4 0x140f761e0
-namespace ns_AutoRegisterFactory_ctor_DoNotInterruptAnimationHandler {
 extern "C" {
 char AutoRegisterFactory_vftable_DoNotInterruptAnimationHandler[];
 void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
@@ -23706,7 +23697,6 @@ AutoRegisterFactoryDoNotInterrupt* AutoRegisterFactoryDoNotInterrupt::initialize
     BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)singleton + 8, &name, (void**)&factory);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_DoNotInterruptAnimationHandler
 
 // @f4 0x140f76230
 namespace ns_AutoRegisterFactory_ctor_EjectShellCasingHandler {

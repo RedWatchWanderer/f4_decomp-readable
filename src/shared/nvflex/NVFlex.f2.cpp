@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1402680c0
-namespace ns_NVFlex_BeginFrame {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long count, long* previous);
@@ -68,4 +67,3 @@ namespace NVFlex
         }
     }
 }
-}   // namespace ns_NVFlex_BeginFrame

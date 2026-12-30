@@ -8,7 +8,6 @@
 #include <utility>
 
 // @f4 0x142622850
-namespace ns_bnet_VCCS_Price_dtor {
 // Destructor of a bnet object: resets an optional member (0x630, engaged flag at 0x708), destroys the member at
 // 0x118 (bnet_impl_FixedVector_dtor_AssociatedMedia) and frees the buffer at 0x20 with the bnet free.
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* p); // bnet free
@@ -71,7 +70,6 @@ void bnet_VCCS_Price_dtor(Object* p)
 {
     p->~Object();
 }
-}   // namespace ns_bnet_VCCS_Price_dtor
 
 // @f4 0x14268f600
 namespace ns_bnet_VCCS_Price_ctor {
@@ -314,7 +312,6 @@ UgcRecord& UgcRecord::bnet_VCCS_Price_operator_assign(const UgcRecord& rhs) {
 }   // namespace ns_bnet_VCCS_Price_operator_assign
 
 // @f4 0x1426a99b0
-namespace ns_bnet_VCCS_Price_ctor_2 {
 // The large object being cleared.  src: reasoned name
 struct LargeObject
 {
@@ -365,4 +362,3 @@ LargeObject* bnet_VCCS_Price_ctor_2(LargeObject* self)
     self->m_bField708 = 0;
     return self;
 }
-}   // namespace ns_bnet_VCCS_Price_ctor_2

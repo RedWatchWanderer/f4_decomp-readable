@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x142885060
-namespace ns_BSEffectShaderMaterial_DoIsCopy {
 // BSEffectShaderMaterial::DoIsCopy  // src: PDB 1.10.155
 // Layout of the fields this comparison touches; the game type is defined in the
 // shared headers' source tree, only the needed fields are reproduced here.
@@ -53,4 +52,3 @@ bool BSEffectShaderMaterial_DoIsCopy(const BSEffectShaderMaterial* a, const BSEf
         && a->strNormalFilename == b->strNormalFilename
         && a->strEnvmapMaskFilename == b->strEnvmapMaskFilename;
 }
-}   // namespace ns_BSEffectShaderMaterial_DoIsCopy

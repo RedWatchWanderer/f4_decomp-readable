@@ -14,7 +14,6 @@
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
-namespace ns_AimModel_CalculateFireVecs {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -154,7 +153,6 @@ void AimModel::CalculateFireVecs(
                                             arCalculatedVectors[i].y);
   }
 }
-}   // namespace ns_AimModel_CalculateFireVecs
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")

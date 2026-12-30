@@ -97,7 +97,6 @@ void NiTransform::TransformPoints(unsigned short count, const float* input, floa
 }
 
 // @f4 0x141b90070
-namespace ns_NiTransform_LoadBinary {
 // Helpers that read a rotation matrix and a translation vector from the source cursor.
 void NiMatrix3_LoadBinary(void* dest, void* owner);
 void NiPoint3_LoadBinary(void* dest, void* owner);
@@ -169,10 +168,8 @@ void NiTransform_LoadBinary(Transform* self, StreamOwner* src)
     LoadStream* stream = src->stream;
     stream->bytesRead += stream->read(&self->scale, 4);
 }
-}   // namespace ns_NiTransform_LoadBinary
 
 // @f4 0x141b900c0
-namespace ns_NiTransform_SaveBinary {
 extern "C" void NiMatrix3_SaveBinary(void* self);
 extern "C" void NiPoint3_SaveBinary(void* self, void* param);
 
@@ -211,7 +208,6 @@ extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
     uint64_t written = stream->vtable->func30(stream, &self->unk3c, 4);
     stream->offset += written;
 }
-}   // namespace ns_NiTransform_SaveBinary
 
 // @f4 0x142aee8f0
 extern __m128 xmm_00000000000000003f80000000000000;

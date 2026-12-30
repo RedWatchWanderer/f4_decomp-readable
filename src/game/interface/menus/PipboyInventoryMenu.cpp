@@ -63,7 +63,6 @@ bool PipboyInventoryMenu_lambda_4b841932_operator_call(void* context, Entry** it
 }   // namespace ns_PipboyInventoryMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b8d590
-namespace ns_PipboyInventoryMenu_ctor {
 extern char PipboyInventoryMenu_vftable;
 
 void PipboySubMenu_ctor(VtableObject* object);
@@ -75,7 +74,6 @@ VtableObject* PipboyInventoryMenu_ctor(VtableObject* object)
     object->vtable = &PipboyInventoryMenu_vftable;
     return object;
 }
-}   // namespace ns_PipboyInventoryMenu_ctor
 
 // @f4 0x140b8e390
 namespace ns_PipboyInventoryMenu_UpdateItem3D {
@@ -245,7 +243,6 @@ void PipboyInventoryMenu_EnableItem3D()
 }   // namespace ns_PipboyInventoryMenu_EnableItem3D
 
 // @f4 0x140b8e9b0
-namespace ns_PipboyInventoryMenu_GetTabByFilter {
 extern uint32_t TabFiltersC[7];
 
 int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
@@ -260,7 +257,6 @@ int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
     } while (found == -1);
     return found;
 }
-}   // namespace ns_PipboyInventoryMenu_GetTabByFilter
 
 // @f4 0x140b8eb00
 namespace ns_PipboyInventoryMenu_ClearStoredSelections {
@@ -2019,7 +2015,6 @@ int PipboyInventoryMenu_lambda_47259300_operator_call(TypeMatcher* matcher, Form
 }   // namespace ns_PipboyInventoryMenu_lambda_47259300_operator_call
 
 // @f4 0x140b92490
-namespace ns_PipboyArray_CopyPrimitivesTo_unsigned_int {
 struct ObjectWithValue28 {
     uint8_t unk00[0x18];
     uint32_t value;
@@ -2058,7 +2053,6 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
         } while (index < limit);
     }
 }
-}   // namespace ns_PipboyArray_CopyPrimitivesTo_unsigned_int
 
 // @f4 0x140b92520
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_a277bddf {
@@ -2590,7 +2584,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu
 
 // @f4 0x142a87810
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyInventoryMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2598,10 +2591,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyInventoryMenu
 
 // @f4 0x142a87820
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyInventoryMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2614,7 +2605,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyInventoryMenu
 
 // @f4 0x142a87870
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu {
@@ -3434,7 +3424,6 @@ void init_DEG_1_PipboyInventoryMenu()
 }   // namespace ns_init_DEG_1_PipboyInventoryMenu
 
 // @f4 0x142a881b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu {
 extern unsigned char EmptyIdentifierSC_PipboyInventoryMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3442,7 +3431,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyInventoryMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu
 
 // @f4 0x142a881c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyInventoryMenu {

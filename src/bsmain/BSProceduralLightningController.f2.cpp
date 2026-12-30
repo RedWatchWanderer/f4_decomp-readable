@@ -5,7 +5,6 @@
 #include "shared/Color.h"
 
 // @f4 0x141cf5950
-namespace ns_BSProceduralLightningController_Update {
 struct Controller;
 struct Node;
 struct Child;
@@ -133,4 +132,3 @@ void BSProceduralLightningController_Update(Controller* controller,const float* 
 done:
     context.Leave();
 }
-}   // namespace ns_BSProceduralLightningController_Update

@@ -6,7 +6,6 @@
 #include "IMovementInterface.h"
 
 // @f4 0x140f24590
-namespace ns_CharacterCollisionHandler_HandleCharacterCollision {
 void* operator new(unsigned __int64 aSize);
 
 // src: PC_PDB_2019 0x140f24590 (function name and parameters)
@@ -287,4 +286,3 @@ void CharacterCollisionHandler::HandleCharacterCollision(bhkCharacterController&
         }
     }
 }
-}   // namespace ns_CharacterCollisionHandler_HandleCharacterCollision

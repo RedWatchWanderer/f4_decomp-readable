@@ -447,7 +447,6 @@ BehaviorGraphCleanupQueue::~CleanupQueue()
 }   // namespace ns_CleanupQueue_dtor_BehaviorGraphQueuePolicy
 
 // @f4 0x1417193c0
-namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSTSmartPointerHavokRefCount {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -471,7 +470,6 @@ struct HavokReferenceTable {
 HavokReferenceTable::~HavokReferenceTable()
 {
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSTSmartPointerHavokRefCount
 
 // @f4 0x141719740
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Add {

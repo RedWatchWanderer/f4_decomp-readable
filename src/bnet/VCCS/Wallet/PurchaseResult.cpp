@@ -7,7 +7,6 @@
 #include "BSTArray.h"
 
 // @f4 0x142686250
-namespace ns_bnet_VCCS_Wallet_PurchaseResult_dtor {
 // src: reasoned name -- releases two owned resources of a compound holder:
 // a three-pointer array block freed through the registered cleanup callback,
 // and a callback/context pair invoked directly.
@@ -38,4 +37,3 @@ void CompoundHolder::bnet_VCCS_Wallet_PurchaseResult_dtor()
     }
     this->object = nullptr;
 }
-}   // namespace ns_bnet_VCCS_Wallet_PurchaseResult_dtor

@@ -193,7 +193,6 @@ void hkDisplayMesh_freeSerializedMeshData(ByteBuffer* buffer)
 }   // namespace ns_hkDisplayMesh_freeSerializedMeshData
 
 // @f4 0x141aaaef0
-namespace ns_hkDisplayMesh_getSeriaizedMeshDataSize {
 struct Record
 {
     unsigned __int64 unk00;
@@ -218,10 +217,8 @@ int hkDisplayMesh_getSeriaizedMeshDataSize(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkDisplayMesh_getSeriaizedMeshDataSize
 
 // @f4 0x141aaaf00
-namespace ns_hkDisplayMesh_getSeriaizedMeshData {
 // Stand-in for the class that owns hkDisplayMesh_getSeriaizedMeshData; its layout is not yet in the
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
@@ -251,7 +248,6 @@ void* Unk::hkDisplayMesh_getSeriaizedMeshData()
 {
     return unk78;
 }
-}   // namespace ns_hkDisplayMesh_getSeriaizedMeshData
 
 // @f4 0x141aaaf10
 namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries {

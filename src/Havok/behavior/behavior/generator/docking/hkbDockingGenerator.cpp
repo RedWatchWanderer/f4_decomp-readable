@@ -116,7 +116,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }   // namespace ns_hkbDockingGenerator_getChildren
 
 // @f4 0x141ecfbc0
-namespace ns_hkbDockingGenerator_isValid {
 extern float real_3a83126f;
 extern const char str_The_model_space_offset_position_is_inval[];
 extern const char str_The_model_space_offset_rotation_is_inval[];
@@ -172,7 +171,6 @@ bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* contex
 
     return true;
 }
-}   // namespace ns_hkbDockingGenerator_isValid
 
 // @f4 0x141ecfc70
 namespace ns_hkbDockingGenerator_cloneNode {
@@ -339,7 +337,6 @@ hkbDockingGenerator::hkbDockingGenerator(hkFinishLoadedObjectFlag flag) throw()
 }   // namespace ns_hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ed0600
-namespace ns_hkbDockingGenerator_dtor {
 struct Object;
 
 struct Object
@@ -378,7 +375,6 @@ void hkbDockingGenerator_dtor(Object* apArg1)
     apArg1->mb8 = 0;
     hkbGenerator_dtor(apArg1);
 }
-}   // namespace ns_hkbDockingGenerator_dtor
 
 // @f4 0x141ed0660
 namespace ns_hkbDockingGenerator_operator_new {

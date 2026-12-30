@@ -105,25 +105,20 @@ void QuestPathingRequest_SetStraightLinePath(Obj* self, unsigned char v) { self-
 }   // namespace ns_QuestPathingRequest_SetStraightLinePath
 
 // @f4 0x140288a40
-namespace ns_QuestPathingRequest_GetStraightLinePath {
 // movzx eax, byte ptr [rcx + 0x139]. // src: reasoned name
 
 unsigned char QuestPathingRequest_GetStraightLinePath(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::QuestPathingRequest *)self)->bRequiresPathStartIdle;
 }
-}   // namespace ns_QuestPathingRequest_GetStraightLinePath
 
 // @f4 0x140288a50
-namespace ns_QuestPathingRequest_AddOptionalStart {
 // Does nothing (an empty override or callback).
 void QuestPathingRequest_AddOptionalStart()
 {
 }
-}   // namespace ns_QuestPathingRequest_AddOptionalStart
 
 // @f4 0x140288a60
-namespace ns_QuestPathingRequest_SetFallbackStartAndEnd {
 extern "C" void BSPathingRequest_AddOptionalStart(void* self, void* a, uint32_t b, float c, uint8_t d);
 extern "C" float real_bf800000;
 
@@ -132,17 +127,13 @@ extern "C" void QuestPathingRequest_SetFallbackStartAndEnd(void* self, void* a, 
     BSPathingRequest_AddOptionalStart(self, a, 0, real_bf800000, 0);
     BSPathingRequest_AddOptionalStart(self, b, 0, real_bf800000, 0);
 }
-}   // namespace ns_QuestPathingRequest_SetFallbackStartAndEnd
 
 // @f4 0x140288ac0
-namespace ns_QuestPathingRequest_Write {
 extern "C" void BSPathingRequest_Write(void* self, void* stream);
 // src: PC_PDB_2019 0x140288ac0
 void QuestPathingRequest_Write(void* self, void* stream) { BSPathingRequest_Write(self, stream); }
-}   // namespace ns_QuestPathingRequest_Write
 
 // @f4 0x140288ad0
-namespace ns_QuestPathingRequest_Read {
 void BSPathingRequest_Read();
 
 void QuestPathingRequest_Read(void)
@@ -150,7 +141,6 @@ void QuestPathingRequest_Read(void)
     BSPathingRequest_Read();
     return;
 }
-}   // namespace ns_QuestPathingRequest_Read
 
 // @f4 0x140288ae0
 namespace ns_QuestPathingRequestBuilder_BuildPath {
@@ -432,7 +422,6 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_64(Owner* self, void (*destr
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_64
 
 // @f4 0x140288f00
-namespace ns_BSTScatterTableBase_KillTable_IPathBuilderFactoryBase {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_IPathBuilderFactoryBase(void* self, VisitFn fn, bool resetCount)
@@ -460,7 +449,6 @@ void BSTScatterTableBase_KillTable_IPathBuilderFactoryBase(void* self, VisitFn f
     *reinterpret_cast<uint32_t*>(base + 8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_IPathBuilderFactoryBase
 
 // @f4 0x140288f90
 namespace ns_BSTScatterTableKernel_SetAt_QuestPathingRequest {
@@ -1181,7 +1169,6 @@ void* IPathBuilderFactoryBase_scalar_deleting_dtor(PolymorphicObject* object, ui
 }   // namespace ns_IPathBuilderFactoryBase_scalar_deleting_dtor
 
 // @f4 0x140289eb0
-namespace ns_QuestPathingRequest_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1208,7 +1195,6 @@ void* QuestPathingRequest_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_QuestPathingRequest_scalar_deleting_dtor
 
 // @f4 0x140289f40
 namespace ns_BSTArray_AddUninitialized_BSVirtualPathingNode {
@@ -1403,20 +1389,16 @@ void QuestPathingRequestCreator::BSTDerivedCreator_QuestPathingRequest_BSPathing
 }   // namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy
 
 // @f4 0x14028a1f0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingRequest {
 void BSTScatterTableKernel_DestructEntry_BSPathingRequest(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingRequest
 
 // @f4 0x14028a200
-namespace ns_BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase {
 void BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase
 
 // @f4 0x14028a210
 namespace ns_BSPathingRequest_GetActorLockData {
@@ -1425,15 +1407,12 @@ Obj* BSPathingRequest_GetActorLockData(Obj* self) { return (Obj*)((char*)self + 
 }   // namespace ns_BSPathingRequest_GetActorLockData
 
 // @f4 0x14028a220
-namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetFirst {
 void *BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetFirst(void **self)
 {
     return *self;
 }
-}   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetFirst
 
 // @f4 0x14028a230
-namespace ns_BSPathingRequest_GetIgnoreLocks {
 // Reasoned: whether the 2-bit state in bits 2-3 of the flags at 0xd8 is 1.
 struct BSPathingRequest_GetIgnoreLocks_Object
 {
@@ -1447,10 +1426,8 @@ bool BSPathingRequest_GetIgnoreLocks_Object::BSPathingRequest_GetIgnoreLocks() c
 {
     return (flags & 0xC) == 4;
 }
-}   // namespace ns_BSPathingRequest_GetIgnoreLocks
 
 // @f4 0x14028a240
-namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetLast {
 struct BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetLast_Entry
 {
     uint8_t data[0x38];
@@ -1470,7 +1447,6 @@ BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BSPathingS
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetLast
 
 // @f4 0x14028a250
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64 {

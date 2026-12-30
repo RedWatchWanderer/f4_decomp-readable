@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142450bf0
-namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedLH_POD {
 namespace Scaleform {
 namespace Alg {
 struct RectType { uint32_t a, b, c; };
@@ -128,4 +127,3 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedLH_POD

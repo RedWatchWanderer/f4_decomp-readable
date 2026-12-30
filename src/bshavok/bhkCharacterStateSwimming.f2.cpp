@@ -11,7 +11,6 @@ extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 // @f4 0x141e161a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterStateSwimming_Update {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterStateSwimming
 
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -200,6 +199,5 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
       arInput.eWantState == hknpCharacterState::HK_CHARACTER_IN_AIR)
     arInput.UpdateState();
 }
-}   // namespace ns_bhkCharacterStateSwimming_Update
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

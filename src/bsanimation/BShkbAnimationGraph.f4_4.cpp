@@ -7,7 +7,6 @@
 #include "BSScrapArray.h"
 
 // @f4 0x141634e60
-namespace ns_BSTArray_BShkbUtils_SavedActiveTransitionInfo_BSScrapArrayAllocator_dtor {
 // An interned string.  src: RTTI / modding community
 class BSFixedString {
 public:
@@ -53,4 +52,3 @@ StringRecordArray::~StringRecordArray()
     }
     BSTArrayBase_dtor(this);
 }
-}   // namespace ns_BSTArray_BShkbUtils_SavedActiveTransitionInfo_BSScrapArrayAllocator_dtor

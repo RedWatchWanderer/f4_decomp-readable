@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x141447d70
-namespace ns_GameScript_BindTESPackageToScript {
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct MemoryContextScope {
@@ -163,4 +162,3 @@ void GameScript::BindTESPackageToScript(const BSTSmartPointer<BSScript::IVirtual
             new BSScript::NativeFunction0<TESPackage, const TESPackage*>(
                 "GetTemplate", "Package", &GameScript_mem_Package_GetTemplate, arVM)));
 }
-}   // namespace ns_GameScript_BindTESPackageToScript

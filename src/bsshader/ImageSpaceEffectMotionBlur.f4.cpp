@@ -6,7 +6,6 @@
 #include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x142871640
-namespace ns_ImageSpaceEffectMotionBlur_Setup {
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
 public:
@@ -226,7 +225,6 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     SetEffectInputs(0, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_0, BSGraphics::TEXTURE_FILTER_MODE_0);
     SetEffect(0, shader, shaderParam, 0);
 }
-}   // namespace ns_ImageSpaceEffectMotionBlur_Setup
 
 // @f4 0x142b4d3e0
 namespace ns_init_bMBEnable {

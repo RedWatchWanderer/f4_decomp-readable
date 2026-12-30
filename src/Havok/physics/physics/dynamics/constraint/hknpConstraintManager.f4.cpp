@@ -9,7 +9,6 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141761b30
-namespace ns_hknpConstraintManager_allocateConstraint {
 class hknpWorld;
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId; // src: reasoned name
 
@@ -78,4 +77,3 @@ hknpConstraintId hknpConstraintManager::allocateConstraint()
     }
     return hknpConstraintId::invalid();
 }
-}   // namespace ns_hknpConstraintManager_allocateConstraint

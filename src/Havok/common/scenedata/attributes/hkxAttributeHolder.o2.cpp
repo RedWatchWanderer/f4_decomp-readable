@@ -62,7 +62,6 @@ void* hkxAttributeGroup_ctor_hkxAttributeHolder(Object* apArg1, void* apArg2)
 }   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder
 
 // @f4 0x141a87d00
-namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign {
 // src: PC_PDB_2019 0x141a87d00
 // Havok array copy assignment for one attribute group per element.
 
@@ -109,10 +108,8 @@ AttributeArray* hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assi
     *pThis = a;
     return pThis;
 }
-}   // namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x141a87e50
-namespace ns_hkArrayBase_hkxAttributeGroup_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -146,7 +143,6 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkxAttributeGroup_reserve
 
 // @f4 0x141a87ea0
 void hkxAttributeGroup_operator_assign(unsigned __int64, unsigned __int64);

@@ -5,7 +5,6 @@
 #include <float.h>
 
 // @f4 0x141c78df0
-namespace ns_NiPSysSpawnModifier_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -52,7 +51,6 @@ void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int u482 = apThis->u48;
 	apArg1->u48 = u482;
 }
-}   // namespace ns_NiPSysSpawnModifier_CopyMembers
 
 // @f4 0x141c78e50
 namespace ns_NiPSysSpawnModifier_LoadBinary {
@@ -135,7 +133,6 @@ void NiPSysSpawnModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c78f90
-namespace ns_NiPSysSpawnModifier_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -247,7 +244,6 @@ uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value30 + 0x8) = (*reinterpret_cast<const uint64_t*>(value30 + 0x8) + callResult9);
     return callResult9;
 }
-}   // namespace ns_NiPSysSpawnModifier_SaveBinary
 
 // @f4 0x141c79140
 namespace ns_NiPSysSpawnModifier_CreateObject {

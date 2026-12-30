@@ -221,7 +221,6 @@ void ActorPackage_NullOut(uint8_t* self)
 }   // namespace ns_ActorPackage_NullOut
 
 // @f4 0x140e21b40
-namespace ns_ActorPackage_ReplaceInstanceData {
 struct VirtObj {
     virtual ~VirtObj();
 };
@@ -241,10 +240,8 @@ void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* next) {
     }
     self->lock.Unlock();
 }
-}   // namespace ns_ActorPackage_ReplaceInstanceData
 
 // @f4 0x140e21bb0
-namespace ns_ActorPackage_StealInstanceData {
 struct Self {
     void* f000; void* f008;
     void* value;
@@ -255,7 +252,6 @@ void ActorPackage_StealInstanceData(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_ActorPackage_StealInstanceData
 
 // @f4 0x140e21bc0
 namespace ns_ActorPackage_GetProcedureExecState {
@@ -573,7 +569,6 @@ void ActorPackage_Revert(void)
 }   // namespace ns_ActorPackage_Revert
 
 // @f4 0x140e223c0
-namespace ns_ActorPackage_ResetFlagsFromBasePackage {
 uint64_t TESPackage_QMaxSpeed(uint64_t);
 
 uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
@@ -587,10 +582,8 @@ uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x2b) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_ActorPackage_ResetFlagsFromBasePackage
 
 // @f4 0x140e223f0
-namespace ns_ActorPackage_ApplyFlagOverrides {
 struct FlagSource
 {
     uint32_t flags;
@@ -622,7 +615,6 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
     if (source->flags & 0x2000)
         target->value = source->value;
 }
-}   // namespace ns_ActorPackage_ApplyFlagOverrides
 
 // @f4 0x140e22430
 namespace ns_ActorPackage_SetPackage {
@@ -846,7 +838,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
 
 // @f4 0x142aa76e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -854,7 +845,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackage
 
 // @f4 0x142aa76f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage {
@@ -942,7 +932,6 @@ void init_DEG_1_ActorPackage()
 }   // namespace ns_init_DEG_1_ActorPackage
 
 // @f4 0x142aa77a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage {
 extern unsigned char EmptyIdentifierSC_ActorPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -950,7 +939,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage
 
 // @f4 0x142aa77b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage {
@@ -1026,7 +1014,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorPackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorPackage
 
 // @f4 0x142bdf130
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1041,7 +1028,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
 
 // @f4 0x142bdf190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage {

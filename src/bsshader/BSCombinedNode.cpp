@@ -257,7 +257,6 @@ uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, Object* obj
 }   // namespace ns_BSCombinedNode_lambda_47e35658_operator_call
 
 // @f4 0x1428a25d0
-namespace ns_BSCombinedNode_lambda_47e35658_helper_func_cdecl {
 // Forwards to the handler in the fifty-second virtual slot of the object's table.
 typedef void (*NotifyHandler)(void* self);
 
@@ -266,7 +265,6 @@ unsigned int BSCombinedNode_lambda_47e35658_helper_func_cdecl(void* self)
 	(*reinterpret_cast<NotifyHandler*>(*reinterpret_cast<char**>(self) + 0x198))(self);
 	return 0;
 }
-}   // namespace ns_BSCombinedNode_lambda_47e35658_helper_func_cdecl
 
 // @f4 0x1428a2600
 namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call {

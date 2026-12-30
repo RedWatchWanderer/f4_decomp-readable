@@ -14,7 +14,6 @@
 // @f4 0x1407d1710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSAutoWater_GenerateMultibounds {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 extern const float real_ff7fffff;
@@ -117,6 +116,5 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
         if (!loaded) land->UnLoadVertices();
     }
 }
-}   // namespace ns_BGSAutoWater_GenerateMultibounds
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

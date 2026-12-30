@@ -6,7 +6,6 @@
 #pragma push_macro("PNG_MAX_ERROR_TEXT")
 #pragma push_macro("fixed_message")
 #pragma push_macro("fixed_message_ln")
-namespace ns_png_fixed_error {
 // src: libpng 1.6 (png.c, png_fixed_error; the "fixed point overflow in " message is in the executable):
 // reports a fixed-point overflow in the named computation and does not return.
 
@@ -38,7 +37,6 @@ __declspec(noreturn) void png_fixed_error(png_const_structrp png_ptr, png_const_
     *(msg + fixed_message_ln + iin) = 0;
     png_error(png_ptr, msg);
 }
-}   // namespace ns_png_fixed_error
 #pragma pop_macro("PNG_MAX_ERROR_TEXT")
 #pragma pop_macro("fixed_message")
 #pragma pop_macro("fixed_message_ln")

@@ -8,7 +8,6 @@
 
 // @f4 0x140b67cc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-namespace ns_ModManager_AddModInfoToMap {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 extern "C" void* memset(void*, int, size_t);
@@ -321,5 +320,4 @@ void ModManager::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
     }
     newValue.Clear();
 }
-}   // namespace ns_ModManager_AddModInfoToMap
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

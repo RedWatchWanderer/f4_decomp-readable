@@ -52,7 +52,6 @@ void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* dest, NiCloningProcess&
 }   // namespace ns_NiBoolInterpolator_CopyMembers
 
 // @f4 0x141c33ed0
-namespace ns_NiBoolInterpolator_LoadBinary {
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface_31 {
 public:
@@ -103,7 +102,6 @@ uint64_t NiBoolInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
         }
     }
 }
-}   // namespace ns_NiBoolInterpolator_LoadBinary
 
 // @f4 0x141c33f50
 void NiKeyBasedInterpolator_LinkObject();
@@ -393,7 +391,6 @@ bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
 }
 
 // @f4 0x141c342f0
-namespace ns_NiBoolInterpolator_SetPoseValue {
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -417,7 +414,6 @@ void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
     return;
 }
-}   // namespace ns_NiBoolInterpolator_SetPoseValue
 
 // @f4 0x141c34340
 class NiBoolInterpolator;
@@ -771,7 +767,6 @@ void CreateNS_NiBoolInterpolator_Create(void)
 }
 
 // @f4 0x141c345e0
-namespace ns_NiBoolInterpolator_dtor {
 extern "C" {
     void NiKeyBasedInterpolator_dtor(void* param);
 }
@@ -800,10 +795,8 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
     }
     NiKeyBasedInterpolator_dtor(self);
 }
-}   // namespace ns_NiBoolInterpolator_dtor
 
 // @f4 0x141c34610
-namespace ns_NiPointer_NiBoolData_operator_assign_NiBoolInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -837,10 +830,8 @@ RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* 
 
     return self;
 }
-}   // namespace ns_NiPointer_NiBoolData_operator_assign_NiBoolInterpolator
 
 // @f4 0x141c34660
-namespace ns_NiBoolInterpolator_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -868,7 +859,6 @@ void* NiBoolInterpolator_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_NiBoolInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c34740
 namespace ns_NiBoolInterpolator_GetRTTI {
@@ -896,7 +886,6 @@ NiBoolInterpolator* NiBoolInterpolator_IsNiBoolInterpolator(NiBoolInterpolator* 
 }
 
 // @f4 0x141c34760
-namespace ns_NiBoolInterpolator_SetBoolData {
 struct RefObject
 {
     void* vtable;
@@ -937,7 +926,6 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* rdx)
         }
     }
 }
-}   // namespace ns_NiBoolInterpolator_SetBoolData
 
 // @f4 0x141c34790
 void NiInterpolator_Update();

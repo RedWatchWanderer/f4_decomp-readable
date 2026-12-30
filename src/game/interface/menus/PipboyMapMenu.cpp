@@ -955,7 +955,6 @@ void PipboyMapMenu_ClearPlayerMarker()
 }   // namespace ns_PipboyMapMenu_ClearPlayerMarker
 
 // @f4 0x140b884e0
-namespace ns_PipboyMapMenu_lambda_e8367ac4_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -972,10 +971,8 @@ int PipboyMapMenu_lambda_e8367ac4_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_PipboyMapMenu_lambda_e8367ac4_operator_call
 
 // @f4 0x140b88510
-namespace ns_PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl(char* apAlias)
 {
@@ -985,7 +982,6 @@ uint32_t PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl(char* apAlias)
     }
     return 1;
 }
-}   // namespace ns_PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl
 
 // @f4 0x140b88540
 namespace ns_LocalMapCameraUpdate_QEventSource {
@@ -5350,7 +5346,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu
 
 // @f4 0x142a87120
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyMapMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5358,10 +5353,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyMapMenu
 
 // @f4 0x142a87130
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyMapMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5374,7 +5367,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyMapMenu
 
 // @f4 0x142a87180
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMapMenu {
@@ -5464,7 +5456,6 @@ void init_DEG_1_PipboyMapMenu()
 }   // namespace ns_init_DEG_1_PipboyMapMenu
 
 // @f4 0x142a87220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapMenu {
 extern unsigned char EmptyIdentifierSC_PipboyMapMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5472,7 +5463,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyMapMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMapMenu
 
 // @f4 0x142a87230
 namespace ns_init_nsPipboy_LocalMap_RendererLock {

@@ -5259,7 +5259,6 @@ void Scaleform_GFx_AS3_Object_AS3Constructor() {
 }
 
 // @f4 0x142078120
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_AS3Constructor {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_InstanceTraits_Traits_AS3Constructor(uint64_t self,uint64_t argument2,int64_t _this,uint32_t argc, uint64_t argv)
@@ -5267,7 +5266,6 @@ void Scaleform_GFx_AS3_InstanceTraits_Traits_AS3Constructor(uint64_t self,uint64
                      ((Callback3V)(*(uint64_t *)(**(int64_t **)(_this + 0x10) + 0x58)))((uint64_t)(*(int64_t **)(_this + 0x10)), (uint64_t)(argc), (uint64_t)(argv));
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_AS3Constructor
 
 // @f4 0x142078140
 void* Scaleform_GFx_AS3ToGFxDisplayObjContainer(void* obj)
@@ -6764,7 +6762,6 @@ void Scaleform_GFx_AS3_NamespaceSet_Add(Owner* owner, RefCounted* object)
 }   // namespace ns_Scaleform_GFx_AS3_NamespaceSet_Add
 
 // @f4 0x14207ab70
-namespace ns_Scaleform_Render_TreeContainer_Add {
 struct HeapPageLookup;
 
 struct HeapRegion {
@@ -6818,7 +6815,6 @@ void Scaleform_Render_TreeContainer_Add(void* block, void* arg)
     uint64_t mode = (owner2->field98 != 0) ? 2 : 1;
     Scaleform_Render_TreeContainer_Insert(block, mode, arg);
 }
-}   // namespace ns_Scaleform_Render_TreeContainer_Add
 
 // @f4 0x14207ac00
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -7941,7 +7937,6 @@ void Scaleform::GFx::AS3::Value::AddRefWeakRef() const {
 }   // namespace ns_Scaleform_GFx_AS3_Value_AddRefWeakRef
 
 // @f4 0x14207db60
-namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_AddRef_Unsafe {
 struct Flagged
 {
     uint64_t unk00;
@@ -7957,7 +7952,6 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_AddRef_Unsafe(Flagged* object)
     flags = (flags + 1) & 0x8fbfffff;
     object->flags = flags;
 }
-}   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_AddRef_Unsafe
 
 // @f4 0x14207dbd0
 namespace ns_Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip {
@@ -8779,7 +8773,6 @@ void MovieRoot::AddToGeolocations(Instances::fl_sensors::Geolocation* pGeolocati
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_AddToGeolocations
 
 // @f4 0x14207f670
-namespace ns_Scaleform_Render_ContextImpl_Entry_AddToPropagate {
 struct ObjectState
 {
     char pad00[0x28];
@@ -8793,7 +8786,6 @@ void Scaleform_Render_ContextImpl_Entry_AddToPropagate(ObjectState* state)
     if (state->unk28 == 0)
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(state);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Entry_AddToPropagate
 
 // @f4 0x14207f680
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_AddToRootList {
@@ -11681,7 +11673,6 @@ void Value::AssignUnsafe(Object* v)
 }   // namespace ns_Scaleform_GFx_AS3_Value_AssignUnsafe_Object
 
 // @f4 0x1420823f0
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_Bind {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
@@ -11697,7 +11688,6 @@ public:
 void RefPtrHandle::Scaleform_GFx_AS3_AvmDisplayObj_Bind(void* object) {
     unk18 = object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_Bind
 
 // @f4 0x142082400
 void Scaleform_GFx_AS3_SlotInfo_Bind(uint32_t *self,uint32_t dt,int offset)
@@ -18885,7 +18875,6 @@ CheckResult Value::Convert2PrimitiveValueUnsafeHintNumber(Value& result) const
 }   // namespace ns_Scaleform_GFx_AS3_Value_Convert2PrimitiveValueUnsafeHintNumber
 
 // @f4 0x1420885d0
-namespace ns_Scaleform_GFx_AS3_Class_ConvertCheckType {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t Scaleform_GFx_AS3_Classes_Function_MakeCheckTypeInstance(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(uint64_t, uint64_t);
@@ -18910,7 +18899,6 @@ uint32_t * Scaleform_GFx_AS3_Class_ConvertCheckType(int64_t argument1,uint32_t *
   Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction((uint64_t)(argument2), (uint64_t)(value1));
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Class_ConvertCheckType
 
 // @f4 0x142088660
 namespace ns_Scaleform_GFx_AS3_Class_ConvertCopy {
@@ -19186,7 +19174,6 @@ void Scaleform_GFx_AS3_AvmTextField_CopyPhysicalProperties() {
 }
 
 // @f4 0x142088aa0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeShape {
 typedef void (*Callback1V)(uint64_t);
 extern uint32_t Scaleform_Render_ContextImpl_CopyCalls;
 extern void Scaleform_Render_TreeNode_NodeData_operator_assign(uint64_t, uint64_t);
@@ -19209,7 +19196,6 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeShape(int64_t
   Scaleform_Render_ContextImpl_CopyCalls = Scaleform_Render_ContextImpl_CopyCalls + 1;
   return;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeShape
 
 // @f4 0x142088fe0
 extern uint64_t Scaleform_GFx_AS3_AvmDisplayObj_CallCtor(uint64_t, uint64_t);

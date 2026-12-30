@@ -8,7 +8,6 @@
 #include "types/BSPathingSolution.h"
 
 // @f4 0x1425499b0
-namespace ns_MovementPlannerAgentNavmeshBounds_CheckVelocity {
 struct PathPoint {
   float x, y, z;
 
@@ -113,7 +112,6 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
   }
   return clear;
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_CheckVelocity
 
 // @f4 0x14254a4b0
 namespace ns_CheckPathAgainstPolygonFunctor_ctor {

@@ -407,14 +407,12 @@ void Owner::BSMultiIndexTriShape_SetFadeNode(void* value)
 }   // namespace ns_BSMultiIndexTriShape_SetFadeNode
 
 // @f4 0x1428be350
-namespace ns_BSMultiIndexTriShape_lambda_5712a090_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSMultiIndexTriShape_lambda_5712a090_ctor
 
 // @f4 0x1428be360
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -453,7 +451,6 @@ bool BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl
 
 // @f4 0x1428be470
-namespace ns_NiPointer_BSShaderProperty_operator_assign {
 struct RefCounted
 {
     virtual ~RefCounted();
@@ -481,7 +478,6 @@ ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(Ref
     }
     return *this;
 }
-}   // namespace ns_NiPointer_BSShaderProperty_operator_assign
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {

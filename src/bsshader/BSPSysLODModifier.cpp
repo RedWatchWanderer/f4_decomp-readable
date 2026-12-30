@@ -195,7 +195,6 @@ void SaveBinary(BSPSysLODModifierStreamView* object, PairStream& stream)
 }   // namespace ns_BSPSysLODModifier_SaveBinary
 
 // @f4 0x1428c7f90
-namespace ns_BSPSysLODModifier_Update {
 // Target: BSPSysLODModifier_Update (170 bytes)
 struct R { char pad[0x108]; unsigned __int64 flags; char pad2[0x1b8 - 0x110]; float value; };
 struct Q { char pad[0x48]; R* r; };
@@ -227,7 +226,6 @@ bool BSPSysLODModifier_Update(Obj* self)
     }
     return true;
 }
-}   // namespace ns_BSPSysLODModifier_Update
 
 // @f4 0x1428c8040
 namespace ns_BSPSysLODModifier_ctor {
@@ -304,7 +302,6 @@ const NiRTTI* BSPSysLODModifier::GetRTTI() const
 }   // namespace ns_BSPSysLODModifier_GetRTTI
 
 // @f4 0x1428c8120
-namespace ns_NiParticleSystem_SetLODEmitScale {
 // A float kept in a one-member struct.
 struct NiParticleSystem_SetLODEmitScale_Value
 {
@@ -327,7 +324,6 @@ void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(f
     current.value = value;
     previous = old;
 }
-}   // namespace ns_NiParticleSystem_SetLODEmitScale
 
 // @f4 0x1428c8140
 void NiParticleSystem_SetLODSizeScale(void* self, float value)

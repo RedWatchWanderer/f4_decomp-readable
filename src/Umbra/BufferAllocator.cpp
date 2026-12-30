@@ -10,7 +10,6 @@
 #include <intrin.h>
 
 // @f4 0x14291fb60
-namespace ns_Umbra_BufferAllocator_ctor {
 struct Object {
     char data[0x80];
     int32_t index;     // 80
@@ -27,7 +26,6 @@ Object* Umbra_BufferAllocator_ctor(Object* object)
     object->capacity = 0x400;
     return object;
 }
-}   // namespace ns_Umbra_BufferAllocator_ctor
 
 // @f4 0x14291fdb0
 namespace ns_Umbra_BufferAllocator_allocate {

@@ -8,7 +8,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426dd310
-namespace ns_bnet_UserFactory_Create {
 struct BNetOwnedObject {};
 
 // bnet::UniquePtr<bnet::User>, named after its destructor.
@@ -62,4 +61,3 @@ BNetUniquePtr bnet::UserFactory::Create()
     bnet_InternalBNet_AddUser(bnet_g_bnet, user.get());
     return user;
 }
-}   // namespace ns_bnet_UserFactory_Create

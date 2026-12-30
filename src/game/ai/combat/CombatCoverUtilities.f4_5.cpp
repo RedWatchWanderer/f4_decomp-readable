@@ -12,7 +12,6 @@
 
 // @f4 0x14100e6e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatCoverUtilities_CheckCoverEdgeSegment {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class CombatCoverMap;
@@ -207,5 +206,4 @@ bool CombatCoverUtilities::CheckCoverEdgeSegment(const CombatCoverEdge& arCoverE
     }
     return result == 0x15;
 }
-}   // namespace ns_CombatCoverUtilities_CheckCoverEdgeSegment
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

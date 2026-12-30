@@ -17,7 +17,6 @@ void cleanupLoadedObjecthkbPoweredRagdollControlData() {
 }
 
 // @f4 0x141de9ad0
-namespace ns_hkbPoweredRagdollControlData_ctor {
 struct Obj
 {
     void* hkbPoweredRagdollControlData_ctor();
@@ -27,10 +26,8 @@ void* Obj::hkbPoweredRagdollControlData_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbPoweredRagdollControlData_ctor
 
 // @f4 0x141de9ae0
-namespace ns_hkbPoweredRagdollControlData_operator_new {
 // src: PC_PDB_2019 0x141de9ae0
 class hkbPoweredRagdollControlData {
 public:
@@ -41,7 +38,6 @@ void * hkbPoweredRagdollControlData::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbPoweredRagdollControlData_operator_new
 
 // @f4 0x142b01a20
 extern unsigned char hkbPoweredRagdollControlData_Default[];

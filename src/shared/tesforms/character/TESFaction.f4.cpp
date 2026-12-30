@@ -121,7 +121,6 @@ TESFaction::TESFaction()
 }   // namespace ns_TESFaction_ctor
 
 // @f4 0x1405a5790
-namespace ns_TESFaction_AddRankData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -220,10 +219,8 @@ uint32_t EntryOwner::TESFaction_AddRankData()
     }
     return index;
 }
-}   // namespace ns_TESFaction_AddRankData
 
 // @f4 0x1405a6ad0
-namespace ns_TESFile_GetChunkDataStructStream_GROUP_REACTION {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -267,7 +264,6 @@ bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void*
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_GROUP_REACTION
 
 // @f4 0x1405a7050
 namespace ns_ConcreteObjectFormFactory_TESFaction_14_53_5_ctor {

@@ -872,7 +872,6 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 }   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils
 
 // @f4 0x1408367d0
-namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -888,7 +887,6 @@ OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign
 
 // @f4 0x140836810
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2 {
@@ -925,7 +923,6 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPoi
 }   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2
 
 // @f4 0x1408368a0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -952,7 +949,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils(void** 
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils
 
 // @f4 0x140836910
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor {
@@ -1107,7 +1103,6 @@ void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, voi
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils
 
 // @f4 0x140836b80
-namespace ns_BSTArray_DestructItems_AttractionObjectLOSUtils {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedSlotObject {
 public:
@@ -1148,7 +1143,6 @@ void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, ui
         } while (--i);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_AttractionObjectLOSUtils
 
 // @f4 0x140836bd0
 namespace ns_BSTHashMapBase_GetAt_AttractionObjectLOSUtils {
@@ -1242,7 +1236,6 @@ void Table::BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils
 
 // @f4 0x140836d00
-namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils {
 // BSTScatterTableEntry<unsigned___int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>>: one slot of the hash table.
 struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry {
     uint64_t key;
@@ -1277,7 +1270,6 @@ UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttracti
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils
 
 // @f4 0x140836dd0
 namespace ns_BSTArray_Insert_AttractionObjectLOSUtils {
@@ -1364,7 +1356,6 @@ StaticObject* BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOSManager()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOSManager
 
 // @f4 0x140836eb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
 struct UnkObject;
@@ -1373,7 +1364,6 @@ UnkObject* BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils(UnkObje
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils
 
 // @f4 0x140836ec0
 // Returns the object it is given, unchanged.
@@ -1577,7 +1567,6 @@ bool BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils(HashMap* a_map, voi
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils
 
 // @f4 0x1408370f0
-namespace ns_BSTArray_RemoveLast_AttractionObjectLOSUtils {
 class Ref {
 public:
     virtual void Unk00();
@@ -1599,7 +1588,6 @@ void BSTArray_RemoveLast_AttractionObjectLOSUtils(Stack* stack)
     }
     --stack->count;
 }
-}   // namespace ns_BSTArray_RemoveLast_AttractionObjectLOSUtils
 
 // @f4 0x140837130
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
@@ -1682,7 +1670,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_Attrac
 
 // @f4 0x140837310
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_bhkPickData_SetStartEnd_hkVector4f {
 // hkMath::hkSse_floatTwo is the game's (2, 2, 2, 2) reciprocal constant; here it
 // is bound under its address in the executable.
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -1720,7 +1707,6 @@ void bhkPickData::SetStartEnd(const hkVector4f& arStart, const hkVector4f& arEnd
 	npCastQuery.m_ray.m_invDirection = invDir;
 	npCastQuery.m_ray.m_origin = arStart;
 }
-}   // namespace ns_bhkPickData_SetStartEnd_hkVector4f
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x142a6e4a0
@@ -1744,14 +1730,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Attrac
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS
 
 // @f4 0x142a6e4d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AttractionObjectLOS {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AttractionObjectLOS(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AttractionObjectLOS
 
 // @f4 0x142a6e4e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS {
@@ -1939,7 +1923,6 @@ void init_bhkConvert_vHk2BSScaleSC_AttractionObjectLOS()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AttractionObjectLOS
 
 // @f4 0x142bc36a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1954,7 +1937,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS
 
 // @f4 0x142bc3700
 // Same code as 0x140043a30 (matched). Original name unknown.

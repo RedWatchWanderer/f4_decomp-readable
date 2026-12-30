@@ -10,7 +10,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141c251b0
-namespace ns_NiBlendFloatInterpolator_CopyMembers {
 // The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
 extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source);
 
@@ -27,7 +26,6 @@ int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* destina
     destination->slot = value;
     return value;
 }
-}   // namespace ns_NiBlendFloatInterpolator_CopyMembers
 
 // @f4 0x141c251e0
 namespace ns_NiBlendFloatInterpolator_LoadBinary {
@@ -177,7 +175,6 @@ uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t self)
 }
 
 // @f4 0x141c253e0
-namespace ns_NiBlendFloatInterpolator_Update {
 class NiObjectNET;
 
 // src: RTTI (.?AVNiBlendFloatInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
@@ -209,7 +206,6 @@ bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObje
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_NiBlendFloatInterpolator_Update
 
 // @f4 0x141c25460
 class NiBlendFloatInterpolator;
@@ -235,7 +231,6 @@ uint64_t NiBlendFloatInterpolator_ctor(uint64_t self)
 }
 
 // @f4 0x141c254b0
-namespace ns_NiBlendFloatInterpolator_InterpolatorIsCorrectType {
 // NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -300,7 +295,6 @@ void Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 {
     a_object->Unk2F();
 }
-}   // namespace ns_NiBlendFloatInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c256d0
 // Same code as 0x14019c020 (matched). Original name unknown.

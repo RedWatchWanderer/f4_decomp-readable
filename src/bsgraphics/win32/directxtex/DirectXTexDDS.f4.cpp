@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141d388e0
-namespace ns_DirectX_GetMetadataFromDDSFile {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), GetMetadataFromDDSFile
 // in DirectXTexDDS.cpp: reads the DDS header from a file and decodes its metadata.
 
@@ -101,4 +100,3 @@ long DirectX_GetMetadataFromDDSFile(const wchar_t* szFile, uint32_t flags, TexMe
 
     return DirectX_DecodeDDSHeader(header, bytesRead, flags, metadata, 0);
 }
-}   // namespace ns_DirectX_GetMetadataFromDDSFile

@@ -21,7 +21,6 @@ char* BSVirtualPathingNode_ctor(char* object)
 }
 
 // @f4 0x1424fb4f0
-namespace ns_BSVirtualPathingNode_dtor {
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct Holder {
     char unknown000[0x30];
@@ -41,7 +40,6 @@ void Holder::BSVirtualPathingNode_dtor()
     }
     BSPathingLocation_dtor(this);
 }
-}   // namespace ns_BSVirtualPathingNode_dtor
 
 // @f4 0x1424fb530
 namespace ns_BSVirtualPathingNode_ctor_2 {
@@ -311,7 +309,6 @@ void BSVirtualPathingNode_Read(char* object, void* target)
 }
 
 // @f4 0x1424fb880
-namespace ns_BSVirtualPathingNode_Write {
 // Runs the setup step shared by both paths.  src: reasoned name
 extern "C" void BSPathingLocation_Write(void* self, void* object);
 
@@ -358,7 +355,6 @@ void Owner_Configure(Owner* self, ConfigObject* object)
         object->vtable->SetValue(object, 0);
     }
 }
-}   // namespace ns_BSVirtualPathingNode_Write
 
 // @f4 0x1424fb8f0
 namespace ns_BSVirtualPathingNode_Copy {
@@ -448,7 +444,6 @@ void BSVirtualPathingNode_UpdateNode(char* object)
 }
 
 // @f4 0x1424fba00
-namespace ns_BSVirtualPathingNode_IsVirtualTeleportDoorNode {
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -469,7 +464,6 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
     }
     return false;
 }
-}   // namespace ns_BSVirtualPathingNode_IsVirtualTeleportDoorNode
 
 // @f4 0x1424fba40
 namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {

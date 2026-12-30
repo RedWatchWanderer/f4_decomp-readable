@@ -82,14 +82,12 @@ extern "C" void BSJobs_JobList_dtor(Cls* self)
 }   // namespace ns_BSJobs_JobList_dtor
 
 // @f4 0x141b50480
-namespace ns_BSJobs_JobList_InsertSyncPoint {
 void BSJobs_JobListLocal_InsertSyncPoint(void*);
 
 void BSJobs_JobList_InsertSyncPoint(void* apArg1)
 {
     BSJobs_JobListLocal_InsertSyncPoint(*(void**)apArg1);
 }
-}   // namespace ns_BSJobs_JobList_InsertSyncPoint
 
 // @f4 0x141b50490
 namespace ns_BSJobs_JobList_SetConcurrencyParameters {
@@ -134,7 +132,6 @@ int BSJobs_JobList_GetSingleThreaded(const Handle* handle)
 }   // namespace ns_BSJobs_JobList_GetSingleThreaded
 
 // @f4 0x141b504e0
-namespace ns_BSJobs_JobList_GetNumPendingJobsInList {
 // A base object whose value field sits at 0x10.
 struct Base
 {
@@ -156,7 +153,6 @@ int BSJobs_JobList_GetNumPendingJobsInList(Owner* self)
 {
     return self->base->value;
 }
-}   // namespace ns_BSJobs_JobList_GetNumPendingJobsInList
 
 // @f4 0x141b504f0
 namespace ns_BSJobs_JobList_GetNumUsedThreads {
@@ -392,14 +388,12 @@ void BSJobs_SetCallback(void* rcx)
 }   // namespace ns_BSJobs_SetCallback
 
 // @f4 0x141b50730
-namespace ns_BSJobs_SetThreadEntryCallback {
 extern void* BSJobs_pThreadEntryCallback;
 
 void BSJobs_SetThreadEntryCallback(void* rcx)
 {
     BSJobs_pThreadEntryCallback = rcx;
 }
-}   // namespace ns_BSJobs_SetThreadEntryCallback
 
 // @f4 0x141b50740
 // mov eax, dword ptr [rip -> BSJobs_JobThread_uiNumJobThreads]. // src: reasoned name
@@ -432,7 +426,6 @@ Slot* BSJobs_GetJobThread(unsigned int index)
 }   // namespace ns_BSJobs_GetJobThread
 
 // @f4 0x141b50780
-namespace ns_BSJobs_SetPrioritize {
 // mov byte ptr [rip -> bPrioritize], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bPrioritize; }
@@ -441,7 +434,6 @@ void BSJobs_SetPrioritize(char v)
 {
     bPrioritize = v;
 }
-}   // namespace ns_BSJobs_SetPrioritize
 
 // @f4 0x141b50790
 namespace ns_BSJobs_CountSetBits {
@@ -1861,7 +1853,6 @@ void* ScalarDeletingDestructor(BSJobs::JobThread* object, unsigned int flags)
 }   // namespace ns_BSJobs_JobThread_scalar_deleting_dtor
 
 // @f4 0x141b52910
-namespace ns_BSJobs_JobThread_ActivateNextAvail {
 struct FreeListEntry {
     uint32_t next;
     uint32_t prev;
@@ -1894,7 +1885,6 @@ uint32_t BSJobs_JobThread_ActivateNextAvail(FreeList* list)
     list->entries[list->tail].prev = index;
     return index;
 }
-}   // namespace ns_BSJobs_JobThread_ActivateNextAvail
 
 // @f4 0x141b52980
 namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Add {
@@ -1980,7 +1970,6 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs(Atom
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs
 
 // @f4 0x141b52a80
-namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs_2 {
 // Append one uninitialised pair-sized element to an engine array and clear it.
 // src: reasoned name (engine array append idiom, measured at 0x141041bd0).
 struct PairArray {
@@ -1999,7 +1988,6 @@ uint32_t BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs_2(PairAr
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs_2
 
 // @f4 0x141b52af0
 namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_AddUninitialized {
@@ -2150,42 +2138,33 @@ namespace BSJobs
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor
 
 // @f4 0x141b52c70
-namespace ns_BSAtomicAdd {
 int64_t BSAtomicAdd(int64_t* target, int64_t addend)
 {
     return _InterlockedExchangeAdd64(target, addend);
 }
-}   // namespace ns_BSAtomicAdd
 
 // @f4 0x141b52c80
-namespace ns_BSAtomicCompareExchange {
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSAtomicCompareExchange(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
-}   // namespace ns_BSAtomicCompareExchange
 
 // @f4 0x141b52c90
-namespace ns_BSAtomicDecrement {
 // src: reasoned; atomically decrements the 64-bit counter and returns the new value. Name unknown.
 long long BSAtomicDecrement(volatile long long* counter)
 {
     return _InterlockedDecrement64(counter);
 }
-}   // namespace ns_BSAtomicDecrement
 
 // @f4 0x141b52ca0
-namespace ns_BSAtomicIncrement {
 // src: reasoned; atomically increments the 64-bit counter and returns the new value (a second copy). Name unknown.
 long long BSAtomicIncrement(volatile long long* counter)
 {
     return _InterlockedIncrement64(counter);
 }
-}   // namespace ns_BSAtomicIncrement
 
 // @f4 0x141b52cb0
-namespace ns_BSYield {
 extern void (*imp_SwitchToThread)(void);
 
 void BSYield(void)
@@ -2193,7 +2172,6 @@ void BSYield(void)
     imp_SwitchToThread();
     return;
 }
-}   // namespace ns_BSYield
 
 // @f4 0x141b52cc0
 namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt {
@@ -2210,9 +2188,7 @@ Entry* BSJobs_JobThread_SubmitRingBuffer_BufferAt(Entry* table, unsigned char i)
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt
 
 // @f4 0x141b52cd0
-namespace ns_BSTAtomicValue_unsigned_int64_CAS {
 __int64 BSTAtomicValue_unsigned_int64_CAS(volatile __int64* d, volatile __int64 cmp, volatile __int64 x) { return _InterlockedCompareExchange64(d, x, cmp); }
-}   // namespace ns_BSTAtomicValue_unsigned_int64_CAS
 
 // @f4 0x141b52cf0
 // Atomically replaces the value when it equals the expected one; returns the previous value.
@@ -2322,28 +2298,22 @@ void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b52ec0
-namespace ns_BSTArray_DestructItems_BSJobs {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSJobs()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSJobs
 
 // @f4 0x141b52ed0
-namespace ns_BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b52ee0
-namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b52ef0
 namespace ns_BSJobs_JobListLocal_Free {
@@ -2603,13 +2573,11 @@ Desc* BSJobs_JobThread_SubmitRingBuffer_Next(SubmitRingBuffer* this_, uint64_t* 
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next
 
 // @f4 0x141b53380
-namespace ns_BSJobs_JobListLocal_Nop {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSJobs_JobListLocal_Nop()
 {
 }
-}   // namespace ns_BSJobs_JobListLocal_Nop
 
 // @f4 0x141b53390
 namespace ns_BSJobs_JobThread_OnResubmit {
@@ -2902,7 +2870,6 @@ void BSJobs_JobListLocal_Register(Record* record)
 }   // namespace ns_BSJobs_JobListLocal_Register
 
 // @f4 0x141b53880
-namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2920,7 +2887,6 @@ void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Remove
 
 // @f4 0x141b538e0
 namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveAt {
@@ -3007,7 +2973,6 @@ Iterator PointerArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b53a10
-namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3021,7 +2986,6 @@ void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_uint(void* storage
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x141b53ab0
 namespace ns_BSJobs_JobListLocal_Reset {

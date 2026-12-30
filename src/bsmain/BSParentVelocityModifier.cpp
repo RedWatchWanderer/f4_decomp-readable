@@ -127,7 +127,6 @@ void Record::BSParentVelocityModifier_LoadBinary(File* file)
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
 
 // @f4 0x141cfbfc0
-namespace ns_BSParentVelocityModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSParentVelocityModifier_LinkObject(void)
@@ -135,7 +134,6 @@ void BSParentVelocityModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSParentVelocityModifier_LinkObject
 
 // @f4 0x141cfbfd0
 void NiPSysModifier_RegisterStreamables();

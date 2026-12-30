@@ -37,7 +37,6 @@ hkaSkeletonMapperData::hkaSkeletonMapperData() : keepUnmappedLocal(true) {
 }   // namespace ns_hkaSkeletonMapperData_ctor
 
 // @f4 0x1419888f0
-namespace ns_hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419888f0  hkaSkeletonMapperData::hkaSkeletonMapperData(hkFinishLoadedObjectFlag f)
 struct hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag
 {
@@ -47,7 +46,6 @@ struct hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag
 hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag::hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141988c50
 namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor {

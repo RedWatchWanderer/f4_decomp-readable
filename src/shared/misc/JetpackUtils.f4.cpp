@@ -69,11 +69,9 @@ SettingT<GameSettingCollection> bJetpackInitialThrustOnlyOnTakeoff("bJetpackInit
 SettingT<GameSettingCollection> bJetpackInitialThrustOnlyOnTakeoff("bJetpackInitialThrustOnlyOnTakeoff", true);
 
 // @f4 0x142b5ab20
-namespace ns_atexit_fJetpackDrainIntial {
 // src: PC_PDB_2019 0x1429b2520: fJetpackDrainIntial. One definition, two functions: its dynamic initializer 0x1429b2520 and its atexit
 // destructor 0x142b5ab20.
 SettingT<GameSettingCollection> fJetpackDrainIntial("fJetpackDrainInital", 45.0f);
-}   // namespace ns_atexit_fJetpackDrainIntial
 
 // @f4 0x142b5ab60
 // src: PC_PDB_2019 0x1429b2590: fJetpackDrainSustained. One definition, two functions: its dynamic initializer 0x1429b2590 and its atexit
@@ -81,11 +79,9 @@ SettingT<GameSettingCollection> fJetpackDrainIntial("fJetpackDrainInital", 45.0f
 SettingT<GameSettingCollection> fJetpackDrainSustained("fJetpackDrainSustained", 16.0f);
 
 // @f4 0x142b5aba0
-namespace ns_atexit_fJetpackMinFuelRequired {
 // src: PC_PDB_2019 0x1429b2600: fJetpackMinFuelRequired. One definition, two functions: its dynamic initializer 0x1429b2600 and its atexit
 // destructor 0x142b5aba0.
 SettingT<GameSettingCollection> fJetpackMinFuelRequired("fJetpackMinFuelRequired", 3.0f);
-}   // namespace ns_atexit_fJetpackMinFuelRequired
 
 // @f4 0x142b5abe0
 // src: PC_PDB_2019 0x1429b2670: fJetpackThrustInital. One definition, two functions: its dynamic initializer 0x1429b2670 and its atexit
@@ -93,11 +89,9 @@ SettingT<GameSettingCollection> fJetpackMinFuelRequired("fJetpackMinFuelRequired
 SettingT<GameSettingCollection> fJetpackThrustInital("fJetpackThrustInitial", 350.0f);
 
 // @f4 0x142b5ac20
-namespace ns_atexit_fJetpackThrustSustained {
 // src: PC_PDB_2019 0x1429b26e0: fJetpackThrustSustained. One definition, two functions: its dynamic initializer 0x1429b26e0 and its atexit
 // destructor 0x142b5ac20.
 SettingT<GameSettingCollection> fJetpackThrustSustained("fJetpackThrustSustained", 85.0f);
-}   // namespace ns_atexit_fJetpackThrustSustained
 
 // @f4 0x142b5ac60
 // src: PC_PDB_2019 0x1429b2750: fJetpackTimeToSustained. One definition, two functions: its dynamic initializer 0x1429b2750 and its atexit

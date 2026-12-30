@@ -791,7 +791,6 @@ bool hkgpCgoInternal::solveVertex(ProcessConfig& pcfg, bool project, const hkVec
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419f3af0
-namespace ns_hkgpCgoInternal_getEdgeInfo {
 int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
 {
   int64_t value1;
@@ -813,7 +812,6 @@ int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
   }
   return value2;
 }
-}   // namespace ns_hkgpCgoInternal_getEdgeInfo
 
 // @f4 0x1419f3b40
 namespace ns_hkgpCgoInternal_setEdgeInfo {
@@ -1012,7 +1010,6 @@ void hkgpCgoInternal::getRing(int self, int v1, void* ring) const
 }   // namespace ns_hkgpCgoInternal_getRing
 
 // @f4 0x1419f4270
-namespace ns_hkcdPointSegmentDistanceSquared_hkgpCgoInternals {
 // Same point-segment projection as the verified Havok twin.
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hkgpCgoInternals(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1037,12 +1034,10 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hkgpCgoInternals(hkVector4fParamet
     }
     return distSq;
 }
-}   // namespace ns_hkcdPointSegmentDistanceSquared_hkgpCgoInternals
 
 // @f4 0x1419f43f0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_computePlaneSafe {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -1062,12 +1057,10 @@ void computePlaneSafe(const hkVector4f& a, const hkVector4f& b, const hkVector4f
     if (invert)
         plane.setNeg<4>(plane);
 }
-}   // namespace ns_computePlaneSafe
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1419f45e0
-namespace ns_projectOnPlanes {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 struct Vector4List
@@ -1106,7 +1099,6 @@ void projectOnPlanes(Vector4List* list, const __m128* input, __m128* output)
     }
     *output = acc;
 }
-}   // namespace ns_projectOnPlanes
 
 // @f4 0x1419f4650
 int hkMath_min2_int_int_hkgpCgoInternals(int apArg1, int apArg2)
@@ -1360,7 +1352,6 @@ void hkAlgorithm::quickSort<float, hkAlgorithm::less<float> >(float* pArr, int i
 }   // namespace ns_hkAlgorithm_quickSort_int_hkAlgorithm_less_int
 
 // @f4 0x1419f4e20
-namespace ns_hkAlgorithm_quickSort_float_hkAlgorithm_less_float {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -1376,7 +1367,6 @@ void hkAlgorithm_quickSort_float_hkAlgorithm_less_float(void* apData, int count,
     if (count > 1)
         hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float(apData, 0, count - 1, less);
 }
-}   // namespace ns_hkAlgorithm_quickSort_float_hkAlgorithm_less_float
 
 // @f4 0x1419f4e60
 namespace ns_hkAlgorithm_quickSort_hkgpCgo {
@@ -2855,7 +2845,6 @@ hkgpCgoInternal::TriangleInfo& hkArray<hkgpCgoInternal::TriangleInfo, hkContaine
 }   // namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1419f65c0
-namespace ns_hkSortedTree_insert_hkgpCgoInternal {
 void hkSortedTree_preAllocateNodes_hkgpCgoInternal(int64_t *a1,int a2);
 void hkSortedTree_insertNode(int64_t *a1,int a2);
 
@@ -2873,7 +2862,6 @@ int32_t hkSortedTree_insert(int64_t *self,int64_t *value)
   ++*(int32_t*)((uint8_t*)self + 0x10);
   return i1;
 }
-}   // namespace ns_hkSortedTree_insert_hkgpCgoInternal
 
 // @f4 0x1419f6720
 namespace ns_hkgpIndexedMesh_EdgeBarrier_isBlocked {
@@ -3906,7 +3894,6 @@ void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 }
 
 // @f4 0x1419f71e0
-namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap {
 void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3923,7 +3910,6 @@ void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *s
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap
 
 // @f4 0x1419f7210
 namespace ns_hkgpCgoInternal_HTriangle_triangle {

@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x140055da0
-namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent {
 typedef void* PtrT;
 struct ScatterEntry {
     uint64_t key;
@@ -73,4 +72,3 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent

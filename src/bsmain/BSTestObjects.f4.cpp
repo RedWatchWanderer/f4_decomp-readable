@@ -7,7 +7,6 @@
 #include "shared/NiColorA.h"
 
 // @f4 0x141cdf900
-namespace ns_BSTestObjects_CreateCappedCylinder {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -170,4 +169,3 @@ NiAVObject *BSTestObjects::CreateCappedCylinder(float afBaseRadius, float afTopR
   pNode->AttachChild(pTopCap, true);
   return pNode;
 }
-}   // namespace ns_BSTestObjects_CreateCappedCylinder

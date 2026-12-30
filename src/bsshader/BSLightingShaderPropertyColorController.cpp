@@ -123,7 +123,6 @@ void Record::BSLightingShaderPropertyColorController_LoadBinary(File* file)
 }   // namespace ns_BSLightingShaderPropertyColorController_LoadBinary
 
 // @f4 0x1428c5610
-namespace ns_BSLightingShaderPropertyColorController_LinkObject {
 void NiPoint3InterpController_LinkObject();
 
 void BSLightingShaderPropertyColorController_LinkObject(void)
@@ -131,10 +130,8 @@ void BSLightingShaderPropertyColorController_LinkObject(void)
     NiPoint3InterpController_LinkObject();
     return;
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_LinkObject
 
 // @f4 0x1428c5620
-namespace ns_BSLightingShaderPropertyColorController_RegisterStreamables {
 void NiPoint3InterpController_RegisterStreamables();
 
 void BSLightingShaderPropertyColorController_RegisterStreamables(void)
@@ -142,7 +139,6 @@ void BSLightingShaderPropertyColorController_RegisterStreamables(void)
     NiPoint3InterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_RegisterStreamables
 
 // @f4 0x1428c5630
 namespace ns_BSLightingShaderPropertyColorController_SaveBinary {
@@ -482,14 +478,12 @@ void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 }
 
 // @f4 0x1428c5930
-namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_ctor
 
 // @f4 0x1428c5940
 namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call {
@@ -572,7 +566,6 @@ void BSLightingShaderPropertyColorController_dtor(Container* container)
 }   // namespace ns_BSLightingShaderPropertyColorController_dtor
 
 // @f4 0x1428c5a50
-namespace ns_BSLightingShaderPropertyColorController_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -600,7 +593,6 @@ void* BSLightingShaderPropertyColorController_scalar_deleting_dtor(void** self, 
     }
     return self;
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_scalar_deleting_dtor
 
 // @f4 0x1428c5ac0
 namespace ns_BSLightingShaderPropertyColorController_GetCtlrID {

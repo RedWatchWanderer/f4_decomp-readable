@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142422cd0
-namespace ns_Scaleform_Render_SIF_FileReader_MatchFormat {
 namespace Scaleform {
 class File;
 
@@ -39,4 +38,3 @@ bool FileReader::MatchFormat(File* file, unsigned char* header, size_t headerSiz
 }
 }
 }
-}   // namespace ns_Scaleform_Render_SIF_FileReader_MatchFormat

@@ -52,7 +52,6 @@ void* getVtablehknpCharacterRigidBodyCinfo()
 }   // namespace ns_getVtablehknpCharacterRigidBodyCinfo
 
 // @f4 0x1419c8240
-namespace ns_hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor {
 // src: PC_PDB_2019 0x1419c8240
 struct hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor
 {
@@ -62,7 +61,6 @@ struct hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor
 hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor::hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor
 
 // @f4 0x1419c8250
 namespace ns_hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag {

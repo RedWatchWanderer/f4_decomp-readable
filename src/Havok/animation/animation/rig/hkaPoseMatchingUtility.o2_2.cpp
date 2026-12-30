@@ -12,7 +12,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaPoseMatchingUtility_addCandidatePose {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_intVectorConstants g_intVectorConstants_2
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaPoseMatchingUtility
@@ -65,7 +64,6 @@ int hkaPoseMatchingUtility::addCandidatePose(const hkQsTransformf *poseModelSpac
     m_candidatePoses.pushBack(candidate);
     return m_candidatePoses.getSize() - 1;
 }
-}   // namespace ns_hkaPoseMatchingUtility_addCandidatePose
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_intVectorConstants")
 #pragma pop_macro("g_vectorfConstants")

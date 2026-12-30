@@ -225,7 +225,6 @@ void BSGameDataSystemUtility::Destroy() {
 }   // namespace ns_BSGameDataSystemUtility_Destroy
 
 // @f4 0x14292ba00
-namespace ns_BSGameDataSystemUtility_CheckSpace {
 class BSGameDataSystemUtility_CheckSpace_Object {
 public:
     virtual void Unknown00();
@@ -250,10 +249,8 @@ void BSGameDataSystemUtility_CheckSpace(BSGameDataSystemUtility_CheckSpace_Objec
         object->busy = 0;
     }
 }
-}   // namespace ns_BSGameDataSystemUtility_CheckSpace
 
 // @f4 0x14292ba30
-namespace ns_BSGameDataSystemUtility_DataInit {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -278,10 +275,8 @@ void BSGameDataSystemUtility_DataInit(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x9) = 0;
     return;
 }
-}   // namespace ns_BSGameDataSystemUtility_DataInit
 
 // @f4 0x14292ba90
-namespace ns_BSGameDataSystemUtility_GetCCFileCount {
 // mov eax, dword ptr [rip -> CCFileNamesA_iSize]. // src: reasoned name
 
 extern "C" { extern int CCFileNamesA_iSize; }
@@ -290,7 +285,6 @@ int BSGameDataSystemUtility_GetCCFileCount(void)
 {
     return CCFileNamesA_iSize;
 }
-}   // namespace ns_BSGameDataSystemUtility_GetCCFileCount
 
 // @f4 0x14292baa0
 namespace ns_BSGameDataSystemUtility_IsCCFile {
@@ -405,7 +399,6 @@ bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(void* object)
 }   // namespace ns_BSGameDataSystemUtility_IsDLCMasterOrCCFile
 
 // @f4 0x14292bc20
-namespace ns_BSGameDataSystemUtility_ShouldRegisterArchive {
 extern uint8_t pInitialArchiveA[];
 extern uint8_t BSGameDataSystemUtility_RTTI_Type_Descriptor[];
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
@@ -443,7 +436,6 @@ uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *apArchiveFileName)
   return 0;
 
 }
-}   // namespace ns_BSGameDataSystemUtility_ShouldRegisterArchive
 
 // @f4 0x14292bca0
 namespace ns_BSGameDataSystemUtility_GetDLCMasterFile {
@@ -705,7 +697,6 @@ int GetIndexForDLCFilename(const char* name)
 }   // namespace ns_GetIndexForDLCFilename
 
 // @f4 0x14292c030
-namespace ns_BSGameDataSystemUtility_scalar_deleting_dtor {
 struct MemoryManager;
 struct Object;
 
@@ -727,7 +718,6 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_BSGameDataSystemUtility_scalar_deleting_dtor
 
 // @f4 0x14292c090
 namespace ns_BSGameDataSystemUtility_DoCheckSpace {

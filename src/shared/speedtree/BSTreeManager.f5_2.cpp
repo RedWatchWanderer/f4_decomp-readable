@@ -14,7 +14,6 @@
 #include "types/OBJ_TREE.h"
 
 // @f4 0x140695000
-namespace ns_BSTreeManager_AddSkinnedTree {
 extern const __m128 DirectX_g_XMIdentityR3;
 
 static inline void SetRow(NiPoint4 &row, float x, float y, float z, float w) {
@@ -231,4 +230,3 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
   BSAutoLock<BSSpinLock> lock(kSkinnedLock);
   Emplace(kSkinnedTreeList, apTreeNode);
 }
-}   // namespace ns_BSTreeManager_AddSkinnedTree

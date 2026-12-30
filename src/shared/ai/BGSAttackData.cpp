@@ -721,7 +721,6 @@ extern "C" int BGSAttackDataMap_CheckAttackEvent(const char* name)
 }   // namespace ns_BGSAttackDataMap_CheckAttackEvent
 
 // @f4 0x1406a4c60
-namespace ns_BGSAttackDataUtils_IsCombatEvent {
 // src: Fallout 4 engine helper that classifies an animation-event name by prefix.
 bool BGSAttackDataUtils_IsCombatEvent(const char* name)
 {
@@ -734,7 +733,6 @@ bool BGSAttackDataUtils_IsCombatEvent(const char* name)
         result = 0;
     return result != 0;
 }
-}   // namespace ns_BGSAttackDataUtils_IsCombatEvent
 
 // @f4 0x1406a4d10
 namespace ns_BGSAttackData_lambda_64ac9ec6_operator_call {
@@ -1474,7 +1472,6 @@ PointerRecorda5aa0& PointerRecorda5aa0::BSTScatterTableEntry_operator_assign_BGS
 }   // namespace ns_BSTScatterTableEntry_operator_assign_BGSAttackData
 
 // @f4 0x1406a5b00
-namespace ns_NiPointer_BGSAttackData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1490,10 +1487,8 @@ OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, Owned
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BGSAttackData_operator_assign
 
 // @f4 0x1406a5b40
-namespace ns_NiPointer_BGSAttackData_operator_assign_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1527,7 +1522,6 @@ RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCount
 
     return self;
 }
-}   // namespace ns_NiPointer_BGSAttackData_operator_assign_2
 
 // @f4 0x1406a5c10
 namespace ns_TESForm_DefaultFormIDResolver_BGSEquipSlot_operator_call {
@@ -1997,7 +1991,6 @@ void* BGSAttackData_QAttackSpell(UnkObject* self) {
 }   // namespace ns_BGSAttackData_QAttackSpell
 
 // @f4 0x1406a64d0
-namespace ns_AnimationClipDataSingleton_AnimationClipData_QClipData {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
@@ -2005,10 +1998,8 @@ struct Owner {
 
 // Reads the value through argument 1.
 uint64_t AnimationClipDataSingleton_AnimationClipData_QClipData(Owner* p) { return p->value; }
-}   // namespace ns_AnimationClipDataSingleton_AnimationClipData_QClipData
 
 // @f4 0x1406a64e0
-namespace ns_ClipGeneratorData_QCropStartTime {
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
 struct UnkFloatSource
@@ -2022,10 +2013,8 @@ float ClipGeneratorData_QCropStartTime(UnkFloatSource* self)
 {
     return self->unk0C;
 }
-}   // namespace ns_ClipGeneratorData_QCropStartTime
 
 // @f4 0x1406a64f0
-namespace ns_BGSAttackData_QDamageMult {
 // Object whose float payload sits at offset 0x18.
 struct FloatSource
 {
@@ -2043,7 +2032,6 @@ float BGSAttackData_QDamageMult(FloatSource* self)
 {
     return self->unk18;
 }
-}   // namespace ns_BGSAttackData_QDamageMult
 
 // @f4 0x1406a6500
 namespace ns_BGSAttackData_QEvent {
@@ -2070,16 +2058,12 @@ void* FixedStrings_QHitFrame()
 }   // namespace ns_FixedStrings_QHitFrame
 
 // @f4 0x1406a6520
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttackData {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSAttackData(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttackData
 
 // @f4 0x1406a6530
-namespace ns_BSTScatterTableEntry_QKey_BGSAttackData {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSAttackData(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSAttackData
 
 // @f4 0x1406a6540
 namespace ns_ClipGeneratorData_QMirrored {
@@ -2096,12 +2080,10 @@ unsigned int ClipGeneratorData_QMirrored(UnkObject* self) {
 }   // namespace ns_ClipGeneratorData_QMirrored
 
 // @f4 0x1406a6550
-namespace ns_BSTInterpolatorData_NiPoint3_QPtr {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
 }
-}   // namespace ns_BSTInterpolatorData_NiPoint3_QPtr
 
 // @f4 0x1406a6560
 namespace ns_BGSAttackData_QRequiredEquipSlot {
@@ -2126,13 +2108,11 @@ void* BGSAttackData_QRequiredEquipSlot(UnkObject* self) {
 }   // namespace ns_BGSAttackData_QRequiredEquipSlot
 
 // @f4 0x1406a6570
-namespace ns_BSTHashMapBase_QSize_BGSAttackData {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSAttackData(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BGSAttackData
 
 // @f4 0x1406a6580
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttackData {
@@ -2149,7 +2129,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSAttackData(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttackData
 
 // @f4 0x1406a6590
-namespace ns_ClipGeneratorData_QSpeed {
 struct Self {
     void* f000;
     float value;
@@ -2160,7 +2139,6 @@ float ClipGeneratorData_QSpeed(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_ClipGeneratorData_QSpeed
 
 // @f4 0x1406a65a0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttackData {

@@ -935,7 +935,6 @@ void BGSStoryTeller::AddWaitingStageForQuest(unsigned int auiQuestID, unsigned i
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1407fc240
-namespace ns_BSTArray_ConstructItems_BGSStoryTeller {
 struct PackedRecord;
 void BGSStoryEvent_ctor_2(PackedRecord* record, const PackedRecord* other);
 
@@ -958,7 +957,6 @@ void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t i
         }
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSStoryTeller
 
 // @f4 0x1407fc350
 namespace ns_BSTArray_ForEach_BGSStoryTeller {

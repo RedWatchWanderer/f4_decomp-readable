@@ -11,7 +11,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x1425e9090
-namespace ns_bnet_ConfigurationEntryInteger_ctor {
 namespace bnet {
 
 // The common part of a bnet configuration entry (its observer list and the shared mutex at +0x78).
@@ -58,7 +57,6 @@ bnet::ConfigurationEntryInteger* bnet::ConfigurationEntryInteger::bnet_Configura
     unk90 = defaultValue;
     return this;
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_ctor
 
 // @f4 0x1425e9690
 extern const char bnet_ConfigurationEntry_vftable[];
@@ -71,7 +69,6 @@ void bnet_ConfigurationEntryInteger_dtor(DispatchObject* self)
 }
 
 // @f4 0x1425ea470
-namespace ns_bnet_ConfigurationEntryInteger_GetFloatValue {
 // An object with a 32-bit integer at +0x90 (the pack places the function in bnet's configuration entries;
 // written here as a plain member of a stand-in).
 struct IntAt90
@@ -105,7 +102,6 @@ float IntAt90::bnet_ConfigurationEntryInteger_GetFloatValue(bool* a_valid) const
 	*a_valid = true;
 	return (float)m_value;
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_GetFloatValue
 
 // @f4 0x1425ea4f0
 namespace ns_bnet_ConfigurationEntryInteger_GetIntegerValue {
@@ -164,7 +160,6 @@ extern "C" bool bnet_ConfigurationEntryInteger_SetValue_int(void* self, uint32_t
 }
 
 // @f4 0x1425eabb0
-namespace ns_bnet_ConfigurationEntryInteger_SetValue_float {
 extern "C" {
     void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* param_rcx);
 }
@@ -184,7 +179,6 @@ uint8_t bnet_ConfigurationEntryInteger_SetValue_float(bnet_ConfigurationEntryInt
 
     return 1;
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_SetValue_float
 
 // @f4 0x1425eabd0
 extern "C" void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* self);

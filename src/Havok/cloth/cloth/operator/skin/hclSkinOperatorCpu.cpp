@@ -1209,7 +1209,6 @@ void hkMatrix4f::_add(const hkMatrix4f& a)
 }   // namespace ns_hkMatrix4f_add_hclSkinOperatorCpu
 
 // @f4 0x141e5f1b0
-namespace ns_hkArrayBase_hclDualQuaternion_clearAndDeallocate {
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 struct Allocator {
     virtual void slot0();
@@ -1232,7 +1231,6 @@ void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocato
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclDualQuaternion_clearAndDeallocate
 
 // @f4 0x141e5f230
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

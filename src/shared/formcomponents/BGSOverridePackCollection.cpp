@@ -312,7 +312,6 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, __i
 }   // namespace ns_BGSOverridePackCollection_ValidPackListForQuestFilter
 
 // @f4 0x140146090
-namespace ns_BGSOverridePackCollection_ValidateDataForQuest {
 struct FilteredEntries
 {
     void* owner;
@@ -344,10 +343,8 @@ void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void*
     if (list->entries[5] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[5], filter))
         list->entries[5] = nullptr;
 }
-}   // namespace ns_BGSOverridePackCollection_ValidateDataForQuest
 
 // @f4 0x140146160
-namespace ns_BGSOverridePackCollection_lambda_c4960f00_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -367,10 +364,8 @@ int BGSOverridePackCollection_lambda_c4960f00_operator_call(void* self, Closable
     }
     return 1;
 }
-}   // namespace ns_BGSOverridePackCollection_lambda_c4960f00_operator_call
 
 // @f4 0x140146190
-namespace ns_BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -390,7 +385,6 @@ int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* sel
     }
     return 1;
 }
-}   // namespace ns_BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl
 
 // @f4 0x1401461c0
 void TESPackage_QInterruptOverrideType(void*, void*);
@@ -411,7 +405,6 @@ int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
 }
 
 // @f4 0x140146210
-namespace ns_BGSListForm_ForEachInList_PackListFilterFunc {
 struct ArrayElement;
 struct Visitor;
 
@@ -449,7 +442,6 @@ void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor
 			break;
 	}
 }
-}   // namespace ns_BGSListForm_ForEachInList_PackListFilterFunc
 
 // @f4 0x140146270
 namespace ns_BGSListForm_ForEachInList_lambda_c1e4796a {

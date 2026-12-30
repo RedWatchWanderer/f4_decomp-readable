@@ -8,7 +8,6 @@
 #include "types/hkxIndexBuffer.h"
 
 // @f4 0x141a9a8e0
-namespace ns_hkxMeshSection_getNumTriangles {
 int hkxIndexBuffer_getNumTriangles(void* item);
 
 struct ItemList {
@@ -29,7 +28,6 @@ int hkxMeshSection_getNumTriangles(ItemList* list)
     }
     return total;
 }
-}   // namespace ns_hkxMeshSection_getNumTriangles
 
 // @f4 0x141a9a940
 namespace ns_hkxMeshSection_getTriangleIndices {

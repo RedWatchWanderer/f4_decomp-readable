@@ -2744,7 +2744,6 @@ void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManag
 }   // namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference
 
 // @f4 0x1403e4d60
-namespace ns_TESObjectCELL_Reference_lambda_35d78784_operator_call {
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -2837,7 +2836,6 @@ BSEventNotifyControl StopKeyframedBody::TESObjectCELL_Reference_lambda_35d78784_
     }
     return kContinue;
 }
-}   // namespace ns_TESObjectCELL_Reference_lambda_35d78784_operator_call
 
 // @f4 0x1403e5290
 namespace ns_TESObjectCELL_Reference_lambda_0655501c_operator_call {

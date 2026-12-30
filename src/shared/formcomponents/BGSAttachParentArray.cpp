@@ -727,7 +727,6 @@ uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** aData, uint32_t aIn
 }   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType
 
 // @f4 0x140047c70
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -776,7 +775,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray
 
 // @f4 0x140047da0
 namespace ns_Find_BGSAttachParentArray {
@@ -806,7 +804,6 @@ int32_t ResourceArray::Find_BGSAttachParentArray(Resource* const& resource, uint
 }   // namespace ns_Find_BGSAttachParentArray
 
 // @f4 0x140047df0
-namespace ns_Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray {
 // Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray: linear search over a qword array; stand-in fields at the disassembly offsets (L11).
 struct Arr {
     void* vptr;
@@ -822,7 +819,6 @@ int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray(const 
         if (((const uint64_t*)self->data)[i] == *key) index = i;
     return index;
 }
-}   // namespace ns_Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray
 
 // @f4 0x140047e80
 namespace ns_BSTArray_ForEach_lambda_a08bec8d {
@@ -1149,7 +1145,6 @@ void BSTScatterTableBase_SetAtImpl_BGSAttachParentArray(HashTable* table, const 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray
 
 // @f4 0x140048360
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(Task* task);
 void BSTArrayBase_ctor(uint64_t* state);
 
@@ -1159,7 +1154,6 @@ Task* BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor(Task*
     BSTArrayBase_ctor(&task->state);
     return task;
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1400484f0
 namespace ns_BGSTypedKeywordValueArray_2_dtor {
@@ -1560,12 +1554,10 @@ void BSTTupleBGSKeywordUintArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140048cb0
-namespace ns_BGSAttachParentArray_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSAttachParentArray_CopyComponent()
 {
 }
-}   // namespace ns_BGSAttachParentArray_CopyComponent
 
 // @f4 0x140048cc0
 struct MemoryManager;
@@ -1790,7 +1782,6 @@ void BSTScatterTableKernel_InitializeTable_BGSAttachParentArray(ArrayObject* obj
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSAttachParentArray
 
 // @f4 0x140048f70
-namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE {
 struct Record
 {
     unsigned short unk00;
@@ -1811,7 +1802,6 @@ bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record
 {
     return record->unk18 >= expected;
 }
-}   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE
 
 // @f4 0x140048f80
 namespace ns_BGSTypedKeywordValue_2_Load_uint {
@@ -1945,13 +1935,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray
 
 // @f4 0x1400493c0
-namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple {
 // Returns the given object unchanged.
 void* BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple
 
 // @f4 0x1400493d0
 namespace ns_MemoryManager_AutoScrapBuffer_QPtr {
@@ -1963,13 +1951,11 @@ void* MemoryManager_AutoScrapBuffer_QPtr(void** object)
 }   // namespace ns_MemoryManager_AutoScrapBuffer_QPtr
 
 // @f4 0x1400493e0
-namespace ns_BSTHashMapBase_QSize_BGSAttachParentArray {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSAttachParentArray(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BGSAttachParentArray
 
 // @f4 0x1400493f0
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttachParentArray {
@@ -1987,7 +1973,6 @@ uint32_t BSTScatterTableBase_QSizeImpl_BGSAttachParentArray(const F4Struct* obje
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttachParentArray
 
 // @f4 0x140049400
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple[];
@@ -1996,7 +1981,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple()
 {
     return BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple
 
 // @f4 0x140049410
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray {
@@ -2013,7 +1997,6 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray(NodeLinks* sel
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray
 
 // @f4 0x140049420
-namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple {
 struct NodeLinksB
 {
     void* unk00;
@@ -2024,7 +2007,6 @@ void* BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple(NodeLinksB* self
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple
 
 // @f4 0x140049430
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read {
@@ -2106,7 +2088,6 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140049570
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Remove {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2123,7 +2104,6 @@ void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Remove(Arra
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1400495d0
 namespace ns_BSTHashMapBase_Remove_BGSAttachParentArray {

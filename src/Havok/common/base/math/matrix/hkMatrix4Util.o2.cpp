@@ -9,7 +9,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkMatrix4UtilAlgo_setInverse_hkMatrix4f {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkMatrix4Util
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -118,7 +117,6 @@ hkResult __cdecl setInverse(const hkMatrix4f& m, hkMatrix4f& out, hkSimdFloat32P
 	return HK_SUCCESS;
 }
 }
-}   // namespace ns_hkMatrix4UtilAlgo_setInverse_hkMatrix4f
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

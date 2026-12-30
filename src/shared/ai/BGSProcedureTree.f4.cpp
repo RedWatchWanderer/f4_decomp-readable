@@ -5,7 +5,6 @@
 
 // @f4 0x140705ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSProcedureTreeBranch_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class IProcedureTreeItem {
@@ -61,7 +60,6 @@ BGSProcedureTreeBranch::~BGSProcedureTreeBranch() {
         child = 0;
     }
 }
-}   // namespace ns_BGSProcedureTreeBranch_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140706730

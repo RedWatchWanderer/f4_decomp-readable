@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14039a430
-namespace ns_TESImageSpaceModifier_Apply {
 struct Color { float r, g, b, a;  };
 struct Tint { float amount, r, g, b; };
 struct Point { float x, y; };
@@ -156,7 +155,6 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
     effects.focusRadius = focusRadius;
     ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &layers[0], &layers[1], &effects, weight);
 }
-}   // namespace ns_TESImageSpaceModifier_Apply
 
 // @f4 0x14039be20
 extern "C" bool NiColorA_operator_eq(const float* self, const float* other)

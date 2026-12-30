@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f898e0
-namespace ns_hclScratchBufferDefinition_ctor {
 struct Object
 {
 	void** pVtable;
@@ -35,4 +34,3 @@ Object* hclScratchBufferDefinition_ctor(Object* apThis)
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_hclScratchBufferDefinition_ctor

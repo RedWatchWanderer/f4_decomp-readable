@@ -13,7 +13,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_ScaleBeamUtil_ScaleYRotation {
 // ScaleBeamUtil::ScaleYRotation: scales the local Y axis of a beam geometry's rotation by afScale (the beam's length over
 // the length its mesh was built for). The axis is unitised first; a degenerate axis (UnitizeGetLength returns 0) is
 // rebuilt as Z x X from the other two rows so the mesh keeps its orientation. The scaled axis goes back into row 1 with a
@@ -75,7 +74,6 @@ void ScaleYRotation(NiAVObject& arGeometry, float afScale)
     arGeometry.UpdateWorldData(0);
 }
 }
-}   // namespace ns_ScaleBeamUtil_ScaleYRotation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

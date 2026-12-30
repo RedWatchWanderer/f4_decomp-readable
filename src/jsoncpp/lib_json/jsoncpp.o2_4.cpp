@@ -78,7 +78,6 @@ fail:
 }   // namespace ns_Json_Value_end_jsoncpp_2
 
 // @f4 0x141494f60
-namespace ns_std_Tree_equal_range {
 // The pair that is copied out.
 struct Pair
 {
@@ -99,10 +98,8 @@ extern "C" Pair* std_Tree_equal_range(void* key, Pair* out, void* extra)
     out->first = first;
     return out;
 }
-}   // namespace ns_std_Tree_equal_range
 
 // @f4 0x141494f90
-namespace ns_std_Tree_erase_Tmap_traits_Json_Value_jsoncpp {
 struct TreeNode
 {
     TreeNode* left;
@@ -187,7 +184,6 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(TreeIterator fi
         std_Tree_erase_Tmap_traits_Json_Value_jsoncpp_2(first++);
     return first;
 }
-}   // namespace ns_std_Tree_erase_Tmap_traits_Json_Value_jsoncpp
 
 // @f4 0x14149bb70
 namespace ns_Json_OurReader_readComment {
@@ -387,7 +383,6 @@ void OurReader::readNumber() {
 }   // namespace ns_Json_OurReader_readNumber
 
 // @f4 0x14149bf60
-namespace ns_Json_Reader_readNumber {
 // Json::Reader::readNumber  // src: PDB 1.10.155
 struct JsonReaderNumber
 {
@@ -453,7 +448,6 @@ void Json_Reader_readNumber(JsonReaderNumber* self)
 		}
 	}
 }
-}   // namespace ns_Json_Reader_readNumber
 
 // @f4 0x14149d0f0
 namespace ns_Json_OurReader_readString {

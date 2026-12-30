@@ -264,7 +264,6 @@ void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 }   // namespace ns_NiTimeController_LoadBinary
 
 // @f4 0x141ba6680
-namespace ns_NiTimeController_LinkObject {
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -297,7 +296,6 @@ uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(self + 0x38) = callResult661;
     return callResult661;
 }
-}   // namespace ns_NiTimeController_LinkObject
 
 // @f4 0x141ba66e0
 namespace ns_NiTimeController_RegisterStreamables {
@@ -723,7 +721,6 @@ extern const float real_ff7fffff;struct Controller{virtual void v0();virtual voi
 }   // namespace ns_NiTimeController_StartAnimations
 
 // @f4 0x141ba6c40
-namespace ns_NiTimeController_StopAnimations {
 struct Node_141ba6c40
 {
     virtual void unk00();
@@ -834,10 +831,8 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
         }
     }
 }
-}   // namespace ns_NiTimeController_StopAnimations
 
 // @f4 0x141ba6d10
-namespace ns_NiTimeController_ItemsInList {
 struct Node {
     uint32_t NiTimeController_ItemsInList();
 
@@ -861,7 +856,6 @@ uint32_t Node::NiTimeController_ItemsInList()
     }
     return count;
 }
-}   // namespace ns_NiTimeController_ItemsInList
 
 // @f4 0x141ba6f60
 class BSAttachRefController;
@@ -1148,7 +1142,6 @@ void NiFmod(void)
 }
 
 // @f4 0x141ba7180
-namespace ns_NiTimeController_SetCycleType {
 // src: reasoned layout: 16-bit flags at +0x10
 struct Object_141ba7180 {
     char unk00[0x10];
@@ -1161,10 +1154,8 @@ void NiTimeController_SetCycleType(Object_141ba7180* object, unsigned short valu
     object->flags &= 0xfff9;
     object->flags |= value << 1;
 }
-}   // namespace ns_NiTimeController_SetCycleType
 
 // @f4 0x141ba71a0
-namespace ns_NiTimeController_SetForceUpdate {
 // NiTimeController_SetForceUpdate: sets or clears flag 0x80 of the 16-bit flags at +0x10.
 // src: reasoned (name unknown)
 struct Object_141ba71a0 {
@@ -1183,10 +1174,8 @@ void Object_141ba71a0::NiTimeController_SetForceUpdate(bool a_set)
         flags &= ~0x80;
     }
 }
-}   // namespace ns_NiTimeController_SetForceUpdate
 
 // @f4 0x141ba71c0
-namespace ns_NiTimeController_SetPlayBackwards {
 // An object with 16-bit flags at +0x10.  src: reasoned name
 struct Flags {
     char unknown000[0x10];
@@ -1203,7 +1192,6 @@ void Flags::NiTimeController_SetPlayBackwards(bool on)
     else
         bits &= ~0x10;
 }
-}   // namespace ns_NiTimeController_SetPlayBackwards
 
 // @f4 0x142aeed40
 struct TypeRegistration;

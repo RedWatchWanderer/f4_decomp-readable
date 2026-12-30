@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14265e700
-namespace ns_bnet_CheckEmailRequest_ctor {
 // src: RTTI (??_7CheckEmailRequest@bnet@@6B@; an HttpRequest<...> over BaseHttpRequest). Builds the request URL
 // into a temporary, hands it to the HttpRequest base (request kind 1), then fills the request.
 
@@ -74,4 +73,3 @@ namespace bnet
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     }
 }
-}   // namespace ns_bnet_CheckEmailRequest_ctor

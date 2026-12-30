@@ -114,7 +114,6 @@ void TESPatrolPackageData::InitItem()
 }
 
 // @f4 0x1407239f0
-namespace ns_TESPatrolPackageData_SaveGame {
 // A growable byte buffer.
 struct ByteBuffer {
     uint64_t unk00;
@@ -145,7 +144,6 @@ void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* buffer) {
     WriteByte(buffer, pair->first);
     WriteByte(buffer, pair->second);
 }
-}   // namespace ns_TESPatrolPackageData_SaveGame
 
 // @f4 0x140723a70
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* ptr, uint32_t size, uint32_t count);
@@ -202,7 +200,6 @@ void PatrolRefData_dtor(Object* apArg1)
 }   // namespace ns_PatrolRefData_dtor
 
 // @f4 0x140723b00
-namespace ns_PatrolRefData_ctor_REF_PATROL_DATA {
 struct Inner
 {
     void PackageEventAction_ctor() throw();
@@ -222,7 +219,6 @@ Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* source) thr
     self->inner.PackageEventAction_ctor();
     return self;
 }
-}   // namespace ns_PatrolRefData_ctor_REF_PATROL_DATA
 
 // @f4 0x140723b30
 namespace ns_PatrolRefData_Copy {

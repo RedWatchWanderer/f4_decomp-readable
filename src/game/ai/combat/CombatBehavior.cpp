@@ -227,7 +227,6 @@ void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t aui
 }   // namespace ns_CombatBehavior_StartChildThread
 
 // @f4 0x1410bf200
-namespace ns_CombatBehaviorNode_Validate {
 struct Self {
     void* f00; void* f08; void* f10; void* f18;
     unsigned int value;
@@ -238,33 +237,26 @@ bool CombatBehaviorNode_Validate(Self* self)
 {
     return self->value > 0;
 }
-}   // namespace ns_CombatBehaviorNode_Validate
 
 // @f4 0x1410bf210
-namespace ns_CombatBehaviorBranch_Validate {
 // CombatBehaviorBranch_Validate: true if the dword at 0x20 of self equals 1.
 // src: reasoned â€” cmp immediate + sete bool test (Q4).
 bool CombatBehaviorBranch_Validate(void* self) { return *(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorBranch_Validate
 
 // @f4 0x1410bf220
-namespace ns_CombatBehaviorAction_Validate {
 // src: reasoned - negated dword field test at 0x20
 bool CombatBehaviorAction_Validate(void* self)
 {
     return !(*(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount);
 }
-}   // namespace ns_CombatBehaviorAction_Validate
 
 // @f4 0x1410bf230
-namespace ns_CombatBehavior_lambda_adf0a914_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehavior_lambda_adf0a914_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehavior_lambda_adf0a914_ctor
 
 // @f4 0x1410bf240
 namespace ns_CombatBehavior_lambda_adf0a914_operator_call {
@@ -376,7 +368,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior
 
 // @f4 0x142abb840
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -384,7 +375,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior
 
 // @f4 0x142abb850
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior {
@@ -441,7 +431,6 @@ void init_DEG_1_CombatBehavior()
 }   // namespace ns_init_DEG_1_CombatBehavior
 
 // @f4 0x142abb8c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior {
 extern unsigned char EmptyIdentifierSC_CombatBehavior[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -449,7 +438,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehavior, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior
 
 // @f4 0x142abb8d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehavior {

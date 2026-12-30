@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141c02b40
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon {
 struct TriangleVector
 {
     float x, y, z;
@@ -163,4 +162,3 @@ float NiSqrDistance_Compute_NiPoint3_NiTrigon(const TriangleVector& point, const
         }
     }
 }
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon

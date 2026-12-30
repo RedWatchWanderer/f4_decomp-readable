@@ -12,7 +12,6 @@
 // @f4 0x14074e090
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_NavMeshInfoMap_InitItemImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -186,6 +185,5 @@ void NavMeshInfoMap::InitItemImpl() {
   }
   SetInitialized(true);
 }
-}   // namespace ns_NavMeshInfoMap_InitItemImpl
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

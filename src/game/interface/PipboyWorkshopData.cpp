@@ -599,7 +599,6 @@ bool PipboyWorkshopData_lambda_14c2fbea_helper_func_cdecl(ManagedObject* const& 
 }   // namespace ns_PipboyWorkshopData_lambda_14c2fbea_helper_func_cdecl
 
 // @f4 0x140c49a10
-namespace ns_BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -611,7 +610,6 @@ uint32_t BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData(uint64_t* value, uint32_
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData
 
 // @f4 0x140c49a30
 namespace ns_BSCRC32_CRC_BSFixedStringCS_BSIntToType {
@@ -635,7 +633,6 @@ uint32_t BSCRC32_CRC_BSFixedStringCS_BSIntToType(Key** key, int flags, Context* 
 }   // namespace ns_BSCRC32_CRC_BSFixedStringCS_BSIntToType
 
 // @f4 0x140c49a50
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_int_PipboyWorkshopData {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_int_PipboyWorkshopData(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -661,10 +658,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_int_Pipbo
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_int_PipboyWorkshopData
 
 // @f4 0x140c49ac0
-namespace ns_BSTScatterTableKernel_GetAt_PipboyWorkshopData {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -700,7 +695,6 @@ bool Map::BSTScatterTableKernel_GetAt_PipboyWorkshopData(Node* buckets, uint32_t
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_PipboyWorkshopData
 
 // @f4 0x140c49b30
 namespace ns_BSTScatterTableKernel_GetAt_PipboyWorkshopData_2 {
@@ -1496,7 +1490,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_TESObjectREFR(HashMap* map, c
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c4ab40
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_PipboyObject {
 // BSTScatterTableEntry<uint, PipboyObject*>: one slot of the hash table.
 struct UintPipboyObjectEntry {
     uint32_t key;
@@ -1531,7 +1524,6 @@ UintPipboyObjectEntry* UintPipboyObjectEntryKernel::GetNewEntry(UintPipboyObject
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_PipboyObject
 
 // @f4 0x140c4aba0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_int {
@@ -2147,7 +2139,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData
 
 // @f4 0x142a93b70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyWorkshopData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2155,7 +2146,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyWorkshopData
 
 // @f4 0x142a93b80
 namespace ns_init_PipboyWorkshopData_MapMarkerIDKeySC {
@@ -2296,7 +2286,6 @@ void init_DEG_1_PipboyWorkshopData()
 }   // namespace ns_init_DEG_1_PipboyWorkshopData
 
 // @f4 0x142a93d40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyWorkshopData {
 extern unsigned char EmptyIdentifierSC_PipboyWorkshopData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2304,7 +2293,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyWorkshopData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyWorkshopData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyWorkshopData
 
 // @f4 0x142a93d50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopData {

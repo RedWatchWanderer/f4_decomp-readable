@@ -721,7 +721,6 @@ uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t
 }
 
 // @f4 0x140f632a0
-namespace ns_ActorWardHealthChannel_Actor_float_operator_call {
 extern "C" {
 float Actor_GetMaxWardPower(void* subject);
 void* BSTSingletonImplicit_ActorValue_QInstance();
@@ -756,10 +755,8 @@ void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, in
     }
     *result = output;
 }
-}   // namespace ns_ActorWardHealthChannel_Actor_float_operator_call
 
 // @f4 0x140f63310
-namespace ns_ActorCopyGraphVariableChannel_Actor_float_operator_call {
 // The interface at 0x48 of the target (virtual 0x98).
 class ActorCopyGraphVariableChannel_Actor_float_operator_call_Interface
 {
@@ -783,7 +780,6 @@ void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* a, vo
 {
     return target->handler.Handle(a, b);
 }
-}   // namespace ns_ActorCopyGraphVariableChannel_Actor_float_operator_call
 
 // @f4 0x140f63330
 namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call {
@@ -1572,14 +1568,12 @@ template class PlayerControllerYRawChannel<Actor, float>;
 }   // namespace ns_PlayerControllerYRawChannel_Actor_float_operator_call
 
 // @f4 0x140f63ff0
-namespace ns_ActorAnimationChannels_lambda_d2ad92b6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActorAnimationChannels_lambda_d2ad92b6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ActorAnimationChannels_lambda_d2ad92b6_ctor
 
 // @f4 0x140f64000
 namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call {
@@ -2076,7 +2070,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorA
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels
 
 // @f4 0x142ab2ac0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorAnimationChannels {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2084,7 +2077,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorAnimationChannels
 
 // @f4 0x142ab2ad0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
@@ -2152,7 +2144,6 @@ void init_DEG_1_ActorAnimationChannels()
 }   // namespace ns_init_DEG_1_ActorAnimationChannels
 
 // @f4 0x142ab2b50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorAnimationChannels {
 extern unsigned char EmptyIdentifierSC_ActorAnimationChannels[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2160,7 +2151,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorAnimationChannels()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorAnimationChannels, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorAnimationChannels
 
 // @f4 0x142ab2b60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorAnimationChannels {

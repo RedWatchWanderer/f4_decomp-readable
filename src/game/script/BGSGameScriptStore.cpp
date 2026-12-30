@@ -56,7 +56,6 @@ extern "C" void GameScript_Store_dtor(Cls* self)
 }   // namespace ns_GameScript_Store_dtor
 
 // @f4 0x1413583f0
-namespace ns_GameScript_Store_GetIsEOS {
 struct Info
 {
     uint8_t  unk00[8];
@@ -88,10 +87,8 @@ bool Object::GameScript_Store_GetIsEOS()
 {
     return !IsLoaded() || !IsReady() || count == info->count;
 }
-}   // namespace ns_GameScript_Store_GetIsEOS
 
 // @f4 0x141358440
-namespace ns_GameScript_Store_GetSize {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameScript_Store_GetSize(char* self)
 {
@@ -109,10 +106,8 @@ uint32_t GameScript_Store_GetSize(char* self)
     }
     return 0;
 }
-}   // namespace ns_GameScript_Store_GetSize
 
 // @f4 0x141358480
-namespace ns_GameScript_Store_GetPosition {
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -155,7 +150,6 @@ uint64_t GameScript_Store_GetPosition(uint64_t self)
     }
     return (callResult1 | 0xffffffffffffffffULL);
 }
-}   // namespace ns_GameScript_Store_GetPosition
 
 // @f4 0x1413584c0
 namespace ns_GameScript_Store_Seek {
@@ -637,13 +631,11 @@ void* GameScript_Store_StoreName(UnkObject* self) {
 }   // namespace ns_GameScript_Store_StoreName
 
 // @f4 0x141358ba0
-namespace ns_BSScript_IStore_Write {
 // Returns the fixed value 0x2; what the value means is not known yet.
 int BSScript_IStore_Write()
 {
     return 0x2;
 }
-}   // namespace ns_BSScript_IStore_Write
 
 // @f4 0x142ad47e0
 extern unsigned char GameScript_kScriptID[];

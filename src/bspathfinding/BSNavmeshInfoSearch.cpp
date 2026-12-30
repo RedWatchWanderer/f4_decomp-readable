@@ -1238,7 +1238,6 @@ AStarSearch<const BSNavmeshInfo*, BSTSmartPointer<BSPathingDoor, BSTSmartPointer
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1424fd530
-namespace ns_BSTArray_ctor_BSNavmeshInfo_176 {
 extern "C" {
     void BSTArrayBase_ctor(void* param1);
 }
@@ -1261,7 +1260,6 @@ TargetObject* BSTArray_ctor_BSNavmeshInfo_176(TargetObject* self) {
     BSTArrayBase_ctor((uint8_t*)self + 0xb8);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSNavmeshInfo_176
 
 // @f4 0x1424fd560
 namespace ns_BSTBTree_ctor_BSNavmeshInfo {
@@ -2444,7 +2442,6 @@ void ClearPagedQueue(PagedQueue* q, bool freeAll) {
 }   // namespace ns_BSTObjectArena_Clear_BSNavmeshInfo
 
 // @f4 0x1424fe4e0
-namespace ns_BSTObjectArena_ClearFront_BSNavmeshInfo {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2481,7 +2478,6 @@ void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag) {
     }
     --depth;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSNavmeshInfo
 
 // @f4 0x1424fe590
 namespace ns_DefaultConstructNodeHelper_Create_BSNavmeshInfo {

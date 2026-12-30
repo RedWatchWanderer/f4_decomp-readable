@@ -14,7 +14,6 @@
 #include "shared/IBSTCreator.h"
 
 // @f4 0x1425540c0
-namespace ns_MovementMessage_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -25,7 +24,6 @@ void MovementMessage_dtor(void* self)
 {
     *(void**)self = MovementMessage_vftable;
 }
-}   // namespace ns_MovementMessage_dtor
 
 // @f4 0x1425540e0
 namespace ns_MovementMessage_FixupNumericID {
@@ -1698,7 +1696,6 @@ void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, Mov
 
 // @f4 0x1425551f0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -1709,12 +1706,10 @@ void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142555210
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -1725,7 +1720,6 @@ void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142555230

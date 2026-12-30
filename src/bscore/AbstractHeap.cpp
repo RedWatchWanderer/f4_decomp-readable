@@ -82,7 +82,6 @@ uint64_t AbstractHeap_dtor(uint64_t self)
 }
 
 // @f4 0x141b1e220
-namespace ns_AbstractHeap_GetName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -96,7 +95,6 @@ struct UnkObject {
 void* AbstractHeap_GetName(UnkObject* self) {
     return self->unk30;
 }
-}   // namespace ns_AbstractHeap_GetName
 
 // @f4 0x141b1e230
 namespace ns_AbstractHeap_GetHeapStats {
@@ -255,7 +253,6 @@ uint32_t AbstractHeap_GetPageSize(const Object* object)
 }   // namespace ns_AbstractHeap_GetPageSize
 
 // @f4 0x141b1e410
-namespace ns_AbstractHeap_InitHeap {
 struct AllocationContext;
 
 struct AllocationDispatch
@@ -287,7 +284,6 @@ void AbstractHeap_InitHeap(AllocationContext* context)
     memset(context->availableBins, 0, sizeof(context->availableBins));
     memset(context->occupiedBins, 0, sizeof(context->occupiedBins));
 }
-}   // namespace ns_AbstractHeap_InitHeap
 
 // @f4 0x141b1e470
 namespace ns_AbstractHeap_DeleteHeap {

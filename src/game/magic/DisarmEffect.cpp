@@ -12,7 +12,6 @@
 #include "Actor.h"
 
 // @f4 0x140c5aa80
-namespace ns_DisarmEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,10 +25,8 @@ PairB220* DisarmEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_DisarmEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c5aaa0
-namespace ns_DisarmEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,17 +49,14 @@ bool HolderStub::DisarmEffect_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_DisarmEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c5aae0
-namespace ns_DisarmEffect_lambda_3917b636_ctor {
 // Copies the 32-bit value at src into dst and returns dst.
 void * DisarmEffect_lambda_3917b636_ctor(void * dst, const void * src)
 {
     *(int *)dst = *(int *)src;
     return dst;
 }
-}   // namespace ns_DisarmEffect_lambda_3917b636_ctor
 
 // @f4 0x140c5aaf0
 namespace ns_DisarmEffect_lambda_3917b636_operator_call {
@@ -340,7 +334,6 @@ unsigned char DisarmEffect_CheckTarget(Object* apThis)
 }   // namespace ns_DisarmEffect_CheckTarget
 
 // @f4 0x140c5b010
-namespace ns_DisarmEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -377,7 +370,6 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_DisarmEffect_Instantiate
 
 // @f4 0x140c5b0d0
 namespace ns_DisarmEffect_Start {
@@ -504,7 +496,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disarm
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect
 
 // @f4 0x142a95690
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DisarmEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -512,7 +503,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DisarmEffect
 
 // @f4 0x142a956a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect {
@@ -572,7 +562,6 @@ void init_DEG_1_DisarmEffect()
 }   // namespace ns_init_DEG_1_DisarmEffect
 
 // @f4 0x142a95710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DisarmEffect {
 extern unsigned char EmptyIdentifierSC_DisarmEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -580,7 +569,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DisarmEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DisarmEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DisarmEffect
 
 // @f4 0x142a95720
 namespace ns_init_disarmRegistrar {
@@ -670,7 +658,6 @@ void init_bhkConvert_vHk2BSScaleSC_DisarmEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DisarmEffect
 
 // @f4 0x142bd4e40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -685,7 +672,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect
 
 // @f4 0x142bd4ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect {

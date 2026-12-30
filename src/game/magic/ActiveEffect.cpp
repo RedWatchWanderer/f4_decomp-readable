@@ -676,7 +676,6 @@ bool ActiveEffect_CheckDisplacementSpellOnTarget(Owner* owner)
 }   // namespace ns_ActiveEffect_CheckDisplacementSpellOnTarget
 
 // @f4 0x140c4ede0
-namespace ns_ActiveEffect_Dispel {
 
 extern "C" {
 char ActiveEffect_ShouldUpdate(ActiveEffect *pEffect); // src: PDB 1.10.155 (ShouldUpdate)
@@ -700,7 +699,6 @@ void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.1
         }
     }
 }
-}   // namespace ns_ActiveEffect_Dispel
 
 // @f4 0x140c4f010
 namespace ns_ActiveEffect_EvaluateActiveStatus {
@@ -1783,14 +1781,12 @@ bool ActiveEffect_GetAllowMultipleCastingSourceStacking(const ActiveEffect*)
 }   // namespace ns_ActiveEffect_GetAllowMultipleCastingSourceStacking
 
 // @f4 0x140c50000
-namespace ns_ActiveEffect_SetExplosionLocation {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ActiveEffect_SetExplosionLocation(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
     (*reinterpret_cast<void (***)(char*)>((self + 0x10)))[30]((self + 0x10));
 }
-}   // namespace ns_ActiveEffect_SetExplosionLocation
 
 // @f4 0x140c50020
 void ActiveEffect_StopHitEffects();
@@ -2000,7 +1996,6 @@ float ActiveEffect_GetCustomSkillUseMagnitudeMultiplier()
 }   // namespace ns_ActiveEffect_GetCustomSkillUseMagnitudeMultiplier
 
 // @f4 0x140c50d70
-namespace ns_ShouldDeferAudioVisual {
 void* TESObjectREFR_Get3D(void*);
 
 bool ShouldDeferAudioVisual(void* object)
@@ -2012,7 +2007,6 @@ bool ShouldDeferAudioVisual(void* object)
     }
     return false;
 }
-}   // namespace ns_ShouldDeferAudioVisual
 
 // @f4 0x140c50da0
 namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification {
@@ -3179,7 +3173,6 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** app
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call
 
 // @f4 0x140c51df0
-namespace ns_StopHitEffectsVisitor_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arg1)
 {
@@ -3187,7 +3180,6 @@ uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arg1)
     *reinterpret_cast<char**>((arg1 + 0x30)) = 0;
     return 1;
 }
-}   // namespace ns_StopHitEffectsVisitor_operator_call
 
 // @f4 0x140c51e10
 namespace ns_ActiveEffect_scalar_deleting_dtor {
@@ -3476,7 +3468,6 @@ void* Object::MagicItem_GetEffect_uint(uint32_t a_index)
 }   // namespace ns_MagicItem_GetEffect_uint
 
 // @f4 0x140c520d0
-namespace ns_BSSimpleList_ReferenceEffect_GetNext {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3485,7 +3476,6 @@ struct UnkObject {
 void* BSSimpleList_ReferenceEffect_GetNext(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSSimpleList_ReferenceEffect_GetNext
 
 // @f4 0x140c520e0
 namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID {
@@ -3589,7 +3579,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Active
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect
 
 // @f4 0x142a942e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActiveEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3597,7 +3586,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActiveEffect
 
 // @f4 0x142a942f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActiveEffect {
@@ -3697,7 +3685,6 @@ void init_DEG_1_ActiveEffect()
 }   // namespace ns_init_DEG_1_ActiveEffect
 
 // @f4 0x142a943d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActiveEffect {
 extern unsigned char EmptyIdentifierSC_ActiveEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3705,7 +3692,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActiveEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActiveEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActiveEffect
 
 // @f4 0x142a943e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActiveEffect {

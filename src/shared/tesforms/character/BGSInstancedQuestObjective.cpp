@@ -8,7 +8,6 @@
 #include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140568460
-namespace ns_BGSInstancedQuestObjective_ctor {
 struct BGSInstancedQuestObjective_ctor_Form
 {
     uint8_t unk00[0x1f];
@@ -32,10 +31,8 @@ BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor_Entry::BG
     level = f->level;
     return this;
 }
-}   // namespace ns_BGSInstancedQuestObjective_ctor
 
 // @f4 0x140568480
-namespace ns_BGSInstancedQuestObjective_operator_eq {
 struct Value
 {
     uint64_t component1;
@@ -47,10 +44,8 @@ bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& righ
     return (left.component1 == right.component1)
         && (left.component2 == right.component2);
 }
-}   // namespace ns_BGSInstancedQuestObjective_operator_eq
 
 // @f4 0x1405684a0
-namespace ns_BGSInstancedQuestObjective_operator_ne {
 // Reasoned: whether two (a, b) pairs differ.
 struct BGSInstancedQuestObjective_operator_ne_Pair
 {
@@ -65,10 +60,8 @@ bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_ope
 {
     return !(*this == other);
 }
-}   // namespace ns_BGSInstancedQuestObjective_operator_ne
 
 // @f4 0x1405684d0
-namespace ns_BGSInstancedQuestObjective_RefreshState {
 struct Inner579 {
     char unk00[0x1f];
     signed char val1f;
@@ -84,7 +77,6 @@ void BGSInstancedQuestObjective_RefreshState(Outer579* p)
 {
     p->field0c = p->ptr00->val1f;
 }
-}   // namespace ns_BGSInstancedQuestObjective_RefreshState
 
 // @f4 0x1405684f0
 uint64_t BGSLocalizedString_QString(uint64_t);
@@ -104,7 +96,6 @@ void BGSInstancedQuestObjective_GetDisplayText(uint64_t self, uint64_t arReturnT
 }
 
 // @f4 0x140568540
-namespace ns_BGSInstancedQuestObjective_SaveGame {
 // src: PC_PDB_2019 0x140568540 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, the save helpers'
 // layering)
@@ -203,7 +194,6 @@ void BGSInstancedQuestObjective::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
     apSaveGameBuffer->SaveData(&uiinstanceID, sizeof(uiinstanceID), 0);
     apSaveGameBuffer->SaveDataEndian(&estate, sizeof(estate), sizeof(estate), 0);
 }
-}   // namespace ns_BGSInstancedQuestObjective_SaveGame
 
 // @f4 0x1405685f0
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
@@ -243,7 +233,6 @@ bool BGSInstancedQuestObjective_IsValid(void* const* block)
 }
 
 // @f4 0x1405686c0
-namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -263,10 +252,8 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closabl
     }
     return 1;
 }
-}   // namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_operator_call
 
 // @f4 0x1405686f0
-namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -286,4 +273,3 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(Closable221* se
     }
     return 1;
 }
-}   // namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl

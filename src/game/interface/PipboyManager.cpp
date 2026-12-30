@@ -1128,7 +1128,6 @@ void PipboyManager::OnPipboyOpened()
 }   // namespace ns_PipboyManager_OnPipboyOpened
 
 // @f4 0x140c1f700
-namespace ns_PipboyManager_StartExamineMode {
 // An object with two single-byte fields that belong together at +0x1C4, and a count at +0x128.
 struct Block
 {
@@ -1154,7 +1153,6 @@ void PipboyManager_StartExamineMode(Block* block)
     high = 0;
     block->counter++;
 }
-}   // namespace ns_PipboyManager_StartExamineMode
 
 // @f4 0x140c1f720
 namespace ns_PipboyManager_StopExamineMode {
@@ -2842,7 +2840,6 @@ void LocalPipboyManager::PipboyManager_StopAnimationGraphListening()
 }   // namespace ns_PipboyManager_StopAnimationGraphListening
 
 // @f4 0x140c217f0
-namespace ns_PipboyManager_SetPipboyActive {
 struct ByteValueList
 {
 	void BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(const uint8_t& a_value);
@@ -2917,7 +2914,6 @@ void ByteValueOwner::PipboyManager_SetPipboyActive(uint8_t a_value)
 {
 	values.BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(a_value);
 }
-}   // namespace ns_PipboyManager_SetPipboyActive
 
 // @f4 0x140c21820
 namespace ns_PipboyManager_ProcessEvent {
@@ -4236,7 +4232,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager
 
 // @f4 0x142a8fd40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4244,10 +4239,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyManager
 
 // @f4 0x142a8fd50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4260,7 +4253,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyManager
 
 // @f4 0x142a8fda0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager {
@@ -4347,12 +4339,10 @@ void init_DEG_1_PipboyManager()
 }   // namespace ns_init_DEG_1_PipboyManager
 
 // @f4 0x142a8fe40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager {
 extern char EmptyIdentifierSC_PipboyManager;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyManager, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager
 
 // @f4 0x142a8feb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyManager {
@@ -4657,7 +4647,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyManager
 
 // @f4 0x142bd2b60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4672,7 +4661,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager
 
 // @f4 0x142bd2bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager {

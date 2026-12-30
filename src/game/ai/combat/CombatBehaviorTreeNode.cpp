@@ -13,7 +13,6 @@
 #include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410cb7f0
-namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -27,10 +26,8 @@ PairB220* CombatBehaviorTreeNode_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_ctor
 
 // @f4 0x1410cb810
-namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -53,17 +50,14 @@ bool HolderStub::CombatBehaviorTreeNode_lambda_3763db3e_operator_call(void **ite
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_operator_call
 
 // @f4 0x1410cb850
-namespace ns_CombatBehaviorTreeNode_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorTreeNode_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorTreeNode_lambda_3917b636_ctor
 
 // @f4 0x1410cb860
 namespace ns_CombatBehaviorTreeNode_lambda_3917b636_operator_call {
@@ -165,7 +159,6 @@ void* CombatBehaviorTreeNode_GetName(UnkObject* self) {
 }   // namespace ns_CombatBehaviorTreeNode_GetName
 
 // @f4 0x1410cb9b0
-namespace ns_CombatBehaviorTreeNode_GetDisplayName {
 class DispatchInterface_7 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -183,10 +176,8 @@ uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t self)
     }
     return (callResult2 + 1);
 }
-}   // namespace ns_CombatBehaviorTreeNode_GetDisplayName
 
 // @f4 0x1410cbb40
-namespace ns_CombatBehaviorTreeNode_FindChild {
 struct CombatBehaviorTreeNode_FindChild_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -217,10 +208,8 @@ extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChi
     }
     return nullptr;
 }
-}   // namespace ns_CombatBehaviorTreeNode_FindChild
 
 // @f4 0x1410cbb80
-namespace ns_CombatBehaviorTreeNode_FindChildIndex {
 struct Cls {
     uint8_t unk00[0x18];
     void** unk18;
@@ -245,7 +234,6 @@ extern "C" int CombatBehaviorTreeNode_FindChildIndex(Cls* self, void** key)
     }
     return -1;
 }
-}   // namespace ns_CombatBehaviorTreeNode_FindChildIndex
 
 // @f4 0x1410cbbc0
 // Does nothing (an empty override or callback).
@@ -254,12 +242,10 @@ void CombatBehaviorTreeNode_Enter()
 }
 
 // @f4 0x1410cbbd0
-namespace ns_CombatBehaviorTreeNode_Exit {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNode_Exit()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNode_Exit
 
 // @f4 0x1410cbbe0
 namespace ns_CombatBehaviorTreeNode_Update {
@@ -300,12 +286,10 @@ void CombatBehaviorTreeNode_SaveGame()
 }
 
 // @f4 0x1410cbc10
-namespace ns_CombatBehaviorTreeNode_LoadGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNode_LoadGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNode_LoadGame
 
 // @f4 0x1410cbc20
 namespace ns_CombatBehaviorTreeNode_Validate {
@@ -611,7 +595,6 @@ void CombatBehaviorTreeRootNode_Enter(void* apArg1, Object* apArg2)
 }   // namespace ns_CombatBehaviorTreeRootNode_Enter
 
 // @f4 0x1410cbda0
-namespace ns_CombatBehaviorTreeRootNode_Update {
 uint64_t CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(uint64_t, uint64_t);
 
 uint64_t CombatBehaviorTreeRootNode_Update(uint64_t self, uint64_t apThread)
@@ -622,10 +605,8 @@ uint64_t CombatBehaviorTreeRootNode_Update(uint64_t self, uint64_t apThread)
     *reinterpret_cast<uint32_t*>(apThread + 0xc) = (value1 + 0xfffffff8u);
     return CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(apThread, value171);
 }
-}   // namespace ns_CombatBehaviorTreeRootNode_Update
 
 // @f4 0x1410cbdd0
-namespace ns_CombatBehaviorTreeRootNode_Abort {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -641,7 +622,6 @@ void CombatBehaviorTreeRootNode_Abort(__int64 self)
     ((vc0*)((__int64)(self)))->s4();
     return;
 }
-}   // namespace ns_CombatBehaviorTreeRootNode_Abort
 
 // @f4 0x1410cbde0
 namespace ns_CombatBehaviorTreeRootNode_Validate {
@@ -1054,7 +1034,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode
 
 // @f4 0x142abc3e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTreeNode {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1062,7 +1041,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTreeNode
 
 // @f4 0x142abc3f0
 void atexit_atonexit(void (*)());
@@ -1117,7 +1095,6 @@ void init_DEG_1_CombatBehaviorTreeNode()
 }
 
 // @f4 0x142abc460
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeNode {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorTreeNode[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1125,7 +1102,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeNode()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorTreeNode, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeNode
 
 // @f4 0x142abc470
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTreeNode {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14192d1c0
-namespace ns_hkpStiffSpringConstraintData_isValid {
 struct Range
 {
     uint8_t unk00[0x64];
@@ -19,4 +18,3 @@ bool* hkpStiffSpringConstraintData_isValid(Range* range, bool* result)
         *result = false;
     return result;
 }
-}   // namespace ns_hkpStiffSpringConstraintData_isValid

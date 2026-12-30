@@ -204,7 +204,6 @@ UgcContent::~UgcContent()
 }   // namespace ns_bnet_UgcContent_dtor
 
 // @f4 0x142629670
-namespace ns_bnet_UgcContent_ctor {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
     const char* bnet_LanguageEnumToString(int idx);
@@ -332,7 +331,6 @@ BNetPayload::BNetPayload()
       b8730(0), dw8734(-1), v8738(), bbfd8(0)
 {
 }
-}   // namespace ns_bnet_UgcContent_ctor
 
 // @f4 0x1426a9c30
 namespace ns_bnet_UgcContent_ctor_2 {
@@ -787,7 +785,6 @@ namespace bnet
 }   // namespace ns_bnet_UgcContent_ctor_2
 
 // @f4 0x1426ac5c0
-namespace ns_bnet_UgcContent_AddPlatform {
 // A fixed-capacity vector of platforms: up to ten elements live in inline
 // storage, further elements spill into a std::vector. The owning object keeps
 // it at offset 0x20D8.
@@ -834,7 +831,6 @@ unsigned __int64 bnet_UgcContent_AddPlatform(PlatformVectorHolder* holder, unsig
     vector->size = result;
     return result;
 }
-}   // namespace ns_bnet_UgcContent_AddPlatform
 
 // @f4 0x1426b0670
 namespace ns_bnet_UgcContent_GetMediaImagesInternal {
@@ -874,7 +870,6 @@ Obj* bnet_UgcContent_GetRefLanguage(Obj* self) { return (Obj*)((char*)self + 0x2
 }   // namespace ns_bnet_UgcContent_GetRefLanguage
 
 // @f4 0x1426b0860
-namespace ns_bnet_UgcContent_GetRefName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -888,7 +883,6 @@ struct UnkObject {
 void* bnet_UgcContent_GetRefName(UnkObject* self) {
     return &self->unk30;
 }
-}   // namespace ns_bnet_UgcContent_GetRefName
 
 // @f4 0x1426b0890
 namespace ns_bnet_UgcContent_GetRefProduct {
@@ -957,7 +951,6 @@ void bnet_UgcContent_SetFileSize(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_bnet_UgcContent_SetFileSize
 
 // @f4 0x1426b0c20
-namespace ns_bnet_UgcContent_SetFollowerCount {
 // Holder whose 32-bit value lives at byte offset 0x2314.  // src: reasoned
 struct ValueHolder
 {
@@ -970,7 +963,6 @@ void bnet_UgcContent_SetFollowerCount(ValueHolder* holder, int value)
 {
     holder->m_value = value;
 }
-}   // namespace ns_bnet_UgcContent_SetFollowerCount
 
 // @f4 0x1426b0c30
 namespace ns_bnet_UgcContent_SetIsBrief {

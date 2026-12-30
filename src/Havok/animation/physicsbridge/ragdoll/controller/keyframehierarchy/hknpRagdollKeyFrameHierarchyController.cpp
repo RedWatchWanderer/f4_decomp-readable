@@ -56,7 +56,6 @@ hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyControl
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase
 
 // @f4 0x141a76860
-namespace ns_hknpRagdollKeyFrameHierarchyController_getOutput {
 struct Inner {
     uint8_t unk00[0x20];
     int32_t* firstValues;
@@ -103,7 +102,6 @@ int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, 
         result = findIndex(inner, &Inner::secondValues, inner->secondCount, first);
     return &container->results[result];
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_getOutput
 
 // @f4 0x141a768f0
 namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData {
@@ -458,7 +456,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_scalar_deleting_dtor
 
 // @f4 0x141a77030
-namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack {
 struct LocalEntryArray;
 
 struct Object
@@ -496,10 +493,8 @@ void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryA
 
     ++array->size;
 }
-}   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack
 
 // @f4 0x141a770d0
-namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve {
 struct HashTable
 {
     int unk00;
@@ -526,7 +521,6 @@ HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTab
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve
 
 // @f4 0x141a77120
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize {

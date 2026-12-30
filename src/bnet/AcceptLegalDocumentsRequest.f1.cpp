@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14264c850
-namespace ns_bnet_AcceptLegalDocumentsRequest_ctor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern const char* bnet_AcceptLegalDocumentsRequest_ENDPOINT;
 
@@ -54,4 +53,3 @@ AcceptLegalDocumentsRequest::AcceptLegalDocumentsRequest(const void* documents, 
     bnet_BaseHttpRequest_AddUserToken_User(documents);
 }
 }
-}   // namespace ns_bnet_AcceptLegalDocumentsRequest_ctor

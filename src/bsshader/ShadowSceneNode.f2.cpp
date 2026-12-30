@@ -7,7 +7,6 @@
 #include "shared/Point3.h"
 
 // @f4 0x142812cc0
-namespace ns_ShadowSceneNode_ComputeAverageLightPos {
 struct NiPoint3
 {
     float x;
@@ -225,7 +224,6 @@ void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoi
     }
     shadowTarget = origin + offset;
 }
-}   // namespace ns_ShadowSceneNode_ComputeAverageLightPos
 
 // @f4 0x1428140d0
 namespace ns_BoundLightRadiusTest {

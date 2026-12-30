@@ -447,7 +447,6 @@ Slot* bnet_detail_Composite_End(Owner* self)
 }   // namespace ns_bnet_detail_Composite_End
 
 // @f4 0x1425ecd40
-namespace ns_bnet_detail_Composite_Push {
 struct Cleanup;
 
 struct ActionTable
@@ -490,10 +489,8 @@ void bnet_detail_Composite_Push(Source* source, Cleanup cleanup)
     Action* action = base->table->get(base);
     action->table->invoke(action, &cleanup);
 }
-}   // namespace ns_bnet_detail_Composite_Push
 
 // @f4 0x1425fab50
-namespace ns_bnet_detail_Composite_Count {
 class bnet_detail_Composite_Count_Part
 {
 public:
@@ -530,4 +527,3 @@ int64_t bnet_detail_Composite_Count_Object::bnet_detail_Composite_Count()
     int64_t e = extra;
     return part->GetSize() + e;
 }
-}   // namespace ns_bnet_detail_Composite_Count

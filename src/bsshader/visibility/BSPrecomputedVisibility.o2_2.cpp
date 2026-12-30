@@ -9,7 +9,6 @@
 // @f4 0x1427af250
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_RemoveCellVisibilityData {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -129,6 +128,5 @@ namespace BSPrecomputedVisibility
         }
     }
 }
-}   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_RemoveCellVisibilityData
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

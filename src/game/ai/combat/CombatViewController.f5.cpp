@@ -13,7 +13,6 @@
 
 // @f4 0x1409bc0a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatViewControllerStandard_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class HandleManager;
@@ -472,5 +471,4 @@ void CombatViewControllerStandard::Update()
         }
     }
 }
-}   // namespace ns_CombatViewControllerStandard_Update
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

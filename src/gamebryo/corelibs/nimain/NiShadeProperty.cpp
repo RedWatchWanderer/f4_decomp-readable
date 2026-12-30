@@ -270,7 +270,6 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
 }
 
 // @f4 0x141bcf680
-namespace ns_NiPointer_NiShadeProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -304,7 +303,6 @@ RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, RefCount
 
     return self;
 }
-}   // namespace ns_NiPointer_NiShadeProperty_operator_assign
 
 // @f4 0x141bcf6c0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

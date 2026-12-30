@@ -42,7 +42,6 @@ size_t LastByteIndexOr5F(const unsigned char* const* fields) {
 }
 
 // @f4 0x1425c2660
-namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity {
 // Three positions in an array of uint32_t.  src: reasoned name
 struct Span {
     uint32_t* first;
@@ -57,10 +56,8 @@ int64_t Span::bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity
 {
     return first != second ? third - first : 16;
 }
-}   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity
 
 // @f4 0x1425c2680
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_capacity {
 struct ObjectWithRange {
   const uint32_t *begin;
   void *unk08;
@@ -70,10 +67,8 @@ struct ObjectWithRange {
 int64_t std_vector_int_bnet_impl_StdAllocator_int_capacity(const ObjectWithRange *object) {
   return object->end - object->begin;
 }
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_capacity
 
 // @f4 0x1425c2690
-namespace ns_bnet_impl_FixedVector_cbegin_LegalDocument {
 struct Entry;
 
 struct EntryBuffer
@@ -94,7 +89,6 @@ Entry* EntryBuffer::bnet_impl_FixedVector_cbegin_LegalDocument()
         first = reinterpret_cast<Entry*>(inlineStorage);
     return first;
 }
-}   // namespace ns_bnet_impl_FixedVector_cbegin_LegalDocument
 
 // @f4 0x1425c26a0
 void* std_vector_cbegin(void* src, void* dst)
@@ -327,7 +321,6 @@ __int64 bnet_UniquePtr_bnet_User_get(const __int64* value)
 }
 
 // @f4 0x1425c2960
-namespace ns_bnet_impl_detail_FixedString_length_32 {
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockL {
     void* unk00;
@@ -341,10 +334,8 @@ void* bnet_impl_detail_FixedString_length_32(OwnedBlockL* self)
 {
     return self->unk18;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_32
 
 // @f4 0x1425c2970
-namespace ns_bnet_impl_detail_FixedString_length_1024 {
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockM {
     void* unk00;
@@ -358,10 +349,8 @@ void* bnet_impl_detail_FixedString_length_1024(OwnedBlockM* self)
 {
     return self->unk18;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_1024
 
 // @f4 0x1425c2980
-namespace ns_bnet_impl_detail_FixedString_length_96 {
 struct PointerView
 {
     void *field00;
@@ -374,7 +363,6 @@ void *bnet_impl_detail_FixedString_length_96(const PointerView *object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_96
 
 // @f4 0x1425c2990
 // Returns the constant.
@@ -518,7 +506,6 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2
 
 // @f4 0x1425c2b70
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve {
 struct IndexVector
 {
     uint32_t* begin;
@@ -536,10 +523,8 @@ void std_vector_int_bnet_impl_StdAllocator_int_reserve(IndexVector* vector, size
         std_vector_int_bnet_impl_StdAllocator_int_Reallocate(vector, capacity);
     }
 }
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve
 
 // @f4 0x1425c2bb0
-namespace ns_bnet_UniquePtr_bnet_ExternalAuthInfo_reset {
 typedef void (*ReleaseFunction)(void* handle);
 
 // Handle paired with the function that releases it.
@@ -558,7 +543,6 @@ void ManagedHandle::bnet_UniquePtr_bnet_ExternalAuthInfo_reset()
         release(handle);
     handle = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_ExternalAuthInfo_reset
 
 // @f4 0x1425c2bf0
 void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {

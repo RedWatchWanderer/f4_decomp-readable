@@ -1694,7 +1694,6 @@ uint32_t BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm(Key** key, int f
 }   // namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm
 
 // @f4 0x1401444d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1743,10 +1742,8 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool
 
 // @f4 0x1401445a0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm {
 struct FlagEntry
 {
     const char* key;
@@ -1789,7 +1786,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpe
         *value = result->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm
 
 // @f4 0x140144610
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
@@ -2085,7 +2081,6 @@ BSAutoCloseController::~BSAutoCloseController()
 }   // namespace ns_BSAutoCloseController_dtor
 
 // @f4 0x140144bf0
-namespace ns_NiPointer_NiTimeController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2119,7 +2114,6 @@ RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCoun
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTimeController_operator_assign
 
 // @f4 0x140144c70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSOpenCloseForm {
@@ -2523,7 +2517,6 @@ void* Object::NiControllerManager_GetSequenceAt(uint32_t a_index)
 }   // namespace ns_NiControllerManager_GetSequenceAt
 
 // @f4 0x1401451b0
-namespace ns_NiControllerManager_GetSequenceCount {
 struct Holder
 {
     void* unk00;
@@ -2545,7 +2538,6 @@ unsigned short NiControllerManager_GetSequenceCount(Holder* self)
 {
     return self->unk5a;
 }
-}   // namespace ns_NiControllerManager_GetSequenceCount
 
 // @f4 0x1401451c0
 namespace ns_NiTArray_GetSize_NiControllerSequence {
@@ -2595,22 +2587,18 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_BGSOpenCloseForm(Co
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_BGSOpenCloseForm
 
 // @f4 0x140145270
-namespace ns_NiTimeController_IsStreamable {
 // Always true (a trivial override).
 bool NiTimeController_IsStreamable()
 {
     return true;
 }
-}   // namespace ns_NiTimeController_IsStreamable
 
 // @f4 0x140145280
-namespace ns_NiTimeController_IsTransformController {
 // Always false (a trivial override).
 bool NiTimeController_IsTransformController()
 {
     return false;
 }
-}   // namespace ns_NiTimeController_IsTransformController
 
 // @f4 0x140145290
 // Always false (a trivial override).
@@ -2641,7 +2629,6 @@ void* FixedStrings_QCloseString()
 }   // namespace ns_FixedStrings_QCloseString
 
 // @f4 0x1401452c0
-namespace ns_Main_QFrameAnimTime {
 extern "C" const float Main_fFrameAnimTime;
 
 // src: reasoned — return the float constant stored at Main_fFrameAnimTime
@@ -2649,17 +2636,14 @@ float Main_QFrameAnimTime()
 {
     return Main_fFrameAnimTime;
 }
-}   // namespace ns_Main_QFrameAnimTime
 
 // @f4 0x1401452d0
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QKey_BGSOpenCloseForm(void* self) { return self; }
 
 // @f4 0x1401452e0
-namespace ns_BSTScatterTableEntry_QKey_BGSOpenCloseForm {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSOpenCloseForm(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSOpenCloseForm
 
 // @f4 0x1401452f0
 namespace ns_FixedStrings_QOpenString {
@@ -2691,7 +2675,6 @@ uint32_t Flags::TESObjectDOOR_QSlidingDoor() const
 }   // namespace ns_TESObjectDOOR_QSlidingDoor
 
 // @f4 0x140145310
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableHeapAllocator[];
@@ -2700,7 +2683,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESObjectREFR_bool_BSTScatterTableHe
 {
     return BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableHeapAllocator;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x140145320
 namespace ns_BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QValue_BGSOpenCloseForm {
@@ -3257,7 +3239,6 @@ int init_BGSOpenCloseForm_OpenStringSC()
 }
 
 // @f4 0x1429aaf20
-namespace ns_init_BSAutoCloseController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSAutoCloseController_ms_RTTI;
@@ -3269,7 +3250,6 @@ void RegisterType_BSAutoCloseController()
 {
     NiRTTI_ctor(&BSAutoCloseController_ms_RTTI, "BSAutoCloseController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_BSAutoCloseController_ms_RTTI
 
 // @f4 0x1429aaf40
 namespace ns_init_DEG_15_BGSOpenCloseForm {

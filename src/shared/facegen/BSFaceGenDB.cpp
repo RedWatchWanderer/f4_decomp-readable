@@ -44,14 +44,12 @@
 #include "types/FanFgFileDataS.h"
 
 // @f4 0x14066b440
-namespace ns_BSFaceGenDB_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSFaceGenDB_lambda_3917b636_ctor
 
 // @f4 0x14066b450
 namespace ns_BSFaceGenDB_lambda_3917b636_operator_call {
@@ -147,7 +145,6 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** self)
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_Destroy
 
 // @f4 0x14066b6c0
-namespace ns_BSFaceGenDB_TRI_DBTraits_IsReleasable {
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
@@ -161,7 +158,6 @@ bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
     }
     return static_cast<bool>(1);
 }
-}   // namespace ns_BSFaceGenDB_TRI_DBTraits_IsReleasable
 
 // @f4 0x14066b6f0
 namespace ns_BSFaceGenDB_TRI_ExistsIn {
@@ -920,12 +916,10 @@ void QueuedHandles::AddRequest(TESModelTri *apTESModelTri,
 }   // namespace ns_BSFaceGenDB_TRI_QueuedHandles_AddRequest
 
 // @f4 0x14066bf90
-namespace ns_BSFaceGenDB_TRI_QueuedHandles_OnErrorImpl {
 // Does nothing (an empty override or callback).
 void BSFaceGenDB_TRI_QueuedHandles_OnErrorImpl()
 {
 }
-}   // namespace ns_BSFaceGenDB_TRI_QueuedHandles_OnErrorImpl
 
 // @f4 0x14066c090
 namespace ns_BSFaceGenDB_FG_DBTraits_Destroy {
@@ -959,13 +953,11 @@ extern "C" void BSFaceGenDB_FG_DBTraits_Destroy(Cls* self)
 }   // namespace ns_BSFaceGenDB_FG_DBTraits_Destroy
 
 // @f4 0x14066c100
-namespace ns_BSFaceGenDB_FG_DBTraits_IsReleasable {
 // Always true (a trivial override).
 bool BSFaceGenDB_FG_DBTraits_IsReleasable()
 {
     return true;
 }
-}   // namespace ns_BSFaceGenDB_FG_DBTraits_IsReleasable
 
 // @f4 0x14066c110
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -3159,7 +3151,6 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* co
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_TRI
 
 // @f4 0x14066e160
-namespace ns_BSTIntrusiveRBTree_Iterate_CoordData {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3188,7 +3179,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_CoordData
 
 // @f4 0x14066e1d0
 namespace ns_BSResource_EntryBucketQueue_Process_CoordData {
@@ -3453,7 +3443,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2
 
 // @f4 0x14066e630
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3522,10 +3511,8 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB
 
 // @f4 0x14066e780
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3594,10 +3581,8 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2
 
 // @f4 0x14066e8d0
-namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -3635,10 +3620,8 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB
 
 // @f4 0x14066e940
-namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2 {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -3664,7 +3647,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     }
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2
 
 // @f4 0x14066e9b0
 namespace ns_BSResource_StreamRequestGetStreamKey_CoordData {
@@ -3724,12 +3706,10 @@ void* Owner::BSResource_StreamRequestGetStreamKey_TRI()
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_TRI
 
 // @f4 0x14066e9f0
-namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_BSFaceGenDB {
 // Does nothing (an empty override or callback).
 void std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_BSFaceGenDB()
 {
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_BSFaceGenDB
 
 // @f4 0x14066ea00
 // Does nothing (an empty override or callback).
@@ -3738,20 +3718,16 @@ void std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_Scalar_ptr_ite
 }
 
 // @f4 0x14066ea10
-namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_float_BSFaceGenDB {
 // Does nothing (an empty override or callback).
 void std_Destroy_range_std_Wrap_alloc_std_allocator_float_BSFaceGenDB()
 {
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_float_BSFaceGenDB
 
 // @f4 0x14066ea20
-namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_float_Scalar_ptr_iterator_tag {
 // Does nothing (an empty override or callback).
 void std_Destroy_range_std_Wrap_alloc_std_allocator_float_Scalar_ptr_iterator_tag()
 {
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_float_Scalar_ptr_iterator_tag
 
 // @f4 0x14066ea30
 namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_FanFgResidualS_BSFaceGenDB {
@@ -4237,7 +4213,6 @@ TaskQueue* TaskQueue::BSResource_EntryDBBase_ctor_TRI()
 }   // namespace ns_BSResource_EntryDBBase_ctor_TRI
 
 // @f4 0x14066f120
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_CoordData {
 void BSTLocklessQueue_ObjQueueBase_ctor_CoordData(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_CoordData(void* apThis)
@@ -4245,7 +4220,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_CoordData(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_CoordData(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_CoordData
 
 // @f4 0x14066f140
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_TRI {
@@ -5993,7 +5967,6 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2
 
 // @f4 0x140670e00
-namespace ns_NiPointer_BSFaceGenMorphData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -6027,7 +6000,6 @@ RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCo
 
     return self;
 }
-}   // namespace ns_NiPointer_BSFaceGenMorphData_operator_assign
 
 // @f4 0x140670e40
 namespace ns_BSResource_RHandleType_operator_assign_CoordData {

@@ -5,7 +5,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x142834550
-namespace ns_NVFlex_DebrisInstanceNode_ctor_NiNode {
 struct Object;
 
 class BSFixedString
@@ -46,10 +45,8 @@ Object* NVFlex_DebrisInstanceNode_ctor_NiNode(Object* apThis, unsigned __int64 a
 	NiObjectNET_SetName_2(apThis, BSFixedString((const char*)str_FLEX));
 	return apThis;
 }
-}   // namespace ns_NVFlex_DebrisInstanceNode_ctor_NiNode
 
 // @f4 0x142834610
-namespace ns_NVFlex_DebrisInstanceNode_Interpose {
 class NiNode;
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 
@@ -268,4 +265,3 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   return NiPointer<DebrisInstanceNode>(node);
 }
 } // namespace NVFlex
-}   // namespace ns_NVFlex_DebrisInstanceNode_Interpose

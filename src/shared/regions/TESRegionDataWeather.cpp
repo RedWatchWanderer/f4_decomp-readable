@@ -190,7 +190,6 @@ Result1* TESRegionDataWeather_Copy(Object* apThis)
 }   // namespace ns_TESRegionDataWeather_Copy
 
 // @f4 0x140290ad0
-namespace ns_TESRegionDataWeather_Blend {
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -217,10 +216,8 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegion
     vt->func30(result, param, 2);
     return result;
 }
-}   // namespace ns_TESRegionDataWeather_Blend
 
 // @f4 0x140290c70
-namespace ns_TESRegionDataWeather_Validate {
 struct S {
     char pad00[0x10];
     uint64_t a10;
@@ -232,7 +229,6 @@ bool TESRegionDataWeather_Validate(S* self)
     int empty = (self->a18 == 0) && (self->a10 == 0);
     return !((unsigned char)empty);
 }
-}   // namespace ns_TESRegionDataWeather_Validate
 
 // @f4 0x140290c90
 extern "C" {

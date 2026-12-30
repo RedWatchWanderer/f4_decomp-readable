@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x140bbd520
-namespace ns_StartMenuBase_InitializeMovie {
 // Main menu set-up: loads the "MainMenu" movie, reads its data version, sizes the black loading
 // clip on 16:9 screens, binds every child clip and text field, then calls the movie's InitMenu.
 // src: strings "MainMenu", "root1.Menu_mc", "InitMenu" in the executable
@@ -295,4 +294,3 @@ void MainMenu::StartMenuBase_InitializeMovie()
     Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.objectInterface, menuObj.data.object, 0, "InitMenu", 0, 0, menuObj.IsDisplayObject());
     ReleaseValue(&version);
 }
-}   // namespace ns_StartMenuBase_InitializeMovie

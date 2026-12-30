@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x141de7100
-namespace ns_finishLoadedObjecthkbSetWorldFromModelModifier {
 
 // src: PC_PDB_2019 0x141de7100
 
@@ -27,4 +26,3 @@ void finishLoadedObjecthkbSetWorldFromModelModifier(void* p, bool finishing)
     if (p)
         new (p) hkbSetWorldFromModelModifier(hkFinishLoadedObjectFlag(finishing));
 }
-}   // namespace ns_finishLoadedObjecthkbSetWorldFromModelModifier

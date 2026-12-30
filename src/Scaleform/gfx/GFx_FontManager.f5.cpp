@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x1422e0300
-namespace ns_Scaleform_GFx_FontManager_CreateFontHandle {
 namespace Scaleform {
 namespace Render { namespace Text {
 class FontManagerBase {
@@ -50,4 +49,3 @@ FontHandle* FontManager::CreateFontHandle(const char* pfontName, unsigned int ma
     return pHandle;
 }
 } }
-}   // namespace ns_Scaleform_GFx_FontManager_CreateFontHandle

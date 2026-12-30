@@ -7,7 +7,6 @@
 #include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140ce9d60
-namespace ns_BGSSaveLoadHistory_Save {
 class BGSSaveGameBuffer {
 public:BGSSaveGameBuffer();virtual ~BGSSaveGameBuffer();
  BGSSaveLoadBuffer Buffer;unsigned iBufferSize,iBufferPosition;
@@ -35,7 +34,6 @@ void BGSSaveLoadHistory::Save(BGSSaveLoadFile*apFile){
 }
 
 
-}   // namespace ns_BGSSaveLoadHistory_Save
 
 // @f4 0x142a9cc40
 namespace ns_init_bUseSaveGameHistory {

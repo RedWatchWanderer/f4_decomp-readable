@@ -1398,7 +1398,6 @@ void Scaleform_GFx_IMEManagerBase_DoFinalize(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_DoFinalize
 
 // @f4 0x1422e3060
-namespace ns_Scaleform_GFx_IMEManagerBase_EnableIME {
 typedef void (*Callback0V)(void);
 
 void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
@@ -1410,7 +1409,6 @@ void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_EnableIME
 
 // @f4 0x1422e3080
 namespace ns_Scaleform_Hash_End {
@@ -1697,7 +1695,6 @@ void Scaleform_HashsetCachedNodeEntry_Free_Movie(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Movie
 
 // @f4 0x1422e3220
-namespace ns_Scaleform_GFx_IMEManagerBase_GetActiveMovie {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -1745,10 +1742,8 @@ void * Object20::Scaleform_GFx_IMEManagerBase_GetActiveMovie()
 {
     return this->unk20;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetActiveMovie
 
 // @f4 0x1422e3230
-namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1768,7 +1763,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
 {
     return form;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie
 
 // @f4 0x1422e3240
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
@@ -2258,7 +2252,6 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie
 
 // @f4 0x1422e36b0
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Movie {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -2283,7 +2276,6 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_Movie(Outer* object)
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Movie
 
 // @f4 0x1422e36d0
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie {
@@ -2302,7 +2294,6 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie
 
 // @f4 0x1422e36e0
-namespace ns_Scaleform_GFx_TextField_IsIMEDisabledFlag {
 struct UnkObject {
     uint8_t unk00[0xfc];
     uint32_t flags;
@@ -2312,7 +2303,6 @@ uint32_t Scaleform_GFx_TextField_IsIMEDisabledFlag(UnkObject* obj)
 {
     return (obj->flags >> 11) & 1;
 }
-}   // namespace ns_Scaleform_GFx_TextField_IsIMEDisabledFlag
 
 // @f4 0x1422e36f0
 namespace ns_Scaleform_GFx_TextField_IsIMEEnabled {
@@ -3429,7 +3419,6 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Movie
 
 // @f4 0x142b24200
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_IMEManager {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3445,4 +3434,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_IMEManager()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_IMEManager

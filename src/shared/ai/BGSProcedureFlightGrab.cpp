@@ -28,7 +28,6 @@
 #include "types/CustomActorPackageData.h"
 
 // @f4 0x1406d8760
-namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -42,10 +41,8 @@ PairB220* BGSProcedureFlightGrab_lambda_3763db3e_ctor(PairB220* self, void* firs
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_ctor
 
 // @f4 0x1406d8780
-namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -68,17 +65,14 @@ bool HolderStub::BGSProcedureFlightGrab_lambda_3763db3e_operator_call(void **ite
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_operator_call
 
 // @f4 0x1406d87c0
-namespace ns_BGSProcedureFlightGrab_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureFlightGrab_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureFlightGrab_lambda_3917b636_ctor
 
 // @f4 0x1406d87d0
 namespace ns_BGSProcedureFlightGrab_lambda_3917b636_operator_call {
@@ -483,7 +477,6 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, Object2* apArg2, Obj
 }   // namespace ns_BGSProcedureFlightGrab_InitActorLocation
 
 // @f4 0x1406d8a10
-namespace ns_BGSProcedureFlightGrab_InitActorAnimPose {
 extern "C" {
     bool Actor_DoesFly(void* param1);
 }
@@ -498,10 +491,8 @@ void BGSProcedureFlightGrab_InitActorAnimPose(void* self, void** arContext) {
         ((uint8_t*)arg_rax_offset8)[0x18] = 1;
     }
 }
-}   // namespace ns_BGSProcedureFlightGrab_InitActorAnimPose
 
 // @f4 0x1406d8a40
-namespace ns_BGSProcedureFlightGrab_Process {
 struct BGSProcedureFlightGrab_Process_Data
 {
     uint8_t unk00[0x2c];
@@ -532,7 +523,6 @@ void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSPr
         break;
     }
 }
-}   // namespace ns_BGSProcedureFlightGrab_Process
 
 // @f4 0x1406d8a70
 namespace ns_BGSProcedureFlightGrab_InitSDM {
@@ -991,9 +981,7 @@ void BGSProcedureFlightGrabExecState::InitLoadGame()
 }   // namespace ns_BGSProcedureFlightGrabExecState_InitLoadGame
 
 // @f4 0x1406d9880
-namespace ns_BGSProcedureFlightGrab_lambda_8e906526_ctor {
 void* BGSProcedureFlightGrab_lambda_8e906526_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSProcedureFlightGrab_lambda_8e906526_ctor
 
 // @f4 0x1406d9890
 namespace ns_BGSProcedureFlightGrab_lambda_8e906526_operator_call {
@@ -1593,7 +1581,6 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
 
 // @f4 0x1406da250
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1604,7 +1591,6 @@ void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedu
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406da270
@@ -1628,7 +1614,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes(
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da2b0
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamTypes {
 extern "C" {
     extern void* kProcedureFlightGrabParamTypes_0_pTypeCheck[];
 }
@@ -1637,7 +1622,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamT
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureFlightGrabParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da2d0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes {
@@ -1670,7 +1654,6 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamT
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da2f0
-namespace ns_BGSVisitProceduresInitActorLocation_QLookingForSafePos {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1684,7 +1667,6 @@ struct UnkObject {
 unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(UnkObject* self) {
     return self->unk1F;
 }
-}   // namespace ns_BGSVisitProceduresInitActorLocation_QLookingForSafePos
 
 // @f4 0x1406da300
 class BSFixedString;
@@ -1865,14 +1847,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlightGrab
 
 // @f4 0x142a5aaa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlightGrab {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlightGrab(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFlightGrab
 
 // @f4 0x142a5aab0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFlightGrab {

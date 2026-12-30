@@ -1325,7 +1325,6 @@ void Scaleform_Render_D3D1x_MeshCache_BeginFrame()
 }
 
 // @f4 0x142337a50
-namespace ns_Scaleform_List_Clear {
 struct Scaleform_List_Clear_Outer;
 
 // Reasoned: the link part (at 0x08 of its record) of an empty circular list: both links point at the record.
@@ -1341,7 +1340,6 @@ void Scaleform_List_Clear(Scaleform_List_Clear_Link* link)
     link->next = record;
     link->prev = record;
 }
-}   // namespace ns_Scaleform_List_Clear
 
 // @f4 0x142337a70
 namespace ns_Scaleform_Ptr_ID3D11Buffer_Clear {
@@ -2310,7 +2308,6 @@ int Scaleform_Render_D3D1x_IndexBuffer_GetBufferType()
 int Scaleform_Render_D3D1x_VertexBuffer_GetBufferType() { return 0; }
 
 // @f4 0x142338670
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_D3D1x {
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeB
 {
@@ -2324,7 +2321,6 @@ void* Scaleform_ArrayDataBase_GetCapacity_D3D1x(LinkedNodeB* node)
 {
     return node->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_D3D1x
 
 // @f4 0x142338680
 namespace ns_Scaleform_List_GetFirst_MeshBuffer {
@@ -2343,7 +2339,6 @@ void* Scaleform_List_GetFirst_MeshBuffer(LinkedNodeD* node)
 }   // namespace ns_Scaleform_List_GetFirst_MeshBuffer
 
 // @f4 0x142338690
-namespace ns_Scaleform_List_GetFirst_MeshCacheItem {
 struct DataPair {
     uintptr_t first;
     uintptr_t second;
@@ -2353,7 +2348,6 @@ uintptr_t Scaleform_List_GetFirst_MeshCacheItem(const DataPair* pair)
 {
     return pair->second;
 }
-}   // namespace ns_Scaleform_List_GetFirst_MeshCacheItem
 
 // @f4 0x1423386a0
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity {
@@ -2481,7 +2475,6 @@ void* Scaleform_ArrayBase_GetSize_D3D1x(Getter* self) {
 }   // namespace ns_Scaleform_ArrayBase_GetSize_D3D1x
 
 // @f4 0x142338740
-namespace ns_Scaleform_Render_StrideArray_Scaleform_Render_MeshBase_GetSize {
 // Object layout used by this accessor; only the field it reads is known.
 struct UnkObj {
     void* unk00;
@@ -2492,7 +2485,6 @@ struct UnkObj {
 void* Scaleform_Render_StrideArray_Scaleform_Render_MeshBase_GetSize(UnkObj* obj) {
     return obj->unk08;
 }
-}   // namespace ns_Scaleform_Render_StrideArray_Scaleform_Render_MeshBase_GetSize
 
 // @f4 0x142338750
 namespace ns_Scaleform_Render_MeshBuffer_GetSize {
@@ -3307,7 +3299,6 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer(Object* object, Ta
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer
 
 // @f4 0x142339400
-namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer {
 struct VirtualObject {
   virtual void U00();
   virtual void U08();
@@ -3332,7 +3323,6 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
   object->Slot78(value, 0);
   *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x28) = nullptr;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer
 
 // @f4 0x142339430
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
@@ -4315,7 +4305,6 @@ bool Owner::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(List* lists, ui
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer
 
 // @f4 0x142b24a50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_MeshCache {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -4331,4 +4320,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_MeshCache()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_D3D1x_MeshCache

@@ -18,7 +18,6 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
 }
 
 // @f4 0x141bae220
-namespace ns_NiFrustum_ctor_float {
 struct Result
 {
     float value000;
@@ -41,4 +40,3 @@ Result* NiFrustum_ctor_float(Result* object, float value000, float value004, flo
     object->value018 = value018;
     return object;
 }
-}   // namespace ns_NiFrustum_ctor_float

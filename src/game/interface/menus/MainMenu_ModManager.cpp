@@ -57,7 +57,6 @@ PairB220* MainMenu_ModManager_lambda_3763db3e_ctor(PairB220* self, void* first, 
 }   // namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor
 
 // @f4 0x140b5f420
-namespace ns_MainMenu_ModManager_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -80,7 +79,6 @@ bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_MainMenu_ModManager_lambda_3763db3e_operator_call
 
 // @f4 0x140b5f460
 namespace ns_MainMenu_ModManager_lambda_3917b636_ctor {
@@ -142,7 +140,6 @@ bool MainMenu_ModManager_lambda_4b841932_operator_call(void* context, Entry** it
 }   // namespace ns_MainMenu_ModManager_lambda_4b841932_operator_call
 
 // @f4 0x140b5fae0
-namespace ns_StartMenuBase_ModManager_MapCodeObjectFunctions {
 
 void StartMenuBase_ModManager_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
 {
@@ -175,7 +172,6 @@ void StartMenuBase_ModManager_MapCodeObjectFunctions(SWFToCodeFunctionHandler* h
     handler->MapCodeMethodToASFunction("UnlinkFromThirdParty", 89);
     handler->MapCodeMethodToASFunction("onLibraryReorderComplete", 95);
 }
-}   // namespace ns_StartMenuBase_ModManager_MapCodeObjectFunctions
 
 // @f4 0x140b5fd40
 namespace ns_StartMenuBase_ModManager_Call {
@@ -6021,7 +6017,6 @@ int Find_lambda_e175790a(SearchArray* array, SearchValue* target, uint32_t start
 }   // namespace ns_Find_lambda_e175790a
 
 // @f4 0x140b75770
-namespace ns_Find_ModManager_DownloadImageRequest_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6036,7 +6031,6 @@ int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* 
     }
     return index;
 }
-}   // namespace ns_Find_ModManager_DownloadImageRequest_ArrayEqualFunctor
 
 // @f4 0x140b757c0
 namespace ns_Find_ModManager_DownloadImageRequest_BSTArray {
@@ -7703,7 +7697,6 @@ void BSPlatform_BSUserContent_DLCArray::BSTArray_BSPlatform_BSUserContent_DLC_BS
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140b777a0
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManager {
 struct Callable
 {
     virtual void Copy();
@@ -7728,7 +7721,6 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManag
         storage->callable = 0;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManager
 
 // @f4 0x140b777d0
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager {
@@ -8505,7 +8497,6 @@ void CloseModManagerConfirmCallback::ModManager_CloseModManager_ConfirmCallback_
 }   // namespace ns_ModManager_CloseModManager_ConfirmCallback_operator_call
 
 // @f4 0x140b78410
-namespace ns_ModManager_DeleteAllMods_ConfirmCallback_operator_call {
 void ModManager_DoDeleteAllMods(void* a_object);
 
 // Runs ModManager_DoDeleteAllMods on the object only when the event code is 1.
@@ -8514,7 +8505,6 @@ void ModManager_DeleteAllMods_ConfirmCallback_operator_call(void* a_object, char
 	if (a_code == 1)
 		ModManager_DoDeleteAllMods(a_object);
 }
-}   // namespace ns_ModManager_DeleteAllMods_ConfirmCallback_operator_call
 
 // @f4 0x140b78420
 namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_operator_call {
@@ -8533,7 +8523,6 @@ extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_operator_call(void* 
 }   // namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_operator_call
 
 // @f4 0x140b78430
-namespace ns_ModManager_DeleteMod_ConfirmCallback_operator_call {
 extern "C" {
     extern void ModManager_DoDeleteMod(void* rcx);
 }
@@ -8546,7 +8535,6 @@ extern "C" void ModManager_DeleteMod_ConfirmCallback_operator_call(void* rcx, ui
         ModManager_DoDeleteMod(next_rcx);
     }
 }
-}   // namespace ns_ModManager_DeleteMod_ConfirmCallback_operator_call
 
 // @f4 0x140b78440
 namespace ns_ModManager_ModsChanged_ConfirmResetCallback_operator_call {
@@ -8579,7 +8567,6 @@ void ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object::ModManage
 }   // namespace ns_ModManager_ModsChanged_ConfirmResetCallback_operator_call
 
 // @f4 0x140b78460
-namespace ns_ModManager_ReportMod_CategoryCallback_operator_call {
 uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 
 void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t arg2)
@@ -8594,7 +8581,6 @@ void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t
     }
     return;
 }
-}   // namespace ns_ModManager_ReportMod_CategoryCallback_operator_call
 
 // @f4 0x140b78760
 namespace ns_ModManager_DownloadedTextureData_vector_deleting_dtor {
@@ -9665,7 +9651,6 @@ uint32_t InsertHeapArrayValueOfSize58(uint8_t* fields, const void* value) {
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b792e0
-namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_MainMenu_ModManager {
 // A growable array of 32-bit values: the heap block plus the element count.
 struct UInt32ArrayFirst
 {
@@ -9687,7 +9672,6 @@ uint32_t BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add(UInt32ArrayF
 {
     return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_MainMenu_ModManager
 
 // @f4 0x140b79340
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add {
@@ -10169,14 +10153,12 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }   // namespace ns_ModManager_DownloadedTextureData_GetBestDataToUse
 
 // @f4 0x140b79a00
-namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140b79a10
 namespace ns_ModManager_DownloadedTextureData_GetUsage {
@@ -10627,12 +10609,10 @@ void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform_BSUserContent
 
 // @f4 0x140b7a160
-namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent {
 void std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent
 
 // @f4 0x140b7a180
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent {
@@ -10691,7 +10671,6 @@ void* std_Func_impl_Get_Callable_fun_BSPlatform_BSUserContent(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_Callable_fun_BSPlatform_BSUserContent
 
 // @f4 0x140b7a1e0
-namespace ns_std_Func_class_Local_BSTArray_BSUserContent {
 // std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64,
 //     BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator> const &>::_Local
 // The stored callable pointer (_Impl, at offset 0x18) still points at the
@@ -10708,7 +10687,6 @@ bool std_Func_class_Local_BSTArray_BSUserContent(const FuncClassImpl* wrapper)
 {
     return wrapper->impl == wrapper;
 }
-}   // namespace ns_std_Func_class_Local_BSTArray_BSUserContent
 
 // @f4 0x140b7a1f0
 namespace ns_std_Func_class_Local_BSPlatform_BSUserContent {
@@ -11126,7 +11104,6 @@ void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void*
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent
 
 // @f4 0x140b7a660
-namespace ns_BSTArray_end_MainMenu_ModManager {
 extern "C" uint64_t* BSTArray_end_MainMenu_ModManager(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -11139,7 +11116,6 @@ extern "C" uint64_t* BSTArray_end_MainMenu_ModManager(SourceStruct* self, uint64
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_MainMenu_ModManager
 
 // @f4 0x140b7a680
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end_MainMenu_ModManager {
@@ -11309,7 +11285,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MainMenu_ModManager
 
 // @f4 0x142a86060
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MainMenu_ModManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11322,7 +11297,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MainMenu_ModManager
 
 // @f4 0x142a860b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {

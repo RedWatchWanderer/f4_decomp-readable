@@ -152,7 +152,6 @@ template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFu
 }   // namespace ns_ArrayPartitionRecursive_NVFlex
 
 // @f4 0x14027d5e0
-namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x14027d5e0
 
 
@@ -238,10 +237,8 @@ typedef BSTScatterTableKernel<ScatterTraits> ScatterKernel;
 
 template bool ScatterKernel::GetAt<unsigned int>(ScatterTraits::entry_type const*, unsigned int,
                                                  NiPoint3 const&, unsigned int&) const;
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator
 
 // @f4 0x14027d660
-namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor {
 struct Point3
 {
     float x;
@@ -294,10 +291,8 @@ bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(Poi
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor
 
 // @f4 0x14027f400
-namespace ns_NiQuaternion_Normalize {
 struct Quat
 {
     float x, y, z, w;
@@ -312,10 +307,8 @@ void NiQuaternion_Normalize(Quat* q)
     q->z = q->z * inv;
     q->w = q->w * inv;
 }
-}   // namespace ns_NiQuaternion_Normalize
 
 // @f4 0x14027f540
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_NiPoint3 {
 extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint64_t length, uint32_t seed);
 
 struct BSTScatterTableEntry_NiPoint3_uint {
@@ -355,4 +348,3 @@ bool BSTScatterTableBase_NiPoint3_uint::QContainsKeyImpl(const NiPoint3& aKey) c
     }
     return result ? true : false;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_NiPoint3

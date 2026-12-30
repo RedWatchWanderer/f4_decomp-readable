@@ -8,7 +8,6 @@
 #include "BSSimpleList.h"
 
 // @f4 0x140c8d940
-namespace ns_TESAudio_GetAttackDescriptor {
 struct Object
 {
     bool TESAudio_GetAttackDescriptor(float distance, void** model, bool* near);
@@ -39,4 +38,3 @@ bool Object::TESAudio_GetAttackDescriptor(float distance, void** model, bool* ne
     *near = n;
     return *model != NULL;
 }
-}   // namespace ns_TESAudio_GetAttackDescriptor

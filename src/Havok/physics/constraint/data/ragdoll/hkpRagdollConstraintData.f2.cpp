@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419303e0
-namespace ns_hkpRagdollConstraintData_isValid {
 extern const float real_40490fdb;
 extern const float real_c2c80000;
 extern const float real_3727c5ac;
@@ -47,4 +46,3 @@ hkBool hkpRagdollConstraintData::isValid() const
                  twistMinAngle <= twistMaxAngle;
     return hkBool(valid);
 }
-}   // namespace ns_hkpRagdollConstraintData_isValid

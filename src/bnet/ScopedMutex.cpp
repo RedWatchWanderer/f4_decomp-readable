@@ -10,7 +10,6 @@
 #include <windows.h>
 
 // @f4 0x1425f2010
-namespace ns_bnet_impl_ScopedMutex_bnet_impl_Mutex_dtor {
 struct bnet_impl_ScopedMutex_bnet_impl_Mutex_dtor_Object;
 void bnet_impl_Mutex_unlock(bnet_impl_ScopedMutex_bnet_impl_Mutex_dtor_Object* object); // releases a reference
 
@@ -26,7 +25,6 @@ void bnet_impl_ScopedMutex_bnet_impl_Mutex_dtor_Ptr::bnet_impl_ScopedMutex_bnet_
     if (object)
         bnet_impl_Mutex_unlock(object);
 }
-}   // namespace ns_bnet_impl_ScopedMutex_bnet_impl_Mutex_dtor
 
 // @f4 0x1425f9640
 namespace ns_bnet_impl_ScopedMutex_bnet_impl_WinSRWMutex_ctor {

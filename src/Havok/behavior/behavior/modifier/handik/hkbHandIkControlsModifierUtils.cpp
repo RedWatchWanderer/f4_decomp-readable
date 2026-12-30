@@ -5,7 +5,6 @@
 #include "types/hkbHandle.h"
 
 // @f4 0x141fcc030
-namespace ns_hkbHandIkControlsModifierUtils_modifyInternal {
 class hkbGeneratorOutput {
 public:
   struct TrackHeader {
@@ -80,4 +79,3 @@ void hkbHandIkControlsModifierUtils::modifyInternal(hkbHandIkControlsModifier &m
     }
   }
 }
-}   // namespace ns_hkbHandIkControlsModifierUtils_modifyInternal

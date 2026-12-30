@@ -8,7 +8,6 @@
 
 // @f4 0x14101d270
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTDerivedCreator_CombatMantlePathController_CombatObjectBase_Create {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern volatile long NiRefObject_ms_uiObjects;
@@ -54,5 +53,4 @@ template <> CombatObjectBase* BSTDerivedCreator<CombatMantlePathController, Comb
         created = new (memory) CombatMantlePathController;
     return created;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMantlePathController_CombatObjectBase_Create
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -937,7 +937,6 @@ void hkcdConvexPenetrationUtil::case2To3()
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141800b20
-namespace ns_hkcdConvexPenetrationUtil_case3To4 {
 struct Node {
     uint64_t unk00;
     uint64_t unk08;
@@ -996,7 +995,6 @@ int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* tag
     }
     return result;
 }
-}   // namespace ns_hkcdConvexPenetrationUtil_case3To4
 
 // @f4 0x141800bc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -12,7 +12,6 @@
 #include "NiPointer.h"
 
 // @f4 0x141b5aaa0
-namespace ns_ArchiveManager_RemoveArchive {
 
 class BSFile
 {
@@ -80,4 +79,3 @@ bool ArchiveManager::RemoveArchive(Archive* apArchive)
 
     return true;
 }
-}   // namespace ns_ArchiveManager_RemoveArchive

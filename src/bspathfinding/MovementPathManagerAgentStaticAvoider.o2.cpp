@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x14252f370
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add {
 template <unsigned int N> class BSTSmallArrayHeapAllocator {
 public:
     uint32_t capacity;
@@ -35,4 +34,3 @@ uint32_t NineFloatEntryArray::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAlloc
     new (GetData() + index) NineFloatEntry(entry);
     return index;
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add

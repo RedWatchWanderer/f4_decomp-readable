@@ -168,7 +168,6 @@ void hkbComputeDirectionModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbComputeDirectionModifier_cloneNode
 
 // @f4 0x141ece2b0
-namespace ns_hkbComputeDirectionModifier_modify {
 struct Core
 {
     uint64_t unk00;
@@ -225,7 +224,6 @@ void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* th
     Core* core = inner->core;
     hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, thirdArg, firstArg);
 }
-}   // namespace ns_hkbComputeDirectionModifier_modify
 
 // @f4 0x141ece2f0
 class hkbNode {

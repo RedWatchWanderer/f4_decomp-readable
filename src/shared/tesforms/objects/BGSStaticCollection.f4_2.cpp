@@ -13,7 +13,6 @@
 #include "types/NiCollisionObject.h"
 
 // @f4 0x1402ff190
-namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -497,4 +496,3 @@ int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigne
     }
     return 1;
 }
-}   // namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call

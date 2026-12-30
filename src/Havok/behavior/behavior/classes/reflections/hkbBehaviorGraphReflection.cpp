@@ -52,7 +52,6 @@ void init_hkbBehaviorGraph_Members()
 }
 
 // @f4 0x142ae24f0
-namespace ns_init_hkbBehaviorGraphClass {
 // init_hkbBehaviorGraphClass: static initialiser for the reflection class record of hkbBehaviorGraph
 // (object size 0x1b0, one enum, 0x22 members, version 1).
 
@@ -76,7 +75,6 @@ void init_hkbBehaviorGraphClass()
     hkClass_ctor(&hkbBehaviorGraphClass, "hkbBehaviorGraph", &hkbGeneratorClass, 0x1b0, 0, 0, hkbBehaviorGraphEnums, 1,
                   hkbBehaviorGraph_Members, 0x22, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbBehaviorGraphClass
 
 // @f4 0x142ae2570
 namespace ns_init_hkbBehaviorGraphTypeInfo {

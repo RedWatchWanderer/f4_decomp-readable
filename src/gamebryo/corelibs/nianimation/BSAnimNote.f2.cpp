@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c47d90
-namespace ns_BSAnimNote_IsEqual {
 bool NiObject_IsEqual(void* self, void* other);
 
 struct BSAnimNote
@@ -20,4 +19,3 @@ bool BSAnimNote::BSAnimNote_IsEqual(BSAnimNote* other)
         return true;
     return false;
 }
-}   // namespace ns_BSAnimNote_IsEqual

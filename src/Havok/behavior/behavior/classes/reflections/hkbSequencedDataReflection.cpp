@@ -12,13 +12,11 @@
 #include "havok_base.h"
 
 // @f4 0x1419cc070
-namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedDataSample {
 // Nothing to unload for a bool-variable sequenced data sample.
 // src: PC_PDB_2019 0x1419cc070
 void cleanupLoadedObjecthkbBoolVariableSequencedDataSample()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedDataSample
 
 // @f4 0x1419cc080
 namespace ns_finishLoadedObjecthkbBoolVariableSequencedData {
@@ -60,20 +58,16 @@ void* getVtablehkbBoolVariableSequencedData()
 }   // namespace ns_getVtablehkbBoolVariableSequencedData
 
 // @f4 0x1419cc0c0
-namespace ns_finishLoadedObjecthkbEventSequencedDataSequencedEvent {
 // Nothing to unload for a sequenced event.
 // src: PC_PDB_2019 0x1419cc0c0
 void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbEventSequencedDataSequencedEvent
 
 // @f4 0x1419cc0d0
-namespace ns_cleanupLoadedObjecthkbEventSequencedDataSequencedEvent {
 void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent_hkbSequencedDataReflection()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbEventSequencedDataSequencedEvent
 
 // @f4 0x1419cc0e0
 namespace ns_finishLoadedObjecthkbEventSequencedData {
@@ -159,18 +153,14 @@ void* getVtablehkbIntVariableSequencedData()
 }   // namespace ns_getVtablehkbIntVariableSequencedData
 
 // @f4 0x1419cc170
-namespace ns_finishLoadedObjecthkbRealVariableSequencedDataSample {
 void finishLoadedObjecthkbRealVariableSequencedDataSample()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbRealVariableSequencedDataSample
 
 // @f4 0x1419cc180
-namespace ns_cleanupLoadedObjecthkbRealVariableSequencedDataSample {
 void cleanupLoadedObjecthkbRealVariableSequencedDataSample()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbRealVariableSequencedDataSample
 
 // @f4 0x1419cc190
 namespace ns_finishLoadedObjecthkbRealVariableSequencedData {
@@ -212,11 +202,9 @@ void* getVtablehkbRealVariableSequencedData()
 }   // namespace ns_getVtablehkbRealVariableSequencedData
 
 // @f4 0x1419cc1d0
-namespace ns_hkArrayUtil_destruct_hkbBoolVariableSequencedData_Sample {
 void hkArrayUtil_destruct_hkbBoolVariableSequencedData_Sample()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbBoolVariableSequencedData_Sample
 
 // @f4 0x1419cc1e0
 namespace ns_hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample {
@@ -274,7 +262,6 @@ extern "C" void hkArrayUtil_destruct_hkbEventSequencedData_SequencedEvent()
 }
 
 // @f4 0x1419cc210
-namespace ns_hkArray_ctor_hkbBoolVariableSequencedData {
 // src: PC_PDB_2019 0x1419cc210  hkArray<hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>::hkArray<hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbBoolVariableSequencedData
 {
@@ -284,10 +271,8 @@ struct hkArray_ctor_hkbBoolVariableSequencedData
 hkArray_ctor_hkbBoolVariableSequencedData::hkArray_ctor_hkbBoolVariableSequencedData()
 {
 }
-}   // namespace ns_hkArray_ctor_hkbBoolVariableSequencedData
 
 // @f4 0x1419cc220
-namespace ns_hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419cc220  hkArray<hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>::hkArray<hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor
 {
@@ -297,10 +282,8 @@ struct hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor
 hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor::hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419cc230
-namespace ns_hkArray_ctor_hkbRealVariableSequencedData {
 // src: PC_PDB_2019 0x1419cc230  hkArrayBase<hkbBoolVariableSequencedData::Sample>::hkArrayBase<hkbBoolVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbRealVariableSequencedData
 {
@@ -310,10 +293,8 @@ struct hkArray_ctor_hkbRealVariableSequencedData
 hkArray_ctor_hkbRealVariableSequencedData::hkArray_ctor_hkbRealVariableSequencedData()
 {
 }
-}   // namespace ns_hkArray_ctor_hkbRealVariableSequencedData
 
 // @f4 0x1419cc240
-namespace ns_hkArray_ctor_hkbEventSequencedData {
 // src: PC_PDB_2019 0x1419cc240  hkArray<hkbEventSequencedData::SequencedEvent,hkContainerHeapAllocator>::hkArray<hkbEventSequencedData::SequencedEvent,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbEventSequencedData
 {
@@ -323,10 +304,8 @@ struct hkArray_ctor_hkbEventSequencedData
 hkArray_ctor_hkbEventSequencedData::hkArray_ctor_hkbEventSequencedData()
 {
 }
-}   // namespace ns_hkArray_ctor_hkbEventSequencedData
 
 // @f4 0x1419cc250
-namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor {
 // src: PC_PDB_2019 0x1419cc250  hkArrayBase<hkbRealVariableSequencedData::Sample>::hkArrayBase<hkbRealVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor
 {
@@ -336,10 +315,8 @@ struct hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor
 hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor::hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor
 
 // @f4 0x1419cc260
-namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_ctor {
 // src: PC_PDB_2019 0x1419cc260  hkArrayBase<hkbIntVariableSequencedData::Sample>::hkArrayBase<hkbIntVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbIntVariableSequencedData_Sample_ctor
 {
@@ -349,10 +326,8 @@ struct hkArrayBase_hkbIntVariableSequencedData_Sample_ctor
 hkArrayBase_hkbIntVariableSequencedData_Sample_ctor::hkArrayBase_hkbIntVariableSequencedData_Sample_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_ctor
 
 // @f4 0x1419cc270
-namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_ctor {
 // src: PC_PDB_2019 0x1419cc270  hkbRealVariableSequencedData::Sample::Sample(hkFinishLoadedObjectFlag)
 struct hkArrayBase_hkbRealVariableSequencedData_Sample_ctor
 {
@@ -362,10 +337,8 @@ struct hkArrayBase_hkbRealVariableSequencedData_Sample_ctor
 hkArrayBase_hkbRealVariableSequencedData_Sample_ctor::hkArrayBase_hkbRealVariableSequencedData_Sample_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_ctor
 
 // @f4 0x1419cc280
-namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor {
 // src: PC_PDB_2019 0x1419cc280  hkArrayBase<hkbEventSequencedData::SequencedEvent>::hkArrayBase<hkbEventSequencedData::SequencedEvent>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor
 {
@@ -375,10 +348,8 @@ struct hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor
 hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor::hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor
 
 // @f4 0x1419cc290
-namespace ns_hkbRealVariableSequencedData_Sample_ctor {
 // src: PC_PDB_2019 0x1419cc290  hkbEventSequencedData::SequencedEvent::SequencedEvent(hkFinishLoadedObjectFlag f)
 struct hkbRealVariableSequencedData_Sample_ctor
 {
@@ -388,10 +359,8 @@ struct hkbRealVariableSequencedData_Sample_ctor
 hkbRealVariableSequencedData_Sample_ctor::hkbRealVariableSequencedData_Sample_ctor()
 {
 }
-}   // namespace ns_hkbRealVariableSequencedData_Sample_ctor
 
 // @f4 0x1419cc2a0
-namespace ns_hkbEventSequencedData_SequencedEvent_ctor {
 // src: PC_PDB_2019 0x1419cc2a0  hkbEventSequencedData::SequencedEvent::SequencedEvent(hkFinishLoadedObjectFlag f)
 struct hkbEventSequencedData_SequencedEvent_ctor
 {
@@ -401,7 +370,6 @@ struct hkbEventSequencedData_SequencedEvent_ctor
 hkbEventSequencedData_SequencedEvent_ctor::hkbEventSequencedData_SequencedEvent_ctor()
 {
 }
-}   // namespace ns_hkbEventSequencedData_SequencedEvent_ctor
 
 // @f4 0x1419cc2b0
 namespace ns_hkbBoolVariableSequencedData_ctor_hkFinishLoadedObjectFlag {

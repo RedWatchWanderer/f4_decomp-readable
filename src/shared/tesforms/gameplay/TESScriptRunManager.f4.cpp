@@ -6,7 +6,6 @@
 #include "types/TESObject.h"
 
 // @f4 0x1405567e0
-namespace ns_ScriptRunner_Endian {
 class ScriptLocals {
 public:
     ~ScriptLocals();
@@ -110,4 +109,3 @@ void ScriptRunner::Endian(Script* apScript)
     delete cloned;
     m_scriptRunning = 0;
 }
-}   // namespace ns_ScriptRunner_Endian

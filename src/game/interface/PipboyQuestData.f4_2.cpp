@@ -5,7 +5,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c35e90
-namespace ns_PipboyQuestData_GenerateStandardQuest {
 class BSFixedString {
 public:
   BSFixedString(const BSFixedString &);
@@ -200,4 +199,3 @@ PipboyObject *PipboyQuestData::GenerateStandardQuest(const BGSInstancedQuestObje
     PopulateObjectivesData(quest->formID, apQuestObjective->uiInstanceID, objectives);
     return &object;
 }
-}   // namespace ns_PipboyQuestData_GenerateStandardQuest

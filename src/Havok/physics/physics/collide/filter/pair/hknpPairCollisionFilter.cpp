@@ -750,7 +750,6 @@ void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
 }
 
 // @f4 0x1418ec120
-namespace ns_hkMapBase_dtor_hknpPairCollisionFilter {
 struct Obj
 {
     void hkMapBase_dtor_hknpPairCollisionFilter();
@@ -759,7 +758,6 @@ struct Obj
 void Obj::hkMapBase_dtor_hknpPairCollisionFilter()
 {
 }
-}   // namespace ns_hkMapBase_dtor_hknpPairCollisionFilter
 
 // @f4 0x1418ec130
 namespace ns_hkMapBase_operator_new_hknpPairCollisionFilter {

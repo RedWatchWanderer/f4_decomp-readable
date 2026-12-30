@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141b61c30
-namespace ns_BTar_Extract {
 extern const char str_empty[];
 extern const char str_s_11[];
 class FixedStringBuffer260 {
@@ -101,4 +100,3 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
   }
   return result;
 }
-}   // namespace ns_BTar_Extract

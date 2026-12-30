@@ -282,7 +282,6 @@ void hkpPrismaticConstraintData::setInWorldSpace(const hkTransformf& bodyATransf
 // @f4 0x14192f490
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkpPrismaticConstraintData_setInBodySpace {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatThree
@@ -337,7 +336,6 @@ void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pi
     normalize3(self->axisBPerp);
     self->binormalB = perpendicular(self->axisB, self->axisBPerp);
 }
-}   // namespace ns_hkpPrismaticConstraintData_setInBodySpace
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
@@ -400,7 +398,6 @@ void hkpPrismaticConstraintData_setMotor(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpPrismaticConstraintData_setMotor
 
 // @f4 0x14192f740
-namespace ns_hkpPrismaticConstraintData_getType {
 struct Obj
 {
     int hkpPrismaticConstraintData_getType();
@@ -410,7 +407,6 @@ int Obj::hkpPrismaticConstraintData_getType()
 {
     return 6;
 }
-}   // namespace ns_hkpPrismaticConstraintData_getType
 
 // @f4 0x14192f750
 namespace ns_hkpPrismaticConstraintData_isValid {
@@ -487,7 +483,6 @@ void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Objec
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 
 // @f4 0x14192f800
-namespace ns_hkpPrismaticConstraintData_Atoms_ctor {
 struct SlotRecord {
 	uint16_t kind;
 	char gap0[0x8E];
@@ -528,10 +523,8 @@ SlotRecord* hkpPrismaticConstraintData_Atoms_ctor(SlotRecord* self)
 	self->slotH = 9;
 	return self;
 }
-}   // namespace ns_hkpPrismaticConstraintData_Atoms_ctor
 
 // @f4 0x14192f870
-namespace ns_hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x14192f870  hkpLinConstraintAtom::hkpLinConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -541,7 +534,6 @@ struct hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag
 hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f880
 namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData {
@@ -561,7 +553,6 @@ Object* hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData(Object* apArg1)
 }   // namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f890
-namespace ns_hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x14192f890  hkpLinLimitConstraintAtom::hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -571,10 +562,8 @@ struct hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag
 hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8a0
-namespace ns_hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x14192f8a0  hkpLinConstraintAtom::hkpLinConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -584,10 +573,8 @@ struct hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag
 hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8b0
-namespace ns_hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData {
 // addr: 0x14192f8b0
 // src: reasoned
 
@@ -605,10 +592,8 @@ Record* hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData(Record* sel
     flag = 1;
     return self;
 }
-}   // namespace ns_hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f8c0
-namespace ns_hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x14192f8c0
 struct hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -618,7 +603,6 @@ struct hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag
 hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8d0
 namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag {

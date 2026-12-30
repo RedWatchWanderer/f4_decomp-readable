@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142650f00
-namespace ns_bnet_ExternalAuthInfo_GetPayload {
 struct Object
 {
     char pad[0x10];
@@ -22,4 +21,3 @@ char* bnet_ExternalAuthInfo_GetPayload(Object* self)
     }
     return result;
 }
-}   // namespace ns_bnet_ExternalAuthInfo_GetPayload

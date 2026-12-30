@@ -111,7 +111,6 @@ bool TESObjectACTI_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_TESObjectACTI_lambda_4b841932_operator_call
 
 // @f4 0x1403279b0
-namespace ns_TESObjectACTI_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -135,7 +134,6 @@ int TESObjectACTI_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_TESObjectACTI_lambda_b4f61d57_operator_call
 
 // @f4 0x140327a10
 namespace ns_TESObjectACTI_lambda_8070c6ed_operator_call {
@@ -171,7 +169,6 @@ uint32_t Callback::TESObjectACTI_lambda_8070c6ed_operator_call(void* a_key, Item
 }   // namespace ns_TESObjectACTI_lambda_8070c6ed_operator_call
 
 // @f4 0x140327a50
-namespace ns_TESObjectACTIDefs_RadioReceiverData_LoadFrom {
 struct Stream
 {
     char pad00[0x10];
@@ -234,7 +231,6 @@ void Record::TESObjectACTIDefs_RadioReceiverData_LoadFrom(Stream* stream)
     colorB.Load(stream);
     tail.Load(stream);
 }
-}   // namespace ns_TESObjectACTIDefs_RadioReceiverData_LoadFrom
 
 // @f4 0x140327cd0
 namespace ns_TESObjectACTI_dtor {
@@ -924,7 +920,6 @@ uint32_t TESObjectACTI::TESObjectACTI_GetFullNameLength() const {
 }   // namespace ns_TESObjectACTI_GetFullNameLength
 
 // @f4 0x140328cc0
-namespace ns_TESObjectACTI_GetFullName {
 namespace detail {
 template <class CharT, bool CaseSensitive>
 class BSFixedString {
@@ -978,7 +973,6 @@ const char* NamedEntry::TESObjectACTI_GetFullName() {
     }
     return 0;
 }
-}   // namespace ns_TESObjectACTI_GetFullName
 
 // @f4 0x140328d50
 namespace ns_TESObjectACTI_Activate {
@@ -1699,7 +1693,6 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, unsigned char a
 }   // namespace ns_TESObjectACTI_CalculateDoFavor
 
 // @f4 0x1403292b0
-namespace ns_TESObjectACTI_SaveGame {
 #pragma pack(push, 1)
 struct Buffer {
     char pad[0x1b];
@@ -1756,7 +1749,6 @@ void TESFlora::TESObjectACTI_SaveGame(Buffer* buffer)
     if (buffer->HasFlag())
         BGSSaveGameBuffer_SaveString(buffer, sub.GetValue(), 0);
 }
-}   // namespace ns_TESObjectACTI_SaveGame
 
 // @f4 0x140329300
 namespace ns_TESObjectACTI_LoadGame {
@@ -1807,14 +1799,12 @@ void TESObjectACTI_LoadGame(Object* apThis, Arg1* apArg1)
 }   // namespace ns_TESObjectACTI_LoadGame
 
 // @f4 0x140329390
-namespace ns_TESObjectACTI_IsWater {
 struct Obj {
     char m_pad_0x0[0x138];
     void* m_value;
 };
 
 bool TESObjectACTI_IsWater(Obj* self) { return self->m_value != 0; }
-}   // namespace ns_TESObjectACTI_IsWater
 
 // @f4 0x1403293b0
 namespace ns_TESObjectACTI_QReceiverData {
@@ -5617,13 +5607,11 @@ Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_6(char* apThis, Entry18
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_6
 
 // @f4 0x14032c640
-namespace ns_BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs
 
 // @f4 0x14032c650
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
@@ -5633,7 +5621,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_TESCondition(unsigned int* ring, 
 }
 
 // @f4 0x14032c660
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocalizedString {
 class DecrementAndMask {
 public:
     uint32_t BSTScatterTableKernel_HashToIndex_BGSLocalizedString(uint32_t mask) const;
@@ -5646,10 +5633,8 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocalizedString(
 {
     return (count - 1) & mask;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocalizedString
 
 // @f4 0x14032c670
-namespace ns_BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs {
 struct ArrayObject
 {
     int32_t unk0;
@@ -5671,7 +5656,6 @@ void BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs(ArrayObject* obj, v
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs
 
 // @f4 0x14032c690
 namespace ns_BSTScatterTableKernel_InitializeTable_TESCondition {
@@ -5788,56 +5772,41 @@ unsigned int TESObjectACTI_QIsRadio(Object* apThis)
 }   // namespace ns_TESObjectACTI_QIsRadio
 
 // @f4 0x14032c730
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESObjectACTIDefs {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_TESObjectACTIDefs(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESObjectACTIDefs
 
 // @f4 0x14032c740
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSKeyword_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSKeyword_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSKeyword_QKey
 
 // @f4 0x14032c750
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_TESCondition_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_TESCondition_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_TESCondition_QKey
 
 // @f4 0x14032c760
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocalizedString_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocalizedString_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocalizedString_QKey
 
 // @f4 0x14032c770
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESObjectACTIDefs(void* self) { return self; }
 
 // @f4 0x14032c780
-namespace ns_BSTScatterTableEntry_QKey_uint_BGSKeyword {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSKeyword(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSKeyword
 
 // @f4 0x14032c790
-namespace ns_BSTScatterTableEntry_QKey_TESCondition {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESCondition(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESCondition
 
 // @f4 0x14032c7a0
-namespace ns_BSTScatterTableEntry_QKey_uint_BGSLocalizedString {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSLocalizedString(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSLocalizedString
 
 // @f4 0x14032c7b0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectACTIDefs {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectACTIDefs[];
@@ -5846,10 +5815,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESObjectACTIDefs()
 {
     return BSTScatterTableKernel_deadbeef_TESObjectACTIDefs;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESObjectACTIDefs
 
 // @f4 0x14032c7c0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSKeyword {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSKeyword[];
@@ -5858,10 +5825,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSKeyword()
 {
     return BSTScatterTableKernel_deadbeef_uint_BGSKeyword;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSKeyword
 
 // @f4 0x14032c7d0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESCondition {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESCondition[];
@@ -5870,10 +5835,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESCondition()
 {
     return BSTScatterTableKernel_deadbeef_TESCondition;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESCondition
 
 // @f4 0x14032c7e0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocalizedString {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSLocalizedString[];
@@ -5882,7 +5845,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocalizedString()
 {
     return BSTScatterTableKernel_deadbeef_uint_BGSLocalizedString;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSLocalizedString
 
 // @f4 0x14032c7f0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESObjectACTIDefs {
@@ -6652,14 +6614,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI
 
 // @f4 0x1429c4b80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectACTI {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectACTI(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectACTI
 
 // @f4 0x1429c4b90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI {
@@ -6744,7 +6704,6 @@ void init_DEG_1_TESObjectACTI()
 }   // namespace ns_init_DEG_1_TESObjectACTI
 
 // @f4 0x1429c4c30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectACTI {
 extern unsigned char EmptyIdentifierSC_TESObjectACTI[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6752,7 +6711,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectACTI()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectACTI, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectACTI
 
 // @f4 0x1429c4c40
 extern uint8_t atexit_KeywordMap;
@@ -6903,7 +6861,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectACTI()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectACTI
 
 // @f4 0x142b647a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6918,7 +6875,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI
 
 // @f4 0x142b64800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI {

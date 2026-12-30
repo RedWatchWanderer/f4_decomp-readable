@@ -54,7 +54,6 @@ void BSNonUniformScaleExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSNonUniformScaleExtraData_CopyMembers
 
 // @f4 0x141cff5e0
-namespace ns_BSNonUniformScaleExtraData_LoadBinary {
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
     void NiPoint3_LoadBinary(void* param1, void* param2);
@@ -64,10 +63,8 @@ void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiExtraData_LoadBinary(self, stream);
     NiPoint3_LoadBinary((uint8_t*)self + 0x18, stream);
 }
-}   // namespace ns_BSNonUniformScaleExtraData_LoadBinary
 
 // @f4 0x141cff620
-namespace ns_BSNonUniformScaleExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSNonUniformScaleExtraData_LinkObject(void)
@@ -75,7 +72,6 @@ void BSNonUniformScaleExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSNonUniformScaleExtraData_LinkObject
 
 // @f4 0x141cff630
 void NiExtraData_RegisterStreamables();
@@ -87,7 +83,6 @@ void BSNonUniformScaleExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141cff640
-namespace ns_BSNonUniformScaleExtraData_SaveBinary {
 struct Arg;
 
 // src: reasoned name
@@ -112,7 +107,6 @@ void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arg)
     NiExtraData_SaveBinary(this, arg);
     NiPoint3_SaveBinary(&member, arg);
 }
-}   // namespace ns_BSNonUniformScaleExtraData_SaveBinary
 
 // @f4 0x141cff710
 namespace ns_BSNonUniformScaleExtraData_CreateObject {

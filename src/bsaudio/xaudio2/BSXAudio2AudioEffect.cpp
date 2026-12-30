@@ -977,7 +977,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper
 
 // @f4 0x141b04670
-namespace ns_BSDelayEffect_XAPO_DoApplyParams {
 struct BSDelayEffect_XAPO_DoApplyParams_Parameters {
     uint8_t base[8];
     uint32_t delay;
@@ -999,10 +998,8 @@ void BSDelayEffect_XAPO_DoApplyParams(BSDelayEffect_XAPO_DoApplyParams_Effect* e
     effect->feedback = parameters->feedback;
     effect->mix = parameters->mix;
 }
-}   // namespace ns_BSDelayEffect_XAPO_DoApplyParams
 
 // @f4 0x141b04690
-namespace ns_BSOverdrive_XAPO_DoApplyParams {
 struct RangeSource
 {
     uint32_t unk00;
@@ -1035,7 +1032,6 @@ void BSOverdrive_XAPO_DoApplyParams(RangeTarget* target, const RangeSource* sour
     target->inverseSpan = 1.0f / span;
     target->ratio = *(const float*)&source->high / *(const float*)&source->low;
 }
-}   // namespace ns_BSOverdrive_XAPO_DoApplyParams
 
 // @f4 0x141b046e0
 namespace ns_BSStateVariableFilter_XAPO_DoApplyParams {
@@ -1437,7 +1433,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper
 
 // @f4 0x141b04af0
-namespace ns_BSDelayEffect_XAPO_Process {
 struct AudioProcessBuffer {
     float* samples;
     unsigned flags;
@@ -1476,7 +1471,6 @@ void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned inputCount, const A
         ++effect->cursor;
     }
 }
-}   // namespace ns_BSDelayEffect_XAPO_Process
 
 // @f4 0x141b05090
 namespace ns_BSStateVariableFilter_XAPO_Process {
@@ -1836,7 +1830,6 @@ void BSOverdrive_XAPO_ResetState()
 }
 
 // @f4 0x141b05640
-namespace ns_BSStateVariableFilter_XAPO_ResetState {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And38And40And48And50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 48) = 0;
@@ -1848,7 +1841,6 @@ void InitializeFields30And38And40And48And50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 96) = 0;
     *reinterpret_cast<uint64_t*>(fields + 104) = 0;
 }
-}   // namespace ns_BSStateVariableFilter_XAPO_ResetState
 
 // @f4 0x141b05670
 namespace ns_BSTHashMapBase_SetAt_BSCXAPOWrapper {

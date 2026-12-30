@@ -21,7 +21,6 @@ void cleanupLoadedObjecthkbFootIkGains() {
 }
 
 // @f4 0x141de8f90
-namespace ns_hkbFootIkGains_operator_new {
 class hkbFootIkGains {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -31,7 +30,6 @@ void * hkbFootIkGains::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbFootIkGains_operator_new
 
 // @f4 0x142b00ec0
 extern unsigned char hkbFootIkGainsClass_Members[];

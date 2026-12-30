@@ -657,7 +657,6 @@ uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* can
 }   // namespace ns_AiFormulas_lambda_cebdbe90_operator_call
 
 // @f4 0x14065e3b0
-namespace ns_ArrayPartitionRecursive_FollowerDist {
 struct FollowerEntry {
   void *follower;
   float distanceSquared, followDistance;
@@ -700,7 +699,6 @@ unsigned ArrayPartitionRecursive_FollowerDist(FollowerEntries &array, const Foll
                 sizeof(temporary));
   return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_FollowerDist
 
 // @f4 0x14065e680
 namespace ns_ActorValue_ForEachActorValue_lambda_785c366e {

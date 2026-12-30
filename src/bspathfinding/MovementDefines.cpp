@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x14255ab20
-namespace ns_Movement_MaxSpeeds_Write {
 class FloatSink {
 public:
     virtual void unk00();
@@ -24,10 +23,8 @@ void Movement_MaxSpeeds_Write(const float* values, FloatSink* sink)
         }
     }
 }
-}   // namespace ns_Movement_MaxSpeeds_Write
 
 // @f4 0x14255ab90
-namespace ns_Movement_MaxSpeeds_Read {
 class Source;
 
 class Source
@@ -47,7 +44,6 @@ void Movement_MaxSpeeds_Read(void* dest, Source* source)
         out += 4;
     }
 }
-}   // namespace ns_Movement_MaxSpeeds_Read
 
 // @f4 0x14255ac00
 namespace ns_Movement_TypeData_Write {
@@ -83,7 +79,6 @@ extern "C" void Movement_TypeData_Write(Cls* self, Vtbl** obj)
 }   // namespace ns_Movement_TypeData_Write
 
 // @f4 0x14255acb0
-namespace ns_Movement_TypeData_Read {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
@@ -130,10 +125,8 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
   return;
 
 }
-}   // namespace ns_Movement_TypeData_Read
 
 // @f4 0x14255ad60
-namespace ns_IdleThresholds_Write {
 struct IdleThresholds_Write_Struct {
     float unk00;
     float unk04;
@@ -158,10 +151,8 @@ extern "C" void IdleThresholds_Write(IdleThresholds_Write_Struct* self, IdleThre
     vtable = target->vtable;
     vtable->unk08(target, self->unk08);
 }
-}   // namespace ns_IdleThresholds_Write
 
 // @f4 0x14255adb0
-namespace ns_IdleThresholds_Read {
 struct Stream {
     virtual void Unused0();
     virtual void Transfer(void* value);
@@ -174,10 +165,8 @@ void IdleThresholds_Read(uint32_t* values, Stream* stream)
     stream->Transfer(values + 1);
     stream->Transfer(values + 2);
 }
-}   // namespace ns_IdleThresholds_Read
 
 // @f4 0x14255ae00
-namespace ns_BSPathingStreamRead_Read_Movement_MaxSpeeds {
 // Virtual-slot interface used by the walk below. The call site reads the
 // vfptr at +0 and dispatches through slot 1 (offset +8) with the element
 // pointer in the second argument.
@@ -198,7 +187,6 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
     }
     return true;
 }
-}   // namespace ns_BSPathingStreamRead_Read_Movement_MaxSpeeds
 
 // @f4 0x14255ae70
 namespace ns_BSPathingStreamWrite_Write_Movement_MaxSpeeds {

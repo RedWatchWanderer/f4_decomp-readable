@@ -196,7 +196,6 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 }   // namespace ns_BGSCharacterTint_Entries_SetEntryData
 
 // @f4 0x1402a5700
-namespace ns_BGSCharacterTint_Entry_GetMatchesTemplateDefault {
 struct TintValue
 {
     virtual void Destroy();
@@ -216,7 +215,6 @@ bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, co
         return true;
     return false;
 }
-}   // namespace ns_BGSCharacterTint_Entry_GetMatchesTemplateDefault
 
 // @f4 0x1402a5a80
 namespace ns_BGSCharacterTint_PaletteEntry_GetMatchesTemplateDefault {

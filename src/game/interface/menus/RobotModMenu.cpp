@@ -3258,7 +3258,6 @@ int StandIn::RobotModMenu_lambda_9291efe4_operator_call(void* self) {
 }   // namespace ns_RobotModMenu_lambda_9291efe4_operator_call
 
 // @f4 0x140bb16f0
-namespace ns_RobotModMenu_lambda_39a87ef5_operator_call {
 extern "C" {
     void RobotModMenu_lambda_6541e57d_operator_call(void* param_rcx);
 }
@@ -3273,7 +3272,6 @@ int32_t RobotModMenu_lambda_39a87ef5_operator_call(void* self, void* apAvailable
 
     return 1;
 }
-}   // namespace ns_RobotModMenu_lambda_39a87ef5_operator_call
 
 // @f4 0x140bb17b0
 namespace ns_RobotModMenu_lambda_8eacac76_operator_call {
@@ -6215,7 +6213,6 @@ bool BSTScatterTableKernel_GetAt_RobotModMenu(Table* t, Entry* entries, uint32_t
 }   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu
 
 // @f4 0x140bb3c60
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -6241,7 +6238,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_Robo
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu
 
 // @f4 0x140bb3cd0
 namespace ns_IsInArray_ActorCPMEvent_ArrayEqualFunctor {
@@ -7136,7 +7132,6 @@ FavoriteMissingComponentsConfirmCallback* FavoriteMissingComponentsConfirmCallba
 }   // namespace ns_FavoriteMissingComponentsConfirmCallback_scalar_deleting_dtor
 
 // @f4 0x140bb51a0
-namespace ns_RobotModMenu_scalar_deleting_dtor {
 extern "C" void RobotModMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -7156,7 +7151,6 @@ void *ObjectStub::RobotModMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_RobotModMenu_scalar_deleting_dtor
 
 // @f4 0x140bb51e0
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add {
@@ -7762,12 +7756,10 @@ uint32_t Object::ActorState_GetHeadTracking()
 }   // namespace ns_ActorState_GetHeadTracking
 
 // @f4 0x140bb5b40
-namespace ns_BuildABot_ModTreeNode_GetModsAvailable {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt30Positive(const uint32_t* fields) {
     return fields[12] > 0;
 }
-}   // namespace ns_BuildABot_ModTreeNode_GetModsAvailable
 
 // @f4 0x140bb5b50
 namespace ns_BSTScatterTableKernel_GetNewEntry_BuildABot {
@@ -7894,7 +7886,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2
 
 // @f4 0x140bb5c60
-namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -7905,7 +7896,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, ui
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu
 
 // @f4 0x140bb5c80
 namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2 {
@@ -7947,7 +7937,6 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatt
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator
 
 // @f4 0x140bb5cc0
-namespace ns_BSTScatterTableKernel_InitializeTable_BuildABot {
 struct ArrayObject
 {
     int32_t unk0;
@@ -7969,7 +7958,6 @@ void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** da
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BuildABot
 
 // @f4 0x140bb5ce0
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeyword_uint {
@@ -8275,7 +8263,6 @@ int BSTHashMapBase_QSize_BGSKeyword_uint(const int* bounds)
 }
 
 // @f4 0x140bb5fe0
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_QSize {
 struct ObjectWithValue38 {
   void *unk00;
   void *unk08;
@@ -8291,7 +8278,6 @@ struct ObjectWithValue38 {
 uint32_t ReadValue38(const ObjectWithValue38 *object) {
   return object->value38;
 }
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x140bb5ff0
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_uint {

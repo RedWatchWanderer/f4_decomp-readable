@@ -10,9 +10,7 @@
 #include <stddef.h>
 
 // @f4 0x141ba8a70
-namespace ns_NiQuaternion_ctor {
 struct Type { float x,y,z,w; Type(float a,float b,float c,float d); }; Type::Type(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
-}   // namespace ns_NiQuaternion_ctor
 
 // @f4 0x141ba8aa0
 namespace ns_NiQuaternion_ctor_NiPoint3 {
@@ -40,7 +38,6 @@ NiQuaternion::NiQuaternion(float fAngle, const NiPoint3& axis)
 }   // namespace ns_NiQuaternion_ctor_NiPoint3
 
 // @f4 0x141ba8b20
-namespace ns_NiQuaternion_operator_add {
 struct Vector4
 {
     float x;
@@ -61,13 +58,10 @@ Vector4 Vector4::NiQuaternion_operator_add(const Vector4& right) const
     };
     return sum;
 }
-}   // namespace ns_NiQuaternion_operator_add
 
 // @f4 0x141ba8b70
-namespace ns_NiQuaternion_operator_sub {
 struct Float4 { float x, y, z, w; Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4 operator-(const Float4& o) const; };
 Float4 Float4::operator-(const Float4& o) const { return Float4(x - o.x, y - o.y, z - o.z, w - o.w); }
-}   // namespace ns_NiQuaternion_operator_sub
 
 // @f4 0x141ba8bc0
 namespace ns_NiQuaternion_operator_sub_2 {
@@ -180,7 +174,6 @@ void Quaternion::NiQuaternion_Snap()
 }   // namespace ns_NiQuaternion_Snap
 
 // @f4 0x141ba96e0
-namespace ns_NiQuaternion_LoadBinary {
 class Stream_141ba96e0 {
 public:
     virtual void Unk00();
@@ -216,7 +209,6 @@ void NiQuaternion_LoadBinary(Values_141ba96e0* values, Loader_141ba96e0* loader)
     stream = loader->stream;
     stream->position += stream->Read(&values->fourth, 4);
 }
-}   // namespace ns_NiQuaternion_LoadBinary
 
 // @f4 0x141ba9790
 namespace ns_NiQuaternion_SaveBinary {

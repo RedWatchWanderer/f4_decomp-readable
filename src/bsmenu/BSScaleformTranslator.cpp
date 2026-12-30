@@ -4,7 +4,6 @@
 #include "types/BSStreamParserData.h"
 
 // @f4 0x1422e72f0
-namespace ns_BSScaleformTranslator_dtor {
 extern "C" void* BSScaleformTranslator_vftable;
 extern "C" void* Scaleform_GFx_State_vftable;
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS;
@@ -23,7 +22,6 @@ extern "C" void BSScaleformTranslator_dtor(BSScaleformTranslator* self)
     self->vtable = &Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(self);
 }
-}   // namespace ns_BSScaleformTranslator_dtor
 
 // @f4 0x1422e77a0
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -103,7 +101,6 @@ bool BSStreamParser<wchar_t>::BufferStream()
 }   // namespace ns_BSStreamParser_wchar_t_BufferStream
 
 // @f4 0x1422e7940
-namespace ns_BSStreamParser_wchar_t_EndParse {
 struct Object;
 struct Object2;
 
@@ -127,7 +124,6 @@ void BSStreamParser_wchar_t_EndParse(Object* apArg1)
     apArg1->m208->vf2();
     apArg1->m200 = 0;
 }
-}   // namespace ns_BSStreamParser_wchar_t_EndParse
 
 // @f4 0x1422e79d0
 namespace ns_BSStreamParser_wchar_t_GetToken {

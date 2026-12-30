@@ -47,7 +47,6 @@ BSSystemUtilitiesStrings& BSSystemUtilitiesStrings::QInstance()
 }   // namespace ns_BSSystemUtilitiesStrings_QInstance
 
 // @f4 0x14292d540
-namespace ns_BSSystemUtilitiesStrings_Initialize {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -61,7 +60,6 @@ void BSSystemUtilitiesStrings_Initialize(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_BSSystemUtilitiesStrings_Initialize
 
 // @f4 0x14292d550
 namespace ns_BSSystemUtilitiesStrings_Destroy {

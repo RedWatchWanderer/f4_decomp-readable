@@ -2120,7 +2120,6 @@ void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
 }
 
 // @f4 0x140565f60
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
@@ -2152,7 +2151,6 @@ bool BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(PointerArray* array, ui
     }
     return ok;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429d3aa0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot {

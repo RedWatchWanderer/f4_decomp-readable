@@ -1091,7 +1091,6 @@ void hkbStateMachine::generate(const hkbContext& context, const hkbGeneratorOutp
 }   // namespace ns_hkbStateMachine_generate
 
 // @f4 0x14189a160
-namespace ns_hkbStateMachine_canRecycleOutput {
 struct Obj
 {
     bool hkbStateMachine_canRecycleOutput();
@@ -1101,7 +1100,6 @@ bool Obj::hkbStateMachine_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbStateMachine_canRecycleOutput
 
 // @f4 0x14189a220
 namespace ns_hkbStateMachine_startEcho {
@@ -4646,7 +4644,6 @@ void hkbStateMachine_setStateInternal(Object* apArg1, int apArg2, unsigned char 
 }   // namespace ns_hkbStateMachine_setStateInternal
 
 // @f4 0x14189f280
-namespace ns_hkbStateMachine_addTransitionInternal {
 struct Rec72 {
   int m_a0, m_a1;
   int m_b0, m_b1;
@@ -4679,7 +4676,6 @@ Rec72 *hkbStateMachine_addTransitionInternal(void *unused, int i, int j, hkRefer
   if (q) q->addReference();
   return &r;
 }
-}   // namespace ns_hkbStateMachine_addTransitionInternal
 
 // @f4 0x14189f3c0
 namespace ns_hkbStateMachine_removeTransitionInternal {
@@ -4839,7 +4835,6 @@ void hkbStateMachine_updateTransitionIntervalsForTime(Table* table, float value)
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime
 
 // @f4 0x14189f910
-namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray {
 struct hkbStateMachineTransitionInfo
 {
     int enterEventId0;
@@ -4903,7 +4898,6 @@ void hkbStateMachine_89f910::updateTransitionIntervalsForEvent(int eventId, hkbS
         }
     }
 }
-}   // namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray
 
 // @f4 0x14189f9b0
 namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent {
@@ -7168,7 +7162,6 @@ void hkArray::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocat
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate
 
 // @f4 0x1418a26d0
-namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_clearAndDeallocate {
 
 // A 24-byte array element; its fields are not used here.
 struct hkArrayElement {
@@ -7183,7 +7176,6 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array, hkMemoryAllocato
 {
     array->_clearAndDeallocate(alloc);
 }
-}   // namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_clearAndDeallocate
 
 // @f4 0x1418a2720
 namespace ns_hkArrayBase_hkbStateMachine_TransitionInfoReference_clearAndDeallocate {
@@ -8363,7 +8355,6 @@ hkbTransitionEffect* hkbStateMachine::createTransitionEffect(const hkbContext& c
 }   // namespace ns_hkbStateMachine_createTransitionEffect
 
 // @f4 0x1418a3770
-namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEventProperty {
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
 struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value {
@@ -8397,7 +8388,6 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self,
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }
-}   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEventProperty
 
 // @f4 0x1418a37c0
 namespace ns_hkArray_expandOne_ProspectiveTransitionInfo {
@@ -8794,7 +8784,6 @@ int32_t* hkArray_reserveExactly_hkbStateMachine(hkArray64* self, int32_t* res, i
 }   // namespace ns_hkArray_reserveExactly_hkbStateMachine
 
 // @f4 0x1418a4120
-namespace ns_hkRefPtr_hkbStateMachine_EventPropertyArray_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class RefCountedObject
@@ -8833,7 +8822,6 @@ void hkRefPtr_hkbStateMachine_EventPropertyArray_setAndDontIncrementRefCount(Ref
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbStateMachine_EventPropertyArray_setAndDontIncrementRefCount
 
 // @f4 0x1418a4190
 namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_setSize {

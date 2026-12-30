@@ -180,7 +180,6 @@ void Umbra_Query_init_TomeCollection(void* buffer, void* collection)
 }   // namespace ns_Umbra_Query_init_TomeCollection
 
 // @f4 0x1428b85f0
-namespace ns_Umbra_Query_setGateStates {
 struct Umbra_Query_setGateStates_Block
 {
     uint8_t unk00[0x18];
@@ -194,7 +193,6 @@ void Umbra_Query_setGateStates(void* storage, void* const* value)
     Umbra_Query_setGateStates_Block* block = storage == NULL ? NULL : (Umbra_Query_setGateStates_Block*)(((uintptr_t)storage + 7) & ~(uintptr_t)7);
     block->value = v;
 }
-}   // namespace ns_Umbra_Query_setGateStates
 
 // @f4 0x1428b8990
 // Writes value + 1 at +0xa8 of the pointer rounded up to 8 bytes.

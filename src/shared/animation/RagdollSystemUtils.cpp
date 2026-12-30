@@ -11,7 +11,6 @@
 #include "shared/RegistryKey.h"
 
 // @f4 0x140821070
-namespace ns_RagdollSystemUtils_HasRagdollFunctor_operator_call {
 // src: reasoned name. An object tested through virtual slot 1.
 class SlotOneTested {
 public:
@@ -33,10 +32,8 @@ uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* 
     }
     return visitor->found == false;
 }
-}   // namespace ns_RagdollSystemUtils_HasRagdollFunctor_operator_call
 
 // @f4 0x1408210c0
-namespace ns_RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call {
 struct Object
 {
     virtual void v00();
@@ -60,10 +57,8 @@ int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Obje
         found = found || object->Check();
     return 1;
 }
-}   // namespace ns_RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call
 
 // @f4 0x140821110
-namespace ns_RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call {
 // src: reasoned name. An object tested through virtual slot 3.
 class SlotThreeTested {
 public:
@@ -87,7 +82,6 @@ uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisi
     }
     return 1;
 }
-}   // namespace ns_RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call
 
 // @f4 0x140821160
 namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call {
@@ -121,7 +115,6 @@ uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* f
 }   // namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call
 
 // @f4 0x140821190
-namespace ns_RagdollSystemUtils_ResetRagdollFunctor_operator_call {
 // src: reasoned name. An item whose virtual slot 6 is run by the visitor.
 class FlaggedVisitItem {
 public:
@@ -149,7 +142,6 @@ uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor*
     }
     return 1;
 }
-}   // namespace ns_RagdollSystemUtils_ResetRagdollFunctor_operator_call
 
 // @f4 0x1408211c0
 namespace ns_RagdollSystemUtils_InitRagdollFunctor_operator_call {
@@ -217,7 +209,6 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunct
 }   // namespace ns_RagdollSystemUtils_UpdateRagdollConstraints_operator_call
 
 // @f4 0x140821220
-namespace ns_RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call {
 // src: reasoned name. An object whose virtual at slot 0xc (+0x60) takes a mode byte.
 class ModeTarget {
 public:
@@ -254,7 +245,6 @@ uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operato
     }
     return 1;
 }
-}   // namespace ns_RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call
 
 // @f4 0x140821250
 namespace ns_RagdollSystemUtils_ChangeMotionOnAttachments_operator_call {
@@ -524,7 +514,6 @@ uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor
 }   // namespace ns_RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call
 
 // @f4 0x1408213b0
-namespace ns_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call {
 class QueryVisitor;
 
 // src: reasoned name. An object asked through its virtual at slot 0x11 (+0x88) to fill in the visitor's result.
@@ -571,10 +560,8 @@ bool QueryVisitor::RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_cal
     }
     return result == 0;
 }
-}   // namespace ns_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call
 
 // @f4 0x1408213f0
-namespace ns_RagdollSystemUtils_RagdollInstanceCreated_operator_call {
 class OfferedValue;
 
 // src: reasoned name. An object whose virtual at slot 0x12 (+0x90) is offered the visitor's value.
@@ -619,7 +606,6 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
     }
     return 1;
 }
-}   // namespace ns_RagdollSystemUtils_RagdollInstanceCreated_operator_call
 
 // @f4 0x140821430
 namespace ns_RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call {

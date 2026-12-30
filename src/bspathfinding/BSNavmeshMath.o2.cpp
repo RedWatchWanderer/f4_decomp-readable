@@ -463,7 +463,6 @@ bool BSNavmeshMath::Find2DIntersection(const NiPoint3A& arSegmentAStart, const N
 
 
 // @f4 0x1424c7180
-namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint2 {
 struct NavPoint2 {
     float x, y;
 
@@ -522,7 +521,6 @@ void BSNavmeshMath_ClosestPointOnSegmentToLine(const NavPoint2& a, const NavPoin
         result = intersection;
     }
 }
-}   // namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint2
 
 // @f4 0x1424c7fb0
 namespace ns_BSNavmeshMath_CheckSegmentsOverlap_float {
@@ -636,7 +634,6 @@ bool BSNavmeshMath::DoCircleAndSegmentIntersect(const NiPoint3& aCircleCenter, f
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1424c8a80
-namespace ns_BSNavmeshMath_CircleSegmentIntersection {
 struct CirclePoint {
   float x, y, z;
   CirclePoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -743,7 +740,6 @@ bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const Cir
   }
   return hit;
 }
-}   // namespace ns_BSNavmeshMath_CircleSegmentIntersection
 
 // @f4 0x1424c9220
 namespace BSRandom {

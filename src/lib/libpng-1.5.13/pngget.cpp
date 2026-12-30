@@ -43,7 +43,6 @@ void* png_get_rowbytes(Object* object, Object* source)
 }   // namespace ns_png_get_rowbytes
 
 // @f4 0x142465700
-namespace ns_png_get_rows {
 struct Source
 {
     uint8_t unknown000[0x130];
@@ -56,7 +55,6 @@ void* png_get_rows(void* object, Source* source)
         return source->unknown130;
     return nullptr;
 }
-}   // namespace ns_png_get_rows
 
 // @f4 0x142465720
 namespace ns_png_get_image_width {
@@ -81,7 +79,6 @@ unsigned int png_get_image_width(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_png_get_image_width
 
 // @f4 0x142465730
-namespace ns_png_get_image_height {
 struct Owner;
 struct Record {
     uint32_t unk00;
@@ -95,7 +92,6 @@ uint32_t png_get_image_height(const Owner* owner, const Record* record) {
     }
     return 0;
 }
-}   // namespace ns_png_get_image_height
 
 // @f4 0x142465750
 namespace ns_png_get_bit_depth {
@@ -130,7 +126,6 @@ uint8_t png_get_color_type(void* object, Object* source)
 }   // namespace ns_png_get_color_type
 
 // @f4 0x142465790
-namespace ns_png_get_filter_type {
 struct Data
 {
     uint8_t unknown000[0x27];
@@ -143,7 +138,6 @@ uint8_t png_get_filter_type(void* object, Data* data)
         return data->unknown027;
     return 0;
 }
-}   // namespace ns_png_get_filter_type
 
 // @f4 0x1424657b0
 namespace ns_png_get_interlace_type {
@@ -413,7 +407,6 @@ uint64_t png_get_gAMA(int64_t argument1,int64_t argument2,double *argument3)
 }
 
 // @f4 0x142466390
-namespace ns_png_get_sRGB {
 // Second param: flag dword at +0x08, byte field at +0x38.
 struct P2_152 {
     char pad1[8];           // Q4 debt (0x00-0x07)
@@ -430,10 +423,8 @@ int png_get_sRGB(void* p1, P2_152* p2, uint32_t* p3)
     }
     return 0;
 }
-}   // namespace ns_png_get_sRGB
 
 // @f4 0x1424663c0
-namespace ns_png_get_iCCP {
 struct ObservedLayout2 {
     uint8_t unknown0[8];
     uint32_t field8;
@@ -485,10 +476,8 @@ uint32_t png_get_iCCP(uint64_t arg1, const ObservedLayout2* typed2, uint64_t arg
         return 0;
     }
 }
-}   // namespace ns_png_get_iCCP
 
 // @f4 0x142466430
-namespace ns_png_get_sPLT {
 // Stand-in for the large record read by the accessors in this block; fields sit at the
 // offsets the machine code uses. // src: reasoned name
 struct UnkRecord {
@@ -538,7 +527,6 @@ uint32_t png_get_sPLT(void* owner, UnkRecord* record, uint64_t* out)
     *out = record->handle;
     return record->formId;
 }
-}   // namespace ns_png_get_sPLT
 
 // @f4 0x142466460
 uint32_t png_get_hIST(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -664,7 +652,6 @@ unsigned int png_get_IHDR(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, 
 }   // namespace ns_png_get_IHDR
 
 // @f4 0x142466760
-namespace ns_png_get_sCAL {
 extern "C" double __cdecl atof(const char* text);
 
 struct NumericRangeInfo {
@@ -689,7 +676,6 @@ uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType
     *maxValue = atof(info->maxText);
     return 0x4000;
 }
-}   // namespace ns_png_get_sCAL
 
 // @f4 0x1424668a0
 uint32_t png_get_sBIT(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -910,7 +896,6 @@ uint32_t ReadDwordAt474OrZero(const uint32_t* fields) {
 }
 
 // @f4 0x142466a50
-namespace ns_png_get_chunk_malloc_max {
 // png_get_chunk_malloc_max: returns a stored pointer from the object, or null when the
 // object pointer itself is null. The field lives at byte offset 0x478.
 struct UnknownObject {
@@ -921,7 +906,6 @@ struct UnknownObject {
 void* png_get_chunk_malloc_max(UnknownObject* object) {
     return object ? object->storedPointer : nullptr;
 }
-}   // namespace ns_png_get_chunk_malloc_max
 
 // @f4 0x142466a60
 namespace ns_png_get_io_state {

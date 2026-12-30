@@ -24,7 +24,6 @@
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_NiLookAtInterpolator_Update_NiQuatTransform {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -305,7 +304,6 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_NiQuatTransform
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

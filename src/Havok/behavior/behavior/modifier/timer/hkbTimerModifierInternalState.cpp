@@ -30,7 +30,6 @@ hkbTimerModifierInternalState* hkbTimerModifier_createInternalState()
 }   // namespace ns_hkbTimerModifier_createInternalState
 
 // @f4 0x141fd4420
-namespace ns_hkbTimerModifier_getInternalState {
 // hkbTimerModifier virtual function slot 17. Copies a 32-bit field to the event output.
 struct OutputEvent {
     int unk00;
@@ -48,7 +47,6 @@ struct TimerModifier {
 void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* out) {
     out->value = self->unk70;
 }
-}   // namespace ns_hkbTimerModifier_getInternalState
 
 // @f4 0x141fd4430
 // hkbTimerModifier::setInternalState(hkReferencedObject const& internalStateIn)
@@ -60,7 +58,6 @@ void hkbTimerModifier_setInternalState(void* this_ptr, const void* internalState
 }
 
 // @f4 0x141fd4440
-namespace ns_hkbTimerModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -77,7 +74,6 @@ Object* hkbTimerModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbTimerModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbTimerModifierInternalState_ctor
 
 // @f4 0x141fd4460
 namespace ns_hkbTimerModifierInternalState_operator_new {

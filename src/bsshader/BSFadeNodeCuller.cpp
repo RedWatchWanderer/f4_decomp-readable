@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1428844e0
-namespace ns_BSFadeNodeCuller_Process_NiCamera {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -15,7 +14,6 @@ struct UnkObject {
 void BSFadeNodeCuller_Process(UnkObject* self, void* value) {
     self->unk18 = value;
 }
-}   // namespace ns_BSFadeNodeCuller_Process_NiCamera
 
 // @f4 0x142b4e210
 struct TypeRegistration;

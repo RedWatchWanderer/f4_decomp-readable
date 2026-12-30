@@ -178,7 +178,6 @@ void XmlPrologStateInitExternalEntity(Block* block)
 }   // namespace ns_XmlPrologStateInitExternalEntity
 
 // @f4 0x14244de50
-namespace ns_prolog1 {
 extern "C" {
 extern const char str_DOCTYPE[];  // "DOCTYPE"
 void doctype0();
@@ -224,10 +223,8 @@ int prolog1(__int64* out, int code, __int64 a3, __int64 a4, __int64 a5)
     }
     return xmlrole_common(out, code);
 }
-}   // namespace ns_prolog1
 
 // @f4 0x14244e0d0
-namespace ns_XmlPrologStateInit {
 void create_node();
 
 struct Slot {
@@ -247,4 +244,3 @@ void Slot::XmlPrologStateInit()
     handler = create_node;
     memset(&count, 0, 4);
 }
-}   // namespace ns_XmlPrologStateInit

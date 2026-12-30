@@ -377,7 +377,6 @@ uint32_t GetFunctorTypeID(const ResurrectFunctor*)
 }   // namespace ns_GameScript_ResurrectFunctor_GetType
 
 // @f4 0x1413a0600
-namespace ns_BSScript_NativeFunction0_Actor_int_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0600
 {
@@ -399,10 +398,8 @@ bool BSScript_NativeFunction0_Actor_int_HasStub(const NativeFunctionState0600* f
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_int_HasStub
 
 // @f4 0x1413a0610
-namespace ns_BSScript_NativeFunction0_Actor_unsigned_int_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0610
 {
@@ -424,10 +421,8 @@ bool BSScript_NativeFunction0_Actor_unsigned_int_HasStub(const NativeFunctionSta
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_unsigned_int_HasStub
 
 // @f4 0x1413a0620
-namespace ns_BSScript_NativeFunction0_Actor_float_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0620
 {
@@ -449,10 +444,8 @@ bool BSScript_NativeFunction0_Actor_float_HasStub(const NativeFunctionState0620*
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_float_HasStub
 
 // @f4 0x1413a0630
-namespace ns_BSScript_NativeFunction0_Actor_Actor_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0630
 {
@@ -474,10 +467,8 @@ bool BSScript_NativeFunction0_Actor_Actor_HasStub(const NativeFunctionState0630*
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_Actor_HasStub
 
 // @f4 0x1413a0640
-namespace ns_BSScript_NativeFunction0_Actor_TESFaction_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0640
 {
@@ -499,10 +490,8 @@ bool BSScript_NativeFunction0_Actor_TESFaction_HasStub(const NativeFunctionState
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESFaction_HasStub
 
 // @f4 0x1413a0650
-namespace ns_BSScript_NativeFunction0_Actor_TESNPC_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0650
 {
@@ -524,10 +513,8 @@ bool BSScript_NativeFunction0_Actor_TESNPC_HasStub(const NativeFunctionState0650
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESNPC_HasStub
 
 // @f4 0x1413a0660
-namespace ns_BSScript_NativeFunction0_Actor_TESObjectARMO_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0660
 {
@@ -549,10 +536,8 @@ bool BSScript_NativeFunction0_Actor_TESObjectARMO_HasStub(const NativeFunctionSt
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESObjectARMO_HasStub
 
 // @f4 0x1413a0670
-namespace ns_BSScript_NativeFunction0_Actor_TESObjectREFR_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0670
 {
@@ -574,10 +559,8 @@ bool BSScript_NativeFunction0_Actor_TESObjectREFR_HasStub(const NativeFunctionSt
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESObjectREFR_HasStub
 
 // @f4 0x1413a0680
-namespace ns_BSScript_NativeFunction0_Actor_TESPackage_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0680
 {
@@ -599,10 +582,8 @@ bool BSScript_NativeFunction0_Actor_TESPackage_HasStub(const NativeFunctionState
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESPackage_HasStub
 
 // @f4 0x1413a0690
-namespace ns_BSScript_NativeFunction0_Actor_TESRace_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState0690
 {
@@ -624,10 +605,8 @@ bool BSScript_NativeFunction0_Actor_TESRace_HasStub(const NativeFunctionState069
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_TESRace_HasStub
 
 // @f4 0x1413a06a0
-namespace ns_BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState06A0
 {
@@ -649,10 +628,8 @@ bool BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_HasStub(const Na
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_HasStub
 
 // @f4 0x1413a06b0
-namespace ns_BSScript_NativeFunction0_Actor_void_HasStub {
 // The part of a script native-function wrapper this override looks at.
 struct NativeFunctionState06B0
 {
@@ -674,7 +651,6 @@ bool BSScript_NativeFunction0_Actor_void_HasStub(const NativeFunctionState06B0* 
 {
     return function->boundObject != 0;
 }
-}   // namespace ns_BSScript_NativeFunction0_Actor_void_HasStub
 
 // @f4 0x1413a06c0
 namespace ns_BSScript_NativeFunction0_Actor_bool_HasStub {
@@ -1487,34 +1463,27 @@ bool BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_HasStub(At
 }   // namespace ns_BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_HasStub
 
 // @f4 0x1413a0a20
-namespace ns_GameScript_AttachAshPileFunctor_IsLatent {
 // Always false (a trivial override).
 bool GameScript_AttachAshPileFunctor_IsLatent()
 {
     return false;
 }
-}   // namespace ns_GameScript_AttachAshPileFunctor_IsLatent
 
 // @f4 0x1413a0a30
-namespace ns_GameScript_MoveToPackLocFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_MoveToPackLocFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_MoveToPackLocFunctor_IsLatent
 
 // @f4 0x1413a0a40
-namespace ns_GameScript_ResurrectFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_ResurrectFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_ResurrectFunctor_IsLatent
 
 // @f4 0x1413a0a50
-namespace ns_BSScript_SelfTraits_Actor_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_Actor_IsValid();
@@ -1526,7 +1495,6 @@ bool NiObject::BSScript_SelfTraits_Actor_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_Actor_IsValid
 
 // @f4 0x1413a0a60
 namespace ns_BSTSingletonSDM_KillSDM_PathingCallbackMgr {
@@ -7690,7 +7658,6 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_QTypeInfo(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_QTypeInfo
 
 // @f4 0x1413a46b0
-namespace ns_BSScript_ArrayWrapper_Actor_QVariable {
 void BSScript_Variable_Assign(void* a, void* b);
 
 struct Entry
@@ -7707,7 +7674,6 @@ Entry* BSScript_ArrayWrapper_Actor_QVariable(void* self, Entry* entry)
     BSScript_Variable_Assign(entry, self);
     return entry;
 }
-}   // namespace ns_BSScript_ArrayWrapper_Actor_QVariable
 
 // @f4 0x1413a4700
 namespace ns_BSScript_TypeTraits_SpellItem_TypeMatches_BGSActorBindings {
@@ -8309,7 +8275,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActorBindings
 
 // @f4 0x142ad5dd0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActorBindings {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8317,7 +8282,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActorBindings
 
 // @f4 0x142ad5de0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -8443,7 +8407,6 @@ void init_DEG_1_BGSActorBindings()
 }   // namespace ns_init_DEG_1_BGSActorBindings
 
 // @f4 0x142ad5ef0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActorBindings {
 extern unsigned char EmptyIdentifierSC_BGSActorBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8451,7 +8414,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSActorBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSActorBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActorBindings
 
 // @f4 0x142ad5f00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSActorBindings {
@@ -8672,7 +8634,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSActorBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSActorBindings
 
 // @f4 0x142bf83a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActorBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -8687,7 +8648,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActorBindings
 
 // @f4 0x142bf8400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings {

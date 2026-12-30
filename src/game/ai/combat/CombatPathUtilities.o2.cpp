@@ -11401,7 +11401,6 @@ void CombatPathingGoalPolicyFollow_dtor(Object* apThis)
 }   // namespace ns_CombatPathingGoalPolicyFollow_dtor
 
 // @f4 0x141211c00
-namespace ns_CombatPathingSolution_operator_assign {
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*, void*);
 
 void* CombatPathingSolution_operator_assign(void* apArg1, void* apArg2)
@@ -11411,7 +11410,6 @@ void* CombatPathingSolution_operator_assign(void* apArg1, void* apArg2)
     *(int32_t*)((uint8_t*)apArg1 + 8) = value;
     return apArg1;
 }
-}   // namespace ns_CombatPathingSolution_operator_assign
 
 // @f4 0x141211fd0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilit {

@@ -44,7 +44,6 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 
 // @f4 0x140029fb0
-namespace ns_BGSSceneFillerData_LoadGame {
 struct ActorRecordFields {
     uint32_t actorHandle;
     float angle;
@@ -61,7 +60,6 @@ void ReadActorRecordFields(ActorRecordFields* record, void* reader) {
     AITimeStamp_LoadGame(&record->angle, reader);
     BGSLoadGameBuffer_LoadDataEndian(reader, &record->flags, 1, 1);
 }
-}   // namespace ns_BGSSceneFillerData_LoadGame
 
 // @f4 0x14002a000
 // Does nothing (an empty override or callback).
@@ -531,7 +529,6 @@ void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x14002a890
-namespace ns_AITimeStamp_ElapsedTime {
 struct Object;
 
 struct Object
@@ -546,7 +543,6 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 
 	return AITimer_fTimer - apThis->f0;
 }
-}   // namespace ns_AITimeStamp_ElapsedTime
 
 // @f4 0x14002a8a0
 int64_t FUN_0(const int64_t* first, const int64_t* last)
@@ -555,14 +551,12 @@ int64_t FUN_0(const int64_t* first, const int64_t* last)
 }
 
 // @f4 0x14002a8d0
-namespace ns_Actor_GetWasInFrustum {
 struct Obj {
     char m_pad_0x0[0x2d0];
     unsigned m_value;
 };
 
 unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_value >> 21) & 1; }
-}   // namespace ns_Actor_GetWasInFrustum
 
 // @f4 0x14002a8e0
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {

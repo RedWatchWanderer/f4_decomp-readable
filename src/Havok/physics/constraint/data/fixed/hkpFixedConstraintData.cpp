@@ -85,7 +85,6 @@ void hkpFixedConstraintData::setInWorldSpace(hkTransformf const & bodyATransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14192b6f0
-namespace ns_hkpFixedConstraintData_getType {
 struct Obj
 {
     int hkpFixedConstraintData_getType();
@@ -95,7 +94,6 @@ int Obj::hkpFixedConstraintData_getType()
 {
     return 0x17;
 }
-}   // namespace ns_hkpFixedConstraintData_getType
 
 // @f4 0x14192b700
 namespace ns_hkpFixedConstraintData_isValid {
@@ -253,7 +251,6 @@ uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(Object* obj)
 }   // namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex
 
 // @f4 0x14192b7d0
-namespace ns_hkpFixedConstraintData_setSolvingMethod {
 struct StateObject
 {
     char pad00[0xb2];
@@ -277,7 +274,6 @@ void hkpFixedConstraintData_setSolvingMethod(StateObject* object, int mode)
         object->unkC2 = 0;
     }
 }
-}   // namespace ns_hkpFixedConstraintData_setSolvingMethod
 
 // @f4 0x14192b800
 namespace ns_hkpFixedConstraintData_getInertiaStabilizationFactor {

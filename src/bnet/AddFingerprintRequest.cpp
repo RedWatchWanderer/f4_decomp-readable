@@ -8,7 +8,6 @@
 #include "shared/Input.h"
 
 // @f4 0x142655f30
-namespace ns_bnet_AddFingerprintRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -34,10 +33,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_AddFingerprintRequest_dtor
 
 // @f4 0x142656010
-namespace ns_bnet_AddFingerprintRequest_ApplyResponse {
 struct Target
 {
     uint8_t field_0[0x18];
@@ -79,10 +76,8 @@ void* bnet_AddFingerprintRequest_ApplyResponse(Owner* owner, void* output, Input
     }
     return output;
 }
-}   // namespace ns_bnet_AddFingerprintRequest_ApplyResponse
 
 // @f4 0x1426560b0
-namespace ns_bnet_AddFingerprintRequest_GetAdditionalInfo {
 struct AddFingerprintRequest;
 struct Object2;
 
@@ -127,4 +122,3 @@ const char* bnet_AddFingerprintRequest_GetAdditionalInfo(AddFingerprintRequest* 
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_AddFingerprintRequest_GetAdditionalInfo

@@ -1229,7 +1229,6 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceMa
 }
 
 // @f4 0x140264f30
-namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1263,7 +1262,6 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceM
 
     return self;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2
 
 // @f4 0x140265000
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DebrisInstanceGroup {
@@ -1543,11 +1541,9 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisInstanceGroup(void*, void* bl
 }
 
 // @f4 0x140265380
-namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_DestructItems {
 class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
 struct RefPtrArray { void* owner; RefCounted** data; void ReleaseRange(uint32_t index, uint32_t count); };
 void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p = data + index; for (uint32_t i = 0; i < count; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1402653d0
 namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup {
@@ -1585,7 +1581,6 @@ bool BSTHashMapBase_GetAt_DebrisInstanceGroup(MapOwner* owner, const uint64_t* k
 }   // namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup
 
 // @f4 0x140265430
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2 {
 // Chain entry of a 64-bit keyed scatter table: key, mapped value and the next entry in the bucket chain.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1621,7 +1616,6 @@ ScatterTableEntry64* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_Ni
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2
 
 // @f4 0x140265490
 namespace ns_BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup {
@@ -1778,14 +1772,12 @@ void* BSTScatterTableEntry_QKey_DebrisInstanceGroup(void* value)
 }
 
 // @f4 0x140265610
-namespace ns_NVFlex_DebrisInstanceNode_QKey {
 struct Obj {
     char m_pad_0x0[0x140];
     void* m_value;
 };
 
 void* NVFlex_DebrisInstanceNode_QKey(Obj* self) { return self->m_value; }
-}   // namespace ns_NVFlex_DebrisInstanceNode_QKey
 
 // @f4 0x140265620
 // src: reasoned name

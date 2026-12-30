@@ -4414,14 +4414,11 @@ extern "C" void* TESObjectWEAP_GetFastEquipSound(TargetStruct* self, ParamStruct
 }   // namespace ns_TESObjectWEAP_GetFastEquipSound
 
 // @f4 0x140f8bdf0
-namespace ns_PipboyManager_GetItemAnimOnClose {
 // PipboyManager_GetItemAnimOnClose: qword field getter at far offset 0x1b0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long PipboyManager_GetItemAnimOnClose(void* self) { return *(long long*)((char*)self + 0x1b0); }
-}   // namespace ns_PipboyManager_GetItemAnimOnClose
 
 // @f4 0x140f8be00
-namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256 {
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor,BSFixedString>>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry {
     void* key;
@@ -4456,7 +4453,6 @@ BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBS
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256
 
 // @f4 0x140f8bee0
 namespace ns_ActorValue_QBOW_SPEED_BONUS {
@@ -4628,7 +4624,6 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(FixedScatterTable* table,
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2
 
 // @f4 0x140f8c2a0
-namespace ns_ActorState_SetReloading {
 extern "C" void ActorState_SetGunState(void* self, uint32_t size, uint8_t flag);
 
 extern "C" void ActorState_SetReloading(void* self, uint8_t flag)
@@ -4640,10 +4635,8 @@ extern "C" void ActorState_SetReloading(void* self, uint8_t flag)
     Func fn = reinterpret_cast<Func>(vtable[0x130 / 8]);
     fn(self, saved);
 }
-}   // namespace ns_ActorState_SetReloading
 
 // @f4 0x142ab34a0
-namespace ns_init_CombatEventT_CombatMotionStateChangeEvent_uiEventID_AnimationEventHandlers {
 extern "C" uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern "C" uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
@@ -4656,7 +4649,6 @@ extern "C" uint32_t init_CombatEventT_CombatMotionStateChangeEvent_uiEventID_Ani
 
     return value;
 }
-}   // namespace ns_init_CombatEventT_CombatMotionStateChangeEvent_uiEventID_AnimationEventHandlers
 
 // @f4 0x142ab34c0
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers {
@@ -4693,7 +4685,6 @@ void init_DEG_1_AnimationEventHandlers()
 }   // namespace ns_init_DEG_1_AnimationEventHandlers
 
 // @f4 0x142ab3510
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers {
 extern unsigned char EmptyIdentifierSC_AnimationEventHandlers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4701,7 +4692,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationEventHandlers, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers
 
 // @f4 0x142ab3520
 namespace ns_init_FlavorIdleFilterIndexStrSC {
@@ -4809,7 +4799,6 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers
 
 // @f4 0x142be7300
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationEventHandlers {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4824,7 +4813,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationEventHandlers
 
 // @f4 0x142be73e0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers {

@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x141b00f54
-namespace ns_CXAPOBase_GetRegistrationProperties {
 struct RegistrationProperties {
     uint8_t unk00[0x42c];
 };
@@ -29,7 +28,6 @@ int32_t CXAPOBase_GetRegistrationProperties(Object* self, RegistrationProperties
     }
     return status;
 }
-}   // namespace ns_CXAPOBase_GetRegistrationProperties
 
 // @f4 0x141b00fe8
 extern "C" float (__stdcall *imp_floorf)(float);
@@ -40,7 +38,6 @@ float NORMANG(float angle)
 }
 
 // @f4 0x141b01690
-namespace ns_CXAPOParametersBase_dtor {
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void* memory);
 
 struct TaskBuffer {
@@ -58,4 +55,3 @@ void CXAPOParametersBase_dtor(TaskBuffer* self)
         self->memory = 0;
     }
 }
-}   // namespace ns_CXAPOParametersBase_dtor

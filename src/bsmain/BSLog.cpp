@@ -17,7 +17,6 @@
 #include "types/BSLog.h"
 
 // @f4 0x141cf37d0
-namespace ns_localtime_s {
 extern void (*imp_localtime64_s)(void);
 
 void localtime_s(void)
@@ -25,7 +24,6 @@ void localtime_s(void)
     imp_localtime64_s();
     return;
 }
-}   // namespace ns_localtime_s
 
 // @f4 0x141cf37e0
 extern void (*imp_time64)(void);
@@ -667,7 +665,6 @@ namespace {
 }   // namespace ns_PathConcat
 
 // @f4 0x141cf4ac0
-namespace ns_CreateFolderAndParents {
 extern "C" {
     typedef errno_t (*StrcpyS)(char *, size_t, const char *);
     typedef errno_t (*SplitpathS)(const char *, char *, size_t, char *, size_t, char *, size_t, char *, size_t);
@@ -709,7 +706,6 @@ bool CreateFolderAndParents(const char *path)
     }
     return r;
 }
-}   // namespace ns_CreateFolderAndParents
 
 // @f4 0x141cf4c40
 namespace ns_WriteToFile {

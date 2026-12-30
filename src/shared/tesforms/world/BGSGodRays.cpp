@@ -486,7 +486,6 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteObjectFormFactory_BGSGodRays_157_1
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140374260
-namespace ns_BGSGodRays_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -513,7 +512,6 @@ void* BGSGodRays_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BGSGodRays_scalar_deleting_dtor
 
 // @f4 0x1403742d0
 namespace ns_BGSGodRays_GodRaysData_Clear {
@@ -649,7 +647,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectT
 }
 
 // @f4 0x1429cab10
-namespace ns_init_sGodRaysFactory {
 extern void* sGodRaysFactory;
 extern void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -662,4 +659,3 @@ void init_sGodRaysFactory()
 	sGodRaysFactory = ConcreteObjectFormFactory_BGSGodRays_157_125_6_vftable;
 	atexit_atonexit(atexit_sGodRaysFactory);
 }
-}   // namespace ns_init_sGodRaysFactory

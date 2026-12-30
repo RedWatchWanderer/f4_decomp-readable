@@ -7,7 +7,6 @@
 #include <windows.h>
 
 // @f4 0x1417e29a0
-namespace ns_hkTagfileReader_detectFormat {
 // src: PC_PDB_2019 0x1417e29a0
 
 struct hkEnum_int {
@@ -66,4 +65,3 @@ hkEnum_int* hkTagfileReader_detectFormat(hkEnum_int* result, hkStreamReader* str
     result->m_storage = 1;
     return result;
 }
-}   // namespace ns_hkTagfileReader_detectFormat

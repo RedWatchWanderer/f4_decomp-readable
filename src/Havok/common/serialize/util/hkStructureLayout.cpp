@@ -68,7 +68,6 @@ void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass
 }
 
 // @f4 0x1417fa330
-namespace ns_getLayoutAlignment {
 
 const hkClass& hkClassMember_getStructClass(const hkClassMember& member);   // hkClassMember::getStructClass
 
@@ -141,10 +140,8 @@ int getLayoutAlignment(const hkClassMember& member, hkClassMember::Type memType,
     }
     return align;
 }
-}   // namespace ns_getLayoutAlignment
 
 // @f4 0x1417fa4a0
-namespace ns_s_setOffset {
 struct Obj
 {
     char pad[30];
@@ -155,7 +152,6 @@ void s_setOffset(Obj* p, short v)
 {
     p->f = v;
 }
-}   // namespace ns_s_setOffset
 
 // @f4 0x1417fa8b0
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor {
@@ -253,7 +249,6 @@ void hkArrayBase_hkClass_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc,
 }   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2
 
 // @f4 0x1417fa9d0
-namespace ns_hkArrayBase_hkClass_reserve_hkStructureLayout {
 struct HashSlot;
 struct HashTable;
 
@@ -287,7 +282,6 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* tab
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkClass_reserve_hkStructureLayout
 
 // @f4 0x1417faa20
 namespace ns_hkArrayBase_hkClass_spliceInto {

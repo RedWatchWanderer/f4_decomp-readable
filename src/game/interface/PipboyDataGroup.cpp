@@ -170,7 +170,6 @@ void Object::PipboyDataGroup_DispatchChanges()
 }   // namespace ns_PipboyDataGroup_DispatchChanges
 
 // @f4 0x140c051b0
-namespace ns_Find_PipboyValueChangedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -185,7 +184,6 @@ int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, v
     }
     return index;
 }
-}   // namespace ns_Find_PipboyValueChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140c05200
 namespace ns_Find_BSTEventSink_PipboyValueChangedEvent {

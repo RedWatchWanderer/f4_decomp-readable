@@ -19,11 +19,9 @@ void finishLoadedObjecthkQTransform() {
 }
 
 // @f4 0x141de8bb0
-namespace ns_cleanupLoadedObjecthkQTransform {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkQTransform() {
 }
-}   // namespace ns_cleanupLoadedObjecthkQTransform
 
 // @f4 0x141de8bc0
 namespace ns_hkQTransform_ctor {
@@ -38,7 +36,6 @@ hkQTransform::hkQTransform(class hkFinishLoadedObjectFlag)
 }   // namespace ns_hkQTransform_ctor
 
 // @f4 0x141de8bd0
-namespace ns_hkQTransformf_ctor {
 struct Obj
 {
     void* hkQTransformf_ctor();
@@ -48,7 +45,6 @@ void* Obj::hkQTransformf_ctor()
 {
     return this;
 }
-}   // namespace ns_hkQTransformf_ctor
 
 // @f4 0x141de8be0
 namespace ns_hkQTransform_operator_new {

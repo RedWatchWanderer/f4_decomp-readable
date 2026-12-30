@@ -139,7 +139,6 @@ const ClassNode* HashSetBase<ClassNode, ClassNode::NodeHashF, ClassNode::NodeAlt
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint
 
 // @f4 0x142314210
-namespace ns_Scaleform_StringHashLH_GetAlt_uint {
 extern "C" void* Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint(void* self, void* arg2);
 
 // src: reasoned name
@@ -162,7 +161,6 @@ bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* key, uint32_t* out)
 
     return false;
 }
-}   // namespace ns_Scaleform_StringHashLH_GetAlt_uint
 
 // @f4 0x142314250
 namespace ns_Scaleform_HashSetBase_Set_uint {
@@ -599,7 +597,6 @@ Object* Scaleform_GFx_PlaceObjectTag_ctor(Object* apThis)
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_ctor
 
 // @f4 0x142314620
-namespace ns_Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor {
 // The initialised object.  src: reasoned name
 struct InitialisedObject {
     uint8_t m_pad000[0x10];
@@ -639,10 +636,8 @@ InitialisedObject* Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor(Initialis
 
     return self;
 }
-}   // namespace ns_Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor
 
 // @f4 0x142314660
-namespace ns_Scaleform_GFx_TimelineSnapshot_SourceTags_ctor {
 struct Object_142314660
 {
     Object_142314660* Scaleform_GFx_TimelineSnapshot_SourceTags_ctor();
@@ -659,7 +654,6 @@ Object_142314660* Object_142314660::Scaleform_GFx_TimelineSnapshot_SourceTags_ct
     }
     return this;
 }
-}   // namespace ns_Scaleform_GFx_TimelineSnapshot_SourceTags_ctor
 
 // @f4 0x142314690
 namespace ns_Scaleform_GFx_SpriteDef_ctor {
@@ -771,7 +765,6 @@ VMType* initializeVMType(VMType* self)
 }   // namespace ns_Scaleform_GFx_TimelineIODef_ctor
 
 // @f4 0x142314750
-namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor {
 void Scaleform_Render_Cxform_ctor(void* object);
 
 struct Settings_142314750
@@ -814,7 +807,6 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
 
     return self;
 }
-}   // namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor
 
 // @f4 0x142314820
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -3287,7 +3279,6 @@ unsigned __int64 Scaleform_GFx_LoadProcess_GetFileURL(Object* apThis)
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetFileURL
 
 // @f4 0x142316510
-namespace ns_Scaleform_GFx_SpriteDef_GetFileURL {
 // Record reached through a tagged pointer (low two bits are flags).
 struct TaggedRecord
 {
@@ -3321,7 +3312,6 @@ uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
     TaggedRecord* record = (TaggedRecord*)(link->holder->taggedRecord & ~(uintptr_t)3);
     return &record->value;
 }
-}   // namespace ns_Scaleform_GFx_SpriteDef_GetFileURL
 
 // @f4 0x142316530
 uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
@@ -3424,7 +3414,6 @@ CharPosInfoFlags PlaceObject3Tag::GetFlags() const
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_GetFlags
 
 // @f4 0x142316580
-namespace ns_Scaleform_GFx_PlaceObjectTag_GetFlags {
 struct Settings {
     uint8_t pad0[0x8];
     uint8_t enabled;
@@ -3436,7 +3425,6 @@ uint16_t* Scaleform_GFx_PlaceObjectTag_GetFlags(Settings* settings, uint16_t* re
     *result = (uint16_t)((mask & 8) | 7);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_PlaceObjectTag_GetFlags
 
 // @f4 0x1423165a0
 namespace ns_Scaleform_GFx_SpriteDef_GetFrameCount {
@@ -3512,7 +3500,6 @@ float Scaleform_GFx_SpriteDef_GetFrameRate(Object* apThis)
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameRate
 
 // @f4 0x142316720
-namespace ns_Scaleform_GFx_SpriteDef_GetFrameRect {
 struct Point2 {
     void* unk00;
     float x;
@@ -3528,7 +3515,6 @@ Point2* Scaleform_GFx_SpriteDef_GetFrameRect(Point2* point, Point2* result)
     ((uint32_t*)&result->unk00)[1] = zero;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameRect
 
 // @f4 0x142316740
 float Scaleform_GFx_SpriteDef_GetHeight()
@@ -3862,7 +3848,6 @@ unsigned int Scaleform_GFx_CharPosInfoFlags_HasDepth(const unsigned short* value
 }
 
 // @f4 0x1423168c0
-namespace ns_Scaleform_GFx_PlaceObject2Tag_HasEventHandlers {
 struct ByteStreamReader {
     char pad0[0x29];
     bool pendingBits;
@@ -3890,7 +3875,6 @@ uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(ByteStreamReader* reader
     Scaleform_GFx_Stream_SetPosition(reader, reader->position + (reader->streamEnd - reader->bufferEnd - 1));
     return value >> 7;
 }
-}   // namespace ns_Scaleform_GFx_PlaceObject2Tag_HasEventHandlers
 
 // @f4 0x142316950
 namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef {
@@ -4126,7 +4110,6 @@ void Scaleform::GFx::RemoveObjectTag::Read(LoadProcess* p) {
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Read
 
 // @f4 0x142316c30
-namespace ns_Scaleform_GFx_SetBackgroundColorTag_Read {
 // Three one-byte colour components, stored blue-first; the trace below names them
 // red-first.
 struct ColorBgr
@@ -4176,7 +4159,6 @@ void TraceSetBackgroundColor(ColorOperation* operation, StateOwner* owner)
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&owner->traceStream, "  SetBackgroundColor: (%d %d %d)\n",
                   operation->color.red, operation->color.green, operation->color.blue);
 }
-}   // namespace ns_Scaleform_GFx_SetBackgroundColorTag_Read
 
 // @f4 0x142317070
 namespace ns_Scaleform_GFx_TimelineSnapshot_Remove {
@@ -4678,7 +4660,6 @@ void Scaleform_StringHashLH_Set_uint(uint64_t* object, uint64_t first, uint64_t 
 }
 
 // @f4 0x142317530
-namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundColorByTag {
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4725,7 +4706,6 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t
     *reinterpret_cast<uint32_t*>(self + 0x2f80) = (*reinterpret_cast<const uint32_t*>(self + 0x2f80) | 0x20000);
     return callResult1;
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundColorByTag
 
 // @f4 0x142317610
 namespace ns_Scaleform_GFx_SpriteDef_SetLoadingPlaylistFrame {
@@ -5589,7 +5569,6 @@ PoolElement* PagedPool::Scaleform_ListAllocBase_allocate_GFx()
 }   // namespace ns_Scaleform_ListAllocBase_allocate_GFx
 
 // @f4 0x142b24530
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_SpriteDef {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -5605,4 +5584,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_SpriteDef()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_SpriteDef

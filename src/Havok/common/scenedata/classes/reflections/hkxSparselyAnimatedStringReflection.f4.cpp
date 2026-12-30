@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ab91a0
-namespace ns_hkxSparselyAnimatedString_dtor {
 // Havok 2014.1 hkxSparselyAnimatedString.h
 class __declspec(novtable) hkxSparselyAnimatedString : public hkReferencedObject
 {
@@ -18,4 +17,3 @@ class __declspec(novtable) hkxSparselyAnimatedString : public hkReferencedObject
 hkxSparselyAnimatedString::~hkxSparselyAnimatedString()
 {
 }
-}   // namespace ns_hkxSparselyAnimatedString_dtor

@@ -1712,7 +1712,6 @@ void hkArrayBase<bool>::_pushBack(hkMemoryAllocator& alloc, bool const& t)
 }   // namespace ns_hkArrayBase_bool_pushBack
 
 // @f4 0x141a65e60
-namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -1746,7 +1745,6 @@ LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_reserve
 
 // @f4 0x141a65eb0
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_setSize {

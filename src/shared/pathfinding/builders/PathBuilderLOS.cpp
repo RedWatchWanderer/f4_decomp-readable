@@ -241,7 +241,6 @@ extern "C" void* BSPathingSolution_GetVirtualNode(Cls* self, uint32_t index)
 }   // namespace ns_BSPathingSolution_GetVirtualNode
 
 // @f4 0x1407a5aa0
-namespace ns_BSPathingSolution_GetVirtualNodeCount {
 struct C {
     long long unk00;
     long long unk08;
@@ -266,7 +265,6 @@ unsigned int BSPathingSolution_GetVirtualNodeCount(C* self)
 {
     return self->unk80;
 }
-}   // namespace ns_BSPathingSolution_GetVirtualNodeCount
 
 // @f4 0x1407a5ab0
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve {

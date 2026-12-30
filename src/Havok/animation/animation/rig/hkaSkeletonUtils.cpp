@@ -2068,7 +2068,6 @@ template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator& alloc, in
 }   // namespace ns_hkArrayBase_hkQsTransformf_setSize_hkaSkeletonUtils
 
 // @f4 0x141888a00
-namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll {
 struct BitField
 {
     uint32_t* words;
@@ -2084,7 +2083,6 @@ void hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll(BitField* field, int bi
         for (uint32_t i = 0; i <= last; ++i)
             dest[i] = (uint32_t)-bitVal;
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll
 
 // @f4 0x141888a20
 namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignRange {

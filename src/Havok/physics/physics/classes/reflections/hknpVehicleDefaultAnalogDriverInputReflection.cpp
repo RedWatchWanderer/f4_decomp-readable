@@ -231,7 +231,6 @@ void* hknpVehicleDriverInputStatus_dtor(Object* apArg1)
 }   // namespace ns_hknpVehicleDriverInputStatus_dtor
 
 // @f4 0x141e07ff0
-namespace ns_hknpVehicleDefaultAnalogDriverInput_operator_new {
 // src: PC_PDB_2019 0x141e07ff0
 class hknpVehicleDriverInputAnalogStatus {
 public:
@@ -242,15 +241,12 @@ void * hknpVehicleDriverInputAnalogStatus::operator new(unsigned __int64, void *
 {
     return arg1;
 }
-}   // namespace ns_hknpVehicleDefaultAnalogDriverInput_operator_new
 
 // @f4 0x141e08000
-namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInputRefle {
 void* hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInputRefle(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInputRefle
 
 // @f4 0x141e08010
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

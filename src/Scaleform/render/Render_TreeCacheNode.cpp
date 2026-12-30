@@ -121,7 +121,6 @@ ListNode* NodeList::Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect
 }   // namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect
 
 // @f4 0x14235f020
-namespace ns_Scaleform_Render_BundleEntry_ctor {
 class Callback
 {
 public:
@@ -160,10 +159,8 @@ Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const CallbackR
     self->done = false;
     return self;
 }
-}   // namespace ns_Scaleform_Render_BundleEntry_ctor
 
 // @f4 0x14235f100
-namespace ns_Scaleform_Render_SortKey_ctor_Render_TreeCacheNode {
 class DispatchInterface_1a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -179,7 +176,6 @@ uint64_t Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(uint64_t self, uint6
     reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(value3);
     return self;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Render_TreeCacheNode
 
 // @f4 0x14235f1f0
 namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix3x4 {
@@ -542,7 +538,6 @@ uint64_t Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor(uint64_t s
 }   // namespace ns_Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor
 
 // @f4 0x14235f600
-namespace ns_Scaleform_Render_BundleEntry_dtor {
 struct ScaleformResource
 {
     const void* dispatch;
@@ -605,7 +600,6 @@ void Scaleform_Render_BundleEntry_dtor(ResourceEntry* entry)
     entry->reference.Release();
     entry->owner->dispatch->release(entry->owner, entry->storage);
 }
-}   // namespace ns_Scaleform_Render_BundleEntry_dtor
 
 // @f4 0x14235f7c0
 namespace ns_Scaleform_Render_TreeCacheNode_dtor {
@@ -771,7 +765,6 @@ void TreeCacheRoot::AddToDepthUpdate(TreeCacheNode* pnode, unsigned int flags)
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_AddToDepthUpdate
 
 // @f4 0x14235f9a0
-namespace ns_Scaleform_Render_TreeCacheRoot_AddToUpdate {
 struct DirtyNode
 {
     uint8_t unk00[0x4c];
@@ -797,7 +790,6 @@ void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint
     }
     node->flags |= changes;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheRoot_AddToUpdate
 
 // @f4 0x14235f9d0
 namespace ns_Scaleform_Render_BundleEntryRange_Append {
@@ -1028,7 +1020,6 @@ void NodeManager::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth
 
 // @f4 0x142360c50
-namespace ns_Scaleform_Render_TreeCacheRoot_Draw {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1119,7 +1110,6 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     }
     return;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheRoot_Draw
 
 // @f4 0x142360de0
 namespace ns_Scaleform_Render_TreeCacheNode_GetHAL {
@@ -1160,7 +1150,6 @@ void* Scaleform_Render_BundleEntryRange_GetLast(ListNode* node)
 }
 
 // @f4 0x142360e20
-namespace ns_Scaleform_Render_BundleEntryRange_GetLength {
 struct Unk142360E20 {
     int unk00;
     int unk04;
@@ -1173,10 +1162,8 @@ struct Unk142360E20 {
 unsigned int Scaleform_Render_BundleEntryRange_GetLength(Unk142360E20* obj) {
     return (unsigned int)obj->flags & 0x7FFFFFFFu;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_GetLength
 
 // @f4 0x142360e30
-namespace ns_Scaleform_Render_TreeCacheNode_GetMask {
 // Object holding a pointer-sized entry at 0x40.
 struct Holder40 {
     uint64_t unk00;  // 0x00
@@ -1194,7 +1181,6 @@ void* Scaleform_Render_TreeCacheNode_GetMask(Holder40* object)
 {
     return object->entry;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_GetMask
 
 // @f4 0x142360e40
 namespace ns_Scaleform_Render_TransformArgs_GetMatrix3D {
@@ -1262,7 +1248,6 @@ void* Scaleform_Render_TreeCacheNode_GetMatrixPool(Owner* self)
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool
 
 // @f4 0x142360fb0
-namespace ns_Scaleform_Render_TreeCacheContainer_GetNode {
 struct Getter {
     void* f00;
     void* f08;
@@ -1274,7 +1259,6 @@ struct Getter {
 void* Scaleform_Render_TreeCacheContainer_GetNode(Getter* self) {
     return self->value20;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheContainer_GetNode
 
 // @f4 0x142360fc0
 // src: REASONED finds the entry in its owning page and returns its untagged handle.
@@ -1463,7 +1447,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_GetPatternChain
 
 // @f4 0x142361150
-namespace ns_Scaleform_Render_TreeCacheMeshBase_GetPatternChain {
 struct StreamResult
 {
     void* begin;
@@ -1558,10 +1541,8 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
     Scaleform_Render_BundleEntryRange_StripChainsByDepth(result, stream->unk48);
     return true;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheMeshBase_GetPatternChain
 
 // @f4 0x142361240
-namespace ns_Scaleform_Render_TreeCacheNode_GetPatternChain {
 // A record of two pointers and a 32-bit count.
 struct PairAndCount
 {
@@ -1577,7 +1558,6 @@ void Scaleform_Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount
 	a_record->m_first = 0;
 	a_record->m_count = 0;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_GetPatternChain
 
 // @f4 0x142361250
 namespace ns_Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager {
@@ -2024,7 +2004,6 @@ Part* Object::Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager()
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager
 
 // @f4 0x142361260
-namespace ns_Scaleform_Render_CacheEffectChain_GetRange {
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2045,7 +2024,6 @@ uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Render_CacheEffectChain_GetRange
 
 // @f4 0x142361670
 namespace ns_Scaleform_Render_TreeCacheContainer_HandleChanges {
@@ -2455,7 +2433,6 @@ void Scaleform_Render_TreeCacheContainer_HandleRemoveNode(Owner* self)
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_HandleRemoveNode
 
 // @f4 0x142361b40
-namespace ns_Scaleform_Render_TreeCacheNode_HandleRemoveNode {
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2473,7 +2450,6 @@ void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
         reinterpret_cast<DispatchInterface_14*>(value81)->Invoke();
     }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_HandleRemoveNode
 
 // @f4 0x142361b60
 namespace ns_Scaleform_Render_TreeCacheNode_HasMask {
@@ -2493,7 +2469,6 @@ bool Object::Scaleform_Render_TreeCacheNode_HasMask() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_HasMask
 
 // @f4 0x142361b70
-namespace ns_Scaleform_Render_BundleEntry_HasNextPattern {
 class NiObject {
 public:
     bool Scaleform_Render_BundleEntry_HasNextPattern();
@@ -2505,7 +2480,6 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 {
     return vtable != 0;
 }
-}   // namespace ns_Scaleform_Render_BundleEntry_HasNextPattern
 
 // @f4 0x142361b80
 uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
@@ -4784,7 +4758,6 @@ void TreeCacheContainer::propagateMaskFlag(unsigned int partOfMask) // src: PC_P
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagateMaskFlag
 
 // @f4 0x142364d10
-namespace ns_Scaleform_Render_TreeCacheNode_propagateMaskFlag {
 // The object holding the flags word at +0x4a.  src: reasoned name
 struct FlagsObject {
     char pad00[0x4a];
@@ -4796,7 +4769,6 @@ void Scaleform_Render_TreeCacheNode_propagateMaskFlag(FlagsObject* self, uint16_
 {
     self->flags = (self->flags & 0xffbf) | value;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_propagateMaskFlag
 
 // @f4 0x142364d20
 namespace ns_Scaleform_Render_TreeCacheContainer_propagateScale9Flag {

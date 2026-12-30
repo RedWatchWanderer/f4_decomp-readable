@@ -79,7 +79,6 @@ void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 }
 
 // @f4 0x141bc4b70
-namespace ns_NiCullingProcess_SetFrustum {
 // A seven-word block copied into the owner before the sub-object is updated.
 struct Block7 {
     int a0;
@@ -159,7 +158,6 @@ void NiCullingProcess_SetFrustum(Owner* owner, const Block7& in) {
         owner->state = 0x3f;
     }
 }
-}   // namespace ns_NiCullingProcess_SetFrustum
 
 // @f4 0x141bc4be0
 namespace ns_NiCullingProcess_ctor_bool {
@@ -334,7 +332,6 @@ NiCullingProcess* NiCullingProcess::NiCullingProcess_scalar_deleting_dtor(uint32
 }   // namespace ns_NiCullingProcess_scalar_deleting_dtor
 
 // @f4 0x141bc4eb0
-namespace ns_NiFrustumPlanes_DisablePlane {
 
 
 // NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
@@ -342,7 +339,6 @@ void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
 {
     this_->m_uiActivePlanes &= ~(1 << ePlane);
 }
-}   // namespace ns_NiFrustumPlanes_DisablePlane
 
 // @f4 0x141bc4ed0
 // src: REASONED sets the field to the observed constant.
@@ -367,7 +363,6 @@ const void* BGSProcedureRangeExecState::NiCullingProcess_GetRTTI() const
 }   // namespace ns_NiCullingProcess_GetRTTI
 
 // @f4 0x141bc4ef0
-namespace ns_NiFrustumPlanes_IsAnyPlaneActive {
 struct Object
 {
     bool NiFrustumPlanes_IsAnyPlaneActive() const;
@@ -381,10 +376,8 @@ bool Object::NiFrustumPlanes_IsAnyPlaneActive() const
 {
     return value ? true : false;
 }
-}   // namespace ns_NiFrustumPlanes_IsAnyPlaneActive
 
 // @f4 0x141bc4f00
-namespace ns_NiFrustumPlanes_IsPlaneActive {
 // The object only exposes one word to this function: a 32-bit flag word at offset 0x60.
 // The 96 bytes before it are never touched and are not modelled.
 struct FlagWordObject
@@ -413,10 +406,8 @@ unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned 
     unsigned int word = obj->flags;
     return (word & (1u << index)) != 0;
 }
-}   // namespace ns_NiFrustumPlanes_IsPlaneActive
 
 // @f4 0x141bc4f10
-namespace ns_NiAVObject_QPreProcessedNode {
 // An object with packed flags at +0x108.  src: reasoned name
 struct Flags {
     char unknown000[0x108];
@@ -430,7 +421,6 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 {
     return (bits >> 26) & 1;
 }
-}   // namespace ns_NiAVObject_QPreProcessedNode
 
 // @f4 0x141bc4f20
 uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
@@ -444,7 +434,6 @@ uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
 }
 
 // @f4 0x141bc4f50
-namespace ns_NiCullingProcess_SetAccumulated {
 struct FlagSource
 {
     uint8_t unk00[0x11d];
@@ -467,7 +456,6 @@ void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* target, boo
     else
         target->flags &= 0xfffffbffffffffffULL;
 }
-}   // namespace ns_NiCullingProcess_SetAccumulated
 
 // @f4 0x142aef610
 extern unsigned char NiCullingProcess_ms_RTTI;

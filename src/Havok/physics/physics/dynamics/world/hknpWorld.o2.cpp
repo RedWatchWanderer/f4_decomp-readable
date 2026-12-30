@@ -37,7 +37,6 @@ void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& item)
 }   // namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant
 
 // @f4 0x1414d4690
-namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_pushBack {
 struct HavokAllocator;
 
 struct BodyId
@@ -67,10 +66,8 @@ void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, co
         *entry = id;
     ++array->size;
 }
-}   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_pushBack
 
 // @f4 0x1414d4740
-namespace ns_hknpBodyManager_removeSingleBodyFromPendingAddLists {
 // src: PC_PDB_2019 0x1414d4740  hknpBodyManager::removeSingleBodyFromPendingAddLists (Havok 2014.1, hknpBodyManager.cpp)
 
 
@@ -127,7 +124,6 @@ hkBool32 hknpBodyManager::removeSingleBodyFromPendingAddLists(hknpBodyId bodyId)
     change.m_scheduledBodyFlags.clear(ScheduledBodyChange::ADD_ACTIVE | ScheduledBodyChange::ADD_INACTIVE);
     return 1;
 }
-}   // namespace ns_hknpBodyManager_removeSingleBodyFromPendingAddLists
 
 // @f4 0x1414d4800
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve {

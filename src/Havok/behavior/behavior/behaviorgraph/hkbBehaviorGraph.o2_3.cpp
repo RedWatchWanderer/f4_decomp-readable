@@ -259,7 +259,6 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbGenerator_int_hkConta
 }   // namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x141744900
-namespace ns_hkDisableError_ctor {
 struct Manager {
     virtual void unk00();
     virtual void unk08();
@@ -289,7 +288,6 @@ Result* hkDisableError_ctor(Result* result, unsigned int id)
     manager->unk28(id, 0);
     return result;
 }
-}   // namespace ns_hkDisableError_ctor
 
 // @f4 0x1417449c0
 extern uint8_t hkbNodeInternalStateInfo_vftable[];

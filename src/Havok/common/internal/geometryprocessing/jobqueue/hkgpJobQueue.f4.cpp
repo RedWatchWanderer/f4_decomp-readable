@@ -142,7 +142,6 @@ hkgpJobQueue::~hkgpJobQueue() {
 }   // namespace ns_hkgpJobQueue_dtor
 
 // @f4 0x1419ee590
-namespace ns_hkgpJobQueue_push {
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -194,4 +193,3 @@ void hkgpJobQueue_9ee590::addJob(hkgpJob_9ee590* job) {
         delete job;
     }
 }
-}   // namespace ns_hkgpJobQueue_push

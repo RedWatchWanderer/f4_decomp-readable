@@ -6774,14 +6774,12 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade(void*
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade
 
 // @f4 0x14088d7f0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_LoadObject {
 void AITimeStamp_LoadGame(void*, void*, void*);
 
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_LoadObject(void* apArg1, void* apArg2, void* apArg3)
 {
     AITimeStamp_LoadGame(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_LoadObject
 
 // @f4 0x14088d820
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBlackboardFlag {
@@ -7849,7 +7847,6 @@ void init_DEG_1_CombatBehaviorRangedGrenade()
 }   // namespace ns_init_DEG_1_CombatBehaviorRangedGrenade
 
 // @f4 0x142a71680
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedGrenade {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedGrenade[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7857,7 +7854,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedGrenade()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedGrenade, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedGrenade
 
 // @f4 0x142a71690
 namespace ns_init_GrenadeTree {

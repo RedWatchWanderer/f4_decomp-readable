@@ -9,7 +9,6 @@
 #include <Windows.h>
 
 // @f4 0x140f19450
-namespace ns_ProcessActorsAnimationPoseFunctor_operator_call {
 // Visitor over references: for each actor other than the player that has a process, is not disabled or deleted and
 // passes the remaining checks, re-registers the actor with its process when needed; then clears the actor's pending
 // flag (bit 28 at +43C).  Always continues.
@@ -466,4 +465,3 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	}
 	return 1;
 }
-}   // namespace ns_ProcessActorsAnimationPoseFunctor_operator_call

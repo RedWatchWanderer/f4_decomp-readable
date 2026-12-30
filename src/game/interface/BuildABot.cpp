@@ -157,7 +157,6 @@ void BuildABot_SetBuildRobot(const uint32_t* value)
 }   // namespace ns_BuildABot_SetBuildRobot
 
 // @f4 0x1409e7960
-namespace ns_BuildABot_HasBuildRobot {
 // Compares two global counters for inequality. // src: reasoned name
 
 extern "C" {
@@ -169,7 +168,6 @@ bool BuildABot_HasBuildRobot()
 {
     return BuildABot_hBuildRobot != BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_BuildABot_HasBuildRobot
 
 // @f4 0x1409e7980
 namespace ns_BuildABot_QBuildRobot {
@@ -2153,7 +2151,6 @@ uint32_t BuildABot_lambda_fb5de576_operator_call(void** const* functor, void* it
 }   // namespace ns_BuildABot_lambda_fb5de576_operator_call
 
 // @f4 0x1409e9fd0
-namespace ns_BuildABot_lambda_2c232a36_operator_call {
 class AppliedItem;
 
 // src: reasoned name. The object items are applied to; its byte at +0x4c is passed along as a mode.
@@ -2184,7 +2181,6 @@ uint32_t ApplyItemVisitor::BuildABot_lambda_2c232a36_operator_call(AppliedItem* 
     }
     return 1;
 }
-}   // namespace ns_BuildABot_lambda_2c232a36_operator_call
 
 // @f4 0x1409ea020
 namespace ns_BuildABot_lambda_375966a2_operator_call {
@@ -3464,7 +3460,6 @@ int BuildABot_lambda_afbc0fb9_operator_call(Context* context, Form* form, uint8_
 }   // namespace ns_BuildABot_lambda_afbc0fb9_operator_call
 
 // @f4 0x1409eb870
-namespace ns_BuildABot_lambda_bb5ba120_operator_call {
 extern "C" {
     void BuildABot_CollectModsUnderNode(void* param_rcx, void* param_rdx);
 }
@@ -3480,7 +3475,6 @@ int32_t BuildABot_lambda_bb5ba120_operator_call(TargetObject* self, void* value)
 
     return 1;
 }
-}   // namespace ns_BuildABot_lambda_bb5ba120_operator_call
 
 // @f4 0x1409ebaf0
 namespace ns_BuildABot_lambda_0d46497f_operator_call {
@@ -4484,7 +4478,6 @@ int BuildABot_lambda_c18696e4_operator_call(LoadContext *context, FormPair *pair
 }   // namespace ns_BuildABot_lambda_c18696e4_operator_call
 
 // @f4 0x1409ed740
-namespace ns_BuildABot_RevertMod {
 extern unsigned char BuildABot_QueueRevertMod;
 void BuildABot_QueuePreviewMod(int, int);
 
@@ -4493,7 +4486,6 @@ void BuildABot_RevertMod()
     BuildABot_QueuePreviewMod(0, 0);
     BuildABot_QueueRevertMod = 1;
 }
-}   // namespace ns_BuildABot_RevertMod
 
 // @f4 0x1409ed820
 namespace ns_BuildABot_lambda_0180d530_operator_call {
@@ -4544,7 +4536,6 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquip
 }   // namespace ns_BuildABot_lambda_0180d530_operator_call
 
 // @f4 0x1409ed8d0
-namespace ns_BuildABot_lambda_5b65a8b5_operator_call {
 // src: reasoned name. The object asked (vtable slot 1 answers for an argument).
 class AnsweringObject {
 public:
@@ -4570,7 +4561,6 @@ uint32_t BuildABot_lambda_5b65a8b5_operator_call(AnswerFunctor* functor, void* a
     *functor->answer = functor->holder->object->Answer(argument, 0);
     return *functor->answer == false;
 }
-}   // namespace ns_BuildABot_lambda_5b65a8b5_operator_call
 
 // @f4 0x1409ed920
 namespace ns_BuildABot_lambda_02efe055_operator_call {
@@ -5326,7 +5316,6 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
 }
 
 // @f4 0x1409ee570
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t {
 // Append one uninitialised pair-sized element to an engine array and clear it.
 // src: reasoned name (engine array append idiom, measured at 0x141041bd0).
 struct PairArray {
@@ -5345,7 +5334,6 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t(
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t
 
 // @f4 0x1409ee5d0
 namespace ns_BSTObjectArena_Add_NiPointer_BSFadeNode {
@@ -5513,7 +5501,6 @@ template unsigned int AddUnique<ModIndexPair, BSTArrayHeapAllocator>(
 }   // namespace ns_AddUnique_BGSMod
 
 // @f4 0x1409ee770
-namespace ns_BSCRC32_CRC_NiPointer_BSGeometry_BuildABot {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5525,7 +5512,6 @@ uint32_t BSCRC32_CRC_NiPointer_BSGeometry_BuildABot(uint64_t* value, uint32_t se
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_BSGeometry_BuildABot
 
 // @f4 0x1409ee790
 namespace ns_BSCRC32_CRC_NiPointer_BSGeometry_BSIntToType {
@@ -5915,7 +5901,6 @@ uint32_t ObjectEntryArray::Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualF
 }   // namespace ns_Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualFunctor_BSTArray
 
 // @f4 0x1409eee50
-namespace ns_Find_BSTTuple_BGSMod_Attachment_Mod_uchar_BSTArray {
 struct KeyedFlag {
     uint64_t key;
     uint8_t kind;
@@ -5939,7 +5924,6 @@ int32_t KeyedFlagArray::Find_BSTTuple_BGSMod_Attachment_Mod_uchar_BSTArray(const
     }
     return found;
 }
-}   // namespace ns_Find_BSTTuple_BGSMod_Attachment_Mod_uchar_BSTArray
 
 // @f4 0x1409eeeb0
 namespace ns_BSTArray_ForEach_BuildABot_ModTreeNode {
@@ -7116,7 +7100,6 @@ int Source::BSTArray_ForEach_lambda_e66688cd(Arena** arena)
 }   // namespace ns_BSTArray_ForEach_lambda_e66688cd
 
 // @f4 0x1409efa50
-namespace ns_BSTArray_ForEach_lambda_f1e3f634 {
 struct Shared {
     volatile long refCount;
 };
@@ -7187,7 +7170,6 @@ uint32_t SharedArray::BSTArray_ForEach_lambda_f1e3f634(SharedVisitor* visitor) {
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_f1e3f634
 
 // @f4 0x1409efae0
 namespace ns_BSTArray_ForEach_lambda_f469b709 {
@@ -12606,7 +12588,6 @@ Position PagedBuffer::BSTObjectArena_End_BSConnectPoint() const
 }   // namespace ns_BSTObjectArena_End_BSConnectPoint
 
 // @f4 0x1409f4cf0
-namespace ns_BSTObjectArena_End_BSTTuple {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -12619,7 +12600,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr
     result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_End_BSTTuple
 
 // @f4 0x1409f4d30
 namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End {
@@ -12819,7 +12799,6 @@ void BSTHashMapBase_GetAt_uchar(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_GetAt_uchar
 
 // @f4 0x1409f4e50
-namespace ns_BSTScatterTableKernel_GetAt_uchar_BSTScatterTableHeapAllocator {
 struct HashEntry1581f0 {
     uint32_t key;
     uint32_t unk04;
@@ -12852,7 +12831,6 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_uchar_BSTScatterTableHeapAllocator(
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_uchar_BSTScatterTableHeapAllocator
 
 // @f4 0x1409f4ea0
 namespace ns_BSTScatterTableKernel_GetAt_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy {
@@ -13534,7 +13512,6 @@ void BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_MoveItems(PointerArray
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1409f57d0
-namespace ns_BSTArray_MoveItems_BGSMod {
 struct ScratchHeap;
 struct RecordBuffer;
 
@@ -13562,7 +13539,6 @@ int BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t destinationIndex, uin
 {
     return BSTArrayBase_MoveItems(&array->state, array->buffer, destinationIndex, sourceIndex, count, 16);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSMod
 
 // @f4 0x1409f5800
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_uchar {
@@ -14288,7 +14264,6 @@ void BSTScatterTableBase_Rehash_NiPointer_BSGeometry(Table_BSTScatterTableBase_R
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPointer_BSGeometry
 
 // @f4 0x1409f6440
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -14306,10 +14281,8 @@ void BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Remove(void* storage, 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1409f64a0
-namespace ns_BSTArray_Remove_BGSMod {
 void BSTArray_Remove_BGSMod(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -14323,7 +14296,6 @@ void BSTArray_Remove_BGSMod(void* self, uint32_t index, uint32_t count)
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BGSMod
 
 // @f4 0x1409f6510
 namespace ns_BSTObjectArena_RemoveHeadPage_BSConnectPoint {
@@ -15422,7 +15394,6 @@ void init_BuildABot_DirectionalExclusionA()
 }   // namespace ns_init_BuildABot_DirectionalExclusionA
 
 // @f4 0x142a75950
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BuildABot {
 extern unsigned char EmptyIdentifierSC_BuildABot[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15430,7 +15401,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BuildABot()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BuildABot, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BuildABot
 
 // @f4 0x142a75960
 namespace ns_init_BuildABot_EquipWeapFirstKeywords {
@@ -15664,7 +15634,6 @@ void init_bhkConvert_vHk2BSScaleSC_BuildABot()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BuildABot
 
 // @f4 0x142bc6dd0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BuildABot {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -15679,7 +15648,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BuildABot
 
 // @f4 0x142bc6e70
 namespace ns_atexit_BuildABot_AnimLoadFormBuffer {
@@ -15928,7 +15896,6 @@ void atexit_BuildABot_SelectionExcludedMods() { BSTScatterTableBase_dtor_BGSMod_
 }   // namespace ns_atexit_BuildABot_SelectionExcludedMods
 
 // @f4 0x142bc7110
-namespace ns_atexit_BuildABot_fBuildABotMouseRotationScalar {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
@@ -15973,7 +15940,6 @@ void DestroyINISetting_fBuildABotMouseRotationScalar_Interface()
 {
     BuildABot_fBuildABotMouseRotationScalar.~SettingT();
 }
-}   // namespace ns_atexit_BuildABot_fBuildABotMouseRotationScalar
 
 // @f4 0x142bc7150
 namespace ns_atexit_BuildABot_inputHandler {

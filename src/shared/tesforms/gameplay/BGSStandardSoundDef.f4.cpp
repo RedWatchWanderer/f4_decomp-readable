@@ -4,7 +4,6 @@
 #include "shared/TESCondition.h"
 
 // @f4 0x1404c1a40
-namespace ns_BGSStandardSoundDef_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -77,4 +76,3 @@ BGSStandardSoundDef::BGSStandardSoundDef()
     : pConditions(0), pOutputModel(0), uiFlags(0), uiLastResolvedTo(0xFFFFFFFF)
 {
 }
-}   // namespace ns_BGSStandardSoundDef_ctor

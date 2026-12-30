@@ -256,12 +256,10 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
 }   // namespace ns_PowerArmorModMenu_GetInventoryEntryEquipState
 
 // @f4 0x140ba2fb0
-namespace ns_PowerArmorModMenu_BuildCanceled {
 // src: REASONED sets the field to the observed constant.
 void SetByteAt2F0To0(uint8_t* fields) {
     fields[752] = 0x0;
 }
-}   // namespace ns_PowerArmorModMenu_BuildCanceled
 
 // @f4 0x140ba2fc0
 namespace ns_PowerArmorModMenu_BuildConfirmed {
@@ -523,7 +521,6 @@ void Object::PowerArmorModMenu_CreateModdedInventoryItem()
 }   // namespace ns_PowerArmorModMenu_CreateModdedInventoryItem
 
 // @f4 0x140ba3330
-namespace ns_PowerArmorModMenu_GetBuildConfirmButtonLabel {
 char* ExamineMenu_GetBuildConfirmButtonLabel();
 extern char* pRepairConfirmButtonLabelC;
 
@@ -537,7 +534,6 @@ char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* self)
     }
     return ExamineMenu_GetBuildConfirmButtonLabel();
 }
-}   // namespace ns_PowerArmorModMenu_GetBuildConfirmButtonLabel
 
 // @f4 0x140ba3350
 namespace ns_PowerArmorModMenu_GetBuildConfirmQuestion {
@@ -1010,7 +1006,6 @@ bool PowerArmorModMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, 
 }   // namespace ns_PowerArmorModMenu_GetIsValidInventoryItem
 
 // @f4 0x140ba3580
-namespace ns_PowerArmorModMenu_GetMenuName {
 struct Arg;
 struct Result;
 Result* InterfaceStrings_QPowerArmorModMenu(Arg* arg);
@@ -1021,7 +1016,6 @@ void PowerArmorModMenu_GetMenuName(Arg* arg)
 {
     BSFixedString_QString(InterfaceStrings_QPowerArmorModMenu(arg));
 }
-}   // namespace ns_PowerArmorModMenu_GetMenuName
 
 // @f4 0x140ba35a0
 namespace ns_PowerArmorModMenu_GetWorkbenchHasInventory {
@@ -1479,7 +1473,6 @@ void PowerArmorModMenu_PreDisplay(PowerArmorModMenuUpdateView* menu)
 }   // namespace ns_PowerArmorModMenu_PreDisplay
 
 // @f4 0x140ba3900
-namespace ns_PowerArmorModMenu_QCurrentModChoiceData {
 char* WorkbenchMenuBase_QCurrentModChoiceData();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1491,7 +1484,6 @@ char* PowerArmorModMenu_QCurrentModChoiceData(char* self)
     }
     return WorkbenchMenuBase_QCurrentModChoiceData();
 }
-}   // namespace ns_PowerArmorModMenu_QCurrentModChoiceData
 
 // @f4 0x140ba3a80
 namespace ns_PowerArmorModMenu_RepairSelectedItem {
@@ -2045,7 +2037,6 @@ int PowerArmorModMenu_lambda_cf9576ac_operator_call(Target** slot)
 }   // namespace ns_PowerArmorModMenu_lambda_cf9576ac_operator_call
 
 // @f4 0x140ba4c80
-namespace ns_PowerArmorModMenu_lambda_bfd0e16a_operator_call {
 void BGSConstructibleObject_CalcRequiredItemListForTier(uint64_t, uint64_t, uint64_t);
 
 uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *self,int64_t apForm)
@@ -2065,7 +2056,6 @@ uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *self,int64_t 
   return 1;
 
 }
-}   // namespace ns_PowerArmorModMenu_lambda_bfd0e16a_operator_call
 
 // @f4 0x140ba4fb0
 namespace ns_PowerArmorModMenu_lambda_e5813745_operator_call {
@@ -2833,7 +2823,6 @@ int PowerArmorModMenu_lambda_ba7a0f48_operator_call(Object* apArg1, Object2* apA
 }   // namespace ns_PowerArmorModMenu_lambda_ba7a0f48_operator_call
 
 // @f4 0x140ba5ca0
-namespace ns_PowerArmorModMenu_lambda_02fae3ed_operator_call {
 uint32_t HasNonpositiveType25Value(void* extraList);
 
 struct SmallU16Arr {
@@ -2881,7 +2870,6 @@ extern "C" uint32_t PowerArmorModMenu_lambda_02fae3ed_operator_call(VisitorCtx* 
     ++(*self->stackIdx);
     return cont;
 }
-}   // namespace ns_PowerArmorModMenu_lambda_02fae3ed_operator_call
 
 // @f4 0x140ba5d70
 namespace ns_PowerArmorModMenu_lambda_8a9ad0e5_operator_call {
@@ -3001,7 +2989,6 @@ uint32_t AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu
 }   // namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu
 
 // @f4 0x140ba5f50
-namespace ns_Find_BGSMod_Attachment_Mod_PowerArmorModMenu {
 int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3015,10 +3002,8 @@ int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu(const void* self, const uin
     }
     return idx;
 }
-}   // namespace ns_Find_BGSMod_Attachment_Mod_PowerArmorModMenu
 
 // @f4 0x140ba5fa0
-namespace ns_Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2 {
 int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3032,7 +3017,6 @@ int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2(const void* self, const u
     }
     return idx;
 }
-}   // namespace ns_Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2
 
 // @f4 0x140ba5ff0
 namespace ns_Find_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSMod_Attachment_Mod_PowerArmorModMenu {
@@ -5247,7 +5231,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_PowerArmorModMenu_2(TableEntr
 }   // namespace ns_BSTScatterTableKernel_GetAt_PowerArmorModMenu_2
 
 // @f4 0x140ba8070
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -5277,10 +5260,8 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator(uint
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator
 
 // @f4 0x140ba8110
-namespace ns_PowerArmorModMenu_GetCurrent3DLoaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
@@ -5289,10 +5270,8 @@ bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
     bool value3 = result2 != 0;
     return value3;
 }
-}   // namespace ns_PowerArmorModMenu_GetCurrent3DLoaded
 
 // @f4 0x140ba8130
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator {
 // BSTScatterTableEntry<BGSKeyword*, uint>: one slot of the hash table.
 struct BGSKeywordUintEntry {
     void* key;
@@ -5327,7 +5306,6 @@ BGSKeywordUintEntry* BGSKeywordUintEntryKernel::GetNewEntry(BGSKeywordUintEntry*
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator
 
 // @f4 0x140ba8190
 namespace ns_BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu {
@@ -5372,12 +5350,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator(
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator
 
 // @f4 0x140ba82b0
-namespace ns_RepairFailureCallback_OnAccept {
 // Does nothing (an empty override or callback).
 void RepairFailureCallback_OnAccept()
 {
 }
-}   // namespace ns_RepairFailureCallback_OnAccept
 
 // @f4 0x140ba82c0
 namespace ns_BSTHashMapBase_QContainsKey_TESBoundObject {
@@ -5823,7 +5799,6 @@ void init_DEG_1_PowerArmorModMenu()
 }   // namespace ns_init_DEG_1_PowerArmorModMenu
 
 // @f4 0x142a89f90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmorModMenu {
 extern unsigned char EmptyIdentifierSC_PowerArmorModMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5831,7 +5806,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmorModMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PowerArmorModMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmorModMenu
 
 // @f4 0x142a89fa0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmorModMenu {
@@ -5928,7 +5902,6 @@ void init_bhkConvert_vHk2BSScaleSC_PowerArmorModMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PowerArmorModMenu
 
 // @f4 0x142bcfb10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmorModMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -5943,4 +5916,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmorModMenu

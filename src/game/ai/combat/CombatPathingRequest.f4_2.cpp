@@ -19,7 +19,6 @@
 // @f4 0x1411ef6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatPathingDebugData_LoadGame {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -222,6 +221,5 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatFlagsT_int_LoadGame(&Flags, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, reinterpret_cast<BSFixedStringCS &>(Name));
 }
-}   // namespace ns_CombatPathingDebugData_LoadGame
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

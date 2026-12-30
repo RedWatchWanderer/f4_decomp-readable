@@ -63,7 +63,6 @@ bool HUDCriticalMeter_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_HUDCriticalMeter_lambda_4b841932_operator_call
 
 // @f4 0x140a233b0
-namespace ns_HUDCriticalMeter_SetForceVisible {
 // src: reasoned name. An object with a shown flag at +0x32c.
 struct ShownFlagOwner {
     char unk000[0x32c];
@@ -80,10 +79,8 @@ void HUDCriticalMeter_SetForceVisible(ShownFlagOwner* owner, bool shown)
         HUDComponentBase_DisableWidgetDisplay(owner);
     }
 }
-}   // namespace ns_HUDCriticalMeter_SetForceVisible
 
 // @f4 0x140a233d0
-namespace ns_HUDCriticalMeter_CalculatePercent {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0xd48];
@@ -97,7 +94,6 @@ float HUDCriticalMeter_CalculatePercent()
 {
     return pPlayer_2->value;
 }
-}   // namespace ns_HUDCriticalMeter_CalculatePercent
 
 // @f4 0x140a23520
 namespace ns_HUDCriticalMeter_lambda_6bb32b48_operator_call {
@@ -210,7 +206,6 @@ bool HUDCriticalMeter_lambda_2fb4387f_helper_func_cdecl(void* object) {
 }   // namespace ns_HUDCriticalMeter_lambda_2fb4387f_helper_func_cdecl
 
 // @f4 0x140a23800
-namespace ns_HUDCriticalMeter_dtor {
 // src: reasoned name. A part embedded at +0x330 that is handled first.
 class EmbeddedPart330 {
 public:
@@ -233,10 +228,8 @@ void PartOwner330::HUDCriticalMeter_dtor()
     part.BSGFxShaderFXTarget_dtor();
     HUDMeterBase_dtor();
 }
-}   // namespace ns_HUDCriticalMeter_dtor
 
 // @f4 0x140a23824
-namespace ns_HUDCriticalMeter_vector_deleting_dtor {
 // src: RTTI for HUDCriticalMeter and its display object and event sink vtables.
 struct ApplyColorUpdateEvent;
 
@@ -251,7 +244,6 @@ public:
 
 // Instantiate construction so the virtual tables include the event sink destructor thunk.
 template class std::allocator<HUDCriticalMeter>;
-}   // namespace ns_HUDCriticalMeter_vector_deleting_dtor
 
 // @f4 0x140a23830
 namespace ns_HUDCriticalMeter_scalar_deleting_dtor {
@@ -307,7 +299,6 @@ void init_DEG_1_HUDCriticalMeter()
 }
 
 // @f4 0x142a79530
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCriticalMeter {
 extern unsigned char EmptyIdentifierSC_HUDCriticalMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -315,7 +306,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCriticalMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCriticalMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCriticalMeter
 
 // @f4 0x142a79540
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter {

@@ -88,7 +88,6 @@ bool FOScriptFunctions::GetParamIsTESForm(FUNCTION_DATA const& arFuncData, unsig
 }
 
 // @f4 0x1404c6210
-namespace ns_FOScriptFunctions_GetVATSValueFunction {
 struct QueryOwner;
 struct QueryArea;
 struct QueryResult;
@@ -117,7 +116,6 @@ bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, Qu
     ConditionCheckParams_ctor_TESObjectREFR(&iterator, area);
     return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, row, result);
 }
-}   // namespace ns_FOScriptFunctions_GetVATSValueFunction
 
 // @f4 0x1404c6880
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -384,7 +382,6 @@ void init_DEG_1_FOScriptFunctions()
 }
 
 // @f4 0x1429d0ce0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions {
 extern unsigned char EmptyIdentifierSC_FOScriptFunctions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -392,7 +389,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FOScriptFunctions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions
 
 // @f4 0x1429d0cf0
 extern float fHk2BSScaleSC_FOScriptFunctions;
@@ -468,7 +464,6 @@ void init_bhkConvert_vHk2BSScaleSC_FOScriptFunctions()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FOScriptFunctions
 
 // @f4 0x142b6c120
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions {
 // A reference-counted object: vtable pointer at offset 0, count at offset 8.
 struct RefCounted {
     virtual void addRef();
@@ -499,7 +494,6 @@ void ReleaseAllTableRefs()
         }
     } while (--i >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions
 
 // @f4 0x142b6c180
 // Same code as 0x140043a30 (matched). Original name unknown.

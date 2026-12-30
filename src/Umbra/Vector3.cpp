@@ -42,7 +42,6 @@ uint32_t* Object::Umbra_Vector3_operator_index_2(int32_t index)
 }   // namespace ns_Umbra_Vector3_operator_index_2
 
 // @f4 0x1428b2da0
-namespace ns_Umbra_Vector3_normalize {
 extern "C" double sqrt_2(double x);
 
 struct Vec3 {
@@ -71,10 +70,8 @@ extern "C" Vec3* Umbra_Vector3_normalize(Vec3* self, float scale)
     }
     return self;
 }
-}   // namespace ns_Umbra_Vector3_normalize
 
 // @f4 0x1428b2e50
-namespace ns_Umbra_Vector3_normalized {
 namespace Umbra
 {
 class Vector3
@@ -109,7 +106,6 @@ Vector3 Vector3::normalized(float len) const
     return v;
 }
 }
-}   // namespace ns_Umbra_Vector3_normalized
 
 // @f4 0x14290eb90
 namespace ns_Umbra_Vector3_normalizeAndGetLength {

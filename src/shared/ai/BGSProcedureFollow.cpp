@@ -49,7 +49,6 @@
 #include "types/IPackageDataTypeCheck.h"
 
 // @f4 0x1406da3c0
-namespace ns_BGSProcedureFollow_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -63,10 +62,8 @@ PairB220* BGSProcedureFollow_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureFollow_lambda_3763db3e_ctor
 
 // @f4 0x1406da3e0
-namespace ns_BGSProcedureFollow_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -89,17 +86,14 @@ bool HolderStub::BGSProcedureFollow_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureFollow_lambda_3763db3e_operator_call
 
 // @f4 0x1406da420
-namespace ns_BGSProcedureFollow_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureFollow_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureFollow_lambda_3917b636_ctor
 
 // @f4 0x1406da430
 namespace ns_BGSProcedureFollow_lambda_3917b636_operator_call {
@@ -2415,7 +2409,6 @@ int BGSProcedureFollow_lambda_c556db2e_operator_call(TypeMatcher* matcher, Form*
 }   // namespace ns_BGSProcedureFollow_lambda_c556db2e_operator_call
 
 // @f4 0x1406dfc10
-namespace ns_CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor {
 struct Item;
 
 struct Container {
@@ -2449,7 +2442,6 @@ int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeade
     }
     return result;
 }
-}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor
 
 // @f4 0x1406dfce0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFollow {
@@ -3370,7 +3362,6 @@ void* BGSProcedureFollowTo::BGSProcedureFollowTo_scalar_deleting_dtor(unsigned i
 
 // @f4 0x1406e0820
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -3381,12 +3372,10 @@ void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e0840
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -3397,7 +3386,6 @@ void BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy(void*, IProcedure
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e0860
@@ -3419,12 +3407,10 @@ bool BGSProcedureFollow::GetAllowPreferredSpeed()
 }   // namespace ns_BGSProcedureFollow_GetAllowPreferredSpeed
 
 // @f4 0x1406e0870
-namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt {
 // src: REASONED returns the address of the indexed entry in the referenced array.
 const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 3;
 }
-}   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x1406e0880
 namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt {
@@ -3462,7 +3448,6 @@ bool BGSProcedureFollow::GetCanSucceed()
 }   // namespace ns_BGSProcedureFollow_GetCanSucceed
 
 // @f4 0x1406e08a0
-namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataRef {
 // src: reasoned name
 
 extern unsigned char kPackageDataRef2TypeName_2[];
@@ -3471,15 +3456,12 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataRef()
 {
     return kPackageDataRef2TypeName_2;
 }
-}   // namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataRef
 
 // @f4 0x1406e08b0
-namespace ns_BSPathingRequest_GetFaceTargetAtGoal {
 bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x83) & 0xcu) != 0;
 }
-}   // namespace ns_BSPathingRequest_GetFaceTargetAtGoal
 
 // @f4 0x1406e08c0
 namespace ns_BSPathingGoal_GetGoalAngleToFace {
@@ -3500,7 +3482,6 @@ void BSPathingGoal_GetGoalAngleToFace(Object* apThis, float afArg1)
 }   // namespace ns_BSPathingGoal_GetGoalAngleToFace
 
 // @f4 0x1406e08d0
-namespace ns_BSPathingRequest_GetGoalAngleToFace {
 struct BSPathingRequest_GetGoalAngleToFace_Target
 {
     uint8_t data[0x10];
@@ -3527,10 +3508,8 @@ void BSPathingRequest_GetGoalAngleToFace_Owner::BSPathingRequest_GetGoalAngleToF
 {
     part.Update(amount);
 }
-}   // namespace ns_BSPathingRequest_GetGoalAngleToFace
 
 // @f4 0x1406e08e0
-namespace ns_CombatGroup_GetMember {
 // A 32-bit id (copied by its own constructor, so it is returned through memory).
 struct CombatGroup_GetMember_Id
 {
@@ -3557,10 +3536,8 @@ CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint
 {
     return entries[index].id;
 }
-}   // namespace ns_CombatGroup_GetMember
 
 // @f4 0x1406e0900
-namespace ns_ActorState_GetMoveMode {
 void ActorState_DoGetMoveMode();
 
 void ActorState_GetMoveMode(void)
@@ -3568,7 +3545,6 @@ void ActorState_GetMoveMode(void)
     ActorState_DoGetMoveMode();
     return;
 }
-}   // namespace ns_ActorState_GetMoveMode
 
 // @f4 0x1406e0910
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes {
@@ -3591,7 +3567,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const vo
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes
 
 // @f4 0x1406e0950
-namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetSize {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3602,10 +3577,8 @@ struct UnkObject {
 unsigned int NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetSize(UnkObject* self) {
     return self->unk12;
 }
-}   // namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetSize
 
 // @f4 0x1406e0960
-namespace ns_BSPathingRequest_GetSoftGoalRadius {
 extern "C" uint8_t BSPathingRequest_GetSoftGoalRadius(void* param_rcx);
 
 uint8_t BSPathingRequest_GetSoftGoalRadius(void* param_rcx) {
@@ -3620,7 +3593,6 @@ uint8_t BSPathingRequest_GetSoftGoalRadius(void* param_rcx) {
 
     return (uint8_t)result;
 }
-}   // namespace ns_BSPathingRequest_GetSoftGoalRadius
 
 // @f4 0x1406e0980
 namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataRef {
@@ -3674,7 +3646,6 @@ const char* BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes(cons
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes
 
 // @f4 0x1406e0a90
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTypes {
 extern "C" {
     extern void* kProcedureFollowToParamTypes_0_pTypeCheck[];
 }
@@ -3683,7 +3654,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTyp
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureFollowToParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTypes
 
 // @f4 0x1406e0ab0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes {
@@ -3907,7 +3877,6 @@ void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
 
 // @f4 0x1406e0bc0
-namespace ns_MovementParameters_SetParameters {
 struct Transform
 {
     char pad00[0x10];
@@ -3926,7 +3895,6 @@ void MovementParameters_SetParameters(Transform* transform, float rotX, float ro
     transform->position = *position;
     transform->scale = scale;
 }
-}   // namespace ns_MovementParameters_SetParameters
 
 // @f4 0x1406e0c00
 namespace ns_BSPathingStream_Trait_Write_BSPathingSolution {
@@ -3977,14 +3945,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow
 
 // @f4 0x142a5aeb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFollow {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFollow(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFollow
 
 // @f4 0x142a5aec0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow {
@@ -4288,7 +4254,6 @@ void init_DEG_45_BGSProcedureFollow()
 }   // namespace ns_init_DEG_45_BGSProcedureFollow
 
 // @f4 0x142a5b160
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFollow {
 extern unsigned char EmptyIdentifierSC_BGSProcedureFollow[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4296,7 +4261,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFollow()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureFollow, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFollow
 
 // @f4 0x142a5b230
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureFollow {
@@ -4595,7 +4559,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFollow()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureFollow
 
 // @f4 0x142bba120
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4610,7 +4573,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow
 
 // @f4 0x142bba180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow {

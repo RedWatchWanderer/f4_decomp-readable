@@ -164,12 +164,10 @@ extern "C" void BGSDebris_dtor(void* self)
 }
 
 // @f4 0x1402eade0
-namespace ns_BGSDebris_InitializeData {
 // Does nothing (an empty override or callback).
 void BGSDebris_InitializeData()
 {
 }
-}   // namespace ns_BGSDebris_InitializeData
 
 // @f4 0x1402eb200
 namespace ns_BGSDebris_TestHavokLayer_char {
@@ -1517,12 +1515,10 @@ void BGSPreloadable_ClearDataComponent()
 }
 
 // @f4 0x1402ec460
-namespace ns_BGSPreloadable_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSPreloadable_CopyComponent()
 {
 }
-}   // namespace ns_BGSPreloadable_CopyComponent
 
 // @f4 0x1402ec510
 namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormID {
@@ -1552,7 +1548,6 @@ uint64_t ConcreteFormFactory_BGSDebris_91_GetFormName(const Object* object)
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormName
 
 // @f4 0x1402ec530
-namespace ns_BGSDebrisData_GetHasCollisionData {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1573,13 +1568,10 @@ int BGSDebrisData_GetHasCollisionData(const Record* record)
 {
     return record->flags & 1;
 }
-}   // namespace ns_BGSDebrisData_GetHasCollisionData
 
 // @f4 0x1402ec540
-namespace ns_BSSimpleList_BGSDebrisData_GetItem {
 // Returns the object itself.
 void* BSSimpleList_BGSDebrisData_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_BGSDebrisData_GetItem
 
 // @f4 0x1402ec550
 namespace ns_BSSimpleList_BGSDebrisData_GetNext {
@@ -1628,12 +1620,10 @@ OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectType
 
 // @f4 0x1402ec590
-namespace ns_BGSPreloadable_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPreloadable_InitializeDataComponent()
 {
 }
-}   // namespace ns_BGSPreloadable_InitializeDataComponent
 
 // @f4 0x1402ec5a0
 namespace ns_BSSimpleList_BGSDebrisData_Insert {

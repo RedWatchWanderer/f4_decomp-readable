@@ -812,11 +812,9 @@ SettingT<INISettingCollection> bUseFuzzyPicking("bUseFuzzyPicking:Interface", tr
 }   // namespace ns_atexit_bUseFuzzyPicking
 
 // @f4 0x142bc6930
-namespace ns_atexit_f3rdPersonCameraBoneHeightMult_G {
 // src: PC_PDB_2019 0x142a74ca0: f3rdPersonCameraBoneHeightMult_G. One definition, two functions: its dynamic initializer 0x142a74ca0 and its atexit
 // destructor 0x142bc6930.
 SettingT<INISettingCollection> f3rdPersonCameraBoneHeightMult_G("f3rdPersonCameraBoneHeightMult:Interface", 3.0f);
-}   // namespace ns_atexit_f3rdPersonCameraBoneHeightMult_G
 
 // @f4 0x142bc6970
 // src: PC_PDB_2019 0x142a74d10: f3rdPersonCameraPickBoost_G. One definition, two functions: its dynamic initializer 0x142a74d10 and its atexit
@@ -824,25 +822,19 @@ SettingT<INISettingCollection> f3rdPersonCameraBoneHeightMult_G("f3rdPersonCamer
 SettingT<INISettingCollection> f3rdPersonCameraPickBoost_G("f3rdPersonCameraPickBoost:Interface", 20.0f);
 
 // @f4 0x142bc69b0
-namespace ns_atexit_fActivatePickLength_G {
 // src: PC_PDB_2019 0x142a74d80: fActivatePickLength_G. One definition, two functions: its dynamic initializer 0x142a74d80 and its atexit
 // destructor 0x142bc69b0.
 SettingT<INISettingCollection> fActivatePickLength_G("fActivatePickLength:Interface", 180.0f);
-}   // namespace ns_atexit_fActivatePickLength_G
 
 // @f4 0x142bc69f0
-namespace ns_atexit_fActivatePickRadius_G {
 // src: PC_PDB_2019 0x142a74df0: fActivatePickRadius_G. One definition, two functions: its dynamic initializer 0x142a74df0 and its atexit
 // destructor 0x142bc69f0.
 SettingT<INISettingCollection> fActivatePickRadius_G("fActivatePickRadius:Interface", 16.0f);
-}   // namespace ns_atexit_fActivatePickRadius_G
 
 // @f4 0x142bc6a30
-namespace ns_atexit_fCommandActivatePickRadius_G {
 // src: PC_PDB_2019 0x142a74e80: fCommandActivatePickRadius_G. One definition, two functions: its dynamic initializer 0x142a74e80 and its atexit
 // destructor 0x142bc6a30.
 SettingT<INISettingCollection> fCommandActivatePickRadius_G("fCommandActivatePickRadius:Interface", 32.0f);
-}   // namespace ns_atexit_fCommandActivatePickRadius_G
 
 // @f4 0x142bc6a70
 // src: PC_PDB_2019 0x142a74ef0: fLargeActivatePickLength_G. One definition, two functions: its dynamic initializer 0x142a74ef0 and its atexit
@@ -850,11 +842,9 @@ SettingT<INISettingCollection> fCommandActivatePickRadius_G("fCommandActivatePic
 SettingT<INISettingCollection> fLargeActivatePickLength_G("fLargeActivatePickLength_G:Interface", 500.0f);
 
 // @f4 0x142bc6b30
-namespace ns_atexit_fTeammateCommandMenuDegrees {
 // src: PC_PDB_2019 0x142a750f0: fTeammateCommandMenuDegrees. One definition, two functions: its dynamic initializer 0x142a750f0 and its atexit
 // destructor 0x142bc6b30.
 SettingT<INISettingCollection> fTeammateCommandMenuDegrees("fTeammateCommandMenuDegrees:Combat", 16.0f);
-}   // namespace ns_atexit_fTeammateCommandMenuDegrees
 
 // @f4 0x142bc6b70
 namespace ns_atexit_iMaxViewCasterPicksFuzzy {

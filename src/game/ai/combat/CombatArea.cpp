@@ -1112,7 +1112,6 @@ void CombatAreaHoldPosition::ClearCombatController()
 }   // namespace ns_CombatAreaHoldPosition_ClearCombatController
 
 // @f4 0x140ffd0b0
-namespace ns_CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent {
 struct StageEntry {
     int32_t state;
     uint8_t unk04[0xb4];
@@ -1154,7 +1153,6 @@ void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(Act
         }
     }
 }
-}   // namespace ns_CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent
 
 // @f4 0x140ffd120
 namespace ns_CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent {
@@ -1734,22 +1732,18 @@ int CombatArea_lambda_5a5097b3_operator_call(char** apThis, void* apA)
 }
 
 // @f4 0x140ffe290
-namespace ns_CombatMathUtilities_GenericShape_operator_assign_Box {
 void* CombatMathUtilities_GenericShape_operator_assign_Box(void* destination, const void* source)
 {
     memcpy_s(destination, 0xa0, source, 0x60);
     return destination;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_operator_assign_Box
 
 // @f4 0x140ffe2c0
-namespace ns_CombatMathUtilities_GenericShape_operator_assign_Sphere {
 void* CombatMathUtilities_GenericShape_operator_assign_Sphere(void* destination, const void* source)
 {
     memcpy_s(destination, 0xa0, source, 0x14);
     return destination;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_operator_assign_Sphere
 
 // @f4 0x140ffe300
 namespace ns_CombatBlackboard_Add_TESObjectREFR {
@@ -4076,7 +4070,6 @@ uint32_t Visitor::BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call
 
 // @f4 0x141000360
-namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call {
 void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -4088,7 +4081,6 @@ void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* s
     out1 = value1;
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
-}   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call
 
 // @f4 0x141000380
 namespace ns_AutoRegisterCombatObject_CombatAreaHoldPosition_scalar_deleting_dtor {
@@ -5271,7 +5263,6 @@ uint32_t Array::BSTArray_AddUninitialized_CombatAreaHoldPosition()
 }   // namespace ns_BSTArray_AddUninitialized_CombatAreaHoldPosition
 
 // @f4 0x141000ba0
-namespace ns_CombatUtilities_CheckRange {
 // A pair of floats (x, y).
 struct FloatPair
 {
@@ -5289,7 +5280,6 @@ FloatPair CombatUtilities_CheckRange(void* source, void* context)
 {
     return FloatPair(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(source, context), CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(source, context));
 }
-}   // namespace ns_CombatUtilities_CheckRange
 
 // @f4 0x141000c00
 namespace ns_BSTArray_Clear_CombatAreaHoldPosition {
@@ -5733,7 +5723,6 @@ void Destroy(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creato
 
 // @f4 0x141000f10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -5744,12 +5733,10 @@ void BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy(void*, Comba
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141000f30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -5760,12 +5747,10 @@ void BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy(void*, CombatObj
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141000f50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -5776,7 +5761,6 @@ void BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy(void*, Combat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141000f70
@@ -5848,13 +5832,11 @@ uint32_t CombatAreaStandard_GetClassType()
 }   // namespace ns_CombatAreaStandard_GetClassType
 
 // @f4 0x141001070
-namespace ns_CombatBlackboardMember_GetObjectSize_BSTSet_BSPointerHandle {
 // src: reasoned — constant 0x30
 int CombatBlackboardMember_GetObjectSize_BSTSet_BSPointerHandle()
 {
     return 0x30;
 }
-}   // namespace ns_CombatBlackboardMember_GetObjectSize_BSTSet_BSPointerHandle
 
 // @f4 0x141001080
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatArea {
@@ -6057,7 +6039,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea
 
 // @f4 0x142ab7860
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatArea {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6065,7 +6046,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatArea
 
 // @f4 0x142ab7870
 void atexit_atonexit(void (*)());
@@ -6235,7 +6215,6 @@ void init_DEG_360_CombatArea()
 }   // namespace ns_init_DEG_360_CombatArea
 
 // @f4 0x142ab7a20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatArea {
 extern unsigned char EmptyIdentifierSC_CombatArea[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6243,7 +6222,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatArea()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatArea, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatArea
 
 // @f4 0x142ab7a30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatArea {

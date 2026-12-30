@@ -10,7 +10,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x14027a120
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_NVFlex_printWorld {
 // This unit's float mask table (the prelude's HK_MASKTOCMP_F hook). Q14: declared 16-byte aligned, in the prelude's own
 // extern "C" form, so its rows load with movaps as in the game.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
@@ -117,5 +116,4 @@ namespace NVFlex
         printf("[NO WORLD!]");
     }
 }
-}   // namespace ns_NVFlex_printWorld
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -124,7 +124,6 @@ void hkbFootIkModifier_Leg_operator_delete(int64_t argument1)
 }   // namespace ns_hkbFootIkModifier_Leg_operator_delete
 
 // @f4 0x141de4020
-namespace ns_hkbFootIkModifier_Leg_scalar_deleting_dtor {
 class hkbFootIkModifier_Leg {
 public:
     char pad[0x58];
@@ -147,7 +146,6 @@ extern "C" hkbFootIkModifier_Leg* hkbFootIkModifier_Leg_scalar_deleting_dtor(hkb
     }
     return self;
 }
-}   // namespace ns_hkbFootIkModifier_Leg_scalar_deleting_dtor
 
 // @f4 0x142afc650
 extern uint64_t hkbFootIkModifierAlignModeEnum;

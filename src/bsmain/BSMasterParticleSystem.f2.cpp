@@ -9,7 +9,6 @@
 // @f4 0x141cfb120
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_SortFunctor_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -71,6 +70,5 @@ namespace
         return iResult;
     }
 }
-}   // namespace ns_SortFunctor_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -43,7 +43,6 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
 }
 
 // @f4 0x14232f7b0
-namespace ns_Scaleform_Render_RenderQueueProcessor_ctor {
 // src: PC_PDB_2019 0x14232f7b0
 struct Processor
 {
@@ -77,7 +76,6 @@ Processor::Processor(void* queue, void* hal)
     f48 = 0;
     f108 = 0;
 }
-}   // namespace ns_Scaleform_Render_RenderQueueProcessor_ctor
 
 // @f4 0x14232f7f0
 namespace ns_Scaleform_Render_RenderQueue_dtor {
@@ -124,7 +122,6 @@ void Scaleform_Render_RenderQueueProcessor_dtor()
 }
 
 // @f4 0x14232f830
-namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_assign {
 // A 12-byte record: a pointer and a 32-bit value.
 struct PointerAndValue
 {
@@ -140,10 +137,8 @@ void PointerAndValue::Scaleform_Render_RenderQueue_Iterator_operator_assign(cons
 	m_pointer = a_other.m_pointer;
 	m_value = a_other.m_value;
 }
-}   // namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_assign
 
 // @f4 0x14232f840
-namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_ne {
 // An object with a 32-bit value at +0x8.
 struct Keyed
 {
@@ -158,7 +153,6 @@ bool Keyed::Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_oth
 {
 	return m_key != a_other.m_key;
 }
-}   // namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_ne
 
 // @f4 0x14232f850
 namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc {
@@ -181,7 +175,6 @@ void Scaleform_Render_RenderQueue_Iterator_operator_inc(Iterator* it)
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc
 
 // @f4 0x14232f870
-namespace ns_Scaleform_Render_RenderQueue_AdvanceTail {
 struct Entry
 {
     uint64_t unknown000;
@@ -206,7 +199,6 @@ void Scaleform_Render_RenderQueue_AdvanceTail(BufferList* object)
     if (++object->index == object->count)
         object->index = 0;
 }
-}   // namespace ns_Scaleform_Render_RenderQueue_AdvanceTail
 
 // @f4 0x14232f8a0
 namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked {
@@ -226,7 +218,6 @@ bool Object::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
 }   // namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked
 
 // @f4 0x14232f8b0
-namespace ns_Scaleform_Render_RenderQueueProcessor_BeginFrame {
 struct Inner {
     virtual void v0();
     virtual void v1();
@@ -326,7 +317,6 @@ void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
     self->cached = s;
     self->cachedValue = v;
 }
-}   // namespace ns_Scaleform_Render_RenderQueueProcessor_BeginFrame
 
 // @f4 0x14232f950
 namespace ns_Scaleform_Render_RenderQueueProcessor_Flush {
@@ -584,7 +574,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_ProcessQueue
 
 // @f4 0x14232fb80
-namespace ns_Scaleform_Render_RenderQueue_ReserveHead {
 struct Scaleform_Render_RenderQueue_ReserveHead_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -610,7 +599,6 @@ extern "C" void* Scaleform_Render_RenderQueue_ReserveHead(Scaleform_Render_Rende
     self->unk18 = 1;
     return reinterpret_cast<uint8_t*>(self->unk08) + (static_cast<uint64_t>(r9d) << 4);
 }
-}   // namespace ns_Scaleform_Render_RenderQueue_ReserveHead
 
 // @f4 0x14232fbc0
 namespace ns_Scaleform_Render_RenderQueue_Shutdown {
@@ -651,7 +639,6 @@ void Scaleform_Render_RenderQueue_Shutdown(ObjectHolder* holder)
 }   // namespace ns_Scaleform_Render_RenderQueue_Shutdown
 
 // @f4 0x14232fbf0
-namespace ns_Scaleform_Render_RQCacheInterface_UnlockCaches {
 struct Cls {
     void* ptr00;
     void* ptr08;
@@ -678,7 +665,6 @@ extern "C" void Scaleform_Render_RQCacheInterface_UnlockCaches(Cls* self)
         --count;
     } while (count != 0);
 }
-}   // namespace ns_Scaleform_Render_RQCacheInterface_UnlockCaches
 
 // @f4 0x14232fc50
 namespace ns_Scaleform_Render_RenderQueueProcessor_drawProcessedPrimitives {
@@ -830,7 +816,6 @@ void RenderQueueProcessor::drawProcessedPrimitives()
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_drawProcessedPrimitives
 
 // @f4 0x142b24960
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Queue {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -846,4 +831,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_Queue()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Queue

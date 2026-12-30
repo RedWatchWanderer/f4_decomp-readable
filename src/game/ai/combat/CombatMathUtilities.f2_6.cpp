@@ -12,7 +12,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_Box_ctor_2 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -136,7 +135,6 @@ Box::Box(const NiPoint3 &arPoint1, const NiPoint3 &arPoint2, float afWidth, floa
   _mm_store_ss(&axisZ.v.w, _mm_shuffle_ps(rotation.z.lanes, rotation.z.lanes, _MM_SHUFFLE(3, 3, 3, 3)));
 }
 }
-}   // namespace ns_CombatMathUtilities_Box_ctor_2
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

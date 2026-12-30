@@ -4222,12 +4222,10 @@ void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagi
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic
 
 // @f4 0x141163470
-namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMagic {
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMagic()
 {
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMagic
 
 // @f4 0x141163480
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_Enter {

@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141c38dd0
-namespace ns_NiBSplinePoint3Interpolator_IsEqual {
 // Compares a point B-spline interpolator with another: equal when their base data are equal and they have the
 // same constant value and control-point handle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -69,10 +68,8 @@ bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* 
     }
     return equal;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_IsEqual
 
 // @f4 0x141c38fa0
-namespace ns_NiBSplinePoint3Interpolator_Update_NiPoint3 {
 struct Point {float x,y,z;Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;}};
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,Point* output,int dimension,void* data,unsigned int start);
@@ -107,4 +104,3 @@ bool Interpolator::NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void*,
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_NiPoint3

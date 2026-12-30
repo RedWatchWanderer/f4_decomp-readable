@@ -394,7 +394,6 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
 }   // namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers
 
 // @f4 0x140755ca0
-namespace ns_TESObjectCELL_ForEachReference_FindRoadMarkersFunctor {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int FindRoadMarkersFunctor_operator_call(void* context, void* item);
 
@@ -436,4 +435,3 @@ int TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(LockedContainer* conta
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_FindRoadMarkersFunctor

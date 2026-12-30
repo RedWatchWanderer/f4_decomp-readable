@@ -6,7 +6,6 @@
 #include "types/ImageSpaceEffectVatsTarget.h"
 
 // @f4 0x1401ef130
-namespace ns_Workshop_GetObjectCount {
 struct HandleRefCount
 {
     virtual ~HandleRefCount();
@@ -70,7 +69,6 @@ uint32_t Workshop_GetObjectCount(Item* item)
     found.Release();
     return value;
 }
-}   // namespace ns_Workshop_GetObjectCount
 
 // @f4 0x1401ef1d0
 extern uint8_t Workshop_bEnabled;

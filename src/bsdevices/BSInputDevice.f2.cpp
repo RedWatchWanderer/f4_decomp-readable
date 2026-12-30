@@ -3,7 +3,6 @@
 #include "types/BSInputEventQueue.h"
 
 // @f4 0x141b30200
-namespace ns_BSInputDevice_CreateButtonEvent {
 enum INPUT_DEVICE : int;
 
 
@@ -85,4 +84,3 @@ void BSInputDevice::CreateButtonEvent(int button, float deltaSecs, float previou
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, button, value, heldDownSecs);
     }
 }
-}   // namespace ns_BSInputDevice_CreateButtonEvent

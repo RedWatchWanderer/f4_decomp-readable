@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1400a1300
-namespace ns_ExtraDataList_FinishLoadGame {
 // src: PC_PDB_2019
 class BSExtraData
 {
@@ -447,4 +446,3 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
     }
 }
-}   // namespace ns_ExtraDataList_FinishLoadGame

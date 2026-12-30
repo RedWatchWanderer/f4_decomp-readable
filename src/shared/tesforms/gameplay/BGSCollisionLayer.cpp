@@ -498,7 +498,6 @@ void BGSCollisionLayer::ClearData()
 }   // namespace ns_BGSCollisionLayer_ClearData
 
 // @f4 0x1404a72c0
-namespace ns_BGSCollisionLayer_SetDelete {
 void TESForm_SetDelete();
 
 void BGSCollisionLayer_SetDelete(void)
@@ -506,10 +505,8 @@ void BGSCollisionLayer_SetDelete(void)
     TESForm_SetDelete();
     return;
 }
-}   // namespace ns_BGSCollisionLayer_SetDelete
 
 // @f4 0x1404a72d0
-namespace ns_BGSCollisionLayer_GenerateBitField {
 struct Cls {
     uint8_t unk00[0x50];
     void** data;
@@ -534,7 +531,6 @@ extern "C" uint64_t BGSCollisionLayer_GenerateBitField(Cls* self)
     }
     return result;
 }
-}   // namespace ns_BGSCollisionLayer_GenerateBitField
 
 // @f4 0x1404a7310
 namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex {
@@ -1357,7 +1353,6 @@ uint32_t BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add(ScrapPointerArray*
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add
 
 // @f4 0x1404a7e60
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1377,7 +1372,6 @@ uint32_t BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add(KeywordPointerArra
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404a7ec0
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized {
@@ -1725,7 +1719,6 @@ void* ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName(UnkObje
 }   // namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName
 
 // @f4 0x1404a8280
-namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectType {
 class CollisionLayerFormFactory
 {
 public:
@@ -1737,10 +1730,8 @@ unsigned int CollisionLayerFormFactory::ConcreteObjectFormFactory_BGSCollisionLa
 {
     return 99;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectType
 
 // @f4 0x1404a8290
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSCollisionLayer {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1751,7 +1742,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rc
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCollisionLayer
 
 // @f4 0x1404a82b0
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* rcx, uint64_t rdx, uint32_t r8) {
@@ -1766,13 +1756,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* 
 }
 
 // @f4 0x1404a82d0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSCollisionLayer {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSCollisionLayer
 
 // @f4 0x1404a82e0
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve {
@@ -1801,17 +1789,14 @@ void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 }
 
 // @f4 0x1404a8350
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey
 
 // @f4 0x1404a8360
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCollisionLayer(void* self) { return self; }
 
 // @f4 0x1404a8370
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSCollisionLayer[];
@@ -1820,7 +1805,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer()
 {
     return BSTScatterTableKernel_deadbeef_BGSCollisionLayer;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer
 
 // @f4 0x1404a8380
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue {

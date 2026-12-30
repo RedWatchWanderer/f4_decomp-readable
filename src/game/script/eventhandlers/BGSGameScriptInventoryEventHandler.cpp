@@ -222,7 +222,6 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
 }   // namespace ns_GameScript_InventoryEventHandler_dtor
 
 // @f4 0x141326af0
-namespace ns_GameScript_InventoryEventHandler_RegisterForAllGameEvents {
 void TESObjectREFR_Events_RegisterForContainerChanged(void*);
 void TESObjectREFR_Events_RegisterForEquip(void*);
 void TESObjectREFR_Events_RegisterForHolotapeChatter(void*);
@@ -238,10 +237,8 @@ void GameScript_InventoryEventHandler_RegisterForAllGameEvents(void* apArg1)
     void* v3 = apArg1 ? (char*)apArg1 + 8 : nullptr;
     TESObjectREFR_Events_RegisterForHolotapePlay(v3);
 }
-}   // namespace ns_GameScript_InventoryEventHandler_RegisterForAllGameEvents
 
 // @f4 0x141326b50
-namespace ns_GameScript_InventoryEventHandler_UnregisterForAllGameEvents {
 void TESObjectREFR_Events_UnregisterForContainerChanged(void*);
 void TESObjectREFR_Events_UnregisterForEquip(void*);
 void TESObjectREFR_Events_UnregisterForHolotapeChatter(void*);
@@ -257,7 +254,6 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
     void* v3 = apArg1 ? (char*)apArg1 + 8 : nullptr;
     TESObjectREFR_Events_UnregisterForHolotapePlay(v3);
 }
-}   // namespace ns_GameScript_InventoryEventHandler_UnregisterForAllGameEvents
 
 // @f4 0x141327600
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
@@ -1366,7 +1362,6 @@ bool BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(EvalContex
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call
 
 // @f4 0x1413298c0
-namespace ns_BGSGameScriptInventoryEventHandler_lambda_1db04ca2_operator_call {
 bool GameScript_WriteFormIDToSave(void* arg);
 
 struct PendingState {
@@ -1380,7 +1375,6 @@ int BGSGameScriptInventoryEventHandler_lambda_1db04ca2_operator_call(PendingStat
     *self->active = (char)value;
     return *self->active != 0;
 }
-}   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_1db04ca2_operator_call
 
 // @f4 0x1413299e0
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call {
@@ -1518,7 +1512,6 @@ BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(v
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call
 
 // @f4 0x141329bb0
-namespace ns_BGSGameScriptInventoryEventHandler_lambda_ded7290a_operator_call {
 extern "C" {
     extern const char str_Object_with_save_ID_0x_016I64X_is_missin_7[];
     extern const char str_empty[];
@@ -1541,7 +1534,6 @@ void FormatLabel(void*** a, void* dst) {
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_7, **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
-}   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_ded7290a_operator_call
 
 // @f4 0x141329c30
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_call {
@@ -5407,7 +5399,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cache
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg
 
 // @f4 0x14132e900
-namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryFilter {
 // BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -5442,7 +5433,6 @@ BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGam
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryFilter
 
 // @f4 0x14132e9f0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryFilter {
@@ -5486,30 +5476,24 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Invento
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler
 
 // @f4 0x14132ea20
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_InventoryFilter {
 void* BSTScatterTableDefaultKVStorage_QKey_InventoryFilter(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_InventoryFilter
 
 // @f4 0x14132ea30
-namespace ns_BSTScatterTableEntry_QKey_InventoryFilter {
 void* BSTScatterTableEntry_QKey_InventoryFilter(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_InventoryFilter
 
 // @f4 0x14132ea40
-namespace ns_BSTHashMapBase_QSize_InventoryFilter {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_InventoryFilter(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_InventoryFilter
 
 // @f4 0x14132ea50
 namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter {
@@ -6422,7 +6406,6 @@ void std_Func_impl_Do_call_lambda_fde5815b(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_fde5815b
 
 // @f4 0x14132f4c0
-namespace ns_std_Func_impl_Do_call_lambda_ffd3f523 {
 void BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(char*, void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -6431,87 +6414,66 @@ void std_Func_impl_Do_call_lambda_ffd3f523(char* self, void* _V0)
     char* v1 = *reinterpret_cast<char**>((self + 0x28));
     BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((self + 0x8), _V0, v1);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_ffd3f523
 
 // @f4 0x14132f4d0
-namespace ns_std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler {
 void* std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f4e0
-namespace ns_std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler_2 {
 void* std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f4f0
-namespace ns_std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler {
 void* std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f500
-namespace ns_std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler_2 {
 void* std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f510
-namespace ns_std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler {
 void* std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f520
-namespace ns_std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler_2 {
 void* std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f530
-namespace ns_std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler {
 void* std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f540
-namespace ns_std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler_2 {
 void* std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f550
-namespace ns_std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler {
 void* std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f560
-namespace ns_std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler_2 {
 void* std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f570
 namespace ns_std_Func_impl_Get_lambda_0bc23d5b {
@@ -6574,36 +6536,28 @@ void* std_Func_impl_Get_lambda_ffd3f523(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ffd3f523
 
 // @f4 0x14132f5c0
-namespace ns_std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler {
 void* std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f5d0
-namespace ns_std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler_2 {
 void* std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f5e0
-namespace ns_std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler {
 void* std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132f5f0
-namespace ns_std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler_2 {
 void* std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler_2
 
 // @f4 0x14132f600
 namespace ns_std_Func_impl_Move_lambda_0bc23d5b {
@@ -6874,7 +6828,6 @@ InventoryEventCallbackImpl* std_Func_impl_Move_TESObjectREFR(InventoryEventCallb
 }   // namespace ns_std_Func_impl_Move_lambda_ffd3f523
 
 // @f4 0x14132f8d0
-namespace ns_std_Func_impl_Target_type_lambda_0bc23d5b {
 // src: reasoned name
 
 extern unsigned char lambda_0bc23d5b_RTTI_Type_Descriptor[];
@@ -6883,10 +6836,8 @@ void* std_Func_impl_Target_type_lambda_0bc23d5b()
 {
     return lambda_0bc23d5b_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_0bc23d5b
 
 // @f4 0x14132f8e0
-namespace ns_std_Func_impl_Target_type_lambda_3786e970 {
 // src: reasoned name
 
 extern unsigned char lambda_3786e970_RTTI_Type_Descriptor[];
@@ -6895,10 +6846,8 @@ void* std_Func_impl_Target_type_lambda_3786e970()
 {
     return lambda_3786e970_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_3786e970
 
 // @f4 0x14132f8f0
-namespace ns_std_Func_impl_Target_type_lambda_ce7b2ef8 {
 // src: reasoned name
 
 extern unsigned char lambda_ce7b2ef8_RTTI_Type_Descriptor[];
@@ -6907,10 +6856,8 @@ void* std_Func_impl_Target_type_lambda_ce7b2ef8()
 {
     return lambda_ce7b2ef8_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_ce7b2ef8
 
 // @f4 0x14132f900
-namespace ns_std_Func_impl_Target_type_lambda_fde5815b {
 // src: reasoned name
 
 extern unsigned char lambda_fde5815b_RTTI_Type_Descriptor[];
@@ -6919,10 +6866,8 @@ void* std_Func_impl_Target_type_lambda_fde5815b()
 {
     return lambda_fde5815b_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_fde5815b
 
 // @f4 0x14132f910
-namespace ns_std_Func_impl_Target_type_lambda_ffd3f523 {
 // src: reasoned name
 
 extern unsigned char std_Bind_TESObjectREFR[];
@@ -6931,7 +6876,6 @@ void* std_Func_impl_Target_type_lambda_ffd3f523()
 {
     return std_Bind_TESObjectREFR;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_ffd3f523
 
 // @f4 0x14132f920
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_0bc23d5b {
@@ -7199,7 +7143,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptI
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler
 
 // @f4 0x142ad35f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptInventoryEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7207,7 +7150,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryEventHandler
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptInventoryEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryEventHandler
 
 // @f4 0x142ad3600
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryEventHandler {

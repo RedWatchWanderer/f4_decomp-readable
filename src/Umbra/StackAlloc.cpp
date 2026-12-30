@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x142902af0
-namespace ns_Umbra_StackAlloc_ctor {
 // Umbra_StackAlloc_ctor: a sub-arena that takes all of the parent arena's free space (unnamed in every source).
 
 struct LinearArena
@@ -48,10 +47,8 @@ SubArena* SubArena::Umbra_StackAlloc_ctor(LinearArena* parent)
     capacity = end - p;
     return this;
 }
-}   // namespace ns_Umbra_StackAlloc_ctor
 
 // @f4 0x142902b40
-namespace ns_Umbra_StackAlloc_ctor_uint64 {
 struct Range
 {
     uint64_t unknown000;
@@ -72,10 +69,8 @@ Range* Umbra_StackAlloc_ctor_uint64(Range* range, uint64_t start, uint64_t lengt
     range->unknown020 = end - alignedStart;
     return range;
 }
-}   // namespace ns_Umbra_StackAlloc_ctor_uint64
 
 // @f4 0x142902d70
-namespace ns_Umbra_StackAlloc_dtor {
 struct Umbra_StackAlloc_dtor_Target
 {
     void* ptr_rdx;
@@ -95,7 +90,6 @@ extern "C" void Umbra_StackAlloc_dtor(Umbra_StackAlloc_dtor_Target* self)
         }
     }
 }
-}   // namespace ns_Umbra_StackAlloc_dtor
 
 // @f4 0x1429034c0
 namespace ns_Umbra_StackAlloc_allocate {

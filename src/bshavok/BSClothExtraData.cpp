@@ -34,7 +34,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141da6040
-namespace ns_BSClothExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSClothExtraData_LinkObject(void)
@@ -42,10 +41,8 @@ void BSClothExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSClothExtraData_LinkObject
 
 // @f4 0x141da6050
-namespace ns_BSClothExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSClothExtraData_RegisterStreamables(void)
@@ -53,10 +50,8 @@ void BSClothExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSClothExtraData_RegisterStreamables
 
 // @f4 0x141da6230
-namespace ns_BSClothExtraData_IsEqual {
 void NiObject_IsEqual();
 
 void BSClothExtraData_IsEqual(void)
@@ -64,7 +59,6 @@ void BSClothExtraData_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSClothExtraData_IsEqual
 
 // @f4 0x141da6240
 namespace ns_BSClothExtraData_CreateObject {
@@ -635,7 +629,6 @@ void NodeGraph::BSClothExtraData_SetSettleOnTransitionToSim(bool enabled)
 }   // namespace ns_BSClothExtraData_SetSettleOnTransitionToSim
 
 // @f4 0x141da7a90
-namespace ns_BSClothExtraData_GatherDeformationBones {
 struct SceneResource;
 struct ResourceCollector;
 
@@ -701,7 +694,6 @@ void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* 
             BSClothUtils_BSTransformSet_GatherDeformationBones(group->resources[0], collector);
     }
 }
-}   // namespace ns_BSClothExtraData_GatherDeformationBones
 
 // @f4 0x141da7b10
 namespace ns_BSClothExtraData_lambda_85e82267_operator_call {
@@ -798,7 +790,6 @@ int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(SharedReso
 }   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
 
 // @f4 0x141da7ec0
-namespace ns_CreateNS_BSClothExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSClothExtraData_CreateObject();
 
@@ -807,7 +798,6 @@ void CreateNS_BSClothExtraData_Create(void)
     BSClothExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSClothExtraData_Create
 
 // @f4 0x141da7ed0
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData {
@@ -1125,7 +1115,6 @@ void BSTSetBase_ForEach_hkRefPtr_hkaSkeleton(void* self, void* value)
 }   // namespace ns_BSTSetBase_ForEach_hkRefPtr_hkaSkeleton
 
 // @f4 0x141da8470
-namespace ns_BSTArray_ForEach_hclClothData {
 struct Item;
 struct Context;
 
@@ -1154,7 +1143,6 @@ uint32_t BSTArray_ForEach_hclClothData(ItemArray* items, Context* context)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_hclClothData
 
 // @f4 0x141da84e0
 namespace ns_BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267 {
@@ -1771,7 +1759,6 @@ void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(Element* de
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant
 
 // @f4 0x141da8c30
-namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1784,10 +1771,8 @@ void* BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141da8c50
-namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1800,7 +1785,6 @@ void* BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141da9030
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData {
@@ -2018,7 +2002,6 @@ MeshArena::~MeshArena() {
 }   // namespace ns_BSTObjectArena_dtor_BSClothUtils
 
 // @f4 0x141da9320
-namespace ns_BSTScatterTableEntry_dtor_hkRefPtr {
 // Releases a handle: clears its second word, then, when the object is live (upper half of its count word set),
 // atomically decrements the 16-bit reference count in the low half of +8 and destroys the object (virtual slot 3)
 // when it reaches zero; finally clears the object pointer. Real names unknown.
@@ -2080,7 +2063,6 @@ void Handle::Release()
     extra = 0;
     ptr.Reset();
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_hkRefPtr
 
 // @f4 0x141da9400
 namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_dtor {
@@ -2126,7 +2108,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_dtor
 
 // @f4 0x141da9460
-namespace ns_hkRefPtr_hclClothData_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothData_dtor(SharedObject** slot)
@@ -2144,7 +2125,6 @@ void hkRefPtr_hclClothData_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hclClothData_dtor
 
 // @f4 0x141da94c0
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
@@ -2189,7 +2169,6 @@ void BSClothUtils_BSInstantiationUtil_dtor(Object* apThis)
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_dtor
 
 // @f4 0x141da9560
-namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_dtor {
 extern "C" {
     void BSScrapArrayAllocator_Deallocate(void* param);
     void BSTArrayBase_dtor(void* param);
@@ -2212,10 +2191,8 @@ void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
 
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
-}   // namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_dtor
 
 // @f4 0x141da95e0
-namespace ns_hkRefPtr_hclBSWorld_operator_assign {
 void hkRefPtr_hclBSWorld_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2239,7 +2216,6 @@ void hkRefPtr_hclBSWorld_operator_assign(SharedObject** slot, SharedObject* obje
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hclBSWorld_operator_assign
 
 // @f4 0x141da9670
 namespace ns_hkRefPtr_hclClothData_operator_assign {
@@ -2580,7 +2556,6 @@ void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t c
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr
 
 // @f4 0x141da9c40
-namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2608,7 +2583,6 @@ Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin(C
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x141da9cf0
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear {
@@ -2955,7 +2929,6 @@ void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int coun
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141daa2e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_hkRefPtr {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2987,7 +2960,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntr
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkRefPtr
 
 // @f4 0x141daa330
 namespace ns_BSTScatterTableKernel_GetOccupied_hkRefPtr {
@@ -3048,23 +3020,18 @@ void BSTScatterTableKernel_NoOpFunctor_hkRefPtr()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr
 
 // @f4 0x141daa3e0
-namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd {
 void* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x141daa3f0
-namespace ns_BSTObjectArena_PageEndT_hkRefPtr {
 void* BSTObjectArena_PageEndT_hkRefPtr(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_hkRefPtr
 
 // @f4 0x141daa400
-namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
     int unk00;
@@ -3075,40 +3042,31 @@ int BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize(const Unknow
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x141daa410
-namespace ns_BSTObjectArena_QEmpty_BSClothUtils {
 bool BSTObjectArena_QEmpty_BSClothUtils(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x38) == 0;
 }
-}   // namespace ns_BSTObjectArena_QEmpty_BSClothUtils
 
 // @f4 0x141daa420
-namespace ns_BSTScatterTableEntry_QKey_hkRefPtr {
 void* BSTScatterTableEntry_QKey_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_hkRefPtr
 
 // @f4 0x141daa430
-namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey {
 void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey
 
 // @f4 0x141daa440
-namespace ns_BSTScrapSet_Entry_QKey_hkRefPtr {
 // Returns its argument unchanged.
 void* BSTScrapSet_Entry_QKey_hkRefPtr(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_hkRefPtr
 
 // @f4 0x141daa450
 // mov eax, dword ptr [rip -> bhkWorld_uiNumClothStepsS]. // src: reasoned name
@@ -3121,14 +3079,12 @@ int bhkWorld_QNumClothUpdateSteps(void)
 }
 
 // @f4 0x141daa460
-namespace ns_BSClothUtils_BSTransformSet_QSkeleton {
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
 void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x30);
 }
-}   // namespace ns_BSClothUtils_BSTransformSet_QSkeleton
 
 // @f4 0x141daa470
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr {
@@ -3138,28 +3094,22 @@ char *BSTScatterTableKernel_QTerminatorAddr_hkRefPtr() { return &BSTScatterTable
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr
 
 // @f4 0x141daa480
-namespace ns_BSTScatterTableEntry_QValue_hkRefPtr {
 void* BSTScatterTableEntry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_hkRefPtr
 
 // @f4 0x141daa490
-namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue {
 void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue
 
 // @f4 0x141daa4a0
-namespace ns_BSTScrapSet_Entry_QValue_hkRefPtr {
 void* BSTScrapSet_Entry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QValue_hkRefPtr
 
 // @f4 0x141daa4b0
 namespace ns_BSTScatterTableBase_Rehash_hkRefPtr {
@@ -3520,7 +3470,6 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x141daab80
-namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin {
 struct StreamBlock
 {
     uint8_t bytes[256];
@@ -3574,7 +3523,6 @@ StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaSc
         ? StreamCursor(GetContinuation(), 0)
         : StreamCursor(source ? limit : 0, source);
 }
-}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141daace0
 namespace ns_hkArray_pushBack_hkRootLevelContainer {

@@ -6,7 +6,6 @@
 
 // @f4 0x14169e780
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkGeometryUtility_calcObb {
 #define g_vectorfConstants g_vectorfConstants_2
 struct hkGeometry : hkReferencedObject {
     struct Triangle {
@@ -130,5 +129,4 @@ static void makeOBBUsingAxes_hkGeometryUtility(const char *vertexArray, int numV
     position->addMul(center.getComponent<1>(), axes->getColumn<1>());
     position->addMul(center.getComponent<2>(), axes->getColumn<2>());
 }
-}   // namespace ns_hkGeometryUtility_calcObb
 #pragma pop_macro("g_vectorfConstants")

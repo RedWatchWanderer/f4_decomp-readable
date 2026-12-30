@@ -1700,7 +1700,6 @@ void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* 
 }   // namespace ns_BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable
 
 // @f4 0x14271a9e0
-namespace ns_BSTArray_ForEach_StructTypeInfo {
 struct Element
 {
     uint8_t unknown000[0x28];
@@ -1735,7 +1734,6 @@ uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_StructTypeInfo
 
 // @f4 0x14271aa60
 namespace ns_BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable {
@@ -2196,7 +2194,6 @@ void ValueEntryArray::BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAll
 }   // namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14271b030
-namespace ns_BSScript_StructTypeInfo_StructVar_dtor {
 extern "C" {
     void BSFixedString_dtor(void* param);
     void BSScript_Variable_Cleanup(void* param);
@@ -2206,7 +2203,6 @@ void BSScript_StructTypeInfo_StructVar_dtor(void* param) {
     BSFixedString_dtor((uint8_t*)param + 0x18);
     BSScript_Variable_Cleanup(param);
 }
-}   // namespace ns_BSScript_StructTypeInfo_StructVar_dtor
 
 // @f4 0x14271b060
 namespace ns_BSScript_StructTypeInfo_StructVar_operator_assign {
@@ -2253,7 +2249,6 @@ StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(uns
 }   // namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor
 
 // @f4 0x14271b1b0
-namespace ns_BSScript_StructTypeInfo_StructVar_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2278,7 +2273,6 @@ void* BSScript_StructTypeInfo_StructVar_scalar_deleting_dtor(uint8_t* self, uint
     }
     return self;
 }
-}   // namespace ns_BSScript_StructTypeInfo_StructVar_scalar_deleting_dtor
 
 // @f4 0x14271b220
 namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add {

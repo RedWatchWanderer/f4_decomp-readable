@@ -283,7 +283,6 @@ void std_Median_ConfigurationEntry(EP* first, EP* middle, EP* last, Predicate pr
 }   // namespace ns_std_Median_ConfigurationEntry
 
 // @f4 0x1425e7fd0
-namespace ns_std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry {
 // Copies [first, last) of 8-byte elements so the range ends at dest (overlap-safe); returns the new start.
 uint64_t* std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry(uint64_t* first, uint64_t* last, uint64_t* dest)
 {
@@ -291,10 +290,8 @@ uint64_t* std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry(uint
     memmove(dest - count, first, count * sizeof(*first));
     return dest - count;
 }
-}   // namespace ns_std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry
 
 // @f4 0x1425e8000
-namespace ns_std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry_Scalar_ptr_iterator_tag {
 uint64_t* std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry_Scalar_ptr_iterator_tag(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
@@ -302,7 +299,6 @@ uint64_t* std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry_Scal
     memmove(target, sourceBegin, count * sizeof(uint64_t));
     return target;
 }
-}   // namespace ns_std_Move_backward_bnet_ConfigurationEntry_bnet_ConfigurationEntry_Scalar_ptr_iterator_tag
 
 // @f4 0x1425e8060
 namespace ns_std_Pop_heap_0_ConfigurationEntry {
@@ -547,7 +543,6 @@ void std_lower_bound_ConfigurationEntry(unsigned __int64 auiArg0, unsigned __int
 }   // namespace ns_std_lower_bound_ConfigurationEntry
 
 // @f4 0x1425e8820
-namespace ns_std_make_heap {
 void std_Make_heap_ConfigurationEntry(void* first, void* last, void* extra, uint64_t flags, uint64_t options);
 
 void std_make_heap(uint8_t* first, uint8_t* last, void* extra)
@@ -556,7 +551,6 @@ void std_make_heap(uint8_t* first, uint8_t* last, void* extra)
     if (count > 8)
         std_Make_heap_ConfigurationEntry(first, last, extra, 0, 0);
 }
-}   // namespace ns_std_make_heap
 
 // @f4 0x1425e9560
 namespace ns_std_vector_dtor_OneToManyObserver {
@@ -731,7 +725,6 @@ void std_vector_Tidy_bnet_ConfigurationEntry(Object* apArg1)
 }   // namespace ns_std_vector_Tidy_bnet_ConfigurationEntry
 
 // @f4 0x1425eb290
-namespace ns_std_vector_Xlen_bnet_ConfigurationEntry {
 // std_vector_Xlen_bnet_ConfigurationEntry: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -739,7 +732,6 @@ void std_vector_Xlen_bnet_ConfigurationEntry()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_bnet_ConfigurationEntry
 
 // @f4 0x1425eb640
 namespace ns_std_vector_push_back_bnet_ConfigurationEntry {
@@ -1554,7 +1546,6 @@ __int64 ElementRange::std_vector_Unused_capacity() const
 }   // namespace ns_std_vector_Unused_capacity
 
 // @f4 0x1425ecff0
-namespace ns_std_vector_Xlen_Job {
 // std_vector_Xlen_Job: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1562,7 +1553,6 @@ void std_vector_Xlen_Job()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Job
 
 // @f4 0x1425ed130
 namespace ns_std_vector_clear_UniquePtr {
@@ -2018,7 +2008,6 @@ uint64_t* std_Copy_impl_unsigned_int64_unsigned_int64(uint64_t* sourceBegin, uin
 }   // namespace ns_std_Copy_impl_unsigned_int64_unsigned_int64
 
 // @f4 0x1425eeed0
-namespace ns_std_Copy_impl_unsigned_int64_unsigned_int64_Scalar_ptr_iterator_tag {
 extern void* (*imp_memmove)(void* destination, const void* source, uint64_t count);
 
 uint64_t* std_Copy_impl_unsigned_int64_unsigned_int64_Scalar_ptr_iterator_tag(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
@@ -2027,7 +2016,6 @@ uint64_t* std_Copy_impl_unsigned_int64_unsigned_int64_Scalar_ptr_iterator_tag(ui
     imp_memmove(destination, sourceBegin, count * sizeof(uint64_t));
     return destination + count;
 }
-}   // namespace ns_std_Copy_impl_unsigned_int64_unsigned_int64_Scalar_ptr_iterator_tag
 
 // @f4 0x1425eef10
 namespace ns_std_Destroy_range_bnet_UniquePtr_BaseCallback {
@@ -2214,7 +2202,6 @@ void std_weak_ptr_HINSTANCE_dtor(Holder *holder) {
 }   // namespace ns_std_weak_ptr_HINSTANCE_dtor
 
 // @f4 0x1425f2640
-namespace ns_std_Ref_count_base_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -2225,7 +2212,6 @@ void std_Ref_count_base_dtor(void* self)
 {
     *(void**)self = std_Ref_count_base_vftable;
 }
-}   // namespace ns_std_Ref_count_base_dtor
 
 // @f4 0x1425f2800
 namespace ns_std_shared_ptr_HINSTANCE_operator_assign {
@@ -2518,7 +2504,6 @@ DispatchReleaser* std_Ref_count_base_scalar_deleting_dtor(DispatchReleaser* self
 }   // namespace ns_std_Ref_count_base_scalar_deleting_dtor
 
 // @f4 0x1425f33d0
-namespace ns_std_bad_weak_ptr_scalar_deleting_dtor {
 // The CRT exception destructor's import slot.  src: symbol (__imp_??1exception@std@@UEAA@XZ)
 extern "C" void* imp_1exception_std_UEAA_XZ;
 
@@ -2534,7 +2519,6 @@ void* std_bad_weak_ptr_scalar_deleting_dtor(void* self, unsigned int aFlags)
         FreeDefaultAlignedAllocation(self);
     return self;
 }
-}   // namespace ns_std_bad_weak_ptr_scalar_deleting_dtor
 
 // @f4 0x142b43290
 namespace ns_init_std_Error_objects_int_System_object_9 {

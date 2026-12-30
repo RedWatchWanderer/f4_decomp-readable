@@ -17,7 +17,6 @@
 #include <bitset>
 
 // @f4 0x1425afa20
-namespace ns_bnet_InternalBNet_dtor {
 extern "C" {
 extern const unsigned char bnet_IProducerConsumerQueue_bnet_UniquePtr_bnet_Job_vftable[];
 typedef void (*ReleaseFn)(void*);
@@ -116,7 +115,6 @@ struct InternalBNet : bnet_Network_dtor_Network::NetworkT {
 bnet::InternalBNet::~InternalBNet()
 {
 }
-}   // namespace ns_bnet_InternalBNet_dtor
 
 // @f4 0x1425b02e0
 namespace ns_bnet_InternalBNet_GetLanguage {
@@ -154,7 +152,6 @@ Obj* bnet_InternalBNet_GetProduct(Obj* self) { return (Obj*)((char*)self + 0x1aa
 }   // namespace ns_bnet_InternalBNet_GetProduct
 
 // @f4 0x1425f5b90
-namespace ns_bnet_InternalBNet_SetSuspendTimePoint {
 extern "C" {
     extern void* imp_Xtime_get_ticks[];
 }
@@ -168,10 +165,8 @@ void bnet_InternalBNet_SetSuspendTimePoint(GlobalState* self) {
     uint64_t ticks = ((uint64_t (*)(void))imp_Xtime_get_ticks[0])();
     self->ticks = ticks;
 }
-}   // namespace ns_bnet_InternalBNet_SetSuspendTimePoint
 
 // @f4 0x1425fa2a0
-namespace ns_bnet_InternalBNet_AddUser {
 struct bnet_InternalBNet_AddUser_Owner;
 
 struct bnet_InternalBNet_AddUser_Table
@@ -193,10 +188,8 @@ void bnet_InternalBNet_AddUser_Owner::bnet_InternalBNet_AddUser(void* key)
     bnet_InternalBNet_AddUser_Owner* self = this;
     table.bnet_UserProcessorCollection_AddUser(key, &self);
 }
-}   // namespace ns_bnet_InternalBNet_AddUser
 
 // @f4 0x1425faa90
-namespace ns_bnet_InternalBNet_ClearUserBUID {
 extern char str_empty;
 
 struct StreamCursor
@@ -241,10 +234,8 @@ void bnet_InternalBNet_ClearUserBUID(StreamHolder* holder)
     uint64_t hash = bnet_impl_StringUtil_CodePointLength_char(name);
     bnet_impl_detail_FixedString_Append_40_uint64(cursor, name, hash);
 }
-}   // namespace ns_bnet_InternalBNet_ClearUserBUID
 
 // @f4 0x1425fada0
-namespace ns_bnet_InternalBNet_GetHeartbeatInterval {
 extern int64_t bnet_InternalBNet_GetHeartbeatInterval_data;
 
 struct bnet_InternalBNet_GetHeartbeatInterval_Seconds
@@ -267,10 +258,8 @@ bnet_InternalBNet_GetHeartbeatInterval_Seconds bnet_InternalBNet_GetHeartbeatInt
     s.value = (double)bnet_InternalBNet_GetHeartbeatInterval_data / (double)perSecond;
     return s;
 }
-}   // namespace ns_bnet_InternalBNet_GetHeartbeatInterval
 
 // @f4 0x1425fb030
-namespace ns_bnet_InternalBNet_Pump {
 class LoadQueue {
 public:
     virtual void v00();
@@ -316,7 +305,6 @@ void WorldLoader::bnet_InternalBNet_Pump() {
         break;
     }
 }
-}   // namespace ns_bnet_InternalBNet_Pump
 
 // @f4 0x1425fb470
 void bnet_impl_detail_FixedString_Append_char_40(void* __restrict apArg1) throw();

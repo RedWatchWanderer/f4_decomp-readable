@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a78980
-namespace ns_finishLoadedObjecthkbBindable {
 struct hkEmptyArray
 {
     hkEmptyArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
@@ -33,10 +32,8 @@ void finishLoadedObjecthkbBindable(void* object, int finishing)
     flag.m_finishing = finishing;
     new (object) hkbBindable(flag);
 }
-}   // namespace ns_finishLoadedObjecthkbBindable
 
 // @f4 0x141a789b0
-namespace ns_cleanupLoadedObjecthkbBindable {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -50,7 +47,6 @@ void cleanupLoadedObjecthkbBindable(Object* apArg1)
 {
     apArg1->vf0(0);
 }
-}   // namespace ns_cleanupLoadedObjecthkbBindable
 
 // @f4 0x141a789c0
 extern unsigned char hkbBindable_vftable[];

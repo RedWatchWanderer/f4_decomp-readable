@@ -147,7 +147,6 @@ void EntryList_CopyTo(EntryList* list, EntryList* target)
 }   // namespace ns_BSBoneLODExtraData_CopyMembers
 
 // @f4 0x141cf8e40
-namespace ns_BSBoneLODExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSBoneLODExtraData_LinkObject(void)
@@ -155,7 +154,6 @@ void BSBoneLODExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSBoneLODExtraData_LinkObject
 
 // @f4 0x141cf8e50
 namespace ns_BSBoneLODExtraData_RegisterStreamables {
@@ -245,7 +243,6 @@ extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *sel
 }   // namespace ns_BSBoneLODExtraData_SaveBinary
 
 // @f4 0x141cf8f80
-namespace ns_BSBoneLODExtraData_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSBoneLODExtraData_IsEqual(void)
@@ -253,7 +250,6 @@ void BSBoneLODExtraData_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSBoneLODExtraData_IsEqual
 
 // @f4 0x141cf9070
 namespace ns_BSBoneLODExtraData_ctor {
@@ -599,7 +595,6 @@ template unsigned SortedInsert(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>&,
 }   // namespace ns_SortedInsert_BSBoneLODTuple_BSTArrayHeapAllocator
 
 // @f4 0x141cf9490
-namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -612,7 +607,6 @@ void* BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf94d0
 namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData {

@@ -1179,7 +1179,6 @@ Object* hkbAttachmentInstance_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hkbAttachmentInstance_scalar_deleting_dtor
 
 // @f4 0x1418c8c00
-namespace ns_hkArrayBase_hkbAttachmentInstance_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -1204,7 +1203,6 @@ void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, A
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_hkbAttachmentInstance_clearAndDeallocate
 
 // @f4 0x1418c8c60
 namespace ns_hkArrayBase_hkbAttachmentInstance_pushBack {

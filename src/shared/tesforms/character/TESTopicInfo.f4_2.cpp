@@ -8,7 +8,6 @@
 #include "types/BSFixedStringCS.h"
 
 // @f4 0x140623f50
-namespace ns_FindPlayerAddressData {
 class BSFixedString
 {
 public:
@@ -59,4 +58,3 @@ bool FindPlayerAddressData(const BSFixedString& arPlayerName, BSFixedStringCS& a
     finder.PADataVisitor_VisitEachPlayerAddress();
     return finder.found;
 }
-}   // namespace ns_FindPlayerAddressData

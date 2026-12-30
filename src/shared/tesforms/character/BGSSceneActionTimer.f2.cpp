@@ -21,7 +21,6 @@ float BGSSceneActionTimer_StartAction(uint64_t self)
 }
 
 // @f4 0x14059d380
-namespace ns_BGSSceneActionTimer_UpdateAction {
 extern "C" float appTimer_fDelta;
 
 struct BGSSceneActionTimer_UpdateAction_Object
@@ -47,7 +46,6 @@ extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateActio
     VFn_98* vtable = *(VFn_98**)self;
     vtable[0x98 / 8](self);
 }
-}   // namespace ns_BGSSceneActionTimer_UpdateAction
 
 // @f4 0x14059d5e0
 namespace ns_BGSSceneActionTimer_ComputeSeconds {

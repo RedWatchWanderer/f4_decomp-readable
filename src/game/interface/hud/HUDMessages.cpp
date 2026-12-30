@@ -6136,7 +6136,6 @@ void BSTOptional_BSFixedString_Create_HUDMessages(OptionalPlacedF8* optional)
 }   // namespace ns_BSTOptional_BSFixedString_Create_HUDMessages
 
 // @f4 0x140a44970
-namespace ns_BSTArray_DestructItems_BSGFxFunctionBase {
 // src: reasoned name. An object owned through a pointer slot (virtual destructor in slot 0).
 class OwnedSlotObject {
 public:
@@ -6161,7 +6160,6 @@ void BSTArray_DestructItems_BSGFxFunctionBase(OwnedSlotArray* array, uint32_t in
         } while (--i);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSGFxFunctionBase
 
 // @f4 0x140a449c0
 namespace ns_BSTOptional_ShowHUDMessageEvent_DestructValue {
@@ -9282,7 +9280,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDMessage(void* sto
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDMessage
 
 // @f4 0x140a47560
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDMessageDisplayDataEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9296,10 +9293,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDMessageDisplayDataEvent(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDMessageDisplayDataEvent
 
 // @f4 0x140a475c0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDQuestVaultBoySwfName(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9313,7 +9308,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDQuestVaultBoySwfName(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDQuestVaultBoySwfName
 
 // @f4 0x140a47620
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HasHUDMessagesEvent {
@@ -9333,7 +9327,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HasHUDMessagesEvent(void* storage,
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HasHUDMessagesEvent
 
 // @f4 0x140a47680
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9347,10 +9340,8 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(v
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent
 
 // @f4 0x140a476e0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDMessage {
 void BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDMessage(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9364,7 +9355,6 @@ void BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDMessage(void* storage, ui
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDMessage
 
 // @f4 0x140a47740
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDMessageDisplayDataEvent {
@@ -9401,7 +9391,6 @@ void BSTArray_RemoveFast_BSTEventSink_HUDQuestVaultBoySwfName(void* storage, uin
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDQuestVaultBoySwfName
 
 // @f4 0x140a47800
-namespace ns_BSTArray_RemoveFast_BSTEventSink_HasHUDMessagesEvent {
 void BSTArray_RemoveFast_BSTEventSink_HasHUDMessagesEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9415,7 +9404,6 @@ void BSTArray_RemoveFast_BSTEventSink_HasHUDMessagesEvent(void* storage, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HasHUDMessagesEvent
 
 // @f4 0x140a47860
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingFeaturedItemVaultBoyEvent {
@@ -10172,7 +10160,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMes
 }
 
 // @f4 0x142a7ab10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMessages {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -10180,10 +10167,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMessages
 
 // @f4 0x142a7ab20
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMessages {
 union AxisPair
 {
     struct Coordinates
@@ -10221,7 +10206,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_HUDMessages()
     transform.row1ZW.packed = 0;
     transform.row2XY.packed = 0;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMessages
 
 // @f4 0x142a7ab70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages {
@@ -10246,7 +10230,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessages()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessages
 
 // @f4 0x142a7ab90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessages {
 extern unsigned char EmptyIdentifierSC_HUDMessages[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -10254,10 +10237,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessages()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMessages, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessages
 
 // @f4 0x142bc9590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -10272,7 +10253,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages
 
 // @f4 0x142bc95f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages {

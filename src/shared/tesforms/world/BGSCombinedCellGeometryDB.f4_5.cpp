@@ -5,7 +5,6 @@
 
 // @f4 0x14035deb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSCombinedCellGeometryDB_CDX_GetRefrKeys {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 void BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(void* a, void* b, void* c);
@@ -70,5 +69,4 @@ void CDX::GetRefrKeys(void* aCursor, const CDXInfoKey& aCellKey, LoadTask* apTas
 }
 
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetRefrKeys
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

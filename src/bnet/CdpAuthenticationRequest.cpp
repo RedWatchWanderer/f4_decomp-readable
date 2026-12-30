@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x1426dc3b0
-namespace ns_bnet_CdpAuthenticationRequest_ctor {
 struct CbBase;
 struct RequestBodyWriter {
     void bnet_impl_JsonBuilder_ObjectBegin();
@@ -51,7 +50,6 @@ CdpAuthenticationRequest::CdpAuthenticationRequest(const void* service, const ch
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }
 }
-}   // namespace ns_bnet_CdpAuthenticationRequest_ctor
 
 // @f4 0x1426dc4f0
 namespace ns_bnet_CdpAuthenticationRequest_dtor {

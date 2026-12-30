@@ -43,7 +43,6 @@ bool PipboyRadioMenu_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_PipboyRadioMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b9b150
-namespace ns_PipboyRadioMenu_ctor {
 void PipboySubMenu_ctor(char*);
 extern char PipboyRadioMenu_vftable[];
 
@@ -55,7 +54,6 @@ char* PipboyRadioMenu_ctor(char* self)
     *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
     return self;
 }
-}   // namespace ns_PipboyRadioMenu_ctor
 
 // @f4 0x140b9b660
 namespace ns_PipboyRadioMenu_lambda_035a00d6_operator_call {
@@ -295,7 +293,6 @@ bool PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl
 
 // @f4 0x140b9bf90
-namespace ns_PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
@@ -340,10 +337,8 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu
 
 // @f4 0x140b9c020
-namespace ns_PipboyRadioMenu_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -385,7 +380,6 @@ void* ScalarDeletingDestructor(PipboyRadioMenu* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboyRadioMenu_scalar_deleting_dtor
 
 // @f4 0x142a88b80
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -406,7 +400,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }
 
 // @f4 0x142a88bb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyRadioMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -414,10 +407,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyRadioMenu
 
 // @f4 0x142a88bc0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyRadioMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -430,7 +421,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyRadioMenu
 
 // @f4 0x142a88c10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu {
@@ -509,7 +499,6 @@ void init_DEG_1_PipboyRadioMenu()
 }   // namespace ns_init_DEG_1_PipboyRadioMenu
 
 // @f4 0x142a88ca0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu {
 extern unsigned char EmptyIdentifierSC_PipboyRadioMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -517,7 +506,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyRadioMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu
 
 // @f4 0x142a88cb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyRadioMenu {

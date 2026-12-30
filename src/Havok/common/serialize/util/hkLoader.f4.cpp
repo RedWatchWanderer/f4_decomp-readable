@@ -103,7 +103,6 @@ hkLoader::~hkLoader() {
 }   // namespace ns_hkLoader_dtor
 
 // @f4 0x1417489c0
-namespace ns_hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry {
 class hkTypeInfoRegistry;
 class hkResource {
 public:
@@ -153,4 +152,3 @@ void* Obj::hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReade
     }
     return obj;
 }
-}   // namespace ns_hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry

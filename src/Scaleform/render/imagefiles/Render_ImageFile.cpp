@@ -290,7 +290,6 @@ void ImageFileHandlerRegistry::AddHandler(ImageFileHandler* handler)
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_AddHandler
 
 // @f4 0x1422fc5b0
-namespace ns_Scaleform_Render_ImageFileHandlerRegistry_DetectFormat {
 struct Item {
     virtual void unk00() = 0;
     virtual uint32_t unk08() = 0;
@@ -324,7 +323,6 @@ uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* conta
     *out = 0;
     return 1;
 }
-}   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_DetectFormat
 
 // @f4 0x1422fc670
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetReader {

@@ -21,7 +21,6 @@
 #include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f9d2e0
-namespace ns_hknpVehicleRayCastWheelCollide_dtor {
 struct Object;
 
 struct Object
@@ -36,7 +35,6 @@ void* hknpVehicleRayCastWheelCollide_dtor(Object* apArg1)
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_dtor
 
 // @f4 0x141f9d300
 // Empty stub: returns immediately without touching any state.
@@ -2026,7 +2024,6 @@ void hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141f9da10
-namespace ns_hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit {
 struct FloatEntry
 {
     uint8_t unk00[0x20];
@@ -2090,7 +2087,6 @@ void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, I
     out->unk34 = 1.0f;
     out->unk10.m128_f32[3] = value;
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit
 
 // @f4 0x141f9daa0
 namespace ns_getMotion_hknpVehicleRayCastWheelCollide {

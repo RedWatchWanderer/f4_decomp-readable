@@ -28,7 +28,6 @@ uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* field
 }
 
 // @f4 0x1416a4bc0
-namespace ns_hknpModifierManager_ctor {
 struct Elem { char pad[0x88]; };
 void hknpModifierManager_ModifierEntries_ctor(Elem* self) throw();
 void* hkString_memSet(void* dst, int value, uint32_t size) throw();
@@ -71,7 +70,6 @@ Block* hknpModifierManager_ctor(Block* self)
     hkString_memSet(self->buf, 0, 0x20);
     return self;
 }
-}   // namespace ns_hknpModifierManager_ctor
 
 // @f4 0x1416a4cc0
 namespace ns_hknpModifierManager_dtor {

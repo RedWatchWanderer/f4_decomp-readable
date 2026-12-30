@@ -121,7 +121,6 @@ uint32_t BSAlignBoneModifierInterface_lambda_1c656b46_operator_call(VisitedItem*
 }   // namespace ns_BSAlignBoneModifierInterface_lambda_1c656b46_operator_call
 
 // @f4 0x140833b70
-namespace ns_MirrorTransform {
 namespace
 {
 // src: PC_PDB_2019 0x140833b70
@@ -135,7 +134,6 @@ void MirrorTransform(const hkQsTransformf& arInC, hkQsTransformf& arOut)
     arOut.m_translation.setNeg<4>(arOut.m_translation);
 }
 }
-}   // namespace ns_MirrorTransform
 
 // @f4 0x140833dc0
 namespace ns_BSAlignBoneModifierInterface_lambda_ba3b76c9_operator_call {
@@ -328,7 +326,6 @@ void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
 // @f4 0x140834350
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_NI2HKNS {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -380,7 +377,6 @@ QsTransformLayout& NI2HKNS(QsTransformLayout& arhkTran, NiTransform const& arNiT
     arhkTran.m_scale.m_quad = _mm_shuffle_ps(translateAndScale, translateAndScale, 0xff);
     return arhkTran;
 }
-}   // namespace ns_NI2HKNS
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
@@ -435,14 +431,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSAlig
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSAlignBoneModifierInterface
 
 // @f4 0x142a6e100
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSAlignBoneModifierInterface {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSAlignBoneModifierInterface(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSAlignBoneModifierInterface
 
 // @f4 0x142a6e110
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAlignBoneModifierInterface {
@@ -508,7 +502,6 @@ void init_DEG_1_BSAlignBoneModifierInterface()
 }   // namespace ns_init_DEG_1_BSAlignBoneModifierInterface
 
 // @f4 0x142a6e190
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAlignBoneModifierInterface {
 extern unsigned char EmptyIdentifierSC_BSAlignBoneModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -516,7 +509,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAlignBoneModifierInterface()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAlignBoneModifierInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAlignBoneModifierInterface
 
 // @f4 0x142a6e1a0
 namespace ns_init_WeaponForeGripTargetRootC {

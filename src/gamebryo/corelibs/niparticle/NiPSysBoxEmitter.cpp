@@ -119,7 +119,6 @@ void NiPSysBoxEmitter_RegisterStreamables(void)
 }
 
 // @f4 0x141c6cb70
-namespace ns_NiPSysBoxEmitter_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -189,7 +188,6 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value7C);
     PairSaveBinary(stream, object->value80);
 }
-}   // namespace ns_NiPSysBoxEmitter_SaveBinary
 
 // @f4 0x141c6cd10
 namespace ns_NiPSysBoxEmitter_ctor_char {

@@ -5,7 +5,6 @@
 #include "types/NiParticleInfo.h"
 
 // @f4 0x141c63fc0
-namespace ns_NiPSysData_IsEqual {
 // NiPSysData::IsEqual (vtable slot 31): equal when the base particles data
 // matches, both have or lack rotation speeds, every particle info (and
 // rotation speed) is equal, and the max-added and added counts are the same.
@@ -42,7 +41,6 @@ bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* other)
 		return false;
 	return true;
 }
-}   // namespace ns_NiPSysData_IsEqual
 
 // @f4 0x142af2ad0
 extern "C" float real_3f758559;

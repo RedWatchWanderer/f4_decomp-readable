@@ -58,7 +58,6 @@ NiIntersector::~NiIntersector()
 }
 
 // @f4 0x141bfbcb0
-namespace ns_NiIntersector_Test {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -72,7 +71,6 @@ void NiIntersector_Test(__int64 self)
     ((vc0*)((__int64)(self)))->s2();
     return;
 }
-}   // namespace ns_NiIntersector_Test
 
 // @f4 0x141bfbf10
 namespace ns_NiIntersector_GetIntersectionType {
@@ -90,7 +88,6 @@ uint32_t NiIntersector_GetIntersectionType(const Object* object)
 }   // namespace ns_NiIntersector_GetIntersectionType
 
 // @f4 0x141bfbf20
-namespace ns_NiIntersector_GetContactTime {
 struct Self {
     void* f000; void* f008; void* f010; void* f018;
     float value;
@@ -101,7 +98,6 @@ float NiIntersector_GetContactTime(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_NiIntersector_GetContactTime
 
 // @f4 0x141bfbf30
 namespace ns_NiIntersector_GetContactPoint {

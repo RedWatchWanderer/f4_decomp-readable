@@ -2052,7 +2052,6 @@ finish:
 }
 
 // @f4 0x141a94830
-namespace ns_hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest {
 struct LookupTable {
     uint8_t unk00[0x50];
     uint8_t* entries;
@@ -2078,7 +2077,6 @@ int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTa
     }
     return -1;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest
 
 // @f4 0x141a94870
 namespace ns_getGeometryByteSize {

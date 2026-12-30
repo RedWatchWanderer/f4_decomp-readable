@@ -8789,7 +8789,6 @@ void BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_InitialReserve(void* s
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1400439d0
-namespace ns_Actor_IsPlayerTeammate {
 struct Record
 {
     unsigned char unknown[0x2d0];
@@ -8800,7 +8799,6 @@ unsigned Actor_IsPlayerTeammate(const Record* self)
 {
     return (self->value >> 0x1a) & 1;
 }
-}   // namespace ns_Actor_IsPlayerTeammate
 
 // @f4 0x140043a30
 void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray()

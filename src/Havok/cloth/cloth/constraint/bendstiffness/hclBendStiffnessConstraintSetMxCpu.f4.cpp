@@ -7,7 +7,6 @@
 
 // @f4 0x141f7c220
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclBendStiffnessConstraintSetMx_solveBatchesRestPoseConfig {
 // Q14: Keep the math types default-initialized and use explicit vector operations.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -313,5 +312,4 @@ void hclBendStiffnessConstraintSetMx::_solveBatchesRestPoseConfig(
 
 template void hclBendStiffnessConstraintSetMx::_solveBatchesRestPoseConfig<hclMxBatchReaderCpu<hclBendStiffnessConstraintSetMx::Batch> >(
     hkVector4f *, const hkSimdFloat32 &) const;
-}   // namespace ns_hclBendStiffnessConstraintSetMx_solveBatchesRestPoseConfig
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

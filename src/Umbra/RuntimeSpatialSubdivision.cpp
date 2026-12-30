@@ -83,7 +83,6 @@ template RuntimeSpatialSubdivision<Allocator>::RuntimeSpatialSubdivision(Allocat
 }   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_ctor
 
 // @f4 0x1428e6250
-namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_dtor {
 // Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_dtor -- destructor: releases two allocator-backed smart-pointer
 // members and clears them. src: stripped symbol; shape from disassembly.
 struct RObj { void** vtable; };
@@ -134,7 +133,6 @@ struct Holder {
 Holder::~Holder()
 {
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_dtor
 
 // @f4 0x1428e8300
 namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_construct {

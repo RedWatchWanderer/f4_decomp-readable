@@ -334,14 +334,12 @@ void MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta(MovementHandlerAgen
 }
 
 // @f4 0x142550c70
-namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed {
 struct Obj {
     char m_pad[0x20];
     float m_value;
 };
 
 float MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed(Obj* self) { return self->m_value; }
-}   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed
 
 // @f4 0x142550c80
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle {
@@ -372,7 +370,6 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(v
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle
 
 // @f4 0x142550cd0
-namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredAngle {
 struct Vec3 {
     float x;
     float y;
@@ -399,7 +396,6 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self
     out->y -= tmp.y;
     out->z -= tmp.z;
 }
-}   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredAngle
 
 // @f4 0x142550d40
 namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame {
@@ -435,7 +431,6 @@ void MovementHandlerAgentStorePlannerOutput_SaveGame(Settings* self, Writer* wri
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 
 // @f4 0x142550dd0
-namespace ns_MovementHandlerAgentStorePlannerOutput_LoadGame {
 class Stream
 {
 public:
@@ -471,7 +466,6 @@ void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
     stream->Value(&f);
     stream->Value(&g);
 }
-}   // namespace ns_MovementHandlerAgentStorePlannerOutput_LoadGame
 
 // @f4 0x142550e80
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStorePlannerOutput {
@@ -847,7 +841,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, 
 
 // @f4 0x142551280
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -858,7 +851,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, Mov
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3f480

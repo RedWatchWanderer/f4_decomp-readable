@@ -10,7 +10,6 @@
 
 // @f4 0x140a216c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_HUDCompassMarker_SetCompassMarkerData {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 namespace BSStringPool {
@@ -214,5 +213,4 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
     if (color)
         SetToHUDColor(bShowHUDWarningColor);
 }
-}   // namespace ns_HUDCompassMarker_SetCompassMarkerData
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

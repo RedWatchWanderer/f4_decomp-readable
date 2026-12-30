@@ -121,7 +121,6 @@ void BSXAudio2AudioListener::SetPosition(const NiPoint3& arNewPosition) {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141af56e0
-namespace ns_BSXAudio2AudioListener_SetOrientation {
 struct Arg1;
 struct Object;
 struct Arg2;
@@ -174,10 +173,8 @@ void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* apArg1, Arg2* a
 	unsigned int v0 = apArg2->u4;
 	apThis->u5c = v0;
 }
-}   // namespace ns_BSXAudio2AudioListener_SetOrientation
 
 // @f4 0x141af5730
-namespace ns_D3DXVECTOR3_ctor {
 // src: reasoned; three floats
 struct Point {
     float x;
@@ -193,20 +190,15 @@ Point* D3DXVECTOR3_ctor(Point* point, float x, float y, float z)
     point->z = z;
     return point;
 }
-}   // namespace ns_D3DXVECTOR3_ctor
 
 // @f4 0x141af5750
-namespace ns_D3DXVECTOR3_operator_sub_assign {
 struct Vector3 { float x,y,z; Vector3& D3DXVECTOR3_operator_sub_assign(const Vector3& other); };
 Vector3& Vector3::D3DXVECTOR3_operator_sub_assign(const Vector3& other) { x -= other.x; y -= other.y; z -= other.z; return *this; }
-}   // namespace ns_D3DXVECTOR3_operator_sub_assign
 
 // @f4 0x141af5780
-namespace ns_D3DXVECTOR3_operator_div_assign {
 struct Point3 { float x,y,z; Point3& D3DXVECTOR3_operator_div_assign(float divisor); };
 // Scales each component by the reciprocal divisor.
 Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float reciprocal=1.0f/divisor; x*=reciprocal; y*=reciprocal; z*=reciprocal; return *this; }
-}   // namespace ns_D3DXVECTOR3_operator_div_assign
 
 // @f4 0x141af57c0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1412506c0
-namespace ns_PlayerCameraTransitionState_Update {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &o) {
@@ -185,4 +184,3 @@ void PlayerCameraTransitionState::Update(StatePtr &aspNextState) {
   if (progress == 1.0f)
     aspNextState = spEndState;
 }
-}   // namespace ns_PlayerCameraTransitionState_Update

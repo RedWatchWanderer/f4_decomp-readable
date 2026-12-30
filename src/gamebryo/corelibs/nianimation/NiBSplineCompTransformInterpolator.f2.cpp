@@ -8,7 +8,6 @@
 #include <math.h>
 
 // @f4 0x141c37ef0
-namespace ns_NiBSplineCompTransformInterpolator_IsEqual {
 // Compares a compressed transform B-spline interpolator with another: equal when their base data are equal and
 // all six compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -71,10 +70,8 @@ bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEq
     }
     return true;
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_IsEqual
 
 // @f4 0x141c38120
-namespace ns_NiBSplineCompTransformInterpolator_Update_NiQuatTransform {
 // Source: FNV nibsplinetransforminterpolator.cpp; target handle layout and compressed spline parameters.
 struct Vector {float x,y,z;Vector(float a,float b,float c):x(a),y(b),z(c){}};
 struct Quaternion {float w,x,y,z;Quaternion(float a,float b,float c,float d):w(a),x(b),y(c),z(d){}void NiQuaternion_FastNormalize();};
@@ -89,7 +86,6 @@ bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(flo
  if(scaleHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,1,basis,scaleHandle,scaleBias,scaleMultiplier);transform.scale=values[0];}
  output=transform;if(!transform.Valid())return false;lastTime=time;return true;
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af16b0
 extern "C" float real_3f758559;

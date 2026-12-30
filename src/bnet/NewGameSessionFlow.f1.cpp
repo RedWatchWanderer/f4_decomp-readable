@@ -5,7 +5,6 @@
 #include <chrono>
 
 // @f4 0x14266f5f0
-namespace ns_bnet_NewGameSessionFlow_ctor {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 namespace bnet {
@@ -202,4 +201,3 @@ NewGameSessionFlow::NewGameSessionFlow(const RequestContext *ctx,
   }
 }
 } // namespace bnet
-}   // namespace ns_bnet_NewGameSessionFlow_ctor

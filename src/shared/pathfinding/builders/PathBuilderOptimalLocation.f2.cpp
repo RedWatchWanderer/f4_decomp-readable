@@ -7,7 +7,6 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1407a5bf0
-namespace ns_PathBuilderOptimalLocation_BuildOptimalLocationPath {
 class BSNavmeshInfo;
 class BSPathingCell;
 
@@ -331,4 +330,3 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
     return result;
 }
 }
-}   // namespace ns_PathBuilderOptimalLocation_BuildOptimalLocationPath

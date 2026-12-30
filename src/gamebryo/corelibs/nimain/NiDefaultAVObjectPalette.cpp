@@ -1825,7 +1825,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2
 
 // @f4 0x141bc2150
-namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_char {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_char(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1836,7 +1835,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_char(void* r
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_char
 
 // @f4 0x141bc2170
 namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_NiAVObject {

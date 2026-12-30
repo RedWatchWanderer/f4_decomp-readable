@@ -246,7 +246,6 @@ void NiAVObject::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiAVObject_LoadBinary
 
 // @f4 0x141ba3950
-namespace ns_NiAVObject_LinkObject {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -311,7 +310,6 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
     if (held)
         held->Apply(src->value, 0);
 }
-}   // namespace ns_NiAVObject_LinkObject
 
 // @f4 0x141ba39d0
 namespace ns_NiAVObject_RegisterStreamables {
@@ -635,7 +633,6 @@ void NiAVObject_SetAppCulled(Object* apArg1, unsigned char apArg2)
 }   // namespace ns_NiAVObject_SetAppCulled
 
 // @f4 0x141ba3da0
-namespace ns_NiAVObject_GetObjectByName {
 // Reasoned: this node when it has the key, else NULL.
 struct NiAVObject_GetObjectByName_Node
 {
@@ -649,7 +646,6 @@ NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_Get
 {
     return key == *k ? this : NULL;
 }
-}   // namespace ns_NiAVObject_GetObjectByName
 
 // @f4 0x141ba3dc0
 namespace ns_NiAVObject_SetSelectiveUpdateFlags {
@@ -756,7 +752,6 @@ void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& selectiveUpdate, bool 
 }   // namespace ns_NiAVObject_SetSelectiveUpdateFlags
 
 // @f4 0x141ba3ea0
-namespace ns_NiAVObject_UpdateDownwardPass {
 struct UpdateData141ba3ea0 {
     char pad00[0x10];
     uint32_t flags;  // 10
@@ -894,7 +889,6 @@ void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data)
         data.flags |= 0x80000;
     }
 }
-}   // namespace ns_NiAVObject_UpdateDownwardPass
 
 // @f4 0x141ba3f30
 namespace ns_NiAVObject_UpdateSelectedDownwardPass {
@@ -1613,7 +1607,6 @@ void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 }   // namespace ns_NiAVObject_PostAttachUpdate
 
 // @f4 0x141ba46d0
-namespace ns_NiAVObject_AttachParent {
 struct NiAVObject_AttachParent_Sub {
     virtual void NiAVObject_AttachParent_v000();
     virtual void NiAVObject_AttachParent_v008();
@@ -1696,10 +1689,8 @@ extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void*
     }
     self->unk28 = static_cast<NiAVObject_AttachParent_Sub*>(value);
 }
-}   // namespace ns_NiAVObject_AttachParent
 
 // @f4 0x141ba4720
-namespace ns_NiAVObject_DetachFromScenegraph {
 class Owner_141ba4720 {
 public:
     virtual void Slot00();
@@ -1784,10 +1775,8 @@ void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
         listener->Slot61(object);
     }
 }
-}   // namespace ns_NiAVObject_DetachFromScenegraph
 
 // @f4 0x141ba4740
-namespace ns_NiAVObject_Cull {
 class NiAVObject_Cull_Listener
 {
 public:
@@ -1832,7 +1821,6 @@ void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* listener)
     if ((flags & 1) == 0)
         listener->Notify(this);
 }
-}   // namespace ns_NiAVObject_Cull
 
 // @f4 0x141ba4770
 class NiAVObject;
@@ -1977,7 +1965,6 @@ void NiAVObject_DetachParent(void* self)
 }
 
 // @f4 0x141ba4990
-namespace ns_NiAVObject_HasTransformController {
 struct Node_141ba4990 {
     void* vtable;
     uint64_t unk08;
@@ -2003,7 +1990,6 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
     }
     return false;
 }
-}   // namespace ns_NiAVObject_HasTransformController
 
 // @f4 0x141ba4a10
 extern int MemoryManager_Instance_uiinitFence;
@@ -2034,14 +2020,12 @@ void NiAVObject_AttachProperty(NiAVObject*)
 }
 
 // @f4 0x141ba4a80
-namespace ns_NiStream_GetFileVersion {
 struct Obj {
     char m_pad[0x200];
     int m_value;
 };
 
 int NiStream_GetFileVersion(Obj* self) { return self->m_value; }
-}   // namespace ns_NiStream_GetFileVersion
 
 // @f4 0x141ba4a90
 namespace ns_NiAVObject_GetRTTI {

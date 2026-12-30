@@ -54,7 +54,6 @@ bool BGSSceneActionConversationBase_lambda_4b841932_operator_call(void* context,
 }
 
 // @f4 0x1402c0cc0
-namespace ns_BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -74,10 +73,8 @@ int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, Clo
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call
 
 // @f4 0x1402c0cf0
-namespace ns_BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -97,10 +94,8 @@ int BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl(Closable221
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl
 
 // @f4 0x1402c0d20
-namespace ns_BGSSceneActionConversationBase_ctor {
 extern const unsigned char BGSSceneActionConversationBase_vftable[];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);  // src: PDB 1.10.155
@@ -160,7 +155,6 @@ ConversationAction* BGSSceneActionConversationBase_ctor(ConversationAction* this
     thisPtr->pOutputModel = nullptr;
     return thisPtr;
 }
-}   // namespace ns_BGSSceneActionConversationBase_ctor
 
 // @f4 0x1402c0dc0
 namespace ns_BGSSceneActionConversationBase_LoadChunk {
@@ -827,7 +821,6 @@ int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* ma
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
 
 // @f4 0x1402c1900
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -876,7 +869,6 @@ bool ScatterTable64_Remove_1402c1900(ScatterTable64* table, ScatterTableEntry64*
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene
 
 // @f4 0x1402c19f0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1312,15 +1304,12 @@ TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::BSTScatterTableKernel_GetNew
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene
 
 // @f4 0x1402c2130
-namespace ns_BGSSceneAction_OnDelete {
 // Does nothing (an empty override or callback).
 void BGSSceneAction_OnDelete()
 {
 }
-}   // namespace ns_BGSSceneAction_OnDelete
 
 // @f4 0x1402c2140
-namespace ns_BGSSceneAction_QActionCanEnd {
 struct Record_1402c2140
 {
     unsigned __int64 unk00;
@@ -1332,7 +1321,6 @@ unsigned char BGSSceneAction_QActionCanEnd(const Record_1402c2140* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 19);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BGSSceneAction_QActionCanEnd
 
 // @f4 0x1402c2150
 namespace ns_BGSScene_QAllowDialogueCamera {
@@ -1389,7 +1377,6 @@ bool Node_1402c21f0::BGSScene_QPlayerDialogueScene()
 }   // namespace ns_BGSScene_QPlayerDialogueScene
 
 // @f4 0x1402c2210
-namespace ns_BGSSceneActionConversationBase_QResponseSubtypeKeyword {
 struct Object_1402c2210
 {
     void* BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t index) const;
@@ -1403,10 +1390,8 @@ void* Object_1402c2210::BGSSceneActionConversationBase_QResponseSubtypeKeyword(i
 {
     return items[index];
 }
-}   // namespace ns_BGSSceneActionConversationBase_QResponseSubtypeKeyword
 
 // @f4 0x1402c2220
-namespace ns_BGSSceneActionConversationBase_QResponseTopic {
 struct Object_1402c2220
 {
     void* BGSSceneActionConversationBase_QResponseTopic(int32_t index) const;
@@ -1420,10 +1405,8 @@ void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t in
 {
     return items[index];
 }
-}   // namespace ns_BGSSceneActionConversationBase_QResponseTopic
 
 // @f4 0x1402c2230
-namespace ns_BGSSceneActionConversationBase_QSoundOutputModel {
 struct Object_1402c2230
 {
     uint8_t unk00[0x60];
@@ -1435,17 +1418,14 @@ uint64_t BGSSceneActionConversationBase_QSoundOutputModel(const Object_1402c2230
 {
     return object->value;
 }
-}   // namespace ns_BGSSceneActionConversationBase_QSoundOutputModel
 
 // @f4 0x1402c2240
-namespace ns_BGSScene_QTemplateScene {
 struct Obj {
     char m_pad_0x0[0xb0];
     void* m_value;
 };
 
 void* BGSScene_QTemplateScene(Obj* self) { return self->m_value; }
-}   // namespace ns_BGSScene_QTemplateScene
 
 // @f4 0x1402c2250
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue {
@@ -1595,7 +1575,6 @@ void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(Holder* object, const uint
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
 // @f4 0x1402c2410
-namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator {
 struct Item_1402c2410 {
     uint64_t key;
     uint64_t val;
@@ -1656,7 +1635,6 @@ bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, 
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator
 
 // @f4 0x1402c2560
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator {
@@ -1938,7 +1916,6 @@ void init_DEG_1_BGSSceneActionConversationBase()
 }
 
 // @f4 0x1429bff60
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionConversationBase {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionConversationBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1946,7 +1923,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionConversationBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionConversationBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionConversationBase
 
 // @f4 0x1429bff70
 extern float fHk2BSScaleSC_BGSSceneActionConversationBase;
@@ -2031,7 +2007,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionConversationBase()
 }
 
 // @f4 0x142b620e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2046,7 +2021,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase
 
 // @f4 0x142b62140
 // Same code as 0x140043a30 (matched). Original name unknown.

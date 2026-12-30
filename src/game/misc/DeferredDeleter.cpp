@@ -4256,7 +4256,6 @@ ConstructedObject* ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor(Constr
 }   // namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor
 
 // @f4 0x140d28ab0
-namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const TempEffectProcessPolicy_TempEffectQueuePolicy_vftable[];
 
@@ -4275,7 +4274,6 @@ CombatInventoryItem* CombatInventoryItem::TempEffectProcessPolicy_TempEffectQueu
     vftable = TempEffectProcessPolicy_TempEffectQueuePolicy_vftable;
     return this;
 }
-}   // namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ctor
 
 // @f4 0x140d28ae0
 namespace ns_DDQueueCollection_ctor {
@@ -7447,7 +7445,6 @@ uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Ad
 }   // namespace ns_BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b880
-namespace ns_BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add {
 char* BSTObjectArena_Reserve_BSTempEffect();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -7467,7 +7464,6 @@ uint32_t BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add(c
     uint32_t value6 = value5 - 1;
     return value6;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b8c0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add {
@@ -11471,7 +11467,6 @@ void* CleanupQueue_GetName_AnimationQueuePolicy()
 }   // namespace ns_CleanupQueue_GetName_AnimationQueuePolicy
 
 // @f4 0x140d2eec0
-namespace ns_CleanupQueue_GetName_BaseObjectQueuePolicy {
 // src: reasoned name
 
 extern unsigned char str_DeferredDeleter_BaseObject[];
@@ -11480,7 +11475,6 @@ void* CleanupQueue_GetName_BaseObjectQueuePolicy()
 {
     return str_DeferredDeleter_BaseObject;
 }
-}   // namespace ns_CleanupQueue_GetName_BaseObjectQueuePolicy
 
 // @f4 0x140d2eed0
 namespace ns_CleanupQueue_GetName_BipedAnimQueuePolicy {
@@ -11591,7 +11585,6 @@ int MeasureRingDistance64At200And300(const int* fields) {
 }
 
 // @f4 0x140d2ef80
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_GetNumElements {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance8At80And180(const int* fields) {
     const int to = fields[96];
@@ -11601,7 +11594,6 @@ int MeasureRingDistance8At80And180(const int* fields) {
     }
     return (to & 7) - (from & 7) + 8;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_GetNumElements
 
 // @f4 0x140d2efa0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096 {
@@ -11847,7 +11839,6 @@ int MeasureRingDistance4096AtC000AndC100(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSTempEffect_4096
 
 // @f4 0x140d2f220
-namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSTempEffect_16 {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance32At180And280(const int* fields) {
     const int to = fields[160];
@@ -11857,7 +11848,6 @@ int MeasureRingDistance32At180And280(const int* fields) {
     }
     return (to & 31) - (from & 31) + 32;
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSTempEffect_16
 
 // @f4 0x140d2f240
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_NiAVObject {
@@ -12351,13 +12341,11 @@ bool DoNothingProcessPolicy_MovieResourceQueuePolicy_HasItems()
 }   // namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_HasItems
 
 // @f4 0x140d2f5e0
-namespace ns_DoNothingProcessPolicy_MuzzleFlashQueuePolicy_HasItems {
 // Always false (a trivial override).
 bool DoNothingProcessPolicy_MuzzleFlashQueuePolicy_HasItems()
 {
     return false;
 }
-}   // namespace ns_DoNothingProcessPolicy_MuzzleFlashQueuePolicy_HasItems
 
 // @f4 0x140d2f5f0
 namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_HasItems {
@@ -12517,7 +12505,6 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
 }   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_HasItems
 
 // @f4 0x140d2f880
-namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_HasItems {
 // src: REASONED reports whether either the ring or deferred storage has pending entries.
 bool HasRingEntries32WithPendingAt6B8(const int* fields) {
     const int to = fields[160];
@@ -12529,7 +12516,6 @@ bool HasRingEntries32WithPendingAt6B8(const int* fields) {
     }
     return present;
 }
-}   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_HasItems
 
 // @f4 0x140d2f8c0
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_HasItems {
@@ -13428,10 +13414,8 @@ int DoNothingProcessPolicy_BipedAnimQueuePolicy_ItemCount() { return 0; }
 }   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ItemCount
 
 // @f4 0x140d30070
-namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ItemCount {
 // Returns zero.
 int DoNothingProcessPolicy_CloneReserverQueuePolicy_ItemCount() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ItemCount
 
 // @f4 0x140d30080
 namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_ItemCount {
@@ -13781,7 +13765,6 @@ int QueueWithOverflow_NiPointer_BSTempEffect_16_ItemCount(TempEffectQueue* pQueu
 }   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_ItemCount
 
 // @f4 0x140d302f0
-namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_ItemCount {
 // src: reasoned name — 12-bit ring window start
 int QueueWithOverflow_NiPointer_BSTempEffect_2048_ItemCount(void* self)
 {
@@ -13796,7 +13779,6 @@ int QueueWithOverflow_NiPointer_BSTempEffect_2048_ItemCount(void* self)
     int count = (c.tail >= c.head) ? c.tail - c.head : c.tail - c.head + 0x1000;
     return *(int*)((char*)self + 0x14438) + count;
 }
-}   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_ItemCount
 
 // @f4 0x140d30330
 namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_ItemCount {

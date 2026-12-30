@@ -6,7 +6,6 @@
 #include <float.h>
 
 // @f4 0x141ba6330
-namespace ns_NiPoint2_LoadBinary {
 class DispatchInterface141ba6330_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -36,10 +35,8 @@ uint64_t NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     return callResult2;
 }
-}   // namespace ns_NiPoint2_LoadBinary
 
 // @f4 0x141ba63a0
-namespace ns_NiPoint2_SaveBinary {
 struct SaveStream
 {
     virtual void Close();
@@ -77,4 +74,3 @@ void NiPoint2_SaveBinary(const SavedPair* pair, SaveContext* context)
     context->GetStream()->WriteValue(pair->first);
     context->GetStream()->WriteValue(pair->second);
 }
-}   // namespace ns_NiPoint2_SaveBinary

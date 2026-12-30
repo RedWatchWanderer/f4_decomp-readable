@@ -354,7 +354,6 @@ void hkMatrix3d::hkMatrix3d_setMulMat3Mat3_2(const hkMatrix3d& aTb, const hkMatr
 
 // @f4 0x141ab36e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_constructSchurMatrixUnchecked_hkMatrix3d {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141ab36e0
@@ -387,7 +386,6 @@ void constructSchurMatrixUnchecked_hkMatrix3d(const hkMatrix3d& M, int p, int q,
     S->m_c = c;
     S->m_s = c * tau;
 }
-}   // namespace ns_constructSchurMatrixUnchecked_hkMatrix3d
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ab3800
@@ -452,7 +450,6 @@ void hkMatrix3UtilImpl_double_computeMulInverse(const hkMatrix3d& mtxA, const hk
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ab3f90
-namespace ns_hkMatrix3UtilImpl_double_computeTransposeMul {
 template<class T> class hkMatrix3UtilImpl {
 public:
     typedef typename hkRealTypes<T>::Matrix3 Matrix;
@@ -467,7 +464,6 @@ template<> void hkMatrix3UtilImpl<double>::_computeTransposeMul(const hkMatrix3d
     hkVector4dUtil::dot3_3vs3(a.getColumn<0>(), b.getColumn<2>(), a.getColumn<1>(), b.getColumn<2>(), a.getColumn<2>(), b.getColumn<2>(), c2);
     aTb.setCols(c0,c1,c2);
 }
-}   // namespace ns_hkMatrix3UtilImpl_double_computeTransposeMul
 
 // @f4 0x141ab4370
 namespace ns_hkMatrix3d_getRows {

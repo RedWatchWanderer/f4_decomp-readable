@@ -5,7 +5,6 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f28370
-namespace ns_MovementControllerNPC_GetAdjustedSpeedForIdle {
 class IAnimationGraphManagerHolder {};
 class SpeedQuery;
 struct SpeedMethods {
@@ -88,4 +87,3 @@ bool MovementControllerNPC::GetAdjustedSpeedForIdle(
   }
   return result;
 }
-}   // namespace ns_MovementControllerNPC_GetAdjustedSpeedForIdle

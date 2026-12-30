@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b2f000
-namespace ns_BSPCKeyboardDevice_Initialize {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -21,7 +20,6 @@ void BSPCKeyboardDevice_Initialize(__int64 self)
     ((vc0*)((__int64)(self)))->s5();
     return;
 }
-}   // namespace ns_BSPCKeyboardDevice_Initialize
 
 // @f4 0x141b2f010
 namespace ns_BSPCKeyboardDevice_Poll {
@@ -71,7 +69,6 @@ void BSPCKeyboardDevice_Shutdown(BSPCKeyboardDevice*)
 }
 
 // @f4 0x141b2f140
-namespace ns_BSPCKeyboardDevice_ClearInputState {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 struct State {
@@ -86,7 +83,6 @@ void BSPCKeyboardDevice_ClearInputState(State* state)
     memset(state->current, 0, 0x100);
     memset(state->previous, 0, 0x100);
 }
-}   // namespace ns_BSPCKeyboardDevice_ClearInputState
 
 // @f4 0x141b2f180
 namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput {

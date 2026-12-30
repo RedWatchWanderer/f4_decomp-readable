@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140f4e4b0
-namespace ns_Find_StaticAvoidNode {
 struct AvoidPoint {
     float x, y, z;
     unsigned nodeData;
@@ -31,4 +30,3 @@ int Find_StaticAvoidNode(const AvoidPointList& points, const AvoidPoint& target,
     }
     return found;
 }
-}   // namespace ns_Find_StaticAvoidNode

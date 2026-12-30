@@ -4,7 +4,6 @@
 #include "types/hkbRoleAttribute.h"
 
 // @f4 0x141ed1ac0
-namespace ns_hkbEvaluateExpressionModifier_setVariableValue {
 // src: PC_PDB_2019 0x141ed1ac0
 
 namespace hkMath
@@ -226,4 +225,3 @@ void hkbEvaluateExpressionModifier::setVariableValue(int variableIndex, const hk
         break;
     }
 }
-}   // namespace ns_hkbEvaluateExpressionModifier_setVariableValue

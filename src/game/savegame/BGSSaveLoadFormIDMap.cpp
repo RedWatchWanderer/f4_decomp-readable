@@ -59,7 +59,6 @@ Object* Object::BGSSaveLoadFormIDMap_ctor()
 }   // namespace ns_BGSSaveLoadFormIDMap_ctor
 
 // @f4 0x140cdafb0
-namespace ns_BGSSaveLoadFormIDMap_dtor {
 // src: reasoned name
 struct First {
     char unknown000[1];
@@ -88,7 +87,6 @@ void Owner::BGSSaveLoadFormIDMap_dtor()
     BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&second);
     BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&first);
 }
-}   // namespace ns_BGSSaveLoadFormIDMap_dtor
 
 // @f4 0x140cdafe0
 namespace ns_BGSSaveLoadFormIDMap_Clear {
@@ -200,7 +198,6 @@ void BGSSaveLoadFormIDMap::Clear()
 }   // namespace ns_BGSSaveLoadFormIDMap_Clear
 
 // @f4 0x140cdb110
-namespace ns_BGSSaveLoadFormIDMap_ClearMaps {
 extern "C" void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(void* self, void* fn, uint8_t flag);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(void);
 
@@ -210,7 +207,6 @@ extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
     BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 8, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton), flag);
     BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton), flag);
 }
-}   // namespace ns_BGSSaveLoadFormIDMap_ClearMaps
 
 // @f4 0x140cdb160
 namespace ns_BGSSaveLoadFormIDMap_AddFormID {

@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x141fd3530
-namespace ns_hkbMoveCharacterModifierUtils_modifyInternal {
 struct hkbGeneratorOutputTracks
 {
     uint8_t pad0[0x14];
@@ -56,4 +55,3 @@ void hkbMoveCharacterModifierUtils::modifyInternal(hkbMoveCharacterModifier& mod
     __m128* dst = (__m128*)((uint8_t*)outTracks + outTracks->m14);
     _mm_store_ps((float*)dst, _mm_add_ps(_mm_load_ps((const float*)dst), *(__m128*)&offsetWS));
 }
-}   // namespace ns_hkbMoveCharacterModifierUtils_modifyInternal

@@ -33,7 +33,6 @@ Object* hknpDisableCollisionFilter_ctor(Object* apArg1)
 }   // namespace ns_hknpDisableCollisionFilter_ctor
 
 // @f4 0x141f928b0
-namespace ns_hknpDisableCollisionFilter_filterBodyPairs {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -43,16 +42,13 @@ public:
 int BGSActionData::hknpDisableCollisionFilter_filterBodyPairs() {
     return 0;
 }
-}   // namespace ns_hknpDisableCollisionFilter_filterBodyPairs
 
 // @f4 0x141f928c0
-namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_uchar {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_uchar()
 {
     return false;
 }
-}   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_uchar
 
 // @f4 0x141f928d0
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -62,13 +58,11 @@ bool hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId()
 }
 
 // @f4 0x141f928e0
-namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData()
 {
     return false;
 }
-}   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
 // @f4 0x141f928f0
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.

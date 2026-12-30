@@ -3,7 +3,6 @@
 #include <windows.h>
 
 // @f4 0x141a84410
-namespace ns_hkaAnnotationTrack_ctor {
 struct Object;
 
 struct Object
@@ -24,4 +23,3 @@ void* hkaAnnotationTrack_ctor(Object* apArg1)
     apArg1->m14 = 0x80000000;
     return apArg1;
 }
-}   // namespace ns_hkaAnnotationTrack_ctor

@@ -10,7 +10,6 @@
 #include <new>
 
 // @f4 0x141e1e9b0
-namespace ns_bhkCharacterRigidBody_SetLinearVelocity {
 class hknpBSWorld;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern "C" void hknpBSWorld_markForWrite(hknpBSWorld* world);
@@ -147,4 +146,3 @@ void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& velocity, float 
         }
     }
 }
-}   // namespace ns_bhkCharacterRigidBody_SetLinearVelocity

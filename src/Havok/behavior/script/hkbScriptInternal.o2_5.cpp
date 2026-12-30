@@ -395,7 +395,6 @@ void hkbInternal_hks_Debugger_OnLoadNamedString(void* pThis, void* instance, voi
 }   // namespace ns_hkbInternal_hks_Debugger_OnLoadNamedString
 
 // @f4 0x141a12b10
-namespace ns_hkbInternal_hks_Debugger_OnFileLoad {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -411,7 +410,6 @@ void hkbInternal_hks_Debugger_OnFileLoad(__int64 self)
     ((vc0*)((__int64)(self)))->s4();
     return;
 }
-}   // namespace ns_hkbInternal_hks_Debugger_OnFileLoad
 
 // @f4 0x141a12b20
 namespace ns_hkbInternal_hks_Debugger_OnPrint {
@@ -2933,7 +2931,6 @@ int BytecodeReader::readBytecode(const char* name)
 }   // namespace ns_hkbInternal_hks_BytecodeReader_readBytecode
 
 // @f4 0x141a1a320
-namespace ns_hkbInternal_hks_BytecodeReader_getReadMethod {
 // Stand-in for the class that owns hkbInternal_hks_BytecodeReader_getReadMethod; its layout is not yet in the
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
@@ -2963,7 +2960,6 @@ void* Unk::hkbInternal_hks_BytecodeReader_getReadMethod()
 {
     return unk78;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeReader_getReadMethod
 
 // @f4 0x141a1a330
 namespace ns_hkbInternal_hks_BytecodeReader_readFunction {
@@ -10926,7 +10922,6 @@ void* hkbInternal_hks_CodeGenerator_dtor(Object* apArg1)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_dtor
 
 // @f4 0x141a22460
-namespace ns_hkbInternal_hks_CodeGenerator_markMethods {
 typedef void (*Callback)(__int64, __int64);
 void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
 {
@@ -10997,7 +10992,6 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
         }
     }
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_markMethods
 
 // @f4 0x141a225b0
 namespace ns_hkbInternal_hks_CodeGenerator_onParseStart {

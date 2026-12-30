@@ -66,7 +66,6 @@ void BGSVoiceType_dtor(Object* apThis)
 }   // namespace ns_BGSVoiceType_dtor
 
 // @f4 0x1405a1330
-namespace ns_BGSVoiceType_Load {
 struct PluginFile
 {
     int32_t lastError;
@@ -118,7 +117,6 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
  }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;
 }
-}   // namespace ns_BGSVoiceType_Load
 
 // @f4 0x1405a1540
 extern "C" {
@@ -326,7 +324,6 @@ template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create
 
 // @f4 0x1405a17f0
-namespace ns_BGSVoiceType_GetFormEditorID {
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x28, or "" when there is none.
@@ -342,7 +339,6 @@ const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() 
 {
     return (uintptr_t)name >= 1 ? name : str_empty;
 }
-}   // namespace ns_BGSVoiceType_GetFormEditorID
 
 // @f4 0x1405a1810
 enum class ENUM_FORM_ID : int32_t;

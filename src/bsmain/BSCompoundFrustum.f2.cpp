@@ -219,7 +219,6 @@ void GeometryCommands::BSCompoundFrustum_AddOcclusionPlane(CommandPolygon* polyg
 }   // namespace ns_BSCompoundFrustum_AddOcclusionPlane
 
 // @f4 0x141cf34e0
-namespace ns_BSCompoundFrustum_TestNotContained {
 struct BoundingSphere {
     float x, y, z, radius;
 };
@@ -308,4 +307,3 @@ bool SphereRequiresFrustumClipping(const CullContext &context, const BoundingSph
     }
     return clipped;
 }
-}   // namespace ns_BSCompoundFrustum_TestNotContained

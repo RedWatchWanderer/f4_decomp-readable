@@ -373,7 +373,6 @@ Object* HUDFloatingQuestMarkers_QuestMarker_ctor(Object* apThis)
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_ctor
 
 // @f4 0x140a37520
-namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid {
 // src: reasoned name. A temporary view of a display object, built from a member (0x1d0 bytes on the stack).
 struct DisplayObjectView {
     char unk[0x1d0];
@@ -399,7 +398,6 @@ void HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid(FadedDispla
     BSGFxDisplayObjectScopedUpdate_SetAlpha(&view, 0.0f);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
-}   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid
 
 // @f4 0x140a375a0
 namespace ns_HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call {
@@ -893,7 +891,6 @@ void Array::BSTArray_dtor_HUDFloatingQuestMarkers()
 }   // namespace ns_BSTArray_dtor_HUDFloatingQuestMarkers
 
 // @f4 0x140a37e40
-namespace ns_HUDFloatingQuestMarkers_dtor {
 // src: reasoned name. A part embedded at +0xf8 that is handled first.
 class EmbeddedPartF8 {
 public:
@@ -916,7 +913,6 @@ void PartOwnerF8::HUDFloatingQuestMarkers_dtor()
     part.BSTArray_dtor_HUDFloatingQuestMarkers();
     HUDComponentBase_dtor();
 }
-}   // namespace ns_HUDFloatingQuestMarkers_dtor
 
 // @f4 0x140a37e70
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_dtor {
@@ -1215,7 +1211,6 @@ void ScrapArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAlloca
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear
 
 // @f4 0x140a382a0
-namespace ns_BSTArray_Clear_HUDFloatingQuestMarkers {
 struct OwnedObject
 {
     virtual ~OwnedObject();
@@ -1256,10 +1251,8 @@ void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorag
         count = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDFloatingQuestMarkers
 
 // @f4 0x140a38340
-namespace ns_BSTArray_DestructItems_HUDFloatingQuestMarkers {
 // src: reasoned name. An object owned through a pointer slot (virtual destructor in slot 0).
 class OwnedSlotObject {
 public:
@@ -1284,7 +1277,6 @@ void BSTArray_DestructItems_HUDFloatingQuestMarkers(OwnedSlotArray* array, uint3
         } while (--i);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_HUDFloatingQuestMarkers
 
 // @f4 0x140a383b0
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers {
@@ -1350,7 +1342,6 @@ void init_DEG_1_HUDFloatingQuestMarkers()
 }   // namespace ns_init_DEG_1_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a540
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers {
 extern unsigned char EmptyIdentifierSC_HUDFloatingQuestMarkers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1358,7 +1349,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFloatingQuestMarkers, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a550
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers {
@@ -1432,7 +1422,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 }
 
 // @f4 0x142bc8d10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFloatingQuestMarkers {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1447,4 +1436,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFloatingQuestMarkers

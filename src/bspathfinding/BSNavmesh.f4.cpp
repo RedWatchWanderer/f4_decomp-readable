@@ -192,7 +192,6 @@ void BSNavmesh::DoClearNavMesh() {
 }   // namespace ns_BSNavmesh_DoClearNavMesh
 
 // @f4 0x1424ad110
-namespace ns_BSNavmesh_DeleteVertex {
 struct Vertex {
     float x;
     float y;
@@ -261,7 +260,6 @@ void Mesh::RemoveVertex(uint16_t index)
         }
     }
 }
-}   // namespace ns_BSNavmesh_DeleteVertex
 
 // @f4 0x1424ad210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -5,7 +5,6 @@
 #include "types/BGSKeyword.h"
 
 // @f4 0x140c50190
-namespace ns_ActiveEffect_UpdateEffect {
 
 struct BSHandleRefObject;
 struct BSHandleRefObject_vtbl
@@ -519,4 +518,3 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
         }
     }
 }
-}   // namespace ns_ActiveEffect_UpdateEffect

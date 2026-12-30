@@ -286,7 +286,6 @@ void hknpContactJacobianUtil::setMaxImpulse(hknpContactSolverType::Enum solverTy
 }   // namespace ns_hknpContactJacobianUtil_setMaxImpulse
 
 // @f4 0x1418946e0
-namespace ns_hknpContactJacobianUtil_scaleFriction {
 struct ScaleTarget
 {
     uint64_t unk00;
@@ -344,7 +343,6 @@ void hknpContactJacobianUtil_scaleFriction(int mode, ScaleTarget* target, float 
         hknpStreamContactJacobianUtil_scaleFriction(target, scaleA, scaleB);
     }
 }
-}   // namespace ns_hknpContactJacobianUtil_scaleFriction
 
 // @f4 0x141894770
 extern "C" void hknpMxContactJacobianUtil_scaleEffectiveMass(void* object, int32_t mode, float* value);
@@ -473,7 +471,6 @@ void hknpContactJacobianUtil_setManifoldCollisionCache(int apArg1, Object* apArg
 }   // namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache
 
 // @f4 0x1418948f0
-namespace ns_hknpContactJacobianUtil_enableStickiness {
 struct FlagObject
 {
     uint8_t unk00[0x30];
@@ -495,7 +492,6 @@ void hknpContactJacobianUtil_enableStickiness(int mode, FlagObject* object, uint
 
     hknpStreamContactJacobianUtil_enableSticky(object, value);
 }
-}   // namespace ns_hknpContactJacobianUtil_enableStickiness
 
 // @f4 0x141894920
 namespace ns_hknpContactJacobianUtil_setSurfaceVelocity {

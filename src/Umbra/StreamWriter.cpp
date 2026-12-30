@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1428f6eb0
-namespace ns_Umbra_StreamWriter_put {
 class Source {
 public:
     virtual void Unk00();
@@ -24,10 +23,8 @@ void Umbra_StreamWriter_put(Object* object, void* unused, int value)
         object->active = object->source->State() == value;
     }
 }
-}   // namespace ns_Umbra_StreamWriter_put
 
 // @f4 0x1428f6ef0
-namespace ns_Umbra_StreamWriter_putStr {
 class Stream {
 public:
     virtual void Unk00();
@@ -46,4 +43,3 @@ void Umbra_StreamWriter_putStr(Writer* writer, const char* text)
         writer->ok = writer->stream->Write(text, length) == static_cast<int>(length);
     }
 }
-}   // namespace ns_Umbra_StreamWriter_putStr

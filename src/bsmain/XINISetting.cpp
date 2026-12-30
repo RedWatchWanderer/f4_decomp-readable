@@ -6,7 +6,6 @@
 #include "NiRefObject.h"
 
 // @f4 0x141c937e0
-namespace ns_INISettingCollection_Open {
 struct SelfLinkedObject
 {
     uint8_t objectState[0x110];
@@ -20,10 +19,8 @@ bool SelfLinkedObject::INISettingCollection_Open()
     activeLink = this;
     return true;
 }
-}   // namespace ns_INISettingCollection_Open
 
 // @f4 0x141c937f0
-namespace ns_INISettingCollection_Close {
 // Stand-in for INISettingCollection.
 struct SettingCollection {
     char pad000[0x110];
@@ -38,10 +35,8 @@ bool SettingCollection::INISettingCollection_Close()
     handle = NULL;
     return true;
 }
-}   // namespace ns_INISettingCollection_Close
 
 // @f4 0x141c93870
-namespace ns_INISettingCollection_SubKey {
 struct NamedEntry {
     void INISettingCollection_SubKey(char* prefix);
 
@@ -64,4 +59,3 @@ void NamedEntry::INISettingCollection_SubKey(char* prefix) {
         prefix[length] = 0;
     }
 }
-}   // namespace ns_INISettingCollection_SubKey

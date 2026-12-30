@@ -10,14 +10,12 @@
 #include <stdlib.h>
 
 // @f4 0x141cf9be0
-namespace ns_BSSegmentDataStorage_CreateClone {
 class BSSegmentDataStorage;
 
 BSSegmentDataStorage* BSSegmentDataStorage_CreateClone(BSSegmentDataStorage* self)
 {
     return self;
 }
-}   // namespace ns_BSSegmentDataStorage_CreateClone
 
 // @f4 0x141cf9bf0
 // Does nothing (an empty override or callback).
@@ -26,7 +24,6 @@ void BSSegmentDataStorage_CopyMembers()
 }
 
 // @f4 0x141cf9c00
-namespace ns_BSSegmentDataStorage_ApplyTo {
 class Target_141cf9c00 {
 public:
     virtual void Slot00();
@@ -102,7 +99,6 @@ void* BSSegmentDataStorage_ApplyTo(const Object_141cf9c00* object, Target_141cf9
 {
     return target->Slot60(object->value);
 }
-}   // namespace ns_BSSegmentDataStorage_ApplyTo
 
 // @f4 0x141cf9c20
 namespace ns_BSSegmentDataStorage_Restore {

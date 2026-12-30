@@ -922,7 +922,6 @@ void BipedAnim::ForEachBipedObject<SaveBipedObjectsFunctor>(const SaveBipedObjec
 }   // namespace ns_BipedAnim_ForEachBipedObject_SaveBipedObjectsFunctor
 
 // @f4 0x140433ab0
-namespace ns_ExtraDataList_RemoveAnimationGraphManager {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
 void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
@@ -956,7 +955,6 @@ void Object::ExtraDataList_RemoveAnimationGraphManager()
     WriteLocker locker(&lock);
     BaseExtraList_RemoveExtra_uchar(list, 0x10);
 }
-}   // namespace ns_ExtraDataList_RemoveAnimationGraphManager
 
 // @f4 0x1429ce110
 namespace ns_init_bFileControllerOnRoot {

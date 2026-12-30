@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141bc5080
-namespace ns_BSSegmentedTriShape_CopyMembers {
 struct Arg1;
 
 struct Member150_Arg1
@@ -27,7 +26,6 @@ void BSSegmentedTriShape_CopyMembers(void*, Arg1* apArg1, unsigned __int64 auiAr
 	NiTriShape_CopyMembers();
 	BSGeometrySegmentData_CopyMembers(&apArg1->k150, &apArg1->k150, auiArg2);
 }
-}   // namespace ns_BSSegmentedTriShape_CopyMembers
 
 // @f4 0x141bc50c0
 namespace ns_BSSegmentedTriShape_LoadBinary {
@@ -71,7 +69,6 @@ void BSSegmentedTriShape_RegisterStreamables(void)
 }
 
 // @f4 0x141bc5120
-namespace ns_BSSegmentedTriShape_SaveBinary {
 extern "C" void NiTriShape_SaveBinary(void* self);
 
 struct Cls {
@@ -86,7 +83,6 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
     void (*fn)(void*, void*) = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x1e]);
     fn(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
 }
-}   // namespace ns_BSSegmentedTriShape_SaveBinary
 
 // @f4 0x141bc5160
 void NiTriShape_IsEqual();
@@ -248,7 +244,6 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSSegmentedTriShape_scalar_deleting_dtor
 
 // @f4 0x141bc5480
-namespace ns_NiGeometry_AttachProperty {
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -276,7 +271,6 @@ void Holder::NiGeometry_AttachProperty(RefObject* other)
             old->DeleteThis();
     }
 }
-}   // namespace ns_NiGeometry_AttachProperty
 
 // @f4 0x141bc54c0
 namespace ns_BSSegmentedTriShape_GetRTTI {
@@ -296,10 +290,8 @@ const NiRTTI* BSSegmentedTriShape::GetRTTI() const
 }   // namespace ns_BSSegmentedTriShape_GetRTTI
 
 // @f4 0x141bc54d0
-namespace ns_BSSegmentedTriShape_GetSegmentData {
 struct Obj { char m_pad[1]; };
 Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return (Obj*)((char*)self + 0x150); }
-}   // namespace ns_BSSegmentedTriShape_GetSegmentData
 
 // @f4 0x141bc54e0
 class BSSegmentedTriShape;

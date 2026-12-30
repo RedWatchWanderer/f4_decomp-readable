@@ -4,7 +4,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x141b0eb00
-namespace ns_MemoryManager_ProcessMemoryProblem {
 class IMemoryHeap;
 
 namespace MemoryManagement
@@ -61,4 +60,3 @@ unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* apManager, IMemor
     BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance().Notify(MemoryManagement::PMPEvent(MemoryManagement::PMPEvent::kStage_End));
     return uipassNumber;
 }
-}   // namespace ns_MemoryManager_ProcessMemoryProblem

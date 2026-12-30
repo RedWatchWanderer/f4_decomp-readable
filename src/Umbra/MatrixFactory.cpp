@@ -420,7 +420,6 @@ Matrix4x3 MatrixFactory::rotateX(float angle)
 }   // namespace ns_Umbra_MatrixFactory_rotateX
 
 // @f4 0x1428fb350
-namespace ns_Umbra_MatrixFactory_rotateY {
 // Umbra_MatrixFactory_rotateY: sets this 3x3 matrix (rows padded to four floats) to a rotation of a_angle
 // radians about the Y axis. Returns the matrix.
 
@@ -449,10 +448,8 @@ PaddedMatrix3* PaddedMatrix3::Umbra_MatrixFactory_rotateY(float a_angle)
     m[1][1] = 1.0f;
     return this;
 }
-}   // namespace ns_Umbra_MatrixFactory_rotateY
 
 // @f4 0x1428fb3c0
-namespace ns_Umbra_MatrixFactory_rotateZ {
 struct Rotation
 {
     float m[12];
@@ -474,4 +471,3 @@ Rotation* Umbra_MatrixFactory_rotateZ(Rotation* r, float angle)
     r->m[11] = 0.0f;
     return r;
 }
-}   // namespace ns_Umbra_MatrixFactory_rotateZ

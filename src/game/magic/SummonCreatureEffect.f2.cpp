@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x140c86110
-namespace ns_SummonCreatureEffect_computeDesirability {
 struct NiPoint3 {
     float x, y, z;
     float length() const { return sqrtf(x*x + y*y + z*z); }
@@ -87,4 +86,3 @@ float SummonCreatureEffect_computeDesirability(const DirectionalSource* source, 
     float center = 1.0f - fabsf(direction.x);
     return center * center * weight * ((direction.y + 1.0f) * 0.5f);
 }
-}   // namespace ns_SummonCreatureEffect_computeDesirability

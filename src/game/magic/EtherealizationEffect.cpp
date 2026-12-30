@@ -388,7 +388,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EtherealizationEffect()
 }
 
 // @f4 0x142a95e60
-namespace ns_init_ehterealizeRegistrar {
 extern unsigned char ehterealizeRegistrar[];
 
 void ActiveEffect_CheckTargetActorsOnly();
@@ -399,7 +398,6 @@ void init_ehterealizeRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(ehterealizeRegistrar, 41, EtherealizationEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
-}   // namespace ns_init_ehterealizeRegistrar
 
 // @f4 0x142a95e90
 extern float fHk2BSScaleSC_EtherealizationEffect;

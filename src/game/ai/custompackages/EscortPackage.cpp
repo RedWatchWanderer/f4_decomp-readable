@@ -307,7 +307,6 @@ void EscortActorPackageData::AddEscortedActor(ActorHandle ahActor)
 }   // namespace ns_EscortActorPackageData_AddEscortedActor
 
 // @f4 0x140f53580
-namespace ns_EscortActorPackageData_SaveGame {
 struct Object;
 
 struct Object
@@ -322,7 +321,6 @@ void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 {
 	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u10, 0);
 }
-}   // namespace ns_EscortActorPackageData_SaveGame
 
 // @f4 0x140f535a0
 namespace ns_EscortActorPackageData_LoadGame {
@@ -530,7 +528,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Escort
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EscortPackage
 
 // @f4 0x142ab1ba0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EscortPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -538,7 +535,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EscortPackage
 
 // @f4 0x142ab1bb0
 void atexit_atonexit(void (*)());
@@ -593,7 +589,6 @@ void init_DEG_1_EscortPackage()
 }
 
 // @f4 0x142ab1c20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EscortPackage {
 extern unsigned char EmptyIdentifierSC_EscortPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -601,7 +596,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EscortPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_EscortPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EscortPackage
 
 // @f4 0x142ab1c30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_EscortPackage {

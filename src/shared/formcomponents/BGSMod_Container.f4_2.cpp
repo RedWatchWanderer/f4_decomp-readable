@@ -4,7 +4,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x14004c2f0
-namespace ns_BGSMod_Container_lambda_bb911f9f_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -170,4 +169,3 @@ uint32_t Unknown_Lambda::BGSMod_Container_lambda_bb911f9f_operator_call(const Un
     }
     return result;
 }
-}   // namespace ns_BGSMod_Container_lambda_bb911f9f_operator_call

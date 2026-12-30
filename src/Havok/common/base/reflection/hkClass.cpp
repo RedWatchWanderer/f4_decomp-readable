@@ -159,13 +159,11 @@ int hkClass_getNumInterfaces(const Node* node)
 }   // namespace ns_hkClass_getNumInterfaces
 
 // @f4 0x1414ff530
-namespace ns_hkClass_getDeclaredInterface {
 // src: reasoned; a stub that reports no value.
 int hkClass_getDeclaredInterface()
 {
     return 0;
 }
-}   // namespace ns_hkClass_getDeclaredInterface
 
 // @f4 0x1414ff540
 namespace ns_hkClass_getNumDeclaredInterfaces {

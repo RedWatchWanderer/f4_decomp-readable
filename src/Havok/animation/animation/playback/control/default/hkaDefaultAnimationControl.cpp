@@ -79,7 +79,6 @@ void hkaDefaultAnimationControl_dtor(Object* apArg1)
 }   // namespace ns_hkaDefaultAnimationControl_dtor
 
 // @f4 0x1418dfee0
-namespace ns_hkaDefaultAnimationControl_getSkeletonMapper {
 struct Node {
     char pad00[0xb8];
     Node* unkB8;
@@ -97,7 +96,6 @@ void* hkaDefaultAnimationControl_getSkeletonMapper(Node* node)
         return 0;
     return ((Inner*)inner)->unk10;
 }
-}   // namespace ns_hkaDefaultAnimationControl_getSkeletonMapper
 
 // @f4 0x1418dffc0
 namespace ns_hkaDefaultAnimationControl_getNumberOfTransformTracks {

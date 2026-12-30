@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CreateBoundingBox {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -205,7 +204,6 @@ void CreateBoundingBox(const BSScrapArray<NiPoint3> &arLocationArray, Box &arBox
   arBox = *CombatMathUtilities_Box_ctor(&box, point1, point2, hi - lo, zhi - zlo);
 }
 }
-}   // namespace ns_CombatMathUtilities_CreateBoundingBox
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

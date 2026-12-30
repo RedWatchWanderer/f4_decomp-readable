@@ -9,7 +9,6 @@
 
 // @f4 0x141543740
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpStaticCompoundShape_buildBoundingVolume {
 #define g_vectorfConstants g_vectorfConstants_2
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
@@ -264,5 +263,4 @@ void hknpStaticCompoundShape::buildBoundingVolume() {
         }
     }
 }
-}   // namespace ns_hknpStaticCompoundShape_buildBoundingVolume
 #pragma pop_macro("g_vectorfConstants")

@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x142825230
-namespace ns_GrassParam_ctor {
 struct Object {
     void* a;         // 00
     void* b;         // 08
@@ -24,10 +23,8 @@ Object* GrassParam_ctor(Object* object)
     object->d = 0;
     return object;
 }
-}   // namespace ns_GrassParam_ctor
 
 // @f4 0x142825260
-namespace ns_BSGrassShaderMacros_Get {
 struct ShaderDefine {
     const char* name;
     const char* definition;
@@ -84,7 +81,6 @@ ShaderDefine* BSGrassShaderMacros_Get(unsigned technique, ShaderDefine* defines)
     defines[count].definition = 0;
     return defines;
 }
-}   // namespace ns_BSGrassShaderMacros_Get
 
 // @f4 0x142825470
 int BSGrassShaderMacros_GetVertexShaderID(int value)

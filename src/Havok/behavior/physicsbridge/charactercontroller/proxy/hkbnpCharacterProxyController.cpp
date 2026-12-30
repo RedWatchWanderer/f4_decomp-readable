@@ -212,7 +212,6 @@ void hkbnpCharacterProxyController_getPosition(Holder* holder, __m128* out)
 }   // namespace ns_hkbnpCharacterProxyController_getPosition
 
 // @f4 0x1419bfcf0
-namespace ns_hkbnpCharacterProxyController_setPosition {
 struct Target
 {
     uint8_t unk00[0x70];
@@ -229,7 +228,6 @@ void hkbnpCharacterProxyController_setPosition(Owner* owner, const __m128* src)
 {
     owner->target->value = *src;
 }
-}   // namespace ns_hkbnpCharacterProxyController_setPosition
 
 // @f4 0x1419bfd10
 namespace ns_hkbnpCharacterProxyController_getLinearVelocity {
@@ -456,7 +454,6 @@ Object* hkRefPtr_hknpCharacterProxy_ctor(Object* apArg1)
 }   // namespace ns_hkRefPtr_hknpCharacterProxy_ctor
 
 // @f4 0x1419bfea0
-namespace ns_hkStepInfo_ctor {
 // src: PC_PDB_2019 0x1419bfea0  hkStepInfo::hkStepInfo()
 struct hkStepInfo_ctor
 {
@@ -466,7 +463,6 @@ struct hkStepInfo_ctor
 hkStepInfo_ctor::hkStepInfo_ctor()
 {
 }
-}   // namespace ns_hkStepInfo_ctor
 
 // @f4 0x1419bfeb0
 namespace ns_hkRefPtr_hknpCharacterProxy_dtor {

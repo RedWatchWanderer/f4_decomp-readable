@@ -10,7 +10,6 @@
 #include "types/PlayerCamera.h"
 
 // @f4 0x140cbe130
-namespace ns_JobListManager_FinishClothStep {
 extern "C" void* pPlayer_2;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void bhkWorld_FinishClothStep(void* self);
@@ -27,10 +26,8 @@ extern "C" void JobListManager_FinishClothStep()
     }
     BSClothJobs_Clear();
 }
-}   // namespace ns_JobListManager_FinishClothStep
 
 // @f4 0x140cbe170
-namespace ns_JobListManager_UpdateProcessListsGlobalEffects {
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern float appTimer_fDelta;
@@ -44,10 +41,8 @@ void JobListManager_UpdateProcessListsGlobalEffects() {
 
     ProcessLists_UpdateGlobalEffects(rcx, xmm1);
 }
-}   // namespace ns_JobListManager_UpdateProcessListsGlobalEffects
 
 // @f4 0x140cbe190
-namespace ns_JobListManager_UpdateProcessListsMagicEffects {
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern float appTimer_fDelta;
@@ -61,7 +56,6 @@ void JobListManager_UpdateProcessListsMagicEffects() {
 
     ProcessLists_UpdateMagicEffects(rcx, xmm1);
 }
-}   // namespace ns_JobListManager_UpdateProcessListsMagicEffects
 
 // @f4 0x140cbe1b0
 #pragma push_macro("_VARIADIC_MAX")
@@ -166,7 +160,6 @@ void JobListManager_AudioUpdate()
 }   // namespace ns_JobListManager_AudioUpdate
 
 // @f4 0x140cbe2b0
-namespace ns_JobListManager_QueuedDetection {
 void ActorKnowledge_UpdateQueuedDetectionListeners();
 
 void JobListManager_QueuedDetection(void)
@@ -174,10 +167,8 @@ void JobListManager_QueuedDetection(void)
     ActorKnowledge_UpdateQueuedDetectionListeners();
     return;
 }
-}   // namespace ns_JobListManager_QueuedDetection
 
 // @f4 0x140cbe510
-namespace ns_JobListManager_FillCellAttachJobList {
 extern "C" {
     extern uint32_t JobListManager_CellAttachJobListIndex;
     extern void* JobListManager_pJobListA;
@@ -191,7 +182,6 @@ void JobListManager_FillCellAttachJobList() {
 
     TESObjectCELL_DispatchQueuedChildAttachesToJobs(rcx);
 }
-}   // namespace ns_JobListManager_FillCellAttachJobList
 
 // @f4 0x140cbe530
 namespace ns_JobListManager_ResetDynamicJobLists {
@@ -277,7 +267,6 @@ void JobListManager_FillDynamicJobList(void*) {
 }   // namespace ns_JobListManager_FillDynamicJobList
 
 // @f4 0x140cbe650
-namespace ns_JobListManager_SerializePipboyChanges {
 struct JobListManager_SerializePipboyChanges_Object;
 extern JobListManager_SerializePipboyChanges_Object* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService; // a global singleton
 void PipboyCompanionService_SendDataUpdate(JobListManager_SerializePipboyChanges_Object* object);
@@ -288,7 +277,6 @@ void JobListManager_SerializePipboyChanges()
     if (BSTSingletonSDMBase_pinstanceS_PipboyCompanionService)
         PipboyCompanionService_SendDataUpdate(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);
 }
-}   // namespace ns_JobListManager_SerializePipboyChanges
 
 // @f4 0x140cbe670
 namespace ns_JobListManager_lambda_edb63c29_operator_call {
@@ -521,7 +509,6 @@ bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, void** 
 }
 
 // @f4 0x140cbeba0
-namespace ns_JobListManager_lambda_9a0bb38a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
@@ -531,7 +518,6 @@ bool JobListManager_lambda_9a0bb38a_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_JobListManager_lambda_9a0bb38a_operator_call
 
 // @f4 0x140cbec30
 namespace ns_JobListManager_lambda_3cee8ed9_operator_call {

@@ -7,7 +7,6 @@
 
 // @f4 0x14284d1a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_DrawWorld_Init {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 template <class T>
@@ -174,5 +173,4 @@ void DrawWorld::Init()
     DrawWorld_kGodrayMediumSettings_fScatterFwdPhase = 0.75f;
     DrawWorld_kGodrayMediumSettings_fScatterBackPhase = 0.0f;
 }
-}   // namespace ns_DrawWorld_Init
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

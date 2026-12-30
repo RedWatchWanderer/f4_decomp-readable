@@ -20020,7 +20020,6 @@ void hkcdSimdTree::BuildContext::onBuildHierarchy(bool multithreaded, int numBra
 }   // namespace ns_hkcdSimdTree_BuildContext_onBuildHierarchy
 
 // @f4 0x141690030
-namespace ns_hkcdSimdTreeUtils_overlaps_aabb_1v4 {
 // src: reasoned
 struct Boxes4 {
     __m128 minX, maxX, minY, maxY, minZ, maxZ;  // src: reasoned
@@ -20040,7 +20039,6 @@ Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const Boxes4& a, const Boxes4& b) {
     r.mask = _mm_and_ps(_mm_and_ps(x, y), z);
     return r;
 }
-}   // namespace ns_hkcdSimdTreeUtils_overlaps_aabb_1v4
 
 // @f4 0x141690080
 namespace ns_hkArrayBase_unsigned_int_popBack {

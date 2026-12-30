@@ -30,7 +30,6 @@ uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78
 }
 
 // @f4 0x142451310
-namespace ns_Scaleform_ArrayPagedBase_operator_index_NodeType {
 struct Scaleform_ArrayPagedBase_operator_index_NodeType_Item
 {
     uint8_t data[0x1c];
@@ -49,10 +48,8 @@ Scaleform_ArrayPagedBase_operator_index_NodeType_Item* Scaleform_ArrayPagedBase_
 {
     return &pages[index >> 8][index & 0xff];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_NodeType
 
 // @f4 0x142451330
-namespace ns_Scaleform_ArrayPagedBase_operator_index_RectType {
 struct Scaleform_ArrayPagedBase_operator_index_RectType_Struct
 {
     uint8_t unk00;
@@ -73,10 +70,8 @@ extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_Arra
     void* rax = r8_ptr[r9];
     return (void*)((uint8_t*)rax + rcx * 4);
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_RectType
 
 // @f4 0x142451350
-namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct {
 struct DataBlock7
 {
     uint32_t field00;
@@ -98,7 +93,6 @@ extern "C" void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Co
     dest->field14 = src->field14;
     dest->field18 = src->field18;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct
 
 // @f4 0x142451380
 void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(unsigned __int64* destination, const unsigned __int64* source)
@@ -155,7 +149,6 @@ uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_RectType() cons
 }   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType
 
 // @f4 0x1424513d0
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_uint {
 struct Obj
 {
     char pad00[0x10];
@@ -167,7 +160,6 @@ uint64_t Scaleform_ArrayPagedBase_GetNumBytes_uint(Obj* self)
 {
     return ((self->a * 32) + self->b) * 8;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_uint
 
 // @f4 0x1424513f0
 namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_NodeType {
@@ -206,7 +198,6 @@ unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_PackType(Object* apThis)
 }   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_PackType
 
 // @f4 0x142451430
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_RectType {
 struct Scaleform_ArrayPagedBase_GetNumBytes_RectType_Context
 {
     uint64_t unk00;
@@ -224,10 +215,8 @@ extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_Arra
     rax = (rax << 7) + rdx;
     return (rax << 3);
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_RectType
 
 // @f4 0x142451450
-namespace ns_Scaleform_Render_RectPacker_GetNumBytes {
 // The object whose element counts determine the total size.  src: reasoned name
 struct SizedObject {
     unsigned char pad00[0x28];  // 0x028
@@ -253,7 +242,6 @@ uint64_t Scaleform_Render_RectPacker_GetNumBytes(SizedObject* self)
     return (16 * (self->f78 + 2 * (self->fC8 + 28 * self->fA0 + 12 * (self->f28 + self->f50)))
             + self->fD0 + self->fA8 + self->f80 + self->f58 + self->f30) * 8;
 }
-}   // namespace ns_Scaleform_Render_RectPacker_GetNumBytes
 
 // @f4 0x1424514a0
 namespace ns_Scaleform_ArrayPagedBase_GetSize_NodeType {

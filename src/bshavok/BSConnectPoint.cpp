@@ -52,20 +52,16 @@
 #include "types/NiExtraDataContainer.h"
 
 // @f4 0x141d66700
-namespace ns_BSConnectPoint_Children_CreateClone {
 void* BSConnectPoint_Children_CreateClone(void* value)
 {
     return value;
 }
-}   // namespace ns_BSConnectPoint_Children_CreateClone
 
 // @f4 0x141d66710
-namespace ns_BSConnectPoint_Children_CopyMembers {
 // Does nothing (an empty override or callback).
 void BSConnectPoint_Children_CopyMembers()
 {
 }
-}   // namespace ns_BSConnectPoint_Children_CopyMembers
 
 // @f4 0x141d66720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -920,20 +916,16 @@ void BSConnectPoint_Parent_ConnectChild(MarkerTransform *marker, AttachRecord &r
 }   // namespace ns_BSConnectPoint_Parent_ConnectChild
 
 // @f4 0x141d67420
-namespace ns_BSConnectPoint_Parents_CreateClone {
 void* BSConnectPoint_Parents_CreateClone(void* value)
 {
     return value;
 }
-}   // namespace ns_BSConnectPoint_Parents_CreateClone
 
 // @f4 0x141d67430
-namespace ns_BSConnectPoint_Parents_CopyMembers {
 // Does nothing (an empty override or callback).
 void BSConnectPoint_Parents_CopyMembers()
 {
 }
-}   // namespace ns_BSConnectPoint_Parents_CopyMembers
 
 // @f4 0x141d67610
 namespace ns_BSConnectPoint_Parents_LinkObject {
@@ -1129,20 +1121,16 @@ BSConnectPoint::Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS)
 }   // namespace ns_BSConnectPoint_Parents_ctor
 
 // @f4 0x141d67d10
-namespace ns_BSConnectPoint_ChildOrigin_CreateClone {
 void* BSConnectPoint_ChildOrigin_CreateClone(void* value)
 {
     return value;
 }
-}   // namespace ns_BSConnectPoint_ChildOrigin_CreateClone
 
 // @f4 0x141d67d20
-namespace ns_BSConnectPoint_ChildOrigin_CopyMembers {
 // Does nothing (an empty override or callback).
 void BSConnectPoint_ChildOrigin_CopyMembers()
 {
 }
-}   // namespace ns_BSConnectPoint_ChildOrigin_CopyMembers
 
 // @f4 0x141d67d30
 namespace ns_BSConnectPoint_ChildOrigin_ClearAllOriginData {
@@ -2387,7 +2375,6 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, Arg1* 
 }   // namespace ns_BSConnectPoint_lambda_a7b8fb39_operator_call
 
 // @f4 0x141d69340
-namespace ns_BSConnectPoint_RegisterLoaders {
 void NiStream_RegisterLoader(const char*, void (*)());
 void BSConnectPoint_Children_CreateObject();
 void BSConnectPoint_Parents_CreateObject();
@@ -2399,7 +2386,6 @@ void BSConnectPoint_RegisterLoaders()
     NiStream_RegisterLoader("BSConnectPoints", BSConnectPoint_Children_CreateObject);
     NiStream_RegisterLoader("BSConnectParents", BSConnectPoint_Parents_CreateObject);
 }
-}   // namespace ns_BSConnectPoint_RegisterLoaders
 
 // @f4 0x141d693a0
 void NiStream_UnregisterLoader(const char*);
@@ -5465,7 +5451,6 @@ uint64_t BSConnectPoint_Parents_dtor(uint64_t self)
 }   // namespace ns_BSConnectPoint_Parents_dtor
 
 // @f4 0x141d6b140
-namespace ns_BSConnectPoint_SkinAttach_dtor {
 uint64_t BSTScatterTableBase_dtor_BSFlattenedBoneRef(uint64_t);
 class DispatchInterface_1e {
 public:
@@ -5486,10 +5471,8 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
     reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke();
     return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
 }
-}   // namespace ns_BSConnectPoint_SkinAttach_dtor
 
 // @f4 0x141d6b170
-namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -5523,10 +5506,8 @@ RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* sel
 
     return self;
 }
-}   // namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign
 
 // @f4 0x141d6b1c0
-namespace ns_BSConnectPoint_ConnectPointName_operator_eq {
 struct Rec
 {
     char name[0x80];
@@ -5542,7 +5523,6 @@ bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* b)
         return true;
     return false;
 }
-}   // namespace ns_BSConnectPoint_ConnectPointName_operator_eq
 
 // @f4 0x141d6b2c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef {
@@ -5745,12 +5725,10 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
 }
 
 // @f4 0x141d6b590
-namespace ns_StaticAllocator_Deallocate_NiPointer {
 // Does nothing (an empty override or callback).
 void StaticAllocator_Deallocate_NiPointer()
 {
 }
-}   // namespace ns_StaticAllocator_Deallocate_NiPointer
 
 // @f4 0x141d6b5a0
 namespace ns_BSTScatterTableKernel_DestructEntry_NiAVObject {
@@ -5924,7 +5902,6 @@ const void* BGSProcedureRangeExecState::BSConnectPoint_Parents_GetRTTI() const
 }   // namespace ns_BSConnectPoint_Parents_GetRTTI
 
 // @f4 0x141d6b7c0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -5941,7 +5918,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint
 
 // @f4 0x141d6b7e0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2 {
@@ -5969,13 +5945,11 @@ const BSTScatterTableEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTra
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
 
 // @f4 0x141d6b800
-namespace ns_BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef
 
 // @f4 0x141d6b810
 namespace ns_BSConnectPoint_ConnectPointName_Init {
@@ -6067,13 +6041,11 @@ void Array::BSTArray_InitialReserve_BSConnectPoint(uint32_t count)
 }   // namespace ns_BSTArray_InitialReserve_BSConnectPoint
 
 // @f4 0x141d6b930
-namespace ns_BSConnectPoint_Children_KeepForExport {
 // Always true (a trivial override).
 bool BSConnectPoint_Children_KeepForExport()
 {
     return true;
 }
-}   // namespace ns_BSConnectPoint_Children_KeepForExport
 
 // @f4 0x141d6b940
 // Always true (a trivial override).
@@ -6083,21 +6055,17 @@ bool BSConnectPoint_Parents_KeepForExport()
 }
 
 // @f4 0x141d6bb30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef
 
 // @f4 0x141d6bb40
-namespace ns_BSConnectPoint_ConnectPointName_QBaseName {
 // Returns its argument unchanged.
 void* BSConnectPoint_ConnectPointName_QBaseName(void* object)
 {
     return object;
 }
-}   // namespace ns_BSConnectPoint_ConnectPointName_QBaseName
 
 // @f4 0x141d6bb50
 namespace ns_BSTHashMapBase_QContainsKey_BSFlattenedBoneRef {
@@ -7497,7 +7465,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSCo
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
 
 // @f4 0x141d6c0b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2 {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t val, uint32_t seed);
 bool __fastcall BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(void* self, void* entries, uint32_t hash, const void* key, const void* val, void* functor);
@@ -7524,10 +7491,8 @@ bool ScatterBaseNode::SetAtImpl(const uint64_t* key, const void* val) {
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
 
 // @f4 0x141d6c1e0
-namespace ns_BSTArray_SetSize_BSConnectPoint {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -7621,7 +7586,6 @@ bool SmartPtrArray::BSTArray_SetSize_BSConnectPoint(uint32_t newSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_BSConnectPoint
 
 // @f4 0x141d6c3c0
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiPointer {

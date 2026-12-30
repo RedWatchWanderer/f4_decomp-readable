@@ -58,13 +58,10 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140283630
-namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls_2 {
 struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
 Blk40* CopyVectorBlock(Blk40* dst, const Blk40* src) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&src->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&src->b)); dst->c = src->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&src->d)); return dst; }
-}   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls_2
 
 // @f4 0x140283660
-namespace ns_PlayerControlsMovementData_operator_assign {
 struct PlayerControlsMovementData_operator_assign_Struct {
     __m128 unk00;
     __m128 unk10;
@@ -83,7 +80,6 @@ extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMove
     _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
     return self;
 }
-}   // namespace ns_PlayerControlsMovementData_operator_assign
 
 // @f4 0x140283690
 namespace ns_PlayerControlsMovementData_Clear {
@@ -434,25 +430,21 @@ void* MovementHandlerAgentPlayerControls_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentPlayerControls_QClassAgentType
 
 // @f4 0x140283ae0
-namespace ns_MovementHandlerAgentPlayerControls_GetAgentSaveType {
 // MovementHandlerAgentPlayerControls, virtual slot 2 (RTTI): returns a fixed flag byte.
 unsigned char MovementHandlerAgentPlayerControls_GetAgentSaveType()
 {
     return 0x80;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_GetAgentSaveType
 
 // @f4 0x140283af0
 // MovementHandlerAgentPlayerControls_QClassAgentSaveType: 3 bytes.
 unsigned char MovementHandlerAgentPlayerControls_QClassAgentSaveType() { return 0x80; }
 
 // @f4 0x1402845b0
-namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta {
 // Does nothing (an empty override or callback).
 void MovementHandlerAgentPlayerControls_UpdateLargeDelta()
 {
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta
 
 // @f4 0x1402845c0
 namespace ns_MovementHandlerAgentPlayerControls_SaveGame {
@@ -484,7 +476,6 @@ extern "C" void MovementHandlerAgentPlayerControls_SaveGame(Obj* self, VTable** 
 }   // namespace ns_MovementHandlerAgentPlayerControls_SaveGame
 
 // @f4 0x140284600
-namespace ns_MovementHandlerAgentPlayerControls_LoadGame {
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -623,19 +614,15 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
         return callResult1381;
     }
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_LoadGame
 
 // @f4 0x1402846a0
-namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier {
 // Stores a float in the object's field at offset 0x54.
 void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
 {
     ((fields::MovementHandlerAgentPlayerControls *)self)->DisableLargeDeltaTimer = value;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier
 
 // @f4 0x1402846b0
-namespace ns_MovementHandlerAgentPlayerControls_SetInputType {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
 
@@ -670,10 +657,8 @@ void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
 
     self->unk68 = value;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_SetInputType
 
 // @f4 0x140284700
-namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed {
 // The object the outer record points to (virtual 0x28).
 class MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Target
 {
@@ -705,7 +690,6 @@ void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner::Movement
     MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer* outer = reinterpret_cast<MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer*>(reinterpret_cast<char*>(this) - 0x18);
     return outer->target->Get();
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed
 
 // @f4 0x140284720
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle {
@@ -856,7 +840,6 @@ void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandl
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface
 
 // @f4 0x140284da0
-namespace ns_MovementHandlerAgentPlayerControls_GetTweenerAgentType {
 // An object with at least two virtual functions.
 struct VirtualOwner {
     virtual void unk00();
@@ -869,10 +852,8 @@ void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
     VirtualOwner* owner = (VirtualOwner*)(self - 0x30);
     owner->unk08();
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_GetTweenerAgentType
 
 // @f4 0x140284f80
-namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -890,7 +871,6 @@ void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, ui
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls
 
 // @f4 0x140284fb0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls {
@@ -1026,7 +1006,6 @@ IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelecti
 }   // namespace ns_IdleSelectionMovementData_ctor
 
 // @f4 0x140285370
-namespace ns_Movement_MaxSpeeds_ctor {
 struct Block
 {
     uint32_t words[28];
@@ -1037,7 +1016,6 @@ Block* Movement_MaxSpeeds_ctor(Block* self)
     for (int i = 0; i < 28; ++i) self->words[i] = 0;
     return self;
 }
-}   // namespace ns_Movement_MaxSpeeds_ctor
 
 // @f4 0x140285560
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
@@ -1528,7 +1506,6 @@ void* IMovementSetPlayerControls_QClassType()
 }   // namespace ns_IMovementSetPlayerControls_QClassType
 
 // @f4 0x140285a40
-namespace ns_MovementLargeDelta_IdleSelectionData_QHasChange {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -1549,7 +1526,6 @@ extern "C" bool MovementLargeDelta_IdleSelectionData_QHasChange(TargetStruct* se
 
     return true;
 }
-}   // namespace ns_MovementLargeDelta_IdleSelectionData_QHasChange
 
 // @f4 0x140285a60
 namespace ns_IMovementHandlerAgent_QPipelineStage {

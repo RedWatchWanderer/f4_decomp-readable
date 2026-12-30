@@ -512,7 +512,6 @@ void ActorMagicCaster::DetachEnchantmentVisuals()
 }   // namespace ns_ActorMagicCaster_DetachEnchantmentVisuals
 
 // @f4 0x140c55970
-namespace ns_ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor {
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -542,4 +541,3 @@ void ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisito
     LockScope guard((BSSpinLock*)(self + 0x130));
     BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(self + 0x118, arg);
 }
-}   // namespace ns_ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor

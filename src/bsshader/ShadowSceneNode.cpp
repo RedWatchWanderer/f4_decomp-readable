@@ -2082,7 +2082,6 @@ bool ShadowSceneNode::IsShadowLightActive(NiLight* apLight)
 }   // namespace ns_ShadowSceneNode_IsShadowLightActive
 
 // @f4 0x142811de0
-namespace ns_ShadowSceneNode_FindAndCullLight {
 // Reasoned: does the work only when given an object.
 struct ShadowSceneNode_FindAndCullLight_Owner
 {
@@ -2095,23 +2094,18 @@ void ShadowSceneNode_FindAndCullLight_Owner::ShadowSceneNode_FindAndCullLight(vo
     if (object)
         ShadowSceneNode_FindAndCullLightRecurse(object);
 }
-}   // namespace ns_ShadowSceneNode_FindAndCullLight
 
 // @f4 0x142811e00
-namespace ns_ShadowSceneNode_EnableTestLight {
 // Does nothing (an empty override or callback).
 void ShadowSceneNode_EnableTestLight()
 {
 }
-}   // namespace ns_ShadowSceneNode_EnableTestLight
 
 // @f4 0x142811e10
-namespace ns_ShadowSceneNode_ClearVisibilityData {
 void ShadowSceneNode_ClearVisibilityData(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x238) = 0;
 }
-}   // namespace ns_ShadowSceneNode_ClearVisibilityData
 
 // @f4 0x1428126c0
 namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum {
@@ -3071,7 +3065,6 @@ unsigned UpdateLightListVisitor::operator()(BSLight *const &pscenelight,
 }   // namespace ns_ShadowSceneNode_lambda_024759aa_operator_call
 
 // @f4 0x142814010
-namespace ns_AddToAccumArray {
 // src: PC_PDB_2019 0x142814010 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3102,10 +3095,8 @@ void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
         return;
     }
 }
-}   // namespace ns_AddToAccumArray
 
 // @f4 0x1428140a0
-namespace ns_CompareLightLum {
 struct QueuedObject
 {
     void* object;
@@ -3121,7 +3112,6 @@ int CompareLightLum(const void* left, const void* right)
         return -1;
     return rightPriority > leftPriority;
 }
-}   // namespace ns_CompareLightLum
 
 // @f4 0x142814180
 namespace ns_ShadowSceneNode_lambda_59a0ba7f_operator_call {
@@ -3171,7 +3161,6 @@ bool ShadowSceneNode_lambda_79393ea8_helper_func_cdecl(void* apArg)
 }   // namespace ns_ShadowSceneNode_lambda_79393ea8_helper_func_cdecl
 
 // @f4 0x142814260
-namespace ns_BSTArray_Add_BSDeferredDecal {
 // An object counted by reference (the count at +8).
 struct CountedObject
 {
@@ -3210,7 +3199,6 @@ uint32_t CountedPointerArray::BSTArray_Add_BSDeferredDecal(CountedObject* a_obje
 		new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(a_object);
 	return index;
 }
-}   // namespace ns_BSTArray_Add_BSDeferredDecal
 
 // @f4 0x1428142d0
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight {
@@ -3459,7 +3447,6 @@ uint32_t Find(BSPortalPtrArray& array, BSPortal*& key)
 }   // namespace ns_Find_BSPortal_BSTArrayHeapAllocator_BSPortal
 
 // @f4 0x142814d00
-namespace ns_Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -3472,7 +3459,6 @@ int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* k
     }
     return result;
 }
-}   // namespace ns_Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor
 
 // @f4 0x142814d50
 namespace ns_Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray {
@@ -3845,7 +3831,6 @@ RecordArray* BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor(RecordArray* self
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142816910
-namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3858,7 +3843,6 @@ void* BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor(vo
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142816930
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint {
@@ -3885,7 +3869,6 @@ PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(Po
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x142816990
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3898,7 +3881,6 @@ void* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode(void
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode
 
 // @f4 0x142816a30
 namespace ns_BSScrapArray_BSMultiBoundRoom_dtor {
@@ -4176,7 +4158,6 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* block)
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_delete
 
 // @f4 0x142816d60
-namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4192,7 +4173,6 @@ OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef**
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode
 
 // @f4 0x142816f60
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {
@@ -4870,7 +4850,6 @@ void BSMultiBoundNodePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x142817900
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -4894,7 +4873,6 @@ void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* sel
         stack_28
     );
 }
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x142817930
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems {
@@ -4945,7 +4923,6 @@ void NiPointerBSLightArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uin
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x142817b30
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4963,10 +4940,8 @@ void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove(void* storage, uint3
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142817b90
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove {
 void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -4980,10 +4955,8 @@ void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove(void* self, uint32_t
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove
 
 // @f4 0x142817c00
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Remove {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -5006,7 +4979,6 @@ void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t
         f10.size -= aiIndex;
     }
 }
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142817c60
 namespace ns_BSTArray_Remove_BSDeferredDecal {

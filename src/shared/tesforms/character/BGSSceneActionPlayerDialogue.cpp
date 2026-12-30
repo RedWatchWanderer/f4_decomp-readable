@@ -865,7 +865,6 @@ int BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_
 }   // namespace ns_BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_call
 
 // @f4 0x1402c6460
-namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -885,10 +884,8 @@ int BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call(void* self, Closa
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call
 
 // @f4 0x1402c6490
-namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -908,7 +905,6 @@ int BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl(Closable221* 
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl
 
 // @f4 0x1402c64d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call {
@@ -1352,7 +1348,6 @@ ExtraObj::~ExtraObj() {
 }   // namespace ns_BGSSceneActionPlayerDialogue_dtor
 
 // @f4 0x1402c6ae0
-namespace ns_BSPointerHandleSmartPointer_operator_assign_BGSSceneActionPlayerDialogue {
 struct Counted
 {
     virtual void unknown000();
@@ -1390,7 +1385,6 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_BGSSceneActionPlayerDialogue
     }
     return *self;
 }
-}   // namespace ns_BSPointerHandleSmartPointer_operator_assign_BGSSceneActionPlayerDialogue
 
 // @f4 0x1402c6b30
 namespace ns_BGSSceneActionPlayerDialogue_scalar_deleting_dtor {
@@ -1437,7 +1431,6 @@ Object* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(Object* apArg1, int ap
 }   // namespace ns_BGSSceneActionPlayerDialogue_scalar_deleting_dtor
 
 // @f4 0x1402c6be0
-namespace ns_ActorValue_QCHARISMA {
 // ActorValue_QCHARISMA: the pointer at +0x88 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -1467,7 +1460,6 @@ void* ActorValue_QCHARISMA()
 {
     return BSTSingletonImplicit_ActorValue_QInstance()->value;
 }
-}   // namespace ns_ActorValue_QCHARISMA
 
 // @f4 0x1429c0240
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -1488,17 +1480,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }
 
 // @f4 0x1429c0270
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPlayerDialogue {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPlayerDialogue(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c0280
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSSceneActionPlayerDialogue {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1511,7 +1500,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c02d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue {
@@ -1573,7 +1561,6 @@ void init_DEG_1_BGSSceneActionPlayerDialogue()
 }
 
 // @f4 0x1429c0350
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionPlayerDialogue[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1581,7 +1568,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionPlayerDialogue, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c0360
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPlayerDialogue {
@@ -1670,7 +1656,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionPlayerDialogue()
 }
 
 // @f4 0x142b62220
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPlayerDialogue {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1685,7 +1670,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b62280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue {

@@ -1082,7 +1082,6 @@ void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* a_last, Less a_
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
 // @f4 0x141d6d880
-namespace ns_hknpBSWorld_getActionManager {
 void hknpWorld_getActionManager();
 
 void hknpBSWorld_getActionManager(void)
@@ -1090,7 +1089,6 @@ void hknpBSWorld_getActionManager(void)
     hknpWorld_getActionManager();
     return;
 }
-}   // namespace ns_hknpBSWorld_getActionManager
 
 // @f4 0x141d6d890
 namespace ns_hknpBSWorld_markForWrite {
@@ -5017,7 +5015,6 @@ uint32_t BSCRC32_CRC_hknpBSWorld_BSIntToType(uint64_t* source, uint32_t scale, u
 }   // namespace ns_BSCRC32_CRC_hknpBSWorld_BSIntToType
 
 // @f4 0x141d74a40
-namespace ns_Find_bhkIWorldStepListener {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -5032,7 +5029,6 @@ int32_t Find_bhkIWorldStepListener(BSTPointerArray* array, void* const* key, uin
     }
     return index;
 }
-}   // namespace ns_Find_bhkIWorldStepListener
 
 // @f4 0x141d74a90
 namespace ns_Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener {
@@ -7400,7 +7396,6 @@ void* BSTArray_ctor_hknpSetBodyVelocityCommand(void* array)
 }   // namespace ns_BSTArray_ctor_hknpSetBodyVelocityCommand
 
 // @f4 0x141d76690
-namespace ns_BSTArray_ctor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7413,7 +7408,6 @@ void* BSTArray_ctor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(void* arra
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds
 
 // @f4 0x141d766b0
 namespace ns_BSTArray_ctor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds {
@@ -8138,7 +8132,6 @@ LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWor
 }   // namespace ns_hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld
 
 // @f4 0x141d77000
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_ctor {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x8000];
@@ -8163,7 +8156,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096
     count8180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_ctor
 
 // @f4 0x141d771a0
 namespace ns_hkMultiMap_ctor_uint {
@@ -13137,14 +13129,12 @@ void* bhkWorld_GetRecFunction(int32_t index)
 }
 
 // @f4 0x141d7b820
-namespace ns_bhkWorld_GethkOrigin {
 // lea rax, [rcx + 0x50]. // src: reasoned name
 
 void* bhkWorld_GethkOrigin(void* self)
 {
     return (char*)self + 0x50;
 }
-}   // namespace ns_bhkWorld_GethkOrigin
 
 // @f4 0x141d7b830
 namespace ns_BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash {
@@ -15038,7 +15028,6 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void
 }
 
 // @f4 0x141d7db50
-namespace ns_hkSignal2_MemberSlot_matchMethod_bhkTrapListener {
 int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15051,7 +15040,6 @@ int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkTrapListener
 
 // @f4 0x141d7db70
 namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld {

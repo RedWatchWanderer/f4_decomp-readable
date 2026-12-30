@@ -1155,7 +1155,6 @@ bool std_Func_impl_Do_call_lambda_b1f3e94a(void* object, const float& firstValue
 }
 
 // @f4 0x140c30990
-namespace ns_std_Func_impl_Do_call_lambda_c0f98d04 {
 // std_Func_impl_Do_call_lambda_c0f98d04: std::function call operator of a captured-threshold lambda: true when the two
 // values differ by more than the threshold.
 
@@ -1171,7 +1170,6 @@ bool ThresholdLambda::std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first
 {
     return fabsf(a_second - a_first) > threshold;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_c0f98d04
 
 // @f4 0x140c309b0
 extern float real_41700000;

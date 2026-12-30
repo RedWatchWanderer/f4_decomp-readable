@@ -495,7 +495,6 @@ void BGSCameraShot::SetCameraTargetRef(TESObjectREFR *apRef) {
 }   // namespace ns_BGSCameraShot_SetCameraTargetRef
 
 // @f4 0x1404a59c0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -547,7 +546,6 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Con
             result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor
 
 // @f4 0x1404a5b20
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_ctor {

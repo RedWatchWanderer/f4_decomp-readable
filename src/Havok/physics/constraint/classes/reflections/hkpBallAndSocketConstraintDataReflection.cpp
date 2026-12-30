@@ -5,12 +5,10 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1900
-namespace ns_finishLoadedObjecthkpBallAndSocketConstraintDataAtoms {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpBallAndSocketConstraintDataAtoms()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpBallAndSocketConstraintDataAtoms
 
 // @f4 0x141df1910
 // Does nothing (an empty override or callback).

@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x141c80f20
-namespace ns_NiPSysCollider_IsEqual {
 // NiPSysCollider::IsEqual (vtable slot 31): equal when the base class data matches and
 // the bounce, spawn/die flags, spawn modifier, both colliders in the chain and the collider object match.
 
@@ -32,7 +31,6 @@ bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* other)
 		&& !(self->m_pkManager && !other->m_pkManager || !self->m_pkManager && other->m_pkManager)
 		&& !(self->m_spNext_m_pObject && !other->m_spNext_m_pObject || !self->m_spNext_m_pObject && other->m_spNext_m_pObject) && (!self->m_spNext_m_pObject || !other->m_spNext_m_pObject || self->m_spNext_m_pObject->IsEqual(other->m_spNext_m_pObject));
 }
-}   // namespace ns_NiPSysCollider_IsEqual
 
 // @f4 0x142af41e0
 extern "C" float real_3f758559;

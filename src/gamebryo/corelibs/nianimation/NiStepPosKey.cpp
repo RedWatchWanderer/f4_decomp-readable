@@ -121,7 +121,6 @@ void NiStepPosKey_SaveToStream(void* object, Element* elements, uint32_t count)
 }   // namespace ns_NiStepPosKey_SaveToStream
 
 // @f4 0x141c515b0
-namespace ns_NiStepPosKey_Copy {
 // Same code as 0x141d28110 (matched). Original name unknown.
 
 struct FourU32 {
@@ -137,7 +136,6 @@ void NiStepPosKey_Copy(FourU32* dst, const FourU32* src) {
     dst->c = src->c;
     dst->d = src->d;
 }
-}   // namespace ns_NiStepPosKey_Copy
 
 // @f4 0x141c51670
 namespace ns_NiStepPosKey_DeleteArray {
@@ -161,13 +159,11 @@ void NiStepPosKey_DeleteArray(void* apArg1)
 }   // namespace ns_NiStepPosKey_DeleteArray
 
 // @f4 0x141c518a0
-namespace ns_NiStepPosKey_ComputeMaxCurvature {
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiStepPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
-}   // namespace ns_NiStepPosKey_ComputeMaxCurvature
 
 // @f4 0x141c518f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -254,7 +250,6 @@ void* NiStepPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }   // namespace ns_NiStepPosKey_vector_deleting_dtor
 
 // @f4 0x141c51a30
-namespace ns_NiStepPosKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPosKey_Equal();
 
@@ -263,16 +258,13 @@ void NiStepPosKey_Equal(void)
     NiPosKey_Equal();
     return;
 }
-}   // namespace ns_NiStepPosKey_Equal
 
 // @f4 0x141c51a40
-namespace ns_NiStepPosKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiStepPosKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiStepPosKey_FillDerivedVals
 
 // @f4 0x142af2190
 extern uint32_t NiStepPosKeyautoloaderresult;

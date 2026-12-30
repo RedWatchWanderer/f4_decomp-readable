@@ -55,7 +55,6 @@ void BSAwardsSystemUtility::DoDestroy()
 }
 
 // @f4 0x14292d250
-namespace ns_BSAwardsSystemUtility_DoRegister {
 class BSSteamAwardsSystemUtility {
 public:
     virtual void DoRegister();
@@ -65,7 +64,6 @@ public:
 void BSSteamAwardsSystemUtility::DoRegister()
 {
 }
-}   // namespace ns_BSAwardsSystemUtility_DoRegister
 
 // @f4 0x14292d260
 

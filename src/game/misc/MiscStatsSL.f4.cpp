@@ -3,7 +3,6 @@
 #include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140d558e0
-namespace ns_MiscStatManager_LoadGame {
 // An interned string.  src: f4decomp_symbols.json (BSFixedString constructor and destructor)
 class BSFixedString {
 public:
@@ -51,4 +50,3 @@ void MiscStatManager::LoadGame(BGSLoadGameBuffer& arLoadGameBuffer)
     }
     PlayerCharacter_OnMiscStatsLoaded(pPlayer_2);
 }
-}   // namespace ns_MiscStatManager_LoadGame

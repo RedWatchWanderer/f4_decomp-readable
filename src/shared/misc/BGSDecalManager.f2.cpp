@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1401893d0
-namespace ns_BSTempEffectScreenSpaceDecal_Update {
 // src: RTTI (`anonymous namespace'::BSTempEffectScreenSpaceDecal)
 struct BSTempEffectScreenSpaceDecal {
     char gap_00[0x10];
@@ -37,10 +36,8 @@ bool BSTempEffectScreenSpaceDecal_Update(BSTempEffectScreenSpaceDecal* self)
     }
     return result;
 }
-}   // namespace ns_BSTempEffectScreenSpaceDecal_Update
 
 // @f4 0x14018a1b0
-namespace ns_DirectX_XMScalarSinCos {
 namespace DirectX
 {
 // src: PC_PDB_2019 0x14018a1b0
@@ -82,4 +79,3 @@ void XMScalarSinCos(float* pSin, float* pCos, float Value)
         + 0.041666638f) * y2 - 0.5f) * y2 + 1.0f) * sign);
 }
 } // namespace DirectX
-}   // namespace ns_DirectX_XMScalarSinCos

@@ -143,7 +143,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor()
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor
 
 // @f4 0x141c71370
-namespace ns_NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -196,7 +195,6 @@ bool NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pk
     }
     return false;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c71410
 namespace ns_NiPSysEmitterPlanarAngleCtlr_GetTargetFloatValue {

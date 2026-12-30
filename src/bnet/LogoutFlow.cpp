@@ -240,7 +240,6 @@ bnet_LogoutFlow_dtor::~bnet_LogoutFlow_dtor(){bnet_impl_Observable_bnet_impl_Asy
 }   // namespace ns_bnet_LogoutFlow_dtor
 
 // @f4 0x142614e60
-namespace ns_bnet_LogoutFlow_Cancel {
 // The record that holds this part at 0x120 (virtual 0x20).
 class bnet_LogoutFlow_Cancel_Outer
 {
@@ -259,10 +258,8 @@ void bnet_LogoutFlow_Cancel_Inner::bnet_LogoutFlow_Cancel()
 {
     reinterpret_cast<bnet_LogoutFlow_Cancel_Outer*>(reinterpret_cast<char*>(this) - 0x120)->Send(0x3000000000008ull);
 }
-}   // namespace ns_bnet_LogoutFlow_Cancel
 
 // @f4 0x142614ee0
-namespace ns_bnet_LogoutFlow_DoIsCompleted {
 extern "C" {
     bool bnet_detail_Composite_DoIsCompleted(void* param);
 }
@@ -320,7 +317,6 @@ bool bnet_LogoutFlow_DoIsCompleted(TargetObject* self) {
     }
     return false;
 }
-}   // namespace ns_bnet_LogoutFlow_DoIsCompleted
 
 // @f4 0x142614f10
 namespace ns_bnet_LogoutFlow_DoPump {
@@ -398,7 +394,6 @@ void LogoutFlow::Update() {
 }   // namespace ns_bnet_LogoutFlow_DoPump
 
 // @f4 0x142615010
-namespace ns_bnet_LogoutFlow_GetProgress {
 extern "C" float real_3f7d70a4;
 extern "C" float real_3f800000;
 
@@ -427,4 +422,3 @@ extern "C" float bnet_LogoutFlow_GetProgress(TargetStruct* self)
 
     return val;
 }
-}   // namespace ns_bnet_LogoutFlow_GetProgress

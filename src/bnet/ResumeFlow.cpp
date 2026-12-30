@@ -137,7 +137,6 @@ bnet_ResumeFlow_dtor::~bnet_ResumeFlow_dtor(){bnet_impl_Observable_bnet_impl_Asy
 }   // namespace ns_bnet_ResumeFlow_dtor
 
 // @f4 0x1425ffe20
-namespace ns_bnet_ResumeFlow_Cancel {
 // The record that holds this part at 0x120 (virtual 0x20).
 class bnet_ResumeFlow_Cancel_Outer
 {
@@ -156,10 +155,8 @@ void bnet_ResumeFlow_Cancel_Inner::bnet_ResumeFlow_Cancel()
 {
     reinterpret_cast<bnet_ResumeFlow_Cancel_Outer*>(reinterpret_cast<char*>(this) - 0x120)->Send(0x3000000000008ull);
 }
-}   // namespace ns_bnet_ResumeFlow_Cancel
 
 // @f4 0x1425fff70
-namespace ns_bnet_ResumeFlow_DoIsCompleted {
 extern "C" {
     bool bnet_detail_Composite_DoIsCompleted(void* param);
 }
@@ -217,7 +214,6 @@ bool bnet_ResumeFlow_DoIsCompleted(TargetObject* self) {
     }
     return false;
 }
-}   // namespace ns_bnet_ResumeFlow_DoIsCompleted
 
 // @f4 0x1425fffa0
 namespace ns_bnet_ResumeFlow_DoPump {
@@ -297,7 +293,6 @@ void LogoutFlow::Update() {
 }   // namespace ns_bnet_ResumeFlow_DoPump
 
 // @f4 0x1426000b0
-namespace ns_bnet_ResumeFlow_GetProgress {
 extern "C" float real_3f7d70a4;
 extern "C" float real_3f800000;
 
@@ -326,4 +321,3 @@ extern "C" float bnet_ResumeFlow_GetProgress(TargetStruct* self)
 
     return val;
 }
-}   // namespace ns_bnet_ResumeFlow_GetProgress

@@ -36,7 +36,6 @@ void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apArg2)
 }
 
 // @f4 0x14018b510
-namespace ns_BGSDirectionalAmbientLightingColors_Copy {
 struct Record
 {
     void* first;        // 0x00
@@ -53,7 +52,6 @@ void BGSDirectionalAmbientLightingColors_Copy(Record* destination, const Record*
     destination->third = source->third;
     destination->value = source->value;
 }
-}   // namespace ns_BGSDirectionalAmbientLightingColors_Copy
 
 // @f4 0x14018b540
 extern "C" {

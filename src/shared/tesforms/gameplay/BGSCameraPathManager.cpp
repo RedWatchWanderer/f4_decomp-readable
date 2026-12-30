@@ -428,10 +428,8 @@ void BGSCameraPathManager::DestroyRootPathArrayForms()
 }   // namespace ns_BGSCameraPathManager_DestroyRootPathArrayForms
 
 // @f4 0x1404a21e0
-namespace ns_BGSCameraPathManager_GetRootPathArray {
 // Returns the object itself.
 void* BGSCameraPathManager_GetRootPathArray(void* self) { return self; }
-}   // namespace ns_BGSCameraPathManager_GetRootPathArray
 
 // @f4 0x1404a21f0
 namespace ns_BGSCameraPathManager_GetCameraPathToPlay {
@@ -852,7 +850,6 @@ void PointerArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt
 
 // @f4 0x1404a2980
-namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow {
 struct StringArray
 {
     virtual ~StringArray();
@@ -871,7 +868,6 @@ unsigned int StringArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPat
     NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(index, element);
     return index;
 }
-}   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow
 
 // @f4 0x1404a29d0
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize {

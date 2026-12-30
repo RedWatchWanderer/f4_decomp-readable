@@ -5,7 +5,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c3f690
-namespace ns_NiMorphData_LoadBinary {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -108,4 +107,3 @@ void NiMorphData::LoadBinary(NiStream& stream)
     for (unsigned int i = 0; i < targetCount; ++i)
         NiMorphData_MorphTarget_LoadBinary(&targets[i], &stream, vertexCount);
 }
-}   // namespace ns_NiMorphData_LoadBinary

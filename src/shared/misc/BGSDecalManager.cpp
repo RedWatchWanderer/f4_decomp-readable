@@ -4008,10 +4008,8 @@ Matrix4x4* DirectX_XMMATRIX_ctor_m128(Matrix4x4* result, const __m128& source1, 
 }   // namespace ns_DirectX_XMMATRIX_ctor_m128
 
 // @f4 0x140185d00
-namespace ns_DirectX_XMMATRIX_ctor_BGSDecalManager {
 // Returns the object itself.
 void* DirectX_XMMATRIX_ctor_BGSDecalManager(void* self) { return self; }
-}   // namespace ns_DirectX_XMMATRIX_ctor_BGSDecalManager
 
 // @f4 0x140185d10
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor {
@@ -6451,7 +6449,6 @@ void BSTempEffect_HandleDeferredDeleteImpl()
 }   // namespace ns_BSTempEffect_HandleDeferredDeleteImpl
 
 // @f4 0x1401877f0
-namespace ns_BGSImpactData_HasParallaxShadows {
 // BGSImpactData_HasParallaxShadows: returns bit 0 of the flag byte at +0xB5.
 
 struct FlaggedRecord
@@ -6466,7 +6463,6 @@ bool FlaggedRecord::BGSImpactData_HasParallaxShadows() const
 {
     return flag0;
 }
-}   // namespace ns_BGSImpactData_HasParallaxShadows
 
 // @f4 0x140187800
 namespace ns_DecalData_HasParallaxShadows {
@@ -8881,7 +8877,6 @@ void DirectX_XMVectorGetXPtr(float* x, const __m128* V)
 }   // namespace ns_DirectX_XMVectorGetXPtr
 
 // @f4 0x14018a3b0
-namespace ns_DirectX_XMVectorGetY {
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -8894,7 +8889,6 @@ float DirectX_XMVectorGetY(C* self)
 {
     return self->unk04;
 }
-}   // namespace ns_DirectX_XMVectorGetY
 
 // @f4 0x14018a3c0
 namespace ns_DirectX_XMVectorGetZ {
@@ -9655,7 +9649,6 @@ void init_DecalDataLock()
 }   // namespace ns_init_DecalDataLock
 
 // @f4 0x1429addf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDecalManager {
 extern unsigned char EmptyIdentifierSC_BGSDecalManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9663,7 +9656,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDecalManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDecalManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDecalManager
 
 // @f4 0x1429ade00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDecalManager {

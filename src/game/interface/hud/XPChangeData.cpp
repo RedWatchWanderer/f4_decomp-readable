@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140ae5790
-namespace ns_XPChangeData_operator_eq {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -29,4 +28,3 @@ extern "C" bool XPChangeData_operator_eq(TargetStruct* self, TargetStruct* val)
 
     return false;
 }
-}   // namespace ns_XPChangeData_operator_eq

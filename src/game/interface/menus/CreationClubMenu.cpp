@@ -400,7 +400,6 @@ void CreationClubMenu::MapCodeObjectFunctions()
 }   // namespace ns_CreationClubMenu_MapCodeObjectFunctions
 
 // @f4 0x140b46d10
-namespace ns_CreationClubMenu_HandleEvent {
 extern "C" void CreationClubMenu_OnRightStickInput(void* self, float xmm1, float xmm2);
 
 struct CreationClubMenu_HandleEvent_Struct {
@@ -422,7 +421,6 @@ extern "C" void CreationClubMenu_HandleEvent(void* self, CreationClubMenu_Handle
     }
     obj->unk24 = 2;
 }
-}   // namespace ns_CreationClubMenu_HandleEvent
 
 // @f4 0x140b46d60
 namespace ns_CreationClubMenu_AdvanceMovie {
@@ -495,7 +493,6 @@ void* CreationClubMenu_PreDisplay()
 }   // namespace ns_CreationClubMenu_PreDisplay
 
 // @f4 0x140b46f30
-namespace ns_CreationClubMenu_ProcessEvent {
 char* InterfaceStrings_QConsoleNativeUIMenu();
 void CreationClub_HandleStorePurchasesComplete(char*);
 
@@ -516,7 +513,6 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
     }
     return 0;
 }
-}   // namespace ns_CreationClubMenu_ProcessEvent
 
 // @f4 0x140b46f70
 namespace ns_stbi_load_from_memory_CreationClubMenu {
@@ -1681,7 +1677,6 @@ int stbi_check_png_header_CreationClubMenu(stbi__context* s)
 }   // namespace ns_stbi_check_png_header_CreationClubMenu
 
 // @f4 0x140b48f60
-namespace ns_stbi_paeth_CreationClubMenu {
 // stbi__paeth: the PNG Paeth predictor.  src: stb_image (public domain library)
 int stbi_paeth_CreationClubMenu(int a, int b, int c)
 {
@@ -1695,7 +1690,6 @@ int stbi_paeth_CreationClubMenu(int a, int b, int c)
         return b;
     return c;
 }
-}   // namespace ns_stbi_paeth_CreationClubMenu
 
 // @f4 0x140b48fd0
 namespace ns_stbi_create_png_image_raw_CreationClubMenu {
@@ -6125,7 +6119,6 @@ void ItemArray::ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator(bo
 }   // namespace ns_ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator
 
 // @f4 0x140b57d20
-namespace ns_ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator {
 struct ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6145,7 +6138,6 @@ void ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator(ClearArr
         array->base.size = 0;
     }
 }
-}   // namespace ns_ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator
 
 // @f4 0x140b57dc0
 namespace ns_BSTArray_ConstructItems_CreationClubMenu {
@@ -6584,7 +6576,6 @@ int Find_lambda_fec12177(const SearchArray* array, const SearchKey* key, uint32_
 }   // namespace ns_Find_lambda_fec12177
 
 // @f4 0x140b58540
-namespace ns_Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6599,7 +6590,6 @@ int32_t Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray
     }
     return index;
 }
-}   // namespace ns_Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor
 
 // @f4 0x140b58590
 namespace ns_Find_CreationClub_DownloadImageRequest_BSTArray {
@@ -8768,7 +8758,6 @@ void BSPlatform_BSLegalDocument_dtor(char* self)
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor
 
 // @f4 0x140b5b550
-namespace ns_BSPlatform_BSSearchParams_dtor {
 // The memory manager state and the allocator singleton used by the free path.
 extern "C" {
 extern int MemoryManager_Instance_uiinitFence;
@@ -8810,7 +8799,6 @@ void BSPlatform_BSSearchParams_dtor(ReleaseTarget* self)
         self->ptr10 = 0;
     }
 }
-}   // namespace ns_BSPlatform_BSSearchParams_dtor
 
 // @f4 0x140b5b5f0
 namespace ns_CreationClub_BundleChildrenRequest_dtor {
@@ -9052,7 +9040,6 @@ void CreationClub_StringStringRequest_dtor(uint64_t *self)
 }   // namespace ns_CreationClub_StringStringRequest_dtor
 
 // @f4 0x140b5bbd0
-namespace ns_BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest {
 int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -9061,7 +9048,6 @@ int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, I
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest
 
 // @f4 0x140b5bc00
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData {
@@ -10338,7 +10324,6 @@ uint32_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add(Pointer
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b5c990
-namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -10358,7 +10343,6 @@ uint32_t BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Add(Ke
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b5c9f0
 namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add {
@@ -11143,33 +11127,27 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }   // namespace ns_CreationClub_DownloadedTextureData_GetBestDataToUse
 
 // @f4 0x140b5d5c0
-namespace ns_CreationClubMenu_GetColorType {
 // Returns the fixed count three.
 int CreationClubMenu_GetColorType()
 {
     return 3;
 }
-}   // namespace ns_CreationClubMenu_GetColorType
 
 // @f4 0x140b5d5d0
-namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140b5d5e0
-namespace ns_CreationClub_DownloadedTextureData_GetUsage {
 // Reads the word at offset 0x18 of the object.
 // src: reasoned name from the field offset it reads
 int CreationClub_DownloadedTextureData_GetUsage(int* object)
 {
     return object[6];
 }
-}   // namespace ns_CreationClub_DownloadedTextureData_GetUsage
 
 // @f4 0x140b5d5f0
 namespace ns_BSTArray_InitialReserve_CreationClubMenu {
@@ -11268,7 +11246,6 @@ void CreationClub_DownloadCreationDataPtrArray::MoveItems(uint32_t destIndex, ui
 }   // namespace ns_BSTArray_MoveItems_CreationClub
 
 // @f4 0x140b5d9f0
-namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Remove {
 void BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11286,10 +11263,8 @@ void BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* st
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140b5da50
-namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Remove {
 void BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11307,7 +11282,6 @@ void BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Remove(voi
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140b5dab0
 namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt {
@@ -11358,7 +11332,6 @@ Iterator PointerArray::BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocat
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140b5db70
-namespace ns_BSTArray_RemoveFirst_CreationClub {
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -11378,7 +11351,6 @@ void BSTArray_RemoveFirst_CreationClub(char* self)
     BSTArrayBase_MoveItems((self + 0x10), value2, 0, 1, value3, 0x8);
     *reinterpret_cast<uint32_t*>((self + 0x10)) -= 1;
 }
-}   // namespace ns_BSTArray_RemoveFirst_CreationClub
 
 // @f4 0x140b5dbc0
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize {
@@ -12157,7 +12129,6 @@ void BNetStringCallbackFuncImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_char
 
 // @f4 0x140b5e510
-namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform {
 // Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 struct std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback
 {
@@ -12171,42 +12142,32 @@ void* std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_c
 {
     return function(*id, *object);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform
 
 // @f4 0x140b5e520
-namespace ns_std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol {
 void std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol
 
 // @f4 0x140b5e540
-namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation {
 void std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation
 
 // @f4 0x140b5e560
-namespace ns_std_Func_impl_Do_call_Callable_fun_BSLegalDocument {
 void std_Func_impl_Do_call_Callable_fun_BSLegalDocument(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSLegalDocument
 
 // @f4 0x140b5e580
-namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation {
 void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation
 
 // @f4 0x140b5e5a0
-namespace ns_std_Func_impl_Do_call_Callable_fun_int {
 // Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 struct std_Func_impl_Do_call_Callable_fun_int_Callback
 {
@@ -12220,10 +12181,8 @@ void* std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Cal
 {
     return function(*id, *object, *value);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_int
 
 // @f4 0x140b5e5c0
-namespace ns_std_Func_impl_Do_call_Callable_fun_char {
 // Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 struct std_Func_impl_Do_call_Callable_fun_char_Callback
 {
@@ -12237,45 +12196,36 @@ void* std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Ca
 {
     return function(*id, *object, *value);
 }
-}   // namespace ns_std_Func_impl_Do_call_Callable_fun_char
 
 // @f4 0x140b5e5e0
-namespace ns_std_Callable_base_void_cdecl_BSPlatform_BNetResult_unsigned_int64_0_Get {
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* std_Callable_base_void_cdecl_BSPlatform_BNetResult_unsigned_int64_0_Get(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_void_cdecl_BSPlatform_BNetResult_unsigned_int64_0_Get
 
 // @f4 0x140b5e5f0
-namespace ns_std_Callable_base_Get_BSStringT {
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* std_Callable_base_Get_BSStringT(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_Get_BSStringT
 
 // @f4 0x140b5e600
-namespace ns_std_Callable_base_Get_BSTArray_BSCreation {
 // Returns the object pointer it is given.
 void* std_Callable_base_Get_BSTArray_BSCreation(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_Get_BSTArray_BSCreation
 
 // @f4 0x140b5e610
-namespace ns_std_Callable_base_Get_BSTArray_BSLegalDocument {
 // Returns the object it was handed unchanged.
 void* std_Callable_base_Get_BSTArray_BSLegalDocument(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_Get_BSTArray_BSLegalDocument
 
 // @f4 0x140b5e620
 namespace ns_std_Callable_base_Get_BSPlatform_BSCreation {
@@ -13551,7 +13501,6 @@ void std_allocator_deallocate_Callable_fun_char(void*, void* block)
 }   // namespace ns_std_allocator_deallocate_Callable_fun_char
 
 // @f4 0x140b5f2f0
-namespace ns_BSTArray_end_CreationClubMenu {
 extern "C" uint64_t* BSTArray_end_CreationClubMenu(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -13564,10 +13513,8 @@ extern "C" uint64_t* BSTArray_end_CreationClubMenu(SourceStruct* self, uint64_t*
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_CreationClubMenu
 
 // @f4 0x140b5f310
-namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -13581,7 +13528,6 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end(Sou
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end
 
 // @f4 0x140b5f340
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu {
@@ -13663,7 +13609,6 @@ EntryIterator EntryArray::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAlloca
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu
 
 // @f4 0x140b5f3c0
-namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2 {
 extern "C" uint64_t* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -13677,15 +13622,12 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_e
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2
 
 // @f4 0x140b5f3e0
-namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_get {
 __int64 std_unique_ptr_char_0_std_default_delete_char_0_get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_get
 
 // @f4 0x140b5f3f0
 namespace ns_std_Unique_ptr_base_char_std_default_delete_char_0_1_get_deleter {
@@ -13730,7 +13672,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CreationClubMenu
 
 // @f4 0x142a85900
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CreationClubMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -13743,7 +13684,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CreationClubMenu
 
 // @f4 0x142a85950
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu {
@@ -13845,7 +13785,6 @@ int init_CreationClub_CurrentCreation()
 }   // namespace ns_init_CreationClub_CurrentCreation
 
 // @f4 0x142a85a00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreationClubMenu {
 extern unsigned char EmptyIdentifierSC_CreationClubMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -13853,7 +13792,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CreationClubMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CreationClubMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreationClubMenu
 
 // @f4 0x142a85a10
 namespace ns_init_CreationClub_LibraryPluginArray {
@@ -14070,7 +14008,6 @@ void init_CreationClub_strLastUsername()
 }   // namespace ns_init_CreationClub_strLastUsername
 
 // @f4 0x142bcd0d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -14085,7 +14022,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu
 
 // @f4 0x142bcd130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu {

@@ -42,12 +42,10 @@ void BGSFeaturedItemMessage_dtor(BaseFormComponent* self)
 }   // namespace ns_BGSFeaturedItemMessage_dtor
 
 // @f4 0x140049b50
-namespace ns_BGSFeaturedItemMessage_InitializeDataComponent {
 void BGSFeaturedItemMessage_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSFeaturedItemMessage_InitializeDataComponent
 
 // @f4 0x140049b60
 void BGSFeaturedItemMessage_ClearDataComponent(void* rcx)
@@ -162,7 +160,6 @@ void* TESForm_DefaultFormIDResolver_BGSMessage_operator_call(void* dummy, int* x
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMessage_operator_call
 
 // @f4 0x140049d10
-namespace ns_BGSFeaturedItemMessage_scalar_deleting_dtor {
 struct Object;
 
 struct Object
@@ -191,4 +188,3 @@ void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char 
     }
     return apArg1;
 }
-}   // namespace ns_BGSFeaturedItemMessage_scalar_deleting_dtor

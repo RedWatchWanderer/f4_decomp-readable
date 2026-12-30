@@ -39,7 +39,6 @@ void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float tim
 }   // namespace ns_hkaReferencePoseAnimation_sampleTracks
 
 // @f4 0x1419ae5c0
-namespace ns_hkaReferencePoseAnimation_samplePartialTracks {
 struct SubObject_1419ae5c0 {
     void* unk00;
     void* unk08;
@@ -81,7 +80,6 @@ void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object,
     context.size = 0x40;
     hkaReferencePoseAnimation_samplePartialWithDataChunks(maxNumTransformTracks, maxNumFloatTracks, sub->unk38, sub->unk48, &context, 1, transformTracksOut, floatTracksOut);
 }
-}   // namespace ns_hkaReferencePoseAnimation_samplePartialTracks
 
 // @f4 0x1419ae620
 namespace ns_hkaReferencePoseAnimation_sampleIndividualTransformTracks {
@@ -180,13 +178,11 @@ void hkaReferencePoseAnimation::sampleIndividualFloatTracks(float time, const in
 }   // namespace ns_hkaReferencePoseAnimation_sampleIndividualFloatTracks
 
 // @f4 0x1419ae7e0
-namespace ns_hkaReferencePoseAnimation_getNumDataChunks {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkaReferencePoseAnimation_getNumDataChunks()
 {
     return 1;
 }
-}   // namespace ns_hkaReferencePoseAnimation_getNumDataChunks
 
 // @f4 0x1419ae7f0
 namespace ns_hkaReferencePoseAnimation_getDataChunks {
@@ -207,7 +203,6 @@ void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* apArg2, void* a
 }   // namespace ns_hkaReferencePoseAnimation_getDataChunks
 
 // @f4 0x1419ae810
-namespace ns_hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks {
 struct Obj_1419ae810
 {
     int hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks();
@@ -217,7 +212,6 @@ int Obj_1419ae810::hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks()
 {
     return 0x40;
 }
-}   // namespace ns_hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks
 
 // @f4 0x1419ae820
 namespace ns_hkaReferencePoseAnimation_samplePartialWithDataChunks {
@@ -1494,13 +1488,11 @@ void hkaAnimation_getExtractedMotionReferenceFrame(Object* apArg1)
 }   // namespace ns_hkaAnimation_getExtractedMotionReferenceFrame
 
 // @f4 0x1419af4e0
-namespace ns_hkaReferencePoseAnimation_getNumOriginalFrames {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkaReferencePoseAnimation_getNumOriginalFrames()
 {
     return 1;
 }
-}   // namespace ns_hkaReferencePoseAnimation_getNumOriginalFrames
 
 // @f4 0x1419af4f0
 namespace ns_hkaReferencePoseAnimation_getSizeInBytes {
@@ -1547,7 +1539,6 @@ hkaSkeleton const* hkaReferencePoseAnimation::getSkeleton() const
 }
 
 // @f4 0x1419af510
-namespace ns_hkaReferencePoseAnimation_requiresSkeleton {
 struct Obj
 {
     bool hkaReferencePoseAnimation_requiresSkeleton();
@@ -1557,7 +1548,6 @@ bool Obj::hkaReferencePoseAnimation_requiresSkeleton()
 {
     return true;
 }
-}   // namespace ns_hkaReferencePoseAnimation_requiresSkeleton
 
 // @f4 0x1419af520
 namespace ns_hkaReferencePoseAnimation_setSkeleton {

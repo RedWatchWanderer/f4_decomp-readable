@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1401e24d0
-namespace ns_OldScreenEffectControl_ctor {
 struct Object;
 
 #pragma pack(push, 1)
@@ -65,4 +64,3 @@ Object* OldScreenEffectControl_ctor(Object* apThis)
 	apThis->u54 = 0x40a00000;
 	return apThis;
 }
-}   // namespace ns_OldScreenEffectControl_ctor

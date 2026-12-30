@@ -9,7 +9,6 @@
 #include "types/hkMT19937RandomGenerator.h"
 
 // @f4 0x141fd4c20
-namespace ns_hkMT19937RandomGenerator_ctor {
 struct Object;
 
 struct Object
@@ -24,7 +23,6 @@ Object* hkMT19937RandomGenerator_ctor(Object* apArg1)
     apArg1->m8 = 0;
     return apArg1;
 }
-}   // namespace ns_hkMT19937RandomGenerator_ctor
 
 // @f4 0x141fd4c40
 namespace ns_hkMT19937RandomGenerator_dtor {

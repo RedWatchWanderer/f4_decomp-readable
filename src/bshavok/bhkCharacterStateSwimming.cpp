@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141e16170
-namespace ns_bhkCharacterStateSwimming_ctor {
 struct Object
 {
 	void** pVtable;
@@ -21,7 +20,6 @@ Object* bhkCharacterStateSwimming_ctor(Object* apThis)
 	apThis->pVtable = bhkCharacterStateSwimming_vftable;
 	return apThis;
 }
-}   // namespace ns_bhkCharacterStateSwimming_ctor
 
 // @f4 0x141e16190
 class bhkCharacterStateSwimming;
@@ -32,7 +30,6 @@ unsigned int bhkCharacterStateSwimming_getType(const bhkCharacterStateSwimming*)
 }
 
 // @f4 0x141e16510
-namespace ns_bhkCharacterStateSwimming_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -51,7 +48,6 @@ void* DeletebhkCharacterStateSwimming(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkCharacterStateSwimming_scalar_deleting_dtor
 
 // @f4 0x142b14990
 extern float fHk2BSScaleSC_bhkCharacterStateSwimming;

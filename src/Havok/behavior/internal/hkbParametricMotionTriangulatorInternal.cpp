@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x141a67110
-namespace ns_hkMath_quadSinCos_hkbParametricMotionTriangulatorInternal {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
 extern "C" const __m128 hkMath_hkSse_sinCoeff2;
@@ -106,7 +105,6 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 }
 
 }  // namespace hkMath
-}   // namespace ns_hkMath_quadSinCos_hkbParametricMotionTriangulatorInternal
 
 // @f4 0x141a67f60
 namespace ns_hkAllocateStack_hkVector2f {
@@ -334,7 +332,6 @@ void hkPointerMap_dtor_hkgpTriangulatorType(void* apArg1)
 }
 
 // @f4 0x141a682a0
-namespace ns_hkArrayBase_hkVector2f_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -359,7 +356,6 @@ void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* a
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_hkVector2f_clearAndDeallocate
 
 // @f4 0x141a68320
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_clearAndDeallocate {

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x140161d00
-namespace ns_TESModelTri_SetModel {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -38,4 +37,3 @@ void TESModelTri::SetModel(char* value)
     MemoryContextScope context(98);
     bSFixedString.BSFixedString_operator_shl(value);
 }
-}   // namespace ns_TESModelTri_SetModel

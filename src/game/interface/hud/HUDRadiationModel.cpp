@@ -1604,7 +1604,6 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(Point
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aac540
-namespace ns_Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128 {
 uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 136);
@@ -1619,7 +1618,6 @@ uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAlloc
     }
     return idx;
 }
-}   // namespace ns_Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128
 
 // @f4 0x140aac5a0
 namespace ns_Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray {
@@ -2079,7 +2077,6 @@ void BSTGlobalEvent_Notify_CurrentRadsPercentOfLethal(Item* item)
 }   // namespace ns_BSTGlobalEvent_Notify_CurrentRadsPercentOfLethal
 
 // @f4 0x140aacb20
-namespace ns_QuickSort_BSTSmallArrayHeapAllocator_104 {
 // Sorts the whole array with a_compare: partitions it once, then sorts the parts on either side of the pivot.
 
 struct SortableArray
@@ -2118,7 +2115,6 @@ void SortableArray::QuickSort_BSTSmallArrayHeapAllocator_104(void* a_compare)
 		}
 	}
 }
-}   // namespace ns_QuickSort_BSTSmallArrayHeapAllocator_104
 
 // @f4 0x140aacba0
 namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104 {
@@ -3215,7 +3211,6 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_39c2a02e_operator_call()
 }   // namespace ns_BSTCachedCalculation_lambda_39c2a02e_operator_call
 
 // @f4 0x140aae040
-namespace ns_BSTCachedCalculation_lambda_521f8196_operator_call {
 struct CachedFloat
 {
     float value;        // 0x00
@@ -3234,7 +3229,6 @@ CachedFloat* BSTCachedCalculation_lambda_521f8196_operator_call(CachedFloat* sel
     }
     return self;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_521f8196_operator_call
 
 // @f4 0x140aae080
 namespace ns_BSTCachedCalculation_lambda_67d953aa_operator_call {
@@ -4378,14 +4372,12 @@ void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate
 
 // @f4 0x140aaee60
-namespace ns_FixedLengthMemoryManagementPol_char_22_Deallocate {
 // mov qword ptr [rdx], 0. // src: reasoned name
 
 void FixedLengthMemoryManagementPol_char_22_Deallocate(void* self, void* arpArray, void* a3, void* a4)
 {
     *(unsigned long long*)((char*)arpArray + 0) = 0;
 }
-}   // namespace ns_FixedLengthMemoryManagementPol_char_22_Deallocate
 
 // @f4 0x140aaee70
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_CurrentRadiationSourceCount {
@@ -6001,7 +5993,6 @@ void BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }   // namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140ab07f0
-namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x16];
     char* data;
@@ -6056,7 +6047,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     }
     return slen != 0;
 }
-}   // namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140ab0930
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_SetValue {

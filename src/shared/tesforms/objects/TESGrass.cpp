@@ -852,7 +852,6 @@ uint16_t ReadWordAt9C(const uint16_t* fields) {
 }
 
 // @f4 0x14031b000
-namespace ns_TESGrass_GetFitToSlope {
 // Reasoned: bit 2 of the signed flag byte at 0xb4.
 struct TESGrass_GetFitToSlope_Object
 {
@@ -866,7 +865,6 @@ bool TESGrass_GetFitToSlope_Object::TESGrass_GetFitToSlope() const
 {
     return (((uint32_t)flags >> 2) & 1) ? true : false;
 }
-}   // namespace ns_TESGrass_GetFitToSlope
 
 // @f4 0x14031b010
 class IFormFactory;
@@ -1039,7 +1037,6 @@ float TESGrass_GetPositionRange(Obj* self) { return self->m_value; }
 }   // namespace ns_TESGrass_GetPositionRange
 
 // @f4 0x14031b0e0
-namespace ns_TESGrass_GetUnderwaterState {
 struct ObjectWithValueA0 {
   void *unk00;
   void *unk08;
@@ -1067,10 +1064,8 @@ struct ObjectWithValueA0 {
 uint32_t TESGrass_GetUnderwaterState(const ObjectWithValueA0 *object) {
   return object->valueA0;
 }
-}   // namespace ns_TESGrass_GetUnderwaterState
 
 // @f4 0x14031b0f0
-namespace ns_TESGrass_GetUniformScaling {
 // Reasoned: bit 1 of the signed flag byte at 0xb4.
 struct TESGrass_GetUniformScaling_Object
 {
@@ -1084,10 +1079,8 @@ bool TESGrass_GetUniformScaling_Object::TESGrass_GetUniformScaling() const
 {
     return (((uint32_t)flags >> 1) & 1) ? true : false;
 }
-}   // namespace ns_TESGrass_GetUniformScaling
 
 // @f4 0x14031b100
-namespace ns_TESGrass_GetVertexLighting {
 struct Object
 {
     bool TESGrass_GetVertexLighting() const;
@@ -1101,7 +1094,6 @@ bool Object::TESGrass_GetVertexLighting() const
 {
     return flag;
 }
-}   // namespace ns_TESGrass_GetVertexLighting
 
 // @f4 0x14031b110
 namespace ns_TESGrass_GetWavePeriod {

@@ -599,14 +599,12 @@ void PipboyStatsMenu_StopPerkSound(Object* apArg1)
 }   // namespace ns_PipboyStatsMenu_StopPerkSound
 
 // @f4 0x140b9fa90
-namespace ns_PipboyStatsMenu_lambda_4fde7147_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PipboyStatsMenu_lambda_4fde7147_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_PipboyStatsMenu_lambda_4fde7147_ctor
 
 // @f4 0x140b9faa0
 namespace ns_PipboyStatsMenu_lambda_4fde7147_operator_call {
@@ -820,7 +818,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatsMenu
 
 // @f4 0x142a89620
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyStatsMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -828,10 +825,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyStatsMenu
 
 // @f4 0x142a89630
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyStatsMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -844,7 +839,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyStatsMenu
 
 // @f4 0x142a89680
 void atexit_atonexit(void (*)());
@@ -901,7 +895,6 @@ void init_DEG_1_PipboyStatsMenu()
 }   // namespace ns_init_DEG_1_PipboyStatsMenu
 
 // @f4 0x142a896f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsMenu {
 extern unsigned char EmptyIdentifierSC_PipboyStatsMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -909,7 +902,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyStatsMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatsMenu
 
 // @f4 0x142a89700
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatsMenu {

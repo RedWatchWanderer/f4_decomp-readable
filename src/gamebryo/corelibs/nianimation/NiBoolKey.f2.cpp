@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c4d1d0
-namespace ns_NiBoolKey_GenInterp {
 // src: PC_PDB_2019 0x141c4d1d0
 
 class NiAnimationKey {
@@ -74,4 +73,3 @@ bool NiBoolKey::GenInterp(float fTime, NiBoolKey* pkKeys, KeyType eType, unsigne
 	uiLastIdx = uiIndex;
 	return bResult;
 }
-}   // namespace ns_NiBoolKey_GenInterp

@@ -15,7 +15,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_MovementHandlerAgentPlayerControls_PlayLargeDelta {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -316,7 +315,6 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
     WaitingForAnimation = WaitingForAnimation || bResult;
     return bResult;
 }
-}   // namespace ns_MovementHandlerAgentPlayerControls_PlayLargeDelta
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

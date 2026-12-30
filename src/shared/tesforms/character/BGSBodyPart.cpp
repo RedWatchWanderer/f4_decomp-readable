@@ -23,7 +23,6 @@
 #include "types/ModelReferenceEffect.h"
 
 // @f4 0x14055b7d0
-namespace ns_BGSBodyPart_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -37,10 +36,8 @@ PairB220* BGSBodyPart_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBodyPart_lambda_3763db3e_ctor
 
 // @f4 0x14055b7f0
-namespace ns_BGSBodyPart_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -63,17 +60,14 @@ bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSBodyPart_lambda_3763db3e_operator_call
 
 // @f4 0x14055b830
-namespace ns_BGSBodyPart_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSBodyPart_lambda_3917b636_ctor
 
 // @f4 0x14055b840
 namespace ns_BGSBodyPart_lambda_3917b636_operator_call {
@@ -535,7 +529,6 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* source)
 }   // namespace ns_BGSBodyPart_InitItem
 
 // @f4 0x14055d030
-namespace ns_BGSBodyPart_IsDamageable {
 struct UnknownData
 {
     uint8_t unknown000[0x170];
@@ -556,7 +549,6 @@ bool BGSBodyPart_IsDamageable(ObjectData* object)
         result = true;
     return result;
 }
-}   // namespace ns_BGSBodyPart_IsDamageable
 
 // @f4 0x14055d060
 namespace ns_BGSBodyPart_HideLimb {
@@ -625,7 +617,6 @@ void BGSBodyPart_HideShowMeatcap(Target* self, uint32_t a, uint32_t b, uint8_t c
 }   // namespace ns_BGSBodyPart_HideShowMeatcap
 
 // @f4 0x14055d2f0
-namespace ns_BGSBodyPart_QueueModels {
 typedef void vcall_t(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
 class TESModel;
@@ -689,7 +680,6 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     }
     return;
 }
-}   // namespace ns_BGSBodyPart_QueueModels
 
 // @f4 0x14055d460
 namespace ns_BGSBodyPart_TestHavokLayer {
@@ -846,7 +836,6 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
 }   // namespace ns_BGSBodyPart_lambda_85893f47_operator_call
 
 // @f4 0x14055d6a0
-namespace ns_BGSBodyPart_lambda_7b2d1e90_operator_call {
 
 // Reference with a virtual type query in slot 47 and a parent pointer at +0xb8.
 class TESObjectREFR {
@@ -931,7 +920,6 @@ int32_t ReferenceCollector::BGSBodyPart_lambda_7b2d1e90_operator_call(TESObjectR
     }
     return 1;
 }
-}   // namespace ns_BGSBodyPart_lambda_7b2d1e90_operator_call
 
 // @f4 0x14055d720
 namespace ns_BGSBodyPart_lambda_472c18a3_operator_call {
@@ -1299,7 +1287,6 @@ bool BGSBodyPart_lambda_adb759bc_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_BGSBodyPart_lambda_adb759bc_helper_func_cdecl
 
 // @f4 0x14055de00
-namespace ns_ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90 {
 // ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90: runs the update on the list at +0x118 while holding the spin lock at +0x130.
 
 void BSSpinLock_Lock(BSSpinLock* a_lock, const char* a_name) throw();
@@ -1349,7 +1336,6 @@ void LockedListOwner::ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* 
     ScopedSpinLock locker(&lock);
     list.BSTArray_ForEach_lambda_7b2d1e90(a_arg);
 }
-}   // namespace ns_ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90
 
 // @f4 0x14055df80
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_472c18a3 {
@@ -1552,7 +1538,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(Object* object, void* v
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_85893f47
 
 // @f4 0x14055e2d0
-namespace ns_BGSBodyPartDefs_HitReactionData_ctor {
 // The BSFixedString default constructor.  src: traced callee
 extern "C" void BSFixedString_ctor(void* pString);
 
@@ -1575,7 +1560,6 @@ StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
     BSFixedString_ctor(&self->m_string20);
     return self;
 }
-}   // namespace ns_BGSBodyPartDefs_HitReactionData_ctor
 
 // @f4 0x14055e3c0
 namespace ns_BSScrapList_ModelReferenceEffect_dtor {
@@ -1653,7 +1637,6 @@ void Buffer::BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor()
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor
 
 // @f4 0x14055e4a0
-namespace ns_BGSBodyPartDefs_HitReactionData_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
 uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t self)
@@ -1664,7 +1647,6 @@ uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t self)
     BSFixedString_dtor(self + 0x8);
     return BSFixedString_dtor(self);
 }
-}   // namespace ns_BGSBodyPartDefs_HitReactionData_dtor
 
 // @f4 0x14055e540
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront {
@@ -1787,7 +1769,6 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear
 
 // @f4 0x14055e6f0
-namespace ns_OLD_PART_DATA_CopyTo {
 // Copies a decal record (a different layout) into the object that owns the decal state, field by field. The two
 // layouts do not line up, so every field is copied on its own; the last field is the result of a lookup by one of the
 // source flags, and only the id of that result is kept.
@@ -1910,7 +1891,6 @@ void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* state)
     DecalForm* form = ActorValue_RemapActorValueIndex(record->form_type);
     state->form_id = form ? form->form_id : 0;
 }
-}   // namespace ns_OLD_PART_DATA_CopyTo
 
 // @f4 0x14055e800
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList {
@@ -2170,7 +2150,6 @@ void init_DEG_1_BGSBodyPart()
 }   // namespace ns_init_DEG_1_BGSBodyPart
 
 // @f4 0x1429d2b90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPart {
 extern unsigned char EmptyIdentifierSC_BGSBodyPart[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2178,7 +2157,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPart()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBodyPart, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPart
 
 // @f4 0x1429d2ba0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
@@ -2254,7 +2232,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBodyPart()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBodyPart
 
 // @f4 0x142b6d070
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBodyPart {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2269,7 +2246,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBodyPart
 
 // @f4 0x142b6d100
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {

@@ -5,7 +5,6 @@
 #include "types/hknpExternMeshShapeData.h"
 
 // @f4 0x141e253e0
-namespace ns_hknpExternMeshShape_ctor_bool {
 
 
 class hknpCompositeShape : public hkReferencedObject
@@ -33,4 +32,3 @@ hknpExternMeshShape::hknpExternMeshShape(hknpExternMeshShapeGeometry const* geom
     init(geometry, data);
     data->removeReference();
 }
-}   // namespace ns_hknpExternMeshShape_ctor_bool

@@ -6,7 +6,6 @@
 #include <process.h>
 
 // @f4 0x14291c0a0
-namespace ns_Umbra_Semaphore_ctor_String {
 void* AllocateDefaultAlignedBytes(size_t size);
 
 namespace Umbra
@@ -55,7 +54,6 @@ Semaphore::Semaphore(const String& name, int initialCount, int maxCount)
     m_imp = new SemaphoreImp(name, initialCount, maxCount);
 }
 }
-}   // namespace ns_Umbra_Semaphore_ctor_String
 
 // @f4 0x14291c130
 namespace ns_Umbra_Semaphore_ctor {

@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142937e40
-namespace ns_RTC_Initialize {
 typedef void (*HookFn)();
 
 extern HookFn rtc_izz[];
@@ -29,10 +28,8 @@ test:
     if (f < last)
         goto next;
 }
-}   // namespace ns_RTC_Initialize
 
 // @f4 0x142937e78
-namespace ns_RTC_Terminate {
 typedef void (*HookFn)();
 
 extern HookFn rtc_tzz[];
@@ -57,4 +54,3 @@ test:
     if (f < last)
         goto next;
 }
-}   // namespace ns_RTC_Terminate

@@ -466,7 +466,6 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 }   // namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl
 
 // @f4 0x14005cd70
-namespace ns_CellHfCollision_lambda_c751aa84_operator_call {
 struct I {
     virtual void f0();
     virtual void f1();
@@ -523,7 +522,6 @@ int CellHfCollision_lambda_c751aa84_operator_call(void* a, I* p)
     p->f47();
     return 1;
 }
-}   // namespace ns_CellHfCollision_lambda_c751aa84_operator_call
 
 // @f4 0x14005cd90
 namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl {
@@ -745,7 +743,6 @@ int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* object
 }   // namespace ns_CellHfCollision_lambda_03967178_operator_call
 
 // @f4 0x14005cea0
-namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject {
 struct Outer_cea0 { void* data; uint32_t cap; char pad[4]; BSTArrayBase array; };
 uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj)
 {
@@ -763,7 +760,6 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject
 
 // @f4 0x14005cf10
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape {
@@ -1422,14 +1418,12 @@ void* hkAabb_ctor(void* object)
 }   // namespace ns_hkAabb_ctor
 
 // @f4 0x14005dd10
-namespace ns_hkQuaternionf_ctor_CellHfCollision {
 // src: reasoned - copies an aligned packed vector and returns the destination.
 __m128* CopyAlignedVector(__m128* destination, const __m128* source)
 {
     *destination = *source;
     return destination;
 }
-}   // namespace ns_hkQuaternionf_ctor_CellHfCollision
 
 // @f4 0x14005dd20
 namespace ns_hknpBSHeightFieldShape_ctor {
@@ -2105,7 +2099,6 @@ void hkArray::hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor()
 }   // namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor
 
 // @f4 0x14005e5a0
-namespace ns_hkRefPtr_hkReferencedObject_dtor_CellHfCollision {
 struct hkRefPtr_hkReferencedObject_dtor_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -2131,7 +2124,6 @@ void hkRefPtr_hkReferencedObject_dtor(hkRefPtr_hkReferencedObject_dtor_Object** 
     }
     *pointer = 0;
 }
-}   // namespace ns_hkRefPtr_hkReferencedObject_dtor_CellHfCollision
 
 // @f4 0x14005e600
 namespace ns_hkRefPtr_hkLocalFrame_dtor {
@@ -2755,7 +2747,6 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t a2)
 }   // namespace ns_hknpPhysicsSystemData_operator_delete
 
 // @f4 0x14005ed00
-namespace ns_NiPointer_NiCollisionObject_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2789,7 +2780,6 @@ RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCou
 
     return self;
 }
-}   // namespace ns_NiPointer_NiCollisionObject_operator_assign
 
 // @f4 0x14005ee40
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -3103,7 +3093,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpPhysicsSystemData_scalar_deleting_dtor
 
 // @f4 0x14005f300
-namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -3120,7 +3109,6 @@ uint32_t BSTArray_AddUninitialized_bhkNPCollisionObject(BhkNPCollisionObjectPtrA
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject
 
 // @f4 0x14005f340
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized {
@@ -3288,7 +3276,6 @@ void NiSinCos(float fRadians, float& fSin, float& fCos)
 }   // namespace ns_NiSinCos
 
 // @f4 0x14005f600
-namespace ns_NiAVObject_SetCollisionObject {
 struct RefTarget
 {
     virtual void unk00();
@@ -3362,7 +3349,6 @@ void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
     if (target != 0 && target->owner != owner)
         target->unk140(owner);
 }
-}   // namespace ns_NiAVObject_SetCollisionObject
 
 // @f4 0x14005f660
 namespace ns_hkArrayBase_unsigned_short_clearAndDeallocate {

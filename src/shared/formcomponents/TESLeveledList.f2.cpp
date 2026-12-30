@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x14015c590
-namespace ns_TESLeveledList_CalculateCurrentFormListForRef {
 // src: PC_PDB_2019 0x14015c590
 // Builds a leveled-list result for a reference: level multiplier and all-below
 // force from the ref's extra list (unless legendary), calc level, floor product,
@@ -88,4 +87,3 @@ void TESLeveledList::CalculateCurrentFormListForRef(
 
 	CalculateCurrentFormList(slevel, 1, arOutCont, eallbelowforce, false, 0, 0);
 }
-}   // namespace ns_TESLeveledList_CalculateCurrentFormListForRef

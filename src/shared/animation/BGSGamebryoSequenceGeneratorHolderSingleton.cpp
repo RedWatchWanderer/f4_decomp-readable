@@ -304,7 +304,6 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl
 
 // @f4 0x14080b700
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle {
 struct Entry {
     uint64_t key;
     uint32_t value;
@@ -338,7 +337,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGame
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle
 
 // @f4 0x14080b770
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76 {
@@ -577,7 +575,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2
 
 // @f4 0x14080bb60
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_int {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
 
 // src: modding community (BSTScatterTable entry: key, value, next link).
@@ -627,7 +624,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_int
 
 // @f4 0x14080bd20
 namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack {
@@ -754,7 +750,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHol
 }
 
 // @f4 0x142a6c570
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle {
 extern unsigned char EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -762,7 +757,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolder
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle
 
 // @f4 0x142bc2850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle {

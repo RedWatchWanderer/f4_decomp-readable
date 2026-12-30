@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x142367800
-namespace ns_Scaleform_Render_GradientImage_Decode {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Gradients.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -515,4 +514,3 @@ bool GradientImage::Decode(ImageData* pdest, CopyScanlineFunc copyScanline, void
     return true;
 }
 }}
-}   // namespace ns_Scaleform_Render_GradientImage_Decode

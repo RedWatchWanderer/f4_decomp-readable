@@ -32,7 +32,6 @@ void hknpVehicleDefaultVelocityDamper_applyVelocityDamping() {
 }
 
 // @f4 0x141f96f60
-namespace ns_hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper {
 struct Object;
 
 struct Object
@@ -49,4 +48,3 @@ Object* hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper(Object* 
     apArg1->m0 = hknpVehicleVelocityDamper_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper

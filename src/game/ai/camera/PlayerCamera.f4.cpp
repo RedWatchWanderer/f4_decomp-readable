@@ -3668,18 +3668,14 @@ SettingT<INISettingCollection> bForceAutoVanityMode_G("bForceAutoVanityMode:Came
 }   // namespace ns_atexit_bForceAutoVanityMode_G
 
 // @f4 0x142bef410
-namespace ns_atexit_fCameraCasterBleedOutSize_G {
 // src: PC_PDB_2019 0x142ac4720: fCameraCasterBleedOutSize_G. One definition, two functions: its dynamic initializer 0x142ac4720 and its atexit
 // destructor 0x142bef410.
 SettingT<INISettingCollection> fCameraCasterBleedOutSize_G("fCameraCasterBleedOutSize:Camera", 17.0f);
-}   // namespace ns_atexit_fCameraCasterBleedOutSize_G
 
 // @f4 0x142bef450
-namespace ns_atexit_fCameraCasterDialogueSize_G {
 // src: PC_PDB_2019 0x142ac4790: fCameraCasterDialogueSize_G. One definition, two functions: its dynamic initializer 0x142ac4790 and its atexit
 // destructor 0x142bef450.
 SettingT<INISettingCollection> fCameraCasterDialogueSize_G("fCameraCasterDialogueSize:Camera", 3.0f);
-}   // namespace ns_atexit_fCameraCasterDialogueSize_G
 
 // @f4 0x142bef490
 // src: PC_PDB_2019 0x142ac4800: fCameraCasterSize_G. One definition, two functions: its dynamic initializer 0x142ac4800 and its atexit
@@ -3687,25 +3683,19 @@ SettingT<INISettingCollection> fCameraCasterDialogueSize_G("fCameraCasterDialogu
 SettingT<INISettingCollection> fCameraCasterSize_G("fCameraCasterSize:Camera", 15.0f);
 
 // @f4 0x142bef4d0
-namespace ns_atexit_fCameraCasterTargetFurnitureSize_G {
 // src: PC_PDB_2019 0x142ac4870: fCameraCasterTargetFurnitureSize_G. One definition, two functions: its dynamic initializer 0x142ac4870 and its atexit
 // destructor 0x142bef4d0.
 SettingT<INISettingCollection> fCameraCasterTargetFurnitureSize_G("fCameraCasterTargetFurnitureSize:Camera", 40.0f);
-}   // namespace ns_atexit_fCameraCasterTargetFurnitureSize_G
 
 // @f4 0x142bef510
-namespace ns_atexit_fCameraCasterTargetPASize_G {
 // src: PC_PDB_2019 0x142ac48e0: fCameraCasterTargetPASize_G. One definition, two functions: its dynamic initializer 0x142ac48e0 and its atexit
 // destructor 0x142bef510.
 SettingT<INISettingCollection> fCameraCasterTargetPASize_G("fCameraCasterTargetPASize:Camera", 15.0f);
-}   // namespace ns_atexit_fCameraCasterTargetPASize_G
 
 // @f4 0x142bef550
-namespace ns_atexit_fCameraCasterTargetSize_G {
 // src: PC_PDB_2019 0x142ac4950: fCameraCasterTargetSize_G. One definition, two functions: its dynamic initializer 0x142ac4950 and its atexit
 // destructor 0x142bef550.
 SettingT<INISettingCollection> fCameraCasterTargetSize_G("fCameraCasterTargetSize:Camera", 8.0f);
-}   // namespace ns_atexit_fCameraCasterTargetSize_G
 
 // @f4 0x142bef590
 // src: PC_PDB_2019 0x142ac49c0: fCharControllerCheckHeightOffset_G. One definition, two functions: its dynamic initializer 0x142ac49c0 and its atexit
@@ -3713,18 +3703,14 @@ SettingT<INISettingCollection> fCameraCasterTargetSize_G("fCameraCasterTargetSiz
 SettingT<INISettingCollection> fCharControllerCheckHeightOffset_G("fCharControllerCheckHeightOffset:Camera", 124.0f);
 
 // @f4 0x142bef5d0
-namespace ns_atexit_fDefaultEyeHeightSC {
 // src: PC_PDB_2019 0x142ac4a30: fDefaultEyeHeightSC. One definition, two functions: its dynamic initializer 0x142ac4a30 and its atexit
 // destructor 0x142bef5d0.
 SettingT<INISettingCollection> fDefaultEyeHeightSC("fDefaultEyeHeight:Camera", 120.0f);
-}   // namespace ns_atexit_fDefaultEyeHeightSC
 
 // @f4 0x142bef610
-namespace ns_atexit_fHorseDismountYawCorrection {
 // src: PC_PDB_2019 0x142ac4aa0: fHorseDismountYawCorrection. One definition, two functions: its dynamic initializer 0x142ac4aa0 and its atexit
 // destructor 0x142bef610.
 SettingT<INISettingCollection> fHorseDismountYawCorrection("fHorseDismountYawCorrection:Camera", 0.32f);
-}   // namespace ns_atexit_fHorseDismountYawCorrection
 
 // @f4 0x142bef650
 namespace ns_atexit_fLookingSpeed_G {
@@ -3739,11 +3725,9 @@ SettingT<INISettingCollection> fLookingSpeed_G("fLookingSpeed:Camera", 0.1f);
 SettingT<INISettingCollection> fMinTimeInvisible_G("fMinTimeInvisible:Camera", 0.05f);
 
 // @f4 0x142bef6d0
-namespace ns_atexit_fPitchZeroBlendTime_G {
 // src: PC_PDB_2019 0x142ac4c30: fPitchZeroBlendTime_G. One definition, two functions: its dynamic initializer 0x142ac4c30 and its atexit
 // destructor 0x142bef6d0.
 SettingT<INISettingCollection> fPitchZeroBlendTime_G("fPitchZeroBlendTime:Camera", 0.75f);
-}   // namespace ns_atexit_fPitchZeroBlendTime_G
 
 // @f4 0x142bef710
 namespace ns_atexit_iAnimatedTransitionMillis_G {

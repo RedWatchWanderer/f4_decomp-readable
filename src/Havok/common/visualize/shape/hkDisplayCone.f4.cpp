@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141aa9b10
-namespace ns_hkDisplayCone_getWireframeGeometry {
 class hkDisplayCone {
 public:
     char pad_00[0x70];
@@ -31,4 +30,3 @@ void hkDisplayCone::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemor
         lines[i * 4 + 3] = verts[(i + 1) % m_numSegments];
     }
 }
-}   // namespace ns_hkDisplayCone_getWireframeGeometry

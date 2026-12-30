@@ -30,7 +30,6 @@ hkbComputeRotationToTargetModifierInternalState* hkbComputeRotationToTargetModif
 }   // namespace ns_hkbComputeRotationToTargetModifier_createInternalState
 
 // @f4 0x141fcaba0
-namespace ns_hkbComputeRotationToTargetModifier_getInternalState {
 struct Source
 {
     uint8_t unk00[0x60];
@@ -47,7 +46,6 @@ void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
 {
     dst->value = src->value;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifier_getInternalState
 
 // @f4 0x141fcabb0
 namespace ns_hkbComputeRotationToTargetModifier_setInternalState {
@@ -79,7 +77,6 @@ void hkbComputeRotationToTargetModifier::setInternalState(hkReferencedObject con
 }   // namespace ns_hkbComputeRotationToTargetModifier_setInternalState
 
 // @f4 0x141fcabc0
-namespace ns_hkbComputeRotationToTargetModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -96,7 +93,6 @@ Object* hkbComputeRotationToTargetModifierInternalState_ctor(Object* apArg1)
     apArg1->m0 = hkbComputeRotationToTargetModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifierInternalState_ctor
 
 // @f4 0x141fcabe0
 namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new_2 {

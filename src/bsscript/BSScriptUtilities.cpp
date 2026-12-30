@@ -50,7 +50,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x14270deb0
-namespace ns_BSScript_Internal_ReadableStringTable_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -66,7 +65,6 @@ extern "C" TargetStruct* BSScript_Internal_ReadableStringTable_ctor(TargetStruct
 
     return self;
 }
-}   // namespace ns_BSScript_Internal_ReadableStringTable_ctor
 
 // @f4 0x14270ded0
 namespace ns_BSScript_Internal_ReadableStringTable_Init {
@@ -1211,9 +1209,7 @@ namespace BSScript
 }   // namespace ns_BSScript_Internal_WritableStringTable_WriteSizedInt
 
 // @f4 0x14270ed40
-namespace ns_BSScript_Internal_ReadableTypeTable_ctor {
 void* BSScript_Internal_ReadableTypeTable_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_BSScript_Internal_ReadableTypeTable_ctor
 
 // @f4 0x14270ed60
 namespace ns_BSScript_Internal_ReadableTypeTable_dtor {
@@ -1897,14 +1893,12 @@ bool ReadableTypeTable::ReadStructTable(const BSStorage &aInput,
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_ReadStructTable
 
 // @f4 0x14270fa10
-namespace ns_BSScript_Internal_WritableTypeTable_ctor {
 TwoPointers* BSScript_Internal_WritableTypeTable_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_BSScript_Internal_WritableTypeTable_ctor
 
 // @f4 0x14270fa30
 namespace ns_BSScript_Internal_WritableTypeTable_dtor {
@@ -2699,7 +2693,6 @@ void BSScript_Internal_WritableTypeTable_Clear(uint64_t self)
 }   // namespace ns_BSScript_Internal_WritableTypeTable_Clear
 
 // @f4 0x14270fe00
-namespace ns_BSScript_Internal_WritableTypeTable_Write {
 
 class Stream {
 public:
@@ -2778,7 +2771,6 @@ bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* stream, void
     }
     return false;
 }
-}   // namespace ns_BSScript_Internal_WritableTypeTable_Write
 
 // @f4 0x14270ff30
 namespace ns_BSScript_Internal_WritableTypeTable_GetObjMap {
@@ -3298,7 +3290,6 @@ bool GetIsNative(const NativeFunctionStub*)
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_GetIsNative
 
 // @f4 0x1427102c0
-namespace ns_BSScript_Internal_NativeFunctionStub_GetIsStatic {
 // src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
 // for the wider part of that object, which holds a byte at offset 0x40.
 struct NativeFunctionStubBytes {
@@ -3320,7 +3311,6 @@ uint8_t BSScript_Internal_NativeFunctionStub_GetIsStatic(NativeFunctionStubBytes
 {
     return self->unk40;
 }
-}   // namespace ns_BSScript_Internal_NativeFunctionStub_GetIsStatic
 
 // @f4 0x1427102d0
 namespace ns_BSScript_Internal_NativeFunctionStub_GetIsEmpty {
@@ -3358,7 +3348,6 @@ IFunction::FunctionType GetFunctionType(const NativeFunctionStub*)
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_GetFunctionType
 
 // @f4 0x1427102f0
-namespace ns_BSScript_Internal_NativeFunctionStub_GetUserFlags {
 // Reads the 32-bit field at offset 0x44.
 // src: reasoned name (field getter)
 
@@ -3366,7 +3355,6 @@ uint32_t BSScript_Internal_NativeFunctionStub_GetUserFlags(void* self)
 {
     return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x44);
 }
-}   // namespace ns_BSScript_Internal_NativeFunctionStub_GetUserFlags
 
 // @f4 0x142710300
 namespace ns_BSScript_Internal_NativeFunctionStub_GetDocString {
@@ -3559,17 +3547,14 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_NativeFunctionStub_Get
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_GetSourceFilename
 
 // @f4 0x142710460
-namespace ns_BSScript_Internal_NativeFunctionStub_TranslateIPToLineNumber {
 // Clears the result and returns false.
 bool BSScript_Internal_NativeFunctionStub_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
 {
     *result = 0.0f;
     return false;
 }
-}   // namespace ns_BSScript_Internal_NativeFunctionStub_TranslateIPToLineNumber
 
 // @f4 0x142710560
-namespace ns_BSScript_Internal_NativeFunctionStub_CanBeCalledFromTasklets {
 // src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
 // for the wider part of that object, which holds a flag byte at offset 0x41.
 struct NativeFunctionStubFlags {
@@ -3592,10 +3577,8 @@ uint8_t BSScript_Internal_NativeFunctionStub_CanBeCalledFromTasklets(NativeFunct
 {
     return self->flag41;
 }
-}   // namespace ns_BSScript_Internal_NativeFunctionStub_CanBeCalledFromTasklets
 
 // @f4 0x142710570
-namespace ns_BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets {
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
@@ -3603,7 +3586,6 @@ void BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets(void* self, ch
 {
     *reinterpret_cast<char*>(static_cast<char*>(self) + 0x41) = value;
 }
-}   // namespace ns_BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets
 
 // @f4 0x142710580
 namespace ns_BSScript_TypeAsString {
@@ -4648,7 +4630,6 @@ int BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_8ff2bca4(ItemLis
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_8ff2bca4
 
 // @f4 0x142712380
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_f85adb58 {
 struct VisitedItem12380;
 
 // The visitor call for one element; it returns 1 to go on.
@@ -4684,7 +4665,6 @@ int VisitedArray12380::BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lamb
 	}
 	return result;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_f85adb58
 
 // @f4 0x142712410
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0a851708 {
@@ -7645,7 +7625,6 @@ void std_unique_ptr_dtor_BSTObjectArena_32(void* apArg1)
 }   // namespace ns_std_unique_ptr_dtor_BSTObjectArena_32
 
 // @f4 0x142715610
-namespace ns_std_unique_ptr_dtor_BSTScrapHashMap {
 extern "C" {
     void ScrapHeap_Deallocate(void* param1, void* param2);
     void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* param);
@@ -7663,7 +7642,6 @@ void std_unique_ptr_dtor_BSTScrapHashMap(void* param) {
         ScrapHeap_Deallocate(param1, param2);
     }
 }
-}   // namespace ns_std_unique_ptr_dtor_BSTScrapHashMap
 
 // @f4 0x1427156b0
 namespace ns_BSScrapArray_operator_new {
@@ -9008,52 +8986,41 @@ Holder* BSTScatterTableDefaultKVStorage_QKey_ObjectTypeInfo(Holder* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ObjectTypeInfo
 
 // @f4 0x1427170f0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_ReadableTypeTable {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_ReadableTypeTable(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ReadableTypeTable
 
 // @f4 0x142717100
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_StructTypeInfo {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableDefaultKVStorage_QKey_StructTypeInfo(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_StructTypeInfo
 
 // @f4 0x142717110
-namespace ns_BSTScatterTableEntry_QKey_ObjectTypeInfo {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableEntry_QKey_ObjectTypeInfo(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ObjectTypeInfo
 
 // @f4 0x142717120
-namespace ns_BSTScatterTableEntry_QKey_ReadableTypeTable {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableEntry_QKey_ReadableTypeTable(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_ReadableTypeTable
 
 // @f4 0x142717130
-namespace ns_BSTScatterTableEntry_QKey_StructTypeInfo {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableEntry_QKey_StructTypeInfo(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_StructTypeInfo
 
 // @f4 0x142717140
-namespace ns_BSScript_Internal_VDescTable_QParamCount {
 // The object this accessor reads from: a 64-bit field followed by the 16-bit value it returns.
 struct Rec {
     uint64_t unk00;   // 0x00
@@ -9064,34 +9031,27 @@ uint16_t BSScript_Internal_VDescTable_QParamCount(Rec* self)
 {
     return self->unk08;
 }
-}   // namespace ns_BSScript_Internal_VDescTable_QParamCount
 
 // @f4 0x142717150
-namespace ns_BSTHashMapBase_QSize_BSFixedString_BSTDefaultScrapScatterTable {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSFixedString_BSTDefaultScrapScatterTable(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSFixedString_BSTDefaultScrapScatterTable
 
 // @f4 0x142717160
-namespace ns_BSTHashMapBase_QSize_ObjectTypeInfo_BSTDefaultScrapScatterTable {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_ObjectTypeInfo_BSTDefaultScrapScatterTable(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_ObjectTypeInfo_BSTDefaultScrapScatterTable
 
 // @f4 0x142717170
-namespace ns_BSTHashMapBase_QSize_StructTypeInfo_BSTDefaultScrapScatterTable {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_StructTypeInfo_BSTDefaultScrapScatterTable(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_StructTypeInfo_BSTDefaultScrapScatterTable
 
 // @f4 0x142717180
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTScatterTableScrapAllocator {
@@ -9166,12 +9126,10 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x1427171e0
-namespace ns_BSScript_StructTypeInfo_QValid {
 bool BSScript_StructTypeInfo_QValid(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x68) == 0x3u;
 }
-}   // namespace ns_BSScript_StructTypeInfo_QValid
 
 // @f4 0x1427171f0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_ObjectTypeInfo {
@@ -9246,7 +9204,6 @@ void* BSTScatterTableEntry_QValue_StructTypeInfo(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_StructTypeInfo
 
 // @f4 0x142717250
-namespace ns_BSScript_StructTypeInfo_QVariableCount {
 struct Item
 {
     void* unk00;
@@ -9262,7 +9219,6 @@ int BSScript_StructTypeInfo_QVariableCount(const Item* self)
 {
     return self->field30;
 }
-}   // namespace ns_BSScript_StructTypeInfo_QVariableCount
 
 // @f4 0x142717260
 namespace ns_BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator {
@@ -9946,7 +9902,6 @@ void std_unique_ptr_Delete_BSTObjectArena_32(Holder* self)
 }   // namespace ns_std_unique_ptr_Delete_BSTObjectArena_32
 
 // @f4 0x142717e70
-namespace ns_std_unique_ptr_Delete_BSTScrapHashMap {
 extern "C" {
     void ScrapHeap_Deallocate(void* param1, void* param2);
     void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* param);
@@ -9964,7 +9919,6 @@ void std_unique_ptr_Delete_BSTScrapHashMap(void* param) {
         ScrapHeap_Deallocate(param1, param2);
     }
 }
-}   // namespace ns_std_unique_ptr_Delete_BSTScrapHashMap
 
 // @f4 0x142717ef0
 namespace ns_std_unique_ptr_reset_BSScrapArray {

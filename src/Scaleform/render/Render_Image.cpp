@@ -11,12 +11,10 @@
 #include "shared/RefCountedBlock.h"
 
 // @f4 0x142137430
-namespace ns_Scaleform_Alg_Max_unsigned_long {
 int Scaleform_Alg_Max_unsigned_long(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg2 < (unsigned int)apArg1 ? apArg1 : apArg2);
 }
-}   // namespace ns_Scaleform_Alg_Max_unsigned_long
 
 // @f4 0x142137440
 namespace ns_Scaleform_ArrayBase_ctor_TextureFormat {
@@ -204,7 +202,6 @@ Object* Scaleform_ArrayLH_ctor_uint64(Object* apArg1)
 }   // namespace ns_Scaleform_ArrayLH_ctor_uint64
 
 // @f4 0x142137550
-namespace ns_Scaleform_List_ctor_Render {
 // Intrusive list of textures.
 class TextureList
 {
@@ -227,10 +224,8 @@ TextureList::TextureList()
     Root.pNext = pRoot;
     Root.pPrev = pRoot;
 }
-}   // namespace ns_Scaleform_List_ctor_Render
 
 // @f4 0x142137580
-namespace ns_Scaleform_List_Scaleform_Render_Texture_Scaleform_Render_Texture_ctor {
 struct ListLinks
 {
     ListLinks* links[2];
@@ -243,7 +238,6 @@ ListLinks* Scaleform_List_Scaleform_Render_Texture_Scaleform_Render_Texture_ctor
     node->links[1] = target;
     return node;
 }
-}   // namespace ns_Scaleform_List_Scaleform_Render_Texture_Scaleform_Render_Texture_ctor
 
 // @f4 0x1421375b0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_ctor {
@@ -747,7 +741,6 @@ RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image_2
 
 // @f4 0x142138350
-namespace ns_Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image {
 struct RefTarget {
     virtual void unk00();
     virtual void unk08();
@@ -766,7 +759,6 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image(
     holder->target = value;
     return holder;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image
 
 // @f4 0x142138390
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManagerLocks_operator_assign {
@@ -2066,11 +2058,9 @@ void Scaleform_Render_Texture_BGS_OnTextureConstructed() {
 }
 
 // @f4 0x142138e30
-namespace ns_Scaleform_Render_Texture_BGS_OnTextureDestructed {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Texture_BGS_OnTextureDestructed() {
 }
-}   // namespace ns_Scaleform_Render_Texture_BGS_OnTextureDestructed
 
 // @f4 0x142138e40
 namespace ns_Scaleform_Render_TextureManager_BeginFrame {
@@ -2117,11 +2107,9 @@ void Scaleform_Render_TextureManager_BeginFrame(Scaleform::Render::TextureManage
 }   // namespace ns_Scaleform_Render_TextureManager_BeginFrame
 
 // @f4 0x142138e70
-namespace ns_Scaleform_Render_TextureManager_BeginScene {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_TextureManager_BeginScene() {
 }
-}   // namespace ns_Scaleform_Render_TextureManager_BeginScene
 
 // @f4 0x142138e80
 namespace ns_Scaleform_Render_ImageSwizzler_CacheScanline {
@@ -2395,7 +2383,6 @@ void Scaleform_Render_ImageData_Clear(Object* apArg1)
 }   // namespace ns_Scaleform_Render_ImageData_Clear
 
 // @f4 0x1421391d0
-namespace ns_Scaleform_Render_ImageBase_CopyScanlineDefault {
 void memcpy_2();
 
 void Scaleform_Render_ImageBase_CopyScanlineDefault(void)
@@ -2403,7 +2390,6 @@ void Scaleform_Render_ImageBase_CopyScanlineDefault(void)
     memcpy_2();
     return;
 }
-}   // namespace ns_Scaleform_Render_ImageBase_CopyScanlineDefault
 
 // @f4 0x1421391e0
 extern uint8_t * Scaleform_Memory_pGlobalHeap;
@@ -2801,25 +2787,19 @@ void Scaleform_Render_SubImage_Decode(Object* apArg1)
 }   // namespace ns_Scaleform_Render_SubImage_Decode
 
 // @f4 0x142139f00
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_Destruct {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_Destruct() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_Destruct
 
 // @f4 0x142139f10
-namespace ns_Scaleform_ConstructorMov_unsigned_int64_Destruct {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_unsigned_int64_Destruct() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_unsigned_int64_Destruct
 
 // @f4 0x142139f20
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_DestructArray {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_DestructArray() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_DestructArray
 
 // @f4 0x142139f30
 // Empty stub: returns immediately without touching any state.
@@ -2856,13 +2836,11 @@ void Scaleform_Render_TextureManager_EndFrame(Scaleform::Render::TextureManager*
 }   // namespace ns_Scaleform_Render_TextureManager_EndFrame
 
 // @f4 0x142139f60
-namespace ns_Scaleform_AtomicInt_int_ExchangeAdd_Sync {
 // Atomically adds 'value' to the location pointed to by 'target' and returns its previous contents.
 long Scaleform_AtomicInt_int_ExchangeAdd_Sync(volatile long *target, long value)
 {
     return _InterlockedExchangeAdd(target, value);
 }
-}   // namespace ns_Scaleform_AtomicInt_int_ExchangeAdd_Sync
 
 // @f4 0x142139f70
 namespace ns_Scaleform_AtomicOps_int_ExchangeAdd_Sync {
@@ -3453,13 +3431,11 @@ unsigned __int64 ImageData::GetFormatScanlineCount(ImageFormat fmt, unsigned lon
 }   // namespace ns_Scaleform_Render_ImageData_GetFormatScanlineCount
 
 // @f4 0x14213a510
-namespace ns_Scaleform_ArrayConstPolicy_4_4_0_GetGranularity {
 // Fixed result: always reports four.
 int Scaleform_ArrayConstPolicy_4_4_0_GetGranularity()
 {
     return 4;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_4_4_0_GetGranularity
 
 // @f4 0x14213a520
 namespace ns_Scaleform_Render_ImageData_GetHeight {
@@ -3618,13 +3594,11 @@ ImageBase::ImageType SubImage::GetImageType() const
 }   // namespace ns_Scaleform_Render_SubImage_GetImageType
 
 // @f4 0x14213a5b0
-namespace ns_Scaleform_Render_TextureImage_GetImageType {
 // Fixed result: always reports four.
 int Scaleform_Render_TextureImage_GetImageType()
 {
     return 4;
 }
-}   // namespace ns_Scaleform_Render_TextureImage_GetImageType
 
 // @f4 0x14213a5c0
 namespace ns_Scaleform_Render_Image_GetMatrix {
@@ -4502,7 +4476,6 @@ void Scaleform_Render_ImageData_GetPlane(const Scaleform::Render::ImageData* ima
 }   // namespace ns_Scaleform_Render_ImageData_GetPlane
 
 // @f4 0x14213ad60
-namespace ns_Scaleform_Render_ImageData_GetPlaneCount {
 struct Dims
 {
     uint64_t unk00;
@@ -4522,7 +4495,6 @@ int Scaleform_Render_ImageData_GetPlaneCount(const Dims* dims)
     int size = dims->size;
     return size * count;
 }
-}   // namespace ns_Scaleform_Render_ImageData_GetPlaneCount
 
 // @f4 0x14213ad80
 namespace ns_Scaleform_Render_ImageData_GetPlaneRef {
@@ -4645,13 +4617,11 @@ const uint8_t* ImageData::GetScanline(unsigned y) const
 }   // namespace ns_Scaleform_Render_ImageData_GetScanline
 
 // @f4 0x14213adf0
-namespace ns_Scaleform_Render_ImageData_GetScanline_2 {
 int64_t Scaleform_Render_ImageData_GetScanline(int64_t self,uint32_t y)
 {
   return *(int64_t *)(*(int64_t *)(self + 0x10) + 8) * (uint64_t)y +
          *(int64_t *)(*(int64_t *)(self + 0x10) + 0x18);
 }
-}   // namespace ns_Scaleform_Render_ImageData_GetScanline_2
 
 // @f4 0x14213ae10
 namespace ns_Scaleform_Render_ImagePlane_GetScanline {
@@ -4714,7 +4684,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_uint
 }   // namespace ns_Scaleform_ArrayBase_GetSize_uint64
 
 // @f4 0x14213ae40
-namespace ns_Scaleform_Render_Rect_unsigned_long_GetSize {
 struct Scaleform_Render_Rect_unsigned_long_GetSize_Point
 {
     int32_t x;
@@ -4729,7 +4698,6 @@ Scaleform_Render_Rect_unsigned_long_GetSize_Point& Scaleform_Render_Rect_unsigne
     result->y = source->endY - source->y;
     return *result;
 }
-}   // namespace ns_Scaleform_Render_Rect_unsigned_long_GetSize
 
 // @f4 0x14213ae60
 namespace ns_Scaleform_Render_ImageData_GetSize {
@@ -5212,11 +5180,9 @@ unsigned long ImageData::GetWidth() const
 }   // namespace ns_Scaleform_Render_ImageData_GetWidth
 
 // @f4 0x14213b360
-namespace ns_Scaleform_Render_ImageUpdate_HandleUpdate {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ImageUpdate_HandleUpdate() {
 }
-}   // namespace ns_Scaleform_Render_ImageUpdate_HandleUpdate
 
 // @f4 0x14213b370
 namespace ns_Scaleform_Render_Palette_HasAlpha {
@@ -5317,7 +5283,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ImageSize_MipLevelCount
 
 // @f4 0x14213b3d0
-namespace ns_Scaleform_Render_ImageSize_NextMipSize {
 struct Size2D
 {
     uint32_t width;
@@ -5340,10 +5305,8 @@ Size2D* Scaleform_Render_ImageSize_NextMipSize(Size2D* out, Size2D* in)
 
     return out;
 }
-}   // namespace ns_Scaleform_Render_ImageSize_NextMipSize
 
 // @f4 0x14213b400
-namespace ns_Scaleform_Render_ImageSize_RoundUpPow2 {
 struct SizePair
 {
     uint32_t width;
@@ -5375,7 +5338,6 @@ SizePair* Scaleform_Render_ImageSize_RoundUpPow2(SizePair* result, const SizePai
 
     return result;
 }
-}   // namespace ns_Scaleform_Render_ImageSize_RoundUpPow2
 
 // @f4 0x14213b440
 namespace ns_Scaleform_Render_ImageData_Initialize_ImagePlane {
@@ -5681,33 +5643,27 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 }   // namespace ns_Scaleform_Render_TextureManager_IsDrawableImageFormat
 
 // @f4 0x14213b710
-namespace ns_Scaleform_Render_ImageData_IsFormatCompressed {
 // src: REASONED (no name in the shared symbol map; range-checks a 12-bit field)
 bool Scaleform_Render_ImageData_IsFormatCompressed(unsigned int value)
 {
     const unsigned int field = value & 0xfff;
     return field >= 50 && field <= 65;
 }
-}   // namespace ns_Scaleform_Render_ImageData_IsFormatCompressed
 
 // @f4 0x14213b720
-namespace ns_Scaleform_Render_ImageData_IsHWSpecific {
 bool Scaleform_Render_ImageData_IsHWSpecific(const int32_t& value)
 {
     int32_t masked = value;
     masked &= ~(1u << 20);
     return masked >= 0x1000;
 }
-}   // namespace ns_Scaleform_Render_ImageData_IsHWSpecific
 
 // @f4 0x14213b730
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_IsMovable
 
 // @f4 0x14213b740
 // Constant affirmative answer for the interior-cell world location query.
@@ -5717,18 +5673,14 @@ bool Scaleform_ConstructorMov_unsigned_int64_IsMovable()
 }
 
 // @f4 0x14213b750
-namespace ns_Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Size {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Size() {
 }
-}   // namespace ns_Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Size
 
 // @f4 0x14213b760
-namespace ns_Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Texture {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Texture() {
 }
-}   // namespace ns_Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Texture
 
 // @f4 0x14213b890
 namespace ns_Scaleform_Render_RawImage_Map {
@@ -5812,13 +5764,11 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_RawImage_Map
 
 // @f4 0x14213b8c0
-namespace ns_Scaleform_Render_SubImage_Map {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_SubImage_Map()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_SubImage_Map
 
 // @f4 0x14213b8d0
 namespace ns_Scaleform_Render_Texture_Map {
@@ -6006,13 +5956,11 @@ uint8_t Scaleform_Render_ImagePlane_MatchSizes(uint32_t *self,uint32_t *other)
 }
 
 // @f4 0x14213b9f0
-namespace ns_Scaleform_ArrayConstPolicy_4_4_0_NeverShrinking {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_ArrayConstPolicy_4_4_0_NeverShrinking()
 {
     return false;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_4_4_0_NeverShrinking
 
 // @f4 0x14213ba00
 namespace ns_Scaleform_File_PRead16 {
@@ -6044,7 +5992,6 @@ int Scaleform_File_PRead16(Object* apArg1)
 }   // namespace ns_Scaleform_File_PRead16
 
 // @f4 0x14213ba30
-namespace ns_Scaleform_File_PWrite16 {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_File_PWrite16(int64_t *self,uint16_t v)
@@ -6053,10 +6000,8 @@ void Scaleform_File_PWrite16(int64_t *self,uint16_t v)
   ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(2));
   return;
 }
-}   // namespace ns_Scaleform_File_PWrite16
 
 // @f4 0x14213ba50
-namespace ns_Scaleform_File_PWrite8 {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_File_PWrite8(int64_t *self,uint8_t v)
@@ -6065,7 +6010,6 @@ void Scaleform_File_PWrite8(int64_t *self,uint8_t v)
   ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(1));
   return;
 }
-}   // namespace ns_Scaleform_File_PWrite8
 
 // @f4 0x14213ba70
 namespace ns_Scaleform_Render_Matrix2x4_float_PrependScaling {
@@ -6776,7 +6720,6 @@ void Scaleform_Render_Texture_ReleaseHWTextures(Holder* self) {
 }   // namespace ns_Scaleform_Render_Texture_ReleaseHWTextures
 
 // @f4 0x14213c180
-namespace ns_Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode {
 void Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -6785,7 +6728,6 @@ void Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode
 
 // @f4 0x14213c1b0
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextureFormat {
@@ -7289,7 +7231,6 @@ void Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color(Object* apArg1, voi
 }   // namespace ns_Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color
 
 // @f4 0x14213c880
-namespace ns_Scaleform_Render_ImageData_SetPlane {
 void Scaleform_Render_ImageData_SetPlane(int64_t self,uint32_t plane,uint32_t *sz,uint64_t pitch, uint64_t dataSize,uint64_t pdata)
 {
   uint32_t value1;
@@ -7304,10 +7245,8 @@ void Scaleform_Render_ImageData_SetPlane(int64_t self,uint32_t plane,uint32_t *s
   *(uint64_t *)(value2 + 6) = pdata;
   return;
 }
-}   // namespace ns_Scaleform_Render_ImageData_SetPlane
 
 // @f4 0x14213c8b0
-namespace ns_Scaleform_Render_Rect_unsigned_long_SetRect {
 // src: reasoned name - no symbol is bound to 0x14213c8b0 in the 2019-10-20 PC build
 
 // The pair of counts carried by the source record.
@@ -7340,7 +7279,6 @@ void Scaleform_Render_Rect_unsigned_long_SetRect(BSCountedLink* dst, const BSCou
    dst->m_uiCapacity = *pCapacity;
    dst->mpPrev = pNull;
 }
-}   // namespace ns_Scaleform_Render_Rect_unsigned_long_SetRect
 
 // @f4 0x14213c8d0
 namespace ns_Scaleform_Render_Size_unsigned_long_SetSize_Render_Image {
@@ -7400,22 +7338,18 @@ void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long val)
 }   // namespace ns_Scaleform_Render_Size_unsigned_long_SetSize_Render_Image_2
 
 // @f4 0x14213c8f0
-namespace ns_Scaleform_AtomicOps_int_Store_Release {
 // Writes a 32-bit value through the given pointer.
 void Scaleform_AtomicOps_int_Store_Release(int* target, int value)
 {
     *target = value;
 }
-}   // namespace ns_Scaleform_AtomicOps_int_Store_Release
 
 // @f4 0x14213c900
-namespace ns_Scaleform_AtomicValueBase_int_Store_Release {
 // Writes a 32-bit value through the given pointer.
 void Scaleform_AtomicValueBase_int_Store_Release(int* target, int value)
 {
     *target = value;
 }
-}   // namespace ns_Scaleform_AtomicValueBase_int_Store_Release
 
 // @f4 0x14213c910
 namespace ns_Scaleform_AtomicValueBase_Scaleform_Render_Texture_Store_Release {
@@ -7663,7 +7597,6 @@ void* Scaleform_Render_MappedTextureBase_Unmap(Object* apArg1)
 }   // namespace ns_Scaleform_Render_MappedTextureBase_Unmap
 
 // @f4 0x14213c9c0
-namespace ns_Scaleform_Render_RawImage_Unmap {
 class ScaleformImage
 {
 public:
@@ -7694,16 +7627,13 @@ bool Scaleform_Render_RawImage_Unmap(ScaleformRawImage* apImage)
     apImage->Data.m_flags &= ~0x10;
     return true;
 }
-}   // namespace ns_Scaleform_Render_RawImage_Unmap
 
 // @f4 0x14213c9d0
-namespace ns_Scaleform_Render_SubImage_Unmap {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_SubImage_Unmap()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_SubImage_Unmap
 
 // @f4 0x14213c9e0
 namespace ns_Scaleform_Render_Texture_Unmap {
@@ -8291,7 +8221,6 @@ void Scaleform_Render_ImageData_freePlanes(ImageData* image)
 }   // namespace ns_Scaleform_Render_ImageData_freePlanes
 
 // @f4 0x14213d8d0
-namespace ns_Scaleform_Render_TextureManager_getTextureFormat {
 struct Item {
     virtual void unk00();
     virtual int unk08();
@@ -8318,7 +8247,6 @@ Item* Scaleform_Render_TextureManager_getTextureFormat(ItemList* list, int id)
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Render_TextureManager_getTextureFormat
 
 // @f4 0x14213d950
 namespace ns_Scaleform_Render_RawImage_hasData {
@@ -8514,18 +8442,14 @@ const TextureFormat* TextureManager::precreateTexture(unsigned format, unsigned 
 }   // namespace ns_Scaleform_Render_TextureManager_precreateTexture
 
 // @f4 0x14213ddb0
-namespace ns_Scaleform_Render_TextureManager_processInitTextures {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_TextureManager_processInitTextures() {
 }
-}   // namespace ns_Scaleform_Render_TextureManager_processInitTextures
 
 // @f4 0x14213ddc0
-namespace ns_Scaleform_Render_TextureManager_processTextureKillList {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_TextureManager_processTextureKillList() {
 }
-}   // namespace ns_Scaleform_Render_TextureManager_processTextureKillList
 
 // @f4 0x14213ddd0
 namespace ns_Scaleform_Render_Image_releaseTexture {

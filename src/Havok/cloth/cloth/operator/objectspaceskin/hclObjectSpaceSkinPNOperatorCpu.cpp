@@ -17,7 +17,6 @@
 #include "types/hclTransformSet.h"
 
 // @f4 0x141e89420
-namespace ns_hclObjectSpaceSkinPNOperator_ctor_hclObjectSpaceSkinPNOperatorCpu {
 extern "C" {
     extern void* hclObjectSpaceSkinPNOperator_vftable[];
     void __fastcall hclObjectSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -56,7 +55,6 @@ struct LocalOp : public Mid {
 LocalOp::LocalOp() : Mid(0x17) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Skin Operator (PN)");
 }
-}   // namespace ns_hclObjectSpaceSkinPNOperator_ctor_hclObjectSpaceSkinPNOperatorCpu
 
 // @f4 0x141e89490
 namespace ns_hclObjectSpaceSkinPNOperator_dtor {
@@ -86,7 +84,6 @@ unsigned char* hclObjectSpaceSkinPNOperator_spuSupported(const void* context, un
 }
 
 // @f4 0x141e89570
-namespace ns_hclObjectSpaceSkinPNOperator_getBufferUsage {
 struct Object;
 
 struct Member48_Object
@@ -109,7 +106,6 @@ void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int6
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 0);
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 1);
 }
-}   // namespace ns_hclObjectSpaceSkinPNOperator_getBufferUsage
 
 // @f4 0x141e895c0
 namespace ns_hclObjectSpaceSkinPNOperator_executeCpu {

@@ -13,7 +13,6 @@
 #include "types/hkSimdFloat32.h"
 
 // @f4 0x1416540a0
-namespace ns_hkVector4f_setRotatedDir_hkMatrix3f {
 struct Matrix
 {
     __m128 row0;
@@ -34,7 +33,6 @@ void hkVector4f_setRotatedDir_hkMatrix3f(__m128* output, const Matrix* matrix, c
     y = _mm_add_ps(y, z);
     *output = y;
 }
-}   // namespace ns_hkVector4f_setRotatedDir_hkMatrix3f
 
 // @f4 0x141654140
 namespace ns_hkVector4f_setTransformedPos_hkTransformf {

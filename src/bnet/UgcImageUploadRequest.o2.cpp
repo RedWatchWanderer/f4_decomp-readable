@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142628de0
-namespace ns_bnet_UgcImageUploadRequest_ctor_2 {
 struct Object;
 
 struct Object
@@ -22,4 +21,3 @@ Object* bnet_UgcImageUploadRequest_ctor_2(Object* apThis, unsigned __int64 auiAr
 	apThis->pVtable = bnet_UgcImageUploadRequest_vftable;
 	return apThis;
 }
-}   // namespace ns_bnet_UgcImageUploadRequest_ctor_2

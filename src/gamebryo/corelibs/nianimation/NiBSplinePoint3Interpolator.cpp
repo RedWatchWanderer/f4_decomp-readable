@@ -389,7 +389,6 @@ bool NiBSplinePoint3Interpolator_IsPoint3ValueSupported(const NiBSplineCompPoint
 }
 
 // @f4 0x141c39090
-namespace ns_NiBSplinePoint3Interpolator_SetPoseValue {
 struct Vec3 { float x, y, z; };
 
 class Refd
@@ -425,7 +424,6 @@ void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* p)
             o->Destroy();
     }
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_SetPoseValue
 
 // @f4 0x141c390e0
 class NiBSplineCompPoint3Interpolator;

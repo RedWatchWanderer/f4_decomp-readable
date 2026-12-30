@@ -204,7 +204,6 @@ void* DeletehclMeshMeshDeformOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclMeshMeshDeformOperator_scalar_deleting_dtor
 
 // @f4 0x141dfca10
-namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator {
 struct HavokAllocator;
 struct HavokAllocatorDispatch
 {
@@ -236,7 +235,6 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffe
     buffer->data = 0;
     buffer->capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator
 
 // @f4 0x141dfca70
 namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator {

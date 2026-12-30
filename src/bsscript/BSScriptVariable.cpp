@@ -944,7 +944,6 @@ void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** sl
 }   // namespace ns_BSTBTreePolicy_ClearNode_uint64_BSTScrapSet
 
 // @f4 0x1426f1590
-namespace ns_BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect {
 struct BSTObjectArenaScrapAlloc;
 template <class Key> struct BSTScrapSet {
   struct Entry {
@@ -1073,7 +1072,6 @@ bool UInt64ScrapTree::InsertEntry(
   result.right = right;
   return true;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect
 
 // @f4 0x1426f1870
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet {
@@ -1675,7 +1673,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438
 
 // @f4 0x1426f1cf0
-namespace ns_BSTBTreePolicy_Search_uint64_BSTScrapSet {
 // addr: 0x140063c60
 // src: reasoned from disassembly
 class TESObjectREFR;
@@ -1726,7 +1723,6 @@ bool BSTBTreePolicy_Search_uint64(BTreeSearchNode const * apNode, TESObjectREFR 
     }
     return bResult;
 }
-}   // namespace ns_BSTBTreePolicy_Search_uint64_BSTScrapSet
 
 // @f4 0x1426f1d70
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor {

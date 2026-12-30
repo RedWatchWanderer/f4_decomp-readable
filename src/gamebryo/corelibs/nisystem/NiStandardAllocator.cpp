@@ -446,7 +446,6 @@ void* NiStandardAllocator_GetSmallAllocator()
 }
 
 // @f4 0x141b40fc0
-namespace ns_NiStandardAllocator_GetSizeFromAddress {
 extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
 {
     uint64_t value;
@@ -461,10 +460,8 @@ extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
     bytes[7] = self[7];
     return value;
 }
-}   // namespace ns_NiStandardAllocator_GetSizeFromAddress
 
 // @f4 0x141b41010
-namespace ns_NiStandardAllocator_SetSizeToAddress {
 struct Byte8
 {
     uint8_t bytes[8];
@@ -482,7 +479,6 @@ void NiStandardAllocator_SetSizeToAddress(Byte8* dest, uint64_t value)
     dest->bytes[6] = source[6];
     dest->bytes[7] = source[7];
 }
-}   // namespace ns_NiStandardAllocator_SetSizeToAddress
 
 // @f4 0x141b41050
 namespace ns_NiSmallObjectAllocator_dtor {

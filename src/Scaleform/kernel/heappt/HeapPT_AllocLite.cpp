@@ -1482,7 +1482,6 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* self, uint8_t* node)
 }
 
 // @f4 0x142122120
-namespace ns_Scaleform_HeapPT_AllocLite_AddrAccessor_SetChild {
 struct SlotOwner
 {
     int unk00;
@@ -1504,7 +1503,6 @@ void Scaleform_HeapPT_AllocLite_AddrAccessor_SetChild(SlotOwner* owner, unsigned
 {
     owner->slots[index] = value;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_AddrAccessor_SetChild
 
 // @f4 0x142122130
 namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetChild {
@@ -1517,7 +1515,6 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 }   // namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetChild
 
 // @f4 0x142122140
-namespace ns_Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent {
 struct Obj
 {
     char pad[40];
@@ -1528,7 +1525,6 @@ void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Obj* p, __int64 v)
 {
     p->f = v;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent
 
 // @f4 0x142122150
 namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetParent {
@@ -2059,7 +2055,6 @@ void AllocLite::pushNode(FreeNode* node, TreeSeg* seg, UPInt blocks)
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pushNode
 
 // @f4 0x142122580
-namespace ns_Scaleform_HeapPT_AllocLite_splitNode {
 struct Context
 {
     uint64_t shift;
@@ -2101,7 +2096,6 @@ void Scaleform_HeapPT_AllocLite_splitNode(Context* context, Info* info, uintptr_
         Scaleform_HeapPT_AllocLite_pushNode(context, reinterpret_cast<void*>(start + length), data, tail >> context->shift);
     }
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_splitNode
 
 // @f4 0x142122610
 namespace ns_Scaleform_HeapPT_AllocLite_visitTree {
@@ -2255,7 +2249,6 @@ void AllocLite::visitUnusedInTree(const DualTNode* root, Heap::SegVisitor* visit
 }   // namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedInTree
 
 // @f4 0x1421227a0
-namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedNode {
 struct ShiftArg {
     uint64_t shiftCount;
 };
@@ -2281,4 +2274,3 @@ void Scaleform_HeapPT_AllocLite_visitUnusedNode(ShiftArg* shiftArg, RangeSource*
         return;
     target->unk08(first, 0, (void*)begin, end - begin);
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedNode

@@ -4,7 +4,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141eaa8c0
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNTB_UnpackedBlockData_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141eaa8c0
 
@@ -503,4 +502,3 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockUnpackedPNTB*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNTB_UnpackedBlockData_FloatComponent

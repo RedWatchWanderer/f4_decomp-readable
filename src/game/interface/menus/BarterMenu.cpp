@@ -118,7 +118,6 @@ Object* OpenBarterMenuMessage_ctor(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_OpenBarterMenuMessage_ctor
 
 // @f4 0x140af97f0
-namespace ns_OpenBarterMenuMessage_GetBarterRef {
 // src: reasoned name. What virtual slot 2 returns: the value read at +0x18.
 struct ReportedRecord {
     char unk00[0x18];
@@ -144,7 +143,6 @@ ReportedValue* OpenBarterMenuMessage_GetBarterRef(ReportedValue* result, RecordS
     result->value = source->GetRecord()->value;
     return result;
 }
-}   // namespace ns_OpenBarterMenuMessage_GetBarterRef
 
 // @f4 0x140af9820
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1217,7 +1215,6 @@ unsigned int InventoryQuery::BarterMenu_GetItemValue(unsigned int itemId, bool f
 }   // namespace ns_BarterMenu_GetItemValue
 
 // @f4 0x140afbe90
-namespace ns_BarterMenu_SetMenuSuppressed {
 struct BarterMenuMovie;
 struct BarterMenuView {
     char base[0x468];
@@ -1232,7 +1229,6 @@ void BarterMenu_SetMenuSuppressed(BarterMenuView* menu, bool suppressInput)
     ContainerMenuBase_SetMenuSuppressed(menu, suppressInput);
     BSGFxShaderFXTarget_SetBackgroundEnabled(menu->movie, !suppressInput);
 }
-}   // namespace ns_BarterMenu_SetMenuSuppressed
 
 // @f4 0x140afc050
 namespace ns_BarterMenu_UpdateList {
@@ -3395,7 +3391,6 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface
 
 // @f4 0x140affe20
-namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_int {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 }
@@ -3479,7 +3474,6 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_int() {
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_int
 
 // @f4 0x140afff80
 namespace ns_FindFirstGreaterEqualSorted_TESBoundObject {
@@ -5731,7 +5725,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
 // @f4 0x140b01730
-namespace ns_IsInSortedArray_TESBoundObject {
 // IsInSortedArray_TESBoundObject: 20 bytes.
 // Nullary predicate: reports whether the callee returns a value other than -1.
 
@@ -5741,7 +5734,6 @@ bool IsInSortedArray_TESBoundObject()
 {
     return SortedFind_TESBoundObject() != -1;
 }
-}   // namespace ns_IsInSortedArray_TESBoundObject
 
 // @f4 0x140b01750
 namespace ns_IsInSortedArray_TESBoundObject_BSTArrayHeapAllocator {
@@ -6493,7 +6485,6 @@ void* TMenuFactory_BarterMenu_g_pBarterMenuNameA_ctor(void* object, void* contex
 }
 
 // @f4 0x140b02550
-namespace ns_BarterMenuTentativeInventoryUIInterface_ctor {
 void InventoryUserUIInterface_ctor(void* apThis);
 
 void* BarterMenuTentativeInventoryUIInterface_ctor(void* apThis)
@@ -6501,7 +6492,6 @@ void* BarterMenuTentativeInventoryUIInterface_ctor(void* apThis)
 	InventoryUserUIInterface_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BarterMenuTentativeInventoryUIInterface_ctor
 
 // @f4 0x140b02650
 namespace ns_InventoryUpdateData_ctor {
@@ -6963,7 +6953,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_int_BSTScatterTableDefaultKVStor
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_int_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140b03080
-namespace ns_BarterMenu_scalar_deleting_dtor {
 extern "C" void BarterMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
@@ -6983,7 +6972,6 @@ void *ObjectStub::BarterMenu_scalar_deleting_dtor(unsigned int flag)
 
     return this;
 }
-}   // namespace ns_BarterMenu_scalar_deleting_dtor
 
 // @f4 0x140b030c0
 namespace ns_nsBarterMenu_CancelTradeInProgressCallback_scalar_deleting_dtor {
@@ -7689,7 +7677,6 @@ int BarterMenu::ItemBarterData::GetBarterQuantity() const
 }   // namespace ns_BarterMenu_ItemBarterData_GetBarterQuantity
 
 // @f4 0x140b03990
-namespace ns_Scaleform_GFx_Value_GetBool {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -7699,7 +7686,6 @@ struct UnkObject {
 unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_Scaleform_GFx_Value_GetBool
 
 // @f4 0x140b039a0
 namespace ns_BGSInventoryItem_GetInventoryValue_ushort {
@@ -7782,7 +7768,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint_int(HashTable* table, HashEntr
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_int
 
 // @f4 0x140b03a60
-namespace ns_BSTScatterTableKernel_GetOccupied_InventoryInterface {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -7800,7 +7785,6 @@ Node* BSTScatterTableKernel_GetOccupied_InventoryInterface(Node* cur, Node* end)
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_InventoryInterface
 
 // @f4 0x140b03a80
 namespace ns_BSTScatterTableKernel_GetOccupied_uint_int {
@@ -7910,14 +7894,12 @@ void Scaleform_GFx_Value_Invoke_uint64(Self* self, void* name, void* presult, vo
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 
 // @f4 0x140b03d40
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x2);
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_MoveItems
 
 // @f4 0x140b03d80
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface {
@@ -8716,7 +8698,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barter
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 
 // @f4 0x142a828f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BarterMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8724,10 +8705,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BarterMenu
 
 // @f4 0x142a82900
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BarterMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8740,7 +8719,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BarterMenu
 
 // @f4 0x142a82950
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu {
@@ -8830,7 +8808,6 @@ void init_DEG_1_BarterMenu()
 }   // namespace ns_init_DEG_1_BarterMenu
 
 // @f4 0x142a829f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu {
 extern unsigned char EmptyIdentifierSC_BarterMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8838,7 +8815,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BarterMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu
 
 // @f4 0x142a82a00
 extern float fHk2BSScaleSC_BarterMenu;
@@ -8954,7 +8930,6 @@ void init_bhkConvert_vHk2BSScaleSC_BarterMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BarterMenu
 
 // @f4 0x142bcb920
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -8969,7 +8944,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 
 // @f4 0x142bcb980
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -8,7 +8,6 @@
 #include "types/BGSScene.h"
 
 // @f4 0x14059f060
-namespace ns_BGSScenePhase_RunEndScript {
 // The thread's memory context, set for the length of a scope.
 struct MemoryContextScope
 {
@@ -178,4 +177,3 @@ void BGSScenePhase::RunEndScript(BGSScene* apParent, unsigned int auiPhaseIndex)
 
     bScriptEndRun = true;
 }
-}   // namespace ns_BGSScenePhase_RunEndScript

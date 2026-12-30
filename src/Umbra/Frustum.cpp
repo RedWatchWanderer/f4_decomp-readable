@@ -6,7 +6,6 @@
 #include <atomic>
 
 // @f4 0x1428a76b0
-namespace ns_Umbra_Frustum_ctor {
 namespace Umbra
 {
 class Frustum
@@ -39,4 +38,3 @@ Frustum::Frustum(float fovY, float aspect, float zNear_, float zFar_)
     }
 }
 }
-}   // namespace ns_Umbra_Frustum_ctor

@@ -3489,7 +3489,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSEquipSlot(Reader* reader, BGSEquipSlot** ou
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEquipSlot
 
 // @f4 0x140e206e0
-namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_ActorEquipManager {
 void BGSObjectInstance_ctor(void* apThis);
 
 void* BGSObjectInstanceT_TESBoundObject_ctor_ActorEquipManager(void* apThis)
@@ -3497,7 +3496,6 @@ void* BGSObjectInstanceT_TESBoundObject_ctor_ActorEquipManager(void* apThis)
 	BGSObjectInstance_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_ActorEquipManager
 
 // @f4 0x140e20700
 namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData {
@@ -3689,7 +3687,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }
 
 // @f4 0x142aa7440
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorEquipManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3702,7 +3699,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorEquipManager
 
 // @f4 0x142aa7490
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager {
@@ -3829,14 +3825,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorEquipManager()
 }
 
 // @f4 0x142aa7560
-namespace ns_init_EquipLock {
 extern int EquipLock_uiLockCount;
 
 void init_EquipLock()
 {
     EquipLock_uiLockCount = 0;
 }
-}   // namespace ns_init_EquipLock
 
 // @f4 0x142aa7570
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager {
@@ -3921,7 +3915,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorEquipManager()
 }
 
 // @f4 0x142bdf020
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3936,7 +3929,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager
 
 // @f4 0x142bdf080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager {

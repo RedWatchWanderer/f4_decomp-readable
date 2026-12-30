@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141c4b3f0
-namespace ns_NiBezFloatKey_Equal {
 struct Pair
 {
     char pad00[0x8];
@@ -20,4 +19,3 @@ bool Pair::NiBezFloatKey_Equal(const Pair* other) const
         return false;
     return a == other->a && b == other->b;
 }
-}   // namespace ns_NiBezFloatKey_Equal

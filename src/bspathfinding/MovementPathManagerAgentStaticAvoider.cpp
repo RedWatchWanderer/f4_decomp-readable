@@ -203,12 +203,10 @@ void* MovementPathManagerAgentStaticAvoider_QClassAgentType()
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_QClassAgentType
 
 // @f4 0x14252e410
-namespace ns_MovementPathManagerAgentStaticAvoider_GetAgentSaveType {
 unsigned char MovementPathManagerAgentStaticAvoider_GetAgentSaveType()
 {
     return 18;
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_GetAgentSaveType
 
 // @f4 0x14252e420
 // Returns a small constant tag.
@@ -236,7 +234,6 @@ void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStat
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_Activate
 
 // @f4 0x14252e460
-namespace ns_MovementPathManagerAgentStaticAvoider_Init {
 class MovementPathManagerAgentStaticAvoider_Init_Interface
 {
 public:
@@ -257,7 +254,6 @@ void MovementPathManagerAgentStaticAvoider_Init_Owner::MovementPathManagerAgentS
 {
     part.Run();
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_Init
 
 // @f4 0x14252e480
 namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController {
@@ -499,7 +495,6 @@ void MovementPathManagerAgentStaticAvoider::ClearPath()
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath
 
 // @f4 0x14252ebf0
-namespace ns_MovementPathManagerAgentStaticAvoider_GetErrorTracker {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -511,7 +506,6 @@ struct UnkObject {
 void* MovementPathManagerAgentStaticAvoider_GetErrorTracker(UnkObject* self) {
     return &self->unk20;
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_GetErrorTracker
 
 // @f4 0x14252ec00
 namespace ns_MovementPathManagerAgentStaticAvoider_GetIsBlocked {
@@ -532,7 +526,6 @@ bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(MovementPathManagerAgent
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_GetIsBlocked
 
 // @f4 0x14252ec30
-namespace ns_MovementPathManagerAgentStaticAvoider_GetHadTimeToFindErrors {
 struct Getter {
     void* f00;
     void* f08;
@@ -551,10 +544,8 @@ struct Getter {
 unsigned char MovementPathManagerAgentStaticAvoider_GetHadTimeToFindErrors(Getter* self) {
     return self->value54;
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_GetHadTimeToFindErrors
 
 // @f4 0x14252ec40
-namespace ns_MovementPathManagerAgentStaticAvoider_ResetErrorTracker {
 extern const float fTotalTimePaddingC_uValue_str;  // the extra avoidance radius
 
 struct Owner {
@@ -575,10 +566,8 @@ void MovementPathManagerAgentStaticAvoider_ResetErrorTracker(char* base)
     MovementErrorTracker_Reset(base + 0x18, &position, fTotalTimePaddingC_uValue_str + *reinterpret_cast<float*>(base + 0x94));
     *reinterpret_cast<uint32_t*>(base + 0x98) = 0;
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_ResetErrorTracker
 
 // @f4 0x14252ec90
-namespace ns_MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure {
 struct Cls {
     void* vtable;
     uint8_t unk00[0x90];
@@ -593,7 +582,6 @@ extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls*
         self->unk98 = (flag == 0) ? 1 : 0;
     }
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure
 
 // @f4 0x14252ece0
 namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame {
@@ -1214,7 +1202,6 @@ uint32_t AppendInlineEntryOfSize24(uint8_t* fields) {
 }
 
 // @f4 0x14252f460
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear {
 // BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
@@ -1251,7 +1238,6 @@ void SmallArray_14252f460::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocato
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear
 
 // @f4 0x14252f4b0
 namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentStaticAvoider {
@@ -1286,7 +1272,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, M
 
 // @f4 0x14252f500
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1297,19 +1282,15 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider(void*, Move
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14252f520
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems
 
 // @f4 0x14252f530
-namespace ns_MovementErrorTracker_QBuffering {
 struct Getter14252f530 {
     void* f00;
     void* f08;
@@ -1324,7 +1305,6 @@ struct Getter14252f530 {
 unsigned char MovementErrorTracker_QBuffering(Getter14252f530* self) {
     return self->value34;
 }
-}   // namespace ns_MovementErrorTracker_QBuffering
 
 // @f4 0x14252f540
 namespace ns_MovementErrorTracker_QError {
@@ -1704,7 +1684,6 @@ void BSFixedString_dtor(void *object);
 void atexit_IMovementSetStaticAvoider_TypeString() { BSFixedString_dtor(&IMovementSetStaticAvoider_TypeString); }
 
 // @f4 0x142c02e60
-namespace ns_atexit_autoRegisterMovementPathManagerAgentStaticAvoider {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1714,7 +1693,6 @@ void atexit_autoRegisterMovementPathManagerAgentStaticAvoider()
 {
     autoRegisterMovementPathManagerAgentStaticAvoider = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPathManagerAgentStaticAvoider
 
 // @f4 0x142c02e70
 namespace ns_atexit_bStaticAvoidanceTriggerMovementBlockedSC {

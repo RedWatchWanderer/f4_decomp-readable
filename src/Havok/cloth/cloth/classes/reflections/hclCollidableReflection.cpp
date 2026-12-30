@@ -74,7 +74,6 @@ void** hclCollidable_ctor_hkFinishLoadedObjectFlag(void** apThis)
 }
 
 // @f4 0x142b0bf60
-namespace ns_init_hclCollidableClass {
 extern unsigned char hclCollidableClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclCollidableClass[];
@@ -85,7 +84,6 @@ void init_hclCollidableClass()
 {
     hkClass_ctor(hclCollidableClass, "hclCollidable", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hclCollidableClass_Members, 8, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hclCollidableClass
 
 // @f4 0x142b0bfd0
 extern const void* hclCollidableTypeInfo;

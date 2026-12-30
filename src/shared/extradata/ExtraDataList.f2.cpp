@@ -1223,7 +1223,6 @@ bool NiPoint3_operator_eq(const Vec3* a, const Vec3* b)
 }   // namespace ns_NiPoint3_operator_eq
 
 // @f4 0x1400ad200
-namespace ns_NiPoint3_operator_ne {
 struct Vec3Cmp {
     float x;
     float y;
@@ -1239,7 +1238,6 @@ bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* b)
 {
     return !equal3(*a, *b);
 }
-}   // namespace ns_NiPoint3_operator_ne
 
 // @f4 0x1400b32e0
 namespace ns_BGSAwakeSoundData_IsDefault {

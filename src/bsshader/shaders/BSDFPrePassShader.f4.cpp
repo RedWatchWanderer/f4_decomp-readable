@@ -22,11 +22,9 @@ SettingT<INISettingCollection> sCharGenBoneTintScanTexture("sCharGenBoneTintScan
 SettingT<INISettingCollection> fCharGenBoneTintScanTime("fCharGenBoneTintScanTime:Interface", 1.0f);
 
 // @f4 0x142c0a090
-namespace ns_atexit_fLODLandSpecPower {
 // src: PC_PDB_2019 0x142b4ccf0: fLODLandSpecPower. One definition, two functions: its dynamic initializer 0x142b4ccf0 and its atexit
 // destructor 0x142c0a090.
 SettingT<INISettingCollection> fLODLandSpecPower("fLODLandSpecPower:TerrainManager", 0.22f);
-}   // namespace ns_atexit_fLODLandSpecPower
 
 // @f4 0x142c0a0d0
 // src: PC_PDB_2019 0x142b4cd60: fLODLandSpecScale. One definition, two functions: its dynamic initializer 0x142b4cd60 and its atexit
@@ -34,11 +32,9 @@ SettingT<INISettingCollection> fLODLandSpecPower("fLODLandSpecPower:TerrainManag
 SettingT<INISettingCollection> fLODLandSpecScale("fLODLandSpecScale:TerrainManager", 0.06f);
 
 // @f4 0x142c0a110
-namespace ns_atexit_fPipboyScreenGlassDepth {
 // src: PC_PDB_2019 0x142b4cdd0: fPipboyScreenGlassDepth. One definition, two functions: its dynamic initializer 0x142b4cdd0 and its atexit
 // destructor 0x142c0a110.
 SettingT<INISettingCollection> fPipboyScreenGlassDepth("fPipboyScreenGlassDepth:Display", 0.4f);
-}   // namespace ns_atexit_fPipboyScreenGlassDepth
 
 // @f4 0x142c0a150
 // src: PC_PDB_2019 0x142b4ce40: fPipboyScreenGlassRefractStrength. One definition, two functions: its dynamic initializer 0x142b4ce40 and its atexit

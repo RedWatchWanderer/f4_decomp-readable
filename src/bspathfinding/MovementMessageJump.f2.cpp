@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142538c60
-namespace ns_MovementMessageJump_Execute {
 extern float real_3f800000;
 extern float fDropDownLedgeMaxXYJumpDistance_uValue_str;
 
@@ -114,4 +113,3 @@ bool MovementMessageJump_Execute(Message* self, const StateData& state, ActionDa
 
     return true;
 }
-}   // namespace ns_MovementMessageJump_Execute

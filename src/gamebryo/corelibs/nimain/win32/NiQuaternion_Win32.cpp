@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x141bc68c0
-namespace ns_NiQuaternion_Exp {
 // src: reasoned name unknown; kept as the placeholder.
 
 // A rotation quaternion: w, then the vector part.
@@ -40,7 +39,6 @@ Type Type::NiQuaternion_Exp(const Type& q)
         fCoeff = fSin / fAngle;
     return Type(fCos, fCoeff * q.m_fX, fCoeff * q.m_fY, fCoeff * q.m_fZ);
 }
-}   // namespace ns_NiQuaternion_Exp
 
 // @f4 0x142aef9c0
 extern "C" float real_3f758559;

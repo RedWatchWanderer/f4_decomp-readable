@@ -9166,7 +9166,6 @@ void Scaleform_GFx_FontDataCompactedSwf_GetGlyphBounds(void)
 }
 
 // @f4 0x14230ade0
-namespace ns_Scaleform_GFx_CompactedFont_GetGlyphCode_ArrayUnsafeLH_POD {
 struct Source
 {
     uint8_t unknown000[0x10];
@@ -9183,7 +9182,6 @@ uint32_t Scaleform_GFx_CompactedFont_GetGlyphCode(Source* object, uint32_t index
     uint32_t low = bytes[position];
     return (high << 8) | low;
 }
-}   // namespace ns_Scaleform_GFx_CompactedFont_GetGlyphCode_ArrayUnsafeLH_POD
 
 // @f4 0x14230af70
 namespace ns_Scaleform_GFx_FontData_GetGlyphHeight {
@@ -10677,7 +10675,6 @@ int Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD(const Record* rec
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD
 
 // @f4 0x14230bdd0
-namespace ns_Scaleform_GFx_FontData_GetPermanentGlyphShape {
 // Scaleform_GFx_FontData_GetPermanentGlyphShape: returns the entry at the index, or null when the index is out of range.
 
 struct IndexedEntries
@@ -10696,7 +10693,6 @@ void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int
     }
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_FontData_GetPermanentGlyphShape
 
 // @f4 0x14230bdf0
 namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape {
@@ -11360,7 +11356,6 @@ float Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale(const Object* object)
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale
 
 // @f4 0x14230c0e0
-namespace ns_Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayPagedLH_POD {
 struct ObjectWithWords {
   void *unk00;
   uint32_t unk08;
@@ -11372,7 +11367,6 @@ struct ObjectWithWords {
 int Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayPagedLH_POD(const ObjectWithWords *object) {
   return object->value10 - object->value0c;
 }
-}   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayPagedLH_POD
 
 // @f4 0x14230c0f0
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayUnsafeLH_POD {
@@ -11855,7 +11849,6 @@ bool Object::Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD()
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD
 
 // @f4 0x14230c2b0
-namespace ns_Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals {
 struct NamedRecord
 {
     char pad00[0x10];
@@ -11882,7 +11875,6 @@ bool Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals(void* owner, Name
         && record->id == other->id
         && record->kind == other->kind;
 }
-}   // namespace ns_Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals
 
 // @f4 0x14230c320
 namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayLH_POD {
@@ -15817,7 +15809,6 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourcePtr
 
 // @f4 0x142b244e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontResource {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -15833,7 +15824,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontResource()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontResource
 
 // @f4 0x142b24520
 void atexit_Scaleform_GFx_GFxSystemFontResourceKeyInterface_Instance();

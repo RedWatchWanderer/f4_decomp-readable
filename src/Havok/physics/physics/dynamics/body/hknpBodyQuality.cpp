@@ -5,7 +5,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1418eed00
-namespace ns_hknpBodyQuality_ctor {
 // src: PC_PDB_2019 0x1418eed00  hknpBodyQuality::hknpBodyQuality()
 struct hknpBodyQuality_ctor
 {
@@ -15,7 +14,6 @@ struct hknpBodyQuality_ctor
 hknpBodyQuality_ctor::hknpBodyQuality_ctor()
 {
 }
-}   // namespace ns_hknpBodyQuality_ctor
 
 // @f4 0x1418eed10
 extern "C" void hkString_memSet(void* self, int flags, int size);

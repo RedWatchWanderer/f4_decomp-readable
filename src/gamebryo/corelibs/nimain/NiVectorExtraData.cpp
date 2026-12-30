@@ -115,7 +115,6 @@ void NiVectorExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd7fb0
-namespace ns_NiVectorExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -175,7 +174,6 @@ void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value20);
     PairSaveBinary(stream, object->value24);
 }
-}   // namespace ns_NiVectorExtraData_SaveBinary
 
 // @f4 0x141bd8150
 namespace ns_NiVectorExtraData_ctor_float {

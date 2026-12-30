@@ -336,7 +336,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main()
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main
 
 // @f4 0x142a9f580
-namespace ns_init_Main_hDebugTextReference {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Main_hDebugTextReference;
 
@@ -344,7 +343,6 @@ void init_Main_hDebugTextReference()
 {
 	Main_hDebugTextReference = BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_init_Main_hDebugTextReference
 
 // @f4 0x142a9f590
 namespace ns_init_Main_sp3DMenuRoot {
@@ -483,7 +481,6 @@ void init_DEG_1_Main()
 }   // namespace ns_init_DEG_1_Main
 
 // @f4 0x142a9f6a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Main {
 extern unsigned char EmptyIdentifierSC_Main[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -491,10 +488,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Main()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Main, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Main
 
 // @f4 0x142a9f720
-namespace ns_init_NiParticleSDMObject_Main {
 extern unsigned char NiParticleSDMObject_Main[];
 void NiParticleSDM_ctor(void*);
 
@@ -502,7 +497,6 @@ void init_NiParticleSDMObject_Main()
 {
     NiParticleSDM_ctor(NiParticleSDMObject_Main);
 }
-}   // namespace ns_init_NiParticleSDMObject_Main
 
 // @f4 0x142aa03f0
 namespace ns_init_bPauseOnAltTab {
@@ -1128,7 +1122,6 @@ void init_bhkConvert_vHk2BSScaleSC_Main()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Main
 
 // @f4 0x142bd96b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1143,61 +1136,48 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main
 
 // @f4 0x142bd9710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main
 
 // @f4 0x142bd9720
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main
 
 // @f4 0x142bd9730
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main
 
 // @f4 0x142bd9740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main
 
 // @f4 0x142bd9750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main
 
 // @f4 0x142bd9760
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Main {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Main()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Main
 
 // @f4 0x142bd9770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main {
@@ -1598,14 +1578,12 @@ void DestroyComplexWatchRefsA()
 }   // namespace ns_atexit_ComplexWatchRefsA
 
 // @f4 0x142bd9a50
-namespace ns_atexit_PositionPlayerJob_JList {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PositionPlayerJob_JList;
 void BSJobs_JobList_dtor(void *object);
 
 void atexit_PositionPlayerJob_JList() { BSJobs_JobList_dtor(&PositionPlayerJob_JList); }
-}   // namespace ns_atexit_PositionPlayerJob_JList
 
 // @f4 0x142bda2e0
 namespace ns_atexit_bPauseOnAltTab {
@@ -1641,14 +1619,12 @@ void atexit_MainSinks_characterCollisionPlayerEventAdapter()
 }   // namespace ns_atexit_MainSinks_characterCollisionPlayerEventAdapter
 
 // @f4 0x142bda7b0
-namespace ns_atexit_Main_Swap_cullHA {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char cullHA;
 void HighActorCuller_dtor(void *object);
 
 void atexit_Main_Swap_cullHA() { HighActorCuller_dtor(&cullHA); }
-}   // namespace ns_atexit_Main_Swap_cullHA
 
 // @f4 0x142bda7c0
 namespace ns_atexit_dataHandlerPostBuildFileListSource {
@@ -1815,14 +1791,12 @@ void DestroyINISetting_iFileLogging_MESSAGES()
 }   // namespace ns_atexit_iFileLogging
 
 // @f4 0x142bdb1f0
-namespace ns_atexit_BSTSingletonImplicit_instance_StageEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTSingletonImplicit_StageEventSource_QInstance_instance;
 void BSTEventSource_MainStatus_StageEvent_dtor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_StageEventSource() { BSTEventSource_MainStatus_StageEvent_dtor(&BSTSingletonImplicit_StageEventSource_QInstance_instance); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_StageEventSource
 
 // @f4 0x142bdb200
 namespace ns_atexit_MainSinks_movementAvoidBoxManagerEventAdapter {

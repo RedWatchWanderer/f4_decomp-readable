@@ -275,7 +275,6 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
 }   // namespace ns_NiSequence_LinkObject
 
 // @f4 0x141c44f20
-namespace ns_NiSequence_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiSequence_RegisterStreamables(void)
@@ -283,7 +282,6 @@ void NiSequence_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiSequence_RegisterStreamables
 
 // @f4 0x141c44f30
 void NiObject_SaveBinary();
@@ -295,7 +293,6 @@ void NiSequence_SaveBinary(void)
 }
 
 // @f4 0x141c44f40
-namespace ns_NiSequence_IsEqual {
 void NiObject_IsEqual();
 
 void NiSequence_IsEqual(void)
@@ -303,7 +300,6 @@ void NiSequence_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_NiSequence_IsEqual
 
 // @f4 0x141c44f50
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1039,7 +1035,6 @@ const NiRTTI* NiSequence::GetRTTI() const
 }   // namespace ns_NiSequence_GetRTTI
 
 // @f4 0x141c45cc0
-namespace ns_NiTArray_GetSize_NiTransformController {
 // Stand-in for the object that owns a pointer array and a 16-bit element count.
 class Unk {
 public:
@@ -1058,7 +1053,6 @@ unsigned short Unk::NiTArray_GetSize_NiTransformController()
 {
     return unk12;
 }
-}   // namespace ns_NiTArray_GetSize_NiTransformController
 
 // @f4 0x141c45cd0
 namespace ns_NiTArray_char_NiTMallocInterface_char_RemoveAt {

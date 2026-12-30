@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141e27370
-namespace ns_hclCopyVerticesOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_TtCopy_vertices[];
 extern const char str_Et[];
@@ -86,4 +85,3 @@ hkResult hclCopyVerticesOperator::executeCpu(const hclBuffer& input, const hclBu
         return _execute_simd_P(input, output);
     return _execute_float_P(input, output);
 }
-}   // namespace ns_hclCopyVerticesOperator_executeCpu

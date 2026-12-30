@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141dd76e0
-namespace ns_hknpBSShapeCodec_decode {
 struct Object;
 struct Object2;
 struct Object3;
@@ -84,4 +83,3 @@ void hknpBSShapeCodec_decode(void* apArg1, unsigned short apArg2, void* apArg3, 
         apArg9->m8 = apArg8->m18;
     }
 }
-}   // namespace ns_hknpBSShapeCodec_decode

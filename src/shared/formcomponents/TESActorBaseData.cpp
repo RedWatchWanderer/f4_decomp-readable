@@ -96,7 +96,6 @@ int TESActorBaseData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
 }   // namespace ns_TESActorBaseData_lambda_b4f61d57_operator_call
 
 // @f4 0x140147e60
-namespace ns_TESActorBaseData_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -121,7 +120,6 @@ int TESActorBaseData_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unus
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_TESActorBaseData_lambda_8070c6ed_operator_call
 
 // @f4 0x140147ea0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -609,7 +607,6 @@ uint32_t ShiftRightWordAt16ByF(const uint16_t* fields) {
 }   // namespace ns_TESActorBaseData_QCopiedTemplate
 
 // @f4 0x140148800
-namespace ns_TESActorBaseData_SetCopiedTemplate {
 struct FlaggedRecord
 {
     const void* dispatch;
@@ -627,7 +624,6 @@ void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool enabled)
     else
         record->flags &= static_cast<uint16_t>(~enabledMask);
 }
-}   // namespace ns_TESActorBaseData_SetCopiedTemplate
 
 // @f4 0x140148820
 namespace ns_TESActorBaseData_SetTemplateUseFlag {
@@ -654,7 +650,6 @@ void TESActorBaseData_SetTemplateUseFlag_Object::TESActorBaseData_SetTemplateUse
 }   // namespace ns_TESActorBaseData_SetTemplateUseFlag
 
 // @f4 0x140148850
-namespace ns_TESActorBaseData_GetTemplateUseFlag {
 // Reasoned: whether the given flag (0x16) is set; a negative index counts as set.
 struct TESActorBaseData_GetTemplateUseFlag_Object
 {
@@ -670,7 +665,6 @@ bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUse
         return (flags & (uint16_t)(1 << index)) ? true : false;
     return true;
 }
-}   // namespace ns_TESActorBaseData_GetTemplateUseFlag
 
 // @f4 0x140148880
 namespace ns_TESActorBaseData_QBaseTemplateForm {
@@ -911,7 +905,6 @@ bool TESActorBaseData_GetUsesTemplate_Obj::TESActorBaseData_GetUsesTemplate()
 }   // namespace ns_TESActorBaseData_GetUsesTemplate
 
 // @f4 0x140148ae0
-namespace ns_TESActorBaseData_IsTemplateLeveled {
 // Attached object; only its type byte is read.
 struct AttachedObject
 {
@@ -956,7 +949,6 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
     }
     return false;
 }
-}   // namespace ns_TESActorBaseData_IsTemplateLeveled
 
 // @f4 0x140148b50
 namespace ns_TESActorBaseData_ShouldCalcLegendary {
@@ -1267,7 +1259,6 @@ Form* TemplatedForm::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(int32
 }   // namespace ns_TESActorBaseData_GetLeveledTemplateForFlagInHierarchy
 
 // @f4 0x140149700
-namespace ns_TESActorBaseData_SetFlags {
 // The record that holds the part at 0x68 (virtual 0x68).
 class TESActorBaseData_SetFlags_Outer
 {
@@ -1301,7 +1292,6 @@ void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t va
     if (outer)
         outer->Notify(2);
 }
-}   // namespace ns_TESActorBaseData_SetFlags
 
 // @f4 0x140149720
 namespace ns_TESActorBaseData_SetFlagBit {
@@ -1458,7 +1448,6 @@ void SetFormComponentWord7(void *component, uint16_t value) {
 }   // namespace ns_TESActorBaseData_SetLevel
 
 // @f4 0x140149890
-namespace ns_TESActorBaseData_SetCalcLevelMin {
 // src: reasoned — updates a component word and marks its containing form
 // changed.
 void SetFormComponentWord8(void *component, uint16_t value) {
@@ -1471,7 +1460,6 @@ void SetFormComponentWord8(void *component, uint16_t value) {
     methods[13](form, 2);
   }
 }
-}   // namespace ns_TESActorBaseData_SetCalcLevelMin
 
 // @f4 0x1401498b0
 namespace ns_TESActorBaseData_SetCalcLevelMax {
@@ -1490,7 +1478,6 @@ void SetFormComponentWord9(void *component, uint16_t value) {
 }   // namespace ns_TESActorBaseData_SetCalcLevelMax
 
 // @f4 0x1401498d0
-namespace ns_TESActorBaseData_SetBaseDisposition {
 // src: reasoned — updates a component word and marks its containing form
 // changed.
 void SetFormComponentWord10(void *component, uint16_t value) {
@@ -1503,7 +1490,6 @@ void SetFormComponentWord10(void *component, uint16_t value) {
     methods[13](form, 2);
   }
 }
-}   // namespace ns_TESActorBaseData_SetBaseDisposition
 
 // @f4 0x1401498f0
 namespace ns_TESActorBaseData_SetXPValueOffset {
@@ -1711,12 +1697,10 @@ uint8_t ObjectByteTable::TESActorBaseData_GetFactionRank( TargetObject* target, 
 }   // namespace ns_TESActorBaseData_GetFactionRank
 
 // @f4 0x140149c80
-namespace ns_TESActorBaseData_SetVoiceType {
 void TESActorBaseData_SetVoiceType(unsigned char* object, uint64_t value)
 {
     *reinterpret_cast<uint64_t*>(object + 0x28) = value;
 }
-}   // namespace ns_TESActorBaseData_SetVoiceType
 
 // @f4 0x140149c90
 namespace ns_TESActorBaseData_AddFormChange {
@@ -1754,7 +1738,6 @@ void TESActorBaseData_AddFormChange(TESActorBaseData_AddFormChange_Inner* part)
 }   // namespace ns_TESActorBaseData_AddFormChange
 
 // @f4 0x140149cb0
-namespace ns_TESActorBaseData_RemoveFormChange {
 // The record that holds the part at 0x68 (virtual 0x70).
 class TESActorBaseData_RemoveFormChange_Outer
 {
@@ -1787,7 +1770,6 @@ void TESActorBaseData_RemoveFormChange(TESActorBaseData_RemoveFormChange_Inner* 
             outer->Run();
     }
 }
-}   // namespace ns_TESActorBaseData_RemoveFormChange
 
 // @f4 0x140149cd0
 namespace ns_TESActorBaseData_AddChangeFlags {
@@ -2083,7 +2065,6 @@ bool TESActorBaseData_IsInFaction(Table* self, uint64_t key)
 }   // namespace ns_TESActorBaseData_IsInFaction
 
 // @f4 0x14014a230
-namespace ns_TESActorBaseData_ClearFactions {
 // The thread-local state word at .tls offset 0x9c0.  src: data in the executable
 extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
 
@@ -2112,7 +2093,6 @@ void TESActorBaseData_ClearFactions(GuardObject* self)
 
     etMemContextS = state.m_uSaved;
 }
-}   // namespace ns_TESActorBaseData_ClearFactions
 
 // @f4 0x14014a270
 namespace ns_TESActorBaseData_CopyFactions {
@@ -2556,7 +2536,6 @@ bool BSTArray_CopyTo_FACTION_RANK(const Unknown_Array* source, Unknown_Array* ta
 }   // namespace ns_BSTArray_CopyTo_FACTION_RANK
 
 // @f4 0x14014ab00
-namespace ns_Find_TESFaction {
 uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x408);
@@ -2571,7 +2550,6 @@ uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_TESFaction
 
 // @f4 0x14014ab60
 namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction {
@@ -2717,7 +2695,6 @@ bool IsInArray_TESFaction(uint8_t* arr, const uint64_t* key)
 }   // namespace ns_IsInArray_TESFaction
 
 // @f4 0x14014ad30
-namespace ns_IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction {
 bool IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(uint8_t* arr, const uint64_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 1032);
@@ -2732,7 +2709,6 @@ bool IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(uint8_t* ar
     }
     return idx != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction
 
 // @f4 0x14014ada0
 namespace ns_BSTScatterTableBase_KillTable_TESLevCharacter {
@@ -3811,7 +3787,6 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ClearValue()
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ClearValue
 
 // @f4 0x14014bbb0
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESLevCharacter {
 void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -3824,7 +3799,6 @@ void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apArg1, void* ap
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESLevCharacter
 
 // @f4 0x14014bbd0
 namespace ns_TESActorBaseData_CopyFromTemplateForms {
@@ -4092,7 +4066,6 @@ bool BSTScatterTableBase_GetAtImpl_TESLevCharacter(HashTable *table, const void 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESLevCharacter
 
 // @f4 0x14014bf00
-namespace ns_TESActorBaseData_GetInvulnerable {
 // Reasoned: the top bit of the word at 0x08.
 struct TESActorBaseData_GetInvulnerable_Object
 {
@@ -4106,7 +4079,6 @@ bool TESActorBaseData_GetInvulnerable_Object::TESActorBaseData_GetInvulnerable()
 {
     return (flags & (int32_t)0x80000000) != 0;
 }
-}   // namespace ns_TESActorBaseData_GetInvulnerable
 
 // @f4 0x14014bf10
 namespace ns_TESActorBaseData_GetIsGhost {
@@ -4313,12 +4285,10 @@ void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevCharacter
 
 // @f4 0x14014c150
-namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_QAllocSize {
 int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_QAllocSize(int* record)
 {
     return record[2];
 }
-}   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x14014c160
 namespace ns_BSTSmallArrayHeapAllocator_1024_QAllocSize {
@@ -4370,7 +4340,6 @@ void* Cls::BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2()
 }   // namespace ns_BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2
 
 // @f4 0x14014c1b0
-namespace ns_TESActorBaseData_QCalcForAllTemplates {
 struct Record
 {
     unsigned __int64 unk00;
@@ -4381,7 +4350,6 @@ unsigned char TESActorBaseData_QCalcForAllTemplates(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESActorBaseData_QCalcForAllTemplates
 
 // @f4 0x14014c1c0
 namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QKey {
@@ -4392,13 +4360,11 @@ void* BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QKey(void* owner)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QKey
 
 // @f4 0x14014c1d0
-namespace ns_BSTScatterTableEntry_QKey_TESLevCharacter {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_TESLevCharacter(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESLevCharacter
 
 // @f4 0x14014c1e0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLevCharacter {
@@ -4653,7 +4619,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
 
 // @f4 0x14014c800
-namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetValue {
 // src: RTTI vtable NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm slot 3
 
 struct NiTMapItemStore
@@ -4668,7 +4633,6 @@ void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* 
     item->value = value;
     item->flag = flag;
 }
-}   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetValue
 
 // @f4 0x1429ab260
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData {
@@ -4901,7 +4865,6 @@ void init_DEG_1_TESActorBaseData()
 }   // namespace ns_init_DEG_1_TESActorBaseData
 
 // @f4 0x1429ab540
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBaseData {
 extern unsigned char EmptyIdentifierSC_TESActorBaseData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4909,7 +4872,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBaseData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActorBaseData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBaseData
 
 // @f4 0x1429ab550
 namespace ns_init_FallBackLeveledActorBase {

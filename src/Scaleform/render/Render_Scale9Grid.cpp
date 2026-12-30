@@ -505,7 +505,6 @@ void Scale9GridInfo::Compute()
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_Compute
 
 // @f4 0x14236c210
-namespace ns_Scaleform_Render_Scale9GridInfo_GetScale {
 struct SampleAxes {
     float x[4];
     float y[4];
@@ -523,7 +522,6 @@ float Scaleform_Render_Scale9GridInfo_GetScale(const SampleAxes* samples)
     }
     return total / 9.0f;
 }
-}   // namespace ns_Scaleform_Render_Scale9GridInfo_GetScale
 
 // @f4 0x14236c520
 namespace ns_Scaleform_Render_Scale9GridInfo_GetXScale {
@@ -631,7 +629,6 @@ float Scale9GridInfo::GetYScale() const
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_GetYScale
 
 // @f4 0x14236c630
-namespace ns_Scaleform_Render_Scale9GridData_MakeMeshKey {
 struct Object;
 struct Arg1;
 
@@ -696,7 +693,6 @@ void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
 	unsigned int u4c2 = apThis->u4c;
 	apArg1->u30 = u4c2;
 }
-}   // namespace ns_Scaleform_Render_Scale9GridData_MakeMeshKey
 
 // @f4 0x14236c6a0
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_PushBack {
@@ -1105,7 +1101,6 @@ void Scale9GridTess::addCorner(TmpVertices& ver, const float* c, float x, float 
 }   // namespace ns_Scaleform_Render_Scale9GridTess_addCorner
 
 // @f4 0x14236cf00
-namespace ns_Scaleform_Render_Scale9GridTess_addVertex {
 // One four-component entry in the destination list.
 struct Entry
 {
@@ -1151,7 +1146,6 @@ extern "C" void Scaleform_Render_Scale9GridTess_addVertex(Self* self, Other* oth
     entry->w = w;
     ++self->count;
 }
-}   // namespace ns_Scaleform_Render_Scale9GridTess_addVertex
 
 // @f4 0x14236cf90
 namespace ns_Scaleform_Render_Scale9GridTess_addVertices {

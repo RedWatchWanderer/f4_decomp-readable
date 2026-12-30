@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c76ee0
-namespace ns_NiPSysPositionModifier_ctor_char {
 struct Object;
 
 class BSFixedString
@@ -28,4 +27,3 @@ Object* NiPSysPositionModifier_ctor_char(Object* apThis, const char* apArg1)
 	apThis->pVtable = NiPSysPositionModifier_vftable;
 	return apThis;
 }
-}   // namespace ns_NiPSysPositionModifier_ctor_char

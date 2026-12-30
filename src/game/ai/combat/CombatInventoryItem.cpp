@@ -101,7 +101,6 @@ bool CombatInventoryItem_lambda_4b841932_operator_call(void* context, Entry** it
 }   // namespace ns_CombatInventoryItem_lambda_4b841932_operator_call
 
 // @f4 0x14104d8b0
-namespace ns_CombatInventoryItemSlot_GetSlotCount {
 struct CombatInventoryItemSlot_GetSlotCount_Object;
 uint32_t BGSEquipSlot_GetBaseSlotCount(CombatInventoryItemSlot_GetSlotCount_Object* object);
 
@@ -116,10 +115,8 @@ uint32_t CombatInventoryItemSlot_GetSlotCount_Ref::CombatInventoryItemSlot_GetSl
 {
     return object ? BGSEquipSlot_GetBaseSlotCount(object) : 0;
 }
-}   // namespace ns_CombatInventoryItemSlot_GetSlotCount
 
 // @f4 0x14104d8d0
-namespace ns_CombatInventoryItemSlot_GetSlotIndex {
 struct CombatInventoryItemSlot_GetSlotIndex_Object;
 uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* object, CombatInventoryItemSlot_GetSlotIndex_Object* other);
 
@@ -137,7 +134,6 @@ uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSl
         return BGSEquipSlot_GetBaseSlotIndex(o, other);
     return 0;
 }
-}   // namespace ns_CombatInventoryItemSlot_GetSlotIndex
 
 // @f4 0x14104d8f0
 namespace ns_CombatInventoryItemSlot_SaveGame {
@@ -245,7 +241,6 @@ uint64_t * CombatInventoryItem_ctor(uint64_t *self,int64_t arItem)
 }   // namespace ns_CombatInventoryItem_ctor
 
 // @f4 0x14104db20
-namespace ns_CombatInventoryItem_Initialize {
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -359,34 +354,26 @@ uint32_t CombatInventoryItem_Initialize(uint64_t self, uint64_t arSlot)
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult4) << 12));
     return (static_cast<uint32_t>(callResult4) << 12);
 }
-}   // namespace ns_CombatInventoryItem_Initialize
 
 // @f4 0x14104dbb0
-namespace ns_CombatInventoryItem_GetMinRange {
 float CombatInventoryItem_GetMinRange()
 {
     return 0.0f;
 }
-}   // namespace ns_CombatInventoryItem_GetMinRange
 
 // @f4 0x14104dbc0
-namespace ns_CombatInventoryItem_GetMaxRange {
 float CombatInventoryItem_GetMaxRange()
 {
     return 0.0f;
 }
-}   // namespace ns_CombatInventoryItem_GetMaxRange
 
 // @f4 0x14104dbd0
-namespace ns_CombatInventoryItem_GetOptimalRange {
 float CombatInventoryItem_GetOptimalRange()
 {
     return 0.0f;
 }
-}   // namespace ns_CombatInventoryItem_GetOptimalRange
 
 // @f4 0x14104dbe0
-namespace ns_CombatInventoryItem_GetEquipRange {
 extern "C" float real_7f7fffff;
 
 // src: reasoned — getter for a global float
@@ -394,10 +381,8 @@ float CombatInventoryItem_GetEquipRange()
 {
     return real_7f7fffff;
 }
-}   // namespace ns_CombatInventoryItem_GetEquipRange
 
 // @f4 0x14104dbf0
-namespace ns_CombatInventoryItem_GetMinEquipTime {
 extern "C" {
     extern void* pCombatInventoryItemMinEquipTimeArray[];
 }
@@ -418,7 +403,6 @@ float CombatInventoryItem_GetMinEquipTime(void* rcx) {
     Target* target = (Target*)ptr;
     return target->val;
 }
-}   // namespace ns_CombatInventoryItem_GetMinEquipTime
 
 // @f4 0x14104dc20
 namespace ns_CombatInventoryItem_CheckBusy {
@@ -431,14 +415,12 @@ bool CombatInventoryItem_CheckBusy(const CombatInventoryItem*)
 }   // namespace ns_CombatInventoryItem_CheckBusy
 
 // @f4 0x14104dc30
-namespace ns_CombatInventoryItem_CheckShouldEquip {
 uint8_t CombatController_IsFleeing(void*);
 
 bool CombatInventoryItem_CheckShouldEquip(void*, void* object)
 {
     return CombatController_IsFleeing(object) == 0;
 }
-}   // namespace ns_CombatInventoryItem_CheckShouldEquip
 
 // @f4 0x14104dc50
 namespace ns_CombatInventoryItem_GetResource {
@@ -1632,7 +1614,6 @@ uint32_t CombatInventoryItemMelee::GetCategory()
 }   // namespace ns_CombatInventoryItemMelee_GetCategory
 
 // @f4 0x14104e7a0
-namespace ns_CombatInventoryItemRanged_QAmmo {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1647,7 +1628,6 @@ struct UnkObject {
 void* CombatInventoryItemRanged_QAmmo(UnkObject* self) {
     return self->unk38;
 }
-}   // namespace ns_CombatInventoryItemRanged_QAmmo
 
 // @f4 0x14104e7b0
 namespace ns_CombatInventoryItemRanged_GetMinRange {
@@ -1678,7 +1658,6 @@ float CombatInventoryItemRanged_GetMaxRange(Self* self)
 }   // namespace ns_CombatInventoryItemRanged_GetMaxRange
 
 // @f4 0x14104e7d0
-namespace ns_CombatInventoryItemRanged_GetOptimalRange {
 struct C {
     long long unk00;
     long long unk08;
@@ -1696,10 +1675,8 @@ float CombatInventoryItemRanged_GetOptimalRange(C* self)
 {
     return self->unk48;
 }
-}   // namespace ns_CombatInventoryItemRanged_GetOptimalRange
 
 // @f4 0x14104e7e0
-namespace ns_CombatInventoryItemRanged_GetEquipRange {
 // The object whose float at 0x44 is read.
 struct FloatHolder
 {
@@ -1719,7 +1696,6 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
 {
     return self->value;
 }
-}   // namespace ns_CombatInventoryItemRanged_GetEquipRange
 
 // @f4 0x14104e7f0
 namespace ns_CombatInventoryItemRanged_CalculateScore {
@@ -2068,7 +2044,6 @@ unsigned int CombatInventoryItemRanged_GetType(const CombatInventoryItemRanged*)
 }   // namespace ns_CombatInventoryItemRanged_GetType
 
 // @f4 0x14104ed80
-namespace ns_CombatInventoryItemRanged_GetEquipType {
 extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t auiSlotIndex)
 {
     if (auiSlotIndex == 0)
@@ -2081,7 +2056,6 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
     }
     return 0;
 }
-}   // namespace ns_CombatInventoryItemRanged_GetEquipType
 
 // @f4 0x14104eda0
 namespace ns_CombatInventoryItemRanged_GetCategory {
@@ -2245,7 +2219,6 @@ Object* CombatInventoryItemGrenade_ctor_BGSObjectInstance(Object* apThis, unsign
 }   // namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance
 
 // @f4 0x14104f040
-namespace ns_CombatInventoryItemGrenade_GetEquipRange {
 // Returns the global base value plus the object's +0x44 offset.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -2262,7 +2235,6 @@ float Object14104f040::CombatInventoryItemGrenade_GetEquipRange()
 {
     return fCombatInventoryGrenadeEquipRange_uValue_str + offset;
 }
-}   // namespace ns_CombatInventoryItemGrenade_GetEquipRange
 
 // @f4 0x14104f060
 namespace ns_CombatInventoryItemGrenade_Clone {
@@ -2387,7 +2359,6 @@ void* CombatInventoryItemShield_ctor_BGSObjectInstance(Object* apArg1, void* apA
 }   // namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance
 
 // @f4 0x14104f1f0
-namespace ns_CombatInventoryItemShield_GetMaxRange {
 struct Self14104f1f0 {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float value;
@@ -2398,7 +2369,6 @@ float CombatInventoryItemShield_GetMaxRange(Self14104f1f0* self)
 {
     return self->value;
 }
-}   // namespace ns_CombatInventoryItemShield_GetMaxRange
 
 // @f4 0x14104f200
 namespace ns_CombatInventoryItemShield_GetOptimalRange {
@@ -2969,7 +2939,6 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(Object* apArg1, void* apArg
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
 // @f4 0x14104f760
-namespace ns_CombatInventoryItemOneHandedBlock_CalculateScore {
 struct Self14104f760 {
     void* f000; void* f008; void* f010; void* f018;
     float value;
@@ -2980,7 +2949,6 @@ float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
 {
     return self->value;
 }
-}   // namespace ns_CombatInventoryItemOneHandedBlock_CalculateScore
 
 // @f4 0x14104f770
 namespace ns_CombatInventoryItemOneHandedBlock_Clone {
@@ -4240,7 +4208,6 @@ bool LocalCombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatCon
 }   // namespace ns_CombatInventoryItemMagic_CheckBusy
 
 // @f4 0x141050640
-namespace ns_CombatInventoryItemMagic_IsValid {
 // Reasoned: whether both objects (0x10, 0x38) are set.
 struct CombatInventoryItemMagic_IsValid_Object
 {
@@ -4258,7 +4225,6 @@ bool CombatInventoryItemMagic_IsValid_Object::CombatInventoryItemMagic_IsValid()
         return true;
     return false;
 }
-}   // namespace ns_CombatInventoryItemMagic_IsValid
 
 // @f4 0x141050660
 namespace ns_CombatInventoryItemMagic_SaveGame {
@@ -4474,7 +4440,6 @@ unsigned int CombatInventoryItemMagic_GetType(const CombatInventoryItemMagic*)
 }   // namespace ns_CombatInventoryItemMagic_GetType
 
 // @f4 0x141050880
-namespace ns_CombatInventoryItemMagic_GetEquipType {
 uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -4489,7 +4454,6 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
     return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
 }
-}   // namespace ns_CombatInventoryItemMagic_GetEquipType
 
 // @f4 0x1410508b0
 namespace ns_CombatInventoryItemStaff_GetMagic {
@@ -4576,13 +4540,11 @@ CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
 }   // namespace ns_CombatInventoryItemScroll_GetType
 
 // @f4 0x141050950
-namespace ns_CombatInventoryItem_lambda_8c7ba30d_ctor {
 unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_CombatInventoryItem_lambda_8c7ba30d_ctor
 
 // @f4 0x141050960
 namespace ns_CombatInventoryItem_lambda_8c7ba30d_operator_call {
@@ -4825,7 +4787,6 @@ uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form**
 }   // namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call
 
 // @f4 0x141050ee0
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(void* element, void* first, void* second);
 
@@ -4839,10 +4800,8 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96
 
 // @f4 0x141050f60
-namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817 {
 struct SearchTreeNode;
 
 // A pointer walk over a node array.
@@ -4894,7 +4853,6 @@ int SearchTreeNode_FindValue(SearchTreeNode* node, void* context, SearchTreeKey*
     }
     return node->value != (*key)->value;
 }
-}   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817
 
 // @f4 0x141051030
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor {
@@ -9396,7 +9354,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjec
 
 // @f4 0x1410536f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9407,12 +9364,10 @@ void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053710
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9423,12 +9378,10 @@ void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053730
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9439,12 +9392,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatOb
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053750
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9455,12 +9406,10 @@ void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053770
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9471,12 +9420,10 @@ void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053790
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9487,12 +9434,10 @@ void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410537b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9503,7 +9448,6 @@ void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410537d0
@@ -9726,7 +9670,6 @@ void init_DEG_1_CombatInventoryItem()
 }   // namespace ns_init_DEG_1_CombatInventoryItem
 
 // @f4 0x142ab92b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem {
 extern unsigned char EmptyIdentifierSC_CombatInventoryItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9734,7 +9677,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatInventoryItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem
 
 // @f4 0x142ab92c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventoryItem {
@@ -9933,7 +9875,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem
 
 // @f4 0x142bea5b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -9948,7 +9889,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem
 
 // @f4 0x142bea610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {

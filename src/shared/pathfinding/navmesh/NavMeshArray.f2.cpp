@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14074baa0
-namespace ns_NavMeshArray_FindClosestNavmeshAndTriangleForPoint {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -131,4 +130,3 @@ bool NavMeshArray::FindClosestNavmeshAndTriangleForPoint(
   NavMeshArray_ArrayAccessLock.BSReadWriteLock_UnlockRead();
   return found;
 }
-}   // namespace ns_NavMeshArray_FindClosestNavmeshAndTriangleForPoint

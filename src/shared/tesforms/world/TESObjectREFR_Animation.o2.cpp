@@ -202,7 +202,6 @@ uint32_t BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_Add_BSActive
 }   // namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent
 
 // @f4 0x1404335f0
-namespace ns_BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -219,7 +218,6 @@ uint32_t BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent(BhkNPCollisionOb
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent
 
 // @f4 0x1404338f0
 namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink {

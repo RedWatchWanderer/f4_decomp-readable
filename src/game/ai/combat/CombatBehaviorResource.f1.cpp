@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1410c6370
-namespace ns_CombatBehaviorAcquireResource_dtor {
 // CombatBehaviorAcquireResource_dtor: releases the two references held by the owner and reports
 // one of them to the global tracking state.  // src: reasoned name
 
@@ -44,4 +43,3 @@ void CombatBehaviorAcquireResource_dtor(Owner* self)
             resource->release();
     }
 }
-}   // namespace ns_CombatBehaviorAcquireResource_dtor

@@ -48,7 +48,6 @@ void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, Stream* stream)
 }   // namespace ns_BSNavmeshEdgeExtraInfo_Read
 
 // @f4 0x14255b0f0
-namespace ns_BSNavmeshEdgeExtraInfo_FixupNumericID {
 struct Object;
 
 struct Object
@@ -63,4 +62,3 @@ void BSNavmeshEdgeExtraInfo_FixupNumericID(Object* apArg1)
 {
     BSNavmeshTriangleEdgePortal_FixupNumericID(&apArg1->m4);
 }
-}   // namespace ns_BSNavmeshEdgeExtraInfo_FixupNumericID

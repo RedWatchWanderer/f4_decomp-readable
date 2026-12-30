@@ -119,7 +119,6 @@ ReferenceRequest* ReferenceRequest::OpenContainerMenuEventData_ctor(ObjectRefere
 }   // namespace ns_OpenContainerMenuEventData_ctor
 
 // @f4 0x1412636e0
-namespace ns_OpenContainerMenuMessage_ctor {
 void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
@@ -136,10 +135,8 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
     *reinterpret_cast<uint8_t*>((self + 0x20)) = v4;
     return self;
 }
-}   // namespace ns_OpenContainerMenuMessage_ctor
 
 // @f4 0x141263730
-namespace ns_OpenContainerMenuMessage_GetContainerMenuEventData {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
 {
@@ -147,7 +144,6 @@ char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
     char* r2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
     return (r2 + 0x18);
 }
-}   // namespace ns_OpenContainerMenuMessage_GetContainerMenuEventData
 
 // @f4 0x141263850
 namespace ns_ContainerMenu_dtor {
@@ -581,7 +577,6 @@ int32_t ContainerMenu_lambda_70d75085_operator_call(void** owner)
 }   // namespace ns_ContainerMenu_lambda_70d75085_operator_call
 
 // @f4 0x141266da0
-namespace ns_ContainerMenu_lambda_5d929b74_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -601,10 +596,8 @@ int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_ContainerMenu_lambda_5d929b74_operator_call
 
 // @f4 0x141266dd0
-namespace ns_ContainerMenu_lambda_5d929b74_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -624,7 +617,6 @@ int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_ContainerMenu_lambda_5d929b74_helper_func_cdecl
 
 // @f4 0x141266e20
 namespace ns_ContainerMenu_lambda_6085cf3e_operator_call {
@@ -1649,7 +1641,6 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int auiArg1, 
 }   // namespace ns_BSTArray_Add_nsContainerMenu
 
 // @f4 0x141268090
-namespace ns_FindFirstGreaterEqualSorted_lambda_77cf2765 {
 struct SortItem { char pad[0x24]; uint8_t flags; };
 
 struct SmallArrayU32 {
@@ -1695,7 +1686,6 @@ uint32_t FindFirstGreaterEqualSorted_lambda_77cf2765(const SmallArrayU32& arArra
 {
     return SearchImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_lambda_77cf2765
 
 // @f4 0x141268120
 namespace ns_BSTArray_ForEach_lambda_22f1914c {
@@ -1823,7 +1813,6 @@ int BSTArray_ForEach_lambda_688e2d4c(const Utf16String* source, Handler* const& 
 }   // namespace ns_BSTArray_ForEach_lambda_688e2d4c
 
 // @f4 0x141268290
-namespace ns_BSTArray_ForEach_lambda_93da2d36 {
 // src: reasoned name. One 0x20-byte entry of the walked array.
 struct WalkedEntry20 {
     char bytes[0x20];
@@ -1863,7 +1852,6 @@ uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_93da2d36
 
 // @f4 0x141268430
 namespace ns_BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector {
@@ -2336,7 +2324,6 @@ int List::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target*
 }   // namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector
 
 // @f4 0x141268af0
-namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
@@ -2358,10 +2345,8 @@ bool PointerArrayHolder::IsInArray_TESQuest_BSScrapArrayAllocator(void* const& i
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator
 
 // @f4 0x141268b50
-namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator_TESQuest {
 struct Listener;
 
 struct ListenerArray
@@ -2391,7 +2376,6 @@ bool ListenerArray::IsInArray_TESQuest_BSScrapArrayAllocator_TESQuest(Listener* 
     }
     return found != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator_TESQuest
 
 // @f4 0x141268bb0
 namespace ns_BSTGlobalEvent_Notify_OpenContainerMenuEventData {
@@ -2532,7 +2516,6 @@ void** BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu(void** apTh
 }   // namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu
 
 // @f4 0x141268d80
-namespace ns_BSTArray_ctor_nsContainerMenu {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2545,7 +2528,6 @@ void* BSTArray_ctor_nsContainerMenu(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_nsContainerMenu
 
 // @f4 0x141268da0
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_ContainerMenu {
@@ -2756,7 +2738,6 @@ uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(char* arg0, char* 
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack
 
 // @f4 0x141269250
-namespace ns_nsContainerMenu_CanPickPocketAliasChecker_operator_call {
 struct nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data
 {
     uint8_t  unk00[0x1c];
@@ -2780,7 +2761,6 @@ uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsConta
     clear = data->IsBit21() ? false : true;
     return clear ? 1 : 0;
 }
-}   // namespace ns_nsContainerMenu_CanPickPocketAliasChecker_operator_call
 
 // @f4 0x141269270
 char* InterfaceStrings_QContainerMenu();
@@ -3265,7 +3245,6 @@ void init_DEG_1_ContainerMenu()
 }   // namespace ns_init_DEG_1_ContainerMenu
 
 // @f4 0x142ac7920
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu {
 extern unsigned char EmptyIdentifierSC_ContainerMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3273,7 +3252,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ContainerMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu
 
 // @f4 0x142ac7930
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenu {
@@ -3445,7 +3423,6 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf0fd0
-namespace ns_atexit_fPackratRatio {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3462,7 +3439,6 @@ void DestroyINISetting_fPackratRatio_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPackratRatio));
 	Setting_dtor(&fPackratRatio);
 }
-}   // namespace ns_atexit_fPackratRatio
 
 // @f4 0x142bf1010
 namespace ns_atexit_nsContainerMenu_strSwitchLeft {

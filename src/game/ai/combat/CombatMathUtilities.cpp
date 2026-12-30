@@ -379,7 +379,6 @@ bool CombatMathUtilities_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule,
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere
 
 // @f4 0x1408c53a0
-namespace ns_CombatMathUtilities_CheckIntersection_Capsule {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -388,7 +387,6 @@ bool CombatMathUtilities_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, C
     float radius = capsuleFirst->radius + capsuleSecond->radius;
     return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule
 
 // @f4 0x1408c53e0
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule {
@@ -553,7 +551,6 @@ bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* shape, Sphere
 }
 
 // @f4 0x1408c55c0
-namespace ns_CombatMathUtilities_CheckIntersection_AABB_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -562,7 +559,6 @@ bool CombatMathUtilities_CheckIntersection_AABB_Sphere(const void* shape, Sphere
     float radius = sphere->radius;
     return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Sphere
 
 // @f4 0x1408c5650
 namespace ns_CombatMathUtilities_CheckIntersection_Box_Point {
@@ -653,7 +649,6 @@ bool CheckIntersection(const Box& arBox, const Point& arPoint) {
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_Point
 
 // @f4 0x1408c5730
-namespace ns_CombatMathUtilities_CheckIntersection_Box_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -662,7 +657,6 @@ bool CombatMathUtilities_CheckIntersection_Box_Sphere(const void* shape, SphereS
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
     return distanceSquared <= sphere->radius * sphere->radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_Sphere
 
 // @f4 0x1408c5e00
 namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3 {
@@ -708,7 +702,6 @@ extern "C" float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoin
 }   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3
 
 // @f4 0x1408c6df0
-namespace ns_CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3 {
 struct BoundsAABB {
     int type;
     float min[3];
@@ -732,7 +725,6 @@ float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* box, const float* point)
     sum += AxisSqrDistance(point[2], box->min[2], box->max[2]);
     return sum;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3
 
 // @f4 0x1408c6ea0
 namespace ns_CombatMathUtilities_CalculateDistanceSquared_AABB {
@@ -1133,7 +1125,6 @@ void Segment::CombatMathUtilities_CalculateClosestPoint_LineSegment(const Point&
 }   // namespace ns_CombatMathUtilities_CalculateClosestPoint_LineSegment
 
 // @f4 0x1408c8a00
-namespace ns_CombatMathUtilities_CalculateClosestPosition2D {
 struct Point2 {
     float x;
     float y;
@@ -1164,7 +1155,6 @@ float CombatMathUtilities_CalculateClosestPosition2D(const Segment2* segment, co
     }
     return 0.0f;
 }
-}   // namespace ns_CombatMathUtilities_CalculateClosestPosition2D
 
 // @f4 0x1408c8a60
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2238,7 +2228,6 @@ bool CombatMathUtilities_lambda_026cca66_helper_func_cdecl(ManagedObject* const&
 }   // namespace ns_CombatMathUtilities_lambda_026cca66_helper_func_cdecl
 
 // @f4 0x1408ce510
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_AABB {
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_2C {
     char bytes[0xa0];
@@ -2252,10 +2241,8 @@ BlockA0_2C* BlockA0_2C::CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(co
     memcpy_s(this, 0xa0, source, 0x2c);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_AABB
 
 // @f4 0x1408ce540
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Box {
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_80 {
     char bytes[0xa0];
@@ -2269,10 +2256,8 @@ BlockA0_80* BlockA0_80::CombatMathUtilities_GenericShape_ctor_SweptShape_Box(con
     memcpy_s(this, 0xa0, source, 0x80);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Box
 
 // @f4 0x1408ce570
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule {
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_34 {
     char bytes[0xa0];
@@ -2286,10 +2271,8 @@ BlockA0_34* BlockA0_34::CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule
     memcpy_s(this, 0xa0, source, 0x34);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule
 
 // @f4 0x1408ce5a0
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone {
 // src: reasoned name. A 0xa0-byte record whose first 0x38 bytes are copied from a smaller source.
 struct BlockA0 {
     char bytes[0xa0];
@@ -2303,10 +2286,8 @@ BlockA0* BlockA0::CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const vo
     memcpy_s(this, 0xa0, source, 0x38);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone
 
 // @f4 0x1408ce5d0
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace {
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_30 {
     char bytes[0xa0];
@@ -2320,16 +2301,13 @@ BlockA0_30* BlockA0_30::CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpa
     memcpy_s(this, 0xa0, source, 0x30);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace
 
 // @f4 0x1408ce600
-namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Point {
 void* CombatMathUtilities_GenericShape_ctor_SweptShape_Point(void* destination, const void* source)
 {
     memcpy_s(destination, 0xa0, source, 0x20);
     return destination;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Point
 
 // @f4 0x1408ce630
 namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere {
@@ -2349,7 +2327,6 @@ BlockA0_24* BlockA0_24::CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere(
 }   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere
 
 // @f4 0x1408ce660
-namespace ns_CombatMathUtilities_GenericShape_ctor_AABB {
 // src: reasoned name. A 0xa0-byte record whose first 0x1c bytes are copied from a smaller source.
 struct BlockA0_1C {
     char bytes[0xa0];
@@ -2363,7 +2340,6 @@ BlockA0_1C* BlockA0_1C::CombatMathUtilities_GenericShape_ctor_AABB(const void* s
     memcpy_s(this, 0xa0, source, 0x1c);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_AABB
 
 // @f4 0x1408ce690
 namespace ns_CombatMathUtilities_GenericShape_ctor_Capsule {
@@ -2383,7 +2359,6 @@ BlockA0_24* BlockA0_24::CombatMathUtilities_GenericShape_ctor_Capsule(const void
 }   // namespace ns_CombatMathUtilities_GenericShape_ctor_Capsule
 
 // @f4 0x1408ce6c0
-namespace ns_CombatMathUtilities_GenericShape_ctor_HalfSpace {
 // src: reasoned name. A 0xa0-byte record whose first 0x20 bytes are copied from a smaller source.
 struct BlockA0_20 {
     char bytes[0xa0];
@@ -2397,10 +2372,8 @@ BlockA0_20* BlockA0_20::CombatMathUtilities_GenericShape_ctor_HalfSpace(const vo
     memcpy_s(this, 0xa0, source, 0x20);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_HalfSpace
 
 // @f4 0x1408ce6f0
-namespace ns_CombatMathUtilities_GenericShape_ctor_Point {
 // src: reasoned name. A 0xa0-byte record whose first 0x10 bytes are copied from a smaller source.
 struct BlockA0_10 {
     char bytes[0xa0];
@@ -2414,7 +2387,6 @@ BlockA0_10* BlockA0_10::CombatMathUtilities_GenericShape_ctor_Point(const void* 
     memcpy_s(this, 0xa0, source, 0x10);
     return this;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_Point
 
 // @f4 0x14091ce80
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB {
@@ -2810,7 +2782,6 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point(voi
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d0e0
-namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateIntersection_Line_Sphere();
 
@@ -2819,7 +2790,6 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere(vo
     CombatMathUtilities_CalculateIntersection_Line_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere
 
 // @f4 0x14091d0f0
 #pragma push_macro("DISPATCH_TABLE_145A5CF48")
@@ -3162,7 +3132,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_Cone(void* context, const 
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d320
-namespace ns_CombatMathUtilities_CalculateSegmentIntersection_HalfSpace {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace();
 
@@ -3171,7 +3140,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_HalfSpace(void)
     CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_HalfSpace
 
 // @f4 0x14091d330
 #pragma push_macro("DISPATCH_TABLE_145A5CF48")

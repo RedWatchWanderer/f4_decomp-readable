@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x142366890
-namespace ns_Scaleform_Render_GradientImage_ctor {
 // Scaleform::Render::GradientImage vftable
 extern const void* const Scaleform_Render_GradientImage_vftable[];
 
@@ -192,4 +191,3 @@ namespace Scaleform
             }
         }    }
 }
-}   // namespace ns_Scaleform_Render_GradientImage_ctor

@@ -34,7 +34,6 @@ void bnet_Session_Token_dtor(Object* apArg1)
 }   // namespace ns_bnet_Session_Token_dtor
 
 // @f4 0x1425df9a0
-namespace ns_bnet_Session_Token_GetSessionId {
 struct StandInStruct {
     void* field0;
     uint8_t pad8[0x8];
@@ -51,7 +50,6 @@ void* bnet_Session_Token_GetSessionId(StandInStruct* obj)
     }
     return &obj->field20;
 }
-}   // namespace ns_bnet_Session_Token_GetSessionId
 
 // @f4 0x1425dfad0
 namespace ns_bnet_Session_Token_IsSet {

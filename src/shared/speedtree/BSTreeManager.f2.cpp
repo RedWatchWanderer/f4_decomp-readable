@@ -81,7 +81,6 @@ void BSTreeManager_Update(U5B50Updater* updater, void* source, bool skip)
 }   // namespace ns_BSTreeManager_Update
 
 // @f4 0x140696160
-namespace ns_BSTreeManager_SetWindMagnitude {
 // BSTreeManager::SetWindMagnitude  // src: PDB 1.10.155
 
 
@@ -95,7 +94,6 @@ void BSTreeManager_SetWindMagnitude(BSTreeManager *treeManager, float afWindStre
     treeManager->fWindStrength = clamped < 0.0f ? 0.0f : clamped;
     BSShaderManager_St->fWindMagnitude = afWindStrength;
 }
-}   // namespace ns_BSTreeManager_SetWindMagnitude
 
 // @f4 0x1406968e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

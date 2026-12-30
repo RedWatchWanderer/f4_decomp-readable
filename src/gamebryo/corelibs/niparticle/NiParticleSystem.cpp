@@ -130,7 +130,6 @@ void NiParticleSystem::LoadBinary(ParticleStream* stream)
 }   // namespace ns_NiParticleSystem_LoadBinary
 
 // @f4 0x141c57430
-namespace ns_NiParticleSystem_RegisterStreamables {
 class BinaryStream;
 class ParticleModifier {
 public:
@@ -202,10 +201,8 @@ bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* 
     }
     return true;
 }
-}   // namespace ns_NiParticleSystem_RegisterStreamables
 
 // @f4 0x141c57490
-namespace ns_NiParticleSystem_SaveBinary {
 struct Stream;
 struct Serializer;
 
@@ -278,7 +275,6 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
         serializer->vtable->visit(serializer, child);
     }
 }
-}   // namespace ns_NiParticleSystem_SaveBinary
 
 // @f4 0x141c57540
 namespace ns_NiParticleSystem_IsEqual {
@@ -1559,7 +1555,6 @@ void CreateNS_NiParticleSystem_Create(void)
 }
 
 // @f4 0x141c58300
-namespace ns_NiPointer_NiPSysModifier_ctor {
 
 struct Holder {
     RefCounted* ptr;
@@ -1571,10 +1566,8 @@ Holder* NiPointer_NiPSysModifier_ctor(Holder* holder, RefCounted* p) {
         _InterlockedIncrement(&p->refCount);
     return holder;
 }
-}   // namespace ns_NiPointer_NiPSysModifier_ctor
 
 // @f4 0x141c58320
-namespace ns_NiTListBase_ctor {
 // src: RTTI
 struct Foo
 {
@@ -1590,7 +1583,6 @@ Foo* NiTListBase_ctor(Foo* self)
     self->b = 0;
     return self;
 }
-}   // namespace ns_NiTListBase_ctor
 
 // @f4 0x141c58330
 namespace ns_NiTPointerList_NiPointer_NiPSysModifier_ctor {
@@ -1759,7 +1751,6 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
 }
 
 // @f4 0x141c58410
-namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1793,7 +1784,6 @@ RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell4
 
     return self;
 }
-}   // namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2
 
 // @f4 0x141c58450
 namespace ns_NiParticleSystem_scalar_deleting_dtor {
@@ -1938,7 +1928,6 @@ void NiTPointerListBase_AddTail_NiPSysModifier(List* list, RefObject** value)
 }   // namespace ns_NiTPointerListBase_AddTail_NiPSysModifier
 
 // @f4 0x141c58680
-namespace ns_NiPSysData_ClearAllParticles {
 struct UpdateTarget;
 
 // Object with a deep virtual interface; only slot 40 is used here.
@@ -2001,7 +1990,6 @@ void ResettableObject::NiPSysData_ClearAllParticles()
     pendingCount = 0;
     pendingFlags = 0;
 }
-}   // namespace ns_NiPSysData_ClearAllParticles
 
 // @f4 0x141c586b0
 namespace ns_NiTPointerListBase_DeleteItem_NiPSysModifier {

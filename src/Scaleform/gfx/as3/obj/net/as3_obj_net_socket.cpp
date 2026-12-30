@@ -17158,11 +17158,9 @@ template struct ConstructorMov<GFx::AS3::Instances::fl::Object*>;
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Instances_fl_Object_Construct
 
 // @f4 0x1421c6ab0
-namespace ns_Scaleform_ConstructorMov_ConstructArray_AS3 {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_ConstructArray_AS3() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_ConstructArray_AS3
 
 // @f4 0x1421c6ac0
 namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinValue_char {
@@ -18037,7 +18035,6 @@ void Scaleform::GFx::AS3::Classes::fl_net::SharedObject::ForEachChild_GC(
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ForEachChild_GC
 
 // @f4 0x1421c7320
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ForEachChild_GC {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
@@ -18049,7 +18046,6 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ForEachChild_GC(int64_t self,
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ForEachChild_GC
 
 // @f4 0x1421c7370
 namespace ns_Scaleform_HashsetNodeEntry_Free_SPtr {
@@ -19185,7 +19181,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* obje
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject
 
 // @f4 0x1421c7df0
-namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PopArray {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -19202,10 +19197,8 @@ void Scaleform_GFx_AS3_ASSharedObjectLoader_PopArray(__int64 self)
     ((vc0*)((__int64)(self)))->s5();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PopArray
 
 // @f4 0x1421c7e00
-namespace ns_Scaleform_ArrayBase_PopBack_Instances {
 struct Range
 {
     uint64_t unk00;
@@ -19218,7 +19211,6 @@ void Scaleform_ArrayBase_PopBack_Instances(Range* range, uint64_t value)
 {
     Scaleform_ArrayData_Resize_Object(range, range->end - value);
 }
-}   // namespace ns_Scaleform_ArrayBase_PopBack_Instances
 
 // @f4 0x1421c7e10
 namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PopObject {
@@ -20216,13 +20208,11 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesAvailableGet()
 }
 
 // @f4 0x1421c9600
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesPendingGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesPendingGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesPendingGet
 
 // @f4 0x1421c9610
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_cacheResponseGet {
@@ -20825,13 +20815,11 @@ void SharedObject::close(const Value&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_close
 
 // @f4 0x1421c97f0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_close {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_close()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_close
 
 // @f4 0x1421c9800
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_close {
@@ -21017,13 +21005,11 @@ void SharedObject::connect(const Value&, fl_net::NetConnection*, const ASString&
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_connect
 
 // @f4 0x1421c98a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_connect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_connect()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_connect
 
 // @f4 0x1421c98b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedGet {
@@ -21084,13 +21070,11 @@ void NetConnection::connectedGet(bool&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedGet
 
 // @f4 0x1421c98e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_connectedGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_connectedGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_connectedGet
 
 // @f4 0x1421c98f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedProxyTypeGet {
@@ -21632,13 +21616,11 @@ void URLRequest::digestSet(const Value&, const ASString&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_digestSet
 
 // @f4 0x1421ca000
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_endianGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_endianGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_endianGet
 
 // @f4 0x1421ca010
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_endianSet {
@@ -21692,11 +21674,9 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_endianSet(Context* context, void*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_endianSet
 
 // @f4 0x1421ca210
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_flush {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_flush() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_flush
 
 // @f4 0x1421ca220
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet {
@@ -21940,13 +21920,11 @@ void Socket::localAddressGet(ASString&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_localAddressGet
 
 // @f4 0x1421ca8a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_localPortGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_localPortGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_localPortGet
 
 // @f4 0x1421ca8b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_manageCookiesGet {
@@ -22554,58 +22532,46 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBoolean()
 }
 
 // @f4 0x1421cab40
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readByte {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readByte()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readByte
 
 // @f4 0x1421cab50
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readBytes {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBytes()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readBytes
 
 // @f4 0x1421cab60
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readDouble {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readDouble()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readDouble
 
 // @f4 0x1421cab70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readFloat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readFloat()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readFloat
 
 // @f4 0x1421cab80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readInt {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readInt()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readInt
 
 // @f4 0x1421cab90
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readMultiByte {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readMultiByte()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readMultiByte
 
 // @f4 0x1421caba0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readObject {
@@ -22668,13 +22634,11 @@ void Socket::readObject(Value&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readObject
 
 // @f4 0x1421cabd0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readShort {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readShort()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readShort
 
 // @f4 0x1421cabe0
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -22684,49 +22648,39 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTF()
 }
 
 // @f4 0x1421cabf0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTFBytes {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTFBytes()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTFBytes
 
 // @f4 0x1421cac00
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedByte {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedByte()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedByte
 
 // @f4 0x1421cac10
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedInt {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedInt()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedInt
 
 // @f4 0x1421cac20
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedShort {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedShort()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedShort
 
 // @f4 0x1421cac30
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_remoteAddressGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_remoteAddressGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_remoteAddressGet
 
 // @f4 0x1421cac40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_remotePortGet {
@@ -23398,13 +23352,11 @@ void SharedObject::sizeGet(UInt32&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_sizeGet
 
 // @f4 0x1421cb170
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutGet
 
 // @f4 0x1421cb180
 // Same code as 0x140043a30 (matched). Original name unknown.

@@ -459,7 +459,6 @@ void BSGeometrySegmentData_CopyMembers(void* apArg1, void* apArg2)
 }   // namespace ns_BSGeometrySegmentData_CopyMembers
 
 // @f4 0x141b9c240
-namespace ns_BSGeometrySegmentData_LinkObject {
 void NiObject_LinkObject();
 
 void BSGeometrySegmentData_LinkObject(void)
@@ -467,10 +466,8 @@ void BSGeometrySegmentData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_BSGeometrySegmentData_LinkObject
 
 // @f4 0x141b9c250
-namespace ns_BSGeometrySegmentData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void BSGeometrySegmentData_RegisterStreamables(void)
@@ -478,7 +475,6 @@ void BSGeometrySegmentData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSGeometrySegmentData_RegisterStreamables
 
 // @f4 0x141b9c260
 namespace ns_BSGeometrySegmentData_SaveBinary {
@@ -588,7 +584,6 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSGeometrySegmentData_SaveBinary
 
 // @f4 0x141b9c3d0
-namespace ns_BSGeometrySegmentData_IsEqual {
 void NiObject_IsEqual();
 
 void BSGeometrySegmentData_IsEqual(void)
@@ -596,7 +591,6 @@ void BSGeometrySegmentData_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSGeometrySegmentData_IsEqual
 
 // @f4 0x141b9c4b0
 namespace ns_BSGeometrySegmentData_ctor {
@@ -1026,7 +1020,6 @@ bool BSGeometrySegmentData::IsValid() const
 }   // namespace ns_BSGeometrySegmentData_IsValid
 
 // @f4 0x141b9cd00
-namespace ns_BSGeometrySegmentData_EnableAllSegments {
 struct BSGeometrySegmentData_EnableAllSegments_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -1056,7 +1049,6 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_En
         } while (i < self->count);
     }
 }
-}   // namespace ns_BSGeometrySegmentData_EnableAllSegments
 
 // @f4 0x141b9cd40
 namespace ns_BSGeometrySegmentData_DisableAllSegments {
@@ -1350,7 +1342,6 @@ void SlotList_BSGeometrySegmentData_SetSegmentData::BSGeometrySegmentData_SetSeg
 }   // namespace ns_BSGeometrySegmentData_SetSegmentData
 
 // @f4 0x141b9d130
-namespace ns_BSGeometrySegmentData_SetSegmentEmpty {
 struct EntryIndexMap
 {
     void* allocator;
@@ -1437,7 +1428,6 @@ void BSGeometrySegmentData_SetSegmentEmpty(SectionTable* table, uint32_t section
         table->dirty = true;
     }
 }
-}   // namespace ns_BSGeometrySegmentData_SetSegmentEmpty
 
 // @f4 0x141b9d1b0
 namespace ns_BSGeometrySegmentData_SetAllSegmentsEmpty {
@@ -1933,7 +1923,6 @@ bool BSGeometrySegmentData::GetSegmentEmpty(unsigned int auiSegmentIndex, unsign
 }   // namespace ns_BSGeometrySegmentData_GetSegmentEmpty
 
 // @f4 0x141b9d730
-namespace ns_BSGeometrySegmentData_GetStartIndex {
 // BSGeometrySegmentData_GetStartIndex: resolves an entry of a table addressed by a two-level index.
 // Unknown real name; kept as a placeholder.
 
@@ -2004,7 +1993,6 @@ int BSGeometrySegmentData_GetStartIndex(IndexTable* table, unsigned int index, u
 done:
     return result;
 }
-}   // namespace ns_BSGeometrySegmentData_GetStartIndex
 
 // @f4 0x141b9d7a0
 namespace ns_BSGeometrySegmentData_GetNumPrimitives {
@@ -2085,7 +2073,6 @@ unsigned int BSGeometrySegmentData::GetNumPrimitives(unsigned int auiSegmentInde
 }   // namespace ns_BSGeometrySegmentData_GetNumPrimitives
 
 // @f4 0x141b9d810
-namespace ns_BSGeometrySegmentData_GetSubSegmentCount {
 struct BSGeometrySegmentData_GetSubSegmentCount_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -2120,7 +2107,6 @@ extern "C" uint32_t BSGeometrySegmentData_GetSubSegmentCount(BSGeometrySegmentDa
     uint32_t* arr = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     return arr[offset + 3];
 }
-}   // namespace ns_BSGeometrySegmentData_GetSubSegmentCount
 
 // @f4 0x141b9d860
 namespace ns_BSGeometrySegmentData_GetUserIndex {
@@ -2443,7 +2429,6 @@ void BSGeometrySegmentData_SetValidCutOffset(Object* object, uint32_t index, uin
 }   // namespace ns_BSGeometrySegmentData_SetValidCutOffset
 
 // @f4 0x141b9dbc0
-namespace ns_BSGeometrySegmentData_GetValidCutOffset {
 // BSGeometrySegmentData_GetValidCutOffset: looks up a float for (a_slot, a_sub, a_component): the slot (the default slot
 // maps to 0) is mapped through the group table to a row - the group's own row for a_sub 0xFF,
 // else row base + 1 + a_sub when the group has that many entries - and component a_component
@@ -2496,7 +2481,6 @@ float RowLookup::BSGeometrySegmentData_GetValidCutOffset(unsigned int a_slot, un
     }
     return tables->rows[static_cast<unsigned long long>(row) * 10 + a_component + 2];
 }
-}   // namespace ns_BSGeometrySegmentData_GetValidCutOffset
 
 // @f4 0x141b9dc40
 namespace ns_BSGeometrySegmentData_FindClosestValidCutOffset {
@@ -4244,7 +4228,6 @@ void NiBinaryStreamLoad_unsigned_short(Object* object, uint64_t source, uint32_t
 }   // namespace ns_NiBinaryStreamLoad_unsigned_short
 
 // @f4 0x141b9f870
-namespace ns_NiBinaryStreamSave_unsigned_short {
 // Stream helper: writes a run of 16-bit characters and advances the position.
 struct CharStream
 {
@@ -4262,7 +4245,6 @@ void NiBinaryStreamSave_unsigned_short(CharStream* stream, const unsigned short*
     unsigned long long written = stream->WriteBytes(chars, count * 2u);
     stream->position += written;
 }
-}   // namespace ns_NiBinaryStreamSave_unsigned_short
 
 // @f4 0x141b9f890
 namespace ns_NiStreamLoadBinary_char_NiStream_uint {
@@ -4404,7 +4386,6 @@ void NiStreamLoadBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t c
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData
 
 // @f4 0x141b9f920
-namespace ns_NiStreamLoadBinary_bool_NiStream {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -4430,7 +4411,6 @@ void Reader::NiStreamLoadBinary_bool_NiStream(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
 }
-}   // namespace ns_NiStreamLoadBinary_bool_NiStream
 
 // @f4 0x141b9f950
 namespace ns_NiStreamSaveBinary_char_NiStream_uint {
@@ -4722,7 +4702,6 @@ void** BSTSmartPointer_operator_assign_BSGeometrySegmentData_2(void** self, long
 }
 
 // @f4 0x141b9ff90
-namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString {
 void BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
@@ -4732,7 +4711,6 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
     BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString
 
 // @f4 0x141b9ffb0
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString {
@@ -4890,7 +4868,6 @@ int IsRecordByteZero(const Record* record)
 }   // namespace ns_BSGeometrySegmentData_Segment_QEnabled
 
 // @f4 0x141ba0350
-namespace ns_BSGeometrySegmentSharedData_QSegmentsEnabledData {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4903,7 +4880,6 @@ struct UnkObject {
 void* BSGeometrySegmentSharedData_QSegmentsEnabledData(UnkObject* self) {
     return &self->unk28;
 }
-}   // namespace ns_BSGeometrySegmentSharedData_QSegmentsEnabledData
 
 // @f4 0x141ba0360
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release {

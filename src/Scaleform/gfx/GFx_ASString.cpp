@@ -3576,7 +3576,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASConstString_SubstringNode
 
 // @f4 0x1421accc0
-namespace ns_Scaleform_GFx_ASConstString_ToLowerNode {
 // addr: 0x1421accc0
 // src: reasoned from game routine layout
 
@@ -3606,7 +3605,6 @@ void* Scaleform_GFx_ASConstString_ToLowerNode(Wrapper* wrapper)
 
     return (uint8_t*)data->unk08 + 0x40;
 }
-}   // namespace ns_Scaleform_GFx_ASConstString_ToLowerNode
 
 // @f4 0x1421acdb0
 namespace ns_Scaleform_GFx_ASConstString_TruncateWhitespaceNode {

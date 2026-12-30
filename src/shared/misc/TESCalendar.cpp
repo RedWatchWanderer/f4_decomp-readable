@@ -348,25 +348,19 @@ SettingT<GameSettingCollection> sTimeSpanSunrise("sTimeSpanSunrise", "sunrise");
 SettingT<GameSettingCollection> fTimeSpanAfternoonEnd("fTimeSpanAfternoonEnd", 16.0f);
 
 // @f4 0x142b5b4e0
-namespace ns_atexit_fTimeSpanAfternoonStart {
 // src: PC_PDB_2019 0x1429b3c80: fTimeSpanAfternoonStart. One definition, two functions: its dynamic initializer 0x1429b3c80 and its atexit
 // destructor 0x142b5b4e0.
 SettingT<GameSettingCollection> fTimeSpanAfternoonStart("fTimeSpanAfternoonStart", 12.0f);
-}   // namespace ns_atexit_fTimeSpanAfternoonStart
 
 // @f4 0x142b5b520
-namespace ns_atexit_fTimeSpanEveningEnd {
 // src: PC_PDB_2019 0x1429b3cf0: fTimeSpanEveningEnd. One definition, two functions: its dynamic initializer 0x1429b3cf0 and its atexit
 // destructor 0x142b5b520.
 SettingT<GameSettingCollection> fTimeSpanEveningEnd("fTimeSpanEveningEnd", 18.5f);
-}   // namespace ns_atexit_fTimeSpanEveningEnd
 
 // @f4 0x142b5b560
-namespace ns_atexit_fTimeSpanEveningStart {
 // src: PC_PDB_2019 0x1429b3d60: fTimeSpanEveningStart. One definition, two functions: its dynamic initializer 0x1429b3d60 and its atexit
 // destructor 0x142b5b560.
 SettingT<GameSettingCollection> fTimeSpanEveningStart("fTimeSpanEveningStart", 16.0f);
-}   // namespace ns_atexit_fTimeSpanEveningStart
 
 // @f4 0x142b5b5a0
 // src: PC_PDB_2019 0x1429b3dd0: fTimeSpanMidnightEnd. One definition, two functions: its dynamic initializer 0x1429b3dd0 and its atexit
@@ -374,25 +368,19 @@ SettingT<GameSettingCollection> fTimeSpanEveningStart("fTimeSpanEveningStart", 1
 SettingT<GameSettingCollection> fTimeSpanMidnightEnd("fTimeSpanMidnightEnd", 6.0f);
 
 // @f4 0x142b5b5e0
-namespace ns_atexit_fTimeSpanMidnightStart {
 // src: PC_PDB_2019 0x1429b3e40: fTimeSpanMidnightStart. One definition, two functions: its dynamic initializer 0x1429b3e40 and its atexit
 // destructor 0x142b5b5e0.
 SettingT<GameSettingCollection> fTimeSpanMidnightStart("fTimeSpanMidnightStart", 0.0f);
-}   // namespace ns_atexit_fTimeSpanMidnightStart
 
 // @f4 0x142b5b620
-namespace ns_atexit_fTimeSpanMorningEnd {
 // src: PC_PDB_2019 0x1429b3eb0: fTimeSpanMorningEnd. One definition, two functions: its dynamic initializer 0x1429b3eb0 and its atexit
 // destructor 0x142b5b620.
 SettingT<GameSettingCollection> fTimeSpanMorningEnd("fTimeSpanMorningEnd", 12.0f);
-}   // namespace ns_atexit_fTimeSpanMorningEnd
 
 // @f4 0x142b5b660
-namespace ns_atexit_fTimeSpanMorningStart {
 // src: PC_PDB_2019 0x1429b3f20: fTimeSpanMorningStart. One definition, two functions: its dynamic initializer 0x1429b3f20 and its atexit
 // destructor 0x142b5b660.
 SettingT<GameSettingCollection> fTimeSpanMorningStart("fTimeSpanMorningStart", 9.0f);
-}   // namespace ns_atexit_fTimeSpanMorningStart
 
 // @f4 0x142b5b6a0
 // src: PC_PDB_2019 0x1429b3f90: fTimeSpanNightEnd. One definition, two functions: its dynamic initializer 0x1429b3f90 and its atexit
@@ -400,25 +388,19 @@ SettingT<GameSettingCollection> fTimeSpanMorningStart("fTimeSpanMorningStart", 9
 SettingT<GameSettingCollection> fTimeSpanNightEnd("fTimeSpanNightEnd", 0.0f);
 
 // @f4 0x142b5b6e0
-namespace ns_atexit_fTimeSpanNightStart {
 // src: PC_PDB_2019 0x1429b4000: fTimeSpanNightStart. One definition, two functions: its dynamic initializer 0x1429b4000 and its atexit
 // destructor 0x142b5b6e0.
 SettingT<GameSettingCollection> fTimeSpanNightStart("fTimeSpanNightStart", 21.0f);
-}   // namespace ns_atexit_fTimeSpanNightStart
 
 // @f4 0x142b5b720
-namespace ns_atexit_fTimeSpanSunriseEnd {
 // src: PC_PDB_2019 0x1429b4070: fTimeSpanSunriseEnd. One definition, two functions: its dynamic initializer 0x1429b4070 and its atexit
 // destructor 0x142b5b720.
 SettingT<GameSettingCollection> fTimeSpanSunriseEnd("fTimeSpanSunriseEnd", 9.0f);
-}   // namespace ns_atexit_fTimeSpanSunriseEnd
 
 // @f4 0x142b5b760
-namespace ns_atexit_fTimeSpanSunriseStart {
 // src: PC_PDB_2019 0x1429b40e0: fTimeSpanSunriseStart. One definition, two functions: its dynamic initializer 0x1429b40e0 and its atexit
 // destructor 0x142b5b760.
 SettingT<GameSettingCollection> fTimeSpanSunriseStart("fTimeSpanSunriseStart", 6.0f);
-}   // namespace ns_atexit_fTimeSpanSunriseStart
 
 // @f4 0x142b5b7a0
 // src: PC_PDB_2019 0x1429b4150: fTimeSpanSunsetEnd. One definition, two functions: its dynamic initializer 0x1429b4150 and its atexit
@@ -426,11 +408,9 @@ SettingT<GameSettingCollection> fTimeSpanSunriseStart("fTimeSpanSunriseStart", 6
 SettingT<GameSettingCollection> fTimeSpanSunsetEnd("fTimeSpanSunsetEnd", 21.0f);
 
 // @f4 0x142b5b7e0
-namespace ns_atexit_fTimeSpanSunsetStart {
 // src: PC_PDB_2019 0x1429b41c0: fTimeSpanSunsetStart. One definition, two functions: its dynamic initializer 0x1429b41c0 and its atexit
 // destructor 0x142b5b7e0.
 SettingT<GameSettingCollection> fTimeSpanSunsetStart("fTimeSpanSunsetStart", 18.0f);
-}   // namespace ns_atexit_fTimeSpanSunsetStart
 
 // @f4 0x142b5b820
 namespace ns_atexit_sDayFriday {

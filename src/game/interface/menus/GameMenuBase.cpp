@@ -175,7 +175,6 @@ void GameMenuBase_ClearMenuHUDMode(uint64_t self)
 }
 
 // @f4 0x140b32900
-namespace ns_GameMenuBase_TransferCachedShaderFXQuadsForRenderer {
 // A lock taken and released through the two routines.
 struct ItemLock {
     void BSReadWriteLock_LockForRead() throw();
@@ -250,7 +249,6 @@ void BarterMenu::GameMenuBase_TransferCachedShaderFXQuadsForRenderer()
         container->Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(reinterpret_cast<ItemList*>(&items), reinterpret_cast<ItemFilter*>(&filter));
     }
 }
-}   // namespace ns_GameMenuBase_TransferCachedShaderFXQuadsForRenderer
 
 // @f4 0x140b32970
 namespace ns_GameMenuBase_SetViewportRect {
@@ -499,7 +497,6 @@ void GameMenuBase::OnRemovedFromMenuStack()
 }   // namespace ns_GameMenuBase_OnRemovedFromMenuStack
 
 // @f4 0x140b32cd0
-namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -510,7 +507,6 @@ Obj* BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140b32d60
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_dtor {
@@ -557,7 +553,6 @@ void BSTOptional_HUDModeType_dtor(NiAVObject* apArg1)
 }   // namespace ns_BSTOptional_HUDModeType_dtor
 
 // @f4 0x140b32df0
-namespace ns_std_unique_ptr_operator_assign_ButtonHintBar {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -583,7 +578,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_ButtonHintBar
 
 // @f4 0x140b32e40
 void BSFixedString_operator_assign(void*, void*);
@@ -734,7 +728,6 @@ void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
 }
 
 // @f4 0x140b33130
-namespace ns_std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -749,7 +742,6 @@ void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletab
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset
 
 // @f4 0x142a83df0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];

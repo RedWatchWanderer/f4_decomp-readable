@@ -6,7 +6,6 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x14082eba0
-namespace ns_TransitionState_SetTarget {
 struct TransformSource;
 struct TransformSourceDispatch
 {
@@ -68,10 +67,8 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& repl
     }
     blend = weight;
 }
-}   // namespace ns_TransitionState_SetTarget
 
 // @f4 0x14082ef50
-namespace ns_TransitionState_Begin {
 class TransitionState;
 class TransitionState {
 public:
@@ -116,10 +113,8 @@ void TransitionState::Begin()
     }
     return;
 }
-}   // namespace ns_TransitionState_Begin
 
 // @f4 0x14082eff0
-namespace ns_BSTSmartPointer_operator_assign_TESCameraState {
 struct RefCounted {
     virtual void Release(int flag);
     uint8_t unk08[8];
@@ -143,4 +138,3 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounte
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESCameraState

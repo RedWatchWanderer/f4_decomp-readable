@@ -101,12 +101,10 @@ void BSResourceReloadManager_Shutdown(Object* apThis)
 }   // namespace ns_BSResourceReloadManager_Shutdown
 
 // @f4 0x14289a9e0
-namespace ns_BSResourceReloadManager_Update {
 // Does nothing (an empty override or callback).
 void BSResourceReloadManager_Update()
 {
 }
-}   // namespace ns_BSResourceReloadManager_Update
 
 // @f4 0x14289b000
 namespace ns_BSResourceReloadManager_RegisterTextureForReload_NameContext_ctor {

@@ -78,7 +78,6 @@ void BSShaderUtil_SetMaterialAlpha(Target* target, float value, bool flag)
 }   // namespace ns_BSShaderUtil_SetMaterialAlpha
 
 // @f4 0x14281a8c0
-namespace ns_BSShaderUtil_RecursiveSetPropertyWireframe {
 uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
@@ -86,7 +85,6 @@ uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t 
     const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, 0x40);
     return callResult1;
 }
-}   // namespace ns_BSShaderUtil_RecursiveSetPropertyWireframe
 
 // @f4 0x14281a9f0
 namespace ns_BSShaderUtil_KillSDM {
@@ -707,7 +705,6 @@ void* BSShaderUtil_EnableBloodDecalGeometry(void* object, bool flag)
 }   // namespace ns_BSShaderUtil_EnableBloodDecalGeometry
 
 // @f4 0x14281cc40
-namespace ns_BSShaderUtil_FindBloodDecalGeometry {
 void BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(void* object, void** value);
 
 // Asks BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor for a pointer, starting from null.
@@ -717,7 +714,6 @@ void* BSShaderUtil_FindBloodDecalGeometry(void* object)
     BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(object, &value);
     return value;
 }
-}   // namespace ns_BSShaderUtil_FindBloodDecalGeometry
 
 // @f4 0x14281cc70
 namespace ns_BSShaderUtil_SetWeaponBloodAmount {
@@ -765,7 +761,6 @@ uint64_t BSShaderUtil_SetEditorAlphaTestRef(uint64_t apRoot, uint64_t ausTestRef
 }   // namespace ns_BSShaderUtil_SetEditorAlphaTestRef
 
 // @f4 0x14281cd00
-namespace ns_BSShaderUtil_GetEditorAlphaTestRef {
 struct BSShaderUtil_GetEditorAlphaTestRef_Object;
 void BSVisit_TraverseScenegraphGeometries_DoGetEditorAlphaTestRef(BSShaderUtil_GetEditorAlphaTestRef_Object* object, int16_t* value);
 
@@ -781,7 +776,6 @@ uint16_t BSShaderUtil_GetEditorAlphaTestRef_Object::BSShaderUtil_GetEditorAlphaT
     BSVisit_TraverseScenegraphGeometries_DoGetEditorAlphaTestRef(this, &value);
     return value;
 }
-}   // namespace ns_BSShaderUtil_GetEditorAlphaTestRef
 
 // @f4 0x14281cd30
 namespace ns_BSShaderUtil_SetTexturesCanDegrade {
@@ -1915,7 +1909,6 @@ void BSShaderUtil_GetD3DFromNi(Matrix4* out, const NiMatrix3* rotate, const NiPo
 }   // namespace ns_BSShaderUtil_GetD3DFromNi
 
 // @f4 0x1428206d0
-namespace ns_BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform {
 struct Matrix4x4 {
     float m00;
     float m01;
@@ -1974,10 +1967,8 @@ void BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform(Matrix4x4* dest, const Scaled
     dest->m32 = src->t2;
     dest->m33 = 1.0f;
 }
-}   // namespace ns_BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform
 
 // @f4 0x142820770
-namespace ns_BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3 {
 struct Matrix4x3Scaled {
     float m00;
     float m01;
@@ -2042,7 +2033,6 @@ void BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3(Matrix4x3Scaled* result, const 
     *(uint32_t*)&result->z = translation->z;
     result->w = 1.0f;
 }
-}   // namespace ns_BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3
 
 // @f4 0x142820810
 namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiTransform {
@@ -2095,7 +2085,6 @@ void BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(float* out, const float* rotat
 }   // namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3
 
 // @f4 0x142820920
-namespace ns_BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiTransform {
 // A row/column transform matrix. Rows 0-2 hold the rotation, row 3 holds the
 // translation along x, y, z, and the bottom-right element holds the scale.
 struct Matrix44 {
@@ -2122,7 +2111,6 @@ void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiTransform(Matrix44* out, const
     out->m[3][2] = 0.0f;
     out->m[3][3] = 1.0f;
 }
-}   // namespace ns_BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiTransform
 
 // @f4 0x1428209c0
 namespace ns_BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiMatrix3 {
@@ -2675,9 +2663,7 @@ uint32_t BSShaderUtil_SetTexturesCanDegrade_functor_operator_call(Object* object
 }   // namespace ns_BSShaderUtil_SetTexturesCanDegrade_functor_operator_call
 
 // @f4 0x1428228e0
-namespace ns_BSShaderUtil_lambda_0e61fceb_ctor {
 void* BSShaderUtil_lambda_0e61fceb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSShaderUtil_lambda_0e61fceb_ctor
 
 // @f4 0x1428228f0
 namespace ns_BSShaderUtil_lambda_0e61fceb_operator_call {
@@ -3112,7 +3098,6 @@ void BSGraphics::FillCanMergeStruct(CanMergeStruct &arData,
 }   // namespace ns_BSGraphics_FillCanMergeStruct
 
 // @f4 0x142822bf0
-namespace ns_BSShaderUtil_CombineObjects_Bucket_ctor {
 // Zeroes a 0x1000-byte block and the trailing qword after it.
 void* BSShaderUtil_CombineObjects_Bucket_ctor(void* self)
 {
@@ -3120,7 +3105,6 @@ void* BSShaderUtil_CombineObjects_Bucket_ctor(void* self)
     memset(self, 0, 0x1000);
     return self;
 }
-}   // namespace ns_BSShaderUtil_CombineObjects_Bucket_ctor
 
 // @f4 0x142822ca0
 namespace ns_BSShaderUtil_lambda_e5d2ff3f_operator_call {
@@ -3249,7 +3233,6 @@ void lambda_b27fa9bdf2ab79b38a35d3cda3a059c4::operator()(unsigned int aeTexType)
 }   // namespace ns_BSShaderUtil_lambda_b27fa9bd_operator_call
 
 // @f4 0x142822e70
-namespace ns_BSShaderUtil_lambda_2eb45f00_operator_call {
 // Twelve-byte key: a 64-bit id kept as two 32-bit halves, plus a tag.
 struct SplitKey {
     unsigned int low;
@@ -3321,7 +3304,6 @@ void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group
         ++target->count;
     }
 }
-}   // namespace ns_BSShaderUtil_lambda_2eb45f00_operator_call
 
 // @f4 0x142822fe0
 namespace ns_BSShaderUtil_lambda_eb0abfbb_operator_call {
@@ -3681,7 +3663,6 @@ void BSFadeNode_ForEachGeometry_lambda_0e61fceb(Container* object, const uint64_
 }   // namespace ns_BSFadeNode_ForEachGeometry_lambda_0e61fceb
 
 // @f4 0x1428233e0
-namespace ns_BSResource_EntryBucketQueue_Process_lambda_096f9708 {
 // An entry waiting to be released.  src: PDB 1.10.155
 struct ReleaseEntry {
     char payload[0x18];
@@ -3762,7 +3743,6 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
         BSResource_EntryDBBase_ReleaseEntry_BSModelDB(*database, entry, step);
     }
 }
-}   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_096f9708
 
 // @f4 0x1428234e0
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8c53fafb {
@@ -5345,7 +5325,6 @@ int32_t ColorVisitor::DoSetProjectedUVParams_operator_call(Geometry* geometry)
 }   // namespace ns_DoSetProjectedUVParams_operator_call
 
 // @f4 0x1428246b0
-namespace ns_FindBloodDecalGeometryVisitor_operator_call {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5378,7 +5357,6 @@ bool FindBloodDecalGeometryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1);
     return value751 != static_cast<uint64_t>(0);
 }
-}   // namespace ns_FindBloodDecalGeometryVisitor_operator_call
 
 // @f4 0x142824750
 namespace ns_BSShaderUtil_SetTexturesCanDegrade_functor_scalar_deleting_dtor {
@@ -5435,7 +5413,6 @@ Block* BSTObjectArena_Allocate_BSShaderUtil()
 }   // namespace ns_BSTObjectArena_Allocate_BSShaderUtil
 
 // @f4 0x1428247e0
-namespace ns_BSTObjectArena_Begin_BSShaderUtil {
 // src: reasoned name. A block of a chunked queue: 0x20100 bytes of items, then the link to the next block.
 struct QueueBlock200 {
     char items[0x20100];    // 000
@@ -5488,7 +5465,6 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSShaderUtil()
     return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
                                          : QueuePosition(first ? writePosition : 0, first);
 }
-}   // namespace ns_BSTObjectArena_Begin_BSShaderUtil
 
 // @f4 0x142824850
 namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear {
@@ -5664,15 +5640,12 @@ void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode mode)
 }   // namespace ns_BSGraphics_Renderer_DepthStencilStateSetExMode
 
 // @f4 0x142824ac0
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x142824ad0
-namespace ns_BSTObjectArena_End_BSShaderUtil {
 struct ResultPair
 {
     uint64_t value;
@@ -5709,7 +5682,6 @@ ResultPair* BSTObjectArena_End_BSShaderUtil(SourceObject* source, ResultPair* re
     result->unk08 = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_End_BSShaderUtil
 
 // @f4 0x142824b10
 extern unsigned int BSShaderManager_St_usDebugMode;
@@ -5748,7 +5720,6 @@ Vec3* Object::BSLightingShaderProperty_GetEmitColor(Vec3* out)
 }   // namespace ns_BSLightingShaderProperty_GetEmitColor
 
 // @f4 0x142824b70
-namespace ns_NiAlphaProperty_GetEnableEditorAlphaRef {
 // Stand-in for the object this getter reads; only the flag word at 0x28 is known.
 struct Unk142824B70 {
     uint64_t unk00;
@@ -5765,7 +5736,6 @@ static_assert(offsetof(Unk142824B70, unk28) == 0x28, "flag word offset");
 unsigned int NiAlphaProperty_GetEnableEditorAlphaRef(const Unk142824B70* obj) {
     return obj->unk28 >> 15;
 }
-}   // namespace ns_NiAlphaProperty_GetEnableEditorAlphaRef
 
 // @f4 0x142824b80
 namespace ns_BSBatchRenderer_GetGroupCount {
@@ -5975,13 +5945,11 @@ uint8_t Object::BSSceneGraph_QMenuSceneGraph()
 }   // namespace ns_BSSceneGraph_QMenuSceneGraph
 
 // @f4 0x142824d10
-namespace ns_BSDFLightShader_QNonOrthoFilter {
 extern unsigned int BSDFLightShader_uiNonOrthoFilter;
 unsigned int BSDFLightShader_QNonOrthoFilter()
 {
     return BSDFLightShader_uiNonOrthoFilter;
 }
-}   // namespace ns_BSDFLightShader_QNonOrthoFilter
 
 // @f4 0x142824d20
 namespace ns_BSCullingProcess_QRecurseToGeometry {

@@ -3669,7 +3669,6 @@ int hkbInternal_hks_os_clock(hkbInternal::lua_State* object)
 }   // namespace ns_hkbInternal_hks_os_clock
 
 // @f4 0x141a3cfc0
-namespace ns_hkbInternal_hks_os_clockpersecond {
 uint64_t hkbInternal_hks_os_clockpersecond(int64_t s)
 {
   uint32_t *value1;
@@ -3680,7 +3679,6 @@ uint64_t hkbInternal_hks_os_clockpersecond(int64_t s)
   *(uint32_t **)(s + 0x48) = value1 + 4;
   return 1;
 }
-}   // namespace ns_hkbInternal_hks_os_clockpersecond
 
 // @f4 0x141a3cff0
 namespace ns_hkbInternal_hks_os_rawclock {
@@ -5779,7 +5777,6 @@ int hkbInternal_hks_bitmap_clear(Object* apArg1)
 }   // namespace ns_hkbInternal_hks_bitmap_clear
 
 // @f4 0x141a3f9c0
-namespace ns_hkbInternal_hks_bitmap_union {
 void hkbInternal_hks_bitmap_union(uint32_t *m1,uint32_t *m2)
 {
   *m1 = *m1 | *m2;
@@ -5792,7 +5789,6 @@ void hkbInternal_hks_bitmap_union(uint32_t *m1,uint32_t *m2)
   m1[7] = m1[7] | m2[7];
   return;
 }
-}   // namespace ns_hkbInternal_hks_bitmap_union
 
 // @f4 0x141a3fa00
 void hkbInternal_hks_bitmap_set(uint32_t* bits, int32_t index)
@@ -5832,7 +5828,6 @@ void hkbInternal_hks_bitmap_negate(uint32_t *m1,uint32_t *m2)
 }
 
 // @f4 0x141a3fab0
-namespace ns_hkbInternal_hks_bitmap_test {
 // src: reasoned - bit array: returns bit 'index' (0 or 1) of the 32-bit words starting at this.
 struct BitWords
 {
@@ -5846,7 +5841,6 @@ uint32_t BitWords::hkbInternal_hks_bitmap_test(int index) const
 	const int word = static_cast<int>(static_cast<uint64_t>(static_cast<int64_t>(index)) >> 5);
 	return (m_words[word] >> (index & 31)) & 1;
 }
-}   // namespace ns_hkbInternal_hks_bitmap_test
 
 // @f4 0x141a3fad0
 namespace ns_hkbInternal_hks_rg_new_state {
@@ -5903,7 +5897,6 @@ int hkbInternal_hks_parse_predefined_character_set(uint8_t value)
 }   // namespace ns_hkbInternal_hks_parse_predefined_character_set
 
 // @f4 0x141a3fb40
-namespace ns_hkbInternal_hks_findPrevious {
 struct LinkedNode {
     void* unk00;
     void* unk08;
@@ -5920,7 +5913,6 @@ LinkedNode* hkbInternal_hks_findPrevious(LinkedNode* node, LinkedNode* target)
         current = next;
     }
 }
-}   // namespace ns_hkbInternal_hks_findPrevious
 
 // @f4 0x141a3fb70
 int64_t hkbInternal_hks_findRPrevious(int64_t start,int64_t current)
@@ -5932,7 +5924,6 @@ int64_t hkbInternal_hks_findRPrevious(int64_t start,int64_t current)
 }
 
 // @f4 0x141a3fb90
-namespace ns_hkbInternal_hks_check_capture {
 uint32_t hkbInternal_hks_check_capture(int *rgs,int num)
 {
   uint32_t value1;
@@ -5955,7 +5946,6 @@ finish:
     rgs = *(int **)(rgs + 4);
   } while( true );
 }
-}   // namespace ns_hkbInternal_hks_check_capture
 
 // @f4 0x141a3fbe0
 void hkbInternal_hks_patchout_handling(int64_t *list,uint64_t out,int64_t out0,int64_t out1)
@@ -9186,7 +9176,6 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
 }   // namespace ns_hkbInternal_hksDefaultPanic
 
 // @f4 0x141a43180
-namespace ns_hkbInternal_hks_identity_map {
 // Same code as 0x1428ca780 (matched). Original name unknown.
 
 int hkbInternal_hks_identity_map(int handle, int value)
@@ -9194,7 +9183,6 @@ int hkbInternal_hks_identity_map(int handle, int value)
     (void)handle;
     return value;
 }
-}   // namespace ns_hkbInternal_hks_identity_map
 
 // @f4 0x141a43190
 // Same code as 0x142302720 (matched). Original name unknown.
@@ -9475,7 +9463,6 @@ void* hkLuaMemoryCallback(void* apArg1, void* apArg2, void* apArg3, void* apArg4
 }   // namespace ns_hkLuaMemoryCallback
 
 // @f4 0x141a43820
-namespace ns_hkbInternal_hks_endianSwap_hkbInternal_hksInstruction {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
 uint32_t hkbInternal_hks_endianSwap_hkbInternal_hksInstruction(uint32_t x)
@@ -9484,7 +9471,6 @@ uint32_t hkbInternal_hks_endianSwap_hkbInternal_hksInstruction(uint32_t x)
   hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(4));
   return x;
 }
-}   // namespace ns_hkbInternal_hks_endianSwap_hkbInternal_hksInstruction
 
 // @f4 0x141a43910
 namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal {
@@ -16480,7 +16466,6 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_CClosure(Obje
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_CClosure
 
 // @f4 0x141a46fb0
-namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure {
 typedef void (*Callback0V)(void);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
@@ -16492,7 +16477,6 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure(int64
                      ((Callback2V)(*(uint64_t *)(*self + 0x400)))((uint64_t)(self), (uint64_t)(obj));
   return;
 }
-}   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure
 
 // @f4 0x141a47000
 namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_State {
@@ -19258,7 +19242,6 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_MemoryManager(Object* ap
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_MemoryManager
 
 // @f4 0x141a476e0
-namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable {
 typedef void (*Callback0V)(void);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
@@ -19270,7 +19253,6 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable(int64_t *sel
                      ((Callback2V)(*(uint64_t *)(*self + 0x458)))((uint64_t)(self), (uint64_t)(obj));
   return;
 }
-}   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable
 
 // @f4 0x141a47740
 namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructInst {
@@ -20099,7 +20081,6 @@ void* hkbInternal_hks_CompilerToken_ctor(Object* apArg1, Object2* apArg2, int ap
 }   // namespace ns_hkbInternal_hks_CompilerToken_ctor
 
 // @f4 0x141a48760
-namespace ns_hkbInternal_hks_DebugInstance_restorePC_ctor {
 extern uint64_t hkbInternal_hks_CallStack_getPC(uint64_t, uint64_t, uint64_t);
 
 int64_t * hkbInternal_hks_DebugInstance_restorePC_ctor(int64_t *self,int64_t s)
@@ -20114,7 +20095,6 @@ int64_t * hkbInternal_hks_DebugInstance_restorePC_ctor(int64_t *self,int64_t s)
   self[2] = value2;
   return self;
 }
-}   // namespace ns_hkbInternal_hks_DebugInstance_restorePC_ctor
 
 // @f4 0x141a487c0
 namespace ns_hkbInternal_hks_Debugger_manageEntryPC_ctor {
@@ -20299,7 +20279,6 @@ GettableProfiler::GettableProfiler(const char* name)
 }   // namespace ns_hkbInternal_hks_GettableProfiler_ctor
 
 // @f4 0x141a48ae0
-namespace ns_hkbInternal_hks_HksOpcodeDesc_ctor {
 struct Params
 {
     uint32_t unk00;
@@ -20329,7 +20308,6 @@ Params* hkbInternal_hks_HksOpcodeDesc_ctor(Params* out, uint32_t a, uint32_t b, 
     out->unk28 = i;
     return out;
 }
-}   // namespace ns_hkbInternal_hks_HksOpcodeDesc_ctor
 
 // @f4 0x141a48b20
 namespace ns_hkbInternal_hks_IProfiler_ctor {
@@ -22026,7 +22004,6 @@ StringPinner::~StringPinner() {
 }   // namespace ns_hkbInternal_hks_StringPinner_dtor
 
 // @f4 0x141a4ad60
-namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign {
 struct View {
     uint64_t data;
     uint64_t unk08;
@@ -22081,7 +22058,6 @@ CopyObject* hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign(CopyObj
     dest->unk68 = src->unk68;
     return dest;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign
 
 // @f4 0x141a4ae00
 // Compare the token's leading integer identifier to the supplied value.
@@ -22487,15 +22463,12 @@ namespace hks
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_operator_index_TypeInfo
 
 // @f4 0x141a4b130
-namespace ns_hkbInternal_hks_HksStaticVector_operator_index {
 int64_t hkbInternal_hks_HksStaticVector_operator_index(int64_t self,uint64_t index)
 {
   return *(int64_t *)(self + 0x168) + (index & 0xffffffff) * 0x18;
 }
-}   // namespace ns_hkbInternal_hks_HksStaticVector_operator_index
 
 // @f4 0x141a4b150
-namespace ns_hkbInternal_LuaPlus_LuaTableIterator_operator_cast_bool {
 struct Obj
 {
     char pad[120];
@@ -22507,7 +22480,6 @@ unsigned char Obj::hkbInternal_LuaPlus_LuaTableIterator_operator_cast_bool()
 {
     return f;
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaTableIterator_operator_cast_bool
 
 // @f4 0x141a4b160
 namespace ns_hkbInternal_hks_SafePattern_operator_enum_hkbInternal_hks_state_type {
@@ -22547,7 +22519,6 @@ SafePattern::operator state_type()
 }   // namespace ns_hkbInternal_hks_SafePattern_operator_enum_hkbInternal_hks_state_type
 
 // @f4 0x141a4b170
-namespace ns_hkbInternal_hks_SafePattern_operator_mul {
 struct Cursor {
     uint8_t* begin;
     uint8_t* limit;
@@ -22561,7 +22532,6 @@ uint8_t hkbInternal_hks_SafePattern_operator_mul(Cursor* cursor)
         result = *p;
     return result;
 }
-}   // namespace ns_hkbInternal_hks_SafePattern_operator_mul
 
 // @f4 0x141a4b180
 void hkbInternal_LuaPlus_LuaTableIterator_Next(void*);
@@ -23179,7 +23149,6 @@ bool hkbInternal::LuaPlus::LuaObject::GetBoolean() const
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_GetBoolean
 
 // @f4 0x141a4ba00
-namespace ns_hkbInternal_LuaPlus_LuaObject_GetCState {
 // src: PC_PDB_2019 0x141a4ba00
 struct hkbInternal_LuaPlus_LuaObject_GetCState
 {
@@ -23191,10 +23160,8 @@ void* hkbInternal_LuaPlus_LuaObject_GetCState::getPtr() const
 {
     return ptr;
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaObject_GetCState
 
 // @f4 0x141a4ba10
-namespace ns_hkbInternal_LuaPlus_LuaState_GetCState {
 // src: PC_PDB_2019 0x141a4ba10  hkbInternal::lua_State* hkbInternal::LuaPlus::LuaState::GetCState() const
 struct hkbInternal_LuaPlus_LuaState_GetCState
 {
@@ -23204,7 +23171,6 @@ struct hkbInternal_LuaPlus_LuaState_GetCState
 hkbInternal_LuaPlus_LuaState_GetCState::hkbInternal_LuaPlus_LuaState_GetCState()
 {
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaState_GetCState
 
 // @f4 0x141a4ba20
 namespace ns_hkbInternal_LuaPlus_LuaState_GetGlobal {
@@ -23959,7 +23925,6 @@ void hkbInternal_hks_callCFunction(int64_t s,int64_t cc)
 }   // namespace ns_hkbInternal_hks_callCFunction
 
 // @f4 0x141a4cdc0
-namespace ns_hkbInternal_hks_HksStaticVector_canPush {
 uint64_t hkbInternal_hks_HksStaticVector_canPush(int64_t self)
 {
   if ((*(uint64_t *)(self + 0x170) < *(uint64_t *)(self + 0x168)) ||
@@ -23969,7 +23934,6 @@ uint64_t hkbInternal_hks_HksStaticVector_canPush(int64_t self)
   }
   return 0;
 }
-}   // namespace ns_hkbInternal_hks_HksStaticVector_canPush
 
 // @f4 0x141a4ce00
 namespace ns_hkbInternal_hks_StructSlot_checkAssignmentType {
@@ -25578,7 +25542,6 @@ void hkbInternal_hks_GettableProfiler_destroy(hkbInternal::hks::GettableProfiler
 }   // namespace ns_hkbInternal_hks_GettableProfiler_destroy
 
 // @f4 0x141a4e720
-namespace ns_hkbInternal_hks_Visitor_Node_destroy {
 struct Self {
     uint64_t unk00;
     Self* first;
@@ -25609,7 +25572,6 @@ void hkbInternal_hks_Visitor_Node_destroy(Self* self, Arg* arg)
     Delegate* delegate = arg->delegate;
     delegate->unk00(delegate->obj, self, 0x18, 0);
 }
-}   // namespace ns_hkbInternal_hks_Visitor_Node_destroy
 
 // @f4 0x141a4e780
 namespace ns_hkbInternal_hks_GettableProfiler_NodeB_destroy {
@@ -25671,7 +25633,6 @@ void hkbInternal_hks_HksDynamicVector_destructDecrement(Object* apArg1)
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_destructDecrement
 
 // @f4 0x141a4e840
-namespace ns_hkbInternal_hks_FrequencyProfiler_dump {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V UNRECOVERED_JUMPTABLE)
@@ -25679,7 +25640,6 @@ void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V U
                      (*UNRECOVERED_JUMPTABLE)((uint64_t)(s), (uint64_t)("[%10llu] %s\n"), (uint64_t)(*(uint64_t *)(self + 0x10)), (uint64_t)(*(uint64_t *)(self + 8)));
   return;
 }
-}   // namespace ns_hkbInternal_hks_FrequencyProfiler_dump
 
 // @f4 0x141a4e860
 namespace ns_hkbInternal_hks_GettableProfiler_dump {

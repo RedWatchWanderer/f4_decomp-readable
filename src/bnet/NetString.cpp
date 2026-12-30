@@ -15,7 +15,6 @@
 #include "shared/TextBuffer.h"
 
 // @f4 0x1425af820
-namespace ns_bnet_NetString_49_1_1_dtor {
 struct ArrayBuffer
 {
     void* data;
@@ -37,7 +36,6 @@ void bnet_NetString_49_1_1_dtor(ArrayBuffer* buffer)
         buffer->capacity = 0;
     }
 }
-}   // namespace ns_bnet_NetString_49_1_1_dtor
 
 // @f4 0x1425f1f00
 namespace ns_bnet_NetString_128_1_1_dtor {
@@ -175,7 +173,6 @@ void bnet_NetString_4048_1_1_dtor(Object* apArg1)
 }   // namespace ns_bnet_NetString_4048_1_1_dtor
 
 // @f4 0x14260c4f0
-namespace ns_bnet_NetString_48_1_1_operator_assign {
 // Buffer object that is moved from another one by the out-of-line helper.
 struct MovableBuffer
 {
@@ -189,7 +186,6 @@ MovableBuffer* MovableBuffer::bnet_NetString_48_1_1_operator_assign(MovableBuffe
     bnet_impl_detail_FixedString_operator_assign_wchar_t_48_1(source);
     return this;
 }
-}   // namespace ns_bnet_NetString_48_1_1_operator_assign
 
 // @f4 0x14260c510
 namespace ns_bnet_NetString_2000_1_1_operator_assign {

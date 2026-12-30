@@ -496,7 +496,6 @@ extern "C" void BSPathingSearchRayCast_UpdateAndAttachDebugGeometry()
 }   // namespace ns_BSPathingSearchRayCast_UpdateAndAttachDebugGeometry
 
 // @f4 0x142556e90
-namespace ns_BSPathingSearchRayCast_DrawEdge {
 struct PairRecord {
     uint64_t low;
     uint64_t high;
@@ -518,7 +517,6 @@ void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* record)
     PairRecord second;
     BSNavmesh_GetEdgeVertices_NiPoint3(record->owner, record->kind, record->flags, &second, &first);
 }
-}   // namespace ns_BSPathingSearchRayCast_DrawEdge
 
 // @f4 0x142557080
 namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576 {
@@ -896,7 +894,6 @@ Holder* Holder::BSTSmallArray_BSPathingNode_8_ctor()
 }   // namespace ns_BSTSmallArray_BSPathingNode_8_ctor
 
 // @f4 0x142557510
-namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_dtor {
 extern "C" {
 void BSPathingNode_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
@@ -935,7 +932,6 @@ void SmallArr::Clear() {
     }
     BSTArrayBase_dtor(&size);
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_dtor
 
 // @f4 0x1425575c0
 namespace ns_bhkPickData_operator_delete {
@@ -1205,7 +1201,6 @@ void BSTSmallArrayHeapAllocator_576_Deallocate(void)
 }
 
 // @f4 0x1425578a0
-namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems {
 struct ArrayElement48
 {
 	void BSPathingNode_dtor();  // destroy in place
@@ -1235,7 +1230,6 @@ void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_De
 	for (uint32_t i = 0; i < a_count; ++i)
 		element[i].BSPathingNode_dtor();
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems
 
 // @f4 0x142557910
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems {

@@ -112,7 +112,6 @@ void CXAPOBase::UnlockForProcess()
 }   // namespace ns_CXAPOBase_UnlockForProcess
 
 // @f4 0x141b0101c
-namespace ns_BubbleSort {
 // src: PC_PDB_2019 0x141b0101c BubbleSort (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code (xapobase.obj), Visual C++ 2005 SP1 /O1 /MD (kit route). Static in the PDB.
 
@@ -130,7 +129,6 @@ void BubbleSort(float* rgfltInp, int* rgiInMap, int cNum)
         }
     } while (fSwapped);
 }
-}   // namespace ns_BubbleSort
 
 // @f4 0x141b0109c
 #pragma push_macro("FALSE")
@@ -825,7 +823,6 @@ long StringVPrintfWorkerA(char* pszDest, size_t cchDest, size_t* pcchNewDestLeng
 }   // namespace ns_StringVPrintfWorkerA
 
 // @f4 0x141b016c4
-namespace ns_CXAPOBase_ctor {
 // src: PC_PDB_2019 0x141b016c4 CXAPOBase::CXAPOBase (library brief, PDB facts drop edec9b8); written as a free function over
 // byte offsets of the object (Q4/Q9 debt). DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
@@ -840,7 +837,6 @@ uint64_t CXAPOBase_ctor(uint8_t* self, uint64_t pRegistrationProperties)
     *(uint32_t *)&((fields::CXAPOBase *)self)->m_fIsLocked = 0;
     return (uint64_t)self;
 }
-}   // namespace ns_CXAPOBase_ctor
 
 // @f4 0x141b016ec
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();

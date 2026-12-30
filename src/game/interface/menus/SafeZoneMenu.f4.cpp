@@ -6,7 +6,6 @@
 #include "shared/IMenu.h"
 
 // @f4 0x1412afb70
-namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu {
 namespace Scaleform {
 
 class SysAllocPaged;
@@ -78,4 +77,3 @@ IMenu* TMenuFactory<SafeZoneMenu, &g_pSafeZoneMenuName>::CreateMenu(UIMessage& m
     }
     return 0;
 }
-}   // namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu

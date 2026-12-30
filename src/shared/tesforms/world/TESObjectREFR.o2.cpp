@@ -1371,7 +1371,6 @@ uint32_t TESObjectREFR_lambda_caabe569_operator_call(uint64_t self, uint64_t apC
 }   // namespace ns_TESObjectREFR_lambda_caabe569_operator_call
 
 // @f4 0x140415660
-namespace ns_SequenceSaveGame {
 // src: PDB 1.10.155 (the function's name, in the comment above it, and its parameter and local names)
 // src: PDB 1.10.155 (class, member and enumeration names, layouts, the save helpers' layering)
 
@@ -1442,7 +1441,6 @@ void SequenceSaveGame(const NiControllerSequence& arSequence, BGSSaveGameBuffer*
     fsave = arSequence.m_fDestFrame;
     apSaveGameBuffer->SaveData(&fsave, sizeof(fsave), 0);
 }
-}   // namespace ns_SequenceSaveGame
 
 // @f4 0x140415770
 namespace ns_SequenceLoadGame {
@@ -1595,7 +1593,6 @@ int StackVisitor::TESObjectREFR_lambda_e49b2a42_operator_call(ExtraDataNode* pNo
 }   // namespace ns_TESObjectREFR_lambda_e49b2a42_operator_call
 
 // @f4 0x1404159b0
-namespace ns_CheckTimeControllers {
 struct ChainParent;
 
 // A node in a chain of parents (+0x40); the walk stops at the first node that neither has flag bit 5 set nor answers
@@ -1681,7 +1678,6 @@ bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
 	}
 	return false;
 }
-}   // namespace ns_CheckTimeControllers
 
 // @f4 0x140415a30
 namespace ns_TESObjectREFR_lambda_d871e172_operator_call {
@@ -1848,7 +1844,6 @@ uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(uint64_t self, uint64_t arI
 }   // namespace ns_TESObjectREFR_lambda_e4ebf25c_operator_call
 
 // @f4 0x140415bd0
-namespace ns_GetNodeSuffix {
 // src: PC_PDB_2019 0x140415bd0
 const char* GetNodeSuffix(const char* apNodeName)
 {
@@ -1864,7 +1859,6 @@ const char* GetNodeSuffix(const char* apNodeName)
     }
     return pSuffix;
 }
-}   // namespace ns_GetNodeSuffix
 
 // @f4 0x140415c60
 namespace ns_TESObjectREFR_lambda_cbf364f3_operator_call {
@@ -2484,7 +2478,6 @@ extern "C" bool TESObjectREFR_lambda_c3ffef73_operator_call(TESObjectREFR_lambda
 }   // namespace ns_TESObjectREFR_lambda_c3ffef73_operator_call
 
 // @f4 0x140416530
-namespace ns_TESObjectREFR_lambda_a848c772_operator_call {
 extern "C" uint32_t TESObjectREFR_lambda_a848c772_operator_call(void* self, void* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -2501,7 +2494,6 @@ extern "C" uint32_t TESObjectREFR_lambda_a848c772_operator_call(void* self, void
     fn(arg, ctx);
     return 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_a848c772_operator_call
 
 // @f4 0x140416590
 namespace ns_TESObjectREFR_lambda_4bdac7d4_operator_call {
@@ -2899,7 +2891,6 @@ unsigned int TESObjectREFR_lambda_d05fcb48_operator_call(Object2* apArg1, Object
 }   // namespace ns_TESObjectREFR_lambda_d05fcb48_operator_call
 
 // @f4 0x140416970
-namespace ns_TESObjectREFR_lambda_5ec7cd0a_operator_call {
 class TESObjectREFR_lambda_5ec7cd0a_operator_call_Object
 {
 public:
@@ -2961,10 +2952,8 @@ uint32_t TESObjectREFR_lambda_5ec7cd0a_operator_call_Owner::TESObjectREFR_lambda
     object->SetState(false);
     return 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_5ec7cd0a_operator_call
 
 // @f4 0x140416990
-namespace ns_TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl {
 // Reasoned: calls virtual 0x168 with false; returns 0.
 class TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl_Object
 {
@@ -3023,10 +3012,8 @@ uint32_t TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl_Object::TESObjectREFR_l
     SetState(false);
     return 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl
 
 // @f4 0x1404169d0
-namespace ns_TESObjectREFR_lambda_f3a0daef_operator_call {
 extern "C" uint32_t TESObjectREFR_lambda_f3a0daef_operator_call(void** self, void* obj)
 {
     void* result;
@@ -3042,10 +3029,8 @@ extern "C" uint32_t TESObjectREFR_lambda_f3a0daef_operator_call(void** self, voi
     void** slot2 = static_cast<void**>(*self);
     return (*slot2 != nullptr) ? 1U : 0U;
 }
-}   // namespace ns_TESObjectREFR_lambda_f3a0daef_operator_call
 
 // @f4 0x140416a20
-namespace ns_TESObjectREFR_lambda_8968cc37_operator_call {
 class TESObjectREFR_lambda_8968cc37_operator_call_Object
 {
 public:
@@ -3107,10 +3092,8 @@ uint32_t TESObjectREFR_lambda_8968cc37_operator_call_Owner::TESObjectREFR_lambda
     object->SetState(true);
     return 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_8968cc37_operator_call
 
 // @f4 0x140416a40
-namespace ns_TESObjectREFR_lambda_8968cc37_helper_func_cdecl {
 // Reasoned: calls virtual 0x168 with true; returns 0.
 class TESObjectREFR_lambda_8968cc37_helper_func_cdecl_Object
 {
@@ -3169,7 +3152,6 @@ uint32_t TESObjectREFR_lambda_8968cc37_helper_func_cdecl_Object::TESObjectREFR_l
     SetState(true);
     return 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_8968cc37_helper_func_cdecl
 
 // @f4 0x140416b50
 namespace ns_StartLoopingSoundOnRefr {
@@ -3534,7 +3516,6 @@ void Owner::StopLoopingSoundOnRefr(uint16_t value)
 }   // namespace ns_StopLoopingSoundOnRefr
 
 // @f4 0x140416e90
-namespace ns_TESObjectREFR_lambda_95acb38f_helper_func_cdecl {
 extern "C" void TESObjectREFR_lambda_95acb38f_operator_call(uint32_t param_rcx, uint32_t* param_rdx, void* param_r8, void* param_r9);
 
 void TESObjectREFR_lambda_95acb38f_helper_func_cdecl(void* aRefHndl, void* arEntry, void* arRemove)
@@ -3545,7 +3526,6 @@ void TESObjectREFR_lambda_95acb38f_helper_func_cdecl(void* aRefHndl, void* arEnt
 
     TESObjectREFR_lambda_95acb38f_operator_call(0, &out_val, arEntry, param_r9_val);
 }
-}   // namespace ns_TESObjectREFR_lambda_95acb38f_helper_func_cdecl
 
 // @f4 0x140416ed0
 namespace ns_TESObjectREFR_lambda_d477fbaf_operator_call {
@@ -4859,7 +4839,6 @@ int TESObjectREFR_lambda_178f5321_operator_call(QueryOwner* owner, QueryContext*
 }   // namespace ns_TESObjectREFR_lambda_178f5321_operator_call
 
 // @f4 0x140417c60
-namespace ns_TESObjectREFR_lambda_7f190115_operator_call {
 extern "C" bool BGSInventoryItem_Stack_IsUIEqual(void* self, void* other);
 
 struct TESObjectREFR_lambda_7f190115_operator_call_Struct {
@@ -4877,7 +4856,6 @@ extern "C" bool TESObjectREFR_lambda_7f190115_operator_call(TESObjectREFR_lambda
     }
     return *self->unk08 != 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_7f190115_operator_call
 
 // @f4 0x140417cd0
 namespace ns_TESObjectREFR_lambda_2deb3095_operator_call {
@@ -7374,7 +7352,6 @@ uint32_t AddUnique_TESForm_BSScrapArrayAllocator(FunctorArray* array, ScriptFunc
 }   // namespace ns_AddUnique_TESForm_BSScrapArrayAllocator
 
 // @f4 0x14041a2a0
-namespace ns_AddUnique_BipedAnim {
 struct Array
 {
     char pad00[8];
@@ -7399,7 +7376,6 @@ int Array::AddUnique_BipedAnim(void** item)
         result = BSTArray_Add_BipedAnim(item);
     return result;
 }
-}   // namespace ns_AddUnique_BipedAnim
 
 // @f4 0x14041a300
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
@@ -7437,7 +7413,6 @@ uint32_t AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32(BSTObjectAre
 }   // namespace ns_AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32
 
 // @f4 0x14041a360
-namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_9011be17 {
 // vftable of BSInputEnableManager::DebugNameFunctor<lambda>.  src: RTTI
 extern const void* const BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable[];
 
@@ -7455,7 +7430,6 @@ void BSInputEnableManager_AllocateNewLayer_lambda_9011be17(void* a, void* b, voi
     functor.capture = capture;
     BSInputEnableManager_AllocateNewLayerImpl(a, b, &functor);
 }
-}   // namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_9011be17
 
 // @f4 0x14041a3a0
 namespace ns_BSCRC32_CRC_unsigned_short_TESObjectREFR {
@@ -7499,7 +7473,6 @@ uint32_t BSCRC32_CRC_unsigned_short_BSIntToType(IdHolder* holder, uint32_t mode)
 }   // namespace ns_BSCRC32_CRC_unsigned_short_BSIntToType
 
 // @f4 0x14041a410
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -7550,7 +7523,6 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils
 
 // @f4 0x14041a870
 namespace ns_BSTArray_ConstructItems_ColObjSaveLoad {
@@ -7907,7 +7879,6 @@ int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(SearchAr
 }   // namespace ns_Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR
 
 // @f4 0x14041b0b0
-namespace ns_Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -7921,7 +7892,6 @@ int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqu
     }
     return idx;
 }
-}   // namespace ns_Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x14041b100
 namespace ns_Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -9722,7 +9692,6 @@ void Collection::BGSInventoryList_ForEach_lambda_e6747353(void* argument)
 }   // namespace ns_BGSInventoryList_ForEach_lambda_e6747353
 
 // @f4 0x14041c6f0
-namespace ns_BSTArray_ForEach_CALCED_OBJECT {
 struct Elem88 {  // src: reasoned
     uint64_t unk00;
     uint64_t unk08;
@@ -9765,7 +9734,6 @@ int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* visitor) const {
     }
     return res;
 }
-}   // namespace ns_BSTArray_ForEach_CALCED_OBJECT
 
 // @f4 0x14041c760
 namespace ns_BSTArray_ForEach_AddOutfitFunctor {
@@ -17996,7 +17964,6 @@ bool Table::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR
 
 // @f4 0x140421c70
-namespace ns_BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     unsigned int key;
@@ -18032,7 +17999,6 @@ bool BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPrevio
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPreviousValueFunctor
 
 // @f4 0x140421d40
 // AnimationSystemUtils::GetEventSourcePointersFromGraph<BSAnimationGraphEvent> // src: PDB 1.10.155
@@ -20112,7 +20078,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(Object* object, Visito
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_caabe569
 
 // @f4 0x140423e80
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a848c772 {
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64, __int64);
 
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __int64 visitor)
@@ -20194,7 +20159,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
     }
     return v1007;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a848c772
 
 // @f4 0x140423f60
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a {
@@ -21920,7 +21884,6 @@ void* BGSHavokSaveData_ctor(Object* apArg1)
 }   // namespace ns_BGSHavokSaveData_ctor
 
 // @f4 0x1404256f0
-namespace ns_BSTextureExtra_ctor {
 extern uint8_t BSTextureExtra_vftable[];
 void NiExtraData_ctor();
 
@@ -21935,7 +21898,6 @@ uint64_t * BSTextureExtra_ctor(uint64_t *self,int64_t apTexture)
   }
   return self;
 }
-}   // namespace ns_BSTextureExtra_ctor
 
 // @f4 0x140425750
 namespace ns_BGSInventoryList_CanUnequipObjectFunctor_ctor {
@@ -22356,7 +22318,6 @@ VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
 }
 
 // @f4 0x140426050
-namespace ns_TESObjectREFRFactory_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char TESObjectREFRFactory_vftable[];
@@ -22367,7 +22328,6 @@ uint64_t TESObjectREFRFactory_ctor(uint64_t self)
     IFormFactory_RegisterFormFactory(0x40, self);
     return self;
 }
-}   // namespace ns_TESObjectREFRFactory_ctor
 
 // @f4 0x140426080
 namespace ns_bhkPickData_ctor_float {

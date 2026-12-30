@@ -2482,7 +2482,6 @@ Obj* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVir
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273cac0
-namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine_2 {
 // src: reasoned â€” getter returning the address of the sub-object at offset 0xbfe0
 // (the script virtual machine's writable string table; see resolved/0x1425d8d40.cpp
 // for the lambda that populates it from BSPlatform).
@@ -2492,7 +2491,6 @@ void* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVi
 {
     return (char*)self + 0xbfe0;
 }
-}   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14273cad0
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable {

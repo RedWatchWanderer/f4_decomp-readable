@@ -20,7 +20,6 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vec
 }
 
 // @f4 0x141e14e00
-namespace ns_bhkCharacterStateInAir_ctor {
 struct Object
 {
 	void** pVtable;
@@ -37,7 +36,6 @@ Object* bhkCharacterStateInAir_ctor(Object* apThis)
 	apThis->pVtable = bhkCharacterStateInAir_vftable;
 	return apThis;
 }
-}   // namespace ns_bhkCharacterStateInAir_ctor
 
 // @f4 0x141e14e30
 class bhkCharacterStateInAir;
@@ -48,7 +46,6 @@ unsigned int bhkCharacterStateInAir_getType(const bhkCharacterStateInAir*)
 }
 
 // @f4 0x141e15420
-namespace ns_bhkCharacterStateInAir_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -67,7 +64,6 @@ void* DeletebhkCharacterStateInAir(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkCharacterStateInAir_scalar_deleting_dtor
 
 // @f4 0x142b146f0
 extern float fHk2BSScaleSC_bhkCharacterStateInAir;

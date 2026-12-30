@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1417fae50
-namespace ns_hkSerializeDeprecated_readXmlPackfileHeader {
 class hkStreamReader;
 
 // Havok 2014.1 hkSerializeUtil.h
@@ -130,4 +129,3 @@ hkResult hkSerializeDeprecated::readXmlPackfileHeader(hkStreamReader* stream, Xm
 	}
 	return HK_FAILURE;
 }
-}   // namespace ns_hkSerializeDeprecated_readXmlPackfileHeader

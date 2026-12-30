@@ -17,7 +17,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSDismember_EdgePlaneIntersect {
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -315,7 +314,6 @@ float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &
   }
   return result;
 }
-}   // namespace ns_BSDismember_EdgePlaneIntersect
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

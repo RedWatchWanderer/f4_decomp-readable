@@ -12,7 +12,6 @@
 #include "shared/AllocInfo.h"
 
 // @f4 0x1422fd370
-namespace ns_Scaleform_Render_Math2D_Distance {
 // Reasoned: 2D distance between two points.
 struct Scaleform_Render_Math2D_Distance_Point
 {
@@ -27,10 +26,8 @@ float Scaleform_Render_Math2D_Distance_Point::Scaleform_Render_Math2D_Distance(c
     float dy = other.y - y;
     return sqrtf(dx * dx + dy * dy);
 }
-}   // namespace ns_Scaleform_Render_Math2D_Distance
 
 // @f4 0x1422fd3a0
-namespace ns_Scaleform_Render_Math2D_PointToSegmentPos_Point {
 struct Point2 {
     float x;
     float y;
@@ -49,7 +46,6 @@ float Scaleform_Render_Math2D_PointToSegmentPos(const Point2* a, const Point2* b
     }
     return result;
 }
-}   // namespace ns_Scaleform_Render_Math2D_PointToSegmentPos_Point
 
 // @f4 0x1422fd400
 // Scaleform_Render_RoundTwips_float: 38 bytes. Rounds a float to the nearest integer, away from
@@ -185,7 +181,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_GlyphEntry(TargetStruct* self)
 }
 
 // @f4 0x1422fd5b0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor {
 struct Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Object
 {
     uint64_t unk00;
@@ -206,7 +201,6 @@ Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scalefor
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor
 
 // @f4 0x1422fd5d0
 Pointer* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_2(Pointer* ptr)
@@ -2109,7 +2103,6 @@ uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* 
 }
 
 // @f4 0x1422ff8b0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_StaticTextRecord_258 {
 struct ObjectWithPointer10 {
   void *unk00;
   void *unk08;
@@ -2117,7 +2110,6 @@ struct ObjectWithPointer10 {
 };
 
 void *Scaleform_ArrayDataBase_GetCapacity_StaticTextRecord_258(ObjectWithPointer10 *object) { return object->pointer10; }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_StaticTextRecord_258
 
 // @f4 0x1422ff8c0
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
@@ -2169,7 +2161,6 @@ void* Scaleform_GFx_StaticTextCharacter_GetCharacterDef(Obj* self) { return self
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetCharacterDef
 
 // @f4 0x1422ff980
-namespace ns_Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance {
 struct Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -2188,7 +2179,6 @@ extern "C" float Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance(Scaleform_G
     }
     return sum;
 }
-}   // namespace ns_Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance
 
 // @f4 0x1422ff9b0
 // Returns its argument unchanged.
@@ -2211,7 +2201,6 @@ int Scaleform_GFx_StaticTextDef_GetResourceTypeCode()
 }
 
 // @f4 0x1422ffa40
-namespace ns_Scaleform_Render_Matrix2x4_float_GetRotation {
 // Reasoned: the angle of a direction from its x (0x00) and y (0x10) components.
 struct Scaleform_Render_Matrix2x4_float_GetRotation_Matrix
 {
@@ -2226,7 +2215,6 @@ float Scaleform_Render_Matrix2x4_float_GetRotation_Matrix::Scaleform_Render_Matr
 {
     return atan2f(y, x);
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_GetRotation
 
 // @f4 0x1422ffa50
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSelectedText {
@@ -2450,7 +2438,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSelectedText
 
 // @f4 0x1422ffc60
-namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSubString {
 // Forward declarations for Scaleform types
 
 struct GString // src: PDB 1.10.155
@@ -2494,7 +2481,6 @@ GString* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshot
   }
   return result;
 }
-}   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSubString
 
 // @f4 0x1422ffd10
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity {
@@ -2573,7 +2559,6 @@ uint32_t Object::Scaleform_Render_Font_HasLayout() const
 }   // namespace ns_Scaleform_Render_Font_HasLayout
 
 // @f4 0x142300380
-namespace ns_Scaleform_GFx_StaticTextCharacter_PointTestLocal {
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2590,7 +2575,6 @@ uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t self, uint64_
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     return reinterpret_cast<DispatchInterface_14*>(value1)->Invoke(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
 }
-}   // namespace ns_Scaleform_GFx_StaticTextCharacter_PointTestLocal
 
 // @f4 0x1423003a0
 // Projects the point (x, y) onto the segment from (x1, y1) to (x2, y2),
@@ -3512,7 +3496,6 @@ void StaticTextSnapshotData::SetSelected(UPInt start, UPInt end, bool bselect) c
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_SetSelected
 
 // @f4 0x142301600
-namespace ns_Scaleform_GFx_StaticTextCharacter_SetTextFilters {
 extern "C" void Scaleform_GFx_StaticTextCharacter_RecreateVisibleTextLayout(void* dst, void* src);
 
 struct CopiedFields {
@@ -3558,10 +3541,8 @@ void Scaleform_GFx_StaticTextCharacter_SetTextFilters(void* dst, void* src)
     d->f4c = s->f4c;
     Scaleform_GFx_StaticTextCharacter_RecreateVisibleTextLayout(dst, src);
 }
-}   // namespace ns_Scaleform_GFx_StaticTextCharacter_SetTextFilters
 
 // @f4 0x1423016a0
-namespace ns_Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate {
 // Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate: sets a byte flag at offset 0x30.
 // src: reasoned name from the single immediate store (bool field write).
 struct Unk {
@@ -3577,10 +3558,8 @@ struct Unk {
 void Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate(Unk* self) {
     self->f30 = true;
 }
-}   // namespace ns_Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate
 
 // @f4 0x142b244a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_StaticText {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3596,4 +3575,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_StaticText()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_StaticText

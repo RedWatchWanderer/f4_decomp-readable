@@ -193,7 +193,6 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, Object* ap
 }   // namespace ns_hkGeometryUtility_createGeometryFromPlaneEquations
 
 // @f4 0x14169e6a0
-namespace ns_hkGeometryUtility_getAxesFromCovariance {
 struct Result {char value; Result(){} };
 struct Matrix { __m128 c0,c1,c2; };
 extern const __m128 g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_f32_0,g_vectorfConstants_31_m128_f32_0;
@@ -214,7 +213,6 @@ Result hkGeometryUtility_getAxesFromCovariance(Matrix& m,__m128* o0,__m128* o1,_
  *o2=_mm_xor_ps(sign,*o2);
  return result;
 }
-}   // namespace ns_hkGeometryUtility_getAxesFromCovariance
 
 // @f4 0x14169ef10
 void hkGeometryUtility_createMinBoundingSphere(void* apThis);
@@ -226,7 +224,6 @@ void* hkGeometryUtility_createMinBoundingSphere_float(void* apThis)
 }
 
 // @f4 0x14169ef30
-namespace ns_hkGeometryUtility_expandPlanes {
 struct VecArray {
     __m128* data;
     int size;
@@ -245,10 +242,8 @@ void VecArray::hkGeometryUtility_expandPlanes(float w) {
         data[i] = _mm_sub_ps(data[i], offset);
     }
 }
-}   // namespace ns_hkGeometryUtility_expandPlanes
 
 // @f4 0x1416a05d0
-namespace ns_makeOBBUsingAxes {
 // The starting bound of the box search (a vector constant of the unit; not named in the shared map).
 extern const hkQuadFloat32 xmm_7eccccbf7eccccbf7eccccbf7eccccbf;
 
@@ -294,7 +289,6 @@ void makeOBBUsingAxes(const char* vertexArray, int numVertices, int striding,
     position->addMul(cy, axes->getColumn<1>());
     position->addMul(cz, axes->getColumn<2>());
 }
-}   // namespace ns_makeOBBUsingAxes
 
 // @f4 0x1416a0700
 // makeOBBUsingAxes (pdb name); not bound in the symbol map

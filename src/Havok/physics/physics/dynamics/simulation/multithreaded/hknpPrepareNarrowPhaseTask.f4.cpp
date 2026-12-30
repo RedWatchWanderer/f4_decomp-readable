@@ -8,7 +8,6 @@
 #include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418f9660
-namespace ns_hknpPrepareNarrowPhaseTask_process {
 extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -221,4 +220,3 @@ void hknpPrepareNarrowPhaseTask::process()
         monitor->timer(str_Et);
     }
 }
-}   // namespace ns_hknpPrepareNarrowPhaseTask_process

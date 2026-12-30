@@ -145,7 +145,6 @@ const char* BSParticleShaderSamplers_GetString(uint32_t index)
 }
 
 // @f4 0x14291bca0
-namespace ns_BSParticleShaderMacros_Get {
 // A preprocessor define handed to the shader compiler (the layout of D3D_SHADER_MACRO): name and value.
 struct ShaderMacro
 {
@@ -192,7 +191,6 @@ ShaderMacro* BSParticleShaderMacros_Get(unsigned int a_variant, ShaderMacro* a_d
 	a_defines[count].m_definition = 0;
 	return a_defines;
 }
-}   // namespace ns_BSParticleShaderMacros_Get
 
 // @f4 0x14291bdb0
 uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
@@ -218,7 +216,6 @@ int BSParticleShaderMacros_GetShaderVersion(void)
 }
 
 // @f4 0x14291cb80
-namespace ns_Umbra_Thread_run_helper {
 class Task {
 public:
     virtual void Unk00();
@@ -247,7 +244,6 @@ int Umbra_Thread_run_helper(Job* job)
     LeaveCriticalSection(job->lock);
     return 0;
 }
-}   // namespace ns_Umbra_Thread_run_helper
 
 // @f4 0x14291cfa0
 // Builds the final padded block(s) of a 64-byte-block hash: the trailing bytes, a 0x80 marker, zero fill and the
@@ -295,7 +291,6 @@ uint32_t FloatToBits(float value)
 }
 
 // @f4 0x14291dac0
-namespace ns_getClipMask {
 // Umbra float vector and axis-aligned box.
 struct UmbraVec3
 {
@@ -324,10 +319,8 @@ int UmbraAABB_ComputeOutcode(const UmbraAABB& box, const UmbraVec3& p)
     return SignBit(maxX, 1) | SignBit(maxY, 2) | SignBit(maxZ, 4) | SignBit(minX, 8) | SignBit(minY, 0x10) |
            SignBit(minZ, 0x20);
 }
-}   // namespace ns_getClipMask
 
 // @f4 0x14291f520
-namespace ns_SignedTetrahedronVolume {
 // Target: SignedTetrahedronVolume (235 bytes)
 // Signed volume (scalar triple product) of points a,b,c relative to d.
 struct V { float x, y, z;
@@ -338,10 +331,8 @@ float SignedTetrahedronVolume(const V& a, const V& b, const V& c, const V& d)
     V A = a - d, B = b - d, C = c - d;
     return A.x * (B.y * C.z - B.z * C.y) + B.x * (C.y * A.z - C.z * A.y) + C.x * (A.y * B.z - A.z * B.y);
 }
-}   // namespace ns_SignedTetrahedronVolume
 
 // @f4 0x14291f610
-namespace ns_GetBoxExtremesAlong {
 // Reasoned layouts: three floats; a box as its min and max corners.
 struct Vec3 {
     Vec3() : x(0.0f), y(0.0f), z(0.0f) {}
@@ -384,7 +375,6 @@ BoxExtremes GetBoxExtremesAlong(const Box& arBox, const Vec3& arDir)
     }
     return BoxExtremes(kNear, kFar);
 }
-}   // namespace ns_GetBoxExtremesAlong
 
 // @f4 0x14291f7f0
 extern const __m128 Umbra_RasterizerImpl_processTileBlocks_data; // the listing's per-sample offset vector, bound by address

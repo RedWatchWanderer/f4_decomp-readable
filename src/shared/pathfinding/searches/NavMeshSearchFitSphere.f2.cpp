@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140788260
-namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep {
 struct Node {
     float f00;
     float f04;
@@ -106,4 +105,3 @@ bool SearchCtx::AdvanceSearch() {
     curNode = next;
     return false;
 }
-}   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep

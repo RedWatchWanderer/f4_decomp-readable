@@ -18,7 +18,6 @@ void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t val
 }
 
 // @f4 0x141b1f610
-namespace ns_HeapBlock_InitAsFree {
 class Slot {
 public:
     uint64_t tag;
@@ -34,7 +33,6 @@ void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
     obj->third = 0;
     obj->first = 0;
 }
-}   // namespace ns_HeapBlock_InitAsFree
 
 // @f4 0x141b1f640
 // Returns zero.
@@ -485,7 +483,6 @@ TreeNode* Iterate_RightLeft(TreeNode* node)
 }   // namespace ns_Iterate_RightLeft
 
 // @f4 0x141b1fc00
-namespace ns_RebalanceAfterRemove_LeftRight {
 class HeapBlockFreeHead_141b1fc00 {
 public:
     uint8_t pad00[0x20];
@@ -602,10 +599,8 @@ bool RebalanceAfterRemove_LeftRight_141b1fc00(
     }
     return bDone;
 }
-}   // namespace ns_RebalanceAfterRemove_LeftRight
 
 // @f4 0x141b1fdf0
-namespace ns_RebalanceAfterRemove_RightLeft {
 class HeapBlockFreeHead_141b1fdf0 {
 public:
     uint8_t pad00[0x20];
@@ -722,7 +717,6 @@ bool RebalanceAfterRemove_RightLeft_141b1fdf0(
     }
     return bDone;
 }
-}   // namespace ns_RebalanceAfterRemove_RightLeft
 
 // @f4 0x141b1ffe0
 namespace ns_ResolveInsertUpwards_LeftRight {

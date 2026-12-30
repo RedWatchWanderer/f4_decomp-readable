@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f5b420
-namespace ns_BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag {
 // Havok part of the modifier (an interface class); its out-of-line set-up builds the base object.
 class __declspec(novtable) hkbAlignBoneModifier {
 public:
@@ -52,7 +51,6 @@ BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : target(mode)
     if (mode.value)
         flags = 0x7e;
 }
-}   // namespace ns_BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f5b470
 namespace ns_BSAlignBoneModifier_cloneNode {
@@ -234,7 +232,6 @@ Object* BSAlignBoneModifier_scalar_deleting_dtor(Object* apThis, unsigned int au
 }   // namespace ns_BSAlignBoneModifier_scalar_deleting_dtor
 
 // @f4 0x141f5bbc0
-namespace ns_BSIAlignBoneModifierSingleton_GetTargetInfo {
 class Type;
 
 class Type
@@ -255,4 +252,3 @@ void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsig
 	v0->V1(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }
-}   // namespace ns_BSIAlignBoneModifierSingleton_GetTargetInfo

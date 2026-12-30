@@ -6,7 +6,6 @@
 #include <process.h>
 
 // @f4 0x14291c020
-namespace ns_Umbra_Mutex_ctor {
 namespace Umbra
 {
 class OutOfMemoryException
@@ -45,7 +44,6 @@ Mutex::Mutex(Allocator* allocator) : m_allocator(allocator)
     m_imp = imp;
 }
 }
-}   // namespace ns_Umbra_Mutex_ctor
 
 // @f4 0x14291c300
 namespace ns_Umbra_Mutex_dtor {

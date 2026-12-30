@@ -3277,7 +3277,6 @@ template void ConcreteFormFactory<TESObjectDOOR, 32>::ConcreteObjectFormFactory_
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor
 
 // @f4 0x140342c20
-namespace ns_BSTOptional_AutoLoadDoorRolloverData_Create {
 extern void BSFixedStringCS_ctor_2(void *destination, const void *source);
 struct CopiedPayload {
   uint32_t identifier;
@@ -3297,7 +3296,6 @@ void CopyConstructPayloadResult(PayloadResult *destination,
   new (&destination->payload) CopiedPayload(source->payload);
   destination->ready = true;
 }
-}   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_Create
 
 // @f4 0x1429c6030
 namespace ns_init_fAutoDoorDisplayDistance {
@@ -3333,11 +3331,9 @@ SettingT<GameSettingCollection> sRandomDoorTeleportFailureMessage("sRandomDoorTe
 }   // namespace ns_init_sRandomDoorTeleportFailureMessage
 
 // @f4 0x142b65360
-namespace ns_atexit_fAutoDoorActivateDistance {
 // src: PC_PDB_2019 0x1429c5fc0: fAutoDoorActivateDistance. One definition, two functions: its dynamic initializer 0x1429c5fc0 and its atexit
 // destructor 0x142b65360.
 SettingT<GameSettingCollection> fAutoDoorActivateDistance("fAutoDoorActivateDistance", 350.0f);
-}   // namespace ns_atexit_fAutoDoorActivateDistance
 
 // @f4 0x142b653a0
 namespace ns_atexit_fAutoDoorDisplayDistance {

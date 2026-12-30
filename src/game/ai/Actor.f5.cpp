@@ -85,11 +85,9 @@ int init_fFollowerTeleportOffsetFudgeSC()
 SettingT<INISettingCollection> fFootIKDistance("fFootIKDistance:GamePlay", 1024.0f);
 
 // @f4 0x142aa5c60
-namespace ns_init_fHardLandingDamageThreshold {
 // src: PC_PDB_2019 0x142aa5c60: fHardLandingDamageThreshold. One definition, two functions: its dynamic initializer 0x142aa5c60 and its atexit
 // destructor 0x142bddfd0.
 SettingT<INISettingCollection> fHardLandingDamageThreshold("fHardLandingDamageThreshold:Audio", 500.0f);
-}   // namespace ns_init_fHardLandingDamageThreshold
 
 // @f4 0x142aa5cd0
 // src: PC_PDB_2019 0x142aa5cd0: fHitEffectThresholdMod. One definition, two functions: its dynamic initializer 0x142aa5cd0 and its atexit
@@ -97,11 +95,9 @@ SettingT<INISettingCollection> fHardLandingDamageThreshold("fHardLandingDamageTh
 SettingT<INISettingCollection> fHitEffectThresholdMod("fHitEffectThresholdMod:Combat", 0.04f);
 
 // @f4 0x142aa5d40
-namespace ns_init_fHitEffectThresholdSevere {
 // src: PC_PDB_2019 0x142aa5d40: fHitEffectThresholdSevere. One definition, two functions: its dynamic initializer 0x142aa5d40 and its atexit
 // destructor 0x142bde050.
 SettingT<INISettingCollection> fHitEffectThresholdSevere("fHitEffectThresholdSevere:Combat", 0.043f);
-}   // namespace ns_init_fHitEffectThresholdSevere
 
 // @f4 0x142aa5db0
 // src: PC_PDB_2019 0x142aa5db0: fHitVectorDelay. One definition, two functions: its dynamic initializer 0x142aa5db0 and its atexit
@@ -109,11 +105,9 @@ SettingT<INISettingCollection> fHitEffectThresholdSevere("fHitEffectThresholdSev
 SettingT<INISettingCollection> fHitVectorDelay("fHitVectorDelay:Combat", 0.4f);
 
 // @f4 0x142aa5e20
-namespace ns_init_fJumpAnimDelay {
 // src: PC_PDB_2019 0x142aa5e20: fJumpAnimDelay. One definition, two functions: its dynamic initializer 0x142aa5e20 and its atexit
 // destructor 0x142bde0d0.
 SettingT<INISettingCollection> fJumpAnimDelay("fJumpAnimDelay:HAVOK", 0.75f);
-}   // namespace ns_init_fJumpAnimDelay
 
 // @f4 0x142aa5e90
 // src: PC_PDB_2019 0x142aa5e90: fLookAtPointZOffsetS. One definition, two functions: its dynamic initializer 0x142aa5e90 and its atexit
@@ -121,11 +115,9 @@ SettingT<INISettingCollection> fJumpAnimDelay("fJumpAnimDelay:HAVOK", 0.75f);
 SettingT<INISettingCollection> fLookAtPointZOffsetS("fLookAtPointZOffset:Pathfinding", 30.0f);
 
 // @f4 0x142aa5f40
-namespace ns_init_fMaxFrameCounterDifferenceToConsiderVisibleS {
 // src: PC_PDB_2019 0x142aa5f40: fMaxFrameCounterDifferenceToConsiderVisibleS. One definition, two functions: its dynamic initializer 0x142aa5f40 and its atexit
 // destructor 0x142bde150.
 SettingT<INISettingCollection> fMaxFrameCounterDifferenceToConsiderVisibleS("fMaxFrameCounterDifferenceToConsiderVisible:Animation", 0.06666667f);
-}   // namespace ns_init_fMaxFrameCounterDifferenceToConsiderVisibleS
 
 // @f4 0x142aa5fb0
 // src: PC_PDB_2019 0x142aa5fb0: fMaxPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa5fb0 and its atexit
@@ -133,11 +125,9 @@ SettingT<INISettingCollection> fMaxFrameCounterDifferenceToConsiderVisibleS("fMa
 SettingT<INISettingCollection> fMaxPathLookAtPointDistSC("fMaxPathLookAtPointDist:HeadTracking", 512.0f);
 
 // @f4 0x142aa6020
-namespace ns_init_fMaxSpeedPercentageDifferenceToAttemptFootSyncS {
 // src: PC_PDB_2019 0x142aa6020: fMaxSpeedPercentageDifferenceToAttemptFootSyncS. One definition, two functions: its dynamic initializer 0x142aa6020 and its atexit
 // destructor 0x142bde1d0.
 SettingT<INISettingCollection> fMaxSpeedPercentageDifferenceToAttemptFootSyncS("fMaxSpeedPercentageDifferenceToAttemptFootSync:Pathfinding", 0.05f);
-}   // namespace ns_init_fMaxSpeedPercentageDifferenceToAttemptFootSyncS
 
 // @f4 0x142aa6090
 // src: PC_PDB_2019 0x142aa6090: fMinBloodDamage. One definition, two functions: its dynamic initializer 0x142aa6090 and its atexit
@@ -145,11 +135,9 @@ SettingT<INISettingCollection> fMaxSpeedPercentageDifferenceToAttemptFootSyncS("
 SettingT<INISettingCollection> fMinBloodDamage("fMinBloodDamage:Combat", 1.0f);
 
 // @f4 0x142aa6100
-namespace ns_init_fMinPathLookAtPointDistSC {
 // src: PC_PDB_2019 0x142aa6100: fMinPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa6100 and its atexit
 // destructor 0x142bde250.
 SettingT<INISettingCollection> fMinPathLookAtPointDistSC("fMinPathLookAtPointDist:HeadTracking", 128.0f);
-}   // namespace ns_init_fMinPathLookAtPointDistSC
 
 // @f4 0x142aa6170
 namespace ns_init_NavMeshMovement_fNotVisibleNavmeshMoveDist {
@@ -187,11 +175,9 @@ int init_NavMeshMovement_fNotVisibleNavmeshMoveDist()
 SettingT<INISettingCollection> fPathLookAtPointTimeSC("fPathLookAtPointTime:HeadTracking", 2.0f);
 
 // @f4 0x142aa6250
-namespace ns_init_fPlayerFlyingMountBaseTargetSpeed {
 // src: PC_PDB_2019 0x142aa6250: fPlayerFlyingMountBaseTargetSpeed. One definition, two functions: its dynamic initializer 0x142aa6250 and its atexit
 // destructor 0x142bde310.
 SettingT<INISettingCollection> fPlayerFlyingMountBaseTargetSpeed("fPlayerFlyingMountBaseTargetSpeed:GENERAL", 700.0f);
-}   // namespace ns_init_fPlayerFlyingMountBaseTargetSpeed
 
 // @f4 0x142aa62c0
 // src: PC_PDB_2019 0x142aa62c0: fPlayerMaxLookDown. One definition, two functions: its dynamic initializer 0x142aa62c0 and its atexit
@@ -199,11 +185,9 @@ SettingT<INISettingCollection> fPlayerFlyingMountBaseTargetSpeed("fPlayerFlyingM
 SettingT<INISettingCollection> fPlayerMaxLookDown("fPlayerMaxLookDown:Controls", -80.0f);
 
 // @f4 0x142aa6330
-namespace ns_init_fPlayerMaxLookUp {
 // src: PC_PDB_2019 0x142aa6330: fPlayerMaxLookUp. One definition, two functions: its dynamic initializer 0x142aa6330 and its atexit
 // destructor 0x142bde390.
 SettingT<INISettingCollection> fPlayerMaxLookUp("fPlayerMaxLookUp:Controls", 80.0f);
-}   // namespace ns_init_fPlayerMaxLookUp
 
 // @f4 0x142aa63a0
 // src: PC_PDB_2019 0x142aa63a0: fQuadrupedPitchMult. One definition, two functions: its dynamic initializer 0x142aa63a0 and its atexit
@@ -211,11 +195,9 @@ SettingT<INISettingCollection> fPlayerMaxLookUp("fPlayerMaxLookUp:Controls", 80.
 SettingT<INISettingCollection> fQuadrupedPitchMult("fQuadrupedPitchMult:HAVOK", 5.7f);
 
 // @f4 0x142aa6410
-namespace ns_init_fRotSpeedCondScaleMinSC {
 // src: PC_PDB_2019 0x142aa6410: fRotSpeedCondScaleMinSC. One definition, two functions: its dynamic initializer 0x142aa6410 and its atexit
 // destructor 0x142bde410.
 SettingT<INISettingCollection> fRotSpeedCondScaleMinSC("fRotSpeedCondScaleMin:Pathfinding", 0.5f);
-}   // namespace ns_init_fRotSpeedCondScaleMinSC
 
 // @f4 0x142aa64c0
 // src: PC_PDB_2019 0x142aa64c0: fUpdateDelaySecondsMax. One definition, two functions: its dynamic initializer 0x142aa64c0 and its atexit

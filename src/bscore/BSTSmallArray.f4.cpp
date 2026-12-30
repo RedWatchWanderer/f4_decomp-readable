@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 // @f4 0x141b11d20
-namespace ns_UnitTestBSTSmallArray {
 // UnitTestBSTSmallArray: self-test of the small-buffer array (three floats kept inline): pushes, inserts, removes
 // (ordered and unordered), grows, writes by index and front/back, then destroys the array.
 
@@ -148,4 +147,3 @@ void UnitTestBSTSmallArray()
     a.Front() = 7.0f;
     a.Back() = 2.0f;
 }
-}   // namespace ns_UnitTestBSTSmallArray

@@ -7,7 +7,6 @@
 #include <float.h>
 
 // @f4 0x14119cc90
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSearch {
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -45,4 +44,3 @@ RangeStreamRef RangeStream::AppendEntry()
     new (data + ref.offset) RangeStreamEntry;
     return ref;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSearch

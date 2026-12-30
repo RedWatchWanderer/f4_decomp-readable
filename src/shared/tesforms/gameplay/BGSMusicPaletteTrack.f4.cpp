@@ -7,7 +7,6 @@
 #include "types/BSIMusicTrack.h"
 
 // @f4 0x1404b69c0
-namespace ns_BGSMusicPaletteTrack_Load {
 
 // A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
 enum CHUNK_ID {
@@ -204,7 +203,6 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
         }
     }
 }
-}   // namespace ns_BGSMusicPaletteTrack_Load
 
 // @f4 0x1404b7010
 namespace ns_BSTArray_ConditionalRemove_BSIMusicTrack {

@@ -74,7 +74,6 @@ void BGSSoundDescriptorForm_dtor(Object* apThis)
 }   // namespace ns_BGSSoundDescriptorForm_dtor
 
 // @f4 0x1404beb20
-namespace ns_BGSSoundDescriptorForm_InitItemImpl {
 extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
 struct BGSSoundDescriptorForm_InitItemImpl_Struct {
@@ -103,7 +102,6 @@ extern "C" void BGSSoundDescriptorForm_InitItemImpl(BGSSoundDescriptorForm_InitI
     }
     TESForm_SetInitialized(self, 1);
 }
-}   // namespace ns_BGSSoundDescriptorForm_InitItemImpl
 
 // @f4 0x1404beb60
 namespace ns_BGSSoundDescriptorForm_ClearData {
@@ -510,7 +508,6 @@ int32_t BGSSoundDescriptorForm_GetClassFormType()
 }
 
 // @f4 0x1404bf060
-namespace ns_BGSSoundDescriptorForm_GetMaxAudibleDistance {
 class BGSSoundDescriptorForm_GetMaxAudibleDistance_Source
 {
 public:
@@ -539,7 +536,6 @@ float BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner::BGSSoundDescriptorForm
         return source->GetValue();
     return 0.0f;
 }
-}   // namespace ns_BGSSoundDescriptorForm_GetMaxAudibleDistance
 
 // @f4 0x1404bf080
 namespace ns_BGSSoundDescriptorForm_GetIsLoop {
@@ -644,7 +640,6 @@ bool Owner::BGSSoundDescriptorForm_DoAudibilityTest() const
 }   // namespace ns_BGSSoundDescriptorForm_DoAudibilityTest
 
 // @f4 0x1404bf130
-namespace ns_BGSSoundDescriptorForm_DoResolve {
 struct BGSSoundDescriptorForm_DoResolve_Out
 {
     uint8_t  unk00[0xc];
@@ -682,7 +677,6 @@ bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BG
     }
     return false;
 }
-}   // namespace ns_BGSSoundDescriptorForm_DoResolve
 
 // @f4 0x1404bf160
 namespace ns_BGSSoundDescriptorForm_DoMultiResolve {
@@ -856,7 +850,6 @@ void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const
 }
 
 // @f4 0x1404bf380
-namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm {
 struct TableEntry
 {
 	uint32_t key;
@@ -897,7 +890,6 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm
 
 // @f4 0x1404bf3f0
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_ctor {

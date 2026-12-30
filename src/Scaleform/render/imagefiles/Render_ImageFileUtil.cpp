@@ -940,7 +940,6 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* all
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH
 
 // @f4 0x1424237d0
-namespace ns_Scaleform_Render_FileImageSource_seekFileToDecodeStart {
 struct Target
 {
     virtual void v0();
@@ -979,4 +978,3 @@ bool Owner::Scaleform_Render_FileImageSource_seekFileToDecodeStart()
     }
     return false;
 }
-}   // namespace ns_Scaleform_Render_FileImageSource_seekFileToDecodeStart

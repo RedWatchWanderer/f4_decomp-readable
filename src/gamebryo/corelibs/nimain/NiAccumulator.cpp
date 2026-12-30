@@ -80,7 +80,6 @@ Object* NiAccumulator_ctor(Object* apThis)
 }   // namespace ns_NiAccumulator_ctor
 
 // @f4 0x141bda640
-namespace ns_NiAccumulator_StartAccumulating {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -90,7 +89,6 @@ struct UnkObject {
 void NiAccumulator_StartAccumulating(UnkObject* self, void* value) {
     self->unk10 = value;
 }
-}   // namespace ns_NiAccumulator_StartAccumulating
 
 // @f4 0x141bda650
 void NiAccumulator_FinishAccumulating(void* rcx)

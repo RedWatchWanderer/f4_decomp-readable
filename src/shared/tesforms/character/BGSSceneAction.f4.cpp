@@ -4,7 +4,6 @@
 #include "types/TESPackage.h"
 
 // @f4 0x140597dd0
-namespace ns_BGSSceneActionPackage_ctor {
 // src: PC_PDB_2019 0x140597dd0
 // BGSSceneActionPackage::BGSSceneActionPackage() (Shared/TESForms/Character/BGSSceneAction.cpp).
 
@@ -59,4 +58,3 @@ public:
 BGSSceneActionPackage::BGSSceneActionPackage() : iCurrentPackIndex(0)
 {
 }
-}   // namespace ns_BGSSceneActionPackage_ctor

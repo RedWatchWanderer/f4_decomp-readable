@@ -17,7 +17,6 @@ float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, floa
 }
 
 // @f4 0x1402937a0
-namespace ns_TESRegionNoiseFunction_GetValue_NiPoint3 {
 extern const float real_3f800000;
 struct HomogeneousPoint {
   float x;
@@ -37,4 +36,3 @@ void ForwardNormalizedPoint(void *owner, const HomogeneousPoint *point,
     TESRegionNoiseFunction_GetValue_float(owner, point->x, point->y, first, second);
   }
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint3

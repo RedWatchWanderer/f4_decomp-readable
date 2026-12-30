@@ -3731,7 +3731,6 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ASString_AllocatorDH
 
 // @f4 0x142b15050
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -3747,7 +3746,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_All
 
 // @f4 0x142b15090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358 {
@@ -3798,7 +3796,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1360()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1360
 
 // @f4 0x142b15120
-namespace ns_init_Scaleform_GFx_AS3_ClassTraits_ti {
 extern const char* Scaleform_GFx_AS3_NS_AS3;
 extern const void* tit_2;
 extern const void* tit_4;
@@ -3839,7 +3836,6 @@ void init_Scaleform_GFx_AS3_ClassTraits_ti()
     ti_AS3_All[2].Flags = 0x240;
     memset(&ti_AS3_All[2].DefArgValue, 0, sizeof(ti_AS3_All[2].DefArgValue));
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ClassTraits_ti
 
 // @f4 0x142c010a0
 namespace ns_atexit_Scaleform_GFx_AS3_Value_GetNull_v {

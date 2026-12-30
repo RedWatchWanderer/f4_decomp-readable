@@ -69,7 +69,6 @@ void NiPSysRadialFieldModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c77210
-namespace ns_NiPSysRadialFieldModifier_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -105,7 +104,6 @@ void Record::NiPSysRadialFieldModifier_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_NiPSysRadialFieldModifier_SaveBinary
 
 // @f4 0x141c77260
 // NiPSysRadialFieldModifier::IsEqual (vtable slot 31): equal when the base
@@ -283,7 +281,6 @@ const NiRTTI* NiPSysRadialFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysRadialFieldModifier_GetRTTI
 
 // @f4 0x141c77c00
-namespace ns_NiPSysRadialFieldModifier_SetRadialType {
 struct Cls {
     uint8_t unk00[0x50];
     float value;
@@ -306,7 +303,6 @@ extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float v)
         self->value = x;
     }
 }
-}   // namespace ns_NiPSysRadialFieldModifier_SetRadialType
 
 // @f4 0x142af3b70
 struct TypeRegistration;

@@ -51,7 +51,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_ass
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign
 
 // @f4 0x1423ffb40
-namespace ns_Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor {
 struct Target;
 
 extern "C" {
@@ -89,7 +88,6 @@ Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor
 
 // @f4 0x1423ffb90
 namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers {

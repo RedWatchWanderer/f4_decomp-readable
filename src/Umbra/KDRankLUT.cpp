@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x1428e2190
-namespace ns_Umbra_KDRankLUT_construct {
 static int leafCount(unsigned pairs) {
     // Leaves have both bits set. Count one low bit for each such pair.
     pairs &= (pairs >> 1) & 0x55555555;
@@ -59,10 +58,8 @@ void RankDirectory::Umbra_KDRankLUT_construct(const unsigned* input) {
         total += 16 - leafCount(input[word]);
     }
 }
-}   // namespace ns_Umbra_KDRankLUT_construct
 
 // @f4 0x1428e32d0
-namespace ns_Umbra_KDRankLUT_lookup {
 struct RankTable
 {
     const uint32_t* entries;
@@ -94,4 +91,3 @@ int32_t RankTable::Umbra_KDRankLUT_lookup(int32_t index) const
     }
     return result;
 }
-}   // namespace ns_Umbra_KDRankLUT_lookup

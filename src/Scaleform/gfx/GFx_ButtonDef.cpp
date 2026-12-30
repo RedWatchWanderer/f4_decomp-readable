@@ -193,7 +193,6 @@ Object* Scaleform_GFx_ButtonRecord_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef
 
 // @f4 0x14231e350
-namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef_2 {
 struct UVTransformBlock {
     float row0[4];
     float row1[4];
@@ -224,7 +223,6 @@ UVTransformBlock* UVTransformBlock_Init(UVTransformBlock* block)
     block->dirty = false;
     return block;
 }
-}   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef_2
 
 // @f4 0x14231e3a0
 namespace ns_Scaleform_ArrayBase_dtor_ButtonActionBase {
@@ -670,7 +668,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase(Scaleform_ArrayDat
 }
 
 // @f4 0x14231e9d0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonRecord {
 // Stand-in for the object this getter reads; only the accessed field is known.
 struct Unk {
     void* unk00;
@@ -682,7 +679,6 @@ struct Unk {
 void* Scaleform_ArrayDataBase_GetCapacity_ButtonRecord(Unk* obj) {
     return obj->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonRecord
 
 // @f4 0x14231e9e0
 int Scaleform_GFx_ButtonDef_GetResourceTypeCode(void* self) { return 33024; }
@@ -1222,7 +1218,6 @@ void SkipButtonSoundDef(LoadProcess* p)
 }   // namespace ns_Scaleform_GFx_SkipButtonSoundDef
 
 // @f4 0x142b245b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ButtonDef {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1238,4 +1233,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ButtonDef()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ButtonDef

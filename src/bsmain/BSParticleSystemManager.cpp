@@ -41,7 +41,6 @@ PointerPair::PointerPair(void* a_first, void* a_second) : first(a_first), second
 }
 
 // @f4 0x141cd5930
-namespace ns_BSParticleSystemManager_lambda_615dbdd5_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, void** node)
@@ -57,7 +56,6 @@ extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** sel
     void** slot2 = reinterpret_cast<void**>(self[1]);
     return *slot2 == nullptr;
 }
-}   // namespace ns_BSParticleSystemManager_lambda_615dbdd5_operator_call
 
 // @f4 0x141cd5ac0
 namespace ns_BSParticleSystemManager_dtor {
@@ -488,7 +486,6 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
 }   // namespace ns_BSParticleSystemManager_SetAt
 
 // @f4 0x141cd5e10
-namespace ns_BSParticleSystemManager_SetAt_NiPointer {
 class Counted {
 public:
     virtual void Slot00();
@@ -507,7 +504,6 @@ void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void*
         }
     }
 }
-}   // namespace ns_BSParticleSystemManager_SetAt_NiPointer
 
 // @f4 0x141cd5e40
 namespace ns_BSParticleSystemManager_AddEmitter {
@@ -654,7 +650,6 @@ void BSParticleSystemManager::AddEmitter(unsigned auiMasterParticleSystemIndex, 
 }   // namespace ns_BSParticleSystemManager_AddEmitter
 
 // @f4 0x141cd5ff0
-namespace ns_BSParticleSystemManager_ClearAllParticles {
 void BSMasterParticleSystem_ClearAllParticles(void* entry);
 
 struct EntryTable
@@ -676,7 +671,6 @@ void BSParticleSystemManager_ClearAllParticles(EntryTable* table)
             BSMasterParticleSystem_ClearAllParticles(entry);
     }
 }
-}   // namespace ns_BSParticleSystemManager_ClearAllParticles
 
 // @f4 0x141cd60a0
 namespace ns_BSParticleSystemManager_UpdateChild {
@@ -2451,7 +2445,6 @@ void BSParticleSystemManager_QueuedMPSPtrArray::MoveItems(uint32_t destIndex, ui
 }   // namespace ns_BSTArray_MoveItems_BSParticleSystemManager
 
 // @f4 0x141cd75a0
-namespace ns_BSTArray_RemoveFast_BSParticleSystemManager {
 void BSTArray_RemoveFast_BSParticleSystemManager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2465,7 +2458,6 @@ void BSTArray_RemoveFast_BSParticleSystemManager(void* storage, uint32_t first, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSParticleSystemManager
 
 // @f4 0x141cd7600
 namespace ns_BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem {

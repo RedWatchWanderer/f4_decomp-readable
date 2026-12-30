@@ -5,7 +5,6 @@
 #include "BSSimpleList.h"
 
 // @f4 0x140396540
-namespace ns_ImageSpaceModifierInstanceForm_Apply {
 struct Object;
 
 struct Object
@@ -35,10 +34,8 @@ void ImageSpaceModifierInstanceForm_Apply(Object* apThis)
 	}
 	}
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_Apply
 
 // @f4 0x140397090
-namespace ns_ImageSpaceModifierInstanceForm_UpdateCrossFade {
 template <class T>
 class NiPointer
 {
@@ -141,7 +138,6 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
     }
     CrossFadeLock.Unlock();
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_UpdateCrossFade
 
 // @f4 0x140397360
 // src: RTTI for ImageSpaceModifierInstanceTemp, reasoned duration threshold

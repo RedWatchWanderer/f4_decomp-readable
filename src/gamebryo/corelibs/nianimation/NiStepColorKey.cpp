@@ -188,7 +188,6 @@ void* NiStepColorKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 
 // @f4 0x141c50c70
-namespace ns_NiStepColorKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorKey_Equal();
 
@@ -197,7 +196,6 @@ void NiStepColorKey_Equal(void)
     NiColorKey_Equal();
     return;
 }
-}   // namespace ns_NiStepColorKey_Equal
 
 // @f4 0x142af2150
 extern uint32_t NiStepColorKeyautoloaderresult;

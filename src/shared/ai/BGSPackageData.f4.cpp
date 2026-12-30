@@ -94,7 +94,6 @@ const IAIWorldLocation* BGSPackageDataRefOLD::AllocateLocation(AIWorldLocationCo
 }   // namespace ns_BGSPackageDataRefOLD_AllocateLocation
 
 // @f4 0x1406a9ac0
-namespace ns_BGSPackageDataRefOLD_IsValidTarget {
 struct HandleRefObject
 {
     virtual void v0();
@@ -149,7 +148,6 @@ bool Pkg::BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target)
     ResolveHandle(&h, sp);
     return sp.ptr == target;
 }
-}   // namespace ns_BGSPackageDataRefOLD_IsValidTarget
 
 // @f4 0x1406a9d90
 namespace ns_BGSPackageDataLocation_RemapInterruptData {
@@ -344,7 +342,6 @@ void BGSPackageDataLocation::RemapInterruptData(PACK_INTERRUPT_TARGET, PACK_INTE
 }   // namespace ns_BGSPackageDataLocation_RemapInterruptData
 
 // @f4 0x1406ab230
-namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle {
 // addr: 0x1406ab230
 // src: PC_PDB_2019 0x1406ab230
 // src: public symbol name, PC_PDB_2019 0x1406ab230
@@ -402,7 +399,6 @@ LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageD
     self->Pointer = mem ? PackageLocation_ctor(mem) : 0;
     return self;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ab760
 namespace ns_BGSNamedPackageData_IPackageData_dtor {

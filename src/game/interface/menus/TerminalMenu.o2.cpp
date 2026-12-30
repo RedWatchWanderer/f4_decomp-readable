@@ -72,7 +72,6 @@ void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockP
 }
 
 // @f4 0x140bd3170
-namespace ns_TerminalRunResultsCallback_Run {
 struct Object;
 
 struct Object
@@ -106,7 +105,6 @@ void TerminalRunResultsCallback_Run(Object* apThis)
 	apThis->u18 = 0;
 	LeaveCriticalSection(TerminalRunResultsCallback_RunCallbackCS);
 }
-}   // namespace ns_TerminalRunResultsCallback_Run
 
 // @f4 0x140bd31e0
 void REFREventCallbacks_IEventCallback_Save();
@@ -118,7 +116,6 @@ void TerminalRunResultsCallback_Save(void)
 }
 
 // @f4 0x140bd31f0
-namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x15];
     char* data;
@@ -173,7 +170,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     }
     return slen != 0;
 }
-}   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140bd32f0
 void BGSTerminal_MenuItem_SetDisplayResult();
@@ -194,7 +190,6 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
 }
 
 // @f4 0x140bd3360
-namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu_2 {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -253,7 +248,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu_2
 
 // @f4 0x140bd34b0
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
@@ -271,7 +265,6 @@ void BSTScatterTableBase_SetAtImpl_TerminalMenu_2(HashMap* map, void** key, void
 }
 
 // @f4 0x140bd35c0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback {
 // Replaces the item held at +0x58; when one was held, the new item is first told about it (virtual slot 4).
 struct Item
 {
@@ -306,7 +299,6 @@ void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalR
 		a_item->TakeOver(item);
 	item = a_item;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback
 
 // @f4 0x140bd3690
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap {

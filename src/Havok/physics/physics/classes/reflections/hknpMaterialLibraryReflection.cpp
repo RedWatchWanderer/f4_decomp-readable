@@ -86,7 +86,6 @@ Object* hknpMaterialLibrary_ctor(Object* apArg1)
 }   // namespace ns_hknpMaterialLibrary_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e066d0
-namespace ns_hknpMaterialLibrary_operator_new_hknpMaterialLibraryReflection {
 // src: PC_PDB_2019 0x141e066d0
 class hknpMaterialLibrary {
 public:
@@ -97,7 +96,6 @@ void * hknpMaterialLibrary::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpMaterialLibrary_operator_new_hknpMaterialLibraryReflection
 
 // @f4 0x142b113d0
 extern unsigned char hknpMaterialLibrary_Members[];

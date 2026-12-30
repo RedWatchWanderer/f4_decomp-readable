@@ -7,7 +7,6 @@
 
 // @f4 0x141cff370
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSLagBoneController_SetTargetLocalData {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 
@@ -62,5 +61,4 @@ void BSLagBoneController::SetTargetLocalData() {
         LocalRotation.Normalize();
     }
 }
-}   // namespace ns_BSLagBoneController_SetTargetLocalData
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

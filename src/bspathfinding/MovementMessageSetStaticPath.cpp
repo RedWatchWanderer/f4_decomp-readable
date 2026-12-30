@@ -83,7 +83,6 @@ int MovementMessageSetStaticPath_GetClassType()
 }
 
 // @f4 0x1425385e0
-namespace ns_MovementMessageSetStaticPath_Write {
 // The first argument: a byte flag sits at offset 0x10.
 class FlagHolder
 {
@@ -115,7 +114,6 @@ void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* target)
 {
     target->Slot10(self->flag);
 }
-}   // namespace ns_MovementMessageSetStaticPath_Write
 
 // @f4 0x142538600
 namespace ns_MovementMessageSetStaticPath_Read {
@@ -510,7 +508,6 @@ MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_Mov
 
 // @f4 0x1425389d0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -521,7 +518,6 @@ void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c700

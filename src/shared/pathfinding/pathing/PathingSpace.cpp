@@ -206,7 +206,6 @@ bool PathingSpace::IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) cons
 }   // namespace ns_PathingSpace_IsEqual
 
 // @f4 0x14077bc50
-namespace ns_PathingSpace_GetFlightMaximumHeightAtPosition {
 struct Arg3;
 struct Object;
 
@@ -238,7 +237,6 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 	}
 	return 0;
 }
-}   // namespace ns_PathingSpace_GetFlightMaximumHeightAtPosition
 
 // @f4 0x14077bca0
 namespace ns_PathingSpace_lambda_215df5de_operator_call {

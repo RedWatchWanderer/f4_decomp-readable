@@ -9,7 +9,6 @@
 #include "types/BSFaceGenModel.h"
 
 // @f4 0x1406800f0
-namespace ns_BSFaceGenModelMap_GetAt_char_BSFaceGenModel {
 // BSFaceGenModelMap::GetAt (0x1406800f0): finds a cached face model by name and marks it used.
 
 // A key string built for the lookup through the engine's BSFixedString constructor and destructor.
@@ -156,4 +155,3 @@ bool BSFaceGenModelMap::GetAt(const char* apcKey, NiPointer<BSFaceGenModel>& asp
     }
     return bResult;
 }
-}   // namespace ns_BSFaceGenModelMap_GetAt_char_BSFaceGenModel

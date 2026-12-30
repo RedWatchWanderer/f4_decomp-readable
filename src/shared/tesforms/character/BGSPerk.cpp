@@ -50,7 +50,6 @@ PairB220* BGSPerk_lambda_3763db3e_ctor(PairB220* self, void* first, void* second
 }   // namespace ns_BGSPerk_lambda_3763db3e_ctor
 
 // @f4 0x14056f1e0
-namespace ns_BGSPerk_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,7 +72,6 @@ bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSPerk_lambda_3763db3e_operator_call
 
 // @f4 0x14056f220
 namespace ns_BGSPerk_lambda_3917b636_ctor {
@@ -179,12 +177,10 @@ void PerkAdded_NotifyOfAddedPerk(void* owner, void* value, uint8_t kind)
 }   // namespace ns_PerkAdded_NotifyOfAddedPerk
 
 // @f4 0x14056f530
-namespace ns_BGSPerkEntry_SetParent {
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_SetParent()
 {
 }
-}   // namespace ns_BGSPerkEntry_SetParent
 
 // @f4 0x14056f540
 namespace ns_BGSPerkEntry_GetID {
@@ -1203,7 +1199,6 @@ void BGSEntryPointPerkEntry::RemovePerkEntry(Actor* apActor)
 }   // namespace ns_BGSEntryPointPerkEntry_RemovePerkEntry
 
 // @f4 0x140570360
-namespace ns_PerkRankData_LoadFrom {
 struct Reader
 {
     uint64_t unk00;
@@ -1234,7 +1229,6 @@ void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
     out->tail = *reader->cursor++;
     out->packed = acc.value;
 }
-}   // namespace ns_PerkRankData_LoadFrom
 
 // @f4 0x1405703d0
 namespace ns_PerkRankData_operator_eq {
@@ -2223,7 +2217,6 @@ F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 }   // namespace ns_BGSPerk_GetIsPlayable
 
 // @f4 0x140570fa0
-namespace ns_BGSPerk_PerkEntryRankSortFunction {
 struct CompareItem {
     virtual void unk00();
     virtual void unk08();
@@ -2252,7 +2245,6 @@ int BGSPerk_PerkEntryRankSortFunction(CompareItem* a, CompareItem* b)
     vb = b->unk20();
     return va > vb ? 1 : 0;
 }
-}   // namespace ns_BGSPerk_PerkEntryRankSortFunction
 
 // @f4 0x140571050
 namespace ns_BGSPerk_PerkEntryPrioritySortFunction {
@@ -2648,7 +2640,6 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call
 
 // @f4 0x140571830
-namespace ns_BGSPerk_lambda_750c1e7b_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -2668,7 +2659,6 @@ int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_BGSPerk_lambda_750c1e7b_operator_call
 
 // @f4 0x140571860
 namespace ns_BGSPerk_lambda_750c1e7b_helper_func_cdecl {
@@ -3419,7 +3409,6 @@ int Dispatcher::Dispatch(Event* ev)
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_ApplyPerkVisitor
 
 // @f4 0x1405722f0
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor {
 class Item
 {
 public:
@@ -3454,7 +3443,6 @@ uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItems
     }
     return 1;
 }
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor
 
 // @f4 0x140572350
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor {
@@ -4329,7 +4317,6 @@ ConcreteFormFactory<BGSPerk, 95>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_dtor
 
 // @f4 0x140572e30
-namespace ns_BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call {
 struct Interface
 {
     virtual void unknown000() = 0;
@@ -4346,7 +4333,6 @@ int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, In
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call
 
 // @f4 0x140572e90
 namespace ns_ApplyPerkEntryPointsVisitor_operator_call {
@@ -4387,7 +4373,6 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* node)
 }   // namespace ns_ApplyPerkEntryPointsVisitor_operator_call
 
 // @f4 0x140572ee0
-namespace ns_ApplyPerkVisitor_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
@@ -4416,7 +4401,6 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *argument2)
   return 1;
 
 }
-}   // namespace ns_ApplyPerkVisitor_operator_call
 
 // @f4 0x140572f30
 namespace ns_InitItemsPerkVisitor_operator_call {
@@ -4964,12 +4948,10 @@ void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool free
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear
 
 // @f4 0x1405735d0
-namespace ns_BGSPerkEntry_ClearData {
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_ClearData()
 {
 }
-}   // namespace ns_BGSPerkEntry_ClearData
 
 // @f4 0x1405735e0
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ConstructDefaultItems {
@@ -5065,12 +5047,10 @@ void BSTArray_DestructItems_PerkValueEvents()
 }   // namespace ns_BSTArray_DestructItems_PerkValueEvents
 
 // @f4 0x1405736a0
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1405736b0
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
@@ -5220,12 +5200,10 @@ unsigned int BGSPerk_GetNumRanks(UnkObject* self) {
 }   // namespace ns_BGSPerk_GetNumRanks
 
 // @f4 0x1405737b0
-namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectCategory {
 int ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectCategory(void* self)
 {
     return 0;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectCategory
 
 // @f4 0x1405737c0
 namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectName {
@@ -5819,7 +5797,6 @@ void BSTEventSource_PerkAdded_Event_RegisterSink(RegistrationLists* lists, void*
 }   // namespace ns_BSTEventSource_PerkAdded_Event_RegisterSink
 
 // @f4 0x140574190
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5837,7 +5814,6 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405741f0
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast {
@@ -6082,7 +6058,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPer
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk
 
 // @f4 0x1429d4020
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPerk {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6090,7 +6065,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPerk
 
 // @f4 0x1429d4030
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk {
@@ -6166,7 +6140,6 @@ void init_DEG_1_BGSPerk()
 }   // namespace ns_init_DEG_1_BGSPerk
 
 // @f4 0x1429d40c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPerk {
 extern unsigned char EmptyIdentifierSC_BGSPerk[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6174,7 +6147,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPerk()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPerk, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPerk
 
 // @f4 0x1429d40d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPerk {

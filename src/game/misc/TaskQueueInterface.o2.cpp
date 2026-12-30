@@ -7,7 +7,6 @@
 #include <cstring>
 
 // @f4 0x140d5fdd0
-namespace ns_TaskQueueInterface_QueueRemoveFromSkyCell {
 // The object that owns the receiver.  src: reasoned name
 struct MessageTarget {
     uint8_t pad00[0x10];
@@ -78,4 +77,3 @@ void SendMessage(void* holder, uint32_t* payload)
 
     TaskQueueInterface_TaskUnpackFunc(&message);
 }
-}   // namespace ns_TaskQueueInterface_QueueRemoveFromSkyCell

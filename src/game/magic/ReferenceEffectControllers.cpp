@@ -26,7 +26,6 @@
 #include "types/BGSEquipSlot.h"
 
 // @f4 0x140c7ce20
-namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,10 +39,8 @@ PairB220* ReferenceEffectControllers_lambda_3763db3e_ctor(PairB220* self, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor
 
 // @f4 0x140c7ce40
-namespace ns_ReferenceEffectControllers_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -66,17 +63,14 @@ bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(void *
 
     return *this->slot == 0;
 }
-}   // namespace ns_ReferenceEffectControllers_lambda_3763db3e_operator_call
 
 // @f4 0x140c7ce80
-namespace ns_ReferenceEffectControllers_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ReferenceEffectControllers_lambda_3917b636_ctor
 
 // @f4 0x140c7ce90
 namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call {
@@ -141,13 +135,11 @@ void ReferenceEffectController_HandleEvent(ReferenceEffectController* object)
 }   // namespace ns_ReferenceEffectController_HandleEvent
 
 // @f4 0x140c7cf60
-namespace ns_ReferenceEffectController_GetElapsedTime {
 // Returns a zero value.
 float ReferenceEffectController_GetElapsedTime()
 {
     return 0.0f;
 }
-}   // namespace ns_ReferenceEffectController_GetElapsedTime
 
 // @f4 0x140c7cf70
 namespace ns_ReferenceEffectController_GetScale {
@@ -410,13 +402,11 @@ void* ReferenceEffectController::GetAttachRoot()
 }   // namespace ns_ReferenceEffectController_GetAttachRoot
 
 // @f4 0x140c7d020
-namespace ns_ReferenceEffectController_GetParticleAttachExtent {
 // Returns a zero value.
 float ReferenceEffectController_GetParticleAttachExtent()
 {
     return 0.0f;
 }
-}   // namespace ns_ReferenceEffectController_GetParticleAttachExtent
 
 // @f4 0x140c7d030
 namespace ns_ReferenceEffectController_GetUseParticleAttachExtent {
@@ -764,7 +754,6 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 }
 
 // @f4 0x140c7d270
-namespace ns_OwnedController_GetAttachRoot {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* OwnedController_GetAttachRoot(char* self)
 {
@@ -780,7 +769,6 @@ char* OwnedController_GetAttachRoot(char* self)
     }
     return value1;
 }
-}   // namespace ns_OwnedController_GetAttachRoot
 
 // @f4 0x140c7d3a0
 namespace ns_OwnedController_LoadGame {
@@ -974,7 +962,6 @@ bool OwnedCameraEffectController_GetClearWhenCellIsUnloaded(const OwnedCameraEff
 }   // namespace ns_OwnedCameraEffectController_GetClearWhenCellIsUnloaded
 
 // @f4 0x140c7d690
-namespace ns_OwnedCameraEffectController_SaveGame {
 struct CameraEffectSaveBuffer {
     char base[8];
     unsigned char* data;
@@ -1001,7 +988,6 @@ void OwnedCameraEffectController_SaveGame(OwnedCameraEffect* effect, CameraEffec
     buffer->used = next;
     OwnedController_SaveGame(effect, buffer);
 }
-}   // namespace ns_OwnedCameraEffectController_SaveGame
 
 // @f4 0x140c7d700
 namespace ns_OwnedCameraEffectController_LoadGame {
@@ -1218,7 +1204,6 @@ void Object::ActiveEffectReferenceEffectController_SwitchAttachedRoot()
 }   // namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot
 
 // @f4 0x140c7d890
-namespace ns_ActiveEffectReferenceEffectController_GetSourcePosition {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
 {
@@ -1226,7 +1211,6 @@ char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
     char* value2 = *reinterpret_cast<char**>((value1 + 0x40));
     return (value2 + 0xA0);
 }
-}   // namespace ns_ActiveEffectReferenceEffectController_GetSourcePosition
 
 // @f4 0x140c7d8b0
 namespace ns_ActiveEffectReferenceEffectController_GetUseSourcePosition {
@@ -1751,7 +1735,6 @@ EffectTargetReference* ActiveEffectReferenceEffectController_GetFacingTarget(Act
 }   // namespace ns_ActiveEffectReferenceEffectController_GetFacingTarget
 
 // @f4 0x140c7dbc0
-namespace ns_ActiveEffectReferenceEffectController_SetWindPoint {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -1776,7 +1759,6 @@ extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct*
     dest->unk14 = src->unk04;
     dest->unk18 = src->unk08;
 }
-}   // namespace ns_ActiveEffectReferenceEffectController_SetWindPoint
 
 // @f4 0x140c7dbe0
 namespace ns_ActiveEffectReferenceEffectController_GetWindPoint {
@@ -2448,7 +2430,6 @@ void* SkyEffectController_GetTargetReference()
 }   // namespace ns_SkyEffectController_GetTargetReference
 
 // @f4 0x140c7e250
-namespace ns_SkyEffectController_GetHitEffectArt {
 void Sky_GetCurrentEffectArt();
 
 void SkyEffectController_GetHitEffectArt(void)
@@ -2456,7 +2437,6 @@ void SkyEffectController_GetHitEffectArt(void)
     Sky_GetCurrentEffectArt();
     return;
 }
-}   // namespace ns_SkyEffectController_GetHitEffectArt
 
 // @f4 0x140c7e260
 namespace ns_SkyEffectController_GetHitEffectShader {
@@ -2489,7 +2469,6 @@ bool SkyEffectController_EffectAttachesToCamera(const SkyEffectController*)
 }   // namespace ns_SkyEffectController_EffectAttachesToCamera
 
 // @f4 0x140c7e290
-namespace ns_SkyEffectController_EffectRotatesWithCamera {
 void Sky_ReferenceEffectRotatesWithCamera();
 
 void SkyEffectController_EffectRotatesWithCamera(void)
@@ -2497,17 +2476,14 @@ void SkyEffectController_EffectRotatesWithCamera(void)
     Sky_ReferenceEffectRotatesWithCamera();
     return;
 }
-}   // namespace ns_SkyEffectController_EffectRotatesWithCamera
 
 // @f4 0x140c7e2a0
-namespace ns_SkyEffectController_RemoveHitEffect {
 extern void Sky_RemoveReferenceEffect(void* value);
 
 void SkyEffectController_RemoveHitEffect(void*, void* value)
 {
     Sky_RemoveReferenceEffect(value);
 }
-}   // namespace ns_SkyEffectController_RemoveHitEffect
 
 // @f4 0x140c7e2b0
 extern void* Main_spWeatherRoot;
@@ -2518,9 +2494,7 @@ void* SkyEffectController_GetAttachRoot()
 }
 
 // @f4 0x140c7e2c0
-namespace ns_ReferenceEffectControllers_lambda_4378a6d9_ctor {
 void* ReferenceEffectControllers_lambda_4378a6d9_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_ReferenceEffectControllers_lambda_4378a6d9_ctor
 
 // @f4 0x140c7e2d0
 namespace ns_ReferenceEffectControllers_lambda_4378a6d9_operator_call {
@@ -2916,7 +2890,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers
 
 // @f4 0x142a97f10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ReferenceEffectControllers {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2924,7 +2897,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ReferenceEffectControllers
 
 // @f4 0x142a97f20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers {
@@ -3003,7 +2975,6 @@ void init_DEG_1_ReferenceEffectControllers()
 }   // namespace ns_init_DEG_1_ReferenceEffectControllers
 
 // @f4 0x142a97fb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffectControllers {
 extern unsigned char EmptyIdentifierSC_ReferenceEffectControllers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3011,7 +2982,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffectControllers()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReferenceEffectControllers, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffectControllers
 
 // @f4 0x142a97fc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers {

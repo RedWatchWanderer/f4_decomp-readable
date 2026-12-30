@@ -78,7 +78,6 @@ PathingRequestClosestGoal::PathingRequestClosestGoal() : closestGoalIndex(-1) {}
 }   // namespace ns_PathingRequestClosestGoal_ctor
 
 // @f4 0x14078efa0
-namespace ns_PathingRequestClosestGoal_CopyTo {
 extern "C" void BSPathingRequest_CopyTo(void* self, void* other);
 extern "C" void BSTArray_CopyTo_BSPathingLocation(void* self, void* other);
 
@@ -90,7 +89,6 @@ extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* other)
     BSTArray_CopyTo_BSPathingLocation(rbx + 0x140, rdi + 0x140);
     *reinterpret_cast<uint32_t*>(rdi + 0x158) = *reinterpret_cast<uint32_t*>(rbx + 0x158);
 }
-}   // namespace ns_PathingRequestClosestGoal_CopyTo
 
 // @f4 0x14078eff0
 namespace ns_PathingRequestClosestGoal_GetType {
@@ -216,7 +214,6 @@ void PathingRequestClosestGoal_Read(Object* apThis, Arg1* apArg1)
 }   // namespace ns_PathingRequestClosestGoal_Read
 
 // @f4 0x14078f7a0
-namespace ns_BSTArray_ConstructItems_BSPathingLocation {
 void BSPathingLocation_ctor_2(void* entry, void* context);
 
 struct Slot
@@ -244,7 +241,6 @@ void BSTArray_ConstructItems_BSPathingLocation(SlotTable* table, uint32_t startI
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BSPathingLocation
 
 // @f4 0x14078f800
 namespace ns_BSTArray_CopyTo_BSPathingLocation_BSScrapArrayAllocator {
@@ -1327,7 +1323,6 @@ void ElementArray::BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDef
 
 // @f4 0x140790840
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -1338,7 +1333,6 @@ void BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140790860

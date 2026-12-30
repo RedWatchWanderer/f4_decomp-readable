@@ -101,7 +101,6 @@ void Object::BSShaderProperty_LoadBinary(void* argument)
 }   // namespace ns_BSShaderProperty_LoadBinary
 
 // @f4 0x1427bb7c0
-namespace ns_BSShaderProperty_LinkObject {
 void NiShadeProperty_LinkObject();
 
 void BSShaderProperty_LinkObject(void)
@@ -109,10 +108,8 @@ void BSShaderProperty_LinkObject(void)
     NiShadeProperty_LinkObject();
     return;
 }
-}   // namespace ns_BSShaderProperty_LinkObject
 
 // @f4 0x1427bb7d0
-namespace ns_BSShaderProperty_RegisterStreamables {
 void NiShadeProperty_RegisterStreamables();
 
 void BSShaderProperty_RegisterStreamables(void)
@@ -120,7 +117,6 @@ void BSShaderProperty_RegisterStreamables(void)
     NiShadeProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSShaderProperty_RegisterStreamables
 
 // @f4 0x1427bb7e0
 namespace ns_BSShaderProperty_SaveBinary {
@@ -295,7 +291,6 @@ void ShaderProperty::BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stre
 }   // namespace ns_BSShaderProperty_LoadBinary_BSShaderMaterial
 
 // @f4 0x1427bb940
-namespace ns_BSShaderProperty_PostLinkObject {
 void NiObjectNET_PostLinkObject();
 
 void BSShaderProperty_PostLinkObject(void)
@@ -303,7 +298,6 @@ void BSShaderProperty_PostLinkObject(void)
     NiObjectNET_PostLinkObject();
     return;
 }
-}   // namespace ns_BSShaderProperty_PostLinkObject
 
 // @f4 0x1427bb9d0
 namespace ns_BSShaderProperty_dtor {
@@ -537,7 +531,6 @@ int BSShaderProperty_GetRenderPasses_LocalMap(const BSShaderProperty*)
 }
 
 // @f4 0x1427bc2c0
-namespace ns_BSShaderProperty_GetSilhouetteRenderPass {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 struct AllocContext
@@ -658,7 +651,6 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 	context.Restore();
 	return &cached;
 }
-}   // namespace ns_BSShaderProperty_GetSilhouetteRenderPass
 
 // @f4 0x1427bc3a0
 namespace ns_BSShaderProperty_CanMerge {
@@ -1263,14 +1255,12 @@ void BSShaderProperty_DoClearRenderPasses(BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_DoClearRenderPasses
 
 // @f4 0x1427bca10
-namespace ns_BSShaderProperty_lambda_dd3b4e01_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSShaderProperty_lambda_dd3b4e01_ctor
 
 // @f4 0x1427bca20
 // Opaque entry of the global handle store.
@@ -1507,12 +1497,10 @@ bool Object::BSShaderProperty_RenderPassArray_IsEmpty() const
 }   // namespace ns_BSShaderProperty_RenderPassArray_IsEmpty
 
 // @f4 0x1427bcc90
-namespace ns_BSShaderProperty_MakePassState {
 // src: REASONED combines the inputs with a left shift of eight bits.
 uint32_t CombineDwordsWithByteShift(uint32_t low, uint32_t high) {
     return (high << 8) | low;
 }
-}   // namespace ns_BSShaderProperty_MakePassState
 
 // @f4 0x1427bcca0
 class BSShaderProperty;
@@ -1522,21 +1510,16 @@ void BSShaderProperty_PrecacheTextures(BSShaderProperty*)
 }
 
 // @f4 0x1427bccb0
-namespace ns_BSLight_QAffectLand {
 uint32_t BSLight_QAffectLand(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x175);
 }
-}   // namespace ns_BSLight_QAffectLand
 
 // @f4 0x1427bccc0
-namespace ns_BSFadeNode_QLightData {
 struct Obj { char m_pad[1]; };
 Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)((char*)self + 0x140); }
-}   // namespace ns_BSFadeNode_QLightData
 
 // @f4 0x1427bccd0
-namespace ns_BSShaderProperty_QLightData {
 // src: reasoned name
 struct Member {
     char unknown000[1];
@@ -1561,7 +1544,6 @@ Member* Owner::BSShaderProperty_QLightData() const
 {
     return part ? &part->member : 0;
 }
-}   // namespace ns_BSShaderProperty_QLightData
 
 // @f4 0x1427bccf0
 namespace ns_BSShaderPropertyLightData_QLightListChanged {
@@ -1581,14 +1563,12 @@ int32_t BSShaderPropertyLightData_QLightListChanged(Object *self)
 }   // namespace ns_BSShaderPropertyLightData_QLightListChanged
 
 // @f4 0x1427bcd00
-namespace ns_BSShaderProperty_QMaterialAlpha {
 extern float real_3f800000;
 
 float BSShaderProperty_QMaterialAlpha()
 {
     return real_3f800000;
 }
-}   // namespace ns_BSShaderProperty_QMaterialAlpha
 
 // @f4 0x1427bcd10
 namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture {

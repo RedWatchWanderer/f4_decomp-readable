@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x14261d5c0
-namespace ns_bnet_CdpChunk_GetSha {
 // src: reasoned name
 struct Item {
     char unknown000[1];
@@ -29,7 +28,6 @@ Item* Slots::bnet_CdpChunk_GetSha()
 {
     return other != first ? first : &storage;
 }
-}   // namespace ns_bnet_CdpChunk_GetSha
 
 // @f4 0x14261d5d0
 namespace ns_bnet_CdpChunk_GetSize {
@@ -46,7 +44,6 @@ uint64_t bnet_CdpChunk_GetSize(const Object* object)
 }   // namespace ns_bnet_CdpChunk_GetSize
 
 // @f4 0x14269a710
-namespace ns_bnet_CdpChunk_ctor {
 struct Source {
     void* a;         // 00
     void* b;         // 08
@@ -62,7 +59,6 @@ Source* bnet_CdpChunk_ctor(Source* to, const Source* from)
     bnet_impl_detail_FixedString_ctor_char_64(to->rest, from->rest);
     return to;
 }
-}   // namespace ns_bnet_CdpChunk_ctor
 
 // @f4 0x14269ab10
 namespace ns_bnet_CdpChunk_dtor {
@@ -87,7 +83,6 @@ void bnet_CdpChunk_dtor(Object* object)
 }   // namespace ns_bnet_CdpChunk_dtor
 
 // @f4 0x14269ac70
-namespace ns_bnet_CdpChunk_operator_assign {
 struct Data
 {
     uint64_t unk00;
@@ -138,4 +133,3 @@ Holder* bnet_CdpChunk_operator_assign(Holder* destination, Holder* source)
 
     return destination;
 }
-}   // namespace ns_bnet_CdpChunk_operator_assign

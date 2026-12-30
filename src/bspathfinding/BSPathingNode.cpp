@@ -282,7 +282,6 @@ void BSPathingNode::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_BSPathingNode_Read
 
 // @f4 0x1424caee0
-namespace ns_BSPathingNode_Write {
 class SaveStream {
 public:
     virtual void Unk00();
@@ -326,7 +325,6 @@ void SavedVector::BSPathingNode_Write(SaveStream* stream) {
         stream->WriteUInt32(0);
     }
 }
-}   // namespace ns_BSPathingNode_Write
 
 // @f4 0x1424caf70
 namespace ns_BSPathingNode_Copy {
@@ -386,7 +384,6 @@ BSPathingNode* BSPathingNode::Copy() const
 }   // namespace ns_BSPathingNode_Copy
 
 // @f4 0x1424cb020
-namespace ns_BSPathingNode_SetActionAtNode {
 struct Counted {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
@@ -408,7 +405,6 @@ void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
         }
     }
 }
-}   // namespace ns_BSPathingNode_SetActionAtNode
 
 // @f4 0x1424cb060
 namespace ns_BSPathingNode_IsTeleportDoorNode {

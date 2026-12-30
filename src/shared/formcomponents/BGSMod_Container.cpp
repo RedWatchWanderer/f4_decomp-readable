@@ -1508,7 +1508,6 @@ template unsigned int AddUnique<KeywordIndexPair, BSScrapArrayAllocator>(Keyword
 }   // namespace ns_AddUnique_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator
 
 // @f4 0x14004caf0
-namespace ns_Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator {
 struct SearchEntry
 {
     void* value;
@@ -1544,7 +1543,6 @@ int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray
     }
     return result;
 }
-}   // namespace ns_Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14004cb50
 namespace ns_Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
@@ -3486,7 +3484,6 @@ uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const BGSMod_Attachment_Insta
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add
 
 // @f4 0x14004e1b0
-namespace ns_BSTObjectArena_Add_Instance {
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t field38; };
 uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* value)
@@ -3495,7 +3492,6 @@ uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* value)
     if (p) { p[0] = value[0]; p[1] = value[1]; }
     return self->field38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_Instance
 
 // @f4 0x14004e1f0
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_AddUninitialized {

@@ -310,7 +310,6 @@ void ToggleFlagAndArmOneShot()
 }   // namespace ns_Precipitation_ToggleRainOcclusion
 
 // @f4 0x140648fb0
-namespace ns_Precipitation_ToggleRainSplashes {
 extern uint8_t bRainSplash;
 extern uint8_t bRainSplash_uValue_str;
 
@@ -322,7 +321,6 @@ void Precipitation_ToggleRainSplashes()
     bRainSplash_uValue_str = flag;
     SettingHandlerMap_SettingUpdated(&bRainSplash);
 }
-}   // namespace ns_Precipitation_ToggleRainSplashes
 
 // @f4 0x140648fd0
 namespace ns_Precipitation_SetWetnessEnvMap {
@@ -1211,10 +1209,8 @@ void* DirectX_XMFLOAT4X4_ctor(void* self) { return self; }
 }   // namespace ns_DirectX_XMFLOAT4X4_ctor
 
 // @f4 0x14064ac60
-namespace ns_DirectX_XMFLOAT4X4A_ctor {
 // Returns the object itself.
 void* DirectX_XMFLOAT4X4A_ctor(void* self) { return self; }
-}   // namespace ns_DirectX_XMFLOAT4X4A_ctor
 
 // @f4 0x14064ac70
 namespace ns_BSTObjectArena_dtor_CullingJob {
@@ -2202,7 +2198,6 @@ void BSCullingGroup_SetCamera(Owner* owner, Camera* camera) throw()
 }   // namespace ns_BSCullingGroup_SetCamera
 
 // @f4 0x14064b7d0
-namespace ns_NiCullingProcess_SetCustomCullPlanes {
 struct RecordState
 {
     uint32_t values[28];
@@ -2250,7 +2245,6 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& source)
     destination.values[26] = source.values[26];
     destination.values[27] = source.values[27];
 }
-}   // namespace ns_NiCullingProcess_SetCustomCullPlanes
 
 // @f4 0x14064b8d0
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
@@ -2493,7 +2487,6 @@ void BSCullingGroup_StartAdding(BSCullingGroup* group, const void* apCamera)
 }   // namespace ns_BSCullingGroup_StartAdding
 
 // @f4 0x14064bb00
-namespace ns_DirectX_XMMatrixMultiplyTranspose {
 struct Matrix4 {
     __m128 rows[4];
 };
@@ -2521,7 +2514,6 @@ Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& a, const Matrix4& b)
     result.rows[3] = r3;
     return result;
 }
-}   // namespace ns_DirectX_XMMatrixMultiplyTranspose
 
 // @f4 0x1429da380
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -2673,7 +2665,6 @@ void init_bhkConvert_vHk2BSScaleSC_Precipitation()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Precipitation
 
 // @f4 0x142b709d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2688,7 +2679,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation
 
 // @f4 0x142b70a30
 // Same code as 0x140043a30 (matched). Original name unknown.

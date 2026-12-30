@@ -3,7 +3,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x140b42800
-namespace ns_LooksMenu_MoveAroundBody {
 extern BSFixedString BodyCameraRotationSC;     // BodyCameraRotationSC
 extern const float real_3f800000;       // 1.0f
 
@@ -49,7 +48,6 @@ void LooksMenu::MoveAroundBody(float aDelta)
         frotation = 0.0f;
     player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC, frotation);
 }
-}   // namespace ns_LooksMenu_MoveAroundBody
 
 // @f4 0x140b42890
 extern float LooksMenuUtils_HeadTrackYaw;

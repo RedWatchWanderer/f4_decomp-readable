@@ -16,7 +16,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_VATSCamera_GetBoundValues {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -81,7 +80,6 @@ bool GetBoundValues(const TESObjectREFR& arRefr, NiPoint3& arCenter, float& arMa
     return true;
 }
 }
-}   // namespace ns_VATSCamera_GetBoundValues
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

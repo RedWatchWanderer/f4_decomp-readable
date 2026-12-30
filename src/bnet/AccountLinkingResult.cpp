@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142650580
-namespace ns_bnet_AccountLinkingResult_ctor {
 namespace bnet { namespace _impl {
 template <class T> class StdAllocator {};
 namespace _detail {
@@ -41,10 +40,8 @@ Msg::Msg(const Msg& other, Str&& s)
     : MsgHeader(other), str((Str&&)s)
 {
 }
-}   // namespace ns_bnet_AccountLinkingResult_ctor
 
 // @f4 0x1426506a0
-namespace ns_bnet_AccountLinkingResult_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* allocation);
 
 struct Buffer
@@ -82,4 +79,3 @@ void WorkBuffers::bnet_AccountLinkingResult_dtor()
     SecondaryBuffer().Buffer::~Buffer();
     primary.Buffer::~Buffer();
 }
-}   // namespace ns_bnet_AccountLinkingResult_dtor

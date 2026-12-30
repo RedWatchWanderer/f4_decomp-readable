@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142905910
-namespace ns_Umbra_KDTraverseNode_unsigned_int_userData {
 struct Entry {
     char data[0x28];
 };
@@ -21,4 +20,3 @@ Entry* Umbra_KDTraverseNode_unsigned_int_userData(Header** holder)
     Header* header = *holder;
     return &header->entries[header->count];
 }
-}   // namespace ns_Umbra_KDTraverseNode_unsigned_int_userData

@@ -41,7 +41,6 @@
 #include "havok_base.h"
 
 // @f4 0x1414a5c00
-namespace ns_BShkbGlobalTransitionData_dtor {
 struct Obj {
     void* m_value;
 };
@@ -49,7 +48,6 @@ struct Obj {
 extern "C" char BShkbGlobalTransitionData_vftable;
 extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor(Obj*);
 void BShkbGlobalTransitionData_dtor(Obj* self) { self->m_value = &BShkbGlobalTransitionData_vftable; hkbBehaviorGraph_GlobalTransitionData_dtor(self); }
-}   // namespace ns_BShkbGlobalTransitionData_dtor
 
 // @f4 0x1414a5c20
 namespace ns_BSAnimationDBData_dtor {
@@ -240,13 +238,11 @@ void* BShkbHkxDB_hkxDBData_GetDBDataTypeImpl()
 }   // namespace ns_BShkbHkxDB_hkxDBData_GetDBDataTypeImpl
 
 // @f4 0x1414a61c0
-namespace ns_BShkbHkxDB_DBTraits_IsReleasable {
 // Always true (a trivial override).
 bool BShkbHkxDB_DBTraits_IsReleasable()
 {
     return true;
 }
-}   // namespace ns_BShkbHkxDB_DBTraits_IsReleasable
 
 // @f4 0x1414a61d0
 namespace ns_BShkbHkxDB_ProjectDBData_ctor {
@@ -396,12 +392,10 @@ ProjectDBData* ProjectDBData::BShkbHkxDB_ProjectDBData_ctor()
 }   // namespace ns_BShkbHkxDB_ProjectDBData_ctor
 
 // @f4 0x1414a6680
-namespace ns_BShkbHkxDB_ProjectDBData_QProjectData {
 void* BShkbHkxDB_ProjectDBData_QProjectData(void* value)
 {
     return value;
 }
-}   // namespace ns_BShkbHkxDB_ProjectDBData_QProjectData
 
 // @f4 0x1414a6690
 namespace ns_BShkbHkxDB_ProjectDBData_BeginPopulateHandles {
@@ -480,7 +474,6 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginPopulateHandles
 
 // @f4 0x1414a6730
-namespace ns_BShkbHkxDB_ProjectDBData_EndPopulateHandles {
 uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
@@ -491,7 +484,6 @@ uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x158) = 2;
     return value1;
 }
-}   // namespace ns_BShkbHkxDB_ProjectDBData_EndPopulateHandles
 
 // @f4 0x1414a6750
 namespace ns_BShkbHkxDB_ProjectDBData_BeginInit {
@@ -571,7 +563,6 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginInit
 
 // @f4 0x1414a68c0
-namespace ns_BShkbHkxDB_ProjectDBData_EndInit {
 uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
@@ -582,7 +573,6 @@ uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x158) = 4;
     return value1;
 }
-}   // namespace ns_BShkbHkxDB_ProjectDBData_EndInit
 
 // @f4 0x1414a68e0
 namespace ns_BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl {
@@ -1453,13 +1443,11 @@ void BShkbHkxDB_QueuedHandles_SetCallback(Object* apThis, unsigned __int64 auiAr
 }   // namespace ns_BShkbHkxDB_QueuedHandles_SetCallback
 
 // @f4 0x1414a7ba0
-namespace ns_BShkbHkxDB_QueuedHandles_OnErrorImpl {
 class IAnimationGraphManagerLoadingTask;
 
 void BShkbHkxDB_QueuedHandles_OnErrorImpl(IAnimationGraphManagerLoadingTask*)
 {
 }
-}   // namespace ns_BShkbHkxDB_QueuedHandles_OnErrorImpl
 
 // @f4 0x1414a7bb0
 namespace ns_BShkbHkxDB_QueuedHandles_DoOnCollectionFinished {
@@ -1997,7 +1985,6 @@ ResourceEntry *Cache::Acquire<lambda_4bc9d576278549ebf2537419c9bbb321>(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_4bc9d576
 
 // @f4 0x1414a84b0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2023,7 +2010,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8520
 namespace ns_BSTScatterTableBase_KillTable_hkbStateMachine {
@@ -2417,7 +2403,6 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8cd0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -2447,7 +2432,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8df0
 namespace ns_AutoRegisterCreator_ctor_ProjectDBData {
@@ -2962,7 +2946,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSAnimationDBData
 
 // @f4 0x1414a9800
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationDBData {
 // A 16 KB byte ring with its counters kept on separate 128-byte lines.
 struct PaddedByteRing {
     PaddedByteRing();
@@ -2987,7 +2970,6 @@ PaddedByteRing::PaddedByteRing()
     readHead = 0;
     readTail = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationDBData
 
 // @f4 0x1414a9840
 namespace ns_BSResource_REntryCache_ctor_BSAnimationDBData {
@@ -3729,7 +3711,6 @@ void BSResource_Streamer_dtor_BSAnimationDBData(Table* table)
 }   // namespace ns_BSResource_Streamer_dtor_BSAnimationDBData
 
 // @f4 0x1414aa590
-namespace ns_hkArray_hkResource_hkContainerHeapAllocator_dtor {
 struct AllocatorStub
 {
     virtual void v0();
@@ -3767,7 +3748,6 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_dtor()
     this->data = 0;
     this->capacity = 0x80000000;
 }
-}   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_dtor
 
 // @f4 0x1414aa600
 namespace ns_hkRefPtr_hkbCharacterSetup_dtor_BShkbHkxDB {
@@ -3813,7 +3793,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hkRefPtr_hkbCharacterSetup_dtor_BShkbHkxDB
 
 // @f4 0x1414aa660
-namespace ns_hkRefPtr_hkbAnimationBindingSet_dtor {
 // Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
 class PackedRefObject
 {
@@ -3852,7 +3831,6 @@ void hkRefPtr_hkbAnimationBindingSet_dtor(PackedRefPointer* pointer)
     }
     pointer->object = 0;
 }
-}   // namespace ns_hkRefPtr_hkbAnimationBindingSet_dtor
 
 // @f4 0x1414aa6c0
 namespace ns_hkRefPtr_hkbSymbolIdMap_dtor {
@@ -4954,7 +4932,6 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 
 // @f4 0x1414ac1f0
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
@@ -4965,12 +4942,10 @@ void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1414ac210
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
@@ -4981,7 +4956,6 @@ void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSA
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1414ac230
@@ -5002,7 +4976,6 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSResource()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSResource
 
 // @f4 0x1414ac240
-namespace ns_BSTScatterTableKernel_DestructEntry_ushort {
 struct Self {
     void* f0;
     void* f1;
@@ -5013,7 +4986,6 @@ void BSTScatterTableKernel_DestructEntry_ushort(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_ushort
 
 // @f4 0x1414ac250
 namespace ns_BSTScatterTableKernel_DestructEntry_int {
@@ -5276,10 +5248,8 @@ template void BSTArray<HkxHandle, BSTArrayHeapAllocator>::DestructItems(unsigned
 }   // namespace ns_BSTArray_DestructItems_BSAnimationDBData
 
 // @f4 0x1414ac390
-namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_DoLoadIfSameOrBetter {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(char*, int, unsigned char);
 void BSResource_EntryDB_BShkbHkxDB_DBTraits_DoLoadIfSameOrBetter(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(self + 0x100, a, 1); }
-}   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_DoLoadIfSameOrBetter
 
 // @f4 0x1414ac3a0
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_DoMergeLoadsFromTo {
@@ -5529,7 +5499,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSAnimationDBData
 
 // @f4 0x1414ac790
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAnimationDBData {
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorBSAnimationDBDataEntry {
     void* key;
@@ -5564,7 +5533,6 @@ BSFixedStringIBSTCreatorBSAnimationDBDataEntry* BSFixedStringIBSTCreatorBSAnimat
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAnimationDBData
 
 // @f4 0x1414ac840
 namespace ns_BSTSingletonSDM_InitSDM_BShkbHkxDB {
@@ -5616,7 +5584,6 @@ void BSTSingletonSDM_KillSDM_BShkbHkxDB() {
 }   // namespace ns_BSTSingletonSDM_KillSDM_BShkbHkxDB
 
 // @f4 0x1414ac8f0
-namespace ns_BSTSingletonSDMBase_KillSDM_BShkbHkxDB {
 // BSResource::EntryDB<BShkbHkxDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBShkbHkxDB_DBTraits {
 public:
@@ -5639,7 +5606,6 @@ void BSResource_EntryDBBShkbHkxDB_DBTraitsSDMBase::KillSDM()
         BSTSingletonSDMBase_pinstanceS_BShkbHkxDB_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BShkbHkxDB
 
 // @f4 0x1414ac940
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbStateMachine {
@@ -5672,28 +5638,22 @@ void BSResource_REntryCache_NoOpFunctor_BSAnimationDBData()
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSAnimationDBData
 
 // @f4 0x1414ac980
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BShkbHkxDB {
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BShkbHkxDB()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BShkbHkxDB
 
 // @f4 0x1414ac990
-namespace ns_BSTObjectArena_PageEnd_BSAnimationDBData {
 void* BSTObjectArena_PageEnd_BSAnimationDBData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSAnimationDBData
 
 // @f4 0x1414ac9a0
-namespace ns_BSTObjectArena_PageEndT_BSAnimationDBData {
 void* BSTObjectArena_PageEndT_BSAnimationDBData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSAnimationDBData
 
 // @f4 0x1414acea0
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData {

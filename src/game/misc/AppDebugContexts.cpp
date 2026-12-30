@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x140d0b100
-namespace ns_DebugContextTracker_GetUserContextInfo {
 struct ProfilerCategory
 {
     const char* name;
@@ -41,4 +40,3 @@ ProfilerCategory* DebugContextTracker_GetUserContextInfo(ProfilerCategory* categ
 
     return category;
 }
-}   // namespace ns_DebugContextTracker_GetUserContextInfo

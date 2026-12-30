@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x14035d330
-namespace ns_BGSCombinedCellGeometryDB_CheckHandleForCell {
 // src: PC_PDB_2019 0x14035d330
 // BGSCombinedCellGeometryDB::CheckHandleForCell
 // (Shared/TESForms/World/BGSCombinedCellGeometryDB.cpp)
@@ -151,7 +150,6 @@ BSResource::ErrorCode BGSCombinedCellGeometryDB::CheckHandleForCell(Handle& arHa
     }
     return eResult;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_CheckHandleForCell
 
 // @f4 0x14036b960
 #pragma push_macro("memmove_s")

@@ -445,7 +445,6 @@ void bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct(void* unused, 
 }   // namespace ns_bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct
 
 // @f4 0x142647870
-namespace ns_bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_destroy {
 
 struct RequestBase
 {
@@ -470,7 +469,6 @@ void bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_destroy(void* arg1, Requ
 		arg2->~Request();
 }
 
-}   // namespace ns_bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_destroy
 
 // @f4 0x142666d30
 namespace ns_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_construct {
@@ -845,7 +843,6 @@ void FreePair(void* unused, Pair* p) {
 }   // namespace ns_bnet_impl_StdAllocator_destroy_Status
 
 // @f4 0x14269c3d0
-namespace ns_bnet_impl_StdAllocator_bnet_CdpChunk_construct {
 
 void bnet_impl_detail_FixedString_ctor_char_64(void* dst, void* src);
 
@@ -873,7 +870,6 @@ void bnet_impl_StdAllocator_bnet_CdpChunk_construct(void* self, CdpChunk* dst, C
 {
     new (dst) CdpChunk(static_cast<CdpChunk&&>(src), dst);
 }
-}   // namespace ns_bnet_impl_StdAllocator_bnet_CdpChunk_construct
 
 // @f4 0x14269c460
 namespace ns_bnet_impl_StdAllocator_bnet_CdpChunk_destroy {
@@ -1124,7 +1120,6 @@ void bnet_impl_StdAllocator_bnet_UgcReleaseNote_construct(void* self, T* dst, vo
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcReleaseNote_construct
 
 // @f4 0x1426d01e0
-namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Mapping_construct {
 struct Base_bnet_EntitlementsType_BaseMapping_ctor_2
 {
     Base_bnet_EntitlementsType_BaseMapping_ctor_2(const Base_bnet_EntitlementsType_BaseMapping_ctor_2& src);
@@ -1142,7 +1137,6 @@ void bnet_impl_StdAllocator_bnet_Entitlements_Mapping_construct(void* unused, It
 {
     new (dst) Item(*src);
 }
-}   // namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Mapping_construct
 
 // @f4 0x1426d2d70
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct_2 {
@@ -1214,7 +1208,6 @@ void bnet_impl_StdAllocator_bnet_LegalDocument_construct(void* self, T* dst, voi
 }   // namespace ns_bnet_impl_StdAllocator_bnet_LegalDocument_construct
 
 // @f4 0x1426dd460
-namespace ns_bnet_impl_StdAllocator_allocate {
 struct Record {
     char data[0x1648];
 };
@@ -1225,7 +1218,6 @@ void bnet_impl_StdAllocator_allocate(void* context, size_t count)
 {
     bnet_impl_Memory_s_allocator(count * sizeof(Record));
 }
-}   // namespace ns_bnet_impl_StdAllocator_allocate
 
 // @f4 0x1426dd480
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* argument);  // a function pointer set at run time

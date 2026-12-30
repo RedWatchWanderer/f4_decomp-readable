@@ -8,7 +8,6 @@
 #include <thread>
 
 // @f4 0x1425f9730
-namespace ns_bnet_InternalBNet_ctor {
 extern const char str_empty[];               // empty string
 extern const unsigned char bnet_UserProcessorCollection_vftable_Job[];      // UserProcessorCollection vftable (Job)
 extern const unsigned char bnet_UserProcessorCollection_vftable_IJobCollection[];      // UserProcessorCollection vftable (IJobCollection)
@@ -476,10 +475,8 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
 }
 
 }  // namespace bnet
-}   // namespace ns_bnet_InternalBNet_ctor
 
 // @f4 0x1425faf40
-namespace ns_bnet_InternalBNet_LogTermination {
 struct Object
 {
     uint8_t pad0[0x1b088];
@@ -522,7 +519,6 @@ void Object::bnet_InternalBNet_LogTermination()
         Request(1, bnet_MakeCallback_lambda_ede56f28(&tmp));
     }
 }
-}   // namespace ns_bnet_InternalBNet_LogTermination
 
 // @f4 0x1425fb0b0
 namespace ns_bnet_InternalBNet_PumpJobProcessor {

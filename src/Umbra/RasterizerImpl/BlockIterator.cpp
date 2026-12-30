@@ -9,7 +9,6 @@
 #include <algorithm>
 
 // @f4 0x14291fa60
-namespace ns_Umbra_RasterizerImpl_BlockIterator_ctor {
 typedef struct {
     void* p0;
     void* p8;
@@ -60,4 +59,3 @@ Result* Umbra_RasterizerImpl_BlockIterator_ctor(Result* out, int base, int x, in
     int t = out->v50; out->v50 = out->v54; out->v54 = t;
     return out;
 }
-}   // namespace ns_Umbra_RasterizerImpl_BlockIterator_ctor

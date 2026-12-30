@@ -5,7 +5,6 @@
 
 // @f4 0x14202b030
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_collideAndSolveSingleCollidable_hclSphereShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern const hkVector4f hclShape_s_kEpsilon;
@@ -348,5 +347,4 @@ void _collideAndSolveSingleCollidable<hclSphereShape, hclPinchedContactHandlerCP
                                       &simClothInstance->m_particlePositionsPrevious[particleIndex], timestep);
     }
 }
-}   // namespace ns_collideAndSolveSingleCollidable_hclSphereShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

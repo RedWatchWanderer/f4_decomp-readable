@@ -149,7 +149,6 @@ void BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED(void*, void* blo
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED
 
 // @f4 0x140359480
-namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems {
 struct NiRef {
     virtual void Vfn0();
     virtual void Vfn8();
@@ -177,7 +176,6 @@ void Container::BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItem
         }
     }
 }
-}   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140359520
 namespace ns_WeaponUtils_CollectCalculationIdentifiers_ForEachOperator {
@@ -259,7 +257,6 @@ Obj* TESObjectWEAP_GetBaseInstanceData(Obj* self) { return (Obj*)((char*)self + 
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730
-namespace ns_TESObjectWEAP_GetBoltChargeSeconds {
 // src: reasoned — reads a nested scalar from instance data or the base object.
 float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
   const void *data = 0;
@@ -273,10 +270,8 @@ float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
                     static_cast<const uint8_t *>(data) + 0x1C)
               : 0.0f;
 }
-}   // namespace ns_TESObjectWEAP_GetBoltChargeSeconds
 
 // @f4 0x140359760
-namespace ns_TESObjectWEAP_GetBoltChargeTime {
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::RangedData, field read only)
 struct LocalRangedData {
     uint8_t pad[0x1c];         // src: reasoned
@@ -321,7 +316,6 @@ float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) c
     }
     return charge / speed;
 }
-}   // namespace ns_TESObjectWEAP_GetBoltChargeTime
 
 // @f4 0x1403597b0
 namespace ns_BGSAimModel_GetData {
@@ -372,7 +366,6 @@ TESFile* TESObjectWEAP::GetDescriptionOwnerFile()
 }   // namespace ns_TESObjectWEAP_GetDescriptionOwnerFile
 
 // @f4 0x1403597e0
-namespace ns_TESObjectWEAP_GetEquipSlot {
 class BGSEquipSlot;
 
 class BGSEquipType
@@ -393,15 +386,12 @@ BGSEquipSlot* BGSEquipType::TESObjectWEAP_GetEquipSlot(const void* instanceData)
     }
     return equipSlot;
 }
-}   // namespace ns_TESObjectWEAP_GetEquipSlot
 
 // @f4 0x1403597f0
-namespace ns_BGSProjectile_GetExplosionTimer {
 float BGSProjectile_GetExplosionTimer(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe4);
 }
-}   // namespace ns_BGSProjectile_GetExplosionTimer
 
 // @f4 0x140359800
 namespace ns_TESObjectWEAP_GetFiringRumbleDuration {
@@ -534,7 +524,6 @@ const char* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::G
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormName
 
 // @f4 0x1403598a0
-namespace ns_BGSProjectile_GetHasExplosionAltTrigger {
 struct Record
 {
     unsigned __int64 unk00;
@@ -568,10 +557,8 @@ unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
     unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BGSProjectile_GetHasExplosionAltTrigger
 
 // @f4 0x1403598b0
-namespace ns_TESObjectWEAP_GetImpactDataSet {
 struct TESObjectWEAP_GetImpactDataSet_Item
 {
     uint8_t unk00[0x58];
@@ -593,10 +580,8 @@ void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const
         return item->value;
     return defaultValue;
 }
-}   // namespace ns_TESObjectWEAP_GetImpactDataSet
 
 // @f4 0x1403598d0
-namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast {
 struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry
 {
     uint8_t data[0x38];
@@ -617,10 +602,8 @@ BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* B
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast
 
 // @f4 0x1403598e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -652,7 +635,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED
 
 // @f4 0x140359930
 class IFormFactory;
@@ -689,7 +671,6 @@ OBJECT_TYPE GetTESObjectWEAPFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectType
 
 // @f4 0x140359960
-namespace ns_TESObjectWEAP_GetObjectTypeName {
 extern const char* const weaponTypeString[];
 
 const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
@@ -698,10 +679,8 @@ const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
     const int8_t type = *reinterpret_cast<const int8_t*>(record + 0x2CF);
     return weaponTypeString[type];
 }
-}   // namespace ns_TESObjectWEAP_GetObjectTypeName
 
 // @f4 0x140359980
-namespace ns_TESObjectWEAP_GetOverrideProjectile {
 // src: reasoned — reads a nested pointer from instance data or the base object.
 void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
   if (instance) {
@@ -716,7 +695,6 @@ void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
     return *static_cast<void *const *>(data);
   return 0;
 }
-}   // namespace ns_TESObjectWEAP_GetOverrideProjectile
 
 // @f4 0x1403599b0
 namespace ns_TESObjectWEAP_GetPlayable {
@@ -751,7 +729,6 @@ bool TESObjectWEAP_GetPlayable(Object2* apArg1, Object* apArg2)
 }   // namespace ns_TESObjectWEAP_GetPlayable
 
 // @f4 0x1403599e0
-namespace ns_TESObjectWEAP_GetPreventUseInNormalCombat {
 // An object with packed flags at +0x2a8.  src: reasoned name
 struct Flags {
     char unknown000[0x2a8];
@@ -765,7 +742,6 @@ uint32_t Flags::TESObjectWEAP_GetPreventUseInNormalCombat() const
 {
     return (bits >> 6) & 1;
 }
-}   // namespace ns_TESObjectWEAP_GetPreventUseInNormalCombat
 
 // @f4 0x1403599f0
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge {
@@ -781,13 +757,11 @@ void* ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge(Unk
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge
 
 // @f4 0x140359a00
-namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyCount {
 // The form type this object reports.
 int BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyCount()
 {
     return 0x5f;
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyCount
 
 // @f4 0x140359a10
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyDisplayName {
@@ -840,7 +814,6 @@ const char* Bridge<TESObjectWEAP::InstanceData>::GetPropertyDisplayName(unsigned
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyDisplayName
 
 // @f4 0x140359a50
-namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP {
 extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[];
 }
@@ -850,7 +823,6 @@ void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP(void* unused
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[offset];
 }
-}   // namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP
 
 // @f4 0x140359a70
 namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP {
@@ -890,7 +862,6 @@ float TableReader::BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP(
 }   // namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP
 
 // @f4 0x140359aa0
-namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad {
 struct Entry
 {
     uint8_t unknown000;
@@ -903,7 +874,6 @@ uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad
 {
     return BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_bHigherIsBad[index].unknown000;
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad
 
 // @f4 0x140359ac0
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex {
@@ -949,7 +919,6 @@ uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex
 
 // @f4 0x140359b30
-namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName {
 extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 }
@@ -959,7 +928,6 @@ void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName(void* un
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[offset];
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName
 
 // @f4 0x140359b50
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyValue {
@@ -1090,7 +1058,6 @@ extern "C" float TESObjectWEAP_GetReloadSpeed(Obj* self, Sub* sub)
 }   // namespace ns_TESObjectWEAP_GetReloadSpeed
 
 // @f4 0x140359bd0
-namespace ns_TESObjectWEAP_GetReloadTime {
 struct SpeedStats {
     uint8_t unk00[0x18];
     float value;
@@ -1121,10 +1088,8 @@ float MovementDefaults::TESObjectWEAP_GetReloadTime(MovingActor* actor) const {
     }
     return value / (actor ? actor->scale : scale);
 }
-}   // namespace ns_TESObjectWEAP_GetReloadTime
 
 // @f4 0x140359c20
-namespace ns_TESObjectWEAP_GetRumblePattern {
 struct InnerRecord {
     char pad00[0x28];
     uint32_t value;
@@ -1142,7 +1107,6 @@ int TESObjectWEAP_GetRumblePattern(OuterRecord* self)
         return (int)inner->value;
     return 0;
 }
-}   // namespace ns_TESObjectWEAP_GetRumblePattern
 
 // @f4 0x140359c40
 extern int32_t Main_iSceneIsComplex;
@@ -1154,7 +1118,6 @@ bool Main_GetSceneIsComplex()
 }
 
 // @f4 0x140359c50
-namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP {
 struct RefBase {
     virtual ~RefBase();
     virtual void DeleteThis();
@@ -1231,10 +1194,8 @@ bool __fastcall ResolveHandle(const uint32_t* handle, SmartPtr& out) {
     }
     return out.ptr != NULL;
 }
-}   // namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP
 
 // @f4 0x140359d90
-namespace ns_BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectWEAP {
 struct WeaponPropertyBridge;
 struct WeaponPropertyOperations
 {
@@ -1262,7 +1223,6 @@ const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName
         return name + 1;
     }
 }
-}   // namespace ns_BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectWEAP
 
 // @f4 0x140359dc0
 namespace ns_TESLeveledList_HasObject {
@@ -1325,7 +1285,6 @@ bool TESLeveledList::HasObject(unsigned int aiFormID)
 }   // namespace ns_TESLeveledList_HasObject
 
 // @f4 0x140359ec0
-namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1334,7 +1293,6 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve(void* se
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
-}   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140359f00
 namespace ns_WeaponUtils_InitializeArrays {
@@ -1409,7 +1367,6 @@ void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems(Char
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x14035a100
-namespace ns_BSTBTreePolicy_MoveToNode_SubgraphIdentifier {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -1421,7 +1378,6 @@ void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* destination, uint32_
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_SubgraphIdentifier
 
 // @f4 0x14035a180
 namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier {
@@ -1468,12 +1424,10 @@ PoolNode* NodePool::BSTBTreePolicy_NewNode_SubgraphIdentifier()
 }   // namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier
 
 // @f4 0x14035a1d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED
 
 // @f4 0x14035a1e0
 namespace ns_BSTEventSource_WeaponFiredEvent_Notify {
@@ -2098,7 +2052,6 @@ bool NiPoint2ArrayScrap::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
 
 // @f4 0x14035b330
-namespace ns_BSTBTreePolicy_ShiftRight_SubgraphIdentifier {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -2109,7 +2062,6 @@ void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t inde
     memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_SubgraphIdentifier
 
 // @f4 0x14035b3d0
 namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink {
@@ -2220,7 +2172,6 @@ void init_DEG_1_TESObjectWEAP()
 }
 
 // @f4 0x1429c6690
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectWEAP {
 extern unsigned char EmptyIdentifierSC_TESObjectWEAP[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2228,7 +2179,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectWEAP()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectWEAP, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectWEAP
 
 // @f4 0x1429c66a0
 namespace ns_init_MeleeAttackSpeedMap {
@@ -2275,7 +2225,6 @@ void init_WEAPON_PROJECTILE_NODE_BACKUP()
 }   // namespace ns_init_WEAPON_PROJECTILE_NODE_BACKUP
 
 // @f4 0x1429c6710
-namespace ns_init_WEAPregister {
 extern unsigned char WEAPregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsWEAP();
@@ -2284,7 +2233,6 @@ void init_WEAPregister()
 {
     RegisterComponentAccessFunction_ctor(WEAPregister, 0x2b, GetComponentsWEAP);
 }
-}   // namespace ns_init_WEAPregister
 
 // @f4 0x1429c6730
 namespace ns_init_WeaponEquipSlot {
@@ -6094,7 +6042,6 @@ void init_WeaponUtils_weaponToWeaponBoneName()
 }   // namespace ns_init_WeaponUtils_weaponToWeaponBoneName
 
 // @f4 0x142b65650
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectWEAP {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6109,7 +6056,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectWEAP
 
 // @f4 0x142b656f0
 namespace ns_atexit_MeleeAttackSpeedMap {

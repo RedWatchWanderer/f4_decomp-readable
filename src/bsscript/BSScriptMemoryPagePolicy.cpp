@@ -86,13 +86,11 @@ void BSScript_SimpleAllocMemoryPagePolicy_dtor(void* self)
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_dtor
 
 // @f4 0x14271d330
-namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize {
 // Returns the signed integer in the fourth slot of the block.
 int BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize(int* block)
 {
     return block[3];
 }
-}   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize
 
 // @f4 0x14271d340
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth {
@@ -208,7 +206,6 @@ void BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Pool::BSScript_SimpleAlloc
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_DisposePage
 
 // @f4 0x14271d6a0
-namespace ns_BSScript_MemoryPage_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
@@ -217,7 +214,6 @@ uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
     memset_2((self + 4), 0, static_cast<uint32_t>(auiSizeInBytes));
     return self;
 }
-}   // namespace ns_BSScript_MemoryPage_ctor
 
 // @f4 0x14271d6d0
 namespace ns_BSScript_MemoryPage_operator_new {

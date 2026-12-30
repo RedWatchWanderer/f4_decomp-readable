@@ -12,7 +12,6 @@
 #pragma push_macro("HK_MONITOR_ADD_VALUE_INTERN")
 #pragma push_macro("HK_MONITOR_COMMAND_ADD_VALUE")
 #pragma push_macro("HK_MONITOR_TYPE_INT")
-namespace ns_hkFixedBlockStreamAllocator_blockAllocBatch {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -167,7 +166,6 @@ void hkFixedBlockStreamAllocator::blockAllocBatch(Block** blocksOut, int nblocks
 
 	m_criticalSection.leave();
 }
-}   // namespace ns_hkFixedBlockStreamAllocator_blockAllocBatch
 #pragma pop_macro("HK_ERROR")
 #pragma pop_macro("HK_MONITOR_ADD_VALUE")
 #pragma pop_macro("HK_MONITOR_ADD_VALUE_INTERN")

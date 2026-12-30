@@ -8,7 +8,6 @@
 #include "types/hclVectorBuffer.h"
 
 // @f4 0x141eb0060
-namespace ns_hclBlendSomeVerticesOperator_ctor_hclBlendSomeVerticesOperatorCpu {
 struct Object;
 
 struct Object
@@ -43,7 +42,6 @@ void* hclBlendSomeVerticesOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Blend Some Vertices");
     return apArg1;
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_ctor_hclBlendSomeVerticesOperatorCpu
 
 // @f4 0x141eb00d0
 class hclBlendSomeVerticesOperator;
@@ -61,7 +59,6 @@ unsigned char* hclBlendSomeVerticesOperator_spuSupported(const void* context, un
 }
 
 // @f4 0x141eb00f0
-namespace ns_hclBlendSomeVerticesOperator_getBufferUsage {
 struct Context;
 
 struct Owner
@@ -91,7 +88,6 @@ void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
         hclBufferUsageTracker_flagVertexWritten((Context*)context, owner->field38, value, 0);
     }
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_getBufferUsage
 
 // @f4 0x141eb0190
 class hclBlendSomeVerticesOperator;

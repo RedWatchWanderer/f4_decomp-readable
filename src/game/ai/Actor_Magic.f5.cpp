@@ -6,7 +6,6 @@
 #include "AIProcess.h"
 
 // @f4 0x140e10bc0
-namespace ns_Actor_UpdateAlpha {
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {
@@ -367,4 +366,3 @@ void Actor::UpdateAlpha()
     if (fBase == real_40000000)
         QCurrentProcess()->SetAlphaMult(fAlphaMult);
 }
-}   // namespace ns_Actor_UpdateAlpha

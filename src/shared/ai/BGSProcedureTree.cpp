@@ -37,7 +37,6 @@
 #include "types/BGSStoryEvent.h"
 
 // @f4 0x140705700
-namespace ns_BGSProcedureTree_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -51,10 +50,8 @@ PairB220* BGSProcedureTree_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureTree_lambda_3763db3e_ctor
 
 // @f4 0x140705720
-namespace ns_BGSProcedureTree_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -77,17 +74,14 @@ bool HolderStub::BGSProcedureTree_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureTree_lambda_3763db3e_operator_call
 
 // @f4 0x140705760
-namespace ns_BGSProcedureTree_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureTree_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureTree_lambda_3917b636_ctor
 
 // @f4 0x140705770
 namespace ns_BGSProcedureTree_lambda_3917b636_operator_call {
@@ -702,7 +696,6 @@ extern "C" void BGSProcedureTreeProcedure_InitItem(Obj* self, void* arg)
 }   // namespace ns_BGSProcedureTreeProcedure_InitItem
 
 // @f4 0x140705cb0
-namespace ns_BGSProcedureTreeProcedure_Process {
 class BGSProcedureTreeProcedure_Process_Handler
 {
 public:
@@ -729,7 +722,6 @@ void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Proces
 {
     (*item)->handler->Handle(value, (void*)item);
 }
-}   // namespace ns_BGSProcedureTreeProcedure_Process
 
 // @f4 0x140705cd0
 namespace ns_BGSProcedureTreeProcedure_Validate {
@@ -1707,7 +1699,6 @@ bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IPro
 }   // namespace ns_BGSProcedureTreeBranch_ValidateExecState
 
 // @f4 0x140706560
-namespace ns_BGSProcedureTreeBranch_ReceiveVisitor {
 struct BehaviorGroup;
 struct BehaviorVisitor;
 struct BehaviorNode;
@@ -1760,7 +1751,6 @@ void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visit
     }
     visitor->dispatch->leaveGroup(visitor, this);
 }
-}   // namespace ns_BGSProcedureTreeBranch_ReceiveVisitor
 
 // @f4 0x140706600
 namespace ns_BGSProcedureTreeOneChildExecState_SetChildState {
@@ -3874,9 +3864,7 @@ extern "C" void BGSProcedureTreeRandomExecState_InitLoadGame(BGSProcedureTreeSeq
 }   // namespace ns_BGSProcedureTreeRandomExecState_InitLoadGame
 
 // @f4 0x140707ee0
-namespace ns_BGSProcedureTree_lambda_0cd2f973_ctor {
 void* BGSProcedureTree_lambda_0cd2f973_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSProcedureTree_lambda_0cd2f973_ctor
 
 // @f4 0x140707ef0
 namespace ns_BGSProcedureTree_lambda_0cd2f973_operator_call {
@@ -4549,7 +4537,6 @@ void AllocateSufficient_IProcedureTreeItem_BSTArrayHeapAllocator(PointerArray* a
 }   // namespace ns_AllocateSufficient_IProcedureTreeItem_BSTArrayHeapAllocator
 
 // @f4 0x140708820
-namespace ns_Find_BGSProcedureTreeSimultaneousExecState {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -4562,7 +4549,6 @@ uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, 
     }
     return result;
 }
-}   // namespace ns_Find_BGSProcedureTreeSimultaneousExecState
 
 // @f4 0x140708870
 namespace ns_FindFirstGreaterEqualSorted_BGSProcedureTree {
@@ -4950,7 +4936,6 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BGSProcedureTreeProcedure_scalar_deleting_dtor
 
 // @f4 0x140708d50
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -4970,7 +4955,6 @@ uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree(
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree
 
 // @f4 0x140708db0
 namespace ns_BGSProcedureTreeProcedure_CanHaveFlagOverrides {
@@ -5031,7 +5015,6 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IProcedureTreeItem_32_Create
 
 // @f4 0x140708e40
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureTree_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5072,7 +5055,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureTree_2
 
 // @f4 0x140708ea0
 namespace ns_BSTScatterTableBase_GetAtImpl_IProcedureTreeItem {
@@ -5293,7 +5275,6 @@ void* Object::BGSProcessContext_QVisitor() const
 }   // namespace ns_BGSProcessContext_QVisitor
 
 // @f4 0x1407091b0
-namespace ns_BGSProcessParams_QVisitor {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -5305,10 +5286,8 @@ struct UnkObject {
 void* BGSProcessParams_QVisitor(UnkObject* self) {
     return self->unk20;
 }
-}   // namespace ns_BGSProcessParams_QVisitor
 
 // @f4 0x1407091c0
-namespace ns_BSTArray_Remove_BGSProcedureTreeSimultaneousExecState {
 void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5326,7 +5305,6 @@ void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BGSProcedureTreeSimultaneousExecState
 
 // @f4 0x140709220
 namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize {
@@ -5440,7 +5418,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree
 
 // @f4 0x142a60450
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureTree {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5448,7 +5425,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureTree
 
 // @f4 0x142a60460
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureTree {
@@ -5696,7 +5672,6 @@ void init_DEG_1_BGSProcedureTree()
 }   // namespace ns_init_DEG_1_BGSProcedureTree
 
 // @f4 0x142a60640
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTree {
 extern unsigned char EmptyIdentifierSC_BGSProcedureTree[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5704,7 +5679,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTree()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureTree, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureTree
 
 // @f4 0x142a60650
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureTree {

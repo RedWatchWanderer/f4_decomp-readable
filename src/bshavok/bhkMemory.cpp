@@ -1099,12 +1099,10 @@ extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* arg)
 }   // namespace ns_bhkLifoAllocator_getAllocatedSize
 
 // @f4 0x141dd6e00
-namespace ns_bhkLifoAllocator_getMemoryStatistics {
 // Does nothing (an empty override or callback).
 void bhkLifoAllocator_getMemoryStatistics()
 {
 }
-}   // namespace ns_bhkLifoAllocator_getMemoryStatistics
 
 // @f4 0x141dd6e10
 namespace ns_hkMemoryRouter_getUserData {
@@ -1125,14 +1123,12 @@ void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
 }
 
 // @f4 0x141dd6e30
-namespace ns_hkMemoryRouter_setHeap {
 // mov qword ptr [rcx + 0x58], rdx. // src: reasoned name
 
 void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
 {
     *(void* *)&((fields::hkMemoryRouter *)self)->m_heap = a;
 }
-}   // namespace ns_hkMemoryRouter_setHeap
 
 // @f4 0x141dd6e40
 namespace ns_hkMemoryRouter_setSolver {
@@ -1145,7 +1141,6 @@ void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
 }   // namespace ns_hkMemoryRouter_setSolver
 
 // @f4 0x141dd6e50
-namespace ns_hkMemoryRouter_setTemp {
 struct C {
     long long unk00;
     long long unk08;
@@ -1164,7 +1159,6 @@ void hkMemoryRouter_setTemp(C* self, void* value)
 {
     self->unk50 = value;
 }
-}   // namespace ns_hkMemoryRouter_setTemp
 
 // @f4 0x141dd6e60
 namespace ns_hkMemoryRouter_setUserData {
@@ -1193,7 +1187,6 @@ void hkMemoryRouter_setUserData(C* self, void* value)
 }   // namespace ns_hkMemoryRouter_setUserData
 
 // @f4 0x142af9330
-namespace ns_init_bhkThreadMemoryRouter_LockS {
 extern uint32_t bhkThreadMemoryRouter_LockS_uiLockCount;
 
 // Static initialiser: clears the value.
@@ -1201,7 +1194,6 @@ void init_bhkThreadMemoryRouter_LockS()
 {
     bhkThreadMemoryRouter_LockS_uiLockCount = 0;
 }
-}   // namespace ns_init_bhkThreadMemoryRouter_LockS
 
 // @f4 0x142af9340
 class BSFixedString;

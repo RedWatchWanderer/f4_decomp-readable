@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141bab550
-namespace ns_NiFrustumPlanes_Set_NiCamera {
 void* NiFrustumPlanes_Set_NiFrustum(void* a, void* first, void* second);
 
 struct Object {
@@ -19,4 +18,3 @@ void* NiFrustumPlanes_Set_NiCamera(void* a, Object* object)
 {
     return NiFrustumPlanes_Set_NiFrustum(a, object->first, object->second);
 }
-}   // namespace ns_NiFrustumPlanes_Set_NiCamera

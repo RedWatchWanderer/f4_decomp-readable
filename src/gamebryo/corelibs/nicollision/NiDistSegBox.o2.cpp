@@ -5,7 +5,6 @@
 #include "types/NiBox.h"
 
 // @f4 0x141bfd8f0
-namespace ns_CaseNoZeros {
 struct Vec3
 {
     float x, y, z;
@@ -44,10 +43,8 @@ void Shape::CaseNoZeros(const Vec3* point, const Vec3* dir, void* a, void* b)
             Face_NiDistSegBox(this, 2, 0, 1, point, dir, &v, a, b);
     }
 }
-}   // namespace ns_CaseNoZeros
 
 // @f4 0x141bfdd70
-namespace ns_Case000 {
 
 // Clamps a point given in box coordinates to the box, adding the squared distance it moved to rfSqrDistance.
 // src: PC_PDB_2019 0x141bfdd70
@@ -85,4 +82,3 @@ void Case000(const NiBox& kBox, NiPoint3& rkPnt, float& rfSqrDistance)
         rkPnt.z = kBox.m_afExtent[2];
     }
 }
-}   // namespace ns_Case000

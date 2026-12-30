@@ -63,7 +63,6 @@ unsigned int hclOutputConvertOperator_spuElfsSupported(const hclOutputConvertOpe
 }
 
 // @f4 0x141ec1030
-namespace ns_hclOutputConvertOperator_spuSupported {
 // Conversion entry: type code and two buffer indices.
 struct ConvertEntry {
     uint8_t type;
@@ -101,7 +100,6 @@ hkBool hclInputConvertOperator::hclOutputConvertOperator_spuSupported() const {
     }
     return true;
 }
-}   // namespace ns_hclOutputConvertOperator_spuSupported
 
 // @f4 0x141ec1080
 class hclOutputConvertOperator;

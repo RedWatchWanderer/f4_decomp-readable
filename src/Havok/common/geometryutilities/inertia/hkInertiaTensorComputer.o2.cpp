@@ -7,7 +7,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 // @f4 0x141767590
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkInertiaTensorComputer_computeGeometryVolumeMassProperties {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #define g_vectorfConstants g_vectorfConstants_2
@@ -126,6 +125,5 @@ void hkInertiaTensorComputer::computeGeometryVolumeMassProperties(
     tensor(1, 2) = tensor(2, 1) = c2(1);
   }
 }
-}   // namespace ns_hkInertiaTensorComputer_computeGeometryVolumeMassProperties
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

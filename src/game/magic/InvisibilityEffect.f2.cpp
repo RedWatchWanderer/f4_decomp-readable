@@ -5,7 +5,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x140c60210
-namespace ns_InvisibilityEffect_Finish {
 // src: PC_PDB_2019 0x140c60210
 
 class ActorValueInfo;
@@ -339,4 +338,3 @@ void InvisibilityEffect::Finish()
         pActor->UpdateRefraction();
     }
 }
-}   // namespace ns_InvisibilityEffect_Finish

@@ -19,7 +19,6 @@
 #include "types/BGSTransform.h"
 
 // @f4 0x1404ab820
-namespace ns_BGSImpactData_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -43,10 +42,8 @@ int BGSImpactData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_BGSImpactData_lambda_b4f61d57_operator_call
 
 // @f4 0x1404ab880
-namespace ns_BGSImpactData_lambda_8070c6ed_operator_call {
 // BGSImpactData_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -76,7 +73,6 @@ uint32_t Callback::BGSImpactData_lambda_8070c6ed_operator_call(void* a_key, Item
     }
     return 1;
 }
-}   // namespace ns_BGSImpactData_lambda_8070c6ed_operator_call
 
 // @f4 0x1404ab8c0
 namespace ns_BGSImpactData_ctor {
@@ -613,7 +609,6 @@ void BGSImpactData::InitItemImpl()
 }   // namespace ns_BGSImpactData_InitItemImpl
 
 // @f4 0x1404ac130
-namespace ns_BGSImpactData_GetSoundLevelValue {
 extern "C" {
     extern float real_3f800000;
 }
@@ -626,10 +621,8 @@ void BGSImpactData_GetSoundLevelValue(uint64_t* rcx) {
 
     AiFormulas_GetSoundLevelValue(val, f_val);
 }
-}   // namespace ns_BGSImpactData_GetSoundLevelValue
 
 // @f4 0x1404ac150
-namespace ns_BGSImpactData_GetMaxFootstepParticleDist {
 extern "C" float fDefaultFootstepParticleMaxDist_uValue_str;
 
 struct Target {
@@ -647,7 +640,6 @@ extern "C" float BGSImpactData_GetMaxFootstepParticleDist(Target* self)
     }
     return a;
 }
-}   // namespace ns_BGSImpactData_GetMaxFootstepParticleDist
 
 // @f4 0x1404ac180
 namespace ns_BGSImpactData_CalculateOrientationVector {
@@ -1126,7 +1118,6 @@ void* ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName(UnkObject* 
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName
 
 // @f4 0x1404ac680
-namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectType {
 class ImpactDataFormFactory
 {
 public:
@@ -1138,10 +1129,8 @@ unsigned int ImpactDataFormFactory::ConcreteObjectFormFactory_BGSImpactData_103_
 {
     return 44;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectType
 
 // @f4 0x1404ac690
-namespace ns_BGSImpactData_GetUseTextureSetDecalData {
 struct Record
 {
     unsigned char unk00;
@@ -1250,7 +1239,6 @@ bool BGSImpactData_GetUseTextureSetDecalData(const Record* record)
 {
     return record->flag;
 }
-}   // namespace ns_BGSImpactData_GetUseTextureSetDecalData
 
 // @f4 0x1404ac6a0
 namespace ns_BGSImpactData_SetDecalTextureSet {

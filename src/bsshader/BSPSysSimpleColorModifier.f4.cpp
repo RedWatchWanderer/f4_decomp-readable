@@ -6,7 +6,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x1428c6b10
-namespace ns_BSPSysSimpleColorModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -93,4 +92,3 @@ NiObject* BSPSysSimpleColorModifier::CreateClone(NiCloningProcess& kCloning)
     CopyMembers(clone, kCloning);
     return clone;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_CreateClone

@@ -13,7 +13,6 @@
 #include "shared/ThreadData.h"
 
 // @f4 0x14175afd0
-namespace ns_hkMultiThreadCheck_disableChecks {
 struct FlagsObject
 {
     uint64_t unk00;
@@ -24,7 +23,6 @@ void hkMultiThreadCheck_disableChecks(FlagsObject* object)
 {
     object->flags |= 0x8000;
 }
-}   // namespace ns_hkMultiThreadCheck_disableChecks
 
 // @f4 0x14175afe0
 namespace ns_hkMultiThreadCheck_enableChecks {
@@ -41,7 +39,6 @@ void hkMultiThreadCheck_enableChecks(uint32_t *self)
 }   // namespace ns_hkMultiThreadCheck_enableChecks
 
 // @f4 0x14175b010
-namespace ns_hkMultiThreadCheck_reenableChecks {
 struct UnkObject {
     uint32_t unk00;
     uint32_t unk04;
@@ -52,7 +49,6 @@ void hkMultiThreadCheck_reenableChecks(UnkObject* obj)
 {
     obj->flags &= 0x7fff;
 }
-}   // namespace ns_hkMultiThreadCheck_reenableChecks
 
 // @f4 0x14175b020
 // src: PC_PDB_2019 0x14175b020
@@ -72,7 +68,6 @@ void hkMultiThreadCheck::accessCheckWithParent(hkMultiThreadCheck const* parentL
 }
 
 // @f4 0x14175b030
-namespace ns_hkMultiThreadCheck_accessCheckWithParent {
 // src: PC_PDB_2019 0x14175b030
 class hkMtcTarget {
 public:
@@ -80,7 +75,6 @@ public:
 };
 
 void hkMtcTarget::mtcVirtual() {}
-}   // namespace ns_hkMultiThreadCheck_accessCheckWithParent
 
 // @f4 0x14175b040
 namespace ns_hkMultiThreadCheck_staticInit {

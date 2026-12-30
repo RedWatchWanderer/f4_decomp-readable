@@ -4,7 +4,6 @@
 #include "shared/PathingCellInfo.h"
 
 // @f4 0x140776650
-namespace ns_PathingCell_GetSpace {
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
@@ -95,4 +94,3 @@ void PathingCell::GetSpace(BSTSmartPointer<BSPathingSpace>& aspRetSpace) const
         BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingSpace(Info.uiCellID, sppace);
     aspRetSpace = sppace;
 }
-}   // namespace ns_PathingCell_GetSpace

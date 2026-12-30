@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1406e4ed0
-namespace ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -61,4 +60,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create()
 {
     return new BGSProcedureHoldPosition();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Create

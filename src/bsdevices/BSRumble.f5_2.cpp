@@ -5,7 +5,6 @@
 #include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141b264a0
-namespace ns_Rumble_Update {
 template <class TElement, class TArrayAllocator = BSTArrayHeapAllocator>
 class BSTArrayIterator : public BSTArrayIteratorBase
 {
@@ -231,4 +230,3 @@ void Update(float afElapsedTime)
 }
 
 }
-}   // namespace ns_Rumble_Update

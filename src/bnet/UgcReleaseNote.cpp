@@ -7,7 +7,6 @@
 #include <vector>
 
 // @f4 0x142622cb0
-namespace ns_bnet_UgcReleaseNote_dtor {
 struct Block {
     void* data;
     void* end;
@@ -46,7 +45,6 @@ void bnet_UgcReleaseNote_dtor(Holder* holder)
     Release(&holder->blockB);
     Release(&holder->blockA);
 }
-}   // namespace ns_bnet_UgcReleaseNote_dtor
 
 // @f4 0x14263e880
 namespace ns_bnet_UgcReleaseNote_operator_assign {
@@ -387,7 +385,6 @@ void* bnet_UgcReleaseNote_GetRefVersionName(UnkObject* self) {
 }   // namespace ns_bnet_UgcReleaseNote_GetRefVersionName
 
 // @f4 0x1426b0ce0
-namespace ns_bnet_UgcReleaseNote_SetVersion {
 struct Object
 {
     uint8_t unk00[0x30];
@@ -399,4 +396,3 @@ void bnet_UgcReleaseNote_SetVersion(Object* object, uint32_t value)
 {
     object->value = value;
 }
-}   // namespace ns_bnet_UgcReleaseNote_SetVersion

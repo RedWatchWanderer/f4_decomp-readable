@@ -932,7 +932,6 @@ int hkArrayBase::getSize() const
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize
 
 // @f4 0x141a8ec50
-namespace ns_hkVisualDebugger_getTrackedObjects {
 struct Obj
 {
     char pad[64];
@@ -944,10 +943,8 @@ void* Obj::hkVisualDebugger_getTrackedObjects()
 {
     return &f;
 }
-}   // namespace ns_hkVisualDebugger_getTrackedObjects
 
 // @f4 0x141a8ec60
-namespace ns_hkIArchive_read32u {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -966,7 +963,6 @@ int hkIArchive_read32u(hkIArchive* archive)
     archive->readArrayGeneric(&t, 4, 1);
     return t;
 }
-}   // namespace ns_hkIArchive_read32u
 
 // @f4 0x141a8ec90
 void hkIArchive_readArrayGeneric(void* self, void** out, uint32_t count, uint32_t flags);

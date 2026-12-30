@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bfed60
-namespace ns_NiTrigon_GetNormal {
 struct TrianglePoint
 {
     float x;
@@ -41,7 +40,6 @@ TrianglePoint Triangle::GetNormal() const
     kNormal.NiPoint3_Unitize();
     return kNormal;
 }
-}   // namespace ns_NiTrigon_GetNormal
 
 // @f4 0x141bfeee0
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);

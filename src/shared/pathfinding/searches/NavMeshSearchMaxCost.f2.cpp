@@ -267,7 +267,6 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
 }   // namespace ns_NavMeshSearchMaxCost_FindClosestPoint
 
 // @f4 0x14078cba0
-namespace ns_BSNavmeshSearchMaxCostFilters_CanCrossEdge {
 struct Arg1;
 struct Arg2;
 struct Object;
@@ -304,4 +303,3 @@ unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, Arg1* a
 	}
 	return 0;
 }
-}   // namespace ns_BSNavmeshSearchMaxCostFilters_CanCrossEdge

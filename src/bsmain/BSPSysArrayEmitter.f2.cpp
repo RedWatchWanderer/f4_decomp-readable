@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141cc2070
-namespace ns_BSPSysArrayEmitter_GetPointFromObject {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -69,4 +68,3 @@ void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, co
         position = NiPoint3_ZERO;
     }
 }
-}   // namespace ns_BSPSysArrayEmitter_GetPointFromObject

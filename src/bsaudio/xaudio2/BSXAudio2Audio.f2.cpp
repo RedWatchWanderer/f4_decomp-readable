@@ -4,7 +4,6 @@
 #include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
 
 // @f4 0x141af40f0
-namespace ns_MonitorAPO_Process {
 // The input/output buffer description of an audio processing object.
 struct ProcessBuffer
 {
@@ -54,10 +53,8 @@ void MonitorAPO::Process(uint32_t inputCount, const ProcessBuffer* inputs, uint3
         decayed = 0.0f;
     peak = current > decayed ? current : decayed;
 }
-}   // namespace ns_MonitorAPO_Process
 
 // @f4 0x141af4560
-namespace ns_ReverbConvertI3DL2ToNative {
 // src: PC_PDB_2019 0x141af4560
 
 struct XAUDIO2FX_REVERB_PARAMETERS {
@@ -140,4 +137,3 @@ void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS* pI3DL2,
 	pNative->RoomFilterFreq = pI3DL2->HFReference;
 	pNative->WetDryMix = pI3DL2->WetDryMix;
 }
-}   // namespace ns_ReverbConvertI3DL2ToNative

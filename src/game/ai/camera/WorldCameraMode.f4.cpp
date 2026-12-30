@@ -6,7 +6,6 @@
 #include "NiPointer.h"
 
 // @f4 0x140841c60
-namespace ns_TESObjectCELL_ForEachReference_MoveMapRefFunctor {
 namespace BSContainer {
 enum ForEachResult {
     kStop = 0,
@@ -123,7 +122,6 @@ BSContainer::ForEachResult TESObjectCELL_Sub::ForEachReference(MoveMapRefFunctor
 }
 
 } // namespace anon
-}   // namespace ns_TESObjectCELL_ForEachReference_MoveMapRefFunctor
 
 // @f4 0x142a70130
 namespace ns_init_sMapCloudNIF {
@@ -150,11 +148,9 @@ SettingT<INISettingCollection> sWorldCameraOverlayNormalTexture("sWorldCameraOve
 SettingT<INISettingCollection> sWorldDefaultWorldSpace_G("sWorldDefaultWorldSpace:Camera", "Commonwealth");
 
 // @f4 0x142bc43b0
-namespace ns_atexit_fOverlayNormalSnowStrength {
 // src: PC_PDB_2019 0x142a6fd00: fOverlayNormalSnowStrength. One definition, two functions: its dynamic initializer 0x142a6fd00 and its atexit
 // destructor 0x142bc43b0.
 SettingT<INISettingCollection> fOverlayNormalSnowStrength("fOverlayNormalSnowStrength:Camera", 0.4f);
-}   // namespace ns_atexit_fOverlayNormalSnowStrength
 
 // @f4 0x142bc43f0
 // src: PC_PDB_2019 0x142a6fd70: fOverlayNormalStrength. One definition, two functions: its dynamic initializer 0x142a6fd70 and its atexit
@@ -162,11 +158,9 @@ SettingT<INISettingCollection> fOverlayNormalSnowStrength("fOverlayNormalSnowStr
 SettingT<INISettingCollection> fOverlayNormalStrength("fOverlayNormalStrength:Camera", 1.1f);
 
 // @f4 0x142bc4430
-namespace ns_atexit_fOverlayScale {
 // src: PC_PDB_2019 0x142a6fde0: fOverlayScale. One definition, two functions: its dynamic initializer 0x142a6fde0 and its atexit
 // destructor 0x142bc4430.
 SettingT<INISettingCollection> fOverlayScale("fOverlayScale:Camera", 3.5e-05f);
-}   // namespace ns_atexit_fOverlayScale
 
 // @f4 0x142bc4470
 // src: PC_PDB_2019 0x142a6fe50: fOverlaySnowScale. One definition, two functions: its dynamic initializer 0x142a6fe50 and its atexit
@@ -174,11 +168,9 @@ SettingT<INISettingCollection> fOverlayScale("fOverlayScale:Camera", 3.5e-05f);
 SettingT<INISettingCollection> fOverlaySnowScale("fOverlaySnowScale:Camera", 4.5e-05f);
 
 // @f4 0x142bc44b0
-namespace ns_atexit_fWorldCameraDepthBlurScale {
 // src: PC_PDB_2019 0x142a6ff00: fWorldCameraDepthBlurScale. One definition, two functions: its dynamic initializer 0x142a6ff00 and its atexit
 // destructor 0x142bc44b0.
 SettingT<INISettingCollection> fWorldCameraDepthBlurScale("fWorldCameraDepthBlurScale:Camera", 0.3f);
-}   // namespace ns_atexit_fWorldCameraDepthBlurScale
 
 // @f4 0x142bc44f0
 // src: PC_PDB_2019 0x142a6ff70: fWorldCameraFocalDepth. One definition, two functions: its dynamic initializer 0x142a6ff70 and its atexit
@@ -186,11 +178,9 @@ SettingT<INISettingCollection> fWorldCameraDepthBlurScale("fWorldCameraDepthBlur
 SettingT<INISettingCollection> fWorldCameraFocalDepth("fWorldCameraFocalDepth:Camera", 45000.0f);
 
 // @f4 0x142bc4530
-namespace ns_atexit_fWorldCameraMaximumDepthBlur {
 // src: PC_PDB_2019 0x142a6ffe0: fWorldCameraMaximumDepthBlur. One definition, two functions: its dynamic initializer 0x142a6ffe0 and its atexit
 // destructor 0x142bc4530.
 SettingT<INISettingCollection> fWorldCameraMaximumDepthBlur("fWorldCameraMaximumDepthBlur:Camera", 0.45f);
-}   // namespace ns_atexit_fWorldCameraMaximumDepthBlur
 
 // @f4 0x142bc4570
 // src: PC_PDB_2019 0x142a70050: fWorldCameraNearDepthBlurScale. One definition, two functions: its dynamic initializer 0x142a70050 and its atexit
@@ -198,11 +188,9 @@ SettingT<INISettingCollection> fWorldCameraMaximumDepthBlur("fWorldCameraMaximum
 SettingT<INISettingCollection> fWorldCameraNearDepthBlurScale("fWorldCameraNearDepthBlurScale:Camera", 4.0f);
 
 // @f4 0x142bc45b0
-namespace ns_atexit_fWorldTransitionHeight {
 // src: PC_PDB_2019 0x142a700c0: fWorldTransitionHeight. One definition, two functions: its dynamic initializer 0x142a700c0 and its atexit
 // destructor 0x142bc45b0.
 SettingT<INISettingCollection> fWorldTransitionHeight("fWorldTransitionHeight:Camera", 10000.0f);
-}   // namespace ns_atexit_fWorldTransitionHeight
 
 // @f4 0x142bc45f0
 // src: PC_PDB_2019 0x142a70130: sMapCloudNIF. One definition, two functions: its dynamic initializer 0x142a70130 and its atexit

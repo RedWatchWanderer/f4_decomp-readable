@@ -6494,10 +6494,8 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSConstructCellSubBlocksMap(void* se
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSConstructCellSubBlocksMap
 
 // @f4 0x14017ee50
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSConstructCellsMap_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSConstructCellsMap_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSConstructCellsMap_QKey
 
 // @f4 0x14017ee60
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSConstructFormsMap_QKey {
@@ -6542,10 +6540,8 @@ void* BSTScatterTableEntry_QKey_BGSConstructFormsMap(void* self) { return self; 
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSConstructFormsMap
 
 // @f4 0x14017eed0
-namespace ns_BSTScatterTableEntry_QKey_ConstructFormData {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_ConstructFormData(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_ConstructFormData
 
 // @f4 0x14017eee0
 namespace ns_BSTScatterTableEntry_QKey_BGSConstructFormsInFileMap {

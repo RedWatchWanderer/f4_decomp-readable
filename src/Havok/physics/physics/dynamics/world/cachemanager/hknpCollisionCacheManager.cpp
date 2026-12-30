@@ -926,7 +926,6 @@ template void hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::setSi
 }   // namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_setSize
 
 // @f4 0x14176f390
-namespace ns_hknpGrid_hkBlockStreamBase_Range_setSize {
 struct Elem16 {
     void* m_ptr;
     int m_8;
@@ -942,4 +941,3 @@ void hknpGrid_hkBlockStreamBase_Range_setSize(hkArray<Elem16>* arr, int n) {
         e.m_c = 0;
     }
 }
-}   // namespace ns_hknpGrid_hkBlockStreamBase_Range_setSize

@@ -9,11 +9,9 @@
 #include "shared/AllocatorVtable.h"
 
 // @f4 0x141e08df0
-namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters
 
 // @f4 0x141e08e00
 extern uint8_t hknpVehicleDefaultSuspension_vftable;
@@ -58,11 +56,9 @@ void hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters() {
 }
 
 // @f4 0x141e08e50
-namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspension {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleDefaultSuspension() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspension
 
 // @f4 0x141e08e60
 namespace ns_hkArray_ctor_hknpVehicleSuspension {

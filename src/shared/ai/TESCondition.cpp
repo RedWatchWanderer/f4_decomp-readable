@@ -59,7 +59,6 @@ bool TESCondition_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_TESCondition_lambda_4b841932_operator_call
 
 // @f4 0x14072a720
-namespace ns_ConditionCheckParams_ctor_TESCondition {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -78,7 +77,6 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
     return fields;
 }
-}   // namespace ns_ConditionCheckParams_ctor_TESCondition
 
 // @f4 0x14072a770
 namespace ns_ConditionCheckParams_ctor_TESForm {
@@ -125,7 +123,6 @@ SceneRecord* ConditionCheckParams_ctor_TESForm(SceneRecord* record, void* first,
 }   // namespace ns_ConditionCheckParams_ctor_TESForm
 
 // @f4 0x14072a7d0
-namespace ns_ConditionCheckParams_ctor_TESObjectREFR {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -144,7 +141,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38A
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
     return fields;
 }
-}   // namespace ns_ConditionCheckParams_ctor_TESObjectREFR
 
 // @f4 0x14072a820
 namespace ns_ConditionCheckParams_InitFromForm {
@@ -374,7 +370,6 @@ void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And6
 }
 
 // @f4 0x14072a910
-namespace ns_ConditionCheckParams_ClearExtraForms {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 56) = 0;
@@ -384,10 +379,8 @@ void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 88) = 0;
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
 }
-}   // namespace ns_ConditionCheckParams_ClearExtraForms
 
 // @f4 0x14072a930
-namespace ns_ConditionCheckParams_AddExtraForm {
 struct ConditionCheckParams_AddExtraForm_Struct {
     uint64_t unk00[7];
     void* items[5];
@@ -420,7 +413,6 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     self->items[count] = value;
     ++self->count;
 }
-}   // namespace ns_ConditionCheckParams_AddExtraForm
 
 // @f4 0x14072a980
 namespace ns_ConditionCheckParams_operator_assign {
@@ -484,9 +476,7 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* apArg1)
 }   // namespace ns_ConditionCheckParams_operator_assign
 
 // @f4 0x14072aa00
-namespace ns_TESCondition_ctor {
 void* TESCondition_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_TESCondition_ctor
 
 // @f4 0x14072aa20
 namespace ns_TESCondition_dtor {
@@ -1177,9 +1167,7 @@ void SavedContext::TESCondition_ScriptScopeData_dtor() const
 }   // namespace ns_TESCondition_ScriptScopeData_dtor
 
 // @f4 0x14072b240
-namespace ns_TESCondition_lambda_2296c50c_ctor {
 void* TESCondition_lambda_2296c50c_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESCondition_lambda_2296c50c_ctor
 
 // @f4 0x14072b250
 namespace ns_TESCondition_lambda_2296c50c_operator_call {
@@ -1208,7 +1196,6 @@ int TESCondition_lambda_f0c80d73_operator_call(Target** slot)
 }   // namespace ns_TESCondition_lambda_f0c80d73_operator_call
 
 // @f4 0x14072b2a0
-namespace ns_TESCondition_lambda_6d9a2e3a_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1228,10 +1215,8 @@ int TESCondition_lambda_6d9a2e3a_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESCondition_lambda_6d9a2e3a_operator_call
 
 // @f4 0x14072b2d0
-namespace ns_TESCondition_lambda_6d9a2e3a_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1251,7 +1236,6 @@ int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESCondition_lambda_6d9a2e3a_helper_func_cdecl
 
 // @f4 0x14072b310
 namespace ns_TESCondition_lambda_b348be30_operator_call {
@@ -1787,7 +1771,6 @@ void init_DEG_1_TESCondition()
 }
 
 // @f4 0x142a63720
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCondition {
 extern unsigned char EmptyIdentifierSC_TESCondition[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1795,7 +1778,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESCondition()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESCondition, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCondition
 
 // @f4 0x142a63730
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESCondition {
@@ -1882,7 +1864,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
 }
 
 // @f4 0x142bbcf30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1897,7 +1878,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition
 
 // @f4 0x142bbcf90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition {

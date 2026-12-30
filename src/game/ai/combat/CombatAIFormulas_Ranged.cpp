@@ -2142,7 +2142,6 @@ void init_DEG_1_CombatAIFormulas_Ranged()
 }
 
 // @f4 0x142ac2380
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Ranged[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2150,7 +2149,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Ranged, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2390
 extern float fHk2BSScaleSC_CombatAIFormulas_Ranged;
@@ -2231,7 +2229,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Ranged()
 }
 
 // @f4 0x142bee320
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2246,7 +2243,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
 // @f4 0x142bee380
 // Same code as 0x140043a30 (matched). Original name unknown.

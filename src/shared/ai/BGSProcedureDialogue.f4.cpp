@@ -157,7 +157,6 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext& arContext)
 }   // namespace ns_BGSProcedureDialogueExecState_ProcessLow
 
 // @f4 0x1406c9250
-namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -214,4 +213,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Create()
 {
     return new BGSProcedureDialogue();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Create

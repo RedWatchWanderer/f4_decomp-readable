@@ -45,7 +45,6 @@ Cls* Cls::hknpStreamContactJacobianUtil_getJacModSurfaceVel()
 }   // namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel
 
 // @f4 0x1416b2a70
-namespace ns_hknpStreamContactJacobianUtil_getJacModInertiaFactor {
 // Reasoned: the address of a part chosen by two flags in the byte at 0x04 (16 bytes each).
 struct hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object
 {
@@ -61,7 +60,6 @@ void* hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object::hknpStreamCon
     int32_t offset = (f ? 0x10 : 0) + (int32_t)(((uint64_t)f << 3) & 0x10);
     return (char*)this + offset;
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getJacModInertiaFactor
 
 // @f4 0x1416b2aa0
 namespace ns_hknpStreamContactJacobianUtil_getJacModMfoldData {
@@ -179,7 +177,6 @@ void hknpStreamContactJacobianUtil_disableContact(UnkObject* self) {
 }   // namespace ns_hknpStreamContactJacobianUtil_disableContact
 
 // @f4 0x1416b2c20
-namespace ns_hknpStreamContactJacobianUtil_setMaxImpulse {
 // src: reasoned layout from this setter
 struct State {
     unsigned char bit0 : 1;   // 00
@@ -199,7 +196,6 @@ void hknpStreamContactJacobianUtil_setMaxImpulse(State* state, float value)
     state->value = value;
     state->marker = 0xff;
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_setMaxImpulse
 
 // @f4 0x1416b2c40
 namespace ns_hknpStreamContactJacobianUtil_scaleEffectiveMass {
@@ -6956,7 +6952,6 @@ namespace StreamContactSolver
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1416c8d30
-namespace ns_hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange {
 struct Node
 {
     uint64_t unk00;
@@ -6984,7 +6979,6 @@ Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback c
 
     return node;
 }
-}   // namespace ns_hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange
 
 // @f4 0x1416c9110
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -12871,7 +12865,6 @@ hknpCsUint8Reader_ctor::hknpCsUint8Reader_ctor()
 }   // namespace ns_hknpCsUint8Reader_ctor
 
 // @f4 0x1416d1660
-namespace ns_hknpManifold_ctor {
 // src: PC_PDB_2019 0x1416d1660  hknpStreamContactJacobian::hknpStreamContactJacobian()
 struct hknpManifold_ctor
 {
@@ -12881,7 +12874,6 @@ struct hknpManifold_ctor
 hknpManifold_ctor::hknpManifold_ctor()
 {
 }
-}   // namespace ns_hknpManifold_ctor
 
 // @f4 0x1416d1670
 namespace ns_hknpMotionWeldTOICommand_ctor {
@@ -12980,7 +12972,6 @@ hknpStreamContactJacobian_ctor::hknpStreamContactJacobian_ctor()
 }   // namespace ns_hknpStreamContactJacobian_ctor
 
 // @f4 0x1416d16b0
-namespace ns_hkBlockStream_Modifier_dtor {
 struct BlockStreamReaderU8
 {
     void hkBlockStream_Modifier_dtor();
@@ -12989,7 +12980,6 @@ struct BlockStreamReaderU8
 void BlockStreamReaderU8::hkBlockStream_Modifier_dtor()
 {
 }
-}   // namespace ns_hkBlockStream_Modifier_dtor
 
 // @f4 0x1416d16c0
 namespace ns_hkBlockStreamBase_Modifier_dtor {
@@ -13043,7 +13033,6 @@ void hknpCsUint8Reader_dtor()
 }
 
 // @f4 0x1416d1700
-namespace ns_hkEnum_hknpContactSolverType_Enum_unsigned_char_operator_assign {
 struct ContactSolverTypeEnum
 {
     void hkEnum_hknpContactSolverType_Enum_unsigned_char_operator_assign(int e);
@@ -13054,7 +13043,6 @@ void ContactSolverTypeEnum::hkEnum_hknpContactSolverType_Enum_unsigned_char_oper
 {
     m_storage = (unsigned char)e;
 }
-}   // namespace ns_hkEnum_hknpContactSolverType_Enum_unsigned_char_operator_assign
 
 // @f4 0x1416d1710
 namespace ns_hknpStreamContactJacobian_operator_assign {
@@ -13265,7 +13253,6 @@ void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maxim
 }
 
 // @f4 0x1416d1850
-namespace ns_hkSimdFloat32_addMul {
 // src: REASONED 0x1416d1850
 //
 // No name for this address survived in the symbol data. It is the four-wide float kernel of
@@ -13284,7 +13271,6 @@ void hkSimdFloat32_addMul(Vector4* apResult, const Vector4* apA, const Vector4* 
 {
     apResult->m_quad = _mm_add_ps(_mm_mul_ps(apA->m_quad, apB->m_quad), apResult->m_quad);
 }
-}   // namespace ns_hkSimdFloat32_addMul
 
 // @f4 0x1416d1860
 namespace ns_hkBlockStream_Reader_advanceAndAccessNext_uchar {

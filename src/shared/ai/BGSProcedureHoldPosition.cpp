@@ -35,7 +35,6 @@
 #include "types/CustomActorPackageData.h"
 
 // @f4 0x1406e3dd0
-namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -49,10 +48,8 @@ PairB220* BGSProcedureHoldPosition_lambda_3763db3e_ctor(PairB220* self, void* fi
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_ctor
 
 // @f4 0x1406e3df0
-namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -75,17 +72,14 @@ bool HolderStub::BGSProcedureHoldPosition_lambda_3763db3e_operator_call(void **i
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_operator_call
 
 // @f4 0x1406e3e30
-namespace ns_BGSProcedureHoldPosition_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureHoldPosition_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureHoldPosition_lambda_3917b636_ctor
 
 // @f4 0x1406e3e40
 namespace ns_BGSProcedureHoldPosition_lambda_3917b636_operator_call {
@@ -306,7 +300,6 @@ void BGSProcedureHoldPositionExecState_dtor(void** apThis)
 }   // namespace ns_BGSProcedureHoldPositionExecState_dtor
 
 // @f4 0x1406e41a0
-namespace ns_BGSProcedureHoldPositionExecState_CleanUp {
 // name: vtable BGSProcedureHoldPositionExecState slot 1
 
 void CombatController_StopHoldPosition(void* target, void* arg);
@@ -322,7 +315,6 @@ void BGSProcedureHoldPositionExecState_ApplyHoldTarget(void* unused, void* param
         CombatController_StopHoldPosition(field, inner);
     }
 }
-}   // namespace ns_BGSProcedureHoldPositionExecState_CleanUp
 
 // @f4 0x1406e41d0
 namespace ns_BGSProcedureHoldPositionExecState_RecycleChildren {
@@ -771,7 +763,6 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBu
 }   // namespace ns_BGSProcedureHoldPositionExecState_LoadGame
 
 // @f4 0x1406e46e0
-namespace ns_BGSProcedureHoldPositionExecState_InitLoadGame {
 // A reference-like object with the virtual slot called here.  src: reasoned name
 struct Ref {
     virtual void s0();
@@ -821,7 +812,6 @@ void BGSProcedureHoldPositionExecState_InitLoadGame(State* self, void* value)
     if (self->field18 != NULL)
         self->field18->SetValue(value);
 }
-}   // namespace ns_BGSProcedureHoldPositionExecState_InitLoadGame
 
 // @f4 0x1406e4750
 namespace ns_BGSProcedureHoldPosition_lambda_ad85e935_operator_call {
@@ -1438,7 +1428,6 @@ void* BGSProcedureHoldPosition::BGSProcedureHoldPosition_scalar_deleting_dtor(un
 
 // @f4 0x1406e4f70
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1449,7 +1438,6 @@ void BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy(void*, IProce
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e4f90
@@ -1499,7 +1487,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(cons
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e4fd0
-namespace ns_BGSProcedureCleanUpContext_QActorPackage {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -1508,7 +1495,6 @@ struct UnkObject {
 void* BGSProcedureCleanUpContext_QActorPackage(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BGSProcedureCleanUpContext_QActorPackage
 
 // @f4 0x1406e4fe0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes {
@@ -1521,7 +1507,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamType
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e5000
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureHoldPositionParamTypes {
 extern "C" {
     extern void* kProcedureHoldPositionParamTypes_0_pTypeCheck[];
 }
@@ -1530,7 +1515,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoldPositionPara
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureHoldPositionParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e5020
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes {
@@ -1616,14 +1600,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHoldPosition
 
 // @f4 0x142a5c750
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHoldPosition {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHoldPosition(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHoldPosition
 
 // @f4 0x142a5c760
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHoldPosition {
@@ -1877,7 +1859,6 @@ void init_DEG_1_BGSProcedureHoldPosition()
 }   // namespace ns_init_DEG_1_BGSProcedureHoldPosition
 
 // @f4 0x142a5c980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHoldPosition {
 extern unsigned char EmptyIdentifierSC_BGSProcedureHoldPosition[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1885,7 +1866,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHoldPosition()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureHoldPosition, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHoldPosition
 
 // @f4 0x142a5c990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureHoldPosition {

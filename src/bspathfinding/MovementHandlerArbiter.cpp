@@ -198,13 +198,11 @@ bool MovementHandlerArbiter_GetArbiterSaveType(const MovementHandlerArbiter*)
 }   // namespace ns_MovementHandlerArbiter_GetArbiterSaveType
 
 // @f4 0x1424e7f00
-namespace ns_MovementHandlerArbiter_QClassArbiterSaveType {
 // Always false (a trivial override).
 bool MovementHandlerArbiter_QClassArbiterSaveType()
 {
     return false;
 }
-}   // namespace ns_MovementHandlerArbiter_QClassArbiterSaveType
 
 // @f4 0x1424e7f10
 namespace ns_MovementHandlerArbiter_RegisterWithController {
@@ -826,7 +824,6 @@ void DestroyMovementHandlerAgent(MovementHandlerAgent* agent)
 }   // namespace ns_MovementHandlerAgent_dtor
 
 // @f4 0x1424e8500
-namespace ns_MovementHandlerAgent_GetHandlerAgentType {
 struct Virtual2
 {
 	virtual void F0();
@@ -837,7 +834,6 @@ void MovementHandlerAgent_GetHandlerAgentType(char* apThis)
 {
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
-}   // namespace ns_MovementHandlerAgent_GetHandlerAgentType
 
 // @f4 0x1424e8520
 namespace ns_MovementHandlerAgent_GetPipelineStageInterface {
@@ -1250,7 +1246,6 @@ AutoRegisterMovementArbiterCreator<MovementHandlerArbiter>::AutoRegisterMovement
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_ctor
 
 // @f4 0x1424e8a00
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1263,7 +1258,6 @@ void* BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424e8a30
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementArbiter {
@@ -1288,7 +1282,6 @@ NamedValue* NamedValue::BSTScatterTableDefaultKVStorage_ctor_MovementArbiter(con
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementArbiter
 
 // @f4 0x1424e8a60
-namespace ns_BSTScatterTableEntry_ctor_MovementArbiter {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1307,7 +1300,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_MovementArbiter(uint64_t a, const 
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_MovementArbiter
 
 // @f4 0x1424e8bb0
 namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_dtor {
@@ -1784,7 +1776,6 @@ MovementArbiter* Create(BSTDerivedCreator<MovementHandlerArbiter, MovementArbite
 
 // @f4 0x1424e9260
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
@@ -1795,19 +1786,15 @@ void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, Mov
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424e9280
-namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1424e9290
-namespace ns_BSTScatterTableKernel_GetNewEntry_MovementArbiter {
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorMovementArbiterEntry {
     void* key;
@@ -1842,7 +1829,6 @@ BSFixedStringIBSTCreatorMovementArbiterEntry* BSFixedStringIBSTCreatorMovementAr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementArbiter
 
 // @f4 0x1424e9330
 namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_MoveItems {

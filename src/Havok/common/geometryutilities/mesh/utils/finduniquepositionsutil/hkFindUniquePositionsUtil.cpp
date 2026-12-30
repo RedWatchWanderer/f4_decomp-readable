@@ -334,7 +334,6 @@ template class hkArrayBase<hkFindUniquePositionsUtil::Entry>;
 }   // namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne
 
 // @f4 0x141ffca30
-namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -368,7 +367,6 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve
 
 // @f4 0x141ffcab0
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {

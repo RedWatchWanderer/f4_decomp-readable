@@ -9,7 +9,6 @@
 #include "Setting.h"
 
 // @f4 0x140659840
-namespace ns_Sun_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -33,10 +32,8 @@ int Sun_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     }
     return true;
 }
-}   // namespace ns_Sun_lambda_b4f61d57_operator_call
 
 // @f4 0x1406598a0
-namespace ns_Sun_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -61,7 +58,6 @@ int Sun_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ite
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_Sun_lambda_8070c6ed_operator_call
 
 // @f4 0x1406598e0
 namespace ns_Sun_GetSunOcclusionPercent {
@@ -98,7 +94,6 @@ float Sun_GetSunOcclusionPercent(Object* apArg1)
 }   // namespace ns_Sun_GetSunOcclusionPercent
 
 // @f4 0x140659930
-namespace ns_Sun_CalcDirectionalAmbient {
 struct Color32 {
     uint32_t unk00;
     uint32_t unk04;
@@ -120,7 +115,6 @@ void Sun_CalcDirectionalAmbient(Float3* out, const Float3* scale, const Color32*
     out->y = (float)((packed >> 16) & 0xFF) * scale->y * inv255;
     out->z = (float)((packed >> 8) & 0xFF) * scale->z * inv255;
 }
-}   // namespace ns_Sun_CalcDirectionalAmbient
 
 // @f4 0x140659ad0
 namespace ns_Sun_dtor {
@@ -542,14 +536,12 @@ void Holder::Sun_SetAccumulator(RefObject* other)
 }   // namespace ns_Sun_SetAccumulator
 
 // @f4 0x14065bbb0
-namespace ns_Sun_lambda_0588c63f_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_Sun_lambda_0588c63f_ctor
 
 // @f4 0x14065bbc0
 namespace ns_Sun_lambda_0588c63f_operator_call {
@@ -654,7 +646,6 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& item)
 }   // namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl
 
 // @f4 0x14065bea0
-namespace ns_NiPointer_NiDirectionalLight_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -688,7 +679,6 @@ RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCo
 
     return self;
 }
-}   // namespace ns_NiPointer_NiDirectionalLight_operator_assign
 
 // @f4 0x14065bef0
 namespace ns_Sun_scalar_deleting_dtor {
@@ -733,14 +723,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
 }
 
 // @f4 0x1429dbb20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2 {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2
 
 // @f4 0x1429dbb30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
@@ -1151,7 +1139,6 @@ void InitGameSetting_fSunZExtreme()
 }   // namespace ns_init_Sun_fSunZExtreme
 
 // @f4 0x1429dbfd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sun {
 extern unsigned char EmptyIdentifierSC_Sun[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1159,7 +1146,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Sun()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Sun, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sun
 
 // @f4 0x142b71730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2 {

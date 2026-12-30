@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14239cfd0
-namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3 {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ScreenToWorld.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14239cfd0
@@ -278,4 +277,3 @@ void ScreenToWorld::VectorInvHomog(float *v)
     v[3] = 1;
 }
 }}
-}   // namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3

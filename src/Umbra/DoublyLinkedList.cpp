@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x142911c60
-namespace ns_Umbra_DoublyLinkedList_Umbra_PortalCuller_CellData_unsigned_short_clear {
 // Pair of 16-bit counters.
 struct CounterPair
 {
@@ -27,10 +26,8 @@ void CounterOwner::Umbra_DoublyLinkedList_Umbra_PortalCuller_CellData_unsigned_s
     counters->second = 0;
     counters->first = 0;
 }
-}   // namespace ns_Umbra_DoublyLinkedList_Umbra_PortalCuller_CellData_unsigned_short_clear
 
 // @f4 0x142915f70
-namespace ns_Umbra_DoublyLinkedList_insertBefore {
 namespace Umbra
 {
 class PortalCuller
@@ -69,4 +66,3 @@ template <class T, class I> void DoublyLinkedList<T, I>::insertBefore(I node, I 
 // src: PDB 1.10.155 0x142915f70 (Umbra::DoublyLinkedList<Umbra::PortalCuller::CellData, unsigned short>::insertBefore)
 template void DoublyLinkedList<PortalCuller::CellData, unsigned short>::insertBefore(unsigned short node, unsigned short before);
 }
-}   // namespace ns_Umbra_DoublyLinkedList_insertBefore

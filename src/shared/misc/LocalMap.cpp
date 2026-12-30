@@ -57,7 +57,6 @@ PairB220* LocalMap_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
 }   // namespace ns_LocalMap_lambda_3763db3e_ctor
 
 // @f4 0x1401dc740
-namespace ns_LocalMap_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -80,7 +79,6 @@ bool HolderStub::LocalMap_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_LocalMap_lambda_3763db3e_operator_call
 
 // @f4 0x1401dc780
 namespace ns_LocalMap_lambda_3917b636_ctor {
@@ -1506,7 +1504,6 @@ uint64_t * AccumulateSceneFunctor_ctor(uint64_t *self,uint64_t arRenderer)
 }   // namespace ns_AccumulateSceneFunctor_ctor
 
 // @f4 0x1401df570
-namespace ns_ScopedCull_ctor {
 struct SourceObject
 {
     long refCount;
@@ -1577,7 +1574,6 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
     source->unknown168(flag);
     return object;
 }
-}   // namespace ns_ScopedCull_ctor
 
 // @f4 0x1401df5e0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor {
@@ -2118,7 +2114,6 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESCameraState_scalar_deleting_dtor
 
 // @f4 0x1401e0280
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2138,7 +2133,6 @@ uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, v
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add
 
 // @f4 0x1401e02e0
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized {
@@ -2410,12 +2404,10 @@ extern "C" void TESCameraState_End(TESCameraState*)
 }   // namespace ns_TESCameraState_End
 
 // @f4 0x1401e0640
-namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt {
 void** NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
-}   // namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt
 
 // @f4 0x1401e0650
 namespace ns_ShadowSceneNode_GetDisableLightUpdate {
@@ -2562,7 +2554,6 @@ uint64_t BSGraphics_GetRendererShadowState()
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
 // @f4 0x1401e06c0
-namespace ns_TESCameraState_GetRotation {
 struct CameraRotation {
     uint32_t x;
     uint32_t y;
@@ -2582,7 +2573,6 @@ void TESCameraState_GetRotation(const void*, CameraRotation* rotation)
     rotation->z = NiQuaternion_ZERO_m_fY;
     rotation->w = NiQuaternion_ZERO_m_fZ;
 }
-}   // namespace ns_TESCameraState_GetRotation
 
 // @f4 0x1401e06f0
 namespace ns_TESCameraState_GetTranslation {
@@ -3050,7 +3040,6 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 }   // namespace ns_TESCameraState_SaveGame
 
 // @f4 0x1401e0e20
-namespace ns_BSEffectShaderProperty_SetBaseColor_NiColor {
 uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBaseColor)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -3064,7 +3053,6 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBa
     *reinterpret_cast<uint32_t*>(value7 + 0x50) = value8;
     return value8;
 }
-}   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColor
 
 // @f4 0x1401e0e40
 namespace ns_NiCullingProcess_SetCamera {
@@ -3112,13 +3100,11 @@ void BSShaderManager_SetCurrentSceneGraph(char value)
 }   // namespace ns_BSShaderManager_SetCurrentSceneGraph
 
 // @f4 0x1401e0e80
-namespace ns_BSGraphics_RendererShadowState_SetDirty {
 // src: reasoned - sets the indexed bit in a 32-bit flag word.
 void SetIndexedFlag(unsigned int* flags, unsigned int index)
 {
     *flags |= 1u << index;
 }
-}   // namespace ns_BSGraphics_RendererShadowState_SetDirty
 
 // @f4 0x1401e0e90
 namespace ns_ShadowSceneNode_SetDisableLightUpdate {
@@ -3493,7 +3479,6 @@ void BSShaderAccumulator_SetSilhouetteColor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
 
 // @f4 0x1401e0fc0
-namespace ns_BSShaderAccumulator_SetSimpleWaterMode {
 extern "C" char BSShaderAccumulator_bSimpleWaterMode;
 
 // src: reasoned - stores a byte into a global
@@ -3501,7 +3486,6 @@ void BSShaderAccumulator_SetSimpleWaterMode(char value)
 {
     BSShaderAccumulator_bSimpleWaterMode = value;
 }
-}   // namespace ns_BSShaderAccumulator_SetSimpleWaterMode
 
 // @f4 0x1401e0fd0
 namespace ns_BSGraphics_RendererShadowState_SetTextureDirty {
@@ -3596,14 +3580,12 @@ void SwapArrayElements(void* container, uint32_t indexA, uint32_t indexB)
 }
 
 // @f4 0x1401e1060
-namespace ns_BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap {
 void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** a, void** b)
 {
     void* temp = *a;
     *a = *b;
     *b = temp;
 }
-}   // namespace ns_BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap
 
 // @f4 0x1401e1070
 namespace ns_TESCameraState_Update {
@@ -3673,7 +3655,6 @@ void init_DEG_1_LocalMap()
 }   // namespace ns_init_DEG_1_LocalMap
 
 // @f4 0x1429b2bc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap {
 extern unsigned char EmptyIdentifierSC_LocalMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3681,7 +3662,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LocalMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap
 
 // @f4 0x1429b2c30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap {

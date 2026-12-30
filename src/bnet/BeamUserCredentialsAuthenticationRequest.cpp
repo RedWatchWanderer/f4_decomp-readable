@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426c2f50
-namespace ns_bnet_BeamUserCredentialsAuthenticationRequest_ctor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);   // memory free hook
 
 int RemapCodes8And11(int aiCode);
@@ -155,4 +154,3 @@ namespace bnet
         bnet_impl_JsonBuilder_ObjectEnd(&json);
     }
 }
-}   // namespace ns_bnet_BeamUserCredentialsAuthenticationRequest_ctor

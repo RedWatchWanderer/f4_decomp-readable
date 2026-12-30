@@ -6,7 +6,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1402bec40
-namespace ns_BSDismember_CloneBoneFunctor_DoClone {
 class BSFixedString {
 public:
   const char *data;
@@ -144,4 +143,3 @@ NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
   return result;
 }
 } // namespace BSDismember
-}   // namespace ns_BSDismember_CloneBoneFunctor_DoClone

@@ -12,7 +12,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141a8eff0
-namespace ns_hkRemoteObjectClientSideListener_sendObject {
 struct CallbackHolder
 {
     uint64_t unk00;
@@ -24,7 +23,6 @@ void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* a
     if (holder->callback != 0)
         holder->callback(arg);
 }
-}   // namespace ns_hkRemoteObjectClientSideListener_sendObject
 
 // @f4 0x141a8f010
 namespace ns_hkRemoteObjectProcess_ctor {
@@ -195,7 +193,6 @@ void hkRemoteObjectProcess::sendObject(hkDisplaySerializeOStream* stream, hkRefe
 }   // namespace ns_hkRemoteObjectProcess_sendObject
 
 // @f4 0x141a8f210
-namespace ns_hkRemoteObjectProcess_init {
 struct Obj
 {
     void hkRemoteObjectProcess_init();
@@ -204,7 +201,6 @@ struct Obj
 void Obj::hkRemoteObjectProcess_init()
 {
 }
-}   // namespace ns_hkRemoteObjectProcess_init
 
 // @f4 0x141a8f220
 namespace ns_hkRemoteObjectProcess_getConsumableCommands {

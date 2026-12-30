@@ -34,7 +34,6 @@ int JetpackUtils_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unuse
 }   // namespace ns_JetpackUtils_lambda_b4f61d57_operator_call
 
 // @f4 0x1401d5040
-namespace ns_JetpackUtils_lambda_8070c6ed_operator_call {
 // JetpackUtils_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -64,7 +63,6 @@ uint32_t Callback::JetpackUtils_lambda_8070c6ed_operator_call(void* a_key, Item*
     }
     return 1;
 }
-}   // namespace ns_JetpackUtils_lambda_8070c6ed_operator_call
 
 // @f4 0x1401d5080
 namespace ns_JetpackUtils_GetJetpackThrustSound {
@@ -77,7 +75,6 @@ void* JetpackUtils_GetJetpackThrustSound()
 }   // namespace ns_JetpackUtils_GetJetpackThrustSound
 
 // @f4 0x1401d5090
-namespace ns_JetpackUtils_GetActionJetpack {
 struct UnknownData
 {
     uint8_t unknown000[0x1a];
@@ -93,7 +90,6 @@ UnknownData* JetpackUtils_GetActionJetpack()
         return object;
     return NULL;
 }
-}   // namespace ns_JetpackUtils_GetActionJetpack
 
 // @f4 0x1401d50b0
 namespace ns_JetpackUtils_GetActionPostJetpack {

@@ -217,7 +217,6 @@ void* BSIStateManagerModifier_BSIStateManagerStateListener_clone(void* value)
 }
 
 // @f4 0x141f67ff0
-namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation {
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* a, void* b);
 extern "C" void BSIStateManagerModifier_OnStateEntry(void* self, void* a, void* b);
 
@@ -245,7 +244,6 @@ extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImpl
         }
     }
 }
-}   // namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation
 
 // @f4 0x141f68060
 namespace ns_BSIStateManagerModifier_OnStateEntry {

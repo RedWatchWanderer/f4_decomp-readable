@@ -5,7 +5,6 @@
 #include "BSTArray.h"
 
 // @f4 0x142536580
-namespace ns_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -74,4 +73,3 @@ MovementMessage* BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessag
     void* memory = GetMemoryManager().Allocate(0x28, 0, false);  // sizeof(MovementMessageWarpToMultiple)
     return memory ? new (memory) MovementMessageWarpToMultiple : 0;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Create

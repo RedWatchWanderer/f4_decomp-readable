@@ -13,7 +13,6 @@
 #include "shared/Quad.h"
 
 // @f4 0x142672a60
-namespace ns_bnet_EntitlementsType_Entitlement_ctor {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -61,7 +60,6 @@ Holder* bnet_EntitlementsType_Entitlement_ctor(Holder* self) {
     self->m9.Init();
     return self;
 }
-}   // namespace ns_bnet_EntitlementsType_Entitlement_ctor
 
 // @f4 0x142672f70
 namespace ns_bnet_EntitlementsType_Entitlement_dtor {

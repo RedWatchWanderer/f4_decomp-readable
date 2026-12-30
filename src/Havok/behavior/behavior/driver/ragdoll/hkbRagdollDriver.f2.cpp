@@ -21,7 +21,6 @@ void hkbRagdollDriver_setPhysicsToAnimationScale(float afScale)
 
 // @f4 0x141700a30
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbRagdollDriver_updateRagdollPoseWS {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkbGeneratorOutput {
@@ -200,5 +199,4 @@ void hkbRagdollDriver::updateRagdollPoseWS(const hkbContext &context, float time
   hkDeallocateStack(poseLocal, numBones);
   hkDeallocateStack(poseWS, numBones);
 }
-}   // namespace ns_hkbRagdollDriver_updateRagdollPoseWS
 #pragma pop_macro("g_vectorfConstants")

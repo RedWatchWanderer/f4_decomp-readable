@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x142633a70
-namespace ns_bnet_Ugc_ListPlatformsRequest_ctor {
 
 struct RequestBase
 {
@@ -37,10 +36,8 @@ ListPlatformsRequest* ListPlatformsRequest_ctor(ListPlatformsRequest* self, void
     return self;
 }
 
-}   // namespace ns_bnet_Ugc_ListPlatformsRequest_ctor
 
 // @f4 0x142633c10
-namespace ns_bnet_Ugc_ListPlatformsRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -66,4 +63,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_Ugc_ListPlatformsRequest_dtor

@@ -23,7 +23,6 @@ Self* Umbra_DataPtr_ctor_uint(Self* self, int value)
 }   // namespace ns_Umbra_DataPtr_ctor_uint
 
 // @f4 0x1428a2ed0
-namespace ns_Umbra_DataPtr_ctor {
 struct Integer {
     int value;
 };
@@ -33,16 +32,13 @@ Integer* Umbra_DataPtr_ctor(Integer* integer)
     integer->value = 0;
     return integer;
 }
-}   // namespace ns_Umbra_DataPtr_ctor
 
 // @f4 0x1428a3250
-namespace ns_Umbra_DataPtr_operator_not {
 struct Obj {
     int m_value;
 };
 
 bool Umbra_DataPtr_operator_not(Obj* self) { return self->m_value == 0; }
-}   // namespace ns_Umbra_DataPtr_operator_not
 
 // @f4 0x1428a3c90
 // Returns base + the offset at the start of the record, or null when the offset is 0.

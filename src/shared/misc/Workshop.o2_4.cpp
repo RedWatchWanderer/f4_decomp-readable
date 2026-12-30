@@ -109,7 +109,6 @@ bool Workshop_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }   // namespace ns_Workshop_lambda_4b841932_operator_call
 
 // @f4 0x1401ee0d0
-namespace ns_Workshop_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -133,7 +132,6 @@ int Workshop_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_Workshop_lambda_b4f61d57_operator_call
 
 // @f4 0x1401ee130
 namespace ns_Workshop_lambda_8070c6ed_operator_call {
@@ -1356,16 +1354,13 @@ bool Workshop_IsSelectedWorkshopItem(void* object)
 }   // namespace ns_Workshop_IsSelectedWorkshopItem
 
 // @f4 0x1401f30f0
-namespace ns_Workshop_DumpPowerGrids {
 // Always false (a trivial override).
 bool Workshop_DumpPowerGrids()
 {
     return false;
 }
-}   // namespace ns_Workshop_DumpPowerGrids
 
 // @f4 0x1401f3b50
-namespace ns_Workshop_UnstackItem {
 extern "C" {
     extern void* WorkshopStackedItemParentObject_pForm;
     extern void TESObjectREFR_SetLinkedRef(void* rcx, uint32_t rdx, void* r8);
@@ -1380,7 +1375,6 @@ extern "C" void Workshop_UnstackItem(void* rcx, uint32_t rdx, void* r8)
         TESObjectREFR_SetLinkedRef(rcx, 0, ptr);
     }
 }
-}   // namespace ns_Workshop_UnstackItem
 
 // @f4 0x1401f3be0
 namespace ns_Workshop_GetWorkshopPickRef {
@@ -2416,7 +2410,6 @@ bool CheckWire(BGSConstructibleObject* object) {
 }   // namespace ns_Workshop_CheckWire
 
 // @f4 0x1401f6540
-namespace ns_Workshop_GetIsWireArt {
 extern void *WorkshopIconWire_pForm;
 // src: reasoned — dispatches an optional object's embedded observer interface.
 bool DispatchOptionalObjectObserver(void *object) {
@@ -2428,7 +2421,6 @@ bool DispatchOptionalObjectObserver(void *object) {
   }
   return false;
 }
-}   // namespace ns_Workshop_GetIsWireArt
 
 // @f4 0x1401f6570
 namespace ns_Workshop_GetWorkshopLinkedRefKeyword {
@@ -3172,7 +3164,6 @@ unsigned int Workshop::ExtraData::FindDeletedItem(const TESObjectREFR& arRefr) c
 }   // namespace ns_Workshop_ExtraData_FindDeletedItem_TESObjectREFR
 
 // @f4 0x1401f7e50
-namespace ns_Workshop_ExtraData_UseDeletedItem {
 // A slot in the reference table: the key it stands for and how many references are still held.
 struct RefEntry {
     uint32_t key;
@@ -3216,7 +3207,6 @@ bool ReleaseReference(RefTable* table, void* key)
     }
     return released;
 }
-}   // namespace ns_Workshop_ExtraData_UseDeletedItem
 
 // @f4 0x1401f7ef0
 namespace ns_Workshop_ExtraData_SaveGame {
@@ -3841,7 +3831,6 @@ SpatialQuery* SpatialQuery::Workshop_ContextData_ctor(SpatialSource* source)
 }   // namespace ns_Workshop_ContextData_ctor
 
 // @f4 0x1401f8940
-namespace ns_Workshop_WorkshopMenuNode_Clear {
 uint64_t ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
 uint64_t Workshop_WorkshopMenuNode_Clear(uint64_t self)
@@ -3857,7 +3846,6 @@ uint64_t Workshop_WorkshopMenuNode_Clear(uint64_t self)
     }
     return ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((self + 16), 1);
 }
-}   // namespace ns_Workshop_WorkshopMenuNode_Clear
 
 // @f4 0x1401f8970
 namespace ns_Workshop_WorkshopMenuNode_AddFormList {
@@ -4135,7 +4123,6 @@ bool SearchNode::Workshop_WorkshopMenuNode_FindAndSetSelectedNode(uint16_t depth
 }   // namespace ns_Workshop_WorkshopMenuNode_FindAndSetSelectedNode
 
 // @f4 0x1401f8c20
-namespace ns_Workshop_WorkshopMenuNode_FindLocation {
 // A node of a tree whose children are kept in a BSTArray of node pointers.
 struct TreeNode {
     void* unk00;
@@ -4170,7 +4157,6 @@ bool TreeNode::Workshop_WorkshopMenuNode_FindLocation(uint32_t searchId, uint16_
     }
     return found;
 }
-}   // namespace ns_Workshop_WorkshopMenuNode_FindLocation
 
 // @f4 0x1401f8dc0
 // candidate for Workshop::GetPathTextToWorkshopMenuNode (0x1401f8dc0)
@@ -4319,7 +4305,6 @@ unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiArg0)
 }   // namespace ns_Workshop_GetSelectedNodeInRowHasChildren
 
 // @f4 0x1401fc230
-namespace ns_PowerUtils_CheckLogicGate {
 // Compares two values according to a comparison mode (1..6).
 int PowerUtils_CheckLogicGate(int aMode, unsigned int aValue, unsigned int aTest)
 {
@@ -4334,10 +4319,8 @@ int PowerUtils_CheckLogicGate(int aMode, unsigned int aValue, unsigned int aTest
 	}
 	return result;
 }
-}   // namespace ns_PowerUtils_CheckLogicGate
 
 // @f4 0x1401fc2c0
-namespace ns_PowerUtils_CheckConnectionType {
 // True unless the id is set and equals the other.
 bool PowerUtils_CheckConnectionType(int id, int other)
 {
@@ -4345,7 +4328,6 @@ bool PowerUtils_CheckConnectionType(int id, int other)
         return false;
     return true;
 }
-}   // namespace ns_PowerUtils_CheckConnectionType
 
 // @f4 0x1401fc2e0
 namespace ns_PowerUtils_GetLogicOperation {
@@ -4432,7 +4414,6 @@ bool PowerUtils::ItemInterruptsPower(TESObjectREFR& arRefr) {
 }   // namespace ns_PowerUtils_ItemInterruptsPower
 
 // @f4 0x1401fc4b0
-namespace ns_RemoveHavok {
 struct RemoveHavok_Part;
 void bhkWorld_RemoveObjects(RemoveHavok_Part* part, bool a, bool b);
 
@@ -4588,7 +4569,6 @@ void RemoveHavok_Object::RemoveHavok(bool flag)
 {
     bhkWorld_RemoveObjects(GetPart(), true, flag);
 }
-}   // namespace ns_RemoveHavok
 
 // @f4 0x1401fc4e0
 namespace ns_IsValidSnapPoint {
@@ -5893,7 +5873,6 @@ bool PowerUtils_IsConnectedToOutput(void* apThis, void* arLogicGate)
 }   // namespace ns_PowerUtils_IsConnectedToOutput
 
 // @f4 0x140201390
-namespace ns_Workshop_lambda_0befc65d_operator_call {
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5910,7 +5889,6 @@ uint64_t Workshop_lambda_0befc65d_operator_call(uint64_t self)
     }
     return reinterpret_cast<DispatchInterface_1e*>(value2)->Invoke();
 }
-}   // namespace ns_Workshop_lambda_0befc65d_operator_call
 
 // @f4 0x1402013c0
 namespace ns_PowerUtils_EnableSparks {
@@ -6930,7 +6908,6 @@ uint32_t TotalsVisitor::Workshop_lambda_8ecb0e8b_operator_call(const uint32_t& p
 }   // namespace ns_Workshop_lambda_8ecb0e8b_operator_call
 
 // @f4 0x140203090
-namespace ns_Workshop_lambda_582241a6_operator_call {
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6955,7 +6932,6 @@ uint64_t Workshop_lambda_582241a6_operator_call(uint64_t self, uint64_t auiFormI
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value4)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_Workshop_lambda_582241a6_operator_call
 
 // @f4 0x1402030e0
 namespace ns_Workshop_lambda_a3113fde_operator_call {
@@ -7918,7 +7894,6 @@ uint32_t MissingFormVisitor::Workshop_lambda_9fa51917_operator_call(TESForm* for
 }   // namespace ns_Workshop_lambda_9fa51917_operator_call
 
 // @f4 0x140203e90
-namespace ns_Workshop_lambda_06d9d0e3_operator_call {
 uint64_t Workshop_ExtraData_RemoveConnection(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
 uint32_t Workshop_lambda_06d9d0e3_operator_call(uint64_t self, uint64_t apRemoveRefr)
@@ -7931,7 +7906,6 @@ uint32_t Workshop_lambda_06d9d0e3_operator_call(uint64_t self, uint64_t apRemove
     Workshop_ExtraData_RemoveConnection(value2, value1, apRemoveRefr, 0, 1);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_06d9d0e3_operator_call
 
 // @f4 0x140203ec0
 namespace ns_SoundUtils_PlaySound {
@@ -9860,7 +9834,6 @@ void Workshop::RemoveItemFromWorkshopContainers(TESBoundObject* apObj, unsigned 
 }   // namespace ns_Workshop_RemoveItemFromWorkshopContainers
 
 // @f4 0x140207a20
-namespace ns_Workshop_SetPowerConnectionItem {
 extern uint32_t Workshop_hCurrentPowerConnection;
 
 // Stores the value globally.
@@ -9868,7 +9841,6 @@ void Workshop_SetPowerConnectionItem(const uint32_t* value)
 {
     Workshop_hCurrentPowerConnection = *value;
 }
-}   // namespace ns_Workshop_SetPowerConnectionItem
 
 // @f4 0x140207a30
 namespace ns_Workshop_DeleteWorkshopItem {
@@ -10955,7 +10927,6 @@ bool Workshop_HasActiveEditItem()
 }   // namespace ns_Workshop_HasActiveEditItem
 
 // @f4 0x14020b6c0
-namespace ns_Workshop_HasPlacementItem {
 // Compares two global counters for inequality. // src: reasoned name
 
 extern "C" {
@@ -10967,7 +10938,6 @@ bool CountersDiffer()
 {
     return Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_Workshop_HasPlacementItem
 
 // @f4 0x14020cc70
 namespace ns_Workshop_CanPlaceItem {
@@ -11217,7 +11187,6 @@ extern "C" void Workshop_SetFurnitureUsed(Cls* self, uint8_t flag)
 }   // namespace ns_Workshop_SetFurnitureUsed
 
 // @f4 0x14020e120
-namespace ns_Workshop_lambda_02b4f902_operator_call {
 uint64_t TESObjectREFR_CopyInventoryList(uint64_t, uint64_t, uint32_t, uint8_t);
 
 uint32_t Workshop_lambda_02b4f902_operator_call(uint64_t self, uint64_t arspRef)
@@ -11231,7 +11200,6 @@ uint32_t Workshop_lambda_02b4f902_operator_call(uint64_t self, uint64_t arspRef)
     TESObjectREFR_CopyInventoryList(value1, value3, 0, 1);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_02b4f902_operator_call
 
 // @f4 0x14020e150
 namespace ns_Workshop_CreateSharedWorkshopContainer {
@@ -11593,12 +11561,9 @@ bool Workshop::ItemHasScrapComponents(const TESObjectREFR& arRef)
 }   // namespace ns_Workshop_ItemHasScrapComponents
 
 // @f4 0x14020e2e0
-namespace ns_Workshop_lambda_aef25697_ctor {
 void* Workshop_lambda_aef25697_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_Workshop_lambda_aef25697_ctor
 
 // @f4 0x14020e2f0
-namespace ns_Workshop_lambda_aef25697_operator_call {
 bool Workshop_lambda_aef25697_operator_call(uint64_t self, uint64_t apComponent)
 {
     if (!(apComponent == 0)) {
@@ -11612,7 +11577,6 @@ bool Workshop_lambda_aef25697_operator_call(uint64_t self, uint64_t apComponent)
     const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value211);
     return value261 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_Workshop_lambda_aef25697_operator_call
 
 // @f4 0x14020e320
 namespace ns_Workshop_QueueResourceRecalculation {
@@ -13508,7 +13472,6 @@ bool Workshop_CheckSplineConnectionDistance(Object* a_lhs, Object* a_rhs)
 }
 
 // @f4 0x140214f60
-namespace ns_Workshop_lambda_67ebf12b_operator_call {
 void TESObjectCELL_ForEachReference_lambda_d1f6400f(void*, void*);
 
 int Workshop_lambda_67ebf12b_operator_call(void* apArg1, void* apArg2)
@@ -13516,7 +13479,6 @@ int Workshop_lambda_67ebf12b_operator_call(void* apArg1, void* apArg2)
     TESObjectCELL_ForEachReference_lambda_d1f6400f(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_67ebf12b_operator_call
 
 // @f4 0x140214fa0
 namespace ns_Workshop_lambda_f87b9cb6_operator_call {
@@ -13600,7 +13562,6 @@ extern "C" bool Workshop_GetNavcutCollisionLayer(int* result)
 }   // namespace ns_Workshop_GetNavcutCollisionLayer
 
 // @f4 0x140216b10
-namespace ns_Workshop_lambda_e42b014b_operator_call {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
 extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
@@ -13616,10 +13577,8 @@ uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
   }
   return 0;
 }
-}   // namespace ns_Workshop_lambda_e42b014b_operator_call
 
 // @f4 0x140216e90
-namespace ns_Workshop_GetDefaultWaterMaterialID {
 extern uint32_t uicrc_Workshop;
 extern uint32_t S150;
 
@@ -13633,7 +13592,6 @@ uint32_t Workshop_GetDefaultWaterMaterialID()
     }
     return uicrc_Workshop;
 }
-}   // namespace ns_Workshop_GetDefaultWaterMaterialID
 
 // @f4 0x140217250
 namespace ns_Workshop_InitAssignmentCategoryActorValuePointers {
@@ -14363,7 +14321,6 @@ int Workshop_lambda_c8f80208_operator_call(void* self, void* arg) {
 }   // namespace ns_Workshop_lambda_c8f80208_operator_call
 
 // @f4 0x14021a910
-namespace ns_Workshop_lambda_0dd64cbf_operator_call {
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(void* self, void* ptr);
 
 extern "C" int Workshop_lambda_0dd64cbf_operator_call(void* self, void* obj)
@@ -14377,7 +14334,6 @@ extern "C" int Workshop_lambda_0dd64cbf_operator_call(void* self, void* obj)
     }
     return 1;
 }
-}   // namespace ns_Workshop_lambda_0dd64cbf_operator_call
 
 // @f4 0x14021a970
 namespace ns_Workshop_lambda_e48c2df3_operator_call {
@@ -14760,7 +14716,6 @@ uint32_t RefCountFunctor::Workshop_lambda_f7600202_operator_call(uint32_t& handl
 }   // namespace ns_Workshop_lambda_f7600202_operator_call
 
 // @f4 0x14021b470
-namespace ns_Workshop_lambda_21945b2c_operator_call {
 extern "C" {
     struct Workshop_lambda_21945b2c_operator_call_VTable {
         uint8_t unk00[0x168];
@@ -14784,10 +14739,8 @@ int32_t Workshop_lambda_21945b2c_operator_call(Workshop_lambda_21945b2c_operator
 
     return 0;
 }
-}   // namespace ns_Workshop_lambda_21945b2c_operator_call
 
 // @f4 0x14021b570
-namespace ns_SetKeywordValue {
 // Nothing names this function: it reads no data and no string, it has no symbol
 // of its own, and neither has the routine it hands the work to, so it keeps its
 // address.
@@ -14812,7 +14765,6 @@ bool SetKeywordValue(void* context, unsigned char flag, void* target)
     }
     return present;
 }
-}   // namespace ns_SetKeywordValue
 
 // @f4 0x14021b5b0
 namespace ns_Workshop_lambda_420da21a_operator_call {
@@ -15156,7 +15108,6 @@ void WriteReference(__int64 arFile, __int64 arRefr)
 }   // namespace ns_WriteReference
 
 // @f4 0x14021b970
-namespace ns_ReadReference {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -15221,7 +15172,6 @@ uint64_t ReadReference(uint64_t arFile, uint64_t arFormID, uint64_t arBaseObject
     *reinterpret_cast<uint64_t*>(arFile + 0x8) = (*reinterpret_cast<const uint64_t*>(arFile + 0x8) + callResult5);
     return callResult5;
 }
-}   // namespace ns_ReadReference
 
 // @f4 0x14021ba50
 namespace ns_Workshop_lambda_189f0dc7_operator_call {
@@ -15964,7 +15914,6 @@ bool Workshop_lambda_2060867f_helper_func_cdecl(void** handle)
 }   // namespace ns_Workshop_lambda_2060867f_helper_func_cdecl
 
 // @f4 0x14021c880
-namespace ns_Workshop_lambda_71967b72_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -15977,10 +15926,8 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_Workshop_lambda_71967b72_operator_call
 
 // @f4 0x14021c8c0
-namespace ns_Workshop_lambda_18a48d49_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int Workshop_lambda_18a48d49_operator_call(void* apArg1)
@@ -15989,7 +15936,6 @@ int Workshop_lambda_18a48d49_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_18a48d49_operator_call
 
 // @f4 0x14021c940
 namespace ns_Workshop_lambda_6406f82a_operator_call {
@@ -16513,7 +16459,6 @@ void lambda_b620b0bed7e948f293509b9e644e5616::operator()(BGSConstructibleObject*
 }   // namespace ns_Workshop_lambda_b620b0be_operator_call
 
 // @f4 0x14021d290
-namespace ns_Workshop_lambda_aabeb3da_operator_call {
 uint64_t BGSConstructibleObject_FindRecipe(uint64_t);
 uint64_t Workshop_lambda_b620b0be_operator_call(uint64_t, uint64_t);
 
@@ -16531,7 +16476,6 @@ uint32_t Workshop_lambda_aabeb3da_operator_call(uint64_t self, uint64_t arMod)
     }
     return 1;
 }
-}   // namespace ns_Workshop_lambda_aabeb3da_operator_call
 
 // @f4 0x140248d00
 namespace ns_BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink {

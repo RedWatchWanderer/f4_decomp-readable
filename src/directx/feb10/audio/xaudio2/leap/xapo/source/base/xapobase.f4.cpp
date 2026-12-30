@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141b00fbc
-namespace ns_CXAPOBase_dtor {
 struct XAPO_REGISTRATION_PROPERTIES;
 
 struct CXAPOBase_ {
@@ -25,4 +24,3 @@ void CXAPOBase_dtor(CXAPOBase_* apThis) {
         apThis->m_pfl32MatrixCoefficients = 0;
     }
 }
-}   // namespace ns_CXAPOBase_dtor

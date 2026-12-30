@@ -261,7 +261,6 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* self, 
 }   // namespace ns_GameScript_mem_ActiveMagicEffect_StopObjectProfiling
 
 // @f4 0x141384a10
-namespace ns_GameScript_BindActiveEffectTypeToScript {
 // src: STRING "ActiveMagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0xA3 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindActiveEffectTypeToScript(void** owner)
@@ -270,7 +269,6 @@ void GameScript_BindActiveEffectTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA3, "ActiveMagicEffect");
 }
-}   // namespace ns_GameScript_BindActiveEffectTypeToScript
 
 // @f4 0x141384a30
 namespace ns_GameScript_BindActiveEffectToScript {
@@ -1405,7 +1403,6 @@ bool BSScript_NativeFunction0_ActiveEffect_void_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_void_HasStub
 
 // @f4 0x141385ed0
-namespace ns_BSScript_SelfTraits_ActiveEffect_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_ActiveEffect_IsValid();
@@ -1417,7 +1414,6 @@ bool NiObject::BSScript_SelfTraits_ActiveEffect_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_ActiveEffect_IsValid
 
 // @f4 0x141385ee0
 namespace ns_BSScript_NativeFunction0_ActiveEffect_Actor_MarshallAndDispatch {
@@ -1730,7 +1726,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings
 
 // @f4 0x142ad5b10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActiveEffectBindings {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1738,7 +1733,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActiveEffectBindings
 
 // @f4 0x142ad5b20
 void atexit_atonexit(void (*)());
@@ -1795,7 +1789,6 @@ void init_DEG_1_BGSActiveEffectBindings()
 }   // namespace ns_init_DEG_1_BGSActiveEffectBindings
 
 // @f4 0x142ad5b90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings {
 extern unsigned char EmptyIdentifierSC_BGSActiveEffectBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1803,7 +1796,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSActiveEffectBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings
 
 // @f4 0x142ad5ba0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSActiveEffectBindings {

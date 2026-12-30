@@ -13,7 +13,6 @@
 #include "types/NiNode.h"
 
 // @f4 0x1402e53c0
-namespace ns_BGSArtObject_Load {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -192,7 +191,6 @@ bool __fastcall Form::Load(File* file) {
     }
     return true;
 }
-}   // namespace ns_BGSArtObject_Load
 
 // @f4 0x1402e56a0
 namespace ns_BGSArtObjectCloneTask_ctor {

@@ -21,7 +21,6 @@
 #include "fields/PipboyLogData.h"
 
 // @f4 0x140c1db40
-namespace ns_PipboyLogData_ctor {
 typedef uint64_t code_t(...);
 
 
@@ -42,7 +41,6 @@ uint64_t * PipboyLogData_ctor(uint64_t *self,uint64_t arThrottleManager,uint64_t
   self[0x1a] = 0;
   return self;
 }
-}   // namespace ns_PipboyLogData_ctor
 
 // @f4 0x140c1dbb0
 namespace ns_PipboyLogData_Populate {
@@ -275,7 +273,6 @@ void PipboyLogData::DoClearData() {
 }   // namespace ns_PipboyLogData_DoClearData
 
 // @f4 0x140c1de30
-namespace ns_PipboyLogData_DoClearSink {
 uint32_t TESObjectREFR_Events_UnregisterForTrackedStatsEvent(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -286,10 +283,8 @@ uint32_t PipboyLogData_DoClearSink(char* self)
     }
     return TESObjectREFR_Events_UnregisterForTrackedStatsEvent(self);
 }
-}   // namespace ns_PipboyLogData_DoClearSink
 
 // @f4 0x140c1de50
-namespace ns_PipboyLogData_ProcessEvent {
 void PipboyLogData_UpdateStat(char*, char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -299,7 +294,6 @@ uint32_t PipboyLogData_ProcessEvent(char* self, char* evt)
     PipboyLogData_UpdateStat((self - 0x98), evt, value1);
     return 0;
 }
-}   // namespace ns_PipboyLogData_ProcessEvent
 
 // @f4 0x140c1dee0
 namespace ns_PipboyLogData_UpdateStat {
@@ -489,7 +483,6 @@ bool PipboyLogData_lambda_53d9f14f_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_PipboyLogData_lambda_53d9f14f_helper_func_cdecl
 
 // @f4 0x140c1e200
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyObject_PipboyLogData {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -525,7 +518,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_Pipboy
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyObject_PipboyLogData
 
 // @f4 0x140c1e270
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor {
@@ -654,7 +646,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_ctor(void* apAr
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_ctor
 
 // @f4 0x140c1e550
-namespace ns_BSTScatterTableEntry_ctor_PipboyObject {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -673,7 +664,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyObject(uint64_t a, const voi
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_PipboyObject
 
 // @f4 0x140c1e5d0
 namespace ns_PipboyLogData_scalar_deleting_dtor {
@@ -757,7 +747,6 @@ void BSTScatterTableKernel_ConstructEntry_PipboyObject(ChainTarget* target, void
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyObject
 
 // @f4 0x140c1e740
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyObject_PipboyLogData_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -784,7 +773,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyObject_PipboyLogData_2
 
 // @f4 0x140c1e7a0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyObject {
@@ -827,7 +815,6 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyObject(HashMap* map, cons
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyObject
 
 // @f4 0x140c1e840
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_PipboyObject {
 // BSTScatterTableEntry<BSFixedString, PipboyObject*>: one slot of the hash table.
 struct BSFixedStringPipboyObjectEntry {
     void* key;
@@ -862,7 +849,6 @@ BSFixedStringPipboyObjectEntry* BSFixedStringPipboyObjectEntryKernel::GetNewEntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_PipboyObject
 
 // @f4 0x140c1e920
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_PipboyObject {

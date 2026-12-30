@@ -92,7 +92,6 @@ void NiBezPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int a
 }   // namespace ns_NiBezPosKey_RegisterSupportedFunctions
 
 // @f4 0x141c4b7d0
-namespace ns_NiBezPosKey_LoadBinary {
 struct Object;
 
 struct Member10_Object
@@ -121,7 +120,6 @@ void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiPoint3_LoadBinary(&apThis->k10, auiArg1);
 	NiPoint3_LoadBinary(&apThis->k1c, auiArg1);
 }
-}   // namespace ns_NiBezPosKey_LoadBinary
 
 // @f4 0x141c4b810
 namespace ns_NiBezPosKey_SaveToStream {

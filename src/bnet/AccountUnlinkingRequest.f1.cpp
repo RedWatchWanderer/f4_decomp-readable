@@ -4,7 +4,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x1426c4a60
-namespace ns_bnet_AccountUnlinkingRequest_ctor {
 // Base service URL the unlink-account path is built on.
 extern const char* bnet_ENDPOINT_14;
 // vftable of bnet::AccountUnlinkingRequest.
@@ -120,4 +119,3 @@ bnet::AccountUnlinkingRequest::AccountUnlinkingRequest(GlobalInfo& info, char* t
     bnet_BaseHttpRequest_AddUserToken_char(this, token, true);
     bnet_BaseHttpRequest_AddPlatform(this);
 }
-}   // namespace ns_bnet_AccountUnlinkingRequest_ctor

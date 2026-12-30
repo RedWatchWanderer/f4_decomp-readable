@@ -16,7 +16,6 @@
 #include "types/FlashLocationText.h"
 
 // @f4 0x14127b2b0
-namespace ns_PowerArmorGeometry_UpdateRadsMeter {
 // PowerArmorGeometry::UpdateRadsMeter (0x14127b2b0)
 
 class TESImageSpaceModifier;
@@ -172,10 +171,8 @@ void PowerArmorGeometry::UpdateRadsMeter()
         IAnimationGraphManagerHolder_SetGraphVariable_float(this, QfHUD_RadsDial(), fRadiationSmoother);
     }
 }
-}   // namespace ns_PowerArmorGeometry_UpdateRadsMeter
 
 // @f4 0x14127c7d0
-namespace ns_HUDLocationText_UpdateDisplayObject {
 // Private types (not in shared include/ yet, flagged Q5)
 
 
@@ -277,4 +274,3 @@ void HUDLocationText_UpdateDisplayObject(HUDLocationText* thisptr)  // src: PDB 
     }
     FlashLocationText_UpdateDisplayObject(thisptr);
 }
-}   // namespace ns_HUDLocationText_UpdateDisplayObject

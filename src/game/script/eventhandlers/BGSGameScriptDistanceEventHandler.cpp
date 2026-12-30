@@ -29,7 +29,6 @@
 #include "shared/FixedString.h"
 
 // @f4 0x14147a360
-namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -49,10 +48,8 @@ int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, 
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call
 
 // @f4 0x14147a390
-namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -72,7 +69,6 @@ int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl(Closable
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl
 
 // @f4 0x14147a3c0
 namespace ns_GameScript_DistanceEventHandler_ctor {
@@ -2335,7 +2331,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7bc3597f(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7bc3597f
 
 // @f4 0x14147dd40
-namespace ns_BSTArray_ctor_DistanceEventData {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2348,7 +2343,6 @@ void* BSTArray_ctor_DistanceEventData(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_DistanceEventData
 
 // @f4 0x14147de90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_ctor {
@@ -2450,7 +2444,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_ctor(CachedErrorM
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_ctor
 
 // @f4 0x14147e040
-namespace ns_GameScript_Internal_DistanceEventData_ctor {
 struct Resource;
 void BSScript_Object_IncRef(Resource* resource);
 
@@ -2487,7 +2480,6 @@ EffectInstance* GameScript_Internal_DistanceEventData_ctor(EffectInstance* effec
     effect->rangeSquared = range * range;
     return effect;
 }
-}   // namespace ns_GameScript_Internal_DistanceEventData_ctor
 
 // @f4 0x14147e0b0
 namespace ns_BSTArray_dtor_DistanceEventData {
@@ -2813,7 +2805,6 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_GameScript_Internal_Dist
 }   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_DistanceEventData_BGSGameScriptDistanceEventHandler_2
 
 // @f4 0x14147e4b0
-namespace ns_std_Func_class_operator_call_DistanceEventData {
 // A stored callable keeps its three inline words first and the allocated target at 0x18.
 // src: reasoned name — the layout and the bad_function_call check identify a std::function-style holder.
 struct CallbackTarget {
@@ -2838,7 +2829,6 @@ void ScriptEventCallback::Dispatch(uint64_t& context, uint64_t a, uint64_t b, ui
     target->Invoke(context, std::forward<uint64_t>(a), std::forward<uint64_t>(b),
                    std::forward<uint64_t>(c), std::forward<uint64_t>(d));
 }
-}   // namespace ns_std_Func_class_operator_call_DistanceEventData
 
 // @f4 0x14147e500
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_DistanceEventData {
@@ -3613,7 +3603,6 @@ template BSTArrayIterator<BSTSmartPointer<GameScript::Internal::DistanceEventDat
 }   // namespace ns_BSTArray_RemoveAt_DistanceEventData
 
 // @f4 0x14147efd0
-namespace ns_BSTArray_RemoveFast_BGSGameScriptDistanceEventHandler {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -3664,7 +3653,6 @@ Iterator Array::BSTArray_RemoveFast_GameScript_Internal_DistanceEventData_BSTArr
     BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_DistanceEventData(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveFast_BGSGameScriptDistanceEventHandler
 
 // @f4 0x14147f040
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_DistanceEventData_BSTSmartPointerIntrusiveRefCount_uint {
@@ -3955,28 +3943,22 @@ void* std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler(
 }
 
 // @f4 0x14147f340
-namespace ns_std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler_2 {
 void* std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler_2
 
 // @f4 0x14147f350
-namespace ns_std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler {
 void* std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler
 
 // @f4 0x14147f360
-namespace ns_std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler_2 {
 void* std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_a3690e09_0_Get_BGSGameScriptDistanceEventHandler_2
 
 // @f4 0x14147f370
 namespace ns_std_Func_impl_Get_DistanceEventData {
@@ -4003,7 +3985,6 @@ void* std_Func_impl_Get_lambda_a3690e09(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_a3690e09
 
 // @f4 0x14147f390
-namespace ns_std_Func_class_Local_DistanceEventData {
 class NiPointer {
 public:
     bool std_Func_class_Local_DistanceEventData();
@@ -4017,7 +3998,6 @@ bool NiPointer::std_Func_class_Local_DistanceEventData()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DistanceEventData
 
 // @f4 0x14147f3a0
 namespace ns_std_Func_impl_Move_DistanceEventData {
@@ -4126,7 +4106,6 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_a3690e09
 
 // @f4 0x14147f4c0
-namespace ns_std_Func_impl_Target_type_DistanceEventData {
 // src: reasoned name
 
 extern unsigned char lambda_80a2a17f_RTTI_Type_Descriptor[];
@@ -4135,10 +4114,8 @@ void* std_Func_impl_Target_type_DistanceEventData()
 {
     return lambda_80a2a17f_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DistanceEventData
 
 // @f4 0x14147f4d0
-namespace ns_std_Func_impl_Target_type_lambda_a3690e09 {
 // src: reasoned name
 
 extern unsigned char lambda_a3690e09_RTTI_Type_Descriptor[];
@@ -4147,7 +4124,6 @@ void* std_Func_impl_Target_type_lambda_a3690e09()
 {
     return lambda_a3690e09_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_a3690e09
 
 // @f4 0x14147f4e0
 namespace ns_std_Func_class_Tidy_DistanceEventData {
@@ -4321,7 +4297,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptD
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142adefc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptDistanceEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptDistanceEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4329,7 +4304,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptDistanceEventHandler(
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptDistanceEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142adefd0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandler {

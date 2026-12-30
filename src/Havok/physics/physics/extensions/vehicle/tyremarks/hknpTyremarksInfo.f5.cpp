@@ -4,7 +4,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141f949d0
-namespace ns_hknpTyremarksInfo_updateTyremarksInfo {
 class hknpThreadSafetyCheck {
 public:
   template <int Mode> struct Accessor;
@@ -165,4 +164,3 @@ void hknpTyremarksInfo::updateTyremarksInfo(
     hknpTyremarksWheel_addTyremarkPoint(wheelMarks, new_point);
   }
 }
-}   // namespace ns_hknpTyremarksInfo_updateTyremarksInfo

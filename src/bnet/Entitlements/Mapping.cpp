@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x1426cf2b0
-namespace ns_bnet_Entitlements_Mapping_ctor {
 struct Object {
     char pad00[0x728];
     void* extra;  // 728
@@ -19,7 +18,6 @@ Object* bnet_Entitlements_Mapping_ctor(Object* object, Object* other)
     object->extra = other->extra;
     return object;
 }
-}   // namespace ns_bnet_Entitlements_Mapping_ctor
 
 // @f4 0x1426cf2f0
 void bnet_EntitlementsType_BaseMapping_ctor(void* apThis);

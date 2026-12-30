@@ -21,7 +21,6 @@
 #include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140aa7590
-namespace ns_HUDRadiationMeter_UpdateDisplayObject {
 // src: reasoned name. An object shut down in two steps.
 class TwoStepObject {
 public:
@@ -36,7 +35,6 @@ void TwoStepObject::HUDRadiationMeter_UpdateDisplayObject()
     HUDRadiationMeter_UpdateRadsCounter();
     HUDComponentBase_UpdateDisplayObject();
 }
-}   // namespace ns_HUDRadiationMeter_UpdateDisplayObject
 
 // @f4 0x140aa7830
 namespace ns_HUDRadiationMeter_SetRadsNumber {
@@ -1074,7 +1072,6 @@ bool BSStringT<char, 16, FixedLengthMemoryManagementPol>::operator==(BSStringT c
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_eq
 
 // @f4 0x140aa89d0
-namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne {
 struct NamedObject
 {
     char pad00[0x10];
@@ -1096,7 +1093,6 @@ bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(c
     const char* theirs = other->name ? other->name : "";
     return Compare(theirs) != 0;
 }
-}   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne
 
 // @f4 0x140aa8ab0
 namespace ns_BSTEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dtor {
@@ -1915,7 +1911,6 @@ void BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140aa98d0
-namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x10];
     char* data;
@@ -1970,7 +1965,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     }
     return slen != 0;
 }
-}   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140aa9af0
 namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink {
@@ -2110,7 +2104,6 @@ int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char*
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x142a80ed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationMeter {
 extern unsigned char EmptyIdentifierSC_HUDRadiationMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2118,10 +2111,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDRadiationMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationMeter
 
 // @f4 0x142bcac40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRadiationMeter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2136,4 +2127,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRadiationMeter

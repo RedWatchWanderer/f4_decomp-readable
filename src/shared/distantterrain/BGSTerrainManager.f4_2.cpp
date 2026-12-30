@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x1407c1640
-namespace ns_BGSTerrainManager_dtor {
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -98,4 +97,3 @@ BGSTerrainManager::~BGSTerrainManager() {
             old->DeleteThis();
     }
 }
-}   // namespace ns_BGSTerrainManager_dtor

@@ -4,7 +4,6 @@
 #include "shared/hkBitFieldStorage.h"
 
 // @f4 0x1414d50b0
-namespace ns_hknpActionManager_addAction {
 struct hknpBodyId {
     hkUint32 m_serialAndIndex;
 };
@@ -121,4 +120,3 @@ hkResult hknpActionManager::addAction(hknpAction* action) {
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hknpActionManager_addAction

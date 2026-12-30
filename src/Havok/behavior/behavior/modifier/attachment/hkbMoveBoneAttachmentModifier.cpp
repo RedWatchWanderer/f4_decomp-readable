@@ -113,7 +113,6 @@ void hkbMoveBoneAttachmentModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbMoveBoneAttachmentModifier_cloneNode
 
 // @f4 0x141ef1490
-namespace ns_hkbMoveBoneAttachmentModifier_isValid {
 struct ActivateEvent
 {
     uint64_t unk00;
@@ -160,7 +159,6 @@ bool hkbMoveBoneAttachmentModifier_isValid(ActivateEvent* event, void* unused, v
 
     return true;
 }
-}   // namespace ns_hkbMoveBoneAttachmentModifier_isValid
 
 // @f4 0x141ef1510
 namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag {

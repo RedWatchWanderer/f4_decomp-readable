@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x140834280
-namespace ns_HK2NINS_NiTransform {
 struct Quaternion
 {
     float w, x, y, z;
@@ -45,4 +44,3 @@ AlignedTransform* HK2NINS_NiTransform(AlignedTransform* output, const PackedTran
     output->translationAndScale = _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(scale), _mm_castps_si128(translation)));
     return output;
 }
-}   // namespace ns_HK2NINS_NiTransform

@@ -8,7 +8,6 @@
 #include "shared/hkpSolverResults.h"
 
 // @f4 0x1418de760
-namespace ns_hknpBreakableConstraintData_deepClone {
 class hkBool;
 class hkpConstraintQueryIn;
 struct hkpConstraintRuntime;
@@ -84,4 +83,3 @@ hkpWrappedConstraintData* hknpBreakableConstraintData::deepClone() const
     clone->setBreakingThreshold(hknpBreakableConstraintData_getBreakingThreshold(this));
     return clone;
 }
-}   // namespace ns_hknpBreakableConstraintData_deepClone

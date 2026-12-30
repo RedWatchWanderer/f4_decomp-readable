@@ -50,7 +50,6 @@
 #include "types/hkbRagdollInterface.h"
 
 // @f4 0x1418d41e0
-namespace ns_hkMath_quadReciprocal_hkbnpPhysicsInterface {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbnpPhysicsInterface(const __m128* values)
 {
@@ -58,7 +57,6 @@ __m128 hkMath_quadReciprocal_hkbnpPhysicsInterface(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkbnpPhysicsInterface
 
 // @f4 0x1418d4200
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorld {
@@ -2226,7 +2224,6 @@ void hkbnpPhysicsInterface::getGravity(hkVector4f& gravityOut) const
 }   // namespace ns_hkbnpPhysicsInterface_getGravity
 
 // @f4 0x1418d5e50
-namespace ns_hkbnpPhysicsInterface_step {
 extern "C" void* imp_EnterCriticalSection;
 extern "C" void* imp_LeaveCriticalSection;
 
@@ -2321,7 +2318,6 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
         self->Listener()->release();
     }
 }
-}   // namespace ns_hkbnpPhysicsInterface_step
 
 // @f4 0x1418d5f90
 namespace ns_hkbnpPhysicsInterface_endFrame {
@@ -5362,7 +5358,6 @@ hknpCharacterProxyCinfo::hknpCharacterProxyCinfo(const hknpCharacterProxyCinfo& 
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1418d94a0
-namespace ns_hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface {
 struct Cinfo {
     void* vtable;
     uint32_t unk08;
@@ -5419,7 +5414,6 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
     self->unk90 = src->unk90;
     return self;
 }
-}   // namespace ns_hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface
 
 // @f4 0x1418d9550
 namespace ns_hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface {
@@ -6617,7 +6611,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpGroupCollisionFilter_scalar_deleting_dtor
 
 // @f4 0x1418da550
-namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRefCountedId {
 struct HavokAllocator
 {
     virtual ~HavokAllocator();
@@ -6646,7 +6639,6 @@ void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAl
     data = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRefCountedId
 
 // @f4 0x1418da5b0
 namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate {
@@ -6719,7 +6711,6 @@ void Array::hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& allocat
 }   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack
 
 // @f4 0x1418da730
-namespace ns_hknpStepInput_calcNumberOfThreads {
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6745,7 +6736,6 @@ void hknpStepInput_calcNumberOfThreads(uint64_t self, uint64_t threadPool)
     *reinterpret_cast<uint64_t*>(self + 0x10) = 1;
     return;
 }
-}   // namespace ns_hknpStepInput_calcNumberOfThreads
 
 // @f4 0x1418da770
 namespace ns_hkSignal3_MemberSlot_call_hknpBodyCinfo {
@@ -7122,24 +7112,20 @@ int hkArrayBase::getSize() const
 }   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_getSize
 
 // @f4 0x1418dacc0
-namespace ns_hknpGroupCollisionFilterBase_isCollisionEnabled_uchar {
 // The grouped collision filter defers to the type-specific filter.
 // src: PC_PDB_2019 0x1418dacc0
 extern "C" bool hknpGroupCollisionFilterBase_isCollisionEnabled_uchar()
 {
     return true;
 }
-}   // namespace ns_hknpGroupCollisionFilterBase_isCollisionEnabled_uchar
 
 // @f4 0x1418dacd0
-namespace ns_hknpGroupCollisionFilterBase_isCollisionEnabled_hknpBodyId {
 // The grouped collision filter defers to the type-specific filter.
 // src: PC_PDB_2019 0x1418dacd0
 extern "C" bool hknpGroupCollisionFilterBase_isCollisionEnabled_hknpBodyId()
 {
     return true;
 }
-}   // namespace ns_hknpGroupCollisionFilterBase_isCollisionEnabled_hknpBodyId
 
 // @f4 0x1418dad50
 namespace ns_hknpMotionManager_isMotionValid {

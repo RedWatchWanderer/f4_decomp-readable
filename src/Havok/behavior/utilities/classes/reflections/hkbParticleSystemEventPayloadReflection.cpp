@@ -52,7 +52,6 @@ void* getVtablehkbParticleSystemEventPayload()
 }   // namespace ns_getVtablehkbParticleSystemEventPayload
 
 // @f4 0x141dee940
-namespace ns_hkEnum_hkbParticleSystemEventPayload_SystemType_unsigned_char_ctor {
 struct Obj
 {
     void* hkEnum_hkbParticleSystemEventPayload_SystemType_unsigned_char_ctor();
@@ -62,7 +61,6 @@ void* Obj::hkEnum_hkbParticleSystemEventPayload_SystemType_unsigned_char_ctor()
 {
     return this;
 }
-}   // namespace ns_hkEnum_hkbParticleSystemEventPayload_SystemType_unsigned_char_ctor
 
 // @f4 0x141dee950
 namespace ns_hkbParticleSystemEventPayload_ctor {
@@ -101,7 +99,6 @@ void* hkbParticleSystemEventPayload_dtor(Object* apArg1)
 }   // namespace ns_hkbParticleSystemEventPayload_dtor
 
 // @f4 0x141dee970
-namespace ns_hkbParticleSystemEventPayload_operator_new {
 // src: PC_PDB_2019 0x141dee970
 class hkbParticleSystemEventPayload {
 public:
@@ -112,7 +109,6 @@ void * hkbParticleSystemEventPayload::operator new(unsigned __int64, void * arg1
 {
     return arg1;
 }
-}   // namespace ns_hkbParticleSystemEventPayload_operator_new
 
 // @f4 0x141dee980
 namespace ns_hkbParticleSystemEventPayload_operator_delete {
@@ -175,7 +171,6 @@ void init_hkbParticleSystemEventPayloadClass()
 }
 
 // @f4 0x142b04d60
-namespace ns_init_hkbParticleSystemEventPayloadClass_Members {
 extern void* hkbParticleSystemEventPayloadSystemTypeEnum;
 extern void* hkbParticleSystemEventPayloadClass_Members_0_m_enum;
 
@@ -184,7 +179,6 @@ void* init_hkbParticleSystemEventPayloadClass_Members()
     hkbParticleSystemEventPayloadClass_Members_0_m_enum = hkbParticleSystemEventPayloadSystemTypeEnum;
     return hkbParticleSystemEventPayloadSystemTypeEnum;
 }
-}   // namespace ns_init_hkbParticleSystemEventPayloadClass_Members
 
 // @f4 0x142b04d70
 namespace ns_init_hkbParticleSystemEventPayloadTypeInfo {

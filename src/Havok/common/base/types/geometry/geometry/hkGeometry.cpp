@@ -177,7 +177,6 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& cou
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkGeometry_Triangle
 
 // @f4 0x14182f4b0
-namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign {
 class Allocator {
 public:
     virtual void unk00();
@@ -230,7 +229,6 @@ ItemList* hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign(I
 
     return dest;
 }
-}   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x14182f6a0
 namespace ns_hkArrayBase_hkGeometry_Triangle_copyFromArray {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140c41300
-namespace ns_PipboyStatsData_UpdateEntry {
 class ActorValueInfo;
 struct Owner;
 
@@ -62,4 +61,3 @@ void PipboyStatsData::UpdateEntry(const ActorValueInfo& arActorValue)
         }
     }
 }
-}   // namespace ns_PipboyStatsData_UpdateEntry

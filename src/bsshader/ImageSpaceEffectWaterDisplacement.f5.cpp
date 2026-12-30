@@ -14,7 +14,6 @@
 
 // @f4 0x14288f6f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_ImageSpaceEffectWaterDisplacement_Render {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {};
@@ -200,5 +199,4 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceEffectWaterDisplacement_uiCurrSwapRenderTarget = ImageSpaceTexture_GetRenderTarget(&pdst);
     ResetStencil();
 }
-}   // namespace ns_ImageSpaceEffectWaterDisplacement_Render
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

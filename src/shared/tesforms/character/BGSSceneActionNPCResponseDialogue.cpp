@@ -113,7 +113,6 @@ unsigned int BGSSceneActionNPCResponseDialogue_GetActionType(const BGSSceneActio
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_GetActionType
 
 // @f4 0x1402c36c0
-namespace ns_BGSSceneActionNPCResponseDialogue_LoadGame {
 void BGSSceneAction_LoadGame();
 
 void BGSSceneActionNPCResponseDialogue_LoadGame(void)
@@ -121,10 +120,8 @@ void BGSSceneActionNPCResponseDialogue_LoadGame(void)
     BGSSceneAction_LoadGame();
     return;
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_LoadGame
 
 // @f4 0x1402c36d0
-namespace ns_BGSSceneActionNPCResponseDialogue_SaveGame {
 void BGSSceneAction_SaveGame();
 
 void BGSSceneActionNPCResponseDialogue_SaveGame(void)
@@ -132,10 +129,8 @@ void BGSSceneActionNPCResponseDialogue_SaveGame(void)
     BGSSceneAction_SaveGame();
     return;
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_SaveGame
 
 // @f4 0x1402c36e0
-namespace ns_BGSSceneActionNPCResponseDialogue_Revert {
 struct Object;
 
 struct Object
@@ -154,10 +149,8 @@ void BGSSceneActionNPCResponseDialogue_Revert(Object* apThis)
 	apThis->u88 = 0;
 	BGSSceneAction_Revert();
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_Revert
 
 // @f4 0x1402c3ac0
-namespace ns_BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -177,10 +170,8 @@ int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call(void* self, 
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call
 
 // @f4 0x1402c3af0
-namespace ns_BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -200,7 +191,6 @@ int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl(Closable
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl
 
 // @f4 0x1402c3b30
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call {
@@ -376,7 +366,6 @@ int BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call(TypeMatcher*
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call
 
 // @f4 0x1402c3fc0
-namespace ns_BGSSceneAction_SetActionComplete {
 class FlaggedObject
 {
 public:
@@ -400,7 +389,6 @@ void BGSSceneAction_SetActionComplete(FlaggedObject* object, bool enable)
     object->flags &= 0xFD;
     object->flags |= (uint8_t)((enable & 1) * 2);
 }
-}   // namespace ns_BGSSceneAction_SetActionComplete
 
 // @f4 0x1429c0070
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionNPCResponseDialogue {
@@ -423,14 +411,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c00a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionNPCResponseDialogue {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionNPCResponseDialogue(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c00b0
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue;
@@ -494,7 +480,6 @@ void init_DEG_1_BGSSceneActionNPCResponseDialogue()
 }   // namespace ns_init_DEG_1_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c0130
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -502,7 +487,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue(
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c0140
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue {

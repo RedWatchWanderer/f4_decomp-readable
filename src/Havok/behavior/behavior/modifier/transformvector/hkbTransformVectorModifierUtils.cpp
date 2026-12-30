@@ -7,7 +7,6 @@
 #include <intrin.h>
 
 // @f4 0x141fd4560
-namespace ns_hkbTransformVectorModifierUtils_modifyInternal {
 // src: PC_PDB_2019 0x141fd4560
 
 
@@ -57,4 +56,3 @@ void hkbTransformVectorModifierUtils::modifyInternal(hkbTransformVectorModifier&
             mod.m_vectorOut.setTransformedPos(qst, mod.m_vectorIn);
     }
 }
-}   // namespace ns_hkbTransformVectorModifierUtils_modifyInternal

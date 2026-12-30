@@ -3,7 +3,6 @@
 #include <immintrin.h>
 
 // @f4 0x1428ccda0
-namespace ns_BSShadowDirectionalLight_ComputeCullingPlanesFromHull {
 struct __declspec(align(16)) ClipVector {
   float x, y, z, w;
   ClipVector(__m128 value) { _mm_store_ps(&x, value); }
@@ -89,4 +88,3 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &v
       *NiPlane_ctor_NiPoint3(&plane, -direction, vertices[faceVertex] + translation);
   volume.active |= 1u << cap;
 }
-}   // namespace ns_BSShadowDirectionalLight_ComputeCullingPlanesFromHull

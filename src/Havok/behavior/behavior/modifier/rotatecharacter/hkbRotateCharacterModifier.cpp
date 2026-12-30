@@ -291,7 +291,6 @@ void hkbRotateCharacterModifier::modify(const hkbContext& context, hkbGeneratorO
 }   // namespace ns_hkbRotateCharacterModifier_modify
 
 // @f4 0x141ef2840
-namespace ns_hkbRotateCharacterModifier_predictiveModify {
 extern "C" void hkbRotateCharacterModifierUtils_modifyInternal(void*, void*, void*, void*, float);
 
 struct Ctx { void* character; };
@@ -317,7 +316,6 @@ void Mod::predictiveModify(const Ctx& ctx, Out& out, float t)
     void* pdx = (char*)h2 + o2;
     hkbRotateCharacterModifierUtils_modifyInternal(this, pdx, p8, p9, tsave);
 }
-}   // namespace ns_hkbRotateCharacterModifier_predictiveModify
 
 // @f4 0x141ef2890
 namespace ns_hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag {

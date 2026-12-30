@@ -191,7 +191,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Consol
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog
 
 // @f4 0x142ac76c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConsoleLog {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -199,10 +198,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConsoleLog
 
 // @f4 0x142ac76d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleLog {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -215,7 +212,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleLog
 
 // @f4 0x142ac7720
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog {
@@ -240,17 +236,14 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog()
 }
 
 // @f4 0x142ac7740
-namespace ns_init_AddStringLock {
 extern int AddStringLock_uiLockCount;
 
 void init_AddStringLock()
 {
     AddStringLock_uiLockCount = 0;
 }
-}   // namespace ns_init_AddStringLock
 
 // @f4 0x142ac7750
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog {
 extern unsigned char EmptyIdentifierSC_ConsoleLog[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -258,10 +251,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ConsoleLog, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog
 
 // @f4 0x142bf0e90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -276,7 +267,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog
 
 // @f4 0x142bf0ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog {

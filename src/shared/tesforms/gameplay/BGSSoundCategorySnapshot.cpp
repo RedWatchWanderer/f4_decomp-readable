@@ -1583,7 +1583,6 @@ OBJECT_TYPE GetBGSSoundCategorySnapshotFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1402da7e0
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -1601,7 +1600,6 @@ Node* BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float(Node* cur, Node* 
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float
 
 // @f4 0x1402da800
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash {
@@ -1635,10 +1633,8 @@ int BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm(int* value
 void* BSTScatterTableDefaultKVStorage_BGSSoundCategory_float_QKey(void* self) { return self; }
 
 // @f4 0x1402da8c0
-namespace ns_BSTScatterTableEntry_QKey_BGSSoundCategory {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSSoundCategory(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundCategory
 
 // @f4 0x1402da8d0
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).

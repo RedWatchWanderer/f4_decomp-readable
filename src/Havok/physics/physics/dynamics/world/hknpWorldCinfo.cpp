@@ -193,7 +193,6 @@ hknpWorldCinfo::hknpWorldCinfo()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1416a3f50
-namespace ns_hknpWorldCinfo_ctor_2 {
 struct PhysicsResource;
 
 struct ResourceReference
@@ -247,7 +246,6 @@ PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsC
     hknpWorldCinfo_operator_assign(this, source);
     return this;
 }
-}   // namespace ns_hknpWorldCinfo_ctor_2
 
 // @f4 0x1416a3fb0
 void* hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* value)
@@ -256,7 +254,6 @@ void* hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* value)
 }
 
 // @f4 0x1416a3fc0
-namespace ns_hknpWorldCinfo_dtor {
 struct Ref_hknpWorldCinfo_dtor {
  virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void Release();
  union { long refs; struct { unsigned short count, flags; }; };
@@ -265,7 +262,6 @@ struct Ref_hknpWorldCinfo_dtor {
 inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
 struct Object_hknpWorldCinfo_dtor { char first[0x38]; Ref_hknpWorldCinfo_dtor* p38; Ref_hknpWorldCinfo_dtor* p40; Ref_hknpWorldCinfo_dtor* p48; char middle[0x50]; Ref_hknpWorldCinfo_dtor* pa0; Ref_hknpWorldCinfo_dtor* pa8; Ref_hknpWorldCinfo_dtor* pb0; void hknpWorldCinfo_dtor(); };
 void Object_hknpWorldCinfo_dtor::hknpWorldCinfo_dtor() { Reset(pb0);Reset(pa8);Reset(pa0);Reset(p48);Reset(p40);Reset(p38); }
-}   // namespace ns_hknpWorldCinfo_dtor
 
 // @f4 0x1416a4190
 namespace ns_hknpWorldCinfo_operator_assign {
@@ -319,7 +315,6 @@ void hknpWorldCinfo::setBroadPhaseSize(float afSide)
 }
 
 // @f4 0x1416a4540
-namespace ns_hknpWorldCinfo_setSolverType {
 struct QualitySettings
 {
     uint8_t unk00[0xc4];
@@ -379,7 +374,6 @@ void hknpWorldCinfo_setSolverType(QualitySettings* settings, int level)
         return;
     }
 }
-}   // namespace ns_hknpWorldCinfo_setSolverType
 
 // @f4 0x1416a4680
 void* hkRefPtr_hknpBodyQualityLibrary_ctor(void* value)
@@ -543,7 +537,6 @@ void hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo(SharedObject
 }
 
 // @f4 0x1416a4870
-namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo {
 struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -595,10 +588,8 @@ void hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo(RefPtr* self, 
     }
     self->object = other->object;
 }
-}   // namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo
 
 // @f4 0x1416a4910
-namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo_2 {
 // Assigns a_object to this counted pointer: adds a reference to the new object and drops one from the old object
 // (the count is the low 16 bits of the dword at +0x08, changed atomically; only objects whose upper half is set are
 // counted), destroying the old one through virtual 0x18 when its count reaches zero.
@@ -652,10 +643,8 @@ void CountedPointer::hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinf
 	}
 	ptr = a_object;
 }
-}   // namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo_2
 
 // @f4 0x1416a49a0
-namespace ns_hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCinfo {
 // Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
 class PackedRefObject
 {
@@ -714,7 +703,6 @@ void PackedRefPointer::hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCin
         oldObject->Release();
     object = other.object;
 }
-}   // namespace ns_hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCinfo
 
 // @f4 0x1416a4a40
 void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)

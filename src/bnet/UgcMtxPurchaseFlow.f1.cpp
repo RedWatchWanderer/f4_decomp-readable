@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x142688800
-namespace ns_bnet_UgcMtxPurchaseFlow_ctor {
 
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // bnet::_impl::Memory::s_allocator
 
@@ -420,4 +419,3 @@ UgcMtxPurchaseFlow::UgcMtxPurchaseFlow(const User& user, const GlobalInfo& globa
     }
 }
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_ctor

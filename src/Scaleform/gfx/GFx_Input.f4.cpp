@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14220b340
-namespace ns_Scaleform_GFx_MouseState_GetMouseButtonDownEntity {
 namespace Scaleform {
 
 typedef size_t UPInt;
@@ -156,4 +155,3 @@ Ptr<InteractiveObject> MouseState::GetMouseButtonDownEntity(unsigned buttonIdx) 
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_MouseState_GetMouseButtonDownEntity

@@ -211,12 +211,10 @@ bool SoundLoader::LipSynchAnim_SaveToFile_char(const char* name, uint32_t option
 }   // namespace ns_LipSynchAnim_SaveToFile_char
 
 // @f4 0x1401d5b80
-namespace ns_LipSynchAnim_IsOldVersion {
 bool LipSynchAnim_IsOldVersion(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x2c) != 0x334d4f54u;
 }
-}   // namespace ns_LipSynchAnim_IsOldVersion
 
 // @f4 0x1401d6480
 namespace ns_LipSynchAnim_Scatter {
@@ -313,7 +311,6 @@ LipSynchAnim *LipSynchAnim_Scatter(const unsigned char *buffer, unsigned length,
 }   // namespace ns_LipSynchAnim_Scatter
 
 // @f4 0x1401d66f0
-namespace ns_LipSynchAnim_Gather {
 // A table of float rows written to a save buffer as a header followed by every row.
 struct FloatTable
 {
@@ -360,7 +357,6 @@ bool FloatTable::LipSynchAnim_Gather(uint8_t* buffer, uint32_t bufferSize, bool 
     }
     return false;
 }
-}   // namespace ns_LipSynchAnim_Gather
 
 // @f4 0x1401d6810
 namespace ns_LipSynchAnim_Decompress {
@@ -805,7 +801,6 @@ void* LipSynchAnimDB_QLipAudioInterface()
 }
 
 // @f4 0x1401d7340
-namespace ns_LIP_SYNC_GetFaceGenPhonemeText {
 extern const char* const LIP_SYNC_pFXPhonemeNames[2][43];
 
 // src: rows contain IY through FLAP and FemaleIY through FemaleFLAP.
@@ -816,7 +811,6 @@ const char* GetLipSyncPhonemeName(int voiceSet, int phoneme)
         name = LIP_SYNC_pFXPhonemeNames[voiceSet][phoneme];
     return name;
 }
-}   // namespace ns_LIP_SYNC_GetFaceGenPhonemeText
 
 // @f4 0x1401d7370
 namespace ns_LipSynchUtility_TranslateFrameFromOldLipToNewMorphs {
@@ -1614,7 +1608,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_Righ
 }
 
 // @f4 0x1401d8240
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1683,7 +1676,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_Left
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8390
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
@@ -1779,7 +1771,6 @@ uint8_t BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_R
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_RightLeft
 
 // @f4 0x1401d84e0
-namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -1817,7 +1808,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8550
 namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
@@ -1875,13 +1865,10 @@ void* BSResource_StreamRequestGetStreamKey_LipSynchAnim(Object* object)
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_LipSynchAnim
 
 // @f4 0x1401d85e0
-namespace ns_std_move_LipSynchAnim {
 // Returns the object itself.
 void* std_move_LipSynchAnim(void* self) { return self; }
-}   // namespace ns_std_move_LipSynchAnim
 
 // @f4 0x1401d85f0
-namespace ns_BSTAtomicValue_unsigned_int_ctor_LipSynchAnim {
 struct S { volatile unsigned int value; };
 
 S* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim(S* self, S value, unsigned int a3, unsigned int a4, unsigned int a5)
@@ -1889,10 +1876,8 @@ S* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim(S* self, S value, unsigned int 
     self->value = value.value;
     return self;
 }
-}   // namespace ns_BSTAtomicValue_unsigned_int_ctor_LipSynchAnim
 
 // @f4 0x1401d8600
-namespace ns_BSTAtomicValue_unsigned_int_ctor_LipSynchAnim_2 {
 // A record whose first field is a 32-bit value.
 struct IntRecord {
     int unk00;
@@ -1904,7 +1889,6 @@ IntRecord* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim_2(IntRecord* record, in
     record->unk00 = value;
     return record;
 }
-}   // namespace ns_BSTAtomicValue_unsigned_int_ctor_LipSynchAnim_2
 
 // @f4 0x1401d8610
 namespace ns_BSTObjectArena_ctor_LipSynchAnim {
@@ -2085,7 +2069,6 @@ LocalEntryDBBase* LocalEntryDBBase::BSResource_EntryDBBase_ctor_LipSynchAnimDB()
 }   // namespace ns_BSResource_EntryDBBase_ctor_LipSynchAnimDB
 
 // @f4 0x1401d8870
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_LipSynchAnim {
 void BSTLocklessQueue_ObjQueueBase_ctor_LipSynchAnim(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_LipSynchAnim(void* apThis)
@@ -2093,7 +2076,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_LipSynchAnim(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_LipSynchAnim(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_LipSynchAnim
 
 // @f4 0x1401d8890
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_LipSynchAnim {
@@ -2901,7 +2883,6 @@ void* BSResource_Streamer_AcquireEntry_LipSynchAnim(uint8_t* begin, uint8_t* nod
 }   // namespace ns_BSResource_Streamer_AcquireEntry_LipSynchAnim
 
 // @f4 0x1401d9580
-namespace ns_BSResource_REntryCache_AcquireIfExist_LipSynchAnim {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
@@ -2946,7 +2927,6 @@ void Lock::WithReadLock(void* arg) {
     BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_LipSynchAnim
 
 // @f4 0x1401d9630
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim {
@@ -3134,7 +3114,6 @@ void PushPointer(LockFreePointerRing* ring, void* item)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_LipSynchAnim
 
 // @f4 0x1401d9900
-namespace ns_BSTObjectArena_Begin_LipSynchAnim {
 struct EventSlot
 {
     uint64_t value;
@@ -3189,7 +3168,6 @@ EventIterator EventQueue::BSTObjectArena_Begin_LipSynchAnim() const
         ? EventIterator(EmptyPosition(), 0)
         : EventIterator(lastPage ? writePosition : 0, lastPage);
 }
-}   // namespace ns_BSTObjectArena_Begin_LipSynchAnim
 
 // @f4 0x1401d9970
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB {
@@ -3221,7 +3199,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB(void* unk1, Source*
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB
 
 // @f4 0x1401d99c0
-namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnimDB {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
@@ -3258,7 +3235,6 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
         Queue.Push(apEntry);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnimDB
 
 // @f4 0x1401d9a10
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_CancelLoads {
@@ -4101,15 +4077,12 @@ void BSResource_REntryCache_NoOpFunctor_LipSynchAnim()
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_LipSynchAnim
 
 // @f4 0x1401da9e0
-namespace ns_BSTObjectArena_PageEnd_LipSynchAnim {
 void* BSTObjectArena_PageEnd_LipSynchAnim(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_LipSynchAnim
 
 // @f4 0x1401da9f0
-namespace ns_BSTObjectArena_PageEndT_LipSynchAnim {
 // Object with an embedded member at 0x400.
 struct LargeObject
 {
@@ -4122,7 +4095,6 @@ void* BSTObjectArena_PageEndT_LipSynchAnim(LargeObject* object)
 {
     return object->member;
 }
-}   // namespace ns_BSTObjectArena_PageEndT_LipSynchAnim
 
 // @f4 0x1401daa00
 namespace ns_BSResource_EntryQueue_Pop_LipSynchAnim {
@@ -5399,7 +5371,6 @@ void Container::BSResource_Streamer_UnscheduleRequest_LipSynchAnim(CachedObject*
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_LipSynchAnim
 
 // @f4 0x1401dc710
-namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush {
 class LipSynchAnimEntryDB
 {
 public:
@@ -5410,7 +5381,6 @@ int LipSynchAnimEntryDB::BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush() 
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush
 
 // @f4 0x1429b27d0
 namespace ns_init_LipSynchAnimDB_AudioInterface {

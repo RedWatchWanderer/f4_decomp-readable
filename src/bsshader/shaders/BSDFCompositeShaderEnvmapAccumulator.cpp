@@ -314,26 +314,21 @@ void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
 }
 
 // @f4 0x14289cc90
-namespace ns_BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor {
 TwoPointers* BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor
 
 // @f4 0x14289cca0
-namespace ns_BSTAtomicValue_unsigned_int_default_ctor_closure {
 struct Obj {
     int m_value;
 };
 
 void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->m_value = 0; }
-}   // namespace ns_BSTAtomicValue_unsigned_int_default_ctor_closure
 
 // @f4 0x14289ccb0
-namespace ns_BSGraphics_Renderer_CheckCompatibleWithArray {
 struct CompareRecord {
     uint8_t unk00[0x28];
     uint16_t field28;
@@ -359,7 +354,6 @@ bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord* lhs, cons
 fail:
     return false;
 }
-}   // namespace ns_BSGraphics_Renderer_CheckCompatibleWithArray
 
 // @f4 0x142b4f5c0
 

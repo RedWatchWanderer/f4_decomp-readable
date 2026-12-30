@@ -3,7 +3,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x14171c4e0
-namespace ns_BSiStateTaggingGenerator_ctor {
 // src: PDB 1.10.155
 enum hkbNodeType {
     HKB_NODE_TYPE_STATE_TAG = 0x14
@@ -49,4 +48,3 @@ BSiStateTaggingGenerator::BSiStateTaggingGenerator()
     stateA = 0;
     stateB = 0;
 }
-}   // namespace ns_BSiStateTaggingGenerator_ctor

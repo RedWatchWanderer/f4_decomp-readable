@@ -336,7 +336,6 @@ uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t
 }
 
 // @f4 0x141c616f0
-namespace ns_NiMeshParticleSystem_UpdateRigidDownwardPass {
 struct ParticleOperation {
     uint32_t count;
     char base[0xc];
@@ -362,7 +361,6 @@ void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, Pa
     NiParticleSystem_UpdateRigidDownwardPass(system, operation, context);
     system->meshCount = operation->count;
 }
-}   // namespace ns_NiMeshParticleSystem_UpdateRigidDownwardPass
 
 // @f4 0x141c61740
 namespace ns_NiMeshParticleSystem_OnVisible {

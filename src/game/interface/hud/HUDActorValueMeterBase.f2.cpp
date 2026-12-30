@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x140a0da30
-namespace ns_HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue {
 class ActorValueInfo;
 
 struct ActorValueOwner;
@@ -71,4 +70,3 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
     }
     return result;
 }
-}   // namespace ns_HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue

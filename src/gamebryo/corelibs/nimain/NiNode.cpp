@@ -1166,7 +1166,6 @@ void NiNode_PerformOp(Table* table, Visitor* visitor)
 }   // namespace ns_NiNode_PerformOp
 
 // @f4 0x141b990f0
-namespace ns_NiNode_GetObjectByName {
 // One object searched by the fallback loop.  src: reasoned name
 class Searchable {
 public:
@@ -1251,7 +1250,6 @@ void* FindFirst(SearchOwner* self, void* arg)
 
     return NULL;
 }
-}   // namespace ns_NiNode_GetObjectByName
 
 // @f4 0x141b99170
 namespace ns_NiNode_UpdateControllers {
@@ -1766,7 +1764,6 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlag
 }   // namespace ns_NiNode_UpdateSelectedDownwardPass
 
 // @f4 0x141b99660
-namespace ns_NiNode_UpdateUpwardPass {
 struct Vtbl {
     uint8_t unk00[0x198];
     void (*func198)(void* self, void* arg);
@@ -1793,7 +1790,6 @@ extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
         vt2->func210(field28, arg);
     }
 }
-}   // namespace ns_NiNode_UpdateUpwardPass
 
 // @f4 0x141b996a0
 namespace ns_NiNode_UpdateWorldBound {
@@ -2987,7 +2983,6 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
 }   // namespace ns_NiTArray_InsertAt
 
 // @f4 0x141b9a330
-namespace ns_NiTArray_RemoveAll_NiAVObject_NiTNewInterface {
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -3022,7 +3017,6 @@ void NiTArray_RemoveAll_NiAVObject_NiTNewInterface(UnkPointerArray* self) {
     self->size = 0;
     self->growBy = 0;
 }
-}   // namespace ns_NiTArray_RemoveAll_NiAVObject_NiTNewInterface
 
 // @f4 0x141b9a390
 namespace ns_NiTArray_RemoveAt_NiAVObject_NiTNewInterface {
@@ -3218,7 +3212,6 @@ unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned
 }   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface
 
 // @f4 0x141b9a580
-namespace ns_NiAVObject_UpdateObjectControllers {
 // NiAVObject_UpdateObjectControllers: when the update context has bit 0 set, passes it to every controller in the
 // object's controller chain (slot 42).
 
@@ -3295,7 +3288,6 @@ void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_conte
         }
     }
 }
-}   // namespace ns_NiAVObject_UpdateObjectControllers
 
 // @f4 0x142aeea10
 namespace ns_init_NiNode_ms_RTTI {

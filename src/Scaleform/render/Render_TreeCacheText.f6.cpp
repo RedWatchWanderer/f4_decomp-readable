@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x142457c10
-namespace ns_Scaleform_Render_TreeCacheText_UpdateTransform {
 namespace Scaleform {
 class RefCountVImpl {
     unsigned RefCount;
@@ -584,4 +583,3 @@ void TreeCacheText::UpdateTransform(const TreeNode::NodeData* data, const Transf
 }
 }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_UpdateTransform

@@ -37,7 +37,6 @@ void hkQsTransformf_setFromTransformNoScale(Owner* self, const Source* source)
 }   // namespace ns_hkQsTransformf_setFromTransformNoScale
 
 // @f4 0x1418711f0
-namespace ns_hkQsTransformf_copyToTransformNoScale {
 struct Vec4 {
     float x;
     float y;
@@ -71,7 +70,6 @@ void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
     __m128 v = *(__m128*)&src->vec;
     *(__m128*)&dst->vec = v;
 }
-}   // namespace ns_hkQsTransformf_copyToTransformNoScale
 
 // @f4 0x141871230
 void hkQsTransformf_set4x4ColumnMajor();

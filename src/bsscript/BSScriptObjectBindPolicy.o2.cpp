@@ -304,7 +304,6 @@ extern "C" void std_vector_Assign_rv_MediaLink(TargetStruct* dest, TargetStruct*
 }   // namespace ns_std_vector_Assign_rv_MediaLink
 
 // @f4 0x1426b0ee0
-namespace ns_std_vector_Assign_rv_VCCS {
 extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -315,7 +314,6 @@ extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_VCCS
 
 // @f4 0x1426b0f10
 namespace ns_std_vector_Assign_rv_UgcReleaseNote {
@@ -809,12 +807,10 @@ void std_vector_Orphan_range_Price()
 }   // namespace ns_std_vector_Orphan_range_Price
 
 // @f4 0x1426b15a0
-namespace ns_std_vector_Orphan_range_UgcAuthor {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_UgcAuthor()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_UgcAuthor
 
 // @f4 0x1426b15b0
 namespace ns_std_vector_Orphan_range_UgcComment {
@@ -1450,7 +1446,6 @@ void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Xlen()
 }   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Xlen
 
 // @f4 0x1426b2120
-namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Xlen {
 // std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1458,7 +1453,6 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Xlen
 
 // @f4 0x1426b2140
 namespace ns_std_vector_bnet_UgcComment_bnet_impl_StdAllocator_bnet_UgcComment_Xlen {
@@ -1544,13 +1538,11 @@ void* std_move_iterator_base_MediaImage(void* src, void* dst)
 }   // namespace ns_std_move_iterator_base_MediaImage
 
 // @f4 0x1426b2580
-namespace ns_std_move_iterator_base_MediaImageFile {
 void* std_move_iterator_base_MediaImageFile(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_MediaImageFile
 
 // @f4 0x1426b2590
 namespace ns_std_move_iterator_base_MediaLink {
@@ -1616,13 +1608,11 @@ void* std_vector_begin_MediaImageFile(void* src, void* dst)
 }   // namespace ns_std_vector_begin_MediaImageFile
 
 // @f4 0x1426b2620
-namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_begin {
 void* std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_begin(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_begin
 
 // @f4 0x1426b2630
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin {
@@ -2795,13 +2785,11 @@ uint32_t std_atomic_fetch_add_explicit_atomic_uint(long* value, uint32_t delta, 
 }   // namespace ns_std_atomic_fetch_add_explicit_atomic_uint
 
 // @f4 0x1426b65c0
-namespace ns_std_atomic_load {
 // Reads the value atomically.
 long std_atomic_load(volatile long* value)
 {
     return _InterlockedOr(value, 0);
 }
-}   // namespace ns_std_atomic_load
 
 // @f4 0x1426b65d0
 namespace ns_std_atomic_load_explicit {
@@ -2982,13 +2970,11 @@ const char* Tokenizer::FindTokenEnd() const
 }   // namespace ns_FindTokenEnd
 
 // @f4 0x1426cae50
-namespace ns_IsSpaceOrQuotePredicate {
 // True for white space, a backslash or a double quote.
 bool IsSpaceOrQuotePredicate(void* unused, char c)
 {
     return isspace(c) || c == '\\' || c == '"';
 }
-}   // namespace ns_IsSpaceOrQuotePredicate
 
 // @f4 0x1426cae80
 // True for white space or a comma.
@@ -4012,7 +3998,6 @@ void Vec::std_vector_Tidy_Mapping() {
 }   // namespace ns_std_vector_Tidy_Mapping
 
 // @f4 0x1426cff70
-namespace ns_std_vector_Xlen_Mapping {
 // std_vector_Xlen_Mapping: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -4020,7 +4005,6 @@ void std_vector_Xlen_Mapping()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Mapping
 
 // @f4 0x1426d0020
 namespace ns_std_vector_back_Entitlements {
@@ -6227,12 +6211,10 @@ int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_k
 #pragma pop_macro("STORE32H")
 
 // @f4 0x1426d5b30
-namespace ns_rijndael_done {
 // Does nothing (an empty override or callback).
 void rijndael_done()
 {
 }
-}   // namespace ns_rijndael_done
 
 // @f4 0x1426d5b40
 namespace ns_rijndael_keysize {
@@ -7387,7 +7369,6 @@ FooPtr& std_shared_ptr_bnet_InternalUser_operator_assign(FooPtr& left, FooPtr&& 
 }   // namespace ns_std_shared_ptr_bnet_InternalUser_operator_assign
 
 // @f4 0x1426dd280
-namespace ns_std_Ref_count_obj_alloc_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char std_Ref_count_base_vftable[];
 void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
@@ -7400,7 +7381,6 @@ DispatchReleaser* std_Ref_count_obj_alloc_scalar_deleting_dtor(DispatchReleaser*
     }
     return self;
 }
-}   // namespace ns_std_Ref_count_obj_alloc_scalar_deleting_dtor
 
 // @f4 0x1426dd3f0
 namespace ns_std_Ref_count_obj_alloc_Delete_this {
@@ -9174,7 +9154,6 @@ void BSScript_IFindBoundObjectFunctor_dtor(void* self)
 }   // namespace ns_BSScript_IFindBoundObjectFunctor_dtor
 
 // @f4 0x1426e2160
-namespace ns_BSScript_IVMObjectBindInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9185,7 +9164,6 @@ void BSScript_IVMObjectBindInterface_dtor(void* self)
 {
     *(void**)self = BSScript_IVMObjectBindInterface_vftable;
 }
-}   // namespace ns_BSScript_IVMObjectBindInterface_dtor
 
 // @f4 0x1426e2180
 namespace ns_BSScript_ObjectBindPolicy_dtor {

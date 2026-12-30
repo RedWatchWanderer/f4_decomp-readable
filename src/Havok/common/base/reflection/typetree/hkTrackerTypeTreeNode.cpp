@@ -10,7 +10,6 @@
 #include "shared/hkSubString.h"
 
 // @f4 0x141ab9c30
-namespace ns_hkTrackerTypeTreeNode_isNamedType {
 struct StateHolder
 {
     uint32_t state;
@@ -25,7 +24,6 @@ bool* hkTrackerTypeTreeNode_isNamedType(StateHolder* holder, bool* out)
         *out = false;
     return out;
 }
-}   // namespace ns_hkTrackerTypeTreeNode_isNamedType
 
 // @f4 0x141ab9c60
 namespace ns_hkTrackerTypeTreeNode_isNamedType_char {

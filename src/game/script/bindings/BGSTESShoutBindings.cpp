@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x14144d3e0
-namespace ns_GameScript_BindTESShoutTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESShoutTypeToScript(Holder* holder)
 {
     holder->sink->Report(123, "Shout");
 }
-}   // namespace ns_GameScript_BindTESShoutTypeToScript
 
 // @f4 0x142adcdb0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings {

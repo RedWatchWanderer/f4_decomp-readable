@@ -87,7 +87,6 @@ void hkaSkeletonMapperUtils::ExtractedMotionParams::computeExtractedMotionTransf
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x1419a4ad0
-namespace ns_hkaSkeletonMapperUtils_ExtractedMotionParams_getPoseMinMax {
 // static void hkaSkeletonMapperUtils::ExtractedMotionParams::getPoseMinMax(hkQsTransformf const* poseModelSpace, int numBones, hkVector4f& minOut, hkVector4f& maxOut)
 // src: PC_PDB_2019 0x1419a4ad0
 extern const __m128 g_vectorfConstants_33_m128_f32_0; // hkVector4f constant: HK_QUADREAL_MAX
@@ -110,7 +109,6 @@ void hkaSkeletonMapperUtils_ExtractedMotionParams_getPoseMinMax(const LocalHkQsT
         maxOut = _mm_max_ps(maxOut, poseModelSpace[i].m_translation);
     }
 }
-}   // namespace ns_hkaSkeletonMapperUtils_ExtractedMotionParams_getPoseMinMax
 
 // @f4 0x1419a8930
 namespace ns_hkaSkeletonMapperUtils_computeMappingTransform_short {

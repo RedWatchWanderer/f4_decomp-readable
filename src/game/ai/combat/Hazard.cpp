@@ -379,7 +379,6 @@ void Hazard::Manager::Remove(Hazard* apHazard)
 }   // namespace ns_Hazard_Manager_Remove
 
 // @f4 0x140fbadc0
-namespace ns_Hazard_Manager_Update {
 extern float appTimer_fDelta;
 void Hazard_Manager_Update_float(void*, float);
 
@@ -387,7 +386,6 @@ void Hazard_Manager_Update(void* apArg1)
 {
     Hazard_Manager_Update_float(apArg1, appTimer_fDelta);
 }
-}   // namespace ns_Hazard_Manager_Update
 
 // @f4 0x140fbb120
 namespace ns_Hazard_Manager_RemoveAtChecked {
@@ -1448,7 +1446,6 @@ void Hazard_Revert(HazardView* hazard)
 }   // namespace ns_Hazard_Revert
 
 // @f4 0x140fbbea0
-namespace ns_Hazard_ProcessEvent {
 extern void* FixedStrings_strEndAnim; // the watched object
 
 struct Hazard_ProcessEvent_Event
@@ -1472,7 +1469,6 @@ int32_t Hazard_ProcessEvent_Sink::Hazard_ProcessEvent(const Hazard_ProcessEvent_
         flags |= 2;
     return 0;
 }
-}   // namespace ns_Hazard_ProcessEvent
 
 // @f4 0x140fbbec0
 namespace ns_Hazard_SetActorCause {
@@ -1779,7 +1775,6 @@ void TimedController::Hazard_UpdateLight(float delta)
 }   // namespace ns_Hazard_UpdateLight
 
 // @f4 0x140fbc000
-namespace ns_Hazard_DetachLight {
 extern "C" void* BSShaderManager_St;
 extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
 
@@ -1812,7 +1807,6 @@ extern "C" void Hazard_DetachLight(Cls* self)
         }
     }
 }
-}   // namespace ns_Hazard_DetachLight
 
 // @f4 0x140fbc060
 namespace ns_Hazard_IsEditorCreated {
@@ -2952,7 +2946,6 @@ uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(Visitor* visitor)
 }   // namespace ns_BSTArray_ForEach_RadiusCheckVisitor
 
 // @f4 0x140fbd1c0
-namespace ns_IsInArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
 // IsInArray_Hazard: reports whether an array of 32-bit values contains a_item.
 
 struct UIntArray
@@ -2976,7 +2969,6 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
 
 // @f4 0x140fbd220
 // src: REASONED reports whether an entry has a matching key.
@@ -3291,7 +3283,6 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }   // namespace ns_Hazard_scalar_deleting_dtor
 
 // @f4 0x140fbd900
-namespace ns_BSTArray_Add_Hazard {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -3312,7 +3303,6 @@ uint32_t BSTArray_Add_Hazard(UInt32Array* array, const uint32_t* value)
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_Add_Hazard
 
 // @f4 0x140fbd960
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
@@ -3382,7 +3372,6 @@ void Handle::Release() {
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy
 
 // @f4 0x140fbda60
-namespace ns_BGSHazard_IsFlagSet {
 struct BGSHazard_IsFlagSet_Data
 {
     uint8_t  unk00[0x14];
@@ -3400,7 +3389,6 @@ bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t mask)
 {
     return (BGSHazard_GetData()->flags & mask) != 0;
 }
-}   // namespace ns_BGSHazard_IsFlagSet
 
 // @f4 0x140fbda90
 namespace ns_BSTArray_MoveItems_Hazard {
@@ -3419,7 +3407,6 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t des
 }   // namespace ns_BSTArray_MoveItems_Hazard
 
 // @f4 0x140fbdc00
-namespace ns_BSTArray_RemoveFast_Hazard {
 void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3433,7 +3420,6 @@ void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
                               moved, 4);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Hazard
 
 // @f4 0x142ab5380
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {
@@ -3550,7 +3536,6 @@ void init_DEG_1_Hazard()
 }
 
 // @f4 0x142ab5460
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Hazard {
 extern unsigned char EmptyIdentifierSC_Hazard[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3558,7 +3543,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Hazard()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Hazard, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Hazard
 
 // @f4 0x142ab54d0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Hazard {

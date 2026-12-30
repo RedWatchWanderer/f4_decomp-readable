@@ -7,7 +7,6 @@ extern "C" { extern const __declspec(align(16)) hkInt32 hkVector4fComparison_mas
 // @f4 0x142013770
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaParameterizeAnimationUtil_computeMovementDisplacement {
 // p266_k: 0x142013770. Self-contained: no pack-local headers.
 // Two data bindings are needed for the shipped bytes:
 //  1. The rotation-axis comparison masks its lanes with the XYZ mask held in this unit's
@@ -47,6 +46,5 @@ void hkaParameterizeAnimationUtil::computeMovementDisplacement(const hkaAnimated
     outDirection.setSub(transforms[1].m_translation, transforms[0].m_translation);
     outDirection.zeroComponent(rotationAxis.getIndexOfMaxAbsComponent<3>());
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_computeMovementDisplacement
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")

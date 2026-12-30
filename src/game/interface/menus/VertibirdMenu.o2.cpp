@@ -38,7 +38,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 }
 
 // @f4 0x142a8d460
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VertibirdMenu {
 struct FloatPair
 {
     float first;
@@ -62,7 +61,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_VertibirdMenu()
     std::memset(&Scaleform_Render_Matrix3x4_float_Identity_M_1_2, 0, sizeof(FloatPair));
     std::memset(&Scaleform_Render_Matrix3x4_float_Identity_M_2_0, 0, sizeof(FloatPair));
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VertibirdMenu
 
 // @f4 0x142a8d4b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMenu {
@@ -126,7 +124,6 @@ void init_DEG_1_VertibirdMenu()
 }
 
 // @f4 0x142a8d530
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu {
 extern unsigned char EmptyIdentifierSC_VertibirdMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -134,7 +131,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VertibirdMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu
 
 // @f4 0x142a8d540
 extern float fHk2BSScaleSC_VertibirdMenu;
@@ -187,7 +183,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_VertibirdMenu()
 }
 
 // @f4 0x142a8d5e0
-namespace ns_init_g_VertibirdMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -203,7 +198,6 @@ uint64_t init_g_VertibirdMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "VertibirdMenu", (void*)&TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_VertibirdMenuFactory
 
 // @f4 0x142a8d620
 extern float fBS2HkScaleSC_VertibirdMenu;

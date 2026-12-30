@@ -11,7 +11,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x1425e9030
-namespace ns_bnet_ConfigurationEntryFloat_ctor {
 // src: PDB 1.10.155
 namespace bnet {
 
@@ -49,7 +48,6 @@ bnet::ConfigurationEntryFloat::ConfigurationEntryFloat(
     mValue = value;
     vtable_ = &bnet_ConfigurationEntryFloat_vftable;
 }
-}   // namespace ns_bnet_ConfigurationEntryFloat_ctor
 
 // @f4 0x1425e9680
 extern const char bnet_ConfigurationEntry_vftable[];
@@ -85,7 +83,6 @@ float bnet_ConfigurationEntryFloat_GetFloatValue(Object* apThis, Arg1* apArg1)
 }   // namespace ns_bnet_ConfigurationEntryFloat_GetFloatValue
 
 // @f4 0x1425ea4e0
-namespace ns_bnet_ConfigurationEntryFloat_GetIntegerValue {
 // Reasoned: the float at 0x90 as an integer; always reports success.
 struct bnet_ConfigurationEntryFloat_GetIntegerValue_Object
 {
@@ -100,10 +97,8 @@ int32_t bnet_ConfigurationEntryFloat_GetIntegerValue_Object::bnet_ConfigurationE
     *ok = true;
     return (int32_t)value;
 }
-}   // namespace ns_bnet_ConfigurationEntryFloat_GetIntegerValue
 
 // @f4 0x1425ea520
-namespace ns_bnet_ConfigurationEntryFloat_GetLongValue {
 // An object with a float at +0x90 (the pack places the function in bnet::ConfigurationEntryFloat, virtual slot 8;
 // written here as a plain member of a stand-in).
 struct FloatAt90
@@ -137,7 +132,6 @@ unsigned int FloatAt90::bnet_ConfigurationEntryFloat_GetLongValue(bool* a_valid)
 	*a_valid = true;
 	return (unsigned int)m_value;
 }
-}   // namespace ns_bnet_ConfigurationEntryFloat_GetLongValue
 
 // @f4 0x1425eab30
 namespace ns_bnet_ConfigurationEntryFloat_SetValue_int {

@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x14265db00
-namespace ns_bnet_TwitchAccountInfoRequest_ctor {
 // src: RTTI (??_7TwitchAccountInfoRequest@bnet@@6B@; an HttpRequest<Callback<UniquePtr<TwitchAccountInfoResult>,
 // HttpResponseInfo>> over BaseHttpRequest). Hands the "/accounts/me" path to the HttpRequest base (request kind 1),
 // then fills the request.
@@ -57,7 +56,6 @@ namespace bnet
         bnet_BaseHttpRequest_AddUserToken_User(this, apAccessToken);
     }
 }
-}   // namespace ns_bnet_TwitchAccountInfoRequest_ctor
 
 // @f4 0x14265dd70
 namespace ns_bnet_TwitchAccountInfoRequest_dtor {
@@ -89,7 +87,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_TwitchAccountInfoRequest_dtor
 
 // @f4 0x14265e350
-namespace ns_bnet_TwitchAccountInfoRequest_GetAdditionalInfo {
 extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
 struct GameData {
@@ -109,4 +106,3 @@ void* bnet_TwitchAccountInfoRequest_GetAdditionalInfo(GameData* gameData, int in
 
     return bnet_BaseHttpRequest_GetAdditionalInfo(gameData, index);
 }
-}   // namespace ns_bnet_TwitchAccountInfoRequest_GetAdditionalInfo

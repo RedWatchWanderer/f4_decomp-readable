@@ -4,7 +4,6 @@
 #include <vector>
 
 // @f4 0x142685690
-namespace ns_bnet_VCCS_Wallet_BuildUrl_Currency {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -83,4 +82,3 @@ Url BuildUrl(Currency::Id currencyId)
 }
 }
 }
-}   // namespace ns_bnet_VCCS_Wallet_BuildUrl_Currency

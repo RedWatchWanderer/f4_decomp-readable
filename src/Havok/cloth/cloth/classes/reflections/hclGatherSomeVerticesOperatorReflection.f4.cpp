@@ -6,7 +6,6 @@
 #include "shared/hclOperator.h"
 
 // @f4 0x141dfba70
-namespace ns_finishLoadedObjecthclGatherSomeVerticesOperator {
 // finishLoadedObjecthclGatherSomeVerticesOperator: finishes a loaded hclGatherSomeVerticesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 
@@ -21,4 +20,3 @@ void finishLoadedObjecthclGatherSomeVerticesOperator(void* a_object, uint32_t a_
 {
     ::new (a_object) hclGatherSomeVerticesOperator(a_flag);
 }
-}   // namespace ns_finishLoadedObjecthclGatherSomeVerticesOperator

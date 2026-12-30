@@ -1864,7 +1864,6 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const LoadingStatusChanged::
 }   // namespace ns_PipboyStatusData_ProcessEvent_LoadingStatusChanged
 
 // @f4 0x140c45a00
-namespace ns_PipboyStatusData_ProcessEvent_VATSEvents {
 void PipboyStatusData_UpdateInVatsPlayback(void* p);
 
 int PipboyStatusData_ProcessEvent_VATSEvents(char* thisPtr)
@@ -1872,7 +1871,6 @@ int PipboyStatusData_ProcessEvent_VATSEvents(char* thisPtr)
     PipboyStatusData_UpdateInVatsPlayback(thisPtr - 0xc0);
     return 0;
 }
-}   // namespace ns_PipboyStatusData_ProcessEvent_VATSEvents
 
 // @f4 0x140c45a20
 namespace ns_PipboyStatusData_ProcessEvent_UserEventEnabledEvent {
@@ -3508,7 +3506,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData
 
 // @f4 0x142a936c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyStatusData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3516,10 +3513,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyStatusData
 
 // @f4 0x142a936d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyStatusData {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3532,7 +3527,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyStatusData
 
 // @f4 0x142a93720
 namespace ns_init_PipboyStatusData_IsDataUnavailableKeySC {
@@ -3792,7 +3786,6 @@ void init_DEG_1_PipboyStatusData()
 }   // namespace ns_init_DEG_1_PipboyStatusData
 
 // @f4 0x142a93a50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatusData {
 extern unsigned char EmptyIdentifierSC_PipboyStatusData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3800,7 +3793,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatusData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyStatusData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatusData
 
 // @f4 0x142a93a60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatusData {
@@ -3876,7 +3868,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyStatusData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyStatusData
 
 // @f4 0x142bd4390
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3891,7 +3882,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData
 
 // @f4 0x142bd43f0
 namespace ns_atexit_PipboyStatusData_IsDataUnavailableKeySC {

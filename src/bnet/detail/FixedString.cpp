@@ -3705,7 +3705,6 @@ void* bnet_impl_detail_FixedString_c_str_4048_1(StandInStruct* obj)
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_4048_1
 
 // @f4 0x142628b90
-namespace ns_bnet_impl_detail_FixedString_capacity_4048_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOrFCF(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -3714,7 +3713,6 @@ size_t LastByteIndexOrFCF(const unsigned char* const* fields) {
     }
     return 0xfcf;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_4048_1
 
 // @f4 0x142628bb0
 namespace ns_bnet_impl_detail_FixedString_data_wchar_t_4048 {
@@ -6994,13 +6992,11 @@ bnet_impl_detail_FixedString_operator_assign_char_512_0_2::bnet_impl_detail_Fixe
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_512_0_3
 
 // @f4 0x142682e70
-namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_4_0 {
 // Always false (a trivial override).
 bool bnet_impl_detail_FixedString_IsUsingDynamicBuffer_4_0()
 {
     return false;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_4_0
 
 // @f4 0x142683c60
 namespace ns_bnet_impl_detail_FixedString_reserve_4_0 {

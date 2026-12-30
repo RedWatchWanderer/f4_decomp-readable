@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1428334b0
-namespace ns_BSBloodSplatterShader_ComputeScreenSpaceLightLoc {
 struct Point {
     float x, y, z;
 
@@ -82,4 +81,3 @@ void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(Camera* camera) {
     }
     BSBloodSplatterShader_iAdaptedLightRenderTarget = ImageSpaceEffectHDR_spAdaptedLight.index >= 0 ? ImageSpaceTexture_GetRenderTarget(&ImageSpaceEffectHDR_spAdaptedLight) : 0;
 }
-}   // namespace ns_BSBloodSplatterShader_ComputeScreenSpaceLightLoc

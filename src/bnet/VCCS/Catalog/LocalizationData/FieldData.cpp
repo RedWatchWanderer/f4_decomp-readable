@@ -6,7 +6,6 @@
 #include <memory>
 
 // @f4 0x14268bf80
-namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct ScratchArray {
@@ -36,7 +35,6 @@ void bnet_VCCS_Catalog_LocalizationData_FieldData_dtor(ScratchBuffers* buffers)
     buffers->secondary.Release();
     buffers->primary.Release();
 }
-}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_dtor
 
 // @f4 0x14268ed30
 namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor {

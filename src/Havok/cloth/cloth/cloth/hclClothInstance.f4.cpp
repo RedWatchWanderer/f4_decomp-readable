@@ -246,7 +246,6 @@ hkBool hclClothInstance::getAabb(hkAabb& outAabb, int mode) const {
 }   // namespace ns_hclClothInstance_getAabb
 
 // @f4 0x141ddcbf0
-namespace ns_hclClothInstance_checkInstanceValidity {
 
 
 extern const char str_Invalid_runtime_buffer_doesn_t_match_exp[];
@@ -318,4 +317,3 @@ bool* hclClothInstance_checkInstanceValidity(ClothInstance* self, bool& valid)
     valid = true;
     return &valid;
 }
-}   // namespace ns_hclClothInstance_checkInstanceValidity

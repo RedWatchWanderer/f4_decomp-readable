@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x142519010
-namespace ns_MovementArbitrationAverage_float_Arbitrate {
 struct WeightedModifier {
     float fWeight;
     float Value;
@@ -61,4 +60,3 @@ bool MovementArbitrationAverage_float_Arbitrate(void* self, WeightedModifierVisi
     }
     return result;
 }
-}   // namespace ns_MovementArbitrationAverage_float_Arbitrate

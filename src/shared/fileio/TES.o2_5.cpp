@@ -627,7 +627,6 @@ Obj* GatherQueuedRefFunctor_ctor(Obj* self)
 }   // namespace ns_GatherQueuedRefFunctor_ctor
 
 // @f4 0x140105f20
-namespace ns_bhkPickData_ctor_CFilter_NiPoint3 {
 // Real name (PC_PDB_2019 0x140105f20):
 //   bhkPickData::bhkPickData(CFilter aiFilter, NiPoint3 const& arFrom, NiPoint3 const& arTo)
 // Stand-in class/struct layouts from PC_PDB_2019 / Havok 2014.1 (not yet in include/).
@@ -806,4 +805,3 @@ bhkPickData::bhkPickData(CFilter aiFilter, const NiPoint3& arFrom, const NiPoint
 
     SetRayEndpoints(npCastQuery.m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
 }
-}   // namespace ns_bhkPickData_ctor_CFilter_NiPoint3

@@ -9,7 +9,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413f7b30
-namespace ns_GameScript_BindTESObjectARMOTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +18,6 @@ void GameScript_BindTESObjectARMOTypeToScript(Holder* holder)
 {
     holder->sink->Report(29, "Armor");
 }
-}   // namespace ns_GameScript_BindTESObjectARMOTypeToScript
 
 // @f4 0x142adb4f0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectARMOBindings {

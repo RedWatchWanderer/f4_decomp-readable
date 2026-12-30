@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x142685180
-namespace ns_bnet_VCCS_Wallet_BalanceRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,4 +30,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_VCCS_Wallet_BalanceRequest_dtor

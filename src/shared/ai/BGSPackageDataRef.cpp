@@ -1246,7 +1246,6 @@ void Owner::BGSPackageDataPointerTemplate_InitItem_IAITarget()
 }   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IAITarget
 
 // @f4 0x1406b22c0
-namespace ns_BGSPackageDataPointerTemplate_Load_IAITarget {
 extern "C" {
     void BGSNamedPackageData_IAITarget_Load(void* param);
 }
@@ -1269,7 +1268,6 @@ void BGSPackageDataPointerTemplate_Load_IAITarget(void* self, void* apFile) {
 
     func(vtable_ptr_addr, rdi);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Load_IAITarget
 
 // @f4 0x1406b2320
 namespace ns_BGSPackageDataPointerTemplate_QType_IAITarget {
@@ -1296,23 +1294,19 @@ const BSFixedString& BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPa
 }   // namespace ns_BGSPackageDataPointerTemplate_QType_IAITarget
 
 // @f4 0x1406b2330
-namespace ns_BGSPackageDataValidationContext_QUser {
 // Returns the pointer stored first in the given object.
 // src: reasoned name from the field read
 void* BGSPackageDataValidationContext_QUser(void** object)
 {
     return *object;
 }
-}   // namespace ns_BGSPackageDataValidationContext_QUser
 
 // @f4 0x1406b2340
-namespace ns_BGSPackageDataPointerTemplate_Validate_IAITarget {
 // Always true (a trivial override).
 bool BGSPackageDataPointerTemplate_Validate_IAITarget()
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Validate_IAITarget
 
 // @f4 0x142a56bf0
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataRef {
@@ -1377,7 +1371,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef()
 }
 
 // @f4 0x142a56c80
-namespace ns_init_autoRegBGSPackageDataRef {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
     void* entries;
@@ -1423,7 +1416,6 @@ int InitCreator() {
     }
     return atexit(atexit_autoRegBGSPackageDataRef);
 }
-}   // namespace ns_init_autoRegBGSPackageDataRef
 
 // @f4 0x142a56d50
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataRef {
@@ -1453,7 +1445,6 @@ void init_kPackageDataRef2TypeName()
 }   // namespace ns_init_kPackageDataRef2TypeName
 
 // @f4 0x142bb86d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataRef {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -1472,7 +1463,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataRef
 
 // @f4 0x142bb8770
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataRef {

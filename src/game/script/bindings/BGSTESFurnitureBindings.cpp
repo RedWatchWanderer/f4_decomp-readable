@@ -10,7 +10,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1413f0220
-namespace ns_GameScript_BindTESFurnitureTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -20,10 +19,8 @@ void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
 {
     holder->sink->Report(42, "Furniture");
 }
-}   // namespace ns_GameScript_BindTESFurnitureTypeToScript
 
 // @f4 0x1413f0390
-namespace ns_GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociatedForm_Furniture_GetAssociatedForm {
 struct Record
 {
     unsigned char unknown[0x180];
@@ -34,10 +31,8 @@ unsigned __int64 GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociated
 {
     return self->value;
 }
-}   // namespace ns_GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociatedForm_Furniture_GetAssociatedForm
 
 // @f4 0x1413f05d0
-namespace ns_BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings {
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -120,10 +115,8 @@ void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* owner,
         }
     }
 }
-}   // namespace ns_BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings
 
 // @f4 0x1413f0790
-namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -143,7 +136,6 @@ void* BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor
 
 // @f4 0x1413f0890
 namespace ns_BSScript_TypeTraits_TESFurniture_ExtractFromVariable {
@@ -182,7 +174,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESFurniture_ExtractFromVariable
 
 // @f4 0x1413f0950
-namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -194,10 +185,8 @@ bool BSScript_NativeFunction0_TESFurniture_TESForm_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_HasStub
 
 // @f4 0x1413f0960
-namespace ns_BSScript_SelfTraits_TESFurniture_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESFurniture_IsValid();
@@ -209,10 +198,8 @@ bool NiObject::BSScript_SelfTraits_TESFurniture_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESFurniture_IsValid
 
 // @f4 0x1413f0970
-namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_MarshallAndDispatch {
 class TESForm;
 class TESFurniture;
 
@@ -277,7 +264,6 @@ template bool NativeFunction0<TESFurniture, TESForm*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_MarshallAndDispatch
 
 // @f4 0x1413f09d0
 namespace ns_BSScript_TypeTraits_TESFurniture_TypeMatches {

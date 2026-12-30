@@ -47,7 +47,6 @@ Handle* hkbGeneratorOutput_ctor(Handle* handle)
 }   // namespace ns_hkbGeneratorOutput_ctor
 
 // @f4 0x14187d870
-namespace ns_hkbGeneratorOutput_ctor_OutputSetup {
 class hkBitField {
     hkArray<hkUint32> m_words;
     int m_numBits;
@@ -91,7 +90,6 @@ hkbGeneratorOutput::hkbGeneratorOutput(const OutputSetup& setup) : m_deleteTrack
     hkbGeneratorOutputUtils::initTracks(bytes, setup.m_numTracks, infos, m_tracks);
     hkDeallocateStack(infos, count);
 }
-}   // namespace ns_hkbGeneratorOutput_ctor_OutputSetup
 
 // @f4 0x14187d9b0
 namespace ns_hkbGeneratorOutput_ctor_int {

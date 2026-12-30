@@ -250,7 +250,6 @@ BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDef
 }   // namespace ns_BSSystemFileStorage_Seek
 
 // @f4 0x141b62c80
-namespace ns_BSSystemFileStorage_Read {
 struct FileStorage {
     char pad0[0x18];
     uint32_t flags;
@@ -289,7 +288,6 @@ uint32_t FileStorage::Write(uint64_t size, const void* buf)
     }
     return 2;
 }
-}   // namespace ns_BSSystemFileStorage_Read
 
 // @f4 0x141b62df0
 extern "C" {

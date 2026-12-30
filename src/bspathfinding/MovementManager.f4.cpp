@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x142519130
-namespace ns_MovementArbitrationMaxWeight_DoArbitrate {
 struct BSIntrusiveRefCounted
 {
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -108,4 +107,3 @@ bool MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, BSTSmartP
     }
     return bResult;
 }
-}   // namespace ns_MovementArbitrationMaxWeight_DoArbitrate

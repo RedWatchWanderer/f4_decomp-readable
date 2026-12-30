@@ -1308,7 +1308,6 @@ void SetValueAndApplyFlags(void* object, uint32_t value)
 }   // namespace ns_EffectSetting_SetEffectArchetype
 
 // @f4 0x14006fcd0
-namespace ns_EffectSetting_GetObjectTypeName {
 extern const char* EffectArchetypes_GetArchetypeName(int32_t archetype);
 
 const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
@@ -1317,7 +1316,6 @@ const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
     const int32_t archetype = *reinterpret_cast<const int32_t*>(record + 0xD0);
     return EffectArchetypes_GetArchetypeName(archetype);
 }
-}   // namespace ns_EffectSetting_GetObjectTypeName
 
 // @f4 0x14006fcf0
 namespace ns_EffectSetting_GetImpactData {
@@ -1706,7 +1704,6 @@ bool EffectSetting_DoesExplosionHandleMagicFindTargets(Self* self)
 }   // namespace ns_EffectSetting_DoesExplosionHandleMagicFindTargets
 
 // @f4 0x14006ffe0
-namespace ns_EffectSetting_IsHitEffectArtScaleOverridden {
 struct ReferenceState
 {
     uint8_t stateHeader[0x80];
@@ -1728,7 +1725,6 @@ bool EffectSetting_IsHitEffectArtScaleOverridden(const ObjectReference* referenc
         return true;
     return false;
 }
-}   // namespace ns_EffectSetting_IsHitEffectArtScaleOverridden
 
 // @f4 0x140070010
 namespace ns_EffectSetting_IsProjectileScaleOverridden {
@@ -1869,7 +1865,6 @@ int EffectSetting_DecAssociatedItemLoadedCount(S1A4* self)
 }   // namespace ns_EffectSetting_DecAssociatedItemLoadedCount
 
 // @f4 0x140070150
-namespace ns_EffectSetting_QueueAssociatedItem {
 // Decrements the signed 32-bit counter stored at offset 0x1a4 when it is not positive.
 void EffectSetting_QueueAssociatedItem(char* self)
 {
@@ -1878,7 +1873,6 @@ void EffectSetting_QueueAssociatedItem(char* self)
         --*counter;
     }
 }
-}   // namespace ns_EffectSetting_QueueAssociatedItem
 
 // @f4 0x140070170
 namespace ns_EffectSetting_QueueAssociatedItemFinished {
@@ -1964,7 +1958,6 @@ int EffectSetting_QueueEffectFinished(S1A0* self)
 }   // namespace ns_EffectSetting_QueueEffectFinished
 
 // @f4 0x140070270
-namespace ns_EffectSetting_SoundPair_LoadFrom {
 struct Reader { char pad[0x10]; uint8_t* cur; };
 
 struct Dest {
@@ -1989,16 +1982,13 @@ void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
     tmp.b[3] = *r->cur++;
     dst->q8 = tmp.v;
 }
-}   // namespace ns_EffectSetting_SoundPair_LoadFrom
 
 // @f4 0x140070310
-namespace ns_EffectSettingDataSaveStruct_ctor {
 // src: reasoned name; clears an eight-byte value and returns its storage.
 void* ClearValueStorage(void* storage)
 {
     return memset(storage, 0, sizeof(uint64_t));
 }
-}   // namespace ns_EffectSettingDataSaveStruct_ctor
 
 // @f4 0x140070320
 namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting {
@@ -2221,14 +2211,12 @@ void EffectSettingDataSaveStruct_CopyTo(uint32_t *self,uint32_t *apData)
 }   // namespace ns_EffectSettingDataSaveStruct_CopyTo
 
 // @f4 0x1400706d0
-namespace ns_EffectSetting_lambda_eec18c97_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_EffectSetting_lambda_eec18c97_ctor
 
 // @f4 0x1400706e0
 namespace ns_EffectSetting_lambda_eec18c97_operator_call {
@@ -2446,7 +2434,6 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair
 
 // @f4 0x140070dc0
-namespace ns_TESForm_InitItemT_TESForm_EffectSetting {
 extern "C" {
 void* TESForm_GetFile(void* context, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* id, void* mapping);
@@ -2465,7 +2452,6 @@ bool ResolveStoredFormID(void* context, uint64_t* storedForm, uint32_t* formID)
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemT_TESForm_EffectSetting
 
 // @f4 0x140070e20
 namespace ns_TESForm_InitItemT_TESForm_EffectSetting_2 {
@@ -2837,7 +2823,6 @@ ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::ConcreteObjectFormFactory(c
 }   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_ctor
 
 // @f4 0x140071300
-namespace ns_EffectSetting_EffectSettingData_ctor {
 struct S1300 {
     uint64_t a00, a08, a10, a18;
     uint16_t a20;
@@ -2898,10 +2883,8 @@ S1300* EffectSetting_EffectSettingData_ctor(S1300* self)
     self->aF0 = 1;
     return self;
 }
-}   // namespace ns_EffectSetting_EffectSettingData_ctor
 
 // @f4 0x1400713d0
-namespace ns_EffectSetting_SoundPair_ctor {
 // src: reasoned name (stores an id and a pointer into a node and returns it)
 struct TaggedNode
 {
@@ -2916,7 +2899,6 @@ TaggedNode* EffectSetting_SoundPair_ctor(TaggedNode* node, int id, void* payload
     node->unk08 = payload;
     return node;
 }
-}   // namespace ns_EffectSetting_SoundPair_ctor
 
 // @f4 0x1400713e0
 namespace ns_BSSimpleList_EffectSetting_dtor {
@@ -3229,13 +3211,11 @@ void* EffectSetting::EffectSetting_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_EffectSetting_scalar_deleting_dtor
 
 // @f4 0x140071840
-namespace ns_TESForm_Activate {
 // Always false (a trivial override).
 bool TESForm_Activate()
 {
     return false;
 }
-}   // namespace ns_TESForm_Activate
 
 // @f4 0x140071850
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add {
@@ -3439,16 +3419,13 @@ uint32_t BGSExplosion_GetHandlesMagicFindTargets(const EffectSetting* setting)
 }   // namespace ns_BGSExplosion_GetHandlesMagicFindTargets
 
 // @f4 0x140071a70
-namespace ns_BSSimpleList_EffectSetting_GetItem {
 // Returns the object it is given unchanged.
 void* BSSimpleList_EffectSetting_GetItem(void* object)
 {
     return object;
 }
-}   // namespace ns_BSSimpleList_EffectSetting_GetItem
 
 // @f4 0x140071a80
-namespace ns_BGSMenuDisplayObject_GetMenuDisplayObject {
 struct HolderB
 {
     uint64_t unk00;
@@ -3459,7 +3436,6 @@ void* BGSMenuDisplayObject_GetMenuDisplayObject(HolderB* self)
 {
     return self->unk08;
 }
-}   // namespace ns_BGSMenuDisplayObject_GetMenuDisplayObject
 
 // @f4 0x140071a90
 namespace ns_BGSProjectile_GetMotionType {
@@ -3472,7 +3448,6 @@ uint32_t BGSProjectile_GetMotionType(const EffectSetting* setting)
 }   // namespace ns_BGSProjectile_GetMotionType
 
 // @f4 0x140071aa0
-namespace ns_BSSimpleList_EffectSetting_GetNext {
 struct HolderC
 {
     uint64_t unk00;
@@ -3483,7 +3458,6 @@ void* BSSimpleList_EffectSetting_GetNext(HolderC* self)
 {
     return self->unk08;
 }
-}   // namespace ns_BSSimpleList_EffectSetting_GetNext
 
 // @f4 0x140071ab0
 namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectCategory {
@@ -3498,7 +3472,6 @@ OBJECT_CATEGORY_TYPE GetEffectSettingFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectCategory
 
 // @f4 0x140071ac0
-namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectName {
 struct HolderD
 {
     void* unk00;
@@ -3509,13 +3482,10 @@ void* ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectName(HolderD* sel
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectName
 
 // @f4 0x140071ad0
-namespace ns_TESForm_GetObjectTemplate {
 // Returns zero.
 int TESForm_GetObjectTemplate() { return 0; }
-}   // namespace ns_TESForm_GetObjectTemplate
 
 // @f4 0x140071ae0
 namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectType {
@@ -3530,19 +3500,14 @@ OBJECT_TYPE GetEffectSettingFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectType
 
 // @f4 0x140071af0
-namespace ns_TESForm_GetPreviewTransform {
 // Returns zero.
 int TESForm_GetPreviewTransform() { return 0; }
-}   // namespace ns_TESForm_GetPreviewTransform
 
 // @f4 0x140071b00
-namespace ns_TESForm_GetRefCount {
 // Returns zero.
 int TESForm_GetRefCount() { return 0; }
-}   // namespace ns_TESForm_GetRefCount
 
 // @f4 0x140071b10
-namespace ns_EffectSetting_GetSecondaryAVWeight {
 // Object with an optional attachment at 0xf8 and a value at 0xcc that only counts while attached.
 struct AttachedValueOwner
 {
@@ -3561,7 +3526,6 @@ float AttachedValueOwner::EffectSetting_GetSecondaryAVWeight() const
         return value;
     return 0.0f;
 }
-}   // namespace ns_EffectSetting_GetSecondaryAVWeight
 
 // @f4 0x140071b30
 namespace ns_TESForm_GetSoundTagComponent {
@@ -3576,7 +3540,6 @@ extern "C" BGSSoundTagComponent* TESForm_GetSoundTagComponent(EffectSetting*)
 }   // namespace ns_TESForm_GetSoundTagComponent
 
 // @f4 0x140071b40
-namespace ns_EffectSetting_GetTaperCurve {
 struct SB40 { char pad[0x70]; uint32_t f70; char pad2[0xc4 - 0x74]; float fC4; };
 
 float FUN_140071B40(SB40* self)
@@ -3584,10 +3547,8 @@ float FUN_140071B40(SB40* self)
     if (!(self->f70 & 0x600)) return self->fC4;
     return 0.0f;
 }
-}   // namespace ns_EffectSetting_GetTaperCurve
 
 // @f4 0x140071b60
-namespace ns_EffectSetting_GetTaperDuration {
 struct SB60 { char pad[0x70]; uint32_t f70; char pad2[0xc8 - 0x74]; float fC8; };
 
 float FUN_140071B60(SB60* self)
@@ -3595,10 +3556,8 @@ float FUN_140071B60(SB60* self)
     if (!(self->f70 & 0x600)) return self->fC8;
     return 0.0f;
 }
-}   // namespace ns_EffectSetting_GetTaperDuration
 
 // @f4 0x140071b80
-namespace ns_EffectSetting_GetTaperWeight {
 struct SB80 { char pad[0x70]; uint32_t f70; char pad2[0xa0 - 0x74]; float fA0; };
 
 float FUN_140071B80(SB80* self)
@@ -3606,7 +3565,6 @@ float FUN_140071B80(SB80* self)
     if (!(self->f70 & 0x600)) return self->fA0;
     return 0.0f;
 }
-}   // namespace ns_EffectSetting_GetTaperWeight
 
 // @f4 0x140071ba0
 class EffectSetting;
@@ -3634,13 +3592,11 @@ bool EffectSetting_IsAssociatedActorValueUsed(Object* object)
 }   // namespace ns_EffectSetting_IsAssociatedActorValueUsed
 
 // @f4 0x140071bc0
-namespace ns_TESForm_IsBoundObject {
 // Always false (a trivial override).
 bool TESForm_IsBoundObject()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsBoundObject
 
 // @f4 0x140071bd0
 namespace ns_BGSDualCastData_IsFlagSet {
@@ -3687,24 +3643,19 @@ bool EffectSetting_IsKeywordUsed(const EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsKeywordUsed
 
 // @f4 0x140071c20
-namespace ns_TESForm_IsObject {
 // Always false (a trivial override).
 bool TESForm_IsObject()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsObject
 
 // @f4 0x140071c30
-namespace ns_EffectSetting_IsSecondaryActorValueUsed {
 bool EffectSetting_IsSecondaryActorValueUsed(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0xd0) == 5;
 }
-}   // namespace ns_EffectSetting_IsSecondaryActorValueUsed
 
 // @f4 0x140071c40
-namespace ns_BSSimpleList_EffectSetting_ItemsInList {
 struct Node { uint64_t data; Node* next; };
 
 int FUN_140071C40(Node* p)
@@ -3716,23 +3667,18 @@ int FUN_140071C40(Node* p)
     }
     return n;
 }
-}   // namespace ns_BSSimpleList_EffectSetting_ItemsInList
 
 // @f4 0x140071c60
-namespace ns_TESForm_LoadObjectBound {
 // Does nothing (an empty override or callback).
 void TESForm_LoadObjectBound()
 {
 }
-}   // namespace ns_TESForm_LoadObjectBound
 
 // @f4 0x140071c70
-namespace ns_TESForm_LoadPreviewTransform {
 // Does nothing (an empty override or callback).
 void TESForm_LoadPreviewTransform()
 {
 }
-}   // namespace ns_TESForm_LoadPreviewTransform
 
 // @f4 0x140071c80
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems {

@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f95c90
-namespace ns_hknpVehicleDefaultAnalogDriverInput_calcBrakeInput {
 struct FlagHolder
 {
     uint8_t unk00[0x118];
@@ -38,7 +37,6 @@ float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* u
 
     return result;
 }
-}   // namespace ns_hknpVehicleDefaultAnalogDriverInput_calcBrakeInput
 
 // @f4 0x141f96020
 // src: PC_PDB_2019 0x141f96020

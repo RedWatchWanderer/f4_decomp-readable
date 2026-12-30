@@ -3280,7 +3280,6 @@ void DefaultEdgeCollapseInterface::bind(hkgpIndexedMeshDefinitions::Edge e0, hkg
 }   // namespace ns_hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_bind
 
 // @f4 0x14197c570
-namespace ns_hkgpTopology_Edge_canBind {
 struct FieldTable
 {
     uint64_t unk00;
@@ -3315,7 +3314,6 @@ bool hkgpTopology_Edge_canBind(FieldHolder* left, FieldHolder* right)
     }
     return true;
 }
-}   // namespace ns_hkgpTopology_Edge_canBind
 
 // @f4 0x14197c5c0
 namespace ns_hkGeometryProcessing_HashTable_clear_hkgpIndexedMesh {
@@ -4444,7 +4442,6 @@ hkResult hkArray<hkgpIndexedMeshDefinitions::Triangle*, hkContainerHeapAllocator
 }   // namespace ns_hkArray_reserveExactly_hkgpIndexedMeshDefinitions
 
 // @f4 0x14197d4a0
-namespace ns_hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh {
 struct Elem16 {
     hkUint64 a;
     hkUint64 b;
@@ -4465,7 +4462,6 @@ void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh
         m_buckets[i].clear();
     }
 }
-}   // namespace ns_hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh
 
 // @f4 0x14197d640
 namespace ns_hkArray_setSize_hkgpIndexedMesh {

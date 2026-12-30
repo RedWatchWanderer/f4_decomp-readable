@@ -288,7 +288,6 @@ void UISaveLoadManager::ResetSaveList()
 }   // namespace ns_UISaveLoadManager_ResetSaveList
 
 // @f4 0x1412bc200
-namespace ns_UISaveLoadManager_PerformSaveValidityChecks {
 typedef void (*CallbackFunc)();
 
 // src: reasoned name; calls the given callback if there is one and always reports success
@@ -298,7 +297,6 @@ bool InvokeOptionalCallback(void* a_context, CallbackFunc a_callback)
         a_callback();
     return true;
 }
-}   // namespace ns_UISaveLoadManager_PerformSaveValidityChecks
 
 // @f4 0x1412bc220
 namespace ns_UISaveLoadManager_IsSaveValid {
@@ -356,15 +354,12 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
 }   // namespace ns_UISaveLoadManager_IsSaveValid
 
 // @f4 0x1412bc280
-namespace ns_UISaveLoadManager_CanSaveOnCurrentDevice {
 int UISaveLoadManager_CanSaveOnCurrentDevice()
 {
     return 0;
 }
-}   // namespace ns_UISaveLoadManager_CanSaveOnCurrentDevice
 
 // @f4 0x1412bc290
-namespace ns_UISaveLoadManager_SetSaveLoadListParams {
 struct State
 {
     uint8_t unk00[0x28];
@@ -393,7 +388,6 @@ void UISaveLoadManager_SetSaveLoadListParams(State* state, void* context, uint8_
         state->unk58 = flag;
     }
 }
-}   // namespace ns_UISaveLoadManager_SetSaveLoadListParams
 
 // @f4 0x1412bc7a0
 namespace ns_UISaveLoadManager_FillCharacterList {
@@ -1230,7 +1224,6 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
 }
 
 // @f4 0x1412bd940
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1f2d4251 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -1326,7 +1319,6 @@ void StringTable::BSTScatterTableBase_ForEachImpl_lambda_1f2d4251<Work1f2d4251>(
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1f2d4251
 
 // @f4 0x142ad1360
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager {
@@ -1358,7 +1350,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 }
 
 // @f4 0x142ad13a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UISaveLoadManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1371,7 +1362,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UISaveLoadManager
 
 // @f4 0x142ad13f0
 void atexit_atonexit(void (*)());

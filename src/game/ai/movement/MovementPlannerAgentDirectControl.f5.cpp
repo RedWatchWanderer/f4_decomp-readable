@@ -8,7 +8,6 @@
 #include "types/BSPathingFaceTarget.h"
 
 // @f4 0x140f3c3a0
-namespace ns_MovementPlannerAgentDirectControl_CanIgnoreFaceTarget {
 // MovementPlannerAgentDirectControl::CanIgnoreFaceTarget
 // src: PDB 1.10.155
 
@@ -68,4 +67,3 @@ bool MovementPlannerAgentDirectControl::CanIgnoreFaceTarget() const
 
     return ignore;
 }
-}   // namespace ns_MovementPlannerAgentDirectControl_CanIgnoreFaceTarget

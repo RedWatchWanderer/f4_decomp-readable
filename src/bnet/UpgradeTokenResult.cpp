@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1426c4060
-namespace ns_bnet_UpgradeTokenResult_ctor {
 extern "C" void bnet_impl_detail_FixedString_ctor_char_1100(void* self, void* src);
 
 struct Obj {
@@ -19,10 +18,8 @@ extern "C" Obj* bnet_UpgradeTokenResult_ctor(Obj* self, Obj* src, uint8_t* flag)
     self->unk478 = *flag;
     return self;
 }
-}   // namespace ns_bnet_UpgradeTokenResult_ctor
 
 // @f4 0x1426c4170
-namespace ns_bnet_UpgradeTokenResult_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -42,4 +39,3 @@ void bnet_UpgradeTokenResult_dtor(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_bnet_UpgradeTokenResult_dtor

@@ -3,7 +3,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c5f350
-namespace ns_NiPSysGravityModifier_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -56,4 +55,3 @@ NiObject* NiPSysGravityModifier::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiPSysGravityModifier_CreateObject

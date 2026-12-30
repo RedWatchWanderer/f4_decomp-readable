@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14108e0e0
-namespace ns_CombatState_IsLocationUnreachable {
 struct Cell;
 struct WorldPoint
 {
@@ -70,4 +69,3 @@ bool CombatState_IsLocationUnreachable(PositionTracker* tracker, const WorldPoin
     }
     return false;
 }
-}   // namespace ns_CombatState_IsLocationUnreachable

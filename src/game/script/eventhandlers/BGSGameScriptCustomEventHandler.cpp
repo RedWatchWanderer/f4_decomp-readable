@@ -1280,7 +1280,6 @@ bool GameScript_Internal_CustomEventRelay_SaveEmpty(Object* object)
 }   // namespace ns_GameScript_Internal_CustomEventRelay_SaveEmpty
 
 // @f4 0x141314b10
-namespace ns_GameScript_Internal_CustomEventRelay_DumpReceiversToLog {
 void BSTScatterTableBase_ForEachImpl_lambda_d3568c71(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1295,7 +1294,6 @@ void GameScript_Internal_CustomEventRelay_DumpReceiversToLog(char* self, char* a
     out1.f8 = arLogger;
     BSTScatterTableBase_ForEachImpl_lambda_d3568c71((self + 0x10), &out1);
 }
-}   // namespace ns_GameScript_Internal_CustomEventRelay_DumpReceiversToLog
 
 // @f4 0x141314b40
 namespace ns_GameScript_Internal_CustomEventRelay_DumpEventInformationToLog {
@@ -5857,7 +5855,6 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_e2db3016
 
 // @f4 0x141319870
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b71d28fc {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5880,7 +5877,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_b71d28fc(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b71d28fc
 
 // @f4 0x1413198c0
 namespace ns_BSScript_Array_scalar_deleting_dtor {
@@ -6660,7 +6656,6 @@ void BSTScatterTableKernel_NoOpFunctor_CustomEventTargets()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CustomEventTargets
 
 // @f4 0x14131a7e0
-namespace ns_GameScript_Internal_CustomEventRelay_QHasRelays {
 // An object with two signed 32-bit values at +0x14 and +0x18.
 struct Counter
 {
@@ -6678,7 +6673,6 @@ bool Counter::GameScript_Internal_CustomEventRelay_QHasRelays() const
 {
 	return m_first - m_second != 0;
 }
-}   // namespace ns_GameScript_Internal_CustomEventRelay_QHasRelays
 
 // @f4 0x14131a7f0
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CustomEventHandler {
@@ -6697,36 +6691,28 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CustomE
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CustomEventHandler
 
 // @f4 0x14131a800
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CustomEventRelay {
 void* BSTScatterTableDefaultKVStorage_QKey_CustomEventRelay(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CustomEventRelay
 
 // @f4 0x14131a810
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CustomEventTargets {
 void* BSTScatterTableDefaultKVStorage_QKey_CustomEventTargets(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CustomEventTargets
 
 // @f4 0x14131a820
-namespace ns_BSTScatterTableEntry_QKey_CustomEventRelay {
 void* BSTScatterTableEntry_QKey_CustomEventRelay(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CustomEventRelay
 
 // @f4 0x14131a830
-namespace ns_BSTScatterTableEntry_QKey_CustomEventTargets {
 void* BSTScatterTableEntry_QKey_CustomEventTargets(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CustomEventTargets
 
 // @f4 0x14131a840
 namespace ns_BSTHashMapBase_QSize_CustomEventRelay {
@@ -6870,7 +6856,6 @@ TypeInfo ArrayWrapper<Variable>::QTypeInfo(IVirtualMachine&)
 }   // namespace ns_BSScript_ArrayWrapper_BSScript_Variable_QTypeInfo
 
 // @f4 0x14131a8f0
-namespace ns_BSScript_TypeTraits_BSScript_Variable_QTypeInfo {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BSScript_TypeTraits_BSScript_Variable_QTypeInfo(char* p0)
 {
@@ -6878,7 +6863,6 @@ char* BSScript_TypeTraits_BSScript_Variable_QTypeInfo(char* p0)
     *reinterpret_cast<uint32_t*>(p0) = 0x6;
     return p0;
 }
-}   // namespace ns_BSScript_TypeTraits_BSScript_Variable_QTypeInfo
 
 // @f4 0x14131a910
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CustomEventRelay {
@@ -7545,7 +7529,6 @@ void BSTScatterTableBase_ReserveImpl_CustomEventRelay(SlotTable* table, uint32_t
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_CustomEventRelay
 
 // @f4 0x14131b190
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler {
 extern "C" {
     void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* param);
     void BSTSmartPointer_operator_assign_CustomEventRelay(void* param1, void* param2);
@@ -7555,10 +7538,8 @@ void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGame
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(param);
     BSTSmartPointer_operator_assign_CustomEventRelay((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler
 
 // @f4 0x14131b1c0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler_2 {
 extern "C" {
     void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* param);
     void BSTSmartPointer_operator_assign_CustomEventRelay(void* param1, void* param2);
@@ -7575,10 +7556,8 @@ void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGame
 
     BSTSmartPointer_operator_assign_CustomEventRelay(arg_rcx, arg_rdx);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler_2
 
 // @f4 0x14131b1f0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH {
 extern "C" {
     void BSFixedString_operator_assign(void* param);
     void BSTSmartPointer_operator_assign_CustomEventTargets(void* param1, void* param2);
@@ -7588,10 +7567,8 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEve
     BSFixedString_operator_assign(param);
     BSTSmartPointer_operator_assign_CustomEventTargets((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH
 
 // @f4 0x14131b220
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH_2 {
 extern "C" {
     void BSFixedString_operator_assign(void* param);
     void BSTSmartPointer_operator_assign_CustomEventTargets(void* param1, void* param2);
@@ -7608,7 +7585,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEve
 
     BSTSmartPointer_operator_assign_CustomEventTargets(arg_rcx, arg_rdx);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH_2
 
 // @f4 0x14131b270
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2 {
@@ -7896,12 +7872,10 @@ void* std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler(vo
 }
 
 // @f4 0x14131b980
-namespace ns_std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler_2 {
 void* std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler_2
 
 // @f4 0x14131b990
 namespace ns_std_Func_impl_Get_lambda_b71d28fc {
@@ -7972,7 +7946,6 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_b71d28fc_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_b71d28fc
 
 // @f4 0x14131ba30
-namespace ns_std_Func_impl_Target_type_lambda_b71d28fc {
 // src: reasoned name
 
 extern unsigned char lambda_b71d28fc_RTTI_Type_Descriptor[];
@@ -7981,7 +7954,6 @@ void* std_Func_impl_Target_type_lambda_b71d28fc()
 {
     return lambda_b71d28fc_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_b71d28fc
 
 // @f4 0x14131ba40
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b71d28fc {

@@ -104,7 +104,6 @@
 #include "types/NiStream.h"
 
 // @f4 0x140e5ca00
-namespace ns_AIProcess_ProcessGuardInit {
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
 extern "C" float fWarningTimer_uValue_str;
 extern "C" float real_3dcccccd;
@@ -133,7 +132,6 @@ void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* out)
     out->m_uField10 = zero.m_v;
     out->m_fField14 = fWarningTimer_uValue_str - real_3dcccccd;
 }
-}   // namespace ns_AIProcess_ProcessGuardInit
 
 // @f4 0x140e5d4b0
 namespace ns_AIProcess_ProcessMountHorse_High {
@@ -1121,7 +1119,6 @@ namespace PendingHeadTrackQueue
 }   // namespace ns_PendingHeadTrackQueue_Update
 
 // @f4 0x140e615a0
-namespace ns_PendingHeadTrackQueue_DoLookAt {
 void PendingHeadTrackQueue_DoLookAt(uint64_t apData, uint64_t apActor, uint64_t arTarget)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apData + 0x4aa);
@@ -1151,7 +1148,6 @@ void PendingHeadTrackQueue_DoLookAt(uint64_t apData, uint64_t apActor, uint64_t 
     *reinterpret_cast<uint32_t*>(apData + 0x410) = value9;
     return;
 }
-}   // namespace ns_PendingHeadTrackQueue_DoLookAt
 
 // @f4 0x140e61600
 namespace ns_PendingHeadTrackQueue_AddPending {
@@ -2338,7 +2334,6 @@ void* GetLipAnim_Util(Self* self)
 }   // namespace ns_GetLipAnim_Util
 
 // @f4 0x140e63190
-namespace ns_GetWaitingforLipFile {
 bool GetWaitingforLipFile(int64_t arData)
 {
   bool result = false;
@@ -2349,7 +2344,6 @@ bool GetWaitingforLipFile(int64_t arData)
   }
   return result;
 }
-}   // namespace ns_GetWaitingforLipFile
 
 // @f4 0x140e631c0
 namespace ns_GetNonMorphFaceManagementHandleIfNecessary {
@@ -6014,7 +6008,6 @@ int Find_MarkerData(Container* object, uint32_t* target, uint32_t startIndex)
 }   // namespace ns_Find_MarkerData
 
 // @f4 0x140e669b0
-namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -6027,7 +6020,6 @@ uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
     }
     return result;
 }
-}   // namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR
 
 // @f4 0x140e66a00
 namespace ns_FindFirstGreaterEqualSorted_AIProcess_High {
@@ -7214,14 +7206,12 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSKeyword_AITimeStamp_AI
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSKeyword_AITimeStamp_AIProcess_High
 
 // @f4 0x140e681c0
-namespace ns_IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqualFunctor {
 int Find_AnimationStateAdjustment(void* self, void* arg0, int arg1, void* arg2);
 
 bool IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqualFunctor(void* self, void* arValue, void* arFunctor)
 {
     return Find_AnimationStateAdjustment(self, arValue, 0, arFunctor) != -1;
 }
-}   // namespace ns_IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqualFunctor
 
 // @f4 0x140e68280
 namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_AITimeStamp {
@@ -8043,7 +8033,6 @@ void** HandlePlayerPerspectiveSwitchForEyeTracking_ctor(void** apThis)
 }   // namespace ns_HandlePlayerPerspectiveSwitchForEyeTracking_ctor
 
 // @f4 0x140e69a10
-namespace ns_AIProcess_PendingActorHeadData_ctor {
 uint64_t BSFaceGenPendingHeadData_ctor(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, uint32_t, uint64_t);
 
 extern unsigned char AIProcess_PendingActorHeadData_vftable[];
@@ -8058,7 +8047,6 @@ uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t self, uint64_t apNPC, uint
     *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUpdateFlags)));
     return self;
 }
-}   // namespace ns_AIProcess_PendingActorHeadData_ctor
 
 // @f4 0x140e69a70
 namespace ns_PendingTrack_ctor {
@@ -8069,7 +8057,6 @@ void* PendingTrack_ctor(void* value)
 }   // namespace ns_PendingTrack_ctor
 
 // @f4 0x140e69a80
-namespace ns_QueuedDialogueType_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -8087,16 +8074,13 @@ extern "C" TargetStruct* QueuedDialogueType_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_QueuedDialogueType_ctor
 
 // @f4 0x140e69aa0
-namespace ns_RandomDialogueFunctor_ctor {
 Pointer* RandomDialogueFunctor_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_RandomDialogueFunctor_ctor
 
 // @f4 0x140e69ab0
 namespace ns_RandomDialogueStoryEventProcessor_ctor {
@@ -8181,7 +8165,6 @@ StandardDetectionListener* StandardDetectionListener_ctor(StandardDetectionListe
 }   // namespace ns_StandardDetectionListener_ctor
 
 // @f4 0x140e69b20
-namespace ns_RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor {
 // A 32-bit value at +0x0 and an 8-bit value at +0x4.
 struct IntAndByte
 {
@@ -8198,7 +8181,6 @@ IntAndByte* IntAndByte::RandomDialogueStoryEventProcessor_VisitHighProcesses_cto
 	m_tag = a_tag;
 	return this;
 }
-}   // namespace ns_RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor
 
 // @f4 0x140e69b30
 namespace ns_BSPathfindingTemporary_PathingRequestCover_dtor {
@@ -8748,7 +8730,6 @@ RefCell42a* NiPointer_StandardDetectionListener_operator_assign(RefCell42a* self
 }   // namespace ns_NiPointer_StandardDetectionListener_operator_assign
 
 // @f4 0x140e6a930
-namespace ns_Movement_TypeData_operator_assign {
 // addr: 0x140e6a930
 // src: reasoned name -- memberwise copy of movement type data
 
@@ -8790,7 +8771,6 @@ TypeData& TypeData::Movement_TypeData_operator_assign(const TypeData& that)
     fFlightAngleGain = that.fFlightAngleGain;
     return *this;
 }
-}   // namespace ns_Movement_TypeData_operator_assign
 
 // @f4 0x140e6aaf0
 namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index {
@@ -8856,7 +8836,6 @@ TableEntry* EntryTable::BSTArray_PathingCoverLocation_BSScrapArrayAllocator_oper
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_operator_index
 
 // @f4 0x140e6ab20
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_operator_index {
 // name: inline/heap storage flag 0x80000000
 
 struct BSSimpleArray {
@@ -8876,74 +8855,57 @@ void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
     }
     return base + static_cast<size_t>(index) * 4;
 }
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_operator_index
 
 // @f4 0x140e6ab40
-namespace ns_NiPointer_ActorKnowledge_operator_cast_ActorKnowledge {
 __int64 NiPointer_ActorKnowledge_operator_cast_ActorKnowledge(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_ActorKnowledge_operator_cast_ActorKnowledge
 
 // @f4 0x140e6ab50
-namespace ns_NiPointer_operator_anonymous_namespace_StandardDetectionListener_ptr64 {
 __int64 NiPointer_operator_anonymous_namespace_StandardDetectionListener_ptr64(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_operator_anonymous_namespace_StandardDetectionListener_ptr64
 
 // @f4 0x140e6ab60
-namespace ns_BSTArrayConstIterator_operator_mul_AnimationSpeedInformationTypes {
 __int64 BSTArrayConstIterator_operator_mul_AnimationSpeedInformationTypes(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_operator_mul_AnimationSpeedInformationTypes
 
 // @f4 0x140e6ab70
-namespace ns_BSTArrayConstIterator_SubgraphIdentifier_operator_mul {
 __int64 BSTArrayConstIterator_SubgraphIdentifier_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_SubgraphIdentifier_operator_mul
 
 // @f4 0x140e6ab80
-namespace ns_BSTArrayIterator_QueuedDialogueType_operator_mul {
 __int64 BSTArrayIterator_QueuedDialogueType_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_QueuedDialogueType_operator_mul
 
 // @f4 0x140e6ab90
-namespace ns_BSTArrayIterator_operator_mul_AnimationSpeedInformationTypes {
 // Returns the pointer stored in the first slot of the object it is given.
 void* BSTArrayIterator_operator_mul_AnimationSpeedInformationTypes(void** object)
 {
     return *object;
 }
-}   // namespace ns_BSTArrayIterator_operator_mul_AnimationSpeedInformationTypes
 
 // @f4 0x140e6aba0
-namespace ns_BSTArrayIterator_AnimationSystemUtils_UtilsClipData_operator_mul {
 // Returns the pointer stored in the first slot of the object it is given.
 void* BSTArrayIterator_AnimationSystemUtils_UtilsClipData_operator_mul(void** object)
 {
     return *object;
 }
-}   // namespace ns_BSTArrayIterator_AnimationSystemUtils_UtilsClipData_operator_mul
 
 // @f4 0x140e6abb0
-namespace ns_BSTObjectArena_Iterator_operator_mul_AnimationSpeedInformationTypes {
 // Returns the pointer stored in the first slot of the object it is given.
 void* BSTObjectArena_Iterator_operator_mul_AnimationSpeedInformationTypes(void** object)
 {
     return *object;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_AnimationSpeedInformationTypes
 
 // @f4 0x140e6abc0
 namespace ns_BSTArrayConstIterator_operator_inc_AnimationSpeedInformationTypes {
@@ -9013,7 +8975,6 @@ int BSTAtomicValue_unsigned_int_operator_inc(RefCounted* object)
 }   // namespace ns_BSTAtomicValue_unsigned_int_operator_inc
 
 // @f4 0x140e6ac20
-namespace ns_BSTObjectArena_Iterator_operator_inc_AnimationSpeedInformationTypes {
 // A 16-byte item stored in a block list.
 struct BlockItem {
     uint64_t unk00;
@@ -9045,16 +9006,13 @@ BlockItemIterator* BlockItemIterator::BSTObjectArena_Iterator_operator_inc_Anima
     }
     return this;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_AnimationSpeedInformationTypes
 
 // @f4 0x140e6ac50
-namespace ns_BSTAtomicValue_unsigned_int_operator_dec {
 // src: reasoned - atomically decrements a 32-bit counter and returns its new value.
 long DecrementCounter(volatile long* counter)
 {
     return _InterlockedDecrement(counter);
 }
-}   // namespace ns_BSTAtomicValue_unsigned_int_operator_dec
 
 // @f4 0x140e6ac60
 namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call {
@@ -9753,7 +9711,6 @@ void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNod
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_AddTail
 
 // @f4 0x140e6bcc0
-namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -9770,7 +9727,6 @@ uint32_t BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_AddUninitialized(BhkN
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140e6bd00
 namespace ns_BSTArray_AddUninitialized_AnimationStateAdjustment {
@@ -9837,7 +9793,6 @@ uint32_t Array::BSTArray_AddUninitialized_SubgraphIdentifier()
 }   // namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier
 
 // @f4 0x140e6bdc0
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -9847,7 +9802,6 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
 }
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x140e6be00
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_AITimeStamp {
@@ -10371,7 +10325,6 @@ void BSTArray_DestructItems_AnimationSpeedInformationTypes(Owner* owner, uint32_
 }   // namespace ns_BSTArray_DestructItems_AnimationSpeedInformationTypes
 
 // @f4 0x140e6c4b0
-namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems {
 struct Item_140e6c4b0 {
     virtual void unk00(int flags);
     uint8_t unk08[0x68 - 8];
@@ -10391,17 +10344,14 @@ void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140
         ++item;
     }
 }
-}   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140e6c500
-namespace ns_DetectionListener_DetectionListenerAdded {
 class DetectionListener;
 
 // src: RTTI (slot 3 of DetectionListener's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void DetectionListener_DetectionListenerAdded(DetectionListener* object)
 {
 }
-}   // namespace ns_DetectionListener_DetectionListenerAdded
 
 // @f4 0x140e6c510
 namespace ns_StandardDetectionListener_DetectionListenerAdded {
@@ -10492,7 +10442,6 @@ int StandardDetectionListener_DetectionUpdated(void* context, Holder* holder)
 }   // namespace ns_StandardDetectionListener_DetectionUpdated
 
 // @f4 0x140e6c590
-namespace ns_AIProcess_PendingActorHeadData_DoOnTaskFinished {
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHeadPostLoad(void*, void*);
 
@@ -10500,10 +10449,8 @@ void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)
 {
     TaskQueueInterface_QueueActorHeadPostLoad(TaskQueueInterface_pInstance, apArg1);
 }
-}   // namespace ns_AIProcess_PendingActorHeadData_DoOnTaskFinished
 
 // @f4 0x140e6c5a0
-namespace ns_BSTObjectArena_End_AnimationSpeedInformationTypes {
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -10521,18 +10468,14 @@ Position PagedBuffer::BSTObjectArena_End_AnimationSpeedInformationTypes() const
         where = page->next->data;
     return Position(where, 0);
 }
-}   // namespace ns_BSTObjectArena_End_AnimationSpeedInformationTypes
 
 // @f4 0x140e6c5e0
-namespace ns_AIProcess_EndMoveMessage {
 // Does nothing (an empty override or callback).
 void AIProcess_EndMoveMessage()
 {
 }
-}   // namespace ns_AIProcess_EndMoveMessage
 
 // @f4 0x140e6c5f0
-namespace ns_TESPackage_FlyGetUseHeightOffset {
 struct Object_140e6c5f0
 {
     bool TESPackage_FlyGetUseHeightOffset() const;
@@ -10547,10 +10490,8 @@ bool Object_140e6c5f0::TESPackage_FlyGetUseHeightOffset() const
 {
     return flag;
 }
-}   // namespace ns_TESPackage_FlyGetUseHeightOffset
 
 // @f4 0x140e6c600
-namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt {
 // BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
 struct Object_140e6c600 {
@@ -10563,7 +10504,6 @@ uint64_t* Object_140e6c600::BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Ge
 {
     return &data[a_index];
 }
-}   // namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x140e6c610
 namespace ns_BSTHashMapBase_GetAt_BGSKeyword_AITimeStamp {
@@ -11030,25 +10970,20 @@ void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp
 
 // @f4 0x140e6ce00
-namespace ns_BSTObjectArena_PageEnd_AnimationSpeedInformationTypes {
 // src: reasoned - address of subobject at 0x100
 void* BSTObjectArena_PageEnd_AnimationSpeedInformationTypes(void* self)
 {
     return (char*)self + 0x100;
 }
-}   // namespace ns_BSTObjectArena_PageEnd_AnimationSpeedInformationTypes
 
 // @f4 0x140e6ce10
-namespace ns_BSTObjectArena_PageEndT_AnimationSpeedInformationTypes {
 // src: reasoned - address of subobject at 0x100
 void* BSTObjectArena_PageEndT_AnimationSpeedInformationTypes(void* self)
 {
     return (char*)self + 0x100;
 }
-}   // namespace ns_BSTObjectArena_PageEndT_AnimationSpeedInformationTypes
 
 // @f4 0x140e6d270
-namespace ns_RandomDialogueStoryEventProcessor_ProcessEvent {
 uint64_t ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -11071,7 +11006,6 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
     ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(value2, reinterpret_cast<uintptr_t>(&localState1));
     return 0;
 }
-}   // namespace ns_RandomDialogueStoryEventProcessor_ProcessEvent
 
 // @f4 0x140e6d370
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
@@ -11258,7 +11192,6 @@ void BSSimpleList_Crime_Remove(ListNode* list, void** itemPointer, NodeCallback 
 }   // namespace ns_BSSimpleList_Crime_Remove
 
 // @f4 0x140e6d840
-namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove {
 void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11276,7 +11209,6 @@ void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uin
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140e6d8a0
 namespace ns_BSTArray_Remove_ActorKnowledge {
@@ -12118,7 +12050,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProc
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High
 
 // @f4 0x142aa7f40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AIProcess_High {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -12126,10 +12057,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AIProcess_High
 
 // @f4 0x142aa7f50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AIProcess_High {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -12142,7 +12071,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AIProcess_High
 
 // @f4 0x142aa7fa0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High {
@@ -12445,14 +12373,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_High()
 }
 
 // @f4 0x142aa8200
-namespace ns_init_PendingLock {
 extern int PendingLock_uiLockCount;
 
 void init_PendingLock()
 {
     PendingLock_uiLockCount = 0;
 }
-}   // namespace ns_init_PendingLock
 
 // @f4 0x142aa8210
 namespace ns_init_PendingTrackStaticDataA {
@@ -12514,7 +12440,6 @@ int RegisterExitDestructor_RandomDialogueStoryEventProcessor()
 }   // namespace ns_init_eventProcessor
 
 // @f4 0x142aa8360
-namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess_High {
 // Ratio of two globals stored into a third global (leaf function).
 extern "C" {
 extern float real_3f800000;
@@ -12526,7 +12451,6 @@ void init_bhkConvert_fBS2HkScaleSC_AIProcess_High()
 {
     fBS2HkScaleSC_AIProcess_High = real_3f800000 / fHk2BSScaleSC_AIProcess_High;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess_High
 
 // @f4 0x142aa83f0
 namespace ns_init_fFlightLandingSearchStartDist {
@@ -12661,7 +12585,6 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess_High()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AIProcess_High
 
 // @f4 0x142bdf470
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -12676,7 +12599,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High
 
 // @f4 0x142bdf4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High {

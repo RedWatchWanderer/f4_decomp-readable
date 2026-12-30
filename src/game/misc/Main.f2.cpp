@@ -305,7 +305,6 @@ unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& ar
 }   // namespace ns_ArrayPartitionRecursive_BSPointerHandle_Actor
 
 // @f4 0x140d4d240
-namespace ns_MenuCursor_HasCursorConstraints {
 struct MenuCursor_HasCursorConstraints_Struct
 {
     uint8_t unk00[0x3c];
@@ -332,4 +331,3 @@ extern "C" bool MenuCursor_HasCursorConstraints(MenuCursor_HasCursorConstraints_
     }
     return true;
 }
-}   // namespace ns_MenuCursor_HasCursorConstraints

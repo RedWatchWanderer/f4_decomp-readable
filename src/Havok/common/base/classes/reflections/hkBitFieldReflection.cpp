@@ -27,11 +27,9 @@ void* hkOffsetBitField_staticClass()
 }
 
 // @f4 0x141de6510
-namespace ns_finishLoadedObjecthkBitField {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitField() {
 }
-}   // namespace ns_finishLoadedObjecthkBitField
 
 // @f4 0x141de6520
 namespace ns_cleanupLoadedObjecthkBitField {
@@ -107,11 +105,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
 // @f4 0x141de6610
-namespace ns_finishLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator() {
 }
-}   // namespace ns_finishLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
 // @f4 0x141de6620
 namespace ns_cleanupLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
@@ -195,11 +191,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
 // @f4 0x141de6710
-namespace ns_finishLoadedObjecthkOffsetBitField {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkOffsetBitField() {
 }
-}   // namespace ns_finishLoadedObjecthkOffsetBitField
 
 // @f4 0x141de6720
 namespace ns_cleanupLoadedObjecthkOffsetBitField {

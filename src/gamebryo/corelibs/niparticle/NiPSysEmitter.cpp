@@ -547,7 +547,6 @@ void* NiParticlesData_GetRadii(C* self)
 }   // namespace ns_NiParticlesData_GetRadii
 
 // @f4 0x141c63750
-namespace ns_NiParticlesData_GetSizes {
 struct C {
     long long unk00;
     long long unk08;
@@ -566,7 +565,6 @@ void* NiParticlesData_GetSizes(C* self)
 {
     return self->unk50;
 }
-}   // namespace ns_NiParticlesData_GetSizes
 
 // @f4 0x141c63760
 namespace ns_NiParticlesData_GetSubTextureOffsetCount {

@@ -311,7 +311,6 @@ void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer
 
 // @f4 0x141dab3c0
-namespace ns_BSClothUtils_BSInstantiationUtil_instantiate {
 void BSClothUtils_BSInstantiationUtil_instantiateTransformSet(void*);
 void hclInstantiationUtil_instantiateBuffers(void*);
 
@@ -320,7 +319,6 @@ void BSClothUtils_BSInstantiationUtil_instantiate(void* apArg1)
     hclInstantiationUtil_instantiateBuffers(apArg1);
     BSClothUtils_BSInstantiationUtil_instantiateTransformSet(apArg1);
 }
-}   // namespace ns_BSClothUtils_BSInstantiationUtil_instantiate
 
 // @f4 0x141dab720
 namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer {
@@ -1498,7 +1496,6 @@ void BSClothUtils_BSTransformSet_getDebugDisplayTransform(Source* source, Dest* 
 }   // namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform
 
 // @f4 0x141daf380
-namespace ns_BSClothUtils_BSTransformSet_GetRootTransform {
 extern char NiTransform_IDENTITY;  // the default entry
 
 // Returns the part at +0x70 of the object's current entry (index at +0x188 into the table at +0x88), or the default
@@ -1511,7 +1508,6 @@ char* BSClothUtils_BSTransformSet_GetRootTransform(const char* object)
     }
     return &NiTransform_IDENTITY;
 }
-}   // namespace ns_BSClothUtils_BSTransformSet_GetRootTransform
 
 // @f4 0x141daf3b0
 namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD {
@@ -4386,7 +4382,6 @@ void NiPoint3AArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141db2f70
-namespace ns_BSTObjectArena_Reserve_BSClothUtils {
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -4443,7 +4438,6 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0x28;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSClothUtils
 
 // @f4 0x141db3000
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize {
@@ -4922,7 +4916,6 @@ void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(TransformTrackerArr
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clear
 
 // @f4 0x141db3560
-namespace ns_hclTransformSetUsage_clear {
 // Counter array: pointer and length.
 struct CounterArray
 {
@@ -4971,7 +4964,6 @@ void StatisticsTable::hclTransformSetUsage_clear()
         slots[i].second.Clear();
     }
 }
-}   // namespace ns_hclTransformSetUsage_clear
 
 // @f4 0x141db35e0
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate {
@@ -5368,13 +5360,11 @@ int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const UnknownRecor
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize
 
 // @f4 0x141db3e10
-namespace ns_hkBitFieldBase_getStartBit {
 // Returns a null pointer.
 void *hkBitFieldBase_getStartBit()
 {
     return 0;
 }
-}   // namespace ns_hkBitFieldBase_getStartBit
 
 // @f4 0x141db3e20
 void hkMatrix4UtilAlgo_invert(void* apThis);

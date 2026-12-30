@@ -13,7 +13,6 @@
 #include "types/BSSubIndexTriShape.h"
 
 // @f4 0x1402afa50
-namespace ns_BGSDismembermentManager_DismemberState_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -83,4 +82,3 @@ public:
 BGSDismembermentManager::DismemberState::~DismemberState()
 {
 }
-}   // namespace ns_BGSDismembermentManager_DismemberState_dtor

@@ -100,7 +100,6 @@ namespace bnet {
 }   // namespace ns_bnet_AcquirableFreeLessHeap_ctor
 
 // @f4 0x142643850
-namespace ns_bnet_AcquirableFreeLessHeap_Allocate {
 struct HandlerSlot {
     void* vtable;
 };
@@ -116,10 +115,8 @@ void bnet_AcquirableFreeLessHeap_Allocate(DispatchState* state)
     Handler handler = static_cast<Handler>(state->handlerSlot->vtable);
     handler(reinterpret_cast<HandlerSlot*>(reinterpret_cast<char*>(state) + 8));
 }
-}   // namespace ns_bnet_AcquirableFreeLessHeap_Allocate
 
 // @f4 0x142643890
-namespace ns_bnet_AcquirableFreeLessHeap_Deallocate {
 class bnet_AcquirableFreeLessHeap_Deallocate_Interface
 {
 public:
@@ -140,4 +137,3 @@ void bnet_AcquirableFreeLessHeap_Deallocate_Owner::bnet_AcquirableFreeLessHeap_D
 {
     part.Run();
 }
-}   // namespace ns_bnet_AcquirableFreeLessHeap_Deallocate

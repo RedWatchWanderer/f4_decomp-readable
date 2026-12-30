@@ -184,7 +184,6 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 }   // namespace ns_HUDPlayerHealthMeter_ctor
 
 // @f4 0x140a818c0
-namespace ns_HUDPlayerHealthMeter_UpdateDisplayObject {
 void HUDMeter_UpdateDisplayObject(void*);
 void HUDPlayerHealthMeter_UpdateRadsBar(void*);
 
@@ -193,7 +192,6 @@ void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
     HUDPlayerHealthMeter_UpdateRadsBar(apArg1);
     HUDMeter_UpdateDisplayObject(apArg1);
 }
-}   // namespace ns_HUDPlayerHealthMeter_UpdateDisplayObject
 
 // @f4 0x140a818f0
 namespace ns_HUDPlayerHealthMeter_SetColor {
@@ -2190,7 +2188,6 @@ void BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(void* storage, 
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal
 
 // @f4 0x140a83880
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2204,7 +2201,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
 // @f4 0x140a838e0
 namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink {
@@ -2335,7 +2331,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPla
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter
 
 // @f4 0x142a805b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDPlayerHealthMeter {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2343,10 +2338,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDPlayerHealthMeter
 
 // @f4 0x142a805c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDPlayerHealthMeter {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2359,7 +2352,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDPlayerHealthMeter
 
 // @f4 0x142a80610
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHealthMeter {
@@ -2416,7 +2408,6 @@ void init_DEG_1_HUDPlayerHealthMeter()
 }   // namespace ns_init_DEG_1_HUDPlayerHealthMeter
 
 // @f4 0x142a80680
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPlayerHealthMeter {
 extern unsigned char EmptyIdentifierSC_HUDPlayerHealthMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2424,7 +2415,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPlayerHealthMeter()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDPlayerHealthMeter, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPlayerHealthMeter
 
 // @f4 0x142a80690
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDPlayerHealthMeter {
@@ -2502,7 +2492,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDPlayerHealthMeter()
 }
 
 // @f4 0x142bca880
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2517,7 +2506,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter
 
 // @f4 0x142bca8e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHealthMeter {

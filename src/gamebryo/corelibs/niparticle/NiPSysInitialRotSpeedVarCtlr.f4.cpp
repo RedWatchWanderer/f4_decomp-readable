@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c74b80
-namespace ns_NiPSysInitialRotSpeedVarCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysInitialRotSpeedVarCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysInitialRotSpeedVarCtlr_CreateObject

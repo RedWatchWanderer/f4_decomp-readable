@@ -232,14 +232,12 @@ UniquePtr<BaseCallback> UgcUploadRequest<UploadCallback>::ApplyResponse(HttpResp
 }   // namespace ns_bnet_UgcUploadRequest_ApplyResponse
 
 // @f4 0x1426286e0
-namespace ns_bnet_UgcUploadRequest_GetBody {
 struct Obj {
     char m_pad_0x0[0x22668];
     void* m_value;
 };
 
 void* bnet_UgcUploadRequest_GetBody(Obj* self) { return self->m_value; }
-}   // namespace ns_bnet_UgcUploadRequest_GetBody
 
 // @f4 0x142628700
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.

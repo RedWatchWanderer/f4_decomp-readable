@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1413a4f60
-namespace ns_GameScript_BindAlchemyItemToScript {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
 extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
@@ -173,4 +172,3 @@ namespace GameScript
 		apVM->BindNativeMethod(new BSScript::NativeFunction0<AlchemyItem, bool>("IsHostile", "Potion", GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile));
 	}
 }
-}   // namespace ns_GameScript_BindAlchemyItemToScript

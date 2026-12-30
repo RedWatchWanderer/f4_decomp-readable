@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1426c8150
-namespace ns_bnet_GameAccountExternalLinkRequest_ctor {
 struct CbBase;
 struct WRef { void* p; };
 struct ErrorText { char* data; size_t length; char local[16]; };
@@ -85,10 +84,8 @@ LocalGameAccountExternalLinkRequest::LocalGameAccountExternalLinkRequest(const v
     }
 }
 }
-}   // namespace ns_bnet_GameAccountExternalLinkRequest_ctor
 
 // @f4 0x1426c8340
-namespace ns_bnet_GameAccountExternalLinkRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -114,4 +111,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_GameAccountExternalLinkRequest_dtor

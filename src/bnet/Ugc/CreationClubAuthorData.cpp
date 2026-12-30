@@ -8,7 +8,6 @@
 #include <vector>
 
 // @f4 0x14262bdc0
-namespace ns_bnet_Ugc_CreationClubAuthorData_ctor {
 namespace bnet {
 namespace _impl {
 
@@ -75,10 +74,8 @@ MetadataValue::MetadataValue(const MetadataValue& source)
     : first(source.first), second(source.second), third(source.third), type(source.type)
 {
 }
-}   // namespace ns_bnet_Ugc_CreationClubAuthorData_ctor
 
 // @f4 0x14262c960
-namespace ns_bnet_Ugc_CreationClubAuthorData_dtor {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
 struct bnet_Ugc_CreationClubAuthorData_dtor_Struct
@@ -136,4 +133,3 @@ extern "C" void bnet_Ugc_CreationClubAuthorData_dtor(bnet_Ugc_CreationClubAuthor
         self->unk10 = 0;
     }
 }
-}   // namespace ns_bnet_Ugc_CreationClubAuthorData_dtor

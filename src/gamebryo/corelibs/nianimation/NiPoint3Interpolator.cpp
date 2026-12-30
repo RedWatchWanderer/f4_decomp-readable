@@ -452,14 +452,11 @@ unsigned int NiPoint3Interpolator_GetKeyChannelCount(const NiPoint3Interpolator*
 }
 
 // @f4 0x141c42f40
-namespace ns_NiPoint3Interpolator_GetKeyCount {
 struct Inner28 { uint64_t pad[2]; uint32_t v; };
 struct Outer28 { uint64_t pad[5]; Inner28* inner; };
 uint32_t NiPoint3Interpolator_GetKeyCount(const Outer28* o) { Inner28* p = o->inner; if (!p) return 0; return p->v; }
-}   // namespace ns_NiPoint3Interpolator_GetKeyCount
 
 // @f4 0x141c42f60
-namespace ns_NiPoint3Interpolator_GetKeyType {
 struct LinkedData
 {
 	unsigned long long m_unk00;
@@ -487,7 +484,6 @@ unsigned int DataOwner::NiPoint3Interpolator_GetKeyType()
 		return 0;
 	return m_data->m_value;
 }
-}   // namespace ns_NiPoint3Interpolator_GetKeyType
 
 // @f4 0x141c42f80
 class NiPoint3Interpolator;
@@ -498,11 +494,9 @@ unsigned int NiPoint3Interpolator_GetKeyContent(const NiPoint3Interpolator*)
 }
 
 // @f4 0x141c42f90
-namespace ns_NiPoint3Interpolator_GetKeyArray {
 struct Inner28b { uint64_t pad[3]; void* v; };
 struct Outer28b { uint64_t pad[5]; Inner28b* inner; };
 void* NiPoint3Interpolator_GetKeyArray(const Outer28b* o) { Inner28b* p = o->inner; if (!p) return 0; return p->v; }
-}   // namespace ns_NiPoint3Interpolator_GetKeyArray
 
 // @f4 0x141c42fb0
 namespace ns_NiPoint3Interpolator_GetKeyStride {
@@ -545,7 +539,6 @@ bool NiPoint3Interpolator::GetPoint3Valid() const {
 }   // namespace ns_NiPoint3Interpolator_GetKeyStride
 
 // @f4 0x141c43150
-namespace ns_NiPoint3Interpolator_GuaranteeTimeRange {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -559,7 +552,6 @@ void UpdateOptionalData(Record* record, float first, float second)
     if (record->data)
         NiPosData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
 }
-}   // namespace ns_NiPoint3Interpolator_GuaranteeTimeRange
 
 // @f4 0x141c43230
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -665,7 +657,6 @@ const NiRTTI* NiPoint3Interpolator::GetRTTI() const
 }   // namespace ns_NiPoint3Interpolator_GetRTTI
 
 // @f4 0x141c43320
-namespace ns_NiPoint3Interpolator_SetPoint3Data {
 struct RefObject {
     void* vtable;
     long refCount;
@@ -691,7 +682,6 @@ void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* incoming)
         }
     }
 }
-}   // namespace ns_NiPoint3Interpolator_SetPoint3Data
 
 // @f4 0x141c43350
 void NiInterpolator_Update();

@@ -242,7 +242,6 @@ void hkbNullPhysicsInterface_disableRigidBodyCollisionImpl() {
 }
 
 // @f4 0x141f51a90
-namespace ns_hkbNullPhysicsInterface_getRigidBodyPropertyImpl {
 struct Object;
 
 struct Object
@@ -256,7 +255,6 @@ Object* hkbNullPhysicsInterface_getRigidBodyPropertyImpl(void* apArg1, Object* a
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkbNullPhysicsInterface_getRigidBodyPropertyImpl
 
 // @f4 0x141f51ab0
 // Empty stub: returns immediately without touching any state.

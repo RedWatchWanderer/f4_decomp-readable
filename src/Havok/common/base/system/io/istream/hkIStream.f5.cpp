@@ -4,7 +4,6 @@
 #include "types/hkStreamReader.h"
 
 // @f4 0x1417c9aa0
-namespace ns_hkIstream_operator_shr_hkStringBuf {
 
 class hkIstream : public hkReferencedObject
 {
@@ -47,4 +46,3 @@ hkIstream& hkIstream::operator>>(hkStringBuf& str)
     arr.pushBack('\0');
     return *this;
 }
-}   // namespace ns_hkIstream_operator_shr_hkStringBuf

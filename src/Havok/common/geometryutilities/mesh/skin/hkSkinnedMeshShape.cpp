@@ -1435,7 +1435,6 @@ int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(IntArray* array, void*
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne
 
 // @f4 0x141f59350
-namespace ns_hkArrayBase_hkMeshShape_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -1469,7 +1468,6 @@ LocalHashSlot* hkArrayBase_hkMeshShape_reserve(LocalHashTable* table, LocalHashS
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkMeshShape_reserve
 
 // @f4 0x141f593a0
 namespace ns_hkArrayBase_hkMeshShape_setSize {
@@ -1777,7 +1775,6 @@ int32_t* hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne(L
 }   // namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141f59800
-namespace ns_hkSkinnedMeshShape_getName {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1787,7 +1784,6 @@ public:
 int BGSActionData::hkSkinnedMeshShape_getName() {
     return 0;
 }
-}   // namespace ns_hkSkinnedMeshShape_getName
 
 // @f4 0x141f59810
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize {

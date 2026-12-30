@@ -12,7 +12,6 @@
 
 // @f4 0x1414101d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_GameScript_mem_ObjectReference_SplineTranslateToRefNode {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 extern const char str_Failed_to_setup_moving_reference_because[];
@@ -112,5 +111,4 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
 }
 }
 }
-}   // namespace ns_GameScript_mem_ObjectReference_SplineTranslateToRefNode
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

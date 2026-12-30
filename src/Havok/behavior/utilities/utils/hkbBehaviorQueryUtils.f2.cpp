@@ -4,7 +4,6 @@
 #include "types/hkaAnimationBinding.h"
 
 // @f4 0x141a801e0
-namespace ns_hkbBehaviorQueryUtils_isClipInRange {
 class hkbNode {
 public:
     uint8_t pad_00[0x88];
@@ -169,4 +168,3 @@ bool hkbBehaviorQueryUtils::isClipInRange(
 
     return defaultValue;
 }
-}   // namespace ns_hkbBehaviorQueryUtils_isClipInRange

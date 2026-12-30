@@ -5,7 +5,6 @@
 #include "shared/BShkNonTransformController.h"
 
 // @f4 0x142a519b0
-namespace ns_init_registerPhonemeController {
 // A pooled, case-insensitive string handle.  src: modding community
 class BSFixedString {
 public:
@@ -80,4 +79,3 @@ void init_registerPhonemeController() {
     ConstructCreator(registerPhonemeController, BSFixedString("hkPhoneme"));
     atexit_atonexit(atexit_registerPhonemeController);
 }
-}   // namespace ns_init_registerPhonemeController

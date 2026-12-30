@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x1425afbb0
-namespace ns_bnet_JobProcessorCollection_dtor {
 // src: reasoned name 0x1425afbb0
 
 namespace bnet {
@@ -58,7 +57,6 @@ public:
 JobQueueHolder::~JobQueueHolder()
 {
 }
-}   // namespace ns_bnet_JobProcessorCollection_dtor
 
 // @f4 0x1425f9a90
 extern void* bnet_JobProcessorCollection_vftable_Job[];
@@ -74,7 +72,6 @@ void** bnet_JobProcessorCollection_ctor(void** apThis)
 }
 
 // @f4 0x1425fac00
-namespace ns_bnet_JobProcessorCollection_DoIsCompleted {
 struct Guard;
 struct Record { unsigned __int64 field00; unsigned __int64 field08; unsigned int field10; long count; };
 extern void bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Record*,Guard*);
@@ -86,10 +83,8 @@ bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
  { Guard guard(object); result=bnet_detail_Composite_DoIsCompleted(object); }
  return result && _InterlockedOr(&object->count,0) != 0;
 }
-}   // namespace ns_bnet_JobProcessorCollection_DoIsCompleted
 
 // @f4 0x1425fae10
-namespace ns_bnet_JobProcessorCollection_HasOpenJobs {
 // The part of an object's virtual table this routine reaches.  src: reasoned name
 struct Vtbl
 {
@@ -116,4 +111,3 @@ bool bnet_JobProcessorCollection_HasOpenJobs(Self* self)
     size_t value = ((Vtbl*)*(void**)obj)->m_pfn28(obj);
     return (value + offset) != 0;
 }
-}   // namespace ns_bnet_JobProcessorCollection_HasOpenJobs

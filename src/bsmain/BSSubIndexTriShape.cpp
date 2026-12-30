@@ -12,7 +12,6 @@
 #include "fields/BSSubIndexTriShape.h"
 
 // @f4 0x141cd4c90
-namespace ns_BSSubIndexTriShape_CopyMembers {
 uint64_t BSTriShape_CopyMembers();
 uint64_t NiObject_Clone(uint64_t);
 struct InterlockedWord4At8 {
@@ -52,7 +51,6 @@ uint64_t BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
         return callResult281;
     }
 }
-}   // namespace ns_BSSubIndexTriShape_CopyMembers
 
 // @f4 0x141cd4cf0
 namespace ns_BSSubIndexTriShape_LoadBinary {
@@ -1019,7 +1017,6 @@ void* BSGeometrySegmentData_QSharedData(void* self)
 }
 
 // @f4 0x141cd58c0
-namespace ns_BSSubIndexTriShape_SetSegmentData {
 struct RefCountedObject
 {
     void* vtable;
@@ -1056,7 +1053,6 @@ extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCou
         }
     }
 }
-}   // namespace ns_BSSubIndexTriShape_SetSegmentData
 
 // @f4 0x141cd5900
 namespace ns_BSSegmentDataStorage_Tag {

@@ -45,7 +45,6 @@ extern "C" void* PathingRequestSafeStraightLine_ctor_2(void* self, void* other)
 }   // namespace ns_PathingRequestSafeStraightLine_ctor_2
 
 // @f4 0x140798680
-namespace ns_PathingRequestSafeStraightLine_operator_assign {
 struct Virtual3
 {
 	virtual void F0();
@@ -58,7 +57,6 @@ void* PathingRequestSafeStraightLine_operator_assign(void* apOut, Virtual3* apOb
 	apObject->F2(apOut);
 	return apOut;
 }
-}   // namespace ns_PathingRequestSafeStraightLine_operator_assign
 
 // @f4 0x1407986b0
 namespace ns_PathingRequestSafeStraightLine_CopyTo {
@@ -123,7 +121,6 @@ int PathingRequestSafeStraightLine_GetClassType()
 }   // namespace ns_PathingRequestSafeStraightLine_GetClassType
 
 // @f4 0x140798770
-namespace ns_PathingRequestSafeStraightLine_Write {
 void PathingRequest_Write();
 
 void PathingRequestSafeStraightLine_Write(void)
@@ -131,10 +128,8 @@ void PathingRequestSafeStraightLine_Write(void)
     PathingRequest_Write();
     return;
 }
-}   // namespace ns_PathingRequestSafeStraightLine_Write
 
 // @f4 0x140798780
-namespace ns_PathingRequestSafeStraightLine_Read {
 void PathingRequest_Read();
 
 void PathingRequestSafeStraightLine_Read(void)
@@ -142,7 +137,6 @@ void PathingRequestSafeStraightLine_Read(void)
     PathingRequest_Read();
     return;
 }
-}   // namespace ns_PathingRequestSafeStraightLine_Read
 
 // @f4 0x140798790
 namespace ns_AutoRegisterCreator_ctor_PathingRequestSafeStraightLine {
@@ -503,7 +497,6 @@ Result1* BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Creat
 
 // @f4 0x140798b80
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -514,7 +507,6 @@ void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRe
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140798ba0

@@ -521,7 +521,6 @@ HRESULT DirectX_DecodeTGAHeader(const void* pSource, size_t size, TexMetadata& m
 }   // namespace ns_DirectX_DecodeTGAHeader
 
 // @f4 0x141d3c2d0
-namespace ns_DirectX_SetAlphaChannelToOpaque {
 // Clears each element of a typed array in place, using the element-type
 // descriptor to choose the fill pattern.  src: reasoned name (in-place reset).
 struct TypedArrayStorage {
@@ -551,7 +550,6 @@ extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* array)
     }
     return 0;
 }
-}   // namespace ns_DirectX_SetAlphaChannelToOpaque
 
 // @f4 0x141d3c360
 namespace ns_DirectX_UncompressPixels {

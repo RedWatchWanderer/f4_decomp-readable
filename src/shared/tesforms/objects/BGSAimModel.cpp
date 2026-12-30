@@ -541,7 +541,6 @@ void BGSAimModel::BGSAimModel_Copy(TESForm* a_source)
 }   // namespace ns_BGSAimModel_Copy
 
 // @f4 0x1402e4dd0
-namespace ns_BGSAimModel_Data_ctor {
 struct TuningParameters_1402e4dd0 {
     float unk00;
     float unk04;
@@ -581,10 +580,8 @@ TuningParameters_1402e4dd0* BGSAimModel_Data_ctor(TuningParameters_1402e4dd0* pa
     params->unk3c = 1.0f;
     return params;
 }
-}   // namespace ns_BGSAimModel_Data_ctor
 
 // @f4 0x1402e4e50
-namespace ns_BGSAimModel_Data_ctor_2 {
 struct Copy64
 {
     int unk00;
@@ -610,10 +607,8 @@ Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* src)
     *dst = *src;
     return dst;
 }
-}   // namespace ns_BGSAimModel_Data_ctor_2
 
 // @f4 0x1402e4ec0
-namespace ns_BGSAimModel_Data_operator_assign {
 // A 4x4 block of floats copied member by member.
 struct Matrix4 {
     float m00, m01, m02, m03;
@@ -645,7 +640,6 @@ Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& other)
     m33 = other.m33;
     return this;
 }
-}   // namespace ns_BGSAimModel_Data_operator_assign
 
 // @f4 0x1402e4f30
 namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data {
@@ -876,7 +870,6 @@ ENUM_FORM_ID GetBGSAimModelFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormID
 
 // @f4 0x1402e51c0
-namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -885,7 +878,6 @@ struct UnkObject {
 void* ConcreteFormFactory_BGSAimModel_141_GetFormName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormName
 
 // @f4 0x1402e51d0
 namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectCategory {
@@ -900,7 +892,6 @@ OBJECT_CATEGORY_TYPE GetBGSAimModelFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectCategory
 
 // @f4 0x1402e51e0
-namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectName {
 struct Object
 {
     uint8_t unk00[0x8];
@@ -912,7 +903,6 @@ uint64_t ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectName(const Obj
 {
     return object->value;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectName
 
 // @f4 0x1402e51f0
 namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectType {

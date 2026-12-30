@@ -8,7 +8,6 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141613660
-namespace ns_BSTArray_ConstructItems_AnimBoundDataTemp {
 class BSFixedString;
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
@@ -82,4 +81,3 @@ void BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::ConstructItems<
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) AnimBoundDataTemp(aP0, aP1, aP2, aP3, aP4);
 }
-}   // namespace ns_BSTArray_ConstructItems_AnimBoundDataTemp

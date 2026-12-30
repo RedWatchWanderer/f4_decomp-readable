@@ -437,7 +437,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(Stream* a
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController
 
 // @f4 0x141c3c720
-namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLightColorController {
 
 // src: RTTI (class key)
 
@@ -487,7 +486,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiLightColorController>>(NiBinaryStre
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiLightColorController>);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLightColorController
 
 // @f4 0x141c3c740
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController {
@@ -657,7 +655,6 @@ const NiRTTI* NiLightColorController::GetRTTI() const
 }   // namespace ns_NiLightColorController_GetRTTI
 
 // @f4 0x141c3c8c0
-namespace ns_NiLightColorController_SetAmbient {
 // An object with 16-bit flags at +0x50.  src: reasoned name
 struct Flags {
     char unknown000[0x50];
@@ -674,7 +671,6 @@ void Flags::NiLightColorController_SetAmbient(bool on)
     else
         bits &= ~0x1;
 }
-}   // namespace ns_NiLightColorController_SetAmbient
 
 // @f4 0x141c3c8e0
 // src: REASONED sets or clears the bits selected by the caller.
@@ -687,7 +683,6 @@ void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
 }
 
 // @f4 0x141c3c900
-namespace ns_NiLightColorController_SetBit {
 // An object carrying a word of option bits.  src: reasoned name
 struct FlaggedObject {
     unsigned char unknown00[0x50];
@@ -702,7 +697,6 @@ void FlaggedObject_SetBits(FlaggedObject* self, bool aSet, uint16_t aBits)
     else
         self->flags &= ~aBits;
 }
-}   // namespace ns_NiLightColorController_SetBit
 
 // @f4 0x142af1880
 struct TypeRegistration;

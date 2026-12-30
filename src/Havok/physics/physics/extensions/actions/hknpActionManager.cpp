@@ -691,7 +691,6 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hknpAction<hkRefPtr<hkR
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpAction
 
 // @f4 0x1414d5c30
-namespace ns_hkAlgorithm_quickSort_unsigned_int_hkAlgorithm_less_unsigned_int {
 // src: reasoned; a one-byte functor passed by value (like an STL predicate)
 struct Predicate {
     bool flag;
@@ -706,10 +705,8 @@ void hkAlgorithm_quickSort_unsigned_int_hkAlgorithm_less_unsigned_int(void* item
         hkAlgorithm_quickSortRecursive_uint_less(items, 0, count - 1, predicate);
     }
 }
-}   // namespace ns_hkAlgorithm_quickSort_unsigned_int_hkAlgorithm_less_unsigned_int
 
 // @f4 0x1414d5c50
-namespace ns_hkAlgorithm_quickSortRecursive_uint_less {
 namespace hkAlgorithm
 {
     template<typename T>
@@ -773,7 +770,6 @@ namespace hkAlgorithm
 
     template void quickSortRecursive<unsigned int, less<unsigned int> >(unsigned int* pArr, int d, int h, less<unsigned int> cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_uint_less
 
 // @f4 0x1414d5d20
 namespace ns_hkSignal1_subscribe_hknpActionManagerEx {
@@ -1611,7 +1607,6 @@ void* hkSignal2_MemberSlot_scalar_deleting_dtor_hknpBodyId_hknpActionManagerEx(h
 }   // namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_hknpBodyId_hknpActionManagerEx
 
 // @f4 0x1414d6790
-namespace ns_hkRefPtr_hknpAction_scalar_deleting_dtor {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -1628,7 +1623,6 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
     object = 0;
     return *this;
 }
-}   // namespace ns_hkRefPtr_hknpAction_scalar_deleting_dtor
 
 // @f4 0x1414d6800
 namespace ns_hkSignal1_Slot_scalar_deleting_dtor_hknpWorld {

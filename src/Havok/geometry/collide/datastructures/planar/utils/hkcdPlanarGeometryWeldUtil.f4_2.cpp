@@ -7,7 +7,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 // @f4 0x141ffd2e0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
-namespace ns_hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets {
 #define hkVector4Comparison_maskToFirstIndex hkVector4Comparison_maskToFirstIndex_2
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil
@@ -123,6 +122,5 @@ void hkcdPlanarGeometryWeldUtil::computeMappingBetweenPlaneSets(
             remapTableOut[indexA] = invalidPlaneValue;
     }
 }
-}   // namespace ns_hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToFirstIndex")

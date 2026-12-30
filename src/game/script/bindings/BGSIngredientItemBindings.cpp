@@ -12,7 +12,6 @@
 #include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413ced10
-namespace ns_GameScript_BindIngredientItemTypeToScript {
 // src: STRING "Ingredient" (the script object type name it passes); reasoned name. It forwards the type id 0x21 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindIngredientItemTypeToScript(void** owner)
@@ -21,7 +20,6 @@ void GameScript_BindIngredientItemTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x21, "Ingredient");
 }
-}   // namespace ns_GameScript_BindIngredientItemTypeToScript
 
 // @f4 0x1413ced30
 namespace ns_GameScript_BindIngredientItemToScript {
@@ -923,7 +921,6 @@ bool BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub(Attached1
 }   // namespace ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub
 
 // @f4 0x1413cfac0
-namespace ns_BSScript_SelfTraits_IngredientItem_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_IngredientItem_IsValid();
@@ -935,7 +932,6 @@ bool NiObject::BSScript_SelfTraits_IngredientItem_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_IngredientItem_IsValid
 
 // @f4 0x1413cfad0
 namespace ns_BSScript_NativeFunction0_IngredientItem_unsigned_int_MarshallAndDispatch {

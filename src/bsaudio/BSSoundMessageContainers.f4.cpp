@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141aee6c0
-namespace ns_SoundMessageList_Clear {
 // src: Gamebryo (NiPointer)
 template <class T>
 class NiPointer
@@ -99,4 +98,3 @@ void SoundMessageList::Clear()
     }
     pTail = 0;
 }
-}   // namespace ns_SoundMessageList_Clear

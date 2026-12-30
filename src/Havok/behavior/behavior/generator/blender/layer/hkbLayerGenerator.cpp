@@ -896,7 +896,6 @@ void hkArrayBase<hkbLayer*>::_setSize(hkMemoryAllocator& alloc, int n, hkbLayer*
 }   // namespace ns_hkArrayBase_hkbLayer_setSize
 
 // @f4 0x141eec410
-namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_setSize {
 // src: PDB 1.10.155
 
 
@@ -926,7 +925,6 @@ void hkArrayBase_hkbLayerGenerator_LayerInternalState_setSize(hkArrayBase_hkbLay
     }
     thisPtr->m_size = n;
 }
-}   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_setSize
 
 // @f4 0x141eec4a0
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_clearAndDeallocate {

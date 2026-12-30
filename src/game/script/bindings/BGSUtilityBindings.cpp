@@ -4631,7 +4631,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ac92e720_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_ac92e720
 
 // @f4 0x141457080
-namespace ns_std_Func_impl_Target_type_lambda_322960b9 {
 // src: reasoned name
 
 extern unsigned char lambda_322960b9_RTTI_Type_Descriptor[];
@@ -4640,7 +4639,6 @@ void* std_Func_impl_Target_type_lambda_322960b9()
 {
     return lambda_322960b9_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_322960b9
 
 // @f4 0x141457090
 namespace ns_std_Func_impl_Target_type_lambda_ac92e720 {

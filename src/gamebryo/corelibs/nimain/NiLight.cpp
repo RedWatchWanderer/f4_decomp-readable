@@ -148,7 +148,6 @@ void LoadBinary(NiLightStreamView* light, PairStream& stream)
 }   // namespace ns_NiLight_LoadBinary
 
 // @f4 0x141bb5930
-namespace ns_NiLight_LinkObject {
 void NiAVObject_LinkObject();
 
 void NiLight_LinkObject(void)
@@ -156,7 +155,6 @@ void NiLight_LinkObject(void)
     NiAVObject_LinkObject();
     return;
 }
-}   // namespace ns_NiLight_LinkObject
 
 // @f4 0x141bb5940
 void NiAVObject_RegisterStreamables();
@@ -309,14 +307,12 @@ void NiLight_dtor(Obj* self) { self->m_value = &NiLight_vftable; NiAVObject_dtor
 }   // namespace ns_NiLight_dtor
 
 // @f4 0x141bb5e30
-namespace ns_NiLight_IsLight {
 class NiPointLight;
 
 NiPointLight* NiLight_IsLight(NiPointLight* self)
 {
     return self;
 }
-}   // namespace ns_NiLight_IsLight
 
 // @f4 0x141bb5e40
 // Copies the tracked counter into this cell and returns the cell.

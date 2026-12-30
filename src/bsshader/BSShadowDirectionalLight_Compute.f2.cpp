@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14286d950
-namespace ns_BSShadowDirectionalLight_Compute_InitSDM {
 class BSIStream;
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -71,4 +70,3 @@ void BSShadowDirectionalLight_Compute::InitSDM(BSIStream *apStream) {
            uiHeight / 40 == (uiHeight + 39) / 40)
     BSShadowDirectionalLight_Compute_uitechniquebase = 7;
 }
-}   // namespace ns_BSShadowDirectionalLight_Compute_InitSDM

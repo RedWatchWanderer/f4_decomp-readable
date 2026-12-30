@@ -978,7 +978,6 @@ done:
 }   // namespace ns_Workshop_WorkshopCanScrapRef
 
 // @f4 0x1401f4b90
-namespace ns_Workshop_CollectScrapRewards {
 uint64_t Workshop_FreeBuild();
 uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uint64_t);
 
@@ -993,7 +992,6 @@ uint64_t Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
     const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
-}   // namespace ns_Workshop_CollectScrapRewards
 
 // @f4 0x1401f4bd0
 namespace ns_Workshop_IsScrappingBlocked {
@@ -1418,7 +1416,6 @@ void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* object, DispatchSou
 }
 
 // @f4 0x1401fb040
-namespace ns_Workshop_IsTurret_2 {
 struct Ref
 {
     uint8_t unk00[0x1a];
@@ -1439,7 +1436,6 @@ Ref* Workshop_IsTurret_2(Ref* object)
     }
     return 0;
 }
-}   // namespace ns_Workshop_IsTurret_2
 
 // @f4 0x1401fb0a0
 namespace ns_Workshop_IsDamagedTurret {
@@ -3007,7 +3003,6 @@ int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(Reference* re
 }   // namespace ns_Workshop_lambda_3f2169cc_operator_call
 
 // @f4 0x140212f10
-namespace ns_Workshop_lambda_1b331e43_operator_call {
 struct PackageForm {
     void* GetLinked() const { return (flags & 1) ? 0 : linked; }
 
@@ -3031,7 +3026,6 @@ uint32_t Workshop_lambda_1b331e43_operator_call(MatchContext* context, PackageFo
     }
     return 1;
 }
-}   // namespace ns_Workshop_lambda_1b331e43_operator_call
 
 // @f4 0x140212f80
 namespace ns_Workshop_lambda_36dd993d_operator_call {
@@ -3053,7 +3047,6 @@ int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arg, int flag)
 }   // namespace ns_Workshop_lambda_36dd993d_operator_call
 
 // @f4 0x140212fb0
-namespace ns_Workshop_FindAndRemoveHolotapeFromTerminal {
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
@@ -3152,7 +3145,6 @@ extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
         TESObjectREFR_AddInventoryItem(pPlayer_2, found, &extra, 1, 0, 0, 0);
     }
 }
-}   // namespace ns_Workshop_FindAndRemoveHolotapeFromTerminal
 
 // @f4 0x1402190a0
 namespace ns_Workshop_lambda_e8f54d4d_operator_call {
@@ -3188,7 +3180,6 @@ extern "C" int32_t Workshop_lambda_d513ff40_operator_call(void** self, void* arg
 }   // namespace ns_Workshop_lambda_d513ff40_operator_call
 
 // @f4 0x140219a50
-namespace ns_Workshop_lambda_292d6e88_operator_call {
 uint64_t ExtraDataList_IsPowerLink(uint64_t, uint32_t);
 uint64_t ExtraDataList_AddPowerLink(uint64_t, uint64_t, uint32_t);
 class DispatchInterface_56 {
@@ -3234,7 +3225,6 @@ void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)
         }
     }
 }
-}   // namespace ns_Workshop_lambda_292d6e88_operator_call
 
 // @f4 0x140219ae0
 namespace ns_Workshop_lambda_f78f5459_operator_call {

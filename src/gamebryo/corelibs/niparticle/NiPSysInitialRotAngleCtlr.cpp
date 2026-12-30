@@ -129,7 +129,6 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c74180
-namespace ns_NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysRotationModifier_ms_RTTI[];
 
 struct RTTI {
@@ -182,7 +181,6 @@ bool NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     }
     return false;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c74220
 namespace ns_NiPSysInitialRotAngleCtlr_GetTargetFloatValue {
@@ -302,7 +300,6 @@ const NiRTTI* NiPSysInitialRotAngleCtlr::GetRTTI() const
 }   // namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI
 
 // @f4 0x141c742e0
-namespace ns_NiPSysRotationModifier_SetInitialRotAngle {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float value;
@@ -313,7 +310,6 @@ void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiPSysRotationModifier_SetInitialRotAngle
 
 // @f4 0x142af3860
 struct TypeRegistration;

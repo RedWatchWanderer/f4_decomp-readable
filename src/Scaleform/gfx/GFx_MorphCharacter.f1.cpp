@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142320070
-namespace ns_Scaleform_GFx_MorphCharacterDef_GetBoundsLocal {
 // src: PC_PDB_2019 0x142320070
 namespace Scaleform { namespace Render {
 
@@ -59,4 +58,3 @@ Render::Rect<float> MorphCharacterDef::GetBoundsLocal(float morphRatio) const
 }
 
 } }
-}   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetBoundsLocal

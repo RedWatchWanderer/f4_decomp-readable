@@ -8,7 +8,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428a8ad0
-namespace ns_Umbra_Tag_dtor {
 // The object whose 32-bit value at +4 is written back.
 struct Target
 {
@@ -31,4 +30,3 @@ void PendingValue::Umbra_Tag_dtor()
 	if (m_target)
 		m_target->m_value = m_value;
 }
-}   // namespace ns_Umbra_Tag_dtor

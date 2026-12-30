@@ -97,7 +97,6 @@ bool Explosion_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }   // namespace ns_Explosion_lambda_4b841932_operator_call
 
 // @f4 0x140fa9c10
-namespace ns_Explosion_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -121,7 +120,6 @@ int Explosion_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_Explosion_lambda_b4f61d57_operator_call
 
 // @f4 0x140fa9c70
 namespace ns_Explosion_lambda_8070c6ed_operator_call {
@@ -312,7 +310,6 @@ void HandleValueTable::Explosion_Manager_AddTransientRef(HandleSource* a_source,
 }   // namespace ns_Explosion_Manager_AddTransientRef
 
 // @f4 0x140faa140
-namespace ns_Explosion_Manager_Update {
 extern float appTimer_fDelta;
 void Explosion_Manager_Update_float(void*, float);
 
@@ -320,7 +317,6 @@ void Explosion_Manager_Update(void* apArg1)
 {
     Explosion_Manager_Update_float(apArg1, appTimer_fDelta);
 }
-}   // namespace ns_Explosion_Manager_Update
 
 // @f4 0x140faa620
 namespace ns_Explosion_Manager_LoadGame {
@@ -353,7 +349,6 @@ void Explosion_Manager_LoadGame(Owner* owner, void* stream)
 }   // namespace ns_Explosion_Manager_LoadGame
 
 // @f4 0x140faa6c0
-namespace ns_Explosion_Manager_Revert {
 struct HeapArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -372,7 +367,6 @@ void Explosion_Manager_Revert(char* self)
 {
     ((HeapArray*)(self + 0x28))->Clear();
 }
-}   // namespace ns_Explosion_Manager_Revert
 
 // @f4 0x140faa7d0
 namespace ns_operator_eq_Explosion {
@@ -825,7 +819,6 @@ unsigned int Explosion_Kill(Object* apThis)
 }   // namespace ns_Explosion_Kill
 
 // @f4 0x140fac400
-namespace ns_Explosion_InitHavok {
 extern "C" void Explosion_InitHavok(void* rcx)
 {
     struct Source {
@@ -845,7 +838,6 @@ extern "C" void Explosion_InitHavok(void* rcx)
         target[0x20 / 2] |= 1;
     }
 }
-}   // namespace ns_Explosion_InitHavok
 
 // @f4 0x140fac420
 namespace ns_Explosion_AttachDistant {
@@ -1235,7 +1227,6 @@ ChainExplosion* Explosion_IsExplosion_2(ChainExplosion* self)
 }   // namespace ns_Explosion_IsExplosion_2
 
 // @f4 0x140fac610
-namespace ns_Explosion_IsDistant {
 struct Explosion_IsDistant_Data
 {
     uint8_t  unk00[0x10];
@@ -1260,7 +1251,6 @@ bool Explosion_IsDistant_Owner::Explosion_IsDistant() const
         return true;
     return false;
 }
-}   // namespace ns_Explosion_IsDistant
 
 // @f4 0x140fac640
 namespace ns_Explosion_SaveGame {
@@ -1566,7 +1556,6 @@ void Explosion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_Explosion_SaveGame
 
 // @f4 0x140facd20
-namespace ns_Explosion_InitLoadGame {
 // The object queried for the flag word at +0x10.  src: reasoned name
 struct FlagSource {
     char pad00[0x10];
@@ -1611,10 +1600,8 @@ void Explosion_InitLoadGame(StepBase* pSelf)
 
     pSelf->m_pVtable->m_pfnDispatch(pSelf);
 }
-}   // namespace ns_Explosion_InitLoadGame
 
 // @f4 0x140facd70
-namespace ns_Explosion_FinishLoadGame {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void TESObjectREFR_FinishLoadGame(void*);
 void Explosion_Manager_Add(void*, void*);
@@ -1624,7 +1611,6 @@ void Explosion_FinishLoadGame(void* apArg1)
     TESObjectREFR_FinishLoadGame(apArg1);
     Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_Explosion, apArg1);
 }
-}   // namespace ns_Explosion_FinishLoadGame
 
 // @f4 0x140fad0d0
 namespace ns_Explosion_GetOwnerActor {
@@ -1681,11 +1667,9 @@ void* Explosion_GetOwnerActor(Object* apArg1)
 }   // namespace ns_Explosion_GetOwnerActor
 
 // @f4 0x140fad130
-namespace ns_Explosion_GetActorCause {
 // Explosion_GetActorCause: qword field getter at far offset 0x5a0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Explosion_GetActorCause(void* self) { return *(long long*)((char*)self + 0x5a0); }
-}   // namespace ns_Explosion_GetActorCause
 
 // @f4 0x140faf910
 namespace ns_Explosion_PushActor {
@@ -4388,7 +4372,6 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
 }   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion
 
 // @f4 0x140fb3f60
-namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion_2 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -4401,7 +4384,6 @@ uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion_2
 
 // @f4 0x140fb3fc0
 namespace ns_FindFirstGreaterEqualSorted_Explosion {
@@ -5099,7 +5081,6 @@ bool ScrapBodyBTree::Search<ScrapBodyBTree::NoOpFunctor>(ScrapBodyBTree::Node co
 }   // namespace ns_BSTBTreePolicy_Search_hknpBodyId
 
 // @f4 0x140fb4860
-namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -5108,7 +5089,6 @@ void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
 {
     BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(a, b, c, d, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor
 
 // @f4 0x140fb4880
 namespace ns_SortedInsert_Explosion {
@@ -7041,7 +7021,6 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*fn)(vo
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll
 
 // @f4 0x140fb66a0
-namespace ns_BSTArray_RemoveFast_Manager {
 void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7055,10 +7034,8 @@ void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Manager
 
 // @f4 0x140fb6700
-namespace ns_BSTArray_RemoveFast_BSPointerHandle_Explosion {
 void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7072,7 +7049,6 @@ void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first
                               moved, 4);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_Explosion
 
 // @f4 0x140fb6760
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead {
@@ -7309,7 +7285,6 @@ void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* object, uint32_t first, uint32
 }   // namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId
 
 // @f4 0x140fb6b50
-namespace ns_ExplosionClosestHitCollector_addHit {
 // src: reasoned layout from this function: a ray hit (its fraction at +0x20, the hit body's ID at +0x40)
 struct ExplosionRayHit {
     uint8_t unk00[0x20];
@@ -7357,7 +7332,6 @@ void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* colle
         }
     }
 }
-}   // namespace ns_ExplosionClosestHitCollector_addHit
 
 // @f4 0x142ab4c50
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion {
@@ -7500,7 +7474,6 @@ void init_DEG_90_Explosion()
 }
 
 // @f4 0x142ab4d70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Explosion {
 extern unsigned char EmptyIdentifierSC_Explosion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7508,7 +7481,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Explosion()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Explosion, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Explosion
 
 // @f4 0x142ab4d80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Explosion {
@@ -7626,7 +7598,6 @@ void init_bhkConvert_vHk2BSScaleSC_Explosion()
 }
 
 // @f4 0x142be8560
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7641,7 +7612,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion
 
 // @f4 0x142be85c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion {

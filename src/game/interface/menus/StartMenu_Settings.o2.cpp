@@ -144,7 +144,6 @@ bool StartMenu_Settings_lambda_2ded6589_helper_func_cdecl(ManagedObject* const& 
 }
 
 // @f4 0x140bc4430
-namespace ns_TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
     void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
@@ -166,7 +165,6 @@ void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(Li
         }
     }
 }
-}   // namespace ns_TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor
 
 // @f4 0x142a8afa0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings {
@@ -189,7 +187,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings
 
 // @f4 0x142a8afd0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenu_Settings {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -197,10 +194,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenu_Settings
 
 // @f4 0x142a8afe0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenu_Settings {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -213,7 +208,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenu_Settings
 
 // @f4 0x142a8b030
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Settings {
@@ -270,7 +264,6 @@ void init_DEG_1_StartMenu_Settings()
 }
 
 // @f4 0x142a8b0a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings {
 extern unsigned char EmptyIdentifierSC_StartMenu_Settings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -278,7 +271,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenu_Settings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings
 
 // @f4 0x142a8b0b0
 namespace ns_init_bCrosshairEnabled {

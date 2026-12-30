@@ -6,7 +6,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x140ce8940
-namespace ns_ListChildren {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* self, const char* str);
 extern "C" const char* BSFixedString_QString(void* self);
 extern "C" const char str_empty_33;
@@ -46,7 +45,6 @@ extern "C" Cls* ListChildren(Cls* self, void* arg)
     }
     return self;
 }
-}   // namespace ns_ListChildren
 
 // @f4 0x140ce8a00
 namespace ns_BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call {

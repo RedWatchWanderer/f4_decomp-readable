@@ -65,7 +65,6 @@ void doBlendSetMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector
 }
 
 // @f4 0x141fcf660
-namespace ns_doBlendAdditive4 {
 // src: Havok 2014.1.0 SDK, Animation/Animation/Playback/SampleAndBlend/hkaBlend.inl (doBlendAdditive4),
 //      hkaBlend.h (BlendHint) and Animation/Animation/Animation/Util/hkaAdditiveAnimationUtility.inl
 //      (applyAdditiveTransform)
@@ -134,10 +133,8 @@ void __cdecl doBlendAdditive4( hkQsTransformf* base, const hkQsTransformf* sampl
 	base[2] = b2;
 	base[3] = b3;
 }
-}   // namespace ns_doBlendAdditive4
 
 // @f4 0x141fd02b0
-namespace ns_blendInPartitions {
 namespace hkaBlend
 {
 	template <class T, int N>
@@ -177,7 +174,6 @@ void blendInPartitions(const hkQsTransformf* partitionPose, int numBones,
 		outputBoneWeights[outputIndex] += weight;
 	}
 }
-}   // namespace ns_blendInPartitions
 
 // @f4 0x141fd0580
 #pragma push_macro("g_vectorfConstants")
@@ -228,7 +224,6 @@ void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141fd19c0
-namespace ns_hkaSkeleton_Partition_ctor_short {
 struct Object;
 
 struct Object
@@ -247,4 +242,3 @@ void* hkaSkeleton_Partition_ctor_short(Object* apArg1, unsigned short apArg2, un
     apArg1->ma = apArg3;
     return apArg1;
 }
-}   // namespace ns_hkaSkeleton_Partition_ctor_short

@@ -13,7 +13,6 @@
 #include "types/BGSPropertySheet.h"
 
 // @f4 0x140138260
-namespace ns_BGSAttackDataForm_InitComponent {
 class TESForm;
 
 
@@ -178,4 +177,3 @@ void BGSAttackDataForm::InitComponent(TESForm* apOwner)
         break;
     }
 }
-}   // namespace ns_BGSAttackDataForm_InitComponent

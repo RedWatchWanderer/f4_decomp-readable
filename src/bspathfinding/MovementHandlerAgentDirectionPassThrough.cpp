@@ -79,10 +79,8 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 unsigned char MovementHandlerAgentDirectionPassThrough_GetAgentSaveType() { return 5; }
 
 // @f4 0x1425485a0
-namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType() { return 5; }
-}   // namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType
 
 // @f4 0x1425485b0
 namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateSmallDelta {
@@ -569,7 +567,6 @@ MovementHandlerAgentDirectionPassThrough* CreateMovementHandlerAgentDirectionPas
 
 // @f4 0x142548ab0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -580,7 +577,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough(void*, M
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3e540
@@ -638,7 +634,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectionPass
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142c03a20
-namespace ns_atexit_autoRegisterMovementHandlerAgentDirectionPassThrough {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -648,7 +643,6 @@ void atexit_autoRegisterMovementHandlerAgentDirectionPassThrough()
 {
     autoRegisterMovementHandlerAgentDirectionPassThrough = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142c03a30
 // Same code as 0x142a62da0 (matched). Original name unknown.

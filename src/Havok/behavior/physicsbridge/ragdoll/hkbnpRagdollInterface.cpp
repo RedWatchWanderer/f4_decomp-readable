@@ -106,7 +106,6 @@ bool hkbnpRagdollInterface_isInWorld(Object* apArg1)
 }   // namespace ns_hkbnpRagdollInterface_isInWorld
 
 // @f4 0x141736a20
-namespace ns_hkbnpRagdollInterface_getRigidBodyOfBone {
 struct TableHolder
 {
     uint64_t unk00;
@@ -122,7 +121,6 @@ void* hkbnpRagdollInterface_getRigidBodyOfBone(TableHolder* holder, int index)
 {
     return holder->table[index];
 }
-}   // namespace ns_hkbnpRagdollInterface_getRigidBodyOfBone
 
 // @f4 0x141736a40
 namespace ns_hkbnpRagdollInterface_getConstraintOfBone {
@@ -554,7 +552,6 @@ bool hkbnpRagdollInterface::isRigidBodyDisabled(hknpBodyId bodyId) const
 }   // namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId
 
 // @f4 0x141737040
-namespace ns_hkbnpRagdollInterface_isBoneDisabled {
 struct BitField {
     uint64_t unk00;
     uint64_t unk08;
@@ -571,7 +568,6 @@ bool hkbnpRagdollInterface_isBoneDisabled(BitField* field, int index)
 {
     return (field->bits[index >> 5] >> (index & 0x1f)) & 1;
 }
-}   // namespace ns_hkbnpRagdollInterface_isBoneDisabled
 
 // @f4 0x141737070
 namespace ns_hkbnpRagdollInterface_isAnyRigidBodyDisabled {
@@ -889,7 +885,6 @@ int hkbnpRagdollInterface_getDisabledRigidBodySize::get() const
 }   // namespace ns_hkbnpRagdollInterface_getDisabledRigidBodySize
 
 // @f4 0x141737460
-namespace ns_hkbnpRagdollInterface_getOriginalMassOfBody {
 // src: reasoned 0x141737460
 struct Body96_x { char pad[0xc]; int motionId; char pad2[0x60 - 0x10]; };
 struct Motion112_x { float pad0; float invMass; char pad2[0x70 - 8]; };
@@ -937,7 +932,6 @@ float hkbnpRagdollInterface_getOriginalMassOfBody(Ragdoll_x* self, int bodyId)
     }
     return result;
 }
-}   // namespace ns_hkbnpRagdollInterface_getOriginalMassOfBody
 
 // @f4 0x1417374e0
 // src: PC_PDB_2019 0x1417374e0  hkbnpRagdollInterface::setAddedToWorld
@@ -1178,7 +1172,6 @@ Object* hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141738340
-namespace ns_hkPointerMap_LoadCast_hknpShape {
 // src: PC_PDB_2019 0x141738340  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape const*>(hknpShape const* t)
 struct hkPointerMap_LoadCast_hknpShape
 {
@@ -1188,10 +1181,8 @@ struct hkPointerMap_LoadCast_hknpShape
 hkPointerMap_LoadCast_hknpShape::hkPointerMap_LoadCast_hknpShape()
 {
 }
-}   // namespace ns_hkPointerMap_LoadCast_hknpShape
 
 // @f4 0x141738350
-namespace ns_hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface {
 // src: PC_PDB_2019 0x141738350  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape*>(hknpShape* t)
 struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface
 {
@@ -1201,10 +1192,8 @@ struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface
 hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface::hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface
 
 // @f4 0x141738360
-namespace ns_hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2 {
 // src: PC_PDB_2019 0x141738360  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape const*>(hknpShape const* t)
 struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2
 {
@@ -1214,7 +1203,6 @@ struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2
 hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2::hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2()
 {
 }
-}   // namespace ns_hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2
 
 // @f4 0x141738370
 namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject {
@@ -1697,7 +1685,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbnpRagdollInterface_scalar_deleting_dtor
 
 // @f4 0x141738cc0
-namespace ns_hkArrayBase_hkLocalFrame_clearAndDeallocate {
 // The allocator that owns the array's block; slot 4 frees a block of a given byte size.
 struct ArrayBlockAllocator
 {
@@ -1730,7 +1717,6 @@ void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBloc
     data = NULL;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkLocalFrame_clearAndDeallocate
 
 // @f4 0x141738d20
 namespace ns_hkArrayBase_hkReferencedObject_clearAndDeallocate {
@@ -2418,7 +2404,6 @@ int32_t* hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly(hkAr
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly
 
 // @f4 0x1417397b0
-namespace ns_hkRefPtr_hknpRagdoll_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
 class PackedRefObject
 {
@@ -2459,10 +2444,8 @@ void PackedRefPointer::hkRefPtr_hknpRagdoll_setAndDontIncrementRefCount(PackedRe
     }
     object = newObject;
 }
-}   // namespace ns_hkRefPtr_hknpRagdoll_setAndDontIncrementRefCount
 
 // @f4 0x141739820
-namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_swap {
 struct DataBlockSwap
 {
     uint64_t field00;
@@ -2487,7 +2470,6 @@ extern "C" void hkArray_hkReferencedObject_hkContainerHeapAllocator_swap(DataBlo
     dest->field0c = src_f0c;
     src->field0c = dest_f0c;
 }
-}   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_swap
 
 // @f4 0x141739850
 namespace ns_hkRefPtr_hkLocalFrame_val {

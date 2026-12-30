@@ -2630,7 +2630,6 @@ extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(void* self, void* arg, flo
 }   // namespace ns_BSTObjectArena_Add_ActorValueInfo
 
 // @f4 0x140ca7f70
-namespace ns_BSCRC32_CRC_BGSDamageType_ActorUtils {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2642,7 +2641,6 @@ uint32_t BSCRC32_CRC_BGSDamageType_ActorUtils(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSDamageType_ActorUtils
 
 // @f4 0x140ca7f90
 namespace ns_BSCRC32_CRC_BGSDamageType_BSIntToType {
@@ -4969,12 +4967,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSDamageType()
 }
 
 // @f4 0x140caa4b0
-namespace ns_BSTObjectArena_PageEnd_ActorValueInfo {
 void* BSTObjectArena_PageEnd_ActorValueInfo(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_ActorValueInfo
 
 // @f4 0x140caa4c0
 namespace ns_BSTObjectArena_PageEndT_ActorValueInfo {
@@ -5471,7 +5467,6 @@ void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin
 
 // @f4 0x140caab20
-namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -5490,7 +5485,6 @@ extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStr
     }
     return dest;
 }
-}   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_begin
 
 // @f4 0x140caab40
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end {

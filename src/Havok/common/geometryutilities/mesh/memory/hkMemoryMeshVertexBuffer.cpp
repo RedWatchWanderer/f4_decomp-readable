@@ -988,7 +988,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkMeshVertexBuffer_scalar_deleting_dtor
 
 // @f4 0x141f5e610
-namespace ns_hkMemoryMeshVertexBuffer_getNumVertices {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1051,7 +1050,6 @@ int hkMemoryMeshVertexBuffer_getNumVertices(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkMemoryMeshVertexBuffer_getNumVertices
 
 // @f4 0x141f5e620
 namespace ns_hkMemoryMeshVertexBuffer_getVertexFormat {

@@ -1411,7 +1411,6 @@ void init_DEG_1_BGSSaveLoadInitialData()
 }
 
 // @f4 0x142a9cd70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadInitialData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1419,7 +1418,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadInitialData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData
 
 // @f4 0x142a9cd80
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;

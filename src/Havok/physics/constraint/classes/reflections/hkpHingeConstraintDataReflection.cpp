@@ -5,11 +5,9 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de1140
-namespace ns_finishLoadedObjecthkpHingeConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpHingeConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpHingeConstraintDataAtoms
 
 // @f4 0x141de1150
 // Empty stub: returns immediately without touching any state.

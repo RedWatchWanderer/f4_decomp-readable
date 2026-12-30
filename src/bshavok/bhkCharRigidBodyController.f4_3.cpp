@@ -17,7 +17,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_bhkCharRigidBodyController_AfterWholePhysicsUpdate {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharRigidBodyController
@@ -257,7 +256,6 @@ void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkN
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 }
-}   // namespace ns_bhkCharRigidBodyController_AfterWholePhysicsUpdate
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

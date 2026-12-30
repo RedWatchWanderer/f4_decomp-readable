@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x141b94970
-namespace ns_NiRefObject_DeleteThis {
 // Deletes a reference-counted object (its scalar deleting destructor, when there is an object).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -27,4 +26,3 @@ void NiRefObject::NiRefObject_DeleteThis()
 {
     delete this;
 }
-}   // namespace ns_NiRefObject_DeleteThis

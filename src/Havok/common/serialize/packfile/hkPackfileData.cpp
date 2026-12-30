@@ -435,7 +435,6 @@ bool hkPackfileData_finishedObjects(Object* apArg1)
 }   // namespace ns_hkPackfileData_finishedObjects
 
 // @f4 0x14193fd30
-namespace ns_baseOrSameClass_hkPackfileData {
 
 
 
@@ -445,7 +444,6 @@ bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const 
     const hkClass* typeClass = classReg->getClassByName(typeName);
     return typeClass->isSuperClass(*topClass);
 }
-}   // namespace ns_baseOrSameClass_hkPackfileData
 
 // @f4 0x14193fe30
 namespace ns_hkDeallocate_void {
@@ -1193,7 +1191,6 @@ hkArrayBase<hkResource::Import>& hkArrayBase<hkResource::Import>::copyFromArray(
 }   // namespace ns_hkArrayBase_hkResource_Import_copyFromArray
 
 // @f4 0x141940940
-namespace ns_hkPackfileData_getName {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -1208,10 +1205,8 @@ public:
 void* Unk::hkPackfileData_getName() {
     return unk18;
 }
-}   // namespace ns_hkPackfileData_getName
 
 // @f4 0x141940950
-namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getNext {
 struct Entry
 {
     uint64_t value;
@@ -1244,7 +1239,6 @@ int64_t hkPointerMap_void_char_hkContainerHeapAllocator_getNext(Container* objec
     }
     return nextIndex;
 }
-}   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getNext
 
 // @f4 0x141940990
 namespace ns_hkArrayBase_hkPackfileData_Chunk_getSize {
@@ -1311,7 +1305,6 @@ int hkArrayBase::hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize() const
 }   // namespace ns_hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize
 
 // @f4 0x1419409d0
-namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getValue {
 struct Table
 {
     void** entries;
@@ -1321,7 +1314,6 @@ void* hkPointerMap_void_char_hkContainerHeapAllocator_getValue(Table* table, int
 {
     return table->entries[index * 2 + 1];
 }
-}   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getValue
 
 // @f4 0x1419409e0
 namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getWithDefault {

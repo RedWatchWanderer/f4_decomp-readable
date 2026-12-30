@@ -8,7 +8,6 @@
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbLookAtModifierUtils_modifyInternal {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -283,7 +282,6 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
     mod.m_isTargetInsideLimitCone = isTargetInsideLimitCone;
   }
 }
-}   // namespace ns_hkbLookAtModifierUtils_modifyInternal
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

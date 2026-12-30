@@ -15,7 +15,6 @@
 #include <intrin.h>
 
 // @f4 0x1428a8660
-namespace ns_Umbra_Transformer_ctor_ImpCameraTransform {
 void UmbraMatrix4x4SetIdentity(float* matrix);
 
 struct UmbraVector3
@@ -70,7 +69,6 @@ UmbraTransformState* UmbraTransformState::Umbra_Transformer_ctor_ImpCameraTransf
     Umbra_Transformer_init(source, extent, a, b, c);
     return this;
 }
-}   // namespace ns_Umbra_Transformer_ctor_ImpCameraTransform
 
 // @f4 0x1428a8720
 // src: PC_PDB_2019 0x1428a8720 (declaration types; members are read and written at byte offsets)
@@ -598,7 +596,6 @@ void Transformer::transformBox(Vector4i &rect, __m128 boxMin, __m128 boxMax,
 }   // namespace ns_Umbra_Transformer_transformBox_m128i
 
 // @f4 0x1428fc280
-namespace ns_Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet {
 struct PlaneList {
   int count, indices[22];
 };
@@ -669,7 +666,6 @@ bool BoxIntersectsClipPlanes(const ClipPlanes &clip, const PlaneList *active,
   }
   return _mm_movemask_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps())) == 0;
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet
 
 // @f4 0x1428fc590
 namespace ns_Umbra_Transformer_getFrustumCorner {

@@ -4,7 +4,6 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x141772a50
-namespace ns_hknpInternalCommandProcessor_exec {
 // hknpInternalCommandProcessor::exec: carries out the physics commands that target one body
 // (change motion properties, apply a contact impulse event, handle a time-of-impact event, add a contact constraint).
 
@@ -539,4 +538,3 @@ void hknpInternalCommandProcessor::exec(const hkCommand& command)
     }
     }
 }
-}   // namespace ns_hknpInternalCommandProcessor_exec

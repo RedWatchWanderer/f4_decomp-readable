@@ -11,7 +11,6 @@
 // @f4 0x14198e890
 #pragma push_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
-namespace ns_hkbProjectAssetManager_loadProject {
 // src: PC_PDB_2019 0x14198e890
 #define HKVOLATILE_SPECIAL_MEMBERS
 
@@ -714,6 +713,5 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
 
     return true;
 }
-}   // namespace ns_hkbProjectAssetManager_loadProject
 #pragma pop_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

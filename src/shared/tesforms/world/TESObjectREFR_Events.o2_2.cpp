@@ -1910,7 +1910,6 @@ LockedLists1404481B0::LockedLists1404481B0() : flag(false)
 }   // namespace ns_BSTEventSource_TESHitEvent_ctor
 
 // @f4 0x140448390
-namespace ns_HolotapeChatterEvent_ctor {
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
 struct InterlockedWord4At28 {
     uint8_t precedingFields[40];
@@ -1939,7 +1938,6 @@ uint64_t HolotapeChatterEvent_ctor(uint64_t self, uint64_t aspRef, uint64_t aspT
     *reinterpret_cast<uint16_t*>(self + 0x24) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
     return self;
 }
-}   // namespace ns_HolotapeChatterEvent_ctor
 
 // @f4 0x1404488b0
 void HitData_ctor();
@@ -9643,7 +9641,6 @@ void TESTriggerLeaveEvent_dtor(Pair* p) {
 }   // namespace ns_TESTriggerLeaveEvent_dtor
 
 // @f4 0x14044f400
-namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -9664,7 +9661,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* ot
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks
 
 // @f4 0x140450ee0
 namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor {
@@ -9730,7 +9726,6 @@ void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor(PolymorphicO
 
 
 // @f4 0x140450f90
-namespace ns_BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Add {
 struct ArrayItem;
 struct HeapAllocatorVTable;
 
@@ -9764,7 +9759,6 @@ uint32_t BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Add(
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140450ff0
 namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add {

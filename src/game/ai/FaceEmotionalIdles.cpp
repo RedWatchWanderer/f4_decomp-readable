@@ -12,7 +12,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409c1030
-namespace ns_FaceEmotionalIdles_InstanceData_ctor {
 struct Object
 {
     Object* FaceEmotionalIdles_InstanceData_ctor();
@@ -26,7 +25,6 @@ Object* Object::FaceEmotionalIdles_InstanceData_ctor()
     value = 0xffffffff;
     return this;
 }
-}   // namespace ns_FaceEmotionalIdles_InstanceData_ctor
 
 // @f4 0x1409c1040
 namespace ns_FaceEmotionalIdles_InstanceData_dtor {
@@ -650,7 +648,6 @@ namespace
 }   // namespace ns_Sinusoid
 
 // @f4 0x1409c1cd0
-namespace ns_StartMaintainState {
 // Fills a message record: kind 2, the given id, no flags, and the value read from the pointer.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -669,7 +666,6 @@ void StartMaintainState(uint32_t id, const uint32_t* value, Message* message)
     message->flags = 0;
     message->value = *value;
 }
-}   // namespace ns_StartMaintainState
 
 // @f4 0x1409c1d00
 namespace ns_Maintain {
@@ -724,7 +720,6 @@ extern "C" void StartDialogueState(uint32_t val, uint32_t* ptr, TargetStruct* se
 }   // namespace ns_StartDialogueState
 
 // @f4 0x1409c1d90
-namespace ns_StartMaintainThenBlendState {
 extern "C" float real_3f800000;
 
 struct StartMaintainThenBlendState_Struct {
@@ -749,7 +744,6 @@ extern "C" void StartMaintainThenBlendState(uint32_t ecx, uint32_t* rdx, StartMa
         r8->unk14 = 60.0f;
     }
 }
-}   // namespace ns_StartMaintainThenBlendState
 
 // @f4 0x1409c1de0
 namespace ns_MaintainThenBlend {
@@ -864,7 +858,6 @@ namespace
 }   // namespace ns_EnterCatmullRomSplineStart
 
 // @f4 0x1409c1ea0
-namespace ns_EnterCatmullRomSplineContinue {
 struct Src
 {
     float    m_f0;
@@ -894,7 +887,6 @@ void EnterCatmullRomSplineContinue(uint32_t auiState, Src* src, Dst* dst)
     dst->m_u1c = src->m_u8;
     dst->m_u0 = auiState;
 }
-}   // namespace ns_EnterCatmullRomSplineContinue
 
 // @f4 0x1409c1ee0
 namespace ns_EnterCatmullRomSplineEnd {
@@ -1308,11 +1300,9 @@ void* FixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)
 }   // namespace ns_BSFixedString_vector_deleting_dtor
 
 // @f4 0x142a73bd0
-namespace ns_init_ProtectInternalDataLock_FaceEmotionalIdles {
 extern int ProtectInternalDataLock_uiLockCount_FaceEmotionalIdles;
 
 void init_ProtectInternalDataLock_FaceEmotionalIdles()
 {
     ProtectInternalDataLock_uiLockCount_FaceEmotionalIdles = 0;
 }
-}   // namespace ns_init_ProtectInternalDataLock_FaceEmotionalIdles

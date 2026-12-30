@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x1426de100
-namespace ns_bnet_BeamAuthenticationRequest_ApplyResponse {
 // The SDK's allocation and free hooks (StdAllocator calls through them).
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -261,4 +260,3 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_BeamAuthenticationRequest_A
     m_pCallback->uiResult = uiResult;
     return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(&m_pCallback);
 }
-}   // namespace ns_bnet_BeamAuthenticationRequest_ApplyResponse

@@ -508,7 +508,6 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_TESContainerChangedEvent
 
 // @f4 0x140a91880
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent {
 struct LockGuard {
     BSSpinLock* target;
     LockGuard(BSSpinLock* lock) : target(lock) {
@@ -561,7 +560,6 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent(LocalS
     BSTValueEventSource_QuickContainerStateEvent_ClearValue(&self->m_o10);
     return 0;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent
 
 // @f4 0x140a91950
 namespace ns_HUDQuickContainerDataModel_UpdateRolloverSuppressed {

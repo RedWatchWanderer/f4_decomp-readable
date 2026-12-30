@@ -516,7 +516,6 @@ void BSGameSound::QueueMessage(BSSoundMessage* apMsgToQueue)
 }   // namespace ns_BSGameSound_QueueMessage
 
 // @f4 0x141aef2b0
-namespace ns_BSGameSound_Is3DSound {
 class ReadyCheck {
 public:
     virtual void Slot00();
@@ -542,10 +541,8 @@ bool BSGameSound_Is3DSound(ReadyOwner* owner)
     }
     return result;
 }
-}   // namespace ns_BSGameSound_Is3DSound
 
 // @f4 0x141aef300
-namespace ns_BSGameSound_Is2DRadiusSound {
 class StateProvider
 {
 public:
@@ -571,7 +568,6 @@ bool BSGameSound_Is2DRadiusSound(StateOwner* owner)
         result = owner->provider->IsEnabled() && owner->provider->IsReady();
     return result;
 }
-}   // namespace ns_BSGameSound_Is2DRadiusSound
 
 // @f4 0x141aef350
 namespace ns_BSGameSound_Copy {
@@ -691,7 +687,6 @@ void BSGameSound_Play(Object* apArg1)
 }   // namespace ns_BSGameSound_Play
 
 // @f4 0x141aef450
-namespace ns_BSGameSound_Pause {
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -735,10 +730,8 @@ void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
     reinterpret_cast<DispatchInterface_1e*>(self)->Invoke();
     return;
 }
-}   // namespace ns_BSGameSound_Pause
 
 // @f4 0x141aef480
-namespace ns_BSGameSound_UnPause {
 class DispatchInterface_50 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -812,7 +805,6 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
         }
     }
 }
-}   // namespace ns_BSGameSound_UnPause
 
 // @f4 0x141aef4f0
 namespace ns_BSGameSound_Stop {
@@ -1216,7 +1208,6 @@ void BSGameSound::CalcInitialFrequency()
 }   // namespace ns_BSGameSound_CalcInitialFrequency
 
 // @f4 0x141aef820
-namespace ns_BSGameSound_IsInCategory {
 // Answers a yes/no question.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -1236,7 +1227,6 @@ bool Owner::BSGameSound_IsInCategory() const
 {
     return part && part->Check();
 }
-}   // namespace ns_BSGameSound_IsInCategory
 
 // @f4 0x141aef850
 namespace ns_BSGameSound_SetOutputModel {
@@ -1579,7 +1569,6 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
 }   // namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator
 
 // @f4 0x141aefc20
-namespace ns_BSTSmartPointer_operator_assign_BSGameSound {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1600,7 +1589,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSGameSound
 
 // @f4 0x141aefc60
 extern int MemoryManager_Instance_uiinitFence;
@@ -1700,7 +1688,6 @@ unsigned short BSISoundOutputModel::GetStaticAttenuation() const
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 
 // @f4 0x141aefd10
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast {
 // Reasoned: a BSTArray of 32-bit values; its last entry.
 struct BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array
 {
@@ -1715,7 +1702,6 @@ uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_un
 {
     return &data[size - 1];
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast
 
 // @f4 0x141aefd20
 namespace ns_BSISoundOutputModel_GetStaticAttenuation {
@@ -1771,7 +1757,6 @@ unsigned BSGameSound_IsEnvelopeLoopFast(Obj* self) { return (self->m_value >> 12
 }   // namespace ns_BSGameSound_IsEnvelopeLoopFast
 
 // @f4 0x141aefd50
-namespace ns_BSGameSound_IsLoopingSound {
 // Reasoned: whether any of flags 11, 13 or 12 (0x94) is set.
 struct BSGameSound_IsLoopingSound_Object
 {
@@ -1785,10 +1770,8 @@ bool BSGameSound_IsLoopingSound_Object::BSGameSound_IsLoopingSound() const
 {
     return (flags & 0x800) || (flags & 0x2000) || (flags & 0x1000);
 }
-}   // namespace ns_BSGameSound_IsLoopingSound
 
 // @f4 0x141aefd70
-namespace ns_BSGameSound_PriorityTest {
 // Reasoned: orders two objects by the priority byte at 0xbe.
 struct BSGameSound_PriorityTest_Object
 {
@@ -1802,10 +1785,8 @@ bool BSGameSound_PriorityTest_Object::BSGameSound_PriorityTest(const BSGameSound
 {
     return priority < other->priority;
 }
-}   // namespace ns_BSGameSound_PriorityTest
 
 // @f4 0x141aefd90
-namespace ns_BSGameSound_QBackupPosition {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1821,7 +1802,6 @@ struct UnkObject {
 void* BSGameSound_QBackupPosition(UnkObject* self) {
     return &self->unk3C;
 }
-}   // namespace ns_BSGameSound_QBackupPosition
 
 // @f4 0x141aefda0
 namespace ns_BSGameSound_QFreqDirty {

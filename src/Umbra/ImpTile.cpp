@@ -10,7 +10,6 @@
 #include <intrin.h>
 
 // @f4 0x1428a42e0
-namespace ns_Umbra_ImpTile_getNumCells {
 // Umbra_ImpTile_getNumCells: word getter at offset 0x34.
 // src: reasoned â€” movzx of a 16-bit field.
 struct Self {
@@ -22,7 +21,6 @@ struct Self {
 unsigned short Umbra_ImpTile_getNumCells(Self* self) {
     return self->value34;
 }
-}   // namespace ns_Umbra_ImpTile_getNumCells
 
 // @f4 0x1428e3c10
 namespace ns_Umbra_ImpTile_getAccurateFindDataSize {
@@ -391,7 +389,6 @@ unsigned int ImpTile::getViewTreeDataSize(const ImpTile* tile)
 }   // namespace ns_Umbra_ImpTile_getViewTreeDataSize
 
 // @f4 0x142904540
-namespace ns_Umbra_ImpTile_getClusterIndex {
 struct Record {
     int values[9];
 };
@@ -414,7 +411,6 @@ int Table::Umbra_ImpTile_getClusterIndex(int index)
     Record record = records[index];
     return record.values[4];
 }
-}   // namespace ns_Umbra_ImpTile_getClusterIndex
 
 // @f4 0x142904a40
 namespace ns_Umbra_ImpTile_getTreeData {

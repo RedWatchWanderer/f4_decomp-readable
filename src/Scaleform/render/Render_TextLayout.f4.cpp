@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1423e5e10
-namespace ns_Scaleform_Render_TextLayout_ctor {
 // Scaleform::Render::TextLayout vftable
 extern const void* const Scaleform_Render_TextLayout_vftable[];
 
@@ -155,4 +154,3 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_TextLayout_ctor

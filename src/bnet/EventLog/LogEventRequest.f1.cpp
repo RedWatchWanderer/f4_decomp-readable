@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x142676b30
-namespace ns_bnet_EventLog_LogEventRequest_ctor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);   // the library's deallocator
 extern void* (*bnet_impl_Memory_s_allocator)(size_t auiSize);   // the library's allocator
 
@@ -238,4 +237,3 @@ bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned
     }
     kPath.Assign(BuildCollectLogDataPath(bnet_EventLog_GenerateSignature_2(m_kBody.c_str(), auiPathArg).c_str(), pProductId).c_str());
 }
-}   // namespace ns_bnet_EventLog_LogEventRequest_ctor

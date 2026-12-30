@@ -692,7 +692,6 @@ void* hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(void* owner, hk
 }   // namespace ns_hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody
 
 // @f4 0x141e1f410
-namespace ns_hknpBSCharacterRigidBody_ctor {
 // The rigid body, with the base fields and the initialised block.
 struct Self
 {
@@ -735,7 +734,6 @@ extern "C" Self* hknpBSCharacterRigidBody_ctor(Self* self)
     self->fieldb0 = 0;
     return self;
 }
-}   // namespace ns_hknpBSCharacterRigidBody_ctor
 
 // @f4 0x141e1f500
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
@@ -1513,7 +1511,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigid
 }
 
 // @f4 0x141e1fee0
-namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody {
 int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1526,7 +1523,6 @@ int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, 
     }
     return 0;
 }
-}   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody
 
 // @f4 0x141e1ff00
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void* a, void* b, int c)
@@ -1606,7 +1602,6 @@ void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int newSize)
 }   // namespace ns_hkArray_setSize_hknpCharacterRigidBody
 
 // @f4 0x142b14d50
-namespace ns_init_bhkCharacterRigidBody_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkCharacterRigidBody_ms_RTTI;
@@ -1618,7 +1613,6 @@ void init_bhkCharacterRigidBody_ms_RTTI()
 {
     NiRTTI_ctor(&bhkCharacterRigidBody_ms_RTTI, "bhkCharacterRigidBody", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_bhkCharacterRigidBody_ms_RTTI
 
 // @f4 0x142b14d70
 extern int CloneCrit_uiLockCount;

@@ -40,7 +40,6 @@ PipboyValue::~PipboyValue()
 }   // namespace ns_PipboyValue_dtor
 
 // @f4 0x140c47b10
-namespace ns_PipboyValue_GetId {
 // Stand-in for the object this accessor reads a counter from.
 struct CounterObject
 {
@@ -52,7 +51,6 @@ int PipboyValue_GetId(CounterObject *self)
 {
     return self->unk08;
 }
-}   // namespace ns_PipboyValue_GetId
 
 // @f4 0x140c47b20
 namespace ns_PipboyValue_SerializeChanges {
@@ -88,7 +86,6 @@ void PipboyValue::PipboyValue_SerializeChanges(Stream** stream)
 }   // namespace ns_PipboyValue_SerializeChanges
 
 // @f4 0x140c47b80
-namespace ns_PipboyValue_SetDirty {
 // name: tail-called by 16 functions
 
 // src: reasoned name (walks a linked list of nodes, initializing each node's two flags to 1 and
@@ -113,10 +110,8 @@ void MarkNodeChainDone(FlagNode* node)
             return;
     }
 }
-}   // namespace ns_PipboyValue_SetDirty
 
 // @f4 0x140c47bb0
-namespace ns_PipboyValue_SetDirtyToGame {
 // Reasoned: marks this node and its unmarked parents (flag 0xc, parent 0x10).
 struct PipboyValue_SetDirtyToGame_Node
 {
@@ -139,10 +134,8 @@ void PipboyValue_SetDirtyToGame_Node::PipboyValue_SetDirtyToGame()
         node = node->parent;
     } while (node && !node->marked);
 }
-}   // namespace ns_PipboyValue_SetDirtyToGame
 
 // @f4 0x140c47be0
-namespace ns_PipboyValue_SetDirtyToCompanion {
 // Reasoned: marks this node and its unmarked parents (flag 0xd, parent 0x10).
 struct PipboyValue_SetDirtyToCompanion_Node
 {
@@ -165,7 +158,6 @@ void PipboyValue_SetDirtyToCompanion_Node::PipboyValue_SetDirtyToCompanion()
         node = node->parent;
     } while (node && !node->marked);
 }
-}   // namespace ns_PipboyValue_SetDirtyToCompanion
 
 // @f4 0x140c47c10
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);

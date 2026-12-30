@@ -165,14 +165,12 @@ void ImageSpaceEffectSunbeams::ReturnTextures()
 }
 
 // @f4 0x142871420
-namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectSunbeams_lambda_006046ef_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_ctor
 
 // @f4 0x142871430
 namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call {

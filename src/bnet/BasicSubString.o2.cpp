@@ -6,7 +6,6 @@
 #include <type_traits>
 
 // @f4 0x1426820a0
-namespace ns_bnet_BasicSubString_char_operator_eq {
 // Character compare over `count` characters (memcmp-like); not named in the map yet.
 extern int bnet_impl_StringUtil_Compare_char_uint64(const char* lhs, const char* rhs, unsigned __int64 count);
 
@@ -37,4 +36,3 @@ bool bnet_BasicSubString_char_operator_eq(const bnet::BasicSubString<char>& lhs,
 {
     return lhs.Length() == rhs.Length() && lhs.Compare(rhs) == 0;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_eq

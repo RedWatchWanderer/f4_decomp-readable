@@ -9,11 +9,9 @@
 #include "shared/hkArr.h"
 
 // @f4 0x141a83b20
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage32 {
 void finishLoadedObjecthkcdStaticTreeDynamicStorage32()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage32
 
 // @f4 0x141a83b30
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage32 {
@@ -81,11 +79,9 @@ void cleanupLoadedObjecthkcdStaticTreeDynamicStorage4(ValueBuffer* buffer)
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage4
 
 // @f4 0x141a83c20
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage5 {
 void finishLoadedObjecthkcdStaticTreeDynamicStorage5()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage5
 
 // @f4 0x141a83c30
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage5 {
@@ -178,11 +174,9 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage6
 
 // @f4 0x141a83d20
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4 {
 void finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4
 
 // @f4 0x141a83d30
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4 {
@@ -267,11 +261,9 @@ void cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5(Bu
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5
 
 // @f4 0x141a83e20
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6 {
 void finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6
 
 // @f4 0x141a83e30
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6 {

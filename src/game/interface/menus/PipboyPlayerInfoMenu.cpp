@@ -50,7 +50,6 @@ bool PipboyPlayerInfoMenu_lambda_4b841932_operator_call(void* context, Entry** i
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b9c180
-namespace ns_PipboyPlayerInfoMenu_ctor {
 // The base sub-menu constructor (PipboySubMenu).  src: vtable/RTTI in the executable
 extern "C" void PipboySubMenu_ctor(void* self, void* arg1, void* arg2);
 
@@ -64,7 +63,6 @@ void* ConstructPipboyPlayerInfoMenu(void* self, void* arDataObj, void* arMenuObj
     *(void**)self = &PipboyPlayerInfoMenu_vftable;
     return self;
 }
-}   // namespace ns_PipboyPlayerInfoMenu_ctor
 
 // @f4 0x140b9c1b0
 namespace ns_PipboyPlayerInfoMenu_UpdateData {
@@ -509,7 +507,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 }   // namespace ns_PipboyObject_GetPrimitiveMember_char
 
 // @f4 0x140b9da20
-namespace ns_PipboyPlayerInfoMenu_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -551,7 +548,6 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoMenu* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboyPlayerInfoMenu_scalar_deleting_dtor
 
 // @f4 0x142a88d90
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu {
@@ -574,7 +570,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu
 
 // @f4 0x142a88dc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPlayerInfoMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -582,10 +577,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPlayerInfoMenu
 
 // @f4 0x142a88dd0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPlayerInfoMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -598,7 +591,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPlayerInfoMenu
 
 // @f4 0x142a88e20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPlayerInfoMenu {
@@ -1031,7 +1023,6 @@ void init_DEG_1_PipboyPlayerInfoMenu()
 }
 
 // @f4 0x142a89310
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoMenu {
 extern unsigned char EmptyIdentifierSC_PipboyPlayerInfoMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1039,7 +1030,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyPlayerInfoMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoMenu
 
 // @f4 0x142a89320
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoMenu {

@@ -68,7 +68,6 @@ UserLock bnet::UserProcessor::GetUser()
 }   // namespace ns_bnet_UserProcessor_GetUser
 
 // @f4 0x142649e40
-namespace ns_bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token {
 // bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
 // std::vector<char> storage + length + 2000-char inline buffer. Neutral stand-in name: this
 // instantiation's Append (bnet_impl_detail_FixedString_Append_2000_uint64) is not in the symbol map.
@@ -113,7 +112,6 @@ void Owner::bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token(const Entr
 {
     m_entry = entry;
 }
-}   // namespace ns_bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token
 
 // @f4 0x14264a1d0
 namespace ns_bnet_UserProcessor_ctor {

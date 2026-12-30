@@ -698,7 +698,6 @@ template __int64 Scaleform::HashSetBase<IntNode, IntNode::NodeHashF, IntNode::No
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_StringDataPtr
 
 // @f4 0x1421b5150
-namespace ns_Scaleform_HashSetBase_findIndexCore_StringDataPtr {
 struct Node {
     int64_t next;
     uint64_t key;
@@ -732,7 +731,6 @@ int64_t Scaleform_HashSetBase_findIndexCore_StringDataPtr(void** containerPtr, u
 
     return -1;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_StringDataPtr
 
 // @f4 0x1421b51b0
 namespace ns_Scaleform_ArrayBase_ctor_MsgFormat {
@@ -1060,7 +1058,6 @@ Object* Scaleform_MsgFormat_StackArray_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_MsgFormat_StackArray_ctor
 
 // @f4 0x1421b5340
-namespace ns_Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor {
 struct InlineStorage {
     void* allocator;
     char reserved[0x200];
@@ -1081,7 +1078,6 @@ InlineStorage* Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor(
     self->capacity = (void*)(buffer - (uint64_t)self + 0x208);
     return self;
 }
-}   // namespace ns_Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor
 
 // @f4 0x1421b5370
 namespace ns_Scaleform_FormatterFactory_Args_ctor {
@@ -1105,7 +1101,6 @@ Object* Scaleform_FormatterFactory_Args_ctor(Object* apArg1, void* apArg2, void*
 }   // namespace ns_Scaleform_FormatterFactory_Args_ctor
 
 // @f4 0x1421b5380
-namespace ns_Scaleform_BoolFormatter_ctor {
 extern void* const Scaleform_BoolFormatter_vftable[];
 
 struct ObjectState
@@ -1134,7 +1129,6 @@ ObjectState* Scaleform_BoolFormatter_ctor(ObjectState* self, void* value, uint8_
     self->unk28 = 0;
     return self;
 }
-}   // namespace ns_Scaleform_BoolFormatter_ctor
 
 // @f4 0x1421b53b0
 namespace ns_Scaleform_DoubleFormatter_ctor_MsgFormat {
@@ -4615,7 +4609,6 @@ template void HashSetBase<
 }   // namespace ns_Scaleform_HashSetBase_Clear_StringDataPtr
 
 // @f4 0x1421b6c70
-namespace ns_Scaleform_BoolFormatter_Convert {
 struct StringValue
 {
     const char* data;
@@ -4647,7 +4640,6 @@ void Scaleform_BoolFormatter_Convert(Holder* holder)
 
     holder->initialized = 1;
 }
-}   // namespace ns_Scaleform_BoolFormatter_Convert
 
 // @f4 0x1421b6e50
 namespace ns_Scaleform_LongFormatter_Convert {
@@ -5443,7 +5435,6 @@ Object* Scaleform_Formatter_GetNextStr(void* apArg1, Object* apArg2)
 }   // namespace ns_Scaleform_Formatter_GetNextStr
 
 // @f4 0x1421b85a0
-namespace ns_Scaleform_Formatter_GetParent {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -5463,7 +5454,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Formatter_GetParent()
 {
     return form;
 }
-}   // namespace ns_Scaleform_Formatter_GetParent
 
 // @f4 0x1421b85b0
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -5473,7 +5463,6 @@ bool Scaleform_Formatter_GetParentPos()
 }
 
 // @f4 0x1421b85c0
-namespace ns_Scaleform_Formatter_GetParentRef {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -5483,7 +5472,6 @@ public:
 int BGSActionData::Scaleform_Formatter_GetParentRef() {
     return 0;
 }
-}   // namespace ns_Scaleform_Formatter_GetParentRef
 
 // @f4 0x1421b85d0
 namespace ns_Scaleform_Locale_GetPositiveSign {
@@ -5711,7 +5699,6 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 }   // namespace ns_Scaleform_MsgFormat_StackArray_GetSize
 
 // @f4 0x1421b8700
-namespace ns_Scaleform_BoolFormatter_GetSize {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -5727,7 +5714,6 @@ uint64_t Scaleform_BoolFormatter_GetSize(Word28Holder* object)
 {
     return object->unk28;
 }
-}   // namespace ns_Scaleform_BoolFormatter_GetSize
 
 // @f4 0x1421b8710
 namespace ns_Scaleform_DoubleFormatter_GetSize {
@@ -5777,7 +5763,6 @@ __int64 Obj::Scaleform_ResourceFormatter_GetSize()
 }   // namespace ns_Scaleform_ResourceFormatter_GetSize
 
 // @f4 0x1421b8740
-namespace ns_Scaleform_StrFormatter_GetSize {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -5825,7 +5810,6 @@ void * Object20::Scaleform_StrFormatter_GetSize()
 {
     return this->unk20;
 }
-}   // namespace ns_Scaleform_StrFormatter_GetSize
 
 // @f4 0x1421b8750
 namespace ns_Scaleform_SwitchFormatter_GetSize {
@@ -5842,7 +5826,6 @@ __int64 Scaleform_SwitchFormatter_GetSize(Obj* p)
 }   // namespace ns_Scaleform_SwitchFormatter_GetSize
 
 // @f4 0x1421b8760
-namespace ns_Scaleform_LongFormatter_GetSizeInternal {
 // src: PC_PDB_2019 0x1421b8760
 struct ScaleformLongFormatter {
     unsigned __int64 unk00;  // 0x00
@@ -5863,7 +5846,6 @@ unsigned __int64 ScaleformLongFormatter::Scaleform_LongFormatter_GetSizeInternal
 {
     return (const char*)this - pStr + 0x5C;
 }
-}   // namespace ns_Scaleform_LongFormatter_GetSizeInternal
 
 // @f4 0x1421b8770
 // Scaleform_MsgFormat_fmt_record_GetType: reads a 32-bit value at the object's first field and

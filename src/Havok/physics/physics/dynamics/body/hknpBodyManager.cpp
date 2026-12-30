@@ -1066,7 +1066,6 @@ void hknpBodyManager::clearAllPropertiesFromAllBodies() {
 }   // namespace ns_hknpBodyManager_clearAllPropertiesFromAllBodies
 
 // @f4 0x1416e4b20
-namespace ns_hknpBodyManager_getActiveBodies {
 // The active-body array held at +0x68 in hknpBodyManager.  // src: PDB 1.10.155
 struct ActiveBodyArray
 {
@@ -1091,7 +1090,6 @@ ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
     array->m_size -= 4;
     return array;
 }
-}   // namespace ns_hknpBodyManager_getActiveBodies
 
 // @f4 0x1416e4b50
 namespace ns_hknpBodyManager_prefetchActiveBodies {
@@ -1213,7 +1211,6 @@ void Owner::hknpBodyManager_rebuildBodyIdToCellIndexMap()
 }   // namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap
 
 // @f4 0x1416e4c60
-namespace ns_hknpBodyManager_updatePreviousAabbsOfActiveBodies {
 
 // A 144-byte source record; its vector at +0x50 is gathered.
 struct SourceRecord
@@ -1267,10 +1264,8 @@ void Gatherer::hknpBodyManager_updatePreviousAabbsOfActiveBodies()
 		targets[m_indices[i]] = sources[m_indices[i]].m_vec50;
 	}
 }
-}   // namespace ns_hknpBodyManager_updatePreviousAabbsOfActiveBodies
 
 // @f4 0x1416e4d20
-namespace ns_hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies {
 struct Body
 {
 	char pad00[0x40];
@@ -1326,7 +1321,6 @@ void World::hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies()
 		}
 	}
 }
-}   // namespace ns_hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies
 
 // @f4 0x1416e4db0
 // Does nothing (an empty override or callback).
@@ -1947,12 +1941,10 @@ void hknpBodyManager_clearAllScheduledBodyChanges(Node* node)
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges
 
 // @f4 0x1416e52b0
-namespace ns_hkMath_max2_int_int_hknpBodyManager {
 // src: REASONED returns the larger of two signed integers.
 int MaximumSignedInt(int a, int b) {
     return a > b ? a : b;
 }
-}   // namespace ns_hkMath_max2_int_int_hknpBodyManager
 
 // @f4 0x1416e52c0
 // src: REASONED returns the smaller of two signed integers.
@@ -1961,12 +1953,10 @@ int MinimumSignedInt(int a, int b) {
 }
 
 // @f4 0x1416e52d0
-namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpBodyManager {
 // src: REASONED returns the smaller of two unsigned integers.
 unsigned MinimumUnsignedInt(unsigned a, unsigned b) {
     return a < b ? a : b;
 }
-}   // namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpBodyManager
 
 // @f4 0x1416e52e0
 // src: REASONED returns the larger of two unsigned integers.
@@ -2008,15 +1998,12 @@ void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 
 // @f4 0x1416e5310
-namespace ns_hkArrayUtil_construct_hkAabb16 {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_construct_hkAabb16()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_hkAabb16
 
 // @f4 0x1416e5320
-namespace ns_hkBitFieldBase_copy_hknpBodyManager {
 // The source array.  src: reasoned name
 struct Src
 {
@@ -2049,7 +2036,6 @@ void hkBitFieldBase_copy(Dst* dst, Src* src)
         *d++ = *s++;
     } while (--n);
 }
-}   // namespace ns_hkBitFieldBase_copy_hknpBodyManager
 
 // @f4 0x1416e5360
 // Does nothing (an empty override or callback).
@@ -2058,12 +2044,10 @@ void hkArrayUtil_destruct_hknpBodyManager_ScheduledBodyChange()
 }
 
 // @f4 0x1416e5370
-namespace ns_hkArrayUtil_destruct_hkAabb16 {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkAabb16()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkAabb16
 
 // @f4 0x1416e5380
 // Does nothing (an empty override or callback).
@@ -2792,7 +2776,6 @@ template hkResult hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hk
 }   // namespace ns_hkMapBase_get_ushort
 
 // @f4 0x1416e6080
-namespace ns_hkMapBase_getWithDefault_ushort {
 struct HashEntry {
     uint16_t key;
     uint8_t pad02[6];
@@ -2822,7 +2805,6 @@ void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValu
     }
     return defaultValue;
 }
-}   // namespace ns_hkMapBase_getWithDefault_ushort
 
 // @f4 0x1416e6110
 namespace ns_hkMapBase_hasKey_ushort {

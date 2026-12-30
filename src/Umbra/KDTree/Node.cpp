@@ -4,7 +4,6 @@
 #include <string.h>
 
 // @f4 0x1428e2570
-namespace ns_Umbra_KDTree_Node_getDebugLines {
 namespace box_geometry {
 struct Point {
     float x;
@@ -63,4 +62,3 @@ void WriteBoxEdgeVertices(const box_geometry::Bounds* bounds, box_geometry::Poin
     vertices[22] = Point(hi.x, hi.y, lo.z);
     vertices[23] = Point(hi.x, hi.y, hi.z);
 }
-}   // namespace ns_Umbra_KDTree_Node_getDebugLines

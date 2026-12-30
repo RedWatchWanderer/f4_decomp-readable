@@ -40,7 +40,6 @@ bool IronSightsState_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_IronSightsState_lambda_4b841932_operator_call
 
 // @f4 0x1412484c0
-namespace ns_IronSightsState_dtor {
 // src: RTTI
 class BSInputEventUser
 {
@@ -56,10 +55,8 @@ void BSInputEventUser::IronSightsState_dtor()
 {
     this->BSInputEventUser::BSInputEventUser();
 }
-}   // namespace ns_IronSightsState_dtor
 
 // @f4 0x1412484e0
-namespace ns_IronSightsState_Begin {
 extern void* pPlayer_2;
 void PlayerCharacter_Show1stPerson(void*, unsigned char);
 
@@ -67,10 +64,8 @@ void IronSightsState_Begin()
 {
     PlayerCharacter_Show1stPerson(pPlayer_2, 1);
 }
-}   // namespace ns_IronSightsState_Begin
 
 // @f4 0x141248650
-namespace ns_IronSightsState_GetRotation {
 struct NiMatrix33
 {
     float m[3][3];
@@ -114,10 +109,8 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* out)
     dst[2] = NiQuaternion_IDENTITY_m_fY;
     dst[3] = NiQuaternion_IDENTITY_m_fZ;
 }
-}   // namespace ns_IronSightsState_GetRotation
 
 // @f4 0x1412486a0
-namespace ns_IronSightsState_GetTranslation {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -142,17 +135,14 @@ void IronSightsState_GetTranslation(char* self, char* arTranslation)
     float value4 = NiPoint3_ZERO_z;
     *reinterpret_cast<float*>((arTranslation + 0x8)) = value4;
 }
-}   // namespace ns_IronSightsState_GetTranslation
 
 // @f4 0x141248700
-namespace ns_IronSightsState_lambda_ed84fbdb_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_IronSightsState_lambda_ed84fbdb_ctor
 
 // @f4 0x141248710
 namespace ns_IronSightsState_lambda_ed84fbdb_operator_call {
@@ -266,7 +256,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSi
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState
 
 // @f4 0x142ac4390
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_IronSightsState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -274,7 +263,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_IronSightsState
 
 // @f4 0x142ac43a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState {
@@ -334,7 +322,6 @@ void init_DEG_1_IronSightsState()
 }
 
 // @f4 0x142ac4410
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState {
 extern unsigned char EmptyIdentifierSC_IronSightsState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -342,7 +329,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_IronSightsState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState
 
 // @f4 0x142ac4420
 namespace ns_init_bhkConvert_fBS2HkScaleSC_IronSightsState {

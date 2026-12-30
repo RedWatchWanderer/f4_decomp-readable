@@ -48,7 +48,6 @@ void NavMeshSearchHide_dtor(DispatchObject* self)
 }
 
 // @f4 0x14078a520
-namespace ns_BSNavmeshSearchHideFilter_ctor {
 struct Object;
 
 struct Object
@@ -68,7 +67,6 @@ Object* BSNavmeshSearchHideFilter_ctor(Object* apThis, void*, void*, void*, unsi
 	apThis->u1c0 = auiArg4;
 	return apThis;
 }
-}   // namespace ns_BSNavmeshSearchHideFilter_ctor
 
 // @f4 0x14078a560
 namespace ns_BSNavmeshSearchFilters_dtor {

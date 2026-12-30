@@ -323,7 +323,6 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
 }   // namespace ns_ProcessLists_UpdateMiddleHighList
 
 // @f4 0x140f093d0
-namespace ns_ProcessLists_SetSystemTimeClock {
 typedef uint64_t code_t(...);
 
 
@@ -344,7 +343,6 @@ void ProcessLists_SetSystemTimeClock(uint64_t self,float afvalue)
   fSystemTimeClock = 0.0;
   return;
 }
-}   // namespace ns_ProcessLists_SetSystemTimeClock
 
 // @f4 0x140f11310
 namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer {

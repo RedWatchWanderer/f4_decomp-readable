@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1429203b0
-namespace ns_Umbra_RasterizerImpl_edgeSetup {
 struct ProjectedQuad
 {
     __m128 x;
@@ -81,7 +80,6 @@ void Umbra_RasterizerImpl_edgeSetup(RasterEdges* __restrict edges, const Project
     constant = _mm_add_ps(constant, _mm_mul_ps(edgeY, Umbra_RasterizerImpl_edgeSetup_data_2));
     edges->constant = _mm_add_ps(constant, _mm_mul_ps(bias, Umbra_RasterizerImpl_edgeSetup_data));
 }
-}   // namespace ns_Umbra_RasterizerImpl_edgeSetup
 
 // @f4 0x142920b90
 namespace ns_Umbra_RasterizerImpl_iterateBlocks {
@@ -119,7 +117,6 @@ Result* __restrict Umbra_RasterizerImpl_iterateBlocks(State* __restrict self, Re
 }   // namespace ns_Umbra_RasterizerImpl_iterateBlocks
 
 // @f4 0x142920ca0
-namespace ns_Umbra_RasterizerImpl_iterateBlocks_m128 {
 // Umbra occlusion-culling runtime: span setup for the SIMD block rasterizer (neighbours are
 // Umbra::RasterOps::blit/blitOr and Umbra::BlockRasterBuffer::testPixel). Leaf, no callers: the body was inlined
 // everywhere and MSVC still emitted this out-of-line copy.
@@ -187,7 +184,6 @@ SpanCursor* Umbra_RasterizerImpl_iterateBlocks_m128(ColorRegionPair* pair, SpanC
 
     return result;
 }
-}   // namespace ns_Umbra_RasterizerImpl_iterateBlocks_m128
 
 // @f4 0x142920da0
 namespace ns_Umbra_RasterizerImpl_iterateTiles {

@@ -38,7 +38,6 @@
 #include "types/CombatGroup.h"
 
 // @f4 0x141083fd0
-namespace ns_CombatManager_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -52,10 +51,8 @@ PairB220* CombatManager_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatManager_lambda_3763db3e_ctor
 
 // @f4 0x141083ff0
-namespace ns_CombatManager_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -78,17 +75,14 @@ bool HolderStub::CombatManager_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatManager_lambda_3763db3e_operator_call
 
 // @f4 0x141084030
-namespace ns_CombatManager_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatManager_lambda_3917b636_ctor
 
 // @f4 0x141084040
 namespace ns_CombatManager_lambda_3917b636_operator_call {
@@ -651,15 +645,12 @@ uint64_t CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 }   // namespace ns_CombatManager_QueueCombatJobs
 
 // @f4 0x141084db0
-namespace ns_CombatManager_RemoveCombatant {
 // Does nothing (an empty override or callback).
 void CombatManager_RemoveCombatant()
 {
 }
-}   // namespace ns_CombatManager_RemoveCombatant
 
 // @f4 0x141084dc0
-namespace ns_CombatManager_StopCombatWithActor {
 void CombatGroup_RemoveTarget_Actor(void* item, void* arg);
 
 struct ItemTable {
@@ -679,10 +670,8 @@ void CombatManager_StopCombatWithActor(ItemTable* table, void* arg)
         i++;
     }
 }
-}   // namespace ns_CombatManager_StopCombatWithActor
 
 // @f4 0x141084ef0
-namespace ns_CombatManager_CountCombatants {
 struct Reference;
 struct RegisteredGroup
 {
@@ -729,7 +718,6 @@ uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const R
     }
     return total;
 }
-}   // namespace ns_CombatManager_CountCombatants
 
 // @f4 0x141084f90
 namespace ns_CombatManager_GetTargetLostPercentage {
@@ -1265,24 +1253,20 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
 }   // namespace ns_CombatManager_GetHostileToActorsTargets
 
 // @f4 0x141085560
-namespace ns_CombatManager_NotifyCombatGroupAddedTarget {
 void CombatManager_TargetLocalActor(void*, void*, void*);
 
 void CombatManager_NotifyCombatGroupAddedTarget(void* apArg1, void* apArg2, void* apArg3)
 {
     CombatManager_TargetLocalActor(apArg1, apArg3, apArg2);
 }
-}   // namespace ns_CombatManager_NotifyCombatGroupAddedTarget
 
 // @f4 0x141085580
-namespace ns_CombatManager_NotifyCombatGroupRemovedTarget {
 void CombatManager_UntargetLocalActor(void*, void*, void*);
 
 void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apArg2, void* apArg3)
 {
     CombatManager_UntargetLocalActor(apArg1, apArg3, apArg2);
 }
-}   // namespace ns_CombatManager_NotifyCombatGroupRemovedTarget
 
 // @f4 0x1410855a0
 namespace ns_CombatManager_NotifyCombatGroupAddedMember {
@@ -1312,7 +1296,6 @@ void CombatManager_NotifyCombatGroupAddedMember(CountedDispatcher* dispatcher, v
 }   // namespace ns_CombatManager_NotifyCombatGroupAddedMember
 
 // @f4 0x1410855c0
-namespace ns_CombatManager_NotifyCombatGroupRemovedMember {
 struct UnknownRecord
 {
     int unk00;
@@ -1342,7 +1325,6 @@ void CombatManager_NotifyCombatGroupRemovedMember(UnknownRecord* record)
 {
     --record->unk54;
 }
-}   // namespace ns_CombatManager_NotifyCombatGroupRemovedMember
 
 // @f4 0x141086d90
 namespace ns_CombatManager_EndLoadGame {
@@ -2313,7 +2295,6 @@ int CombatGroup_ForEachMemberT_lambda_f5130914(CombatGroup const* aGroup, void c
 }   // namespace ns_CombatGroup_ForEachMemberT_lambda_f5130914
 
 // @f4 0x1410880e0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager {
 struct TableEntry
 {
 	uint32_t key;
@@ -2354,7 +2335,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_Com
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager
 
 // @f4 0x141088150
 namespace ns_BSTScatterTableBase_KillTable_int64 {
@@ -3475,7 +3455,6 @@ void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(Object* 
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy
 
 // @f4 0x141089500
-namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems {
 struct ElementArray
 {
     uint32_t flags;
@@ -3525,7 +3504,6 @@ void BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems(Elem
         ++current;
     }
 }
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems
 
 // @f4 0x141089630
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager_2 {
@@ -4231,40 +4209,31 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatT
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatTargetMap
 
 // @f4 0x141089e70
-namespace ns_HandleDetail_AsKeyStorage_QKey_int64 {
 // HandleDetail_AsKeyStorage_QKey_int64: copy dword from arg1 to arg2, return arg2.
 // src: reasoned â€” load/store/return-second shape (L42 companion).
 int* HandleDetail_AsKeyStorage_QKey_int64(int* src, int* out) { *out = *src; return out; }
-}   // namespace ns_HandleDetail_AsKeyStorage_QKey_int64
 
 // @f4 0x141089e80
-namespace ns_BSTScatterTableEntry_QKey_int64 {
 // BSTScatterTableEntry_QKey_int64: copy dword from arg1 to arg2, return arg2.
 // src: reasoned â€” load/store/return-second shape (L42 companion).
 int* BSTScatterTableEntry_QKey_int64(int* src, int* out) { *out = *src; return out; }
-}   // namespace ns_BSTScatterTableEntry_QKey_int64
 
 // @f4 0x141089e90
-namespace ns_CombatController_QLowMovementDelta {
 // src: reasoned - float at offset 0x90
 float CombatController_QLowMovementDelta(void* self)
 {
     return ((fields::CombatController *)self)->fLowMovementDelta;
 }
-}   // namespace ns_CombatController_QLowMovementDelta
 
 // @f4 0x141089ea0
-namespace ns_BSTHashMapBase_QSize_int64 {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_int64(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_int64
 
 // @f4 0x141089eb0
-namespace ns_BSTScatterTableBase_QSizeImpl_int64 {
 struct Record
 {
     unsigned int unk00;
@@ -4275,7 +4244,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_int64(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_int64
 
 // @f4 0x141089ec0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_int64 {
@@ -4785,7 +4753,6 @@ void init_DEG_360_CombatManager()
 }   // namespace ns_init_DEG_360_CombatManager
 
 // @f4 0x142aba570
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatManager {
 extern unsigned char EmptyIdentifierSC_CombatManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4793,7 +4760,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatManager
 
 // @f4 0x142aba640
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatManager {

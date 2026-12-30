@@ -9,7 +9,6 @@
 #include "fields/BSSocketServer.h"
 
 // @f4 0x1429718a0
-namespace ns_BSSocketServer_ctor {
 struct Object
 {
 	void** pVtable;
@@ -26,7 +25,6 @@ Object* BSSocketServer_ctor(Object* apThis)
 	apThis->uiValue = 0xffffffffffffffff;
 	return apThis;
 }
-}   // namespace ns_BSSocketServer_ctor
 
 // @f4 0x1429718d0
 namespace ns_BSSocketServer_Connect {
@@ -72,7 +70,6 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
 }   // namespace ns_BSSocketServer_Connect
 
 // @f4 0x1429719d0
-namespace ns_BSSocketServer_DoDisconnect {
 struct Connection {
     char pad00[0x10];
     SOCKET socket;  // 10
@@ -83,7 +80,6 @@ void BSSocketServer_DoDisconnect(Connection* connection)
 {
     shutdown(connection->socket, SD_BOTH);
 }
-}   // namespace ns_BSSocketServer_DoDisconnect
 
 // @f4 0x1429719f0
 namespace ns_BSSocketServer_DoClose {

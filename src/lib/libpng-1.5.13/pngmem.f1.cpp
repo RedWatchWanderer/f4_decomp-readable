@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1424794d0
-namespace ns_png_create_struct_2 {
 extern "C" void* malloc_2(size_t size);
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
@@ -42,7 +41,6 @@ void* png_create_struct_2(int type, AllocFn allocator, void* mem_ptr) // src: PD
         memset_2(result, 0, size);
     return result;
 }
-}   // namespace ns_png_create_struct_2
 
 // @f4 0x142479570
 namespace ns_png_destroy_struct_2 {

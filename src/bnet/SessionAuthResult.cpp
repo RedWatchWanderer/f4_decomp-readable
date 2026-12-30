@@ -10,7 +10,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1425fe900
-namespace ns_bnet_SessionAuthResult_ctor {
 class StringBuffer
 {
 public:
@@ -131,7 +130,6 @@ SessionAuthResult::SessionAuthResult(const SessionAuthResult& other)
 {
 }
 }
-}   // namespace ns_bnet_SessionAuthResult_ctor
 
 // @f4 0x1425fea60
 namespace ns_bnet_SessionAuthResult_ctor_2 {
@@ -266,7 +264,6 @@ SessionAuthResult* SessionAuthResult::bnet_SessionAuthResult_ctor_2()
 }   // namespace ns_bnet_SessionAuthResult_ctor_2
 
 // @f4 0x1425ff040
-namespace ns_bnet_SessionAuthResult_dtor {
 struct Block {
     void* data;
     void* end;
@@ -308,7 +305,6 @@ void bnet_SessionAuthResult_dtor(Holder* holder)
     bnet_SessionExternalAccountInfo_dtor(holder->unk800);
     Release(&holder->blockA);
 }
-}   // namespace ns_bnet_SessionAuthResult_dtor
 
 // @f4 0x1425ff4c0
 namespace ns_bnet_SessionAuthResult_operator_assign {
@@ -550,7 +546,6 @@ BufferView Buffer::bnet_SessionAuthResult_GetMasterAccountId() const
 }   // namespace ns_bnet_SessionAuthResult_GetMasterAccountId
 
 // @f4 0x1426c0050
-namespace ns_bnet_SessionAuthResult_GetSessionType {
 // src: PDB 1.10.155 0x1426c0050
 struct Src { char pad[0x930]; uint32_t value; uint8_t has; };
 
@@ -561,4 +556,3 @@ Opt* bnet_NetworkLoop_GetThreadId(Src* src, Opt* out) {
     if (src->has) out->value = src->value;
     return out;
 }
-}   // namespace ns_bnet_SessionAuthResult_GetSessionType

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x140978260
-namespace ns_CombatMathUtilities_CheckIntersection_Cone_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -184,4 +183,3 @@ bool CheckIntersection<Cone, Sphere>(const Cone &arShape1,
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Sphere_2

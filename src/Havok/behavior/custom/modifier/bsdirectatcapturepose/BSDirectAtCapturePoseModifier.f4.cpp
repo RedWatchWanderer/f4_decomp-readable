@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f65340
-namespace ns_BSDirectAtCapturePoseModifier_modify {
 struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
@@ -44,4 +43,3 @@ __declspec(nothrow) void BSDirectAtCapturePoseModifier::modify(const hkbContext&
  alloc=(Lifo*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);int aligned=(bytes+15)&~15;if(bytes<=alloc->slabSize&&buffer+aligned==alloc->current&&alloc->firstNonLifoEnd!=buffer)alloc->current=buffer;else alloc->hkLifoAllocator_slowBlockFree(buffer,aligned);
  }m_capturePose=false;
 }
-}   // namespace ns_BSDirectAtCapturePoseModifier_modify

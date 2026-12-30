@@ -30,7 +30,6 @@
 #include "shared/TraversalNode.h"
 
 // @f4 0x14025dfc0
-namespace ns_NVFlex_StringToDebrisType {
 int NVFlex_StringToDebrisType(const char* name)
 {
     if (strcmp(name, "DT_STONE") == 0)
@@ -83,7 +82,6 @@ int NVFlex_StringToDebrisType(const char* name)
         return 16;
     return 25;
 }
-}   // namespace ns_NVFlex_StringToDebrisType
 
 // @f4 0x14025e450
 namespace ns_NVFlex_ShutdownDebris {
@@ -162,7 +160,6 @@ void ShutdownDebris() {
 }   // namespace ns_NVFlex_ShutdownDebris
 
 // @f4 0x14025e6c0
-namespace ns_NVFlex_CalculateBaseDebrisType {
 extern const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* fragment);
 extern const char* BSFixedString_QString(const void* material);
 
@@ -221,7 +218,6 @@ int NVFlex_CalculateBaseDebrisType(const char* path, const void* material, const
     }
     return type;
 }
-}   // namespace ns_NVFlex_CalculateBaseDebrisType
 
 // @f4 0x14025eca0
 namespace ns_NVFlex_GetExplosion {
@@ -740,7 +736,6 @@ char* std_Allocate_char_Debris(size_t count)
 }   // namespace ns_std_Allocate_char_Debris
 
 // @f4 0x140260650
-namespace ns_std_Fgetc_char {
 bool std_Fgetc_char(uint8_t* out, FILE* stream)
 {
     int c = fgetc(stream);
@@ -749,23 +744,18 @@ bool std_Fgetc_char(uint8_t* out, FILE* stream)
     *out = (uint8_t)c;
     return true;
 }
-}   // namespace ns_std_Fgetc_char
 
 // @f4 0x140260680
-namespace ns_std_Fputc_char {
 bool std_Fputc_char(char character, FILE* stream)
 {
     return fputc(character, stream) != -1;
 }
-}   // namespace ns_std_Fputc_char
 
 // @f4 0x1402606a0
-namespace ns_std_Ungetc_char {
 bool std_Ungetc_char(const uint8_t& character, FILE* stream)
 {
     return ungetc(character, stream) != -1;
 }
-}   // namespace ns_std_Ungetc_char
 
 // @f4 0x140260800
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_ctor {
@@ -1394,7 +1384,6 @@ void StreamBufferLock::std_basic_ostream_Sentry_base_dtor()
 }   // namespace ns_std_basic_ostream_Sentry_base_dtor
 
 // @f4 0x140261170
-namespace ns_std_locale_dtor {
 struct ObjectB;
 
 struct ObjectA
@@ -1419,7 +1408,6 @@ void std_locale_dtor(ObjectA** objectPtr)
             result->unknown000(1);
     }
 }
-}   // namespace ns_std_locale_dtor
 
 // @f4 0x1402611a0
 namespace ns_std_basic_ostream_sentry_dtor {
@@ -1765,7 +1753,6 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }   // namespace ns_std_error_category_scalar_deleting_dtor
 
 // @f4 0x140261650
-namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1785,7 +1772,6 @@ uint32_t BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Add(PointerArray
     }
     return index;
 }
-}   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Add
 
 // @f4 0x1402616b0
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add {
@@ -2019,7 +2005,6 @@ uint32_t NiPoint3Array::AddUninitialized()
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140261a40
-namespace ns_BSGeometry_CalculateVertexAttributeStreamExt {
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
 int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
 {
@@ -2028,7 +2013,6 @@ int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
     uint64_t selected = flags & mask;
     return selected == mask || selected == 0;
 }
-}   // namespace ns_BSGeometry_CalculateVertexAttributeStreamExt
 
 // @f4 0x140261a80
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Clear {
@@ -2161,12 +2145,10 @@ void BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140261be0
-namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140261bf0
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems {
@@ -2177,12 +2159,10 @@ void BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140261c00
-namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTriShape_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140261c10
 namespace ns_BSTArray_DestructItems_DebrisTemplate {
@@ -2242,7 +2222,6 @@ void Array_140261c80::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Initi
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x140261cc0
-namespace ns_DirectX_PackedVector_XMConvertHalfToFloat {
 namespace DirectX { namespace PackedVector {
 typedef uint16_t HALF;
 float XMConvertHalfToFloat(HALF Value);
@@ -2267,7 +2246,6 @@ float DirectX::PackedVector::XMConvertHalfToFloat(HALF Value) {
     uint32_t Result = ((Value & 0x8000) << 16) | ((Exponent + 112) << 23) | (Mantissa << 13);
     return reinterpret_cast<float*>(&Result)[0];
 }
-}   // namespace ns_DirectX_PackedVector_XMConvertHalfToFloat
 
 // @f4 0x140261d30
 __m128 DirectX_XMLoadFloat4(const float* values)
@@ -2276,7 +2254,6 @@ __m128 DirectX_XMLoadFloat4(const float* values)
 }
 
 // @f4 0x140261d40
-namespace ns_DirectX_PackedVector_XMLoadHalf4 {
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
@@ -2297,7 +2274,6 @@ __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
     const __m128 value681 = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(&vectorValue1)));
     return value681;
 }
-}   // namespace ns_DirectX_PackedVector_XMLoadHalf4
 
 // @f4 0x140261db0
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign {
@@ -2451,7 +2427,6 @@ void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Initcvt
 
 // @f4 0x140262380
-namespace ns_std_basic_filebuf_char_std_char_traits_char_Lock {
 struct FileHolder
 {
     uint8_t unk00[0x90];
@@ -2464,10 +2439,8 @@ void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
     if (file != 0)
         _lock_file(file);
 }
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Lock
 
 // @f4 0x1402623a0
-namespace ns_std_String_val_std_Simple_types_char_Myptr {
 uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -2477,7 +2450,6 @@ uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
     }
     return self;
 }
-}   // namespace ns_std_String_val_std_Simple_types_char_Myptr
 
 // @f4 0x1402623b0
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Reset_back {
@@ -2586,22 +2558,18 @@ void std_basic_filebuf_char_std_char_traits_char_Unlock(Object* object)
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock
 
 // @f4 0x140262470
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Xlen {
 // src: the executable passes "string too long" to the Visual C++ runtime.
 void ReportStringLengthError()
 {
     std::_Xlength_error("string too long");
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Xlen
 
 // @f4 0x140262490
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Xran {
 // src: the executable passes "invalid string position" to the Visual C++ runtime.
 void ReportInvalidStringPosition()
 {
     std::_Xout_of_range("invalid string position");
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Xran
 
 // @f4 0x1402624b0
 namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris {
@@ -2827,13 +2795,11 @@ SmallString* std_basic_string_char_std_char_traits_char_std_allocator_char_assig
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2
 
 // @f4 0x140262a00
-namespace ns_std_char_traits_char_assign {
 // src: fills count characters with one value and returns the destination.
 char* AssignRepeatedCharacter(char* destination, size_t count, char value)
 {
     return std::char_traits<char>::assign(destination, count, value);
 }
-}   // namespace ns_std_char_traits_char_assign
 
 // @f4 0x140262a90
 namespace ns_std_basic_filebuf_char_std_char_traits_char_close {
@@ -2890,7 +2856,6 @@ std::error_condition ErrorCategory::std_error_category_default_error_condition(i
 }   // namespace ns_std_error_category_default_error_condition
 
 // @f4 0x140262b30
-namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_end {
 // Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
 // element index at +0x10; the addressed cell (not its value) is written out.
 struct RootObj {
@@ -2909,15 +2874,12 @@ unsigned long long* BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_end(Roo
     *dst = reinterpret_cast<unsigned long long>(cells + src->index);
     return dst;
 }
-}   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_end
 
 // @f4 0x140262b60
-namespace ns_std_char_traits_char_eof {
 int std_char_traits_char_eof()
 {
     return -1;
 }
-}   // namespace ns_std_char_traits_char_eof
 
 // @f4 0x140262b70
 // Compares the 32-bit values the two pointers refer to.
@@ -2927,7 +2889,6 @@ bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 }
 
 // @f4 0x140262b80
-namespace ns_std_error_category_equivalent_error_code {
 // A lookup key: an owning object and an id.
 struct QueryKey {
     uint32_t id;
@@ -2939,7 +2900,6 @@ bool std_error_category_equivalent_error_code(const void* owner, const QueryKey*
 {
     return owner == key->owner && key->id == id;
 }
-}   // namespace ns_std_error_category_equivalent_error_code
 
 // @f4 0x140262ba0
 namespace ns_std_error_category_equivalent_error_condition {
@@ -3039,7 +2999,6 @@ const char* GetIostreamErrorCategoryName(const std::error_category*)
 }   // namespace ns_std_Iostream_error_category_name
 
 // @f4 0x140262ec0
-namespace ns_std_char_traits_char_not_eof {
 int std_char_traits_char_not_eof(const int* value)
 {
     int result = 0;
@@ -3049,7 +3008,6 @@ int std_char_traits_char_not_eof(const int* value)
     }
     return result;
 }
-}   // namespace ns_std_char_traits_char_not_eof
 
 // @f4 0x140263410
 namespace ns_std_basic_filebuf_char_std_char_traits_char_seekoff {
@@ -3348,7 +3306,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_Debris
 
 // @f4 0x1429bd3b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Debris {
 extern unsigned char EmptyIdentifierSC_Debris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3356,7 +3313,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Debris()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Debris, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Debris
 
 // @f4 0x1429bd3c0
 extern unsigned char NVFlex_creatureTemplates[];

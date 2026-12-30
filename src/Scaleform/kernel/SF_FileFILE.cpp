@@ -47,7 +47,6 @@ uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileNa
 }   // namespace ns_Scaleform_FILEFile_ctor_iobuf
 
 // @f4 0x14241c0b0
-namespace ns_Scaleform_SysErrorModeDisabler_ctor {
 struct DriveErrorMode
 {
     uint32_t active;
@@ -67,7 +66,6 @@ DriveErrorMode* Scaleform_SysErrorModeDisabler_ctor(DriveErrorMode* state, const
     }
     return state;
 }
-}   // namespace ns_Scaleform_SysErrorModeDisabler_ctor
 
 // @f4 0x14241c100
 namespace ns_Scaleform_FILEFile_dtor {
@@ -427,7 +425,6 @@ unsigned __int64 Scaleform_FILEFile_GetFilePath(Object* apThis)
 }   // namespace ns_Scaleform_FILEFile_GetFilePath
 
 // @f4 0x14241c610
-namespace ns_Scaleform_FILEFile_GetLength {
 struct Interface {
     virtual int unk00() = 0;
     virtual int unk08() = 0;
@@ -458,10 +455,8 @@ int Scaleform_FILEFile_GetLength(Interface* self)
     }
     return -1;
 }
-}   // namespace ns_Scaleform_FILEFile_GetLength
 
 // @f4 0x14241c680
-namespace ns_Scaleform_FILEFile_IsValid {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -472,7 +467,6 @@ struct UnkObject {
 unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
     return self->unk18;
 }
-}   // namespace ns_Scaleform_FILEFile_IsValid
 
 // @f4 0x14241c690
 namespace ns_Scaleform_FILEFile_IsWritable {
@@ -741,7 +735,6 @@ Seek:
 }   // namespace ns_Scaleform_FILEFile_Seek
 
 // @f4 0x14241c900
-namespace ns_Scaleform_FILEFile_SkipBytes {
 // The object's vtable, addressed by the two slots the game calls.  src: reasoned name
 struct ObjectVtable {
     void* pad00[5];
@@ -766,7 +759,6 @@ int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t arg)
 
     return (int)(second - first);
 }
-}   // namespace ns_Scaleform_FILEFile_SkipBytes
 
 // @f4 0x14241c970
 namespace ns_Scaleform_FILEFile_Tell {

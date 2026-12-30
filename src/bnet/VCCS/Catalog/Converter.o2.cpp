@@ -6,7 +6,6 @@
 #include <type_traits>
 
 // @f4 0x1426d1cf0
-namespace ns_bnet_VCCS_Catalog_Converter_ConvertItem {
 namespace bnet {
 
 class ElementNode;
@@ -247,4 +246,3 @@ void ConvertCatalogItem(
 
 }  // namespace VCCS
 }  // namespace bnet
-}   // namespace ns_bnet_VCCS_Catalog_Converter_ConvertItem

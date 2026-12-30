@@ -9,7 +9,6 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x1401420f0
-namespace ns_BGSMenuDisplayObject_ctor {
 extern void* BGSMenuDisplayObject_vftable[];
 
 void** BGSMenuDisplayObject_ctor(void** apThis)
@@ -18,7 +17,6 @@ void** BGSMenuDisplayObject_ctor(void** apThis)
 	*apThis = BGSMenuDisplayObject_vftable;
 	return apThis;
 }
-}   // namespace ns_BGSMenuDisplayObject_ctor
 
 // @f4 0x140142110
 namespace ns_BGSMenuDisplayObject_dtor {
@@ -38,7 +36,6 @@ void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
 }   // namespace ns_BGSMenuDisplayObject_dtor
 
 // @f4 0x140142130
-namespace ns_BGSMenuDisplayObject_InitializeDataComponent {
 struct Self140142130 {
     long long unk00;
     long long field08;
@@ -49,15 +46,12 @@ void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
 {
     self->field08 = 0;
 }
-}   // namespace ns_BGSMenuDisplayObject_InitializeDataComponent
 
 // @f4 0x140142140
-namespace ns_BGSMenuDisplayObject_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSMenuDisplayObject_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSMenuDisplayObject_ClearDataComponent
 
 // @f4 0x140142150
 namespace ns_BGSMenuDisplayObject_CopyComponent {
@@ -88,7 +82,6 @@ void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent*
 }   // namespace ns_BGSMenuDisplayObject_CopyComponent
 
 // @f4 0x1401421a0
-namespace ns_BGSMenuDisplayObject_InitComponent {
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -115,7 +108,6 @@ extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* fo
         self->unk08 = nullptr;
     }
 }
-}   // namespace ns_BGSMenuDisplayObject_InitComponent
 
 // @f4 0x140142220
 namespace ns_BGSMenuDisplayObject_GetMenuDisplayObjectForForm {

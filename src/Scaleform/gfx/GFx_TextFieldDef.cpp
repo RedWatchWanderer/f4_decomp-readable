@@ -1435,7 +1435,6 @@ unsigned int Scaleform_GFx_TextFieldDef_GetResourceTypeCode()
 }
 
 // @f4 0x1422f7e10
-namespace ns_Scaleform_ArrayBase_GetSize_TextKeyMap {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1455,7 +1454,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Text
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_TextKeyMap
 
 // @f4 0x1422f7e20
 namespace ns_Scaleform_GFx_Clipboard_GetStyledText {
@@ -2079,7 +2077,6 @@ void Scaleform_GFx_Clipboard_SetTextAndStyledText(void* apArg1, void* apArg2, vo
 }
 
 // @f4 0x142b24460
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextFieldDef {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -2095,4 +2092,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextFieldDef()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_TextFieldDef

@@ -4,7 +4,6 @@
 
 // @f4 0x1423e99c0
 #pragma push_macro("GFX_TEXT_GUTTER")
-namespace ns_Scaleform_Render_Text_LineBuffer_CreateVisibleTextLayout {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_LineBuffer.cpp:550, LineBuffer::CreateVisibleTextLayout
 
 extern "C" float sqrtf(float x);
@@ -1083,5 +1082,4 @@ void LineBuffer::CreateVisibleTextLayout(Render::TextLayout::Builder& bld,
 }
 
 }}}
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_CreateVisibleTextLayout
 #pragma pop_macro("GFX_TEXT_GUTTER")

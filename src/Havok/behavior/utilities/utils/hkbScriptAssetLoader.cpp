@@ -144,7 +144,6 @@ void hkbScriptAssetLoader::clearEntries()
 }   // namespace ns_hkbScriptAssetLoader_clearEntries
 
 // @f4 0x141a5dfd0
-namespace ns_hkbScriptAssetLoader_accessScriptEntries {
 struct Obj
 {
     char pad[24];
@@ -156,7 +155,6 @@ void* Obj::hkbScriptAssetLoader_accessScriptEntries()
 {
     return &f;
 }
-}   // namespace ns_hkbScriptAssetLoader_accessScriptEntries
 
 // @f4 0x141a5dfe0
 namespace ns_hkStorageStringMap_ctor_hkbScriptAssetLoader {

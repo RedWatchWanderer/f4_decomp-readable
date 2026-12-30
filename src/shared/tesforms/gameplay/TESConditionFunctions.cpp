@@ -9202,7 +9202,6 @@ bool Script_GetVATSQueuedTargetCountUniqueConditionFunction(void* unk1, void* un
 }   // namespace ns_Script_GetVATSQueuedTargetCountUniqueConditionFunction
 
 // @f4 0x1404cdf70
-namespace ns_Script_GetTargetHeightConditionFunction {
 uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
@@ -9218,7 +9217,6 @@ uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apPara
     *reinterpret_cast<float*>(afReturnValue) = (value3 - value4);
     return 1;
 }
-}   // namespace ns_Script_GetTargetHeightConditionFunction
 
 // @f4 0x1404cdfb0
 namespace ns_Script_GetPersuasionNumberConditionFunction {
@@ -10028,14 +10026,12 @@ bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& params, void* param1, void
 }   // namespace ns_Script_GetIsClassDefaultConditionFunction
 
 // @f4 0x1404ce450
-namespace ns_Script_GetIsMyClassDefaultConditionFunction {
 // src: reasoned - clears the output integer and reports success.
 bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* output)
 {
     *output = 0;
     return true;
 }
-}   // namespace ns_Script_GetIsMyClassDefaultConditionFunction
 
 // @f4 0x1404ce460
 namespace ns_Script_GetGhostConditionFunction {
@@ -10767,7 +10763,6 @@ bool Cmd_IsInDangerousWater_Eval(ConditionCheckParams& params, void* param1, voi
 }   // namespace ns_Script_IsInDangerousWaterConditionFunction
 
 // @f4 0x1404cf9c0
-namespace ns_Script_GetIgnoreFriendlyHitsConditionFunction {
 uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData);
@@ -10779,7 +10774,6 @@ uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(uint64_t arData, uint64_t 
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
     return 1;
 }
-}   // namespace ns_Script_GetIgnoreFriendlyHitsConditionFunction
 
 // @f4 0x1404cf9f0
 namespace ns_Script_IsPlayersLastRiddenMountConditionFunction {
@@ -11192,7 +11186,6 @@ bool Cmd_IsEssential_Eval(ConditionCheckParams& params, void* param1, void* para
 }   // namespace ns_Script_IsEssentialConditionFunction
 
 // @f4 0x1404cfbe0
-namespace ns_Script_IsActorConditionFunction {
 struct FormObject {
     char pad[0x1a];
     uint8_t formType;
@@ -11212,7 +11205,6 @@ bool FormHolder::Script_IsActorConditionFunction(void* a, void* b, float* result
         *result = 1.0f;
     return true;
 }
-}   // namespace ns_Script_IsActorConditionFunction
 
 // @f4 0x1404cfc10
 namespace ns_Script_IsPlayerMovingIntoNewSpaceConditionFunction {
@@ -11595,7 +11587,6 @@ bool Cmd_IsPC1stPerson_Eval(ConditionCheckParams& params, void* param1, void* pa
 }   // namespace ns_Script_IsPC1stPersonConditionFunction
 
 // @f4 0x1404cfed0
-namespace ns_Script_IsCameraUnderWaterConditionFunction {
 struct GameSettings {
     char pad[0xb0];
     uint8_t enabled;
@@ -11610,7 +11601,6 @@ bool Script_IsCameraUnderWaterConditionFunction(void* a, void* b, void* c, float
         *out = 1.0f;
     return true;
 }
-}   // namespace ns_Script_IsCameraUnderWaterConditionFunction
 
 // @f4 0x1404cff00
 namespace ns_Script_GetCauseofDeathConditionFunction {
@@ -11929,7 +11919,6 @@ bool Script_GetKillerObjectConditionFunction(const KillerReference* killer, cons
 }   // namespace ns_Script_GetKillerObjectConditionFunction
 
 // @f4 0x1404d0220
-namespace ns_Script_GetFactionCombatReactionConditionFunction {
 extern "C" int TESReactionForm_GetFactionCombatRelation(void* self, void* param);
 
 extern "C" bool Script_GetFactionCombatReactionConditionFunction(void* unused_rcx, void* rdx, void* r8, float* r9)
@@ -11940,7 +11929,6 @@ extern "C" bool Script_GetFactionCombatReactionConditionFunction(void* unused_rc
     }
     return true;
 }
-}   // namespace ns_Script_GetFactionCombatReactionConditionFunction
 
 // @f4 0x1404d0260
 namespace ns_Script_GetIsMovingConditionFunction {
@@ -12110,7 +12098,6 @@ unsigned char Script_ExistsConditionFunction(Object* apThis, unsigned __int64 au
 }   // namespace ns_Script_ExistsConditionFunction
 
 // @f4 0x1404d0480
-namespace ns_Script_DoesNotExistConditionFunction {
 // Reasoned: a script condition: 1 when the reference is empty, else 0.
 bool Script_DoesNotExistConditionFunction(void* const* reference, void* unk2, void* unk3, float* result)
 {
@@ -12120,7 +12107,6 @@ bool Script_DoesNotExistConditionFunction(void* const* reference, void* unk2, vo
         *result = 1.0f;
     return true;
 }
-}   // namespace ns_Script_DoesNotExistConditionFunction
 
 // @f4 0x1404d04a0
 namespace ns_Script_GetGroupMemberCountConditionFunction {
@@ -12398,7 +12384,6 @@ bool Script_GetGroupMemberCountConditionFunction(TESObjectREFR* const& subject, 
 }   // namespace ns_Script_GetGroupMemberCountConditionFunction
 
 // @f4 0x1404d0500
-namespace ns_Script_GetGroupTargetCountConditionFunction {
 // The object the value is read from.  src: reasoned name
 struct SourceObject;
 
@@ -12448,7 +12433,6 @@ bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, 
     }
     return true;
 }
-}   // namespace ns_Script_GetGroupTargetCountConditionFunction
 
 // @f4 0x1404d0560
 namespace ns_Script_GetPlantedExplosiveConditionFunction {
@@ -12754,14 +12738,12 @@ bool Cmd_GetPlayerTeammateCount_Eval(ConditionCheckParams& params, void* param1,
 }   // namespace ns_Script_GetPlayerTeammateCountConditionFunction
 
 // @f4 0x1404d0b40
-namespace ns_Script_GetConcussedConditionFunction {
 // Clears the result and returns true.
 bool Script_GetConcussedConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
 {
     *result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_GetConcussedConditionFunction
 
 // @f4 0x1404d0c90
 namespace ns_Script_GetLastHitCriticalConditionFunction {
@@ -13499,14 +13481,12 @@ bool Script_GetXPForNextLevelConditionFunction(void* unk1, void* unk2, void* unk
 }
 
 // @f4 0x1404d1560
-namespace ns_Script_GetIgnoreCrimeConditionFunction {
 // Clears the result and returns true.
 bool Script_GetIgnoreCrimeConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
 {
     *result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_GetIgnoreCrimeConditionFunction
 
 // @f4 0x1404d1570
 namespace ns_Script_IsGoreDisabledConditionFunction {
@@ -17787,7 +17767,6 @@ bool Cmd_GetPathingTargetAngleOffset_Eval(ConditionCheckParams& params, void* pa
 }   // namespace ns_Script_GetPathingTargetAngleOffsetConditionFunction
 
 // @f4 0x1404d5950
-namespace ns_Script_GetPlayerActionConditionFunction {
 // src: the function's own diagnostics name it "GetPlayerAction".
 struct BGSProcess;
 
@@ -17924,7 +17903,6 @@ bool GetPlayerAction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
     }
     return true;
 }
-}   // namespace ns_Script_GetPlayerActionConditionFunction
 
 // @f4 0x1404d59d0
 namespace ns_Script_IsDualCastingConditionFunction {
@@ -18611,7 +18589,6 @@ bool Script_IsPowerAttackingConditionFunction(QuerySubject* subject, void* apPar
 }   // namespace ns_Script_IsPowerAttackingConditionFunction
 
 // @f4 0x1404d6640
-namespace ns_Script_IsMeleeAttackingConditionFunction {
 extern "C" bool Actor_IsMeleeAttacking(void* obj);
 extern "C" { extern const float real_3f800000; }
 
@@ -18642,7 +18619,6 @@ bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apPa
     }
     return true;
 }
-}   // namespace ns_Script_IsMeleeAttackingConditionFunction
 
 // @f4 0x1404d6780
 namespace ns_Script_ShouldAttackKillConditionFunction {
@@ -18749,7 +18725,6 @@ bool Cmd_GetGraphVariableInt_Eval(ConditionCheckParams& params, void* param1, vo
 }   // namespace ns_Script_GetGraphVariableIntConditionFunction
 
 // @f4 0x1404d6840
-namespace ns_Script_GetGraphVariableFloatConditionFunction {
 struct ContextType;
 
 class ValueProvider
@@ -18797,7 +18772,6 @@ bool Script_GetGraphVariableFloatConditionFunction(ObjectStruct* const& object, 
     }
     return false;
 }
-}   // namespace ns_Script_GetGraphVariableFloatConditionFunction
 
 // @f4 0x1404d68a0
 namespace ns_Script_HasLinkedRefConditionFunction {
@@ -20932,7 +20906,6 @@ extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(void* self, 
 }   // namespace ns_Script_ObjectTemplateItemCheckNameConditionFunction
 
 // @f4 0x1404d83f0
-namespace ns_Script_ObjectTemplateItemGetLevelConditionFunction {
 struct Script_ObjectTemplateItemGetLevelConditionFunction_Data
 {
     uint8_t unk00[0x32];
@@ -20955,7 +20928,6 @@ bool Script_ObjectTemplateItemGetLevelConditionFunction_Object::Script_ObjectTem
         *result = (float)data->level;
     return true;
 }
-}   // namespace ns_Script_ObjectTemplateItemGetLevelConditionFunction
 
 // @f4 0x1404d8420
 namespace ns_Script_GetMovementIdleMatchesConditionFunction {
@@ -21176,7 +21148,6 @@ bool Script_GetActionDataFlagConditionFunction(void* a_subject, unsigned int a_b
 }   // namespace ns_Script_GetActionDataFlagConditionFunction
 
 // @f4 0x1404d8680
-namespace ns_Script_GetModdedItemHasKeywordConditionFunction {
 uint64_t ExamineMenu_ModdedItemHasKeyword(uint64_t);
 
 uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
@@ -21192,7 +21163,6 @@ uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arData, uint64_
     }
     return 1;
 }
-}   // namespace ns_Script_GetModdedItemHasKeywordConditionFunction
 
 // @f4 0x1404d8780
 namespace ns_Script_GetAngryWithPlayerConditionFunction {
@@ -23296,7 +23266,6 @@ bool UseFastTurnInPlaceFunction(ConditionSubject* subject, void* param1, void* p
 }   // namespace ns_Script_PathingRequestedFastTurnFunction
 
 // @f4 0x1404da420
-namespace ns_Script_EPIsCalculatingBaseDamageConditionFunction {
 
 extern __declspec(thread) bool HitData_bPredictingBaseDamage;     // set while an entry point computes base damage
 
@@ -23307,7 +23276,6 @@ bool Cmd_EPIsCalculatingBaseDamage_Eval(ConditionCheckParams& params, void* para
     result = HitData_bPredictingBaseDamage ? 1.0f : 0.0f;
     return true;
 }
-}   // namespace ns_Script_EPIsCalculatingBaseDamageConditionFunction
 
 // @f4 0x1404da460
 namespace ns_Script_GetReanimatingConditionFunction {
@@ -23436,12 +23404,9 @@ int Script_ClearCachedValues()
 }   // namespace ns_Script_ClearCachedValues
 
 // @f4 0x1404da610
-namespace ns_TESConditionFunctions_lambda_c8ef73ce_ctor {
 void* TESConditionFunctions_lambda_c8ef73ce_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESConditionFunctions_lambda_c8ef73ce_ctor
 
 // @f4 0x1404da620
-namespace ns_TESConditionFunctions_lambda_c8ef73ce_operator_call {
 // Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
 
 int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, void* other)
@@ -23450,12 +23415,9 @@ int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, void* other)
     p = *(void**)p;
     return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
 }
-}   // namespace ns_TESConditionFunctions_lambda_c8ef73ce_operator_call
 
 // @f4 0x1404da640
-namespace ns_TESConditionFunctions_lambda_82386431_ctor {
 void* TESConditionFunctions_lambda_82386431_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESConditionFunctions_lambda_82386431_ctor
 
 // @f4 0x1404da650
 namespace ns_TESConditionFunctions_lambda_82386431_operator_call {

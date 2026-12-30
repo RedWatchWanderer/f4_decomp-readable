@@ -1627,7 +1627,6 @@ BlockWalker::BlockWalker(Owner* owner)
 }   // namespace ns_BSBTreeFile_BPTree_ctor_MasterTexture
 
 // @f4 0x141ce79e0
-namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1640,7 +1639,6 @@ void* BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor(void* arr
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141ce7a60
 namespace ns_BSTArray_ctor_BSTextureArray_MasterTexture {
@@ -3076,7 +3074,6 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB(uint64_t object, ui
 }   // namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB
 
 // @f4 0x141cea130
-namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture {
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
@@ -3085,7 +3082,6 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture(uint64_t object, uint
     if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(object, source, value, context, count, flags))
         BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTexture(object, source, value, context, count, flags);
 }
-}   // namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture
 
 // @f4 0x141cea1b0
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB {

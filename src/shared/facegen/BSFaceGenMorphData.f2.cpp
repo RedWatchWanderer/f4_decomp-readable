@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1406849c0
-namespace ns_ExtractWrinkleDataFunctor_operator_call {
 class BSGeometry;
 class BSTriShape;
 
@@ -73,4 +72,3 @@ BSVisit::BSVisitControl ExtractWrinkleDataFunctor::operator()(BSGeometry *apGeom
     }
     return BSVisit::BS_VISIT_CONTINUE;
 }
-}   // namespace ns_ExtractWrinkleDataFunctor_operator_call

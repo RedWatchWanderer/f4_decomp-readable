@@ -271,7 +271,6 @@ PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu::PipboyOpeningSequenceMenu_
 }   // namespace ns_PipboyOpeningSequenceMenu_scalar_deleting_dtor
 
 // @f4 0x140b34400
-namespace ns_ScriptCompiler_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void ScriptCompiler_dtor(void*, int);
@@ -291,7 +290,6 @@ void* ScriptCompiler_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ScriptCompiler_scalar_deleting_dtor
 
 // @f4 0x140b34500
 namespace ns_TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu {
@@ -426,7 +424,6 @@ void init_DEG_1_GenericMenu()
 }   // namespace ns_init_DEG_1_GenericMenu
 
 // @f4 0x142a84030
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GenericMenu {
 extern unsigned char EmptyIdentifierSC_GenericMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -434,7 +431,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GenericMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GenericMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GenericMenu
 
 // @f4 0x142a84040
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GenericMenu {
@@ -548,7 +544,6 @@ void init_bhkConvert_vHk2BSScaleSC_GenericMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_GenericMenu
 
 // @f4 0x142bcc380
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GenericMenu {
 struct HandleObject
 {
     virtual void Destroy(uint32_t flags);
@@ -577,7 +572,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Gen
     }
     while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GenericMenu
 
 // @f4 0x142bcc430
 namespace ns_atexit_GenericMenu_spPickRef {

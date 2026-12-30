@@ -243,7 +243,6 @@ float CombatPathingGoalPolicyFindCover_GetHeuristic(Object* object, const Point&
 }   // namespace ns_CombatPathingGoalPolicyFindCover_GetHeuristic
 
 // @f4 0x141012930
-namespace ns_CombatEnterCoverPathController_Fail {
 typedef int64_t code_t(...);
 
 extern float real_ff7fffff;
@@ -280,7 +279,6 @@ void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
     (**(code_t **)(*sub90 + 8))(sub90);
   }
 }
-}   // namespace ns_CombatEnterCoverPathController_Fail
 
 // @f4 0x141015300
 namespace ns_Find_bhkCollisionQueryResultHandle {
@@ -367,7 +365,6 @@ done:
 }   // namespace ns_Find_bhkCollisionQueryResultHandle
 
 // @f4 0x141015490
-namespace ns_FindCoverSegments_BetweenFunctor {
 // src: PC_PDB_2019 0x141015490
 
 struct CoverSearchData
@@ -477,7 +474,6 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
         }
     }
 }
-}   // namespace ns_FindCoverSegments_BetweenFunctor
 
 // @f4 0x14101b510
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1364,7 +1360,6 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
 // @f4 0x14101c7f0
-namespace ns_CombatRange_CalculateDistanceFromRangeSquared {
 struct Data
 {
     float unknown000;
@@ -1383,7 +1378,6 @@ float CombatRange_CalculateDistanceFromRangeSquared(Data* object, float value)
         return sqrtf(value) - second;
     return 0.0f;
 }
-}   // namespace ns_CombatRange_CalculateDistanceFromRangeSquared
 
 // @f4 0x14101d440
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
@@ -3093,7 +3087,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchP
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
 // @f4 0x1410208d0
-namespace ns_CombatPathingTweener_QFinished {
 // Reasoned: whether the value at 0x28 has not passed the limit at 0x2c.
 struct CombatPathingTweener_QFinished_Object
 {
@@ -3108,10 +3101,8 @@ bool CombatPathingTweener_QFinished_Object::CombatPathingTweener_QFinished() con
 {
     return value <= limit;
 }
-}   // namespace ns_CombatPathingTweener_QFinished
 
 // @f4 0x141020930
-namespace ns_CombatCoverLocation_QHasAttackLocation {
 
 struct MovementTracker {
     bool CombatCoverLocation_QHasAttackLocation() const;
@@ -3125,7 +3116,6 @@ struct MovementTracker {
 bool MovementTracker::CombatCoverLocation_QHasAttackLocation() const {
     return !(previous == current);
 }
-}   // namespace ns_CombatCoverLocation_QHasAttackLocation
 
 // @f4 0x1410219a0
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindCover {

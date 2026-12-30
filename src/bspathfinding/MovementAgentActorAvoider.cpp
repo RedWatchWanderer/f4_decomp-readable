@@ -223,10 +223,8 @@ void* MovementAgentActorAvoider_QClassAgentType()
 unsigned char MovementAgentActorAvoider_GetAgentSaveType() { return 11; }
 
 // @f4 0x142543ee0
-namespace ns_MovementAgentActorAvoider_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementAgentActorAvoider_QClassAgentSaveType() { return 11; }
-}   // namespace ns_MovementAgentActorAvoider_QClassAgentSaveType
 
 // @f4 0x142543ef0
 namespace ns_MovementAgentActorAvoider_GetPlannerAgentType {
@@ -321,7 +319,6 @@ void MovementAgentActorAvoider_UpdateLargeDelta(MovementAgentActorAvoider*)
 }
 
 // @f4 0x142544010
-namespace ns_MovementAgentActorAvoider_SetNewPath {
 struct RenderResource
 {
     virtual ~RenderResource();
@@ -359,7 +356,6 @@ void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const Resour
     binding->current.Assign(source.resource);
     BSPathingRequest_RemoveAvoidNodes(binding->current.resource, 2);
 }
-}   // namespace ns_MovementAgentActorAvoider_SetNewPath
 
 // @f4 0x142544060
 namespace ns_MovementAgentActorAvoider_PathManagerUpdate {
@@ -1509,7 +1505,6 @@ uint32_t Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const Item& it
 }   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add
 
 // @f4 0x1425465b0
-namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider {
 uint64_t BSTArray_ConstructItems_AvoidActorInfo(uint64_t, uint32_t, uint32_t, uint64_t);
 
 uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t self, uint64_t aValue)
@@ -1522,10 +1517,8 @@ uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvo
     }
     return callResult571;
 }
-}   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider
 
 // @f4 0x142546620
-namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider_2 {
 // Stand-in (Q5 flagged until include/ has the class): owner with a BSTArrayBase subobject at +0x10.
 class Coll {
 public:
@@ -1548,10 +1541,8 @@ uint32_t Coll::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentAc
     }
     return r;
 }
-}   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider_2
 
 // @f4 0x142546680
-namespace ns_BSTObjectArena_Add_ObstacleMovingSphere {
 extern "C" void* BSTObjectArena_Reserve_ObstacleMovingSphere(void* self);
 
 struct Cls {
@@ -1584,7 +1575,6 @@ extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* src
     }
     return self->unk38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_ObstacleMovingSphere
 
 // @f4 0x1425466e0
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_AddUninitialized {
@@ -1797,20 +1787,16 @@ void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, Mo
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142546970
-namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x142546980
-namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142546990
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve {
@@ -1967,7 +1953,6 @@ void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_AvoidActorInfo_Read
 
 // @f4 0x142546b90
-namespace ns_BSTObjectArena_Reserve_ObstacleMovingSphere {
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -2024,7 +2009,6 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0x1c;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_ObstacleMovingSphere
 
 // @f4 0x142546c20
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetAllocSize {
@@ -2254,7 +2238,6 @@ bool BSPathingStream_Trait_AvoidActorInfo_Write(EventTarget* target, EventData* 
 }   // namespace ns_BSPathingStream_Trait_AvoidActorInfo_Write
 
 // @f4 0x142546dc0
-namespace ns_BSPathingStream_Trait_Write_AvoidActorInfo {
 // Saves an array of 0x40-byte records: writes the count through the stream, then each record.  Always succeeds.
 
 class SaveStream
@@ -2297,7 +2280,6 @@ bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecor
 		a_records->data[i].AvoidActorInfo_Write(a_stream);
 	return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_AvoidActorInfo
 
 // @f4 0x142546e20
 namespace ns_BSPathingStream_Trait_MovementAvoidancePriority_Write {
@@ -2535,7 +2517,6 @@ void BSFixedString_dtor(void *object);
 void atexit_MovementAgentActorAvoider_QClassAgentType_TypeString() { BSFixedString_dtor(&TypeString); }
 
 // @f4 0x142c03670
-namespace ns_atexit_autoRegisterMovementAgentActorAvoider {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -2545,7 +2526,6 @@ void atexit_autoRegisterMovementAgentActorAvoider()
 {
     autoRegisterMovementAgentActorAvoider = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementAgentActorAvoider
 
 // @f4 0x142c03680
 namespace ns_atexit_bUseActorAvoidanceSC {

@@ -10,7 +10,6 @@
 // @f4 0x141093590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatTargetLocationSearch_SaveGame {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -150,6 +149,5 @@ void CombatTargetLocationSearch::SaveGame(
   apSaveGameBuffer->SaveDataEndian(&eState, 4, 4, 0);
   apSaveGameBuffer->SaveData(&uiGoalLocationIndex, sizeof(uiGoalLocationIndex));
 }
-}   // namespace ns_CombatTargetLocationSearch_SaveGame
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

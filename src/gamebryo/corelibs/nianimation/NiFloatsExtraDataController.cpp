@@ -12,7 +12,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c3a370
-namespace ns_NiFloatsExtraDataController_CopyMembers {
 extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
@@ -27,7 +26,6 @@ void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* target)
     uint32_t val = self->unk60;
     target->unk60 = val;
 }
-}   // namespace ns_NiFloatsExtraDataController_CopyMembers
 
 // @f4 0x141c3a3a0
 namespace ns_NiFloatsExtraDataController_LoadBinary {
@@ -125,7 +123,6 @@ void Record::NiFloatsExtraDataController_SaveBinary(File* file)
 }   // namespace ns_NiFloatsExtraDataController_SaveBinary
 
 // @f4 0x141c3a460
-namespace ns_NiFloatsExtraDataController_IsEqual {
 struct ComparedRecord;
 bool NiExtraDataController_IsEqual(const ComparedRecord* a_left, const ComparedRecord* a_right);
 
@@ -156,7 +153,6 @@ unsigned char ComparedRecord::NiFloatsExtraDataController_IsEqual(const Compared
 		return false;
 	return m_unk60 == a_other->m_unk60;
 }
-}   // namespace ns_NiFloatsExtraDataController_IsEqual
 
 // @f4 0x141c3a4a0
 namespace ns_NiFloatsExtraDataController_CreateObject {
@@ -256,9 +252,7 @@ void NiFloatsExtraDataController_dtor(void* param) {
 }
 
 // @f4 0x141c3a5e0
-namespace ns_NiFloatsExtraDataController_Update {
 extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Values{void NiFloatsExtraData_SetValue(unsigned,float);};struct Controller{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;void* field50;Values* values;unsigned index;bool NiTimeController_DontDoUpdate(float);void NiFloatsExtraDataController_Update(float&);};void Controller::NiFloatsExtraDataController_Update(float& input){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float value;if(interpolator->Update(time,target,value)){if(values)values->NiFloatsExtraData_SetValue(index,value);}}}
-}   // namespace ns_NiFloatsExtraDataController_Update
 
 // @f4 0x141c3a670
 namespace ns_NiFloatsExtraDataController_CreatePoseInterpolator {
@@ -458,7 +452,6 @@ extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor(NiFloat
 }   // namespace ns_NiFloatsExtraDataController_ctor
 
 // @f4 0x141c3a920
-namespace ns_NiFloatsExtraDataController_InterpolatorIsCorrectType {
 // NiFloatsExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -523,7 +516,6 @@ void Object::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_obje
 {
     a_object->Unk2F();
 }
-}   // namespace ns_NiFloatsExtraDataController_InterpolatorIsCorrectType
 
 // @f4 0x141c3a940
 void NiFloatsExtraDataController_CreateObject();

@@ -76,7 +76,6 @@ PointerListB* BSTArray_BGSComponent_BSScrapArrayAllocator_ctor(PointerListB* sel
 }   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_ctor
 
 // @f4 0x1414219b0
-namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -89,7 +88,6 @@ void* BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141421c40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_ctor {
@@ -5198,7 +5196,6 @@ void* std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindi
 }   // namespace ns_std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindings_2
 
 // @f4 0x14142a8f0
-namespace ns_std_function_void_cdecl_ExtraDataList_ctor_BGSTESObjectREFRBindings {
 void std_Func_class_Resetm_ExtraDataList(void* apThis);
 
 void* std_function_void_cdecl_ExtraDataList_ctor_BGSTESObjectREFRBindings(void* apThis)
@@ -5206,7 +5203,6 @@ void* std_function_void_cdecl_ExtraDataList_ctor_BGSTESObjectREFRBindings(void* 
 	std_Func_class_Resetm_ExtraDataList(apThis);
 	return apThis;
 }
-}   // namespace ns_std_function_void_cdecl_ExtraDataList_ctor_BGSTESObjectREFRBindings
 
 // @f4 0x14142ace0
 namespace ns_GameScript_EnableFunctor_ctor {
@@ -6030,7 +6026,6 @@ void WaitForResourceRecalcFunctorFactory_Destruct(WaitForResourceRecalcFunctorFa
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_WaitForResourceRecalcFunctor
 
 // @f4 0x14142c650
-namespace ns_std_Func_class_dtor_ExtraDataList {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -6060,7 +6055,6 @@ void std_Func_class_dtor_ExtraDataList(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_ExtraDataList
 
 // @f4 0x14142c6f0
 namespace ns_std_Func_impl_dtor_ExtraDataList {
@@ -6136,7 +6130,6 @@ void Holder::GameScript_AddItemFunctor_dtor()
 }   // namespace ns_GameScript_AddItemFunctor_dtor
 
 // @f4 0x14142c7a0
-namespace ns_GameScript_AnimCallbackMgr_dtor {
 extern "C" {
     void BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks();
     void BSTScatterTableBase_KillTable_AnimationCallbacks(void* param_rcx, void* param_rdx, uint8_t param_r8b);
@@ -6152,7 +6145,6 @@ void GameScript_AnimCallbackMgr_dtor(void* self)
     BSTScatterTableBase_KillTable_AnimationCallbacks(param_rcx_adj, param_rdx, param_r8b);
     BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr = 0;
 }
-}   // namespace ns_GameScript_AnimCallbackMgr_dtor
 
 // @f4 0x14142c7d0
 namespace ns_GameScript_ApplyHavokImpulseFunctor_dtor {

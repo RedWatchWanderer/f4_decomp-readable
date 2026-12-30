@@ -11,7 +11,6 @@
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141c49400
-namespace ns_BSRotAccumTransfInterpolator_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 // MemoryManager::UpdateInitState (protected static in the game)
@@ -92,4 +91,3 @@ NiObject* BSRotAccumTransfInterpolator::CreateClone(NiCloningProcess& arCloning)
     CopyMembers(pkClone, arCloning);
     return pkClone;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_CreateClone

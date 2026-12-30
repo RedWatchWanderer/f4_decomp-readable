@@ -52,7 +52,6 @@ bool SortInventoryCommand_lambda_4b841932_operator_call(void* context, ManagedOb
 }   // namespace ns_SortInventoryCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fad10
-namespace ns_SortInventoryCommand_ctor {
 struct Object
 {
 	void** pVtable;
@@ -69,10 +68,8 @@ Object* SortInventoryCommand_ctor(Object* apThis)
 	apThis->uiValue = 0x7fffffff;
 	return apThis;
 }
-}   // namespace ns_SortInventoryCommand_ctor
 
 // @f4 0x1409fad40
-namespace ns_SortInventoryCommand_Init {
 uint64_t Json_Value_size(uint64_t);
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_isInt(uint64_t);
@@ -94,7 +91,6 @@ uint64_t SortInventoryCommand_Init(uint64_t self, uint64_t arParams)
     *reinterpret_cast<uint32_t*>(self + 0x28) = static_cast<uint32_t>(callResult5);
     return callResult5;
 }
-}   // namespace ns_SortInventoryCommand_Init
 
 // @f4 0x1409fada0
 namespace ns_SortInventoryCommand_DoValidate {
@@ -326,17 +322,14 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortIn
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand
 
 // @f4 0x142a76aa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SortInventoryCommand {
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 extern void BSReadWriteLock_ctor(void* object);
 
 void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SortInventoryCommand() {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SortInventoryCommand
 
 // @f4 0x142a76ab0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SortInventoryCommand {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -349,7 +342,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SortInventoryCommand
 
 // @f4 0x142a76b00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventoryCommand {
@@ -406,7 +398,6 @@ void init_DEG_1_SortInventoryCommand()
 }   // namespace ns_init_DEG_1_SortInventoryCommand
 
 // @f4 0x142a76b70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SortInventoryCommand {
 extern unsigned char EmptyIdentifierSC_SortInventoryCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -414,7 +405,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SortInventoryCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SortInventoryCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SortInventoryCommand
 
 // @f4 0x142a76b80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand {
@@ -490,7 +480,6 @@ void init_bhkConvert_vHk2BSScaleSC_SortInventoryCommand()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SortInventoryCommand
 
 // @f4 0x142bc76d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -505,7 +494,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand
 
 // @f4 0x142bc7730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventoryCommand {

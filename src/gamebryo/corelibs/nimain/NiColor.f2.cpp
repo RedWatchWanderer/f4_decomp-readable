@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141ba98e0
-namespace ns_NiColor_Clamp {
 struct Color {
     float r;
     float g;
@@ -23,4 +22,3 @@ void NiColor_Clamp(Color* color)
         color->b = 1.0f;
     }
 }
-}   // namespace ns_NiColor_Clamp

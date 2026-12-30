@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x1416ec0b0
-namespace ns_ComputeSpeedForDirection {
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
   float fSpeed;
@@ -179,4 +178,3 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
   }
   return found;
 }
-}   // namespace ns_ComputeSpeedForDirection

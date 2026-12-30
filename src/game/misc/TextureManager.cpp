@@ -112,7 +112,6 @@ extern "C" Result* ProcessObjectsCheck_ctor(Result* self)
 }   // namespace ns_ProcessObjectsCheck_ctor
 
 // @f4 0x140d698c0
-namespace ns_ProcessObjectsCheck_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_dtor(char* self)
 {
@@ -122,7 +121,6 @@ void ProcessObjectsCheck_dtor(char* self)
         (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
     }
 }
-}   // namespace ns_ProcessObjectsCheck_dtor
 
 // @f4 0x140d698e0
 namespace ns_ProcessObjectsCheck_CheckFinished {
@@ -184,7 +182,6 @@ bool ProcessObjectsCheck::CheckFinished() {
 }   // namespace ns_ProcessObjectsCheck_CheckFinished
 
 // @f4 0x140d69920
-namespace ns_ProcessObjectsCheck_Run {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_Run(char* self)
 {
@@ -193,10 +190,8 @@ void ProcessObjectsCheck_Run(char* self)
     char* value2 = *reinterpret_cast<char**>(value1);
     (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
 }
-}   // namespace ns_ProcessObjectsCheck_Run
 
 // @f4 0x140d69940
-namespace ns_ProcessObjectsCheck_Set {
 // The node a wrapper forwards a value to.  src: reasoned name
 struct InnerNode {
     unsigned char unknown00[0x30];
@@ -217,10 +212,8 @@ void NodeWrapper_SetValue(NodeWrapper* self, void* value)
         self->node->value = value;
     self->active = false;
 }
-}   // namespace ns_ProcessObjectsCheck_Set
 
 // @f4 0x140d69960
-namespace ns_ProcessObjectsCheck_QReady {
 struct ProcessObjectsCheck_QReady_Data
 {
     uint8_t unk00[0x30];
@@ -242,7 +235,6 @@ bool ProcessObjectsCheck_QReady_Ref::ProcessObjectsCheck_QReady() const
         return true;
     return false;
 }
-}   // namespace ns_ProcessObjectsCheck_QReady
 
 // @f4 0x140d69990
 namespace ns_Main_EnableTextureUpdate {
@@ -941,7 +933,6 @@ extern "C" void ResetAllToggles()
 }   // namespace ns_ResetAllToggles
 
 // @f4 0x140d6a630
-namespace ns_TextureManager_lambda_5c1e66f3_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -955,7 +946,6 @@ PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_TextureManager_lambda_5c1e66f3_ctor
 
 // @f4 0x140d6a650
 namespace ns_TextureManager_lambda_5c1e66f3_operator_call {
@@ -1225,7 +1215,6 @@ bool TextureManager_lambda_ee346209_helper_func_cdecl(ManagedObject* const& obje
 }   // namespace ns_TextureManager_lambda_ee346209_helper_func_cdecl
 
 // @f4 0x140d6aa70
-namespace ns_Find_BSResource_CacheEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1240,7 +1229,6 @@ int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* array, voi
     }
     return index;
 }
-}   // namespace ns_Find_BSResource_CacheEvent_ArrayEqualFunctor
 
 // @f4 0x140d6aac0
 namespace ns_Find_BSTEventSink_BSResource_CacheEvent {
@@ -2394,7 +2382,6 @@ uint32_t BSTEventSinkBSResource_CacheEventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_CacheEvent
 
 // @f4 0x140d6bd50
-namespace ns_TextureUpdateStage_CheckStop {
 extern int64_t TextureUpdateStage_Timer;
 extern int64_t TextureUpdateStage_Timer_iTargetTime;
 extern uint32_t TextureUpdateStage_Timer_uiUpdateCount;
@@ -2414,7 +2401,6 @@ bool TextureUpdateStage_CheckStop(uint32_t checkInterval)
     }
     return expired;
 }
-}   // namespace ns_TextureUpdateStage_CheckStop
 
 // @f4 0x140d6bdb0
 namespace ns_BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create {
@@ -3918,7 +3904,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Textur
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
 
 // @f4 0x142aa4550
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TextureManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3926,7 +3911,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TextureManager
 
 // @f4 0x142aa4560
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager {
@@ -4117,7 +4101,6 @@ void init_DetachedCellIDA()
 }   // namespace ns_init_DetachedCellIDA
 
 // @f4 0x142aa4710
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager {
 extern unsigned char EmptyIdentifierSC_TextureManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4125,7 +4108,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TextureManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager
 
 // @f4 0x142aa4720
 namespace ns_init_TextureUpdateInProgress {
@@ -4461,7 +4443,6 @@ void init_bhkConvert_vHk2BSScaleSC_TextureManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TextureManager
 
 // @f4 0x142bdcb20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4476,7 +4457,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
 
 // @f4 0x142bdcb80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager {

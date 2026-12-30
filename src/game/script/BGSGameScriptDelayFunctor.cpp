@@ -26,13 +26,11 @@ GameScript::DelayFunctor::~DelayFunctor()
 }   // namespace ns_GameScript_DelayFunctor_dtor
 
 // @f4 0x1412d4600
-namespace ns_GameScript_DelayFunctor_WantsRequeue {
 // Always false (a trivial override).
 bool GameScript_DelayFunctor_WantsRequeue()
 {
     return false;
 }
-}   // namespace ns_GameScript_DelayFunctor_WantsRequeue
 
 // @f4 0x1412d4610
 namespace ns_GameScript_DelayFunctor_Save {
@@ -309,7 +307,6 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
 }
 
 // @f4 0x1412d49d0
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -330,7 +327,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObj
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor
 
 // @f4 0x1412d4a40
 namespace ns_GameScript_DelayFunctor_scalar_deleting_dtor {

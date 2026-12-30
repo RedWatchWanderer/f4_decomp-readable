@@ -5,7 +5,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x14249dde0
-namespace ns_BSPathingSolution_ComputeLocationFromParameter {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 { public: void Set(const NiPoint3& p) { x=p.x; y=p.y; z=p.z; } };
 extern NiPoint3 NiPoint3_ZERO;
 extern float real_7f7fffff;
@@ -42,4 +41,3 @@ bool BSPathingSolution::ComputeLocationFromParameter(float parameter,NiPoint3A& 
     } else out.Set(node(last).position);
     return valid;
 }
-}   // namespace ns_BSPathingSolution_ComputeLocationFromParameter

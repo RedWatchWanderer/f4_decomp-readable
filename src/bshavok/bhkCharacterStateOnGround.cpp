@@ -10,7 +10,6 @@
 #include "Setting.h"
 
 // @f4 0x141e15860
-namespace ns_bhkCharacterStateOnGround_ctor {
 struct Object
 {
 	void** pVtable;
@@ -27,7 +26,6 @@ Object* bhkCharacterStateOnGround_ctor(Object* apThis)
 	apThis->pVtable = bhkCharacterStateOnGround_vftable;
 	return apThis;
 }
-}   // namespace ns_bhkCharacterStateOnGround_ctor
 
 // @f4 0x141e15880
 class bhkCharacterStateOnGround;
@@ -38,7 +36,6 @@ int bhkCharacterStateOnGround_getType(const bhkCharacterStateOnGround*)
 }
 
 // @f4 0x141e160c0
-namespace ns_bhkCharacterStateOnGround_scalar_deleting_dtor {
 extern const void* const hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -57,7 +54,6 @@ void* DeletebhkCharacterStateOnGround(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkCharacterStateOnGround_scalar_deleting_dtor
 
 // @f4 0x142b14800
 namespace ns_init_bUseUnsupportedCastS {

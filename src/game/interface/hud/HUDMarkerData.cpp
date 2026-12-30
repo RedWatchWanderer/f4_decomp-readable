@@ -50,7 +50,6 @@ bool HUDMarkerData_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_HUDMarkerData_lambda_4b841932_operator_call
 
 // @f4 0x140a38680
-namespace ns_HUDMarkerData_ctor {
 struct Object;
 
 struct Object
@@ -89,7 +88,6 @@ Object* HUDMarkerData_ctor(Object* apThis)
 	apThis->u34 = 0;
 	return apThis;
 }
-}   // namespace ns_HUDMarkerData_ctor
 
 // @f4 0x140a38940
 // src: PC_PDB_2019 0x140a38940
@@ -443,7 +441,6 @@ const BSFixedString& HUDMarkerData_GetFlashSymbolNameForMapMarker(const MapMarke
 }   // namespace ns_HUDMarkerData_GetFlashSymbolNameForMapMarker
 
 // @f4 0x140a39000
-namespace ns_HUDMarkerData_CalculateQuestMarkerDisplayScale {
 extern float fQuestMarkerMinPercentSize_uValue_str;
 extern float fQuestMarkerMaxPercentSize_uValue_str;
 extern float fQuestMarkerFullSizeDistance_uValue_str;
@@ -465,10 +462,8 @@ float HUDMarkerData_CalculateQuestMarkerDisplayScale(int64_t self)
   }
   return value1;
 }
-}   // namespace ns_HUDMarkerData_CalculateQuestMarkerDisplayScale
 
 // @f4 0x140a39150
-namespace ns_HUDMarkerData_IsMatchFor {
 // src: reasoned name. The fields this function touches.
 struct Record {
     uint32_t id;  // 0
@@ -484,7 +479,6 @@ bool HUDMarkerData_IsMatchFor(const Record* record, const Record* other)
     }
     return false;
 }
-}   // namespace ns_HUDMarkerData_IsMatchFor
 
 // @f4 0x140a39320
 namespace ns_nsHUDMarkerData_QCSQuest {
@@ -2669,7 +2663,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMar
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData
 
 // @f4 0x142a7a660
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMarkerData {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2677,10 +2670,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMarkerData
 
 // @f4 0x142a7a670
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerData {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2693,7 +2684,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerData
 
 // @f4 0x142a7a6c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
@@ -2751,7 +2741,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData
 
 // @f4 0x142a7a710
-namespace ns_init_HUDMarkerData_fMarkerFullAlphaDistanceSqr {
 extern int32_t iMapMarkerFullAlphaDistance_uValue_str;
 extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 
@@ -2760,10 +2749,8 @@ void init_HUDMarkerData_fMarkerFullAlphaDistanceSqr()
 {
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = static_cast<float>(iMapMarkerFullAlphaDistance_uValue_str * iMapMarkerFullAlphaDistance_uValue_str);
 }
-}   // namespace ns_init_HUDMarkerData_fMarkerFullAlphaDistanceSqr
 
 // @f4 0x142a7a730
-namespace ns_init_HUDMarkerData_fMarkerRevealDistSqr {
 extern int32_t iMapMarkerFadeStartDistance_uValue_str;
 extern float HUDMarkerData_fMarkerRevealDistSqr;
 
@@ -2772,7 +2759,6 @@ void init_HUDMarkerData_fMarkerRevealDistSqr()
 {
     HUDMarkerData_fMarkerRevealDistSqr = static_cast<float>(iMapMarkerFadeStartDistance_uValue_str * iMapMarkerFadeStartDistance_uValue_str);
 }
-}   // namespace ns_init_HUDMarkerData_fMarkerRevealDistSqr
 
 // @f4 0x142a7a750
 namespace ns_init_DEG_15_HUDMarkerData {
@@ -2798,7 +2784,6 @@ void init_DEG_1_HUDMarkerData()
 }   // namespace ns_init_DEG_1_HUDMarkerData
 
 // @f4 0x142a7a790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData {
 extern unsigned char EmptyIdentifierSC_HUDMarkerData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2806,7 +2791,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMarkerData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData
 
 // @f4 0x142a7a7a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMarkerData {

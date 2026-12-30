@@ -10,7 +10,6 @@
 #include "shared/SettingLifetime.h"
 
 // @f4 0x141d35700
-namespace ns_BSGraphics_Renderer_SetVertexBuffer {
 // src: intrusive handle reassignment in the Fallout 4 engine.  The holder at the
 // second argument keeps a ref-counted pointer at offset 8; replacing it retains
 // the incoming pointer before releasing the old one.
@@ -37,7 +36,6 @@ void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* holder, 
 
     holder->ptr = ptr;
 }
-}   // namespace ns_BSGraphics_Renderer_SetVertexBuffer
 
 // @f4 0x141d35760
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_char {
@@ -90,12 +88,10 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(const char* apF
 }   // namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_char
 
 // @f4 0x141d357c0
-namespace ns_BSGraphics_Renderer_GetTextureMaxDegradeLevel {
 uint32_t BSGraphics_Renderer_GetTextureMaxDegradeLevel()
 {
     return 3;
 }
-}   // namespace ns_BSGraphics_Renderer_GetTextureMaxDegradeLevel
 
 // @f4 0x141d357d0
 namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float {
@@ -234,7 +230,6 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
 }
 
 // @f4 0x141d35a40
-namespace ns_BSGraphics_Renderer_IsFormatSRGB {
 uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
@@ -266,7 +261,6 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
   return value1;
 
 }
-}   // namespace ns_BSGraphics_Renderer_IsFormatSRGB
 
 // @f4 0x142af6f30
 class BSFixedString;

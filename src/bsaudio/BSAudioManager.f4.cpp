@@ -4871,7 +4871,6 @@ BSSoundInfo* FreeSoundInfoStack::Pop(){
 }   // namespace ns_FreeSoundInfoStack_Pop
 
 // @f4 0x142bfcbf0
-namespace ns_atexit_NullMessageC {
 
 
 // A pointer whose object is handed to the garbage list when the pointer goes away.
@@ -4899,4 +4898,3 @@ void atexit_NullMessageC()
 {
     NullMessageC_spData_m_pObject.~NiGarbagePointer();
 }
-}   // namespace ns_atexit_NullMessageC

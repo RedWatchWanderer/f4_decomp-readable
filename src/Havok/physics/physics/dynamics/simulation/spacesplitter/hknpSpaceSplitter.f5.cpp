@@ -5,7 +5,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141777e60
-namespace ns_hknpDynamicSpaceSplitter_calcInitialCellPositionsImpl {
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpSolverIdDiscriminant> hknpSolverId;
 class hknpSpaceSplitter : public hkBaseObject {
 public:
@@ -213,4 +212,3 @@ void hknpDynamicSpaceSplitter::calcInitialCellPositionsImpl(hknpWorld *world) {
     hknpDynamicSpaceSplitter_updateCenters(this, m_numGridCells);
   }
 }
-}   // namespace ns_hknpDynamicSpaceSplitter_calcInitialCellPositionsImpl

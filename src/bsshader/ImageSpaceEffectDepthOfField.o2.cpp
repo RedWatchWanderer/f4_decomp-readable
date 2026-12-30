@@ -165,7 +165,6 @@ void ImageSpaceEffectDepthOfField_dtor(Object* apArg1)
 }   // namespace ns_ImageSpaceEffectDepthOfField_dtor
 
 // @f4 0x1428d0eb0
-namespace ns_ImageSpaceEffectDepthOfField_UpdateParams {
 struct Buffer;
 struct Shader { char shaderState[0xa8]; bool enabled; };
 template<class T>
@@ -283,7 +282,6 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     effect->stages.SetAt(2, composite);
     return true;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfField_UpdateParams
 
 // @f4 0x1428d1350
 namespace ns_ImageSpaceEffectDepthOfField_BorrowTextures {

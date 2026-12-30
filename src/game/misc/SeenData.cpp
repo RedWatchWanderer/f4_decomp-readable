@@ -52,7 +52,6 @@ SeenData::~SeenData()
 }   // namespace ns_SeenData_dtor
 
 // @f4 0x140d56bc0
-namespace ns_SeenData_IsSeenBitTrue {
 struct Bits
 {
     uint8_t unknown000[8];
@@ -67,7 +66,6 @@ bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
     uint32_t bit = position - (word_index << 5);
     return (word & (1u << bit)) != 0;
 }
-}   // namespace ns_SeenData_IsSeenBitTrue
 
 // @f4 0x140d56bf0
 namespace ns_SeenData_IsSeenBitTrue_2 {
@@ -138,7 +136,6 @@ bool Bitset::SeenData_SetSeenBit(uint32_t index, bool value)
 }   // namespace ns_SeenData_SetSeenBit_2
 
 // @f4 0x140d56cc0
-namespace ns_SeenData_GetBits {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -147,7 +144,6 @@ struct UnkObject {
 void* SeenData_GetBits(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_SeenData_GetBits
 
 // @f4 0x140d56f90
 namespace ns_SeenData_GetPosForCoord {

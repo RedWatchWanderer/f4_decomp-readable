@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140075ba0
-namespace ns_IngredientItem_GetSkillUsageData {
 struct OutInfo {
     uint64_t unk00;
     void* ptr;
@@ -68,7 +67,6 @@ bool Obj::IngredientItem_GetSkillUsageData(OutInfo* out) {
     }
     return false;
 }
-}   // namespace ns_IngredientItem_GetSkillUsageData
 
 // @f4 0x140075c40
 extern float IngredientItem_fSkillUseModifier;

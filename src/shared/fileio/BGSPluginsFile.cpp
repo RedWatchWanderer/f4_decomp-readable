@@ -297,7 +297,6 @@ int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& item,
 }   // namespace ns_Find_BSFixedString_ArrayEqualFunctor
 
 // @f4 0x1400468d0
-namespace ns_Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -314,7 +313,6 @@ int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arr
     }
     return index;
 }
-}   // namespace ns_Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString
 
 // @f4 0x140046930
 namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile {
@@ -441,7 +439,6 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
 }
 
 // @f4 0x140046bc0
-namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF {
 struct BSString {
     uint8_t inlineBuf[0x108];
     char* data;
@@ -488,7 +485,6 @@ int BSString::Format(char* fmt, va_list args) {
     }
     return r;
 }
-}   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF
 
 // @f4 0x140046cf0
 namespace ns_BSSystemFile_Write {

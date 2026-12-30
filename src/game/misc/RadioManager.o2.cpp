@@ -1007,7 +1007,6 @@ void init_DiscoveredFreqs()
 }   // namespace ns_init_DiscoveredFreqs
 
 // @f4 0x142a9b9b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RadioManager {
 extern unsigned char EmptyIdentifierSC_RadioManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1015,7 +1014,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RadioManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RadioManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RadioManager
 
 // @f4 0x142a9b9c0
 namespace ns_init_PipboyFrequencyDetectionEventSource {

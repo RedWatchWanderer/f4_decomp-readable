@@ -68,7 +68,6 @@ bool BGSGameBindings_lambda_4b841932_operator_call(void* context, ManagedObject*
 }   // namespace ns_BGSGameBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413bfbe0
-namespace ns_BGSGameBindings_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -92,7 +91,6 @@ int BGSGameBindings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_BGSGameBindings_lambda_b4f61d57_operator_call
 
 // @f4 0x1413bfc40
 namespace ns_BGSGameBindings_lambda_8070c6ed_operator_call {
@@ -154,7 +152,6 @@ int32_t BGSGameBindings_lambda_55f3e88c_operator_call(void** owner)
 }   // namespace ns_BGSGameBindings_lambda_55f3e88c_operator_call
 
 // @f4 0x1413bfce0
-namespace ns_BGSGameBindings_lambda_04a9f9a4_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -171,10 +168,8 @@ int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSGameBindings_lambda_04a9f9a4_operator_call
 
 // @f4 0x1413bfd10
-namespace ns_BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -194,7 +189,6 @@ int BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl
 
 // @f4 0x1413bfd40
 namespace ns_GameScript_PlayBinkFunctor_operator_call {
@@ -260,7 +254,6 @@ Output* GameScript_PlayBinkFunctor_operator_call(InitObject* object, Output* res
 }   // namespace ns_GameScript_PlayBinkFunctor_operator_call
 
 // @f4 0x1413bfdd0
-namespace ns_GameScript_PlayBinkFunctor_SaveImpl {
 extern "C" {
 __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destsz, const void* src, size_t count);
 const char* BSFixedString_QString(const void*);
@@ -337,7 +330,6 @@ extern "C" bool GameScript_PlayBinkFunctor_SaveImpl(const EntryObj* self, Storag
     const char* s = BSFixedString_QString(&self->fixedStr);
     return storage->WriteString(s) == 0 && storage->WriteU32(self->val18) == 0;
 }
-}   // namespace ns_GameScript_PlayBinkFunctor_SaveImpl
 
 // @f4 0x1413bff20
 namespace ns_GameScript_PlayBinkFunctor_LoadImpl {
@@ -1999,7 +1991,6 @@ float GameScript_st_Game_GetRealHoursPassed(void)
 }   // namespace ns_GameScript_st_Game_GetRealHoursPassed
 
 // @f4 0x1413c1640
-namespace ns_GameScript_st_Game_GetXPForLevel {
 float GamePlayFormulas_GetRequiredExperiencePoints(int index);
 
 int64_t GameScript_st_Game_GetXPForLevel(int32_t unk0, int32_t unk1, int32_t unk2, int32_t index)
@@ -2008,7 +1999,6 @@ int64_t GameScript_st_Game_GetXPForLevel(int32_t unk0, int32_t unk1, int32_t unk
         return (int64_t)GamePlayFormulas_GetRequiredExperiencePoints(index);
     return 0;
 }
-}   // namespace ns_GameScript_st_Game_GetXPForLevel
 
 // @f4 0x1413c1670
 namespace ns_GameScript_st_Game_IncrementSkill {
@@ -2294,7 +2284,6 @@ bool GameScript_st_Game_IsVATSControlsEnabled()
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
 
 // @f4 0x1413c1940
-namespace ns_GameScript_st_Game_IsCamSwitchControlsEnabled {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -2304,7 +2293,6 @@ void GameScript_st_Game_IsCamSwitchControlsEnabled()
 {
     PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls);
 }
-}   // namespace ns_GameScript_st_Game_IsCamSwitchControlsEnabled
 
 // @f4 0x1413c1960
 #pragma push_macro("F4_INPUT_ENABLE_DECL")
@@ -2499,7 +2487,6 @@ bool GameScript_st_Game_IsSneakingControlsEnabled()
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
 
 // @f4 0x1413c1b70
-namespace ns_GameScript_st_Game_PassTime {
 void TaskQueueInterface_QueuePlayerPassTime(void*, unsigned, unsigned);
 extern void* TaskQueueInterface_pInstance;
 
@@ -2507,7 +2494,6 @@ void GameScript_st_Game_PassTime(void*, void*, void*, unsigned value)
 {
     TaskQueueInterface_QueuePlayerPassTime(TaskQueueInterface_pInstance, value, 0);
 }
-}   // namespace ns_GameScript_st_Game_PassTime
 
 // @f4 0x1413c1c80
 namespace ns_GameScript_st_Game_QueryStat {
@@ -3610,7 +3596,6 @@ void GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison()
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison
 
 // @f4 0x1413c57b0
-namespace ns_GameScript_BindGameToScript_st_Game_EnablePipboyHDRMask_Game_EnablePipboyHDRMask {
 extern uint8_t ImageSpaceEffectHDR_UsePipboyScreenMask;
 
 // GameScript_BindGameToScript_st_Game_EnablePipboyHDRMask_Game_EnablePipboyHDRMask: stores the low byte of the fourth argument into the global at 0x1438c9814.
@@ -3621,10 +3606,8 @@ void GameScript_BindGameToScript_st_Game_EnablePipboyHDRMask_Game_EnablePipboyHD
     (void)unused3;
     ImageSpaceEffectHDR_UsePipboyScreenMask = value;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_EnablePipboyHDRMask_Game_EnablePipboyHDRMask
 
 // @f4 0x1413c57c0
-namespace ns_GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 extern int BSShaderManager_St_uiFrameCount;
@@ -3641,7 +3624,6 @@ int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_Forc
     BSShaderManager_St_uiForceDisableFrame = BSShaderManager_St_uiFrameCount;
     return BSShaderManager_St_uiFrameCount;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight
 
 // @f4 0x1413c57f0
 namespace ns_GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson {
@@ -3683,7 +3665,6 @@ void GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty()
 }   // namespace ns_GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty
 
 // @f4 0x1413c5850
-namespace ns_GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm {
 
 // GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm: forwards the fourth argument (numeric form ID) to TESForm::GetFormByNumericID.
 TESForm* GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm(int unused1, int unused2, int unused3, uint32_t formID)
@@ -3693,10 +3674,8 @@ TESForm* GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm(int unused1, i
     (void)unused3;
     return TESForm::GetFormByNumericID(formID);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm
 
 // @f4 0x1413c5860
-namespace ns_GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerRadioFrequency {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void RadioManager_QCurrentPlayerFreq();
 
@@ -3705,10 +3684,8 @@ void GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerR
     RadioManager_QCurrentPlayerFreq();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerRadioFrequency
 
 // @f4 0x1413c5870
-namespace ns_GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void HUDMenuUtils_InitializeMarkerDistances();
 
@@ -3717,7 +3694,6 @@ void GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_Initiali
     HUDMenuUtils_InitializeMarkerDistances();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances
 
 // @f4 0x1413c5880
 namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange {
@@ -3730,17 +3706,14 @@ bool GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRad
 }   // namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange
 
 // @f4 0x1413c5890
-namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening {
 void RadioManager_IsPlayerListening(float);
 
 void GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening(void*, void*, void*, float value)
 {
     RadioManager_IsPlayerListening(value);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening
 
 // @f4 0x1413c58a0
-namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void RadioManager_QPlayerRadioEnabled();
 
@@ -3749,10 +3722,8 @@ void GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn(vo
     RadioManager_QPlayerRadioEnabled();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn
 
 // @f4 0x1413c58b0
-namespace ns_GameScript_BindGameToScript_st_Game_IsVATSPlaybackActive_Game_IsVATSPlaybackActive {
 struct Record { unsigned char unknown[0x40]; unsigned state; };
 extern Record* BSTSingletonSDMBase_pinstanceS_VATS;
 
@@ -3760,10 +3731,8 @@ bool GameScript_BindGameToScript_st_Game_IsVATSPlaybackActive_Game_IsVATSPlaybac
 {
     return BSTSingletonSDMBase_pinstanceS_VATS->state != 0;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_IsVATSPlaybackActive_Game_IsVATSPlaybackActive
 
 // @f4 0x1413c58d0
-namespace ns_GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void LooksMenuUtils_PreCacheCharGenData();
 
@@ -3772,10 +3741,8 @@ void GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen(vo
     LooksMenuUtils_PreCacheCharGenData();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen
 
 // @f4 0x1413c58e0
-namespace ns_GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void LooksMenuUtils_ClearCachedCharGenData();
 
@@ -3784,7 +3751,6 @@ void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharG
     LooksMenuUtils_ClearCachedCharGenData();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear
 
 // @f4 0x1413c58f0
 namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime {
@@ -3812,14 +3778,12 @@ void GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget(vo
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget
 
 // @f4 0x1413c5930
-namespace ns_GameScript_BindGameToScript_st_Game_SetCharGenHUDMode_Game_SetCharGenHUDMode {
 void SendHUDMessage_SetCharGenHUDMode(unsigned);
 
 void GameScript_BindGameToScript_st_Game_SetCharGenHUDMode_Game_SetCharGenHUDMode(void*, void*, void*, unsigned value)
 {
     SendHUDMessage_SetCharGenHUDMode(value);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_SetCharGenHUDMode_Game_SetCharGenHUDMode
 
 // @f4 0x1413c5940
 namespace ns_GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen {
@@ -3881,7 +3845,6 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen
 
 // @f4 0x1413c5980
-namespace ns_GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 void SendHUDMessage_ShowPerkVaultBoyOnHUD(void*, void*, void*, void*);
@@ -3890,17 +3853,14 @@ void GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaul
 {
     SendHUDMessage_ShowPerkVaultBoyOnHUD(apArg4, apArg5, apArg3, apArg4);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD
 
 // @f4 0x1413c59a0
-namespace ns_GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMemoryHUDMode {
 namespace SendHUDMessage { void SetInsideMemoryHUDMode(bool); }
 
 void GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMemoryHUDMode(void*, void*, void*, bool enabled)
 {
     SendHUDMessage::SetInsideMemoryHUDMode(enabled);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMemoryHUDMode
 
 // @f4 0x1413c59b0
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
@@ -3946,7 +3906,6 @@ void GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerRepo
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime
 
 // @f4 0x1413c5a20
-namespace ns_GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void SendHUDMessage_ShowFatigueWarningOnHUD();
 
@@ -3955,10 +3914,8 @@ void GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigu
     SendHUDMessage_ShowFatigueWarningOnHUD();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD
 
 // @f4 0x1413c5a30
-namespace ns_GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void TitleSequenceMenu_ShowTitleSequenceMenu();
 
@@ -3967,10 +3924,8 @@ void GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSeq
     TitleSequenceMenu_ShowTitleSequenceMenu();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu
 
 // @f4 0x1413c5a40
-namespace ns_GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void TitleSequenceMenu_HideTitleSequenceMenu();
 
@@ -3979,30 +3934,24 @@ void GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSeq
     TitleSequenceMenu_HideTitleSequenceMenu();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu
 
 // @f4 0x1413c5a50
-namespace ns_GameScript_BindGameToScript_st_Game_StartTitleSequence_Game_StartTitleSequence {
 void TitleSequenceMenu_StartSequence(void*);
 
 void GameScript_BindGameToScript_st_Game_StartTitleSequence_Game_StartTitleSequence(void*, void*, void*, void* value)
 {
     TitleSequenceMenu_StartSequence(value);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_StartTitleSequence_Game_StartTitleSequence
 
 // @f4 0x1413c5a60
-namespace ns_GameScript_BindGameToScript_st_Game_ShowPipboyBootSequence_Game_ShowPipboyBootSequence {
 void GenericMenu_ShowPipboyBootSequence(void*);
 
 void GameScript_BindGameToScript_st_Game_ShowPipboyBootSequence_Game_ShowPipboyBootSequence(void*, void*, void*, void* value)
 {
     GenericMenu_ShowPipboyBootSequence(value);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowPipboyBootSequence_Game_ShowPipboyBootSequence
 
 // @f4 0x1413c5a70
-namespace ns_GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void GenericMenu_ShowPipboyPlugin();
 
@@ -4011,7 +3960,6 @@ void GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin(
     GenericMenu_ShowPipboyPlugin();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin
 
 // @f4 0x1413c5a80
 namespace ns_GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu {
@@ -4025,7 +3973,6 @@ void GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu(void*, v
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu
 
 // @f4 0x1413c5ab0
-namespace ns_GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void nsSPECIALMenu_ShowMenu();
 
@@ -4034,20 +3981,16 @@ void GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu(vo
     nsSPECIALMenu_ShowMenu();
     return;
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu
 
 // @f4 0x1413c5ac0
-namespace ns_GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu {
 void UIUtils_ShowTrainingMenu(void*);
 
 void GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu(void*, void*, void*, void* value)
 {
     UIUtils_ShowTrainingMenu(value);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu
 
 // @f4 0x1413c5ad0
-namespace ns_GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood {
 enum ScreenSplatterType { DefaultSplatter = 0 };
 class ScreenSplatter { public: static void Activate(unsigned, float, ScreenSplatterType); };
 
@@ -4055,7 +3998,6 @@ void GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBl
 {
     ScreenSplatter::Activate(count, 0.0f, DefaultSplatter);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood
 
 // @f4 0x1413c5af0
 namespace ns_GameScript_BindGameToScript_st_Game_StartDialogueCameraOrCenterOnTarget_Game_StartDialogueCameraOrCe {
@@ -4104,7 +4046,6 @@ void GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioO
 }   // namespace ns_GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn
 
 // @f4 0x1413c5b50
-namespace ns_GameScript_BindGameToScript_st_Game_UsingGamepad_Game_UsingGamepad {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -4114,7 +4055,6 @@ void GameScript_BindGameToScript_st_Game_UsingGamepad_Game_UsingGamepad()
 {
     BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
 }
-}   // namespace ns_GameScript_BindGameToScript_st_Game_UsingGamepad_Game_UsingGamepad
 
 // @f4 0x1413c5b80
 namespace ns_BGSGameBindings_lambda_c9b04b66_operator_call {
@@ -5212,7 +5152,6 @@ uint32_t AddUnique_Actor_BSScrapArrayAllocator(FunctorArray* array, ScriptFuncto
 }   // namespace ns_AddUnique_Actor_BSScrapArrayAllocator
 
 // @f4 0x1413c6bb0
-namespace ns_Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor {
 // An array of pointer-sized items held after an 8-byte header:
 // data +8, capacity +0x10, size +0x18.
 struct PtrArray {
@@ -5234,7 +5173,6 @@ int PtrArray::Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Act
     }
     return result;
 }
-}   // namespace ns_Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Actor
 
 // @f4 0x1413c6c00
 namespace ns_Find_Actor_BSScrapArrayAllocator_Actor {
@@ -5492,7 +5430,6 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 }   // namespace ns_BGSListForm_ForEachInList_lambda_81d0e461
 
 // @f4 0x1413c74c0
-namespace ns_BSStorage_Read_bool {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BSStorage_Read_bool(char* self, char* arkValue)
 {
@@ -5505,7 +5442,6 @@ uint32_t BSStorage_Read_bool(char* self, char* arkValue)
     }
     return result2;
 }
-}   // namespace ns_BSStorage_Read_bool
 
 // @f4 0x1413c74f0
 namespace ns_BSScrapArray_TESBoundObject_ctor_BGSGameBindings {
@@ -10342,12 +10278,10 @@ bool BSScript_NativeFunction5_HasStub_StaticFunctionTag_TESForm(Attached12ed* se
 }   // namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_TESForm
 
 // @f4 0x1413cc700
-namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_uint {
 bool BSScript_NativeFunction5_HasStub_StaticFunctionTag_uint(void* apThis)
 {
 	return *(void**)((unsigned char*)apThis + 0x50) != 0;
 }
-}   // namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_uint
 
 // @f4 0x1413cc710
 namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_bool {
@@ -10380,13 +10314,11 @@ bool BSScript_NativeFunction6_HasStub_StaticFunctionTag(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction6_HasStub_StaticFunctionTag
 
 // @f4 0x1413cc730
-namespace ns_GameScript_PlayBinkFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_PlayBinkFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_PlayBinkFunctor_IsLatent
 
 // @f4 0x1413cc740
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_int {
@@ -13657,7 +13589,6 @@ bool NativeFunction::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_StaticFunctionTag
 
 // @f4 0x1413ce880
-namespace ns_GameScript_FadeThenMainMenuCallback_OnFadeComplete {
 extern char* appMain;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -13666,7 +13597,6 @@ void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
     char* v1 = appMain;
     *reinterpret_cast<uint8_t*>((v1 + 0x25)) = 0x1;
 }
-}   // namespace ns_GameScript_FadeThenMainMenuCallback_OnFadeComplete
 
 // @f4 0x1413ce890
 namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings {
@@ -13831,7 +13761,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_BGSSoundDescriptorForm_TypeMatches
 
 // @f4 0x1413cece0
-namespace ns_GameScript_PlayBinkFunctor_WantsRequeue {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void UI_GetMenuOpen_BSFixedString(void*, void*);
@@ -13842,7 +13771,6 @@ void GameScript_PlayBinkFunctor_WantsRequeue()
     void* value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     UI_GetMenuOpen_BSFixedString(value, InterfaceStrings_QPlayBinkMenu());
 }
-}   // namespace ns_GameScript_PlayBinkFunctor_WantsRequeue
 
 // @f4 0x142ad8dc0
 extern float DEG_1_BGSGameBindings;
@@ -13866,7 +13794,6 @@ void init_DEG_1_BGSGameBindings()
 }   // namespace ns_init_DEG_1_BGSGameBindings
 
 // @f4 0x142ad8e00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameBindings {
 extern unsigned char EmptyIdentifierSC_BGSGameBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -13874,7 +13801,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameBindings
 
 // @f4 0x142ad8e10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameBindings {
@@ -14071,7 +13997,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameBindings
 
 // @f4 0x142bf9600
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -14086,7 +14011,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameBindings
 
 // @f4 0x142bf96c0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameBindings {

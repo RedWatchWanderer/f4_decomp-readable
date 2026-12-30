@@ -1177,7 +1177,6 @@ void Owner::Scaleform_Render_FilterSet_AddFilter(Value* value)
 }   // namespace ns_Scaleform_Render_FilterSet_AddFilter
 
 // @f4 0x142328340
-namespace ns_Scaleform_Render_BevelFilter_CanCacheAcrossTransform {
 extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* self, void* deltaTrans, uint8_t deltaRot, uint8_t deltaScale)
 {
     if (deltaRot != 0 || deltaScale != 0)
@@ -1186,7 +1185,6 @@ extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* self,
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_BevelFilter_CanCacheAcrossTransform
 
 // @f4 0x142328350
 // Returns true when the low byte of the fourth argument is zero.
@@ -1196,12 +1194,10 @@ bool Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform(int self, int delta
 }
 
 // @f4 0x142328360
-namespace ns_Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform {
 bool Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
 {
     return value == 0;
 }
-}   // namespace ns_Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform
 
 // @f4 0x142328370
 bool Scaleform_Render_ColorMatrixFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
@@ -1210,15 +1206,12 @@ bool Scaleform_Render_ColorMatrixFilter_CanCacheAcrossTransform(const void*, con
 }
 
 // @f4 0x142328380
-namespace ns_Scaleform_Render_DisplacementMapFilter_CanCacheAcrossTransform {
 bool Scaleform_Render_DisplacementMapFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
 {
     return value == 0;
 }
-}   // namespace ns_Scaleform_Render_DisplacementMapFilter_CanCacheAcrossTransform
 
 // @f4 0x142328390
-namespace ns_Scaleform_Render_FilterSet_CanCacheAcrossTransform {
 class ChildVisitor14232 {
 public:
     virtual void Unused0();
@@ -1244,7 +1237,6 @@ bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bo
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_FilterSet_CanCacheAcrossTransform
 
 // @f4 0x142328420
 extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* self, void* deltaTrans, uint8_t deltaRot, uint8_t deltaScale)
@@ -1470,7 +1462,6 @@ void Scaleform_ConstructorMov_DestructArray_Filter(void** items, size_t count)
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_Filter
 
 // @f4 0x142328b00
-namespace ns_Scaleform_Render_FilterSet_Freeze {
 struct Scaleform_Render_FilterSet_Freeze_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -1490,7 +1481,6 @@ extern "C" void Scaleform_Render_FilterSet_Freeze(Scaleform_Render_FilterSet_Fre
         self->unk28 = 1;
     }
 }
-}   // namespace ns_Scaleform_Render_FilterSet_Freeze
 
 // @f4 0x142328b40
 namespace ns_Scaleform_Render_FilterSet_GetCacheAsBitmap {
@@ -1577,7 +1567,6 @@ uint64_t Scaleform_Ptr_Scaleform_Render_Filter_GetPtr(const Object* object)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_GetPtr
 
 // @f4 0x142328b90
-namespace ns_Scaleform_ArrayBase_GetSize_Filter {
 // Scaleform_ArrayBase_GetSize_Filter: returns the pointer field at offset 8 of the object.
 // The owning class is not declared by the pack, so a stand-in type is used.
 struct Struct
@@ -1590,7 +1579,6 @@ void * Scaleform_ArrayBase_GetSize_Filter(Struct * a)
 {
     return a->ptr08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Filter
 
 // @f4 0x142328c70
 namespace ns_Scaleform_Render_FilterSet_InsertFilterAt {
@@ -1649,7 +1637,6 @@ void Holder::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Object* val
 }   // namespace ns_Scaleform_Render_FilterSet_InsertFilterAt
 
 // @f4 0x142328d10
-namespace ns_Scaleform_Render_BevelFilter_IsContributing {
 // Stand-in for the object whose state is inspected. Fields are named at their byte offsets.
 struct RefState {
     uint32_t unk00;
@@ -1679,7 +1666,6 @@ bool Scaleform_Render_BevelFilter_IsContributing(RefState* state)
 {
     return (state->flag37 > 0 || state->flag3b > 0) && state->count1c > 0;
 }
-}   // namespace ns_Scaleform_Render_BevelFilter_IsContributing
 
 // @f4 0x142328d30
 namespace ns_Scaleform_Render_BlurFilter_IsContributing {
@@ -1735,7 +1721,6 @@ bool Scaleform_Render_DisplacementMapFilter_IsContributing()
 }
 
 // @f4 0x142328db0
-namespace ns_Scaleform_Render_FilterSet_IsContributing {
 class Element
 {
 public:
@@ -1766,7 +1751,6 @@ bool Scaleform_Render_FilterSet_IsContributing(Container* object)
     }
     return false;
 }
-}   // namespace ns_Scaleform_Render_FilterSet_IsContributing
 
 // @f4 0x142328e20
 namespace ns_Scaleform_Render_GlowFilter_IsContributing {
@@ -1794,7 +1778,6 @@ unsigned char Scaleform_Render_GlowFilter_IsContributing(Object* apThis)
 }   // namespace ns_Scaleform_Render_GlowFilter_IsContributing
 
 // @f4 0x142328e40
-namespace ns_Scaleform_Render_ShadowFilter_IsContributing {
 // Reasoned: whether both the byte at 0x37 and the count at 0x1c are nonzero.
 struct Scaleform_Render_ShadowFilter_IsContributing_Object
 {
@@ -1812,16 +1795,13 @@ bool Scaleform_Render_ShadowFilter_IsContributing_Object::Scaleform_Render_Shado
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_Render_ShadowFilter_IsContributing
 
 // @f4 0x142328e60
-namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_IsMovable
 
 // @f4 0x142328e70
 namespace ns_Scaleform_ArrayBase_PushBack_Filter {

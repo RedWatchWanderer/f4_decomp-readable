@@ -8,7 +8,6 @@
 #include <new>
 
 // @f4 0x1427d4410
-namespace ns_BSTreeNode_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
@@ -109,4 +108,3 @@ public:
 BSTreeNode::~BSTreeNode()
 {
 }
-}   // namespace ns_BSTreeNode_dtor

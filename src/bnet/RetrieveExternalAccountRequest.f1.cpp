@@ -7,7 +7,6 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x1426c6fc0
-namespace ns_bnet_RetrieveExternalAccountRequest_ApplyResponse {
 struct BNetResponseData;
 
 namespace bnet {
@@ -139,4 +138,3 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     this->result.ptr->statusCode = errCode;
     return static_cast<bnet::UniquePtr<bnet::BaseCallback>&&>(this->result);
 }
-}   // namespace ns_bnet_RetrieveExternalAccountRequest_ApplyResponse

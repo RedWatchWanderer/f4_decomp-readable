@@ -10,7 +10,6 @@
 #include "shared/RegistryKey.h"
 
 // @f4 0x1408bf390
-namespace ns_CombatEvents_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -24,10 +23,8 @@ PairB220* CombatEvents_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatEvents_lambda_3763db3e_ctor
 
 // @f4 0x1408bf3b0
-namespace ns_CombatEvents_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +47,6 @@ bool HolderStub::CombatEvents_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatEvents_lambda_3763db3e_operator_call
 
 // @f4 0x1408bf3f0
 namespace ns_CombatEvents_lambda_3917b636_ctor {
@@ -117,7 +113,6 @@ bool CombatEvents_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_CombatEvents_lambda_4b841932_operator_call
 
 // @f4 0x1408bf4a0
-namespace ns_CombatPathStartedEvent_ctor {
 // src: reasoned name. An object with a reference count at +0.
 struct CountedAtZero {
     long refCount;  // 00
@@ -140,10 +135,8 @@ OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* owner,
     }
     return pair;
 }
-}   // namespace ns_CombatPathStartedEvent_ctor
 
 // @f4 0x1408bf4c0
-namespace ns_CombatMovementRequestEvent_ctor {
 void *CombatMovementRequestEvent_ctor(void *object, void *value) {
   *reinterpret_cast<void **>(object) = value;
   void *result = object;
@@ -153,7 +146,6 @@ void *CombatMovementRequestEvent_ctor(void *object, void *value) {
   }
   return result;
 }
-}   // namespace ns_CombatMovementRequestEvent_ctor
 
 // @f4 0x1408bf4e0
 namespace ns_CombatEvents_lambda_8e494194_ctor {
@@ -295,7 +287,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatEvents
 
 // @f4 0x142a72680
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatEvents {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -303,7 +294,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatEvents
 
 // @f4 0x142a72690
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvents {
@@ -446,7 +436,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatEvents()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatEvents
 
 // @f4 0x142bc5aa0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatEvents {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -461,7 +450,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatEvents
 
 // @f4 0x142bc5b00
 // Same code as 0x140043a30 (matched). Original name unknown.

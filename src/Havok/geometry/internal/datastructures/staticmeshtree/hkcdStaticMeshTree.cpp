@@ -160,7 +160,6 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
 }   // namespace ns_hkcdStaticMeshTreeBase_Connectivity_link
 
 // @f4 0x14186f520
-namespace ns_hkcdStaticMeshTreeBase_ctor {
 // src: PC_PDB_2019 0x14186f520  hkcdStaticMeshTreeBase::hkcdStaticMeshTreeBase(hkFinishLoadedObjectFlag f)
 struct hkcdStaticMeshTreeBase_ctor
 {
@@ -170,7 +169,6 @@ struct hkcdStaticMeshTreeBase_ctor
 hkcdStaticMeshTreeBase_ctor::hkcdStaticMeshTreeBase_ctor()
 {
 }
-}   // namespace ns_hkcdStaticMeshTreeBase_ctor
 
 // @f4 0x14186f530
 namespace ns_hkcdStaticMeshTreeBase_initializeFilter {

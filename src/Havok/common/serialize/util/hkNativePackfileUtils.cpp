@@ -578,7 +578,6 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
 }
 
 // @f4 0x14174af40
-namespace ns_copySection {
 struct Layout {
     uint8_t unk00[0x13];
     uint8_t flags13;
@@ -612,7 +611,6 @@ void copySection(Layout* source, Layout* dest, int32_t index, uint8_t* base, uin
     hkString_memCpy(dst + dest->offset24, src + source->offset24, source->offset28 - source->offset24);
     hkString_memCpy(dst + dest->offset28, src + source->offset28, source->offset2c - source->offset28);
 }
-}   // namespace ns_copySection
 
 // @f4 0x14174b030
 namespace ns_applyLocalFixups {
@@ -1219,7 +1217,6 @@ void hkResource_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x14174bce0
-namespace ns_LOCALNAMESPACE_InplaceDataHeader_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void LOCALNAMESPACE_InplaceDataHeader_dtor(void*, int);
 
@@ -1232,7 +1229,6 @@ void* LOCALNAMESPACE_InplaceDataHeader_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_LOCALNAMESPACE_InplaceDataHeader_scalar_deleting_dtor
 
 // @f4 0x14174bd10
 namespace ns_LOCALNAMESPACE_hkNativeResource_scalar_deleting_dtor {
@@ -1836,7 +1832,6 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(Source* source, void* a
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_getContentsPointer
 
 // @f4 0x14174c360
-namespace ns_LOCALNAMESPACE_hkNativeResource_getContentsTypeName {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -1852,7 +1847,6 @@ uint64_t LOCALNAMESPACE_hkNativeResource_getContentsTypeName(Word28Holder* objec
 {
     return object->unk28;
 }
-}   // namespace ns_LOCALNAMESPACE_hkNativeResource_getContentsTypeName
 
 // @f4 0x14174c370
 namespace ns_hkPackfileSectionHeader_getExportsSize {
@@ -1959,13 +1953,11 @@ unsigned int hkPackfileSectionHeader_getImportsSize(const Record* record)
 }   // namespace ns_hkPackfileSectionHeader_getImportsSize
 
 // @f4 0x14174c3d0
-namespace ns_hkPackfileSectionHeader_getLocalSize {
 
 int hkPackfileSectionHeader_getLocalSize(const hkPackfileSectionHeader* header)
 {
     return header->m_globalFixupsOffset - header->m_localFixupsOffset;
 }
-}   // namespace ns_hkPackfileSectionHeader_getLocalSize
 
 // @f4 0x14174c3e0
 const char* LOCALNAMESPACE_hkNativeResource_getName()

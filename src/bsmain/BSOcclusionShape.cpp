@@ -16,7 +16,6 @@ int BSOcclusionShape_CreateClone(const BSOcclusionShape*)
 }
 
 // @f4 0x141cbee50
-namespace ns_BSOcclusionShape_CopyMembers {
 struct Object;
 struct Object2;
 
@@ -95,7 +94,6 @@ void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* apArg2)
     (&apArg2->m54)[0] = 1;
     apArg2->m50 = apArg1->m50;
 }
-}   // namespace ns_BSOcclusionShape_CopyMembers
 
 // @f4 0x141cbeef0
 namespace ns_BSOcclusionShape_ctor {
@@ -231,7 +229,6 @@ const NiRTTI* BSOcclusionShape::GetRTTI() const
 }   // namespace ns_BSOcclusionShape_GetRTTI
 
 // @f4 0x141cbfcb0
-namespace ns_BSOcclusionShape_SetCullResult {
 struct UnknownRecord
 {
     int unk00;
@@ -260,7 +257,6 @@ void BSOcclusionShape_SetCullResult(UnknownRecord* record, int value)
 {
     record->unk50 = value;
 }
-}   // namespace ns_BSOcclusionShape_SetCullResult
 
 // @f4 0x142af47f0
 namespace ns_init_BSOcclusionShape_kAdjustedViewPlanes {

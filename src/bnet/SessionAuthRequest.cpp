@@ -4,7 +4,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c2c90
-namespace ns_bnet_SessionAuthRequest_ctor {
 struct CbBase;
 
 class JsonWriter {
@@ -89,10 +88,8 @@ bnet::SessionAuthRequest::SessionAuthRequest(const void* apContext, const char* 
     bnet_impl_JsonBuilder_AddKeyValue_char(&rJson, "language", bnet_LanguageEnumToString(RemapCodes8And11(bnet_GlobalInfo_GetLanguage(apContext))));
     bnet_impl_JsonBuilder_ObjectEnd(&rJson);
 }
-}   // namespace ns_bnet_SessionAuthRequest_ctor
 
 // @f4 0x1426c2e10
-namespace ns_bnet_SessionAuthRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -118,4 +115,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionAuthRequest_dtor

@@ -1134,7 +1134,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2
 
 // @f4 0x1409407f0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere {
 // src: reasoned name. Three floats.
 struct Float3 {
     float x;  // 00
@@ -1164,7 +1163,6 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(Float3* 
     }
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere
 
 // @f4 0x140940a10
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB {
@@ -22547,7 +22545,6 @@ bool GJKIntersect(const ShapeA* a, const ShapeB* b)
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_5
 
 // @f4 0x14097e540
-namespace ns_CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder {
 void CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(void*, void*, void*, int);
 
 void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* apArg1, void* apArg2, void* apArg3)
@@ -22555,7 +22552,6 @@ void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* ap
     CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(apArg1, apArg2, apArg3, 0);
     return apArg1;
 }
-}   // namespace ns_CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder
 
 // @f4 0x14097e660
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

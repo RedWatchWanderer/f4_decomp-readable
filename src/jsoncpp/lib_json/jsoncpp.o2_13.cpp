@@ -255,7 +255,6 @@ namespace Json
 }   // namespace ns_Json_CharReaderBuilder_newCharReader
 
 // @f4 0x141499dd0
-namespace ns_Json_Reader_parse_basic_string {
 // The engine's small string: 16 inline bytes (or the heap pointer) followed by
 // the size and the capacity.  src: reasoned name (layout from the SSO test)
 union StringData {
@@ -297,4 +296,3 @@ void Json_Reader_parse_basic_string(NamedOwner* self, const EngineString& name, 
     const char* text = self->name.c_str();
     Json_Reader_parse_jsoncpp(self, text, text + self->name.size, argument, flag);
 }
-}   // namespace ns_Json_Reader_parse_basic_string

@@ -618,13 +618,11 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoad
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c38c0
-namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetAgentSaveType {
 // Returns the constant byte value.
 uint8_t MovementPlannerAgentHorseControlsLoadScrapper_GetAgentSaveType()
 {
     return 0x89;
 }
-}   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetAgentSaveType
 
 // @f4 0x1409c38d0
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentSaveType {
@@ -686,30 +684,24 @@ void* MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType()
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType
 
 // @f4 0x1409c39a0
-namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetPipelineStageInterface {
 // Returns the null value.
 int32_t MovementPlannerAgentHorseControlsLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
-}   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetPipelineStageInterface
 
 // @f4 0x1409c39b0
-namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetPipelineStageInterface {
 // Returns the null value.
 int32_t MovementPlannerAgentKeepOffsetLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
-}   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetPipelineStageInterface
 
 // @f4 0x1409c39c0
-namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_LoadGame {
 // Does nothing (an empty override or callback).
 void MovementPlannerAgentHorseControlsLoadScrapper_LoadGame()
 {
 }
-}   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_LoadGame
 
 // @f4 0x1409c39d0
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_LoadGame {

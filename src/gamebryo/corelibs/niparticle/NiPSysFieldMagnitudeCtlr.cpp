@@ -136,7 +136,6 @@ DispatchObject* NiPSysFieldMagnitudeCtlr_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c72230
-namespace ns_NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType {
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -189,7 +188,6 @@ bool NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarg
     }
     return false;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c722d0
 namespace ns_NiPSysFieldMagnitudeCtlr_GetTargetFloatValue {
@@ -309,7 +307,6 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI
 
 // @f4 0x141c72390
-namespace ns_NiPSysFieldModifier_SetMagnitude {
 struct ObjectWithFloat38 {
   void *unk00;
   void *unk08;
@@ -324,7 +321,6 @@ struct ObjectWithFloat38 {
 void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float value) {
   object->value38 = value;
 }
-}   // namespace ns_NiPSysFieldModifier_SetMagnitude
 
 // @f4 0x142af3630
 struct TypeRegistration;

@@ -13,7 +13,6 @@
 #include <string.h>
 
 // @f4 0x142647e00
-namespace ns_bnet_TransportFactory_Create_Optional {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);   // allocation hook
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // matching free hook
 
@@ -80,4 +79,3 @@ bnet_UniquePtr_bnet_HttpTransport_dtor bnet::TransportFactory::Create(void* apRe
 {
     return bnet_impl_UniquePtrFactory_Create_bnet_WinHttpTransport(new (bnet_impl_Memory_s_allocator(sizeof(Obj_bnet_WinHttpTransport_ctor))) Obj_bnet_WinHttpTransport_ctor(apRequest, aOnCompleted, arTimeout));
 }
-}   // namespace ns_bnet_TransportFactory_Create_Optional

@@ -2580,7 +2580,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Impl_SparseArray_RemoveMultipleAt
 
 // @f4 0x14219b8d0
-namespace ns_Scaleform_GFx_AS3_NamespaceInstanceFactory_RemoveNamespace {
 extern void Scaleform_HashSetBase_RemoveAlt_Instances(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_NamespaceInstanceFactory_RemoveNamespace(int64_t self,uint64_t ns)
@@ -2589,7 +2588,6 @@ void Scaleform_GFx_AS3_NamespaceInstanceFactory_RemoveNamespace(int64_t self,uin
   Scaleform_HashSetBase_RemoveAlt_Instances((uint64_t)(self + 0x10), (uint64_t)(&ns));
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_NamespaceInstanceFactory_RemoveNamespace
 
 // @f4 0x14219b8f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_RemoveNamespace {
@@ -2617,7 +2615,6 @@ class Scaleform::GFx::AS3::Instances::fl::XML * Scaleform::GFx::AS3::Instances::
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_RemoveNamespace
 
 // @f4 0x14219bb20
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_Replace {
 struct ScaleformMultiname
 {
     int m_kind;        // 0x00
@@ -2652,7 +2649,6 @@ ScaleformCheckResult ScaleformXML::Replace(const ScaleformMultiname& arName, con
 {
     return ScaleformCheckResult(true);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_Replace
 
 // @f4 0x14219be40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_Replace_Multiname {
@@ -6475,11 +6471,9 @@ void Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetData(Holder* self, RefPtr* source
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetData
 
 // @f4 0x14219e250
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace2 {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace2() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace2
 
 // @f4 0x14219e260
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetNamespace2 {
@@ -7271,7 +7265,6 @@ void Scaleform_GFx_AS3_Classes_fl_Object_SetupSlotValues() {
 }
 
 // @f4 0x1421a05e0
-namespace ns_Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues {
 extern void Scaleform_GFx_AS3_Traits_SetupSlotValues_VMAbcFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues(int64_t argument1,uint64_t argument2,uint64_t argument3)
@@ -7279,7 +7272,6 @@ uint64_t Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues(int64_t argum
   Scaleform_GFx_AS3_Traits_SetupSlotValues_VMAbcFile((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0xd0)), (uint64_t)(*(int64_t *)(argument1 + 0xd8) + 0x48), (uint64_t)(argument3));
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues
 
 // @f4 0x1421a0610
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_UserDefined_SetupSlotValues {
@@ -9831,7 +9823,6 @@ int64_t * Scaleform_GFx_ASString_TruncateWhitespace(uint64_t argument1,int64_t *
 }
 
 // @f4 0x1421a3b10
-namespace ns_Scaleform_StringDataPtr_TruncateWhitespace {
 extern uint64_t Scaleform_StringDataPtr_GetTruncateWhitespace(uint64_t, uint64_t);
 
 uint64_t * Scaleform_StringDataPtr_TruncateWhitespace(uint64_t *self)
@@ -9844,7 +9835,6 @@ uint64_t * Scaleform_StringDataPtr_TruncateWhitespace(uint64_t *self)
   self[1] = truncateWhitespace[1];
   return self;
 }
-}   // namespace ns_Scaleform_StringDataPtr_TruncateWhitespace
 
 // @f4 0x1421a3b40
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Date_UTC {
@@ -17281,7 +17271,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet(void)
 }
 
 // @f4 0x1421a7fb0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_toInt {
 
 double Scaleform_GFx_AS3_Instances_fl_toInt(double value)
 {
@@ -17290,7 +17279,6 @@ double Scaleform_GFx_AS3_Instances_fl_toInt(double value)
 
     return -floor(-value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_toInt
 
 // @f4 0x1421a81c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto {
@@ -18092,7 +18080,6 @@ Result* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_urlGet_AS3_Obj_All(Holder*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_urlGet_AS3_Obj_All
 
 // @f4 0x142b160f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_All {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -18108,7 +18095,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_All
 
 // @f4 0x142b16130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3 {

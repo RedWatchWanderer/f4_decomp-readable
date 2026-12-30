@@ -1196,7 +1196,6 @@ void bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper(Writer* writer, int id)
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper
 
 // @f4 0x1426d5970
-namespace ns_rijndael_test {
 struct RijndaelTestVector  // src: reasoned
 {
     int keylen;
@@ -1246,7 +1245,6 @@ int rijndael_test()  // src: PDB 1.10.155
     }
     return 0;
 }
-}   // namespace ns_rijndael_test
 
 // @f4 0x1426da050
 namespace ns_bnet_SessionTokenRequest_ApplyResponse_helper {

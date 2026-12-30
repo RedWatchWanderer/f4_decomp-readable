@@ -8,7 +8,6 @@
 #include "TESForm.h"
 
 // @f4 0x14076b340
-namespace ns_Pathing_FindFirstDoorToGoal {
 struct Point {
     float x, y, z;
     float distance(const Point& other) const {
@@ -153,10 +152,8 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const PathLocation* star
     }
     return found;
 }
-}   // namespace ns_Pathing_FindFirstDoorToGoal
 
 // @f4 0x14076cb60
-namespace ns_Pathing_AddAvoidNodesForActorFunctor_operator_call {
 // src: PC_PDB_2019 0x14076cb60
 //
 // One step of "add the avoid nodes of every nearby actor": resolve the handle, skip the actor the
@@ -325,4 +322,3 @@ bool Pathing::AddAvoidNodesForActorFunctor::operator()(BSPointerHandle<Actor, BS
 
     return true;
 }
-}   // namespace ns_Pathing_AddAvoidNodesForActorFunctor_operator_call

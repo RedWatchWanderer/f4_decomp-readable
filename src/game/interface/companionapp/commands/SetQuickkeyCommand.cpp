@@ -33,7 +33,6 @@ bool SetQuickkeyCommand_lambda_3917b636_operator_call(const RegistryKey* key, Re
 }   // namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409fa540
-namespace ns_SetQuickkeyCommand_lambda_4b841932_operator_call {
 // SetQuickkeyCommand_lambda_4b841932_operator_call: the real name of this routine is not known from the available symbols.
 // The argument is a handle to an object whose 32-bit state word starts at offset 0x0c.
 
@@ -58,7 +57,6 @@ bool SetQuickkeyCommand_lambda_4b841932_operator_call(void *self, FlagsObject **
     }
     return true;
 }
-}   // namespace ns_SetQuickkeyCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fa590
 namespace ns_SetQuickkeyCommand_ctor {
@@ -504,7 +502,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQui
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand
 
 // @f4 0x142a768b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SetQuickkeyCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -512,7 +509,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SetQuickkeyCommand
 
 // @f4 0x142a768c0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -582,7 +578,6 @@ void init_DEG_1_SetQuickkeyCommand()
 }   // namespace ns_init_DEG_1_SetQuickkeyCommand
 
 // @f4 0x142a76980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand {
 extern unsigned char EmptyIdentifierSC_SetQuickkeyCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -590,7 +585,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SetQuickkeyCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand
 
 // @f4 0x142a76990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand {

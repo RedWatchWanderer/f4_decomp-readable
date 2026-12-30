@@ -36,7 +36,6 @@ void cleanupLoadedObjecthkbComputeDirectionModifier(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier
 
 // @f4 0x141de10f0
-namespace ns_getVtablehkbComputeDirectionModifier {
 // src: REASONED 0x141de10f0
 
 class hkFinishLoadedObjectFlag
@@ -61,7 +60,6 @@ void* getDefaulthkbComputeDirectionModifierName()
     hkbComputeDirectionModifier data(hkFinishLoadedObjectFlag(false));
     return data.m_name;
 }
-}   // namespace ns_getVtablehkbComputeDirectionModifier
 
 // @f4 0x142afa9c0
 extern unsigned char hkbComputeDirectionModifier_Members[];

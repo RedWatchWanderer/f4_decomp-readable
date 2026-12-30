@@ -102,7 +102,6 @@ void BSMultiBoundOBB_CopyMembers(const WeightedShape* source, WeightedShape* des
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 
 // @f4 0x141cacaf0
-namespace ns_BSMultiBoundOBB_LoadBinary {
 struct Arg;
 
 // src: reasoned name
@@ -127,7 +126,6 @@ void Owner::BSMultiBoundOBB_LoadBinary(Arg* arg)
     BSMultiBoundAABB_LoadBinary(this, arg);
     NiMatrix3_LoadBinary(&member, arg);
 }
-}   // namespace ns_BSMultiBoundOBB_LoadBinary
 
 // @f4 0x141cacb30
 void BSMultiBoundAABB_LinkObject();

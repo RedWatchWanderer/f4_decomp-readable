@@ -620,7 +620,6 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToTriangle(
 
 // @f4 0x141804590
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkGeometryProcessing_nearestDistanceBetweenLines {
 // rebuilt from the listing and PDB layouts (hkGeometryProcessing::nearestDistanceBetweenLines)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -665,7 +664,6 @@ hkSimdFloat32 hkGeometryProcessing_nearestDistanceBetweenLines(hkVector4f const 
 	}
 	return res;
 }
-}   // namespace ns_hkGeometryProcessing_nearestDistanceBetweenLines
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141804840
@@ -1058,7 +1056,6 @@ __m128* hkGeometryProcessing_computeMedian(__m128* result, const __m128* a, cons
 }
 
 // @f4 0x1418064b0
-namespace ns_hkGeometryProcessing_computeMedian_2 {
 extern const __m128 g_vectorfConstants_20_m128_f32_0;
 
 __m128* hkGeometryProcessing_computeMedian_2(__m128* result, const __m128* a, const __m128* b, const __m128* c, const __m128* d)
@@ -1068,10 +1065,8 @@ __m128* hkGeometryProcessing_computeMedian_2(__m128* result, const __m128* a, co
     *result = _mm_mul_ps(total, g_vectorfConstants_20_m128_f32_0);
     return result;
 }
-}   // namespace ns_hkGeometryProcessing_computeMedian_2
 
 // @f4 0x1418064e0
-namespace ns_hkGeometryProcessing_weldVertices {
 struct VisitorContext
 {
     uint8_t data[0xa0];
@@ -1095,7 +1090,6 @@ void hkGeometryProcessing_weldVertices(void* target)
     hkgpMesh_appendToGeometry(&context, target, 0);
     hkgpMesh_dtor(&context);
 }
-}   // namespace ns_hkGeometryProcessing_weldVertices
 
 // @f4 0x141806550
 namespace ns_hkGeometryProcessing_isGeometryClosed {
@@ -5072,7 +5066,6 @@ template void hkArrayBase<hkVector4f>::_setSize(hkMemoryAllocator& alloc, int n,
 
 // @f4 0x14180dfd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdTriangleUtil_calcUnitPlaneEquation {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace hkcdTriangleUtil
@@ -5093,7 +5086,6 @@ void calcUnitPlaneEquation(hkVector4f const& vA, hkVector4f const& vB, hkVector4
     planeOut.setXYZ_W(normal, negD);
 }
 }
-}   // namespace ns_hkcdTriangleUtil_calcUnitPlaneEquation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14180e090
@@ -5739,7 +5731,6 @@ int Tree<DynamicStorage32>::countLeaves(unsigned int node) const
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_countLeaves
 
 // @f4 0x14180eaf0
-namespace ns_hkGeometryProcessing_ConstFunction_evaluate {
 struct Record
 {
     unsigned __int64 unk00;
@@ -5749,7 +5740,6 @@ float hkGeometryProcessing_ConstFunction_evaluate(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkGeometryProcessing_ConstFunction_evaluate
 
 // @f4 0x14180eb00
 namespace ns_hkcdTreeQueries_unaryStackless_evaluate_DynamicStorage32 {
@@ -8947,7 +8937,6 @@ void hkgpAbstractMesh_reset_hkgpIndexedMeshDefinitions(Object* apArg1)
 }   // namespace ns_hkgpAbstractMesh_reset_hkgpIndexedMeshDefinitions
 
 // @f4 0x141810f10
-namespace ns_hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals {
 struct Elem12 {
     char pad[12];
 };
@@ -8967,7 +8956,6 @@ void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProce
         m_buckets[i].clear();
     }
 }
-}   // namespace ns_hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals
 
 // @f4 0x1418110d0
 namespace ns_hkArray_setSize_hkGeometryProcessingInternals {

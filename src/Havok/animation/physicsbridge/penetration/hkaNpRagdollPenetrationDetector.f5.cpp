@@ -5,7 +5,6 @@
 
 // @f4 0x141e19f30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaNpRagdollPenetrationDetector_detectPenetration {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkaSkeleton : public hkReferencedObject
@@ -163,5 +162,4 @@ hkBool hkaNpRagdollPenetrationDetector::detectPenetration(const hkaPose& ragdoll
     }
     return true;
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_detectPenetration
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

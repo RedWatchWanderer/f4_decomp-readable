@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140078ef0
-namespace ns_MagicItem_GetRawCost {
 struct EntryFlags {
     uint8_t unk00[0x73];
     uint8_t flags;
@@ -39,4 +38,3 @@ float MagicItem_GetRawCost(EntryList *list)
         return whole;
     return whole - 1.0f;
 }
-}   // namespace ns_MagicItem_GetRawCost

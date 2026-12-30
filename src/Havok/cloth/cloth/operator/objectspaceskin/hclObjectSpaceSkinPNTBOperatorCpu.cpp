@@ -100,7 +100,6 @@ unsigned char* hclObjectSpaceSkinPNTBOperator_spuSupported(const void* context, 
 }
 
 // @f4 0x141e9e4d0
-namespace ns_hclObjectSpaceSkinPNTBOperator_getBufferUsage {
 struct SkinAccessTracker;
 template<class Entry>
 struct ClothArray
@@ -144,7 +143,6 @@ void hclObjectSpaceSkinPNTBOperator_getBufferUsage(const ObjectSpaceSkinOperator
     hclObjectSpaceDeformer_flagVerticesWritten(&skin->batches, tracker, skin->transformSetIndex, 2);
     hclObjectSpaceDeformer_flagVerticesWritten(&skin->batches, tracker, skin->transformSetIndex, 3);
 }
-}   // namespace ns_hclObjectSpaceSkinPNTBOperator_getBufferUsage
 
 // @f4 0x141e9e550
 namespace ns_hclObjectSpaceSkinPNTBOperator_executeCpu {

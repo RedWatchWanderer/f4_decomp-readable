@@ -65,7 +65,6 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
 }   // namespace ns_BSEffectShaderPropertyColorController_CreateClone
 
 // @f4 0x1428c6220
-namespace ns_BSEffectShaderPropertyColorController_CopyMembers {
 extern "C" {
     void NiPoint3InterpController_CopyMembers(void* param);
 }
@@ -120,10 +119,8 @@ void BSEffectShaderPropertyColorController_CopyMembers(TargetObject* self, Targe
     NiPoint3InterpController_CopyMembers(self);
     target->unk_field_50 = self->unk_field_50;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_CopyMembers
 
 // @f4 0x1428c6250
-namespace ns_BSEffectShaderPropertyColorController_LoadBinary {
 extern "C" void NiPoint3InterpController_LoadBinary(void* self, void* arg);
 
 // The output stream: a virtual write at vtable +0x28 and a byte counter at +0x08.
@@ -162,10 +159,8 @@ void BSEffectShaderPropertyColorController_LoadBinary(WrittenObject* self, Write
     OutputStream* stream = arg->m_pStream;
     stream->m_uiOffset += stream->Write(&self->m_uiField50, 4);
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_LoadBinary
 
 // @f4 0x1428c62a0
-namespace ns_BSEffectShaderPropertyColorController_LinkObject {
 void NiPoint3InterpController_LinkObject();
 
 void BSEffectShaderPropertyColorController_LinkObject(void)
@@ -173,7 +168,6 @@ void BSEffectShaderPropertyColorController_LinkObject(void)
     NiPoint3InterpController_LinkObject();
     return;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_LinkObject
 
 // @f4 0x1428c62b0
 void NiPoint3InterpController_RegisterStreamables();
@@ -185,7 +179,6 @@ void BSEffectShaderPropertyColorController_RegisterStreamables(void)
 }
 
 // @f4 0x1428c62c0
-namespace ns_BSEffectShaderPropertyColorController_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -221,10 +214,8 @@ void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_SaveBinary
 
 // @f4 0x1428c6310
-namespace ns_BSEffectShaderPropertyColorController_IsEqual {
 void NiPoint3InterpController_IsEqual();
 
 void BSEffectShaderPropertyColorController_IsEqual(void)
@@ -232,7 +223,6 @@ void BSEffectShaderPropertyColorController_IsEqual(void)
     NiPoint3InterpController_IsEqual();
     return;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_IsEqual
 
 // @f4 0x1428c6320
 namespace ns_BSEffectShaderPropertyColorController_CreateObject {
@@ -559,7 +549,6 @@ void BSEffectShaderPropertyColorController_dtor(Container* container)
 }   // namespace ns_BSEffectShaderPropertyColorController_dtor
 
 // @f4 0x1428c6640
-namespace ns_BSEffectShaderPropertyColorController_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -587,7 +576,6 @@ void* BSEffectShaderPropertyColorController_scalar_deleting_dtor(void** self, ui
     }
     return self;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_scalar_deleting_dtor
 
 // @f4 0x1428c66b0
 namespace ns_BSEffectShaderPropertyColorController_GetCtlrID {

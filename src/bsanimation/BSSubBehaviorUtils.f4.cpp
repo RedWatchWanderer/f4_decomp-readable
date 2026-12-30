@@ -107,7 +107,6 @@ bool JoinAnimationPaths(
 }   // namespace ns_BSSubBehaviorUtils_JoinAnimationPaths
 
 // @f4 0x1414afe30
-namespace ns_BSSubBehaviorUtils_CreateID {
 struct ScrapBuffer {
     __forceinline ScrapBuffer() {
         BSTObjectArenaScrapAllocBase_ctor();
@@ -146,7 +145,6 @@ bool QuerySource::BSSubBehaviorUtils_CreateID(void* filter) {
     bool result = BSSubBehaviorUtils_CreateID_BSTObjectArena(&context, filter);
     return result;
 }
-}   // namespace ns_BSSubBehaviorUtils_CreateID
 
 // @f4 0x1414afeb0
 namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena {

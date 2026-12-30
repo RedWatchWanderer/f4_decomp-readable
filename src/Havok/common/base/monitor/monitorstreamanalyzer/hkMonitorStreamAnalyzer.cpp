@@ -48,7 +48,6 @@ Object* hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer(Object* apArg1)
 }   // namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer
 
 // @f4 0x141a9e420
-namespace ns_hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141a9e420  hkMonitorStreamStringMap::hkMonitorStreamStringMap(hkFinishLoadedObjectFlag f)
 struct hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag
 {
@@ -58,7 +57,6 @@ struct hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag
 hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag::hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag()
 {
 }
-}   // namespace ns_hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a9e430
 namespace ns_hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer {
@@ -115,7 +113,6 @@ int64_t hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer(int64_t self)
 }   // namespace ns_hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer
 
 // @f4 0x141a9e4e0
-namespace ns_hkMonitorStreamColorTable_findColor {
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
 uint32_t hkMonitorStreamColorTable_findColor(int64_t self,uint64_t color)
@@ -139,7 +136,6 @@ uint32_t hkMonitorStreamColorTable_findColor(int64_t self,uint64_t color)
   }
   return ((fields::hkMonitorStreamColorTable *)self)->m_defaultColor;
 }
-}   // namespace ns_hkMonitorStreamColorTable_findColor
 
 // @f4 0x141a9e600
 namespace ns_hkMonitorStreamColorTable_setupDefaultColorTable {
@@ -2010,7 +2006,6 @@ bool saveToTGA(void* output, void* state, uint32_t width, uint32_t height)
 }   // namespace ns_saveToTGA
 
 // @f4 0x141aa4bc0
-namespace ns_drawDigit {
 struct Glyph { uint32_t rows[7]; };
 extern const Glyph* numbers[];
 
@@ -2023,7 +2018,6 @@ void drawDigit(int glyphIndex, int height, int stride, uint32_t* pixels) {
         }
     }
 }
-}   // namespace ns_drawDigit
 
 // @f4 0x141aa4d60
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -2104,7 +2098,6 @@ void* getNodeSampledAtTick(FrameInfo* info, int frameIndex, int tick,
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141aa5240
-namespace ns_rebase {
 struct MonitorStreamNode {
     char pad00[0x60];
     void* rebaseTarget;
@@ -2145,10 +2138,8 @@ void _rebase(MonitorStreamNodeList* rootNodes, double hdt, double dt)
         } while (index < rootNodes->count);
     }
 }
-}   // namespace ns_rebase
 
 // @f4 0x141aa52e0
-namespace ns_needsRebase {
 inline int64_t item_at(int64_t *arr, int i) { return ((int64_t *)*arr)[i]; }
 
 bool needsRebase(int64_t *a1,double a2,double *a3)
@@ -2181,7 +2172,6 @@ bool needsRebase(int64_t *a1,double a2,double *a3)
     }
     return false;
 }
-}   // namespace ns_needsRebase
 
 // @f4 0x141aa53d0
 namespace ns_hkMemoryAllocator_bufAlloc_double {
@@ -2597,7 +2587,6 @@ begin:
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo
 
 // @f4 0x141aa61b0
-namespace ns_hkStringMap_ctor_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x141aa61b0
 
 
@@ -2616,7 +2605,6 @@ hkStringMap<T, Alloc>::hkStringMap()
 }
 
 template class hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerHeapAllocator>;
-}   // namespace ns_hkStringMap_ctor_hkMonitorStreamAnalyzerPrintByTypeInfo
 
 // @f4 0x141aa61d0
 namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer {
@@ -5873,14 +5861,12 @@ template hkResult hkPointerMap<ConstVoidPtr, ConstCharPtr, hkContainerHeapAlloca
 }   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_get
 
 // @f4 0x141aa8b40
-namespace ns_hkCompareInfosBySize {
 struct Record { unsigned char unknown[4]; float key; };
 
 bool hkCompareInfosBySize(const Record* left, const Record* right)
 {
     return !(left->key >= right->key);
 }
-}   // namespace ns_hkCompareInfosBySize
 
 // @f4 0x141aa8b50
 namespace ns_hkMonitorStreamAnalyzer_TimerCollector_init {
@@ -5907,7 +5893,6 @@ void hkMonitorStreamAnalyzer_TimerCollector_init(int64_t self,uint64_t timerName
 }   // namespace ns_hkMonitorStreamAnalyzer_TimerCollector_init
 
 // @f4 0x141aa8c30
-namespace ns_hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, void* apArg2)
@@ -5915,7 +5900,6 @@ void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, v
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo
 
 // @f4 0x141aa8ca0
 namespace ns_hkArray_char_hkContainerDebugAllocator_pushBack {

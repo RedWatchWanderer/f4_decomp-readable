@@ -305,7 +305,6 @@ Pickable<ClassTraits::fl_external::ExternalInterface> ClassTraits::fl_external::
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits
 
 // @f4 0x142400ca0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_external_ExternalInterface {
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
@@ -331,7 +330,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* sel
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_external_ExternalInterface
 
 // @f4 0x142400d10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1 {
@@ -531,7 +529,6 @@ RefCountedPtr* Scaleform_GFx_AS3_Value_operator_assign_fl_external(RefCountedPtr
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_external
 
 // @f4 0x1424010b0
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_external {
 // A garbage-collected script object: the low 22 bits of the word at 0x20 count its references.
 struct CollectedObject {
     void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal() throw();
@@ -587,7 +584,6 @@ void ScriptInstance::Scaleform_GFx_AS3_ConvertUnsafe_fl_external(const Collected
     CollectedPointer held(reference);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(held.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_external
 
 // @f4 0x142401170
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext {

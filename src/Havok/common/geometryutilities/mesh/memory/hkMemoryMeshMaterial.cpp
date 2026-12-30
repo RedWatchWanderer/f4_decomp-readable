@@ -20,7 +20,6 @@
 #include "types/hkbEventPayload.h"
 
 // @f4 0x141f59970
-namespace ns_hkMemoryMeshMaterial_ctor_char {
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern "C" {
@@ -68,7 +67,6 @@ MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material)
     material->unk60 = _mm_setzero_ps();
     return material;
 }
-}   // namespace ns_hkMemoryMeshMaterial_ctor_char
 
 // @f4 0x141f59b10
 namespace ns_hkMemoryMeshMaterial_operator_assign {
@@ -202,7 +200,6 @@ void hkMemoryMeshMaterial_setName(Object* apArg1)
 }   // namespace ns_hkMemoryMeshMaterial_setName
 
 // @f4 0x141f59e60
-namespace ns_hkMemoryMeshMaterial_getName {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -213,7 +210,6 @@ uint64_t hkMemoryMeshMaterial_getName(UnkObject* obj)
 {
     return obj->unk10 & ~(uint64_t)1;
 }
-}   // namespace ns_hkMemoryMeshMaterial_getName
 
 // @f4 0x141f59e70
 namespace ns_hkMemoryMeshMaterial_getNumTextures {
@@ -230,7 +226,6 @@ int hkMemoryMeshMaterial::getNumTextures() const
 }   // namespace ns_hkMemoryMeshMaterial_getNumTextures
 
 // @f4 0x141f59e80
-namespace ns_hkMemoryMeshMaterial_getTexture {
 struct TableHolder
 {
     uint64_t unk00;
@@ -243,10 +238,8 @@ void* hkMemoryMeshMaterial_getTexture(TableHolder* holder, int index)
 {
     return holder->items[index];
 }
-}   // namespace ns_hkMemoryMeshMaterial_getTexture
 
 // @f4 0x141f59ea0
-namespace ns_hkMemoryMeshMaterial_addTexture {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkMemoryMeshMaterial_reserveTextureSlot(void);
 
@@ -258,7 +251,6 @@ void hkMemoryMeshMaterial_addTexture(int64_t *self,uint64_t texture)
                      ((Callback3V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(reserveTextureSlot), (uint64_t)(texture));
   return;
 }
-}   // namespace ns_hkMemoryMeshMaterial_addTexture
 
 // @f4 0x141f59ee0
 namespace ns_hkMemoryMeshMaterial_setTexture {
@@ -328,7 +320,6 @@ void hkMemoryMeshMaterial_setTexture(Object* apArg1, int apArg2, void* apArg3)
 }   // namespace ns_hkMemoryMeshMaterial_setTexture
 
 // @f4 0x141f59f80
-namespace ns_hkMemoryMeshMaterial_getColors {
 struct Matrix
 {
     uint8_t unk00[0x30];
@@ -345,10 +336,8 @@ void hkMemoryMeshMaterial_getColors(const Matrix* src, __m128* out0, __m128* out
     *out2 = src->row2;
     *out3 = src->row3;
 }
-}   // namespace ns_hkMemoryMeshMaterial_getColors
 
 // @f4 0x141f59fb0
-namespace ns_hkMemoryMeshMaterial_setColors {
 struct Target {
     uint8_t unk00[0x30];
     __m128 a;
@@ -365,7 +354,6 @@ void hkMemoryMeshMaterial_setColors(Target* target, const __m128* a, const __m12
     target->c = *c;
     target->d = *d;
 }
-}   // namespace ns_hkMemoryMeshMaterial_setColors
 
 // @f4 0x141f5a1f0
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkMeshTexture {
@@ -814,7 +802,6 @@ template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator&
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_insertAt_hkMemoryMeshMaterial_2
 
 // @f4 0x141f5aa60
-namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_reserve {
 struct HashSlot;
 struct HashTable;
 
@@ -848,7 +835,6 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table,
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_reserve
 
 // @f4 0x141f5aab0
 namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_setSize_hkMemoryMeshMaterial {
@@ -1296,7 +1282,6 @@ int hkArrayBase_hkRefPtr_hkMeshTexture_getSize(Obj* p)
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize
 
 // @f4 0x141f5b060
-namespace ns_hkMemoryMeshMaterial_getTesselationFactor {
 struct Record
 {
     unsigned __int64 unk00;
@@ -1320,7 +1305,6 @@ float hkMemoryMeshMaterial_getTesselationFactor(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_hkMemoryMeshMaterial_getTesselationFactor
 
 // @f4 0x141f5b070
 namespace ns_hkMeshMaterial_getTesselationFactor {
@@ -1350,7 +1334,6 @@ unsigned __int64 hkMemoryMeshMaterial::getUserData() const
 }   // namespace ns_hkMemoryMeshMaterial_getUserData
 
 // @f4 0x141f5b090
-namespace ns_hkMeshMaterial_getUserData {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1360,7 +1343,6 @@ public:
 int BGSActionData::hkMeshMaterial_getUserData() {
     return 0;
 }
-}   // namespace ns_hkMeshMaterial_getUserData
 
 // @f4 0x141f5b0a0
 extern unsigned char hkContainerHeapAllocator_s_alloc[];

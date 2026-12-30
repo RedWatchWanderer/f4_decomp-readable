@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141a8b890
-namespace ns_hknpCharacterProxyInternals_findContact {
 struct Candidate {
     uint8_t unk00[0x40];
 };
@@ -40,4 +39,3 @@ int32_t hknpCharacterProxyInternals_findContact(void* a, Context* context, Candi
     }
     return best;
 }
-}   // namespace ns_hknpCharacterProxyInternals_findContact

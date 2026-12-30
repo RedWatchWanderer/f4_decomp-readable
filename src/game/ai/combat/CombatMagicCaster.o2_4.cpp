@@ -1564,7 +1564,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(v
 
 // @f4 0x14107e4f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1575,12 +1574,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundIt
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e510
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1591,12 +1588,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChamele
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChameleon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e530
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1607,12 +1602,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e550
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1623,12 +1616,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e570
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1639,12 +1630,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisib
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e590
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1655,12 +1644,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e5b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1671,7 +1658,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensive
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e5d0
@@ -1690,7 +1676,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyz
 
 // @f4 0x14107e5f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1701,12 +1686,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanima
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanimate
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e610
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1717,12 +1700,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e630
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1733,12 +1714,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e650
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1749,12 +1728,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e670
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1765,12 +1742,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e690
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1781,12 +1756,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e6b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1797,7 +1770,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e6d0
@@ -1815,7 +1787,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor(
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e6f0
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 // A polymorphic object whose deleting destructor occupies vtable slot 0.
 struct Something {
     virtual ~Something();
@@ -1828,11 +1799,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundI
         delete apCreatedObject;
     }
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14107e710
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1843,12 +1812,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChamel
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChameleon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e730
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1859,12 +1826,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e750
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1875,12 +1840,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e770
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1891,12 +1854,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e790
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1907,12 +1868,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e7b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1923,12 +1882,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffens
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffensive
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e7d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1939,7 +1896,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParaly
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParalyze
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e7f0
@@ -1958,7 +1914,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanim
 
 // @f4 0x14107e810
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestore {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1969,12 +1924,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestor
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestore
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e830
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1985,12 +1938,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e850
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagger {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2001,12 +1952,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagge
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagger
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e870
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2017,12 +1966,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e890
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2033,12 +1980,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTarget
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e8b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2049,12 +1994,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e8d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2065,7 +2008,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e8f0
@@ -2084,7 +2026,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundI
 
 // @f4 0x14107e910
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2095,12 +2036,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChamel
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChameleon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e930
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2111,12 +2050,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e950
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2127,12 +2064,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e970
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2143,12 +2078,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e990
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2159,12 +2092,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e9b0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2175,12 +2106,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffens
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffensive
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e9d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2191,7 +2120,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParaly
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParalyze
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e9f0
@@ -2210,7 +2138,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanim
 
 // @f4 0x14107ea10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2221,12 +2148,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestor
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestore
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ea30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2237,12 +2162,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ea50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagger {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2253,12 +2176,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagge
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagger
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ea70
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2269,12 +2190,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ea90
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2285,12 +2204,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTarget
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eab0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2301,12 +2218,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ead0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2317,7 +2232,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eaf0
@@ -2336,7 +2250,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundIt
 
 // @f4 0x14107eb10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2347,12 +2260,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChamele
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChameleon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eb30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2363,12 +2274,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eb50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2379,12 +2288,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eb70
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2395,12 +2302,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisib
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eb90
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2411,12 +2316,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ebb0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2427,12 +2330,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensive
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ebd0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2443,7 +2344,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyz
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyze
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ebf0
@@ -2462,7 +2362,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanima
 
 // @f4 0x14107ec10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2473,12 +2372,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ec30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2489,12 +2386,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ec50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2505,12 +2400,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ec70
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2521,12 +2414,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ec90
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2537,12 +2428,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetE
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ecb0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2553,12 +2442,10 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ecd0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2569,7 +2456,6 @@ void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, Co
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ecf0
@@ -2588,7 +2474,6 @@ void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*
 
 // @f4 0x14107ed10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2599,12 +2484,10 @@ void BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ed30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2615,12 +2498,10 @@ void BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy(void*, Co
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ed50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2631,12 +2512,10 @@ void BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy(void*, C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ed70
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2647,12 +2526,10 @@ void BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ed90
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2663,12 +2540,10 @@ void BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy(void*, Co
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107edb0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2679,12 +2554,10 @@ void BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107edd0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2695,7 +2568,6 @@ void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*,
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107edf0
@@ -2714,7 +2586,6 @@ void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*
 
 // @f4 0x14107ee10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2725,12 +2596,10 @@ void BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ee30
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2741,12 +2610,10 @@ void BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy(void*, C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ee50
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2757,12 +2624,10 @@ void BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy(void*, 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ee70
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2773,12 +2638,10 @@ void BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy(void*, C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ee90
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2789,12 +2652,10 @@ void BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eeb0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2805,11 +2666,9 @@ void BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy(void*, Com
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eed0
-namespace ns_BSTScatterTableKernel_DestructEntry_uint64 {
 struct Self {
     void* f0;
     void* f1;
@@ -2820,7 +2679,6 @@ void BSTScatterTableKernel_DestructEntry_uint64(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_uint64
 
 // @f4 0x14107eee0
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterArmor {
@@ -3703,12 +3561,10 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterW
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14107f2e0
-namespace ns_CombatMagicCaster_Equip {
 // Does nothing (an empty override or callback).
 void CombatMagicCaster_Equip()
 {
 }
-}   // namespace ns_CombatMagicCaster_Equip
 
 // @f4 0x14107f2f0
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt {
@@ -3970,12 +3826,10 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_Comb
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14107f4d0
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterOffensive()
 {
     return 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x14107f4e0
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterParalyze {
@@ -4280,14 +4134,12 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_Com
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14107f6c0
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 // Virtual slot 20 of CombatInventoryItemMagicT<CombatInventoryItemPotion,
 // CombatMagicCasterOffensive> (RTTI): reports zero.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterOffensive()
 {
     return 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14107f6d0
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterParalyze {
@@ -4671,14 +4523,12 @@ CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemScrol
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14107f920
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // Reports that the object may be used: always true.
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterRestore(const void* object)
 {
     (void)object;
     return 1;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x14107f950
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterStagger {
@@ -4848,13 +4698,11 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x14107fa60
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterDisarm()
 {
     return 0x4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x14107fa70
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
@@ -4883,23 +4731,19 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x14107fa90
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterLight {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterLight()
 {
     return 0x4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x14107faa0
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 // Slot 20 of CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>
 // (RTTI): reports no value.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
     return 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x14107fab0
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterParalyze {
@@ -4968,13 +4812,11 @@ CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14107fb10
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterRestore()
 {
     return 0x1;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x14107fb40
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterStagger {
@@ -5054,29 +4896,23 @@ int CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic()
 }
 
 // @f4 0x14107fbe0
-namespace ns_CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic {
 int CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic()
 {
     return 4;
 }
-}   // namespace ns_CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic
 
 // @f4 0x14107fbf0
-namespace ns_CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic {
 // CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic: returns zero.
 int CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic()
 {
     return 0;
 }
-}   // namespace ns_CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic
 
 // @f4 0x14107fc00
-namespace ns_CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic {
 int CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic()
 {
     return 1;
 }
-}   // namespace ns_CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic
 
 // @f4 0x14107fc10
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterArmor {
@@ -7565,7 +7401,6 @@ void CombatMagicEffectDataManager_GetEffectData(Owner* owner, void* item)
 }   // namespace ns_CombatMagicEffectDataManager_GetEffectData
 
 // @f4 0x141083130
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData {
 // BSTScatterTableEntry<unsigned___int64, CombatMagicEffectData*>: one slot of the hash table.
 struct UInt64CombatMagicEffectDataEntry {
     uint64_t key;
@@ -7600,7 +7435,6 @@ UInt64CombatMagicEffectDataEntry* UInt64CombatMagicEffectDataEntryKernel::GetNew
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData
 
 // @f4 0x141083190
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterArmor {
@@ -7678,7 +7512,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x141083200
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterOffensive();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterOffensive(void)
@@ -7686,7 +7519,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterOffensive();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x141083210
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterParalyze {

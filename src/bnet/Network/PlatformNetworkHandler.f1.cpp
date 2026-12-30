@@ -4,7 +4,6 @@
 #include <vector>
 
 // @f4 0x1425f17e0
-namespace ns_bnet_Network_PlatformNetworkHandler_ctor {
 struct NetConfig {
     char pad[0x1cc];
     unsigned short wsaVersion;
@@ -61,4 +60,3 @@ bool* bnet_Network_PlatformNetworkHandler_ctor(bool* result, NetConfig* config, 
     }
     return result;
 }
-}   // namespace ns_bnet_Network_PlatformNetworkHandler_ctor

@@ -38,7 +38,6 @@ void Context::NiOldAnimationConverter_RecurseScene(Object* object) {
 }   // namespace ns_NiOldAnimationConverter_RecurseScene
 
 // @f4 0x141c30b60
-namespace ns_NiOldAnimationConverter_SynchronizeTimeControllers {
 class Ctl424
 {
   public:
@@ -129,10 +128,8 @@ void __cdecl NiOldAnimationConverter_SynchronizeTimeControllers(Ctl424* pkSrc, C
     pkDest->m_fHiKeyTime = pkSrc->m_fHiKeyTime;
     pkDest->SetActive(pkSrc->GetActive());
 }
-}   // namespace ns_NiOldAnimationConverter_SynchronizeTimeControllers
 
 // @f4 0x141c30c00
-namespace ns_NiPointer_NiTransformController_ctor {
 struct RefObject
 {
     void* m_vtable;
@@ -146,10 +143,8 @@ RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* ob
         _InterlockedIncrement(&object->m_refCount);
     return slot;
 }
-}   // namespace ns_NiPointer_NiTransformController_ctor
 
 // @f4 0x141c30c20
-namespace ns_NiPointer_NiTransformController_dtor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -163,10 +158,8 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
 		pObject->DeleteThis();
 }
-}   // namespace ns_NiPointer_NiTransformController_dtor
 
 // @f4 0x141c30c40
-namespace ns_NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -200,7 +193,6 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConver
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter
 
 // @f4 0x141c30f30
 namespace ns_NiFloatInterpolator_SetKeys {
@@ -399,7 +391,6 @@ void NiPoint3Interpolator_SetKeys(Object* apArg1, void* apArg2, int apArg3, int 
 }   // namespace ns_NiPoint3Interpolator_SetKeys
 
 // @f4 0x141c31170
-namespace ns_NiLookAtInterpolator_SetLookAt {
 extern "C" void BSFixedString_ctor_char(void* a, void* b);
 extern "C" void atexit_atonexit(void* a);
 extern "C" void NiLookAtInterpolator_SetLookAtName(void* self, void* b);
@@ -424,4 +415,3 @@ extern "C" void NiLookAtInterpolator_SetLookAt(Cls_141c31170* self, void* arg)
     }
     NiLookAtInterpolator_SetLookAtName(self, &BSFixedString_QEmptyString_empty);
 }
-}   // namespace ns_NiLookAtInterpolator_SetLookAt

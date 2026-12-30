@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1425a90d0
-namespace ns_bnet_StringCountryPair_ctor {
 struct Object
 {
     Object* bnet_StringCountryPair_ctor(void* pointer, uint32_t value);
@@ -20,4 +19,3 @@ Object* Object::bnet_StringCountryPair_ctor(void* pointer, uint32_t value)
     this->value = value;
     return this;
 }
-}   // namespace ns_bnet_StringCountryPair_ctor

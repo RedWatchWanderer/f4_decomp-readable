@@ -65,7 +65,6 @@ TCBFloatKey* NiTCBFloatKey_CreateFromStream(NiStream* stream, uint32_t count)
 }   // namespace ns_NiTCBFloatKey_CreateFromStream
 
 // @f4 0x141c526a0
-namespace ns_NiTCBFloatKey_CreateArray {
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -96,4 +95,3 @@ Elem* AllocFloatElemArray(uint32_t count)
 {
     return new Elem[count];
 }
-}   // namespace ns_NiTCBFloatKey_CreateArray

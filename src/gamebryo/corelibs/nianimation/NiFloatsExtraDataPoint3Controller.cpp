@@ -13,7 +13,6 @@
 #include "shared/FixedString.h"
 
 // @f4 0x141c3aac0
-namespace ns_NiFloatsExtraDataPoint3Controller_CopyMembers {
 extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
@@ -28,7 +27,6 @@ void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* t
     uint32_t val = self->unk60;
     target->unk60 = val;
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_CopyMembers
 
 // @f4 0x141c3aaf0
 namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary {
@@ -126,7 +124,6 @@ void Record::NiFloatsExtraDataPoint3Controller_SaveBinary(File* file)
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary
 
 // @f4 0x141c3abb0
-namespace ns_NiFloatsExtraDataPoint3Controller_IsEqual {
 struct ComparedRecord;
 bool NiExtraDataController_IsEqual(const ComparedRecord* a_left, const ComparedRecord* a_right);
 
@@ -157,7 +154,6 @@ unsigned char ComparedRecord::NiFloatsExtraDataPoint3Controller_IsEqual(const Co
 		return false;
 	return m_unk60 == a_other->m_unk60;
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_IsEqual
 
 // @f4 0x141c3abf0
 namespace ns_NiFloatsExtraDataPoint3Controller_CreateObject {

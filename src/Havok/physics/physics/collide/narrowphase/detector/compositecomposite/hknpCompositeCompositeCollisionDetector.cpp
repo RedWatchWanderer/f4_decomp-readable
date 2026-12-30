@@ -95,7 +95,6 @@ void hkDeallocateStack_hknpManifold(Element* ptr, int n)
 }   // namespace ns_hkDeallocateStack_hknpManifold
 
 // @f4 0x14176dd80
-namespace ns_hkInplaceArray_unsigned_int_1024_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14176dd80)
 
 
@@ -107,7 +106,6 @@ struct Elem {
 
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkInplaceArray_unsigned_int_1024_hkContainerHeapAllocator_dtor
 
 // @f4 0x14176dec0
 namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl {

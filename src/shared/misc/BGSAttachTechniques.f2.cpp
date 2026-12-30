@@ -3,7 +3,6 @@
 #include "types/BSLight.h"
 
 // @f4 0x140171b80
-namespace ns_BGSAttachTechniques_lambda_588fdbb5_operator_call {
 // <lambda_588fdbb5bb064797202acd47243c5d9e>::operator()
 // src: PC_PDB_2019 0x140171b80
 class NiRTTI
@@ -74,4 +73,3 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
     }
     return BSVisit::kContinue;
 }
-}   // namespace ns_BGSAttachTechniques_lambda_588fdbb5_operator_call

@@ -40,7 +40,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x1406ebe90
-namespace ns_BGSProcedurePatrol_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -54,10 +53,8 @@ PairB220* BGSProcedurePatrol_lambda_3763db3e_ctor(PairB220* self, void* first, v
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedurePatrol_lambda_3763db3e_ctor
 
 // @f4 0x1406ebeb0
-namespace ns_BGSProcedurePatrol_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -80,17 +77,14 @@ bool HolderStub::BGSProcedurePatrol_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedurePatrol_lambda_3763db3e_operator_call
 
 // @f4 0x1406ebef0
-namespace ns_BGSProcedurePatrol_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedurePatrol_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedurePatrol_lambda_3917b636_ctor
 
 // @f4 0x1406ebf00
 namespace ns_BGSProcedurePatrol_lambda_3917b636_operator_call {
@@ -1619,7 +1613,6 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
 }   // namespace ns_BGSProcedurePatrolExecState_CleanUp
 
 // @f4 0x1406f04d0
-namespace ns_BGSProcedurePatrolExecState_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
@@ -1736,7 +1729,6 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
   SavedPath::release(path);
   PathingStreamSaveGame_dtor(&archive);
 }
-}   // namespace ns_BGSProcedurePatrolExecState_SaveGame
 
 // @f4 0x1406f0e00
 namespace ns_BGSProcedurePatrolExecState_InitLoadGame {
@@ -2821,7 +2813,6 @@ void BSTArray_BSPathingLocation_BSScrapArrayAllocator_Clear(Arr* arr, bool freeM
 
 // @f4 0x1406f1f20
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2832,7 +2823,6 @@ void BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Destroy(void*, IProcedure* 
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406f1f40
@@ -3077,7 +3067,6 @@ const char* BGSProcedureTyped_QTypeS_kProcedureUseIdleMarkerParamTypes()
 }   // namespace ns_BGSProcedureTyped_QTypeS_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x1406f20f0
-namespace ns_BSPathingLocation_QUnused {
 struct Self {
     void* unk00;
     void* unk08;
@@ -3092,10 +3081,8 @@ bool BSPathingLocation_QUnused(const Self* self)
 {
     return (self->flags & 2) > 0;
 }
-}   // namespace ns_BSPathingLocation_QUnused
 
 // @f4 0x1406f2100
-namespace ns_BGSProcessContext_SetProcedureControlsSpeedAtPathEnd {
 struct PointerAtStart {
   char *pointer;
 };
@@ -3105,7 +3092,6 @@ char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *objec
   target[0x33] = 1;
   return target;
 }
-}   // namespace ns_BGSProcessContext_SetProcedureControlsSpeedAtPathEnd
 
 // @f4 0x1406f2110
 namespace ns_BGSProcessParams_SetProcedureControlsSpeedAtPathEnd {

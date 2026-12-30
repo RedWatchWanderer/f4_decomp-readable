@@ -5,7 +5,6 @@
 #include "types/hkStreamReader.h"
 
 // @f4 0x141997700
-namespace ns_hkSocket_ctor {
 
 
 // hkSocket::s_platformNetInitialized (not in the shared map)
@@ -77,4 +76,3 @@ hkSocket::hkSocket()
 		hkSocket_s_platformNetInitialized = true;
 	}
 }
-}   // namespace ns_hkSocket_ctor

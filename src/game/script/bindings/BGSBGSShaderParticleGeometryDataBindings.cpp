@@ -10,7 +10,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1413b72c0
-namespace ns_GameScript_mem_ShaderParticleGeometry_Apply {
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void BSTempEffectSPG_FadeInSPG(void* a_target, float a_value);
@@ -19,10 +18,8 @@ void GameScript_mem_ShaderParticleGeometry_Apply(void* a_context, void* a_source
 {
 	BSTempEffectSPG_FadeInSPG(a_target, a_value);
 }
-}   // namespace ns_GameScript_mem_ShaderParticleGeometry_Apply
 
 // @f4 0x1413b72e0
-namespace ns_GameScript_mem_ShaderParticleGeometry_Remove {
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void BSTempEffectSPG_FadeOutSPG(void* a_target, float a_value);
@@ -31,10 +28,8 @@ void GameScript_mem_ShaderParticleGeometry_Remove(void* a_context, void* a_sourc
 {
 	BSTempEffectSPG_FadeOutSPG(a_target, a_value);
 }
-}   // namespace ns_GameScript_mem_ShaderParticleGeometry_Remove
 
 // @f4 0x1413b7300
-namespace ns_GameScript_BindBGSShaderParticleGeometryDataTypeToScript {
 // src: STRING "ShaderParticleGeometry" (the script object type name it passes); reasoned name. It forwards the type id 0x3B and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
@@ -43,7 +38,6 @@ void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x3B, "ShaderParticleGeometry");
 }
-}   // namespace ns_GameScript_BindBGSShaderParticleGeometryDataTypeToScript
 
 // @f4 0x1413b74f0
 namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor {
@@ -97,7 +91,6 @@ NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_floa
 }   // namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor
 
 // @f4 0x1413b75a0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -117,7 +110,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryDat
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData
 
 // @f4 0x1413b7600
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData {
@@ -242,7 +234,6 @@ void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(cons
 }
 
 // @f4 0x1413b77a0
-namespace ns_BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -254,10 +245,8 @@ bool BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData(Attached12ed
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData
 
 // @f4 0x1413b77b0
-namespace ns_BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid();
@@ -269,7 +258,6 @@ bool NiObject::BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid
 
 // @f4 0x1413b77c0
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSShaderParticleGeometryData {

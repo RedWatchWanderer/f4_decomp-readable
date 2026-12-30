@@ -50,7 +50,6 @@ bool VertibirdMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_VertibirdMenu_lambda_4b841932_operator_call
 
 // @f4 0x140be9740
-namespace ns_VertibirdMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "Land" and 0.  src: STRING "Land"
@@ -58,7 +57,6 @@ void CallLand(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "Land", 0);
 }
-}   // namespace ns_VertibirdMenu_MapCodeObjectFunctions
 
 // @f4 0x140be9760
 namespace ns_VertibirdMenu_OnBeginFastTravel {
@@ -296,7 +294,6 @@ void* TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor(void* object, void* 
 }   // namespace ns_TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor
 
 // @f4 0x140be9be0
-namespace ns_VertibirdMenu_scalar_deleting_dtor {
 // Scaleform memory heap: only its Free slot (vtable +0x60) is used here
 struct ScaleformMemoryHeapVtbl {
     void* unk00[12];
@@ -332,4 +329,3 @@ VertibirdMenu* VertibirdMenu_ScalarDeletingDestructor(VertibirdMenu* menu, uint3
     }
     return menu;
 }
-}   // namespace ns_VertibirdMenu_scalar_deleting_dtor

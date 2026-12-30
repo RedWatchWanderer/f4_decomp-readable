@@ -115,7 +115,6 @@ PairB220* CombatBehaviorUseCover_lambda_3763db3e_ctor(PairB220* self, void* firs
 }   // namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor
 
 // @f4 0x1411b9b70
-namespace ns_CombatBehaviorUseCover_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -132,7 +131,6 @@ bool CombatBehaviorUseCover_lambda_3763db3e_operator_call(void*** self, void** o
     }
     return *self[1] == 0;
 }
-}   // namespace ns_CombatBehaviorUseCover_lambda_3763db3e_operator_call
 
 // @f4 0x1411b9bb0
 namespace ns_CombatBehaviorUseCover_lambda_3917b636_ctor {
@@ -5634,7 +5632,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCover
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverFlank
 
 // @f4 0x1411c5f30
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverPairedRush {
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -5672,7 +5669,6 @@ RangeStreamRef RangeStream::AppendEntry()
     new (data + ref.offset) RangeStreamEntry;
     return ref;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverPairedRush
 
 // @f4 0x1411c5f90
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverRush {
@@ -7792,7 +7788,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorCoverFlank(Object* object)
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverFlank
 
 // @f4 0x1411c7870
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -7821,7 +7816,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush(PopStack16* st
     reinterpret_cast<PopStackElement16*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     stack->size -= sizeof(PopStackElement16);
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush
 
 // @f4 0x1411c78a0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush {
@@ -16563,7 +16557,6 @@ void ClearPendingMode(void* self)
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_Abort
 
 // @f4 0x1411ce1b0
-namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextCover_Abort(void* object);
 
@@ -16578,7 +16571,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 {
     CombatBehaviorContext_CombatBehaviorContextCover_Abort(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort
 
 // @f4 0x1411ce1c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_RandomChoiceChildSelector {

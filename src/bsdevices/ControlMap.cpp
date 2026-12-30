@@ -556,7 +556,6 @@ bool ControlMap::IsEventDefined(const BSFixedString& arSearchString) {
 }   // namespace ns_ControlMap_IsEventDefined
 
 // @f4 0x141b28970
-namespace ns_ControlMap_SetTextEntryMode {
 void ControlMap_SetTextEntryMode(uint64_t self, uint64_t abAllow)
 {
     if (!(static_cast<uint8_t>(abAllow) == 0)) {
@@ -570,7 +569,6 @@ void ControlMap_SetTextEntryMode(uint64_t self, uint64_t abAllow)
     }
     return;
 }
-}   // namespace ns_ControlMap_SetTextEntryMode
 
 // @f4 0x141b289a0
 namespace ns_ControlMap_GetButtonNameFromUserEvent {
@@ -1127,7 +1125,6 @@ void ControlMap::SetMappings(INPUT_DEVICE aeDevice, unsigned char const* apDataA
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x141b2a170
-namespace ns_ControlMap_MappingsNameEqualsFunc {
 class NiObject {
 public:
     bool ControlMap_MappingsNameEqualsFunc(const NiObject* other);
@@ -1139,10 +1136,8 @@ bool NiObject::ControlMap_MappingsNameEqualsFunc(const NiObject* other)
 {
     return vtable == other->vtable;
 }
-}   // namespace ns_ControlMap_MappingsNameEqualsFunc
 
 // @f4 0x141b2a180
-namespace ns_ControlMap_MappingsIndexEqualsFunc {
 struct Record
 {
     unsigned char unk00;
@@ -1163,7 +1158,6 @@ bool ControlMap_MappingsIndexEqualsFunc(const Record* record, unsigned char expe
 {
     return record->unk0c == expected;
 }
-}   // namespace ns_ControlMap_MappingsIndexEqualsFunc
 
 // @f4 0x141b2a190
 namespace ns_ControlMap_MappingsValueCompFunc {
@@ -1187,12 +1181,10 @@ int ControlMap_MappingsValueCompFunc(const Item* a, const Item* b)
 }   // namespace ns_ControlMap_MappingsValueCompFunc
 
 // @f4 0x141b2a1c0
-namespace ns_ControlMap_DoPS3AcceptButtonSwap {
 // Does nothing (an empty override or callback).
 void ControlMap_DoPS3AcceptButtonSwap()
 {
 }
-}   // namespace ns_ControlMap_DoPS3AcceptButtonSwap
 
 // @f4 0x141b2a730
 namespace ns_ArrayPartitionRecursive_ControlMap {
@@ -1628,7 +1620,6 @@ int32_t SortedInsert_ControlMap(SortedPointerArray* entries, ArrayEntry* const& 
 }   // namespace ns_SortedInsert_ControlMap
 
 // @f4 0x141b2ad80
-namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1641,7 +1632,6 @@ void* BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b2ada0
 extern "C" {
@@ -1658,7 +1648,6 @@ void* BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_ctor(void* arra
 }
 
 // @f4 0x141b2adc0
-namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1671,7 +1660,6 @@ void* BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_ctor(void* arra
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b2ae70
 namespace ns_ControlMap_InputContext_ctor {
@@ -2142,7 +2130,6 @@ uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThi
 }   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b2b4f0
-namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add {
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -2163,7 +2150,6 @@ uint32_t BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add(UInt32Ar
 {
 	return array->PushBack(*value);
 }
-}   // namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b2b550
 namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_AddUninitialized {

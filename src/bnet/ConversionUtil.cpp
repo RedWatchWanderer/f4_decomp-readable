@@ -41,7 +41,6 @@ bool LookupFoundSlot(void *a1, void *a2, void *a3)
 }
 
 // @f4 0x14267fd20
-namespace ns_bnet_ConversionUtil_EncodeToBase64 {
 extern "C" void bnet_impl_detail_FixedString_resize_char_1500(void* obj, size_t count);
 extern "C" bool base64_encode_bhvr(void* obj, void* data, size_t size, size_t flags);
 
@@ -67,7 +66,6 @@ bool bnet_ConversionUtil_EncodeToBase64(void* obj, size_t size, BufferBlock* blo
     base64_encode_bhvr(obj, target, size, 0);
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_EncodeToBase64
 
 // @f4 0x14267feb0
 extern void (*imp_atoi)(void);

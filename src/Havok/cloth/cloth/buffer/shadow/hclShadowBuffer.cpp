@@ -170,7 +170,6 @@ hclShadowBuffer::~hclShadowBuffer()
 }   // namespace ns_hclShadowBuffer_dtor
 
 // @f4 0x141fae120
-namespace ns_hclShadowBuffer_getRuntimeBufferSize {
 struct Layout {
     char pad00[0x20];
     int32_t count;
@@ -185,7 +184,6 @@ int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
     uint32_t block = ((layout->count << 4) + 0x7f) & 0xffffff80;
     return (int32_t)(selected * block);
 }
-}   // namespace ns_hclShadowBuffer_getRuntimeBufferSize
 
 // @f4 0x141fae170
 int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)

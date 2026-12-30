@@ -8,7 +8,6 @@
 #include "shared/FormFactoryBase.h"
 
 // @f4 0x1402f0da0
-namespace ns_BGSMovableStatic_Load {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -223,7 +222,6 @@ bool __fastcall Form::Load(File* file) {
     }
     return true;
 }
-}   // namespace ns_BGSMovableStatic_Load
 
 // @f4 0x1402f1230
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_ctor {

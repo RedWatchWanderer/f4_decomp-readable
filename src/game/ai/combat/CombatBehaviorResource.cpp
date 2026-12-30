@@ -349,7 +349,6 @@ void CombatBehaviorResource::ReleaseResource(CombatBehaviorThread* apThread)
 }   // namespace ns_CombatBehaviorResource_ReleaseResource
 
 // @f4 0x1410c5ba0
-namespace ns_CombatBehaviorResource_ForceAcquireResource {
 // Offers a node as the best candidate: unless the top entry of the stack (+0x40, count at +0x50) is blocked (id -1),
 // a node accepted by CombatBehaviorResource_AcquireResource (with its key at +0x160) replaces the current best (+0x20) when there is none or
 // CombatBehaviorThread_CheckParent doesn't prefer the current one. Returns whether the node is now the best. Real names unknown.
@@ -401,10 +400,8 @@ bool Selector::Offer(Node* node)
     }
     return best == node;
 }
-}   // namespace ns_CombatBehaviorResource_ForceAcquireResource
 
 // @f4 0x1410c5c20
-namespace ns_CombatBehaviorResource_ForceReleaseResource {
 // src: reasoned
 struct Actor
 {
@@ -430,7 +427,6 @@ void Watcher::CombatBehaviorResource_ForceReleaseResource(Actor* other)
         CombatBehaviorResource_ReleaseResource(other->process);
     }
 }
-}   // namespace ns_CombatBehaviorResource_ForceReleaseResource
 
 // @f4 0x1410c5c40
 namespace ns_CombatBehaviorResource_ResetResource {
@@ -2176,7 +2172,6 @@ void BSTTupleUintCombatBehaviorThreadArray::MoveItems(uint32_t destIndex, uint32
 }   // namespace ns_BSTArray_MoveItems_CombatBehaviorThread
 
 // @f4 0x1410c7500
-namespace ns_BSTArray_Remove_CombatBehaviorThread {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2193,7 +2188,6 @@ void BSTArray_Remove_CombatBehaviorThread(ArrayStorage* array, uint32_t first, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_CombatBehaviorThread
 
 // @f4 0x1410c7570
 namespace ns_BSTArray_SetSize_CombatBehaviorThread {
@@ -2256,7 +2250,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorResource
 
 // @f4 0x142abbd20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorResource {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2264,7 +2257,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorResource
 
 // @f4 0x142abbd30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorResource {
@@ -2321,7 +2313,6 @@ void init_DEG_1_CombatBehaviorResource()
 }
 
 // @f4 0x142abbda0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorResource {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorResource[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2329,7 +2320,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorResource()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorResource, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorResource
 
 // @f4 0x142abbdb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorResource {
@@ -2414,7 +2404,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorResource()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorResource
 
 // @f4 0x142beb480
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorResource {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2429,7 +2418,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorResource
 
 // @f4 0x142beb4e0
 // Same code as 0x140043a30 (matched). Original name unknown.

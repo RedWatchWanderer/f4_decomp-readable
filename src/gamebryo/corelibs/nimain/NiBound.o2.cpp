@@ -9,7 +9,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141bb1f80
-namespace ns_NiBound_ComputeMinimalBound {
 extern "C" void NiBound_Merge(void* self, void* item);
 
 struct Cls {
@@ -44,7 +43,6 @@ extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
         } while (true);
     }
 }
-}   // namespace ns_NiBound_ComputeMinimalBound
 
 // @f4 0x141bb2520
 namespace ns_NiBound_LoadBinary {

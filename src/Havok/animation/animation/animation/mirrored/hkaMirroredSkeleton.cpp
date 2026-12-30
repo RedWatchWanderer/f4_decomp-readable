@@ -124,17 +124,14 @@ void hkaMirroredSkeleton_dtor(uint64_t *self)
 }   // namespace ns_hkaMirroredSkeleton_dtor
 
 // @f4 0x141986e20
-namespace ns_hkaMirroredSkeleton_mirrorExtractedMotion {
 void hkaMirroredSkeleton_mirrorPairedBone(void*, void*, int, unsigned char);
 
 void hkaMirroredSkeleton_mirrorExtractedMotion(void* apArg1, void* apArg2)
 {
     hkaMirroredSkeleton_mirrorPairedBone(apArg1, apArg2, 0, 1);
 }
-}   // namespace ns_hkaMirroredSkeleton_mirrorExtractedMotion
 
 // @f4 0x141987280
-namespace ns_hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose {
 void* hkaPose_getSyncedPoseModelSpace(void* arg);
 void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(void* self, void* a, float b, void* c);
 
@@ -143,7 +140,6 @@ void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose(void* sel
     void* result = hkaPose_getSyncedPoseModelSpace(c);
     hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(self, a, b, *(void**)result);
 }
-}   // namespace ns_hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose
 
 // @f4 0x1419872d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -213,7 +209,6 @@ void hkaMirroredSkeleton::setAllBoneInvariantsFromSymmetricPose(const hkQuaterni
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1419875e0
-namespace ns_hkaMirroredSkeleton_getBoneInvariant {
 struct Table
 {
     uint64_t unk00;
@@ -230,7 +225,6 @@ void* hkaMirroredSkeleton_getBoneInvariant(const Table* table, int index)
 {
     return (uint8_t*)table->entries + (int64_t)(index + 1) * 16;
 }
-}   // namespace ns_hkaMirroredSkeleton_getBoneInvariant
 
 // @f4 0x141987600
 namespace ns_hkaMirroredSkeleton_setBoneInvariant {
@@ -279,14 +273,12 @@ unsigned int hkaMirroredSkeleton_getPartitionPair(void* self, short index) {
 }
 
 // @f4 0x141987660
-namespace ns_hkaMirroredSkeleton_setBonePair {
 void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
 {
   *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bi * 2) = bj;
   *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bj * 2) = bi;
   return;
 }
-}   // namespace ns_hkaMirroredSkeleton_setBonePair
 
 // @f4 0x141987690
 namespace ns_hkaMirroredSkeleton_setBonePairMap {
@@ -306,14 +298,12 @@ void hkaMirroredSkeleton_setBonePairMap(Holder* holder, int index, int count)
 }   // namespace ns_hkaMirroredSkeleton_setBonePairMap
 
 // @f4 0x1419876b0
-namespace ns_hkaMirroredSkeleton_getBonePair {
 // src: PC_PDB_2019 0x1419876b0
 unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
     if (index < 0) return 0xFFFFFFFF;
     unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap;
     return table[index];
 }
-}   // namespace ns_hkaMirroredSkeleton_getBonePair
 
 // @f4 0x1419876d0
 namespace ns_hkaMirroredSkeleton_setAnnotationPair {
@@ -684,7 +674,6 @@ int hkaMirroredSkeleton_numBones::get() const
 }   // namespace ns_hkaMirroredSkeleton_numBones
 
 // @f4 0x1419881e0
-namespace ns_hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton {
 // src: PC_PDB_2019 0x1419881e0  hkaMirroredSkeleton const* hkaAnimation::DataChunk::getPtr<hkaMirroredSkeleton>() const
 struct hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton
 {
@@ -696,7 +685,6 @@ void* hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton::getPtr() const
 {
     return ptr;
 }
-}   // namespace ns_hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton
 
 // @f4 0x1419881f0
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -969,7 +957,6 @@ hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator 
 }   // namespace ns_hkArrayBase_unsigned_int_reserveExactly
 
 // @f4 0x1419886c0
-namespace ns_hkArrayBase_hkQsTransformf_reserveExactly {
 struct HashTable
 {
     int unk00;
@@ -993,7 +980,6 @@ HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* 
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_hkQsTransformf_reserveExactly
 
 // @f4 0x141988730
 namespace ns_hkStringMap_char_hkContainerHeapAllocator_get {

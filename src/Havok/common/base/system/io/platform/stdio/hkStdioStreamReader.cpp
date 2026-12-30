@@ -104,7 +104,6 @@ Object2* hkStdioStreamReader_isOk(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkStdioStreamReader_isOk
 
 // @f4 0x141896d40
-namespace ns_hkStdioStreamReader_peek {
 struct Stream
 {
     char unk00[0x10];
@@ -120,10 +119,8 @@ int hkStdioStreamReader_peek(Stream* stream, void* buffer, int count)
         stream->ok = false;
     return read;
 }
-}   // namespace ns_hkStdioStreamReader_peek
 
 // @f4 0x141896db0
-namespace ns_hkStdioStreamReader_seek {
 struct FileHandle
 {
     uint64_t unk00;
@@ -143,10 +140,8 @@ int* hkStdioStreamReader_seek(FileHandle* handle, int* result, int offset, int o
     }
     return result;
 }
-}   // namespace ns_hkStdioStreamReader_seek
 
 // @f4 0x141896e10
-namespace ns_hkStdioStreamReader_tell {
 struct StreamHolder
 {
     uint64_t unk00;
@@ -158,7 +153,6 @@ long hkStdioStreamReader_tell(StreamHolder* holder)
 {
     return ftell(holder->file);
 }
-}   // namespace ns_hkStdioStreamReader_tell
 
 // @f4 0x141896e20
 namespace ns_hkSeekableStreamReader_operator_new {

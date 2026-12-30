@@ -35,7 +35,6 @@ void* hknpEaseConstraintsAction_loosenConstraints(Object* object, void* source)
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
 // @f4 0x141884770
-namespace ns_hknpEaseConstraintsAction_getDuration {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020;
     float value;
@@ -46,7 +45,6 @@ float hknpEaseConstraintsAction_getDuration(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_hknpEaseConstraintsAction_getDuration
 
 // @f4 0x141884950
 namespace ns_hknpEaseConstraintsAction_saveLimits {

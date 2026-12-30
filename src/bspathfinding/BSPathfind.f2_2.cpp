@@ -8,7 +8,6 @@
 
 // @f4 0x142490b90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSPathing_ComputeFinalTangentForActor {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -105,5 +104,4 @@ NiPoint3 BSPathing::ComputeFinalTangentForActor(
     AssignPoint(end, retIntersection.Location);
   return origin - end;
 }
-}   // namespace ns_BSPathing_ComputeFinalTangentForActor
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

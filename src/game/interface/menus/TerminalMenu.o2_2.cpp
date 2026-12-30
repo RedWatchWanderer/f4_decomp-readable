@@ -81,7 +81,6 @@ void init_DEG_1_TerminalMenu()
 }   // namespace ns_init_DEG_1_TerminalMenu
 
 // @f4 0x142a8c270
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu {
 extern unsigned char EmptyIdentifierSC_TerminalMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -89,7 +88,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TerminalMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu
 
 // @f4 0x142a8c280
 namespace ns_init_HackingGame_GameWordMap {
@@ -394,7 +392,6 @@ void init_bhkConvert_vHk2BSScaleSC_TerminalMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TerminalMenu
 
 // @f4 0x142bd0d60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TerminalMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -409,7 +406,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TerminalMenu
 
 // @f4 0x142bd0e20
 namespace ns_atexit_TerminalRunResultsCallback_RunCallbackCS {

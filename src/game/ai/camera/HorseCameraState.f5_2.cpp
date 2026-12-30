@@ -8,7 +8,6 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141247db0
-namespace ns_HorseCameraState_UpdateRotation {
 bool Actor_QSupportsMountDirectControl(Actor* apActor);
 float Actor_GetDesiredSpeed(Actor* apActor);
 struct BSHandleEntry
@@ -171,4 +170,3 @@ void HorseCameraState::UpdateRotation()
         rotation.FromEulerAnglesXYZ(-fLookingAngle, 0.0f, fHeading + fHeadingOffset);
     }
 }
-}   // namespace ns_HorseCameraState_UpdateRotation

@@ -3,7 +3,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c72120
-namespace ns_NiPSysFieldMagnitudeCtlr_CreateObject {
 struct Object {
     void* vtable;
 };
@@ -38,4 +37,3 @@ Object* NiPSysFieldMagnitudeCtlr_CreateObject()
     }
     return result;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_CreateObject

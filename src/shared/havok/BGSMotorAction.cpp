@@ -2075,14 +2075,12 @@ void hknpUnaryAction::removeBody(hknpBodyId bodyId)
 }   // namespace ns_hknpUnaryAction_removeBody
 
 // @f4 0x14005b6b0
-namespace ns_hkVector4f_setAbs {
 void hkVector4f_setAbs(void* dst, const void* src)
 {
     __m128i v = _mm_load_si128((const __m128i*)src);
     v = _mm_srli_epi32(_mm_slli_epi32(v, 1), 1);
     _mm_store_ps((float*)dst, _mm_castsi128_ps(v));
 }
-}   // namespace ns_hkVector4f_setAbs
 
 // @f4 0x14005b6d0
 namespace ns_hkVector4f_setMul {
@@ -2093,7 +2091,6 @@ void hkVector4f_setMul(__m128* result, const __m128* a, const __m128* b)
 }   // namespace ns_hkVector4f_setMul
 
 // @f4 0x14005b6e0
-namespace ns_hkVector4f_setSelect {
 struct SimdVector
 {
     __m128 quad;
@@ -2106,7 +2103,6 @@ void SimdVector::SetSelect(const SimdVector& mask, const SimdVector& trueValue, 
 {
     quad = _mm_or_ps(_mm_and_ps(trueValue.quad, mask.quad), _mm_andnot_ps(mask.quad, falseValue.quad));
 }
-}   // namespace ns_hkVector4f_setSelect
 
 // @f4 0x14005b700
 namespace ns_hkRefPtr_BGSMotorAction_Action_val {
@@ -2149,7 +2145,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
 
 // @f4 0x1429a2c70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction {
 extern unsigned char EmptyIdentifierSC_BGSMotorAction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2157,7 +2152,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMotorAction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction
 
 // @f4 0x1429a2c80
 extern float fHk2BSScaleSC_BGSMotorAction;

@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x1426b5370
-namespace ns_bnet_detail_UgcAuthorFilterInfo_IsAuthorNameSet {
 // bnet_detail_UgcAuthorFilterInfo_IsAuthorNameSet: whether the 64-bit count at +0x18 is above zero.
 // src: reasoned (name unknown)
 struct Object {
@@ -21,4 +20,3 @@ bool Object::bnet_detail_UgcAuthorFilterInfo_IsAuthorNameSet()
 {
     return count > 0;
 }
-}   // namespace ns_bnet_detail_UgcAuthorFilterInfo_IsAuthorNameSet

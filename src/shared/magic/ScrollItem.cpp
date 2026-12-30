@@ -76,16 +76,13 @@ extern "C" Cls* ScrollItem_ctor(Cls* self)
 }   // namespace ns_ScrollItem_ctor
 
 // @f4 0x14007c8a0
-namespace ns_ScrollItem_GetSkillUsageData {
 // Always false (a trivial override).
 bool ScrollItem_GetSkillUsageData()
 {
     return false;
 }
-}   // namespace ns_ScrollItem_GetSkillUsageData
 
 // @f4 0x14007c8b0
-namespace ns_ScrollItem_InitItemImpl {
 struct Object {
     uint8_t unk00[0x10];
     uint32_t flags;
@@ -100,7 +97,6 @@ void ScrollItem_InitItemImpl(Object* object)
     if (!skip)
         SpellItem_InitItemImpl(object);
 }
-}   // namespace ns_ScrollItem_InitItemImpl
 
 // @f4 0x14007c8d0
 class ScrollItem;
@@ -617,7 +613,6 @@ int SpellItem_GetDelivery(Obj* self) { return self->m_value; }
 }   // namespace ns_SpellItem_GetDelivery
 
 // @f4 0x14007d160
-namespace ns_SpellItem_GetFixedCastDuration {
 struct S {
     virtual int f0();
     virtual int f1();
@@ -735,7 +730,6 @@ float SpellItem_GetFixedCastDuration(S* self)
         return self->value;
     return 0.0f;
 }
-}   // namespace ns_SpellItem_GetFixedCastDuration
 
 // @f4 0x14007d190
 namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormID {
@@ -750,7 +744,6 @@ ENUM_FORM_ID GetScrollItemFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormID
 
 // @f4 0x14007d1a0
-namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormName {
 // src: RTTI ?$ConcreteFormFactory@VScrollItem@@$0BK@, virtual slot 2 of the
 // concrete form factory instantiated for ScrollItem; it hands back the form it
 // created, held in the pointer at offset 8.
@@ -764,7 +757,6 @@ void *ConcreteFormFactory_ScrollItem_26_GetFormName(ConcreteFormFactoryScrollIte
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormName
 
 // @f4 0x14007d1b0
 class IFormFactory;
@@ -777,7 +769,6 @@ OBJECT_CATEGORY_TYPE GetScrollItemFactoryObjectCategory(const IFormFactory*)
 }
 
 // @f4 0x14007d1c0
-namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName {
 struct StoredPointer {
     void* unk00;   // 0x00
     void* value;   // 0x08
@@ -787,7 +778,6 @@ void* ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName(StoredPointer*
 {
     return self->value;
 }
-}   // namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName
 
 // @f4 0x14007d1d0
 namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectType {
@@ -802,7 +792,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectTy
 }   // namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectType
 
 // @f4 0x14007d1e0
-namespace ns_SpellItem_Data_QCastDuration {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x18.
 struct FloatValueAt18 {
@@ -817,7 +806,6 @@ float SpellItem_Data_QCastDuration(FloatValueAt18* self)
 {
     return self->value18;
 }
-}   // namespace ns_SpellItem_Data_QCastDuration
 
 // @f4 0x14007d1f0
 // Returns the 32-bit field at offset 0x14 of the object.

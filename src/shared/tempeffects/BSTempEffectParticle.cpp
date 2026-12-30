@@ -657,7 +657,6 @@ void BSTempEffectParticle_StopSounds(Object* apThis)
 }   // namespace ns_BSTempEffectParticle_StopSounds
 
 // @f4 0x140734e10
-namespace ns_BSTempEffectParticle_Detach {
 class ParticleEffectNode;
 struct ParticleSystem;
 struct ParticleEffectRegistry;
@@ -762,7 +761,6 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
     if (particles)
         TESObjectREFR_RemoveMasterParticleAddonNodes(particles);
 }
-}   // namespace ns_BSTempEffectParticle_Detach
 
 // @f4 0x140734e70
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2412,7 +2410,6 @@ void NodeTree::BSTBTreePolicy_dtor_NiAVObject()
 }   // namespace ns_BSTBTreePolicy_dtor_NiAVObject
 
 // @f4 0x140736990
-namespace ns_NiPointer_BGSParticleObjectCloneTask_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2433,7 +2430,6 @@ RefCounted** NiPointer_BGSParticleObjectCloneTask_operator_assign(RefCounted** a
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_BGSParticleObjectCloneTask_operator_assign
 
 // @f4 0x140736a60
 namespace ns_BGSParticleObjectCloneTask_scalar_deleting_dtor {
@@ -2583,7 +2579,6 @@ void BGSParticleObjectCloneTask::Finish()
 }   // namespace ns_BGSParticleObjectCloneTask_Finish
 
 // @f4 0x140736c90
-namespace ns_NiTimeController_GetBeginKeyTime {
 // src: reasoned name - the owner of the float this accessor returns.
 class RateHolder
 {
@@ -2599,19 +2594,15 @@ float NiTimeController_GetBeginKeyTime(RateHolder* object)
 {
     return object->unk1C;
 }
-}   // namespace ns_NiTimeController_GetBeginKeyTime
 
 // @f4 0x140736ca0
-namespace ns_NiTimeController_GetEndKeyTime {
 // Returns the float at offset 0x20 of the object, the ninth float slot.
 float NiTimeController_GetEndKeyTime(float* fields)
 {
     return fields[8];
 }
-}   // namespace ns_NiTimeController_GetEndKeyTime
 
 // @f4 0x140736cb0
-namespace ns_NiPSysGravityModifier_GetGravityObj {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2625,7 +2616,6 @@ struct UnkObject {
 void* NiPSysGravityModifier_GetGravityObj(UnkObject* self) {
     return self->unk30;
 }
-}   // namespace ns_NiPSysGravityModifier_GetGravityObj
 
 // @f4 0x140736cc0
 namespace ns_NiParticleSystem_GetModifierAt {
@@ -2662,7 +2652,6 @@ void* NiParticleSystem_GetModifierAt(Owner* owner, uint32_t index)
 }   // namespace ns_NiParticleSystem_GetModifierAt
 
 // @f4 0x140736d00
-namespace ns_NiParticleSystem_GetModifierCount {
 struct C {
     long long unk00;
     long long unk08;
@@ -2719,7 +2708,6 @@ unsigned int NiParticleSystem_GetModifierCount(C* self)
 {
     return self->unk180;
 }
-}   // namespace ns_NiParticleSystem_GetModifierCount
 
 // @f4 0x140736d10
 extern const NiRTTI BSTempEffectParticle_ms_RTTI;
@@ -2852,12 +2840,10 @@ void BGSParticleObjectCloneTask::Run()
 }
 
 // @f4 0x140736f00
-namespace ns_BSTScrapSet_Entry_Set_NiAVObject {
 // Copies the leading pointer-sized value from src into dst.
 void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** src) {
     *dst = *src;
 }
-}   // namespace ns_BSTScrapSet_Entry_Set_NiAVObject
 
 // @f4 0x140736f10
 namespace ns_BSTHashMapBase_SetAt_BSTBTreePolicy {
@@ -2972,7 +2958,6 @@ void init_BSTempEffectParticle_ms_RTTI()
 }   // namespace ns_init_BSTempEffectParticle_ms_RTTI
 
 // @f4 0x142a64090
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectParticle {
 extern unsigned char EmptyIdentifierSC_BSTempEffectParticle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2980,4 +2965,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectParticle()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectParticle, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectParticle

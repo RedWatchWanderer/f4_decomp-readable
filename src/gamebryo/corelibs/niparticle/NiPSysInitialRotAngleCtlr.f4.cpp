@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c74070
-namespace ns_NiPSysInitialRotAngleCtlr_CreateObject {
 
 struct Object {
     void* vtable;
@@ -39,4 +38,3 @@ Object* NiPSysInitialRotAngleCtlr_CreateObject()
     return result;
 }
 
-}   // namespace ns_NiPSysInitialRotAngleCtlr_CreateObject

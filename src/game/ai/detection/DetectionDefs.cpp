@@ -9,7 +9,6 @@
 #include "NiRefObject.h"
 
 // @f4 0x140f5f440
-namespace ns_DetectionLevels_Merge {
 class DetectionLevels {
 public:
     short sVisualLevel;
@@ -33,10 +32,8 @@ bool DetectionLevels::Merge(DetectionLevels aDetectionLevel) {
     sSoundLevel = sSoundLevel > aDetectionLevel.sSoundLevel ? sSoundLevel : aDetectionLevel.sSoundLevel;
     return (aDetectionLevel.sVisualLevel > 0 && aDetectionLevel.sVisualLevel >= sVisualLevel) || IsOutrankedBy(aDetectionLevel);
 }
-}   // namespace ns_DetectionLevels_Merge
 
 // @f4 0x140f5f4a0
-namespace ns_DetectionLevels_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
@@ -68,7 +65,6 @@ extern "C" void DetectionLevels_SaveGame(uint16_t* src, Cls* dst)
     *reinterpret_cast<uint16_t*>(rax2 + ecx2) = si;
     dst->unk14 = edi;
 }
-}   // namespace ns_DetectionLevels_SaveGame
 
 // @f4 0x140f5f520
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, const void* src, uint32_t a, uint32_t b);
@@ -121,7 +117,6 @@ uint32_t * DetectionFormulaData_ctor(uint32_t *self)
 }
 
 // @f4 0x140f5f5d0
-namespace ns_DetectionData_ctor_DetectionDefs {
 class NiPoint3
 {
 public:
@@ -183,4 +178,3 @@ TargetRecord* TargetRecord::DetectionData_ctor_DetectionDefs()
     count = 0;
     return this;
 }
-}   // namespace ns_DetectionData_ctor_DetectionDefs

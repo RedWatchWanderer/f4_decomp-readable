@@ -12,7 +12,6 @@
 #include "shared/IMemoryStore.h"
 
 // @f4 0x141b1b910
-namespace ns_BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal {
 struct Member
 {
     uint8_t unk00;
@@ -29,7 +28,6 @@ Owner* BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(Member* me
 {
     return reinterpret_cast<Owner*>(reinterpret_cast<uint8_t*>(member) - 0x1FE0);
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal
 
 // @f4 0x141b1b920
 namespace ns_BSSmallBlockAllocatorUtil_Pool_ctor {
@@ -53,15 +51,12 @@ extern "C" TargetStruct* BSSmallBlockAllocatorUtil_Pool_ctor(TargetStruct* self)
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_ctor
 
 // @f4 0x141b1b940
-namespace ns_BSSmallBlockAllocatorUtil_Pool_dtor {
 // Does nothing (an empty override or callback).
 void BSSmallBlockAllocatorUtil_Pool_dtor()
 {
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_Pool_dtor
 
 // @f4 0x141b1b950
-namespace ns_BSSmallBlockAllocatorUtil_Pool_RemovePage {
 struct ListNode {
     ListNode* prev;
     ListNode* next;
@@ -106,7 +101,6 @@ void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
     node->next = 0;
     node->prev = 0;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_Pool_RemovePage
 
 // @f4 0x141b1b9b0
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPageExternal {
@@ -652,13 +646,11 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 }   // namespace ns_BSSmallBlockAllocator_GetPoolStats
 
 // @f4 0x141b1c370
-namespace ns_BSSmallBlockAllocator_QTotalPools {
 // Returns the fixed value 0x40; what the value means is not known yet.
 int BSSmallBlockAllocator_QTotalPools()
 {
     return 0x40;
 }
-}   // namespace ns_BSSmallBlockAllocator_QTotalPools
 
 // @f4 0x141b1c380
 namespace ns_BSSmallBlockAllocator_QBlockInStore {
@@ -1115,7 +1107,6 @@ Object* BSSmallBlockAllocator_Pool_ctor(Object* object)
 }   // namespace ns_BSSmallBlockAllocator_Pool_ctor
 
 // @f4 0x141b1c940
-namespace ns_BSSmallBlockAllocator_PopUnusedBlockPages {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, unsigned long freeType);
 
 const unsigned long kDecommit = 0x4000;
@@ -1183,7 +1174,6 @@ void ChunkHeap::BSSmallBlockAllocator_PopUnusedBlockPages()
         }
     }
 }
-}   // namespace ns_BSSmallBlockAllocator_PopUnusedBlockPages
 
 // @f4 0x141b1ca30
 namespace ns_BSSmallBlockAllocator_AllocBlockPage {
@@ -1370,12 +1360,9 @@ void BSSmallBlockAllocator_FreeBlockPage(Object* apThis, unsigned __int64 auiArg
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage
 
 // @f4 0x141b1ce30
-namespace ns_BSSmallBlockAllocator_lambda_52ba5854_ctor {
 void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSSmallBlockAllocator_lambda_52ba5854_ctor
 
 // @f4 0x141b1ce40
-namespace ns_BSSmallBlockAllocator_lambda_52ba5854_operator_call {
 // src: PC_PDB_2019 0x141b1ce40 (declaration types; members are read and written at byte offsets)
 
 void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t* apPage)
@@ -1385,7 +1372,6 @@ void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t*
     *(uint8_t*)(apPage + 0x1ffffc) = (uint8_t)0x0;
     *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
 }
-}   // namespace ns_BSSmallBlockAllocator_lambda_52ba5854_operator_call
 
 // @f4 0x141b1ce70
 namespace ns_BSSmallBlockAllocator_Pool_dtor {

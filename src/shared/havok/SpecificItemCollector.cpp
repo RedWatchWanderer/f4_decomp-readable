@@ -234,7 +234,6 @@ void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
 }   // namespace ns_SpecificItemCollector_addHit
 
 // @f4 0x14063b420
-namespace ns_SpecificItemCollector_Init {
 struct Object;
 struct Arg1;
 
@@ -256,7 +255,6 @@ void SpecificItemCollector_Init(Object* apThis, Arg1* apArg1)
 	unsigned int v0 = apArg1->u0;
 	apThis->u90 = v0;
 }
-}   // namespace ns_SpecificItemCollector_Init
 
 // @f4 0x14063b440
 // Copies the tracked counter into this cell and returns the cell.
@@ -418,14 +416,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Specif
 }
 
 // @f4 0x1429d9a70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpecificItemCollector {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpecificItemCollector(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpecificItemCollector
 
 // @f4 0x1429d9a80
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector;
@@ -475,7 +471,6 @@ void init_DEG_1_SpecificItemCollector()
 }
 
 // @f4 0x1429d9af0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector {
 extern unsigned char EmptyIdentifierSC_SpecificItemCollector[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -483,7 +478,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpecificItemCollector, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector
 
 // @f4 0x1429d9b00
 extern float real_3f800000;

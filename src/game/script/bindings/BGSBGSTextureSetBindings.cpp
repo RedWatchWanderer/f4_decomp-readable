@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x1413b8f20
-namespace ns_GameScript_BindBGSTextureSetTypeToScript {
 // src: STRING "TextureSet" (the script object type name it passes); reasoned name. It forwards the type id 0x9 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSTextureSetTypeToScript(void** owner)
@@ -17,7 +16,6 @@ void GameScript_BindBGSTextureSetTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x9, "TextureSet");
 }
-}   // namespace ns_GameScript_BindBGSTextureSetTypeToScript
 
 // @f4 0x142ad8530
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSTextureSetBindings {

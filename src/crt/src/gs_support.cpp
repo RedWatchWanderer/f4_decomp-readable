@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142937d7c
-namespace ns_security_init_cookie {
 struct FILETIME_142937d7c
 {
     uint32_t dwLowDateTime;
@@ -66,4 +65,3 @@ void security_init_cookie()
     __security_cookie = cookie;
     security_cookie_complement = ~cookie;
 }
-}   // namespace ns_security_init_cookie

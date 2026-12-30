@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x141b433a0
-namespace ns_BSStringPool_Entry_Allocate {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
@@ -38,4 +37,3 @@ BSStringPool::Entry* BSStringPool::Entry::Allocate(unsigned int auiStringLength,
     pEntry->uiLengthOrPtr = auiStringLength;
     return pEntry;
 }
-}   // namespace ns_BSStringPool_Entry_Allocate

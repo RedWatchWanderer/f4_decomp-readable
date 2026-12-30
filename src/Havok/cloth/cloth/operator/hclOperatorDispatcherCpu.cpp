@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141dd9500
-namespace ns_hclOperatorDispatcher_dispatchCpu {
 struct ClothBuffer { char bufferData[0x100]; int activeIndex; };
 struct TransformSet;
 struct ClothSimulation;
@@ -254,4 +253,3 @@ void hclOperatorDispatcher_dispatchCpu(Operator* op, const StepInput* input)
     }
     }
 }
-}   // namespace ns_hclOperatorDispatcher_dispatchCpu

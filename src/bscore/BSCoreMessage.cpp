@@ -38,12 +38,10 @@ void BSCoreMessage_UnregisterSink(Object* object)
 }   // namespace ns_BSCoreMessage_UnregisterSink
 
 // @f4 0x141b15d70
-namespace ns_BSCoreMessage_DoWarning {
 // Does nothing (an empty override or callback).
 void BSCoreMessage_DoWarning()
 {
 }
-}   // namespace ns_BSCoreMessage_DoWarning
 
 // @f4 0x141b15d80
 void BSCoreMessage_Warning(const char* apFormat, ...)
@@ -51,26 +49,20 @@ void BSCoreMessage_Warning(const char* apFormat, ...)
 }
 
 // @f4 0x141b15da0
-namespace ns_BSCoreMessage_Warning_WARNING_TYPES {
 // BSCoreMessage_Warning_WARNING_TYPES: a variadic function that does nothing with its arguments.  src: reasoned name (placeholder kept)
 void BSCoreMessage_Warning_WARNING_TYPES(void* first, void* second, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Warning_WARNING_TYPES
 
 // @f4 0x141b15dc0
-namespace ns_BSCoreMessage_Assert {
 void BSCoreMessage_Assert(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Assert
 
 // @f4 0x141b15de0
-namespace ns_BSCoreMessage_Assert_uint {
 void BSCoreMessage_Assert_uint(int a, int b, int c, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Assert_uint
 
 // @f4 0x141b15df0
 // Does nothing (an empty override or callback).
@@ -79,25 +71,19 @@ void BSCoreMessage_DoAssert()
 }
 
 // @f4 0x141b15e00
-namespace ns_BSCoreMessage_Error {
 void BSCoreMessage_Error(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Error
 
 // @f4 0x141b15e20
-namespace ns_BSCoreMessage_MemWarning {
 void BSCoreMessage_MemWarning(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_MemWarning
 
 // @f4 0x141b15e40
-namespace ns_BSCoreMessage_ProgramFlow {
 void BSCoreMessage_ProgramFlow(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_ProgramFlow
 
 // @f4 0x141b15e60
 void BSCoreMessage_InitializationFlow(const char* apFormat, ...)
@@ -105,26 +91,20 @@ void BSCoreMessage_InitializationFlow(const char* apFormat, ...)
 }
 
 // @f4 0x141b15e80
-namespace ns_BSCoreMessage_CrashTrace {
 void BSCoreMessage_CrashTrace(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_CrashTrace
 
 // @f4 0x141b15ea0
-namespace ns_BSCoreMessage_DebugString {
 void BSCoreMessage_DebugString(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_DebugString
 
 // @f4 0x141b15ec0
-namespace ns_BSCoreMessage_Message {
 // Reasoned: a logging function compiled out (its arguments are ignored).
 void BSCoreMessage_Message(void* context, const char* format, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Message
 
 // @f4 0x141b15ee0
 // Does nothing (an empty override or callback).
@@ -157,7 +137,6 @@ unsigned char BSCoreMessage_QWarningDisabled(int a_slot)
 }   // namespace ns_BSCoreMessage_QWarningDisabled
 
 // @f4 0x141b15f30
-namespace ns_BSCoreMessage_SetConvertNewlineMessages {
 extern uint8_t BSCoreMessage_bConvertMessageNewlines;
 
 // Sets the global value.
@@ -165,7 +144,6 @@ void BSCoreMessage_SetConvertNewlineMessages(uint8_t value)
 {
     BSCoreMessage_bConvertMessageNewlines = value;
 }
-}   // namespace ns_BSCoreMessage_SetConvertNewlineMessages
 
 // @f4 0x141b15f40
 extern __declspec(thread) unsigned int BSCoreMessage_sCurrentWarningContext;
@@ -218,7 +196,6 @@ extern "C" uint32_t BSCoreMessage_GetWarningContextFromName(const char* name)
 }   // namespace ns_BSCoreMessage_GetWarningContextFromName
 
 // @f4 0x141b16060
-namespace ns_Find_BSCoreMessage_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -233,10 +210,8 @@ int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* array, void*
     }
     return index;
 }
-}   // namespace ns_Find_BSCoreMessage_Event_ArrayEqualFunctor
 
 // @f4 0x141b160b0
-namespace ns_Find_BSTEventSink_BSCoreMessage_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -253,7 +228,6 @@ int32_t Find_BSTEventSink_BSCoreMessage_Event(PointerArray* array, void* const& 
     }
     return index;
 }
-}   // namespace ns_Find_BSTEventSink_BSCoreMessage_Event
 
 // @f4 0x141b16100
 namespace ns_IsInArray_BSCoreMessage_Event_ArrayEqualFunctor {
@@ -528,7 +502,6 @@ void BSTEventSource_BSCoreMessage_Event_dtor(LockedArrays* object)
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_dtor
 
 // @f4 0x141b16410
-namespace ns_BSTArray_BSTEventSink_BSCoreMessage_Event_BSTArrayHeapAllocator_Add {
 struct BSTHeapPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -547,7 +520,6 @@ uint32_t AppendBSTHeapPointer(BSTHeapPointerArray* array, void* const& value)
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BSCoreMessage_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b16470
 namespace ns_BSTArray_AddUninitialized_BSCoreMessage {

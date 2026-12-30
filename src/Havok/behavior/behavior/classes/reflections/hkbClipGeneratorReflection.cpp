@@ -7,11 +7,9 @@
 #include "shared/hkRefObj.h"
 
 // @f4 0x1418e1c60
-namespace ns_finishLoadedObjecthkbClipGeneratorEcho {
 void finishLoadedObjecthkbClipGeneratorEcho()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbClipGeneratorEcho
 
 // @f4 0x1418e1c70
 void cleanupLoadedObjecthkbClipGeneratorEcho()
@@ -58,7 +56,6 @@ void* getVtablehkbClipGenerator()
 }   // namespace ns_getVtablehkbClipGenerator
 
 // @f4 0x1418e1ce0
-namespace ns_finishLoadedObjecthkbClipTrigger {
 void hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbClipTrigger(void* object)
@@ -66,10 +63,8 @@ void finishLoadedObjecthkbClipTrigger(void* object)
     if (object != 0)
         hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbClipTrigger
 
 // @f4 0x1418e1d00
-namespace ns_cleanupLoadedObjecthkbClipTrigger {
 // src: PC_PDB_2019 0x1418e1d00
 
 struct hkbClipTrigger {
@@ -83,7 +78,6 @@ void target(hkbClipTrigger* self) {
     }
     self->m_pntr = nullptr;
 }
-}   // namespace ns_cleanupLoadedObjecthkbClipTrigger
 
 // @f4 0x1418e1d70
 // Same code as 0x1417b9d40 (matched). Original name unknown.
@@ -126,7 +120,6 @@ void* getVtablehkbClipTriggerArray()
 }   // namespace ns_getVtablehkbClipTriggerArray
 
 // @f4 0x1418e1db0
-namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1418e1db0  hkbClipGenerator::Echo::Echo(hkFinishLoadedObjectFlag flag)
 struct hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor
 {
@@ -136,10 +129,8 @@ struct hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor
 hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor::hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor()
 {
 }
-}   // namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor
 
 // @f4 0x1418e1dc0
-namespace ns_hkArrayBase_hkbClipTrigger_ctor {
 // src: PC_PDB_2019 0x1418e1dc0  hkArrayBase<hkbClipTrigger>::hkArrayBase<hkbClipTrigger>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbClipTrigger_ctor
 {
@@ -149,10 +140,8 @@ struct hkArrayBase_hkbClipTrigger_ctor
 hkArrayBase_hkbClipTrigger_ctor::hkArrayBase_hkbClipTrigger_ctor()
 {
 }
-}   // namespace ns_hkArrayBase_hkbClipTrigger_ctor
 
 // @f4 0x1418e1dd0
-namespace ns_hkbClipGenerator_Echo_ctor {
 // src: PC_PDB_2019 0x1418e1dd0
 struct hkbClipGenerator_Echo_ctor
 {
@@ -162,7 +151,6 @@ struct hkbClipGenerator_Echo_ctor
 hkbClipGenerator_Echo_ctor::hkbClipGenerator_Echo_ctor()
 {
 }
-}   // namespace ns_hkbClipGenerator_Echo_ctor
 
 // @f4 0x1418e1de0
 namespace ns_hkbClipTriggerArray_ctor_hkFinishLoadedObjectFlag {
@@ -190,13 +178,11 @@ void* hkbClipGenerator_Echo_operator_new(unsigned __int64 size, void* p)
 }
 
 // @f4 0x1418e1e00
-namespace ns_hkbClipGenerator_operator_new_hkbClipGeneratorReflection {
 // src: PC_PDB_2019 0x1418e1e00  static void* hkbClipGenerator::operator new(unsigned __int64, void* p)
 void* hkbClipGenerator_operator_new_hkbClipGeneratorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbClipGenerator_operator_new_hkbClipGeneratorReflection
 
 // @f4 0x1418e1e10
 // src: PC_PDB_2019 0x1418e1e10  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
@@ -206,13 +192,11 @@ void* hkbClipTrigger_operator_new(unsigned __int64 size, void* p)
 }
 
 // @f4 0x1418e1e20
-namespace ns_hkbClipTriggerArray_operator_new_hkbClipGeneratorReflection {
 // src: PC_PDB_2019 0x1418e1e20  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
 void* hkbClipTriggerArray_operator_new_hkbClipGeneratorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbClipTriggerArray_operator_new_hkbClipGeneratorReflection
 
 // @f4 0x142ae2b40
 extern uint64_t hkbClipGeneratorPlaybackModeEnum;

@@ -358,7 +358,6 @@ void hkbBehaviorReferenceGenerator::generate(
 }   // namespace ns_hkbBehaviorReferenceGenerator_generate
 
 // @f4 0x1418a9d20
-namespace ns_hkbBehaviorReferenceGenerator_canRecycleOutput {
 struct Obj
 {
     bool hkbBehaviorReferenceGenerator_canRecycleOutput();
@@ -368,7 +367,6 @@ bool Obj::hkbBehaviorReferenceGenerator_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_canRecycleOutput
 
 // @f4 0x1418a9d30
 namespace ns_hkbBehaviorReferenceGenerator_updateSync {

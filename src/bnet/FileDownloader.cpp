@@ -105,7 +105,6 @@ LocalC::LocalC(__int64 arg1, __int64 arg2, __int64 arg3, __int64 arg4, __int64 a
 }   // namespace ns_bnet_FileDownloader_ctor_2
 
 // @f4 0x14261f440
-namespace ns_bnet_FileDownloader_dtor {
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
 extern void bnet_HttpConnection_Close(void*);
 extern void bnet_HttpConnection_dtor(void*);
@@ -125,7 +124,6 @@ bnet_FileDownloader_dtor::~bnet_FileDownloader_dtor()
     bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(static_cast<OperationStorage*>(this));
     bnet_HttpConnection_Close(&files);
 }
-}   // namespace ns_bnet_FileDownloader_dtor
 
 // @f4 0x14261f5a0
 namespace ns_bnet_FileDownloader_AbortRequest {

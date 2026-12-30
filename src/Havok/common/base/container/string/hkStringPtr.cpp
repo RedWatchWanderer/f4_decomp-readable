@@ -310,7 +310,6 @@ void hkInplaceArray_char_255_hkContainerHeapAllocator_dtor(hkArray48* self) {
 }   // namespace ns_hkInplaceArray_char_255_hkContainerHeapAllocator_dtor
 
 // @f4 0x1414b06c0
-namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringPtr {
 // A handle holding a heap block: a data pointer, a word at +8 cleared on release,
 // and a flags word whose sign bit marks the block as already released.
 // The allocator's fifth virtual slot frees the block given the pointer and a
@@ -346,7 +345,6 @@ void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
         self->flags = 0x80000000;
     }
 }
-}   // namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringPtr
 
 // @f4 0x1414b0720
 namespace ns_hkArrayBase_char_reserve_hkStringPtr {

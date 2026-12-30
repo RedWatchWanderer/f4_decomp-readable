@@ -1906,7 +1906,6 @@ void BSTObjectArena_RemoveHeadPage_SavedLayerData(Object* object, bool flag)
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedLayerData
 
 // @f4 0x1416450d0
-namespace ns_BSTObjectArena_Reserve_BSTTuple_BSFixedString {
 struct Chunk
 {
     char items[0x200];
@@ -1954,10 +1953,8 @@ char* Queue::BSTObjectArena_Reserve_BSTTuple_BSFixedString()
     writePtr = item + 0x10;
     return item;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSTTuple_BSFixedString
 
 // @f4 0x1416453a0
-namespace ns_BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl {
 struct Localm3d8;
 
 struct Localm3d8
@@ -1976,7 +1973,6 @@ void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 a
 	BShkbAnimationGraph_LoadImpl(&kLocalm3d8, auiArg1);
 	BShkbAnimationGraph_dtor(&kLocalm3d8);
 }
-}   // namespace ns_BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl
 
 // @f4 0x1416453e0
 namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_SetAllocSize {
@@ -3742,7 +3738,6 @@ template struct hkArray<int>;
 }   // namespace ns_hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph
 
 // @f4 0x141647ea0
-namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate {
 // The allocator that owns the array's block; slot 4 frees a block of a given byte size.
 struct ArrayBlockAllocator
 {
@@ -3775,7 +3770,6 @@ void ExternalPointerArray::hkArrayBase_hkbAnimationBindingWithTriggers_clearAndD
     data = NULL;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate
 
 // @f4 0x141647f00
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clearAndDeallocate {
@@ -3952,7 +3946,6 @@ void hkArrayBase<hkRefPtr<hkbAssetBundle>>::_clearAndDeallocate(hkMemoryAllocato
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clearAndDeallocate
 
 // @f4 0x141648130
-namespace ns_hkArrayBase_hkQsTransformf_clearAndDeallocate {
 // The allocator-like interface whose release slot frees a block.
 struct BlockReleaseTarget {
     virtual void reserved0() = 0;
@@ -3979,7 +3972,6 @@ void hkArrayBase_hkQsTransformf_clearAndDeallocate(OwnedBlock* block, BlockRelea
     block->data = nullptr;
     block->count = (int)0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkQsTransformf_clearAndDeallocate
 
 // @f4 0x141648180
 namespace ns_hkArrayBase_hkStringPtr_clearAndDeallocate {
@@ -4365,7 +4357,6 @@ Iter ChunkQ::Begin() const {
 }   // namespace ns_BSTObjectArena_begin_SavedManualSelectorGeneratorData
 
 // @f4 0x141648860
-namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4393,7 +4384,6 @@ Cursor* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_begin(Containe
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1416488d0
 namespace ns_BSTObjectArena_begin_SavedLayerData {
@@ -4948,14 +4938,12 @@ void hkArray::hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate()
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141649290
-namespace ns_hkArrayBase_float_copy {
 // Copies count floats from source to destination.
 void hkArrayBase_float_copy(float* destination, const float* source, int count)
 {
     for (int i = 0; i < count; ++i)
         destination[i] = source[i];
 }
-}   // namespace ns_hkArrayBase_float_copy
 
 // @f4 0x141649330
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy {
@@ -5506,17 +5494,14 @@ void hkQueue_hkbEvent_enqueue(hkQueue<hkbEvent>* queue, hkbEvent const& element)
 }   // namespace ns_hkQueue_hkbEvent_enqueue
 
 // @f4 0x14164a260
-namespace ns_hkBSFinishGraphPhysicsUpdateTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Graph Finish Physics Step");
 }
-}   // namespace ns_hkBSFinishGraphPhysicsUpdateTask_getName
 
 // @f4 0x14164a270
-namespace ns_hkbGeneratorOutput_getNumBoneWeights {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Tracks
@@ -5545,7 +5530,6 @@ int hkbGeneratorOutput_getNumBoneWeights(const hkbGeneratorOutput* object)
     }
     return 0;
 }
-}   // namespace ns_hkbGeneratorOutput_getNumBoneWeights
 
 // @f4 0x14164a290
 namespace ns_hkbRagdollInterface_getNumBones {
@@ -5581,7 +5565,6 @@ int hkbRagdollInterface_getNumBones(Object* apArg1)
 }   // namespace ns_hkbRagdollInterface_getNumBones
 
 // @f4 0x14164a500
-namespace ns_hkBSFinishGraphPhysicsUpdateTask_process {
 extern uint32_t hkMonitorStream_m_instance;
 extern char str_Et[];
 
@@ -5634,10 +5617,8 @@ void hkBSFinishGraphPhysicsUpdateTask_process(Context* context)
     data = (ProfileData*)TlsGetValue(hkMonitorStream_m_instance);
     PushEvent(data, str_Et);
 }
-}   // namespace ns_hkBSFinishGraphPhysicsUpdateTask_process
 
 // @f4 0x14164a5c0
-namespace ns_hkbBehaviorGraph_publicUpdateActiveNodes {
 uint64_t hkbBehaviorGraph_updateActiveNodes(uint64_t, uint64_t, uint32_t);
 uint64_t hkbBehaviorGraph_updateSyncOnActiveNodes(uint64_t, uint64_t);
 
@@ -5651,7 +5632,6 @@ void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t self, uint64_t arContext)
     hkbBehaviorGraph_updateSyncOnActiveNodes(self, arContext);
     return;
 }
-}   // namespace ns_hkbBehaviorGraph_publicUpdateActiveNodes
 
 // @f4 0x14164a600
 namespace ns_hkQueue_hkbEvent_releaseMemory {
@@ -5939,7 +5919,6 @@ void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(RefCountedObject** sl
 }   // namespace ns_hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount
 
 // @f4 0x14164a8f0
-namespace ns_hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount {
 struct ReferencedResource
 {
     virtual void Destroy();
@@ -5992,7 +5971,6 @@ void hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount(ResourceReference* ref
         previous->Release();
     reference->resource = replacement;
 }
-}   // namespace ns_hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount
 
 // @f4 0x14164a960
 namespace ns_hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount {
@@ -6121,7 +6099,6 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int requested)
 }   // namespace ns_hkQueue_hkbEvent_setCapacity
 
 // @f4 0x14164aca0
-namespace ns_hkbCharacter_setProjectData {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -6151,7 +6128,6 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
 {
     object = pointer;
 }
-}   // namespace ns_hkbCharacter_setProjectData
 
 // @f4 0x142ae00c0
 namespace ns_init_BShkbAnimationGraph_GraphTypeName {
@@ -6171,7 +6147,6 @@ void InitializeBShkbAnimationGraphFixedString()
 }   // namespace ns_init_BShkbAnimationGraph_GraphTypeName
 
 // @f4 0x142ae0100
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbAnimationGraph {
 extern unsigned char EmptyIdentifierSC_BShkbAnimationGraph[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6179,7 +6154,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbAnimationGraph()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbAnimationGraph, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbAnimationGraph
 
 // @f4 0x142ae0110
 namespace ns_init_NoMoreVariablesNameSC {

@@ -322,7 +322,6 @@ int normal_nameLength_2(const ENCODING* enc, const char* ptr)
 }   // namespace ns_normal_nameLength
 
 // @f4 0x1424439a0
-namespace ns_normal_skipS {
 // Table held at byte offset 0x90 of the scanner state. The byte at the input
 // position selects a classification entry; values 9, 10 and 0x15 are skippable.
 struct ScannerState {
@@ -345,7 +344,6 @@ const char* normal_skipS_2(const ScannerState* state, const char* input)
         }
     }
 }
-}   // namespace ns_normal_skipS
 
 // @f4 0x1424439d0
 namespace ns_normal_updatePosition {

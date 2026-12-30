@@ -638,7 +638,6 @@ void calculateTaskRange(int taskIndex, int taskCount, int itemCount, int granula
 }   // namespace ns_Umbra_calculateTaskRange
 
 // @f4 0x1428b2a90
-namespace ns_Umbra_min {
 struct Vec3f {
     float x;
     float y;
@@ -663,7 +662,6 @@ Vec3f Umbra_min(const Vec3f* a, const Vec3f* b)
     r.z = *pz;
     return r;
 }
-}   // namespace ns_Umbra_min
 
 // @f4 0x1428b2d10
 namespace ns_Umbra_normalize_Vector3 {
@@ -746,7 +744,6 @@ void* Umbra_SystemAllocator_scalar_deleting_dtor(Umbra::SystemAllocator* object,
 }   // namespace ns_Umbra_SystemAllocator_scalar_deleting_dtor
 
 // @f4 0x1428e39d0
-namespace ns_Umbra_getAllocator {
 // src: REASONED -- lazy one-time setup of Umbra's system-allocator TLS slot.
 extern const void* Umbra_getAllocator_data;
 extern uint32_t Umbra_getAllocator_data_2;
@@ -779,7 +776,6 @@ const void* Umbra_getAllocator()
     }
     return state;
 }
-}   // namespace ns_Umbra_getAllocator
 
 // @f4 0x1428e3be0
 extern float real_3f800000;
@@ -925,7 +921,6 @@ UnkObject *Umbra_OutputStream_scalar_deleting_dtor(UnkObject *object, unsigned c
 }   // namespace ns_Umbra_OutputStream_scalar_deleting_dtor
 
 // @f4 0x1428f76a0
-namespace ns_Umbra_operator_mul_Matrix2x2 {
 // src: reasoned name. Umbra 2x2 matrix product (neighbours are the Umbra Matrix4 helpers): returns b * a.
 
 struct Matrix2
@@ -944,7 +939,6 @@ Matrix2 MultiplyMatrix2(const Matrix2& a, const Matrix2& b)
     }
     return r;
 }
-}   // namespace ns_Umbra_operator_mul_Matrix2x2
 
 // @f4 0x1428f7750
 namespace ns_Umbra_operator_mul_Matrix3x3 {
@@ -996,7 +990,6 @@ Object* Umbra_operator_mul_Matrix3x3(Object* apThis, Arg1* apArg1, unsigned __in
 }   // namespace ns_Umbra_operator_mul_Matrix3x3
 
 // @f4 0x1428f77a0
-namespace ns_Umbra_operator_mul_Matrix4x4 {
 struct Matrix4 { float m[4][4]; };
 
 Matrix4& PremultiplyMatrix4(Matrix4& dst, const Matrix4& src);
@@ -1010,7 +1003,6 @@ Matrix4* Umbra_operator_mul_Matrix4x4(Matrix4* result, const Matrix4* a, const M
     PremultiplyMatrix4(*result, *b);
     return result;
 }
-}   // namespace ns_Umbra_operator_mul_Matrix4x4
 
 // @f4 0x1428f7830
 namespace ns_Umbra_operator_mul_Matrix4x4_Matrix4x3 {
@@ -1323,7 +1315,6 @@ __m128 Umbra_SIMDLoadW0(const float* direction)
 }   // namespace ns_Umbra_SIMDLoadW0
 
 // @f4 0x142904e20
-namespace ns_Umbra_mapArray {
 struct Table
 {
     uint8_t* base;
@@ -1336,7 +1327,6 @@ uint8_t* Umbra_mapArray(void* object, const Table* table, int32_t index)
     uint8_t* start = (table->offset == 0) ? 0 : (table->base + table->offset);
     return start + table->stride * index;
 }
-}   // namespace ns_Umbra_mapArray
 
 // @f4 0x1429058e0
 // Does nothing (an empty override or callback).
@@ -1393,13 +1383,11 @@ void Umbra_SIMDStore(const __m128& src, float* dst)
 }
 
 // @f4 0x14291b080
-namespace ns_Umbra_normalize_Vector4 {
 // Reference: FNV niquaternion.cpp; target normalizes a separate input, preserving zero length.
 extern float sqrtf_2(float);
 extern const double real_3ff0000000000000;
 struct Quaternion {float x,y,z,w;Quaternion(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}Quaternion(const Quaternion& b):x(b.x),y(b.y),z(b.z),w(b.w){}Quaternion& operator=(const Quaternion& b){x=b.x;y=b.y;z=b.z;w=b.w;return *this;}Quaternion operator*(float scale)const{return Quaternion(scale*x,scale*y,scale*z,scale*w);}Quaternion& Umbra_normalize(const Quaternion&);};
 Quaternion& Quaternion::Umbra_normalize(const Quaternion& other){Quaternion value(other);float length=sqrtf_2(value.y*value.y+value.x*value.x+value.z*value.z+value.w*value.w);if(length!=0.0f){float scale=(float)(real_3ff0000000000000/(double)length);value=value*scale;}*this=value;return *this;}
-}   // namespace ns_Umbra_normalize_Vector4
 
 // @f4 0x14291bdf0
 extern void (*imp_DeleteCriticalSection)(void);
@@ -1670,7 +1658,6 @@ unsigned int crc32Hash(const unsigned int* data, size_t size)
 }   // namespace ns_Umbra_crc32Hash_uint
 
 // @f4 0x14291da60
-namespace ns_Umbra_absv {
 struct Vec3
 {
     Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -1683,7 +1670,6 @@ Vec3 Umbra_absv(const Vec3& v)
 {
     return Vec3((float)fabs(v.x), (float)fabs(v.y), (float)fabs(v.z));
 }
-}   // namespace ns_Umbra_absv
 
 // @f4 0x14291dc40
 namespace ns_Umbra_intersect_LineSegment_Quad {
@@ -2065,7 +2051,6 @@ bool intersect(const AABB &box, const Quad &quad) {
 }   // namespace ns_Umbra_intersect_AABB_Quad
 
 // @f4 0x14291f1d0
-namespace ns_Umbra_intersect_AABB_Sphere {
 // src: UmbraAABB_ComputeOutcode symbol.
 struct UmbraVec3
 {
@@ -2137,7 +2122,6 @@ inline bool UmbraSphere::OverlapsDisplacementRange(const UmbraVec3& minDelta, co
 
     return distanceSquared <= radius * radius;
 }
-}   // namespace ns_Umbra_intersect_AABB_Sphere
 
 // @f4 0x14291f2b0
 namespace ns_Umbra_intersect_Vector4_Triangle {

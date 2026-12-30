@@ -262,7 +262,6 @@ void hkbDetectCloseToGroundModifier::update(const hkbContext& context, float tim
 }   // namespace ns_hkbDetectCloseToGroundModifier_update
 
 // @f4 0x141ecf350
-namespace ns_hkbDetectCloseToGroundModifier_isValid {
 struct Resolver
 {
     uint8_t unk00[0x10];
@@ -306,7 +305,6 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
     }
     return true;
 }
-}   // namespace ns_hkbDetectCloseToGroundModifier_isValid
 
 // @f4 0x141ecf460
 namespace ns_hkbDetectCloseToGroundModifier_modify {

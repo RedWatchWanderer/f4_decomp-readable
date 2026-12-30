@@ -11654,7 +11654,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_TreeRoot(Scaleform_ArrayDataBase_Ge
 }
 
 // @f4 0x1422d9d40
-namespace ns_Scaleform_Render_DrawableImage_GetFormat {
 struct Record
 {
     unsigned __int64 unk00;
@@ -11670,7 +11669,6 @@ int Scaleform_Render_DrawableImage_GetFormat(const Record* record)
 {
     return record->value;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_GetFormat
 
 // @f4 0x1422d9d50
 namespace ns_Scaleform_Render_HAL_GetHALState {
@@ -11978,7 +11976,6 @@ bool Scaleform_Render_DICommand_Scroll_GetRequireSourceRead()
 }
 
 // @f4 0x1422da270
-namespace ns_Scaleform_Render_DICommand_Threshold_GetRequireSourceRead {
 struct Obj
 {
     char pad[64];
@@ -11989,10 +11986,8 @@ unsigned char Scaleform_Render_DICommand_Threshold_GetRequireSourceRead(Obj* p)
 {
     return p->f;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Threshold_GetRequireSourceRead
 
 // @f4 0x1422da280
-namespace ns_Scaleform_ArrayBase_GetSize_TreeRoot {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -12012,7 +12007,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Tree
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_TreeRoot
 
 // @f4 0x1422da290
 namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_Clear {
@@ -13903,7 +13897,6 @@ void DrawableImage::updateRenderTargetRT()
 }   // namespace ns_Scaleform_Render_DrawableImage_updateRenderTargetRT
 
 // @f4 0x142b24130
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -13919,7 +13912,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage
 
 // @f4 0x142b24170
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;

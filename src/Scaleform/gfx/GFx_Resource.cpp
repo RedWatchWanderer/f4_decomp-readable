@@ -197,7 +197,6 @@ GFx::ResourceWeakLib::ResourceNode* ResourceNodeHashSetBase::Get<GFx::ResourceKe
 }   // namespace ns_Scaleform_HashSetBase_Get_ResourceWeakLib
 
 // @f4 0x1421266c0
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Resource {
 struct HashEntry
 {
     uint64_t next;
@@ -266,7 +265,6 @@ void Scaleform_HashSetBase_RemoveAlt_Resource(HashMap** mapPtr, uint64_t* keyPtr
     entry->next = 0xFFFFFFFFFFFFFFFE;
     --(*mapPtr)->count;
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Resource
 
 // @f4 0x1421267c0
 namespace ns_Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib {
@@ -3340,7 +3338,6 @@ void ConstructorMov<Ptr<GFx::Resource>>::DestructArray(Ptr<GFx::Resource>* p, un
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_Resource
 
 // @f4 0x142128860
-namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_GetError {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3356,7 +3353,6 @@ uint64_t Scaleform_GFx_ResourceLib_ResourceSlot_GetError(UnkObject* obj)
 {
     return (obj->unk38 & ~(uint64_t)3) + 0xc;
 }
-}   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_GetError
 
 // @f4 0x142128870
 extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint64_t);

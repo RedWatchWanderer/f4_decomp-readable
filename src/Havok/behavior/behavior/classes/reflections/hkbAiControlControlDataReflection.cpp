@@ -37,11 +37,9 @@ void finishLoadedObjecthkbAiControlControlData() {
 }
 
 // @f4 0x141de8aa0
-namespace ns_cleanupLoadedObjecthkbAiControlControlData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbAiControlControlData
 
 // @f4 0x141de8ab0
 // Empty stub: returns immediately without touching any state.
@@ -49,11 +47,9 @@ void finishLoadedObjecthkbAiControlControlDataBlendable() {
 }
 
 // @f4 0x141de8ac0
-namespace ns_cleanupLoadedObjecthkbAiControlControlDataBlendable {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlDataBlendable() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbAiControlControlDataBlendable
 
 // @f4 0x141de8ad0
 // Empty stub: returns immediately without touching any state.
@@ -61,11 +57,9 @@ void finishLoadedObjecthkbAiControlControlDataNonBlendable() {
 }
 
 // @f4 0x141de8ae0
-namespace ns_cleanupLoadedObjecthkbAiControlControlDataNonBlendable {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlDataNonBlendable() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbAiControlControlDataNonBlendable
 
 // @f4 0x141de8af0
 namespace ns_hkbAiControlControlData_ctor {
@@ -80,7 +74,6 @@ hkbAiControlControlDataNonBlendable::hkbAiControlControlDataNonBlendable(class h
 }   // namespace ns_hkbAiControlControlData_ctor
 
 // @f4 0x141de8b00
-namespace ns_hkbAiControlControlDataBlendable_ctor {
 class hkbAiControlControlDataBlendable {
 public:
     hkbAiControlControlDataBlendable(class hkFinishLoadedObjectFlag);
@@ -89,10 +82,8 @@ public:
 hkbAiControlControlDataBlendable::hkbAiControlControlDataBlendable(class hkFinishLoadedObjectFlag)
 {
 }
-}   // namespace ns_hkbAiControlControlDataBlendable_ctor
 
 // @f4 0x141de8b10
-namespace ns_hkbAiControlControlDataNonBlendable_ctor {
 struct Obj
 {
     void* hkbAiControlControlDataNonBlendable_ctor();
@@ -102,7 +93,6 @@ void* Obj::hkbAiControlControlDataNonBlendable_ctor()
 {
     return this;
 }
-}   // namespace ns_hkbAiControlControlDataNonBlendable_ctor
 
 // @f4 0x141de8b20
 namespace ns_hkbAiControlControlData_operator_new {

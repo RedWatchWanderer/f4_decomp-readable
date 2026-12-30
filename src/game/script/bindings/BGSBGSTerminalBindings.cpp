@@ -14,17 +14,14 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1413b84d0
-namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_ctor {
 TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413b84f0
-namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -41,10 +38,8 @@ bool BGSBGSTerminalBindings_lambda_3763db3e_operator_call(void*** self, void** o
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413b8530
-namespace ns_GameScript_mem_Terminal_ShowOnPipboy {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 void PipboyManager_PlayPipboyOpenTerminalAnim(void*, void*, void*);
 
@@ -52,10 +47,8 @@ void GameScript_mem_Terminal_ShowOnPipboy(void* apArg1, void* apArg2, void* apAr
 {
     PipboyManager_PlayPipboyOpenTerminalAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, apArg3, apArg3);
 }
-}   // namespace ns_GameScript_mem_Terminal_ShowOnPipboy
 
 // @f4 0x1413b8550
-namespace ns_GameScript_BindBGSTerminalTypeToScript {
 // src: STRING "Terminal" (the script object type name it passes); reasoned name. It forwards the type id 0x37 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSTerminalTypeToScript(void** owner)
@@ -64,7 +57,6 @@ void GameScript_BindBGSTerminalTypeToScript(void** owner)
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x37, "Terminal");
 }
-}   // namespace ns_GameScript_BindBGSTerminalTypeToScript
 
 // @f4 0x1413b8680
 namespace ns_BGSBGSTerminalBindings_lambda_945513ed_operator_call {
@@ -291,7 +283,6 @@ bool BGSBGSTerminalBindings_lambda_4afb12c0_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSBGSTerminalBindings_lambda_4afb12c0_helper_func_cdecl
 
 // @f4 0x1413b8ba0
-namespace ns_BSScript_NativeFunction0_BGSTerminal_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_BGSTerminal_void_vftable[];
@@ -337,7 +328,6 @@ NativeFunction* BSScript_NativeFunction0_BGSTerminal_void_ctor(NativeFunction* a
 	}
 	return apThis;
 }
-}   // namespace ns_BSScript_NativeFunction0_BGSTerminal_void_ctor
 
 // @f4 0x1413b8c30
 extern int MemoryManager_Instance_uiinitFence;
@@ -463,7 +453,6 @@ void* BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_BGSTerminal_ExtractFromVariable
 
 // @f4 0x1413b8e30
-namespace ns_BSScript_NativeFunction0_BGSTerminal_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -475,10 +464,8 @@ bool BSScript_NativeFunction0_BGSTerminal_void_HasStub(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction0_BGSTerminal_void_HasStub
 
 // @f4 0x1413b8e40
-namespace ns_BSScript_SelfTraits_BGSTerminal_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSTerminal_IsValid();
@@ -490,7 +477,6 @@ bool NiObject::BSScript_SelfTraits_BGSTerminal_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSTerminal_IsValid
 
 // @f4 0x1413b8e50
 namespace ns_BSScript_NativeFunction0_BGSTerminal_void_MarshallAndDispatch {
@@ -590,7 +576,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_BGSTerminal_TypeMatches
 
 // @f4 0x142ad8430
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSTerminalBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -598,7 +583,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSTerminalBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings
 
 // @f4 0x142ad8440
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings {

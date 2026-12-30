@@ -383,7 +383,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTr
 }
 
 // @f4 0x142a75fb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FastTravelCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -391,7 +390,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FastTravelCommand
 
 // @f4 0x142a75fc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand {
@@ -448,7 +446,6 @@ void init_DEG_1_FastTravelCommand()
 }   // namespace ns_init_DEG_1_FastTravelCommand
 
 // @f4 0x142a76030
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand {
 extern unsigned char EmptyIdentifierSC_FastTravelCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -456,7 +453,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FastTravelCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand
 
 // @f4 0x142a76040
 extern float fHk2BSScaleSC_FastTravelCommand;

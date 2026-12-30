@@ -10,7 +10,6 @@
 
 // @f4 0x140270780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_SetSize {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x140270780 (function name, parameter name)
@@ -135,5 +134,4 @@ bool BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>::SetSize(unsi
         size = aiNewSize;
     return result;
 }
-}   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_SetSize
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -4,12 +4,10 @@
 #include "havok_base.h"
 
 // @f4 0x1416dc500
-namespace ns_hkMath_max2_int_int_hkMap {
 int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkMap
 
 // @f4 0x1416dc510
 void hkMapBase_ctor_uint64(void*);
@@ -32,7 +30,6 @@ void* hkMapBase_ctor_uint64(void* apArg1)
 }   // namespace ns_hkMapBase_ctor_uint64
 
 // @f4 0x1416dc570
-namespace ns_hkMapBase_dtor_uint64 {
 struct U64MapBase
 {
     void hkMapBase_dtor_uint64();
@@ -41,7 +38,6 @@ struct U64MapBase
 void U64MapBase::hkMapBase_dtor_uint64()
 {
 }
-}   // namespace ns_hkMapBase_dtor_uint64
 
 // @f4 0x1416dc580
 namespace ns_hkMap_operator_new_hkMapOperations {
@@ -426,7 +422,6 @@ void* hkMapBase::getPtr() const
 }   // namespace ns_hkMapBase_getMemStart
 
 // @f4 0x1416dc960
-namespace ns_hkMapBase_getSize {
 // Object whose flags word lives at offset 8.
 struct Unk {
     void* unk00;
@@ -437,10 +432,8 @@ struct Unk {
 uint32_t hkMapBase_getSize(Unk* obj) {
     return obj->unk08 & ~(1u << 31);
 }
-}   // namespace ns_hkMapBase_getSize
 
 // @f4 0x1416dc970
-namespace ns_hkMapBase_getSizeInBytesFor {
 uint32_t hkMapBase_getSizeInBytesFor(int count)
 {
     int needed = count + count;
@@ -449,7 +442,6 @@ uint32_t hkMapBase_getSizeInBytesFor(int count)
         capacity += capacity;
     return (uint32_t)capacity << 4;
 }
-}   // namespace ns_hkMapBase_getSizeInBytesFor
 
 // @f4 0x1416dc990
 namespace ns_hkMapBase_getWithDefault_uint64 {

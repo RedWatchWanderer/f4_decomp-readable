@@ -7,11 +7,9 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dedab0
-namespace ns_finishLoadedObjecthkpWheelConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpWheelConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpWheelConstraintDataAtoms
 
 // @f4 0x141dedac0
 // Empty stub: returns immediately without touching any state.

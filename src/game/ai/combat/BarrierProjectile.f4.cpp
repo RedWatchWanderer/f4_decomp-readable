@@ -360,7 +360,6 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
 }   // namespace ns_BarrierProjectile_OnLeaveBarrier
 
 // @f4 0x140fa3b30
-namespace ns_NiExtraDataContainer_GetOrCreate_lambda_5aabf553 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -424,4 +423,3 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key)
     }
     return result;
 }
-}   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_5aabf553

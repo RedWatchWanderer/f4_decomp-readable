@@ -66,7 +66,6 @@ bool TESTrackedEvents_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_TESTrackedEvents_lambda_4b841932_operator_call
 
 // @f4 0x140d65b90
-namespace ns_TESTrackedEvents_lambda_2fa34147_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -83,10 +82,8 @@ int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_TESTrackedEvents_lambda_2fa34147_operator_call
 
 // @f4 0x140d65bc0
-namespace ns_TESTrackedEvents_lambda_2fa34147_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
 {
@@ -96,7 +93,6 @@ uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
     }
     return 1;
 }
-}   // namespace ns_TESTrackedEvents_lambda_2fa34147_helper_func_cdecl
 
 // @f4 0x140d65bf0
 namespace ns_TESTrackedEvents_InitSDM {
@@ -4970,7 +4966,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }
 
 // @f4 0x142aa40d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESTrackedEvents {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4983,7 +4978,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESTrackedEvents
 
 // @f4 0x142aa4120
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents {
@@ -5220,7 +5214,6 @@ int RegisterExitDestructor_MiscStatIncrementer_LocationClearedEvent()
 }   // namespace ns_init_DungeonClearedHandler
 
 // @f4 0x142aa4270
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTrackedEvents {
 extern unsigned char EmptyIdentifierSC_TESTrackedEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5228,7 +5221,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTrackedEvents()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTrackedEvents, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTrackedEvents
 
 // @f4 0x142aa4280
 namespace ns_init_FatmanDeathsHandler {

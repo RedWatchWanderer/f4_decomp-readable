@@ -7,7 +7,6 @@
 #include "shared/ThunkInfo.h"
 
 // @f4 0x14220b8e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10 {
 struct VU_14220b8e0 {
     union {
         uint32_t VUInt;
@@ -69,7 +68,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10(
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10.adj;
     Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10
 
 // @f4 0x14220b950
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_20 {

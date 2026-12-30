@@ -5,7 +5,6 @@
 
 // @f4 0x141c3fe50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiMorphData_MorphTarget_IsEqual {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class BSFixedString {
@@ -40,5 +39,4 @@ bool NiMorphData::MorphTarget::IsEqual(MorphTarget* pkOther, unsigned int uiNumV
         return false;
     return true;
 }
-}   // namespace ns_NiMorphData_MorphTarget_IsEqual
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

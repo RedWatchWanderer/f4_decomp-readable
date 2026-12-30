@@ -67,7 +67,6 @@ Object* hkbHandle_ctor(Object* apArg1)
 }   // namespace ns_hkbHandle_ctor
 
 // @f4 0x141de4810
-namespace ns_hkbHandle_operator_new {
 class hkbHandle {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -77,10 +76,8 @@ void * hkbHandle::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbHandle_operator_new
 
 // @f4 0x142afd0a0
-namespace ns_init_hkbHandleClass {
 extern unsigned char hkbHandleClass_Members[];
 extern unsigned char hkbHandle_Default[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -92,7 +89,6 @@ void init_hkbHandleClass()
 {
     hkClass_ctor(hkbHandleClass, "hkbHandle", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbHandleClass_Members, 4, hkbHandle_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbHandleClass
 
 // @f4 0x142afd110
 namespace ns_init_hkbHandleTypeInfo {

@@ -16,7 +16,6 @@
 #include "types/NiPick.h"
 
 // @f4 0x141c03560
-namespace ns_NiOBBNode_dtor {
 class DispatchInterface_27 {
 public:
 
@@ -44,10 +43,8 @@ uint64_t NiOBBNode_dtor(uint64_t self)
     }
     return reinterpret_cast<DispatchInterface_42*>(value5)->Invoke(1);
 }
-}   // namespace ns_NiOBBNode_dtor
 
 // @f4 0x141c035d0
-namespace ns_NiOBBNode_TestCollision {
 struct SceneData
 {
     uintptr_t unk00;
@@ -178,7 +175,6 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
            this->rightChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iChildDepthA, iChildDepthB, idA,
                                               idB);
 }
-}   // namespace ns_NiOBBNode_TestCollision
 
 // @f4 0x141c038c0
 namespace ns_NiOBBNode_FindCollisions {
@@ -297,7 +293,6 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
 }   // namespace ns_NiOBBNode_FindCollisions
 
 // @f4 0x141c03cb0
-namespace ns_NiOBBNode_FindIntersections {
 struct QueryContext
 {
     int unk00;
@@ -398,7 +393,6 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
     return 0;
 
 }
-}   // namespace ns_NiOBBNode_FindIntersections
 
 // @f4 0x141c03da0
 namespace ns_NiOBBNode_CreateRecursive {
@@ -782,14 +776,12 @@ bool NiOBBNode_IsLeaf(const NiOBBNode*)
 }
 
 // @f4 0x141c05400
-namespace ns_NiOBBNode_SetChangeStamp {
 struct Obj {
     char m_pad[0x98];
     int m_value;
 };
 
 void NiOBBNode_SetChangeStamp(Obj* self, int v) { self->m_value = v; }
-}   // namespace ns_NiOBBNode_SetChangeStamp
 
 // @f4 0x141c05410
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name

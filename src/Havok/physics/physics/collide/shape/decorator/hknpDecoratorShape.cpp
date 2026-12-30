@@ -960,7 +960,6 @@ void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, 
 }   // namespace ns_hknpDecoratorShape_queryAabbImpl_hkArray
 
 // @f4 0x1418979c0
-namespace ns_hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector {
 struct Target {
     virtual void vf00() = 0;
     virtual void vf01() = 0;
@@ -993,7 +992,6 @@ struct DecoratorShape {
     Target* target;
 };
 void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
-}   // namespace ns_hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x1418979e0
 namespace ns_hknpDecoratorShape_buildMassProperties {

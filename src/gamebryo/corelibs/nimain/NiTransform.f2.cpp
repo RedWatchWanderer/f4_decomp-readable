@@ -7,7 +7,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141b8fe30
-namespace ns_NiTransform_operator_ne {
 extern "C" bool NiMatrix3_operator_eq(void* a, void* b);
 
 struct Cls {
@@ -30,10 +29,8 @@ extern "C" bool NiTransform_operator_ne(Cls* self, Cls* other)
     }
     return true;
 }
-}   // namespace ns_NiTransform_operator_ne
 
 // @f4 0x141b8fea0
-namespace ns_NiTransform_IsIdentity {
 inline unsigned int XMVector4EqualR_(__m128 V1, __m128 V2)
 {
     unsigned int CR = 0;
@@ -89,4 +86,3 @@ bool NiTransform::IsIdentity() const
         bResult = fabsf(m_fScale - 1.0f) <= 0.0001;
     return bResult;
 }
-}   // namespace ns_NiTransform_IsIdentity

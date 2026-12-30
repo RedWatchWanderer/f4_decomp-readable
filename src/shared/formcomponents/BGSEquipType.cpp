@@ -13,7 +13,6 @@
 #include "types/BGSEquipSlot.h"
 
 // @f4 0x14013f3b0
-namespace ns_BGSEquipType_ctor {
 extern void* BGSEquipType_vftable[];
 
 void** BGSEquipType_ctor(void** apThis)
@@ -22,10 +21,8 @@ void** BGSEquipType_ctor(void** apThis)
 	*apThis = BGSEquipType_vftable;
 	return apThis;
 }
-}   // namespace ns_BGSEquipType_ctor
 
 // @f4 0x14013f3d0
-namespace ns_BGSEquipType_InitializeDataComponent {
 struct Self14013f3d0 {
     long long unk00;
     long long field08;
@@ -36,18 +33,14 @@ void BGSEquipType_InitializeDataComponent(Self14013f3d0* self)
 {
     self->field08 = 0;
 }
-}   // namespace ns_BGSEquipType_InitializeDataComponent
 
 // @f4 0x14013f3e0
-namespace ns_BGSEquipType_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSEquipType_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSEquipType_ClearDataComponent
 
 // @f4 0x14013f3f0
-namespace ns_BGSEquipType_InitComponent {
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -72,7 +65,6 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     }
     self->unk08 = nullptr;
 }
-}   // namespace ns_BGSEquipType_InitComponent
 
 // @f4 0x14013f460
 namespace ns_BGSEquipType_CopyComponent {
@@ -107,7 +99,6 @@ void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* copy)
 }   // namespace ns_BGSEquipType_CopyComponent
 
 // @f4 0x14013f4c0
-namespace ns_BGSEquipType_GetFormAsEquipType {
 struct Form_14013f4c0 {
     char unk00[0x1a];
     unsigned char formType;
@@ -149,7 +140,6 @@ void* fn_14013f4c0(Form_14013f4c0* f) {
     }
     return res;
 }
-}   // namespace ns_BGSEquipType_GetFormAsEquipType
 
 // @f4 0x14013f630
 namespace ns_BGSEquipType_GetEquipSlotForForm {

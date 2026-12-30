@@ -64,7 +64,6 @@ bool FootIKUtils_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_FootIKUtils_lambda_4b841932_operator_call
 
 // @f4 0x140fa1670
-namespace ns_FootIKUtils_SetPositionUsingCastResults {
 struct FootIKUtils_SetPositionUsingCastResults_Point {
     float x;
     float y;
@@ -107,7 +106,6 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
     }
     TESObjectREFR_SetLocationOnReference(this, &point);
 }
-}   // namespace ns_FootIKUtils_SetPositionUsingCastResults
 
 // @f4 0x140fa1710
 namespace ns_FootIKUtils_lambda_00973156_operator_call {
@@ -325,7 +323,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIK
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils
 
 // @f4 0x142ab42f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FootIKUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -333,7 +330,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FootIKUtils
 
 // @f4 0x142ab4300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
@@ -390,7 +386,6 @@ void init_DEG_1_FootIKUtils()
 }   // namespace ns_init_DEG_1_FootIKUtils
 
 // @f4 0x142ab4370
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils {
 extern unsigned char EmptyIdentifierSC_FootIKUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -398,7 +393,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FootIKUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils
 
 // @f4 0x142ab4380
 namespace ns_init_FootIKUtils_WorldFromModelFeedbackGainSC {

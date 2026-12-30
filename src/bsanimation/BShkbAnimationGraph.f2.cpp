@@ -10,7 +10,6 @@
 #include "types/BShkbAnimationGraphSwapData.h"
 
 // @f4 0x141620ec0
-namespace ns_BShkbAnimationGraph_UpdateImpl {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -216,7 +215,6 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
         bFootIKEnabled = arUpdateData.bEnableFootIK && blodBasedFootIKEnable;
     }
 }
-}   // namespace ns_BShkbAnimationGraph_UpdateImpl
 
 // @f4 0x141621b70
 extern "C" void BShkbUtils_GetActiveClips(void* self, float value);

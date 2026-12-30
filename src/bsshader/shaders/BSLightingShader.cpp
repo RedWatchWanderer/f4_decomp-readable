@@ -941,14 +941,12 @@ int BSLightingShader_FindLoadedTechniqueID(int callerValue, int value)
 }
 
 // @f4 0x14289e6e0
-namespace ns_BSLightingShader_IncrementFrameID {
 // inc dword ptr [rcx + 0x150]. // src: reasoned name
 
 void BSLightingShader_IncrementFrameID(void* self, void* a2)
 {
     ++(*(int *)&((fields::BSLightingShader *)self)->uiFrameID);
 }
-}   // namespace ns_BSLightingShader_IncrementFrameID
 
 // @f4 0x14289e6f0
 namespace ns_BSLightingShader_GetTechniqueName {

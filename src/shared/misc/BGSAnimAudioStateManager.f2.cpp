@@ -9,7 +9,6 @@
 #include "types/BSAudioManager.h"
 
 // @f4 0x14016d240
-namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
 // src: PC_PDB_2019 0x14016d240
 // Per-entry update functor from BGSAnimAudioStateManager (anonymous lambda in
 // the original source, written as a named functor here).
@@ -279,4 +278,3 @@ ForEachResult BGSAnimAudioStateManager_lambda_0d39bfce_operator_call::operator()
     }
     return kContinue;
 }
-}   // namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call

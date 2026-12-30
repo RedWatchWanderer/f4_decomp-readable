@@ -17,12 +17,10 @@ void GameScript_SavePatcher_dtor(DispatchObject* self)
 }   // namespace ns_GameScript_SavePatcher_dtor
 
 // @f4 0x141353a90
-namespace ns_GameScript_SavePatcher_PatchStackFrame {
 // Does nothing (an empty override or callback).
 void GameScript_SavePatcher_PatchStackFrame()
 {
 }
-}   // namespace ns_GameScript_SavePatcher_PatchStackFrame
 
 // @f4 0x141353aa0
 namespace ns_GameScript_SavePatcher_scalar_deleting_dtor {

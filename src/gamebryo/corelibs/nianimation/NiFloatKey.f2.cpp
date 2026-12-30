@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x141c2d170
-namespace ns_NiFloatKey_Equal {
 struct Obj
 {
     char pad00[4];
@@ -19,10 +18,8 @@ bool Obj::NiFloatKey_Equal(const Obj* other) const
         return false;
     return value == other->value;
 }
-}   // namespace ns_NiFloatKey_Equal
 
 // @f4 0x141c2d1d0
-namespace ns_NiFloatKey_GenInterp {
 // src: PC_PDB_2019 0x141c2d1d0
 
 class NiAnimationKey {
@@ -89,10 +86,8 @@ float NiFloatKey::GenInterp(float fTime, NiFloatKey* pkKeys, NiAnimationKey::Key
 	uiLastIdx = uiLast;
 	return fResult;
 }
-}   // namespace ns_NiFloatKey_GenInterp
 
 // @f4 0x141c2d3a0
-namespace ns_NiFloatKey_GenInterpDefault {
 struct KeyF { float time; float value; };
 float NiFloatKey_GenInterp(unsigned lo, const char* table, int a, unsigned count, unsigned* tmp, uint8_t stride);
 extern float NiFloatKey_ms_fDefault;
@@ -112,4 +107,3 @@ float NiFloatKey_GenInterpDefault(float t, const char* table, int a, unsigned co
     }
     return NiFloatKey_ms_fDefault;
 }
-}   // namespace ns_NiFloatKey_GenInterpDefault

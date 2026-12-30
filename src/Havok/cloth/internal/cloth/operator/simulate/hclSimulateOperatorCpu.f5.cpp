@@ -7,7 +7,6 @@
 
 // @f4 0x141ebda30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclSimulateOperator_executeCpu {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
@@ -313,5 +312,4 @@ hkResult hclSimulateOperator::executeCpu(hclClothInstance* clothInstance, float 
         _updateNormalsCpu(sim);
     return HK_SUCCESS;
 }
-}   // namespace ns_hclSimulateOperator_executeCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -11,7 +11,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("REFR_SLOT")
 #pragma push_macro("REFR_TEN_SLOTS")
-namespace ns_TESObjectREFR_GetLinearVelocity {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR
 
@@ -87,7 +86,6 @@ void TESObjectREFR::GetLinearVelocity(NiPoint3& arVelocity) const
         }
     }
 }
-}   // namespace ns_TESObjectREFR_GetLinearVelocity
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("REFR_SLOT")
 #pragma pop_macro("REFR_TEN_SLOTS")

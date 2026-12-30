@@ -40,7 +40,6 @@ int RegisterExitDestructor_std_System_error_category()
 }
 
 // @f4 0x142af28a0
-namespace ns_init_std_num_put_id_char_NiParticlePCH {
 namespace std
 {
     class locale
@@ -68,7 +67,6 @@ void init_std_num_put_id_wchar_t_NiParticlePCH()
 {
     new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_char_NiParticlePCH
 
 // @f4 0x142af28c0
 extern float DEG_1_NiParticlePCH;

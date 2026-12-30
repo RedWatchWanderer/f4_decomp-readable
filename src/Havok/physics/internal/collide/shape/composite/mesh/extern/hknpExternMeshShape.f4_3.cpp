@@ -4,7 +4,6 @@
 #include "types/hknpExternMeshShapeGeometry.h"
 
 // @f4 0x14165d250
-namespace ns_hknpExternMeshShape_buildBoundingVolume {
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
     struct MetricData {
@@ -207,4 +206,3 @@ hknpExternMeshShape::buildBoundingVolume(const hknpExternMeshShapeGeometry *geom
         data->m_buildContext = new hknpExternMeshShapeBuildContext;
     return data;
 }
-}   // namespace ns_hknpExternMeshShape_buildBoundingVolume

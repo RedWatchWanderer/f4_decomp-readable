@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x142674cc0
-namespace ns_bnet_impl_JsonBuilder_LevelData_ctor {
 // A 32-bit value at +0x0 with a flag at +0x4.
 struct IntAndFlag
 {
@@ -22,4 +21,3 @@ IntAndFlag* IntAndFlag::bnet_impl_JsonBuilder_LevelData_ctor(int a_value)
 	m_flag = false;
 	return this;
 }
-}   // namespace ns_bnet_impl_JsonBuilder_LevelData_ctor

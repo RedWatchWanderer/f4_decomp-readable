@@ -9,7 +9,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x140ae5770
-namespace ns_XPChangeData_ctor {
 struct Params
 {
     uint32_t id;
@@ -26,4 +25,3 @@ Params* XPChangeData_ctor(Params* self, uint32_t id, float a, float b, uint8_t f
     self->flag = flag;
     return self;
 }
-}   // namespace ns_XPChangeData_ctor

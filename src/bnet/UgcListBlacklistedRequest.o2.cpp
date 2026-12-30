@@ -5,7 +5,6 @@
 #include <algorithm>
 
 // @f4 0x14263b510
-namespace ns_bnet_UgcListBlacklistedRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,4 +30,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcListBlacklistedRequest_dtor

@@ -8,7 +8,6 @@
 #include "shared/HandleManager.h"
 
 // @f4 0x140027bb0
-namespace ns_BGSProcedureStayAwayExecState_ProcessHigh {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -193,4 +192,3 @@ void BGSProcedureStayAwayExecState::ProcessHigh(BGSProcessContext& arContext)
         pActor->InitiateNewFlee(pavoidRef, fStayAwayDist + fAIStayAwayHysteresis.uValue.f, fDestinationRadius,
             fAvoidNodeRadius, bQuiet, bFaceTarget);
 }
-}   // namespace ns_BGSProcedureStayAwayExecState_ProcessHigh

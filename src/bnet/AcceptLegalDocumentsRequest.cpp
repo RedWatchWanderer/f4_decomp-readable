@@ -222,7 +222,6 @@ bnet::CallbackOwner bnet::AcceptRequest::bnet_AcceptLegalDocumentsRequest_ApplyR
 }   // namespace ns_bnet_AcceptLegalDocumentsRequest_ApplyResponse
 
 // @f4 0x14264cd40
-namespace ns_bnet_AcceptLegalDocumentsRequest_GetAdditionalInfo {
 struct LegalDocResponse {
   char pad0[0x248];
   char additionalInfo[1];
@@ -260,4 +259,3 @@ const char *bnet_AcceptLegalDocumentsRequest_GetAdditionalInfo(const AcceptLegal
   }
   return bnet_BaseHttpRequest_GetAdditionalInfo(self, statusCode, errorCode);
 }
-}   // namespace ns_bnet_AcceptLegalDocumentsRequest_GetAdditionalInfo

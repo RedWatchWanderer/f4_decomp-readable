@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c7fe60
-namespace ns_NiParticleInfo_IsEqual {
 // One entry of the particle data array of a NiPSysData object: six floats followed by two
 // 16-bit values, laid out as the save/load code for the same array writes them.
 // src: RTTI (the only caller is a NiPSysData virtual, which walks this array)
@@ -23,4 +22,3 @@ bool NiParticleInfo_IsEqual(const NiParticleInfo& lhs, const NiParticleInfo& rhs
            lhs.m_fAge == rhs.m_fAge && lhs.m_fLifeSpan == rhs.m_fLifeSpan && lhs.m_fLastUpdate == rhs.m_fLastUpdate &&
            lhs.m_usGeneration == rhs.m_usGeneration && lhs.m_usCode == rhs.m_usCode;
 }
-}   // namespace ns_NiParticleInfo_IsEqual

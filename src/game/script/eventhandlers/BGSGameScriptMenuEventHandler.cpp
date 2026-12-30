@@ -1636,7 +1636,6 @@ bool BGSGameScriptMenuEventHandler_lambda_fe3797e5_operator_call(Context* self, 
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_fe3797e5_operator_call
 
 // @f4 0x1413386b0
-namespace ns_BGSGameScriptMenuEventHandler_lambda_4cddb4c3_operator_call {
 extern "C" {
     extern const char str_Object_with_save_ID_0x_016I64X_is_missin_9[];
     extern const char str_empty[];
@@ -1659,7 +1658,6 @@ void FormatLabel(void*** a, void* dst) {
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_9, **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
-}   // namespace ns_BGSGameScriptMenuEventHandler_lambda_4cddb4c3_operator_call
 
 // @f4 0x141338750
 namespace ns_BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call {
@@ -2045,7 +2043,6 @@ namespace GameScript
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141338cb0
-namespace ns_BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call {
 uint64_t BSStorage_ReadString_BSFixedString(uint64_t, uint64_t, uint8_t);
 
 bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t self, uint64_t arString)
@@ -2054,7 +2051,6 @@ bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t self, 
     const uint64_t callResult1 = BSStorage_ReadString_BSFixedString(value1, arString, 1);
     return static_cast<uint32_t>(callResult1) == 0;
 }
-}   // namespace ns_BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call
 
 // @f4 0x141338d10
 namespace ns_BGSGameScriptMenuEventHandler_lambda_d1eaaa89_operator_call {
@@ -6224,7 +6220,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_GetErrorMsg(Self* 
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_GetErrorMsg
 
 // @f4 0x14133e2d0
-namespace ns_BSTScatterTableKernel_GetNewEntry_EventRegistrationObjectList {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -6259,7 +6254,6 @@ BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSm
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_EventRegistrationObjectList
 
 // @f4 0x14133e3c0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList {
@@ -7181,12 +7175,10 @@ void std_Func_impl_Do_call_lambda_756bd238(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_756bd238
 
 // @f4 0x14133f680
-namespace ns_std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler {
 void* std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler
 
 // @f4 0x14133f690
 void* std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler_2(void* value)
@@ -7195,36 +7187,28 @@ void* std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler_2(vo
 }
 
 // @f4 0x14133f6a0
-namespace ns_std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler {
 void* std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler
 
 // @f4 0x14133f6b0
-namespace ns_std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler_2 {
 void* std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler_2
 
 // @f4 0x14133f6c0
-namespace ns_std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler {
 void* std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler
 
 // @f4 0x14133f6d0
-namespace ns_std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler_2 {
 void* std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_756bd238_0_Get_BGSGameScriptMenuEventHandler_2
 
 // @f4 0x14133f6e0
 namespace ns_std_Func_impl_Get_lambda_3f5623e4 {
@@ -7317,7 +7301,6 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_3f5623e4
 
 // @f4 0x14133f7a0
-namespace ns_std_Func_impl_Move_lambda_55872eda {
 // src: RTTI -- std::_Func_impl<lambda_55872eda7971030057a292dfb64e1621,
 // BSTThreadScrapSTLAllocator, ...>::_Copy, virtual function slot 1.
 extern "C" {
@@ -7356,7 +7339,6 @@ FuncImpl* FuncImpl_Copy(FuncImpl* self, FuncImpl* where)
     (void)scratch;
     return where;
 }
-}   // namespace ns_std_Func_impl_Move_lambda_55872eda
 
 // @f4 0x14133f820
 namespace ns_std_Func_impl_Move_lambda_756bd238 {
@@ -7413,7 +7395,6 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_756bd238
 
 // @f4 0x14133f8b0
-namespace ns_std_Func_impl_Target_type_lambda_3f5623e4 {
 // src: reasoned name
 
 extern unsigned char lambda_3f5623e4_RTTI_Type_Descriptor[];
@@ -7422,10 +7403,8 @@ void* std_Func_impl_Target_type_lambda_3f5623e4()
 {
     return lambda_3f5623e4_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_3f5623e4
 
 // @f4 0x14133f8c0
-namespace ns_std_Func_impl_Target_type_lambda_55872eda {
 // src: reasoned name
 
 extern unsigned char lambda_55872eda_RTTI_Type_Descriptor[];
@@ -7434,10 +7413,8 @@ void* std_Func_impl_Target_type_lambda_55872eda()
 {
     return lambda_55872eda_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_55872eda
 
 // @f4 0x14133f8d0
-namespace ns_std_Func_impl_Target_type_lambda_756bd238 {
 // src: reasoned name
 
 extern unsigned char lambda_756bd238_RTTI_Type_Descriptor[];
@@ -7446,7 +7423,6 @@ void* std_Func_impl_Target_type_lambda_756bd238()
 {
     return lambda_756bd238_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_756bd238
 
 // @f4 0x14133f8e0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_3f5623e4 {
@@ -7599,7 +7575,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_756bd238(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_756bd238
 
 // @f4 0x142ad3c70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSGameScriptMenuEventHandler {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -7612,7 +7587,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSGameScriptMenuEventHandler
 
 // @f4 0x142ad3cc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptMenuEventHandler {
@@ -7646,7 +7620,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEvent
 }
 
 // @f4 0x142ad3cf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptMenuEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptMenuEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7654,7 +7627,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptMenuEventHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptMenuEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptMenuEventHandler
 
 // @f4 0x142ad3d00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptMenuEventHandler {

@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141cd4150
-namespace ns_SinglePrecision_Eigen_QLAlgorithm {
 struct EigenSystem3 {
     float vectors[3][3];
     float diagonal[3];
@@ -71,10 +70,8 @@ bool SinglePrecision_Eigen_QLAlgorithm(EigenSystem3* system)
     }
     return true;
 }
-}   // namespace ns_SinglePrecision_Eigen_QLAlgorithm
 
 // @f4 0x141cd4530
-namespace ns_SinglePrecision_Eigen_Tridiagonal {
 namespace SinglePrecision {
 
 typedef struct  // src: PDB 1.10.155
@@ -140,4 +137,3 @@ void Eigen::Tridiagonal()
 }
 
 }  // namespace SinglePrecision
-}   // namespace ns_SinglePrecision_Eigen_Tridiagonal

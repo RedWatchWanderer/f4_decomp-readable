@@ -56,7 +56,6 @@ EntryBase* BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase* apThis, Object
 }   // namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB
 
 // @f4 0x141b6cff0
-namespace ns_BSResource_EntryBase_ctor_uint {
 struct AtomicValue {
     volatile uint32_t value;
 
@@ -86,7 +85,6 @@ Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* src, uint32_t
     dest->data = 0;
     return dest;
 }
-}   // namespace ns_BSResource_EntryBase_ctor_uint
 
 // @f4 0x141b6d030
 namespace ns_BSResource_EntryBase_dtor {
@@ -1655,7 +1653,6 @@ bool IEntryDBThreadData_DefaultWaitHandleCB()
 }
 
 // @f4 0x141b6e790
-namespace ns_BSResourceEntryDB_lambda_11bd7638_ctor {
 class StandIn {
 public:
     void* ptr1;
@@ -1671,7 +1668,6 @@ void* BSResourceEntryDB_lambda_11bd7638_ctor(void* rcx, void* rdx, void* r8, voi
     obj->ptr3 = r9;
     return rcx;
 }
-}   // namespace ns_BSResourceEntryDB_lambda_11bd7638_ctor
 
 // @f4 0x141b6e7b0
 namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call {
@@ -1873,7 +1869,6 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_scalar_deleting_dtor
 
 // @f4 0x141b6ead0
-namespace ns_BSResource_Location_CreateStream {
 // Resource entry database interface; only the queried virtual slot is modelled.
 class BSResourceEntryDB {
 public:
@@ -1890,7 +1885,6 @@ int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* key, unsigned 
         return db->Query(key, mode, &found, flag, value);
     return 2;
 }
-}   // namespace ns_BSResource_Location_CreateStream
 
 // @f4 0x141b6eb10
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join {

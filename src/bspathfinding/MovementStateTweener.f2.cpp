@@ -6,7 +6,6 @@
 #include <DirectXMath.h>
 
 // @f4 0x14254ddb0
-namespace ns_MovementStateTweener_DoGetMovementSpeed {
 __declspec(align(16)) struct NiPoint3A
 {
     float x;
@@ -78,4 +77,3 @@ float MovementStateFollowPath::MovementStateTweener_DoGetMovementSpeed() const
     void* p0 = *(void**)((uint8_t*)this - 8);
     return (*(float (**)(void*))(*(uint64_t*)p0 + 0x28))(p0);
 }
-}   // namespace ns_MovementStateTweener_DoGetMovementSpeed

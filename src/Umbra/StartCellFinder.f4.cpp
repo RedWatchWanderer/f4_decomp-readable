@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x142916830
-namespace ns_Umbra_StartCellFinder_processStartTile {
 namespace Umbra
 {
     class KDTree
@@ -134,4 +133,3 @@ bool UmbraQueryRunner::QueryKDTree(uint32_t auiCellIndex, uint32_t auiObjectInde
 
     return false;
 }
-}   // namespace ns_Umbra_StartCellFinder_processStartTile

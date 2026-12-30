@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f89770
-namespace ns_hclObjectSpaceSkinOperator_dtor {
 // Reference: FNV array cleanup template and local task-0826 matched helper. Target RTTI and member teardown sequence independently verified.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
@@ -15,4 +14,3 @@ struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28,fie
 struct Member {void* field0;void hclObjectSpaceDeformer_dtor();};
 struct hclObjectSpaceSkinOperator:hclOperator {Array<Entry> entries;Array<unsigned short> indices;void* field40;Member member48;virtual ~hclObjectSpaceSkinOperator();};
 hclObjectSpaceSkinOperator::~hclObjectSpaceSkinOperator(){member48.hclObjectSpaceDeformer_dtor();indices.Clear(hkContainerHeapAllocator_s_alloc);entries.Clear(hkContainerHeapAllocator_s_alloc);}
-}   // namespace ns_hclObjectSpaceSkinOperator_dtor

@@ -130,7 +130,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Color_ConvertRGBToHSI
 
 // @f4 0x142365f40
-namespace ns_Scaleform_Render_Color_GetHSI_int {
 struct Local20;
 struct Local18;
 struct Local10;
@@ -186,7 +185,6 @@ void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* apArg1, A
 	apArg2->u0 = (int)v2;
 	apArg3->u0 = (int)v1;
 }
-}   // namespace ns_Scaleform_Render_Color_GetHSI_int
 
 // @f4 0x142365fb0
 namespace ns_Scaleform_Render_Color_GetHSI_float {

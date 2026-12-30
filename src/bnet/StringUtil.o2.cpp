@@ -9,7 +9,6 @@
 #include <memory>
 
 // @f4 0x142609350
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_512 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x142609350
 struct LocalFixedString {
@@ -65,4 +64,3 @@ size_t bnet_impl_StringUtil_UTF16toUTF8_512(const char* const pSrc, size_t lengt
     }
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_512

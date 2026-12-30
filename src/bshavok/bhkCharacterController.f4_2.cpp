@@ -8,7 +8,6 @@
 // @f4 0x141d9ab20
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_bhkCharacterController_CheckInsideOfObject {
 class hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
 #define g_vectorfConstants g_vectorfConstants_2
@@ -384,6 +383,5 @@ bool bhkCharacterController::CheckInsideOfObject() {
   }
   return inside;
 }
-}   // namespace ns_bhkCharacterController_CheckInsideOfObject
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1426af8c0
-namespace ns_bnet_UgcConverter_ConvertUploadDetails {
 struct JsonObject;
 struct EscapedStringView {
     const char *data;
@@ -94,4 +93,3 @@ void bnet_UgcConverter_ConvertUploadDetails(const JsonObject *object, Upload *up
     }
     *result = 0;
 }
-}   // namespace ns_bnet_UgcConverter_ConvertUploadDetails

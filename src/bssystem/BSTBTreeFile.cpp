@@ -811,7 +811,6 @@ void BSBTreeFile_PageInfoTable_RemoveFromTable(HashSlotTable* self, HashKey* key
 }   // namespace ns_BSBTreeFile_PageInfoTable_RemoveFromTable
 
 // @f4 0x141b59d90
-namespace ns_BSBTreeFile_MemoryPager_ctor {
 // A small record whose first field is a 32-bit value.
 struct Record
 {
@@ -824,7 +823,6 @@ Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned
     self->value = value;
     return self;
 }
-}   // namespace ns_BSBTreeFile_MemoryPager_ctor
 
 // @f4 0x141b59da0
 // Does nothing (an empty override or callback).

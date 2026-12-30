@@ -80,7 +80,6 @@ int hkString_sprintf(char* buffer, const char* format, ...)
 }
 
 // @f4 0x141654840
-namespace ns_hkString_strCmp {
 // addr: 0x141654840
 // src: reasoned name
 
@@ -88,15 +87,12 @@ int hkString_strCmp(const char* a, const char* b)
 {
     return strcmp(a, b);
 }
-}   // namespace ns_hkString_strCmp
 
 // @f4 0x141654870
-namespace ns_hkString_strNcmp {
 int hkString_strNcmp(const char* a, const char* b, uint32_t count)
 {
     return strncmp(a, b, count);
 }
-}   // namespace ns_hkString_strNcmp
 
 // @f4 0x141654880
 namespace ns_hkString_strCasecmp {
@@ -287,7 +283,6 @@ float hkString_atof(const char* object)
 }   // namespace ns_hkString_atof
 
 // @f4 0x141654af0
-namespace ns_hkString_strStr {
 extern void (*imp_strstr)(void);
 
 void hkString_strStr(void)
@@ -295,7 +290,6 @@ void hkString_strStr(void)
     imp_strstr();
     return;
 }
-}   // namespace ns_hkString_strStr
 
 // @f4 0x141654b00
 namespace ns_hkString_findAllOccurrences {
@@ -415,7 +409,6 @@ void hkString_strRchr(void)
 }   // namespace ns_hkString_strRchr
 
 // @f4 0x141654c10
-namespace ns_hkString_beginsWith {
 bool* hkString_beginsWith(bool* result, const char* a, const char* b)
 {
     const char* end = b;
@@ -434,7 +427,6 @@ bool* hkString_beginsWith(bool* result, const char* a, const char* b)
     *result = equal;
     return result;
 }
-}   // namespace ns_hkString_beginsWith
 
 // @f4 0x141654c50
 namespace ns_hkString_beginsWithCase {
@@ -670,7 +662,6 @@ char* hkString_strLwr(char* text)
 }
 
 // @f4 0x141655060
-namespace ns_hkString_strUpr {
 uint8_t hkString_toUpper(uint8_t character);
 
 char* hkString_strUpr(char* text)
@@ -686,7 +677,6 @@ char* hkString_strUpr(char* text)
     }
     return original;
 }
-}   // namespace ns_hkString_strUpr
 
 // @f4 0x1416550a0
 namespace ns_hkString_memCpy {

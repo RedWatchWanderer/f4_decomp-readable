@@ -777,7 +777,6 @@ bool TESFile::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub(
 }   // namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub
 
 // @f4 0x1413f1ee0
-namespace ns_BSScript_NativeFunction2_HasStub_TESImageSpaceModifier {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -789,7 +788,6 @@ bool BSScript_NativeFunction2_HasStub_TESImageSpaceModifier(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_TESImageSpaceModifier
 
 // @f4 0x1413f1ef0
 namespace ns_BSScript_SelfTraits_TESImageSpaceModifier_IsValid {
@@ -1039,7 +1037,6 @@ bool BSScript::NativeFunction2<TESImageSpaceModifier, void, TESImageSpaceModifie
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESImageSpaceModifier
 
 // @f4 0x1413f20f0
-namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo(uint64_t* out, void* obj)
@@ -1064,7 +1061,6 @@ uint64_t* BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo(uint64_t* out, voi
     }
     return out;
 }
-}   // namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo
 
 // @f4 0x1413f2170
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_TypeMatches {

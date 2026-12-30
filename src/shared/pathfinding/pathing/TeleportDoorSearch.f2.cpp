@@ -68,7 +68,6 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
 }
 
 // @f4 0x14077f100
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep {
 struct Node {
     float f00;
     float f04;
@@ -172,4 +171,3 @@ bool SearchCtx::AdvanceSearch() {
     curNode = next;
     return false;
 }
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep

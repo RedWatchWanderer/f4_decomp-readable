@@ -5,7 +5,6 @@
 #include <vector>
 
 // @f4 0x142693240
-namespace ns_bnet_CMS_ListMessagesRequest_ctor {
 extern const char str_application_json[];
 extern const char str_cms_message[];
 extern const unsigned char bnet_CMS_ListMessagesRequest_vftable[];
@@ -59,10 +58,8 @@ CmsListMessagesRequest::CmsListMessagesRequest(void* info, int platform,
     bnet_impl_JsonBuilder_AddKeyValue_char(j, str_cms_lang, lang);
     bnet_impl_JsonBuilder_ObjectEnd(j);
 }
-}   // namespace ns_bnet_CMS_ListMessagesRequest_ctor
 
 // @f4 0x142693900
-namespace ns_bnet_CMS_ListMessagesRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -88,4 +85,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_CMS_ListMessagesRequest_dtor

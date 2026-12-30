@@ -4,7 +4,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c2760
-namespace ns_bnet_SessionAnonymousAccountCreateRequest_ctor {
 // src: RTTI (??_7SessionAnonymousAccountCreateRequest@bnet@@6B@) + the "/create-anonymous-account" string.
 // Builds the HTTP request that creates an anonymous Bethesda.net account: the JSON body carries the session's
 // language and, when the session has one, its client id.
@@ -70,10 +69,8 @@ namespace bnet
         bnet_impl_JsonBuilder_ObjectEnd(&Body());
     }
 }
-}   // namespace ns_bnet_SessionAnonymousAccountCreateRequest_ctor
 
 // @f4 0x1426c2830
-namespace ns_bnet_SessionAnonymousAccountCreateRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -99,4 +96,3 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_SessionAnonymousAccountCreateRequest_dtor

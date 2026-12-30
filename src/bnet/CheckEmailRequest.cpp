@@ -32,7 +32,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_CheckEmailRequest_dtor
 
 // @f4 0x14265e8b0
-namespace ns_bnet_CheckEmailRequest_ApplyResponse {
 struct HttpResp
 {
     int uiUnknown00; // meaning unknown
@@ -196,4 +195,3 @@ bnet::CallbackOwner bnet::CheckEmailRequest::HandleResponse(HttpResp& response, 
     callbackOwner.pObject->result = (BNetError)0;
     return static_cast<UniquePtr<ResendVerificationCallback>&&>(callbackOwner);
 }
-}   // namespace ns_bnet_CheckEmailRequest_ApplyResponse

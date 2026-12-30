@@ -72,7 +72,6 @@ bool ValueModifierEffect_ShouldModifyOnUpdate(AbsorbEffect* self)
 }   // namespace ns_ValueModifierEffect_ShouldModifyOnUpdate
 
 // @f4 0x140c8af50
-namespace ns_ValueModifierEffect_ModifyOnFinish {
 class ActorValueInfo;
 
 enum ACTOR_VALUE_MODIFIER {
@@ -217,10 +216,8 @@ void ValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float
         }
     }
 }
-}   // namespace ns_ValueModifierEffect_ModifyOnFinish
 
 // @f4 0x140c8b680
-namespace ns_ValueModifierEffect_GetCustomSkillUseMagnitudeMultiplier {
 // addr: 0x140c8b680
 // src: PC_PDB_2019 0x140c8b680
 // src: public symbol name, PC_PDB_2019 0x140c8b680
@@ -300,4 +297,3 @@ float LocalValueModifierEffect::ValueModifierEffect_GetCustomSkillUseMagnitudeMu
     }
     return result;
 }
-}   // namespace ns_ValueModifierEffect_GetCustomSkillUseMagnitudeMultiplier

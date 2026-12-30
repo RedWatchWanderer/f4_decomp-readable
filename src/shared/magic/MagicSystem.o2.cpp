@@ -34,7 +34,6 @@ uint32_t MagicSystem_GetShowMagicStats()
 }   // namespace ns_MagicSystem_GetShowMagicStats
 
 // @f4 0x14007b8c0
-namespace ns_MagicSystem_GetMagicFailureSound {
 struct SharedMagicDefaults;
 extern SharedMagicDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
@@ -48,30 +47,24 @@ TESForm* SelectDefaultMagicForm(uint32_t category)
         return form;
     return 0;
 }
-}   // namespace ns_MagicSystem_GetMagicFailureSound
 
 // @f4 0x14007b900
-namespace ns_MagicSystem_GetInvisibilityMaxRefraction {
 extern float fInvisibilityMaxRefraction_uValue_str;
 
 float MagicSystem_GetInvisibilityMaxRefraction()
 {
     return fInvisibilityMaxRefraction_uValue_str;
 }
-}   // namespace ns_MagicSystem_GetInvisibilityMaxRefraction
 
 // @f4 0x14007b910
-namespace ns_MagicSystem_GetInvisibilityMinRefraction {
 extern float fInvisibilityMinRefraction_uValue_str;
 
 float MagicSystem_GetInvisibilityMinRefraction()
 {
     return fInvisibilityMinRefraction_uValue_str;
 }
-}   // namespace ns_MagicSystem_GetInvisibilityMinRefraction
 
 // @f4 0x14007b920
-namespace ns_MagicSystem_GetProjectileDistance {
 extern "C" float fMagicBallOptimalDistance_uValue_str, fMagicBallMaximumDistance_uValue_str, fMagicBoltOptimalDistance_uValue_str, fMagicBoltMaximumDistance_uValue_str;
 extern "C" float fMagicSprayOptimalDistance_uValue_str, fMagicSprayMaximumDistance_uValue_str, fMagicFogOptimalDistance_uValue_str, fMagicFogMaximumDistance_uValue_str;
 
@@ -86,7 +79,6 @@ void MagicSystem_GetProjectileDistance(int mode, float* a, float* b)
     default: *a = fMagicBallOptimalDistance_uValue_str; *b = fMagicBallMaximumDistance_uValue_str; break;
     }
 }
-}   // namespace ns_MagicSystem_GetProjectileDistance
 
 // @f4 0x14007b9b0
 namespace ns_MagicSystem_GetMagicNodeName {
@@ -121,7 +113,6 @@ const char* GetCastingSourceName(int source)
 }
 
 // @f4 0x14007ba10
-namespace ns_MagicSystem_GetWardStateName {
 extern const char* const pWardStateNames[];
 
 // src: the table contains the names None, Absorb, Break.
@@ -131,10 +122,8 @@ const char* GetWardStateName(int state)
         return pWardStateNames[state];
     return "unknown";
 }
-}   // namespace ns_MagicSystem_GetWardStateName
 
 // @f4 0x14007ba40
-namespace ns_MagicSystem_CheckBoundItemEffects {
 struct Inner7040 { char pad[0x70]; unsigned int flags; };
 struct Obj7040 { char pad[0x10]; Inner7040* inner; };
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
@@ -142,17 +131,14 @@ bool MagicSystem_CheckBoundItemEffects(Obj7040* a, Obj7040* b)
 {
     return a && b && bit18(a->inner->flags) && bit18(b->inner->flags);
 }
-}   // namespace ns_MagicSystem_CheckBoundItemEffects
 
 // @f4 0x14007ba80
-namespace ns_MagicSystem_GetMagicCasterTargetUpdateInterval {
 extern float fMagicCasterTargetUpdateInterval_uValue_str;
 
 float MagicSystem_GetMagicCasterTargetUpdateInterval()
 {
     return fMagicCasterTargetUpdateInterval_uValue_str;
 }
-}   // namespace ns_MagicSystem_GetMagicCasterTargetUpdateInterval
 
 // @f4 0x14007ba90
 namespace ns_MagicSystem_GetCannotCastString {
@@ -187,7 +173,6 @@ void* MagicSystem_GetCannotCastString(int idx)
 }   // namespace ns_MagicSystem_GetCannotCastString
 
 // @f4 0x14007bb40
-namespace ns_MagicSystem_RegisterNoCastReason {
 extern "C" {
 extern BSTArrayHeapAllocator EffectNoCastReasonsA;
 extern BSTArrayBase EffectNoCastReasonsA_iSize;
@@ -205,7 +190,6 @@ uint32_t AppendPointerAndGetId(void* value)
     }
     return index + 100;
 }
-}   // namespace ns_MagicSystem_RegisterNoCastReason
 
 // @f4 0x14007bbd0
 namespace ns_MagicSystem_lambda_3917b636_operator_call {
@@ -244,7 +228,6 @@ bool MagicSystem_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_MagicSystem_lambda_4b841932_operator_call
 
 // @f4 0x14007bc90
-namespace ns_MagicSystem_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -268,10 +251,8 @@ int MagicSystem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_MagicSystem_lambda_b4f61d57_operator_call
 
 // @f4 0x14007bcf0
-namespace ns_MagicSystem_lambda_8070c6ed_operator_call {
 struct S { uint8_t* flag; void* obj; };
 int MagicSystem_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
@@ -283,17 +264,14 @@ int MagicSystem_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     }
     return 1;
 }
-}   // namespace ns_MagicSystem_lambda_8070c6ed_operator_call
 
 // @f4 0x14007bd40
-namespace ns_MagicSystem_MagicSkillToSchool {
 // mov eax, 5. // src: reasoned name
 
 int MagicSystem_MagicSkillToSchool(void)
 {
     return 5;
 }
-}   // namespace ns_MagicSystem_MagicSkillToSchool
 
 // @f4 0x14007bd50
 namespace ns_MagicSystem_GetMagicItemDescription {
@@ -335,13 +313,11 @@ extern "C" void MagicSystem_GetMagicItemDescription(DescriptionBuffer* descripti
 }   // namespace ns_MagicSystem_GetMagicItemDescription
 
 // @f4 0x14007bdb0
-namespace ns_MagicSystem_CheckEffectFlares {
 // Returns zero.
 int MagicSystem_CheckEffectFlares()
 {
     return 0;
 }
-}   // namespace ns_MagicSystem_CheckEffectFlares
 
 // @f4 0x14007bdc0
 uint32_t MagicSystem_CheckEffectTriggersFlare()
@@ -350,12 +326,9 @@ uint32_t MagicSystem_CheckEffectTriggersFlare()
 }
 
 // @f4 0x14007bdd0
-namespace ns_MagicSystem_lambda_37dac662_ctor {
 void* MagicSystem_lambda_37dac662_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_MagicSystem_lambda_37dac662_ctor
 
 // @f4 0x14007bde0
-namespace ns_MagicSystem_lambda_37dac662_operator_call {
 // Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
 
 int CompareNested(void* self, void* other)
@@ -364,17 +337,14 @@ int CompareNested(void* self, void* other)
     p = *(void**)p;
     return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
 }
-}   // namespace ns_MagicSystem_lambda_37dac662_operator_call
 
 // @f4 0x14007be00
-namespace ns_MagicSystem_lambda_ad1cfdba_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MagicSystem_lambda_ad1cfdba_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_MagicSystem_lambda_ad1cfdba_ctor
 
 // @f4 0x14007be10
 namespace ns_MagicSystem_lambda_ad1cfdba_operator_call {
@@ -741,7 +711,6 @@ MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_dtor(M
 #pragma pop_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 
 // @f4 0x14007c5e0
-namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -761,7 +730,6 @@ uint32_t BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Add(PointerArray* array,
     }
     return index;
 }
-}   // namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Add
 
 // @f4 0x14007c640
 namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_AddUninitialized {
@@ -808,7 +776,6 @@ void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x14007c6c0
-namespace ns_BGSEquipSlot_QConditionActorValue {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -824,7 +791,6 @@ struct UnkObject {
 void* BGSEquipSlot_QConditionActorValue(UnkObject* self) {
     return self->unk40;
 }
-}   // namespace ns_BGSEquipSlot_QConditionActorValue
 
 // @f4 0x14007c6d0
 namespace ns_FixedStrings_QHeadMagicNode {
@@ -851,16 +817,13 @@ void* FixedStrings_QLeftMagicNode()
 }   // namespace ns_FixedStrings_QLeftMagicNode
 
 // @f4 0x14007c6f0
-namespace ns_BGSEquipSlot_QParentCount {
 // Returns the 32-bit field at offset 0x30 of the object.
 int BGSEquipSlot_QParentCount(int* object)
 {
     return object[12];
 }
-}   // namespace ns_BGSEquipSlot_QParentCount
 
 // @f4 0x14007c700
-namespace ns_BGSEquipSlot_QParentsOptional {
 struct Object
 {
     uint32_t BGSEquipSlot_QParentsOptional() const;
@@ -875,7 +838,6 @@ uint32_t Object::BGSEquipSlot_QParentsOptional() const
 {
     return flag;
 }
-}   // namespace ns_BGSEquipSlot_QParentsOptional
 
 // @f4 0x14007c710
 namespace ns_FixedStrings_QRightMagicNode {
@@ -890,7 +852,6 @@ void* FixedStrings_QRightMagicNode()
 }   // namespace ns_FixedStrings_QRightMagicNode
 
 // @f4 0x14007c720
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
     void* unk00;       // +0x00
@@ -907,10 +868,8 @@ void* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin
 
 // @f4 0x14007c740
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end {
 struct S740 { void** data; char pad[8]; uint32_t count; };
 
 void** BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end(S740* self, void** out)
@@ -920,7 +879,6 @@ void** BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end(S740* self, void** out)
     *out = self->data + n;
     return out;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end
 
 // @f4 0x1429a4400
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicSystem {
@@ -943,14 +901,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicS
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicSystem
 
 // @f4 0x1429a4430
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicSystem {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicSystem(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicSystem
 
 // @f4 0x1429a4440
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem {
@@ -1031,7 +987,6 @@ void init_EffectNoCastReasonsA()
 }   // namespace ns_init_EffectNoCastReasonsA
 
 // @f4 0x1429a44e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicSystem {
 extern unsigned char EmptyIdentifierSC_MagicSystem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1039,7 +994,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicSystem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicSystem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicSystem
 
 // @f4 0x1429a44f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicSystem {

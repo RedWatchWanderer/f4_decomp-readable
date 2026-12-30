@@ -6,7 +6,6 @@
 
 // @f4 0x141a95130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkDisplaySerializeIStream_readDisplayGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: RTTI
@@ -344,5 +343,4 @@ void hkDisplaySerializeIStream::readDisplayGeometry(hkDisplayGeometry*& dg)
     }
     }
 }
-}   // namespace ns_hkDisplaySerializeIStream_readDisplayGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

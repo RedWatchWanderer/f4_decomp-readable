@@ -2261,7 +2261,6 @@ unsigned int IndexForMatch(
 }   // namespace ns_IndexForMatch
 
 // @f4 0x140d169a0
-namespace ns_BSTScatterTableBase_KillTable_BGSCreatedObjectManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2300,7 +2299,6 @@ void BSTScatterTableBase_KillTable_BGSCreatedObjectManager(uint8_t* self, void (
     *reinterpret_cast<uint32_t*>(self + 8) = cap;
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSCreatedObjectManager
 
 // @f4 0x140d16a60
 namespace ns_BSTScatterTableBase_KillTable_MagicItem_BSTSetKeyValuePolicy {
@@ -3501,13 +3499,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCreatedObjectManager_2(
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCreatedObjectManager_2
 
 // @f4 0x140d18310
-namespace ns_BSTScatterTableKernel_HashToEntry_MagicItem {
 void *BSTScatterTableKernel_HashToEntry_MagicItem(const void *object, void *base, uint32_t mask) {
   const char *bytes = static_cast<const char *>(object);
   uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & mask;
   return static_cast<char *>(base) + index * 16;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_MagicItem
 
 // @f4 0x140d18330
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager {
@@ -3519,13 +3515,11 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager(unsigned 
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager
 
 // @f4 0x140d18340
-namespace ns_BSTScatterTableKernel_HashToIndex_MagicItem {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_MagicItem(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_MagicItem
 
 // @f4 0x140d18350
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager {
@@ -3547,7 +3541,6 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager
 
 // @f4 0x140d18370
-namespace ns_BSTScatterTableKernel_InitializeTable_MagicItem {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -3570,7 +3563,6 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
             slots->next = 0;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_MagicItem
 
 // @f4 0x140d18390
 // src: REASONED moves the requested elements in the array’s allocated storage.
@@ -3620,13 +3612,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSCreatedObjectManager(void* object)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCreatedObjectManager
 
 // @f4 0x140d18420
-namespace ns_BSTScatterTableEntry_QKey_BGSCreatedObjectManager {
 // Identity accessor: hands the object pointer back unchanged.
 void* BSTScatterTableEntry_QKey_BGSCreatedObjectManager(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCreatedObjectManager
 
 // @f4 0x140d18430
 namespace ns_BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QKey {
@@ -3638,13 +3628,11 @@ void* BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QKey(void* o
 }   // namespace ns_BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QKey
 
 // @f4 0x140d18440
-namespace ns_BSTSetKeyValuePolicy_MagicItem_MagicItem_QKey {
 // Returns its argument unchanged; the identity accessor.
 void* BSTSetKeyValuePolicy_MagicItem_MagicItem_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_MagicItem_MagicItem_QKey
 
 // @f4 0x140d18450
 namespace ns_BSTHashMapBase_QSize_BGSCreatedObjectManager {
@@ -3727,13 +3715,11 @@ void* BSTScatterTableEntry_QValue_BGSCreatedObjectManager(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSCreatedObjectManager
 
 // @f4 0x140d184b0
-namespace ns_BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QValue {
 // Returns its argument unchanged; the identity accessor.
 void* BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QValue(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x140d184c0
 void* BSTSetKeyValuePolicy_MagicItem_MagicItem_QValue(void* value)

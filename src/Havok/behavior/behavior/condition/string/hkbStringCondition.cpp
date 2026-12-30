@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef5f90
-namespace ns_hkbStringCondition_isTrue {
 extern void* hkbStringCondition_m_evaluationFunction;
 extern uint8_t hkbStringCondition_m_defaultReturnValue;
 
@@ -22,4 +21,3 @@ uint8_t hkbStringCondition_isTrue(Object* object)
     uint64_t arg = object->field10 & ~(uint64_t)1;
     return ((uint8_t (*)(uint64_t))fn)(arg);
 }
-}   // namespace ns_hkbStringCondition_isTrue

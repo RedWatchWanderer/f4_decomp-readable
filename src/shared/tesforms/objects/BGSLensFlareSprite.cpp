@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x1402f0290
-namespace ns_BGSLensFlareSpriteData_LoadFrom {
 namespace record_detail {
 struct Reader {
     uintptr_t unknown00;
@@ -42,7 +41,6 @@ void ReadNineByteQuartets(record_detail::Quartet* out, record_detail::Reader* re
     out[7].Read(*reader);
     out[8].Read(*reader);
 }
-}   // namespace ns_BGSLensFlareSpriteData_LoadFrom
 
 // @f4 0x1402f04c0
 namespace ns_BGSLensFlareSprite_ctor {

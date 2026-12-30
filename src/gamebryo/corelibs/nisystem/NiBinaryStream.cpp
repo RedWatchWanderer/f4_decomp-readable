@@ -35,7 +35,6 @@ void NiBinaryStream::NiBinaryStream_dtor()
 }   // namespace ns_NiBinaryStream_dtor
 
 // @f4 0x141b3f1c0
-namespace ns_NiBinaryStream_GetPosition {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -44,7 +43,6 @@ struct UnkObject {
 void* NiBinaryStream_GetPosition(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_NiBinaryStream_GetPosition
 
 // @f4 0x141b3f1d0
 // src: REASONED clears the selected fields in the output object.

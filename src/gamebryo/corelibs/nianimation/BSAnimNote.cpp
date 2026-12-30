@@ -675,7 +675,6 @@ void NiBinaryStreamLoad_BSAnimNote_AnimNoteType(Object* object, uint64_t value, 
 }   // namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType
 
 // @f4 0x141c482f0
-namespace ns_NiBinaryStreamSave_BSAnimNote_AnimNoteType {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
 
@@ -723,7 +722,6 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& stream, uint32_t
     uint32_t elementSize = sizeof(uint32_t);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_BSAnimNote_AnimNoteType
 
 // @f4 0x141c48320
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {

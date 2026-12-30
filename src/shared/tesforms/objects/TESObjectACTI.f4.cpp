@@ -560,7 +560,6 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
 }   // namespace ns_TESObjectACTI_LoadActivatorData
 
 // @f4 0x14032a270
-namespace ns_TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -604,7 +603,6 @@ bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSo
     }
     return result;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData
 
 // @f4 0x14032b300
 namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_ctor {

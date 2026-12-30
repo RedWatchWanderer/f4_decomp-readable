@@ -66,7 +66,6 @@ unsigned int hclBendLinkConstraintSet_spuElfsSupported(const hclBendLinkConstrai
 }
 
 // @f4 0x141f798e0
-namespace ns_hclBendLinkConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t   hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
@@ -144,4 +143,3 @@ void hclBendLinkConstraintSet_apply_BendLinks::hclBendLinkConstraintSet_apply(hc
         stream.Marker(str_Et);
     }
 }
-}   // namespace ns_hclBendLinkConstraintSet_apply

@@ -66,7 +66,6 @@ bool BGSEntryPointFunction_lambda_4b841932_operator_call(void* unused, Record** 
 }   // namespace ns_BGSEntryPointFunction_lambda_4b841932_operator_call
 
 // @f4 0x1405613f0
-namespace ns_BGSEntryPointFunction_ExecuteFunction {
 // Dispatches to the handler registered for the given index in a table of 24-byte entries, when there is one.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -86,7 +85,6 @@ void BGSEntryPointFunction_ExecuteFunction(int32_t index, void* target, uint32_t
     if (handler)
         handler(target, value, flag, first, second);
 }
-}   // namespace ns_BGSEntryPointFunction_ExecuteFunction
 
 // @f4 0x140561450
 namespace ns_BGSEntryPointFunction_CheckFunctionArguments {
@@ -348,7 +346,6 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
 }   // namespace ns_BGSEntryPointFunction_AddActorValueMultFunction
 
 // @f4 0x140561820
-namespace ns_BGSEntryPointFunction_SetToActorValueMultFunction {
 extern "C" {
     extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
     void SendPerkEntryRun(void* refObj, void* firstRef, void* secondRef);
@@ -439,7 +436,6 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
         SendPerkEntryRun(context, nullptr, source);
     }
 }
-}   // namespace ns_BGSEntryPointFunction_SetToActorValueMultFunction
 
 // @f4 0x140561910
 namespace ns_BGSEntryPointFunction_MultiplyActorValueMultFunction {
@@ -819,7 +815,6 @@ extern "C" void BGSEntryPointFunction_SelectSpellFunction(void* apPerkOwner, int
 }   // namespace ns_BGSEntryPointFunction_SelectSpellFunction
 
 // @f4 0x140561ff0
-namespace ns_BGSEntryPointFunction_SetTextFunction {
 namespace detail {
 template <class CharT, bool CaseSensitive>
 class BSFixedString;
@@ -861,7 +856,6 @@ void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t 
         }
     }
 }
-}   // namespace ns_BGSEntryPointFunction_SetTextFunction
 
 // @f4 0x140562070
 namespace ns_BGSEntryPointFunctionData_Load {
@@ -1503,7 +1497,6 @@ void Handler::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* re
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd
 
 // @f4 0x1405628a0
-namespace ns_BGSEntryPointFunctionDataText_LoadImpl {
 // The thread-local form type.  src: reasoned name (TLS offset 0x9c0)
 extern "C" __declspec(thread) int etMemContextS;
 
@@ -1524,7 +1517,6 @@ bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* apFile)
     etMemContextS = saved;
     return true;
 }
-}   // namespace ns_BGSEntryPointFunctionDataText_LoadImpl
 
 // @f4 0x1405628f0
 namespace ns_BGSEntryPointFunctionDataActivateChoice_InitItem {
@@ -1728,7 +1720,6 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl
 
 // @f4 0x140562b00
-namespace ns_BGSEntryPointFunction_lambda_ba46875e_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1748,10 +1739,8 @@ int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e*
     }
     return 1;
 }
-}   // namespace ns_BGSEntryPointFunction_lambda_ba46875e_operator_call
 
 // @f4 0x140562b30
-namespace ns_BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1771,7 +1760,6 @@ int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl
 
 // @f4 0x140562b90
 namespace ns_SendPerkEntryRun {
@@ -2191,7 +2179,6 @@ void BGSEntryPointFunctionDataText_dtor(Object* apThis)
 }   // namespace ns_BGSEntryPointFunctionDataText_dtor
 
 // @f4 0x140563400
-namespace ns_ApplyOnAddAnimationGraphVisitor_operator_call {
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
 uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t arg2)
@@ -2205,7 +2192,6 @@ uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t a
     BGSEntryPoint_HandleEntryPoint(value3, value2, value1);
     return 1;
 }
-}   // namespace ns_ApplyOnAddAnimationGraphVisitor_operator_call
 
 // @f4 0x140563430
 namespace ns_BGSEntryPointFunctionData_scalar_deleting_dtor {
@@ -2738,15 +2724,12 @@ uint32_t BGSEntryPointFunctionDataTwoValue::GetType()
 }
 
 // @f4 0x1405638e0
-namespace ns_BGSEntryPointFunctionDataTwoValue_GetValue1 {
 float BGSEntryPointFunctionDataTwoValue_GetValue1(float* param)
 {
 	return param[6];
 }
-}   // namespace ns_BGSEntryPointFunctionDataTwoValue_GetValue1
 
 // @f4 0x1405638f0
-namespace ns_BGSEntryPointFunctionDataTwoValue_GetValue2 {
 struct C {
     long long unk00;
     long long unk08;
@@ -2762,7 +2745,6 @@ float BGSEntryPointFunctionDataTwoValue_GetValue2(C* self)
 {
     return self->unk1c;
 }
-}   // namespace ns_BGSEntryPointFunctionDataTwoValue_GetValue2
 
 // @f4 0x140563900
 namespace ns_BGSEntryPointFunctionDataOneValue_GetValue {
@@ -2862,7 +2844,6 @@ void BGSEntryPointFunctionDataText_QText(Object* apArg1)
 }   // namespace ns_BGSEntryPointFunctionDataText_QText
 
 // @f4 0x140563960
-namespace ns_BGSEntryPointFunctionDataAVAndValue_QValue {
 // Unknown class; BGSEntryPointFunctionDataAVAndValue_QValue returns the float stored at offset 0x20.  src: placeholder
 struct Unk
 {
@@ -2881,7 +2862,6 @@ float BGSEntryPointFunctionDataAVAndValue_QValue(Unk* object)
 {
     return object->unk20;
 }
-}   // namespace ns_BGSEntryPointFunctionDataAVAndValue_QValue
 
 // @f4 0x140563970
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable {
@@ -2950,7 +2930,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnt
 }
 
 // @f4 0x1429d3930
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEntryPointFunction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2958,7 +2937,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEntryPointFunction
 
 // @f4 0x1429d3940
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
@@ -3020,7 +2998,6 @@ void init_DEG_1_BGSEntryPointFunction()
 }   // namespace ns_init_DEG_1_BGSEntryPointFunction
 
 // @f4 0x1429d39b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction {
 extern unsigned char EmptyIdentifierSC_BGSEntryPointFunction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3028,7 +3005,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPointFunction, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction
 
 // @f4 0x1429d39c0
 extern float fHk2BSScaleSC_BGSEntryPointFunction;

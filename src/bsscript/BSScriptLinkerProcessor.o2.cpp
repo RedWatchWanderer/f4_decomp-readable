@@ -8,11 +8,9 @@
 #include <intrin.h>
 
 // @f4 0x1427ac250
-namespace ns_std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2 {
 void* std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2
 
 // @f4 0x1427ac260
 namespace ns_std_Func_impl_Get_lambda_193429bc {
@@ -51,7 +49,6 @@ void* std_Func_impl_Get_lambda_ba854661(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ba854661
 
 // @f4 0x1427ac290
-namespace ns_std_Func_class_Local_BSScriptLinkerProcessor {
 class NiPointer {
 public:
     bool std_Func_class_Local_BSScriptLinkerProcessor();
@@ -65,7 +62,6 @@ bool NiPointer::std_Func_class_Local_BSScriptLinkerProcessor()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_BSScriptLinkerProcessor
 
 // @f4 0x1427ac2a0
 namespace ns_std_Func_impl_Move_lambda_193429bc {
@@ -222,7 +218,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ba854661_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_ba854661
 
 // @f4 0x1427ac430
-namespace ns_std_Func_impl_Target_type_lambda_193429bc {
 // src: reasoned name
 
 extern unsigned char lambda_193429bc_RTTI_Type_Descriptor[];
@@ -231,10 +226,8 @@ void* std_Func_impl_Target_type_lambda_193429bc()
 {
     return lambda_193429bc_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_193429bc
 
 // @f4 0x1427ac440
-namespace ns_std_Func_impl_Target_type_lambda_42508bb0 {
 // src: reasoned name
 
 extern unsigned char lambda_42508bb0_RTTI_Type_Descriptor[];
@@ -243,10 +236,8 @@ void* std_Func_impl_Target_type_lambda_42508bb0()
 {
     return lambda_42508bb0_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_42508bb0
 
 // @f4 0x1427ac450
-namespace ns_std_Func_impl_Target_type_lambda_ba854661 {
 // src: reasoned name
 
 extern unsigned char lambda_ba854661_RTTI_Type_Descriptor[];
@@ -255,10 +246,8 @@ void* std_Func_impl_Target_type_lambda_ba854661()
 {
     return lambda_ba854661_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_ba854661
 
 // @f4 0x1427ac460
-namespace ns_std_Func_class_Tidy_BSScriptLinkerProcessor {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -288,7 +277,6 @@ void std_Func_class_Tidy_BSScriptLinkerProcessor(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSScriptLinkerProcessor
 
 // @f4 0x1427ac490
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_193429bc {

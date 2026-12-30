@@ -89,7 +89,6 @@ void init_DEG_1_TESRace()
 }   // namespace ns_init_DEG_1_TESRace
 
 // @f4 0x1429d7bf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRace {
 extern unsigned char EmptyIdentifierSC_TESRace[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -97,7 +96,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRace()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRace, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRace
 
 // @f4 0x1429d7c00
 
@@ -222,7 +220,6 @@ void BSTScatterTableBase_dtor_TESRace(void *object);
 void atexit_TESRace_AllIdleChatterMinMaxMap() { BSTScatterTableBase_dtor_TESRace(&TESRace_AllIdleChatterMinMaxMap_at_8); }
 
 // @f4 0x142b6f440
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRace {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -241,61 +238,48 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRace
 
 // @f4 0x142b6f4a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace
 
 // @f4 0x142b6f4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace
 
 // @f4 0x142b6f4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace
 
 // @f4 0x142b6f4d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace
 
 // @f4 0x142b6f4e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace
 
 // @f4 0x142b6f4f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace
 
 // @f4 0x142b6f500
 // Same code as 0x142a62da0 (matched). Original name unknown.

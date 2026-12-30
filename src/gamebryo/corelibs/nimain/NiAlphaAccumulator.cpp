@@ -8,7 +8,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141bcf860
-namespace ns_NiAlphaAccumulator_CopyMembers {
 struct Object;
 struct Arg1;
 
@@ -35,7 +34,6 @@ void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned char u512 = apThis->u51;
 	apArg1->u51 = (unsigned char)u512;
 }
-}   // namespace ns_NiAlphaAccumulator_CopyMembers
 
 // @f4 0x141bcf8a0
 void NiBackToFrontAccumulator_LoadBinary();

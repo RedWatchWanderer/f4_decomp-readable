@@ -7572,7 +7572,6 @@ uint32_t BSPathingStartArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x14121bec0
-namespace ns_BSPathingSolution_AddVirtualPathingNode_uchar {
 extern "C" void* BSPathingLocation_ctor_2(void* self);
 extern "C" void BSTArray_Add_BSVirtualPathingNode_112_uchar(void* self, void* a, uint8_t b);
 
@@ -7582,7 +7581,6 @@ extern "C" void BSPathingSolution_AddVirtualPathingNode_uchar(void* self, void* 
     void* r = BSPathingLocation_ctor_2(buf);
     BSTArray_Add_BSVirtualPathingNode_112_uchar(reinterpret_cast<uint8_t*>(self) + 8, r, b);
 }
-}   // namespace ns_BSPathingSolution_AddVirtualPathingNode_uchar
 
 // @f4 0x14121cd70
 namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
@@ -9934,7 +9932,6 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestWeightedMultiGoal_Comb
 }   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x14121da60
-namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow {
 void CombatPathingRequest_CopyTo(char*);
 void CombatPathingGoalPolicyFollow_operator_assign(char*, char*);
 
@@ -9950,10 +9947,8 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow(char* self
     char* v5 = *reinterpret_cast<char**>((self + 0x1E0));
     *reinterpret_cast<char**>((apRequest + 0x1E0)) = v5;
 }
-}   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow
 
 // @f4 0x14121dac0
-namespace ns_BSTDerivedCreator_Create_CombatPathMovementMessageEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9978,7 +9973,6 @@ void* BSTDerivedCreator_Create_CombatPathMovementMessageEvent(void) {
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_Create_CombatPathMovementMessageEvent
 
 // @f4 0x14121db20
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities {

@@ -10,7 +10,6 @@
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_BEGIN_OBJECT_NAME")
 #pragma push_macro("HK_TIMER_END")
-namespace ns_hclOperatorSequenceJobCpu {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: Havok 2014.1.0 SDK, hkJobQueue.h (hkJobType, hkJobSpuType, hkJob)
@@ -312,7 +311,6 @@ hkJobQueue::JobStatus hclOperatorSequenceJobCpu(hkJobQueue& jobQueue, hkJobQueue
         }
     }
 }
-}   // namespace ns_hclOperatorSequenceJobCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MONITOR_ADD_VALUE")
 #pragma pop_macro("HK_TIMER_BEGIN")

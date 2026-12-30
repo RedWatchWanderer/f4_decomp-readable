@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x140d1d310
-namespace ns_BGSMoviePlayer_Create {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
@@ -160,7 +159,6 @@ void BGSMoviePlayer::Create()
     AutoMemContext memContext(MC_MOVIE_PLAYER, false, 0, 0);
     pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
 }
-}   // namespace ns_BGSMoviePlayer_Create
 
 // @f4 0x142a9e930
 namespace ns_init_uMovieFadeGameAudioMS {

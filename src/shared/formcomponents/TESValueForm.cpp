@@ -17,7 +17,6 @@
 #include "types/TBO_InstanceData.h"
 
 // @f4 0x140169a30
-namespace ns_TESValueForm_ctor {
 extern void* TESValueForm_vftable[];
 
 void** TESValueForm_ctor(void** apThis)
@@ -26,7 +25,6 @@ void** TESValueForm_ctor(void** apThis)
 	*apThis = TESValueForm_vftable;
 	return apThis;
 }
-}   // namespace ns_TESValueForm_ctor
 
 // @f4 0x140169a50
 namespace ns_TESValueForm_dtor {
@@ -46,20 +44,16 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESValueForm_dtor
 
 // @f4 0x140169a70
-namespace ns_TESValueForm_InitializeDataComponent {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt8To0(uint32_t* fields) {
     fields[2] = 0x0;
 }
-}   // namespace ns_TESValueForm_InitializeDataComponent
 
 // @f4 0x140169a80
-namespace ns_TESValueForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESValueForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESValueForm_ClearDataComponent
 
 // @f4 0x140169a90
 namespace ns_TESValueForm_CopyComponent {
@@ -278,7 +272,6 @@ void TESValueForm_SetFormValue(TESValueForm* self, int32_t value)
 }   // namespace ns_TESValueForm_SetFormValue
 
 // @f4 0x140169cc0
-namespace ns_TESValueForm_SaveGame {
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
@@ -297,10 +290,8 @@ void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
         *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value311 + 4);
     }
 }
-}   // namespace ns_TESValueForm_SaveGame
 
 // @f4 0x140169d20
-namespace ns_TESValueForm_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
 void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -312,12 +303,9 @@ void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
     return;
 }
-}   // namespace ns_TESValueForm_LoadGame
 
 // @f4 0x140169d50
-namespace ns_TESValueForm_lambda_829165e5_ctor {
 void* TESValueForm_lambda_829165e5_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_TESValueForm_lambda_829165e5_ctor
 
 // @f4 0x140169d60
 namespace ns_TESValueForm_lambda_829165e5_operator_call {

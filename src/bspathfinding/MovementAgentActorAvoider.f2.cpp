@@ -11,7 +11,6 @@
 #include "types/AvoidActorInfo.h"
 
 // @f4 0x1425451f0
-namespace ns_MovementAgentActorAvoider_IsActorOverlappingPath {
 extern NiPoint3 NiPoint3_ZERO;
 
 struct __declspec(align(16)) NiPoint3A {
@@ -109,4 +108,3 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(const AvoidActorInfo& arI
     float fRadius = pMovementState->GetWidth() * 0.5f + arInfo.fActorRadius;
     return bOverlapping && fDistanceSquared < fRadius * fRadius;
 }
-}   // namespace ns_MovementAgentActorAvoider_IsActorOverlappingPath

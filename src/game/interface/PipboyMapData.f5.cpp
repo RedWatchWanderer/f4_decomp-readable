@@ -12,7 +12,6 @@
 #include "types/MapMarkerData.h"
 
 // @f4 0x140c24a60
-namespace ns_PipboyMapData_ProcessEvent_ActorValueEvents {
 // src: PC_PDB_2019 0x140c24a60
 
 enum BSEventNotifyControl
@@ -284,4 +283,3 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(
 
     return kEventNotifyControl_Continue;
 }
-}   // namespace ns_PipboyMapData_ProcessEvent_ActorValueEvents

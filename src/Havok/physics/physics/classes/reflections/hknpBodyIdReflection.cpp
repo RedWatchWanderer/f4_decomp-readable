@@ -95,12 +95,10 @@ void hknpBodyReference_dtor(void *object) {
 }
 
 // @f4 0x141e03a50
-namespace ns_hknpBodyReference_operator_new {
 void* hknpBodyReference_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hknpBodyReference_operator_new
 
 // @f4 0x141e03a60
 namespace ns_hknpBodyReference_operator_delete {

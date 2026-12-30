@@ -88,7 +88,6 @@ void BSNullImplGameSound_HandleExternalOpen(void* context)
 }
 
 // @f4 0x141af52c0
-namespace ns_BSNullImplGameSound_Prepare {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90;
@@ -101,7 +100,6 @@ bool SetFourthFlagAndSucceed(Record* record)
     record->flags |= 0x10;
     return true;
 }
-}   // namespace ns_BSNullImplGameSound_Prepare
 
 // @f4 0x141af52d0
 class BSNullImplGameSound;
@@ -168,7 +166,6 @@ int BSNullImplGameSound_GetCurrentPlaybackPosition(const BSNullImplGameSound*)
 }
 
 // @f4 0x141af5380
-namespace ns_BSNullImplGameSound_PlayImpl {
 struct Cls {
     uint8_t unk00[0x98];
     uint32_t flags;
@@ -182,10 +179,8 @@ extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
     v = v & ~0x200U;
     self->flags = v;
 }
-}   // namespace ns_BSNullImplGameSound_PlayImpl
 
 // @f4 0x141af53a0
-namespace ns_BSNullImplGameSound_PauseImpl {
 struct StateBits
 {
     char reserved[0x98];
@@ -201,10 +196,8 @@ void ClearFlag7SetFlag9(StateBits* state)
     state->bit9 = 1;
     state->bit7 = 0;
 }
-}   // namespace ns_BSNullImplGameSound_PauseImpl
 
 // @f4 0x141af53c0
-namespace ns_BSNullImplGameSound_StopImpl {
 // An object whose 32-bit flag word sits at +0x98 (the fields before it are not known here).
 struct FlagHolder
 {
@@ -237,10 +230,8 @@ void FlagHolder::BSNullImplGameSound_StopImpl()
 {
 	m_flags &= ~0x280u;
 }
-}   // namespace ns_BSNullImplGameSound_StopImpl
 
 // @f4 0x141af53e0
-namespace ns_BSNullImplGameSound_StartSyncedPlaybackImpl {
 struct Object;
 
 struct Object
@@ -271,10 +262,8 @@ void BSNullImplGameSound_StartSyncedPlaybackImpl(Object* apArg1)
 {
     apArg1->vf18();
 }
-}   // namespace ns_BSNullImplGameSound_StartSyncedPlaybackImpl
 
 // @f4 0x141af53f0
-namespace ns_BSNullImplGameSound_StopSyncedPlaybackImpl {
 class Voice {
 public:
     virtual void Slot00();
@@ -305,7 +294,6 @@ void BSNullImplGameSound_StopSyncedPlaybackImpl(Voice* voice)
 {
     voice->Slot20(true);
 }
-}   // namespace ns_BSNullImplGameSound_StopSyncedPlaybackImpl
 
 // @f4 0x141af5410
 class BSNullImplGameSound;

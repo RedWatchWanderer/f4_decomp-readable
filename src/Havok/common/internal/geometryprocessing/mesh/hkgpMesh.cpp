@@ -1644,7 +1644,6 @@ int hkgpMesh::removeUnusedVertices() {
 }   // namespace ns_hkgpMesh_removeOrphanVertices
 
 // @f4 0x14194d880
-namespace ns_hkgpMesh_setVerticesTag {
 void hkgpMesh_setVerticesTag(int64_t self,uint32_t tag)
 {
   uint64_t *value1;
@@ -1655,7 +1654,6 @@ void hkgpMesh_setVerticesTag(int64_t self,uint32_t tag)
   }
   return;
 }
-}   // namespace ns_hkgpMesh_setVerticesTag
 
 // @f4 0x14194d8b0
 namespace ns_hkgpMesh_copyPartIdToVerticesW {
@@ -3155,7 +3153,6 @@ void hkgpMesh_removePlaneTriangles(hkgpMesh* object, int32_t plane)
 }   // namespace ns_hkgpMesh_removePlaneTriangles
 
 // @f4 0x141953f80
-namespace ns_hkgpMesh_remapPlaneIndex {
 void hkgpMesh_remapPlaneIndex(int64_t self,int from_id,uint32_t to_id)
 {
   uint64_t *value1;
@@ -3170,7 +3167,6 @@ void hkgpMesh_remapPlaneIndex(int64_t self,int from_id,uint32_t to_id)
   }
   return;
 }
-}   // namespace ns_hkgpMesh_remapPlaneIndex
 
 // @f4 0x141953fb0
 namespace ns_hkgpMesh_removePartFromClassification {
@@ -6104,7 +6100,6 @@ template void hkAlgorithm::quickSort<hkgpMeshBase::Triangle*, hkgpMesh::SortByAr
 }   // namespace ns_hkAlgorithm_quickSort_hkgpMeshBase_Triangle_hkgpMesh_SortByArea
 
 // @f4 0x14195ddb0
-namespace ns_hkAlgorithm_quickSort_hkgpMesh_hkgpMeshInternals_CompareSetSize {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -6120,7 +6115,6 @@ void hkAlgorithm_quickSort_hkgpMesh_hkgpMeshInternals_CompareSetSize(void* apDat
     if (count > 1)
         hkAlgorithm_quickSortRecursive_hkgpMesh_hkgpMeshInternals_CompareSetSize(apData, 0, count - 1, less);
 }
-}   // namespace ns_hkAlgorithm_quickSort_hkgpMesh_hkgpMeshInternals_CompareSetSize
 
 // @f4 0x14195ddd0
 #pragma push_macro("hkSse_floatHalf")
@@ -16187,7 +16181,6 @@ void hkgpTriangulatorType_clearEdgeData(Object* apArg1)
 }   // namespace ns_hkgpTriangulatorType_clearEdgeData
 
 // @f4 0x141967b80
-namespace ns_hkgpTriangulatorType_Vertex_compare {
 struct Key {
     char unk00[0x10];
     int major;  // 10
@@ -16208,7 +16201,6 @@ int hkgpTriangulatorType_Vertex_compare(const Key* a, const Key* b)
     }
     return a->minor > b->minor;
 }
-}   // namespace ns_hkgpTriangulatorType_Vertex_compare
 
 // @f4 0x141968490
 namespace ns_hkgpMesh_FanEdgeCollector_countPlanes {
@@ -17677,7 +17669,6 @@ void hkgpMesh_FanEdgeCollector_incVerticesTag(Container* container, int amount)
 }   // namespace ns_hkgpMesh_FanEdgeCollector_incVerticesTag
 
 // @f4 0x14196f200
-namespace ns_hkArrayBase_hkgpMesh_SingleEdge_indexOf {
 // Source-level names for the lookup structures.
 
 struct LookupKey
@@ -17718,7 +17709,6 @@ int hkArrayBase_hkgpMesh_SingleEdge_indexOf(LookupList* list, const LookupKey* k
     }
     return -1;
 }
-}   // namespace ns_hkArrayBase_hkgpMesh_SingleEdge_indexOf
 
 // @f4 0x14196f310
 namespace ns_hkGeometryProcessing_HashTable_insert_hkgpTriangulatorBase_hkgpMesh {
@@ -18946,7 +18936,6 @@ void hkgpAbstractMeshDefinitions_List_release_hkgpMeshBase_Owner::hkgpAbstractMe
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_release_Triangle
 
 // @f4 0x141974d10
-namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpTriangulatorType {
 // Frees one element of a block-pooled list: unlinks the element from the owner's list of live elements, then drops
 // its block's use count; an unused 0x620-byte block is unlinked from the owner's block list and returned to the
 // Havok container heap. Name unknown.
@@ -19012,7 +19001,6 @@ void hkgpAbstractMeshDefinitions_List_release_hkgpTriangulatorType_Owner::hkgpAb
         hkContainerHeapAllocator().get(pBlock).blockFree(pBlock, sizeof(hkgpAbstractMeshDefinitions_List_release_hkgpTriangulatorType_Block));
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpTriangulatorType
 
 // @f4 0x141974d90
 namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpMeshBase_BaseVertex {
@@ -19635,7 +19623,6 @@ void hkgpMesh_Location_setInside(Object* obj)
 }   // namespace ns_hkgpMesh_Location_setInside
 
 // @f4 0x141977560
-namespace ns_hkMatrix4UtilImpl_float_setInverse {
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4f(void*);
 
 void* hkMatrix4UtilImpl_float_setInverse(void* apArg1)
@@ -19643,7 +19630,6 @@ void* hkMatrix4UtilImpl_float_setInverse(void* apArg1)
     hkMatrix4UtilAlgo_setInverse_hkMatrix4f(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMatrix4UtilImpl_float_setInverse
 
 // @f4 0x1419776a0
 namespace ns_hkArray_hkgpMeshBase_Vertex_hkContainerHeapAllocator_setSize {

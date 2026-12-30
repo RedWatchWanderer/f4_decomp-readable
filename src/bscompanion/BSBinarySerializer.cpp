@@ -10,7 +10,6 @@
 void* BSBinarySerializer_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x141b0cae0
-namespace ns_BSBinarySerializer_Serialize {
 void BSByteBuffer_Write(void* object, void* data, unsigned long long size);
 
 struct Holder {
@@ -24,4 +23,3 @@ unsigned long long BSBinarySerializer_Serialize(const Holder* holder, void* data
     BSByteBuffer_Write(holder->object, data, size);
     return size;
 }
-}   // namespace ns_BSBinarySerializer_Serialize

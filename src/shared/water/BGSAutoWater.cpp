@@ -13,7 +13,6 @@
 #include "shared/BSTArrayIterator.h"
 
 // @f4 0x1407d1020
-namespace ns_BGSAutoWater_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -27,10 +26,8 @@ PairB220* BGSAutoWater_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSAutoWater_lambda_3763db3e_ctor
 
 // @f4 0x1407d1040
-namespace ns_BGSAutoWater_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy;
 typedef char* BoolType;
 
@@ -52,7 +49,6 @@ bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763d
         *f->found = h;
     return *f->found == 0;
 }
-}   // namespace ns_BGSAutoWater_lambda_3763db3e_operator_call
 
 // @f4 0x1407d1250
 namespace ns_BGSAutoWater_dtor {
@@ -130,7 +126,6 @@ void BGSAutoWater_dtor(Object* apArg1)
 }   // namespace ns_BGSAutoWater_dtor
 
 // @f4 0x1407d1400
-namespace ns_BGSAutoWater_CreateQuad {
 struct MeshPoint {
     float x, y, z;
     void set(float px, float py, float pz) {
@@ -198,10 +193,8 @@ WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool use
     scope.restore();
     return mesh;
 }
-}   // namespace ns_BGSAutoWater_CreateQuad
 
 // @f4 0x1407d16f0
-namespace ns_BGSAutoWater_CloneWaterRipples {
 struct Part;
 #ifdef __clang__
 typedef Part* CloneResult;
@@ -232,7 +225,6 @@ CloneResult Owner::BGSAutoWater_CloneWaterRipples()
         return NiObject_Clone(part);
     return 0;
 }
-}   // namespace ns_BGSAutoWater_CloneWaterRipples
 
 // @f4 0x1407d1de0
 namespace ns_BGSAutoWater_lambda_4f536c80_operator_call {
@@ -367,7 +359,6 @@ unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, RefCounted* item)
 }   // namespace ns_BSTArray_Add_BSMultiBoundAABB
 
 // @f4 0x1407d20f0
-namespace ns_ReverseRemoveAt_SubBound_BSTArrayHeapAllocator {
 // A 0x10-byte container element.  src: reasoned name
 struct Element
 {
@@ -408,7 +399,6 @@ Cursor* ReverseRemoveAt_SubBound_BSTArrayHeapAllocator(Cursor* pCursor, ElementA
 
     return pCursor;
 }
-}   // namespace ns_ReverseRemoveAt_SubBound_BSTArrayHeapAllocator
 
 // @f4 0x1407d2160
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_ctor {
@@ -545,7 +535,6 @@ void BoundBuilder_dtor(Arr* self)
 }   // namespace ns_BoundBuilder_dtor
 
 // @f4 0x1407d2500
-namespace ns_NiPointer_BSMultiBoundAABB_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -571,7 +560,6 @@ void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flag
     }
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiBoundAABB_scalar_deleting_dtor
 
 // @f4 0x1407d2580
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add {
@@ -1129,7 +1117,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater(vo
 }
 
 // @f4 0x142a67e80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater {
 extern unsigned char EmptyIdentifierSC_BGSAutoWater[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1137,7 +1124,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAutoWater, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater
 
 // @f4 0x142a67e90
 namespace ns_init_fInclusiveSpanC {

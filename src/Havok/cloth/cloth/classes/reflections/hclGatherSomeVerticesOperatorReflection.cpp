@@ -225,7 +225,6 @@ void* DeletehclGatherSomeVerticesOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclGatherSomeVerticesOperator_scalar_deleting_dtor
 
 // @f4 0x141dfbd10
-namespace ns_hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDeallocate {
 typedef float Element;
 struct Allocator {
     virtual void slot0();
@@ -248,7 +247,6 @@ void Array::hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDealloc
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDeallocate
 
 // @f4 0x141dfbd80
 namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator {

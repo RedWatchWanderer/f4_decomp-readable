@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x141bd48d0
-namespace ns_NiSpotLight_IsEqual {
 // src: RTTI (.?AVNiSpotLight@@); fields from this function, names from the modding community (Gamebryo)
 class NiTimeController;
 class NiExtraDataContainer;
@@ -86,7 +85,6 @@ bool IsEqual(NiSpotLight* light, NiSpotLight* other)
     }
     return true;
 }
-}   // namespace ns_NiSpotLight_IsEqual
 
 // @f4 0x142af00e0
 extern "C" float real_3f758559;

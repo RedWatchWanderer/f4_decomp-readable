@@ -131,7 +131,6 @@ NiPoint3 Bounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point
 }   // namespace ns_BSNavmeshBounds_DistanceFromPointToBounds
 
 // @f4 0x142512dd0
-namespace ns_EditorNavMeshBounds_CheckEdgeAgainstTriangle {
 struct Point3 {
     float x, y, z;
     Point3() {}
@@ -183,4 +182,3 @@ bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& start, co
     }
     return clear;
 }
-}   // namespace ns_EditorNavMeshBounds_CheckEdgeAgainstTriangle

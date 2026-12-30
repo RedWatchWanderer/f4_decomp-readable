@@ -20,31 +20,25 @@
 #include "types/CombatStyleFlightData.h"
 
 // @f4 0x14030e920
-namespace ns_TESCombatStyle_QOffensiveMult {
 // Returns the float stored at offset 0x20 of the object.
 float TESCombatStyle_QOffensiveMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x20);
 }
-}   // namespace ns_TESCombatStyle_QOffensiveMult
 
 // @f4 0x14030e930
-namespace ns_TESCombatStyle_QDefensiveMult {
 // Returns the float stored at offset 0x24 of the object.
 float TESCombatStyle_QDefensiveMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x24);
 }
-}   // namespace ns_TESCombatStyle_QDefensiveMult
 
 // @f4 0x14030e940
-namespace ns_TESCombatStyle_QGroupOffensiveMult {
 // Returns the float stored at offset 0x28 of the object.
 float TESCombatStyle_QGroupOffensiveMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x28);
 }
-}   // namespace ns_TESCombatStyle_QGroupOffensiveMult
 
 // @f4 0x14030e950
 // Returns the float stored at offset 0x44 of the object.
@@ -54,31 +48,25 @@ float TESCombatStyle_QAvoidThreatChance(float* self)
 }
 
 // @f4 0x14030e960
-namespace ns_TESCombatStyle_QDodgeThreatChance {
 // Returns the float stored at offset 0x48 of the object.
 float TESCombatStyle_QDodgeThreatChance(float* self)
 {
     return self[18];
 }
-}   // namespace ns_TESCombatStyle_QDodgeThreatChance
 
 // @f4 0x14030e970
-namespace ns_TESCombatStyle_QEvadeThreatChance {
 // Returns the float stored at offset 0x4c of the object.
 float TESCombatStyle_QEvadeThreatChance(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x4c);
 }
-}   // namespace ns_TESCombatStyle_QEvadeThreatChance
 
 // @f4 0x14030e980
-namespace ns_TESCombatStyle_QMeleeScoreMult {
 // Returns the float stored at offset 0x2c of the object.
 float TESCombatStyle_QMeleeScoreMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x2c);
 }
-}   // namespace ns_TESCombatStyle_QMeleeScoreMult
 
 // @f4 0x14030e990
 // Returns the float stored at offset 0x34 of the object.
@@ -88,7 +76,6 @@ float TESCombatStyle_QRangedScoreMult(const void* self)
 }
 
 // @f4 0x14030e9a0
-namespace ns_TESCombatStyle_QMagicScoreMult {
 struct C {
     long long unk00;
     long long unk08;
@@ -103,7 +90,6 @@ float TESCombatStyle_QMagicScoreMult(C* self)
 {
     return self->unk30;
 }
-}   // namespace ns_TESCombatStyle_QMagicScoreMult
 
 // @f4 0x14030e9b0
 namespace ns_TESCombatStyle_QShoutScoreMult {
@@ -130,13 +116,11 @@ float Unknown::TESCombatStyle_QShoutScoreMult() const
 }   // namespace ns_TESCombatStyle_QShoutScoreMult
 
 // @f4 0x14030e9c0
-namespace ns_TESCombatStyle_QUnarmedScoreMult {
 // Returns the float stored at offset 0x3c of the object.
 float TESCombatStyle_QUnarmedScoreMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x3c);
 }
-}   // namespace ns_TESCombatStyle_QUnarmedScoreMult
 
 // @f4 0x14030e9d0
 namespace ns_TESCombatStyle_QStaffScoreMult {
@@ -191,13 +175,11 @@ float Unknown::TESCombatStyle_QAttackIncapacitatedMult() const
 }   // namespace ns_TESCombatStyle_QAttackIncapacitatedMult
 
 // @f4 0x14030e9f0
-namespace ns_TESCombatStyle_QAttackWhenIncapacitatedMult {
 // Returns the float stored at offset 0x74 of the object.
 float TESCombatStyle_QAttackWhenIncapacitatedMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x74);
 }
-}   // namespace ns_TESCombatStyle_QAttackWhenIncapacitatedMult
 
 // @f4 0x14030ea00
 namespace ns_TESCombatStyle_QPowerAttackIncapacitatedMult {
@@ -671,16 +653,13 @@ float TESCombatStyle_QPerchAttackTimeMult(Obj* self) { return self->m_value; }
 }   // namespace ns_TESCombatStyle_QPerchAttackTimeMult
 
 // @f4 0x14030ebb0
-namespace ns_TESCombatStyle_QFlyingAttackChance {
 float TESCombatStyle_QFlyingAttackChance(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0xdc);
 }
-}   // namespace ns_TESCombatStyle_QFlyingAttackChance
 
 // @f4 0x14030ebc0
-namespace ns_TESCombatStyle_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -694,10 +673,8 @@ PairB220* TESCombatStyle_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_TESCombatStyle_lambda_3763db3e_ctor
 
 // @f4 0x14030ebe0
-namespace ns_TESCombatStyle_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -720,7 +697,6 @@ bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESCombatStyle_lambda_3763db3e_operator_call
 
 // @f4 0x14030ec20
 namespace ns_CombatStyleGeneralData_ctor {
@@ -760,7 +736,6 @@ Object* CombatStyleGeneralData_ctor(Object* apThis)
 }   // namespace ns_CombatStyleGeneralData_ctor
 
 // @f4 0x14030ec80
-namespace ns_CombatStyleMeleeData_ctor {
 struct CombatStyleMeleeData_ctor_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -788,7 +763,6 @@ extern "C" CombatStyleMeleeData_ctor_Struct* CombatStyleMeleeData_ctor(CombatSty
     self->unk24 = 0x3F800000U;
     return self;
 }
-}   // namespace ns_CombatStyleMeleeData_ctor
 
 // @f4 0x14030ecd0
 namespace ns_CombatStyleRangedData_ctor {
@@ -808,7 +782,6 @@ Object* Object::CombatStyleRangedData_ctor()
 }   // namespace ns_CombatStyleRangedData_ctor
 
 // @f4 0x14030ece0
-namespace ns_CombatStyleCloseRangeData_ctor {
 struct CombatStyleCloseRangeData_ctor_Struct
 {
     float unk00;
@@ -836,7 +809,6 @@ extern "C" CombatStyleCloseRangeData_ctor_Struct* CombatStyleCloseRangeData_ctor
     self->unk28 = 0.5f;
     return self;
 }
-}   // namespace ns_CombatStyleCloseRangeData_ctor
 
 // @f4 0x14030ed30
 namespace ns_CombatStyleLongRangeData_ctor {
@@ -1255,7 +1227,6 @@ bool TESCombatStyle::Load(TESFile* file)
 }   // namespace ns_TESCombatStyle_Load
 
 // @f4 0x14030f3e0
-namespace ns_TESCombatStyle_DisplayDebugText {
 // The debug text output: a column/line break and formatted lines.
 class DebugTextOutput
 {
@@ -1402,7 +1373,6 @@ void TESCombatStyle_DisplayDebugText(StyleForm* style, DebugTextOutput* output)
         output->Print(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
     output->Break(2, 1);
 }
-}   // namespace ns_TESCombatStyle_DisplayDebugText
 
 // @f4 0x14030f860
 namespace ns_TESCombatStyle_lambda_f9045d47_operator_call {
@@ -1743,7 +1713,6 @@ void* ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName(UnkObject* 
 }   // namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName
 
 // @f4 0x14030fda0
-namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectType {
 class CombatStyleFormFactory
 {
 public:
@@ -1754,7 +1723,6 @@ unsigned int CombatStyleFormFactory::ConcreteObjectFormFactory_TESCombatStyle_83
 {
     return 0x19;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectType
 
 // @f4 0x14030fdb0
 namespace ns_TESCombatStyle_QCloseRangeData {
@@ -1790,12 +1758,10 @@ Obj* TESCombatStyle_QCoverData(Obj* self) { return (Obj*)((char*)self + 0xbc); }
 }   // namespace ns_TESCombatStyle_QCoverData
 
 // @f4 0x14030fdd0
-namespace ns_TESCombatStyle_QFlag {
 // src: REASONED tests whether any selected bits of the field are set.
 bool DwordAtE0HasMaskBits(const uint32_t* fields, uint32_t mask) {
     return (fields[56] & mask) != 0;
 }
-}   // namespace ns_TESCombatStyle_QFlag
 
 // @f4 0x14030fde0
 namespace ns_TESCombatStyle_QFlags {
@@ -1882,7 +1848,6 @@ void* TESCombatStyle_QRangedData(UnkObject* self) {
 }   // namespace ns_TESCombatStyle_QRangedData
 
 // @f4 0x1429c3320
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle {
 extern unsigned char EmptyIdentifierSC_TESCombatStyle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1890,7 +1855,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESCombatStyle, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle
 
 // @f4 0x1429c3330
 extern void* sCombatStyleFactory;

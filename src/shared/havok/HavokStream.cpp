@@ -31,7 +31,6 @@
 #include "hknpSolverInfo.h"
 
 // @f4 0x140633160
-namespace ns_HavokStream_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -45,10 +44,8 @@ PairB220* HavokStream_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     self->second = second;
     return self;
 }
-}   // namespace ns_HavokStream_lambda_3763db3e_ctor
 
 // @f4 0x140633180
-namespace ns_HavokStream_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -71,17 +68,14 @@ bool HolderStub::HavokStream_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_HavokStream_lambda_3763db3e_operator_call
 
 // @f4 0x1406331c0
-namespace ns_HavokStream_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_HavokStream_lambda_3917b636_ctor
 
 // @f4 0x1406331d0
 namespace ns_HavokStream_lambda_3917b636_operator_call {
@@ -165,20 +159,16 @@ void HavokSystem_Kill()
 }   // namespace ns_HavokSystem_Kill
 
 // @f4 0x140633430
-namespace ns_HavokSystem_SetupEventSinks {
 // Does nothing (an empty override or callback).
 void HavokSystem_SetupEventSinks()
 {
 }
-}   // namespace ns_HavokSystem_SetupEventSinks
 
 // @f4 0x140633440
-namespace ns_HavokSystem_ApplyINISettings {
 // Does nothing (an empty override or callback).
 void HavokSystem_ApplyINISettings()
 {
 }
-}   // namespace ns_HavokSystem_ApplyINISettings
 
 // @f4 0x140633450
 namespace ns_HavokSystem_ApplyEditorData {
@@ -266,7 +256,6 @@ namespace HavokSystem
 }   // namespace ns_HavokSystem_ApplyEditorData
 
 // @f4 0x140633590
-namespace ns_HavokSystem_HavokStackFunc {
 uint64_t bhkMultithreadedSystem_QMaxNumHavokJobThreads(uint64_t);
 uint64_t BSHavok_SetHavokStackSize(uint64_t, uint32_t, uint32_t);
 
@@ -282,7 +271,6 @@ void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
     }
     return;
 }
-}   // namespace ns_HavokSystem_HavokStackFunc
 
 // @f4 0x1406335e0
 namespace ns_HavokStream_ConvertFileForTargetPlatform {
@@ -703,7 +691,6 @@ int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int index,
 }   // namespace ns_HavokFileStreambufWriter_seek
 
 // @f4 0x140633b20
-namespace ns_HavokFileStreambufWriter_tell {
 // The stream state reached through the writer's +0x10 slot.  src: reasoned name
 struct Inner
 {
@@ -734,7 +721,6 @@ int32_t HavokFileStreambufWriter_tell(Writer* self)
     }
     return 0;
 }
-}   // namespace ns_HavokFileStreambufWriter_tell
 
 // @f4 0x140633b50
 namespace ns_HavokFileStreambufWriter_isOk {
@@ -756,9 +742,7 @@ uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* outpu
 }   // namespace ns_HavokFileStreambufWriter_isOk
 
 // @f4 0x140633b70
-namespace ns_HavokStream_lambda_ddc36cac_ctor {
 void* HavokStream_lambda_ddc36cac_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_HavokStream_lambda_ddc36cac_ctor
 
 // @f4 0x140633b80
 namespace ns_HavokStream_lambda_ddc36cac_operator_call {
@@ -1968,7 +1952,6 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_RagdollFurnitureModifier
 
 // @f4 0x1406352c0
-namespace ns_hkArrayBase_HavokError_hkFileLine_clearAndDeallocate {
 struct SixteenByteElementBuffer
 {
     void* data;
@@ -1997,7 +1980,6 @@ void ClearAndFreeSixteenByteElementBuffer(
     buffer->data = 0;
     buffer->capacityAndFlags = static_cast<int>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_HavokError_hkFileLine_clearAndDeallocate
 
 // @f4 0x140635380
 namespace ns_HavokError_assertMessage {
@@ -2315,7 +2297,6 @@ hkError::Message hkError::getMinimumMessageLevel()
 }   // namespace ns_hkError_getMinimumMessageLevel
 
 // @f4 0x1406357b0
-namespace ns_hkArrayBase_HavokError_hkFileLine_getSize {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
@@ -2324,7 +2305,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->value; }
-}   // namespace ns_hkArrayBase_HavokError_hkFileLine_getSize
 
 // @f4 0x1406357c0
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
@@ -2337,7 +2317,6 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x1406357d0
-namespace ns_HavokError_hkGetFileBaseName {
 uint64_t hkString_strRchr(uint64_t, int32_t);
 
 extern unsigned char str_empty_28[];
@@ -2359,7 +2338,6 @@ void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
         }
     }
 }
-}   // namespace ns_HavokError_hkGetFileBaseName
 
 // @f4 0x140635860
 namespace ns_HavokError_isEnabled {
@@ -2374,7 +2352,6 @@ uint64_t HavokError_isEnabled(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace ns_HavokError_isEnabled
 
 // @f4 0x140635890
-namespace ns_HavokError_isReportEnabled {
 struct FileEntry
 {
     const char* name;
@@ -2410,16 +2387,13 @@ bool FileFilter::HavokError_isReportEnabled(const char* path, uint32_t id) const
     }
     return true;
 }
-}   // namespace ns_HavokError_isReportEnabled
 
 // @f4 0x140635970
-namespace ns_hkStreamReader_isSeekTellSupported {
 // src: PC_PDB_2019 0x140635970
 extern "C" int hkStreamReader_isSeekTellSupported()
 {
     return 0;
 }
-}   // namespace ns_hkStreamReader_isSeekTellSupported
 
 // @f4 0x140635980
 namespace ns_hknpModifier_manifoldCreatedCallback {
@@ -2828,7 +2802,6 @@ unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned _
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
 
 // @f4 0x140635bf0
-namespace ns_hkFileSystem_remove {
 struct Obj
 {
     int hkFileSystem_remove();
@@ -2838,7 +2811,6 @@ int Obj::hkFileSystem_remove()
 {
     return 2;
 }
-}   // namespace ns_hkFileSystem_remove
 
 // @f4 0x140635c50
 namespace ns_hkSingleton_hkError_replaceInstance {
@@ -3028,14 +3000,12 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Havok
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream
 
 // @f4 0x1429d9420
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HavokStream {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HavokStream(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HavokStream
 
 // @f4 0x1429d9430
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {
@@ -3119,7 +3089,6 @@ void init_DEG_1_HavokStream()
 }   // namespace ns_init_DEG_1_HavokStream
 
 // @f4 0x1429d94d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HavokStream {
 extern unsigned char EmptyIdentifierSC_HavokStream[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3127,7 +3096,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HavokStream()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HavokStream, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HavokStream
 
 // @f4 0x1429d9540
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HavokStream {
@@ -3183,7 +3151,6 @@ void init_bhkConvert_vHk2BSScaleSC_HavokStream()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HavokStream
 
 // @f4 0x142b70250
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3198,7 +3165,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream
 
 // @f4 0x142b702b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {

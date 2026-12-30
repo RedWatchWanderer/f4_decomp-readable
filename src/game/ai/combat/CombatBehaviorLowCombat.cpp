@@ -21,7 +21,6 @@
 #include "fields/CombatBehaviorThread.h"
 
 // @f4 0x14115bbb0
-namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,10 +34,8 @@ PairB220* CombatBehaviorLowCombat_lambda_3763db3e_ctor(PairB220* self, void* fir
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor
 
 // @f4 0x14115bbd0
-namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,17 +58,14 @@ bool HolderStub::CombatBehaviorLowCombat_lambda_3763db3e_operator_call(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_operator_call
 
 // @f4 0x14115bc10
-namespace ns_CombatBehaviorLowCombat_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorLowCombat_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorLowCombat_lambda_3917b636_ctor
 
 // @f4 0x14115bc20
 namespace ns_CombatBehaviorLowCombat_lambda_3917b636_operator_call {
@@ -600,7 +594,6 @@ CombatBehaviorExpression<DistanceFunction>::operator< <float>(const float& arVal
 }   // namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorFunc2
 
 // @f4 0x14115cfc0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2 {
 void CombatBehaviorTree_AddValueNodeT_TESObjectREFR(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2(void* apThis)
@@ -608,7 +601,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_TESObjectREFR(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2
 
 // @f4 0x14115cfe0
 namespace ns_CombatBehaviorTree_AddValueNode_CombatGroup {
@@ -633,7 +625,6 @@ void* CombatBehaviorTree_AddValueNode_CombatState_bool(void* apThis)
 }   // namespace ns_CombatBehaviorTree_AddValueNode_CombatState_bool
 
 // @f4 0x14115d020
-namespace ns_CombatBehaviorTree_AddValueNode_CombatController {
 void CombatBehaviorTree_AddValueNodeT_CombatController(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatController(void* apThis)
@@ -641,7 +632,6 @@ void* CombatBehaviorTree_AddValueNode_CombatController(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_CombatController(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatController
 
 // @f4 0x14115d040
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatState {
@@ -855,7 +845,6 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorAttackLow(Buffer* buffer, Cur
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackLow
 
 // @f4 0x14115d590
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget {
 struct Elem8 { uint64_t unk00_64; };
 
 struct Iter {
@@ -886,10 +875,8 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget() {
     }
     return it;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget
 
 // @f4 0x14115d690
-namespace ns_CombatBehaviorTree_CreateExpression_TESObjectREFR {
 struct Pair {
     void* first;
     uint64_t second;
@@ -903,10 +890,8 @@ Pair* CombatBehaviorTree_CreateExpression_TESObjectREFR(Pair* result, void* firs
     *result = local;
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_TESObjectREFR
 
 // @f4 0x14115d6b0
-namespace ns_CombatBehaviorTree_CreateExpression_CombatController {
 // A saved pair of 64-bit values copied around by the engine.  src: reasoned name
 // (the two-word payload and the "return the destination" convention identify it).
 struct SavedPair {
@@ -923,7 +908,6 @@ SavedPair* CopySavedPair(SavedPair* self, uint64_t value) {
     self->second = saved.second;
     return self;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_CombatController
 
 // @f4 0x14115d6f0
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackLow {
@@ -1577,7 +1561,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 }   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115e120
-namespace ns_CombatBehaviorPursueTarget_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1603,7 +1586,6 @@ void* CombatBehaviorPursueTarget_scalar_deleting_dtor(void** self, uint32_t flag
     }
     return self;
 }
-}   // namespace ns_CombatBehaviorPursueTarget_scalar_deleting_dtor
 
 // @f4 0x14115e190
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Abort {
@@ -2014,25 +1996,20 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Load
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_LoadGame
 
 // @f4 0x14115e600
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_SaveGame
 
 // @f4 0x14115e610
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame(void* apUnused, char* apThis, void* apArg)
 {
 	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame
 
 // @f4 0x14115e630
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAttackLow_Update(void* object);
 
@@ -2047,7 +2024,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_
 {
     CombatBehaviorAttackLow_Update(thread->stack + thread->frameOffset);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Update
 
 // @f4 0x14115e640
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Update {
@@ -2146,7 +2122,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorLowCombat
 
 // @f4 0x142abe090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorLowCombat {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2154,7 +2129,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorLowCombat
 
 // @f4 0x142abe0a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat {
@@ -2213,7 +2187,6 @@ void init_DEG_1_CombatBehaviorLowCombat()
 }   // namespace ns_init_DEG_1_CombatBehaviorLowCombat
 
 // @f4 0x142abe110
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorLowCombat[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2221,7 +2194,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorLowCombat, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat
 
 // @f4 0x142abe120
 namespace ns_init_LowCombatTree {
@@ -2324,7 +2296,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorLowCombat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorLowCombat
 
 // @f4 0x142bec840
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorLowCombat {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2339,7 +2310,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorLowCombat
 
 // @f4 0x142bec8a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat {

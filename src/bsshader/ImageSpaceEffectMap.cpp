@@ -82,7 +82,6 @@ void DestroyImageSpaceEffectMap(ImageSpaceEffectMap_Object* effect)
 }   // namespace ns_ImageSpaceEffectMap_dtor
 
 // @f4 0x1428d4fe0
-namespace ns_ImageSpaceEffectMap_UpdateParams {
 // src: reasoned layout from this function: the effect's input texture holder (the texture at +8)
 struct MapEffectInput {
     void* unk00;
@@ -118,7 +117,6 @@ bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* par
     ImageSpaceShaderParam_SetPixelConstant_2(shader, 0, 1.0f / (float)width, 1.0f / (float)height, 0.0f, 0.0f);
     return true;
 }
-}   // namespace ns_ImageSpaceEffectMap_UpdateParams
 
 // @f4 0x1428d5050
 extern int MemoryManager_Instance_uiinitFence;
@@ -142,7 +140,6 @@ void* ImageSpaceEffectMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428d50b0
-namespace ns_ImageSpaceEffectMap_IsActive {
 class Target {
 public:
     virtual void Unk00();
@@ -165,4 +162,3 @@ void ImageSpaceEffectMap_IsActive(Object* object)
 {
     (*object->target)->Run();
 }
-}   // namespace ns_ImageSpaceEffectMap_IsActive

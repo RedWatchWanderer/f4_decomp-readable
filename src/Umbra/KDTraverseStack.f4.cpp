@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142910860
-namespace ns_Umbra_KDTraverseStack_int_pushChildren_0 {
 struct TreeTraverseStackEntry {
     int32_t nodeIndex;
     uint32_t pad04;
@@ -56,4 +55,3 @@ void TreeTraverser::PushChildren(int32_t mask, int32_t unusedParam, bool swapOrd
     }
     stackTop += both;
 }
-}   // namespace ns_Umbra_KDTraverseStack_int_pushChildren_0

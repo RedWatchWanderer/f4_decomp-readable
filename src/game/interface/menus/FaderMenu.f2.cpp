@@ -3,7 +3,6 @@
 #include <new>
 
 // @f4 0x14126ee90
-namespace ns_BSTOptional_NiColorA_SetValueIfDifferent {
 class NiColorA
 {
 public:
@@ -57,4 +56,3 @@ bool BSTOptional<T>::SetValueIfDifferent(const T& arValue)
 }
 
 template bool BSTOptional<NiColorA>::SetValueIfDifferent(const NiColorA&);
-}   // namespace ns_BSTOptional_NiColorA_SetValueIfDifferent

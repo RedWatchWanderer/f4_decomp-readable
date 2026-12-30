@@ -40,7 +40,6 @@
 #include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x1406f2fd0
-namespace ns_BGSProcedureSandbox_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -54,10 +53,8 @@ PairB220* BGSProcedureSandbox_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSProcedureSandbox_lambda_3763db3e_ctor
 
 // @f4 0x1406f2ff0
-namespace ns_BGSProcedureSandbox_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -80,17 +77,14 @@ bool HolderStub::BGSProcedureSandbox_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSProcedureSandbox_lambda_3763db3e_operator_call
 
 // @f4 0x1406f3030
-namespace ns_BGSProcedureSandbox_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureSandbox_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSProcedureSandbox_lambda_3917b636_ctor
 
 // @f4 0x1406f3040
 namespace ns_BGSProcedureSandbox_lambda_3917b636_operator_call {
@@ -229,7 +223,6 @@ Obj* SandboxFurnitureInfo_ctor_BGSProcedureSandbox(Obj* self)
 }   // namespace ns_SandboxFurnitureInfo_ctor_BGSProcedureSandbox
 
 // @f4 0x1406f33f0
-namespace ns_SandboxFurnitureInfo_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 struct Buffer {
@@ -251,7 +244,6 @@ extern "C" void SandboxFurnitureInfo_SaveGame(uint32_t* value, Buffer* buffer)
     *reinterpret_cast<uint32_t*>(data + size) = val;
     buffer->size = newSize;
 }
-}   // namespace ns_SandboxFurnitureInfo_SaveGame
 
 // @f4 0x1406f3460
 namespace ns_BGSProcedureSandbox_GetNumParamsExpected {
@@ -568,7 +560,6 @@ void BGSProcedureSandboxExecState_RecycleChildren(SandboxExecState* state)
 }   // namespace ns_BGSProcedureSandboxExecState_RecycleChildren
 
 // @f4 0x1406f4640
-namespace ns_BGSProcedureSandboxExecState_Process {
 struct Process;
 
 struct Actor
@@ -609,7 +600,6 @@ void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
         }
     }
 }
-}   // namespace ns_BGSProcedureSandboxExecState_Process
 
 // @f4 0x1406f5e30
 namespace ns_BGSProcedureSandboxExecState_SetProcedureAndTarget {
@@ -3457,7 +3447,6 @@ void BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::ConstructDefaultItem
 
 // @f4 0x1406fcfa0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -3468,32 +3457,25 @@ void BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy(void*, IProcedure*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406fcfc0
-namespace ns_BSTArray_int_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_int_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1406fcfd0
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1406fcfe0
-namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1406fcff0
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems {
@@ -3675,23 +3657,19 @@ uint32_t BGSProcedureSandboxExecState_GetSandboxProcedure(const Object* object)
 }   // namespace ns_BGSProcedureSandboxExecState_GetSandboxProcedure
 
 // @f4 0x1406fd1e0
-namespace ns_SandBoxTarget_GetSandboxProcedure {
 // Returns the 32-bit value stored at offset 4 of the object.
 // src: reasoned name from the field read
 int SandBoxTarget_GetSandboxProcedure(int* object)
 {
     return object[1];
 }
-}   // namespace ns_SandBoxTarget_GetSandboxProcedure
 
 // @f4 0x1406fd1f0
-namespace ns_SandBoxTarget_GetTarget {
 int* SandBoxTarget_GetTarget(const int* src, int* dst)
 {
     *dst = *src;
     return dst;
 }
-}   // namespace ns_SandBoxTarget_GetTarget
 
 // @f4 0x1406fd200
 namespace ns_SandboxFurnitureInfo_HasWalkingEnter {
@@ -3747,7 +3725,6 @@ void BSTArray_InitialReserve_BGSProcedureSandbox(void* self, uint32_t index)
 }   // namespace ns_BSTArray_InitialReserve_BGSProcedureSandbox
 
 // @f4 0x1406fd290
-namespace ns_Actor_IsFloating {
 extern "C" float Actor_GetFloatHeight();
 
 extern "C" bool Actor_IsFloating()
@@ -3755,7 +3732,6 @@ extern "C" bool Actor_IsFloating()
     float val = Actor_GetFloatHeight();
     return (val > 0.0f);
 }
-}   // namespace ns_Actor_IsFloating
 
 // @f4 0x1406fd2e0
 namespace ns_BSTBinaryHeap_MoveDown_BSTTuple {
@@ -3841,7 +3817,6 @@ void SandBoxTargetArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32
 }   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1406fd430
-namespace ns_BSTBinaryHeap_MoveUp_BSTTuple {
 // addr: 0x1406fd430
 // src: public symbol name, PC_PDB_2019 0x1406fd430
 
@@ -3876,7 +3851,6 @@ unsigned int BSTBinaryHeap_MoveUp_BSTTuple(Heap* self, unsigned int aiIndex)
         memcpy_s(&self->data[aiIndex], sizeof(tempBuffer), &tempBuffer, sizeof(tempBuffer));
     return aiIndex;
 }
-}   // namespace ns_BSTBinaryHeap_MoveUp_BSTTuple
 
 // @f4 0x1406fd560
 namespace ns_BSTBinaryHeap_PopImpl_BSTTuple {
@@ -4183,7 +4157,6 @@ const char* BSTSingletonSDMBase_QInstancePtr_BGSSceneFillerSingleton()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSSceneFillerSingleton
 
 // @f4 0x1406fd770
-namespace ns_BGSProcessContext_QNodeFailed {
 // Reasoned: whether the first flag (0x10) is set and the second (0x11) clear.
 struct BGSProcessContext_QNodeFailed_Object
 {
@@ -4200,7 +4173,6 @@ bool BGSProcessContext_QNodeFailed_Object::BGSProcessContext_QNodeFailed() const
         return true;
     return false;
 }
-}   // namespace ns_BGSProcessContext_QNodeFailed
 
 // @f4 0x1406fd790
 namespace ns_BSTPriorityQueue_QSize {
@@ -4217,23 +4189,19 @@ int32_t BSTPriorityQueue_QSize(UnkObject* self) {
 }   // namespace ns_BSTPriorityQueue_QSize
 
 // @f4 0x1406fd7a0
-namespace ns_BSTBinaryHeap_QSizeImpl {
 // Reads the word at offset 0x10 of the object.
 // src: reasoned name from the field offset it reads
 int BSTBinaryHeap_QSizeImpl(int* object)
 {
     return object[4];
 }
-}   // namespace ns_BSTBinaryHeap_QSizeImpl
 
 // @f4 0x1406fd7b0
-namespace ns_BSPathingStart_QTangent {
 // Returns the float at offset 0x30 of the object, the twelfth float slot.
 float BSPathingStart_QTangent(float* fields)
 {
     return fields[12];
 }
-}   // namespace ns_BSPathingStart_QTangent
 
 // @f4 0x1406fd7c0
 namespace ns_BSPathingStart_QTangentType {
@@ -4314,16 +4282,13 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_QType
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_QTypeS
 
 // @f4 0x1406fd800
-namespace ns_BGSProcedureSandboxExecState_QUseOwnedOnly {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xEA.
 uint8_t BGSProcedureSandboxExecState_QUseOwnedOnly(void* object)
 {
     return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0xEA);
 }
-}   // namespace ns_BGSProcedureSandboxExecState_QUseOwnedOnly
 
 // @f4 0x1406fd810
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BGSProcedureSandbox {
 void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BGSProcedureSandbox(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4337,10 +4302,8 @@ void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BGSPr
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BGSProcedureSandbox
 
 // @f4 0x1406fd870
-namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4354,7 +4317,6 @@ void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint
                               moved, 20);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1406fda10
 namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize {
@@ -4484,7 +4446,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }
 
 // @f4 0x142a5e970
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSandbox {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4492,10 +4453,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSandbox
 
 // @f4 0x142a5e980
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSProcedureSandbox {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4508,7 +4467,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSProcedureSandbox
 
 // @f4 0x142a5e9d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSandbox {
@@ -4944,7 +4902,6 @@ void init_DEG_1_BGSProcedureSandbox()
 }   // namespace ns_init_DEG_1_BGSProcedureSandbox
 
 // @f4 0x142a5ed70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSandbox {
 extern unsigned char EmptyIdentifierSC_BGSProcedureSandbox[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4952,7 +4909,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSandbox()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureSandbox, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureSandbox
 
 // @f4 0x142a5eea0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSandbox {

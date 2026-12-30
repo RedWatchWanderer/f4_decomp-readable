@@ -5,7 +5,6 @@
 #include "types/BSBlendTreadTransfInterpolator.h"
 
 // @f4 0x141c1a780
-namespace ns_BSMultiTargetTreadTransfController_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -75,4 +74,3 @@ NiObject* BSMultiTargetTreadTransfController::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_CreateObject

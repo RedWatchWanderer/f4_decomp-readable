@@ -9,7 +9,6 @@
 #include "shared/Pointer.h"
 
 // @f4 0x14241d590
-namespace ns_Scaleform_List2_ctor {
 struct Object;
 
 struct Object
@@ -25,10 +24,8 @@ Object* Scaleform_List2_ctor(Object* apThis)
 	apThis->p10 = apThis;
 	return apThis;
 }
-}   // namespace ns_Scaleform_List2_ctor
 
 // @f4 0x14241d5a0
-namespace ns_Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 struct Cls {
     void* f00;              // +0x00
@@ -43,7 +40,6 @@ Cls* Cls::Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor(
     f08 = this;
     return this;
 }
-}   // namespace ns_Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor
 
 // @f4 0x14241d5b0
 Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
@@ -465,7 +461,6 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
 }   // namespace ns_Scaleform_HeapPT_Granulator_ReallocInPlace
 
 // @f4 0x14241ddd0
-namespace ns_Scaleform_RadixTree_Remove_TreeSeg {
 struct TreeNode
 {
     TreeNode* parent;
@@ -540,7 +535,6 @@ void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
     node->child[0] = nullptr;
     node->parent = nullptr;
 }
-}   // namespace ns_Scaleform_RadixTree_Remove_TreeSeg
 
 // @f4 0x14241dee0
 void Scaleform_HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, unsigned int);
@@ -551,7 +545,6 @@ void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __i
 }
 
 // @f4 0x14241def0
-namespace ns_Scaleform_HeapPT_Granulator_VisitSegments {
 // Stand-in owner for the target (Q5 flagged until include/ has the class): an unknown
 // body, the heap block whose data pointer is passed along, and the spin lock subobject.
 class Scaleform_HeapPT_Granulator_VisitSegments_class {
@@ -589,7 +582,6 @@ void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulato
     Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, self, visitor);
     return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, self, catSeg);
 }
-}   // namespace ns_Scaleform_HeapPT_Granulator_VisitSegments
 
 // @f4 0x14241df40
 namespace ns_Scaleform_HeapPT_Granulator_allocSegment {

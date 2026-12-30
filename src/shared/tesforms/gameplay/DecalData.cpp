@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 // @f4 0x1404c48c0
-namespace ns_DecalData_ctor {
 // src: reasoned name - init of a bounds/limits record, returns the object
 
 struct Set {
@@ -39,7 +38,6 @@ Set* DecalData_ctor(Set* self)
     self->handle = 0xffffffff;
     return self;
 }
-}   // namespace ns_DecalData_ctor
 
 // @f4 0x1404c4910
 // Does nothing (an empty override or callback).

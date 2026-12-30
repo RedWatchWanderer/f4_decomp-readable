@@ -31,7 +31,6 @@ void BSEyeCenterExtraData_CopyMembers(void)
 }
 
 // @f4 0x1428a2910
-namespace ns_BSEyeCenterExtraData_LoadBinary {
 void NiFloatsExtraData_LoadBinary();
 
 void BSEyeCenterExtraData_LoadBinary(void)
@@ -39,7 +38,6 @@ void BSEyeCenterExtraData_LoadBinary(void)
     NiFloatsExtraData_LoadBinary();
     return;
 }
-}   // namespace ns_BSEyeCenterExtraData_LoadBinary
 
 // @f4 0x1428a2920
 void NiFloatsExtraData_LinkObject();
@@ -51,7 +49,6 @@ void BSEyeCenterExtraData_LinkObject(void)
 }
 
 // @f4 0x1428a2930
-namespace ns_BSEyeCenterExtraData_RegisterStreamables {
 void NiFloatsExtraData_RegisterStreamables();
 
 void BSEyeCenterExtraData_RegisterStreamables(void)
@@ -59,7 +56,6 @@ void BSEyeCenterExtraData_RegisterStreamables(void)
     NiFloatsExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSEyeCenterExtraData_RegisterStreamables
 
 // @f4 0x1428a2940
 void NiFloatsExtraData_SaveBinary();
@@ -300,7 +296,6 @@ bool BSEyeCenterExtraData_KeepForExport(const BSEyeCenterExtraData*)
 }
 
 // @f4 0x1428a2be0
-namespace ns_AlignPointer8 {
 // Rounds the pointer up to 8 bytes; null stays null.
 void* AlignPointer8(char* pointer)
 {
@@ -309,7 +304,6 @@ void* AlignPointer8(char* pointer)
     }
     return reinterpret_cast<void*>((reinterpret_cast<uintptr_t>(pointer) + 7) & ~static_cast<uintptr_t>(7));
 }
-}   // namespace ns_AlignPointer8
 
 // @f4 0x1428a2c00
 extern "C" uintptr_t AlignAddress8(void* self)
@@ -326,13 +320,11 @@ extern "C" uintptr_t AlignAddress8(void* self)
 }
 
 // @f4 0x1428a2d50
-namespace ns_MinIntRef {
 // Returns the one of the two with the smaller value (the first on a tie).
 const int32_t* MinIntRef(const int32_t* a, const int32_t* b)
 {
     return *a <= *b ? a : b;
 }
-}   // namespace ns_MinIntRef
 
 // @f4 0x1428a34b0
 // Always false (a trivial override).
@@ -342,7 +334,6 @@ bool ReturnFalse()
 }
 
 // @f4 0x1428a34c0
-namespace ns_FindLastNotGreater {
 struct SearchArray
 {
     int* data;
@@ -366,7 +357,6 @@ unsigned int FindLastNotGreater(SearchArray* array, int key, int first, int last
     }
     return (unsigned int)lo;
 }
-}   // namespace ns_FindLastNotGreater
 
 // @f4 0x1428a3b80
 namespace f4m_1428a3b80 {
@@ -426,7 +416,6 @@ uint32_t* fixupTome(uint32_t* buffer, size_t size, void* allocator)
 }   // namespace f4m_1428a3b80
 
 // @f4 0x1428a6340
-namespace ns_Umbra_Transformer_frustumTestBoundsFully_caller {
 struct PlaneList
 {
     int count;
@@ -556,10 +545,8 @@ bool Umbra_Transformer_frustumTestBoundsFully_caller(const ClipWorld* world, con
     ++result->size;
     return true;
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully_caller
 
 // @f4 0x1428a67b0
-namespace ns_TestBoundsAgainstActivePlanes {
 struct PlaneSelection {
   int count;
   int indices[22];
@@ -703,17 +690,14 @@ bool TestBoundsAgainstActivePlanes(const Views *views, const __m128 &lowArg,
   output->append(mask);
   return true;
 }
-}   // namespace ns_TestBoundsAgainstActivePlanes
 
 // @f4 0x1428ac030
-namespace ns_MaxLanesOfTwo {
 // The maximum of the x and y components of two vectors, in the low lane.
 __m128 MaxLanesOfTwo(const __m128* a, const __m128* b)
 {
     __m128 v = _mm_max_ps(_mm_unpacklo_ps(*a, *b), _mm_unpackhi_ps(*a, *b));
     return _mm_max_ps(v, _mm_movehl_ps(v, v));
 }
-}   // namespace ns_MaxLanesOfTwo
 
 // @f4 0x1428ac050
 // The minimum of the x and y components of two vectors, in the low lane.

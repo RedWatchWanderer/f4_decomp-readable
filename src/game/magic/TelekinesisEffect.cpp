@@ -521,17 +521,14 @@ float bhkCharacterController_GetMinHurtfulMass()
 }
 
 // @f4 0x140c8a250
-namespace ns_TelekinesisEffect_GetNoRecastString {
 extern void* sMagicTelekinesisNoRecast_uValue_str;
 
 void* TelekinesisEffect_GetNoRecastString()
 {
     return sMagicTelekinesisNoRecast_uValue_str;
 }
-}   // namespace ns_TelekinesisEffect_GetNoRecastString
 
 // @f4 0x140c8a260
-namespace ns_PlayerCharacter_HasMouseSprings {
 // PlayerCharacter_HasMouseSprings: whether the 32-bit value at +0xB48 is not zero.
 // src: reasoned (name unknown)
 struct Object {
@@ -905,7 +902,6 @@ bool Object::PlayerCharacter_HasMouseSprings()
 {
     return value != 0;
 }
-}   // namespace ns_PlayerCharacter_HasMouseSprings
 
 // @f4 0x140c8a370
 namespace ns_TelekinesisEffect_RemoveSpring {
@@ -1043,7 +1039,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Teleki
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TelekinesisEffect
 
 // @f4 0x142a99230
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TelekinesisEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1051,7 +1046,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TelekinesisEffect
 
 // @f4 0x142a99240
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect();
@@ -1133,7 +1127,6 @@ void init_DEG_1_TelekinesisEffect()
 }   // namespace ns_init_DEG_1_TelekinesisEffect
 
 // @f4 0x142a992d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TelekinesisEffect {
 extern unsigned char EmptyIdentifierSC_TelekinesisEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1141,7 +1134,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TelekinesisEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TelekinesisEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TelekinesisEffect
 
 // @f4 0x142a992e0
 extern float fHk2BSScaleSC_TelekinesisEffect;

@@ -198,7 +198,6 @@ void hclConvexHeightFieldShape::getClosestPoint4(hkVector4f const* const localPo
 }   // namespace ns_hclConvexHeightFieldShape_getClosestPoint4
 
 // @f4 0x141f840b0
-namespace ns_hclConvexHeightFieldShape_BoundingVolume_ctor {
 struct Transform
 {
 	__m128 m_row00;
@@ -242,7 +241,6 @@ PositionAndRadius& hclConvexHeightFieldShape_BoundingVolume_ctor(PositionAndRadi
 	a_result.m_radiusSquared = _mm_set1_ps(radius * radius);
 	return a_result;
 }
-}   // namespace ns_hclConvexHeightFieldShape_BoundingVolume_ctor
 
 // @f4 0x141f84710
 extern const unsigned char hkVector4Comparison_maskToLastIndex_2[16];  // src: reasoned name, last set component

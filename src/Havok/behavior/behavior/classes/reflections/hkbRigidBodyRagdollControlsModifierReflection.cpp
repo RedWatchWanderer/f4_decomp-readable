@@ -34,7 +34,6 @@ void cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier
 
 // @f4 0x141de6160
-namespace ns_getVtablehkbRigidBodyRagdollControlsModifier {
 // src: PC_PDB_2019 0x141de6160
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -63,7 +62,6 @@ void* getVtablehkbCharacterControllerModifier()
     hkbRigidBodyRagdollControlsModifier modifier(hkFinishLoadedObjectFlag(0));
     return modifier.m_pFirst;
 }
-}   // namespace ns_getVtablehkbRigidBodyRagdollControlsModifier
 
 // @f4 0x142afea50
 extern unsigned char hkbRigidBodyRagdollControlsModifierClass_Members[];

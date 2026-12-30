@@ -15,7 +15,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1413a82a0
-namespace ns_BGSBGSKeywordBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -29,10 +28,8 @@ PairB220* BGSBGSKeywordBindings_lambda_3763db3e_ctor(PairB220* self, void* first
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSBGSKeywordBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413a82c0
-namespace ns_BGSBGSKeywordBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -49,7 +46,6 @@ bool BGSBGSKeywordBindings_lambda_3763db3e_operator_call(void*** self, void** ot
     }
     return *self[1] == 0;
 }
-}   // namespace ns_BGSBGSKeywordBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413a8300
 namespace ns_GameScript_mem_Keyword_SendStoryEvent {
@@ -176,7 +172,6 @@ void GameScript_mem_Keyword_SendStoryEvent(Object2* apArg1, int apArg2, void* ap
 }   // namespace ns_GameScript_mem_Keyword_SendStoryEvent
 
 // @f4 0x1413a8560
-namespace ns_GameScript_BindBGSKeywordTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -186,7 +181,6 @@ void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
 {
     holder->sink->Report(4, "Keyword");
 }
-}   // namespace ns_GameScript_BindBGSKeywordTypeToScript
 
 // @f4 0x1413a86f0
 namespace ns_BGSBGSKeywordBindings_lambda_72a7cca9_operator_call {
@@ -483,7 +477,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_ExtractFromVariable
 
 // @f4 0x1413a9180
-namespace ns_BSScript_TypeTraits_BGSLocation_GetFromStackFrame {
 // Private stand-in for BSScript_TypeTraits_BGSLocation_GetFromStackFrame (Q5 debt until shared headers land).
 struct ElementHolder {
     void* lookup;                // 0x00
@@ -504,7 +497,6 @@ void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* self, uns
 
     return NULL;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSLocation_GetFromStackFrame
 
 // @f4 0x1413a91c0
 namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint {
@@ -537,7 +529,6 @@ bool BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint(Attached1
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint
 
 // @f4 0x1413a91e0
-namespace ns_BSScript_SelfTraits_BGSKeyword_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSKeyword_IsValid();
@@ -549,7 +540,6 @@ bool NiObject::BSScript_SelfTraits_BGSKeyword_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_BGSKeyword_IsValid
 
 // @f4 0x1413a91f0
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_BGSLocation_TESObjectREFR {
@@ -910,7 +900,6 @@ bool NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectRE
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_bool_BGSLocation
 
 // @f4 0x1413a9530
-namespace ns_BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings(uint64_t* out, void* obj)
@@ -935,7 +924,6 @@ uint64_t* BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings(uint64
     }
     return out;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings
 
 // @f4 0x1413a95b0
 namespace ns_BSScript_TypeTraits_BGSLocation_TypeMatches {
@@ -968,7 +956,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_TypeMatches
 
 // @f4 0x142ad6d00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSKeywordBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSKeywordBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -976,7 +963,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSKeywordBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSKeywordBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSKeywordBindings
 
 // @f4 0x142ad6d10
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings {

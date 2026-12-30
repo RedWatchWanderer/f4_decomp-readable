@@ -16,7 +16,6 @@
 #include "shared/Sink.h"
 
 // @f4 0x1413face0
-namespace ns_GameScript_BindTESObjectMISCTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -26,10 +25,8 @@ void GameScript_BindTESObjectMISCTypeToScript(Holder* holder)
 {
     holder->sink->Report(35, "MiscObject");
 }
-}   // namespace ns_GameScript_BindTESObjectMISCTypeToScript
 
 // @f4 0x1413fb050
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -49,7 +46,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC(void* apArg1, 
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC
 
 // @f4 0x1413fb170
 namespace ns_BSScript_TypeTraits_BGSComponent_ExtractFromVariable {
@@ -139,7 +135,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 }
 
 // @f4 0x1413fb330
-namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -151,10 +146,8 @@ bool BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_HasStub(At
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_HasStub
 
 // @f4 0x1413fb340
-namespace ns_BSScript_SelfTraits_TESObjectMISC_IsValid {
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectMISC_IsValid();
@@ -166,7 +159,6 @@ bool NiObject::BSScript_SelfTraits_TESObjectMISC_IsValid()
 {
     return vtable != 0;
 }
-}   // namespace ns_BSScript_SelfTraits_TESObjectMISC_IsValid
 
 // @f4 0x1413fb350
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectMISC {
@@ -240,7 +232,6 @@ template bool NativeFunction1<TESObjectMISC, unsigned int, BGSComponent*>::Marsh
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectMISC
 
 // @f4 0x1413fb3f0
-namespace ns_BSScript_TypeTraits_BGSComponent_QTypeInfo {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
@@ -265,7 +256,6 @@ uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
     }
     return out;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSComponent_QTypeInfo
 
 // @f4 0x1413fb470
 namespace ns_BSScript_TypeTraits_BGSComponent_TypeMatches {

@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141bd1440
-namespace ns_NiFloatExtraData_IsEqual {
 // Whether another object holds the same value (no object: no).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -30,4 +29,3 @@ bool NiFloatExtraData::NiFloatExtraData_IsEqual(NiObject* object)
         return false;
     return true;
 }
-}   // namespace ns_NiFloatExtraData_IsEqual

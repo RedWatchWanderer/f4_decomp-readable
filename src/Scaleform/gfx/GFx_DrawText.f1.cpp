@@ -147,7 +147,6 @@ void DrawTextImpl::SetMatrix(const Render::Matrix2x4<float>& matrix)
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetMatrix
 
 // @f4 0x1422ed280
-namespace ns_Scaleform_GFx_DrawTextImpl_SetRect {
 struct Object;
 struct Object2;
 
@@ -187,7 +186,6 @@ void Object2::Scaleform_GFx_DrawTextImpl_SetRect(Object* __restrict apArg2)
     (&tmp.mc)[0] = (((&apArg2->mc)[0])) * 2e+01f;
     Scaleform_Render_TreeText_SetBounds(value2, &tmp, 2e+01f);
 }
-}   // namespace ns_Scaleform_GFx_DrawTextImpl_SetRect
 
 // @f4 0x1422ed610
 namespace ns_Scaleform_GFx_DrawTextManager_SetViewport {

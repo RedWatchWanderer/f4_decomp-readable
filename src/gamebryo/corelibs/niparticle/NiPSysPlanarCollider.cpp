@@ -111,9 +111,7 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* strea
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
 // @f4 0x141c75420
-namespace ns_NiPSysPlanarCollider_LinkObject {
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
-}   // namespace ns_NiPSysPlanarCollider_LinkObject
 
 // @f4 0x141c75460
 void NiPSysCollider_RegisterStreamables();
@@ -125,7 +123,6 @@ void NiPSysPlanarCollider_RegisterStreamables(void)
 }
 
 // @f4 0x141c75470
-namespace ns_NiPSysPlanarCollider_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class ColliderBinaryStream {
 public:
@@ -185,7 +182,6 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
     NiPoint3_SaveBinary(collider->xAxis, stream);
     NiPoint3_SaveBinary(collider->yAxis, stream);
 }
-}   // namespace ns_NiPSysPlanarCollider_SaveBinary
 
 // @f4 0x141c75710
 namespace ns_NiPSysPlanarCollider_ctor {
@@ -282,7 +278,6 @@ void* NiPSysPlanarCollider_ctor(Object* apArg1, void* apArg2, void* apArg3, void
 }   // namespace ns_NiPSysPlanarCollider_ctor
 
 // @f4 0x141c76a30
-namespace ns_NiPSysPlanarCollider_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
@@ -352,7 +347,6 @@ void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
         dest->field = cloned ? fieldClone : self->field;
     }
 }
-}   // namespace ns_NiPSysPlanarCollider_ProcessClone
 
 // @f4 0x141c76b40
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -530,7 +524,6 @@ const NiRTTI* NiPSysPlanarCollider::GetRTTI() const
 }   // namespace ns_NiPSysPlanarCollider_GetRTTI
 
 // @f4 0x141c76cf0
-namespace ns_NiPSysModifier_GetSystemPointer {
 // Stand-in for the class this getter belongs to; only the layout up to the
 // returned field is known. src: reasoned (reads the qword at this+0x20).
 class Unk {
@@ -551,7 +544,6 @@ uint64_t Unk::NiPSysModifier_GetSystemPointer()
 }
 
 static_assert(offsetof(Unk, unk20) == 0x20, "field at 0x20");
-}   // namespace ns_NiPSysModifier_GetSystemPointer
 
 // @f4 0x142af3a90
 struct TypeRegistration;

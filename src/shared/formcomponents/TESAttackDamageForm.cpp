@@ -8,7 +8,6 @@
 #include "types/TESAttackDamageForm.h"
 
 // @f4 0x14014d290
-namespace ns_TESAttackDamageForm_InitializeDataComponent {
 struct Self14014d290 {
     void* f000;
     unsigned short value;
@@ -19,7 +18,6 @@ void TESAttackDamageForm_InitializeDataComponent(Self14014d290* self)
 {
     self->value = 0;
 }
-}   // namespace ns_TESAttackDamageForm_InitializeDataComponent
 
 // @f4 0x14014d2a0
 // Does nothing (an empty override or callback).

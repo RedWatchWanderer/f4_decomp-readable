@@ -338,7 +338,6 @@ Object* NiBlendBoolInterpolator_ctor(Object* apThis)
 }   // namespace ns_NiBlendBoolInterpolator_ctor
 
 // @f4 0x141c316a0
-namespace ns_NiBlendBoolInterpolator_InterpolatorIsCorrectType {
 // NiBlendBoolInterpolator_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c316a0 {
@@ -402,7 +401,6 @@ void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_1
 {
     a_object->Unk2E();
 }
-}   // namespace ns_NiBlendBoolInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c318b0
 // Same code as 0x14019c020 (matched). Original name unknown.

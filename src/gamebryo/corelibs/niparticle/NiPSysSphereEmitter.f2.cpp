@@ -6,7 +6,6 @@
 #include <math.h>
 
 // @f4 0x141c795e0
-namespace ns_NiPSysSphereEmitter_IsEqual {
 extern "C" bool NiPSysVolumeEmitter_IsEqual(void* a, void* b);
 
 struct Obj {
@@ -24,10 +23,8 @@ extern "C" bool NiPSysSphereEmitter_IsEqual(Obj* self, Obj* other)
     }
     return true;
 }
-}   // namespace ns_NiPSysSphereEmitter_IsEqual
 
 // @f4 0x141c79810
-namespace ns_NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity {
 struct Point3 {
     float x, y, z;
 
@@ -146,7 +143,6 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
     position = transform.apply(position);
     velocity = transform.rotation.rotate(velocity);
 }
-}   // namespace ns_NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity
 
 // @f4 0x142af3d50
 extern "C" float real_3f758559;

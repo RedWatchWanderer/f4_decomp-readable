@@ -27,7 +27,6 @@
 #include "types/TESFullName.h"
 
 // @f4 0x1400dfe30
-namespace ns_TeleportData_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -41,10 +40,8 @@ PairB220* TeleportData_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     self->second = second;
     return self;
 }
-}   // namespace ns_TeleportData_lambda_3763db3e_ctor
 
 // @f4 0x1400dfe50
-namespace ns_TeleportData_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -67,7 +64,6 @@ bool HolderStub::TeleportData_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TeleportData_lambda_3763db3e_operator_call
 
 // @f4 0x1400dfe90
 namespace ns_DoorTeleportData_ctor {
@@ -120,12 +116,10 @@ BoundsState* DoorTeleportData_ctor(BoundsState* bounds)
 }   // namespace ns_DoorTeleportData_ctor
 
 // @f4 0x1400dfee0
-namespace ns_DoorTeleportData_dtor {
 // Does nothing (an empty override or callback).
 void DoorTeleportData_dtor()
 {
 }
-}   // namespace ns_DoorTeleportData_dtor
 
 // @f4 0x1400dfef0
 namespace ns_DoorTeleportData_GetLinkedDoorPtr {
@@ -562,7 +556,6 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 }   // namespace ns_DoorTeleportData_GetTeleportWorldSpace
 
 // @f4 0x1400e0160
-namespace ns_DoorTeleportData_GetTeleportWorldLocation {
 uint64_t DoorTeleportData_GetTeleportSpace();
 
 uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOutTeleportWorld)
@@ -577,7 +570,6 @@ uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOut
     *reinterpret_cast<uint32_t*>(arOutTeleportWorld + 0x8) = value7;
     return callResult1;
 }
-}   // namespace ns_DoorTeleportData_GetTeleportWorldLocation
 
 // @f4 0x1400e01a0
 namespace ns_DoorTeleportData_GetTeleportSpace {
@@ -1428,7 +1420,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData
 
 // @f4 0x1429a7800
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportData {
 extern unsigned char EmptyIdentifierSC_TeleportData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1436,7 +1427,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TeleportData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportData
 
 // @f4 0x142b55230
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportData {

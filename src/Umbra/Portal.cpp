@@ -64,12 +64,10 @@ uint32_t MaskDwordAt0By3FFFFFF(const uint32_t* fields) {
 }
 
 // @f4 0x1428aef30
-namespace ns_Umbra_Portal_getUserObjCount {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt8ByFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[2]) & 0xfff;
 }
-}   // namespace ns_Umbra_Portal_getUserObjCount
 
 // @f4 0x1428aef40
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -78,12 +76,10 @@ uint32_t ShiftRightDwordAt8ByC(const uint32_t* fields) {
 }
 
 // @f4 0x1428aef50
-namespace ns_Umbra_Portal_getVertexCount {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAtCByFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[3]) & 0xfff;
 }
-}   // namespace ns_Umbra_Portal_getVertexCount
 
 // @f4 0x1428e4310
 namespace ns_Umbra_Portal_getQuad_Vector3 {
@@ -151,7 +147,6 @@ void Umbra_Portal_getQuad_Vector3(const PackedQuad& packed, const QuadPoint& low
 }   // namespace ns_Umbra_Portal_getQuad_Vector3
 
 // @f4 0x14290a130
-namespace ns_Umbra_Portal_getIntMinMax_Umbra_Vector4i {
 struct Node
 {
     uint32_t bits;              // 0x00 (split axis * 2 in bits 29..31)
@@ -174,7 +169,6 @@ void Umbra_Portal_getIntMinMax_Umbra_Vector4i(const Node* node, int* hi, int* lo
     hi[axis2] = node->hi2;
     lo[axis2] = node->lo2;
 }
-}   // namespace ns_Umbra_Portal_getIntMinMax_Umbra_Vector4i
 
 // @f4 0x14290a1c0
 namespace ns_Umbra_Portal_getMinMax_Umbra_Vector4 {

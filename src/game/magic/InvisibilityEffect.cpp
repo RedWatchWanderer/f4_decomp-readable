@@ -200,7 +200,6 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_InvisibilityEffect_FinishLoadGame
 
 // @f4 0x140c600b0
-namespace ns_InvisibilityEffect_Revert {
 // The effect context getter.  src: traced callee
 extern "C" void* BGSLoadFormData_GetActor(void* p);
 
@@ -225,7 +224,6 @@ void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
     ActiveEffect_Revert(self, apLoadGameBuffer);
     r->m_pVTable->m_pMethod232(r, true, 0.0f);
 }
-}   // namespace ns_InvisibilityEffect_Revert
 
 // @f4 0x140c60110
 void ValueModifierEffect_Update();

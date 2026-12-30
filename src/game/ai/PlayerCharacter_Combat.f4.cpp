@@ -595,11 +595,9 @@ SettingT<INISettingCollection> bShowGunTarget("bShowGunTarget:General", false);
 SettingT<INISettingCollection> fDialogueMagnetismFalloffBorder("fDialogueMagnetismFalloffBorder:Dialogue", 135.0f);
 
 // @f4 0x142be3bc0
-namespace ns_atexit_fDialogueMagnetismInputMovementLimit {
 // src: PC_PDB_2019 0x142aac010: fDialogueMagnetismInputMovementLimit. One definition, two functions: its dynamic initializer 0x142aac010 and its atexit
 // destructor 0x142be3bc0.
 SettingT<INISettingCollection> fDialogueMagnetismInputMovementLimit("fDialogueMagnetismInputMovementLimit:Dialogue", 0.5f);
-}   // namespace ns_atexit_fDialogueMagnetismInputMovementLimit
 
 // @f4 0x142be3c00
 // src: PC_PDB_2019 0x142aac080: fDialogueMagnetismInputRotationLimit. One definition, two functions: its dynamic initializer 0x142aac080 and its atexit
@@ -607,11 +605,9 @@ SettingT<INISettingCollection> fDialogueMagnetismInputMovementLimit("fDialogueMa
 SettingT<INISettingCollection> fDialogueMagnetismInputRotationLimit("fDialogueMagnetismInputRotationLimit:Dialogue", 0.5f);
 
 // @f4 0x142be3c40
-namespace ns_atexit_fIronSightsZoomDefault {
 // src: PC_PDB_2019 0x142aac0f0: fIronSightsZoomDefault. One definition, two functions: its dynamic initializer 0x142aac0f0 and its atexit
 // destructor 0x142be3c40.
 SettingT<INISettingCollection> fIronSightsZoomDefault("fIronSightsZoomDefault:Combat", 50.0f);
-}   // namespace ns_atexit_fIronSightsZoomDefault
 
 // @f4 0x142be3c80
 // src: PC_PDB_2019 0x142aac160: fMagnetismFalloffBorderHeight. One definition, two functions: its dynamic initializer 0x142aac160 and its atexit
@@ -643,11 +639,9 @@ SettingT<INISettingCollection> fMagnetismFalloffBorderMinMult("fMagnetismFalloff
 SettingT<INISettingCollection> fMagnetismFalloffBorderMinRange("fMagnetismFalloffBorderMinRange:Combat", 0.01f);
 
 // @f4 0x142be3dc0
-namespace ns_atexit_fMagnetismFalloffBorderWidth {
 // src: PC_PDB_2019 0x142aac390: fMagnetismFalloffBorderWidth. One definition, two functions: its dynamic initializer 0x142aac390 and its atexit
 // destructor 0x142be3dc0.
 SettingT<INISettingCollection> fMagnetismFalloffBorderWidth("fMagnetismFalloffBorderWidth:Combat", 100.0f);
-}   // namespace ns_atexit_fMagnetismFalloffBorderWidth
 
 // @f4 0x142be3e00
 // src: PC_PDB_2019 0x142aac400: fMagnetismFalloffExponent. One definition, two functions: its dynamic initializer 0x142aac400 and its atexit
@@ -655,11 +649,9 @@ SettingT<INISettingCollection> fMagnetismFalloffBorderWidth("fMagnetismFalloffBo
 SettingT<INISettingCollection> fMagnetismFalloffExponent("fMagnetismFalloffExponent:Combat", 0.7f);
 
 // @f4 0x142be3e40
-namespace ns_atexit_fMagnetismInputMovementLimit {
 // src: PC_PDB_2019 0x142aac470: fMagnetismInputMovementLimit. One definition, two functions: its dynamic initializer 0x142aac470 and its atexit
 // destructor 0x142be3e40.
 SettingT<INISettingCollection> fMagnetismInputMovementLimit("fMagnetismInputMovementLimit:Combat", 0.45f);
-}   // namespace ns_atexit_fMagnetismInputMovementLimit
 
 // @f4 0x142be3e80
 // src: PC_PDB_2019 0x142aac4e0: fMagnetismInputRotationPitchLimit. One definition, two functions: its dynamic initializer 0x142aac4e0 and its atexit
@@ -679,11 +671,9 @@ SettingT<INISettingCollection> fMagnetismInputRotationTargetMoveYaw("fMagnetismI
 SettingT<INISettingCollection> fMagnetismInputRotationTargetMoveYawLimit("fMagnetismInputRotationTargetMoveYawLimit:Combat", 0.1f);
 
 // @f4 0x142be3f40
-namespace ns_atexit_fMagnetismInputRotationYawLimit {
 // src: PC_PDB_2019 0x142aac630: fMagnetismInputRotationYawLimit. One definition, two functions: its dynamic initializer 0x142aac630 and its atexit
 // destructor 0x142be3f40.
 SettingT<INISettingCollection> fMagnetismInputRotationYawLimit("fMagnetismInputRotationYawLimit:Combat", 0.6f);
-}   // namespace ns_atexit_fMagnetismInputRotationYawLimit
 
 // @f4 0x142be3f80
 // src: PC_PDB_2019 0x142aac6a0: fMagnetismMaxActorDistance. One definition, two functions: its dynamic initializer 0x142aac6a0 and its atexit
@@ -691,11 +681,9 @@ SettingT<INISettingCollection> fMagnetismInputRotationYawLimit("fMagnetismInputR
 SettingT<INISettingCollection> fMagnetismMaxActorDistance("fMagnetismMaxActorDistance:Combat", 6000.0f);
 
 // @f4 0x142be3fc0
-namespace ns_atexit_fMagnetismMeleeMovementLimit {
 // src: PC_PDB_2019 0x142aac710: fMagnetismMeleeMovementLimit. One definition, two functions: its dynamic initializer 0x142aac710 and its atexit
 // destructor 0x142be3fc0.
 SettingT<INISettingCollection> fMagnetismMeleeMovementLimit("fMagnetismMeleeMovementLimit:Combat", 0.45f);
-}   // namespace ns_atexit_fMagnetismMeleeMovementLimit
 
 // @f4 0x142be4000
 // src: PC_PDB_2019 0x142aac780: fMagnetismMeleeRotationPitchLimit. One definition, two functions: its dynamic initializer 0x142aac780 and its atexit
@@ -703,11 +691,9 @@ SettingT<INISettingCollection> fMagnetismMeleeMovementLimit("fMagnetismMeleeMove
 SettingT<INISettingCollection> fMagnetismMeleeRotationPitchLimit("fMagnetismMeleeRotationPitchLimit:Combat", 0.3f);
 
 // @f4 0x142be4040
-namespace ns_atexit_fMagnetismMeleeRotationYawLimit {
 // src: PC_PDB_2019 0x142aac7f0: fMagnetismMeleeRotationYawLimit. One definition, two functions: its dynamic initializer 0x142aac7f0 and its atexit
 // destructor 0x142be4040.
 SettingT<INISettingCollection> fMagnetismMeleeRotationYawLimit("fMagnetismMeleeRotationYawLimit:Combat", 0.6f);
-}   // namespace ns_atexit_fMagnetismMeleeRotationYawLimit
 
 // @f4 0x142be4080
 // src: PC_PDB_2019 0x142aac860: fMagnetismMinActorWidth. One definition, two functions: its dynamic initializer 0x142aac860 and its atexit
@@ -715,11 +701,9 @@ SettingT<INISettingCollection> fMagnetismMeleeRotationYawLimit("fMagnetismMeleeR
 SettingT<INISettingCollection> fMagnetismMinActorWidth("fMagnetismMinActorWidth:Combat", 60.0f);
 
 // @f4 0x142be40c0
-namespace ns_atexit_fMagnetismObjHeadingMult {
 // src: PC_PDB_2019 0x142aac8d0: fMagnetismObjHeadingMult. One definition, two functions: its dynamic initializer 0x142aac8d0 and its atexit
 // destructor 0x142be40c0.
 SettingT<INISettingCollection> fMagnetismObjHeadingMult("fMagnetismObjHeadingMult:Combat", 0.3f);
-}   // namespace ns_atexit_fMagnetismObjHeadingMult
 
 // @f4 0x142be4100
 // src: PC_PDB_2019 0x142aac940: fMagnetismObjLookingMult. One definition, two functions: its dynamic initializer 0x142aac940 and its atexit
@@ -727,11 +711,9 @@ SettingT<INISettingCollection> fMagnetismObjHeadingMult("fMagnetismObjHeadingMul
 SettingT<INISettingCollection> fMagnetismObjLookingMult("fMagnetismObjLookingMult:Combat", 0.0f);
 
 // @f4 0x142be4140
-namespace ns_atexit_fMagnetismSightsFalloffBorderWidth {
 // src: PC_PDB_2019 0x142aac9b0: fMagnetismSightsFalloffBorderWidth. One definition, two functions: its dynamic initializer 0x142aac9b0 and its atexit
 // destructor 0x142be4140.
 SettingT<INISettingCollection> fMagnetismSightsFalloffBorderWidth("fMagnetismSightsFalloffBorderWidth:Combat", 100.0f);
-}   // namespace ns_atexit_fMagnetismSightsFalloffBorderWidth
 
 // @f4 0x142be4180
 // src: PC_PDB_2019 0x142aaca20: fMagnetismSightsInputRotationTargetMoveYaw. One definition, two functions: its dynamic initializer 0x142aaca20 and its atexit
@@ -739,11 +721,9 @@ SettingT<INISettingCollection> fMagnetismSightsFalloffBorderWidth("fMagnetismSig
 SettingT<INISettingCollection> fMagnetismSightsInputRotationTargetMoveYaw("fMagnetismSightsInputRotationTargetMoveYaw:Combat", 0.4f);
 
 // @f4 0x142be41c0
-namespace ns_atexit_fMagnetismSightsMovementLimit {
 // src: PC_PDB_2019 0x142aaca90: fMagnetismSightsMovementLimit. One definition, two functions: its dynamic initializer 0x142aaca90 and its atexit
 // destructor 0x142be41c0.
 SettingT<INISettingCollection> fMagnetismSightsMovementLimit("fMagnetismSightsMovementLimit:Combat", 0.45f);
-}   // namespace ns_atexit_fMagnetismSightsMovementLimit
 
 // @f4 0x142be4200
 // src: PC_PDB_2019 0x142aacb00: fMagnetismSightsRotationPitchLimit. One definition, two functions: its dynamic initializer 0x142aacb00 and its atexit
@@ -751,11 +731,9 @@ SettingT<INISettingCollection> fMagnetismSightsMovementLimit("fMagnetismSightsMo
 SettingT<INISettingCollection> fMagnetismSightsRotationPitchLimit("fMagnetismSightsRotationPitchLimit:Combat", 0.45f);
 
 // @f4 0x142be4240
-namespace ns_atexit_fMagnetismSightsRotationYawLimit {
 // src: PC_PDB_2019 0x142aacb70: fMagnetismSightsRotationYawLimit. One definition, two functions: its dynamic initializer 0x142aacb70 and its atexit
 // destructor 0x142be4240.
 SettingT<INISettingCollection> fMagnetismSightsRotationYawLimit("fMagnetismSightsRotationYawLimit:Combat", 0.6f);
-}   // namespace ns_atexit_fMagnetismSightsRotationYawLimit
 
 // @f4 0x142be4280
 // src: PC_PDB_2019 0x142aacbe0: fMagnetismStrafeMinDistance. One definition, two functions: its dynamic initializer 0x142aacbe0 and its atexit
@@ -763,11 +741,9 @@ SettingT<INISettingCollection> fMagnetismSightsRotationYawLimit("fMagnetismSight
 SettingT<INISettingCollection> fMagnetismStrafeMinDistance("fMagnetismStrafeMinDistance:Combat", 200.0f);
 
 // @f4 0x142be42c0
-namespace ns_atexit_fMagnetismTargetScoreAngleWeight {
 // src: PC_PDB_2019 0x142aacc50: fMagnetismTargetScoreAngleWeight. One definition, two functions: its dynamic initializer 0x142aacc50 and its atexit
 // destructor 0x142be42c0.
 SettingT<INISettingCollection> fMagnetismTargetScoreAngleWeight("fMagnetismTargetScoreAngleWeight:Combat", 6000.0f);
-}   // namespace ns_atexit_fMagnetismTargetScoreAngleWeight
 
 // @f4 0x142be4300
 // src: PC_PDB_2019 0x142aaccc0: fMagnetismTargetSpeedMax. One definition, two functions: its dynamic initializer 0x142aaccc0 and its atexit
@@ -775,11 +751,9 @@ SettingT<INISettingCollection> fMagnetismTargetScoreAngleWeight("fMagnetismTarge
 SettingT<INISettingCollection> fMagnetismTargetSpeedMax("fMagnetismTargetSpeedMax:Combat", 300.0f);
 
 // @f4 0x142be4340
-namespace ns_atexit_fMagnetismZeroInputFalloffSec {
 // src: PC_PDB_2019 0x142aacd30: fMagnetismZeroInputFalloffSec. One definition, two functions: its dynamic initializer 0x142aacd30 and its atexit
 // destructor 0x142be4340.
 SettingT<INISettingCollection> fMagnetismZeroInputFalloffSec("fMagnetismZeroInputFalloffSec:Combat", 0.33f);
-}   // namespace ns_atexit_fMagnetismZeroInputFalloffSec
 
 // @f4 0x142be4380
 // src: PC_PDB_2019 0x142aacde0: fPlayerBulletAutoAimControllerOffset. One definition, two functions: its dynamic initializer 0x142aacde0 and its atexit
@@ -787,8 +761,6 @@ SettingT<INISettingCollection> fMagnetismZeroInputFalloffSec("fMagnetismZeroInpu
 SettingT<INISettingCollection> fPlayerBulletAutoAimControllerOffset("fPlayerBulletAutoAimControllerOffset:General", 200.0f);
 
 // @f4 0x142be43c0
-namespace ns_atexit_fTeammateAutoAimScreenMult {
 // src: PC_PDB_2019 0x142aace90: fTeammateAutoAimScreenMult. One definition, two functions: its dynamic initializer 0x142aace90 and its atexit
 // destructor 0x142be43c0.
 SettingT<INISettingCollection> fTeammateAutoAimScreenMult("fTeammateAutoAimScreenMult:Combat", 4.0f);
-}   // namespace ns_atexit_fTeammateAutoAimScreenMult

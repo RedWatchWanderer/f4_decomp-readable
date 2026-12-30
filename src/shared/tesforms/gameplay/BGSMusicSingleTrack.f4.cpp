@@ -4,7 +4,6 @@
 #include "shared/TESCondition.h"
 
 // @f4 0x1404b8e30
-namespace ns_BGSMusicSingleTrack_ctor {
 // Constructor of a music track that plays a single sound, with its list of cue points.
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator& allocator);
@@ -72,4 +71,3 @@ BGSMusicSingleTrack::BGSMusicSingleTrack()
     Reset(&first);
     Reset(&second);
 }
-}   // namespace ns_BGSMusicSingleTrack_ctor

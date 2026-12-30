@@ -81,7 +81,6 @@ void bnet_AuthenticationFlow_AssignSystem_Status(Object* object, uint32_t id, vo
 }   // namespace ns_bnet_AuthenticationFlow_AssignSystem_Status
 
 // @f4 0x1426bfc90
-namespace ns_bnet_AuthenticationFlow_Cancel {
 // Stand-in for the object whose byte at +0x50 is set.
 struct FlagTarget {
     void* unk00;    // +0x00
@@ -101,10 +100,8 @@ void bnet_AuthenticationFlow_Cancel(FlagTarget* self)
 {
     self->flag50 = 1;
 }
-}   // namespace ns_bnet_AuthenticationFlow_Cancel
 
 // @f4 0x1426bfe20
-namespace ns_bnet_AuthenticationFlow_DoPump {
 // src: reasoned 0x1426bfe20, bnet::AccountQuickCreateFlow tick (virtual function slot 2)
 struct ChildObj
 {
@@ -205,7 +202,6 @@ void bnet_AuthenticationFlow_DoPump(Task* apTask)
 		bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus(&apTask->pSub).Dispatch(apTask->pHandler);
 	}
 }
-}   // namespace ns_bnet_AuthenticationFlow_DoPump
 
 // @f4 0x1426bfef0
 namespace ns_bnet_AuthenticationFlow_DoSetError {
@@ -247,7 +243,6 @@ void bnet::AuthenticationFlow::DoSetError(void* result)
 }   // namespace ns_bnet_AuthenticationFlow_DoSetError
 
 // @f4 0x1426c0000
-namespace ns_bnet_AuthenticationFlow_GetProgress {
 extern float real_3f800000;
 extern float real_3f7d70a4;
 class Base {
@@ -273,7 +268,6 @@ float bnet_AuthenticationFlow_GetProgress(char* part)
     }
     return value;
 }
-}   // namespace ns_bnet_AuthenticationFlow_GetProgress
 
 // @f4 0x1426c13b0
 namespace ns_bnet_AuthenticationFlow_OnSessionLegalListed {
@@ -341,7 +335,6 @@ void bnet_AuthenticationFlow_OnSessionLegalListed(Self* self, void*, ListNode* l
 }   // namespace ns_bnet_AuthenticationFlow_OnSessionLegalListed
 
 // @f4 0x1426c1480
-namespace ns_bnet_AuthenticationFlow_OnSessionResumeToken {
 // bnet_AuthenticationFlow_OnSessionResumeToken: 151 bytes.
 // Read it with `python3 f4check.py --disasm 0x1426c1480` (from your own executable),
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
@@ -423,4 +416,3 @@ void RequestTask::bnet_AuthenticationFlow_OnSessionResumeToken(void* apUnused, c
     }
     fElapsed += fStep;
 }
-}   // namespace ns_bnet_AuthenticationFlow_OnSessionResumeToken

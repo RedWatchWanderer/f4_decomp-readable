@@ -7,7 +7,6 @@
 #include "types/MovementAgent.h"
 
 // @f4 0x1424f8a40
-namespace ns_MovementTweenerAgentFixedDelta_GetTweenerActive {
 struct Bounds
 {
     uint8_t unknown000[8];
@@ -39,10 +38,8 @@ bool MovementTweenerAgentFixedDelta_GetTweenerActive(Bounds* bounds)
     }
     return false;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_GetTweenerActive
 
 // @f4 0x1424f8ab0
-namespace ns_MovementTweenerAgentFixedDelta_SetCorrection {
 struct NiPoint3
 {
     float x, y, z;
@@ -118,4 +115,3 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.rotationStart = agent.rotationEnd = 0.0f;
     }
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_SetCorrection

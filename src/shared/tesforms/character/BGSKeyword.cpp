@@ -396,7 +396,6 @@ void BGSKeyword::InitItemImpl()
 }   // namespace ns_BGSKeyword_InitItemImpl
 
 // @f4 0x140568f60
-namespace ns_BGSKeyword_GetDisplayName {
 void TESFullName_GetFullName_TESForm();
 
 void BGSKeyword_GetDisplayName(void)
@@ -404,7 +403,6 @@ void BGSKeyword_GetDisplayName(void)
     TESFullName_GetFullName_TESForm();
     return;
 }
-}   // namespace ns_BGSKeyword_GetDisplayName
 
 // @f4 0x140568f70
 namespace ns_BGSKeyword_GetAttractionRuleForKeyword {
@@ -570,7 +568,6 @@ void BGSKeyword_ClearTypedKeywordArrays()
 }   // namespace ns_BGSKeyword_ClearTypedKeywordArrays
 
 // @f4 0x1405690e0
-namespace ns_AddUnique_BGSKeyword_BSTArrayHeapAllocator {
 struct Element;
 
 // An engine array of pointers laid out as the engine's arrays are.
@@ -602,10 +599,8 @@ uint32_t AddUnique_BGSKeyword_BSTArrayHeapAllocator(ElementArray* array, Element
     }
     return result;
 }
-}   // namespace ns_AddUnique_BGSKeyword_BSTArrayHeapAllocator
 
 // @f4 0x140569190
-namespace ns_BSCRC32_CRC_BGSKeyword {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -617,7 +612,6 @@ uint32_t BSCRC32_CRC_BGSKeyword(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSKeyword
 
 // @f4 0x1405691b0
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
@@ -630,7 +624,6 @@ uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* source, uint32_t scale, ui
 }
 
 // @f4 0x1405691d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -679,7 +672,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule
 
 // @f4 0x1405692d0
 namespace ns_Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword {
@@ -758,7 +750,6 @@ int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2(PointerArray* array, 
 }   // namespace ns_Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2
 
 // @f4 0x140569410
-namespace ns_BSTScatterTableKernel_GetAt_BGSKeyword {
 bool BSTScatterTableKernel_GetAt_BGSKeyword(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -784,7 +775,6 @@ bool BSTScatterTableKernel_GetAt_BGSKeyword(HashMapCtl* map, BucketNode** table,
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSKeyword
 
 // @f4 0x1405694b0
 class TESFile;
@@ -1411,7 +1401,6 @@ void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule
 
 // @f4 0x140569fd0
-namespace ns_BSTScatterTableKernel_GetAt_BGSKeyword_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1452,7 +1441,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSKeyword_2(ScatterTable24* table, 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSKeyword_2
 
 // @f4 0x14056a030
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttractionRule {
@@ -1634,16 +1622,12 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule
 
 // @f4 0x14056a220
-namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QKey
 
 // @f4 0x14056a230
-namespace ns_BSTScatterTableEntry_QKey_BGSAttractionRule {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSAttractionRule(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSAttractionRule
 
 // @f4 0x14056a240
 extern void* BSTScatterTableKernel_deadbeef_BGSAttractionRule;

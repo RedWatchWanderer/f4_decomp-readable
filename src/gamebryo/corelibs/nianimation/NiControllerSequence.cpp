@@ -37,7 +37,6 @@
 #include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c125c0
-namespace ns_NiControllerSequence_LinkObject {
 struct SeqRefObj {
     virtual ~SeqRefObj() {}
     virtual void DeleteThis() {}
@@ -99,7 +98,6 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
         } while (i < self->listCount);
     }
 }
-}   // namespace ns_NiControllerSequence_LinkObject
 
 // @f4 0x141c126b0
 namespace ns_NiControllerSequence_RegisterStreamables {
@@ -2973,7 +2971,6 @@ void NiControllerSequence_AttachInterpolators(ThisClass* self, char flag)
 }   // namespace ns_NiControllerSequence_AttachInterpolators
 
 // @f4 0x141c17730
-namespace ns_NiControllerSequence_DetachInterpolators {
 struct ListenerEntry;
 
 struct ListenerTarget {
@@ -3069,7 +3066,6 @@ void NiControllerSequence_DetachInterpolators(ListenerOwner* owner)
             entry->target->unk1e8(entry->flag);
     }
 }
-}   // namespace ns_NiControllerSequence_DetachInterpolators
 
 // @f4 0x141c17ca0
 namespace ns_NiControllerSequence_SetInterpsWeightAndTime {
@@ -3306,7 +3302,6 @@ void NiBinaryStreamLoadEnum_NiTimeController_CycleType(Stream* apThis, void* apV
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a10
-namespace ns_NiBinaryStreamSaveEnum_NiTimeController_CycleType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -3320,7 +3315,6 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a30
 namespace ns_NiStreamLoadEnum_NiTimeController_CycleType {
@@ -3344,7 +3338,6 @@ void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* apValue)
 }   // namespace ns_NiStreamLoadEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a60
-namespace ns_NiStreamSaveEnum_NiTimeController_CycleType {
 struct Virtual7
 {
 	virtual void F0();
@@ -3361,7 +3354,6 @@ void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* apArg)
 	Virtual7* pStream = *reinterpret_cast<Virtual7**>(apThis + 0x3a0);
 	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(apArg, 4);
 }
-}   // namespace ns_NiStreamSaveEnum_NiTimeController_CycleType
 
 // @f4 0x141c18bb0
 namespace ns_NiTPrimitiveSet_unsigned_int_ctor {
@@ -3872,7 +3864,6 @@ RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_NiStringPalette_operator_assign
 
 // @f4 0x141c19310
-namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence {
 // src: modding community (NiRefObject: reference count at 0x08)
 struct LocalNiRefObject
 {
@@ -3909,7 +3900,6 @@ LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiC
     }
     return *this;
 }
-}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence
 
 // @f4 0x141c19350
 namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2 {
@@ -4366,7 +4356,6 @@ template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequ
 }   // namespace ns_NiTSet_AddUnique
 
 // @f4 0x141c19e20
-namespace ns_NiControllerSequence_IDTag_AreValuesClear {
 // Five names that must all be resolved.
 struct NameSet
 {
@@ -4383,7 +4372,6 @@ bool NameSet::NiControllerSequence_IDTag_AreValuesClear()
     return operator_eq_BSFixedString_char(&names[0], false) && operator_eq_BSFixedString_char(&names[1], false) && operator_eq_BSFixedString_char(&names[2], false) &&
            operator_eq_BSFixedString_char(&names[3], false) && operator_eq_BSFixedString_char(&names[4], false);
 }
-}   // namespace ns_NiControllerSequence_IDTag_AreValuesClear
 
 // @f4 0x141c19eb0
 namespace ns_NiControllerSequence_IDTag_ClearValues {
@@ -4527,7 +4515,6 @@ unsigned short Unk::NiTArray_char_NiTMallocInterface_char_GetSize() const
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_GetSize
 
 // @f4 0x141c1a180
-namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_GetSize {
 struct UnknownRecord
 {
     int unk00;
@@ -4539,7 +4526,6 @@ int NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(const UnknownRec
 {
     return record->unk0c;
 }
-}   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_GetSize
 
 // @f4 0x141c1a190
 namespace ns_NiSequence_GetTextKeys {

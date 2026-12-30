@@ -160,7 +160,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor()
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_ctor
 
 // @f4 0x141c704d0
-namespace ns_NiPSysEmitterDeclinationCtlr_InterpTargetIsCorrectType {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -303,7 +302,6 @@ bool InterpTargetIsCorrectType(NiPSysEmitterDeclinationCtlrView* controller, PSy
     }
     return IsKindOf(&NiPSysEmitter_ms_RTTI, modifier);
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c70570
 namespace ns_NiPSysEmitterDeclinationCtlr_GetTargetFloatValue {
@@ -423,7 +421,6 @@ const NiRTTI* NiPSysEmitterDeclinationCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_GetRTTI
 
 // @f4 0x141c70630
-namespace ns_NiPSysEmitter_SetDeclination {
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; int f038;
     float value;
@@ -434,7 +431,6 @@ void NiPSysEmitter_SetDeclination(Self* self, float value)
 {
     self->value = value;
 }
-}   // namespace ns_NiPSysEmitter_SetDeclination
 
 // @f4 0x142af32b0
 struct TypeRegistration;

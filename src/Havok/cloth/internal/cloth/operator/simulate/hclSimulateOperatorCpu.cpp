@@ -10,7 +10,6 @@
 #include "types/hclStandardLinkConstraintSetMx.h"
 
 // @f4 0x141ebcdc0
-namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu {
 struct Object;
 
 struct Object
@@ -54,7 +53,6 @@ void* hclSimulateOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Simulate");
     return apArg1;
 }
-}   // namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu
 
 // @f4 0x141ebd500
 class hclSimulateOperator;
@@ -873,7 +871,6 @@ void hclSimulateOperator::_releaseStuckParticlesCpu(hclSimClothInstance* simClot
 }   // namespace ns_hclSimulateOperator_releaseStuckParticlesCpu
 
 // @f4 0x141ebf770
-namespace ns_hclNormalsFlipper_flip_8_normals_hclSimulateOperatorCpu {
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -917,7 +914,6 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N6.mul(f6);
     N7.mul(f7);
 }
-}   // namespace ns_hclNormalsFlipper_flip_8_normals_hclSimulateOperatorCpu
 
 // @f4 0x141ebfb20
 namespace ns_mergeActiveActions {

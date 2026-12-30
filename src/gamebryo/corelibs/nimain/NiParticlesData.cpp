@@ -808,7 +808,6 @@ void BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems()
 }
 
 // @f4 0x141bd3a00
-namespace ns_NiParticlesData_GetActiveVertexCount {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -819,7 +818,6 @@ struct UnkObject {
 unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
     return self->unk14;
 }
-}   // namespace ns_NiParticlesData_GetActiveVertexCount
 
 // @f4 0x141bd3a10
 namespace ns_NiParticlesData_GetRTTI {

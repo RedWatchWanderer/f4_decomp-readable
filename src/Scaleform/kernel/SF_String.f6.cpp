@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142124960
-namespace ns_Scaleform_String_EscapeSpecialHTML {
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
@@ -243,4 +242,3 @@ namespace Scaleform
         *pescapedStr = buf;
     }
 }
-}   // namespace ns_Scaleform_String_EscapeSpecialHTML

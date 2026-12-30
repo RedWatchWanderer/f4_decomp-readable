@@ -233,7 +233,6 @@ void BSGFxFunctionHandler::ClearFunctionHandler()
 }   // namespace ns_BSGFxFunctionHandler_ClearFunctionHandler
 
 // @f4 0x1420f0470
-namespace ns_BSGFxFunctionHandler_Call {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
@@ -255,7 +254,6 @@ void Owner::BSGFxFunctionHandler_Call(Arg* arg)
     if (part)
         part->Handle(arg);
 }
-}   // namespace ns_BSGFxFunctionHandler_Call
 
 // @f4 0x1420f0490
 namespace ns_BSGFxFunctionBase_ctor {

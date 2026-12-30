@@ -319,7 +319,6 @@ void ImageSpaceManager_AddEffect(SlotTable* table, uint32_t index, void* value)
 }   // namespace ns_ImageSpaceManager_AddEffect
 
 // @f4 0x1427d9d60
-namespace ns_ImageSpaceManager_IsEffectActive {
 class ImageSpaceManager_IsEffectActive_Item
 {
 public:
@@ -348,10 +347,8 @@ bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uin
         return item->Check();
     return false;
 }
-}   // namespace ns_ImageSpaceManager_IsEffectActive
 
 // @f4 0x1427d9d80
-namespace ns_ImageSpaceManager_SetupEffects {
 struct ImageSpaceManager_SetupEffects_Object;
 
 struct ImageSpaceManager_SetupEffects_VTable {
@@ -379,10 +376,8 @@ extern "C" void ImageSpaceManager_SetupEffects(ImageSpaceManager_SetupEffects_Ob
         }
     }
 }
-}   // namespace ns_ImageSpaceManager_SetupEffects
 
 // @f4 0x1427d9dd0
-namespace ns_ImageSpaceManager_ReloadShaders {
 class PrimaryPart {
 public:
     virtual void v00();
@@ -436,10 +431,8 @@ void ResetOwner::ImageSpaceManager_ReloadShaders() {
     static_cast<Resettable*>(container->first)->Reset(false);
     static_cast<Resettable*>(container->second)->Reset(false);
 }
-}   // namespace ns_ImageSpaceManager_ReloadShaders
 
 // @f4 0x1427da0a0
-namespace ns_ImageSpaceManager_RenderEndOfFrameEffects {
 uint64_t ImageSpaceManager_RenderEffectRange(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
@@ -447,7 +440,6 @@ uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSou
     const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
     return callResult1;
 }
-}   // namespace ns_ImageSpaceManager_RenderEndOfFrameEffects
 
 // @f4 0x1427da0d0
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum {
@@ -645,7 +637,6 @@ void ImageSpaceManager_Gamma(unsigned int auiArg0, unsigned int auiArg1, unsigne
 }   // namespace ns_ImageSpaceManager_Gamma
 
 // @f4 0x1427daa70
-namespace ns_ImageSpaceManager_SetBaseData {
 // ImageSpaceManager_SetBaseData: 8-byte field setter at offset 0x60.
 // src: reasoned â€” plain qword setter shape.
 struct Self {
@@ -657,7 +648,6 @@ struct Self {
 void ImageSpaceManager_SetBaseData(Self* self, long long value) {
     self->value = value;
 }
-}   // namespace ns_ImageSpaceManager_SetBaseData
 
 // @f4 0x1427daa80
 namespace ns_ImageSpaceManager_SetOverrideBaseData {
@@ -709,7 +699,6 @@ void ImageSpaceManager_SetUnderwaterBaseData(UnkObject* self, void* value) {
 }   // namespace ns_ImageSpaceManager_SetUnderwaterBaseData
 
 // @f4 0x1427dabe0
-namespace ns_ImageSpaceManager_ResetToBaseData {
 uint64_t BSReadWriteLock_LockForRead(uint64_t);
 uint64_t ImageSpaceData_ClearModData(uint64_t);
 uint64_t ImageSpaceData_SetBaseData(uint64_t, uint64_t);
@@ -738,7 +727,6 @@ uint64_t ImageSpaceManager_ResetToBaseData(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x1b6) = 0;
     return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
 }
-}   // namespace ns_ImageSpaceManager_ResetToBaseData
 
 // @f4 0x1427dac60
 namespace ns_ImageSpaceManager_PushEOFData {
@@ -962,7 +950,6 @@ void ImageSpaceManager_SetOverrideLUTData(Owner* a_owner, const SlotSet* a_src)
 }   // namespace ns_ImageSpaceManager_SetOverrideLUTData
 
 // @f4 0x1427daf50
-namespace ns_ImageSpaceManager_GetRadialBlurCenterFromWorldBound {
 void* ImageSpaceEffectRadialBlur_GetBoundParams(void* a, void* b, void* scratch);
 
 // Calls ImageSpaceEffectRadialBlur_GetBoundParams with a scratch value in the third argument's slot.
@@ -971,7 +958,6 @@ void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* a, void* b)
     char scratch;
     return ImageSpaceEffectRadialBlur_GetBoundParams(a, b, &scratch);
 }
-}   // namespace ns_ImageSpaceManager_GetRadialBlurCenterFromWorldBound
 
 // @f4 0x1427db1b0
 namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_uint {

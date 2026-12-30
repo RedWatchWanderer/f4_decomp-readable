@@ -37,7 +37,6 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x14000b220
-namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -51,10 +50,8 @@ PairB220* BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor(PairB220* self, void*
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor
 
 // @f4 0x14000b240
-namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -77,7 +74,6 @@ bool HolderStub::BGSAIWorldLocationRefRadius_lambda_3763db3e_operator_call(void 
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_operator_call
 
 // @f4 0x14000b280
 namespace ns_BGSAIWorldLocationRefRadius_ctor {
@@ -582,7 +578,6 @@ extern "C" float BGSAIWorldLocationRefRadius_GetOrientation(BGSAIWorldLocationRe
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetOrientation
 
 // @f4 0x14000b850
-namespace ns_BGSAIWorldLocationRefRadius_GetLocationCoord {
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* source, void** result);
 extern uint8_t NiPoint3_INFINITY_POINT3;
@@ -613,7 +608,6 @@ void* ResolveReferencedValue(void* self)
 
     return &NiPoint3_INFINITY_POINT3;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_GetLocationCoord
 
 // @f4 0x14000b8c0
 namespace ns_BGSAIWorldLocationRefRadius_GetParentCell {
@@ -858,7 +852,6 @@ bool BGSAIWorldLocationRefRadius::IsValid() const
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsValid
 
 // @f4 0x14000bc30
-namespace ns_BGSAIWorldLocationRefRadius_GetPreferSoftPathing {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -869,7 +862,6 @@ struct UnkObject {
 unsigned int BGSAIWorldLocationRefRadius_GetPreferSoftPathing(UnkObject* self) {
     return self->unk18;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_GetPreferSoftPathing
 
 // @f4 0x14000bc40
 namespace ns_BGSAIWorldLocationRefRadius_IsAirborne {
@@ -1462,14 +1454,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIW
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationRefRadius
 
 // @f4 0x14299ffb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIWorldLocationRefRadius {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIWorldLocationRefRadius(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIWorldLocationRefRadius
 
 // @f4 0x14299ffc0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius();
@@ -1509,7 +1499,6 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName()
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x1429a0000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationRefRadius {
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationRefRadius[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1517,7 +1506,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationRefRadius()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIWorldLocationRefRadius, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationRefRadius
 
 // @f4 0x142b51730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationRefRadius {

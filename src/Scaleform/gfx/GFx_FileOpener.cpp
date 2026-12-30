@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1422f01d0
-namespace ns_Scaleform_GFx_FileOpener_GetFileModifyTime {
 namespace Scaleform {
 
 class MemoryHeap
@@ -94,4 +93,3 @@ __int64 FileOpener::GetFileModifyTime(const char* purl)
 
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_FileOpener_GetFileModifyTime

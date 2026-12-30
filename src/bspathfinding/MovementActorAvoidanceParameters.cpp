@@ -429,7 +429,6 @@ void MovementActorAvoidanceParameters_Read(char* object, Stream* stream)
 }   // namespace ns_MovementActorAvoidanceParameters_Read
 
 // @f4 0x142562a00
-namespace ns_MovementActorAvoidanceParameters_CopyTo {
 extern "C" {
     void BSTArray_CopyTo_uint_4(void* self);
 }
@@ -457,7 +456,6 @@ void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* s
     uint32_t val = self->unk_field_24;
     source->unk_field_24 = val;
 }
-}   // namespace ns_MovementActorAvoidanceParameters_CopyTo
 
 // @f4 0x142562be0
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
@@ -473,7 +471,6 @@ uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, con
 }
 
 // @f4 0x142562c40
-namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int {
 struct SearchArray
 {
     uint32_t flags;
@@ -502,7 +499,6 @@ int Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int(SearchArray* obj
     }
     return found;
 }
-}   // namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int
 
 // @f4 0x142562ca0
 namespace ns_BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4 {

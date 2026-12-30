@@ -74,12 +74,10 @@ TargetObject* BSModelDB_NameContext_ctor(TargetObject* self, void* apNameText) {
 }   // namespace ns_BSModelDB_NameContext_ctor
 
 // @f4 0x141c8d6f0
-namespace ns_BSModelDB_NameContext_dtor {
 // Does nothing (an empty override or callback).
 void BSModelDB_NameContext_dtor()
 {
 }
-}   // namespace ns_BSModelDB_NameContext_dtor
 
 // @f4 0x141c8dbf0
 namespace ns_BSModelDB_DBTraits_Destroy {
@@ -151,7 +149,6 @@ void BSModelDB_BSModelProcessor_dtor(Object* apThis)
 }   // namespace ns_BSModelDB_BSModelProcessor_dtor
 
 // @f4 0x141c8dc80
-namespace ns_BSModelDB_BSModelProcessor_PostCreate {
 struct Arg4;
 
 struct Arg4
@@ -164,7 +161,6 @@ Arg4* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, void*, Arg4* ap
 	apArg4->u0 = 0;
 	return apArg4;
 }
-}   // namespace ns_BSModelDB_BSModelProcessor_PostCreate
 
 // @f4 0x141c8dca0
 namespace ns_BSModelDB_InitSDM {
@@ -981,7 +977,6 @@ void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 }
 
 // @f4 0x141c8eb30
-namespace ns_BSModelDB_QueuedHandles_TryCompleteTask {
 struct ModelAnimationHandles {
     char base[0x78];
     unsigned int pendingRequests;
@@ -996,7 +991,6 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
     handles->pendingRequests = 0;
     return true;
 }
-}   // namespace ns_BSModelDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c8eb60
 namespace ns_BSModelDB_RegisterErrorStream {
@@ -1008,7 +1002,6 @@ bool BSModelDB_RegisterErrorStream()
 }   // namespace ns_BSModelDB_RegisterErrorStream
 
 // @f4 0x141c8eb70
-namespace ns_BSModelDB_lambda_cd7f0ba8_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -1022,7 +1015,6 @@ PairB220* BSModelDB_lambda_cd7f0ba8_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_BSModelDB_lambda_cd7f0ba8_ctor
 
 // @f4 0x141c8eb90
 namespace ns_BSModelDB_lambda_cd7f0ba8_operator_call {
@@ -1755,7 +1747,6 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* target)
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4
 
 // @f4 0x141c8f7d0
-namespace ns_BSResource_EntryBucketQueue_Process_lambda_5ed23046 {
 extern "C" void (__stdcall* const imp_Sleep)(unsigned long milliseconds);
 
 struct QueueEntry {  // src: reasoned name from the intrusive next link
@@ -1822,7 +1813,6 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
         BSResource_EntryDBBase_ReleaseEntry_BSModelDB(*context, entry, queueIndex);
     }
 }
-}   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_5ed23046
 
 // @f4 0x141c8f8d0
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed {
@@ -2292,7 +2282,6 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode
 
 // @f4 0x141c90020
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x10000];
@@ -2317,7 +2306,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode()
     count10180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode
 
 // @f4 0x141c90060
 namespace ns_BSResource_REntryCache_ctor_NiNode {

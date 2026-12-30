@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416dcf50
-namespace ns_hkStreamReader_skip {
 class Stream
 {
 public:
@@ -34,7 +33,6 @@ int hkStreamReader_skip(Stream* stream, int total)
     }
     return total - remaining;
 }
-}   // namespace ns_hkStreamReader_skip
 
 // @f4 0x1416dcfd0
 int hkStreamReader_peek()

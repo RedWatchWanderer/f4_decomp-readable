@@ -327,14 +327,12 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_FaderMenu_ProcessMessage
 
 // @f4 0x14126d9b0
-namespace ns_FaderMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void FaderMenu_MapCodeObjectFunctions(void* apArg1)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onFadeDone", 0);
 }
-}   // namespace ns_FaderMenu_MapCodeObjectFunctions
 
 // @f4 0x14126dab0
 namespace ns_FaderMenu_FadeCallbackAccessor_dtor {
@@ -1292,7 +1290,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu
 
 // @f4 0x142ac8890
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FaderMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1300,7 +1297,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FaderMenu
 
 // @f4 0x142ac88a0
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -1341,7 +1337,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu
 
 // @f4 0x142ac8910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu {
 extern unsigned char EmptyIdentifierSC_FaderMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1349,7 +1344,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FaderMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu
 
 // @f4 0x142ac8980
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1369,7 +1363,6 @@ uint64_t init_g_FaderMenuFactory()
 }
 
 // @f4 0x142bf1790
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1384,7 +1377,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu
 
 // @f4 0x142bf17f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {

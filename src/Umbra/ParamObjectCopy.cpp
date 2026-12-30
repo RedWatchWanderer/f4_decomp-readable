@@ -6,7 +6,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428ac480
-namespace ns_Umbra_ParamObjectCopy_Umbra_CameraTransform_1_copy {
 namespace Umbra {
 
 class ImpCameraTransform
@@ -30,4 +29,3 @@ void Umbra_ParamObjectCopy_Umbra_CameraTransform_1_copy(void* destination, const
 }
 
 }
-}   // namespace ns_Umbra_ParamObjectCopy_Umbra_CameraTransform_1_copy

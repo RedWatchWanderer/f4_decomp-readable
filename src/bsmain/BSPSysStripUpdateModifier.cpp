@@ -13,7 +13,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141cfd590
-namespace ns_BSPSysStripUpdateModifier_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -56,10 +55,8 @@ void* CreateGuardedProperty(void* self, void* arg) {
     NiPSysModifier_CopyMembers(self, obj, arg);
     return obj;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_CreateClone
 
 // @f4 0x141cfd670
-namespace ns_BSPSysStripUpdateModifier_LoadBinary {
 uint64_t NiPSysModifier_LoadBinary();
 class DispatchInterface_33 {
 public:
@@ -80,7 +77,6 @@ uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult2);
     return callResult2;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_LoadBinary
 
 // @f4 0x141cfd6c0
 void NiPSysModifier_LinkObject();
@@ -101,7 +97,6 @@ void BSPSysStripUpdateModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141cfd6e0
-namespace ns_BSPSysStripUpdateModifier_SaveBinary {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -137,7 +132,6 @@ void Record::BSPSysStripUpdateModifier_SaveBinary(File* file)
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
-}   // namespace ns_BSPSysStripUpdateModifier_SaveBinary
 
 // @f4 0x141cfd780
 namespace ns_BSPSysStripUpdateModifier_CreateObject {

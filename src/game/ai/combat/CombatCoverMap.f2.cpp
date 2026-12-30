@@ -21,7 +21,6 @@
 #include "types/CombatCoverReservation.h"
 
 // @f4 0x141003ba0
-namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap {
 struct TargetStruct
 {
     uint8_t unk00[8];
@@ -37,10 +36,8 @@ extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float value)
     }
     return false;
 }
-}   // namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap
 
 // @f4 0x141003bc0
-namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap_2 {
 // src: PC_PDB_2019 0x141003bc0
 
 class Range
@@ -62,7 +59,6 @@ bool Range::Contains(float afStart, float afWidth)
 
     return true;
 }
-}   // namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap_2
 
 // @f4 0x141003d30
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

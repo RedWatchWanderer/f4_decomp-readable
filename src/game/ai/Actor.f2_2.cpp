@@ -13,7 +13,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x140d77fd0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_Actor_ForceUpdateCCPitchAndRollUsingNavmesh {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 
 
@@ -114,5 +113,4 @@ void Actor::ForceUpdateCCPitchAndRollUsingNavmesh() {
         if (!wasSet) controller->iFlags &= ~(1u << 17);
     }
 }
-}   // namespace ns_Actor_ForceUpdateCCPitchAndRollUsingNavmesh
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -15,7 +15,6 @@
 #include "fields/PackageTarget.h"
 
 // @f4 0x140729090
-namespace ns_PackageTarget_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -29,10 +28,8 @@ PairB220* PackageTarget_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     self->second = second;
     return self;
 }
-}   // namespace ns_PackageTarget_lambda_3763db3e_ctor
 
 // @f4 0x1407290b0
-namespace ns_PackageTarget_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,17 +52,14 @@ bool HolderStub::PackageTarget_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PackageTarget_lambda_3763db3e_operator_call
 
 // @f4 0x1407290f0
-namespace ns_PackageTarget_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PackageTarget_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_PackageTarget_lambda_3917b636_ctor
 
 // @f4 0x140729100
 namespace ns_PackageTarget_lambda_3917b636_operator_call {
@@ -125,7 +119,6 @@ int PackageTarget_lambda_dd39800d_operator_call(void *object) {
 }   // namespace ns_PackageTarget_lambda_dd39800d_operator_call
 
 // @f4 0x140729200
-namespace ns_PackageTarget_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     fields[0] = 0x2;
@@ -133,7 +126,6 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
     return fields;
 }
-}   // namespace ns_PackageTarget_ctor
 
 // @f4 0x140729220
 namespace ns_PackageTarget_ctor_PACK_TARG_FILE {
@@ -337,12 +329,10 @@ PackageTarget::PackageTarget(PACK_TARG_FILE_ALT* apPTFile)
 }   // namespace ns_PackageTarget_ctor_PACK_TARG_FILE_ALT
 
 // @f4 0x1407293e0
-namespace ns_PackageTarget_dtor {
 // Does nothing (an empty override or callback).
 void PackageTarget_dtor()
 {
 }
-}   // namespace ns_PackageTarget_dtor
 
 // @f4 0x1407293f0
 namespace ns_PackageTarget_GetRef {
@@ -462,7 +452,6 @@ void* PackageTarget_GetTargObject(Obj* self) { return self->m_type == 1 ? self->
 }   // namespace ns_PackageTarget_GetTargObject
 
 // @f4 0x140729550
-namespace ns_PackageTarget_GetTargObjectType {
 // Reasoned: a typed value; the 32-bit payload when the type is 2, else 0.
 struct PackageTarget_GetTargObjectType_Value
 {
@@ -477,10 +466,8 @@ uint32_t PackageTarget_GetTargObjectType_Value::PackageTarget_GetTargObjectType(
 {
     return type == 2 ? value : 0;
 }
-}   // namespace ns_PackageTarget_GetTargObjectType
 
 // @f4 0x140729570
-namespace ns_PackageTarget_GetTargRefAlias {
 // Reasoned: a typed value; the 32-bit payload when the type is 4, else -1.
 struct PackageTarget_GetTargRefAlias_Value
 {
@@ -495,10 +482,8 @@ int32_t PackageTarget_GetTargRefAlias_Value::PackageTarget_GetTargRefAlias() con
 {
     return type == 4 ? value : -1;
 }
-}   // namespace ns_PackageTarget_GetTargRefAlias
 
 // @f4 0x140729590
-namespace ns_PackageTarget_GetTargRefCollectionAlias {
 // Reasoned: a typed value; the 32-bit payload when the type is 8, else -1.
 struct PackageTarget_GetTargRefCollectionAlias_Value
 {
@@ -513,10 +498,8 @@ int32_t PackageTarget_GetTargRefCollectionAlias_Value::PackageTarget_GetTargRefC
 {
     return type == 8 ? value : -1;
 }
-}   // namespace ns_PackageTarget_GetTargRefCollectionAlias
 
 // @f4 0x1407295b0
-namespace ns_PackageTarget_GetTargInterruptData {
 // Reasoned: a typed value; the 32-bit payload when the type is 5, else -1.
 struct PackageTarget_GetTargInterruptData_Value
 {
@@ -531,10 +514,8 @@ int32_t PackageTarget_GetTargInterruptData_Value::PackageTarget_GetTargInterrupt
 {
     return type == 5 ? value : -1;
 }
-}   // namespace ns_PackageTarget_GetTargInterruptData
 
 // @f4 0x1407295d0
-namespace ns_PackageTarget_GetTargValue {
 // The object whose value this accessor returns.
 struct Holder
 {
@@ -548,7 +529,6 @@ uint32_t PackageTarget_GetTargValue(Holder* self)
 {
     return self->value;
 }
-}   // namespace ns_PackageTarget_GetTargValue
 
 // @f4 0x1407295e0
 namespace ns_PackageTarget_GetTargLinkedRefKeyword {
@@ -667,7 +647,6 @@ extern "C" void PackageTarget_SetTargReference(uint8_t* self, Param* param)
 }   // namespace ns_PackageTarget_SetTargReference
 
 // @f4 0x1407296f0
-namespace ns_PackageTarget_SetTargReference_BSPointerHandle {
 // Reasoned: a typed value; stores the 32-bit payload only for type 0.
 struct PackageTarget_SetTargReference_BSPointerHandle_Value
 {
@@ -683,10 +662,8 @@ void PackageTarget_SetTargReference_BSPointerHandle_Value::PackageTarget_SetTarg
     if (type == 0)
         value = v;
 }
-}   // namespace ns_PackageTarget_SetTargReference_BSPointerHandle
 
 // @f4 0x140729710
-namespace ns_PackageTarget_SetTargObject {
 // Reasoned: a typed value; the setter only stores when the type is 1.
 struct PackageTarget_SetTargObject_Value
 {
@@ -701,7 +678,6 @@ void PackageTarget_SetTargObject_Value::PackageTarget_SetTargObject(void* v)
     if (type == 1)
         value = v;
 }
-}   // namespace ns_PackageTarget_SetTargObject
 
 // @f4 0x140729730
 namespace ns_PackageTarget_SetTargObjectType {
@@ -744,7 +720,6 @@ void TaggedValue::PackageTarget_SetTargRefAlias(int a_value)
 }   // namespace ns_PackageTarget_SetTargRefAlias
 
 // @f4 0x140729750
-namespace ns_PackageTarget_SetTargRefCollectionAlias {
 // Reasoned: a typed value; for type 8 stores two 32-bit parts.
 struct PackageTarget_SetTargRefCollectionAlias_Value
 {
@@ -765,7 +740,6 @@ void PackageTarget_SetTargRefCollectionAlias_Value::PackageTarget_SetTargRefColl
         second = b;
     }
 }
-}   // namespace ns_PackageTarget_SetTargRefCollectionAlias
 
 // @f4 0x140729770
 namespace ns_PackageTarget_SetTargInterruptData {
@@ -803,7 +777,6 @@ void PackageTarget_SetTargValue(UnkObject* self, int value)
 }   // namespace ns_PackageTarget_SetTargValue
 
 // @f4 0x140729790
-namespace ns_PackageTarget_SetTargLinkedRefKeyword {
 // Reasoned: a typed value; the setter only stores when the type is 3.
 struct PackageTarget_SetTargLinkedRefKeyword_Value
 {
@@ -818,10 +791,8 @@ void PackageTarget_SetTargLinkedRefKeyword_Value::PackageTarget_SetTargLinkedRef
     if (type == 3)
         value = v;
 }
-}   // namespace ns_PackageTarget_SetTargLinkedRefKeyword
 
 // @f4 0x1407297b0
-namespace ns_PackageTarget_SetTargKeyword {
 // Reasoned: a typed value; the setter only stores when the type is 7.
 struct PackageTarget_SetTargKeyword_Value
 {
@@ -836,7 +807,6 @@ void PackageTarget_SetTargKeyword_Value::PackageTarget_SetTargKeyword(void* v)
     if (type == 7)
         value = v;
 }
-}   // namespace ns_PackageTarget_SetTargKeyword
 
 // @f4 0x1407297d0
 namespace ns_PackageTarget_Copy {
@@ -1570,7 +1540,6 @@ int32_t* PackageTarget_GetTargReference(FlagValue* entry, int32_t* out) {
 }   // namespace ns_PackageTarget_GetTargReference
 
 // @f4 0x14072a230
-namespace ns_PackageTarget_lambda_2c6b63e3_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1590,10 +1559,8 @@ int PackageTarget_lambda_2c6b63e3_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_PackageTarget_lambda_2c6b63e3_operator_call
 
 // @f4 0x14072a260
-namespace ns_PackageTarget_lambda_2c6b63e3_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1613,7 +1580,6 @@ int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_PackageTarget_lambda_2c6b63e3_helper_func_cdecl
 
 // @f4 0x14072a2a0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1885,7 +1851,6 @@ void init_DEG_1_PackageTarget()
 }
 
 // @f4 0x142a63530
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageTarget {
 extern unsigned char EmptyIdentifierSC_PackageTarget[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1893,7 +1858,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PackageTarget()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PackageTarget, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageTarget
 
 // @f4 0x142a63540
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageTarget {
@@ -1982,7 +1946,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageTarget()
 }
 
 // @f4 0x142bbce70
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageTarget {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1997,7 +1960,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageTarget
 
 // @f4 0x142bbced0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageTarget {

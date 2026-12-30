@@ -201,11 +201,9 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
 }   // namespace ns_BGSPrimitive_CreatePlane
 
 // @f4 0x1401bc2a0
-namespace ns_BGSPrimitive_ClearGeometryData {
 void BGSPrimitive_ClearGeometryData()
 {
 }
-}   // namespace ns_BGSPrimitive_ClearGeometryData
 
 // @f4 0x1401bc2f0
 namespace ns_BGSPrimitive_ctor {
@@ -530,9 +528,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
 void* NiPointer_BSFadeNode_ctor(void** self) { *self = NULL; return self; }
 
 // @f4 0x1401bcd20
-namespace ns_NiPointer_BSPortalSharedNode_ctor {
 void* NiPointer_BSPortalSharedNode_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_BSPortalSharedNode_ctor
 
 // @f4 0x1401bcd30
 namespace ns_BSMultiBoundSphere_ctor_NiPoint3 {
@@ -701,7 +697,6 @@ void BSOcclusionShape_operator_delete(void* block)
 }   // namespace ns_BSOcclusionShape_operator_delete
 
 // @f4 0x1401bd020
-namespace ns_NiPointer_BSPortalSharedNode_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -735,7 +730,6 @@ RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCo
 
     return self;
 }
-}   // namespace ns_NiPointer_BSPortalSharedNode_operator_assign
 
 // @f4 0x1401bd090
 namespace ns_BGSPrimitive_scalar_deleting_dtor {
@@ -1109,7 +1103,6 @@ int BGSPrimitive_MakeMultiBoundShape(const BGSPrimitive*)
 }
 
 // @f4 0x1401bd450
-namespace ns_BSMultiBoundSphere_QMultiBoundRadius {
 // Owner of a float at 0x24; the class is not identified yet.
 class Unknown {
 public:
@@ -1132,7 +1125,6 @@ float Unknown::BSMultiBoundSphere_QMultiBoundRadius() const
 {
     return unk24;
 }
-}   // namespace ns_BSMultiBoundSphere_QMultiBoundRadius
 
 // @f4 0x1401bd460
 namespace ns_NiPointer_BSPortalSharedNode_Release {

@@ -36,7 +36,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CompanionWarpUtil_ProcessWarpRequestUsingPathInternal {
 // Repositions a companion along its existing path toward the actor it follows. From its current node, the route is
 // walked while nodes continue toward the target and the traveled distance stays within a share of the distance
 // remaining. The selected location is adjusted for a water triangle and oriented toward the path's
@@ -384,7 +383,6 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
         ++FramesToSkip;
     return bSuccess;
 }
-}   // namespace ns_CompanionWarpUtil_ProcessWarpRequestUsingPathInternal
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

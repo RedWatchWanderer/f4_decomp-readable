@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x142685150
-namespace ns_bnet_VCCS_Wallet_Balance_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -26,4 +25,3 @@ void bnet_VCCS_Wallet_Balance_dtor(Object* apArg1)
         apArg1->field4 = nullptr;
     }
 }
-}   // namespace ns_bnet_VCCS_Wallet_Balance_dtor

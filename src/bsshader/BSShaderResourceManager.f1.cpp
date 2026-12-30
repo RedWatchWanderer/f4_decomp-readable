@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x1428ec390
-namespace ns_Umbra_RuntimeTomeGenerator_outputExternalPortals_helper {
 // src: reasoned from the indexed 9-dword table and six sentinel tests in the target.
 typedef struct {
     char pad00[0x38];
@@ -24,4 +23,3 @@ extern "C" unsigned int Umbra_RuntimeTomeGenerator_outputExternalPortals_helper(
     r |= ((int)((unsigned short)e[6] - 1) >> 31) & 4;
     return r;
 }
-}   // namespace ns_Umbra_RuntimeTomeGenerator_outputExternalPortals_helper

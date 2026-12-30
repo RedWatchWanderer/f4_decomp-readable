@@ -96,7 +96,6 @@ float BSPathingSpline::FindCurvatureOnSpline(float parameter) const
 }   // namespace ns_BSPathingSpline_FindCurvatureOnSpline
 
 // @f4 0x1424d6570
-namespace ns_BSPathingSpline_ApproxLength {
 struct CurvePoint {
     float x, y, z;
     CurvePoint() {}
@@ -147,7 +146,6 @@ float BSPathingSpline_ApproxLength(const CubicPath *path, float start, float end
     }
     return length;
 }
-}   // namespace ns_BSPathingSpline_ApproxLength
 
 // @f4 0x1424d67b0
 namespace ns_BSPathingSpline_ApproxXYLength {

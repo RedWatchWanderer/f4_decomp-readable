@@ -5,21 +5,17 @@
 #include "MemoryManager.h"
 
 // @f4 0x14069af10
-namespace ns_GetStanceKey {
 uint32_t GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(uint32_t value, uint32_t value2)
 {
     return value2 << 8 | value;
 }
-}   // namespace ns_GetStanceKey
 
 // @f4 0x14069af20
-namespace ns_GetStanceFireLocationKey {
 // Packs a 16-bit low part and two bytes into one 32-bit value: low | byte2 << 16 | byte3 << 24.  src: reasoned name
 unsigned int PackLowAndHighBytes(unsigned int low, unsigned int byte2, unsigned int byte3)
 {
     return ((byte3 << 8 | byte2) << 16) | low;
 }
-}   // namespace ns_GetStanceFireLocationKey
 
 // @f4 0x142a555d0
 namespace ns_init_ActionGunChange {

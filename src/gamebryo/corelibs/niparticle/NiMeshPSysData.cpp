@@ -695,7 +695,6 @@ uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
 }
 
 // @f4 0x141c67000
-namespace ns_NiMeshPSysData_ProcessClone {
 // src: reasoned name (forwards an event to the graph manager held by the object).
 
 extern "C" void NiObject_ProcessClone(void* self, void* arg);
@@ -748,7 +747,6 @@ void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
     NiObject_ProcessClone(self, arg);
     self->m_pManager->SendEvent(arg);
 }
-}   // namespace ns_NiMeshPSysData_ProcessClone
 
 // @f4 0x141c67040
 namespace ns_NiMeshPSysData_ctor {
@@ -980,7 +978,6 @@ const NiRTTI* NiMeshPSysData::GetRTTI() const
 }   // namespace ns_NiMeshPSysData_GetRTTI
 
 // @f4 0x141c67390
-namespace ns_NiTArray_RemoveEnd_NiTObjectArray {
 // The object pool.  src: reasoned name
 struct ObjectPool
 {
@@ -1010,10 +1007,8 @@ void* NiTArray_RemoveEnd_NiTObjectArray(ObjectPool* self)
 
     return p;
 }
-}   // namespace ns_NiTArray_RemoveEnd_NiTObjectArray
 
 // @f4 0x141c673d0
-namespace ns_NiTArray_SetAt_NiTObjectArray {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
 struct SlotArray
@@ -1041,17 +1036,14 @@ void NiTArray_SetAt_NiTObjectArray(SlotArray* array, unsigned int index, void** 
     }
     array->slots[index] = *value;
 }
-}   // namespace ns_NiTArray_SetAt_NiTObjectArray
 
 // @f4 0x141c67440
-namespace ns_NiMeshPSysData_SetFillPoolsOnLoad {
 struct Obj {
     char m_pad[0xb8];
     unsigned char m_value;
 };
 
 void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace ns_NiMeshPSysData_SetFillPoolsOnLoad
 
 // @f4 0x141c67450
 namespace ns_NiTArray_SetSize_NiTObjectArray {

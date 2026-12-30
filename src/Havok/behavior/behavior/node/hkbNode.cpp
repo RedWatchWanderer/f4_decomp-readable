@@ -72,7 +72,6 @@ hkbNode::hkbNode(int nodeType)
 }   // namespace ns_hkbNode_ctor_hkbNodeType
 
 // @f4 0x1418bb680
-namespace ns_hkbNode_isValid {
 struct Object;
 
 struct Object
@@ -86,7 +85,6 @@ bool hkbNode_isValid(Object* apArg1)
 {
     return (apArg1->m43 != 0);
 }
-}   // namespace ns_hkbNode_isValid
 
 // @f4 0x1418bb690
 namespace ns_hkbNode_cloneNode {
@@ -161,7 +159,6 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
 }   // namespace ns_hkbNode_cloneNode
 
 // @f4 0x1418bb7b0
-namespace ns_hkbNode_createInternalState {
 struct Obj
 {
     void* hkbNode_createInternalState();
@@ -171,10 +168,8 @@ void* Obj::hkbNode_createInternalState()
 {
     return 0;
 }
-}   // namespace ns_hkbNode_createInternalState
 
 // @f4 0x1418bb7c0
-namespace ns_hkbNode_getActiveVariables {
 extern void *hkbNode_BoundVariablesCollector_vftable;
 
 struct CollectorContext
@@ -219,7 +214,6 @@ void hkbNode_getActiveVariables(BehaviorNode *node, void *target)
     node->unk20(&context);
     node->unkb0(target);
 }
-}   // namespace ns_hkbNode_getActiveVariables
 
 // @f4 0x1418bb810
 namespace ns_hkbNode_BoundVariablesCollector_collectBindable {

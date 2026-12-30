@@ -11,7 +11,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_collideParticlesAndConvex_hclPlaneShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclLandscapeUtil
@@ -181,7 +180,6 @@ template void collideParticlesAndConvex<hclPlaneShape>(const hkVector4f *__restr
                                                         const hclCollisionConvexes::Convex *,
                                                         const hkSimdFloat32 &, const hkSimdFloat32 &,
                                                         hkVector4f *__restrict);
-}   // namespace ns_collideParticlesAndConvex_hclPlaneShape
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

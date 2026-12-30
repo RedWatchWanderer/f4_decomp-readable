@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x14290f280
-namespace ns_Umbra_ImpPath_pushNode {
 namespace Umbra
 {
 class Vector3
@@ -52,4 +51,3 @@ bool ImpPath::pushNode(const Vector3& pos, int index, float distance)
     return ok;
 }
 }
-}   // namespace ns_Umbra_ImpPath_pushNode

@@ -4,7 +4,6 @@
 #include <type_traits>
 
 // @f4 0x14261fce0
-namespace ns_bnet_FileDownloader_DoStart {
 // src: reasoned names for the WinHTTP request arguments.
 typedef void* HttpHandle;
 typedef void (__stdcall *HttpStatusCallback)(HttpHandle, uintptr_t, unsigned long, void*, unsigned long);
@@ -234,4 +233,3 @@ void FileDownloader::DoStart() {
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_FileDownloader_DoStart

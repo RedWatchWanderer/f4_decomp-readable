@@ -466,7 +466,6 @@ void hkBsdNetworkQuit()
 }   // namespace ns_hkBsdNetworkQuit
 
 // @f4 0x141a60ec0
-namespace ns_hkBsdGetAddressString {
 extern void* imp_gethostname;
 
 void hkStringBuf_operator_assign_char(void* object, const char* hostname);
@@ -478,7 +477,6 @@ void hkBsdGetAddressString(void* object)
     ((GethostnameFn)imp_gethostname)(hostname, 0x100);
     hkStringBuf_operator_assign_char(object, hostname);
 }
-}   // namespace ns_hkBsdGetAddressString
 
 // @f4 0x141a60f00
 namespace ns_hkIsDigit {

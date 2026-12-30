@@ -5246,7 +5246,6 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 }   // namespace ns_CombatMagicCasterWard_dtor
 
 // @f4 0x14106c810
-namespace ns_CombatHandlePtr_Actor_operator_assign_CombatMagicCaster {
 class Sub {
 public:
     virtual void FUN_slot0();
@@ -5279,10 +5278,8 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
     self->q = other->q;
     return self;
 }
-}   // namespace ns_CombatHandlePtr_Actor_operator_assign_CombatMagicCaster
 
 // @f4 0x14106c870
-namespace ns_NiPointer_CombatInventoryItemMagic_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -5316,7 +5313,6 @@ RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self,
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatInventoryItemMagic_operator_assign
 
 // @f4 0x14106cc20
 namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterArmor {

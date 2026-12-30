@@ -932,7 +932,6 @@ int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(It
 }   // namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor
 
 // @f4 0x142836ad0
-namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray {
 struct Entry;
 struct EntryArray
 {
@@ -962,7 +961,6 @@ int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arra
     }
     return result;
 }
-}   // namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray
 
 // @f4 0x142836b20
 namespace ns_std_Allocate_lambda_0130c5f5 {
@@ -1419,7 +1417,6 @@ void std_Func_class_Reset_alloc_lambda_2f6d6b02(CallbackOwner* owner, const Call
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02
 
 // @f4 0x142837b10
-namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1432,7 +1429,6 @@ void* BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor(vo
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142838020
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor {
@@ -1783,7 +1779,6 @@ void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
 
 // @f4 0x142838420
-namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1799,10 +1794,8 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup
 
 // @f4 0x142838460
-namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2 {
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
     virtual void Unknown00();
     virtual void Destroy();
@@ -1828,10 +1821,8 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
     }
     return pointer;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2
 
 // @f4 0x1428384a0
-namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1865,7 +1856,6 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a*
 
     return self;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign
 
 // @f4 0x1428385a0
 namespace ns_std_Func_class_operator_call_BSShaderProperty {
@@ -1890,7 +1880,6 @@ void std_Func_class_operator_call_BSShaderProperty(char* apThis)
 }   // namespace ns_std_Func_class_operator_call_BSShaderProperty
 
 // @f4 0x1428385c0
-namespace ns_std_Func_class_operator_call_uint {
 // src: reasoned name. An object whose std::function callback (taking an int by reference) sits at its start.
 struct CallbackHolder {
     std::function<void(int&)> callback;
@@ -1901,7 +1890,6 @@ void std_Func_class_operator_call_uint(CallbackHolder* holder, int value)
 {
     holder->callback(value);
 }
-}   // namespace ns_std_Func_class_operator_call_uint
 
 // @f4 0x1428385f0
 namespace ns_std_Func_class_operator_call_DebrisInstanceNode {
@@ -3295,12 +3283,10 @@ void std_Func_impl_Do_call_lambda_0f372fe2(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_0f372fe2
 
 // @f4 0x1428395f0
-namespace ns_std_Func_impl_Do_call_lambda_2e935399 {
 // Does nothing (an empty override or callback).
 void std_Func_impl_Do_call_lambda_2e935399()
 {
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_2e935399
 
 // @f4 0x142839600
 namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02 {
@@ -3321,7 +3307,6 @@ void std_Func_impl_Do_call_lambda_2f6d6b02(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02
 
 // @f4 0x142839610
-namespace ns_std_Func_impl_Do_call_lambda_8e243b3f {
 class RenderPassArray;
 
 // The renderer this callback asks for passes.
@@ -3395,7 +3380,6 @@ struct PassCallback {
 RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) {
     return GetSource(callback->owner)->GetPasses(GetGeometry(callback->owner), *callback->technique, *callback->material);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_8e243b3f
 
 // @f4 0x142839640
 namespace ns_std_Func_impl_Do_call_lambda_caa16e10 {
@@ -3417,47 +3401,35 @@ void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, Source* source)
 }   // namespace ns_std_Func_impl_Do_call_lambda_caa16e10
 
 // @f4 0x142839680
-namespace ns_std_Func_impl_Do_call_lambda_fc0b1edd {
 // Does nothing (an empty override or callback).
 void std_Func_impl_Do_call_lambda_fc0b1edd()
 {
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_fc0b1edd
 
 // @f4 0x142839690
-namespace ns_std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup
 
 // @f4 0x1428396a0
-namespace ns_std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x1428396b0
-namespace ns_std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup
 
 // @f4 0x1428396c0
-namespace ns_std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x1428396d0
-namespace ns_std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup
 
 // @f4 0x1428396e0
 void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2(void* self) {
@@ -3465,74 +3437,54 @@ void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2(void* self) 
 }
 
 // @f4 0x1428396f0
-namespace ns_std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup
 
 // @f4 0x142839700
-namespace ns_std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839710
-namespace ns_std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup
 
 // @f4 0x142839720
-namespace ns_std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839730
-namespace ns_std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup
 
 // @f4 0x142839740
-namespace ns_std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839750
-namespace ns_std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup
 
 // @f4 0x142839760
-namespace ns_std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839770
-namespace ns_std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup {
 void* std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup
 
 // @f4 0x142839780
-namespace ns_std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839790
 namespace ns_std_Func_impl_Get_lambda_0130c5f5 {
@@ -4006,7 +3958,6 @@ Object* std_Func_impl_Move_lambda_fc0b1edd(Object* apThis, void* apWhere)
 }   // namespace ns_std_Func_impl_Move_lambda_fc0b1edd
 
 // @f4 0x142839c60
-namespace ns_std_Func_impl_Target_type_lambda_0130c5f5 {
 // src: reasoned name
 
 extern unsigned char lambda_0130c5f5_RTTI_Type_Descriptor[];
@@ -4015,10 +3966,8 @@ void* std_Func_impl_Target_type_lambda_0130c5f5()
 {
     return lambda_0130c5f5_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_0130c5f5
 
 // @f4 0x142839c70
-namespace ns_std_Func_impl_Target_type_lambda_0f372fe2 {
 // src: reasoned name
 
 extern unsigned char lambda_0f372fe2_RTTI_Type_Descriptor[];
@@ -4027,10 +3976,8 @@ void* std_Func_impl_Target_type_lambda_0f372fe2()
 {
     return lambda_0f372fe2_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_0f372fe2
 
 // @f4 0x142839c80
-namespace ns_std_Func_impl_Target_type_lambda_2e935399 {
 // src: reasoned name
 
 extern unsigned char lambda_2e935399_RTTI_Type_Descriptor[];
@@ -4039,10 +3986,8 @@ void* std_Func_impl_Target_type_lambda_2e935399()
 {
     return lambda_2e935399_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_2e935399
 
 // @f4 0x142839c90
-namespace ns_std_Func_impl_Target_type_lambda_2f6d6b02 {
 // A global singleton instance.
 extern char lambda_2f6d6b02_RTTI_Type_Descriptor[];
 
@@ -4051,10 +3996,8 @@ void* std_Func_impl_Target_type_lambda_2f6d6b02()
 {
     return lambda_2f6d6b02_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_2f6d6b02
 
 // @f4 0x142839ca0
-namespace ns_std_Func_impl_Target_type_lambda_8e243b3f {
 // src: reasoned name
 
 extern unsigned char lambda_8e243b3f_RTTI_Type_Descriptor[];
@@ -4063,7 +4006,6 @@ void* std_Func_impl_Target_type_lambda_8e243b3f()
 {
     return lambda_8e243b3f_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_8e243b3f
 
 // @f4 0x142839cb0
 // src: reasoned name
@@ -4076,7 +4018,6 @@ void* std_Func_impl_Target_type_lambda_caa16e10()
 }
 
 // @f4 0x142839cc0
-namespace ns_std_Func_impl_Target_type_lambda_cc5f5a55 {
 // src: reasoned name
 
 extern unsigned char lambda_cc5f5a55_RTTI_Type_Descriptor[];
@@ -4085,10 +4026,8 @@ void* std_Func_impl_Target_type_lambda_cc5f5a55()
 {
     return lambda_cc5f5a55_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_cc5f5a55
 
 // @f4 0x142839cd0
-namespace ns_std_Func_impl_Target_type_lambda_fc0b1edd {
 // src: reasoned name
 
 extern unsigned char lambda_fc0b1edd_RTTI_Type_Descriptor[];
@@ -4097,7 +4036,6 @@ void* std_Func_impl_Target_type_lambda_fc0b1edd()
 {
     return lambda_fc0b1edd_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_fc0b1edd
 
 // @f4 0x142839ce0
 namespace ns_std_Func_class_Tidy_BSShaderProperty {

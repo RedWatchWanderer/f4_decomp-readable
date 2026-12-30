@@ -15,7 +15,6 @@
 #include <vector>
 
 // @f4 0x14261f860
-namespace ns_bnet_BaseFileDownloader_Cancel {
 // The record that holds this part at 0x120 (virtual 0x20).
 class bnet_BaseFileDownloader_Cancel_Outer
 {
@@ -34,17 +33,14 @@ void bnet_BaseFileDownloader_Cancel_Inner::bnet_BaseFileDownloader_Cancel()
 {
     reinterpret_cast<bnet_BaseFileDownloader_Cancel_Outer*>(reinterpret_cast<char*>(this) - 0x120)->Send(0x3000000000008ull);
 }
-}   // namespace ns_bnet_BaseFileDownloader_Cancel
 
 // @f4 0x142620120
-namespace ns_bnet_BaseFileDownloader_GetTotalSize {
 struct Obj {
     char m_pad_0x0[0x3a0];
     void* m_value;
 };
 
 void* bnet_BaseFileDownloader_GetTotalSize(Obj* self) { return self->m_value; }
-}   // namespace ns_bnet_BaseFileDownloader_GetTotalSize
 
 // @f4 0x142620130
 namespace ns_bnet_BaseFileDownloader_GetUrl {

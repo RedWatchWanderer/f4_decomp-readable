@@ -5,7 +5,6 @@
 #include <atomic>
 
 // @f4 0x142629b60
-namespace ns_bnet_UgcContentRequest_dtor {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -31,10 +30,8 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_UgcContentRequest_dtor
 
 // @f4 0x14262a020
-namespace ns_bnet_UgcContentRequest_GetQuery {
 extern const char* bnet_UgcContentRequest_ENDPOINT;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -89,4 +86,3 @@ FixedString1024 bnet::UgcContentRequest::GetQuery(const char* contentId)
     query.bnet_impl_detail_FixedString_Append_char_1024(contentId);
     return query;
 }
-}   // namespace ns_bnet_UgcContentRequest_GetQuery

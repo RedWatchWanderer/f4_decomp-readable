@@ -71,7 +71,6 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(Object_141cf9ad0* object, 
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils
 
 // @f4 0x141cf9ba0
-namespace ns_BSNiNodeUtils_ReparentSkinInstanceFunctor_operator_call {
 struct GeometryVisitTarget {
     char pad000[0x48];
     void* value;
@@ -110,4 +109,3 @@ int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* obj
     }
     return 0;
 }
-}   // namespace ns_BSNiNodeUtils_ReparentSkinInstanceFunctor_operator_call

@@ -10,7 +10,6 @@
 #include "shared/SmallBufferArray.h"
 
 // @f4 0x1425df530
-namespace ns_bnet_CdpAccessToken_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -30,10 +29,8 @@ void bnet_CdpAccessToken_dtor(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_bnet_CdpAccessToken_dtor
 
 // @f4 0x1426beb60
-namespace ns_bnet_CdpAccessToken_ctor {
 struct BnetHeapCharVector
 {
     char* pFirst;
@@ -99,7 +96,6 @@ BnetStringHolder::BnetStringHolder(const BnetStringHolder& arOther)
     : m_value(arOther.m_value)
 {
 }
-}   // namespace ns_bnet_CdpAccessToken_ctor
 
 // @f4 0x1426bf320
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);

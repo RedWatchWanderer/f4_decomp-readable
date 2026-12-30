@@ -186,7 +186,6 @@ void BSResourceNiBinaryStream::Seek(int64_t delta)
 }   // namespace ns_BSResourceNiBinaryStream_Seek
 
 // @f4 0x141b93b90
-namespace ns_BSResourceNiBinaryStream_GetPosition {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -198,7 +197,6 @@ struct UnkObject {
 void* BSResourceNiBinaryStream_GetPosition(UnkObject* self) {
     return self->unk20;
 }
-}   // namespace ns_BSResourceNiBinaryStream_GetPosition
 
 // @f4 0x141b93ba0
 namespace ns_BSResourceNiBinaryStream_GetBufferInfo {
@@ -267,7 +265,6 @@ void BSResourceNiBinaryStream::BSResourceNiBinaryStream_GetBufferInfo(BufferInfo
 }   // namespace ns_BSResourceNiBinaryStream_GetBufferInfo
 
 // @f4 0x141b93c40
-namespace ns_BSResourceNiBinaryStream_GetLine {
 struct Cls {
     void** vtbl;
     uint8_t unk08[8];
@@ -300,7 +297,6 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint
     }
     return written;
 }
-}   // namespace ns_BSResourceNiBinaryStream_GetLine
 
 // @f4 0x141b93ce0
 namespace ns_BSResourceNiBinaryStream_GetSize {
@@ -723,7 +719,6 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Fill(void*& a
 }   // namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Fill
 
 // @f4 0x141b940d0
-namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Flush {
 struct Stream_141b940d0
 {
     virtual void S0();
@@ -767,7 +762,6 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
     }
     return 8;
 }
-}   // namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Flush
 
 // @f4 0x141b94170
 namespace ns_BSResource_StreamBuffer_LockAtRead {

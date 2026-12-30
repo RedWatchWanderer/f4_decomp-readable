@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x14009aac0
-namespace ns_ExtraDataList_SetMaterialSwap {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -81,4 +80,3 @@ void ExtraDataList::SetMaterialSwap(BGSMaterialSwap* apSwap)
         RemoveExtra(kExtraData_MaterialSwap);
     }
 }
-}   // namespace ns_ExtraDataList_SetMaterialSwap

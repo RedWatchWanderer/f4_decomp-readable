@@ -3026,7 +3026,6 @@ bool NiCollisionTraversals::FindIntersectionsSwitchNode(const NiPoint3& kOrigin,
 }   // namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode
 
 // @f4 0x141bdea40
-namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3041,7 +3040,6 @@ int32_t Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPo
     }
     return index;
 }
-}   // namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x141bdea90
 namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray {
@@ -3496,7 +3494,6 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call
 
 // @f4 0x141bdf140
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3522,7 +3519,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, ui
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals
 
 // @f4 0x141bdf1b0
 namespace ns_NiCollisionTraversals_IFindIntersections_scalar_deleting_dtor {

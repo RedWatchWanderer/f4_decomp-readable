@@ -45,7 +45,6 @@ bool PipboyLogMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_PipboyLogMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b84d30
-namespace ns_PipboyLogMenu_ctor {
 extern char PipboyLogMenu_vftable;
 
 void PipboySubMenu_ctor(VtableObject* object);
@@ -57,7 +56,6 @@ VtableObject* PipboyLogMenu_ctor(VtableObject* object)
     object->vtable = &PipboyLogMenu_vftable;
     return object;
 }
-}   // namespace ns_PipboyLogMenu_ctor
 
 // @f4 0x140b853c0
 namespace ns_PipboyLogMenu_lambda_01b6d189_operator_call {
@@ -407,7 +405,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyLogMenu
 
 // @f4 0x142a86f30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyLogMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -415,7 +412,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyLogMenu
 
 // @f4 0x142a86f40
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -486,12 +482,10 @@ void init_DEG_1_PipboyLogMenu()
 }   // namespace ns_init_DEG_1_PipboyLogMenu
 
 // @f4 0x142a87000
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogMenu {
 extern char EmptyIdentifierSC_PipboyLogMenu;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogMenu() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogMenu, 0); }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogMenu
 
 // @f4 0x142a87010
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyLogMenu {
@@ -567,7 +561,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyLogMenu()
 }
 
 // @f4 0x142bce610
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyLogMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -582,7 +575,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyLogMenu
 
 // @f4 0x142bce670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogMenu {

@@ -6,7 +6,6 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1424ec720
-namespace ns_MovementControllerAI_UpdateLargeDelta {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -153,4 +152,3 @@ void MovementControllerAI::UpdateLargeDelta(float delta, MovementHandlerOutputDa
     }
     update.output.events.Swap(output.events);
 }
-}   // namespace ns_MovementControllerAI_UpdateLargeDelta

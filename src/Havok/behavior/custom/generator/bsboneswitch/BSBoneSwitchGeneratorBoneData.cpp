@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f62160
-namespace ns_BSBoneSwitchGeneratorBoneData_collectBindables {
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
@@ -32,10 +31,8 @@ extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, voi
         reinterpret_cast<Func20>(subVtable[4])(sub, obj);
     }
 }
-}   // namespace ns_BSBoneSwitchGeneratorBoneData_collectBindables
 
 // @f4 0x141f621a0
-namespace ns_BSBoneSwitchGeneratorBoneData_ctor_hkFinishLoadedObjectFlag {
 struct Object
 {
 	void** pVtable;
@@ -54,7 +51,6 @@ Object* BSBoneSwitchGeneratorBoneData_ctor(Object* apThis)
 	apThis->pVtable = BSBoneSwitchGeneratorBoneData_vftable;
 	return apThis;
 }
-}   // namespace ns_BSBoneSwitchGeneratorBoneData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f623b0
 namespace ns_BSBoneSwitchGeneratorBoneData_dtor {

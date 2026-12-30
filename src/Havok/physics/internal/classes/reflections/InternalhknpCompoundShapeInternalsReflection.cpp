@@ -28,7 +28,6 @@
 #include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x141994e40
-namespace ns_hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m128* values)
 {
@@ -36,7 +35,6 @@ __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m1
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994e60
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -49,7 +47,6 @@ __m128 hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec(
 }
 
 // @f4 0x141994e90
-namespace ns_hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec {
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec(const __m128& v)
@@ -57,7 +54,6 @@ __m128 hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec(const __m128& v)
     const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
-}   // namespace ns_hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994eb0
 namespace ns_notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec {
@@ -84,15 +80,12 @@ void Obj::nopClosestPoints_InternalhknpCompoundShapeInternalsReflec()
 }   // namespace ns_nopClosestPoints_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994ed0
-namespace ns_notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec {
 class NopVftTarget { public: virtual void notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec(); };
 
 // src: PC_PDB_2019 0x141994ed0
 void NopVftTarget::notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec() {}
-}   // namespace ns_notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994ee0
-namespace ns_nopShapeCast_InternalhknpCompoundShapeInternalsReflec {
 // src: PC_PDB_2019 0x141994ee0
 // `anonymous namespace'::nopShapeCast — shape-cast query callback with no work to do.
 class CdEmptyVtable1741 {
@@ -101,7 +94,6 @@ public:
 };
 
 void CdEmptyVtable1741::zqvNoopFn1741() {}
-}   // namespace ns_nopShapeCast_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994ef0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpCompoundShapeInternalsReflec {
@@ -1424,7 +1416,6 @@ void* getVtablehknpDynamicCompoundShapeData()
 }
 
 // @f4 0x141996be0
-namespace ns_finishLoadedObjecthknpDynamicCompoundShapeTree {
 // A minimal reflection helper for the compound-shape tree. The finish hook is a virtual
 // override: it has no work to do once the object's vtable is set up.
 class hknpDynamicCompoundShapeTreeReflection {
@@ -1434,7 +1425,6 @@ public:
 
 // src: PC_PDB_2019 0x141996be0
 void hknpDynamicCompoundShapeTreeReflection::finishLoadedObjecthknpDynamicCompoundShapeTree() {}
-}   // namespace ns_finishLoadedObjecthknpDynamicCompoundShapeTree
 
 // @f4 0x141996bf0
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeTree {
@@ -1517,13 +1507,11 @@ void* getVtablehknpStaticCompoundShapeData()
 }   // namespace ns_getVtablehknpStaticCompoundShapeData
 
 // @f4 0x141996ca0
-namespace ns_finishLoadedObjecthknpStaticCompoundShapeTree {
 // Nothing to finish for a static compound shape tree.
 // src: PC_PDB_2019 0x141996ca0
 void finishLoadedObjecthknpStaticCompoundShapeTree()
 {
 }
-}   // namespace ns_finishLoadedObjecthknpStaticCompoundShapeTree
 
 // @f4 0x141996cb0
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeTree {

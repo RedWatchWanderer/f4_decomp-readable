@@ -773,7 +773,6 @@ template void RadixTreeMulti<AllocAddrNode, AllocAddr::SizeAccessor>::Insert(All
 }   // namespace ns_Scaleform_RadixTreeMulti_Insert_AllocAddrNode
 
 // @f4 0x14243ec60
-namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_IsEmpty {
 // A node whose back link at +0x08 may point at the node itself.
 struct SelfLinkedNode {
     void* unk00;
@@ -784,7 +783,6 @@ struct SelfLinkedNode {
 bool Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_IsEmpty(SelfLinkedNode* node) {
     return node->unk08 == node;
 }
-}   // namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_IsEmpty
 
 // @f4 0x14243ec70
 namespace ns_Scaleform_RadixTreeMulti_PullBestGrEq_AllocAddrNode {

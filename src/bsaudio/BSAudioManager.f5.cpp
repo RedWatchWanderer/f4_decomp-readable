@@ -11,7 +11,6 @@
 
 // @f4 0x141ae0280
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_SourceInvalidator_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
@@ -227,5 +226,4 @@ BSContainer::ForEachResult SourceInvalidator::operator()(const unsigned int&, BS
     return BSContainer::Continue;
 }
 }
-}   // namespace ns_SourceInvalidator_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

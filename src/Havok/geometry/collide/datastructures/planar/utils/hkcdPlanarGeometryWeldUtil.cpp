@@ -52,7 +52,6 @@ int hkAlgorithm_binarySearch(void* context, void* base, int count, CompareFunc c
 }   // namespace ns_hkAlgorithm_binarySearch
 
 // @f4 0x141ffe300
-namespace ns_hkcdPlaneWeldUtilImpl_vectorLess {
 struct hkIntVectorData
 {
     __m128i values;     // three integer coordinates
@@ -67,4 +66,3 @@ int hkcdPlaneWeldUtilImpl_vectorLess(const hkIntVectorData& left, const hkIntVec
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
 }
-}   // namespace ns_hkcdPlaneWeldUtilImpl_vectorLess

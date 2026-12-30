@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x141f8b8a0
-namespace ns_hclStaticShadowBufferDefinition_ctor {
 struct Object
 {
 	void** pVtable;
@@ -54,7 +53,6 @@ Object* hclStaticShadowBufferDefinition_ctor(Object* apThis)
 	apThis->u18 = 8;
 	return apThis;
 }
-}   // namespace ns_hclStaticShadowBufferDefinition_ctor
 
 // @f4 0x141f8b930
 void hclBufferDefinition_checkBufferValidity(void*, void*);

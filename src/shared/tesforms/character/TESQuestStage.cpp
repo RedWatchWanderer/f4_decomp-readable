@@ -144,7 +144,6 @@ void TESQuestStage_AddStageItem(PointerArray* array, void* value)
 }   // namespace ns_TESQuestStage_AddStageItem
 
 // @f4 0x1405f8ef0
-namespace ns_TESQuestStage_GetStageItemAt {
 // An array of pointers with its count at +0x10.  src: reasoned name
 struct List {
     void** items;
@@ -159,7 +158,6 @@ void* List::TESQuestStage_GetStageItemAt(uint32_t index) const
 {
     return count > index ? items[index] : 0;
 }
-}   // namespace ns_TESQuestStage_GetStageItemAt
 
 // @f4 0x1405f8f10
 namespace ns_TESQuestStage_GetStageItem {
@@ -275,7 +273,6 @@ void Object::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuest
 }   // namespace ns_TESQuestStage_RemoveStageItem
 
 // @f4 0x1405f9070
-namespace ns_TESQuestStage_HasJournalEntry {
 // The checked object: its flag byte sits at 0x16.  src: reasoned name
 struct FlaggedObject {
     uint8_t pad00[0x16];
@@ -307,7 +304,6 @@ bool ObjectArray_AnyFlagged(ObjectArray* self)
 
     return false;
 }
-}   // namespace ns_TESQuestStage_HasJournalEntry
 
 // @f4 0x1405f90b0
 namespace ns_TESQuestStage_SetDone {
@@ -804,7 +800,6 @@ done:
 }   // namespace ns_TESQuestStageItem_Resolve
 
 // @f4 0x1405f9880
-namespace ns_TESQuestStage_lambda_e2870bf5_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -824,10 +819,8 @@ int TESQuestStage_lambda_e2870bf5_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESQuestStage_lambda_e2870bf5_operator_call
 
 // @f4 0x1405f98b0
-namespace ns_TESQuestStage_lambda_e2870bf5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -847,7 +840,6 @@ int TESQuestStage_lambda_e2870bf5_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_TESQuestStage_lambda_e2870bf5_helper_func_cdecl
 
 // @f4 0x1405f9930
 namespace ns_TESQuestStage_lambda_aaceff5c_operator_call {
@@ -1074,7 +1066,6 @@ void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool releas
 }   // namespace ns_ClearArray_TESQuestStageItem_BSTArrayHeapAllocator
 
 // @f4 0x1405f9d80
-namespace ns_Find_TESQuestStageItem_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1089,10 +1080,8 @@ int32_t Find_TESQuestStageItem_ArrayEqualFunctor(BSTPointerArray* array, void* c
     }
     return index;
 }
-}   // namespace ns_Find_TESQuestStageItem_ArrayEqualFunctor
 
 // @f4 0x1405f9dd0
-namespace ns_Find_lambda_97a20c06 {
 struct Entry
 {
     uint8_t unknown000[0x15];
@@ -1120,7 +1109,6 @@ int Find_lambda_97a20c06(SearchArray* object, const uint8_t* key, uint32_t start
     }
     return result;
 }
-}   // namespace ns_Find_lambda_97a20c06
 
 // @f4 0x1405f9e20
 namespace ns_BSTArray_ForEach_TESQuestStageItem {
@@ -1313,7 +1301,6 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76
 
 // @f4 0x1405fa120
-namespace ns_BSStorage_Read_unsigned_char {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
 {
@@ -1326,7 +1313,6 @@ uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
     }
     return result2;
 }
-}   // namespace ns_BSStorage_Read_unsigned_char
 
 // @f4 0x1405fa150
 namespace ns_RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor {
@@ -1955,7 +1941,6 @@ void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems(CharPtrArray* ar
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1405fa930
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1973,7 +1958,6 @@ void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove(void* storage, uint
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405fa990
 namespace ns_StageItemFinishedCallback_Save {
@@ -2064,7 +2048,6 @@ bool StageItemFinishedCallback_Save(SourcePacket* source, StreamWriter* writer)
 }   // namespace ns_StageItemFinishedCallback_Save
 
 // @f4 0x1405faad0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback {
 struct StateNode;
 
 struct StateNodeDispatch
@@ -2093,7 +2076,6 @@ void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageIt
         replacement->dispatch->InheritState(replacement, previous);
     current = replacement;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback
 
 // @f4 0x1429d7540
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage {
@@ -2116,14 +2098,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQue
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage
 
 // @f4 0x1429d7570
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage
 
 // @f4 0x1429d7580
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage {
@@ -2195,7 +2175,6 @@ void init_DEG_1_TESQuestStage()
 }   // namespace ns_init_DEG_1_TESQuestStage
 
 // @f4 0x1429d7620
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage {
 extern unsigned char EmptyIdentifierSC_TESQuestStage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2203,7 +2182,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESQuestStage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage
 
 // @f4 0x1429d7630
 namespace ns_init_LogEntryS {
@@ -2316,7 +2294,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESQuestStage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESQuestStage
 
 // @f4 0x142b6f240
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2331,7 +2308,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage
 
 // @f4 0x142b6f2a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage {

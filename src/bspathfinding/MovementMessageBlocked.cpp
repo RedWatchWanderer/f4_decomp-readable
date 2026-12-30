@@ -394,7 +394,6 @@ void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {
 
 // @f4 0x142536d00
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -405,7 +404,6 @@ void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, Mov
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c550

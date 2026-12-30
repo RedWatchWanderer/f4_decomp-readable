@@ -1238,7 +1238,6 @@ void ExtraDataList::SetInteriorLODWorldSpace(TESWorldSpace* apWorldSpace)
 }   // namespace ns_ExtraDataList_SetInteriorLODWorldSpace
 
 // @f4 0x14009b830
-namespace ns_ExtraDataList_GetInteriorLODWorldSpaceOffset {
 extern "C" {
 const uint32_t* ExtraDataList_GetExtraData(const void* object, uint8_t type);
 extern float NiPoint3_ZERO;
@@ -1262,7 +1261,6 @@ void GetExtraDataVector(const void* object, void* output)
         components[2] = NiPoint3_ZERO_z;
     }
 }
-}   // namespace ns_ExtraDataList_GetInteriorLODWorldSpaceOffset
 
 // @f4 0x14009b890
 namespace ns_ExtraDataList_SetInteriorLODWorldSpaceOffset {
@@ -2812,7 +2810,6 @@ int ApplyFunctor::ExtraDataList_lambda_89605ef7_operator_call(void* a_value, Vis
 }   // namespace ns_ExtraDataList_lambda_89605ef7_operator_call
 
 // @f4 0x1400a2c90
-namespace ns_ExtraDataList_lambda_edce3baf_operator_call {
 extern "C" {
 void* TESObjectREFR_GetHandle(void* source, void** result);
 void ExtraDataList_RemoveLinkedRefChild(void* receiver, void* value, uint32_t flags);
@@ -2830,7 +2827,6 @@ int ResolveAndApplyToReceiver(void** source, void*, const void* context)
     }
     return 1;
 }
-}   // namespace ns_ExtraDataList_lambda_edce3baf_operator_call
 
 // @f4 0x1400a2d20
 namespace ns_ExtraDataList_lambda_b8a9239f_operator_call {
@@ -4130,7 +4126,6 @@ void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm(BSTArrayHeapA
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm
 
 // @f4 0x1400a4940
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword {
 
 void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4143,7 +4138,6 @@ void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword(BSTArra
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword
 
 // @f4 0x1400a4970
 namespace ns_BSTArray_ConstructItems_ExtraFollower {
@@ -7286,14 +7280,12 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x1400a7ae0
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList {
 void BSTBTreePolicy_InsertEntryAtRoot_BSPointerHandle(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList(void* first, void* second, void* third, void* fourth)
 {
     BSTBTreePolicy_InsertEntryAtRoot_BSPointerHandle(first, second, third, fourth, 1);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList
 
 // @f4 0x1400a7b00
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableKernel {
@@ -8574,7 +8566,6 @@ DispatchObject* TESObjectREFRDef_IAliasFunctor_ctor(DispatchObject* self)
 }   // namespace ns_TESObjectREFRDef_IAliasFunctor_ctor
 
 // @f4 0x1400aa440
-namespace ns_TESObjectREFRDef_ILinkedReferenceFunctor_ctor {
 namespace TESObjectREFRDef {
 
 // Interface of the functors applied to linked references.  src: RTTI
@@ -8591,7 +8582,6 @@ ILinkedReferenceFunctor::ILinkedReferenceFunctor()
 }
 
 }
-}   // namespace ns_TESObjectREFRDef_ILinkedReferenceFunctor_ctor
 
 // @f4 0x1400aa450
 namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page {
@@ -8715,7 +8705,6 @@ FourFloats* NiColorA_ctor(FourFloats* self, float a, float b, float c, float d)
 }   // namespace ns_NiColorA_ctor
 
 // @f4 0x1400aa510
-namespace ns_NonActorMagicCaster_ctor_ExtraDataList {
 extern void ExtraMagicCaster_ctor(void*);
 extern char NonActorMagicCaster_vftable[];
 void* NonActorMagicCaster_ctor(uint8_t* self)
@@ -8727,7 +8716,6 @@ void* NonActorMagicCaster_ctor(uint8_t* self)
     ((fields::NonActorMagicCaster *)self)->hBlameActor_iBits = 0;
     return self;
 }
-}   // namespace ns_NonActorMagicCaster_ctor_ExtraDataList
 
 // @f4 0x1400aa6f0
 namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_dtor {
@@ -11647,12 +11635,10 @@ bool BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList(int *a, int *b) {
 }   // namespace ns_BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList
 
 // @f4 0x1400ad1d0
-namespace ns_BSUntypedPointerHandle_21_5_operator_ne_int {
 unsigned int BSUntypedPointerHandle_21_5_operator_ne_int(const unsigned int* value)
 {
     return *value != 0;
 }
-}   // namespace ns_BSUntypedPointerHandle_21_5_operator_ne_int
 
 // @f4 0x1400ad1e0
 namespace ns_BSSoundHandle_operator_ne {
@@ -12082,7 +12068,6 @@ int BSUntypedPointerHandle_21_5_operator_cast_unsigned_int(int* self)
 }   // namespace ns_BSUntypedPointerHandle_21_5_operator_cast_unsigned_int
 
 // @f4 0x1400ad450
-namespace ns_NiPointer_ActorCause_operator_cast_ActorCause {
 struct FirstWordHolder
 {
     void* first;    // 0x00
@@ -12093,7 +12078,6 @@ void* NiPointer_ActorCause_operator_cast_ActorCause(FirstWordHolder* object)
 {
     return object->first;
 }
-}   // namespace ns_NiPointer_ActorCause_operator_cast_ActorCause
 
 // @f4 0x1400ad460
 namespace ns_NiPointer_BSMultiBound_operator_cast_BSMultiBound {
@@ -12202,7 +12186,6 @@ int Setting_operator_cast_unsigned_int(Owner* p) { return p->value; }
 }   // namespace ns_Setting_operator_cast_unsigned_int
 
 // @f4 0x1400ad4f0
-namespace ns_Setting_operator_cast_char {
 // Hands back the pointer held at offset 8 of the object in rcx.
 struct SecondPointerHolder
 {
@@ -12214,7 +12197,6 @@ void *Setting_operator_cast_char(SecondPointerHolder *self)
 {
     return self->unk08;
 }
-}   // namespace ns_Setting_operator_cast_char
 
 // @f4 0x1400ad500
 namespace ns_BSTSmartPointer_operator_arrow_RefrInteraction {

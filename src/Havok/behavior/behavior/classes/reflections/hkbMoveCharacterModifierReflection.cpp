@@ -79,7 +79,6 @@ void init_hkbMoveCharacterModifierClass()
 }
 
 // @f4 0x142afe1c0
-namespace ns_init_hkbMoveCharacterModifierTypeInfo {
 // init_hkbMoveCharacterModifierTypeInfo: registers a Havok behaviour modifier type in the engine's type
 // registry.  // src: the strings "hkbMoveCharacterModifier" in the executable.
 
@@ -104,4 +103,3 @@ void init_hkbMoveCharacterModifierTypeInfo() {
     hkbMoveCharacterModifierTypeInfo_m_cleanupLoadedObjectFunction = &cleanupLoadedObjecthkbMoveCharacterModifier;
     hkbMoveCharacterModifierTypeInfo_m_vtable = obj;
 }
-}   // namespace ns_init_hkbMoveCharacterModifierTypeInfo

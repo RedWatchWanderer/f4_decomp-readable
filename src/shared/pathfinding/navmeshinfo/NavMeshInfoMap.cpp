@@ -1152,7 +1152,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo
 
 // @f4 0x140751920
-namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap {
 int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1166,7 +1165,6 @@ int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMa
     }
     return idx;
 }
-}   // namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap
 
 // @f4 0x140751970
 namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap {
@@ -1211,7 +1209,6 @@ int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_NavMeshInfoMap(Pointe
 }   // namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_NavMeshInfoMap
 
 // @f4 0x140751a10
-namespace ns_Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_NavMeshInfoMap {
 struct Resource;
 struct ResourceArray
 {
@@ -1233,7 +1230,6 @@ int32_t ResourceArray::Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_Na
     }
     return found;
 }
-}   // namespace ns_Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_NavMeshInfoMap
 
 // @f4 0x140751a60
 namespace ns_BSTArray_ForEach_NavMeshInfoMap {
@@ -1321,7 +1317,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavM
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap
 
 // @f4 0x140751b60
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap {
 struct TableEntry
 {
 	uint32_t key;
@@ -1362,7 +1357,6 @@ bool BSTScatterTableKernel_GetAt_NavMeshInfoMap(TableHeader* table, TableEntry* 
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap
 
 // @f4 0x140751bd0
 namespace ns_BSTScatterTableBase_KillTable_NavMeshInfo {
@@ -3336,7 +3330,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo
 
 // @f4 0x1407540b0
-namespace ns_BSNavmeshInfo_QCell {
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -3357,7 +3350,6 @@ uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
 {
     return &object->unk50;
 }
-}   // namespace ns_BSNavmeshInfo_QCell
 
 // @f4 0x1407540c0
 namespace ns_NavMeshInfo_QCell {
@@ -3397,7 +3389,6 @@ uint32_t PathingCellInfo_QCellKey(Word04Holder* target)
 }   // namespace ns_PathingCellInfo_QCellKey
 
 // @f4 0x1407540e0
-namespace ns_BSNavmeshInfo_QConnectedDoor {
 struct BSNavmeshInfo_QConnectedDoor_Entry
 {
     uint64_t data;
@@ -3416,7 +3407,6 @@ BSNavmeshInfo_QConnectedDoor_Entry* BSNavmeshInfo_QConnectedDoor_Table::BSNavmes
 {
     return &entries[index];
 }
-}   // namespace ns_BSNavmeshInfo_QConnectedDoor
 
 // @f4 0x1407540f0
 namespace ns_BSNavmeshInfo_QHasPrecomputedPaths {
@@ -3446,13 +3436,11 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey
 
 // @f4 0x140754110
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo {
 // Returns the object it was given.
 void* BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo
 
 // @f4 0x140754120
 namespace ns_BSTScatterTableEntry_QKey_NavMeshInfo {
@@ -3464,13 +3452,11 @@ void* BSTScatterTableEntry_QKey_NavMeshInfo(void* self)
 }   // namespace ns_BSTScatterTableEntry_QKey_NavMeshInfo
 
 // @f4 0x140754130
-namespace ns_BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo {
 // Returns the object it was given.
 void* BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754140
 namespace ns_BSTHashMapBase_QSize_NavMeshInfo {
@@ -3482,13 +3468,11 @@ int BSTHashMapBase_QSize_NavMeshInfo(const int* bounds)
 }   // namespace ns_BSTHashMapBase_QSize_NavMeshInfo
 
 // @f4 0x140754150
-namespace ns_BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754160
 namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfo {
@@ -3768,7 +3752,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754400
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3786,7 +3769,6 @@ void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140754460
 namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfo_BSTScatterTableBase {
@@ -4417,7 +4399,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap
 
 // @f4 0x142a64c20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap {
 extern unsigned char EmptyIdentifierSC_NavMeshInfoMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4425,7 +4406,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshInfoMap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap
 
 // @f4 0x142a64c30
 

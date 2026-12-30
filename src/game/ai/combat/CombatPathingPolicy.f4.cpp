@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1411ece80
-namespace ns_CombatPathingSearchPolicyStandard_SaveGame {
 class BGSSaveGameBuffer
 {
 public:
@@ -131,4 +130,3 @@ void CombatPathingSearchPolicyStandard::SaveGame(BGSSaveGameBuffer* a_buffer) co
     a_buffer->WriteByte(bCanSwim);
     a_buffer->WriteByte(bCanFloat);
 }
-}   // namespace ns_CombatPathingSearchPolicyStandard_SaveGame

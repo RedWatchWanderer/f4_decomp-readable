@@ -871,7 +871,6 @@ template void ConcreteFormFactory<TESObjectARMA, 105>::ConcreteObjectFormFactory
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_dtor
 
 // @f4 0x1403304f0
-namespace ns_BSTScatterTableKernel_ConstructEntry_NiPoint3 {
 
 // Three dwords copied into the object.
 struct Values
@@ -906,7 +905,6 @@ void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* self, void* p,
     self->field10 = values->value08;
     self->field18 = p;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiPoint3
 
 // @f4 0x1429c4f50
 namespace ns_init_bCalculateArmorMeshAndTextureFileCounts {

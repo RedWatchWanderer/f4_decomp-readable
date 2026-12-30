@@ -8,7 +8,6 @@
 #include <string.h>
 
 // @f4 0x140178c50
-namespace ns_BGSConstructFormsInAllFilesMap_dtor {
 // Destructor: runs the cleanup of its own state, releases three arrays in reverse order,
 // then the base part that sits after the first word.
 
@@ -48,4 +47,3 @@ Holder::~Holder() throw()
 {
     BGSConstructFormsInAllFilesMap_Clear(this);
 }
-}   // namespace ns_BGSConstructFormsInAllFilesMap_dtor

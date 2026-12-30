@@ -1455,7 +1455,6 @@ int TESObjectTREE_GetTreeType(Obj* self) { return self->m_value; }
 }   // namespace ns_TESObjectTREE_GetTreeType
 
 // @f4 0x1406986b0
-namespace ns_UpdateTreeAnimationsFunctor_InitCamV {
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -1473,7 +1472,6 @@ void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeA
 {
     out.quad = _mm_loadu_ps(object.values);
 }
-}   // namespace ns_UpdateTreeAnimationsFunctor_InitCamV
 
 // @f4 0x1406986c0
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14241ffe0
-namespace ns_Scaleform_Render_TGA_FileReader_MatchFormat {
 namespace Scaleform
 {
     typedef unsigned char UByte;
@@ -103,4 +102,3 @@ bool Scaleform::Render::TGA::FileReader::MatchFormat(File* file, UByte* headerAr
         return false;
     return true;
 }
-}   // namespace ns_Scaleform_Render_TGA_FileReader_MatchFormat

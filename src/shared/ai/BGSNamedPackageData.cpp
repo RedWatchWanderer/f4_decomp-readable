@@ -39,7 +39,6 @@ void BGSPackageDataList_dtor(void)
 }
 
 // @f4 0x1406a6f30
-namespace ns_BGSPackageDataList_InitItems {
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -68,10 +67,8 @@ void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
         }
     }
 }
-}   // namespace ns_BGSPackageDataList_InitItems
 
 // @f4 0x1406a7120
-namespace ns_BGSPackageDataList_GetByUID {
 struct Object
 {
     void** values;
@@ -93,10 +90,8 @@ void* BGSPackageDataList_GetByUID(Object* object, uint8_t key)
     }
     return result;
 }
-}   // namespace ns_BGSPackageDataList_GetByUID
 
 // @f4 0x1406a7160
-namespace ns_BGSPackageDataList_Remove {
 struct PackageData
 {
     virtual ~PackageData();
@@ -133,7 +128,6 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
         --list->count;
     }
 }
-}   // namespace ns_BGSPackageDataList_Remove
 
 // @f4 0x1406a71f0
 namespace ns_BGSPackageDataList_RemoveByUID {
@@ -173,7 +167,6 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
 }   // namespace ns_BGSPackageDataList_RemoveByUID
 
 // @f4 0x1406a7290
-namespace ns_BGSPackageDataList_SetByUID {
 // addr: 0x1406a7290
 // src: reasoned from list setter shape
 struct Data { virtual void* Destroy(unsigned int flags); };
@@ -196,7 +189,6 @@ bool BGSPackageDataList_SetByUID(List* self, uint8_t uid, Data* value)
     }
     return found;
 }
-}   // namespace ns_BGSPackageDataList_SetByUID
 
 // @f4 0x1406a74d0
 namespace ns_BGSPackageDataList_GetUIDForData {
@@ -850,7 +842,6 @@ unsigned char BGSPackageDataList::GetNextUID()
 }
 
 // @f4 0x1406a7d40
-namespace ns_BGSPackageDataNameMap_Remove {
 // Removes the entry of the given type from the owner's list; returns whether there was one.
 
 struct TypedEntry
@@ -898,7 +889,6 @@ bool TypedEntryOwner::BGSPackageDataNameMap_Remove(uint8_t a_type)
 		entries.BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove(index, 1);
 	return found;
 }
-}   // namespace ns_BGSPackageDataNameMap_Remove
 
 // @f4 0x1406a7db0
 namespace ns_BGSPackageDataNameMap_Compare {
@@ -1273,7 +1263,6 @@ template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator
 }   // namespace ns_BSTArray_ConstructItems_BGSPackageDataNameMap
 
 // @f4 0x1406a83a0
-namespace ns_Find_BGSPackageDataNameMap {
 struct SearchEntry
 {
     void* value;
@@ -1307,10 +1296,8 @@ int Find_BGSPackageDataNameMap(SearchObject* object, SearchValue* target, uint32
     }
     return result;
 }
-}   // namespace ns_Find_BGSPackageDataNameMap
 
 // @f4 0x1406a83f0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1350,7 +1337,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData
 
 // @f4 0x1406a8460
 namespace ns_BSTScatterTableBase_KillTable_IPackageData {
@@ -1990,7 +1976,6 @@ void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t index, 
 }   // namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap
 
 // @f4 0x1406a8e70
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -2031,7 +2016,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2
 
 // @f4 0x1406a8ed0
 namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData {

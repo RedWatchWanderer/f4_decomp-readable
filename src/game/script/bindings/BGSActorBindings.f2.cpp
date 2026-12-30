@@ -4,7 +4,6 @@
 #include "AIProcess.h"
 
 // @f4 0x14138a870
-namespace ns_GameScript_mem_Actor_SetAlpha {
 namespace BSScript { class IVirtualMachine; }
 namespace BSScript { namespace ErrorLogger { enum Severity { kWarning = 1, kError = 2 }; } }
 
@@ -293,4 +292,3 @@ void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int
 		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), str_has_no_AI_process_and_so_cannot_have_its, apVM, auiStackID, BSScript::ErrorLogger::kError);
 	}
 }
-}   // namespace ns_GameScript_mem_Actor_SetAlpha

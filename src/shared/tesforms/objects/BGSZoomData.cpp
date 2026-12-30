@@ -92,7 +92,6 @@ Object* BGSZoomData_ctor_2(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BGSZoomData_ctor_2
 
 // @f4 0x140309b70
-namespace ns_BGSZoomData_InitializeData {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -112,7 +111,6 @@ void BGSZoomData_InitializeData(__int64 self)
     ((vc0*)((__int64)(self)))->s8();
     return;
 }
-}   // namespace ns_BGSZoomData_InitializeData
 
 // @f4 0x140309b80
 namespace ns_BGSZoomData_InitItemImpl {
@@ -147,7 +145,6 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 }   // namespace ns_BGSZoomData_InitItemImpl
 
 // @f4 0x140309bf0
-namespace ns_BGSZoomData_ClearData {
 struct DefaultZoomParameters {
   uint64_t packedFovAndOffset;
   uint64_t packedOffsets;
@@ -161,7 +158,6 @@ void ResetDefaultZoomParameters(void *component) {
   *reinterpret_cast<void **>(data + 0x38) = 0;
   new (data + 0x20) DefaultZoomParameters();
 }
-}   // namespace ns_BGSZoomData_ClearData
 
 // @f4 0x140309c20
 namespace ns_BGSZoomData_Load {
@@ -382,7 +378,6 @@ bool BGSZoomData::Load(TESFile* file)
 }   // namespace ns_BGSZoomData_Load
 
 // @f4 0x140309e00
-namespace ns_BGSZoomData_Copy {
 extern "C" void TESForm_CopyAllComponents(void* self);
 
 struct BGSZoomData_Copy_Struct {
@@ -412,7 +407,6 @@ extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy
         TESForm_CopyAllComponents(self);
     }
 }
-}   // namespace ns_BGSZoomData_Copy
 
 // @f4 0x140309e40
 namespace ns_BGSZoomData_Data_ctor {
@@ -482,12 +476,10 @@ extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBloc
 }   // namespace ns_BGSZoomData_Data_operator_assign
 
 // @f4 0x140309ec0
-namespace ns_BGSZoomData_Data_dtor {
 // Does nothing (an empty override or callback).
 void BGSZoomData_Data_dtor()
 {
 }
-}   // namespace ns_BGSZoomData_Data_dtor
 
 // @f4 0x140309ed0
 namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data {
@@ -796,7 +788,6 @@ unsigned ConcreteObjectFormFactory<BGSZoomData, 146, 113, 4>::ConcreteObjectForm
 }
 
 // @f4 0x1429c2ee0
-namespace ns_init_sZoomDataFactory {
 extern void* sZoomDataFactory;
 extern void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -809,4 +800,3 @@ void init_sZoomDataFactory()
 	sZoomDataFactory = ConcreteObjectFormFactory_BGSZoomData_146_113_4_vftable;
 	atexit_atonexit(atexit_sZoomDataFactory);
 }
-}   // namespace ns_init_sZoomDataFactory

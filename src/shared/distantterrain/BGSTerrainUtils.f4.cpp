@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1407caf30
-namespace ns_BGSTerrainUtils_ReadSettingsFile {
 extern const char str_LODSettings_s_LOD[];
 int BSsprintf(char* buf, size_t size, const char* fmt, ...);
 
@@ -61,4 +60,3 @@ BGSTerrainSettings BGSTerrainUtils::ReadSettingsFile(const char* apWorldName)
         settings.bHasLOD = false;
     return settings;
 }
-}   // namespace ns_BGSTerrainUtils_ReadSettingsFile

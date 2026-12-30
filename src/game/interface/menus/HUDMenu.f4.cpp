@@ -4145,25 +4145,19 @@ SettingT<INISettingCollection> uPAEmergencyLIghtBlinkTimer("uPAEmergencyLIghtBli
 SettingT<INISettingCollection> bShowAAAAPattern("bShowAAAAPattern:Interface", false);
 
 // @f4 0x142bf1f90
-namespace ns_atexit_fPAEmergencyLightBlinkPercent {
 // src: PC_PDB_2019 0x142ac8fa0: fPAEmergencyLightBlinkPercent. One definition, two functions: its dynamic initializer 0x142ac8fa0 and its atexit
 // destructor 0x142bf1f90.
 SettingT<INISettingCollection> fPAEmergencyLightBlinkPercent("fPAEmergencyLightBlinkPercent:Interface", 0.15f);
-}   // namespace ns_atexit_fPAEmergencyLightBlinkPercent
 
 // @f4 0x142bf1fd0
-namespace ns_atexit_fPowerArmorCriticalDamagePercent {
 // src: PC_PDB_2019 0x142ac9010: fPowerArmorCriticalDamagePercent. One definition, two functions: its dynamic initializer 0x142ac9010 and its atexit
 // destructor 0x142bf1fd0.
 SettingT<INISettingCollection> fPowerArmorCriticalDamagePercent("fPowerArmorCriticalDamagePercent:Interface", 25.0f);
-}   // namespace ns_atexit_fPowerArmorCriticalDamagePercent
 
 // @f4 0x142bf2010
-namespace ns_atexit_fShadedBackgroundDimFactor {
 // src: PC_PDB_2019 0x142ac9080: fShadedBackgroundDimFactor. One definition, two functions: its dynamic initializer 0x142ac9080 and its atexit
 // destructor 0x142bf2010.
 SettingT<INISettingCollection> fShadedBackgroundDimFactor("fShadedBackgroundDimFactor:Interface", 4.5f);
-}   // namespace ns_atexit_fShadedBackgroundDimFactor
 
 // @f4 0x142bf2050
 // src: PC_PDB_2019 0x142ac9130: fUIPowerArmorGeometry_TranslateX16x10. One definition, two functions: its dynamic initializer 0x142ac9130 and its atexit
@@ -4171,18 +4165,14 @@ SettingT<INISettingCollection> fShadedBackgroundDimFactor("fShadedBackgroundDimF
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateX16x10("fUIPowerArmorGeometry_TranslateX:Interface", 0.0f);
 
 // @f4 0x142bf2090
-namespace ns_atexit_fUIPowerArmorGeometry_TranslateX {
 // src: PC_PDB_2019 0x142ac91a0: fUIPowerArmorGeometry_TranslateX. One definition, two functions: its dynamic initializer 0x142ac91a0 and its atexit
 // destructor 0x142bf2090.
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateX("fUIPowerArmorGeometry_TranslateX:Interface", 0.0f);
-}   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateX
 
 // @f4 0x142bf20d0
-namespace ns_atexit_fUIPowerArmorGeometry_TranslateY16x10 {
 // src: PC_PDB_2019 0x142ac9210: fUIPowerArmorGeometry_TranslateY16x10. One definition, two functions: its dynamic initializer 0x142ac9210 and its atexit
 // destructor 0x142bf20d0.
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateY16x10("fUIPowerArmorGeometry_TranslateY:Interface", 385.0f);
-}   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateY16x10
 
 // @f4 0x142bf2110
 namespace ns_atexit_fUIPowerArmorGeometry_TranslateY {

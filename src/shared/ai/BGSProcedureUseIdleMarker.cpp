@@ -263,7 +263,6 @@ void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) cons
 }   // namespace ns_BGSProcedureUseIdleMarker_InitExecState
 
 // @f4 0x1407095d0
-namespace ns_BGSProcedureUseIdleMarker_InitActorLocation {
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
@@ -279,7 +278,6 @@ extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, void* ke
         }
     }
 }
-}   // namespace ns_BGSProcedureUseIdleMarker_InitActorLocation
 
 // @f4 0x140709620
 namespace ns_BGSProcedureUseIdleMarker_Process {
@@ -634,7 +632,6 @@ void BGSProcedureUseIdleMarkerExecState::Process(BGSProcessContext& arContext)
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_Process
 
 // @f4 0x140709a10
-namespace ns_BGSProcedureUseIdleMarkerExecState_CleanUp {
 extern "C" void AIProcess_StopCurrentIdle(void* self, void* obj, uint32_t flags, uint8_t flag);
 extern "C" void AIProcess_SetIdleTarget(void* self, uint32_t* value);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -650,7 +647,6 @@ extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, void** ob
         AIProcess_SetIdleTarget(handle, &value);
     }
 }
-}   // namespace ns_BGSProcedureUseIdleMarkerExecState_CleanUp
 
 // @f4 0x140709a60
 namespace ns_BGSProcedureUseIdleMarkerExecState_RecycleChildren {
@@ -1822,7 +1818,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>:
 }   // namespace ns_BGSProcedureTyped_ctor_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b030
-namespace ns_BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker {
 void BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(void* apThis);
 
 void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis)
@@ -1830,7 +1825,6 @@ void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis)
 	BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker
 
 // @f4 0x14070b050
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker {
@@ -2226,7 +2220,6 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(Object* apArg1, in
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor
 
 // @f4 0x14070b4d0
-namespace ns_BSAngleWrap {
 // src: PC_PDB_2019 0x14070b4d0
 float BSAngleWrap(float angle)
 {
@@ -2237,7 +2230,6 @@ float BSAngleWrap(float angle)
     }
     return angle;
 }
-}   // namespace ns_BSAngleWrap
 
 // @f4 0x14070b5a0
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker {
@@ -2267,7 +2259,6 @@ void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseI
 
 // @f4 0x14070b680
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2278,16 +2269,13 @@ void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProc
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x14070b6a0
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14070b6b0
 namespace ns_BGSIdleCollection_GetDoOnce {
@@ -2361,7 +2349,6 @@ void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t minimum,
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x14070b790
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes {
 extern "C" {
     extern void* kProcedureUseIdleMarkerParamTypes_2[];
 }
@@ -2370,10 +2357,8 @@ extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerPar
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureUseIdleMarkerParamTypes_2[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b7b0
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerParamTypes {
 extern "C" {
     extern void* kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
 }
@@ -2382,7 +2367,6 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerPar
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b7d0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes {
@@ -2415,7 +2399,6 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerPar
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b7f0
-namespace ns_BGSIdleCollection_QTimerCheckForIdle {
 struct Self {
     void* f000; void* f008; void* f010;
     float value;
@@ -2426,7 +2409,6 @@ float BGSIdleCollection_QTimerCheckForIdle(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_BGSIdleCollection_QTimerCheckForIdle
 
 // @f4 0x14070b800
 namespace ns_BGSProcedureTyped_QType_kProcedureUseIdleMarkerParamTypes {
@@ -2494,7 +2476,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker
 
 // @f4 0x142a60780
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseIdleMarker {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2502,7 +2483,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseIdleMarker
 
 // @f4 0x142a60790
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseIdleMarker {
@@ -2780,7 +2760,6 @@ void init_DEG_1_BGSProcedureUseIdleMarker()
 }   // namespace ns_init_DEG_1_BGSProcedureUseIdleMarker
 
 // @f4 0x142a609b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker {
 extern unsigned char EmptyIdentifierSC_BGSProcedureUseIdleMarker[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2788,7 +2767,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureUseIdleMarker, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker
 
 // @f4 0x142a609c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker {

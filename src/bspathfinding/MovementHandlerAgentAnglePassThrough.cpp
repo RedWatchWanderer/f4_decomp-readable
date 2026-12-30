@@ -67,13 +67,10 @@ void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
 unsigned char MovementHandlerAgentAnglePassThrough_GetAgentSaveType() { return 4; }
 
 // @f4 0x142548040
-namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentAnglePassThrough_QClassAgentSaveType() { return 4; }
-}   // namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentSaveType
 
 // @f4 0x142548050
-namespace ns_MovementHandlerAgentAnglePassThrough_UpdateSmallDelta {
 // src: modding community (NiPoint3)
 struct AnglePassPoint3 {
     float x;
@@ -133,7 +130,6 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
     context->output->z = MovementUtils_ComputeRotationFromDelta(angles.z, context->parameters->limitZ, context->parameters->unkC4);
     context->output->x = MovementUtils_ComputeRotationFromDelta(angles.x, context->parameters->limitX, context->parameters->unkC4);
 }
-}   // namespace ns_MovementHandlerAgentAnglePassThrough_UpdateSmallDelta
 
 // @f4 0x1425480d0
 class MovementHandlerAgentAnglePassThrough;

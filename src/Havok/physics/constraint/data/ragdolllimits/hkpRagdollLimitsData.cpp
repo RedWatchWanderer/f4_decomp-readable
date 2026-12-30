@@ -239,7 +239,6 @@ void hkpRagdollLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apA
 }   // namespace ns_hkpRagdollLimitsData_getRuntimeInfo
 
 // @f4 0x14192c9e0
-namespace ns_hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor {
 // src: PC_PDB_2019 0x14192c9e0
 struct hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor
 {
@@ -249,7 +248,6 @@ struct hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor
 hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor::hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor
 
 // @f4 0x14192c9f0
 namespace ns_hkpRagdollLimitsData_Atoms_ctor {

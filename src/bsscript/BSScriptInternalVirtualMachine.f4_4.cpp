@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14274c550
-namespace ns_BSScriptInternalVirtualMachine_lambda_09405778_operator_call {
 // Builds the text of the object behind the context.  src: reasoned name
 struct SourceVTable {
     void* unknown[1];
@@ -55,4 +54,3 @@ void Context_BuildText(Context* self, BSFixedString* out)
 
     *out = buffer;
 }
-}   // namespace ns_BSScriptInternalVirtualMachine_lambda_09405778_operator_call

@@ -968,7 +968,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1407ccba0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1037,7 +1036,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cccf0
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
@@ -1110,7 +1108,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1407cce40
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -1148,7 +1145,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight
 
 // @f4 0x1407cceb0
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft {
@@ -1206,13 +1202,11 @@ void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* obje
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData
 
 // @f4 0x1407ccf40
-namespace ns_std_move_BGSTerrainVisibilityData {
 // Returns the object it is given unchanged.
 void* std_move_BGSTerrainVisibilityData(void* self)
 {
     return self;
 }
-}   // namespace ns_std_move_BGSTerrainVisibilityData
 
 // @f4 0x1407ccf50
 namespace ns_BSTObjectArena_ctor_BGSTerrainVisibilityData {
@@ -2141,7 +2135,6 @@ void* BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData(uint8_t* begin, 
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData
 
 // @f4 0x1407cdd40
-namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
@@ -2186,7 +2179,6 @@ void Lock::WithReadLock(void* arg) {
     BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData
 
 // @f4 0x1407cddf0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData {
@@ -2901,10 +2893,8 @@ int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, c
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407ce9c0
-namespace ns_BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(char*, int, unsigned char);
 void BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(self + 0x100, a, 1); }
-}   // namespace ns_BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407ce9d0
 namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB {
@@ -3289,12 +3279,10 @@ void* PopPointer(LockFreePointerRing* ring)
 void __stdcall BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData() {}
 
 // @f4 0x1407cf1b0
-namespace ns_BSTObjectArena_PageEnd_BGSTerrainVisibilityData {
 void* BSTObjectArena_PageEnd_BGSTerrainVisibilityData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BGSTerrainVisibilityData
 
 // @f4 0x1407cf1c0
 void* BSTObjectArena_PageEndT_BGSTerrainVisibilityData(void* rcx)

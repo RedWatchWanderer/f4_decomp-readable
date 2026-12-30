@@ -6,7 +6,6 @@
 #include "shared/BSInputEventUser.h"
 
 // @f4 0x140ab8530
-namespace ns_HUDRolloverModel_TryToHandleButtonEvent {
 namespace BSStringPool
 {
 class Entry;
@@ -191,10 +190,8 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
 
     return bHandled;
 }
-}   // namespace ns_HUDRolloverModel_TryToHandleButtonEvent
 
 // @f4 0x140aba4b0
-namespace ns_HUDRolloverModel_lambda_235c8588_operator_call {
 extern void* pPlayer_2;
 
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* arg);
@@ -225,4 +222,3 @@ bool HUDRolloverModel_lambda_235c8588_operator_call(Holder* holder)
     }
     return 0.0f == cache->value;
 }
-}   // namespace ns_HUDRolloverModel_lambda_235c8588_operator_call

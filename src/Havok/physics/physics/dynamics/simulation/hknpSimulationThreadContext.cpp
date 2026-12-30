@@ -115,7 +115,6 @@ void hknpCommandGrid::dispatchCommands(hkPrimaryCommandDispatcher* dispatcher)
 }   // namespace ns_hknpCommandGrid_dispatchCommands
 
 // @f4 0x14176b170
-namespace ns_hknpSimulationThreadContext_ctor {
 struct Object;
 
 struct Member50_Object
@@ -160,7 +159,6 @@ Object* hknpSimulationThreadContext_ctor(Object* apThis)
 	apThis->u3c0 = 0;
 	return apThis;
 }
-}   // namespace ns_hknpSimulationThreadContext_ctor
 
 // @f4 0x14176b490
 namespace ns_hknpSimulationThreadContext_appendCommands {
@@ -528,7 +526,6 @@ void* hkThreadLocalBlockStreamAllocator_scalar_deleting_dtor(void* p, uint32_t f
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_scalar_deleting_dtor
 
 // @f4 0x14176ba60
-namespace ns_hknpWorld_getModifierManager {
 
 class hknpThreadSafetyCheck
 {
@@ -572,4 +569,3 @@ hknpModifierManager* hknpWorld::getModifierManager()
     hknpWriteAccessGuard guard(m_threadSafetyCheck);
     return m_modifierManager;
 }
-}   // namespace ns_hknpWorld_getModifierManager

@@ -12,12 +12,10 @@
 #include "BSTArray.h"
 
 // @f4 0x141b41a60
-namespace ns_BSStringPool_InitSDM {
 // Does nothing (an empty override or callback).
 void BSStringPool_InitSDM()
 {
 }
-}   // namespace ns_BSStringPool_InitSDM
 
 // @f4 0x141b41a70
 namespace ns_BSStringPool_IterationCallback_dtor {
@@ -364,7 +362,6 @@ BSFixedString::BSFixedString(const BSFixedStringCS& aRhs)
 }   // namespace ns_BSFixedString_ctor_BSFixedStringCS
 
 // @f4 0x141b41e40
-namespace ns_BSFixedString_ctor_3 {
 void* BSFixedString_ctor_3(void* rcx, void* rdx)
 {
     void* temp = *static_cast<void**>(rdx);
@@ -372,7 +369,6 @@ void* BSFixedString_ctor_3(void* rcx, void* rdx)
     *static_cast<void**>(rdx) = nullptr;
     return rcx;
 }
-}   // namespace ns_BSFixedString_ctor_3
 
 // @f4 0x141b41e60
 void BSStringPool_Entry_Release();
@@ -505,7 +501,6 @@ FixedString& FixedString::BSFixedString_operator_assign_BSFixedStringCS(const Fi
 }   // namespace ns_BSFixedString_operator_assign_BSFixedStringCS
 
 // @f4 0x141b41fc0
-namespace ns_BSFixedString_operator_assign_2 {
 extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
 {
     void* src_val = *static_cast<void**>(src);
@@ -519,7 +514,6 @@ extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
 
     return dest;
 }
-}   // namespace ns_BSFixedString_operator_assign_2
 
 // @f4 0x141b41fe0
 namespace ns_BSFixedString_QString {
@@ -1055,7 +1049,6 @@ BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& other)
 }
 
 // @f4 0x141b427c0
-namespace ns_BSFixedStringCS_ctor_3 {
 extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -1063,7 +1056,6 @@ extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* src)
 
     return dest;
 }
-}   // namespace ns_BSFixedStringCS_ctor_3
 
 // @f4 0x141b427e0
 namespace ns_BSFixedStringCS_dtor {
@@ -1704,12 +1696,10 @@ uint32_t Handle::BSFixedStringWCS_QLength()
 }   // namespace ns_BSFixedStringWCS_QLength
 
 // @f4 0x141b42ee0
-namespace ns_UnitTestBSFixedString {
 // Does nothing (an empty override or callback).
 void UnitTestBSFixedString()
 {
 }
-}   // namespace ns_UnitTestBSFixedString
 
 // @f4 0x141b42ef0
 namespace ns_GetBucketTable {
@@ -2212,7 +2202,6 @@ void BSFixedString_lambda_b0e97e04_operator_call(Request* request)
 }   // namespace ns_BSFixedString_lambda_b0e97e04_operator_call
 
 // @f4 0x141b43940
-namespace ns_BSFixedString_lambda_40be333a_operator_call {
 extern "C" {
     void BSStringPool_Entry_CreateAfter(void* param_rcx, void* param_rdx, uint64_t param_r8, uint32_t param_r9, uint32_t param_r10, uint8_t param_rsp_28);
 }
@@ -2245,7 +2234,6 @@ void BSFixedString_lambda_40be333a_operator_call(void* param_rcx)
         param_rsp_28
     );
 }
-}   // namespace ns_BSFixedString_lambda_40be333a_operator_call
 
 // @f4 0x141b439c0
 namespace ns_BSFixedString_lambda_8d622647_operator_call {
@@ -2297,7 +2285,6 @@ void BSFixedString_lambda_dec0f289_operator_call(Request* request)
 }   // namespace ns_BSFixedString_lambda_dec0f289_operator_call
 
 // @f4 0x141b43b10
-namespace ns_BSFixedString_lambda_01813361_operator_call {
 extern "C" {
     void BSStringPool_Entry_CreateAfter(void* param_rcx, void* param_rdx, uint64_t param_r8, uint32_t param_r9, uint32_t param_r10, uint8_t param_rsp_28);
 }
@@ -2330,7 +2317,6 @@ void BSFixedString_lambda_01813361_operator_call(void* param_rcx)
         param_rsp_28
     );
 }
-}   // namespace ns_BSFixedString_lambda_01813361_operator_call
 
 // @f4 0x141b43b50
 namespace ns_FindEntry_char {
@@ -2995,7 +2981,6 @@ wchar_t const* BSFixedStringWCS_operator_cast_wchar_t(BSFixedStringWCS* self)
 }   // namespace ns_BSFixedStringWCS_operator_cast_wchar_t
 
 // @f4 0x141b451d0
-namespace ns_BSStringPool_IterationCallback_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3018,7 +3003,6 @@ void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t 
     }
     return self;
 }
-}   // namespace ns_BSStringPool_IterationCallback_scalar_deleting_dtor
 
 // @f4 0x141b45220
 namespace ns_BucketTable_AlignedLock_AcquireRead {

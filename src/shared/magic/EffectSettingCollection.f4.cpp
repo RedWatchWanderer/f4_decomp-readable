@@ -4,7 +4,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140072d40
-namespace ns_EffectSettingCollection_CreateDefaultEffect {
 class ActorValueInfo;
 namespace MagicSystem { enum CastingType { FireAndForget }; enum Delivery { Self }; }
 extern char MemoryManager_Instance_cbuffer[];
@@ -79,4 +78,3 @@ EffectSetting *EffectSettingCollection::CreateDefaultEffect(unsigned aiFormID, c
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, effect);
     return effect;
 }
-}   // namespace ns_EffectSettingCollection_CreateDefaultEffect

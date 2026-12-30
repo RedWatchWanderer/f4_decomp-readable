@@ -2673,7 +2673,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_XMLText(void* apArg1)
 }
 
 // @f4 0x14215cee0
-namespace ns_Scaleform_HashSetBase_Add_Namespace {
 // The hash value is derived from the namespace kind and a masked code word.
 struct NSCode {
     unsigned char pad[0x1C];
@@ -2697,7 +2696,6 @@ void Scaleform_HashSetBase_Add_Namespace(void* thisPtr, void* pmemAddr, NSKey* c
     unsigned __int64 codePart = (unsigned __int64)((p->pCode->code & 0xFFFFFFu) << 2);
     Scaleform_HashSetBase_add_NamespaceInstanceFactory(thisPtr, pmemAddr, key, kindPart ^ codePart);
 }
-}   // namespace ns_Scaleform_HashSetBase_Add_Namespace
 
 // @f4 0x14215cf10
 extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint64_t);

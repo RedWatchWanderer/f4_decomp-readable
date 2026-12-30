@@ -12,7 +12,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x140e90a80
-namespace ns_BSDoorHavokController_CopyMembers {
 struct Arg1;
 
 struct Arg1
@@ -28,7 +27,6 @@ void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
 	NiTimeController_CopyMembers();
 	apArg1->u10 = apArg1->u10 & 0xfff7;
 }
-}   // namespace ns_BSDoorHavokController_CopyMembers
 
 // @f4 0x140e90ab0
 namespace ns_BSDoorHavokController_ctor {
@@ -446,7 +444,6 @@ void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apSetting){if(apSetting){B
 }   // namespace ns_BSDoorHavokController_ReleaseDoor
 
 // @f4 0x140e90f50
-namespace ns_BSDoorHavokController_TargetIsRequiredType {
 struct T {
     virtual void t0();
     virtual void t1();
@@ -463,7 +460,6 @@ bool BSDoorHavokController_TargetIsRequiredType(A* self) {
     T* t = self->unk38;
     return t ? t->r4() != nullptr : false;
 }
-}   // namespace ns_BSDoorHavokController_TargetIsRequiredType
 
 // @f4 0x140e90f90
 namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call {
@@ -643,7 +639,6 @@ void init_DoorsToReenable()
 }   // namespace ns_init_DoorsToReenable
 
 // @f4 0x142aa9480
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDoorHavokController {
 extern unsigned char EmptyIdentifierSC_BSDoorHavokController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -651,7 +646,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDoorHavokController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDoorHavokController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDoorHavokController
 
 // @f4 0x142bdff90
 namespace ns_atexit_BSDoorHavokController_ListCritSection {

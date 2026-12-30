@@ -573,25 +573,20 @@ void LinkedForm::TESObjectSTAT_InitItemImpl() {
 }   // namespace ns_TESObjectSTAT_InitItemImpl
 
 // @f4 0x1403468c0
-namespace ns_TESObjectSTAT_ClearData {
 // Does nothing (an empty override or callback).
 void TESObjectSTAT_ClearData()
 {
 }
-}   // namespace ns_TESObjectSTAT_ClearData
 
 // @f4 0x1403468d0
-namespace ns_TESObjectSTAT_SetIsSkyObject {
 void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char auiArg1)
 {
 	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)auiArg1);
 }
-}   // namespace ns_TESObjectSTAT_SetIsSkyObject
 
 // @f4 0x1403468f0
-namespace ns_TESObjectSTAT_QIsSkyObject {
 struct Flags
 {
 	char pad00[0x18];
@@ -603,7 +598,6 @@ bool TESObjectSTAT_QIsSkyObject(const Flags* apThis)
 {
 	return apThis->ucField;
 }
-}   // namespace ns_TESObjectSTAT_QIsSkyObject
 
 // @f4 0x140346900
 namespace ns_TESObjectSTAT_Clone3D {
@@ -664,14 +658,12 @@ BaseFormComponent* __fastcall GetComponentsTESObjectSTAT(TESForm* apForm, unsign
 }   // namespace ns_GetComponentsTESObjectSTAT
 
 // @f4 0x1403469c0
-namespace ns_TESObjectSTAT_lambda_4865bca1_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectSTAT_lambda_4865bca1_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESObjectSTAT_lambda_4865bca1_ctor
 
 // @f4 0x1403469d0
 namespace ns_TESObjectSTAT_lambda_4865bca1_operator_call {
@@ -1017,23 +1009,19 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectT
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectType
 
 // @f4 0x140346f70
-namespace ns_TESObjectSTAT_QLeafAmplitude {
 float TESObjectSTAT_QLeafAmplitude(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0xdc);
 }
-}   // namespace ns_TESObjectSTAT_QLeafAmplitude
 
 // @f4 0x140346f80
-namespace ns_TESObjectSTAT_QLeafFrequency {
 struct Obj {
     char m_pad_0x0[0xe0];
     float m_value;
 };
 
 float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->m_value; }
-}   // namespace ns_TESObjectSTAT_QLeafFrequency
 
 // @f4 0x140346f90
 void BSLeafAnimNode_SetFrequency(void* self, float value)
@@ -1042,15 +1030,12 @@ void BSLeafAnimNode_SetFrequency(void* self, float value)
 }
 
 // @f4 0x140346fa0
-namespace ns_BSLeafAnimNode_SetReferenceAmplitude {
 void BSLeafAnimNode_SetReferenceAmplitude(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c4) = value;
 }
-}   // namespace ns_BSLeafAnimNode_SetReferenceAmplitude
 
 // @f4 0x1429c64a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectSTAT {
 extern unsigned char EmptyIdentifierSC_TESObjectSTAT[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1058,7 +1043,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectSTAT()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectSTAT, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectSTAT
 
 // @f4 0x1429c64b0
 namespace ns_init_STATregister {
@@ -1073,7 +1057,6 @@ void init_STATregister()
 }   // namespace ns_init_STATregister
 
 // @f4 0x1429c64d0
-namespace ns_init_sStaticFactory {
 extern void* sStaticFactory;
 extern void* ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1086,4 +1069,3 @@ void init_sStaticFactory()
 	sStaticFactory = ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_vftable;
 	atexit_atonexit(atexit_sStaticFactory);
 }
-}   // namespace ns_init_sStaticFactory

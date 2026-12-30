@@ -9,7 +9,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428aecc0
-namespace ns_Umbra_FloatList_getSize {
 struct Node {
     uint64_t unk00;
     int32_t value;
@@ -30,7 +29,6 @@ uint64_t Umbra_FloatList_getSize(Node* __restrict node)
     }
     return (uint32_t)(*valuePtr);
 }
-}   // namespace ns_Umbra_FloatList_getSize
 
 // @f4 0x1428b8330
 namespace ns_Umbra_FloatList_setCapacity {
@@ -65,7 +63,6 @@ void Umbra_FloatList_setCapacity(void* block, int value)
 }   // namespace ns_Umbra_FloatList_setCapacity
 
 // @f4 0x1428b87a0
-namespace ns_Umbra_FloatList_setPtr {
 struct Range
 {
     int lo;
@@ -90,7 +87,6 @@ void Umbra_FloatList_setPtr(void* mem, void* data)
     updated.range.hi = *upper;
     *entry = updated;
 }
-}   // namespace ns_Umbra_FloatList_setPtr
 
 // @f4 0x1428b8870
 namespace ns_Umbra_FloatList_setSize {

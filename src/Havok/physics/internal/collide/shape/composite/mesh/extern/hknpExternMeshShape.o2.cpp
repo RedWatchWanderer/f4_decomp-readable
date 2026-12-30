@@ -1383,7 +1383,6 @@ void hkcdSimdTreeUtils::updateNmp<10>(const hkcdSimdTree::Node* node,
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14168f9a0
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalInsert_hknpExternMeshShape {
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
     struct MetricData {
@@ -1477,4 +1476,3 @@ template <> void Tree<DynamicStorage32>::internalInsert(NodeId leafIndex, NodeId
     }
 }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalInsert_hknpExternMeshShape

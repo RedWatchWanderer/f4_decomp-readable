@@ -337,7 +337,6 @@ void BarterMenu::ContainerMenuBase_AdvanceMovie(float elapsed, unsigned frame)
 }   // namespace ns_ContainerMenuBase_AdvanceMovie
 
 // @f4 0x140b0a880
-namespace ns_ContainerMenuBase_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -361,7 +360,6 @@ void ContainerMenuBase_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "sortItems", 0x10);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "inspectItem", 0x11);
 }
-}   // namespace ns_ContainerMenuBase_MapCodeObjectFunctions
 
 // @f4 0x140b0aa00
 namespace ns_ContainerMenuBase_ShouldHandleEvent {
@@ -517,7 +515,6 @@ void ContainerMenuBase_SetContainerRef(char* self, char* ahContainerRef)
 }   // namespace ns_ContainerMenuBase_SetContainerRef
 
 // @f4 0x140b0b810
-namespace ns_ContainerMenuBase_SetContainerMenuMode {
 void BSGFxShaderFXTarget_SetToHUDColor(char*, bool);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -529,7 +526,6 @@ void ContainerMenuBase_SetContainerMenuMode(char* self, uint32_t aeMode)
     bool value3 = value1 <= 1;
     BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
 }
-}   // namespace ns_ContainerMenuBase_SetContainerMenuMode
 
 // @f4 0x140b0ba00
 namespace ns_ContainerMenuBase_GetPlayerOwnsItem {
@@ -625,7 +621,6 @@ bool ContainerMenuBase_GetPlayerOwnsItem(Entry* target)
 }   // namespace ns_ContainerMenuBase_GetPlayerOwnsItem
 
 // @f4 0x140b0bae0
-namespace ns_ContainerMenuBase_ProcessEvent_MenuOpenCloseEvent {
 extern "C" void* InterfaceStrings_QExamineMenu();
 
 extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
@@ -641,7 +636,6 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
     }
     return 0;
 }
-}   // namespace ns_ContainerMenuBase_ProcessEvent_MenuOpenCloseEvent
 
 // @f4 0x140b0bb30
 namespace ns_ContainerMenuBase_ConfirmInvestment {
@@ -804,7 +798,6 @@ void ContainerMenuBase_UpdateItemPickpocketInfo(BarterMenu* object)
 }   // namespace ns_ContainerMenuBase_UpdateItemPickpocketInfo
 
 // @f4 0x140b0c2d0
-namespace ns_ContainerMenuBase_ClampItemAmountByWeight {
 struct ContainerMenuBase_ClampItemAmountByWeight_Part
 {
     void DisableHeavyItemsFunc_IsItemTooHeavy(void* a, void* b, void* c, void* d, bool flag);
@@ -824,7 +817,6 @@ void ContainerMenuBase_ClampItemAmountByWeight_Owner::ContainerMenuBase_ClampIte
 {
     part.DisableHeavyItemsFunc_IsItemTooHeavy(a, b, c, d, flag);
 }
-}   // namespace ns_ContainerMenuBase_ClampItemAmountByWeight
 
 // @f4 0x140b0c2f0
 namespace ns_ContainerMenuBase_UpdateList_Helper {
@@ -927,7 +919,6 @@ int ContainerMenuBase_lambda_6f7e1503_operator_call(Target** slot)
 }   // namespace ns_ContainerMenuBase_lambda_6f7e1503_operator_call
 
 // @f4 0x140b0c680
-namespace ns_ContainerMenuBase_lambda_de12c324_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -944,10 +935,8 @@ int ContainerMenuBase_lambda_de12c324_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_ContainerMenuBase_lambda_de12c324_operator_call
 
 // @f4 0x140b0c6b0
-namespace ns_ContainerMenuBase_lambda_de12c324_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -967,7 +956,6 @@ int ContainerMenuBase_lambda_de12c324_helper_func_cdecl(Closable221* self)
     }
     return 1;
 }
-}   // namespace ns_ContainerMenuBase_lambda_de12c324_helper_func_cdecl
 
 // @f4 0x140b0c6e0
 uint64_t BGSInventoryItem_GetDisplayFullName_uint(uint64_t, uint32_t);
@@ -1100,7 +1088,6 @@ int ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl(ValueSource* a_lhs, unsi
 }   // namespace ns_ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl
 
 // @f4 0x140b0cc40
-namespace ns_ContainerMenuBase_lambda_45b371ad_helper_func_cdecl {
 void ContainerMenuBase_lambda_45b371ad_operator_call(uint32_t, void*, uint32_t, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1108,7 +1095,6 @@ void ContainerMenuBase_lambda_45b371ad_helper_func_cdecl(void* apItem1, uint32_t
 {
     ContainerMenuBase_lambda_45b371ad_operator_call(0, apItem1, auiStackID1, apItem2, auiStackID2);
 }
-}   // namespace ns_ContainerMenuBase_lambda_45b371ad_helper_func_cdecl
 
 // @f4 0x140b0cc80
 namespace ns_ContainerMenuBase_lambda_6b86165f_operator_call {
@@ -3124,7 +3110,6 @@ void ContainerMenuBase_FXQuantityMenu_dtor(char* self) {
 }   // namespace ns_ContainerMenuBase_FXQuantityMenu_dtor
 
 // @f4 0x140b10360
-namespace ns_std_unique_ptr_operator_assign_ContainerMenuBase {
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -3150,7 +3135,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_ContainerMenuBase
 
 // @f4 0x140b10420
 namespace ns_BSTEventSink_InvInterfaceStateChangeEvent_scalar_deleting_dtor {
@@ -3427,7 +3411,6 @@ extern "C" void Scaleform_GFx_Value_SetBoolean(Cls* self, uint8_t arg)
 }   // namespace ns_Scaleform_GFx_Value_SetBoolean
 
 // @f4 0x140b108c0
-namespace ns_Scaleform_GFx_Value_SetUInt {
 namespace Scaleform {
 namespace GFx {
 
@@ -3499,7 +3482,6 @@ void Scaleform::GFx::Value::SetUInt(uint32_t v)
     Type = VT_UInt;
     mValue.UIValue = v;
 }
-}   // namespace ns_Scaleform_GFx_Value_SetUInt
 
 // @f4 0x140b10920
 namespace ns_BSTEventSource_InvInterfaceStateChangeEvent_UnregisterSink {
@@ -3604,7 +3586,6 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_InvInterfaceStateChangeEvent_UnregisterSink
 
 // @f4 0x140b10b20
-namespace ns_std_unique_ptr_reset_ContainerMenuBase {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3619,7 +3600,6 @@ void std_unique_ptr_reset_ContainerMenuBase(Deletable** apThis, Deletable* apObj
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_ContainerMenuBase
 
 // @f4 0x142a82d30
 namespace ns_init_DEG_15_ContainerMenuBase {
@@ -3645,7 +3625,6 @@ void init_DEG_1_ContainerMenuBase()
 }   // namespace ns_init_DEG_1_ContainerMenuBase
 
 // @f4 0x142a82d70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenuBase {
 extern unsigned char EmptyIdentifierSC_ContainerMenuBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3653,7 +3632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenuBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ContainerMenuBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenuBase
 
 // @f4 0x142a82d80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenuBase {
@@ -3759,7 +3737,6 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenuBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ContainerMenuBase
 
 // @f4 0x142bcbac0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ContainerMenuBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3774,7 +3751,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ContainerMenuBase
 
 // @f4 0x142bcbb80
 namespace ns_atexit_UserEvents_QRightStick_RightStickStr {

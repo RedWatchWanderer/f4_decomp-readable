@@ -6,7 +6,6 @@
 #include <float.h>
 
 // @f4 0x1406e80d0
-namespace ns_BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -63,4 +62,3 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Create()
 {
     return new BGSProcedureKeepAnEyeOn();
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Create

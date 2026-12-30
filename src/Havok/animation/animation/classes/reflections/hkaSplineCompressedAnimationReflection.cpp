@@ -80,7 +80,6 @@ void* hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_ctor(void* value)
 }
 
 // @f4 0x141ddf410
-namespace ns_hkArrayBase_hkaAnnotationTrack_ctor {
 struct ObjectView
 {
     ObjectView* hkArrayBase_hkaAnnotationTrack_ctor();
@@ -90,7 +89,6 @@ ObjectView* ObjectView::hkArrayBase_hkaAnnotationTrack_ctor()
 {
     return this;
 }
-}   // namespace ns_hkArrayBase_hkaAnnotationTrack_ctor
 
 // @f4 0x141ddf420
 void* hkRefPtr_hkaAnimatedReferenceFrame_ctor(void* value)

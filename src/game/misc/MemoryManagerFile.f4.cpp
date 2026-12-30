@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140d555c0
-namespace ns_MemoryManagerFileFactory_Create {
 class MemoryManager;
 uint8_t MemoryManagerFileFactory_Create(uint64_t a1,char *a2,uint64_t *a3);
 class MemoryManager {
@@ -47,4 +46,3 @@ uint8_t MemoryManagerFileFactory_Create(uint64_t self,char *apFileName,uint64_t 
     *arpResult = (uint64_t)(v2);
     return v2 != (uint64_t *)0x0;
 }
-}   // namespace ns_MemoryManagerFileFactory_Create

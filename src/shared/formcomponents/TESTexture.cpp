@@ -101,12 +101,10 @@ void AlchemyItem::TESTexture_InitializeDataComponent() {
 }   // namespace ns_TESTexture_InitializeDataComponent
 
 // @f4 0x140169190
-namespace ns_TESTexture_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESTexture_ClearDataComponent()
 {
 }
-}   // namespace ns_TESTexture_ClearDataComponent
 
 // @f4 0x1401691a0
 namespace ns_TESTexture_CopyComponent {
@@ -268,7 +266,6 @@ const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const cha
 }   // namespace ns_TESTexture_NormalFileToRegularFile
 
 // @f4 0x140169500
-namespace ns_TESTexture_GetAsSkinFile {
 // src: replaces the final extension with the texture suffix "_sk.dds".
 void BuildSkTexturePath(const char* sourcePath, char* texturePath)
 {
@@ -278,7 +275,6 @@ void BuildSkTexturePath(const char* sourcePath, char* texturePath)
     if (extension)
         strcpy_s(extension, pathCapacity - (extension - texturePath), "_sk.dds");
 }
-}   // namespace ns_TESTexture_GetAsSkinFile
 
 // @f4 0x140169570
 namespace ns_TESTexture_LoadTextureChunk {
@@ -568,7 +564,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture
 
 // @f4 0x1429acec0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTexture {
 extern unsigned char EmptyIdentifierSC_TESTexture[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -576,7 +571,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTexture()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTexture, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTexture
 
 // @f4 0x142b584b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture {

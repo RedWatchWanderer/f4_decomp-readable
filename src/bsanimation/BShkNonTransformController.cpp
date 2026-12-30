@@ -263,7 +263,6 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
 }
 
 // @f4 0x1416e6c50
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController {
 struct Resource;
 struct ResourceKey;
 
@@ -311,7 +310,6 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStr
         result = found->resource;
     return present;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController
 
 // @f4 0x1416e6ce0
 class BSFixedString;
@@ -331,7 +329,6 @@ void* CreateByName(const BSFixedString& name)
 }
 
 // @f4 0x1416e6d30
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -358,7 +355,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2
 
 // @f4 0x1416e6d90
 namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController {

@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1417b9770
-namespace ns_hkcdHelperEdgeDots {
 // src: PC_PDB_2019 0x1417b9770
 // Four points of a bundle stored transposed, i.e. (xxxx, yyyy, zzzz).
 class hkFourTransposedPointsf
@@ -68,4 +67,3 @@ void hkcdHelperEdgeDots(
 
 	vBI.dot3(vAI, vDotsOut);
 }
-}   // namespace ns_hkcdHelperEdgeDots

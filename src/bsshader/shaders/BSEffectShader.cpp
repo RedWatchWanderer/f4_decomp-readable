@@ -703,7 +703,6 @@ void BSEffectShader_GetTechniqueName(const void* shader, unsigned int flags, cha
 }
 
 // @f4 0x142888af0
-namespace ns_BSEffectShader_SetBloodParams {
 extern float BSEffectShader_fFalloffThreshold;
 extern float BSEffectShader_fAlphaToRGBScale;
 
@@ -712,7 +711,6 @@ void BSEffectShader_SetBloodParams(float value, float value2)
     BSEffectShader_fFalloffThreshold = value;
     BSEffectShader_fAlphaToRGBScale = value2;
 }
-}   // namespace ns_BSEffectShader_SetBloodParams
 
 // @f4 0x142888b10
 // Does nothing (an empty override or callback).

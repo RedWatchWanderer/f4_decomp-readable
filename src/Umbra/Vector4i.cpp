@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1428fbc60
-namespace ns_Umbra_Vector4i_ctor {
 struct Object;
 
 struct Object
@@ -23,4 +22,3 @@ Object* Umbra_Vector4i_ctor(Object* apThis, unsigned int auiArg1, unsigned int a
 	apThis->u8 = (unsigned int)auiArg3;
 	return apThis;
 }
-}   // namespace ns_Umbra_Vector4i_ctor

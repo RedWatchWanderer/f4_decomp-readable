@@ -191,14 +191,12 @@ void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(Object* object, ui
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 
 // @f4 0x14283a5e0
-namespace ns_BSShaderDismembermentData_lambda_add382bf_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderDismembermentData_lambda_add382bf_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSShaderDismembermentData_lambda_add382bf_ctor
 
 // @f4 0x14283a5f0
 namespace ns_BSShaderDismembermentData_lambda_add382bf_operator_call {
@@ -284,7 +282,6 @@ void BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::ConstructItems<const B
 }   // namespace ns_BSTArray_ConstructItems_Blade
 
 // @f4 0x14283a830
-namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -297,7 +294,6 @@ void* BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14283a9a0
 namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_dtor {

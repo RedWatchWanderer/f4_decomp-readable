@@ -131,7 +131,6 @@ void hkbReferencePoseGenerator_cloneNode(uint64_t self)
 }   // namespace ns_hkbReferencePoseGenerator_cloneNode
 
 // @f4 0x1418a51f0
-namespace ns_hkbReferencePoseGenerator_generate {
 struct Chain {
     char unk00[0x30];
     uint32_t unk30;
@@ -182,7 +181,6 @@ void hkbReferencePoseGenerator_generate(FirstArg* first, Holder** second)
 
     return hkbReferencePoseGeneratorUtils_generateInternal(data, value, flags);
 }
-}   // namespace ns_hkbReferencePoseGenerator_generate
 
 // @f4 0x1418a5280
 namespace ns_hkbReferencePoseGenerator_operator_new {

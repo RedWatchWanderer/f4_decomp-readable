@@ -21,7 +21,6 @@
 #include "types/IMenu.h"
 
 // @f4 0x140b7e5c0
-namespace ns_PauseMenu_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,10 +34,8 @@ PairB220* PauseMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     self->second = second;
     return self;
 }
-}   // namespace ns_PauseMenu_lambda_3763db3e_ctor
 
 // @f4 0x140b7e5e0
-namespace ns_PauseMenu_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,17 +58,14 @@ bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_PauseMenu_lambda_3763db3e_operator_call
 
 // @f4 0x140b7e620
-namespace ns_PauseMenu_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_PauseMenu_lambda_3917b636_ctor
 
 // @f4 0x140b7e630
 namespace ns_PauseMenu_lambda_3917b636_operator_call {
@@ -339,7 +333,6 @@ void PauseMenu_AdvanceMovie(PauseMenu* menu)
 }   // namespace ns_PauseMenu_AdvanceMovie
 
 // @f4 0x140b7f630
-namespace ns_PauseMenu_MapCodeObjectFunctions {
 void StartMenuBase_MapCodeObjectFunctions(void*);
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
@@ -352,7 +345,6 @@ void PauseMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onQuitToDesktopPress", 0x39);
     StartMenuBase_MapCodeObjectFunctions(apArg1);
 }
-}   // namespace ns_PauseMenu_MapCodeObjectFunctions
 
 // @f4 0x140b7f6c0
 namespace ns_PauseMenu_Call {
@@ -2526,7 +2518,6 @@ void* QQuitToDesktop()
 }   // namespace ns_QQuitToDesktop
 
 // @f4 0x140b81bc0
-namespace ns_PlayerCharacter_TogglePlayingTimeFreezing {
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
@@ -2548,7 +2539,6 @@ void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
         *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
     }
 }
-}   // namespace ns_PlayerCharacter_TogglePlayingTimeFreezing
 
 // @f4 0x142a868c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu {
@@ -2571,7 +2561,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu
 
 // @f4 0x142a868f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PauseMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2579,10 +2568,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PauseMenu
 
 // @f4 0x142a86900
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PauseMenu {
 // A row-major 3x4 transform matrix: three rows of four floats, with the
 // rotation in the first three columns and the translation in the fourth.
 // src: reasoned name (48 bytes read and copied as twelve floats by its users)
@@ -2609,7 +2596,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_PauseMenu()
     Scaleform_Render_Matrix3x4_float_Identity.m[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.m[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PauseMenu
 
 // @f4 0x142a86950
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu {
@@ -2690,7 +2676,6 @@ void init_DEG_1_PauseMenu()
 }   // namespace ns_init_DEG_1_PauseMenu
 
 // @f4 0x142a869e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PauseMenu {
 extern unsigned char EmptyIdentifierSC_PauseMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2698,7 +2683,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PauseMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PauseMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PauseMenu
 
 // @f4 0x142a869f0
 namespace ns_init_nsPauseMenu_TogglePauseFS {

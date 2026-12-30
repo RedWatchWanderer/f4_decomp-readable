@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x14253b780
-namespace ns_MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres {
 struct PathVector {
     float x, y, z;
     PathVector() {}
@@ -84,4 +83,3 @@ bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList
     if (!clear) time = earliest;
     return clear;
 }
-}   // namespace ns_MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres

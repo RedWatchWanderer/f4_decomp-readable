@@ -616,7 +616,6 @@ void LocalBlockQueue::BSTObjectArena_dtor_CombatNavmeshSearchNode() {
 }   // namespace ns_BSTObjectArena_dtor_CombatNavmeshSearchNode
 
 // @f4 0x140861cf0
-namespace ns_BSTScatterTableBase_dtor_CombatObjectBase_512 {
 struct BehaviorKey;
 struct BehaviorValue;
 
@@ -668,7 +667,6 @@ void BehaviorTable::BSTScatterTableBase_dtor_CombatObjectBase_512()
         freeHint = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_CombatObjectBase_512
 
 // @f4 0x140861d80
 namespace ns_BSTScatterTableBase_dtor_BSTTuple_uchar {
@@ -1391,7 +1389,6 @@ void* QuadReleaseOwnerB::CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCharge
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
 // @f4 0x1408627f0
-namespace ns_CombatPathBuilderT_dtor_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. A part embedded at +0x80 that is cleared first.
 class EmbeddedPart {
 public:
@@ -1414,7 +1411,6 @@ void PartedObject::CombatPathBuilderT_dtor_CombatPathingGoalPolicyWithdraw()
     part.CombatRayCastPath_dtor();
     CombatPathBuilder_dtor();
 }
-}   // namespace ns_CombatPathBuilderT_dtor_CombatPathingGoalPolicyWithdraw
 
 // @f4 0x140862810
 namespace ns_CombatPathBuilderT_dtor_CombatPathingGoalPolicyCharge {
@@ -2179,7 +2175,6 @@ void LockedRefs::AcquirePartnerLock_dtor() {
 }   // namespace ns_AcquirePartnerLock_dtor
 
 // @f4 0x140863320
-namespace ns_CombatAutoSwapSpinlocks_dtor {
 // A pair of spin locks to swap.  src: PC_PDB_2019
 class CombatAutoSwapSpinlocks
 {
@@ -2205,7 +2200,6 @@ CombatAutoSwapSpinlocks::~CombatAutoSwapSpinlocks()
 {
     Unlock();
 }
-}   // namespace ns_CombatAutoSwapSpinlocks_dtor
 
 // @f4 0x140863380
 namespace ns_CombatBehaviorAOEAttack_dtor {
@@ -3049,7 +3043,6 @@ void CombatPathBuilderOpen_dtor(void* apArg1)
 }   // namespace ns_CombatPathBuilderOpen_dtor
 
 // @f4 0x140863a10
-namespace ns_CombatPathBuilderStandard_dtor {
 extern "C" {
 void CombatRayCastPath_dtor(void* obj);
 void BSPathingLocation_dtor(void* obj);
@@ -3067,7 +3060,6 @@ void CombatPathBuilderStandard_dtor(void* self)
     BSPathingLocation_dtor((char*)self + 0x80);
     CombatPathBuilder_dtor(self);
 }
-}   // namespace ns_CombatPathBuilderStandard_dtor
 
 // @f4 0x140863a70
 namespace ns_CombatPathingGoalPolicyCharge_dtor {
@@ -3312,7 +3304,6 @@ void CombatBehaviorTree_TreeBuilder_dtor(Arr* self)
 }   // namespace ns_CombatBehaviorTree_TreeBuilder_dtor
 
 // @f4 0x140863d30
-namespace ns_BSTSmartPointer_operator_assign_CombatBehaviorChargingMovement {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3332,10 +3323,8 @@ RefCounted** BSTSmartPointer_operator_assign_CombatBehaviorChargingMovement(RefC
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863d90
-namespace ns_CombatHandlePtr_Actor_operator_assign_CombatBehaviorChargingMovement {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class HandleRefObject {
 public:
@@ -3378,7 +3367,6 @@ HandleTargetReference* CombatHandlePtr_Actor_operator_assign_CombatBehaviorCharg
     }
     return object;
 }
-}   // namespace ns_CombatHandlePtr_Actor_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863df0
 namespace ns_NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement {
@@ -3415,7 +3403,6 @@ NiPointer* NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingM
 }   // namespace ns_NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863e30
-namespace ns_NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3431,7 +3418,6 @@ OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChar
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863e70
 namespace ns_NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement_2 {
@@ -3570,7 +3556,6 @@ NiPointer* NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorChargin
 }   // namespace ns_NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863f70
-namespace ns_NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3586,7 +3571,6 @@ OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(O
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140863fb0
 namespace ns_NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2 {
@@ -3657,7 +3641,6 @@ NiPointer* NiPointer_CombatTargetLocation_operator_assign_CombatBehaviorCharging
 }   // namespace ns_NiPointer_CombatTargetLocation_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140864030
-namespace ns_NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3673,7 +3656,6 @@ OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorCh
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement
 
 // @f4 0x140864070
 namespace ns_NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement_2 {
@@ -3875,7 +3857,6 @@ Record* CombatPathingGoalPolicyFindTargetLocation_operator_assign(Record* destin
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_operator_assign
 
 // @f4 0x1408649b0
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BSTTuple {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_BSTTuple(void* apArg1)
@@ -3885,7 +3866,6 @@ int BSTHashMapBase_CopyKV_operator_call_BSTTuple(void* apArg1)
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSTTuple
 
 // @f4 0x140864ae0
 namespace ns_AStarNode_scalar_deleting_dtor_CombatNavmeshSearchNode {
@@ -8413,7 +8393,6 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort(Obj* self)
 }   // namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort
 
 // @f4 0x140868750
-namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextChargingMovement {
 struct LookupSource
 {
     void* unk000;
@@ -8461,7 +8440,6 @@ void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextChargingMove
 {
     CombatBehaviorContext_CombatBehaviorContextCloseMovement_Abort(static_cast<char*>(source->unk000) + source->unk120);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextChargingMovement
 
 // @f4 0x140868760
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorChildSelector_RandomChanceChildSelector {
@@ -9114,7 +9092,6 @@ uint32_t BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_24(InlineO
 }   // namespace ns_BSTArray_Add_AStarNode_CombatNavmeshSearchNode
 
 // @f4 0x140868cb0
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add {
 extern uint8_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
@@ -9143,10 +9120,8 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
     }
     return addUninitialized;
 }
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add
 
 // @f4 0x140868d40
-namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add {
 // A BSTArray seen as its allocator and base parts.
 struct HeapArrayParts {
     BSTArrayHeapAllocator allocator;  // 00
@@ -9171,10 +9146,8 @@ uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayPar
     }
     return index;
 }
-}   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add
 
 // @f4 0x140868db0
-namespace ns_AStarSearch_AddGoalNode {
 uint64_t BSTObjectArena_Allocate_CombatBehaviorChargingMovement(uint64_t);
 uint64_t AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(uint64_t, uint64_t);
 
@@ -9186,7 +9159,6 @@ uint64_t AStarSearch_AddGoalNode(uint64_t self, uint64_t aNodeData, float afCost
     AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(self + 0x68, callResult1);
     return callResult1;
 }
-}   // namespace ns_AStarSearch_AddGoalNode
 
 // @f4 0x140869810
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode {
@@ -10163,7 +10135,6 @@ void CombatSharedPathT<CombatCoveredPath>::BeginPath() {
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_BeginPath
 
 // @f4 0x14086aef0
-namespace ns_BSRandom_Bool_CombatBehaviorChargingMovement {
 // src: reasoned name. An object whose 32-bit position is valid below 0x7fffffff.
 class PositionedValue {
 public:
@@ -10176,7 +10147,6 @@ bool PositionedValue::BSRandom_Bool_CombatBehaviorChargingMovement()
 {
     return BSRandom_UnsignedInt() < 0x7fffffff;
 }
-}   // namespace ns_BSRandom_Bool_CombatBehaviorChargingMovement
 
 // @f4 0x14086b1f0
 namespace ns_AStarSearch_BuildNodePath_CombatNavmeshSearchNode {
@@ -11312,7 +11282,6 @@ void CombatSharedPathT_CombatPath_ClearCurrentPartner(Object* apArg1)
 }   // namespace ns_CombatSharedPathT_CombatPath_ClearCurrentPartner
 
 // @f4 0x14086ca10
-namespace ns_BSTObjectArena_ClearFront_CombatNavmeshSearchNode {
 // src: reasoned name. A stack of 0x68-byte entries kept in 0xd000-byte blocks: the block, the top and the count.
 struct BlockEntryStack {
     char* block;      // 00
@@ -11333,7 +11302,6 @@ void BSTObjectArena_ClearFront_CombatNavmeshSearchNode(BlockEntryStack* stack)
     }
     --stack->count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_CombatNavmeshSearchNode
 
 // @f4 0x14086ca60
 namespace ns_BSTBTreePolicy_ClearImpl_CombatNavmeshSearchNode {
@@ -11912,7 +11880,6 @@ void BSTScatterTableKernel_ConstructEntry_CombatObjectBase(PlacedRecord* place, 
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatObjectBase
 
 // @f4 0x14086cf50
-namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_bool {
 // name: placement copy
 
 // src: reasoned name (null-checked copy of a small value struct into a destination)
@@ -11925,7 +11892,6 @@ void ConstructIdFlagsRecord(void* dest, void* value, const uint32_t* id, const u
         *reinterpret_cast<void**>(static_cast<uint8_t*>(dest) + 8) = value;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_bool
 
 // @f4 0x14086cf70
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyCharge {

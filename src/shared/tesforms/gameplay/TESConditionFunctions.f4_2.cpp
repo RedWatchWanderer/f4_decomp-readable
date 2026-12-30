@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1404d0b50
-namespace ns_Script_IsGreetingPlayerConditionFunction {
 struct AIProcess;
 
 struct ConsoleLog {
@@ -90,4 +89,3 @@ bool Script::IsGreetingPlayerConditionFunction(ConditionCheckParams& arData, voi
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsGreeting the player >> %.2f", afReturnValue);
     return true;
 }
-}   // namespace ns_Script_IsGreetingPlayerConditionFunction

@@ -5,7 +5,6 @@
 #include "types/BSRenderPass.h"
 
 // @f4 0x1428256b0
-namespace ns_BSGrassShaderProperty_ctor {
 // src: PC_PDB_2019 0x1428256b0
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -95,4 +94,3 @@ BSGrassShaderProperty::BSGrassShaderProperty()
     fWavePeriod = 0.0f;
     fPreviousTimer = 0.0f;
 }
-}   // namespace ns_BSGrassShaderProperty_ctor

@@ -70,7 +70,6 @@ void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* dest, NiCloningProces
 }   // namespace ns_NiFloatInterpolator_CopyMembers
 
 // @f4 0x141c1dc50
-namespace ns_NiFloatInterpolator_LoadBinary {
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface141c1dc50_31 {
 public:
@@ -121,7 +120,6 @@ uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
         }
     }
 }
-}   // namespace ns_NiFloatInterpolator_LoadBinary
 
 // @f4 0x141c1dcd0
 void NiKeyBasedInterpolator_LinkObject();
@@ -373,7 +371,6 @@ bool NiFloatInterpolator_IsFloatValueSupported()
 }
 
 // @f4 0x141c1e040
-namespace ns_NiFloatInterpolator_SetPoseValue {
 class RefCountedObject
 {
 public:
@@ -404,7 +401,6 @@ void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float value)
     }
     self->value = value;
 }
-}   // namespace ns_NiFloatInterpolator_SetPoseValue
 
 // @f4 0x141c1e090
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
@@ -693,7 +689,6 @@ void NiFloatInterpolator_dtor(char* apThis)
 }   // namespace ns_NiFloatInterpolator_dtor
 
 // @f4 0x141c1e360
-namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -727,7 +722,6 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a
 
     return self;
 }
-}   // namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatInterpolator
 
 // @f4 0x141c1e3b0
 namespace ns_NiFloatInterpolator_scalar_deleting_dtor {

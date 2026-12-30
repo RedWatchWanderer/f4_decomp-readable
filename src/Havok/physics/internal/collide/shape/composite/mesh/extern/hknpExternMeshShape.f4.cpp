@@ -928,7 +928,6 @@ namespace hkcdSimdTreeUtils {
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector
 
 // @f4 0x14167be80
-namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage32 {
 namespace hkcdDynamicTree
 {
 struct AnisotropicMetric;
@@ -1052,7 +1051,6 @@ void Tree<Storage>::copyTo(Destination& destination) const
 
 template void Tree<DynamicStorage32>::copyTo(Tree<DynamicStorage32>&) const;
 }
-}   // namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage32
 
 // @f4 0x141684ff0
 namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3 {

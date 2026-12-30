@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c46c00
-namespace ns_NiTextKeyExtraData_IsEqual {
 struct TextKey
 {
     float    time; // 0x00
@@ -45,4 +44,3 @@ bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* other)
     }
     return true;
 }
-}   // namespace ns_NiTextKeyExtraData_IsEqual

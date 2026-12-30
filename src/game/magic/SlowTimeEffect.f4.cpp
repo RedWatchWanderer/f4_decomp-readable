@@ -3,7 +3,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c83230
-namespace ns_SlowTimeEffect_Instantiate {
 extern __declspec(thread) uint32_t etMemContextS;
 
 void ScriptEffect_ctor(void* effect, void* caster, void* spell, void* item);
@@ -52,4 +51,3 @@ ActiveEffect* SlowTimeEffect_Instantiate(void* apCaster, void* apSpell, void* ap
     }
     return effect;
 }
-}   // namespace ns_SlowTimeEffect_Instantiate

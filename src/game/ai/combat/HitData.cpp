@@ -2319,7 +2319,6 @@ void HitData::MultLimbDamage()
 }   // namespace ns_HitData_MultLimbDamage
 
 // @f4 0x140fc2e40
-namespace ns_BSWeightedRandom_BGSBodyPart_26_PickResult {
 extern "C" uint32_t BSRandom_UnsignedInt_uint(uint32_t selector);
 
 // Object holding a table of entries and the run length of each entry.
@@ -2343,7 +2342,6 @@ void* BSWeightedRandom_BGSBodyPart_26_PickResult(EntryTable* table) {
     }
     return nullptr;
 }
-}   // namespace ns_BSWeightedRandom_BGSBodyPart_26_PickResult
 
 // @f4 0x140fc2f10
 namespace ns_ActorValue_QREFLECT_DAMAGE {

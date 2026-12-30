@@ -3,7 +3,6 @@
 #include <float.h>
 
 // @f4 0x1400532a0
-namespace ns_BGSModelMaterialSwap_lambda_c3b424f4_operator_call {
 class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_ctor_char(BSFixedString *, const char *);
@@ -318,4 +317,3 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
   }
   return 0;
 }
-}   // namespace ns_BGSModelMaterialSwap_lambda_c3b424f4_operator_call

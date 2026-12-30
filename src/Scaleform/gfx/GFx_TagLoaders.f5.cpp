@@ -3,7 +3,6 @@
 #include <windows.h>
 
 // @f4 0x142130570
-namespace ns_Scaleform_GFx_GFx_DebugIDLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142130570
@@ -692,4 +691,3 @@ void    __stdcall GFx_DebugIDLoader(LoadProcess* p, const TagInfo& tagInfo)
     }
 }
 }}
-}   // namespace ns_Scaleform_GFx_GFx_DebugIDLoader

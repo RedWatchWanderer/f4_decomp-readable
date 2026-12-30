@@ -5,7 +5,6 @@
 #include <cstdint>
 
 // @f4 0x1426526b0
-namespace ns_bnet_BeamAuthResult_ctor {
 typedef void (*ReleaseFn)(void*);
 
 struct Handle
@@ -39,10 +38,8 @@ HandlePair::HandlePair(Handle a, Handle b)
     : first(std::move(a)), second(std::move(b))
 {
 }
-}   // namespace ns_bnet_BeamAuthResult_ctor
 
 // @f4 0x142652b90
-namespace ns_bnet_BeamAuthResult_dtor {
 struct CB
 {
     void* ctx;
@@ -66,10 +63,8 @@ void CBPair::bnet_BeamAuthResult_dtor()
 {
     this->~CBPair();
 }
-}   // namespace ns_bnet_BeamAuthResult_dtor
 
 // @f4 0x1426c03e0
-namespace ns_bnet_BeamAuthResult_MoveUnacceptedDocs {
 struct Result
 {
     void* unknown000;
@@ -95,10 +90,8 @@ Result Object::bnet_BeamAuthResult_MoveUnacceptedDocs()
     unknown010.unknown008 = 0;
     return result;
 }
-}   // namespace ns_bnet_BeamAuthResult_MoveUnacceptedDocs
 
 // @f4 0x1426c0410
-namespace ns_bnet_BeamAuthResult_MoveUserData {
 struct Pair { void* a; void* b; };
 struct Flag { volatile unsigned int value; unsigned long long pad; };
 Pair* bnet_BeamAuthResult_MoveUserData(Pair* src, Pair* dst)
@@ -111,4 +104,3 @@ Pair* bnet_BeamAuthResult_MoveUserData(Pair* src, Pair* dst)
     src->b = nullptr;
     return dst;
 }
-}   // namespace ns_bnet_BeamAuthResult_MoveUserData

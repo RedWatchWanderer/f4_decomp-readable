@@ -1073,7 +1073,6 @@ bool BGSStoryManager_lambda_ab6103e6_helper_func_cdecl(ManagedObject* const& obj
 }
 
 // @f4 0x1407ef620
-namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BGSStoryManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1085,7 +1084,6 @@ uint32_t BSCRC32_CRC_BGSRegisteredStoryEvent_BGSStoryManager(uint64_t* value, ui
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BGSStoryManager
 
 // @f4 0x1407ef640
 namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType {
@@ -2398,13 +2396,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSStoryManagerQuestNode(void* object
 }
 
 // @f4 0x1407f0c80
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSRegisteredStoryEvent {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSRegisteredStoryEvent(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSRegisteredStoryEvent
 
 // @f4 0x1407f0c90
 namespace ns_BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode {
@@ -2435,13 +2431,11 @@ void* BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent
 
 // @f4 0x1407f0cc0
-namespace ns_BSTSetKeyValuePolicy_TESQuest_TESQuest_QKey {
 // Returns the object pointer it is given.
 void* BSTSetKeyValuePolicy_TESQuest_TESQuest_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_TESQuest_TESQuest_QKey
 
 // @f4 0x1407f0cd0
 namespace ns_BGSStoryManagerNodeBase_QParent {
@@ -2846,7 +2840,6 @@ void init_DEG_1_BGSStoryManager()
 }   // namespace ns_init_DEG_1_BGSStoryManager
 
 // @f4 0x142a6b040
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManager {
 extern unsigned char EmptyIdentifierSC_BGSStoryManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2854,7 +2847,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManager
 
 // @f4 0x142a6b0b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryManager {

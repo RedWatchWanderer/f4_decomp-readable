@@ -6,7 +6,6 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x1407283a0
-namespace ns_PackageLocation_IsAtLocation {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -368,4 +367,3 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
     // Every other location type leaves the answer false.
     return bAtLocation;
 }
-}   // namespace ns_PackageLocation_IsAtLocation

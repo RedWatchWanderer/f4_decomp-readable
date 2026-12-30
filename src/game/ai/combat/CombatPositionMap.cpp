@@ -120,7 +120,6 @@ void CombatPosition_SaveGame(Vector4* value, Writer* writer)
 }   // namespace ns_CombatPosition_SaveGame
 
 // @f4 0x1408bf950
-namespace ns_CombatPosition_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t align);
 
 extern "C" void CombatPosition_LoadGame(void* self, void* writer)
@@ -128,7 +127,6 @@ extern "C" void CombatPosition_LoadGame(void* self, void* writer)
     BGSLoadGameBuffer_LoadDataEndian(writer, self, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 0xC, 4, 4);
 }
-}   // namespace ns_CombatPosition_LoadGame
 
 // @f4 0x1408bf9a0
 namespace ns_CombatPositionMap_ctor {
@@ -404,7 +402,6 @@ void CombatPositionMap::ReservePosition(Actor* apActor, NiPoint3 const& arLocati
 }   // namespace ns_CombatPositionMap_ReservePosition
 
 // @f4 0x1408c0890
-namespace ns_CombatPositionMap_UnreservePosition {
 // src: reasoned name. What the lookup fills in.
 struct LookupScratch {
     void* value;  // 00
@@ -419,7 +416,6 @@ void* CombatPositionMap_UnreservePosition(void* owner, void* key, uint32_t flags
     LookupScratch scratch;
     return CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(key, &scratch), flags);
 }
-}   // namespace ns_CombatPositionMap_UnreservePosition
 
 // @f4 0x1408c1790
 namespace ns_CombatPositionMap_LoadGame {
@@ -747,7 +743,6 @@ float CombatPositionMap_CalculateLOFRadius(void* owner, void* object)
 }   // namespace ns_CombatPositionMap_CalculateLOFRadius
 
 // @f4 0x1408c1c80
-namespace ns_CombatPositionMap_CalculatePositionRadius {
 extern float fCombatPositionRadiusBuffer_uValue_str;
 extern "C" float Actor_GetRadius(void* target);
 
@@ -756,7 +751,6 @@ float CombatPositionMap_CalculatePositionRadius(void*, void* target)
     float value = Actor_GetRadius(target);
     return fCombatPositionRadiusBuffer_uValue_str + value;
 }
-}   // namespace ns_CombatPositionMap_CalculatePositionRadius
 
 // @f4 0x1408c1cd0
 namespace ns_CombatPositionMap_CheckReservedActorValid {
@@ -1302,7 +1296,6 @@ bool CombatPositionMap_lambda_b0cc8873_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_CombatPositionMap_lambda_b0cc8873_helper_func_cdecl
 
 // @f4 0x1408c2740
-namespace ns_BSCRC32_CRC_CombatPositionMap_Key {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1314,7 +1307,6 @@ uint32_t BSCRC32_CRC_CombatPositionMap_Key(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key
 
 // @f4 0x1408c2760
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
@@ -1861,7 +1853,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >,
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPositionTracker
 
 // @f4 0x1408c3140
-namespace ns_CombatDelegate_void_cdecl_CombatMovementEvent_ctor {
 extern "C" {
     void CombatPtr_ctor(void* param);
 }
@@ -1878,7 +1869,6 @@ TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* s
     ((TargetObject*)self)->unk_field_2 = unk_arg2;
     return self;
 }
-}   // namespace ns_CombatDelegate_void_cdecl_CombatMovementEvent_ctor
 
 // @f4 0x1408c3410
 namespace ns_BSTScatterTableBase_dtor_CombatPositionMap {
@@ -2246,12 +2236,10 @@ void ObjectDeleter::BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Des
 }   // namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy
 
 // @f4 0x1408c3a60
-namespace ns_BSTScatterTableKernel_DestructEntry_CombatPositionMap {
 void BSTScatterTableKernel_DestructEntry_CombatPositionMap(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x18) = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatPositionMap
 
 // @f4 0x1408c3a70
 namespace ns_BSTHashMapBase_End_CombatPositionMap {
@@ -2526,7 +2514,6 @@ void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPositionMap
 
 // @f4 0x1408c3db0
-namespace ns_CombatMovementEvent_QActor {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0
@@ -2537,7 +2524,6 @@ void* CombatMovementEvent_QActor(const FieldHolder_ptr_0* holder)
 {
     return holder->field;
 }
-}   // namespace ns_CombatMovementEvent_QActor
 
 // @f4 0x1408c3dc0
 namespace ns_CombatPositionMap_Key_QActor {
@@ -2597,7 +2583,6 @@ void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3df0
-namespace ns_BSTScatterTableKernel_QContainsKey_CombatPositionMap {
 unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 value, int value2, __int64 obj2)
 {
     __int64 value3;
@@ -2625,7 +2610,6 @@ unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, 
     done2:
     return value3 != 0;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3e40
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap {
@@ -2937,7 +2921,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap
 
 // @f4 0x142a72820
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPositionMap {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2945,7 +2928,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPositionMap
 
 // @f4 0x142a72830
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
@@ -3164,7 +3146,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPositionMap()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatPositionMap
 
 // @f4 0x142bc5b30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3179,7 +3160,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap
 
 // @f4 0x142bc5b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {

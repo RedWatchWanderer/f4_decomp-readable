@@ -6,7 +6,6 @@
 #include "NiPointer.h"
 
 // @f4 0x1410c95f0
-namespace ns_CombatBehaviorTree_CreateLink {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
@@ -54,7 +53,6 @@ CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor* CombatBehav
 {
     return new CombatBehaviorTreeLinkNode(BSFixedString(name));
 }
-}   // namespace ns_CombatBehaviorTree_CreateLink
 
 // @f4 0x1410c97a0
 namespace ns_CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor {

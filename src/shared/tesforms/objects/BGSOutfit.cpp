@@ -231,7 +231,6 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f8c20
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -251,7 +250,6 @@ uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit(KeywordPointerArra
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit
 
 // @f4 0x1402f8c80
 namespace ns_ConcreteFormFactory_BGSOutfit_128_Create {
@@ -368,7 +366,6 @@ OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
 }
 
 // @f4 0x1402f8d60
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
     __int64 unk00;
@@ -378,7 +375,6 @@ int BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* recor
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x1402f8d70
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize {

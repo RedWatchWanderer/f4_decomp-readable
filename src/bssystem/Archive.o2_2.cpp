@@ -17,7 +17,6 @@
 
 // @f4 0x141b5b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_ArchiveManager_GetArchiveForFileEntry {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class Archive;
@@ -257,5 +256,4 @@ Archive* ArchiveManager::GetArchiveForFileEntry(BSFileEntry* apFileEntry)
 }
 
 
-}   // namespace ns_ArchiveManager_GetArchiveForFileEntry
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -11,7 +11,6 @@
 
 // @f4 0x141d7e3e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_bhkNPCollisionObjectBase_SetSceneGraphTransformAndNotify {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
@@ -146,11 +145,9 @@ void bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify(const NiTransform
             bhkNPCollisionObjectBase_pTransChangeFunc(this, changes);
     }
 }
-}   // namespace ns_bhkNPCollisionObjectBase_SetSceneGraphTransformAndNotify
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141d805c0
-namespace ns_bhkNPCollisionObject_GetMassFromSystemData {
 // The entry selected by the owner's current cursor carries the index of a record.
 struct RecordEntry {
     uint32_t unused0;
@@ -196,4 +193,3 @@ float bhkNPCollisionObject_GetMassFromSystemData(RecordOwner* owner)
     return result;
 }
 }
-}   // namespace ns_bhkNPCollisionObject_GetMassFromSystemData

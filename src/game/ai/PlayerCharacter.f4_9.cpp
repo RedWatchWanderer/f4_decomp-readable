@@ -12,7 +12,6 @@
 // @f4 0x140eb13e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_PlayerCharacter_AdjustFirstPersonLight {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -93,6 +92,5 @@ void PlayerCharacter::AdjustFirstPersonLight(const NiPoint3& arAdjustPos)
         AIProcess_ForEachMuzzleFlash_lambda_e76a39da(pCurrentProcess, &pOffset);
     }
 }
-}   // namespace ns_PlayerCharacter_AdjustFirstPersonLight
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

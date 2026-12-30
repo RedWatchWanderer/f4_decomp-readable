@@ -149,7 +149,6 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
 }   // namespace ns_Hazard_Spawn
 
 // @f4 0x140fbc0c0
-namespace ns_Hazard_HandleExpiredReference {
 struct Object;
 
 struct Object
@@ -184,4 +183,3 @@ void Hazard_HandleExpiredReference(Object* apThis)
 	}
 	}
 }
-}   // namespace ns_Hazard_HandleExpiredReference

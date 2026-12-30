@@ -4,7 +4,6 @@
 #include <float.h>
 
 // @f4 0x142556ae0
-namespace ns_BSPathingSearchRayCast_ComputeBounds {
 // src: PC_PDB_2019 0x142556ae0
 struct NiPoint3 { float x,y,z;
     NiPoint3(float a,float b,float c):x(a),y(b),z(c) {}
@@ -45,4 +44,3 @@ void BSPathingSearchRayCast::ComputeBounds(const BSTArray<BSNavmeshEdgeLocation,
     boundsMax.y = larger(goalLocation.position.y,boundsMax.y);
     boundsMax.z = larger(goalLocation.position.z,boundsMax.z);
 }
-}   // namespace ns_BSPathingSearchRayCast_ComputeBounds
